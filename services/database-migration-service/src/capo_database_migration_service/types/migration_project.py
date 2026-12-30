@@ -53,55 +53,6 @@ class MigrationProject(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MigrationProject) -> dict:
-    out: dict = {}
-    if "migration_project_name" in value:
-        out["MigrationProjectName"] = value["migration_project_name"]
-    if "migration_project_arn" in value:
-        out["MigrationProjectArn"] = value["migration_project_arn"]
-    if "migration_project_creation_time" in value:
-        import capo_database_migration_service.types.iso8601_date_time
-
-        out["MigrationProjectCreationTime"] = (
-            capo_database_migration_service.types.iso8601_date_time.serialize_aws_json_1_1(
-                value["migration_project_creation_time"]
-            )
-        )
-    if "source_data_provider_descriptors" in value:
-        import capo_database_migration_service.types.data_provider_descriptor_list
-
-        out["SourceDataProviderDescriptors"] = (
-            capo_database_migration_service.types.data_provider_descriptor_list.serialize_aws_json_1_1(
-                value["source_data_provider_descriptors"]
-            )
-        )
-    if "target_data_provider_descriptors" in value:
-        import capo_database_migration_service.types.data_provider_descriptor_list
-
-        out["TargetDataProviderDescriptors"] = (
-            capo_database_migration_service.types.data_provider_descriptor_list.serialize_aws_json_1_1(
-                value["target_data_provider_descriptors"]
-            )
-        )
-    if "instance_profile_arn" in value:
-        out["InstanceProfileArn"] = value["instance_profile_arn"]
-    if "instance_profile_name" in value:
-        out["InstanceProfileName"] = value["instance_profile_name"]
-    if "transformation_rules" in value:
-        out["TransformationRules"] = value["transformation_rules"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "schema_conversion_application_attributes" in value:
-        import capo_database_migration_service.types.sc_application_attributes
-
-        out["SchemaConversionApplicationAttributes"] = (
-            capo_database_migration_service.types.sc_application_attributes.serialize_aws_json_1_1(
-                value["schema_conversion_application_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MigrationProject:
     out: MigrationProject = {}  # type: ignore[typeddict-item]
     if data.get("MigrationProjectName") is not None:

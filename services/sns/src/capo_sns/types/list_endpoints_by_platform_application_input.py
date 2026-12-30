@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.string
 
@@ -29,16 +27,3 @@ def serialize_query(
     )
     if "next_token" in value:
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
-def deserialize_query(el: Element) -> ListEndpointsByPlatformApplicationInput:
-    out: ListEndpointsByPlatformApplicationInput = {}  # type: ignore[typeddict-item]
-    child_platform_application_arn = el.find("PlatformApplicationArn")
-    if child_platform_application_arn is not None:
-        out["platform_application_arn"] = str(child_platform_application_arn.text or "")
-    else:
-        out["platform_application_arn"] = ""
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    return out

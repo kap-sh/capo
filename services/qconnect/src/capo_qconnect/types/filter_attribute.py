@@ -24,19 +24,6 @@ def serialize_json(value: FilterAttribute) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FilterAttribute:
-    out: FilterAttribute = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    else:
-        out["value"] = None
-    return out
-
-
 def redact_sensitive(value: FilterAttribute) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:

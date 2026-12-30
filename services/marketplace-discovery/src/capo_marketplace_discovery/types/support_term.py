@@ -20,18 +20,6 @@ class SupportTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportTerm) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_marketplace_discovery.types.term_type
-
-    out["type"] = capo_marketplace_discovery.types.term_type.serialize_json(
-        value["type"]
-    )
-    out["refundPolicy"] = value["refund_policy"]
-    return out
-
-
 def deserialize_json(data: dict) -> SupportTerm:
     out: SupportTerm = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

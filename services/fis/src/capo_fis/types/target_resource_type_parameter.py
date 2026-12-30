@@ -21,15 +21,6 @@ class TargetResourceTypeParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetResourceTypeParameter) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["description"] = value["description"]
-    if "required" in value:
-        out["required"] = value["required"]
-    return out
-
-
 def deserialize_json(data: dict) -> TargetResourceTypeParameter:
     out: TargetResourceTypeParameter = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:

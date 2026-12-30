@@ -21,13 +21,3 @@ class DeleteAccessGrantRequest(TypedDict, closed=True):
 # --- restXml ser/de ---
 def serialize_xml(value: DeleteAccessGrantRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> DeleteAccessGrantRequest:
-    out: DeleteAccessGrantRequest = {}  # type: ignore[typeddict-item]
-    child_access_grant_id = el.find("AccessGrantId")
-    if child_access_grant_id is not None:
-        out["access_grant_id"] = str(child_access_grant_id.text or "")
-    else:
-        out["access_grant_id"] = ""
-    return out

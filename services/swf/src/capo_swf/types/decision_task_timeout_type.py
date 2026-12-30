@@ -9,9 +9,5 @@ DecisionTaskTimeoutType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DecisionTaskTimeoutType) -> str:
-    return value
-
-
 def deserialize_aws_json_1_0(data: str) -> DecisionTaskTimeoutType:
     return cast(DecisionTaskTimeoutType, data)

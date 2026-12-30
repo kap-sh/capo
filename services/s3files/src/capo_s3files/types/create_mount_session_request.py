@@ -33,20 +33,3 @@ def serialize_json(value: CreateMountSessionRequest) -> dict:
             value["network_origin"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateMountSessionRequest:
-    out: CreateMountSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("fileSystemId") is not None:
-        out["file_system_id"] = data["fileSystemId"]
-    else:
-        out["file_system_id"] = ""
-    if data.get("preferredAvailabilityZoneId") is not None:
-        out["preferred_availability_zone_id"] = data["preferredAvailabilityZoneId"]
-    if data.get("networkOrigin") is not None:
-        import capo_s3files.types.network_origin
-
-        out["network_origin"] = capo_s3files.types.network_origin.deserialize_json(
-            data["networkOrigin"]
-        )
-    return out

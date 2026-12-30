@@ -20,20 +20,3 @@ def serialize_json(value: CutoverRequestOptions) -> dict:
 
     out["Target"] = capo_opensearch.types.cutover_target.serialize_json(value["target"])
     return out
-
-
-def deserialize_json(data: dict) -> CutoverRequestOptions:
-    out: CutoverRequestOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Target") is not None:
-        import capo_opensearch.types.cutover_target
-
-        out["target"] = capo_opensearch.types.cutover_target.deserialize_json(
-            data["Target"]
-        )
-    else:
-        import typing
-
-        out["target"] = typing.cast(
-            "capo_opensearch.types.cutover_target.CutoverTarget", ""
-        )
-    return out

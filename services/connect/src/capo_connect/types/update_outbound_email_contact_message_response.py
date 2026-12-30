@@ -14,12 +14,6 @@ class UpdateOutboundEmailContactMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOutboundEmailContactMessageResponse) -> dict:
-    out: dict = {}
-    out["ContactId"] = value["contact_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateOutboundEmailContactMessageResponse:
     out: UpdateOutboundEmailContactMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactId") is not None:

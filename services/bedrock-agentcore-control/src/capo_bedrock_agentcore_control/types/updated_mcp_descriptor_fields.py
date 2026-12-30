@@ -40,24 +40,3 @@ def serialize_json(value: UpdatedMcpDescriptorFields) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatedMcpDescriptorFields:
-    out: UpdatedMcpDescriptorFields = {}  # type: ignore[typeddict-item]
-    if data.get("server") is not None:
-        import capo_bedrock_agentcore_control.types.updated_server_definition
-
-        out["server"] = (
-            capo_bedrock_agentcore_control.types.updated_server_definition.deserialize_json(
-                data["server"]
-            )
-        )
-    if data.get("tools") is not None:
-        import capo_bedrock_agentcore_control.types.updated_tools_definition
-
-        out["tools"] = (
-            capo_bedrock_agentcore_control.types.updated_tools_definition.deserialize_json(
-                data["tools"]
-            )
-        )
-    return out

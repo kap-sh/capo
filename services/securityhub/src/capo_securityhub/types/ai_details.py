@@ -55,49 +55,6 @@ class AIDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIDetails) -> dict:
-    out: dict = {}
-    if "host_resource_guid" in value:
-        out["HostResourceGuid"] = value["host_resource_guid"]
-    if "host_resource_type" in value:
-        out["HostResourceType"] = value["host_resource_type"]
-    if "canonical_id" in value:
-        out["CanonicalId"] = value["canonical_id"]
-    if "self_hosted_ai_model_resource_count" in value:
-        out["SelfHostedAIModelResourceCount"] = value[
-            "self_hosted_ai_model_resource_count"
-        ]
-    if "self_hosted_ai_agent_resource_count" in value:
-        out["SelfHostedAIAgentResourceCount"] = value[
-            "self_hosted_ai_agent_resource_count"
-        ]
-    if "self_hosted_ai_model_serving_resource_count" in value:
-        out["SelfHostedAIModelServingResourceCount"] = value[
-            "self_hosted_ai_model_serving_resource_count"
-        ]
-    if "self_hosted_ai_external_endpoint_resource_count" in value:
-        out["SelfHostedAIExternalEndpointResourceCount"] = value[
-            "self_hosted_ai_external_endpoint_resource_count"
-        ]
-    if "self_hosted_ai_development_resource_count" in value:
-        out["SelfHostedAIDevelopmentResourceCount"] = value[
-            "self_hosted_ai_development_resource_count"
-        ]
-    if "self_hosted_ai_agent_framework_resource_count" in value:
-        out["SelfHostedAIAgentFrameworkResourceCount"] = value[
-            "self_hosted_ai_agent_framework_resource_count"
-        ]
-    if "self_hosted_ai_agent_tools_and_identity_resource_count" in value:
-        out["SelfHostedAIAgentToolsAndIdentityResourceCount"] = value[
-            "self_hosted_ai_agent_tools_and_identity_resource_count"
-        ]
-    if "self_hosted_total_ai_resource_count" in value:
-        out["SelfHostedTotalAIResourceCount"] = value[
-            "self_hosted_total_ai_resource_count"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> AIDetails:
     out: AIDetails = {}  # type: ignore[typeddict-item]
     if data.get("HostResourceGuid") is not None:

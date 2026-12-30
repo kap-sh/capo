@@ -21,19 +21,6 @@ class GetAutomatedReasoningPolicyTestCaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAutomatedReasoningPolicyTestCaseResponse) -> dict:
-    out: dict = {}
-    out["policyArn"] = value["policy_arn"]
-    import capo_bedrock.types.automated_reasoning_policy_test_case
-
-    out["testCase"] = (
-        capo_bedrock.types.automated_reasoning_policy_test_case.serialize_json(
-            value["test_case"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAutomatedReasoningPolicyTestCaseResponse:
     out: GetAutomatedReasoningPolicyTestCaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:

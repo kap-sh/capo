@@ -17,19 +17,6 @@ class ListGroupResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroupResourcesResponse) -> dict:
-    out: dict = {}
-    if "resources" in value:
-        import capo_synthetics.types.string_list
-
-        out["Resources"] = capo_synthetics.types.string_list.serialize_json(
-            value["resources"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListGroupResourcesResponse:
     out: ListGroupResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Resources") is not None:

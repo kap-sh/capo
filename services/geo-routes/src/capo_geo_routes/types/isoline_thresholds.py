@@ -36,25 +36,6 @@ def serialize_json(value: IsolineThresholds) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IsolineThresholds:
-    out: IsolineThresholds = {}  # type: ignore[typeddict-item]
-    if data.get("Distance") is not None:
-        import capo_geo_routes.types.distance_threshold_list
-
-        out["distance"] = (
-            capo_geo_routes.types.distance_threshold_list.deserialize_json(
-                data["Distance"]
-            )
-        )
-    if data.get("Time") is not None:
-        import capo_geo_routes.types.time_threshold_list
-
-        out["time"] = capo_geo_routes.types.time_threshold_list.deserialize_json(
-            data["Time"]
-        )
-    return out
-
-
 def redact_sensitive(value: IsolineThresholds) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "distance" in value:

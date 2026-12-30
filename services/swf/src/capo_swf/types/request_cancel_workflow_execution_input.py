@@ -27,18 +27,3 @@ def serialize_aws_json_1_0(value: RequestCancelWorkflowExecutionInput) -> dict:
     if "run_id" in value:
         out["runId"] = value["run_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RequestCancelWorkflowExecutionInput:
-    out: RequestCancelWorkflowExecutionInput = {}  # type: ignore[typeddict-item]
-    if data.get("domain") is not None:
-        out["domain"] = data["domain"]
-    else:
-        out["domain"] = ""
-    if data.get("workflowId") is not None:
-        out["workflow_id"] = data["workflowId"]
-    else:
-        out["workflow_id"] = ""
-    if data.get("runId") is not None:
-        out["run_id"] = data["runId"]
-    return out

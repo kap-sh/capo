@@ -56,36 +56,3 @@ def serialize_json(value: UpdateCloneRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCloneRequest:
-    out: UpdateCloneRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("TrafficSplitOptions") is not None:
-        import capo_elasticsearch_service.types.traffic_split_request_options
-
-        out["traffic_split_options"] = (
-            capo_elasticsearch_service.types.traffic_split_request_options.deserialize_json(
-                data["TrafficSplitOptions"]
-            )
-        )
-    if data.get("CutoverOptions") is not None:
-        import capo_elasticsearch_service.types.cutover_request_options
-
-        out["cutover_options"] = (
-            capo_elasticsearch_service.types.cutover_request_options.deserialize_json(
-                data["CutoverOptions"]
-            )
-        )
-    if data.get("RetentionOptions") is not None:
-        import capo_elasticsearch_service.types.retention_options
-
-        out["retention_options"] = (
-            capo_elasticsearch_service.types.retention_options.deserialize_json(
-                data["RetentionOptions"]
-            )
-        )
-    return out

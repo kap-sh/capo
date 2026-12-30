@@ -48,54 +48,6 @@ class DescribeRecipeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRecipeResponse) -> dict:
-    out: dict = {}
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "create_date" in value:
-        import capo_databrew.types.date
-
-        out["CreateDate"] = capo_databrew.types.date.serialize_json(
-            value["create_date"]
-        )
-    if "last_modified_by" in value:
-        out["LastModifiedBy"] = value["last_modified_by"]
-    if "last_modified_date" in value:
-        import capo_databrew.types.date
-
-        out["LastModifiedDate"] = capo_databrew.types.date.serialize_json(
-            value["last_modified_date"]
-        )
-    if "project_name" in value:
-        out["ProjectName"] = value["project_name"]
-    if "published_by" in value:
-        out["PublishedBy"] = value["published_by"]
-    if "published_date" in value:
-        import capo_databrew.types.date
-
-        out["PublishedDate"] = capo_databrew.types.date.serialize_json(
-            value["published_date"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    out["Name"] = value["name"]
-    if "steps" in value:
-        import capo_databrew.types.recipe_step_list
-
-        out["Steps"] = capo_databrew.types.recipe_step_list.serialize_json(
-            value["steps"]
-        )
-    if "tags" in value:
-        import capo_databrew.types.tag_map
-
-        out["Tags"] = capo_databrew.types.tag_map.serialize_json(value["tags"])
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "recipe_version" in value:
-        out["RecipeVersion"] = value["recipe_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeRecipeResponse:
     out: DescribeRecipeResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreatedBy") is not None:

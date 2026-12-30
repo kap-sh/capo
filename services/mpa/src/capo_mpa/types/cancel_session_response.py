@@ -8,11 +8,6 @@ class CancelSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelSessionResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> CancelSessionResponse:
     out: CancelSessionResponse = {}  # type: ignore[typeddict-item]
     return out

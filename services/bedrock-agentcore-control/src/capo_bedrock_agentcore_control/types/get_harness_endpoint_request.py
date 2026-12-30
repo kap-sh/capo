@@ -22,16 +22,3 @@ class GetHarnessEndpointRequest(TypedDict, closed=True):
 def serialize_json(value: GetHarnessEndpointRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetHarnessEndpointRequest:
-    out: GetHarnessEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("harnessId") is not None:
-        out["harness_id"] = data["harnessId"]
-    else:
-        out["harness_id"] = ""
-    if data.get("endpointName") is not None:
-        out["endpoint_name"] = data["endpointName"]
-    else:
-        out["endpoint_name"] = ""
-    return out

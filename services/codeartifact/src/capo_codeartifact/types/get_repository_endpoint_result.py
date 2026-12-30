@@ -14,13 +14,6 @@ class GetRepositoryEndpointResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRepositoryEndpointResult) -> dict:
-    out: dict = {}
-    if "repository_endpoint" in value:
-        out["repositoryEndpoint"] = value["repository_endpoint"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetRepositoryEndpointResult:
     out: GetRepositoryEndpointResult = {}  # type: ignore[typeddict-item]
     if data.get("repositoryEndpoint") is not None:

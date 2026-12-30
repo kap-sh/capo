@@ -22,31 +22,6 @@ class CheckDocumentAccessResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckDocumentAccessResponse) -> dict:
-    out: dict = {}
-    if "user_groups" in value:
-        import capo_qbusiness.types.associated_groups
-
-        out["userGroups"] = capo_qbusiness.types.associated_groups.serialize_json(
-            value["user_groups"]
-        )
-    if "user_aliases" in value:
-        import capo_qbusiness.types.associated_users
-
-        out["userAliases"] = capo_qbusiness.types.associated_users.serialize_json(
-            value["user_aliases"]
-        )
-    if "has_access" in value:
-        out["hasAccess"] = value["has_access"]
-    if "document_acl" in value:
-        import capo_qbusiness.types.document_acl
-
-        out["documentAcl"] = capo_qbusiness.types.document_acl.serialize_json(
-            value["document_acl"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CheckDocumentAccessResponse:
     out: CheckDocumentAccessResponse = {}  # type: ignore[typeddict-item]
     if data.get("userGroups") is not None:

@@ -17,12 +17,3 @@ class GetSiteInput(TypedDict, closed=True):
 def serialize_json(value: GetSiteInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSiteInput:
-    out: GetSiteInput = {}  # type: ignore[typeddict-item]
-    if data.get("SiteId") is not None:
-        out["site_id"] = data["SiteId"]
-    else:
-        out["site_id"] = ""
-    return out

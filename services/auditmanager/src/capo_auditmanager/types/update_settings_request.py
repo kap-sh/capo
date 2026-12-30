@@ -79,47 +79,6 @@ def serialize_json(value: UpdateSettingsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateSettingsRequest:
-    out: UpdateSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("snsTopic") is not None:
-        out["sns_topic"] = data["snsTopic"]
-    if data.get("defaultAssessmentReportsDestination") is not None:
-        import capo_auditmanager.types.assessment_reports_destination
-
-        out["default_assessment_reports_destination"] = (
-            capo_auditmanager.types.assessment_reports_destination.deserialize_json(
-                data["defaultAssessmentReportsDestination"]
-            )
-        )
-    if data.get("defaultProcessOwners") is not None:
-        import capo_auditmanager.types.roles
-
-        out["default_process_owners"] = capo_auditmanager.types.roles.deserialize_json(
-            data["defaultProcessOwners"]
-        )
-    if data.get("kmsKey") is not None:
-        out["kms_key"] = data["kmsKey"]
-    if data.get("evidenceFinderEnabled") is not None:
-        out["evidence_finder_enabled"] = data["evidenceFinderEnabled"]
-    if data.get("deregistrationPolicy") is not None:
-        import capo_auditmanager.types.deregistration_policy
-
-        out["deregistration_policy"] = (
-            capo_auditmanager.types.deregistration_policy.deserialize_json(
-                data["deregistrationPolicy"]
-            )
-        )
-    if data.get("defaultExportDestination") is not None:
-        import capo_auditmanager.types.default_export_destination
-
-        out["default_export_destination"] = (
-            capo_auditmanager.types.default_export_destination.deserialize_json(
-                data["defaultExportDestination"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "default_assessment_reports_destination" in value:

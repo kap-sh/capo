@@ -20,16 +20,3 @@ class GetDataAccessorRequest(TypedDict, closed=True):
 def serialize_json(value: GetDataAccessorRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDataAccessorRequest:
-    out: GetDataAccessorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("dataAccessorId") is not None:
-        out["data_accessor_id"] = data["dataAccessorId"]
-    else:
-        out["data_accessor_id"] = ""
-    return out

@@ -26,16 +26,6 @@ class CreateMemoryDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateMemoryDetail) -> dict:
-    out: dict = {}
-    out["memoryId"] = value["memory_id"]
-    out["spaceId"] = value["space_id"]
-    out["name"] = value["name"]
-    out["actorId"] = value["actor_id"]
-    out["sessionId"] = value["session_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateMemoryDetail:
     out: CreateMemoryDetail = {}  # type: ignore[typeddict-item]
     if data.get("memoryId") is not None:

@@ -24,23 +24,6 @@ class TransitGatewayAttachmentSyncState(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TransitGatewayAttachmentSyncState) -> dict:
-    out: dict = {}
-    if "attachment_id" in value:
-        out["AttachmentId"] = value["attachment_id"]
-    if "transit_gateway_attachment_status" in value:
-        import capo_network_firewall.types.transit_gateway_attachment_status
-
-        out["TransitGatewayAttachmentStatus"] = (
-            capo_network_firewall.types.transit_gateway_attachment_status.serialize_aws_json_1_0(
-                value["transit_gateway_attachment_status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TransitGatewayAttachmentSyncState:
     out: TransitGatewayAttachmentSyncState = {}  # type: ignore[typeddict-item]
     if data.get("AttachmentId") is not None:
@@ -59,23 +42,6 @@ def deserialize_aws_json_1_0(data: dict) -> TransitGatewayAttachmentSyncState:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TransitGatewayAttachmentSyncState) -> dict:
-    out: dict = {}
-    if "attachment_id" in value:
-        out["AttachmentId"] = value["attachment_id"]
-    if "transit_gateway_attachment_status" in value:
-        import capo_network_firewall.types.transit_gateway_attachment_status
-
-        out["TransitGatewayAttachmentStatus"] = (
-            capo_network_firewall.types.transit_gateway_attachment_status.serialize_cbor(
-                value["transit_gateway_attachment_status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TransitGatewayAttachmentSyncState:
     out: TransitGatewayAttachmentSyncState = {}  # type: ignore[typeddict-item]
     if data.get("AttachmentId") is not None:

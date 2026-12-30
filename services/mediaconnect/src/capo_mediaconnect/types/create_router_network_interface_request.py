@@ -45,32 +45,3 @@ def serialize_json(value: CreateRouterNetworkInterfaceRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateRouterNetworkInterfaceRequest:
-    out: CreateRouterNetworkInterfaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("configuration") is not None:
-        import capo_mediaconnect.types.router_network_interface_configuration
-
-        out["configuration"] = (
-            capo_mediaconnect.types.router_network_interface_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    else:
-        out["configuration"] = {"$unknown": {"name": ""}}
-    if data.get("regionName") is not None:
-        out["region_name"] = data["regionName"]
-    if data.get("tags") is not None:
-        import capo_mediaconnect.types.__map_of_string
-
-        out["tags"] = capo_mediaconnect.types.__map_of_string.deserialize_json(
-            data["tags"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

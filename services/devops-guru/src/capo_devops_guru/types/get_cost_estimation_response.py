@@ -37,50 +37,6 @@ class GetCostEstimationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCostEstimationResponse) -> dict:
-    out: dict = {}
-    if "resource_collection" in value:
-        import capo_devops_guru.types.cost_estimation_resource_collection_filter
-
-        out["ResourceCollection"] = (
-            capo_devops_guru.types.cost_estimation_resource_collection_filter.serialize_json(
-                value["resource_collection"]
-            )
-        )
-    if "status" in value:
-        import capo_devops_guru.types.cost_estimation_status
-
-        out["Status"] = capo_devops_guru.types.cost_estimation_status.serialize_json(
-            value["status"]
-        )
-    if "costs" in value:
-        import capo_devops_guru.types.service_resource_costs
-
-        out["Costs"] = capo_devops_guru.types.service_resource_costs.serialize_json(
-            value["costs"]
-        )
-    if "time_range" in value:
-        import capo_devops_guru.types.cost_estimation_time_range
-
-        out["TimeRange"] = (
-            capo_devops_guru.types.cost_estimation_time_range.serialize_json(
-                value["time_range"]
-            )
-        )
-    out["TotalCost"] = (
-        "NaN"
-        if value.get("total_cost", 0) != value.get("total_cost", 0)
-        else "Infinity"
-        if value.get("total_cost", 0) == float("inf")
-        else "-Infinity"
-        if value.get("total_cost", 0) == float("-inf")
-        else value.get("total_cost", 0)
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetCostEstimationResponse:
     out: GetCostEstimationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceCollection") is not None:

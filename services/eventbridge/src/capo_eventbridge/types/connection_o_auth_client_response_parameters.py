@@ -16,13 +16,6 @@ class ConnectionOAuthClientResponseParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionOAuthClientResponseParameters) -> dict:
-    out: dict = {}
-    if "client_id" in value:
-        out["ClientID"] = value["client_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConnectionOAuthClientResponseParameters:
     out: ConnectionOAuthClientResponseParameters = {}  # type: ignore[typeddict-item]
     if data.get("ClientID") is not None:

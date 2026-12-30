@@ -39,22 +39,3 @@ def serialize_aws_json_1_1(
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DescribeOrganizationConfigRuleStatusesRequest:
-    out: DescribeOrganizationConfigRuleStatusesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationConfigRuleNames") is not None:
-        import capo_config_service.types.organization_config_rule_names
-
-        out["organization_config_rule_names"] = (
-            capo_config_service.types.organization_config_rule_names.deserialize_aws_json_1_1(
-                data["OrganizationConfigRuleNames"]
-            )
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

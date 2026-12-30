@@ -36,34 +36,3 @@ def serialize_json(value: CreatePersistentContactAssociationRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreatePersistentContactAssociationRequest:
-    out: CreatePersistentContactAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("InitialContactId") is not None:
-        out["initial_contact_id"] = data["InitialContactId"]
-    else:
-        out["initial_contact_id"] = ""
-    if data.get("RehydrationType") is not None:
-        import capo_connect.types.rehydration_type
-
-        out["rehydration_type"] = capo_connect.types.rehydration_type.deserialize_json(
-            data["RehydrationType"]
-        )
-    else:
-        import typing
-
-        out["rehydration_type"] = typing.cast(
-            "capo_connect.types.rehydration_type.RehydrationType", ""
-        )
-    if data.get("SourceContactId") is not None:
-        out["source_contact_id"] = data["SourceContactId"]
-    else:
-        out["source_contact_id"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

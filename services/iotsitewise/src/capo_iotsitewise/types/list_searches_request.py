@@ -42,24 +42,3 @@ def serialize_json(value: ListSearchesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListSearchesRequest:
-    out: ListSearchesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("listSearchesFilters") is not None:
-        import capo_iotsitewise.types.list_searches_filters
-
-        out["list_searches_filters"] = (
-            capo_iotsitewise.types.list_searches_filters.deserialize_json(
-                data["listSearchesFilters"]
-            )
-        )
-    return out

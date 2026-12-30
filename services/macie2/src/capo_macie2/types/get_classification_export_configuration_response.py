@@ -16,19 +16,6 @@ class GetClassificationExportConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetClassificationExportConfigurationResponse) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_macie2.types.classification_export_configuration
-
-        out["configuration"] = (
-            capo_macie2.types.classification_export_configuration.serialize_json(
-                value["configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetClassificationExportConfigurationResponse:
     out: GetClassificationExportConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:

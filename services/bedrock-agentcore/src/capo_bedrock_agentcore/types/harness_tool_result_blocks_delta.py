@@ -11,19 +11,6 @@ HarnessToolResultBlocksDelta: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessToolResultBlocksDelta) -> list:
-    import capo_bedrock_agentcore.types.harness_tool_result_block_delta
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_agentcore.types.harness_tool_result_block_delta.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> HarnessToolResultBlocksDelta:
     import capo_bedrock_agentcore.types.harness_tool_result_block_delta
 

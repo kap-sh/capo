@@ -22,27 +22,6 @@ class InstanceProperty(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceProperty) -> dict:
-    out: dict = {}
-    if "seen_at" in value:
-        import capo_rolesanywhere._protocol.serialize
-
-        out["seenAt"] = capo_rolesanywhere._protocol.serialize.fmt_date_time(
-            value["seen_at"]
-        )
-    if "properties" in value:
-        import capo_rolesanywhere.types.instance_property_map
-
-        out["properties"] = (
-            capo_rolesanywhere.types.instance_property_map.serialize_json(
-                value["properties"]
-            )
-        )
-    if "failed" in value:
-        out["failed"] = value["failed"]
-    return out
-
-
 def deserialize_json(data: dict) -> InstanceProperty:
     out: InstanceProperty = {}  # type: ignore[typeddict-item]
     if data.get("seenAt") is not None:

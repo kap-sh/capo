@@ -30,17 +30,6 @@ def serialize_json(value: CreateFolderRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateFolderRequest:
-    out: CreateFolderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("ParentFolderId") is not None:
-        out["parent_folder_id"] = data["ParentFolderId"]
-    else:
-        out["parent_folder_id"] = ""
-    return out
-
-
 def redact_sensitive(value: CreateFolderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

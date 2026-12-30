@@ -16,13 +16,6 @@ class CreatePermissionGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePermissionGroupResponse) -> dict:
-    out: dict = {}
-    if "permission_group_id" in value:
-        out["permissionGroupId"] = value["permission_group_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePermissionGroupResponse:
     out: CreatePermissionGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("permissionGroupId") is not None:

@@ -19,21 +19,6 @@ class ListEventPredictionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEventPredictionsResult) -> dict:
-    out: dict = {}
-    if "event_prediction_summaries" in value:
-        import capo_frauddetector.types.list_of_event_prediction_summaries
-
-        out["eventPredictionSummaries"] = (
-            capo_frauddetector.types.list_of_event_prediction_summaries.serialize_aws_json_1_1(
-                value["event_prediction_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListEventPredictionsResult:
     out: ListEventPredictionsResult = {}  # type: ignore[typeddict-item]
     if data.get("eventPredictionSummaries") is not None:

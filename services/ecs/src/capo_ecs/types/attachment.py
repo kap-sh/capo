@@ -21,23 +21,6 @@ class Attachment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Attachment) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "details" in value:
-        import capo_ecs.types.attachment_details
-
-        out["details"] = capo_ecs.types.attachment_details.serialize_aws_json_1_1(
-            value["details"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Attachment:
     out: Attachment = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

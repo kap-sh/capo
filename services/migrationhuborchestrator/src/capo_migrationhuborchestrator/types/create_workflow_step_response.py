@@ -15,19 +15,6 @@ class CreateWorkflowStepResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkflowStepResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "step_group_id" in value:
-        out["stepGroupId"] = value["step_group_id"]
-    if "workflow_id" in value:
-        out["workflowId"] = value["workflow_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateWorkflowStepResponse:
     out: CreateWorkflowStepResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -42,55 +42,6 @@ class Route(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Route) -> dict:
-    out: dict = {}
-    if "cidr" in value:
-        out["cidr"] = value["cidr"]
-    if "route_direction" in value:
-        import capo_direct_connect.types.route_direction
-
-        out["routeDirection"] = (
-            capo_direct_connect.types.route_direction.serialize_aws_json_1_1(
-                value["route_direction"]
-            )
-        )
-    if "address_family" in value:
-        import capo_direct_connect.types.address_family
-
-        out["addressFamily"] = (
-            capo_direct_connect.types.address_family.serialize_aws_json_1_1(
-                value["address_family"]
-            )
-        )
-    if "as_path" in value:
-        import capo_direct_connect.types.as_path_segment_list
-
-        out["asPath"] = (
-            capo_direct_connect.types.as_path_segment_list.serialize_aws_json_1_1(
-                value["as_path"]
-            )
-        )
-    if "communities" in value:
-        import capo_direct_connect.types.community_list
-
-        out["communities"] = (
-            capo_direct_connect.types.community_list.serialize_aws_json_1_1(
-                value["communities"]
-            )
-        )
-    if "aws_logical_device_id" in value:
-        out["awsLogicalDeviceId"] = value["aws_logical_device_id"]
-    if "route_installed_at" in value:
-        import capo_direct_connect.types.route_installed_at
-
-        out["routeInstalledAt"] = (
-            capo_direct_connect.types.route_installed_at.serialize_aws_json_1_1(
-                value["route_installed_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Route:
     out: Route = {}  # type: ignore[typeddict-item]
     if data.get("cidr") is not None:
@@ -141,49 +92,6 @@ def deserialize_aws_json_1_1(data: dict) -> Route:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Route) -> dict:
-    out: dict = {}
-    if "cidr" in value:
-        out["cidr"] = value["cidr"]
-    if "route_direction" in value:
-        import capo_direct_connect.types.route_direction
-
-        out["routeDirection"] = (
-            capo_direct_connect.types.route_direction.serialize_cbor(
-                value["route_direction"]
-            )
-        )
-    if "address_family" in value:
-        import capo_direct_connect.types.address_family
-
-        out["addressFamily"] = capo_direct_connect.types.address_family.serialize_cbor(
-            value["address_family"]
-        )
-    if "as_path" in value:
-        import capo_direct_connect.types.as_path_segment_list
-
-        out["asPath"] = capo_direct_connect.types.as_path_segment_list.serialize_cbor(
-            value["as_path"]
-        )
-    if "communities" in value:
-        import capo_direct_connect.types.community_list
-
-        out["communities"] = capo_direct_connect.types.community_list.serialize_cbor(
-            value["communities"]
-        )
-    if "aws_logical_device_id" in value:
-        out["awsLogicalDeviceId"] = value["aws_logical_device_id"]
-    if "route_installed_at" in value:
-        import capo_direct_connect.types.route_installed_at
-
-        out["routeInstalledAt"] = (
-            capo_direct_connect.types.route_installed_at.serialize_cbor(
-                value["route_installed_at"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Route:
     out: Route = {}  # type: ignore[typeddict-item]
     if data.get("cidr") is not None:

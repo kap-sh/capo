@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetWorkgroupRequest) -> dict:
     out: dict = {}
     out["workgroupName"] = value["workgroup_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetWorkgroupRequest:
-    out: GetWorkgroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workgroupName") is not None:
-        out["workgroup_name"] = data["workgroupName"]
-    else:
-        out["workgroup_name"] = ""
-    return out

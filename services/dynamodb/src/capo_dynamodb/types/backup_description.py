@@ -24,35 +24,6 @@ class BackupDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BackupDescription) -> dict:
-    out: dict = {}
-    if "backup_details" in value:
-        import capo_dynamodb.types.backup_details
-
-        out["BackupDetails"] = (
-            capo_dynamodb.types.backup_details.serialize_aws_json_1_0(
-                value["backup_details"]
-            )
-        )
-    if "source_table_details" in value:
-        import capo_dynamodb.types.source_table_details
-
-        out["SourceTableDetails"] = (
-            capo_dynamodb.types.source_table_details.serialize_aws_json_1_0(
-                value["source_table_details"]
-            )
-        )
-    if "source_table_feature_details" in value:
-        import capo_dynamodb.types.source_table_feature_details
-
-        out["SourceTableFeatureDetails"] = (
-            capo_dynamodb.types.source_table_feature_details.serialize_aws_json_1_0(
-                value["source_table_feature_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BackupDescription:
     out: BackupDescription = {}  # type: ignore[typeddict-item]
     if data.get("BackupDetails") is not None:

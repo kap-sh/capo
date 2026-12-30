@@ -33,45 +33,6 @@ class InventoryAggregateResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryAggregateResult) -> dict:
-    out: dict = {}
-    import capo_acm.types.inventory_aggregate
-
-    out["Aggregate"] = capo_acm.types.inventory_aggregate.serialize_aws_json_1_1(
-        value["aggregate"]
-    )
-    import capo_acm.types.inventory_aggregate_status
-
-    out["Status"] = capo_acm.types.inventory_aggregate_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    if "updated_at" in value:
-        import capo_acm.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    if "groups" in value:
-        import capo_acm.types.inventory_aggregate_group_list
-
-        out["Groups"] = (
-            capo_acm.types.inventory_aggregate_group_list.serialize_aws_json_1_1(
-                value["groups"]
-            )
-        )
-    if "other_count" in value:
-        out["OtherCount"] = value["other_count"]
-    if "certificate_type_groups" in value:
-        import capo_acm.types.inventory_certificate_type_group_list
-
-        out["CertificateTypeGroups"] = (
-            capo_acm.types.inventory_certificate_type_group_list.serialize_aws_json_1_1(
-                value["certificate_type_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InventoryAggregateResult:
     out: InventoryAggregateResult = {}  # type: ignore[typeddict-item]
     if data.get("Aggregate") is not None:

@@ -11,15 +11,6 @@ ProxyAttributeDetailsList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxyAttributeDetailsList) -> list:
-    import capo_elb_proxy.types.attribute_details
-
-    out: list = []
-    for item in value:
-        out.append(capo_elb_proxy.types.attribute_details.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ProxyAttributeDetailsList:
     import capo_elb_proxy.types.attribute_details
 

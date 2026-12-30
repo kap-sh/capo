@@ -58,32 +58,3 @@ def serialize_aws_json_1_0(value: UpdateRetrainingSchedulerRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateRetrainingSchedulerRequest:
-    out: UpdateRetrainingSchedulerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelName") is not None:
-        out["model_name"] = data["ModelName"]
-    else:
-        out["model_name"] = ""
-    if data.get("RetrainingStartDate") is not None:
-        import capo_lookoutequipment.types.timestamp
-
-        out["retraining_start_date"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
-                data["RetrainingStartDate"]
-            )
-        )
-    if data.get("RetrainingFrequency") is not None:
-        out["retraining_frequency"] = data["RetrainingFrequency"]
-    if data.get("LookbackWindow") is not None:
-        out["lookback_window"] = data["LookbackWindow"]
-    if data.get("PromoteMode") is not None:
-        import capo_lookoutequipment.types.model_promote_mode
-
-        out["promote_mode"] = (
-            capo_lookoutequipment.types.model_promote_mode.deserialize_aws_json_1_0(
-                data["PromoteMode"]
-            )
-        )
-    return out

@@ -38,45 +38,6 @@ class PhoneNumberOrder(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberOrder) -> dict:
-    out: dict = {}
-    if "phone_number_order_id" in value:
-        out["PhoneNumberOrderId"] = value["phone_number_order_id"]
-    if "product_type" in value:
-        import capo_chime.types.phone_number_product_type
-
-        out["ProductType"] = capo_chime.types.phone_number_product_type.serialize_json(
-            value["product_type"]
-        )
-    if "status" in value:
-        import capo_chime.types.phone_number_order_status
-
-        out["Status"] = capo_chime.types.phone_number_order_status.serialize_json(
-            value["status"]
-        )
-    if "ordered_phone_numbers" in value:
-        import capo_chime.types.ordered_phone_number_list
-
-        out["OrderedPhoneNumbers"] = (
-            capo_chime.types.ordered_phone_number_list.serialize_json(
-                value["ordered_phone_numbers"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_chime.types.iso8601_timestamp
-
-        out["CreatedTimestamp"] = capo_chime.types.iso8601_timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "updated_timestamp" in value:
-        import capo_chime.types.iso8601_timestamp
-
-        out["UpdatedTimestamp"] = capo_chime.types.iso8601_timestamp.serialize_json(
-            value["updated_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PhoneNumberOrder:
     out: PhoneNumberOrder = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumberOrderId") is not None:

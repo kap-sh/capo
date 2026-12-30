@@ -33,33 +33,6 @@ class StepAutomationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepAutomationConfiguration) -> dict:
-    out: dict = {}
-    if "script_location_s3_bucket" in value:
-        out["scriptLocationS3Bucket"] = value["script_location_s3_bucket"]
-    if "script_location_s3_key" in value:
-        import capo_migrationhuborchestrator.types.platform_script_key
-
-        out["scriptLocationS3Key"] = (
-            capo_migrationhuborchestrator.types.platform_script_key.serialize_json(
-                value["script_location_s3_key"]
-            )
-        )
-    if "command" in value:
-        import capo_migrationhuborchestrator.types.platform_command
-
-        out["command"] = (
-            capo_migrationhuborchestrator.types.platform_command.serialize_json(
-                value["command"]
-            )
-        )
-    if "run_environment" in value:
-        out["runEnvironment"] = value["run_environment"]
-    if "target_type" in value:
-        out["targetType"] = value["target_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> StepAutomationConfiguration:
     out: StepAutomationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scriptLocationS3Bucket") is not None:

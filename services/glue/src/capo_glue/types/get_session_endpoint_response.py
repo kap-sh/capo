@@ -16,16 +16,6 @@ class GetSessionEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSessionEndpointResponse) -> dict:
-    out: dict = {}
-    import capo_glue.types.session_endpoint
-
-    out["SparkConnect"] = capo_glue.types.session_endpoint.serialize_aws_json_1_1(
-        value["spark_connect"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSessionEndpointResponse:
     out: GetSessionEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("SparkConnect") is not None:

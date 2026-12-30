@@ -17,18 +17,6 @@ class EphemerisResponseData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EphemerisResponseData) -> dict:
-    out: dict = {}
-    if "ephemeris_id" in value:
-        out["ephemerisId"] = value["ephemeris_id"]
-    import capo_groundstation.types.ephemeris_type
-
-    out["ephemerisType"] = capo_groundstation.types.ephemeris_type.serialize_json(
-        value["ephemeris_type"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> EphemerisResponseData:
     out: EphemerisResponseData = {}  # type: ignore[typeddict-item]
     if data.get("ephemerisId") is not None:

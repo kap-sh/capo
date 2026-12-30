@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: CreateContainerInput) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateContainerInput:
-    out: CreateContainerInput = {}  # type: ignore[typeddict-item]
-    if data.get("ContainerName") is not None:
-        out["container_name"] = data["ContainerName"]
-    else:
-        out["container_name"] = ""
-    if data.get("Tags") is not None:
-        import capo_mediastore.types.tag_list
-
-        out["tags"] = capo_mediastore.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

@@ -27,17 +27,6 @@ class ValidationSourceReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationSourceReference) -> dict:
-    out: dict = {}
-    out["nodeId"] = value["node_id"]
-    out["path"] = value["path"]
-    out["startLine"] = value["start_line"]
-    if "end_line" in value:
-        out["endLine"] = value["end_line"]
-    out["excerpt"] = value["excerpt"]
-    return out
-
-
 def deserialize_json(data: dict) -> ValidationSourceReference:
     out: ValidationSourceReference = {}  # type: ignore[typeddict-item]
     if data.get("nodeId") is not None:

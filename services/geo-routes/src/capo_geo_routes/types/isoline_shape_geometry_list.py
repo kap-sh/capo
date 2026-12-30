@@ -11,15 +11,6 @@ IsolineShapeGeometryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsolineShapeGeometryList) -> list:
-    import capo_geo_routes.types.isoline_shape_geometry
-
-    out: list = []
-    for item in value:
-        out.append(capo_geo_routes.types.isoline_shape_geometry.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> IsolineShapeGeometryList:
     import capo_geo_routes.types.isoline_shape_geometry
 

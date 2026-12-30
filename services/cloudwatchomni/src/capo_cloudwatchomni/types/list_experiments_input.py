@@ -62,38 +62,3 @@ def serialize_cbor(value: ListExperimentsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> ListExperimentsInput:
-    out: ListExperimentsInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("experimentType") is not None:
-        import capo_cloudwatchomni.types.experiment_type
-
-        out["experiment_type"] = (
-            capo_cloudwatchomni.types.experiment_type.deserialize_cbor(
-                data["experimentType"]
-            )
-        )
-    if data.get("targetServiceName") is not None:
-        out["target_service_name"] = data["targetServiceName"]
-    if data.get("createdAfter") is not None:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["created_after"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
-                data["createdAfter"]
-            )
-        )
-    if data.get("createdBefore") is not None:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["created_before"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
-                data["createdBefore"]
-            )
-        )
-    return out

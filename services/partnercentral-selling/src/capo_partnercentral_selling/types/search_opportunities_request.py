@@ -62,37 +62,6 @@ def serialize_aws_json_1_0(value: SearchOpportunitiesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SearchOpportunitiesRequest:
-    out: SearchOpportunitiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Keyword") is not None:
-        out["keyword"] = data["Keyword"]
-    if data.get("Filter") is not None:
-        import capo_partnercentral_selling.types.opportunity_search_filter
-
-        out["filter"] = (
-            capo_partnercentral_selling.types.opportunity_search_filter.deserialize_aws_json_1_0(
-                data["Filter"]
-            )
-        )
-    if data.get("Sort") is not None:
-        import capo_partnercentral_selling.types.opportunity_search_sort
-
-        out["sort"] = (
-            capo_partnercentral_selling.types.opportunity_search_sort.deserialize_aws_json_1_0(
-                data["Sort"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: SearchOpportunitiesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "keyword" in value:

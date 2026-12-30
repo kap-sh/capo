@@ -33,30 +33,3 @@ def serialize_json(value: UpdateFailureModeFindingRequest) -> dict:
     if "comment" in value:
         out["comment"] = value["comment"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFailureModeFindingRequest:
-    out: UpdateFailureModeFindingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("findingId") is not None:
-        out["finding_id"] = data["findingId"]
-    else:
-        out["finding_id"] = ""
-    if data.get("status") is not None:
-        import capo_resiliencehubv2.types.finding_status
-
-        out["status"] = capo_resiliencehubv2.types.finding_status.deserialize_json(
-            data["status"]
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_resiliencehubv2.types.finding_status.FindingStatus", ""
-        )
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("comment") is not None:
-        out["comment"] = data["comment"]
-    return out

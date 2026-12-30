@@ -28,27 +28,3 @@ def serialize_aws_json_1_0(value: InvoiceSummariesSelector) -> dict:
     )
     out["Value"] = value["value"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> InvoiceSummariesSelector:
-    out: InvoiceSummariesSelector = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceType") is not None:
-        import capo_invoicing.types.list_invoice_summaries_resource_type
-
-        out["resource_type"] = (
-            capo_invoicing.types.list_invoice_summaries_resource_type.deserialize_aws_json_1_0(
-                data["ResourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_invoicing.types.list_invoice_summaries_resource_type.ListInvoiceSummariesResourceType",
-            "",
-        )
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    return out

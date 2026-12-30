@@ -20,17 +20,6 @@ class ResendContactReachabilityEmailResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResendContactReachabilityEmailResponse) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "email_address" in value:
-        out["emailAddress"] = value["email_address"]
-    if "is_already_verified" in value:
-        out["isAlreadyVerified"] = value["is_already_verified"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResendContactReachabilityEmailResponse:
     out: ResendContactReachabilityEmailResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:
@@ -43,17 +32,6 @@ def deserialize_aws_json_1_1(data: dict) -> ResendContactReachabilityEmailRespon
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResendContactReachabilityEmailResponse) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "email_address" in value:
-        out["emailAddress"] = value["email_address"]
-    if "is_already_verified" in value:
-        out["isAlreadyVerified"] = value["is_already_verified"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResendContactReachabilityEmailResponse:
     out: ResendContactReachabilityEmailResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:

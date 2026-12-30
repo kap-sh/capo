@@ -24,23 +24,3 @@ def serialize_json(value: GuardrailChecksContentFilterCategoryConfig) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> GuardrailChecksContentFilterCategoryConfig:
-    out: GuardrailChecksContentFilterCategoryConfig = {}  # type: ignore[typeddict-item]
-    if data.get("category") is not None:
-        import capo_bedrock_runtime.types.guardrail_checks_content_filter_category
-
-        out["category"] = (
-            capo_bedrock_runtime.types.guardrail_checks_content_filter_category.deserialize_json(
-                data["category"]
-            )
-        )
-    else:
-        import typing
-
-        out["category"] = typing.cast(
-            "capo_bedrock_runtime.types.guardrail_checks_content_filter_category.GuardrailChecksContentFilterCategory",
-            "",
-        )
-    return out

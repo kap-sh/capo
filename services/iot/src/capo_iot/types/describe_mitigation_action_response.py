@@ -40,43 +40,6 @@ class DescribeMitigationActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeMitigationActionResponse) -> dict:
-    out: dict = {}
-    if "action_name" in value:
-        out["actionName"] = value["action_name"]
-    if "action_type" in value:
-        import capo_iot.types.mitigation_action_type
-
-        out["actionType"] = capo_iot.types.mitigation_action_type.serialize_json(
-            value["action_type"]
-        )
-    if "action_arn" in value:
-        out["actionArn"] = value["action_arn"]
-    if "action_id" in value:
-        out["actionId"] = value["action_id"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "action_params" in value:
-        import capo_iot.types.mitigation_action_params
-
-        out["actionParams"] = capo_iot.types.mitigation_action_params.serialize_json(
-            value["action_params"]
-        )
-    if "creation_date" in value:
-        import capo_iot.types.timestamp
-
-        out["creationDate"] = capo_iot.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modified_date" in value:
-        import capo_iot.types.timestamp
-
-        out["lastModifiedDate"] = capo_iot.types.timestamp.serialize_json(
-            value["last_modified_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeMitigationActionResponse:
     out: DescribeMitigationActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:

@@ -35,33 +35,6 @@ class ProfileSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileSummary) -> dict:
-    out: dict = {}
-    if "profile_arn" in value:
-        out["ProfileArn"] = value["profile_arn"]
-    if "profile_version" in value:
-        out["ProfileVersion"] = value["profile_version"]
-    if "profile_name" in value:
-        out["ProfileName"] = value["profile_name"]
-    if "profile_description" in value:
-        out["ProfileDescription"] = value["profile_description"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "created_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["CreatedAt"] = capo_wellarchitected.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_wellarchitected.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProfileSummary:
     out: ProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProfileArn") is not None:

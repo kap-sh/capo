@@ -27,12 +27,3 @@ def serialize_aws_json_1_1(value: DurationRange) -> dict:
     if "max_seconds" in value:
         out["maxSeconds"] = value["max_seconds"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DurationRange:
-    out: DurationRange = {}  # type: ignore[typeddict-item]
-    if data.get("minSeconds") is not None:
-        out["min_seconds"] = data["minSeconds"]
-    if data.get("maxSeconds") is not None:
-        out["max_seconds"] = data["maxSeconds"]
-    return out

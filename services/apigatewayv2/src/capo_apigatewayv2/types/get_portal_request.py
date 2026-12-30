@@ -17,12 +17,3 @@ class GetPortalRequest(TypedDict, closed=True):
 def serialize_json(value: GetPortalRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetPortalRequest:
-    out: GetPortalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PortalId") is not None:
-        out["portal_id"] = data["PortalId"]
-    else:
-        out["portal_id"] = ""
-    return out

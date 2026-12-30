@@ -24,23 +24,6 @@ class ForbiddenException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForbiddenException_) -> dict:
-    out: dict = {}
-    if "error_attribute" in value:
-        out["errorAttribute"] = value["error_attribute"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "resource_share_errors" in value:
-        import capo_mq.types.__list_of_resource_share_error
-
-        out["resourceShareErrors"] = (
-            capo_mq.types.__list_of_resource_share_error.serialize_json(
-                value["resource_share_errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ForbiddenException_:
     out: ForbiddenException_ = {}  # type: ignore[typeddict-item]
     if data.get("errorAttribute") is not None:

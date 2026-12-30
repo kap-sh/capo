@@ -32,31 +32,3 @@ def serialize_aws_json_1_1(value: ImportFirewallDomainsRequest) -> dict:
     )
     out["DomainFileUrl"] = value["domain_file_url"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ImportFirewallDomainsRequest:
-    out: ImportFirewallDomainsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FirewallDomainListId") is not None:
-        out["firewall_domain_list_id"] = data["FirewallDomainListId"]
-    else:
-        out["firewall_domain_list_id"] = ""
-    if data.get("Operation") is not None:
-        import capo_route53resolver.types.firewall_domain_import_operation
-
-        out["operation"] = (
-            capo_route53resolver.types.firewall_domain_import_operation.deserialize_aws_json_1_1(
-                data["Operation"]
-            )
-        )
-    else:
-        import typing
-
-        out["operation"] = typing.cast(
-            "capo_route53resolver.types.firewall_domain_import_operation.FirewallDomainImportOperation",
-            "",
-        )
-    if data.get("DomainFileUrl") is not None:
-        out["domain_file_url"] = data["DomainFileUrl"]
-    else:
-        out["domain_file_url"] = ""
-    return out

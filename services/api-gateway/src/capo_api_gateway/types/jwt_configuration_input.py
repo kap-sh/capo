@@ -34,28 +34,3 @@ def serialize_json(value: JwtConfigurationInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> JwtConfigurationInput:
-    out: JwtConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("issuers") is not None:
-        import capo_api_gateway.types.list_of_jwt_issuer_input
-
-        out["issuers"] = (
-            capo_api_gateway.types.list_of_jwt_issuer_input.deserialize_json(
-                data["issuers"]
-            )
-        )
-    else:
-        out["issuers"] = []
-    if data.get("defaultAlgorithms") is not None:
-        import capo_api_gateway.types.list_of_jwt_signing_algorithm
-
-        out["default_algorithms"] = (
-            capo_api_gateway.types.list_of_jwt_signing_algorithm.deserialize_json(
-                data["defaultAlgorithms"]
-            )
-        )
-    else:
-        out["default_algorithms"] = []
-    return out

@@ -24,24 +24,6 @@ class Byoasn(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: Byoasn, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "asn" in value:
-        pairs.append((f"{key_prefix}Asn", str(value["asn"])))
-    if "ipam_id" in value:
-        pairs.append((f"{key_prefix}IpamId", str(value["ipam_id"])))
-    if "status_message" in value:
-        pairs.append((f"{key_prefix}StatusMessage", str(value["status_message"])))
-    if "state" in value:
-        import capo_ec2.types.asn_state
-
-        capo_ec2.types.asn_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> Byoasn:
     out: Byoasn = {}  # type: ignore[typeddict-item]
     child_asn = el.find("asn")

@@ -11,15 +11,6 @@ ActivateReadSetJobList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActivateReadSetJobList) -> list:
-    import capo_omics.types.activate_read_set_job_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_omics.types.activate_read_set_job_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ActivateReadSetJobList:
     import capo_omics.types.activate_read_set_job_item
 

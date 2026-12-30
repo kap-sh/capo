@@ -17,23 +17,6 @@ class DataPoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataPoint) -> dict:
-    out: dict = {}
-    if "timestamp" in value:
-        out["Timestamp"] = value["timestamp"]
-    if "value" in value:
-        out["Value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataPoint:
     out: DataPoint = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:

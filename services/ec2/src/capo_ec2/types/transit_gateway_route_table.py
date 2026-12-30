@@ -34,55 +34,6 @@ class TransitGatewayRouteTable(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayRouteTable, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_route_table_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TransitGatewayRouteTableId",
-                str(value["transit_gateway_route_table_id"]),
-            )
-        )
-    if "transit_gateway_id" in value:
-        pairs.append(
-            (f"{key_prefix}TransitGatewayId", str(value["transit_gateway_id"]))
-        )
-    if "state" in value:
-        import capo_ec2.types.transit_gateway_route_table_state
-
-        capo_ec2.types.transit_gateway_route_table_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "default_association_route_table" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DefaultAssociationRouteTable",
-                "true" if value["default_association_route_table"] else "false",
-            )
-        )
-    if "default_propagation_route_table" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DefaultPropagationRouteTable",
-                "true" if value["default_propagation_route_table"] else "false",
-            )
-        )
-    if "creation_time" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["creation_time"], pairs, f"{key_prefix}CreationTime"
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TransitGatewayRouteTable:
     out: TransitGatewayRouteTable = {}  # type: ignore[typeddict-item]
     child_transit_gateway_route_table_id = el.find("transitGatewayRouteTableId")

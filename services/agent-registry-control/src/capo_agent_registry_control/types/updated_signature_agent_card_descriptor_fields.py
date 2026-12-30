@@ -68,43 +68,6 @@ def serialize_json(value: UpdatedSignatureAgentCardDescriptorFields) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatedSignatureAgentCardDescriptorFields:
-    out: UpdatedSignatureAgentCardDescriptorFields = {}  # type: ignore[typeddict-item]
-    if data.get("data") is not None:
-        import capo_agent_registry_control.types.updated_descriptor_data
-
-        out["data"] = (
-            capo_agent_registry_control.types.updated_descriptor_data.deserialize_json(
-                data["data"]
-            )
-        )
-    if data.get("dataSchemaVersion") is not None:
-        import capo_agent_registry_control.types.updated_data_schema_version
-
-        out["data_schema_version"] = (
-            capo_agent_registry_control.types.updated_data_schema_version.deserialize_json(
-                data["dataSchemaVersion"]
-            )
-        )
-    if data.get("source") is not None:
-        import capo_agent_registry_control.types.updated_descriptor_source
-
-        out["source"] = (
-            capo_agent_registry_control.types.updated_descriptor_source.deserialize_json(
-                data["source"]
-            )
-        )
-    if data.get("additionalData") is not None:
-        import capo_agent_registry_control.types.updated_signature_agent_card_additional_data
-
-        out["additional_data"] = (
-            capo_agent_registry_control.types.updated_signature_agent_card_additional_data.deserialize_json(
-                data["additionalData"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(
     value: UpdatedSignatureAgentCardDescriptorFields,
 ) -> dict[str, Any]:

@@ -9,15 +9,6 @@ DeviceSummaryList: TypeAlias = list["capo_braket.types.device_summary.DeviceSumm
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceSummaryList) -> list:
-    import capo_braket.types.device_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_braket.types.device_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DeviceSummaryList:
     import capo_braket.types.device_summary
 

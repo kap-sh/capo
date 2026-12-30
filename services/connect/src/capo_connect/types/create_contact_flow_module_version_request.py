@@ -34,20 +34,3 @@ def serialize_json(value: CreateContactFlowModuleVersionRequest) -> dict:
     if "flow_module_content_sha256" in value:
         out["FlowModuleContentSha256"] = value["flow_module_content_sha256"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateContactFlowModuleVersionRequest:
-    out: CreateContactFlowModuleVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ContactFlowModuleId") is not None:
-        out["contact_flow_module_id"] = data["ContactFlowModuleId"]
-    else:
-        out["contact_flow_module_id"] = ""
-    if data.get("FlowModuleContentSha256") is not None:
-        out["flow_module_content_sha256"] = data["FlowModuleContentSha256"]
-    return out

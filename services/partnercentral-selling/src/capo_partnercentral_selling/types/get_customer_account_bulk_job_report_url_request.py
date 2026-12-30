@@ -35,24 +35,3 @@ def serialize_aws_json_1_0(value: GetCustomerAccountBulkJobReportUrlRequest) -> 
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetCustomerAccountBulkJobReportUrlRequest:
-    out: GetCustomerAccountBulkJobReportUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("ReportType") is not None:
-        import capo_partnercentral_selling.types.bulk_report_type
-
-        out["report_type"] = (
-            capo_partnercentral_selling.types.bulk_report_type.deserialize_aws_json_1_0(
-                data["ReportType"]
-            )
-        )
-    return out

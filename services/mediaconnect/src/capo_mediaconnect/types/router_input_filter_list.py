@@ -18,14 +18,3 @@ def serialize_json(value: RouterInputFilterList) -> list:
     for item in value:
         out.append(capo_mediaconnect.types.router_input_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> RouterInputFilterList:
-    import capo_mediaconnect.types.router_input_filter
-
-    out: RouterInputFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_mediaconnect.types.router_input_filter.deserialize_json(item))
-    return out

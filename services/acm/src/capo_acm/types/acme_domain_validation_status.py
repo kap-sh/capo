@@ -11,9 +11,5 @@ AcmeDomainValidationStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcmeDomainValidationStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> AcmeDomainValidationStatus:
     return cast(AcmeDomainValidationStatus, data)

@@ -14,13 +14,6 @@ class ImagePermission(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImagePermission) -> dict:
-    out: dict = {}
-    if "shared_account_id" in value:
-        out["SharedAccountId"] = value["shared_account_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImagePermission:
     out: ImagePermission = {}  # type: ignore[typeddict-item]
     if data.get("SharedAccountId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> ImagePermission:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImagePermission) -> dict:
-    out: dict = {}
-    if "shared_account_id" in value:
-        out["SharedAccountId"] = value["shared_account_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ImagePermission:
     out: ImagePermission = {}  # type: ignore[typeddict-item]
     if data.get("SharedAccountId") is not None:

@@ -16,13 +16,6 @@ class KafkaClusterEncryptionInTransitDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaClusterEncryptionInTransitDescription) -> dict:
-    out: dict = {}
-    if "encryption_type" in value:
-        out["encryptionType"] = value["encryption_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> KafkaClusterEncryptionInTransitDescription:
     out: KafkaClusterEncryptionInTransitDescription = {}  # type: ignore[typeddict-item]
     if data.get("encryptionType") is not None:

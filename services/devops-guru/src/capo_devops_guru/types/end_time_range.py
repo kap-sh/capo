@@ -31,20 +31,3 @@ def serialize_json(value: EndTimeRange) -> dict:
             value["to_time"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> EndTimeRange:
-    out: EndTimeRange = {}  # type: ignore[typeddict-item]
-    if data.get("FromTime") is not None:
-        import capo_devops_guru.types.timestamp
-
-        out["from_time"] = capo_devops_guru.types.timestamp.deserialize_json(
-            data["FromTime"]
-        )
-    if data.get("ToTime") is not None:
-        import capo_devops_guru.types.timestamp
-
-        out["to_time"] = capo_devops_guru.types.timestamp.deserialize_json(
-            data["ToTime"]
-        )
-    return out

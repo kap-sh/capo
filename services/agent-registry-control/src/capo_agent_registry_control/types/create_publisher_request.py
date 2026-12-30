@@ -38,24 +38,3 @@ def serialize_json(value: CreatePublisherRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreatePublisherRequest:
-    out: CreatePublisherRequest = {}  # type: ignore[typeddict-item]
-    if data.get("value") is not None:
-        import capo_agent_registry_control.types.identifier
-
-        out["value"] = capo_agent_registry_control.types.identifier.deserialize_json(
-            data["value"]
-        )
-    else:
-        out["value"] = {"$unknown": {"name": ""}}
-    if data.get("tags") is not None:
-        import capo_agent_registry_control.types.tag_map
-
-        out["tags"] = capo_agent_registry_control.types.tag_map.deserialize_json(
-            data["tags"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

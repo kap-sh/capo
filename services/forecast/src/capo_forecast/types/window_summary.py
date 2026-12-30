@@ -25,39 +25,6 @@ class WindowSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WindowSummary) -> dict:
-    out: dict = {}
-    if "test_window_start" in value:
-        import capo_forecast.types.timestamp
-
-        out["TestWindowStart"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["test_window_start"]
-        )
-    if "test_window_end" in value:
-        import capo_forecast.types.timestamp
-
-        out["TestWindowEnd"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["test_window_end"]
-        )
-    if "item_count" in value:
-        out["ItemCount"] = value["item_count"]
-    if "evaluation_type" in value:
-        import capo_forecast.types.evaluation_type
-
-        out["EvaluationType"] = (
-            capo_forecast.types.evaluation_type.serialize_aws_json_1_1(
-                value["evaluation_type"]
-            )
-        )
-    if "metrics" in value:
-        import capo_forecast.types.metrics
-
-        out["Metrics"] = capo_forecast.types.metrics.serialize_aws_json_1_1(
-            value["metrics"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WindowSummary:
     out: WindowSummary = {}  # type: ignore[typeddict-item]
     if data.get("TestWindowStart") is not None:

@@ -34,21 +34,6 @@ def serialize_json(value: RecommenderFilter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RecommenderFilter:
-    out: RecommenderFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Values") is not None:
-        import capo_customer_profiles.types.recommender_filter_values
-
-        out["values"] = (
-            capo_customer_profiles.types.recommender_filter_values.deserialize_json(
-                data["Values"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: RecommenderFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:

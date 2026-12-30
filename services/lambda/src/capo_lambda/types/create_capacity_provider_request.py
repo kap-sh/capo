@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lambda.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lambda.types.capacity_provider_name
     import capo_lambda.types.capacity_provider_permissions_config
@@ -101,73 +99,6 @@ def serialize_json(value: CreateCapacityProviderRequest) -> dict:
         out["TelemetryConfig"] = (
             capo_lambda.types.capacity_provider_telemetry_config.serialize_json(
                 value["telemetry_config"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateCapacityProviderRequest:
-    out: CreateCapacityProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CapacityProviderName") is not None:
-        out["capacity_provider_name"] = data["CapacityProviderName"]
-    else:
-        out["capacity_provider_name"] = ""
-    if data.get("VpcConfig") is not None:
-        import capo_lambda.types.capacity_provider_vpc_config
-
-        out["vpc_config"] = (
-            capo_lambda.types.capacity_provider_vpc_config.deserialize_json(
-                data["VpcConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateCapacityProviderRequest.vpc_config required")
-    if data.get("PermissionsConfig") is not None:
-        import capo_lambda.types.capacity_provider_permissions_config
-
-        out["permissions_config"] = (
-            capo_lambda.types.capacity_provider_permissions_config.deserialize_json(
-                data["PermissionsConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateCapacityProviderRequest.permissions_config required"
-        )
-    if data.get("InstanceRequirements") is not None:
-        import capo_lambda.types.instance_requirements
-
-        out["instance_requirements"] = (
-            capo_lambda.types.instance_requirements.deserialize_json(
-                data["InstanceRequirements"]
-            )
-        )
-    if data.get("CapacityProviderScalingConfig") is not None:
-        import capo_lambda.types.capacity_provider_scaling_config
-
-        out["capacity_provider_scaling_config"] = (
-            capo_lambda.types.capacity_provider_scaling_config.deserialize_json(
-                data["CapacityProviderScalingConfig"]
-            )
-        )
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    if data.get("Tags") is not None:
-        import capo_lambda.types.tags
-
-        out["tags"] = capo_lambda.types.tags.deserialize_json(data["Tags"])
-    if data.get("PropagateTags") is not None:
-        import capo_lambda.types.propagate_tags
-
-        out["propagate_tags"] = capo_lambda.types.propagate_tags.deserialize_json(
-            data["PropagateTags"]
-        )
-    if data.get("TelemetryConfig") is not None:
-        import capo_lambda.types.capacity_provider_telemetry_config
-
-        out["telemetry_config"] = (
-            capo_lambda.types.capacity_provider_telemetry_config.deserialize_json(
-                data["TelemetryConfig"]
             )
         )
     return out

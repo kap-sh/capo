@@ -13,7 +13,3 @@ ListOfSecurityGroupIds: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: ListOfSecurityGroupIds) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ListOfSecurityGroupIds:
-    return [item for item in data if item is not None]

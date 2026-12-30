@@ -16,25 +16,6 @@ class WaterAllocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaterAllocation) -> dict:
-    out: dict = {}
-    out["Value"] = (
-        "NaN"
-        if value["value"] != value["value"]
-        else "Infinity"
-        if value["value"] == float("inf")
-        else "-Infinity"
-        if value["value"] == float("-inf")
-        else value["value"]
-    )
-    import capo_sustainability.types.water_allocation_unit
-
-    out["Unit"] = capo_sustainability.types.water_allocation_unit.serialize_json(
-        value["unit"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> WaterAllocation:
     out: WaterAllocation = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

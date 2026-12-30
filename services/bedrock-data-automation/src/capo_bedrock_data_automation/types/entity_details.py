@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_data_automation.errors import DeserializationError, SerializationError
+from capo_bedrock_data_automation.errors import DeserializationError
 from capo_bedrock_data_automation.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -19,23 +19,6 @@ EntityDetails: TypeAlias = EntityDetailsVocabularyMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"EntityDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "vocabulary" in value:
-        import capo_bedrock_data_automation.types.vocabulary_entity
-
-        return {
-            "vocabulary": capo_bedrock_data_automation.types.vocabulary_entity.serialize_json(
-                value["vocabulary"]
-            )
-        }
-    else:
-        raise SerializationError("EntityDetails: no variant present")
-
-
 def deserialize_json(data: dict) -> EntityDetails:
     if data.get("vocabulary") is not None:
         import capo_bedrock_data_automation.types.vocabulary_entity

@@ -69,34 +69,3 @@ def serialize_aws_json_1_1(value: CreateHubContentPresignedUrlsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateHubContentPresignedUrlsRequest:
-    out: CreateHubContentPresignedUrlsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HubName") is not None:
-        out["hub_name"] = data["HubName"]
-    if data.get("HubContentType") is not None:
-        import capo_sagemaker.types.hub_content_type
-
-        out["hub_content_type"] = (
-            capo_sagemaker.types.hub_content_type.deserialize_aws_json_1_1(
-                data["HubContentType"]
-            )
-        )
-    if data.get("HubContentName") is not None:
-        out["hub_content_name"] = data["HubContentName"]
-    if data.get("HubContentVersion") is not None:
-        out["hub_content_version"] = data["HubContentVersion"]
-    if data.get("AccessConfig") is not None:
-        import capo_sagemaker.types.presigned_url_access_config
-
-        out["access_config"] = (
-            capo_sagemaker.types.presigned_url_access_config.deserialize_aws_json_1_1(
-                data["AccessConfig"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

@@ -24,29 +24,6 @@ class UpdateProvisionedProductPropertiesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateProvisionedProductPropertiesOutput) -> dict:
-    out: dict = {}
-    if "provisioned_product_id" in value:
-        out["ProvisionedProductId"] = value["provisioned_product_id"]
-    if "provisioned_product_properties" in value:
-        import capo_service_catalog.types.provisioned_product_properties
-
-        out["ProvisionedProductProperties"] = (
-            capo_service_catalog.types.provisioned_product_properties.serialize_aws_json_1_1(
-                value["provisioned_product_properties"]
-            )
-        )
-    if "record_id" in value:
-        out["RecordId"] = value["record_id"]
-    if "status" in value:
-        import capo_service_catalog.types.record_status
-
-        out["Status"] = capo_service_catalog.types.record_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateProvisionedProductPropertiesOutput:
     out: UpdateProvisionedProductPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProductId") is not None:
@@ -73,29 +50,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateProvisionedProductPropertiesOu
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProvisionedProductPropertiesOutput) -> dict:
-    out: dict = {}
-    if "provisioned_product_id" in value:
-        out["ProvisionedProductId"] = value["provisioned_product_id"]
-    if "provisioned_product_properties" in value:
-        import capo_service_catalog.types.provisioned_product_properties
-
-        out["ProvisionedProductProperties"] = (
-            capo_service_catalog.types.provisioned_product_properties.serialize_cbor(
-                value["provisioned_product_properties"]
-            )
-        )
-    if "record_id" in value:
-        out["RecordId"] = value["record_id"]
-    if "status" in value:
-        import capo_service_catalog.types.record_status
-
-        out["Status"] = capo_service_catalog.types.record_status.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateProvisionedProductPropertiesOutput:
     out: UpdateProvisionedProductPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProductId") is not None:

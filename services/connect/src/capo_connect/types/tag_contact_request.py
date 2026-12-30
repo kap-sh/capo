@@ -28,22 +28,3 @@ def serialize_json(value: TagContactRequest) -> dict:
 
     out["Tags"] = capo_connect.types.contact_tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> TagContactRequest:
-    out: TagContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("Tags") is not None:
-        import capo_connect.types.contact_tag_map
-
-        out["tags"] = capo_connect.types.contact_tag_map.deserialize_json(data["Tags"])
-    else:
-        out["tags"] = {}
-    return out

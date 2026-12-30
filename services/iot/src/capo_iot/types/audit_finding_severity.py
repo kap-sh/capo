@@ -11,9 +11,5 @@ AuditFindingSeverity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditFindingSeverity) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AuditFindingSeverity:
     return cast(AuditFindingSeverity, data)

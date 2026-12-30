@@ -48,34 +48,6 @@ class ListMountTargetsDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMountTargetsDescription) -> dict:
-    out: dict = {}
-    if "availability_zone_id" in value:
-        out["availabilityZoneId"] = value["availability_zone_id"]
-    if "file_system_id" in value:
-        out["fileSystemId"] = value["file_system_id"]
-    if "ipv4_address" in value:
-        out["ipv4Address"] = value["ipv4_address"]
-    if "ipv6_address" in value:
-        out["ipv6Address"] = value["ipv6_address"]
-    if "status" in value:
-        import capo_s3files.types.life_cycle_state
-
-        out["status"] = capo_s3files.types.life_cycle_state.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    out["mountTargetId"] = value["mount_target_id"]
-    if "network_interface_id" in value:
-        out["networkInterfaceId"] = value["network_interface_id"]
-    out["ownerId"] = value["owner_id"]
-    out["subnetId"] = value["subnet_id"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListMountTargetsDescription:
     out: ListMountTargetsDescription = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZoneId") is not None:

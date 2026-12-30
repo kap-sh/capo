@@ -31,20 +31,3 @@ def serialize_json(value: UpdateAccountSettingsRequest) -> dict:
     if "termination_protection_enabled" in value:
         out["TerminationProtectionEnabled"] = value["termination_protection_enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAccountSettingsRequest:
-    out: UpdateAccountSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("DefaultNamespace") is not None:
-        out["default_namespace"] = data["DefaultNamespace"]
-    else:
-        out["default_namespace"] = ""
-    if data.get("NotificationEmail") is not None:
-        out["notification_email"] = data["NotificationEmail"]
-    if data.get("TerminationProtectionEnabled") is not None:
-        out["termination_protection_enabled"] = data["TerminationProtectionEnabled"]
-    return out

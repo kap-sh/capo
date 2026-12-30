@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockdataautomation#ResourceOwner``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """Resource Owner"""
 ResourceOwner: TypeAlias = Literal[
@@ -12,7 +12,3 @@ ResourceOwner: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ResourceOwner) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ResourceOwner:
-    return cast(ResourceOwner, data)

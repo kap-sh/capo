@@ -39,45 +39,6 @@ class ExperimentDefinitionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentDefinitionSummary) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "hypothesis" in value:
-        out["Hypothesis"] = value["hypothesis"]
-    if "status" in value:
-        import capo_appconfig.types.experiment_definition_status
-
-        out["Status"] = (
-            capo_appconfig.types.experiment_definition_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "configuration_profile_id" in value:
-        out["ConfigurationProfileId"] = value["configuration_profile_id"]
-    if "environment_id" in value:
-        out["EnvironmentId"] = value["environment_id"]
-    if "flag_key" in value:
-        out["FlagKey"] = value["flag_key"]
-    if "created_at" in value:
-        import capo_appconfig.types.iso8601_date_time
-
-        out["CreatedAt"] = capo_appconfig.types.iso8601_date_time.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_appconfig.types.iso8601_date_time
-
-        out["UpdatedAt"] = capo_appconfig.types.iso8601_date_time.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentDefinitionSummary:
     out: ExperimentDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

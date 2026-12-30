@@ -19,21 +19,6 @@ class ListRoute53HealthChecksInRegionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRoute53HealthChecksInRegionResponse) -> dict:
-    out: dict = {}
-    if "health_checks" in value:
-        import capo_arc_region_switch.types.route53_health_check_list
-
-        out["healthChecks"] = (
-            capo_arc_region_switch.types.route53_health_check_list.serialize_aws_json_1_0(
-                value["health_checks"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListRoute53HealthChecksInRegionResponse:
     out: ListRoute53HealthChecksInRegionResponse = {}  # type: ignore[typeddict-item]
     if data.get("healthChecks") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListRoute53HealthChecksInRegionRespo
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRoute53HealthChecksInRegionResponse) -> dict:
-    out: dict = {}
-    if "health_checks" in value:
-        import capo_arc_region_switch.types.route53_health_check_list
-
-        out["healthChecks"] = (
-            capo_arc_region_switch.types.route53_health_check_list.serialize_cbor(
-                value["health_checks"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListRoute53HealthChecksInRegionResponse:
     out: ListRoute53HealthChecksInRegionResponse = {}  # type: ignore[typeddict-item]
     if data.get("healthChecks") is not None:

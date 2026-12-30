@@ -17,17 +17,6 @@ class FeedbackItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FeedbackItem) -> dict:
-    out: dict = {}
-    import capo_rekognition.types.feedback_code
-
-    out["Code"] = capo_rekognition.types.feedback_code.serialize_aws_json_1_1(
-        value["code"]
-    )
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FeedbackItem:
     out: FeedbackItem = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

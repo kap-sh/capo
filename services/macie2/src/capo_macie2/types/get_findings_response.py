@@ -14,17 +14,6 @@ class GetFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingsResponse) -> dict:
-    out: dict = {}
-    if "findings" in value:
-        import capo_macie2.types.__list_of_finding
-
-        out["findings"] = capo_macie2.types.__list_of_finding.serialize_json(
-            value["findings"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFindingsResponse:
     out: GetFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:

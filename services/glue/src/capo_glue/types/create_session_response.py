@@ -14,17 +14,6 @@ class CreateSessionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSessionResponse) -> dict:
-    out: dict = {}
-    if "session" in value:
-        import capo_glue.types.session
-
-        out["Session"] = capo_glue.types.session.serialize_aws_json_1_1(
-            value["session"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateSessionResponse:
     out: CreateSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Session") is not None:

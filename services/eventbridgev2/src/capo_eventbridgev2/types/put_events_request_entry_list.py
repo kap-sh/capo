@@ -22,19 +22,6 @@ def serialize_cbor(value: PutEventsRequestEntryList) -> list:
     return out
 
 
-def deserialize_cbor(data: list) -> PutEventsRequestEntryList:
-    import capo_eventbridgev2.types.put_events_request_entry
-
-    out: PutEventsRequestEntryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_eventbridgev2.types.put_events_request_entry.deserialize_cbor(item)
-        )
-    return out
-
-
 def redact_sensitive(value: PutEventsRequestEntryList) -> list[Any]:
     import capo_eventbridgev2.types.put_events_request_entry
 

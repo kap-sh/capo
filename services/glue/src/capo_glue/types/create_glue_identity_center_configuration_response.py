@@ -14,15 +14,6 @@ class CreateGlueIdentityCenterConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: CreateGlueIdentityCenterConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    if "application_arn" in value:
-        out["ApplicationArn"] = value["application_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> CreateGlueIdentityCenterConfigurationResponse:

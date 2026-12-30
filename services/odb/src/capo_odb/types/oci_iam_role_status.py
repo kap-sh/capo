@@ -13,9 +13,5 @@ OciIamRoleStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OciIamRoleStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_0(data: str) -> OciIamRoleStatus:
     return cast(OciIamRoleStatus, data)

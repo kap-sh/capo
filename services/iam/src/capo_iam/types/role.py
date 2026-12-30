@@ -62,63 +62,6 @@ class Role(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Role, pairs: list[tuple[str, str]], prefix: str) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}Path", str(value["path"])))
-    pairs.append((f"{key_prefix}RoleName", str(value["role_name"])))
-    pairs.append((f"{key_prefix}RoleId", str(value["role_id"])))
-    pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-    import capo_iam.types.date_type
-
-    capo_iam.types.date_type.serialize_query(
-        value["create_date"], pairs, f"{key_prefix}CreateDate"
-    )
-    if "assume_role_policy_document" in value:
-        pairs.append(
-            (
-                f"{key_prefix}AssumeRolePolicyDocument",
-                str(value["assume_role_policy_document"]),
-            )
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "max_session_duration" in value:
-        pairs.append(
-            (f"{key_prefix}MaxSessionDuration", str(value["max_session_duration"]))
-        )
-    if "max_signin_session_duration" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaxSigninSessionDuration",
-                str(value["max_signin_session_duration"]),
-            )
-        )
-    if "permissions_boundary" in value:
-        import capo_iam.types.attached_permissions_boundary
-
-        capo_iam.types.attached_permissions_boundary.serialize_query(
-            value["permissions_boundary"], pairs, f"{key_prefix}PermissionsBoundary"
-        )
-    if "tags" in value:
-        import capo_iam.types.tag_list_type
-
-        capo_iam.types.tag_list_type.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-    if "role_last_used" in value:
-        import capo_iam.types.role_last_used
-
-        capo_iam.types.role_last_used.serialize_query(
-            value["role_last_used"], pairs, f"{key_prefix}RoleLastUsed"
-        )
-    if "source_role_template" in value:
-        import capo_iam.types.source_role_template
-
-        capo_iam.types.source_role_template.serialize_query(
-            value["source_role_template"], pairs, f"{key_prefix}SourceRoleTemplate"
-        )
-
-
 def deserialize_query(el: Element) -> Role:
     out: Role = {}  # type: ignore[typeddict-item]
     child_path = el.find("Path")

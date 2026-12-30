@@ -45,43 +45,6 @@ class AgentInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentInfo) -> dict:
-    out: dict = {}
-    if "agent_id" in value:
-        out["agentId"] = value["agent_id"]
-    if "host_name" in value:
-        out["hostName"] = value["host_name"]
-    if "agent_network_info_list" in value:
-        import capo_application_discovery_service.types.agent_network_info_list
-
-        out["agentNetworkInfoList"] = (
-            capo_application_discovery_service.types.agent_network_info_list.serialize_aws_json_1_1(
-                value["agent_network_info_list"]
-            )
-        )
-    if "connector_id" in value:
-        out["connectorId"] = value["connector_id"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "health" in value:
-        import capo_application_discovery_service.types.agent_status
-
-        out["health"] = (
-            capo_application_discovery_service.types.agent_status.serialize_aws_json_1_1(
-                value["health"]
-            )
-        )
-    if "last_health_ping_time" in value:
-        out["lastHealthPingTime"] = value["last_health_ping_time"]
-    if "collection_status" in value:
-        out["collectionStatus"] = value["collection_status"]
-    if "agent_type" in value:
-        out["agentType"] = value["agent_type"]
-    if "registered_time" in value:
-        out["registeredTime"] = value["registered_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgentInfo:
     out: AgentInfo = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:

@@ -17,15 +17,6 @@ class DownloadUrlMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DownloadUrlMetadata) -> dict:
-    out: dict = {}
-    if "url" in value:
-        out["Url"] = value["url"]
-    if "url_expiry" in value:
-        out["UrlExpiry"] = value["url_expiry"]
-    return out
-
-
 def deserialize_json(data: dict) -> DownloadUrlMetadata:
     out: DownloadUrlMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:

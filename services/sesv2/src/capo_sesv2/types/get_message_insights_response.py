@@ -28,29 +28,6 @@ class GetMessageInsightsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMessageInsightsResponse) -> dict:
-    out: dict = {}
-    if "message_id" in value:
-        out["MessageId"] = value["message_id"]
-    if "from_email_address" in value:
-        out["FromEmailAddress"] = value["from_email_address"]
-    if "subject" in value:
-        out["Subject"] = value["subject"]
-    if "email_tags" in value:
-        import capo_sesv2.types.message_tag_list
-
-        out["EmailTags"] = capo_sesv2.types.message_tag_list.serialize_json(
-            value["email_tags"]
-        )
-    if "insights" in value:
-        import capo_sesv2.types.email_insights_list
-
-        out["Insights"] = capo_sesv2.types.email_insights_list.serialize_json(
-            value["insights"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMessageInsightsResponse:
     out: GetMessageInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MessageId") is not None:

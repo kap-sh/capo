@@ -27,21 +27,6 @@ class ReviewSourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReviewSourceSummary) -> dict:
-    out: dict = {}
-    out["sourceName"] = value["source_name"]
-    import capo_marketplace_discovery.types.review_source_id
-
-    out["sourceId"] = capo_marketplace_discovery.types.review_source_id.serialize_json(
-        value["source_id"]
-    )
-    if "source_url" in value:
-        out["sourceUrl"] = value["source_url"]
-    out["averageRating"] = value["average_rating"]
-    out["totalReviews"] = value["total_reviews"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReviewSourceSummary:
     out: ReviewSourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("sourceName") is not None:

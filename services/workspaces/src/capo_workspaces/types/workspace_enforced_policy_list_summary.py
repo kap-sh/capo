@@ -20,18 +20,6 @@ class WorkspaceEnforcedPolicyListSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspaceEnforcedPolicyListSummary) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    import capo_workspaces.types.resource_owner_type
-
-    out["Owner"] = capo_workspaces.types.resource_owner_type.serialize_aws_json_1_1(
-        value["owner"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WorkspaceEnforcedPolicyListSummary:
     out: WorkspaceEnforcedPolicyListSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -60,18 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceEnforcedPolicyListSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspaceEnforcedPolicyListSummary) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    import capo_workspaces.types.resource_owner_type
-
-    out["Owner"] = capo_workspaces.types.resource_owner_type.serialize_cbor(
-        value["owner"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> WorkspaceEnforcedPolicyListSummary:
     out: WorkspaceEnforcedPolicyListSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

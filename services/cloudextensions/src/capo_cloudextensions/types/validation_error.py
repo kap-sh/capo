@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cloudextensions.errors import DeserializationError, SerializationError
+from capo_cloudextensions.errors import DeserializationError
 from capo_cloudextensions.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ ValidationError: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationError) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ValidationError: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "fieldConstraint" in value:
-        import capo_cloudextensions.types.field_constraint
-
-        return {
-            "fieldConstraint": capo_cloudextensions.types.field_constraint.serialize_json(
-                value["fieldConstraint"]
-            )
-        }
-    elif "semanticError" in value:
-        import capo_cloudextensions.types.semantic_error
-
-        return {
-            "semanticError": capo_cloudextensions.types.semantic_error.serialize_json(
-                value["semanticError"]
-            )
-        }
-    else:
-        raise SerializationError("ValidationError: no variant present")
-
-
 def deserialize_json(data: dict) -> ValidationError:
     if data.get("fieldConstraint") is not None:
         import capo_cloudextensions.types.field_constraint

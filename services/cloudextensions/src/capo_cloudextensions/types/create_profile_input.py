@@ -51,31 +51,6 @@ def serialize_json(value: CreateProfileInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateProfileInput:
-    out: CreateProfileInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("extensionDefaults") is not None:
-        import capo_cloudextensions.types.extension_defaults
-
-        out["extension_defaults"] = (
-            capo_cloudextensions.types.extension_defaults.deserialize_json(
-                data["extensionDefaults"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_cloudextensions.types.tag_map
-
-        out["tags"] = capo_cloudextensions.types.tag_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateProfileInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "extension_defaults" in value:

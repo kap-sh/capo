@@ -49,35 +49,6 @@ def serialize_json(value: GetIdentityContextRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetIdentityContextRequest:
-    out: GetIdentityContextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("UserIdentifier") is not None:
-        import capo_quicksight.types.user_identifier
-
-        out["user_identifier"] = capo_quicksight.types.user_identifier.deserialize_json(
-            data["UserIdentifier"]
-        )
-    else:
-        out["user_identifier"] = {"$unknown": {"name": ""}}
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    if data.get("SessionExpiresAt") is not None:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["session_expires_at"] = (
-            capo_quicksight.types._prelude.timestamp.deserialize_json(
-                data["SessionExpiresAt"]
-            )
-        )
-    if data.get("ContextRegion") is not None:
-        out["context_region"] = data["ContextRegion"]
-    return out
-
-
 def redact_sensitive(value: GetIdentityContextRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_identifier" in value:

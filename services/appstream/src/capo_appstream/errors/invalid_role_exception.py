@@ -16,13 +16,6 @@ class InvalidRoleException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidRoleException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidRoleException_:
     out: InvalidRoleException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidRoleException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvalidRoleException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InvalidRoleException_:
     out: InvalidRoleException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -48,61 +48,6 @@ class SpaceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SpaceDetails) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["DomainId"] = value["domain_id"]
-    if "space_name" in value:
-        out["SpaceName"] = value["space_name"]
-    if "status" in value:
-        import capo_sagemaker.types.space_status
-
-        out["Status"] = capo_sagemaker.types.space_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.creation_time
-
-        out["CreationTime"] = capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.last_modified_time
-
-        out["LastModifiedTime"] = (
-            capo_sagemaker.types.last_modified_time.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "space_settings_summary" in value:
-        import capo_sagemaker.types.space_settings_summary
-
-        out["SpaceSettingsSummary"] = (
-            capo_sagemaker.types.space_settings_summary.serialize_aws_json_1_1(
-                value["space_settings_summary"]
-            )
-        )
-    if "space_sharing_settings_summary" in value:
-        import capo_sagemaker.types.space_sharing_settings_summary
-
-        out["SpaceSharingSettingsSummary"] = (
-            capo_sagemaker.types.space_sharing_settings_summary.serialize_aws_json_1_1(
-                value["space_sharing_settings_summary"]
-            )
-        )
-    if "ownership_settings_summary" in value:
-        import capo_sagemaker.types.ownership_settings_summary
-
-        out["OwnershipSettingsSummary"] = (
-            capo_sagemaker.types.ownership_settings_summary.serialize_aws_json_1_1(
-                value["ownership_settings_summary"]
-            )
-        )
-    if "space_display_name" in value:
-        out["SpaceDisplayName"] = value["space_display_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SpaceDetails:
     out: SpaceDetails = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:

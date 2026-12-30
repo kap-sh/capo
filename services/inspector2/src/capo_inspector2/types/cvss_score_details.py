@@ -27,33 +27,6 @@ class CvssScoreDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CvssScoreDetails) -> dict:
-    out: dict = {}
-    out["scoreSource"] = value["score_source"]
-    if "cvss_source" in value:
-        out["cvssSource"] = value["cvss_source"]
-    out["version"] = value["version"]
-    out["score"] = (
-        "NaN"
-        if value["score"] != value["score"]
-        else "Infinity"
-        if value["score"] == float("inf")
-        else "-Infinity"
-        if value["score"] == float("-inf")
-        else value["score"]
-    )
-    out["scoringVector"] = value["scoring_vector"]
-    if "adjustments" in value:
-        import capo_inspector2.types.cvss_score_adjustment_list
-
-        out["adjustments"] = (
-            capo_inspector2.types.cvss_score_adjustment_list.serialize_json(
-                value["adjustments"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CvssScoreDetails:
     out: CvssScoreDetails = {}  # type: ignore[typeddict-item]
     if data.get("scoreSource") is not None:

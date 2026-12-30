@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteRotationRequest) -> dict:
     out: dict = {}
     out["RotationId"] = value["rotation_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteRotationRequest:
-    out: DeleteRotationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RotationId") is not None:
-        out["rotation_id"] = data["RotationId"]
-    else:
-        out["rotation_id"] = ""
-    return out

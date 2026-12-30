@@ -46,52 +46,6 @@ class JobExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobExecution) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "status" in value:
-        import capo_iot.types.job_execution_status
-
-        out["status"] = capo_iot.types.job_execution_status.serialize_json(
-            value["status"]
-        )
-    if "force_canceled" in value:
-        out["forceCanceled"] = value["force_canceled"]
-    if "status_details" in value:
-        import capo_iot.types.job_execution_status_details
-
-        out["statusDetails"] = (
-            capo_iot.types.job_execution_status_details.serialize_json(
-                value["status_details"]
-            )
-        )
-    if "thing_arn" in value:
-        out["thingArn"] = value["thing_arn"]
-    if "queued_at" in value:
-        import capo_iot.types.date_type
-
-        out["queuedAt"] = capo_iot.types.date_type.serialize_json(value["queued_at"])
-    if "started_at" in value:
-        import capo_iot.types.date_type
-
-        out["startedAt"] = capo_iot.types.date_type.serialize_json(value["started_at"])
-    if "last_updated_at" in value:
-        import capo_iot.types.date_type
-
-        out["lastUpdatedAt"] = capo_iot.types.date_type.serialize_json(
-            value["last_updated_at"]
-        )
-    if "execution_number" in value:
-        out["executionNumber"] = value["execution_number"]
-    out["versionNumber"] = value.get("version_number", 0)
-    if "approximate_seconds_before_timed_out" in value:
-        out["approximateSecondsBeforeTimedOut"] = value[
-            "approximate_seconds_before_timed_out"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> JobExecution:
     out: JobExecution = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

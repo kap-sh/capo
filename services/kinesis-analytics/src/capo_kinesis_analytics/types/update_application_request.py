@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_kinesis_analytics.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_analytics.types.application_name
     import capo_kinesis_analytics.types.application_update
@@ -37,29 +35,4 @@ def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
             value["application_update"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateApplicationRequest:
-    out: UpdateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationName") is not None:
-        out["application_name"] = data["ApplicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("CurrentApplicationVersionId") is not None:
-        out["current_application_version_id"] = data["CurrentApplicationVersionId"]
-    else:
-        out["current_application_version_id"] = 0
-    if data.get("ApplicationUpdate") is not None:
-        import capo_kinesis_analytics.types.application_update
-
-        out["application_update"] = (
-            capo_kinesis_analytics.types.application_update.deserialize_aws_json_1_1(
-                data["ApplicationUpdate"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateApplicationRequest.application_update required"
-        )
     return out

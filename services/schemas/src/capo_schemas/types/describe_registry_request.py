@@ -17,12 +17,3 @@ class DescribeRegistryRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeRegistryRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeRegistryRequest:
-    out: DescribeRegistryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RegistryName") is not None:
-        out["registry_name"] = data["RegistryName"]
-    else:
-        out["registry_name"] = ""
-    return out

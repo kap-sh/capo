@@ -22,21 +22,6 @@ class DataSourceSyncJobMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataSourceSyncJobMetrics) -> dict:
-    out: dict = {}
-    if "documents_added" in value:
-        out["DocumentsAdded"] = value["documents_added"]
-    if "documents_modified" in value:
-        out["DocumentsModified"] = value["documents_modified"]
-    if "documents_deleted" in value:
-        out["DocumentsDeleted"] = value["documents_deleted"]
-    if "documents_failed" in value:
-        out["DocumentsFailed"] = value["documents_failed"]
-    if "documents_scanned" in value:
-        out["DocumentsScanned"] = value["documents_scanned"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataSourceSyncJobMetrics:
     out: DataSourceSyncJobMetrics = {}  # type: ignore[typeddict-item]
     if data.get("DocumentsAdded") is not None:

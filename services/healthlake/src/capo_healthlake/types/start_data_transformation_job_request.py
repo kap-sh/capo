@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_healthlake.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_healthlake.types.client_token
     import capo_healthlake.types.data_transformation_iam_role_arn
@@ -62,51 +60,4 @@ def serialize_aws_json_1_0(value: StartDataTransformationJobRequest) -> dict:
         out["DriftDetectionEnabled"] = value["drift_detection_enabled"]
     if "provenance_enabled" in value:
         out["ProvenanceEnabled"] = value["provenance_enabled"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StartDataTransformationJobRequest:
-    out: StartDataTransformationJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InputDataConfig") is not None:
-        import capo_healthlake.types.transformation_input_data_config
-
-        out["input_data_config"] = (
-            capo_healthlake.types.transformation_input_data_config.deserialize_aws_json_1_0(
-                data["InputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartDataTransformationJobRequest.input_data_config required"
-        )
-    if data.get("OutputDataConfig") is not None:
-        import capo_healthlake.types.transformation_output_data_config
-
-        out["output_data_config"] = (
-            capo_healthlake.types.transformation_output_data_config.deserialize_aws_json_1_0(
-                data["OutputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartDataTransformationJobRequest.output_data_config required"
-        )
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    else:
-        out["data_access_role_arn"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("DriftDetectionEnabled") is not None:
-        out["drift_detection_enabled"] = data["DriftDetectionEnabled"]
-    if data.get("ProvenanceEnabled") is not None:
-        out["provenance_enabled"] = data["ProvenanceEnabled"]
     return out

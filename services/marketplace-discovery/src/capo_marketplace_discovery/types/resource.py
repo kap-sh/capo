@@ -27,26 +27,6 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resource) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.resource_type
-
-    out["resourceType"] = capo_marketplace_discovery.types.resource_type.serialize_json(
-        value["resource_type"]
-    )
-    import capo_marketplace_discovery.types.resource_content_type
-
-    out["contentType"] = (
-        capo_marketplace_discovery.types.resource_content_type.serialize_json(
-            value["content_type"]
-        )
-    )
-    out["value"] = value["value"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

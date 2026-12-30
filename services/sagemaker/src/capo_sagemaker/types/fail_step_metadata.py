@@ -14,13 +14,6 @@ class FailStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailStepMetadata) -> dict:
-    out: dict = {}
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FailStepMetadata:
     out: FailStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ErrorMessage") is not None:

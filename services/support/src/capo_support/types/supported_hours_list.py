@@ -9,15 +9,6 @@ SupportedHoursList: TypeAlias = list["capo_support.types.supported_hour.Supporte
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SupportedHoursList) -> list:
-    import capo_support.types.supported_hour
-
-    out: list = []
-    for item in value:
-        out.append(capo_support.types.supported_hour.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SupportedHoursList:
     import capo_support.types.supported_hour
 

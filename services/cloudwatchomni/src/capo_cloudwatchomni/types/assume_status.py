@@ -10,9 +10,5 @@ AssumeStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssumeStatus) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> AssumeStatus:
     return cast(AssumeStatus, data)

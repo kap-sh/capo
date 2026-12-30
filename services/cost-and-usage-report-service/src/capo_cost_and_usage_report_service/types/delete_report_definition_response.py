@@ -15,13 +15,6 @@ class DeleteReportDefinitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteReportDefinitionResponse) -> dict:
-    out: dict = {}
-    if "response_message" in value:
-        out["ResponseMessage"] = value["response_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteReportDefinitionResponse:
     out: DeleteReportDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResponseMessage") is not None:

@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
@@ -43,26 +42,6 @@ def serialize_json(value: CustomReflectionConfigurationInput) -> dict:
     else:
         raise SerializationError(
             "CustomReflectionConfigurationInput: no variant present"
-        )
-
-
-def deserialize_json(data: dict) -> CustomReflectionConfigurationInput:
-    if data.get("episodicReflectionOverride") is not None:
-        import capo_bedrock_agentcore_control.types.episodic_override_reflection_configuration_input
-
-        return {
-            "episodicReflectionOverride": capo_bedrock_agentcore_control.types.episodic_override_reflection_configuration_input.deserialize_json(
-                data["episodicReflectionOverride"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "CustomReflectionConfigurationInput: no recognized variant key"
         )
 
 

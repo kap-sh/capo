@@ -45,37 +45,6 @@ class AssociationExecutionTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociationExecutionTarget) -> dict:
-    out: dict = {}
-    if "association_id" in value:
-        out["AssociationId"] = value["association_id"]
-    if "association_version" in value:
-        out["AssociationVersion"] = value["association_version"]
-    if "execution_id" in value:
-        out["ExecutionId"] = value["execution_id"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "detailed_status" in value:
-        out["DetailedStatus"] = value["detailed_status"]
-    if "last_execution_date" in value:
-        import capo_ssm.types.date_time
-
-        out["LastExecutionDate"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["last_execution_date"]
-        )
-    if "output_source" in value:
-        import capo_ssm.types.output_source
-
-        out["OutputSource"] = capo_ssm.types.output_source.serialize_aws_json_1_1(
-            value["output_source"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociationExecutionTarget:
     out: AssociationExecutionTarget = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:

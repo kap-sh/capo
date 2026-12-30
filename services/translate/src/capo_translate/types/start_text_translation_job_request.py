@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_translate.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_translate.types.client_token_string
     import capo_translate.types.iam_role_arn
@@ -103,83 +101,6 @@ def serialize_aws_json_1_1(value: StartTextTranslationJobRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StartTextTranslationJobRequest:
-    out: StartTextTranslationJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    if data.get("InputDataConfig") is not None:
-        import capo_translate.types.input_data_config
-
-        out["input_data_config"] = (
-            capo_translate.types.input_data_config.deserialize_aws_json_1_1(
-                data["InputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartTextTranslationJobRequest.input_data_config required"
-        )
-    if data.get("OutputDataConfig") is not None:
-        import capo_translate.types.output_data_config
-
-        out["output_data_config"] = (
-            capo_translate.types.output_data_config.deserialize_aws_json_1_1(
-                data["OutputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartTextTranslationJobRequest.output_data_config required"
-        )
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    else:
-        out["data_access_role_arn"] = ""
-    if data.get("SourceLanguageCode") is not None:
-        out["source_language_code"] = data["SourceLanguageCode"]
-    else:
-        out["source_language_code"] = ""
-    if data.get("TargetLanguageCodes") is not None:
-        import capo_translate.types.target_language_code_string_list
-
-        out["target_language_codes"] = (
-            capo_translate.types.target_language_code_string_list.deserialize_aws_json_1_1(
-                data["TargetLanguageCodes"]
-            )
-        )
-    else:
-        out["target_language_codes"] = []
-    if data.get("TerminologyNames") is not None:
-        import capo_translate.types.resource_name_list
-
-        out["terminology_names"] = (
-            capo_translate.types.resource_name_list.deserialize_aws_json_1_1(
-                data["TerminologyNames"]
-            )
-        )
-    if data.get("ParallelDataNames") is not None:
-        import capo_translate.types.resource_name_list
-
-        out["parallel_data_names"] = (
-            capo_translate.types.resource_name_list.deserialize_aws_json_1_1(
-                data["ParallelDataNames"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("Settings") is not None:
-        import capo_translate.types.translation_settings
-
-        out["settings"] = (
-            capo_translate.types.translation_settings.deserialize_aws_json_1_1(
-                data["Settings"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StartTextTranslationJobRequest) -> dict:
     out: dict = {}
@@ -226,80 +147,5 @@ def serialize_cbor(value: StartTextTranslationJobRequest) -> dict:
 
         out["Settings"] = capo_translate.types.translation_settings.serialize_cbor(
             value["settings"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> StartTextTranslationJobRequest:
-    out: StartTextTranslationJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    if data.get("InputDataConfig") is not None:
-        import capo_translate.types.input_data_config
-
-        out["input_data_config"] = (
-            capo_translate.types.input_data_config.deserialize_cbor(
-                data["InputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartTextTranslationJobRequest.input_data_config required"
-        )
-    if data.get("OutputDataConfig") is not None:
-        import capo_translate.types.output_data_config
-
-        out["output_data_config"] = (
-            capo_translate.types.output_data_config.deserialize_cbor(
-                data["OutputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartTextTranslationJobRequest.output_data_config required"
-        )
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    else:
-        out["data_access_role_arn"] = ""
-    if data.get("SourceLanguageCode") is not None:
-        out["source_language_code"] = data["SourceLanguageCode"]
-    else:
-        out["source_language_code"] = ""
-    if data.get("TargetLanguageCodes") is not None:
-        import capo_translate.types.target_language_code_string_list
-
-        out["target_language_codes"] = (
-            capo_translate.types.target_language_code_string_list.deserialize_cbor(
-                data["TargetLanguageCodes"]
-            )
-        )
-    else:
-        out["target_language_codes"] = []
-    if data.get("TerminologyNames") is not None:
-        import capo_translate.types.resource_name_list
-
-        out["terminology_names"] = (
-            capo_translate.types.resource_name_list.deserialize_cbor(
-                data["TerminologyNames"]
-            )
-        )
-    if data.get("ParallelDataNames") is not None:
-        import capo_translate.types.resource_name_list
-
-        out["parallel_data_names"] = (
-            capo_translate.types.resource_name_list.deserialize_cbor(
-                data["ParallelDataNames"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("Settings") is not None:
-        import capo_translate.types.translation_settings
-
-        out["settings"] = capo_translate.types.translation_settings.deserialize_cbor(
-            data["Settings"]
         )
     return out

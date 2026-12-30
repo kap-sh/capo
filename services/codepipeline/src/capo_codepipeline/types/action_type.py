@@ -31,46 +31,6 @@ class ActionType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionType) -> dict:
-    out: dict = {}
-    import capo_codepipeline.types.action_type_id
-
-    out["id"] = capo_codepipeline.types.action_type_id.serialize_aws_json_1_1(
-        value["id"]
-    )
-    if "settings" in value:
-        import capo_codepipeline.types.action_type_settings
-
-        out["settings"] = (
-            capo_codepipeline.types.action_type_settings.serialize_aws_json_1_1(
-                value["settings"]
-            )
-        )
-    if "action_configuration_properties" in value:
-        import capo_codepipeline.types.action_configuration_property_list
-
-        out["actionConfigurationProperties"] = (
-            capo_codepipeline.types.action_configuration_property_list.serialize_aws_json_1_1(
-                value["action_configuration_properties"]
-            )
-        )
-    import capo_codepipeline.types.artifact_details
-
-    out["inputArtifactDetails"] = (
-        capo_codepipeline.types.artifact_details.serialize_aws_json_1_1(
-            value["input_artifact_details"]
-        )
-    )
-    import capo_codepipeline.types.artifact_details
-
-    out["outputArtifactDetails"] = (
-        capo_codepipeline.types.artifact_details.serialize_aws_json_1_1(
-            value["output_artifact_details"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ActionType:
     out: ActionType = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
@@ -121,42 +81,6 @@ def deserialize_aws_json_1_1(data: dict) -> ActionType:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionType) -> dict:
-    out: dict = {}
-    import capo_codepipeline.types.action_type_id
-
-    out["id"] = capo_codepipeline.types.action_type_id.serialize_cbor(value["id"])
-    if "settings" in value:
-        import capo_codepipeline.types.action_type_settings
-
-        out["settings"] = capo_codepipeline.types.action_type_settings.serialize_cbor(
-            value["settings"]
-        )
-    if "action_configuration_properties" in value:
-        import capo_codepipeline.types.action_configuration_property_list
-
-        out["actionConfigurationProperties"] = (
-            capo_codepipeline.types.action_configuration_property_list.serialize_cbor(
-                value["action_configuration_properties"]
-            )
-        )
-    import capo_codepipeline.types.artifact_details
-
-    out["inputArtifactDetails"] = (
-        capo_codepipeline.types.artifact_details.serialize_cbor(
-            value["input_artifact_details"]
-        )
-    )
-    import capo_codepipeline.types.artifact_details
-
-    out["outputArtifactDetails"] = (
-        capo_codepipeline.types.artifact_details.serialize_cbor(
-            value["output_artifact_details"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ActionType:
     out: ActionType = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

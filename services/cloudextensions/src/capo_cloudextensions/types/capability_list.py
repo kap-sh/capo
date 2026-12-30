@@ -9,15 +9,6 @@ CapabilityList: TypeAlias = list["capo_cloudextensions.types.capability.Capabili
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityList) -> list:
-    import capo_cloudextensions.types.capability
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudextensions.types.capability.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CapabilityList:
     import capo_cloudextensions.types.capability
 

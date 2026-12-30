@@ -41,24 +41,3 @@ def serialize_json(value: ListCheckDetailsInput) -> dict:
     if "choice_id" in value:
         out["ChoiceId"] = value["choice_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ListCheckDetailsInput:
-    out: ListCheckDetailsInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkloadId") is not None:
-        out["workload_id"] = data["WorkloadId"]
-    else:
-        out["workload_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("LensArn") is not None:
-        out["lens_arn"] = data["LensArn"]
-    if data.get("PillarId") is not None:
-        out["pillar_id"] = data["PillarId"]
-    if data.get("QuestionId") is not None:
-        out["question_id"] = data["QuestionId"]
-    if data.get("ChoiceId") is not None:
-        out["choice_id"] = data["ChoiceId"]
-    return out

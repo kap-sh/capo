@@ -34,27 +34,6 @@ def serialize_json(value: CheckAccessNotGrantedRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CheckAccessNotGrantedRequest:
-    out: CheckAccessNotGrantedRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyDocument") is not None:
-        out["policy_document"] = data["policyDocument"]
-    else:
-        out["policy_document"] = ""
-    if data.get("access") is not None:
-        import capo_accessanalyzer.types.access_list
-
-        out["access"] = capo_accessanalyzer.types.access_list.deserialize_json(
-            data["access"]
-        )
-    else:
-        out["access"] = []
-    if data.get("policyType") is not None:
-        out["policy_type"] = data["policyType"]
-    else:
-        out["policy_type"] = ""
-    return out
-
-
 def redact_sensitive(value: CheckAccessNotGrantedRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policy_document" in value:

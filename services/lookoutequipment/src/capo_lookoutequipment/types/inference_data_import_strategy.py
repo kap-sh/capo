@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.lookoutequipment#InferenceDataImportStrategy``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 InferenceDataImportStrategy: TypeAlias = Literal[
     "NO_IMPORT",
@@ -12,7 +12,3 @@ InferenceDataImportStrategy: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: InferenceDataImportStrategy) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> InferenceDataImportStrategy:
-    return cast(InferenceDataImportStrategy, data)

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_identitystore.errors import DeserializationError, SerializationError
+from capo_identitystore.errors import SerializationError
 from capo_identitystore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -51,32 +51,6 @@ def serialize_aws_json_1_1(value: AlternateIdentifier) -> dict:
         }
     else:
         raise SerializationError("AlternateIdentifier: no variant present")
-
-
-def deserialize_aws_json_1_1(data: dict) -> AlternateIdentifier:
-    if data.get("ExternalId") is not None:
-        import capo_identitystore.types.external_id
-
-        return {
-            "ExternalId": capo_identitystore.types.external_id.deserialize_aws_json_1_1(
-                data["ExternalId"]
-            )
-        }
-    elif data.get("UniqueAttribute") is not None:
-        import capo_identitystore.types.unique_attribute
-
-        return {
-            "UniqueAttribute": capo_identitystore.types.unique_attribute.deserialize_aws_json_1_1(
-                data["UniqueAttribute"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("AlternateIdentifier: no recognized variant key")
 
 
 def redact_sensitive(value: AlternateIdentifier) -> dict[str, Any]:

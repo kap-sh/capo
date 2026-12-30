@@ -18,13 +18,3 @@ class GetConnectionGroupRequest(TypedDict, closed=True):
 # --- restXml ser/de ---
 def serialize_xml(value: GetConnectionGroupRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> GetConnectionGroupRequest:
-    out: GetConnectionGroupRequest = {}  # type: ignore[typeddict-item]
-    child_identifier = el.find("Identifier")
-    if child_identifier is not None:
-        out["identifier"] = str(child_identifier.text or "")
-    else:
-        out["identifier"] = ""
-    return out

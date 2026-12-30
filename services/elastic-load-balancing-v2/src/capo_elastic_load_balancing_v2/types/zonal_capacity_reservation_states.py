@@ -13,20 +13,6 @@ ZonalCapacityReservationStates: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ZonalCapacityReservationStates, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_load_balancing_v2.types.zonal_capacity_reservation_state
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing_v2.types.zonal_capacity_reservation_state.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ZonalCapacityReservationStates:
     import capo_elastic_load_balancing_v2.types.zonal_capacity_reservation_state
 
@@ -38,20 +24,6 @@ def deserialize_query(el: Element) -> ZonalCapacityReservationStates:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: ZonalCapacityReservationStates, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_load_balancing_v2.types.zonal_capacity_reservation_state
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing_v2.types.zonal_capacity_reservation_state.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> ZonalCapacityReservationStates:

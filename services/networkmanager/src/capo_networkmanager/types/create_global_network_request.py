@@ -28,14 +28,3 @@ def serialize_json(value: CreateGlobalNetworkRequest) -> dict:
 
         out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateGlobalNetworkRequest:
-    out: CreateGlobalNetworkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_networkmanager.types.tag_list
-
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
-    return out

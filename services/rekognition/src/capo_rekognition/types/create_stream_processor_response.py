@@ -16,13 +16,6 @@ class CreateStreamProcessorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStreamProcessorResponse) -> dict:
-    out: dict = {}
-    if "stream_processor_arn" in value:
-        out["StreamProcessorArn"] = value["stream_processor_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateStreamProcessorResponse:
     out: CreateStreamProcessorResponse = {}  # type: ignore[typeddict-item]
     if data.get("StreamProcessorArn") is not None:

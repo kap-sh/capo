@@ -16,15 +16,6 @@ class DescribeOrganizationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeOrganizationConfigurationResponse) -> dict:
-    out: dict = {}
-    if "auto_enable" in value:
-        out["autoEnable"] = value["auto_enable"]
-    if "max_account_limit_reached" in value:
-        out["maxAccountLimitReached"] = value["max_account_limit_reached"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeOrganizationConfigurationResponse:
     out: DescribeOrganizationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("autoEnable") is not None:

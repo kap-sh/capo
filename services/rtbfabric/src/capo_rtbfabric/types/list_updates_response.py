@@ -16,18 +16,6 @@ class ListUpdatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListUpdatesResponse) -> dict:
-    out: dict = {}
-    import capo_rtbfabric.types.update_summary_list
-
-    out["updates"] = capo_rtbfabric.types.update_summary_list.serialize_json(
-        value["updates"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListUpdatesResponse:
     out: ListUpdatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("updates") is not None:

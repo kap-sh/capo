@@ -21,21 +21,6 @@ class ListSipMediaApplicationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSipMediaApplicationsResponse) -> dict:
-    out: dict = {}
-    if "sip_media_applications" in value:
-        import capo_chime_sdk_voice.types.sip_media_application_list
-
-        out["SipMediaApplications"] = (
-            capo_chime_sdk_voice.types.sip_media_application_list.serialize_json(
-                value["sip_media_applications"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSipMediaApplicationsResponse:
     out: ListSipMediaApplicationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SipMediaApplications") is not None:

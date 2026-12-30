@@ -9,12 +9,6 @@ class DeleteResourceExplorerSetupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteResourceExplorerSetupOutput) -> dict:
-    out: dict = {}
-    out["TaskId"] = value["task_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteResourceExplorerSetupOutput:
     out: DeleteResourceExplorerSetupOutput = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:

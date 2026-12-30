@@ -40,51 +40,6 @@ class Action(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Action) -> dict:
-    out: dict = {}
-    out["ActionId"] = value["action_id"]
-    out["BudgetName"] = value["budget_name"]
-    import capo_budgets.types.notification_type
-
-    out["NotificationType"] = (
-        capo_budgets.types.notification_type.serialize_aws_json_1_1(
-            value["notification_type"]
-        )
-    )
-    import capo_budgets.types.action_type
-
-    out["ActionType"] = capo_budgets.types.action_type.serialize_aws_json_1_1(
-        value["action_type"]
-    )
-    import capo_budgets.types.action_threshold
-
-    out["ActionThreshold"] = capo_budgets.types.action_threshold.serialize_aws_json_1_1(
-        value["action_threshold"]
-    )
-    import capo_budgets.types.definition
-
-    out["Definition"] = capo_budgets.types.definition.serialize_aws_json_1_1(
-        value["definition"]
-    )
-    out["ExecutionRoleArn"] = value["execution_role_arn"]
-    import capo_budgets.types.approval_model
-
-    out["ApprovalModel"] = capo_budgets.types.approval_model.serialize_aws_json_1_1(
-        value["approval_model"]
-    )
-    import capo_budgets.types.action_status
-
-    out["Status"] = capo_budgets.types.action_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    import capo_budgets.types.subscribers
-
-    out["Subscribers"] = capo_budgets.types.subscribers.serialize_aws_json_1_1(
-        value["subscribers"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Action:
     out: Action = {}  # type: ignore[typeddict-item]
     if data.get("ActionId") is not None:

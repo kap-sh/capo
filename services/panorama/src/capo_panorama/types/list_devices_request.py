@@ -34,22 +34,3 @@ class ListDevicesRequest(TypedDict, closed=True):
 def serialize_json(value: ListDevicesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListDevicesRequest:
-    out: ListDevicesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    else:
-        out["max_results"] = 0
-    if data.get("SortBy") is not None:
-        out["sort_by"] = data["SortBy"]
-    if data.get("SortOrder") is not None:
-        out["sort_order"] = data["SortOrder"]
-    if data.get("NameFilter") is not None:
-        out["name_filter"] = data["NameFilter"]
-    if data.get("DeviceAggregatedStatusFilter") is not None:
-        out["device_aggregated_status_filter"] = data["DeviceAggregatedStatusFilter"]
-    return out

@@ -23,29 +23,6 @@ class FailedCapacityReservationFleetCancellationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: FailedCapacityReservationFleetCancellationResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "capacity_reservation_fleet_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CapacityReservationFleetId",
-                str(value["capacity_reservation_fleet_id"]),
-            )
-        )
-    if "cancel_capacity_reservation_fleet_error" in value:
-        import capo_ec2.types.cancel_capacity_reservation_fleet_error
-
-        capo_ec2.types.cancel_capacity_reservation_fleet_error.serialize_ec2_query(
-            value["cancel_capacity_reservation_fleet_error"],
-            pairs,
-            f"{key_prefix}CancelCapacityReservationFleetError",
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> FailedCapacityReservationFleetCancellationResult:

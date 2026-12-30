@@ -59,34 +59,3 @@ def serialize_json(value: CreateJobPlaylist) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateJobPlaylist:
-    out: CreateJobPlaylist = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Format") is not None:
-        out["format"] = data["Format"]
-    if data.get("OutputKeys") is not None:
-        import capo_elastic_transcoder.types.output_keys
-
-        out["output_keys"] = capo_elastic_transcoder.types.output_keys.deserialize_json(
-            data["OutputKeys"]
-        )
-    if data.get("HlsContentProtection") is not None:
-        import capo_elastic_transcoder.types.hls_content_protection
-
-        out["hls_content_protection"] = (
-            capo_elastic_transcoder.types.hls_content_protection.deserialize_json(
-                data["HlsContentProtection"]
-            )
-        )
-    if data.get("PlayReadyDrm") is not None:
-        import capo_elastic_transcoder.types.play_ready_drm
-
-        out["play_ready_drm"] = (
-            capo_elastic_transcoder.types.play_ready_drm.deserialize_json(
-                data["PlayReadyDrm"]
-            )
-        )
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3tables.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_s3tables.types.data_migration_settings
     import capo_s3tables.types.destination_table
@@ -70,67 +68,4 @@ def serialize_json(value: StartTableMigrationRequest) -> dict:
             value["migration_output"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> StartTableMigrationRequest:
-    out: StartTableMigrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("roleARN") is not None:
-        out["role_arn"] = data["roleARN"]
-    else:
-        out["role_arn"] = ""
-    if data.get("destinationTable") is not None:
-        import capo_s3tables.types.destination_table
-
-        out["destination_table"] = (
-            capo_s3tables.types.destination_table.deserialize_json(
-                data["destinationTable"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartTableMigrationRequest.destination_table required"
-        )
-    if data.get("sourceType") is not None:
-        import capo_s3tables.types.migration_source_type
-
-        out["source_type"] = capo_s3tables.types.migration_source_type.deserialize_json(
-            data["sourceType"]
-        )
-    else:
-        import typing
-
-        out["source_type"] = typing.cast(
-            "capo_s3tables.types.migration_source_type.MigrationSourceType", ""
-        )
-    if data.get("source") is not None:
-        import capo_s3tables.types.source_configuration
-
-        out["source"] = capo_s3tables.types.source_configuration.deserialize_json(
-            data["source"]
-        )
-    else:
-        out["source"] = {"$unknown": {"name": ""}}
-    if data.get("dataMigration") is not None:
-        import capo_s3tables.types.data_migration_settings
-
-        out["data_migration"] = (
-            capo_s3tables.types.data_migration_settings.deserialize_json(
-                data["dataMigration"]
-            )
-        )
-    if data.get("reviewMigrationPlan") is not None:
-        out["review_migration_plan"] = data["reviewMigrationPlan"]
-    if data.get("migrationOutput") is not None:
-        import capo_s3tables.types.migration_output_configuration
-
-        out["migration_output"] = (
-            capo_s3tables.types.migration_output_configuration.deserialize_json(
-                data["migrationOutput"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartTableMigrationRequest.migration_output required"
-        )
     return out

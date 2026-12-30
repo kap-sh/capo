@@ -25,29 +25,6 @@ class ControlInsightsMetadataItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlInsightsMetadataItem) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "evidence_insights" in value:
-        import capo_auditmanager.types.evidence_insights
-
-        out["evidenceInsights"] = (
-            capo_auditmanager.types.evidence_insights.serialize_json(
-                value["evidence_insights"]
-            )
-        )
-    if "last_updated" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["lastUpdated"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["last_updated"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ControlInsightsMetadataItem:
     out: ControlInsightsMetadataItem = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

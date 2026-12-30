@@ -20,14 +20,6 @@ class LayoutSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayoutSummary) -> dict:
-    out: dict = {}
-    out["layoutId"] = value["layout_id"]
-    out["layoutArn"] = value["layout_arn"]
-    out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> LayoutSummary:
     out: LayoutSummary = {}  # type: ignore[typeddict-item]
     if data.get("layoutId") is not None:

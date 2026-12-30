@@ -22,16 +22,3 @@ def serialize_json(value: UpdateOrgEc2DeepInspectionConfigurationRequest) -> dic
         value["org_package_paths"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateOrgEc2DeepInspectionConfigurationRequest:
-    out: UpdateOrgEc2DeepInspectionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("orgPackagePaths") is not None:
-        import capo_inspector2.types.path_list
-
-        out["org_package_paths"] = capo_inspector2.types.path_list.deserialize_json(
-            data["orgPackagePaths"]
-        )
-    else:
-        out["org_package_paths"] = []
-    return out

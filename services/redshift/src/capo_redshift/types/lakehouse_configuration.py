@@ -22,32 +22,6 @@ class LakehouseConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: LakehouseConfiguration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cluster_identifier" in value:
-        pairs.append(
-            (f"{key_prefix}ClusterIdentifier", str(value["cluster_identifier"]))
-        )
-    if "lakehouse_idc_application_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}LakehouseIdcApplicationArn",
-                str(value["lakehouse_idc_application_arn"]),
-            )
-        )
-    if "lakehouse_registration_status" in value:
-        pairs.append(
-            (
-                f"{key_prefix}LakehouseRegistrationStatus",
-                str(value["lakehouse_registration_status"]),
-            )
-        )
-    if "catalog_arn" in value:
-        pairs.append((f"{key_prefix}CatalogArn", str(value["catalog_arn"])))
-
-
 def deserialize_query(el: Element) -> LakehouseConfiguration:
     out: LakehouseConfiguration = {}  # type: ignore[typeddict-item]
     child_cluster_identifier = el.find("ClusterIdentifier")

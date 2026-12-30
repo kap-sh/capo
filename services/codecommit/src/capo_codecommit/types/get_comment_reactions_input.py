@@ -33,18 +33,3 @@ def serialize_aws_json_1_1(value: GetCommentReactionsInput) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCommentReactionsInput:
-    out: GetCommentReactionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("commentId") is not None:
-        out["comment_id"] = data["commentId"]
-    else:
-        out["comment_id"] = ""
-    if data.get("reactionUserArn") is not None:
-        out["reaction_user_arn"] = data["reactionUserArn"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

@@ -53,63 +53,6 @@ class RelationshipSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RelationshipSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "revision" in value:
-        out["revision"] = value["revision"]
-    if "catalog" in value:
-        out["catalog"] = value["catalog"]
-    if "association_type" in value:
-        import capo_partnercentral_channel.types.association_type
-
-        out["associationType"] = (
-            capo_partnercentral_channel.types.association_type.serialize_aws_json_1_0(
-                value["association_type"]
-            )
-        )
-    if "program_management_account_id" in value:
-        out["programManagementAccountId"] = value["program_management_account_id"]
-    if "associated_account_id" in value:
-        out["associatedAccountId"] = value["associated_account_id"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "sector" in value:
-        import capo_partnercentral_channel.types.sector
-
-        out["sector"] = capo_partnercentral_channel.types.sector.serialize_aws_json_1_0(
-            value["sector"]
-        )
-    if "created_at" in value:
-        import capo_partnercentral_channel.types.date_time
-
-        out["createdAt"] = (
-            capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_partnercentral_channel.types.date_time
-
-        out["updatedAt"] = (
-            capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
-                value["updated_at"]
-            )
-        )
-    if "start_date" in value:
-        import capo_partnercentral_channel.types.date_time
-
-        out["startDate"] = (
-            capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
-                value["start_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RelationshipSummary:
     out: RelationshipSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

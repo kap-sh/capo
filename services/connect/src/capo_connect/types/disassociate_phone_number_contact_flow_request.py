@@ -20,16 +20,3 @@ class DisassociatePhoneNumberContactFlowRequest(TypedDict, closed=True):
 def serialize_json(value: DisassociatePhoneNumberContactFlowRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisassociatePhoneNumberContactFlowRequest:
-    out: DisassociatePhoneNumberContactFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PhoneNumberId") is not None:
-        out["phone_number_id"] = data["PhoneNumberId"]
-    else:
-        out["phone_number_id"] = ""
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    return out

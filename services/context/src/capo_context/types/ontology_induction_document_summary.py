@@ -21,22 +21,6 @@ class OntologyInductionDocumentSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyInductionDocumentSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "size_bytes" in value:
-        out["sizeBytes"] = value["size_bytes"]
-    if "content_type" in value:
-        import capo_context.types.ontology_induction_document_content_type
-
-        out["contentType"] = (
-            capo_context.types.ontology_induction_document_content_type.serialize_cbor(
-                value["content_type"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> OntologyInductionDocumentSummary:
     out: OntologyInductionDocumentSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -22,18 +22,6 @@ class CreateWorkspaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkspaceResponse) -> dict:
-    out: dict = {}
-    out["workspaceName"] = value["workspace_name"]
-    out["workspaceArn"] = value["workspace_arn"]
-    import capo_iotsitewise.types.workspace_status
-
-    out["workspaceStatus"] = capo_iotsitewise.types.workspace_status.serialize_json(
-        value["workspace_status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateWorkspaceResponse:
     out: CreateWorkspaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspaceName") is not None:

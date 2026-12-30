@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.change_set_name_or_id
     import capo_cloudformation.types.client_request_token
@@ -62,25 +60,3 @@ def serialize_query(
                 "true" if value["retain_except_on_create"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> ExecuteChangeSetInput:
-    out: ExecuteChangeSetInput = {}  # type: ignore[typeddict-item]
-    child_change_set_name = el.find("ChangeSetName")
-    if child_change_set_name is not None:
-        out["change_set_name"] = str(child_change_set_name.text or "")
-    child_stack_name = el.find("StackName")
-    if child_stack_name is not None:
-        out["stack_name"] = str(child_stack_name.text or "")
-    child_client_request_token = el.find("ClientRequestToken")
-    if child_client_request_token is not None:
-        out["client_request_token"] = str(child_client_request_token.text or "")
-    child_disable_rollback = el.find("DisableRollback")
-    if child_disable_rollback is not None:
-        out["disable_rollback"] = (child_disable_rollback.text or "").lower() == "true"
-    child_retain_except_on_create = el.find("RetainExceptOnCreate")
-    if child_retain_except_on_create is not None:
-        out["retain_except_on_create"] = (
-            child_retain_except_on_create.text or ""
-        ).lower() == "true"
-    return out

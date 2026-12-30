@@ -11,15 +11,6 @@ AutomationExecutionSet: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationExecutionSet) -> list:
-    import capo_ssm_incidents.types.automation_execution
-
-    out: list = []
-    for item in value:
-        out.append(capo_ssm_incidents.types.automation_execution.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AutomationExecutionSet:
     import capo_ssm_incidents.types.automation_execution
 

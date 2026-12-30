@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.metric_type
@@ -51,31 +49,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> EnableAwsNetworkPerformanceMetricSubscriptionRequest:
-    out: EnableAwsNetworkPerformanceMetricSubscriptionRequest = {}  # type: ignore[typeddict-item]
-    child_source = el.find("Source")
-    if child_source is not None:
-        out["source"] = str(child_source.text or "")
-    child_destination = el.find("Destination")
-    if child_destination is not None:
-        out["destination"] = str(child_destination.text or "")
-    child_metric = el.find("Metric")
-    if child_metric is not None:
-        import capo_ec2.types.metric_type
-
-        out["metric"] = capo_ec2.types.metric_type.deserialize_ec2_query(child_metric)
-    child_statistic = el.find("Statistic")
-    if child_statistic is not None:
-        import capo_ec2.types.statistic_type
-
-        out["statistic"] = capo_ec2.types.statistic_type.deserialize_ec2_query(
-            child_statistic
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

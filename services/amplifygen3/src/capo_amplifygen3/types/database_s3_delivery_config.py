@@ -23,20 +23,6 @@ class DatabaseS3DeliveryConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseS3DeliveryConfig) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.database_s3_delivery_status
-
-    out["Status"] = capo_amplifygen3.types.database_s3_delivery_status.serialize_json(
-        value["status"]
-    )
-    if "sampling_rate" in value:
-        out["SamplingRate"] = value["sampling_rate"]
-    if "bucket_arn" in value:
-        out["BucketArn"] = value["bucket_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DatabaseS3DeliveryConfig:
     out: DatabaseS3DeliveryConfig = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

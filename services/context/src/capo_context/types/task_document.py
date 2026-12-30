@@ -19,18 +19,6 @@ class TaskDocument(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskDocument) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["sizeBytes"] = value["size_bytes"]
-    import capo_context.types.document_content_type
-
-    out["contentType"] = capo_context.types.document_content_type.serialize_cbor(
-        value["content_type"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TaskDocument:
     out: TaskDocument = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

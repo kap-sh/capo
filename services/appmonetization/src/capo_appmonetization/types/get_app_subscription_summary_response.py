@@ -26,30 +26,6 @@ class GetAppSubscriptionSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAppSubscriptionSummaryResponse) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    import capo_appmonetization.types.subscription_summary_dimension
-
-    out["groupBy"] = (
-        capo_appmonetization.types.subscription_summary_dimension.serialize_json(
-            value["group_by"]
-        )
-    )
-    out["totalSubscribers"] = value["total_subscribers"]
-    import capo_appmonetization.types.subscription_group_list
-
-    out["groups"] = capo_appmonetization.types.subscription_group_list.serialize_json(
-        value["groups"]
-    )
-    import capo_appmonetization.types.timestamp
-
-    out["updatedAt"] = capo_appmonetization.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAppSubscriptionSummaryResponse:
     out: GetAppSubscriptionSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

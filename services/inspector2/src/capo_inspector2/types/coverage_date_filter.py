@@ -37,24 +37,3 @@ def serialize_json(value: CoverageDateFilter) -> dict:
             value["end_inclusive"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CoverageDateFilter:
-    out: CoverageDateFilter = {}  # type: ignore[typeddict-item]
-    if data.get("startInclusive") is not None:
-        import capo_inspector2.types.date_time_timestamp
-
-        out["start_inclusive"] = (
-            capo_inspector2.types.date_time_timestamp.deserialize_json(
-                data["startInclusive"]
-            )
-        )
-    if data.get("endInclusive") is not None:
-        import capo_inspector2.types.date_time_timestamp
-
-        out["end_inclusive"] = (
-            capo_inspector2.types.date_time_timestamp.deserialize_json(
-                data["endInclusive"]
-            )
-        )
-    return out

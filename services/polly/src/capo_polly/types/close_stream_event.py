@@ -17,11 +17,6 @@ def serialize_json(value: CloseStreamEvent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CloseStreamEvent:
-    out: CloseStreamEvent = {}  # type: ignore[typeddict-item]
-    return out
-
-
 def serialize_event_json(value: CloseStreamEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
@@ -31,12 +26,3 @@ def serialize_event_json(value: CloseStreamEvent) -> bytes:
     payload = b""
     payload = json.dumps(serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()
-
-
-def deserialize_event_json(message: Message) -> CloseStreamEvent:
-    headers = message.headers  # noqa: F841
-    payload = message.payload  # noqa: F841
-    out: CloseStreamEvent = {}  # type: ignore[typeddict-item]
-    if payload:
-        out = deserialize_json(json.loads(payload))
-    return out

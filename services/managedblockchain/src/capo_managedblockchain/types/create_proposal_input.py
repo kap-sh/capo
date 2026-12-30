@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_managedblockchain.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_managedblockchain.types.client_request_token_string
     import capo_managedblockchain.types.description_string
@@ -48,38 +46,5 @@ def serialize_json(value: CreateProposalInput) -> dict:
 
         out["Tags"] = capo_managedblockchain.types.input_tag_map.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateProposalInput:
-    out: CreateProposalInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    else:
-        out["client_request_token"] = ""
-    if data.get("NetworkId") is not None:
-        out["network_id"] = data["NetworkId"]
-    else:
-        out["network_id"] = ""
-    if data.get("MemberId") is not None:
-        out["member_id"] = data["MemberId"]
-    else:
-        out["member_id"] = ""
-    if data.get("Actions") is not None:
-        import capo_managedblockchain.types.proposal_actions
-
-        out["actions"] = capo_managedblockchain.types.proposal_actions.deserialize_json(
-            data["Actions"]
-        )
-    else:
-        raise DeserializationError("CreateProposalInput.actions required")
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_managedblockchain.types.input_tag_map
-
-        out["tags"] = capo_managedblockchain.types.input_tag_map.deserialize_json(
-            data["Tags"]
         )
     return out

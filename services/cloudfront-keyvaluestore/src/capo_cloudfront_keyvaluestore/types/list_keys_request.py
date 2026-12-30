@@ -21,16 +21,3 @@ class ListKeysRequest(TypedDict, closed=True):
 def serialize_json(value: ListKeysRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListKeysRequest:
-    out: ListKeysRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KvsARN") is not None:
-        out["kvs_arn"] = data["KvsARN"]
-    else:
-        out["kvs_arn"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

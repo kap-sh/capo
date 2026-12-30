@@ -40,24 +40,3 @@ def serialize_aws_json_1_0(value: ExportAttributes) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ExportAttributes:
-    out: ExportAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("ExportDukptInitialKey") is not None:
-        import capo_payment_cryptography.types.export_dukpt_initial_key
-
-        out["export_dukpt_initial_key"] = (
-            capo_payment_cryptography.types.export_dukpt_initial_key.deserialize_aws_json_1_0(
-                data["ExportDukptInitialKey"]
-            )
-        )
-    if data.get("KeyCheckValueAlgorithm") is not None:
-        import capo_payment_cryptography.types.key_check_value_algorithm
-
-        out["key_check_value_algorithm"] = (
-            capo_payment_cryptography.types.key_check_value_algorithm.deserialize_aws_json_1_0(
-                data["KeyCheckValueAlgorithm"]
-            )
-        )
-    return out

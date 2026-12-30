@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.wellarchitected#RecommendationFeedbackType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The type of feedback provided for a recommendation.</p>"""
 RecommendationFeedbackType: TypeAlias = Literal[
@@ -12,7 +12,3 @@ RecommendationFeedbackType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: RecommendationFeedbackType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> RecommendationFeedbackType:
-    return cast(RecommendationFeedbackType, data)

@@ -18,18 +18,6 @@ class SetUICustomizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetUICustomizationResponse) -> dict:
-    out: dict = {}
-    import capo_cognito_identity_provider.types.ui_customization_type
-
-    out["UICustomization"] = (
-        capo_cognito_identity_provider.types.ui_customization_type.serialize_aws_json_1_1(
-            value["ui_customization"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SetUICustomizationResponse:
     out: SetUICustomizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("UICustomization") is not None:

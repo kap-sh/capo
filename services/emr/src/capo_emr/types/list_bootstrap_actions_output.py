@@ -17,19 +17,6 @@ class ListBootstrapActionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListBootstrapActionsOutput) -> dict:
-    out: dict = {}
-    if "bootstrap_actions" in value:
-        import capo_emr.types.command_list
-
-        out["BootstrapActions"] = capo_emr.types.command_list.serialize_aws_json_1_1(
-            value["bootstrap_actions"]
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListBootstrapActionsOutput:
     out: ListBootstrapActionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("BootstrapActions") is not None:

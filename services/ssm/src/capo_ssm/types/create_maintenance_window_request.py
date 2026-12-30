@@ -82,47 +82,6 @@ def serialize_aws_json_1_1(value: CreateMaintenanceWindowRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateMaintenanceWindowRequest:
-    out: CreateMaintenanceWindowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("StartDate") is not None:
-        out["start_date"] = data["StartDate"]
-    if data.get("EndDate") is not None:
-        out["end_date"] = data["EndDate"]
-    if data.get("Schedule") is not None:
-        out["schedule"] = data["Schedule"]
-    else:
-        out["schedule"] = ""
-    if data.get("ScheduleTimezone") is not None:
-        out["schedule_timezone"] = data["ScheduleTimezone"]
-    if data.get("ScheduleOffset") is not None:
-        out["schedule_offset"] = data["ScheduleOffset"]
-    if data.get("Duration") is not None:
-        out["duration"] = data["Duration"]
-    else:
-        out["duration"] = 0
-    if data.get("Cutoff") is not None:
-        out["cutoff"] = data["Cutoff"]
-    else:
-        out["cutoff"] = 0
-    if data.get("AllowUnassociatedTargets") is not None:
-        out["allow_unassociated_targets"] = data["AllowUnassociatedTargets"]
-    else:
-        out["allow_unassociated_targets"] = False
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_ssm.types.tag_list
-
-        out["tags"] = capo_ssm.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: CreateMaintenanceWindowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

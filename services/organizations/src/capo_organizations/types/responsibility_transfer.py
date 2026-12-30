@@ -55,65 +55,6 @@ class ResponsibilityTransfer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResponsibilityTransfer) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "type" in value:
-        import capo_organizations.types.responsibility_transfer_type
-
-        out["Type"] = (
-            capo_organizations.types.responsibility_transfer_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "status" in value:
-        import capo_organizations.types.responsibility_transfer_status
-
-        out["Status"] = (
-            capo_organizations.types.responsibility_transfer_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "source" in value:
-        import capo_organizations.types.transfer_participant
-
-        out["Source"] = (
-            capo_organizations.types.transfer_participant.serialize_aws_json_1_1(
-                value["source"]
-            )
-        )
-    if "target" in value:
-        import capo_organizations.types.transfer_participant
-
-        out["Target"] = (
-            capo_organizations.types.transfer_participant.serialize_aws_json_1_1(
-                value["target"]
-            )
-        )
-    if "start_timestamp" in value:
-        import capo_organizations.types.timestamp
-
-        out["StartTimestamp"] = (
-            capo_organizations.types.timestamp.serialize_aws_json_1_1(
-                value["start_timestamp"]
-            )
-        )
-    if "end_timestamp" in value:
-        import capo_organizations.types.timestamp
-
-        out["EndTimestamp"] = capo_organizations.types.timestamp.serialize_aws_json_1_1(
-            value["end_timestamp"]
-        )
-    if "active_handshake_id" in value:
-        out["ActiveHandshakeId"] = value["active_handshake_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResponsibilityTransfer:
     out: ResponsibilityTransfer = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -11,7 +11,3 @@ VpcIDsFilter: TypeAlias = list["capo_mgn.types.vpc_id.VpcID"]
 # --- restJson1 ser/de ---
 def serialize_json(value: VpcIDsFilter) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> VpcIDsFilter:
-    return [item for item in data if item is not None]

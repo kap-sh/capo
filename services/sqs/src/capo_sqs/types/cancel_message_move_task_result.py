@@ -14,14 +14,6 @@ class CancelMessageMoveTaskResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelMessageMoveTaskResult) -> dict:
-    out: dict = {}
-    out["ApproximateNumberOfMessagesMoved"] = value.get(
-        "approximate_number_of_messages_moved", 0
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CancelMessageMoveTaskResult:
     out: CancelMessageMoveTaskResult = {}  # type: ignore[typeddict-item]
     if data.get("ApproximateNumberOfMessagesMoved") is not None:

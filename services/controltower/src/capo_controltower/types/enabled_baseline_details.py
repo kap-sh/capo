@@ -38,41 +38,6 @@ class EnabledBaselineDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledBaselineDetails) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["baselineIdentifier"] = value["baseline_identifier"]
-    if "baseline_version" in value:
-        out["baselineVersion"] = value["baseline_version"]
-    if "drift_status_summary" in value:
-        import capo_controltower.types.enabled_baseline_drift_status_summary
-
-        out["driftStatusSummary"] = (
-            capo_controltower.types.enabled_baseline_drift_status_summary.serialize_json(
-                value["drift_status_summary"]
-            )
-        )
-    out["targetIdentifier"] = value["target_identifier"]
-    if "parent_identifier" in value:
-        out["parentIdentifier"] = value["parent_identifier"]
-    import capo_controltower.types.enablement_status_summary
-
-    out["statusSummary"] = (
-        capo_controltower.types.enablement_status_summary.serialize_json(
-            value["status_summary"]
-        )
-    )
-    if "parameters" in value:
-        import capo_controltower.types.enabled_baseline_parameter_summaries
-
-        out["parameters"] = (
-            capo_controltower.types.enabled_baseline_parameter_summaries.serialize_json(
-                value["parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnabledBaselineDetails:
     out: EnabledBaselineDetails = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -16,19 +16,6 @@ class CreateAttributeGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAttributeGroupResponse) -> dict:
-    out: dict = {}
-    if "attribute_group" in value:
-        import capo_service_catalog_appregistry.types.attribute_group
-
-        out["attributeGroup"] = (
-            capo_service_catalog_appregistry.types.attribute_group.serialize_json(
-                value["attribute_group"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAttributeGroupResponse:
     out: CreateAttributeGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("attributeGroup") is not None:

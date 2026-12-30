@@ -17,12 +17,3 @@ class DeleteEventActionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteEventActionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteEventActionRequest:
-    out: DeleteEventActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventActionId") is not None:
-        out["event_action_id"] = data["EventActionId"]
-    else:
-        out["event_action_id"] = ""
-    return out

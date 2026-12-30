@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_partnercentral_account.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_partnercentral_account.types.catalog
     import capo_partnercentral_account.types.client_token
@@ -40,31 +38,4 @@ def serialize_aws_json_1_0(value: StartProfileUpdateTaskRequest) -> dict:
             value["task_details"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StartProfileUpdateTaskRequest:
-    out: StartProfileUpdateTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("TaskDetails") is not None:
-        import capo_partnercentral_account.types.task_details
-
-        out["task_details"] = (
-            capo_partnercentral_account.types.task_details.deserialize_aws_json_1_0(
-                data["TaskDetails"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartProfileUpdateTaskRequest.task_details required"
-        )
     return out

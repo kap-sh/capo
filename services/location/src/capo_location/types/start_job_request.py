@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_location.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_location.types.client_token
     import capo_location.types.iam_role_arn
@@ -67,47 +65,4 @@ def serialize_json(value: StartJobRequest) -> dict:
         import capo_location.types.tag_map
 
         out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> StartJobRequest:
-    out: StartJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Action") is not None:
-        out["action"] = data["Action"]
-    else:
-        out["action"] = ""
-    if data.get("ActionOptions") is not None:
-        import capo_location.types.job_action_options
-
-        out["action_options"] = capo_location.types.job_action_options.deserialize_json(
-            data["ActionOptions"]
-        )
-    if data.get("ExecutionRoleArn") is not None:
-        out["execution_role_arn"] = data["ExecutionRoleArn"]
-    else:
-        out["execution_role_arn"] = ""
-    if data.get("InputOptions") is not None:
-        import capo_location.types.job_input_options
-
-        out["input_options"] = capo_location.types.job_input_options.deserialize_json(
-            data["InputOptions"]
-        )
-    else:
-        raise DeserializationError("StartJobRequest.input_options required")
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("OutputOptions") is not None:
-        import capo_location.types.job_output_options
-
-        out["output_options"] = capo_location.types.job_output_options.deserialize_json(
-            data["OutputOptions"]
-        )
-    else:
-        raise DeserializationError("StartJobRequest.output_options required")
-    if data.get("Tags") is not None:
-        import capo_location.types.tag_map
-
-        out["tags"] = capo_location.types.tag_map.deserialize_json(data["Tags"])
     return out

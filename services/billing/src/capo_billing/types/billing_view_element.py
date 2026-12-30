@@ -52,69 +52,6 @@ class BillingViewElement(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillingViewElement) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "billing_view_type" in value:
-        import capo_billing.types.billing_view_type
-
-        out["billingViewType"] = (
-            capo_billing.types.billing_view_type.serialize_aws_json_1_0(
-                value["billing_view_type"]
-            )
-        )
-    if "owner_account_id" in value:
-        out["ownerAccountId"] = value["owner_account_id"]
-    if "source_account_id" in value:
-        out["sourceAccountId"] = value["source_account_id"]
-    if "data_filter_expression" in value:
-        import capo_billing.types.expression
-
-        out["dataFilterExpression"] = (
-            capo_billing.types.expression.serialize_aws_json_1_0(
-                value["data_filter_expression"]
-            )
-        )
-    if "created_at" in value:
-        import capo_billing.types._prelude.timestamp
-
-        out["createdAt"] = capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_billing.types._prelude.timestamp
-
-        out["updatedAt"] = capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    if "derived_view_count" in value:
-        out["derivedViewCount"] = value["derived_view_count"]
-    if "source_view_count" in value:
-        out["sourceViewCount"] = value["source_view_count"]
-    if "view_definition_last_updated_at" in value:
-        import capo_billing.types._prelude.timestamp
-
-        out["viewDefinitionLastUpdatedAt"] = (
-            capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["view_definition_last_updated_at"]
-            )
-        )
-    if "health_status" in value:
-        import capo_billing.types.billing_view_health_status
-
-        out["healthStatus"] = (
-            capo_billing.types.billing_view_health_status.serialize_aws_json_1_0(
-                value["health_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BillingViewElement:
     out: BillingViewElement = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

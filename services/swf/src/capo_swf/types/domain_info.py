@@ -23,21 +23,6 @@ class DomainInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DomainInfo) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_swf.types.registration_status
-
-    out["status"] = capo_swf.types.registration_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DomainInfo:
     out: DomainInfo = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

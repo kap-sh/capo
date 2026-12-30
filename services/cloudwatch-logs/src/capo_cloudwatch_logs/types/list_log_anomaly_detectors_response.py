@@ -18,21 +18,6 @@ class ListLogAnomalyDetectorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLogAnomalyDetectorsResponse) -> dict:
-    out: dict = {}
-    if "anomaly_detectors" in value:
-        import capo_cloudwatch_logs.types.anomaly_detectors
-
-        out["anomalyDetectors"] = (
-            capo_cloudwatch_logs.types.anomaly_detectors.serialize_aws_json_1_1(
-                value["anomaly_detectors"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListLogAnomalyDetectorsResponse:
     out: ListLogAnomalyDetectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("anomalyDetectors") is not None:

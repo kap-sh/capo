@@ -32,20 +32,3 @@ def serialize_json(value: ListRetrievedTracesRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListRetrievedTracesRequest:
-    out: ListRetrievedTracesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RetrievalToken") is not None:
-        out["retrieval_token"] = data["RetrievalToken"]
-    else:
-        out["retrieval_token"] = ""
-    if data.get("TraceFormat") is not None:
-        import capo_xray.types.trace_format_type
-
-        out["trace_format"] = capo_xray.types.trace_format_type.deserialize_json(
-            data["TraceFormat"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

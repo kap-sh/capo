@@ -26,26 +26,3 @@ def serialize_aws_json_1_1(value: EnablePolicyTypeRequest) -> dict:
         value["policy_type"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EnablePolicyTypeRequest:
-    out: EnablePolicyTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RootId") is not None:
-        out["root_id"] = data["RootId"]
-    else:
-        out["root_id"] = ""
-    if data.get("PolicyType") is not None:
-        import capo_organizations.types.policy_type
-
-        out["policy_type"] = (
-            capo_organizations.types.policy_type.deserialize_aws_json_1_1(
-                data["PolicyType"]
-            )
-        )
-    else:
-        import typing
-
-        out["policy_type"] = typing.cast(
-            "capo_organizations.types.policy_type.PolicyType", ""
-        )
-    return out

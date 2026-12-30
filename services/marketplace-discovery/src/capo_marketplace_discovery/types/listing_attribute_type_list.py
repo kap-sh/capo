@@ -20,18 +20,3 @@ def serialize_json(value: ListingAttributeTypeList) -> list:
             capo_marketplace_discovery.types.listing_attribute_type.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ListingAttributeTypeList:
-    import capo_marketplace_discovery.types.listing_attribute_type
-
-    out: ListingAttributeTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_marketplace_discovery.types.listing_attribute_type.deserialize_json(
-                item
-            )
-        )
-    return out

@@ -17,20 +17,6 @@ class ListConfiguredTableAssociationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConfiguredTableAssociationsOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.configured_table_association_summary_list
-
-    out["configuredTableAssociationSummaries"] = (
-        capo_cleanrooms.types.configured_table_association_summary_list.serialize_json(
-            value["configured_table_association_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListConfiguredTableAssociationsOutput:
     out: ListConfiguredTableAssociationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("configuredTableAssociationSummaries") is not None:

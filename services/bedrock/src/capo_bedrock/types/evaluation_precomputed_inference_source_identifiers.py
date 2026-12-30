@@ -11,9 +11,5 @@ EvaluationPrecomputedInferenceSourceIdentifiers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationPrecomputedInferenceSourceIdentifiers) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> EvaluationPrecomputedInferenceSourceIdentifiers:
     return [item for item in data if item is not None]

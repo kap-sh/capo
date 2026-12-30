@@ -23,29 +23,6 @@ class UtteranceBotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UtteranceBotResponse) -> dict:
-    out: dict = {}
-    if "content" in value:
-        out["content"] = value["content"]
-    if "content_type" in value:
-        import capo_lex_models_v2.types.utterance_content_type
-
-        out["contentType"] = (
-            capo_lex_models_v2.types.utterance_content_type.serialize_json(
-                value["content_type"]
-            )
-        )
-    if "image_response_card" in value:
-        import capo_lex_models_v2.types.image_response_card
-
-        out["imageResponseCard"] = (
-            capo_lex_models_v2.types.image_response_card.serialize_json(
-                value["image_response_card"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UtteranceBotResponse:
     out: UtteranceBotResponse = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:

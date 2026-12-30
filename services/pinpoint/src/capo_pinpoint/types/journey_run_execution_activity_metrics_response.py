@@ -27,29 +27,6 @@ class JourneyRunExecutionActivityMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JourneyRunExecutionActivityMetricsResponse) -> dict:
-    out: dict = {}
-    if "activity_type" in value:
-        out["ActivityType"] = value["activity_type"]
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "journey_activity_id" in value:
-        out["JourneyActivityId"] = value["journey_activity_id"]
-    if "journey_id" in value:
-        out["JourneyId"] = value["journey_id"]
-    if "last_evaluated_time" in value:
-        out["LastEvaluatedTime"] = value["last_evaluated_time"]
-    if "metrics" in value:
-        import capo_pinpoint.types.map_of__string
-
-        out["Metrics"] = capo_pinpoint.types.map_of__string.serialize_json(
-            value["metrics"]
-        )
-    if "run_id" in value:
-        out["RunId"] = value["run_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> JourneyRunExecutionActivityMetricsResponse:
     out: JourneyRunExecutionActivityMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ActivityType") is not None:

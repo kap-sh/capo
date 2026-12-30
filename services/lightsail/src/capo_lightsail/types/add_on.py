@@ -25,23 +25,6 @@ class AddOn(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddOn) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "snapshot_time_of_day" in value:
-        out["snapshotTimeOfDay"] = value["snapshot_time_of_day"]
-    if "next_snapshot_time_of_day" in value:
-        out["nextSnapshotTimeOfDay"] = value["next_snapshot_time_of_day"]
-    if "threshold" in value:
-        out["threshold"] = value["threshold"]
-    if "duration" in value:
-        out["duration"] = value["duration"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AddOn:
     out: AddOn = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -39,24 +39,3 @@ def serialize_json(value: SearchResourcesBucketCriteria) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SearchResourcesBucketCriteria:
-    out: SearchResourcesBucketCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("excludes") is not None:
-        import capo_macie2.types.search_resources_criteria_block
-
-        out["excludes"] = (
-            capo_macie2.types.search_resources_criteria_block.deserialize_json(
-                data["excludes"]
-            )
-        )
-    if data.get("includes") is not None:
-        import capo_macie2.types.search_resources_criteria_block
-
-        out["includes"] = (
-            capo_macie2.types.search_resources_criteria_block.deserialize_json(
-                data["includes"]
-            )
-        )
-    return out

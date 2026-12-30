@@ -14,13 +14,6 @@ class CreateEnvironmentEC2Result(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEnvironmentEC2Result) -> dict:
-    out: dict = {}
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateEnvironmentEC2Result:
     out: CreateEnvironmentEC2Result = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:

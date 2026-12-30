@@ -48,59 +48,6 @@ class GetModelVersionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetModelVersionResult) -> dict:
-    out: dict = {}
-    if "model_id" in value:
-        out["modelId"] = value["model_id"]
-    if "model_type" in value:
-        import capo_frauddetector.types.model_type_enum
-
-        out["modelType"] = (
-            capo_frauddetector.types.model_type_enum.serialize_aws_json_1_1(
-                value["model_type"]
-            )
-        )
-    if "model_version_number" in value:
-        out["modelVersionNumber"] = value["model_version_number"]
-    if "training_data_source" in value:
-        import capo_frauddetector.types.training_data_source_enum
-
-        out["trainingDataSource"] = (
-            capo_frauddetector.types.training_data_source_enum.serialize_aws_json_1_1(
-                value["training_data_source"]
-            )
-        )
-    if "training_data_schema" in value:
-        import capo_frauddetector.types.training_data_schema
-
-        out["trainingDataSchema"] = (
-            capo_frauddetector.types.training_data_schema.serialize_aws_json_1_1(
-                value["training_data_schema"]
-            )
-        )
-    if "external_events_detail" in value:
-        import capo_frauddetector.types.external_events_detail
-
-        out["externalEventsDetail"] = (
-            capo_frauddetector.types.external_events_detail.serialize_aws_json_1_1(
-                value["external_events_detail"]
-            )
-        )
-    if "ingested_events_detail" in value:
-        import capo_frauddetector.types.ingested_events_detail
-
-        out["ingestedEventsDetail"] = (
-            capo_frauddetector.types.ingested_events_detail.serialize_aws_json_1_1(
-                value["ingested_events_detail"]
-            )
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetModelVersionResult:
     out: GetModelVersionResult = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:

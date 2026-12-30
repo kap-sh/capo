@@ -37,31 +37,3 @@ def serialize_json(value: AgenticRetrieveRerankingConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AgenticRetrieveRerankingConfiguration:
-    out: AgenticRetrieveRerankingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_reranking_configuration_type
-
-        out["type"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_reranking_configuration_type.deserialize_json(
-                data["type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock_agent_runtime.types.agentic_retrieve_reranking_configuration_type.AgenticRetrieveRerankingConfigurationType",
-            "",
-        )
-    if data.get("bedrockRerankingConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_bedrock_reranking_configuration
-
-        out["bedrock_reranking_configuration"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_bedrock_reranking_configuration.deserialize_json(
-                data["bedrockRerankingConfiguration"]
-            )
-        )
-    return out

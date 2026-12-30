@@ -29,28 +29,3 @@ def serialize_json(value: UpdateResourcePermissionsRequest) -> dict:
     )
     out["CustomerManagedRoleArn"] = value["customer_managed_role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateResourcePermissionsRequest:
-    out: UpdateResourcePermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("RoleType") is not None:
-        import capo_quicksight.types.service_role_type
-
-        out["role_type"] = capo_quicksight.types.service_role_type.deserialize_json(
-            data["RoleType"]
-        )
-    else:
-        import typing
-
-        out["role_type"] = typing.cast(
-            "capo_quicksight.types.service_role_type.ServiceRoleType", ""
-        )
-    if data.get("CustomerManagedRoleArn") is not None:
-        out["customer_managed_role_arn"] = data["CustomerManagedRoleArn"]
-    else:
-        out["customer_managed_role_arn"] = ""
-    return out

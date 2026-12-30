@@ -17,21 +17,6 @@ class InheritedAllowedResultReceivers(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InheritedAllowedResultReceivers) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.account_id_list
-
-    out["value"] = capo_cleanrooms.types.account_id_list.serialize_json(value["value"])
-    import capo_cleanrooms.types.inherited_allowed_result_receivers_source_list
-
-    out["sources"] = (
-        capo_cleanrooms.types.inherited_allowed_result_receivers_source_list.serialize_json(
-            value["sources"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> InheritedAllowedResultReceivers:
     out: InheritedAllowedResultReceivers = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:

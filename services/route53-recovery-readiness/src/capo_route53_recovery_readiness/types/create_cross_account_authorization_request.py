@@ -21,10 +21,3 @@ def serialize_json(value: CreateCrossAccountAuthorizationRequest) -> dict:
     if "cross_account_authorization" in value:
         out["crossAccountAuthorization"] = value["cross_account_authorization"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateCrossAccountAuthorizationRequest:
-    out: CreateCrossAccountAuthorizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("crossAccountAuthorization") is not None:
-        out["cross_account_authorization"] = data["crossAccountAuthorization"]
-    return out

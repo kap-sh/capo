@@ -32,41 +32,6 @@ class GetBulkDeploymentStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBulkDeploymentStatusResponse) -> dict:
-    out: dict = {}
-    if "bulk_deployment_metrics" in value:
-        import capo_greengrass.types.bulk_deployment_metrics
-
-        out["BulkDeploymentMetrics"] = (
-            capo_greengrass.types.bulk_deployment_metrics.serialize_json(
-                value["bulk_deployment_metrics"]
-            )
-        )
-    if "bulk_deployment_status" in value:
-        import capo_greengrass.types.bulk_deployment_status
-
-        out["BulkDeploymentStatus"] = (
-            capo_greengrass.types.bulk_deployment_status.serialize_json(
-                value["bulk_deployment_status"]
-            )
-        )
-    if "created_at" in value:
-        out["CreatedAt"] = value["created_at"]
-    if "error_details" in value:
-        import capo_greengrass.types.error_details
-
-        out["ErrorDetails"] = capo_greengrass.types.error_details.serialize_json(
-            value["error_details"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "tags" in value:
-        import capo_greengrass.types.tags
-
-        out["tags"] = capo_greengrass.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetBulkDeploymentStatusResponse:
     out: GetBulkDeploymentStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("BulkDeploymentMetrics") is not None:

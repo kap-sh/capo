@@ -21,22 +21,6 @@ class ReservedDBInstancesOfferingMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ReservedDBInstancesOfferingMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "reserved_db_instances_offerings" in value:
-        import capo_rds.types.reserved_db_instances_offering_list
-
-        capo_rds.types.reserved_db_instances_offering_list.serialize_query(
-            value["reserved_db_instances_offerings"],
-            pairs,
-            f"{key_prefix}ReservedDBInstancesOfferings",
-        )
-
-
 def deserialize_query(el: Element) -> ReservedDBInstancesOfferingMessage:
     out: ReservedDBInstancesOfferingMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

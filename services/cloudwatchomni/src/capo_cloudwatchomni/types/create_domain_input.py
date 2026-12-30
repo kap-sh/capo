@@ -54,36 +54,3 @@ def serialize_cbor(value: CreateDomainInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_cbor(data: dict) -> CreateDomainInput:
-    out: CreateDomainInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("identityProviders") is not None:
-        import capo_cloudwatchomni.types.identity_provider_list
-
-        out["identity_providers"] = (
-            capo_cloudwatchomni.types.identity_provider_list.deserialize_cbor(
-                data["identityProviders"]
-            )
-        )
-    else:
-        out["identity_providers"] = []
-    if data.get("identityProviderConfiguration") is not None:
-        import capo_cloudwatchomni.types.identity_provider_configuration
-
-        out["identity_provider_configuration"] = (
-            capo_cloudwatchomni.types.identity_provider_configuration.deserialize_cbor(
-                data["identityProviderConfiguration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_cloudwatchomni.types.tag_map
-
-        out["tags"] = capo_cloudwatchomni.types.tag_map.deserialize_cbor(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

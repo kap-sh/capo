@@ -11,20 +11,6 @@ IntegrationList: TypeAlias = list["capo_elasticache.types.integration.Integratio
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: IntegrationList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.integration
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.integration.serialize_query(
-            item, pairs, f"{prefix}.Integration.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> IntegrationList:
     import capo_elasticache.types.integration
 
@@ -32,18 +18,6 @@ def deserialize_query(el: Element) -> IntegrationList:
     for child in el.findall("Integration"):
         out.append(capo_elasticache.types.integration.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: IntegrationList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.integration
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.integration.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> IntegrationList:

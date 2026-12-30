@@ -17,12 +17,3 @@ class DeleteExportRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteExportRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteExportRequest:
-    out: DeleteExportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("exportId") is not None:
-        out["export_id"] = data["exportId"]
-    else:
-        out["export_id"] = ""
-    return out

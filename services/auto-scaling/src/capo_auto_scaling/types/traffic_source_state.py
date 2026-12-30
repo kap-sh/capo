@@ -31,20 +31,6 @@ class TrafficSourceState(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TrafficSourceState, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "traffic_source" in value:
-        pairs.append((f"{key_prefix}TrafficSource", str(value["traffic_source"])))
-    if "state" in value:
-        pairs.append((f"{key_prefix}State", str(value["state"])))
-    if "identifier" in value:
-        pairs.append((f"{key_prefix}Identifier", str(value["identifier"])))
-    if "type" in value:
-        pairs.append((f"{key_prefix}Type", str(value["type"])))
-
-
 def deserialize_query(el: Element) -> TrafficSourceState:
     out: TrafficSourceState = {}  # type: ignore[typeddict-item]
     child_traffic_source = el.find("TrafficSource")

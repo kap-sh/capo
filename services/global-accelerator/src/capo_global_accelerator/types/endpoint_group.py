@@ -60,57 +60,6 @@ class EndpointGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointGroup) -> dict:
-    out: dict = {}
-    if "endpoint_group_arn" in value:
-        out["EndpointGroupArn"] = value["endpoint_group_arn"]
-    if "endpoint_group_region" in value:
-        out["EndpointGroupRegion"] = value["endpoint_group_region"]
-    if "endpoint_descriptions" in value:
-        import capo_global_accelerator.types.endpoint_descriptions
-
-        out["EndpointDescriptions"] = (
-            capo_global_accelerator.types.endpoint_descriptions.serialize_aws_json_1_1(
-                value["endpoint_descriptions"]
-            )
-        )
-    if "traffic_dial_percentage" in value:
-        out["TrafficDialPercentage"] = (
-            "NaN"
-            if value["traffic_dial_percentage"] != value["traffic_dial_percentage"]
-            else "Infinity"
-            if value["traffic_dial_percentage"] == float("inf")
-            else "-Infinity"
-            if value["traffic_dial_percentage"] == float("-inf")
-            else value["traffic_dial_percentage"]
-        )
-    if "health_check_port" in value:
-        out["HealthCheckPort"] = value["health_check_port"]
-    if "health_check_protocol" in value:
-        import capo_global_accelerator.types.health_check_protocol
-
-        out["HealthCheckProtocol"] = (
-            capo_global_accelerator.types.health_check_protocol.serialize_aws_json_1_1(
-                value["health_check_protocol"]
-            )
-        )
-    if "health_check_path" in value:
-        out["HealthCheckPath"] = value["health_check_path"]
-    if "health_check_interval_seconds" in value:
-        out["HealthCheckIntervalSeconds"] = value["health_check_interval_seconds"]
-    if "threshold_count" in value:
-        out["ThresholdCount"] = value["threshold_count"]
-    if "port_overrides" in value:
-        import capo_global_accelerator.types.port_overrides
-
-        out["PortOverrides"] = (
-            capo_global_accelerator.types.port_overrides.serialize_aws_json_1_1(
-                value["port_overrides"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EndpointGroup:
     out: EndpointGroup = {}  # type: ignore[typeddict-item]
     if data.get("EndpointGroupArn") is not None:

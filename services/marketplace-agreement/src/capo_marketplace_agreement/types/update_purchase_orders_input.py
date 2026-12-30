@@ -26,21 +26,6 @@ def serialize_aws_json_1_0(value: UpdatePurchaseOrdersInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdatePurchaseOrdersInput:
-    out: UpdatePurchaseOrdersInput = {}  # type: ignore[typeddict-item]
-    if data.get("purchaseOrders") is not None:
-        import capo_marketplace_agreement.types.purchase_orders
-
-        out["purchase_orders"] = (
-            capo_marketplace_agreement.types.purchase_orders.deserialize_aws_json_1_0(
-                data["purchaseOrders"]
-            )
-        )
-    else:
-        out["purchase_orders"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdatePurchaseOrdersInput) -> dict:
     out: dict = {}
@@ -51,19 +36,4 @@ def serialize_cbor(value: UpdatePurchaseOrdersInput) -> dict:
             value["purchase_orders"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdatePurchaseOrdersInput:
-    out: UpdatePurchaseOrdersInput = {}  # type: ignore[typeddict-item]
-    if data.get("purchaseOrders") is not None:
-        import capo_marketplace_agreement.types.purchase_orders
-
-        out["purchase_orders"] = (
-            capo_marketplace_agreement.types.purchase_orders.deserialize_cbor(
-                data["purchaseOrders"]
-            )
-        )
-    else:
-        out["purchase_orders"] = []
     return out

@@ -22,18 +22,3 @@ def serialize_json(value: ListGroupingStatusesFilterList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> ListGroupingStatusesFilterList:
-    import capo_resource_groups.types.list_grouping_statuses_filter
-
-    out: ListGroupingStatusesFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_resource_groups.types.list_grouping_statuses_filter.deserialize_json(
-                item
-            )
-        )
-    return out

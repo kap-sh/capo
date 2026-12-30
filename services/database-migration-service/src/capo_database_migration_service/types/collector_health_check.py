@@ -29,27 +29,6 @@ class CollectorHealthCheck(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CollectorHealthCheck) -> dict:
-    out: dict = {}
-    if "collector_status" in value:
-        import capo_database_migration_service.types.collector_status
-
-        out["CollectorStatus"] = (
-            capo_database_migration_service.types.collector_status.serialize_aws_json_1_1(
-                value["collector_status"]
-            )
-        )
-    if "local_collector_s3_access" in value:
-        out["LocalCollectorS3Access"] = value["local_collector_s3_access"]
-    if "web_collector_s3_access" in value:
-        out["WebCollectorS3Access"] = value["web_collector_s3_access"]
-    if "web_collector_granted_role_based_access" in value:
-        out["WebCollectorGrantedRoleBasedAccess"] = value[
-            "web_collector_granted_role_based_access"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CollectorHealthCheck:
     out: CollectorHealthCheck = {}  # type: ignore[typeddict-item]
     if data.get("CollectorStatus") is not None:

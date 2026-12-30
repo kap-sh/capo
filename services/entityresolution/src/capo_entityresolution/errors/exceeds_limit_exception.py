@@ -20,17 +20,6 @@ class ExceedsLimitException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExceedsLimitException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "quota_name" in value:
-        out["quotaName"] = value["quota_name"]
-    if "quota_value" in value:
-        out["quotaValue"] = value["quota_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExceedsLimitException_:
     out: ExceedsLimitException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

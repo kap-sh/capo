@@ -21,21 +21,6 @@ class DescribeMatchmakingConfigurationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMatchmakingConfigurationsOutput) -> dict:
-    out: dict = {}
-    if "configurations" in value:
-        import capo_gamelift.types.matchmaking_configuration_list
-
-        out["Configurations"] = (
-            capo_gamelift.types.matchmaking_configuration_list.serialize_aws_json_1_1(
-                value["configurations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeMatchmakingConfigurationsOutput:
     out: DescribeMatchmakingConfigurationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Configurations") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMatchmakingConfigurationsOut
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeMatchmakingConfigurationsOutput) -> dict:
-    out: dict = {}
-    if "configurations" in value:
-        import capo_gamelift.types.matchmaking_configuration_list
-
-        out["Configurations"] = (
-            capo_gamelift.types.matchmaking_configuration_list.serialize_cbor(
-                value["configurations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeMatchmakingConfigurationsOutput:
     out: DescribeMatchmakingConfigurationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Configurations") is not None:

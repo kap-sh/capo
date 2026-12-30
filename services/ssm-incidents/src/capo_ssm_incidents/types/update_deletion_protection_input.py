@@ -26,18 +26,3 @@ def serialize_json(value: UpdateDeletionProtectionInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDeletionProtectionInput:
-    out: UpdateDeletionProtectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("deletionProtected") is not None:
-        out["deletion_protected"] = data["deletionProtected"]
-    else:
-        out["deletion_protected"] = False
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

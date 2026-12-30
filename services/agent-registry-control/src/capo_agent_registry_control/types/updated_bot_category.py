@@ -27,16 +27,3 @@ def serialize_json(value: UpdatedBotCategory) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatedBotCategory:
-    out: UpdatedBotCategory = {}  # type: ignore[typeddict-item]
-    if data.get("optionalValue") is not None:
-        import capo_agent_registry_control.types.bot_category
-
-        out["optional_value"] = (
-            capo_agent_registry_control.types.bot_category.deserialize_json(
-                data["optionalValue"]
-            )
-        )
-    return out

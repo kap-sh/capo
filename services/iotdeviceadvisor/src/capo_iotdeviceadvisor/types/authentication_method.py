@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotdeviceadvisor#AuthenticationMethod``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AuthenticationMethod: TypeAlias = Literal[
     "X509ClientCertificate",
@@ -11,7 +11,3 @@ AuthenticationMethod: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AuthenticationMethod) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AuthenticationMethod:
-    return cast(AuthenticationMethod, data)

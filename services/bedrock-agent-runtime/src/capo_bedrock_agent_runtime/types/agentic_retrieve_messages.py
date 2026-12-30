@@ -24,21 +24,6 @@ def serialize_json(value: AgenticRetrieveMessages) -> list:
     return out
 
 
-def deserialize_json(data: list) -> AgenticRetrieveMessages:
-    import capo_bedrock_agent_runtime.types.agentic_retrieve_message
-
-    out: AgenticRetrieveMessages = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agent_runtime.types.agentic_retrieve_message.deserialize_json(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AgenticRetrieveMessages) -> list[Any]:
     import capo_bedrock_agent_runtime.types.agentic_retrieve_message
 

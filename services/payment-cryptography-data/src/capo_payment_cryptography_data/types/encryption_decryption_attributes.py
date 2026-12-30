@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_payment_cryptography_data.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_payment_cryptography_data.types._unknown import UnknownUnionMember
@@ -110,66 +109,6 @@ def serialize_json(value: EncryptionDecryptionAttributes) -> dict:
         }
     else:
         raise SerializationError("EncryptionDecryptionAttributes: no variant present")
-
-
-def deserialize_json(data: dict) -> EncryptionDecryptionAttributes:
-    if data.get("Symmetric") is not None:
-        import capo_payment_cryptography_data.types.symmetric_encryption_attributes
-
-        return {
-            "Symmetric": capo_payment_cryptography_data.types.symmetric_encryption_attributes.deserialize_json(
-                data["Symmetric"]
-            )
-        }
-    elif data.get("Asymmetric") is not None:
-        import capo_payment_cryptography_data.types.asymmetric_encryption_attributes
-
-        return {
-            "Asymmetric": capo_payment_cryptography_data.types.asymmetric_encryption_attributes.deserialize_json(
-                data["Asymmetric"]
-            )
-        }
-    elif data.get("Dukpt") is not None:
-        import capo_payment_cryptography_data.types.dukpt_encryption_attributes
-
-        return {
-            "Dukpt": capo_payment_cryptography_data.types.dukpt_encryption_attributes.deserialize_json(
-                data["Dukpt"]
-            )
-        }
-    elif data.get("Emv") is not None:
-        import capo_payment_cryptography_data.types.emv_encryption_attributes
-
-        return {
-            "Emv": capo_payment_cryptography_data.types.emv_encryption_attributes.deserialize_json(
-                data["Emv"]
-            )
-        }
-    elif data.get("ZkaEncrypt") is not None:
-        import capo_payment_cryptography_data.types.zka_encrypt_attributes
-
-        return {
-            "ZkaEncrypt": capo_payment_cryptography_data.types.zka_encrypt_attributes.deserialize_json(
-                data["ZkaEncrypt"]
-            )
-        }
-    elif data.get("ZkaDecrypt") is not None:
-        import capo_payment_cryptography_data.types.zka_decrypt_attributes
-
-        return {
-            "ZkaDecrypt": capo_payment_cryptography_data.types.zka_decrypt_attributes.deserialize_json(
-                data["ZkaDecrypt"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "EncryptionDecryptionAttributes: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: EncryptionDecryptionAttributes) -> dict[str, Any]:

@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: UpdateVTLDeviceTypeInput) -> dict:
     out["VTLDeviceARN"] = value["vtl_device_arn"]
     out["DeviceType"] = value["device_type"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateVTLDeviceTypeInput:
-    out: UpdateVTLDeviceTypeInput = {}  # type: ignore[typeddict-item]
-    if data.get("VTLDeviceARN") is not None:
-        out["vtl_device_arn"] = data["VTLDeviceARN"]
-    else:
-        out["vtl_device_arn"] = ""
-    if data.get("DeviceType") is not None:
-        out["device_type"] = data["DeviceType"]
-    else:
-        out["device_type"] = ""
-    return out

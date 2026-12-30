@@ -17,15 +17,6 @@ class CreateUploadUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUploadUrlResponse) -> dict:
-    out: dict = {}
-    if "import_id" in value:
-        out["importId"] = value["import_id"]
-    if "upload_url" in value:
-        out["uploadUrl"] = value["upload_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateUploadUrlResponse:
     out: CreateUploadUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("importId") is not None:

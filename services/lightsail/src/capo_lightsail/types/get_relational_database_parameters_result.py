@@ -19,21 +19,6 @@ class GetRelationalDatabaseParametersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRelationalDatabaseParametersResult) -> dict:
-    out: dict = {}
-    if "parameters" in value:
-        import capo_lightsail.types.relational_database_parameter_list
-
-        out["parameters"] = (
-            capo_lightsail.types.relational_database_parameter_list.serialize_aws_json_1_1(
-                value["parameters"]
-            )
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseParametersResult:
     out: GetRelationalDatabaseParametersResult = {}  # type: ignore[typeddict-item]
     if data.get("parameters") is not None:

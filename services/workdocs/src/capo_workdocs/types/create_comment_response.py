@@ -14,15 +14,6 @@ class CreateCommentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCommentResponse) -> dict:
-    out: dict = {}
-    if "comment" in value:
-        import capo_workdocs.types.comment
-
-        out["Comment"] = capo_workdocs.types.comment.serialize_json(value["comment"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCommentResponse:
     out: CreateCommentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Comment") is not None:

@@ -11,17 +11,6 @@ TestGridProjects: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestGridProjects) -> list:
-    import capo_device_farm.types.test_grid_project
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_device_farm.types.test_grid_project.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> TestGridProjects:
     import capo_device_farm.types.test_grid_project
 

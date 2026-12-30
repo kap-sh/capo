@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore._protocol.eventstream import HeaderValue, Message
+from capo_bedrock_agentcore._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_bedrock_agentcore.types.harness_content_block_delta
@@ -19,19 +19,6 @@ class HarnessContentBlockDeltaEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessContentBlockDeltaEvent) -> dict:
-    out: dict = {}
-    out["contentBlockIndex"] = value["content_block_index"]
-    import capo_bedrock_agentcore.types.harness_content_block_delta
-
-    out["delta"] = (
-        capo_bedrock_agentcore.types.harness_content_block_delta.serialize_json(
-            value["delta"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> HarnessContentBlockDeltaEvent:
     out: HarnessContentBlockDeltaEvent = {}  # type: ignore[typeddict-item]
     if data.get("contentBlockIndex") is not None:
@@ -49,17 +36,6 @@ def deserialize_json(data: dict) -> HarnessContentBlockDeltaEvent:
     else:
         out["delta"] = {"$unknown": {"name": ""}}
     return out
-
-
-def serialize_event_json(value: HarnessContentBlockDeltaEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "contentBlockDelta",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> HarnessContentBlockDeltaEvent:

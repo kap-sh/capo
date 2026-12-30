@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.georoutes#MatchingStrategy``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 MatchingStrategy: TypeAlias = Literal[
     "MatchAny",
@@ -11,7 +11,3 @@ MatchingStrategy: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: MatchingStrategy) -> str:
     return value
-
-
-def deserialize_json(data: str) -> MatchingStrategy:
-    return cast(MatchingStrategy, data)

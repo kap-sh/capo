@@ -17,15 +17,6 @@ class ErrorInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ErrorInfo) -> dict:
-    out: dict = {}
-    if "cause" in value:
-        out["cause"] = value["cause"]
-    if "details" in value:
-        out["details"] = value["details"]
-    return out
-
-
 def deserialize_json(data: dict) -> ErrorInfo:
     out: ErrorInfo = {}  # type: ignore[typeddict-item]
     if data.get("cause") is not None:

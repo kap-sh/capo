@@ -20,16 +20,3 @@ def serialize_json(value: InstanceIdFilter) -> dict:
     out["value"] = value["value"]
     out["operator"] = value["operator"]
     return out
-
-
-def deserialize_json(data: dict) -> InstanceIdFilter:
-    out: InstanceIdFilter = {}  # type: ignore[typeddict-item]
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    else:
-        out["value"] = ""
-    if data.get("operator") is not None:
-        out["operator"] = data["operator"]
-    else:
-        out["operator"] = ""
-    return out

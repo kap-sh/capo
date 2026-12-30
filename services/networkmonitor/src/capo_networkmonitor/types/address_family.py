@@ -9,9 +9,5 @@ AddressFamily: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddressFamily) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AddressFamily:
     return cast(AddressFamily, data)

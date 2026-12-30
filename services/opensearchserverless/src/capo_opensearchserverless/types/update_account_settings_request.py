@@ -26,16 +26,3 @@ def serialize_aws_json_1_0(value: UpdateAccountSettingsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateAccountSettingsRequest:
-    out: UpdateAccountSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("capacityLimits") is not None:
-        import capo_opensearchserverless.types.capacity_limits
-
-        out["capacity_limits"] = (
-            capo_opensearchserverless.types.capacity_limits.deserialize_aws_json_1_0(
-                data["capacityLimits"]
-            )
-        )
-    return out

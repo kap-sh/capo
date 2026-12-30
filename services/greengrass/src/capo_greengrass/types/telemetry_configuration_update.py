@@ -23,14 +23,3 @@ def serialize_json(value: TelemetryConfigurationUpdate) -> dict:
             value["telemetry"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> TelemetryConfigurationUpdate:
-    out: TelemetryConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Telemetry") is not None:
-        import capo_greengrass.types.telemetry
-
-        out["telemetry"] = capo_greengrass.types.telemetry.deserialize_json(
-            data["Telemetry"]
-        )
-    return out

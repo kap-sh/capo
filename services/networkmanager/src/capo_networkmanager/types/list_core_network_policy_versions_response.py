@@ -19,21 +19,6 @@ class ListCoreNetworkPolicyVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCoreNetworkPolicyVersionsResponse) -> dict:
-    out: dict = {}
-    if "core_network_policy_versions" in value:
-        import capo_networkmanager.types.core_network_policy_version_list
-
-        out["CoreNetworkPolicyVersions"] = (
-            capo_networkmanager.types.core_network_policy_version_list.serialize_json(
-                value["core_network_policy_versions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCoreNetworkPolicyVersionsResponse:
     out: ListCoreNetworkPolicyVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkPolicyVersions") is not None:

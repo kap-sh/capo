@@ -23,12 +23,3 @@ def serialize_json(value: StageKey) -> dict:
     if "stage_name" in value:
         out["stageName"] = value["stage_name"]
     return out
-
-
-def deserialize_json(data: dict) -> StageKey:
-    out: StageKey = {}  # type: ignore[typeddict-item]
-    if data.get("restApiId") is not None:
-        out["rest_api_id"] = data["restApiId"]
-    if data.get("stageName") is not None:
-        out["stage_name"] = data["stageName"]
-    return out

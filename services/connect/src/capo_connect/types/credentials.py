@@ -21,27 +21,6 @@ class Credentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Credentials) -> dict:
-    out: dict = {}
-    if "access_token" in value:
-        out["AccessToken"] = value["access_token"]
-    if "access_token_expiration" in value:
-        import capo_connect.types.timestamp
-
-        out["AccessTokenExpiration"] = capo_connect.types.timestamp.serialize_json(
-            value["access_token_expiration"]
-        )
-    if "refresh_token" in value:
-        out["RefreshToken"] = value["refresh_token"]
-    if "refresh_token_expiration" in value:
-        import capo_connect.types.timestamp
-
-        out["RefreshTokenExpiration"] = capo_connect.types.timestamp.serialize_json(
-            value["refresh_token_expiration"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Credentials:
     out: Credentials = {}  # type: ignore[typeddict-item]
     if data.get("AccessToken") is not None:

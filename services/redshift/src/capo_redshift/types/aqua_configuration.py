@@ -21,26 +21,6 @@ class AquaConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AquaConfiguration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "aqua_status" in value:
-        import capo_redshift.types.aqua_status
-
-        capo_redshift.types.aqua_status.serialize_query(
-            value["aqua_status"], pairs, f"{key_prefix}AquaStatus"
-        )
-    if "aqua_configuration_status" in value:
-        import capo_redshift.types.aqua_configuration_status
-
-        capo_redshift.types.aqua_configuration_status.serialize_query(
-            value["aqua_configuration_status"],
-            pairs,
-            f"{key_prefix}AquaConfigurationStatus",
-        )
-
-
 def deserialize_query(el: Element) -> AquaConfiguration:
     out: AquaConfiguration = {}  # type: ignore[typeddict-item]
     child_aqua_status = el.find("AquaStatus")

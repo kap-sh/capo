@@ -14,13 +14,6 @@ class RLSProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RLSProperties) -> dict:
-    out: dict = {}
-    if "default_rls_policy" in value:
-        out["DefaultRLSPolicy"] = value["default_rls_policy"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RLSProperties:
     out: RLSProperties = {}  # type: ignore[typeddict-item]
     if data.get("DefaultRLSPolicy") is not None:

@@ -40,57 +40,6 @@ class DescribeBudgetSpendResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBudgetSpendResponse) -> dict:
-    out: dict = {}
-    if "budget_limit" in value:
-        import capo_budgets.types.spend
-
-        out["BudgetLimit"] = capo_budgets.types.spend.serialize_aws_json_1_1(
-            value["budget_limit"]
-        )
-    if "budget_limit_dimensions" in value:
-        import capo_budgets.types.budget_limit_dimensions
-
-        out["BudgetLimitDimensions"] = (
-            capo_budgets.types.budget_limit_dimensions.serialize_aws_json_1_1(
-                value["budget_limit_dimensions"]
-            )
-        )
-    if "group_definitions" in value:
-        import capo_budgets.types.group_definitions
-
-        out["GroupDefinitions"] = (
-            capo_budgets.types.group_definitions.serialize_aws_json_1_1(
-                value["group_definitions"]
-            )
-        )
-    if "spend_by_group" in value:
-        import capo_budgets.types.spend_group_list
-
-        out["SpendByGroup"] = (
-            capo_budgets.types.spend_group_list.serialize_aws_json_1_1(
-                value["spend_by_group"]
-            )
-        )
-    if "time_period" in value:
-        import capo_budgets.types.time_period
-
-        out["TimePeriod"] = capo_budgets.types.time_period.serialize_aws_json_1_1(
-            value["time_period"]
-        )
-    if "last_updated_time" in value:
-        import capo_budgets.types.generic_timestamp
-
-        out["LastUpdatedTime"] = (
-            capo_budgets.types.generic_timestamp.serialize_aws_json_1_1(
-                value["last_updated_time"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetSpendResponse:
     out: DescribeBudgetSpendResponse = {}  # type: ignore[typeddict-item]
     if data.get("BudgetLimit") is not None:

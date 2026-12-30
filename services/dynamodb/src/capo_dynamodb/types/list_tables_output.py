@@ -17,19 +17,6 @@ class ListTablesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListTablesOutput) -> dict:
-    out: dict = {}
-    if "table_names" in value:
-        import capo_dynamodb.types.table_name_list
-
-        out["TableNames"] = capo_dynamodb.types.table_name_list.serialize_aws_json_1_0(
-            value["table_names"]
-        )
-    if "last_evaluated_table_name" in value:
-        out["LastEvaluatedTableName"] = value["last_evaluated_table_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListTablesOutput:
     out: ListTablesOutput = {}  # type: ignore[typeddict-item]
     if data.get("TableNames") is not None:

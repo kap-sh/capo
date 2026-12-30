@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: AddOnRequestList) -> list:
     for item in value:
         out.append(capo_lightsail.types.add_on_request.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> AddOnRequestList:
-    import capo_lightsail.types.add_on_request
-
-    out: AddOnRequestList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_lightsail.types.add_on_request.deserialize_aws_json_1_1(item))
-    return out

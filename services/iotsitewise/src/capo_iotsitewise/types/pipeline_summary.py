@@ -33,31 +33,6 @@ class PipelineSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineSummary) -> dict:
-    out: dict = {}
-    out["pipelineName"] = value["pipeline_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["pipelineArn"] = value["pipeline_arn"]
-    out["version"] = value["version"]
-    import capo_iotsitewise.types.resource_status
-
-    out["status"] = capo_iotsitewise.types.resource_status.serialize_json(
-        value["status"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["createdAt"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["updatedAt"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PipelineSummary:
     out: PipelineSummary = {}  # type: ignore[typeddict-item]
     if data.get("pipelineName") is not None:

@@ -17,18 +17,6 @@ class ListFieldOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFieldOptionsResponse) -> dict:
-    out: dict = {}
-    import capo_connectcases.types.field_options_list
-
-    out["options"] = capo_connectcases.types.field_options_list.serialize_json(
-        value["options"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFieldOptionsResponse:
     out: ListFieldOptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("options") is not None:

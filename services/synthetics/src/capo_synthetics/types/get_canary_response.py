@@ -14,15 +14,6 @@ class GetCanaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCanaryResponse) -> dict:
-    out: dict = {}
-    if "canary" in value:
-        import capo_synthetics.types.canary
-
-        out["Canary"] = capo_synthetics.types.canary.serialize_json(value["canary"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetCanaryResponse:
     out: GetCanaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Canary") is not None:

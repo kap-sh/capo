@@ -19,21 +19,6 @@ class ListDataflowEndpointGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataflowEndpointGroupsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "dataflow_endpoint_group_list" in value:
-        import capo_groundstation.types.dataflow_endpoint_group_list
-
-        out["dataflowEndpointGroupList"] = (
-            capo_groundstation.types.dataflow_endpoint_group_list.serialize_json(
-                value["dataflow_endpoint_group_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListDataflowEndpointGroupsResponse:
     out: ListDataflowEndpointGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

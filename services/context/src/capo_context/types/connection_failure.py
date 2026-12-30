@@ -17,17 +17,6 @@ class ConnectionFailure(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionFailure) -> dict:
-    out: dict = {}
-    import capo_context.types.connection_failure_code
-
-    out["code"] = capo_context.types.connection_failure_code.serialize_cbor(
-        value["code"]
-    )
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConnectionFailure:
     out: ConnectionFailure = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

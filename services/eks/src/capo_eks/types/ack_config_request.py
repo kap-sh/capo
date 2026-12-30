@@ -32,18 +32,3 @@ def serialize_json(value: AckConfigRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AckConfigRequest:
-    out: AckConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("enableCrossNamespace") is not None:
-        out["enable_cross_namespace"] = data["enableCrossNamespace"]
-    if data.get("disabledServices") is not None:
-        import capo_eks.types.ack_disabled_services_list
-
-        out["disabled_services"] = (
-            capo_eks.types.ack_disabled_services_list.deserialize_json(
-                data["disabledServices"]
-            )
-        )
-    return out

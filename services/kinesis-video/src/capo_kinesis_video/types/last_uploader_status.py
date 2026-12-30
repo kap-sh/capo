@@ -26,31 +26,6 @@ class LastUploaderStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LastUploaderStatus) -> dict:
-    out: dict = {}
-    if "job_status_details" in value:
-        out["JobStatusDetails"] = value["job_status_details"]
-    if "last_collected_time" in value:
-        import capo_kinesis_video.types.timestamp
-
-        out["LastCollectedTime"] = capo_kinesis_video.types.timestamp.serialize_json(
-            value["last_collected_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_kinesis_video.types.timestamp
-
-        out["LastUpdatedTime"] = capo_kinesis_video.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "uploader_status" in value:
-        import capo_kinesis_video.types.uploader_status
-
-        out["UploaderStatus"] = capo_kinesis_video.types.uploader_status.serialize_json(
-            value["uploader_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LastUploaderStatus:
     out: LastUploaderStatus = {}  # type: ignore[typeddict-item]
     if data.get("JobStatusDetails") is not None:

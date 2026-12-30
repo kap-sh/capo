@@ -28,35 +28,6 @@ class UsageRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageRecord) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "automated_discovery_free_trial_start_date" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["automatedDiscoveryFreeTrialStartDate"] = (
-            capo_macie2.types.__timestamp_iso8601.serialize_json(
-                value["automated_discovery_free_trial_start_date"]
-            )
-        )
-    if "free_trial_start_date" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["freeTrialStartDate"] = (
-            capo_macie2.types.__timestamp_iso8601.serialize_json(
-                value["free_trial_start_date"]
-            )
-        )
-    if "usage" in value:
-        import capo_macie2.types.__list_of_usage_by_account
-
-        out["usage"] = capo_macie2.types.__list_of_usage_by_account.serialize_json(
-            value["usage"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UsageRecord:
     out: UsageRecord = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

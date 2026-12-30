@@ -28,31 +28,6 @@ class VpcConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConnection) -> dict:
-    out: dict = {}
-    if "vpc_connection_arn" in value:
-        out["vpcConnectionArn"] = value["vpc_connection_arn"]
-    if "target_cluster_arn" in value:
-        out["targetClusterArn"] = value["target_cluster_arn"]
-    if "creation_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["creationTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["creation_time"]
-        )
-    if "authentication" in value:
-        out["authentication"] = value["authentication"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "state" in value:
-        import capo_kafka.types.vpc_connection_state
-
-        out["state"] = capo_kafka.types.vpc_connection_state.serialize_json(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VpcConnection:
     out: VpcConnection = {}  # type: ignore[typeddict-item]
     if data.get("vpcConnectionArn") is not None:

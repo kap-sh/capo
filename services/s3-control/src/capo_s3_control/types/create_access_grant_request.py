@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 from capo_s3_control._protocol.xml import Element, SubElement
-from capo_s3_control.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3_control.types.access_grants_location_configuration
@@ -77,61 +76,3 @@ def serialize_xml(value: CreateAccessGrantRequest, parent: Element, tag: str) ->
         import capo_s3_control.types.tag_list
 
         capo_s3_control.types.tag_list.serialize_xml(value["tags"], el, "Tags")
-
-
-def deserialize_xml(el: Element) -> CreateAccessGrantRequest:
-    out: CreateAccessGrantRequest = {}  # type: ignore[typeddict-item]
-    child_access_grants_location_id = el.find("AccessGrantsLocationId")
-    if child_access_grants_location_id is not None:
-        out["access_grants_location_id"] = str(
-            child_access_grants_location_id.text or ""
-        )
-    else:
-        out["access_grants_location_id"] = ""
-    child_access_grants_location_configuration = el.find(
-        "AccessGrantsLocationConfiguration"
-    )
-    if child_access_grants_location_configuration is not None:
-        import capo_s3_control.types.access_grants_location_configuration
-
-        out["access_grants_location_configuration"] = (
-            capo_s3_control.types.access_grants_location_configuration.deserialize_xml(
-                child_access_grants_location_configuration
-            )
-        )
-    child_grantee = el.find("Grantee")
-    if child_grantee is not None:
-        import capo_s3_control.types.grantee
-
-        out["grantee"] = capo_s3_control.types.grantee.deserialize_xml(child_grantee)
-    else:
-        raise DeserializationError("CreateAccessGrantRequest.grantee required")
-    child_permission = el.find("Permission")
-    if child_permission is not None:
-        import capo_s3_control.types.permission
-
-        out["permission"] = capo_s3_control.types.permission.deserialize_xml(
-            child_permission
-        )
-    else:
-        import typing
-
-        out["permission"] = typing.cast(
-            "capo_s3_control.types.permission.Permission", ""
-        )
-    child_application_arn = el.find("ApplicationArn")
-    if child_application_arn is not None:
-        out["application_arn"] = str(child_application_arn.text or "")
-    child_s3_prefix_type = el.find("S3PrefixType")
-    if child_s3_prefix_type is not None:
-        import capo_s3_control.types.s3_prefix_type
-
-        out["s3_prefix_type"] = capo_s3_control.types.s3_prefix_type.deserialize_xml(
-            child_s3_prefix_type
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_s3_control.types.tag_list
-
-        out["tags"] = capo_s3_control.types.tag_list.deserialize_xml(child_tags)
-    return out

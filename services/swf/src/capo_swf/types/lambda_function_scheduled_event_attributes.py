@@ -31,22 +31,6 @@ class LambdaFunctionScheduledEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LambdaFunctionScheduledEventAttributes) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    if "control" in value:
-        out["control"] = value["control"]
-    if "input" in value:
-        out["input"] = value["input"]
-    if "start_to_close_timeout" in value:
-        out["startToCloseTimeout"] = value["start_to_close_timeout"]
-    out["decisionTaskCompletedEventId"] = value.get(
-        "decision_task_completed_event_id", 0
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionScheduledEventAttributes:
     out: LambdaFunctionScheduledEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

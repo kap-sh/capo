@@ -17,21 +17,6 @@ class DescribeDataSourcesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDataSourcesOutput) -> dict:
-    out: dict = {}
-    if "results" in value:
-        import capo_machine_learning.types.data_sources
-
-        out["Results"] = (
-            capo_machine_learning.types.data_sources.serialize_aws_json_1_1(
-                value["results"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDataSourcesOutput:
     out: DescribeDataSourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:

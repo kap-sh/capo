@@ -18,20 +18,6 @@ class DBParameterGroupStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBParameterGroupStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_parameter_group_name" in value:
-        pairs.append(
-            (f"{key_prefix}DBParameterGroupName", str(value["db_parameter_group_name"]))
-        )
-    if "parameter_apply_status" in value:
-        pairs.append(
-            (f"{key_prefix}ParameterApplyStatus", str(value["parameter_apply_status"]))
-        )
-
-
 def deserialize_query(el: Element) -> DBParameterGroupStatus:
     out: DBParameterGroupStatus = {}  # type: ignore[typeddict-item]
     child_db_parameter_group_name = el.find("DBParameterGroupName")

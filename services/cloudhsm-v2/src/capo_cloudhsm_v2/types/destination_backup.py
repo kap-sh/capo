@@ -23,25 +23,6 @@ class DestinationBackup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DestinationBackup) -> dict:
-    out: dict = {}
-    if "create_timestamp" in value:
-        import capo_cloudhsm_v2.types.timestamp
-
-        out["CreateTimestamp"] = (
-            capo_cloudhsm_v2.types.timestamp.serialize_aws_json_1_1(
-                value["create_timestamp"]
-            )
-        )
-    if "source_region" in value:
-        out["SourceRegion"] = value["source_region"]
-    if "source_backup" in value:
-        out["SourceBackup"] = value["source_backup"]
-    if "source_cluster" in value:
-        out["SourceCluster"] = value["source_cluster"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DestinationBackup:
     out: DestinationBackup = {}  # type: ignore[typeddict-item]
     if data.get("CreateTimestamp") is not None:
@@ -62,23 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationBackup:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DestinationBackup) -> dict:
-    out: dict = {}
-    if "create_timestamp" in value:
-        import capo_cloudhsm_v2.types.timestamp
-
-        out["CreateTimestamp"] = capo_cloudhsm_v2.types.timestamp.serialize_cbor(
-            value["create_timestamp"]
-        )
-    if "source_region" in value:
-        out["SourceRegion"] = value["source_region"]
-    if "source_backup" in value:
-        out["SourceBackup"] = value["source_backup"]
-    if "source_cluster" in value:
-        out["SourceCluster"] = value["source_cluster"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DestinationBackup:
     out: DestinationBackup = {}  # type: ignore[typeddict-item]
     if data.get("CreateTimestamp") is not None:

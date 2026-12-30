@@ -36,41 +36,6 @@ class EksAttemptDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksAttemptDetail) -> dict:
-    out: dict = {}
-    if "containers" in value:
-        import capo_batch.types.eks_attempt_container_details
-
-        out["containers"] = (
-            capo_batch.types.eks_attempt_container_details.serialize_json(
-                value["containers"]
-            )
-        )
-    if "init_containers" in value:
-        import capo_batch.types.eks_attempt_container_details
-
-        out["initContainers"] = (
-            capo_batch.types.eks_attempt_container_details.serialize_json(
-                value["init_containers"]
-            )
-        )
-    if "eks_cluster_arn" in value:
-        out["eksClusterArn"] = value["eks_cluster_arn"]
-    if "pod_name" in value:
-        out["podName"] = value["pod_name"]
-    if "pod_namespace" in value:
-        out["podNamespace"] = value["pod_namespace"]
-    if "node_name" in value:
-        out["nodeName"] = value["node_name"]
-    if "started_at" in value:
-        out["startedAt"] = value["started_at"]
-    if "stopped_at" in value:
-        out["stoppedAt"] = value["stopped_at"]
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> EksAttemptDetail:
     out: EksAttemptDetail = {}  # type: ignore[typeddict-item]
     if data.get("containers") is not None:

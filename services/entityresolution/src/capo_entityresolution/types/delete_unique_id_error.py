@@ -17,19 +17,6 @@ class DeleteUniqueIdError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteUniqueIdError) -> dict:
-    out: dict = {}
-    out["uniqueId"] = value["unique_id"]
-    import capo_entityresolution.types.delete_unique_id_error_type
-
-    out["errorType"] = (
-        capo_entityresolution.types.delete_unique_id_error_type.serialize_json(
-            value["error_type"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteUniqueIdError:
     out: DeleteUniqueIdError = {}  # type: ignore[typeddict-item]
     if data.get("uniqueId") is not None:

@@ -9,15 +9,6 @@ __listOfActionRequired: TypeAlias = list["capo_mq.types.action_required.ActionRe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfActionRequired) -> list:
-    import capo_mq.types.action_required
-
-    out: list = []
-    for item in value:
-        out.append(capo_mq.types.action_required.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfActionRequired:
     import capo_mq.types.action_required
 

@@ -38,22 +38,3 @@ def serialize_json(value: UpdateAutomatedDiscoveryConfigurationRequest) -> dict:
             value["status"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAutomatedDiscoveryConfigurationRequest:
-    out: UpdateAutomatedDiscoveryConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("autoEnableOrganizationMembers") is not None:
-        import capo_macie2.types.auto_enable_mode
-
-        out["auto_enable_organization_members"] = (
-            capo_macie2.types.auto_enable_mode.deserialize_json(
-                data["autoEnableOrganizationMembers"]
-            )
-        )
-    if data.get("status") is not None:
-        import capo_macie2.types.automated_discovery_status
-
-        out["status"] = capo_macie2.types.automated_discovery_status.deserialize_json(
-            data["status"]
-        )
-    return out

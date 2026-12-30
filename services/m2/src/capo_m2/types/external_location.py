@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_m2.errors import DeserializationError, SerializationError
+from capo_m2.errors import SerializationError
 from capo_m2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,15 +28,3 @@ def serialize_json(value: ExternalLocation) -> dict:
         return {"s3Location": value["s3Location"]}
     else:
         raise SerializationError("ExternalLocation: no variant present")
-
-
-def deserialize_json(data: dict) -> ExternalLocation:
-    if data.get("s3Location") is not None:
-        return {"s3Location": data["s3Location"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ExternalLocation: no recognized variant key")

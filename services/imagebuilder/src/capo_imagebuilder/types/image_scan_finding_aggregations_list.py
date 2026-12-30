@@ -11,17 +11,6 @@ ImageScanFindingAggregationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageScanFindingAggregationsList) -> list:
-    import capo_imagebuilder.types.image_scan_finding_aggregation
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_imagebuilder.types.image_scan_finding_aggregation.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ImageScanFindingAggregationsList:
     import capo_imagebuilder.types.image_scan_finding_aggregation
 

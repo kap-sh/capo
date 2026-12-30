@@ -20,19 +20,6 @@ class EventActor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventActor) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.actor_type
-
-    out["type"] = capo_resiliencehubv2.types.actor_type.serialize_json(value["type"])
-    out["principalId"] = value["principal_id"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "user_name" in value:
-        out["userName"] = value["user_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> EventActor:
     out: EventActor = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

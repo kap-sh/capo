@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.counts
     import capo_cloudwatch.types.datapoint_value
@@ -99,55 +97,6 @@ def serialize_aws_json_1_0(value: MetricDatum) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MetricDatum:
-    out: MetricDatum = {}  # type: ignore[typeddict-item]
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    if data.get("Dimensions") is not None:
-        import capo_cloudwatch.types.dimensions
-
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_aws_json_1_0(
-            data["Dimensions"]
-        )
-    if data.get("Timestamp") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["timestamp"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
-            data["Timestamp"]
-        )
-    if data.get("Value") is not None:
-        out["value"] = float(data["Value"])
-    if data.get("StatisticValues") is not None:
-        import capo_cloudwatch.types.statistic_set
-
-        out["statistic_values"] = (
-            capo_cloudwatch.types.statistic_set.deserialize_aws_json_1_0(
-                data["StatisticValues"]
-            )
-        )
-    if data.get("Values") is not None:
-        import capo_cloudwatch.types.values
-
-        out["values"] = capo_cloudwatch.types.values.deserialize_aws_json_1_0(
-            data["Values"]
-        )
-    if data.get("Counts") is not None:
-        import capo_cloudwatch.types.counts
-
-        out["counts"] = capo_cloudwatch.types.counts.deserialize_aws_json_1_0(
-            data["Counts"]
-        )
-    if data.get("Unit") is not None:
-        import capo_cloudwatch.types.standard_unit
-
-        out["unit"] = capo_cloudwatch.types.standard_unit.deserialize_aws_json_1_0(
-            data["Unit"]
-        )
-    if data.get("StorageResolution") is not None:
-        out["storage_resolution"] = data["StorageResolution"]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: MetricDatum, pairs: list[tuple[str, str]], prefix: str
@@ -212,56 +161,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> MetricDatum:
-    out: MetricDatum = {}  # type: ignore[typeddict-item]
-    child_metric_name = el.find("MetricName")
-    if child_metric_name is not None:
-        out["metric_name"] = str(child_metric_name.text or "")
-    child_dimensions = el.find("Dimensions")
-    if child_dimensions is not None:
-        import capo_cloudwatch.types.dimensions
-
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_query(
-            child_dimensions
-        )
-    child_timestamp = el.find("Timestamp")
-    if child_timestamp is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["timestamp"] = capo_cloudwatch.types.timestamp.deserialize_query(
-            child_timestamp
-        )
-    child_value = el.find("Value")
-    if child_value is not None:
-        out["value"] = float(child_value.text or "")
-    child_statistic_values = el.find("StatisticValues")
-    if child_statistic_values is not None:
-        import capo_cloudwatch.types.statistic_set
-
-        out["statistic_values"] = capo_cloudwatch.types.statistic_set.deserialize_query(
-            child_statistic_values
-        )
-    child_values = el.find("Values")
-    if child_values is not None:
-        import capo_cloudwatch.types.values
-
-        out["values"] = capo_cloudwatch.types.values.deserialize_query(child_values)
-    child_counts = el.find("Counts")
-    if child_counts is not None:
-        import capo_cloudwatch.types.counts
-
-        out["counts"] = capo_cloudwatch.types.counts.deserialize_query(child_counts)
-    child_unit = el.find("Unit")
-    if child_unit is not None:
-        import capo_cloudwatch.types.standard_unit
-
-        out["unit"] = capo_cloudwatch.types.standard_unit.deserialize_query(child_unit)
-    child_storage_resolution = el.find("StorageResolution")
-    if child_storage_resolution is not None:
-        out["storage_resolution"] = int(child_storage_resolution.text or "")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: MetricDatum) -> dict:
     out: dict = {}
@@ -301,45 +200,4 @@ def serialize_cbor(value: MetricDatum) -> dict:
         out["Unit"] = capo_cloudwatch.types.standard_unit.serialize_cbor(value["unit"])
     if "storage_resolution" in value:
         out["StorageResolution"] = value["storage_resolution"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> MetricDatum:
-    out: MetricDatum = {}  # type: ignore[typeddict-item]
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    if data.get("Dimensions") is not None:
-        import capo_cloudwatch.types.dimensions
-
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_cbor(
-            data["Dimensions"]
-        )
-    if data.get("Timestamp") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["timestamp"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
-            data["Timestamp"]
-        )
-    if data.get("Value") is not None:
-        out["value"] = float(data["Value"])
-    if data.get("StatisticValues") is not None:
-        import capo_cloudwatch.types.statistic_set
-
-        out["statistic_values"] = capo_cloudwatch.types.statistic_set.deserialize_cbor(
-            data["StatisticValues"]
-        )
-    if data.get("Values") is not None:
-        import capo_cloudwatch.types.values
-
-        out["values"] = capo_cloudwatch.types.values.deserialize_cbor(data["Values"])
-    if data.get("Counts") is not None:
-        import capo_cloudwatch.types.counts
-
-        out["counts"] = capo_cloudwatch.types.counts.deserialize_cbor(data["Counts"])
-    if data.get("Unit") is not None:
-        import capo_cloudwatch.types.standard_unit
-
-        out["unit"] = capo_cloudwatch.types.standard_unit.deserialize_cbor(data["Unit"])
-    if data.get("StorageResolution") is not None:
-        out["storage_resolution"] = data["StorageResolution"]
     return out

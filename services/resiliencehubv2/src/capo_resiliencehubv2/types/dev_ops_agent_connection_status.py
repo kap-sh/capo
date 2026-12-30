@@ -11,9 +11,5 @@ DevOpsAgentConnectionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DevOpsAgentConnectionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DevOpsAgentConnectionStatus:
     return cast(DevOpsAgentConnectionStatus, data)

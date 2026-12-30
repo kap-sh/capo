@@ -41,37 +41,6 @@ class AssociatedAssetsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedAssetsSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    if "external_id" in value:
-        out["externalId"] = value["external_id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["assetModelId"] = value["asset_model_id"]
-    import capo_iotsitewise.types.timestamp
-
-    out["creationDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["creation_date"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["lastUpdateDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["last_update_date"]
-    )
-    import capo_iotsitewise.types.asset_status
-
-    out["status"] = capo_iotsitewise.types.asset_status.serialize_json(value["status"])
-    import capo_iotsitewise.types.asset_hierarchies
-
-    out["hierarchies"] = capo_iotsitewise.types.asset_hierarchies.serialize_json(
-        value["hierarchies"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociatedAssetsSummary:
     out: AssociatedAssetsSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

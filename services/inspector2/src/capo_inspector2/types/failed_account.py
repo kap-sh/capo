@@ -26,22 +26,6 @@ class FailedAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedAccount) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "resource_status" in value:
-        import capo_inspector2.types.resource_status
-
-        out["resourceStatus"] = capo_inspector2.types.resource_status.serialize_json(
-            value["resource_status"]
-        )
-    out["errorCode"] = value["error_code"]
-    out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailedAccount:
     out: FailedAccount = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

@@ -25,16 +25,3 @@ def serialize_json(value: MetricSearchFilter) -> dict:
             value["tag_filter"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> MetricSearchFilter:
-    out: MetricSearchFilter = {}  # type: ignore[typeddict-item]
-    if data.get("TagFilter") is not None:
-        import capo_connect.types.control_plane_tag_filter
-
-        out["tag_filter"] = (
-            capo_connect.types.control_plane_tag_filter.deserialize_json(
-                data["TagFilter"]
-            )
-        )
-    return out

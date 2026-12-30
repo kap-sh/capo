@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_continuum.errors import DeserializationError, SerializationError
+from capo_continuum.errors import DeserializationError
 from capo_continuum.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ PolicyListEntry: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyListEntry) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PolicyListEntry: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "policy" in value:
-        import capo_continuum.types.policy_summary
-
-        return {
-            "policy": capo_continuum.types.policy_summary.serialize_json(
-                value["policy"]
-            )
-        }
-    elif "managedPolicy" in value:
-        import capo_continuum.types.managed_policy_summary
-
-        return {
-            "managedPolicy": capo_continuum.types.managed_policy_summary.serialize_json(
-                value["managedPolicy"]
-            )
-        }
-    else:
-        raise SerializationError("PolicyListEntry: no variant present")
-
-
 def deserialize_json(data: dict) -> PolicyListEntry:
     if data.get("policy") is not None:
         import capo_continuum.types.policy_summary

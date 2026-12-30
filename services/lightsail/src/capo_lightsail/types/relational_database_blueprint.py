@@ -28,29 +28,6 @@ class RelationalDatabaseBlueprint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RelationalDatabaseBlueprint) -> dict:
-    out: dict = {}
-    if "blueprint_id" in value:
-        out["blueprintId"] = value["blueprint_id"]
-    if "engine" in value:
-        import capo_lightsail.types.relational_database_engine
-
-        out["engine"] = (
-            capo_lightsail.types.relational_database_engine.serialize_aws_json_1_1(
-                value["engine"]
-            )
-        )
-    if "engine_version" in value:
-        out["engineVersion"] = value["engine_version"]
-    if "engine_description" in value:
-        out["engineDescription"] = value["engine_description"]
-    if "engine_version_description" in value:
-        out["engineVersionDescription"] = value["engine_version_description"]
-    if "is_engine_default" in value:
-        out["isEngineDefault"] = value["is_engine_default"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RelationalDatabaseBlueprint:
     out: RelationalDatabaseBlueprint = {}  # type: ignore[typeddict-item]
     if data.get("blueprintId") is not None:

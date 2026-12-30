@@ -40,30 +40,3 @@ def serialize_json(value: DeleteObjectsOnCancelRequest) -> dict:
         value["objects"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> DeleteObjectsOnCancelRequest:
-    out: DeleteObjectsOnCancelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("TransactionId") is not None:
-        out["transaction_id"] = data["TransactionId"]
-    else:
-        out["transaction_id"] = ""
-    if data.get("Objects") is not None:
-        import capo_lakeformation.types.virtual_object_list
-
-        out["objects"] = capo_lakeformation.types.virtual_object_list.deserialize_json(
-            data["Objects"]
-        )
-    else:
-        out["objects"] = []
-    return out

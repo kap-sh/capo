@@ -23,21 +23,6 @@ class ConsumableResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsumableResourceSummary) -> dict:
-    out: dict = {}
-    if "consumable_resource_arn" in value:
-        out["consumableResourceArn"] = value["consumable_resource_arn"]
-    if "consumable_resource_name" in value:
-        out["consumableResourceName"] = value["consumable_resource_name"]
-    if "total_quantity" in value:
-        out["totalQuantity"] = value["total_quantity"]
-    if "in_use_quantity" in value:
-        out["inUseQuantity"] = value["in_use_quantity"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConsumableResourceSummary:
     out: ConsumableResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("consumableResourceArn") is not None:

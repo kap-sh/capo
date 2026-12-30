@@ -29,59 +29,6 @@ class Impact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Impact) -> dict:
-    out: dict = {}
-    out["MaxImpact"] = (
-        "NaN"
-        if value.get("max_impact", 0) != value.get("max_impact", 0)
-        else "Infinity"
-        if value.get("max_impact", 0) == float("inf")
-        else "-Infinity"
-        if value.get("max_impact", 0) == float("-inf")
-        else value.get("max_impact", 0)
-    )
-    out["TotalImpact"] = (
-        "NaN"
-        if value.get("total_impact", 0) != value.get("total_impact", 0)
-        else "Infinity"
-        if value.get("total_impact", 0) == float("inf")
-        else "-Infinity"
-        if value.get("total_impact", 0) == float("-inf")
-        else value.get("total_impact", 0)
-    )
-    if "total_actual_spend" in value:
-        out["TotalActualSpend"] = (
-            "NaN"
-            if value["total_actual_spend"] != value["total_actual_spend"]
-            else "Infinity"
-            if value["total_actual_spend"] == float("inf")
-            else "-Infinity"
-            if value["total_actual_spend"] == float("-inf")
-            else value["total_actual_spend"]
-        )
-    if "total_expected_spend" in value:
-        out["TotalExpectedSpend"] = (
-            "NaN"
-            if value["total_expected_spend"] != value["total_expected_spend"]
-            else "Infinity"
-            if value["total_expected_spend"] == float("inf")
-            else "-Infinity"
-            if value["total_expected_spend"] == float("-inf")
-            else value["total_expected_spend"]
-        )
-    if "total_impact_percentage" in value:
-        out["TotalImpactPercentage"] = (
-            "NaN"
-            if value["total_impact_percentage"] != value["total_impact_percentage"]
-            else "Infinity"
-            if value["total_impact_percentage"] == float("inf")
-            else "-Infinity"
-            if value["total_impact_percentage"] == float("-inf")
-            else value["total_impact_percentage"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Impact:
     out: Impact = {}  # type: ignore[typeddict-item]
     if data.get("MaxImpact") is not None:

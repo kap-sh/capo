@@ -11,17 +11,6 @@ ResolutionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResolutionList) -> list:
-    import capo_ssm_contacts.types.resolution_contact
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_ssm_contacts.types.resolution_contact.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ResolutionList:
     import capo_ssm_contacts.types.resolution_contact
 

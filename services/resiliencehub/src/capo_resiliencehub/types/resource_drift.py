@@ -28,31 +28,6 @@ class ResourceDrift(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceDrift) -> dict:
-    out: dict = {}
-    if "app_arn" in value:
-        out["appArn"] = value["app_arn"]
-    if "app_version" in value:
-        out["appVersion"] = value["app_version"]
-    if "reference_id" in value:
-        out["referenceId"] = value["reference_id"]
-    if "resource_identifier" in value:
-        import capo_resiliencehub.types.resource_identifier
-
-        out["resourceIdentifier"] = (
-            capo_resiliencehub.types.resource_identifier.serialize_json(
-                value["resource_identifier"]
-            )
-        )
-    if "diff_type" in value:
-        import capo_resiliencehub.types.difference_type
-
-        out["diffType"] = capo_resiliencehub.types.difference_type.serialize_json(
-            value["diff_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceDrift:
     out: ResourceDrift = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:

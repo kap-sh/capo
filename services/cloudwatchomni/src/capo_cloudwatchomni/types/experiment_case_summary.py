@@ -31,35 +31,6 @@ class ExperimentCaseSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExperimentCaseSummary) -> dict:
-    out: dict = {}
-    if "cases_total" in value:
-        out["casesTotal"] = value["cases_total"]
-    if "cases_reported" in value:
-        out["casesReported"] = value["cases_reported"]
-    if "cases_done" in value:
-        out["casesDone"] = value["cases_done"]
-    if "passed" in value:
-        out["passed"] = value["passed"]
-    if "failed" in value:
-        out["failed"] = value["failed"]
-    if "completed" in value:
-        out["completed"] = value["completed"]
-    if "target_error" in value:
-        out["targetError"] = value["target_error"]
-    if "timed_out" in value:
-        out["timedOut"] = value["timed_out"]
-    if "not_scored" in value:
-        out["notScored"] = value["not_scored"]
-    if "not_run" in value:
-        out["notRun"] = value["not_run"]
-    if "pass_rate" in value:
-        out["passRate"] = value["pass_rate"]
-    if "not_scored_rate" in value:
-        out["notScoredRate"] = value["not_scored_rate"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExperimentCaseSummary:
     out: ExperimentCaseSummary = {}  # type: ignore[typeddict-item]
     if data.get("casesTotal") is not None:

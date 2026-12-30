@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.attributes
     import capo_rekognition.types.collection_id
@@ -57,43 +55,6 @@ def serialize_aws_json_1_1(value: IndexFacesRequest) -> dict:
         out["QualityFilter"] = (
             capo_rekognition.types.quality_filter.serialize_aws_json_1_1(
                 value["quality_filter"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> IndexFacesRequest:
-    out: IndexFacesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionId") is not None:
-        out["collection_id"] = data["CollectionId"]
-    else:
-        out["collection_id"] = ""
-    if data.get("Image") is not None:
-        import capo_rekognition.types.image
-
-        out["image"] = capo_rekognition.types.image.deserialize_aws_json_1_1(
-            data["Image"]
-        )
-    else:
-        raise DeserializationError("IndexFacesRequest.image required")
-    if data.get("ExternalImageId") is not None:
-        out["external_image_id"] = data["ExternalImageId"]
-    if data.get("DetectionAttributes") is not None:
-        import capo_rekognition.types.attributes
-
-        out["detection_attributes"] = (
-            capo_rekognition.types.attributes.deserialize_aws_json_1_1(
-                data["DetectionAttributes"]
-            )
-        )
-    if data.get("MaxFaces") is not None:
-        out["max_faces"] = data["MaxFaces"]
-    if data.get("QualityFilter") is not None:
-        import capo_rekognition.types.quality_filter
-
-        out["quality_filter"] = (
-            capo_rekognition.types.quality_filter.deserialize_aws_json_1_1(
-                data["QualityFilter"]
             )
         )
     return out

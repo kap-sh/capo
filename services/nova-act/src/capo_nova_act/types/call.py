@@ -19,14 +19,6 @@ class Call(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Call) -> dict:
-    out: dict = {}
-    out["callId"] = value["call_id"]
-    out["input"] = value["input"]
-    out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> Call:
     out: Call = {}  # type: ignore[typeddict-item]
     if data.get("callId") is not None:

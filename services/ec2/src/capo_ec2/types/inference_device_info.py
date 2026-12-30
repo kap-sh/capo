@@ -29,24 +29,6 @@ class InferenceDeviceInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InferenceDeviceInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "count" in value:
-        pairs.append((f"{key_prefix}Count", str(value["count"])))
-    if "name" in value:
-        pairs.append((f"{key_prefix}Name", str(value["name"])))
-    if "manufacturer" in value:
-        pairs.append((f"{key_prefix}Manufacturer", str(value["manufacturer"])))
-    if "memory_info" in value:
-        import capo_ec2.types.inference_device_memory_info
-
-        capo_ec2.types.inference_device_memory_info.serialize_ec2_query(
-            value["memory_info"], pairs, f"{key_prefix}MemoryInfo"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> InferenceDeviceInfo:
     out: InferenceDeviceInfo = {}  # type: ignore[typeddict-item]
     child_count = el.find("count")

@@ -17,20 +17,6 @@ class ListExclusionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListExclusionsResponse) -> dict:
-    out: dict = {}
-    import capo_inspector.types.list_returned_arn_list
-
-    out["exclusionArns"] = (
-        capo_inspector.types.list_returned_arn_list.serialize_aws_json_1_1(
-            value["exclusion_arns"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListExclusionsResponse:
     out: ListExclusionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("exclusionArns") is not None:

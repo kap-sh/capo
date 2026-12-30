@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetTransformerRequest) -> dict:
     out: dict = {}
     out["transformerId"] = value["transformer_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetTransformerRequest:
-    out: GetTransformerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("transformerId") is not None:
-        out["transformer_id"] = data["transformerId"]
-    else:
-        out["transformer_id"] = ""
-    return out

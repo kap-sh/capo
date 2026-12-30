@@ -28,16 +28,3 @@ def serialize_json(value: ListTagsForResourceRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListTagsForResourceRequest:
-    out: ListTagsForResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceARN") is not None:
-        out["resource_arn"] = data["resourceARN"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

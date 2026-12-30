@@ -23,35 +23,6 @@ class ConnectorCheck(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConnectorCheck) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_evs.types.check_type
-
-        out["type"] = capo_evs.types.check_type.serialize_aws_json_1_0(value["type"])
-    if "result" in value:
-        import capo_evs.types.check_result
-
-        out["result"] = capo_evs.types.check_result.serialize_aws_json_1_0(
-            value["result"]
-        )
-    if "last_check_attempt" in value:
-        import capo_evs.types._prelude.timestamp
-
-        out["lastCheckAttempt"] = (
-            capo_evs.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["last_check_attempt"]
-            )
-        )
-    if "impaired_since" in value:
-        import capo_evs.types._prelude.timestamp
-
-        out["impairedSince"] = capo_evs.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["impaired_since"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ConnectorCheck:
     out: ConnectorCheck = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

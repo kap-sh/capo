@@ -20,16 +20,3 @@ class GetAgentVersionRequest(TypedDict, closed=True):
 def serialize_json(value: GetAgentVersionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAgentVersionRequest:
-    out: GetAgentVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentId") is not None:
-        out["agent_id"] = data["agentId"]
-    else:
-        out["agent_id"] = ""
-    if data.get("agentVersion") is not None:
-        out["agent_version"] = data["agentVersion"]
-    else:
-        out["agent_version"] = ""
-    return out

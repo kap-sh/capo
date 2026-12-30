@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: CreateFileCacheDataRepositoryAssociations) -> 
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> CreateFileCacheDataRepositoryAssociations:
-    import capo_fsx.types.file_cache_data_repository_association
-
-    out: CreateFileCacheDataRepositoryAssociations = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_fsx.types.file_cache_data_repository_association.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

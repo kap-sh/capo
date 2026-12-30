@@ -40,25 +40,6 @@ class CandidateAddress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CandidateAddress) -> dict:
-    out: dict = {}
-    if "street_info" in value:
-        out["streetInfo"] = value["street_info"]
-    if "street_number" in value:
-        out["streetNumber"] = value["street_number"]
-    if "city" in value:
-        out["city"] = value["city"]
-    if "state" in value:
-        out["state"] = value["state"]
-    if "postal_code" in value:
-        out["postalCode"] = value["postal_code"]
-    if "postal_code_plus4" in value:
-        out["postalCodePlus4"] = value["postal_code_plus4"]
-    if "country" in value:
-        out["country"] = value["country"]
-    return out
-
-
 def deserialize_json(data: dict) -> CandidateAddress:
     out: CandidateAddress = {}  # type: ignore[typeddict-item]
     if data.get("streetInfo") is not None:

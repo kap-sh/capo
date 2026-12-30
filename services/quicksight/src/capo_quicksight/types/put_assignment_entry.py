@@ -28,16 +28,3 @@ def serialize_json(value: PutAssignmentEntry) -> dict:
     if "revision" in value:
         out["Revision"] = value["revision"]
     return out
-
-
-def deserialize_json(data: dict) -> PutAssignmentEntry:
-    out: PutAssignmentEntry = {}  # type: ignore[typeddict-item]
-    if data.get("PrincipalArn") is not None:
-        out["principal_arn"] = data["PrincipalArn"]
-    else:
-        out["principal_arn"] = ""
-    if data.get("ExistingPolicyArn") is not None:
-        out["existing_policy_arn"] = data["ExistingPolicyArn"]
-    if data.get("Revision") is not None:
-        out["revision"] = data["Revision"]
-    return out

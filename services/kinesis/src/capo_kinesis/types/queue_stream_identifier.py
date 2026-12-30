@@ -17,19 +17,6 @@ class QueueStreamIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueueStreamIdentifier) -> dict:
-    out: dict = {}
-    out["StreamARN"] = value["stream_arn"]
-    import capo_kinesis.types.timestamp
-
-    out["StreamCreationTimestamp"] = (
-        capo_kinesis.types.timestamp.serialize_aws_json_1_1(
-            value["stream_creation_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QueueStreamIdentifier:
     out: QueueStreamIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("StreamARN") is not None:

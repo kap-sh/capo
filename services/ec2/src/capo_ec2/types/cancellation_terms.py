@@ -32,40 +32,6 @@ class CancellationTerms(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CancellationTerms, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cancellation_type" in value:
-        import capo_ec2.types.apply_cancellation_charges
-
-        capo_ec2.types.apply_cancellation_charges.serialize_ec2_query(
-            value["cancellation_type"], pairs, f"{key_prefix}CancellationType"
-        )
-    if "reservation_state" in value:
-        pairs.append((f"{key_prefix}ReservationState", str(value["reservation_state"])))
-    if "committed_instance_count" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CommittedInstanceCount",
-                str(value["committed_instance_count"]),
-            )
-        )
-    if "charge_commitment_duration_hours" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ChargeCommitmentDurationHours",
-                str(value["charge_commitment_duration_hours"]),
-            )
-        )
-    if "charge_end_date" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["charge_end_date"], pairs, f"{key_prefix}ChargeEndDate"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CancellationTerms:
     out: CancellationTerms = {}  # type: ignore[typeddict-item]
     child_cancellation_type = el.find("cancellationType")

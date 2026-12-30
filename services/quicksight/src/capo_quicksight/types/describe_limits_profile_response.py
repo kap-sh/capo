@@ -16,16 +16,6 @@ class DescribeLimitsProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeLimitsProfileResponse) -> dict:
-    out: dict = {}
-    import capo_quicksight.types.limits_profile
-
-    out["profile"] = capo_quicksight.types.limits_profile.serialize_json(
-        value["profile"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeLimitsProfileResponse:
     out: DescribeLimitsProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("profile") is not None:

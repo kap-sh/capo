@@ -26,23 +26,6 @@ class MemoryRecordOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryRecordOutput) -> dict:
-    out: dict = {}
-    out["memoryRecordId"] = value["memory_record_id"]
-    import capo_bedrock_agentcore.types.memory_record_status
-
-    out["status"] = capo_bedrock_agentcore.types.memory_record_status.serialize_json(
-        value["status"]
-    )
-    if "request_identifier" in value:
-        out["requestIdentifier"] = value["request_identifier"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> MemoryRecordOutput:
     out: MemoryRecordOutput = {}  # type: ignore[typeddict-item]
     if data.get("memoryRecordId") is not None:

@@ -51,32 +51,3 @@ def serialize_json(value: CreateAgentAliasRequest) -> dict:
 
         out["tags"] = capo_bedrock_agent.types.tags_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateAgentAliasRequest:
-    out: CreateAgentAliasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentId") is not None:
-        out["agent_id"] = data["agentId"]
-    else:
-        out["agent_id"] = ""
-    if data.get("agentAliasName") is not None:
-        out["agent_alias_name"] = data["agentAliasName"]
-    else:
-        out["agent_alias_name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("routingConfiguration") is not None:
-        import capo_bedrock_agent.types.agent_alias_routing_configuration
-
-        out["routing_configuration"] = (
-            capo_bedrock_agent.types.agent_alias_routing_configuration.deserialize_json(
-                data["routingConfiguration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_bedrock_agent.types.tags_map
-
-        out["tags"] = capo_bedrock_agent.types.tags_map.deserialize_json(data["tags"])
-    return out

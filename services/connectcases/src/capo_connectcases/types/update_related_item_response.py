@@ -34,40 +34,6 @@ class UpdateRelatedItemResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRelatedItemResponse) -> dict:
-    out: dict = {}
-    out["relatedItemId"] = value["related_item_id"]
-    out["relatedItemArn"] = value["related_item_arn"]
-    out["type"] = value["type"]
-    import capo_connectcases.types.related_item_content
-
-    out["content"] = capo_connectcases.types.related_item_content.serialize_json(
-        value["content"]
-    )
-    import capo_connectcases.types.association_time
-
-    out["associationTime"] = capo_connectcases.types.association_time.serialize_json(
-        value["association_time"]
-    )
-    if "tags" in value:
-        import capo_connectcases.types.tags
-
-        out["tags"] = capo_connectcases.types.tags.serialize_json(value["tags"])
-    if "last_updated_user" in value:
-        import capo_connectcases.types.user_union
-
-        out["lastUpdatedUser"] = capo_connectcases.types.user_union.serialize_json(
-            value["last_updated_user"]
-        )
-    if "created_by" in value:
-        import capo_connectcases.types.user_union
-
-        out["createdBy"] = capo_connectcases.types.user_union.serialize_json(
-            value["created_by"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateRelatedItemResponse:
     out: UpdateRelatedItemResponse = {}  # type: ignore[typeddict-item]
     if data.get("relatedItemId") is not None:

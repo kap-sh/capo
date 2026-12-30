@@ -40,52 +40,6 @@ class Account(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Account) -> dict:
-    out: dict = {}
-    out["AwsAccountId"] = value["aws_account_id"]
-    out["AccountId"] = value["account_id"]
-    out["Name"] = value["name"]
-    if "account_type" in value:
-        import capo_chime.types.account_type
-
-        out["AccountType"] = capo_chime.types.account_type.serialize_json(
-            value["account_type"]
-        )
-    if "created_timestamp" in value:
-        import capo_chime.types.iso8601_timestamp
-
-        out["CreatedTimestamp"] = capo_chime.types.iso8601_timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "default_license" in value:
-        import capo_chime.types.license
-
-        out["DefaultLicense"] = capo_chime.types.license.serialize_json(
-            value["default_license"]
-        )
-    if "supported_licenses" in value:
-        import capo_chime.types.license_list
-
-        out["SupportedLicenses"] = capo_chime.types.license_list.serialize_json(
-            value["supported_licenses"]
-        )
-    if "account_status" in value:
-        import capo_chime.types.account_status
-
-        out["AccountStatus"] = capo_chime.types.account_status.serialize_json(
-            value["account_status"]
-        )
-    if "signin_delegate_groups" in value:
-        import capo_chime.types.signin_delegate_group_list
-
-        out["SigninDelegateGroups"] = (
-            capo_chime.types.signin_delegate_group_list.serialize_json(
-                value["signin_delegate_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Account:
     out: Account = {}  # type: ignore[typeddict-item]
     if data.get("AwsAccountId") is not None:

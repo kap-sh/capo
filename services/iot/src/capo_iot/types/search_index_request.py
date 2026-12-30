@@ -40,20 +40,3 @@ def serialize_json(value: SearchIndexRequest) -> dict:
     if "query_version" in value:
         out["queryVersion"] = value["query_version"]
     return out
-
-
-def deserialize_json(data: dict) -> SearchIndexRequest:
-    out: SearchIndexRequest = {}  # type: ignore[typeddict-item]
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    if data.get("queryString") is not None:
-        out["query_string"] = data["queryString"]
-    else:
-        out["query_string"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("queryVersion") is not None:
-        out["query_version"] = data["queryVersion"]
-    return out

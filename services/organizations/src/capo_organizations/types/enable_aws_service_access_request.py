@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: EnableAWSServiceAccessRequest) -> dict:
     out: dict = {}
     out["ServicePrincipal"] = value["service_principal"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EnableAWSServiceAccessRequest:
-    out: EnableAWSServiceAccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServicePrincipal") is not None:
-        out["service_principal"] = data["ServicePrincipal"]
-    else:
-        out["service_principal"] = ""
-    return out

@@ -13,15 +13,6 @@ class CreatePartnerInputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePartnerInputResponse) -> dict:
-    out: dict = {}
-    if "input" in value:
-        import capo_medialive.types.input
-
-        out["input"] = capo_medialive.types.input.serialize_json(value["input"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePartnerInputResponse:
     out: CreatePartnerInputResponse = {}  # type: ignore[typeddict-item]
     if data.get("input") is not None:

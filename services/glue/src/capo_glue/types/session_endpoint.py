@@ -20,20 +20,6 @@ class SessionEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionEndpoint) -> dict:
-    out: dict = {}
-    out["Url"] = value["url"]
-    out["AuthToken"] = value["auth_token"]
-    import capo_glue.types.timestamp_value
-
-    out["AuthTokenExpirationTime"] = (
-        capo_glue.types.timestamp_value.serialize_aws_json_1_1(
-            value["auth_token_expiration_time"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SessionEndpoint:
     out: SessionEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:

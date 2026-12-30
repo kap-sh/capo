@@ -19,19 +19,6 @@ class ListOperationEventsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOperationEventsOutput) -> dict:
-    out: dict = {}
-    if "operation_events" in value:
-        import capo_ssm_sap.types.operation_event_list
-
-        out["OperationEvents"] = capo_ssm_sap.types.operation_event_list.serialize_json(
-            value["operation_events"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListOperationEventsOutput:
     out: ListOperationEventsOutput = {}  # type: ignore[typeddict-item]
     if data.get("OperationEvents") is not None:

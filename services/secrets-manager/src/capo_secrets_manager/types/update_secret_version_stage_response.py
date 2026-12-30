@@ -17,15 +17,6 @@ class UpdateSecretVersionStageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSecretVersionStageResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateSecretVersionStageResponse:
     out: UpdateSecretVersionStageResponse = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:

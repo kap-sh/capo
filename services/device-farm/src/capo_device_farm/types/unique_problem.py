@@ -17,19 +17,6 @@ class UniqueProblem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UniqueProblem) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "problems" in value:
-        import capo_device_farm.types.problems
-
-        out["problems"] = capo_device_farm.types.problems.serialize_aws_json_1_1(
-            value["problems"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UniqueProblem:
     out: UniqueProblem = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

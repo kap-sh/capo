@@ -56,41 +56,6 @@ def serialize_json(value: GetDocumentContentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetDocumentContentRequest:
-    out: GetDocumentContentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("dataSourceId") is not None:
-        out["data_source_id"] = data["dataSourceId"]
-    else:
-        out["data_source_id"] = ""
-    if data.get("documentId") is not None:
-        out["document_id"] = data["documentId"]
-    else:
-        out["document_id"] = ""
-    if data.get("mediaId") is not None:
-        out["media_id"] = data["mediaId"]
-    if data.get("outputFormat") is not None:
-        import capo_bedrock_agent_runtime.types.document_output_format
-
-        out["output_format"] = (
-            capo_bedrock_agent_runtime.types.document_output_format.deserialize_json(
-                data["outputFormat"]
-            )
-        )
-    if data.get("userContext") is not None:
-        import capo_bedrock_agent_runtime.types.user_context
-
-        out["user_context"] = (
-            capo_bedrock_agent_runtime.types.user_context.deserialize_json(
-                data["userContext"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: GetDocumentContentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_context" in value:

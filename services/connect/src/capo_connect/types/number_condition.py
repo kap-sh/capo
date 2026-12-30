@@ -45,22 +45,3 @@ def serialize_json(value: NumberCondition) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> NumberCondition:
-    out: NumberCondition = {}  # type: ignore[typeddict-item]
-    if data.get("FieldName") is not None:
-        out["field_name"] = data["FieldName"]
-    if data.get("MinValue") is not None:
-        out["min_value"] = data["MinValue"]
-    if data.get("MaxValue") is not None:
-        out["max_value"] = data["MaxValue"]
-    if data.get("ComparisonType") is not None:
-        import capo_connect.types.number_comparison_type
-
-        out["comparison_type"] = (
-            capo_connect.types.number_comparison_type.deserialize_json(
-                data["ComparisonType"]
-            )
-        )
-    return out

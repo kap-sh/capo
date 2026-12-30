@@ -40,53 +40,6 @@ class ECSExpressGatewayService(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ECSExpressGatewayService) -> dict:
-    out: dict = {}
-    if "cluster" in value:
-        out["cluster"] = value["cluster"]
-    if "service_name" in value:
-        out["serviceName"] = value["service_name"]
-    if "service_arn" in value:
-        out["serviceArn"] = value["service_arn"]
-    if "infrastructure_role_arn" in value:
-        out["infrastructureRoleArn"] = value["infrastructure_role_arn"]
-    if "status" in value:
-        import capo_ecs.types.express_gateway_service_status
-
-        out["status"] = (
-            capo_ecs.types.express_gateway_service_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "current_deployment" in value:
-        out["currentDeployment"] = value["current_deployment"]
-    if "active_configurations" in value:
-        import capo_ecs.types.express_gateway_service_configurations
-
-        out["activeConfigurations"] = (
-            capo_ecs.types.express_gateway_service_configurations.serialize_aws_json_1_1(
-                value["active_configurations"]
-            )
-        )
-    if "tags" in value:
-        import capo_ecs.types.tags
-
-        out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
-    if "created_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["createdAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["updatedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ECSExpressGatewayService:
     out: ECSExpressGatewayService = {}  # type: ignore[typeddict-item]
     if data.get("cluster") is not None:

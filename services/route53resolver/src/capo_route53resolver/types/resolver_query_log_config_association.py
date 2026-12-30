@@ -40,37 +40,6 @@ class ResolverQueryLogConfigAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResolverQueryLogConfigAssociation) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "resolver_query_log_config_id" in value:
-        out["ResolverQueryLogConfigId"] = value["resolver_query_log_config_id"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "status" in value:
-        import capo_route53resolver.types.resolver_query_log_config_association_status
-
-        out["Status"] = (
-            capo_route53resolver.types.resolver_query_log_config_association_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "error" in value:
-        import capo_route53resolver.types.resolver_query_log_config_association_error
-
-        out["Error"] = (
-            capo_route53resolver.types.resolver_query_log_config_association_error.serialize_aws_json_1_1(
-                value["error"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "creation_time" in value:
-        out["CreationTime"] = value["creation_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResolverQueryLogConfigAssociation:
     out: ResolverQueryLogConfigAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

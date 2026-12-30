@@ -33,30 +33,6 @@ class Registry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Registry) -> dict:
-    out: dict = {}
-    out["registryId"] = value["registry_id"]
-    out["registryArn"] = value["registry_arn"]
-    out["registryUri"] = value["registry_uri"]
-    out["verified"] = value["verified"]
-    import capo_ecr_public.types.registry_alias_list
-
-    out["aliases"] = capo_ecr_public.types.registry_alias_list.serialize_aws_json_1_1(
-        value["aliases"]
-    )
-    if "premium_status" in value:
-        import capo_ecr_public.types.registry_premium_status
-
-        out["premiumStatus"] = (
-            capo_ecr_public.types.registry_premium_status.serialize_aws_json_1_1(
-                value["premium_status"]
-            )
-        )
-    if "premium_registry_uri" in value:
-        out["premiumRegistryUri"] = value["premium_registry_uri"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Registry:
     out: Registry = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

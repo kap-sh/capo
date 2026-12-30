@@ -20,21 +20,6 @@ class ModelSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelSummary) -> dict:
-    out: dict = {}
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "model_arn" in value:
-        out["ModelArn"] = value["model_arn"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModelSummary:
     out: ModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:

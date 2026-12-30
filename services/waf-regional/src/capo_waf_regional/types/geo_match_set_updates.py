@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: GeoMatchSetUpdates) -> list:
             capo_waf_regional.types.geo_match_set_update.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> GeoMatchSetUpdates:
-    import capo_waf_regional.types.geo_match_set_update
-
-    out: GeoMatchSetUpdates = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_waf_regional.types.geo_match_set_update.deserialize_aws_json_1_1(item)
-        )
-    return out

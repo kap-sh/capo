@@ -20,23 +20,6 @@ class RoutingCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingCriteria) -> dict:
-    out: dict = {}
-    if "steps" in value:
-        import capo_connect.types.steps
-
-        out["Steps"] = capo_connect.types.steps.serialize_json(value["steps"])
-    if "activation_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["ActivationTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["activation_timestamp"]
-        )
-    if "index" in value:
-        out["Index"] = value["index"]
-    return out
-
-
 def deserialize_json(data: dict) -> RoutingCriteria:
     out: RoutingCriteria = {}  # type: ignore[typeddict-item]
     if data.get("Steps") is not None:

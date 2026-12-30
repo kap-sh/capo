@@ -16,19 +16,6 @@ class GetCompatibleVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCompatibleVersionsResponse) -> dict:
-    out: dict = {}
-    if "compatible_versions" in value:
-        import capo_opensearch.types.compatible_versions_list
-
-        out["CompatibleVersions"] = (
-            capo_opensearch.types.compatible_versions_list.serialize_json(
-                value["compatible_versions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCompatibleVersionsResponse:
     out: GetCompatibleVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CompatibleVersions") is not None:

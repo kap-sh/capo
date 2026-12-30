@@ -16,20 +16,6 @@ class ListSolutionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListSolutionsResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_selling.types.solution_list
-
-    out["SolutionSummaries"] = (
-        capo_partnercentral_selling.types.solution_list.serialize_aws_json_1_0(
-            value["solution_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListSolutionsResponse:
     out: ListSolutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SolutionSummaries") is not None:

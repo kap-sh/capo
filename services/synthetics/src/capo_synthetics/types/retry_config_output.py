@@ -14,13 +14,6 @@ class RetryConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetryConfigOutput) -> dict:
-    out: dict = {}
-    if "max_retries" in value:
-        out["MaxRetries"] = value["max_retries"]
-    return out
-
-
 def deserialize_json(data: dict) -> RetryConfigOutput:
     out: RetryConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("MaxRetries") is not None:

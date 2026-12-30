@@ -19,14 +19,6 @@ class DescribeWorkspaceConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeWorkspaceConfigurationResponse) -> dict:
-    out: dict = {}
-    out["configuration"] = value["configuration"]
-    if "grafana_version" in value:
-        out["grafanaVersion"] = value["grafana_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeWorkspaceConfigurationResponse:
     out: DescribeWorkspaceConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:

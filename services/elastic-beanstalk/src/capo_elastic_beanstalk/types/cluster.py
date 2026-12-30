@@ -16,12 +16,6 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Cluster, pairs: list[tuple[str, str]], prefix: str) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cluster_arn" in value:
-        pairs.append((f"{key_prefix}ClusterArn", str(value["cluster_arn"])))
-
-
 def deserialize_query(el: Element) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     child_cluster_arn = el.find("ClusterArn")

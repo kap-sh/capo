@@ -17,23 +17,6 @@ class GetAssessmentReportContentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAssessmentReportContentOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.assessment_report_content
-
-    out["content"] = capo_assurance.types.assessment_report_content.serialize_cbor(
-        value["content"]
-    )
-    import capo_assurance.types.assessment_report_content_type
-
-    out["contentType"] = (
-        capo_assurance.types.assessment_report_content_type.serialize_cbor(
-            value["content_type"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAssessmentReportContentOutput:
     out: GetAssessmentReportContentOutput = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:

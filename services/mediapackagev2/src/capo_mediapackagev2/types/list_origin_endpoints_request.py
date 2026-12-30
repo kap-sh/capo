@@ -26,20 +26,3 @@ class ListOriginEndpointsRequest(TypedDict, closed=True):
 def serialize_json(value: ListOriginEndpointsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListOriginEndpointsRequest:
-    out: ListOriginEndpointsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelGroupName") is not None:
-        out["channel_group_name"] = data["ChannelGroupName"]
-    else:
-        out["channel_group_name"] = ""
-    if data.get("ChannelName") is not None:
-        out["channel_name"] = data["ChannelName"]
-    else:
-        out["channel_name"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

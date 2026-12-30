@@ -18,12 +18,3 @@ def serialize_cbor(value: ApiKeyCredential) -> dict:
     out: dict = {}
     out["apiKeyValue"] = value["api_key_value"]
     return out
-
-
-def deserialize_cbor(data: dict) -> ApiKeyCredential:
-    out: ApiKeyCredential = {}  # type: ignore[typeddict-item]
-    if data.get("apiKeyValue") is not None:
-        out["api_key_value"] = data["apiKeyValue"]
-    else:
-        out["api_key_value"] = ""
-    return out

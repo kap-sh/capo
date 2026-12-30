@@ -18,20 +18,6 @@ class ControlParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlParameter) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    if "requirement" in value:
-        import capo_controlcatalog.types.control_parameter_requirement
-
-        out["Requirement"] = (
-            capo_controlcatalog.types.control_parameter_requirement.serialize_json(
-                value["requirement"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ControlParameter:
     out: ControlParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -20,17 +20,6 @@ class SetDefaultMessageFeedbackEnabledResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SetDefaultMessageFeedbackEnabledResult) -> dict:
-    out: dict = {}
-    if "configuration_set_arn" in value:
-        out["ConfigurationSetArn"] = value["configuration_set_arn"]
-    if "configuration_set_name" in value:
-        out["ConfigurationSetName"] = value["configuration_set_name"]
-    if "message_feedback_enabled" in value:
-        out["MessageFeedbackEnabled"] = value["message_feedback_enabled"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SetDefaultMessageFeedbackEnabledResult:
     out: SetDefaultMessageFeedbackEnabledResult = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSetArn") is not None:

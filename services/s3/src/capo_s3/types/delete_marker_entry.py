@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.is_latest
@@ -28,26 +28,6 @@ class DeleteMarkerEntry(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DeleteMarkerEntry, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "owner" in value:
-        import capo_s3.types.owner
-
-        capo_s3.types.owner.serialize_xml(value["owner"], el, "Owner")
-    if "key" in value:
-        SubElement(el, "Key").text = str(value["key"])
-    if "version_id" in value:
-        SubElement(el, "VersionId").text = str(value["version_id"])
-    if "is_latest" in value:
-        SubElement(el, "IsLatest").text = "true" if value["is_latest"] else "false"
-    if "last_modified" in value:
-        import capo_s3.types.last_modified
-
-        capo_s3.types.last_modified.serialize_xml(
-            value["last_modified"], el, "LastModified"
-        )
-
-
 def deserialize_xml(el: Element) -> DeleteMarkerEntry:
     out: DeleteMarkerEntry = {}  # type: ignore[typeddict-item]
     child_owner = el.find("Owner")

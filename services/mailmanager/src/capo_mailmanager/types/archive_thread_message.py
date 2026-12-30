@@ -27,28 +27,6 @@ class ArchiveThreadMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ArchiveThreadMessage) -> dict:
-    out: dict = {}
-    out["ArchivedMessageId"] = value["archived_message_id"]
-    if "parent_archived_message_id" in value:
-        out["ParentArchivedMessageId"] = value["parent_archived_message_id"]
-    import capo_mailmanager.types._prelude.timestamp
-
-    out["ReceivedTimestamp"] = (
-        capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["received_timestamp"]
-        )
-    )
-    import capo_mailmanager.types.archive_thread_link_state
-
-    out["LinkState"] = (
-        capo_mailmanager.types.archive_thread_link_state.serialize_aws_json_1_0(
-            value["link_state"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ArchiveThreadMessage:
     out: ArchiveThreadMessage = {}  # type: ignore[typeddict-item]
     if data.get("ArchivedMessageId") is not None:
@@ -90,24 +68,6 @@ def deserialize_aws_json_1_0(data: dict) -> ArchiveThreadMessage:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ArchiveThreadMessage) -> dict:
-    out: dict = {}
-    out["ArchivedMessageId"] = value["archived_message_id"]
-    if "parent_archived_message_id" in value:
-        out["ParentArchivedMessageId"] = value["parent_archived_message_id"]
-    import capo_mailmanager.types._prelude.timestamp
-
-    out["ReceivedTimestamp"] = capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-        value["received_timestamp"]
-    )
-    import capo_mailmanager.types.archive_thread_link_state
-
-    out["LinkState"] = capo_mailmanager.types.archive_thread_link_state.serialize_cbor(
-        value["link_state"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ArchiveThreadMessage:
     out: ArchiveThreadMessage = {}  # type: ignore[typeddict-item]
     if data.get("ArchivedMessageId") is not None:

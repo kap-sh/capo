@@ -23,14 +23,3 @@ def serialize_json(value: DisableRegionRequest) -> dict:
         out["AccountId"] = value["account_id"]
     out["RegionName"] = value["region_name"]
     return out
-
-
-def deserialize_json(data: dict) -> DisableRegionRequest:
-    out: DisableRegionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("RegionName") is not None:
-        out["region_name"] = data["RegionName"]
-    else:
-        out["region_name"] = ""
-    return out

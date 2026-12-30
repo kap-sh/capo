@@ -34,31 +34,6 @@ class TaskInstanceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TaskInstanceSummary) -> dict:
-    out: dict = {}
-    if "workflow_arn" in value:
-        out["WorkflowArn"] = value["workflow_arn"]
-    if "workflow_version" in value:
-        out["WorkflowVersion"] = value["workflow_version"]
-    if "run_id" in value:
-        out["RunId"] = value["run_id"]
-    if "task_instance_id" in value:
-        out["TaskInstanceId"] = value["task_instance_id"]
-    if "status" in value:
-        import capo_mwaa_serverless.types.task_instance_status
-
-        out["Status"] = (
-            capo_mwaa_serverless.types.task_instance_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "duration_in_seconds" in value:
-        out["DurationInSeconds"] = value["duration_in_seconds"]
-    if "operator_name" in value:
-        out["OperatorName"] = value["operator_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TaskInstanceSummary:
     out: TaskInstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowArn") is not None:

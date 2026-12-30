@@ -42,24 +42,3 @@ def serialize_json(value: UpdateCollaborationInput) -> dict:
             value["analytics_engine"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCollaborationInput:
-    out: UpdateCollaborationInput = {}  # type: ignore[typeddict-item]
-    if data.get("collaborationIdentifier") is not None:
-        out["collaboration_identifier"] = data["collaborationIdentifier"]
-    else:
-        out["collaboration_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("analyticsEngine") is not None:
-        import capo_cleanrooms.types.analytics_engine
-
-        out["analytics_engine"] = (
-            capo_cleanrooms.types.analytics_engine.deserialize_json(
-                data["analyticsEngine"]
-            )
-        )
-    return out

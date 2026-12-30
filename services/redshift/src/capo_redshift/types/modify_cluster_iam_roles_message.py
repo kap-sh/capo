@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.iam_role_arn_list
     import capo_redshift.types.string
@@ -49,30 +47,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}DefaultIamRoleArn", str(value["default_iam_role_arn"]))
         )
-
-
-def deserialize_query(el: Element) -> ModifyClusterIamRolesMessage:
-    out: ModifyClusterIamRolesMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_add_iam_roles = el.find("AddIamRoles")
-    if child_add_iam_roles is not None:
-        import capo_redshift.types.iam_role_arn_list
-
-        out["add_iam_roles"] = capo_redshift.types.iam_role_arn_list.deserialize_query(
-            child_add_iam_roles
-        )
-    child_remove_iam_roles = el.find("RemoveIamRoles")
-    if child_remove_iam_roles is not None:
-        import capo_redshift.types.iam_role_arn_list
-
-        out["remove_iam_roles"] = (
-            capo_redshift.types.iam_role_arn_list.deserialize_query(
-                child_remove_iam_roles
-            )
-        )
-    child_default_iam_role_arn = el.find("DefaultIamRoleArn")
-    if child_default_iam_role_arn is not None:
-        out["default_iam_role_arn"] = str(child_default_iam_role_arn.text or "")
-    return out

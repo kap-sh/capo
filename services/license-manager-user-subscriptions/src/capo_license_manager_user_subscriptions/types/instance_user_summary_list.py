@@ -11,19 +11,6 @@ InstanceUserSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceUserSummaryList) -> list:
-    import capo_license_manager_user_subscriptions.types.instance_user_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_license_manager_user_subscriptions.types.instance_user_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> InstanceUserSummaryList:
     import capo_license_manager_user_subscriptions.types.instance_user_summary
 

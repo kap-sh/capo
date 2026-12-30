@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.rekognition#DetectLabelsFeatureName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DetectLabelsFeatureName: TypeAlias = Literal[
     "GENERAL_LABELS",
@@ -11,7 +11,3 @@ DetectLabelsFeatureName: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: DetectLabelsFeatureName) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> DetectLabelsFeatureName:
-    return cast(DetectLabelsFeatureName, data)

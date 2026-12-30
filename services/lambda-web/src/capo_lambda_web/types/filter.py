@@ -25,20 +25,3 @@ def serialize_json(value: Filter) -> dict:
         value["values"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("values") is not None:
-        import capo_lambda_web.types.filter_value_list
-
-        out["values"] = capo_lambda_web.types.filter_value_list.deserialize_json(
-            data["values"]
-        )
-    else:
-        out["values"] = []
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.marketplacediscovery#PurchaseOptionFilterType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PurchaseOptionFilterType: TypeAlias = Literal[
     "PRODUCT_ID",
@@ -14,7 +14,3 @@ PurchaseOptionFilterType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PurchaseOptionFilterType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PurchaseOptionFilterType:
-    return cast(PurchaseOptionFilterType, data)

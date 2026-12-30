@@ -21,16 +21,3 @@ def serialize_json(value: PutDedicatedIpInPoolRequest) -> dict:
     out: dict = {}
     out["DestinationPoolName"] = value["destination_pool_name"]
     return out
-
-
-def deserialize_json(data: dict) -> PutDedicatedIpInPoolRequest:
-    out: PutDedicatedIpInPoolRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Ip") is not None:
-        out["ip"] = data["Ip"]
-    else:
-        out["ip"] = ""
-    if data.get("DestinationPoolName") is not None:
-        out["destination_pool_name"] = data["DestinationPoolName"]
-    else:
-        out["destination_pool_name"] = ""
-    return out

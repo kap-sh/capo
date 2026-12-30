@@ -13,9 +13,5 @@ CodeInterpreterStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeInterpreterStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CodeInterpreterStatus:
     return cast(CodeInterpreterStatus, data)

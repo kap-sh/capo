@@ -29,25 +29,6 @@ class RemediationGuidanceContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationGuidanceContext) -> dict:
-    out: dict = {}
-    if "problem_statement" in value:
-        out["ProblemStatement"] = value["problem_statement"]
-    if "risk_assessment" in value:
-        out["RiskAssessment"] = value["risk_assessment"]
-    if "affected_scope" in value:
-        out["AffectedScope"] = value["affected_scope"]
-    if "prerequisites" in value:
-        import capo_securityhub.types.remediation_string_list
-
-        out["Prerequisites"] = (
-            capo_securityhub.types.remediation_string_list.serialize_json(
-                value["prerequisites"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RemediationGuidanceContext:
     out: RemediationGuidanceContext = {}  # type: ignore[typeddict-item]
     if data.get("ProblemStatement") is not None:

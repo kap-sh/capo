@@ -22,26 +22,6 @@ class IdcAuthConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdcAuthConfiguration) -> dict:
-    out: dict = {}
-    out["operatorAppRoleArn"] = value["operator_app_role_arn"]
-    out["idcInstanceArn"] = value["idc_instance_arn"]
-    if "idc_application_arn" in value:
-        out["idcApplicationArn"] = value["idc_application_arn"]
-    import capo_devops_agent._protocol.serialize
-
-    out["createdAt"] = capo_devops_agent._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_devops_agent._protocol.serialize
-
-        out["updatedAt"] = capo_devops_agent._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IdcAuthConfiguration:
     out: IdcAuthConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("operatorAppRoleArn") is not None:

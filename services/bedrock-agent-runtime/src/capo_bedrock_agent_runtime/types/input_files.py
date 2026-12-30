@@ -18,17 +18,6 @@ def serialize_json(value: InputFiles) -> list:
     return out
 
 
-def deserialize_json(data: list) -> InputFiles:
-    import capo_bedrock_agent_runtime.types.input_file
-
-    out: InputFiles = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_bedrock_agent_runtime.types.input_file.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: InputFiles) -> list[Any]:
     import capo_bedrock_agent_runtime.types.input_file
 

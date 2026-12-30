@@ -31,27 +31,6 @@ def serialize_json(value: InforNexusConnectorProfileCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InforNexusConnectorProfileCredentials:
-    out: InforNexusConnectorProfileCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("accessKeyId") is not None:
-        out["access_key_id"] = data["accessKeyId"]
-    else:
-        out["access_key_id"] = ""
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    else:
-        out["user_id"] = ""
-    if data.get("secretAccessKey") is not None:
-        out["secret_access_key"] = data["secretAccessKey"]
-    else:
-        out["secret_access_key"] = ""
-    if data.get("datakey") is not None:
-        out["datakey"] = data["datakey"]
-    else:
-        out["datakey"] = ""
-    return out
-
-
 def redact_sensitive(value: InforNexusConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_key_id" in value:

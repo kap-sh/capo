@@ -31,30 +31,3 @@ def serialize_json(value: UpdateLinkModuleFlowRequest) -> dict:
         value["modules"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateLinkModuleFlowRequest:
-    out: UpdateLinkModuleFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("gatewayId") is not None:
-        out["gateway_id"] = data["gatewayId"]
-    else:
-        out["gateway_id"] = ""
-    if data.get("linkId") is not None:
-        out["link_id"] = data["linkId"]
-    else:
-        out["link_id"] = ""
-    if data.get("modules") is not None:
-        import capo_rtbfabric.types.module_configuration_list
-
-        out["modules"] = (
-            capo_rtbfabric.types.module_configuration_list.deserialize_json(
-                data["modules"]
-            )
-        )
-    else:
-        out["modules"] = []
-    return out

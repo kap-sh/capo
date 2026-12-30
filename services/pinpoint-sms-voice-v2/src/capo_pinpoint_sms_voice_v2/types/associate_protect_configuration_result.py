@@ -24,15 +24,6 @@ class AssociateProtectConfigurationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociateProtectConfigurationResult) -> dict:
-    out: dict = {}
-    out["ConfigurationSetArn"] = value["configuration_set_arn"]
-    out["ConfigurationSetName"] = value["configuration_set_name"]
-    out["ProtectConfigurationArn"] = value["protect_configuration_arn"]
-    out["ProtectConfigurationId"] = value["protect_configuration_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AssociateProtectConfigurationResult:
     out: AssociateProtectConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSetArn") is not None:

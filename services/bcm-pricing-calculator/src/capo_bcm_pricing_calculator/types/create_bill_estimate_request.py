@@ -38,24 +38,3 @@ def serialize_aws_json_1_0(value: CreateBillEstimateRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateBillEstimateRequest:
-    out: CreateBillEstimateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("billScenarioId") is not None:
-        out["bill_scenario_id"] = data["billScenarioId"]
-    else:
-        out["bill_scenario_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_bcm_pricing_calculator.types.tags
-
-        out["tags"] = capo_bcm_pricing_calculator.types.tags.deserialize_aws_json_1_0(
-            data["tags"]
-        )
-    return out

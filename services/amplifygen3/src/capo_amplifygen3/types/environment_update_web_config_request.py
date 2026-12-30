@@ -53,32 +53,3 @@ def serialize_json(value: EnvironmentUpdateWebConfigRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> EnvironmentUpdateWebConfigRequest:
-    out: EnvironmentUpdateWebConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccessLogConfig") is not None:
-        import capo_amplifygen3.types.access_log_config_request
-
-        out["access_log_config"] = (
-            capo_amplifygen3.types.access_log_config_request.deserialize_json(
-                data["AccessLogConfig"]
-            )
-        )
-    if data.get("EnvironmentAliasConfig") is not None:
-        import capo_amplifygen3.types.environment_alias_config
-
-        out["environment_alias_config"] = (
-            capo_amplifygen3.types.environment_alias_config.deserialize_json(
-                data["EnvironmentAliasConfig"]
-            )
-        )
-    if data.get("SkewProtectionConfig") is not None:
-        import capo_amplifygen3.types.skew_protection_config
-
-        out["skew_protection_config"] = (
-            capo_amplifygen3.types.skew_protection_config.deserialize_json(
-                data["SkewProtectionConfig"]
-            )
-        )
-    return out

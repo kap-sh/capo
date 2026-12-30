@@ -22,23 +22,6 @@ class DescribeConnectionAliasPermissionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConnectionAliasPermissionsResult) -> dict:
-    out: dict = {}
-    if "alias_id" in value:
-        out["AliasId"] = value["alias_id"]
-    if "connection_alias_permissions" in value:
-        import capo_workspaces.types.connection_alias_permissions
-
-        out["ConnectionAliasPermissions"] = (
-            capo_workspaces.types.connection_alias_permissions.serialize_aws_json_1_1(
-                value["connection_alias_permissions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionAliasPermissionsResult:
     out: DescribeConnectionAliasPermissionsResult = {}  # type: ignore[typeddict-item]
     if data.get("AliasId") is not None:
@@ -57,23 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionAliasPermissionsRe
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeConnectionAliasPermissionsResult) -> dict:
-    out: dict = {}
-    if "alias_id" in value:
-        out["AliasId"] = value["alias_id"]
-    if "connection_alias_permissions" in value:
-        import capo_workspaces.types.connection_alias_permissions
-
-        out["ConnectionAliasPermissions"] = (
-            capo_workspaces.types.connection_alias_permissions.serialize_cbor(
-                value["connection_alias_permissions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeConnectionAliasPermissionsResult:
     out: DescribeConnectionAliasPermissionsResult = {}  # type: ignore[typeddict-item]
     if data.get("AliasId") is not None:

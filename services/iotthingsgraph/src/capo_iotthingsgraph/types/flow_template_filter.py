@@ -36,33 +36,3 @@ def serialize_aws_json_1_1(value: FlowTemplateFilter) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> FlowTemplateFilter:
-    out: FlowTemplateFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_iotthingsgraph.types.flow_template_filter_name
-
-        out["name"] = (
-            capo_iotthingsgraph.types.flow_template_filter_name.deserialize_aws_json_1_1(
-                data["name"]
-            )
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_iotthingsgraph.types.flow_template_filter_name.FlowTemplateFilterName",
-            "",
-        )
-    if data.get("value") is not None:
-        import capo_iotthingsgraph.types.flow_template_filter_values
-
-        out["value"] = (
-            capo_iotthingsgraph.types.flow_template_filter_values.deserialize_aws_json_1_1(
-                data["value"]
-            )
-        )
-    else:
-        out["value"] = []
-    return out

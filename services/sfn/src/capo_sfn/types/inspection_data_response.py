@@ -26,21 +26,6 @@ class InspectionDataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InspectionDataResponse) -> dict:
-    out: dict = {}
-    if "protocol" in value:
-        out["protocol"] = value["protocol"]
-    if "status_code" in value:
-        out["statusCode"] = value["status_code"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "headers" in value:
-        out["headers"] = value["headers"]
-    if "body" in value:
-        out["body"] = value["body"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InspectionDataResponse:
     out: InspectionDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("protocol") is not None:

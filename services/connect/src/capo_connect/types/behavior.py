@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#Behavior``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Behavior: TypeAlias = Literal[
     "Enable",
@@ -11,7 +11,3 @@ Behavior: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Behavior) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Behavior:
-    return cast(Behavior, data)

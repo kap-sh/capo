@@ -17,25 +17,6 @@ class BatchDetectDominantLanguageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDetectDominantLanguageResponse) -> dict:
-    out: dict = {}
-    import capo_comprehend.types.list_of_detect_dominant_language_result
-
-    out["ResultList"] = (
-        capo_comprehend.types.list_of_detect_dominant_language_result.serialize_aws_json_1_1(
-            value["result_list"]
-        )
-    )
-    import capo_comprehend.types.batch_item_error_list
-
-    out["ErrorList"] = (
-        capo_comprehend.types.batch_item_error_list.serialize_aws_json_1_1(
-            value["error_list"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDetectDominantLanguageResponse:
     out: BatchDetectDominantLanguageResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultList") is not None:
@@ -62,23 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDetectDominantLanguageResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchDetectDominantLanguageResponse) -> dict:
-    out: dict = {}
-    import capo_comprehend.types.list_of_detect_dominant_language_result
-
-    out["ResultList"] = (
-        capo_comprehend.types.list_of_detect_dominant_language_result.serialize_cbor(
-            value["result_list"]
-        )
-    )
-    import capo_comprehend.types.batch_item_error_list
-
-    out["ErrorList"] = capo_comprehend.types.batch_item_error_list.serialize_cbor(
-        value["error_list"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchDetectDominantLanguageResponse:
     out: BatchDetectDominantLanguageResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultList") is not None:

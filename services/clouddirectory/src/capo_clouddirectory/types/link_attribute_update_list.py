@@ -18,16 +18,3 @@ def serialize_json(value: LinkAttributeUpdateList) -> list:
     for item in value:
         out.append(capo_clouddirectory.types.link_attribute_update.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> LinkAttributeUpdateList:
-    import capo_clouddirectory.types.link_attribute_update
-
-    out: LinkAttributeUpdateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_clouddirectory.types.link_attribute_update.deserialize_json(item)
-        )
-    return out

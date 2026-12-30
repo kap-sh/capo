@@ -19,15 +19,6 @@ class CampaignSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CampaignSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["connectInstanceId"] = value["connect_instance_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CampaignSummary:
     out: CampaignSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -19,21 +19,6 @@ class DescribeRemediationExecutionStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRemediationExecutionStatusResponse) -> dict:
-    out: dict = {}
-    if "remediation_execution_statuses" in value:
-        import capo_config_service.types.remediation_execution_statuses
-
-        out["RemediationExecutionStatuses"] = (
-            capo_config_service.types.remediation_execution_statuses.serialize_aws_json_1_1(
-                value["remediation_execution_statuses"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeRemediationExecutionStatusResponse:
     out: DescribeRemediationExecutionStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("RemediationExecutionStatuses") is not None:

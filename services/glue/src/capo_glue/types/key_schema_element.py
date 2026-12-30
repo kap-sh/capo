@@ -17,13 +17,6 @@ class KeySchemaElement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KeySchemaElement) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Type"] = value["type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> KeySchemaElement:
     out: KeySchemaElement = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

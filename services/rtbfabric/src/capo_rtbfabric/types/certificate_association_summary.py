@@ -23,29 +23,6 @@ class CertificateAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CertificateAssociationSummary) -> dict:
-    out: dict = {}
-    out["acmCertificateArn"] = value["acm_certificate_arn"]
-    import capo_rtbfabric.types.certificate_association_status
-
-    out["status"] = capo_rtbfabric.types.certificate_association_status.serialize_json(
-        value["status"]
-    )
-    if "associated_at" in value:
-        import capo_rtbfabric.types._prelude.timestamp
-
-        out["associatedAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
-            value["associated_at"]
-        )
-    if "updated_at" in value:
-        import capo_rtbfabric.types._prelude.timestamp
-
-        out["updatedAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CertificateAssociationSummary:
     out: CertificateAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("acmCertificateArn") is not None:

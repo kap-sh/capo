@@ -31,24 +31,6 @@ class SubscribedListing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscribedListing) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    if "revision" in value:
-        out["revision"] = value["revision"]
-    out["name"] = value["name"]
-    out["description"] = value["description"]
-    import capo_datazone.types.subscribed_listing_item
-
-    out["item"] = capo_datazone.types.subscribed_listing_item.serialize_json(
-        value["item"]
-    )
-    out["ownerProjectId"] = value["owner_project_id"]
-    if "owner_project_name" in value:
-        out["ownerProjectName"] = value["owner_project_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> SubscribedListing:
     out: SubscribedListing = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

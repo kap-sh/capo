@@ -20,16 +20,3 @@ def serialize_json(value: SpaceQuicksightSearchFilters) -> list:
             capo_quicksight.types.space_quicksight_search_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> SpaceQuicksightSearchFilters:
-    import capo_quicksight.types.space_quicksight_search_filter
-
-    out: SpaceQuicksightSearchFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_quicksight.types.space_quicksight_search_filter.deserialize_json(item)
-        )
-    return out

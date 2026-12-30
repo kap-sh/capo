@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import TypedDict
 
 from capo_s3_control._protocol.xml import Element, SubElement
-from capo_s3_control.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3_control.types.account_id
@@ -33,26 +32,3 @@ def serialize_xml(
     capo_s3_control.types.put_multi_region_access_point_policy_input.serialize_xml(
         value["details"], el, "Details"
     )
-
-
-def deserialize_xml(el: Element) -> PutMultiRegionAccessPointPolicyRequest:
-    out: PutMultiRegionAccessPointPolicyRequest = {}  # type: ignore[typeddict-item]
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    else:
-        out["client_token"] = ""
-    child_details = el.find("Details")
-    if child_details is not None:
-        import capo_s3_control.types.put_multi_region_access_point_policy_input
-
-        out["details"] = (
-            capo_s3_control.types.put_multi_region_access_point_policy_input.deserialize_xml(
-                child_details
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutMultiRegionAccessPointPolicyRequest.details required"
-        )
-    return out

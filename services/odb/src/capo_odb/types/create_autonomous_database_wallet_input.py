@@ -65,41 +65,6 @@ def serialize_aws_json_1_0(value: CreateAutonomousDatabaseWalletInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateAutonomousDatabaseWalletInput:
-    out: CreateAutonomousDatabaseWalletInput = {}  # type: ignore[typeddict-item]
-    if data.get("autonomousDatabaseId") is not None:
-        out["autonomous_database_id"] = data["autonomousDatabaseId"]
-    else:
-        out["autonomous_database_id"] = ""
-    if data.get("walletType") is not None:
-        import capo_odb.types.wallet_type
-
-        out["wallet_type"] = capo_odb.types.wallet_type.deserialize_aws_json_1_0(
-            data["walletType"]
-        )
-    if data.get("password") is not None:
-        out["password"] = data["password"]
-    if data.get("passwordSource") is not None:
-        import capo_odb.types.wallet_password_source
-
-        out["password_source"] = (
-            capo_odb.types.wallet_password_source.deserialize_aws_json_1_0(
-                data["passwordSource"]
-            )
-        )
-    if data.get("passwordSourceConfiguration") is not None:
-        import capo_odb.types.wallet_password_source_configuration_input
-
-        out["password_source_configuration"] = (
-            capo_odb.types.wallet_password_source_configuration_input.deserialize_aws_json_1_0(
-                data["passwordSourceConfiguration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateAutonomousDatabaseWalletInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:

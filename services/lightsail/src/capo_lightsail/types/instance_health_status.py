@@ -21,27 +21,6 @@ class InstanceHealthStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceHealthStatus) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_lightsail.types.instance_health_status_value
-
-        out["status"] = (
-            capo_lightsail.types.instance_health_status_value.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "details" in value:
-        import capo_lightsail.types.instance_health_status_detail_list
-
-        out["details"] = (
-            capo_lightsail.types.instance_health_status_detail_list.serialize_aws_json_1_1(
-                value["details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceHealthStatus:
     out: InstanceHealthStatus = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -19,15 +19,6 @@ class AccountStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountStatus) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "slr_deployment_status" in value:
-        out["SLRDeploymentStatus"] = value["slr_deployment_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccountStatus:
     out: AccountStatus = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

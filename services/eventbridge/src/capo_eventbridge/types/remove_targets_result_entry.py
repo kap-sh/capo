@@ -20,17 +20,6 @@ class RemoveTargetsResultEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveTargetsResultEntry) -> dict:
-    out: dict = {}
-    if "target_id" in value:
-        out["TargetId"] = value["target_id"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RemoveTargetsResultEntry:
     out: RemoveTargetsResultEntry = {}  # type: ignore[typeddict-item]
     if data.get("TargetId") is not None:

@@ -30,20 +30,3 @@ def serialize_json(value: UpdateFileSystemProtectionRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFileSystemProtectionRequest:
-    out: UpdateFileSystemProtectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FileSystemId") is not None:
-        out["file_system_id"] = data["FileSystemId"]
-    else:
-        out["file_system_id"] = ""
-    if data.get("ReplicationOverwriteProtection") is not None:
-        import capo_efs.types.replication_overwrite_protection
-
-        out["replication_overwrite_protection"] = (
-            capo_efs.types.replication_overwrite_protection.deserialize_json(
-                data["ReplicationOverwriteProtection"]
-            )
-        )
-    return out

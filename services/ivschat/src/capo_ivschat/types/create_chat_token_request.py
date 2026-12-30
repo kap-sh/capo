@@ -53,35 +53,6 @@ def serialize_json(value: CreateChatTokenRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateChatTokenRequest:
-    out: CreateChatTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("roomIdentifier") is not None:
-        out["room_identifier"] = data["roomIdentifier"]
-    else:
-        out["room_identifier"] = ""
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    else:
-        out["user_id"] = ""
-    if data.get("capabilities") is not None:
-        import capo_ivschat.types.chat_token_capabilities
-
-        out["capabilities"] = (
-            capo_ivschat.types.chat_token_capabilities.deserialize_json(
-                data["capabilities"]
-            )
-        )
-    if data.get("sessionDurationInMinutes") is not None:
-        out["session_duration_in_minutes"] = data["sessionDurationInMinutes"]
-    if data.get("attributes") is not None:
-        import capo_ivschat.types.chat_token_attributes
-
-        out["attributes"] = capo_ivschat.types.chat_token_attributes.deserialize_json(
-            data["attributes"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateChatTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_id" in value:

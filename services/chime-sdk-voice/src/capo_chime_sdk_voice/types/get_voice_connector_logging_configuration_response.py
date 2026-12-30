@@ -16,19 +16,6 @@ class GetVoiceConnectorLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVoiceConnectorLoggingConfigurationResponse) -> dict:
-    out: dict = {}
-    if "logging_configuration" in value:
-        import capo_chime_sdk_voice.types.logging_configuration
-
-        out["LoggingConfiguration"] = (
-            capo_chime_sdk_voice.types.logging_configuration.serialize_json(
-                value["logging_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetVoiceConnectorLoggingConfigurationResponse:
     out: GetVoiceConnectorLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("LoggingConfiguration") is not None:

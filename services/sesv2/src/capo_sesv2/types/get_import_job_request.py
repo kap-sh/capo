@@ -17,12 +17,3 @@ class GetImportJobRequest(TypedDict, closed=True):
 def serialize_json(value: GetImportJobRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetImportJobRequest:
-    out: GetImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobId") is not None:
-        out["job_id"] = data["JobId"]
-    else:
-        out["job_id"] = ""
-    return out

@@ -25,27 +25,6 @@ class RegisterServiceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterServiceOutput) -> dict:
-    out: dict = {}
-    if "service_id" in value:
-        out["serviceId"] = value["service_id"]
-    if "additional_step" in value:
-        import capo_devops_agent.types.additional_service_registration_step
-
-        out["additionalStep"] = (
-            capo_devops_agent.types.additional_service_registration_step.serialize_json(
-                value["additional_step"]
-            )
-        )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "tags" in value:
-        import capo_devops_agent.types.tags
-
-        out["tags"] = capo_devops_agent.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterServiceOutput:
     out: RegisterServiceOutput = {}  # type: ignore[typeddict-item]
     if data.get("serviceId") is not None:

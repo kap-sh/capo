@@ -16,14 +16,6 @@ class LoggingConfigurationStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingConfigurationStatus) -> dict:
-    out: dict = {}
-    out["statusCode"] = value["status_code"]
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> LoggingConfigurationStatus:
     out: LoggingConfigurationStatus = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:

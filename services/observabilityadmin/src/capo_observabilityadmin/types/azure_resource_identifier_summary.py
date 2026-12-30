@@ -32,24 +32,6 @@ class AzureResourceIdentifierSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureResourceIdentifierSummary) -> dict:
-    out: dict = {}
-    out["ResourceId"] = value["resource_id"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "subscription_id" in value:
-        out["SubscriptionId"] = value["subscription_id"]
-    if "tags" in value:
-        import capo_observabilityadmin.types.azure_resource_tags
-
-        out["Tags"] = capo_observabilityadmin.types.azure_resource_tags.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AzureResourceIdentifierSummary:
     out: AzureResourceIdentifierSummary = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:

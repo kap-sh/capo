@@ -9,15 +9,6 @@ Schemas: TypeAlias = list["capo_entityresolution.types.schema_list.SchemaList"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Schemas) -> list:
-    import capo_entityresolution.types.schema_list
-
-    out: list = []
-    for item in value:
-        out.append(capo_entityresolution.types.schema_list.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Schemas:
     import capo_entityresolution.types.schema_list
 

@@ -16,19 +16,6 @@ class ListApplicationShaderCachesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApplicationShaderCachesOutput) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_gameliftstreams.types.shader_cache_summary_list
-
-        out["Items"] = (
-            capo_gameliftstreams.types.shader_cache_summary_list.serialize_json(
-                value["items"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListApplicationShaderCachesOutput:
     out: ListApplicationShaderCachesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

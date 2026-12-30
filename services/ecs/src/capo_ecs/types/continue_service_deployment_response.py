@@ -14,13 +14,6 @@ class ContinueServiceDeploymentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContinueServiceDeploymentResponse) -> dict:
-    out: dict = {}
-    if "service_deployment_arn" in value:
-        out["serviceDeploymentArn"] = value["service_deployment_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ContinueServiceDeploymentResponse:
     out: ContinueServiceDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceDeploymentArn") is not None:

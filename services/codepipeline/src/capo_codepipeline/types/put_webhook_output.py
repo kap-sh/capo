@@ -14,19 +14,6 @@ class PutWebhookOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutWebhookOutput) -> dict:
-    out: dict = {}
-    if "webhook" in value:
-        import capo_codepipeline.types.list_webhook_item
-
-        out["webhook"] = (
-            capo_codepipeline.types.list_webhook_item.serialize_aws_json_1_1(
-                value["webhook"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutWebhookOutput:
     out: PutWebhookOutput = {}  # type: ignore[typeddict-item]
     if data.get("webhook") is not None:
@@ -41,17 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> PutWebhookOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutWebhookOutput) -> dict:
-    out: dict = {}
-    if "webhook" in value:
-        import capo_codepipeline.types.list_webhook_item
-
-        out["webhook"] = capo_codepipeline.types.list_webhook_item.serialize_cbor(
-            value["webhook"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PutWebhookOutput:
     out: PutWebhookOutput = {}  # type: ignore[typeddict-item]
     if data.get("webhook") is not None:

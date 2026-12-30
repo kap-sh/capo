@@ -23,24 +23,6 @@ class CreateClientVpnEndpointResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateClientVpnEndpointResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "client_vpn_endpoint_id" in value:
-        pairs.append(
-            (f"{key_prefix}ClientVpnEndpointId", str(value["client_vpn_endpoint_id"]))
-        )
-    if "status" in value:
-        import capo_ec2.types.client_vpn_endpoint_status
-
-        capo_ec2.types.client_vpn_endpoint_status.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "dns_name" in value:
-        pairs.append((f"{key_prefix}DnsName", str(value["dns_name"])))
-
-
 def deserialize_ec2_query(el: Element) -> CreateClientVpnEndpointResult:
     out: CreateClientVpnEndpointResult = {}  # type: ignore[typeddict-item]
     child_client_vpn_endpoint_id = el.find("clientVpnEndpointId")

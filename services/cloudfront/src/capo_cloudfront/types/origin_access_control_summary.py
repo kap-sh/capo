@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.origin_access_control_origin_types
@@ -29,28 +29,6 @@ class OriginAccessControlSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: OriginAccessControlSummary, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Id").text = str(value["id"])
-    SubElement(el, "Description").text = str(value["description"])
-    SubElement(el, "Name").text = str(value["name"])
-    import capo_cloudfront.types.origin_access_control_signing_protocols
-
-    capo_cloudfront.types.origin_access_control_signing_protocols.serialize_xml(
-        value["signing_protocol"], el, "SigningProtocol"
-    )
-    import capo_cloudfront.types.origin_access_control_signing_behaviors
-
-    capo_cloudfront.types.origin_access_control_signing_behaviors.serialize_xml(
-        value["signing_behavior"], el, "SigningBehavior"
-    )
-    import capo_cloudfront.types.origin_access_control_origin_types
-
-    capo_cloudfront.types.origin_access_control_origin_types.serialize_xml(
-        value["origin_access_control_origin_type"], el, "OriginAccessControlOriginType"
-    )
-
-
 def deserialize_xml(el: Element) -> OriginAccessControlSummary:
     out: OriginAccessControlSummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

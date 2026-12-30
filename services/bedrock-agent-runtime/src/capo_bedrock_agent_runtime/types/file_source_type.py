@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentruntime#FileSourceType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FileSourceType: TypeAlias = Literal[
     "S3",
@@ -11,7 +11,3 @@ FileSourceType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: FileSourceType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> FileSourceType:
-    return cast(FileSourceType, data)

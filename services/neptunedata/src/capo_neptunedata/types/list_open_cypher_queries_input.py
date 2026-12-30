@@ -12,10 +12,3 @@ class ListOpenCypherQueriesInput(TypedDict, closed=True):
 def serialize_json(value: ListOpenCypherQueriesInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListOpenCypherQueriesInput:
-    out: ListOpenCypherQueriesInput = {}  # type: ignore[typeddict-item]
-    if data.get("includeWaiting") is not None:
-        out["include_waiting"] = data["includeWaiting"]
-    return out

@@ -22,16 +22,3 @@ def serialize_json(value: GetWorkloadAccessTokenForUserIdRequest) -> dict:
     out["workloadName"] = value["workload_name"]
     out["userId"] = value["user_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetWorkloadAccessTokenForUserIdRequest:
-    out: GetWorkloadAccessTokenForUserIdRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workloadName") is not None:
-        out["workload_name"] = data["workloadName"]
-    else:
-        out["workload_name"] = ""
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    else:
-        out["user_id"] = ""
-    return out

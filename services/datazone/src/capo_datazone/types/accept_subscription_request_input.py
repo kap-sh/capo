@@ -51,37 +51,6 @@ def serialize_json(value: AcceptSubscriptionRequestInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AcceptSubscriptionRequestInput:
-    out: AcceptSubscriptionRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("decisionComment") is not None:
-        out["decision_comment"] = data["decisionComment"]
-    if data.get("assetScopes") is not None:
-        import capo_datazone.types.accepted_asset_scopes
-
-        out["asset_scopes"] = (
-            capo_datazone.types.accepted_asset_scopes.deserialize_json(
-                data["assetScopes"]
-            )
-        )
-    if data.get("assetPermissions") is not None:
-        import capo_datazone.types.asset_permissions
-
-        out["asset_permissions"] = (
-            capo_datazone.types.asset_permissions.deserialize_json(
-                data["assetPermissions"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AcceptSubscriptionRequestInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "decision_comment" in value:

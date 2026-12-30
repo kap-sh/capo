@@ -11,17 +11,6 @@ SNOMEDCTTraitList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SNOMEDCTTraitList) -> list:
-    import capo_comprehendmedical.types.snomedct_trait
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_comprehendmedical.types.snomedct_trait.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SNOMEDCTTraitList:
     import capo_comprehendmedical.types.snomedct_trait
 
@@ -36,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> SNOMEDCTTraitList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SNOMEDCTTraitList) -> list:
-    import capo_comprehendmedical.types.snomedct_trait
-
-    out: list = []
-    for item in value:
-        out.append(capo_comprehendmedical.types.snomedct_trait.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> SNOMEDCTTraitList:
     import capo_comprehendmedical.types.snomedct_trait
 

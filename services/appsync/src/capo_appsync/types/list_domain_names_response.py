@@ -19,21 +19,6 @@ class ListDomainNamesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDomainNamesResponse) -> dict:
-    out: dict = {}
-    if "domain_name_configs" in value:
-        import capo_appsync.types.domain_name_configs
-
-        out["domainNameConfigs"] = (
-            capo_appsync.types.domain_name_configs.serialize_json(
-                value["domain_name_configs"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDomainNamesResponse:
     out: ListDomainNamesResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainNameConfigs") is not None:

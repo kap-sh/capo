@@ -14,17 +14,6 @@ class GetEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEnvironmentResponse) -> dict:
-    out: dict = {}
-    if "environment" in value:
-        import capo_evs.types.environment
-
-        out["environment"] = capo_evs.types.environment.serialize_aws_json_1_0(
-            value["environment"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetEnvironmentResponse:
     out: GetEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:

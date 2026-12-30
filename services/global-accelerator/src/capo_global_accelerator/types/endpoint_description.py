@@ -31,27 +31,6 @@ class EndpointDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointDescription) -> dict:
-    out: dict = {}
-    if "endpoint_id" in value:
-        out["EndpointId"] = value["endpoint_id"]
-    if "weight" in value:
-        out["Weight"] = value["weight"]
-    if "health_state" in value:
-        import capo_global_accelerator.types.health_state
-
-        out["HealthState"] = (
-            capo_global_accelerator.types.health_state.serialize_aws_json_1_1(
-                value["health_state"]
-            )
-        )
-    if "health_reason" in value:
-        out["HealthReason"] = value["health_reason"]
-    if "client_ip_preservation_enabled" in value:
-        out["ClientIPPreservationEnabled"] = value["client_ip_preservation_enabled"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EndpointDescription:
     out: EndpointDescription = {}  # type: ignore[typeddict-item]
     if data.get("EndpointId") is not None:

@@ -16,15 +16,6 @@ class AssociationInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociationInfo) -> dict:
-    out: dict = {}
-    if "source_arn" in value:
-        out["SourceArn"] = value["source_arn"]
-    if "destination_arn" in value:
-        out["DestinationArn"] = value["destination_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociationInfo:
     out: AssociationInfo = {}  # type: ignore[typeddict-item]
     if data.get("SourceArn") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.geomaps#Terrain``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Terrain: TypeAlias = Literal[
     "Hillshade",
@@ -11,7 +11,3 @@ Terrain: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Terrain) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Terrain:
-    return cast(Terrain, data)

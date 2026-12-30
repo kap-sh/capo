@@ -38,36 +38,6 @@ class GetBlueprintResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBlueprintResponse) -> dict:
-    out: dict = {}
-    out["BlueprintArn"] = value["blueprint_arn"]
-    out["BlueprintName"] = value["blueprint_name"]
-    if "blueprint_version" in value:
-        out["BlueprintVersion"] = value["blueprint_version"]
-    out["Schema"] = value["schema"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    if "kms_encryption_context" in value:
-        import capo_textract.types.kms_encryption_context
-
-        out["KmsEncryptionContext"] = (
-            capo_textract.types.kms_encryption_context.serialize_aws_json_1_1(
-                value["kms_encryption_context"]
-            )
-        )
-    import capo_textract.types.date_time
-
-    out["CreationTime"] = capo_textract.types.date_time.serialize_aws_json_1_1(
-        value["creation_time"]
-    )
-    import capo_textract.types.date_time
-
-    out["LastModifiedTime"] = capo_textract.types.date_time.serialize_aws_json_1_1(
-        value["last_modified_time"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetBlueprintResponse:
     out: GetBlueprintResponse = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintArn") is not None:
@@ -124,36 +94,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetBlueprintResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetBlueprintResponse) -> dict:
-    out: dict = {}
-    out["BlueprintArn"] = value["blueprint_arn"]
-    out["BlueprintName"] = value["blueprint_name"]
-    if "blueprint_version" in value:
-        out["BlueprintVersion"] = value["blueprint_version"]
-    out["Schema"] = value["schema"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    if "kms_encryption_context" in value:
-        import capo_textract.types.kms_encryption_context
-
-        out["KmsEncryptionContext"] = (
-            capo_textract.types.kms_encryption_context.serialize_cbor(
-                value["kms_encryption_context"]
-            )
-        )
-    import capo_textract.types.date_time
-
-    out["CreationTime"] = capo_textract.types.date_time.serialize_cbor(
-        value["creation_time"]
-    )
-    import capo_textract.types.date_time
-
-    out["LastModifiedTime"] = capo_textract.types.date_time.serialize_cbor(
-        value["last_modified_time"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetBlueprintResponse:
     out: GetBlueprintResponse = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintArn") is not None:

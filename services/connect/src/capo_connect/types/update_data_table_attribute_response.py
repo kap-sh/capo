@@ -19,17 +19,6 @@ class UpdateDataTableAttributeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataTableAttributeResponse) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    import capo_connect.types.data_table_lock_version
-
-    out["LockVersion"] = capo_connect.types.data_table_lock_version.serialize_json(
-        value["lock_version"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDataTableAttributeResponse:
     out: UpdateDataTableAttributeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

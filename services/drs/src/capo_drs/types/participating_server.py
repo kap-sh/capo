@@ -27,25 +27,6 @@ class ParticipatingServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipatingServer) -> dict:
-    out: dict = {}
-    if "source_server_id" in value:
-        out["sourceServerID"] = value["source_server_id"]
-    if "recovery_instance_id" in value:
-        out["recoveryInstanceID"] = value["recovery_instance_id"]
-    if "launch_status" in value:
-        out["launchStatus"] = value["launch_status"]
-    if "launch_actions_status" in value:
-        import capo_drs.types.launch_actions_status
-
-        out["launchActionsStatus"] = (
-            capo_drs.types.launch_actions_status.serialize_json(
-                value["launch_actions_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ParticipatingServer:
     out: ParticipatingServer = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:

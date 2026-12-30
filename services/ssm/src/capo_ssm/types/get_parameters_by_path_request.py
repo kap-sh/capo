@@ -52,28 +52,3 @@ def serialize_aws_json_1_1(value: GetParametersByPathRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetParametersByPathRequest:
-    out: GetParametersByPathRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Path") is not None:
-        out["path"] = data["Path"]
-    else:
-        out["path"] = ""
-    if data.get("Recursive") is not None:
-        out["recursive"] = data["Recursive"]
-    if data.get("ParameterFilters") is not None:
-        import capo_ssm.types.parameter_string_filter_list
-
-        out["parameter_filters"] = (
-            capo_ssm.types.parameter_string_filter_list.deserialize_aws_json_1_1(
-                data["ParameterFilters"]
-            )
-        )
-    if data.get("WithDecryption") is not None:
-        out["with_decryption"] = data["WithDecryption"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

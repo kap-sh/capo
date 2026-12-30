@@ -31,39 +31,6 @@ class DataSourceIntrospectionModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceIntrospectionModel) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "fields" in value:
-        import capo_appsync.types.data_source_introspection_model_fields
-
-        out["fields"] = (
-            capo_appsync.types.data_source_introspection_model_fields.serialize_json(
-                value["fields"]
-            )
-        )
-    if "primary_key" in value:
-        import capo_appsync.types.data_source_introspection_model_index
-
-        out["primaryKey"] = (
-            capo_appsync.types.data_source_introspection_model_index.serialize_json(
-                value["primary_key"]
-            )
-        )
-    if "indexes" in value:
-        import capo_appsync.types.data_source_introspection_model_indexes
-
-        out["indexes"] = (
-            capo_appsync.types.data_source_introspection_model_indexes.serialize_json(
-                value["indexes"]
-            )
-        )
-    if "sdl" in value:
-        out["sdl"] = value["sdl"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataSourceIntrospectionModel:
     out: DataSourceIntrospectionModel = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -21,27 +21,6 @@ class TurnSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TurnSpecification) -> dict:
-    out: dict = {}
-    if "agent_turn" in value:
-        import capo_lex_models_v2.types.agent_turn_specification
-
-        out["agentTurn"] = (
-            capo_lex_models_v2.types.agent_turn_specification.serialize_json(
-                value["agent_turn"]
-            )
-        )
-    if "user_turn" in value:
-        import capo_lex_models_v2.types.user_turn_specification
-
-        out["userTurn"] = (
-            capo_lex_models_v2.types.user_turn_specification.serialize_json(
-                value["user_turn"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TurnSpecification:
     out: TurnSpecification = {}  # type: ignore[typeddict-item]
     if data.get("agentTurn") is not None:

@@ -11,15 +11,6 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resource) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "sub_resource_id" in value:
-        out["subResourceId"] = value["sub_resource_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

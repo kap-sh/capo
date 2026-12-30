@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.integer_optional
     import capo_rds.types.string
@@ -56,26 +54,3 @@ def serialize_query(
         capo_rds.types.tag_specification_list.serialize_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecifications"
         )
-
-
-def deserialize_query(el: Element) -> PromoteReadReplicaMessage:
-    out: PromoteReadReplicaMessage = {}  # type: ignore[typeddict-item]
-    child_db_instance_identifier = el.find("DBInstanceIdentifier")
-    if child_db_instance_identifier is not None:
-        out["db_instance_identifier"] = str(child_db_instance_identifier.text or "")
-    child_backup_retention_period = el.find("BackupRetentionPeriod")
-    if child_backup_retention_period is not None:
-        out["backup_retention_period"] = int(child_backup_retention_period.text or "")
-    child_preferred_backup_window = el.find("PreferredBackupWindow")
-    if child_preferred_backup_window is not None:
-        out["preferred_backup_window"] = str(child_preferred_backup_window.text or "")
-    child_tag_specifications = el.find("TagSpecifications")
-    if child_tag_specifications is not None:
-        import capo_rds.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_rds.types.tag_specification_list.deserialize_query(
-                child_tag_specifications
-            )
-        )
-    return out

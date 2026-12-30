@@ -19,21 +19,6 @@ class ListWatchlistsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListWatchlistsResponse) -> dict:
-    out: dict = {}
-    if "watchlist_summaries" in value:
-        import capo_voice_id.types.watchlist_summaries
-
-        out["WatchlistSummaries"] = (
-            capo_voice_id.types.watchlist_summaries.serialize_aws_json_1_0(
-                value["watchlist_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListWatchlistsResponse:
     out: ListWatchlistsResponse = {}  # type: ignore[typeddict-item]
     if data.get("WatchlistSummaries") is not None:

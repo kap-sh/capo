@@ -19,23 +19,6 @@ class ListTrainingJobsForHyperParameterTuningJobResponse(TypedDict, closed=True)
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListTrainingJobsForHyperParameterTuningJobResponse,
-) -> dict:
-    out: dict = {}
-    if "training_job_summaries" in value:
-        import capo_sagemaker.types.hyper_parameter_training_job_summaries
-
-        out["TrainingJobSummaries"] = (
-            capo_sagemaker.types.hyper_parameter_training_job_summaries.serialize_aws_json_1_1(
-                value["training_job_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListTrainingJobsForHyperParameterTuningJobResponse:

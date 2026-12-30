@@ -30,33 +30,3 @@ def serialize_json(value: IngestionJobSortBy) -> dict:
 
     out["order"] = capo_bedrock_agent.types.sort_order.serialize_json(value["order"])
     return out
-
-
-def deserialize_json(data: dict) -> IngestionJobSortBy:
-    out: IngestionJobSortBy = {}  # type: ignore[typeddict-item]
-    if data.get("attribute") is not None:
-        import capo_bedrock_agent.types.ingestion_job_sort_by_attribute
-
-        out["attribute"] = (
-            capo_bedrock_agent.types.ingestion_job_sort_by_attribute.deserialize_json(
-                data["attribute"]
-            )
-        )
-    else:
-        import typing
-
-        out["attribute"] = typing.cast(
-            "capo_bedrock_agent.types.ingestion_job_sort_by_attribute.IngestionJobSortByAttribute",
-            "",
-        )
-    if data.get("order") is not None:
-        import capo_bedrock_agent.types.sort_order
-
-        out["order"] = capo_bedrock_agent.types.sort_order.deserialize_json(
-            data["order"]
-        )
-    else:
-        import typing
-
-        out["order"] = typing.cast("capo_bedrock_agent.types.sort_order.SortOrder", "")
-    return out

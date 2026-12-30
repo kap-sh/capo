@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentcore#Oauth2FlowType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Oauth2FlowType: TypeAlias = Literal[
     "USER_FEDERATION",
@@ -12,7 +12,3 @@ Oauth2FlowType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Oauth2FlowType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Oauth2FlowType:
-    return cast(Oauth2FlowType, data)

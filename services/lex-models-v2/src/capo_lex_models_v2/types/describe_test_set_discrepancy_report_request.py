@@ -17,12 +17,3 @@ class DescribeTestSetDiscrepancyReportRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeTestSetDiscrepancyReportRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeTestSetDiscrepancyReportRequest:
-    out: DescribeTestSetDiscrepancyReportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("testSetDiscrepancyReportId") is not None:
-        out["test_set_discrepancy_report_id"] = data["testSetDiscrepancyReportId"]
-    else:
-        out["test_set_discrepancy_report_id"] = ""
-    return out

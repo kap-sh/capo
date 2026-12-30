@@ -41,37 +41,6 @@ class ComputationModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputationModelSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_iotsitewise.types.computation_model_type
-
-    out["type"] = capo_iotsitewise.types.computation_model_type.serialize_json(
-        value["type"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["creationDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["creation_date"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["lastUpdateDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["last_update_date"]
-    )
-    import capo_iotsitewise.types.computation_model_status
-
-    out["status"] = capo_iotsitewise.types.computation_model_status.serialize_json(
-        value["status"]
-    )
-    out["version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> ComputationModelSummary:
     out: ComputationModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

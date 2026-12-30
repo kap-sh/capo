@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_inspector2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_inspector2.types.destination
     import capo_inspector2.types.filter_criteria
@@ -36,29 +34,4 @@ def serialize_json(value: CreateFindingsReportRequest) -> dict:
     out["s3Destination"] = capo_inspector2.types.destination.serialize_json(
         value["s3_destination"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateFindingsReportRequest:
-    out: CreateFindingsReportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filterCriteria") is not None:
-        import capo_inspector2.types.filter_criteria
-
-        out["filter_criteria"] = capo_inspector2.types.filter_criteria.deserialize_json(
-            data["filterCriteria"]
-        )
-    if data.get("reportFormat") is not None:
-        out["report_format"] = data["reportFormat"]
-    else:
-        out["report_format"] = ""
-    if data.get("s3Destination") is not None:
-        import capo_inspector2.types.destination
-
-        out["s3_destination"] = capo_inspector2.types.destination.deserialize_json(
-            data["s3Destination"]
-        )
-    else:
-        raise DeserializationError(
-            "CreateFindingsReportRequest.s3_destination required"
-        )
     return out

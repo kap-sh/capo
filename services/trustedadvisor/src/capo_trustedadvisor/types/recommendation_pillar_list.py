@@ -11,15 +11,6 @@ RecommendationPillarList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationPillarList) -> list:
-    import capo_trustedadvisor.types.recommendation_pillar
-
-    out: list = []
-    for item in value:
-        out.append(capo_trustedadvisor.types.recommendation_pillar.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RecommendationPillarList:
     import capo_trustedadvisor.types.recommendation_pillar
 

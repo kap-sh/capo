@@ -27,37 +27,6 @@ class Descriptors(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Descriptors) -> dict:
-    out: dict = {}
-    if "mcp" in value:
-        import capo_bedrock_agentcore.types.mcp_descriptor
-
-        out["mcp"] = capo_bedrock_agentcore.types.mcp_descriptor.serialize_json(
-            value["mcp"]
-        )
-    if "a2a" in value:
-        import capo_bedrock_agentcore.types.a2a_descriptor
-
-        out["a2a"] = capo_bedrock_agentcore.types.a2a_descriptor.serialize_json(
-            value["a2a"]
-        )
-    if "custom" in value:
-        import capo_bedrock_agentcore.types.custom_descriptor
-
-        out["custom"] = capo_bedrock_agentcore.types.custom_descriptor.serialize_json(
-            value["custom"]
-        )
-    if "agent_skills" in value:
-        import capo_bedrock_agentcore.types.agent_skills_descriptor
-
-        out["agentSkills"] = (
-            capo_bedrock_agentcore.types.agent_skills_descriptor.serialize_json(
-                value["agent_skills"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Descriptors:
     out: Descriptors = {}  # type: ignore[typeddict-item]
     if data.get("mcp") is not None:

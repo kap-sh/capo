@@ -29,19 +29,6 @@ def serialize_aws_json_1_1(value: EntityAggregateFilter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EntityAggregateFilter:
-    out: EntityAggregateFilter = {}  # type: ignore[typeddict-item]
-    if data.get("tags") is not None:
-        import capo_health.types.describe_entity_aggregates_tag_filter
-
-        out["tags"] = (
-            capo_health.types.describe_entity_aggregates_tag_filter.deserialize_aws_json_1_1(
-                data["tags"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: EntityAggregateFilter) -> dict:
     out: dict = {}
@@ -51,19 +38,6 @@ def serialize_cbor(value: EntityAggregateFilter) -> dict:
         out["tags"] = (
             capo_health.types.describe_entity_aggregates_tag_filter.serialize_cbor(
                 value["tags"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> EntityAggregateFilter:
-    out: EntityAggregateFilter = {}  # type: ignore[typeddict-item]
-    if data.get("tags") is not None:
-        import capo_health.types.describe_entity_aggregates_tag_filter
-
-        out["tags"] = (
-            capo_health.types.describe_entity_aggregates_tag_filter.deserialize_cbor(
-                data["tags"]
             )
         )
     return out

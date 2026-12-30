@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: RefreshTrustedAdvisorCheckRequest) -> dict:
     out: dict = {}
     out["checkId"] = value["check_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RefreshTrustedAdvisorCheckRequest:
-    out: RefreshTrustedAdvisorCheckRequest = {}  # type: ignore[typeddict-item]
-    if data.get("checkId") is not None:
-        out["check_id"] = data["checkId"]
-    else:
-        out["check_id"] = ""
-    return out

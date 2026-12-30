@@ -19,21 +19,6 @@ class ListSuiteDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSuiteDefinitionsResponse) -> dict:
-    out: dict = {}
-    if "suite_definition_information_list" in value:
-        import capo_iotdeviceadvisor.types.suite_definition_information_list
-
-        out["suiteDefinitionInformationList"] = (
-            capo_iotdeviceadvisor.types.suite_definition_information_list.serialize_json(
-                value["suite_definition_information_list"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSuiteDefinitionsResponse:
     out: ListSuiteDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("suiteDefinitionInformationList") is not None:

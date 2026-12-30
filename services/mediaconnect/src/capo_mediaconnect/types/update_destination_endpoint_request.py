@@ -34,22 +34,3 @@ def serialize_json(value: UpdateDestinationEndpointRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDestinationEndpointRequest:
-    out: UpdateDestinationEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("configuration") is not None:
-        import capo_mediaconnect.types.destination_endpoint_configuration
-
-        out["configuration"] = (
-            capo_mediaconnect.types.destination_endpoint_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    return out

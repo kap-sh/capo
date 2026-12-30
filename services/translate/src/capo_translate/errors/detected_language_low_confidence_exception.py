@@ -21,15 +21,6 @@ class DetectedLanguageLowConfidenceException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectedLanguageLowConfidenceException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "detected_language_code" in value:
-        out["DetectedLanguageCode"] = value["detected_language_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DetectedLanguageLowConfidenceException_:
     out: DetectedLanguageLowConfidenceException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -40,15 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> DetectedLanguageLowConfidenceExcepti
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DetectedLanguageLowConfidenceException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "detected_language_code" in value:
-        out["DetectedLanguageCode"] = value["detected_language_code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DetectedLanguageLowConfidenceException_:
     out: DetectedLanguageLowConfidenceException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

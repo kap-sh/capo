@@ -19,21 +19,6 @@ class ListResourceEvaluationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourceEvaluationsResponse) -> dict:
-    out: dict = {}
-    if "resource_evaluations" in value:
-        import capo_config_service.types.resource_evaluations
-
-        out["ResourceEvaluations"] = (
-            capo_config_service.types.resource_evaluations.serialize_aws_json_1_1(
-                value["resource_evaluations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListResourceEvaluationsResponse:
     out: ListResourceEvaluationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceEvaluations") is not None:

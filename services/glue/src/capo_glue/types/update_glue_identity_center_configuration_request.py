@@ -34,20 +34,3 @@ def serialize_aws_json_1_1(value: UpdateGlueIdentityCenterConfigurationRequest) 
     if "user_background_sessions_enabled" in value:
         out["UserBackgroundSessionsEnabled"] = value["user_background_sessions_enabled"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> UpdateGlueIdentityCenterConfigurationRequest:
-    out: UpdateGlueIdentityCenterConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Scopes") is not None:
-        import capo_glue.types.identity_center_scopes_list
-
-        out["scopes"] = (
-            capo_glue.types.identity_center_scopes_list.deserialize_aws_json_1_1(
-                data["Scopes"]
-            )
-        )
-    if data.get("UserBackgroundSessionsEnabled") is not None:
-        out["user_background_sessions_enabled"] = data["UserBackgroundSessionsEnabled"]
-    return out

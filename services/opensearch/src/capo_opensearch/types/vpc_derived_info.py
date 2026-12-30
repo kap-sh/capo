@@ -24,33 +24,6 @@ class VPCDerivedInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VPCDerivedInfo) -> dict:
-    out: dict = {}
-    if "vpc_id" in value:
-        out["VPCId"] = value["vpc_id"]
-    if "subnet_ids" in value:
-        import capo_opensearch.types.string_list
-
-        out["SubnetIds"] = capo_opensearch.types.string_list.serialize_json(
-            value["subnet_ids"]
-        )
-    if "availability_zones" in value:
-        import capo_opensearch.types.string_list
-
-        out["AvailabilityZones"] = capo_opensearch.types.string_list.serialize_json(
-            value["availability_zones"]
-        )
-    if "security_group_ids" in value:
-        import capo_opensearch.types.string_list
-
-        out["SecurityGroupIds"] = capo_opensearch.types.string_list.serialize_json(
-            value["security_group_ids"]
-        )
-    if "egress_enabled" in value:
-        out["EgressEnabled"] = value["egress_enabled"]
-    return out
-
-
 def deserialize_json(data: dict) -> VPCDerivedInfo:
     out: VPCDerivedInfo = {}  # type: ignore[typeddict-item]
     if data.get("VPCId") is not None:

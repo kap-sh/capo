@@ -32,20 +32,3 @@ def serialize_aws_json_1_1(value: FileCacheNFSConfiguration) -> dict:
             value["dns_ips"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> FileCacheNFSConfiguration:
-    out: FileCacheNFSConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Version") is not None:
-        import capo_fsx.types.nfs_version
-
-        out["version"] = capo_fsx.types.nfs_version.deserialize_aws_json_1_1(
-            data["Version"]
-        )
-    if data.get("DnsIps") is not None:
-        import capo_fsx.types.repository_dns_ips
-
-        out["dns_ips"] = capo_fsx.types.repository_dns_ips.deserialize_aws_json_1_1(
-            data["DnsIps"]
-        )
-    return out

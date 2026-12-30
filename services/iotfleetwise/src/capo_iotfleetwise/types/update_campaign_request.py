@@ -48,39 +48,6 @@ def serialize_aws_json_1_0(value: UpdateCampaignRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateCampaignRequest:
-    out: UpdateCampaignRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("dataExtraDimensions") is not None:
-        import capo_iotfleetwise.types.data_extra_dimension_node_path_list
-
-        out["data_extra_dimensions"] = (
-            capo_iotfleetwise.types.data_extra_dimension_node_path_list.deserialize_aws_json_1_0(
-                data["dataExtraDimensions"]
-            )
-        )
-    if data.get("action") is not None:
-        import capo_iotfleetwise.types.update_campaign_action
-
-        out["action"] = (
-            capo_iotfleetwise.types.update_campaign_action.deserialize_aws_json_1_0(
-                data["action"]
-            )
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast(
-            "capo_iotfleetwise.types.update_campaign_action.UpdateCampaignAction", ""
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateCampaignRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_extra_dimensions" in value:

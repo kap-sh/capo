@@ -32,26 +32,3 @@ def serialize_aws_json_1_1(value: CreateRoleAssociationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateRoleAssociationRequest:
-    out: CreateRoleAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("targetArn") is not None:
-        out["target_arn"] = data["targetArn"]
-    else:
-        out["target_arn"] = ""
-    if data.get("roleType") is not None:
-        out["role_type"] = data["roleType"]
-    else:
-        out["role_type"] = ""
-    if data.get("principal") is not None:
-        import capo_redshift_serverless.types.principal_input
-
-        out["principal"] = (
-            capo_redshift_serverless.types.principal_input.deserialize_aws_json_1_1(
-                data["principal"]
-            )
-        )
-    else:
-        out["principal"] = {"$unknown": {"name": ""}}
-    return out

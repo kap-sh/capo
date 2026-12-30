@@ -15,43 +15,6 @@ class MetricsByTime(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricsByTime) -> dict:
-    out: dict = {}
-    if "score" in value:
-        out["score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    if "savings" in value:
-        out["savings"] = (
-            "NaN"
-            if value["savings"] != value["savings"]
-            else "Infinity"
-            if value["savings"] == float("inf")
-            else "-Infinity"
-            if value["savings"] == float("-inf")
-            else value["savings"]
-        )
-    if "spend" in value:
-        out["spend"] = (
-            "NaN"
-            if value["spend"] != value["spend"]
-            else "Infinity"
-            if value["spend"] == float("inf")
-            else "-Infinity"
-            if value["spend"] == float("-inf")
-            else value["spend"]
-        )
-    if "timestamp" in value:
-        out["timestamp"] = value["timestamp"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MetricsByTime:
     out: MetricsByTime = {}  # type: ignore[typeddict-item]
     if data.get("score") is not None:

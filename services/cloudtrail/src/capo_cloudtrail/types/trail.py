@@ -47,45 +47,6 @@ class Trail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Trail) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "s3_bucket_name" in value:
-        out["S3BucketName"] = value["s3_bucket_name"]
-    if "s3_key_prefix" in value:
-        out["S3KeyPrefix"] = value["s3_key_prefix"]
-    if "sns_topic_name" in value:
-        out["SnsTopicName"] = value["sns_topic_name"]
-    if "sns_topic_arn" in value:
-        out["SnsTopicARN"] = value["sns_topic_arn"]
-    if "include_global_service_events" in value:
-        out["IncludeGlobalServiceEvents"] = value["include_global_service_events"]
-    if "is_multi_region_trail" in value:
-        out["IsMultiRegionTrail"] = value["is_multi_region_trail"]
-    if "home_region" in value:
-        out["HomeRegion"] = value["home_region"]
-    if "trail_arn" in value:
-        out["TrailARN"] = value["trail_arn"]
-    if "log_file_validation_enabled" in value:
-        out["LogFileValidationEnabled"] = value["log_file_validation_enabled"]
-    if "cloud_watch_logs_log_group_arn" in value:
-        out["CloudWatchLogsLogGroupArn"] = value["cloud_watch_logs_log_group_arn"]
-    if "cloud_watch_logs_role_arn" in value:
-        out["CloudWatchLogsRoleArn"] = value["cloud_watch_logs_role_arn"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    if "has_custom_event_selectors" in value:
-        out["HasCustomEventSelectors"] = value["has_custom_event_selectors"]
-    if "has_insight_selectors" in value:
-        out["HasInsightSelectors"] = value["has_insight_selectors"]
-    if "is_organization_trail" in value:
-        out["IsOrganizationTrail"] = value["is_organization_trail"]
-    if "recursive_logging" in value:
-        out["RecursiveLogging"] = value["recursive_logging"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Trail:
     out: Trail = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

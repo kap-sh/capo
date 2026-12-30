@@ -18,21 +18,6 @@ class ListVpcEndpointsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListVpcEndpointsResponse) -> dict:
-    out: dict = {}
-    if "vpc_endpoint_summaries" in value:
-        import capo_opensearchserverless.types.vpc_endpoint_summaries
-
-        out["vpcEndpointSummaries"] = (
-            capo_opensearchserverless.types.vpc_endpoint_summaries.serialize_aws_json_1_0(
-                value["vpc_endpoint_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListVpcEndpointsResponse:
     out: ListVpcEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("vpcEndpointSummaries") is not None:

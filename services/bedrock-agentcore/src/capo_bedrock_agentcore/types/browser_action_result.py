@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import DeserializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -64,79 +64,6 @@ BrowserActionResult: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserActionResult) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"BrowserActionResult: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "mouseClick" in value:
-        import capo_bedrock_agentcore.types.mouse_click_result
-
-        return {
-            "mouseClick": capo_bedrock_agentcore.types.mouse_click_result.serialize_json(
-                value["mouseClick"]
-            )
-        }
-    elif "mouseMove" in value:
-        import capo_bedrock_agentcore.types.mouse_move_result
-
-        return {
-            "mouseMove": capo_bedrock_agentcore.types.mouse_move_result.serialize_json(
-                value["mouseMove"]
-            )
-        }
-    elif "mouseDrag" in value:
-        import capo_bedrock_agentcore.types.mouse_drag_result
-
-        return {
-            "mouseDrag": capo_bedrock_agentcore.types.mouse_drag_result.serialize_json(
-                value["mouseDrag"]
-            )
-        }
-    elif "mouseScroll" in value:
-        import capo_bedrock_agentcore.types.mouse_scroll_result
-
-        return {
-            "mouseScroll": capo_bedrock_agentcore.types.mouse_scroll_result.serialize_json(
-                value["mouseScroll"]
-            )
-        }
-    elif "keyType" in value:
-        import capo_bedrock_agentcore.types.key_type_result
-
-        return {
-            "keyType": capo_bedrock_agentcore.types.key_type_result.serialize_json(
-                value["keyType"]
-            )
-        }
-    elif "keyPress" in value:
-        import capo_bedrock_agentcore.types.key_press_result
-
-        return {
-            "keyPress": capo_bedrock_agentcore.types.key_press_result.serialize_json(
-                value["keyPress"]
-            )
-        }
-    elif "keyShortcut" in value:
-        import capo_bedrock_agentcore.types.key_shortcut_result
-
-        return {
-            "keyShortcut": capo_bedrock_agentcore.types.key_shortcut_result.serialize_json(
-                value["keyShortcut"]
-            )
-        }
-    elif "screenshot" in value:
-        import capo_bedrock_agentcore.types.screenshot_result
-
-        return {
-            "screenshot": capo_bedrock_agentcore.types.screenshot_result.serialize_json(
-                value["screenshot"]
-            )
-        }
-    else:
-        raise SerializationError("BrowserActionResult: no variant present")
-
-
 def deserialize_json(data: dict) -> BrowserActionResult:
     if data.get("mouseClick") is not None:
         import capo_bedrock_agentcore.types.mouse_click_result

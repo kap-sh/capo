@@ -11,15 +11,6 @@ __listOfMediaResourceNeighbor: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfMediaResourceNeighbor) -> list:
-    import capo_medialive.types.media_resource_neighbor
-
-    out: list = []
-    for item in value:
-        out.append(capo_medialive.types.media_resource_neighbor.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfMediaResourceNeighbor:
     import capo_medialive.types.media_resource_neighbor
 

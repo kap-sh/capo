@@ -34,35 +34,6 @@ class DescribeCAEnrollmentPolicyResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCAEnrollmentPolicyResult) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "pca_connector_arn" in value:
-        out["PcaConnectorArn"] = value["pca_connector_arn"]
-    if "ca_enrollment_policy_status" in value:
-        import capo_directory_service.types.ca_enrollment_policy_status
-
-        out["CaEnrollmentPolicyStatus"] = (
-            capo_directory_service.types.ca_enrollment_policy_status.serialize_aws_json_1_1(
-                value["ca_enrollment_policy_status"]
-            )
-        )
-    if "last_updated_date_time" in value:
-        import capo_directory_service.types.last_updated_date_time
-
-        out["LastUpdatedDateTime"] = (
-            capo_directory_service.types.last_updated_date_time.serialize_aws_json_1_1(
-                value["last_updated_date_time"]
-            )
-        )
-    if "ca_enrollment_policy_status_reason" in value:
-        out["CaEnrollmentPolicyStatusReason"] = value[
-            "ca_enrollment_policy_status_reason"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeCAEnrollmentPolicyResult:
     out: DescribeCAEnrollmentPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
@@ -93,35 +64,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCAEnrollmentPolicyResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeCAEnrollmentPolicyResult) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "pca_connector_arn" in value:
-        out["PcaConnectorArn"] = value["pca_connector_arn"]
-    if "ca_enrollment_policy_status" in value:
-        import capo_directory_service.types.ca_enrollment_policy_status
-
-        out["CaEnrollmentPolicyStatus"] = (
-            capo_directory_service.types.ca_enrollment_policy_status.serialize_cbor(
-                value["ca_enrollment_policy_status"]
-            )
-        )
-    if "last_updated_date_time" in value:
-        import capo_directory_service.types.last_updated_date_time
-
-        out["LastUpdatedDateTime"] = (
-            capo_directory_service.types.last_updated_date_time.serialize_cbor(
-                value["last_updated_date_time"]
-            )
-        )
-    if "ca_enrollment_policy_status_reason" in value:
-        out["CaEnrollmentPolicyStatusReason"] = value[
-            "ca_enrollment_policy_status_reason"
-        ]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeCAEnrollmentPolicyResult:
     out: DescribeCAEnrollmentPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

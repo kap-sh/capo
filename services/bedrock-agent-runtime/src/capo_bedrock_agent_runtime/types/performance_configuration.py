@@ -24,18 +24,3 @@ def serialize_json(value: PerformanceConfiguration) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> PerformanceConfiguration:
-    out: PerformanceConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("latency") is not None:
-        import capo_bedrock_agent_runtime.types.performance_config_latency
-
-        out["latency"] = (
-            capo_bedrock_agent_runtime.types.performance_config_latency.deserialize_json(
-                data["latency"]
-            )
-        )
-    else:
-        out["latency"] = "standard"
-    return out

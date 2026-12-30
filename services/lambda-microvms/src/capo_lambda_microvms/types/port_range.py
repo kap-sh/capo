@@ -21,16 +21,3 @@ def serialize_json(value: PortRange) -> dict:
     out["startPort"] = value["start_port"]
     out["endPort"] = value["end_port"]
     return out
-
-
-def deserialize_json(data: dict) -> PortRange:
-    out: PortRange = {}  # type: ignore[typeddict-item]
-    if data.get("startPort") is not None:
-        out["start_port"] = data["startPort"]
-    else:
-        out["start_port"] = 0
-    if data.get("endPort") is not None:
-        out["end_port"] = data["endPort"]
-    else:
-        out["end_port"] = 0
-    return out

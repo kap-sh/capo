@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: StartImportLabelsTaskRunRequest) -> dict:
     if "replace_all_labels" in value:
         out["ReplaceAllLabels"] = value["replace_all_labels"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartImportLabelsTaskRunRequest:
-    out: StartImportLabelsTaskRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TransformId") is not None:
-        out["transform_id"] = data["TransformId"]
-    else:
-        out["transform_id"] = ""
-    if data.get("InputS3Path") is not None:
-        out["input_s3_path"] = data["InputS3Path"]
-    else:
-        out["input_s3_path"] = ""
-    if data.get("ReplaceAllLabels") is not None:
-        out["replace_all_labels"] = data["ReplaceAllLabels"]
-    return out

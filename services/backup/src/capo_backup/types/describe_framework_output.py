@@ -37,35 +37,6 @@ class DescribeFrameworkOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeFrameworkOutput) -> dict:
-    out: dict = {}
-    if "framework_name" in value:
-        out["FrameworkName"] = value["framework_name"]
-    if "framework_arn" in value:
-        out["FrameworkArn"] = value["framework_arn"]
-    if "framework_description" in value:
-        out["FrameworkDescription"] = value["framework_description"]
-    if "framework_controls" in value:
-        import capo_backup.types.framework_controls
-
-        out["FrameworkControls"] = capo_backup.types.framework_controls.serialize_json(
-            value["framework_controls"]
-        )
-    if "creation_time" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationTime"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "deployment_status" in value:
-        out["DeploymentStatus"] = value["deployment_status"]
-    if "framework_status" in value:
-        out["FrameworkStatus"] = value["framework_status"]
-    if "idempotency_token" in value:
-        out["IdempotencyToken"] = value["idempotency_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeFrameworkOutput:
     out: DescribeFrameworkOutput = {}  # type: ignore[typeddict-item]
     if data.get("FrameworkName") is not None:

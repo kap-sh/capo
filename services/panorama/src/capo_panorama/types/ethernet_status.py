@@ -22,17 +22,6 @@ class EthernetStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EthernetStatus) -> dict:
-    out: dict = {}
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "connection_status" in value:
-        out["ConnectionStatus"] = value["connection_status"]
-    if "hw_address" in value:
-        out["HwAddress"] = value["hw_address"]
-    return out
-
-
 def deserialize_json(data: dict) -> EthernetStatus:
     out: EthernetStatus = {}  # type: ignore[typeddict-item]
     if data.get("IpAddress") is not None:

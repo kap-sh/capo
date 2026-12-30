@@ -39,42 +39,6 @@ class ListSolNetworkOperationsInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSolNetworkOperationsInfo) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_tnb.types.ns_lcm_operation_state
-
-    out["operationState"] = capo_tnb.types.ns_lcm_operation_state.serialize_json(
-        value["operation_state"]
-    )
-    out["nsInstanceId"] = value["ns_instance_id"]
-    import capo_tnb.types.lcm_operation_type
-
-    out["lcmOperationType"] = capo_tnb.types.lcm_operation_type.serialize_json(
-        value["lcm_operation_type"]
-    )
-    if "update_type" in value:
-        import capo_tnb.types.update_sol_network_type
-
-        out["updateType"] = capo_tnb.types.update_sol_network_type.serialize_json(
-            value["update_type"]
-        )
-    if "error" in value:
-        import capo_tnb.types.problem_details
-
-        out["error"] = capo_tnb.types.problem_details.serialize_json(value["error"])
-    if "metadata" in value:
-        import capo_tnb.types.list_sol_network_operations_metadata
-
-        out["metadata"] = (
-            capo_tnb.types.list_sol_network_operations_metadata.serialize_json(
-                value["metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListSolNetworkOperationsInfo:
     out: ListSolNetworkOperationsInfo = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

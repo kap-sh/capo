@@ -39,16 +39,3 @@ def serialize_aws_json_1_1(value: EndpointConfiguration) -> dict:
     if "attachment_arn" in value:
         out["AttachmentArn"] = value["attachment_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EndpointConfiguration:
-    out: EndpointConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointId") is not None:
-        out["endpoint_id"] = data["EndpointId"]
-    if data.get("Weight") is not None:
-        out["weight"] = data["Weight"]
-    if data.get("ClientIPPreservationEnabled") is not None:
-        out["client_ip_preservation_enabled"] = data["ClientIPPreservationEnabled"]
-    if data.get("AttachmentArn") is not None:
-        out["attachment_arn"] = data["AttachmentArn"]
-    return out

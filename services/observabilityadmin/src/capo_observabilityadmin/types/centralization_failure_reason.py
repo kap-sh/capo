@@ -10,9 +10,5 @@ CentralizationFailureReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CentralizationFailureReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CentralizationFailureReason:
     return cast(CentralizationFailureReason, data)

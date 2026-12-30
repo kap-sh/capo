@@ -29,34 +29,6 @@ class RelatedPlace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedPlace) -> dict:
-    out: dict = {}
-    out["PlaceId"] = value["place_id"]
-    import capo_geo_places.types.place_type
-
-    out["PlaceType"] = capo_geo_places.types.place_type.serialize_json(
-        value["place_type"]
-    )
-    out["Title"] = value["title"]
-    if "address" in value:
-        import capo_geo_places.types.address
-
-        out["Address"] = capo_geo_places.types.address.serialize_json(value["address"])
-    if "position" in value:
-        import capo_geo_places.types.position
-
-        out["Position"] = capo_geo_places.types.position.serialize_json(
-            value["position"]
-        )
-    if "access_points" in value:
-        import capo_geo_places.types.access_point_list
-
-        out["AccessPoints"] = capo_geo_places.types.access_point_list.serialize_json(
-            value["access_points"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RelatedPlace:
     out: RelatedPlace = {}  # type: ignore[typeddict-item]
     if data.get("PlaceId") is not None:

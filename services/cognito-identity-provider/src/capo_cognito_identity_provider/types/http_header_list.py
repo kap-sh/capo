@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: HttpHeaderList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> HttpHeaderList:
-    import capo_cognito_identity_provider.types.http_header
-
-    out: HttpHeaderList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cognito_identity_provider.types.http_header.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

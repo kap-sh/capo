@@ -16,27 +16,6 @@ class MessagingLimits(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MessagingLimits) -> dict:
-    out: dict = {}
-    if "rate_limits" in value:
-        import capo_pinpoint_sms_voice_v2.types.long_map
-
-        out["RateLimits"] = (
-            capo_pinpoint_sms_voice_v2.types.long_map.serialize_aws_json_1_0(
-                value["rate_limits"]
-            )
-        )
-    if "daily_message_caps" in value:
-        import capo_pinpoint_sms_voice_v2.types.long_map
-
-        out["DailyMessageCaps"] = (
-            capo_pinpoint_sms_voice_v2.types.long_map.serialize_aws_json_1_0(
-                value["daily_message_caps"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MessagingLimits:
     out: MessagingLimits = {}  # type: ignore[typeddict-item]
     if data.get("RateLimits") is not None:

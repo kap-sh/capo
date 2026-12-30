@@ -18,18 +18,6 @@ class DescribeAccountAttributesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeAccountAttributesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "account_attributes" in value:
-        import capo_ec2.types.account_attribute_list
-
-        capo_ec2.types.account_attribute_list.serialize_ec2_query(
-            value["account_attributes"], pairs, f"{key_prefix}AccountAttributeSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeAccountAttributesResult:
     out: DescribeAccountAttributesResult = {}  # type: ignore[typeddict-item]
     child_account_attributes = el.find("accountAttributeSet")

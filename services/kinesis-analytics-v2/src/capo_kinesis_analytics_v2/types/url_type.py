@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kinesisanalyticsv2#UrlType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 UrlType: TypeAlias = Literal[
     "FLINK_DASHBOARD_URL",
@@ -11,7 +11,3 @@ UrlType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: UrlType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> UrlType:
-    return cast(UrlType, data)

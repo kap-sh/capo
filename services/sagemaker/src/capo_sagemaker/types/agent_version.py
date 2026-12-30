@@ -17,15 +17,6 @@ class AgentVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentVersion) -> dict:
-    out: dict = {}
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "agent_count" in value:
-        out["AgentCount"] = value["agent_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgentVersion:
     out: AgentVersion = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:

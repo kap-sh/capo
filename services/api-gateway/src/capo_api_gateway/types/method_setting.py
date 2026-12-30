@@ -38,40 +38,6 @@ class MethodSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MethodSetting) -> dict:
-    out: dict = {}
-    out["metricsEnabled"] = value.get("metrics_enabled", False)
-    if "logging_level" in value:
-        out["loggingLevel"] = value["logging_level"]
-    out["dataTraceEnabled"] = value.get("data_trace_enabled", False)
-    out["throttlingBurstLimit"] = value.get("throttling_burst_limit", 0)
-    out["throttlingRateLimit"] = (
-        "NaN"
-        if value.get("throttling_rate_limit", 0)
-        != value.get("throttling_rate_limit", 0)
-        else "Infinity"
-        if value.get("throttling_rate_limit", 0) == float("inf")
-        else "-Infinity"
-        if value.get("throttling_rate_limit", 0) == float("-inf")
-        else value.get("throttling_rate_limit", 0)
-    )
-    out["cachingEnabled"] = value.get("caching_enabled", False)
-    out["cacheTtlInSeconds"] = value.get("cache_ttl_in_seconds", 0)
-    out["cacheDataEncrypted"] = value.get("cache_data_encrypted", False)
-    out["requireAuthorizationForCacheControl"] = value.get(
-        "require_authorization_for_cache_control", False
-    )
-    if "unauthorized_cache_control_header_strategy" in value:
-        import capo_api_gateway.types.unauthorized_cache_control_header_strategy
-
-        out["unauthorizedCacheControlHeaderStrategy"] = (
-            capo_api_gateway.types.unauthorized_cache_control_header_strategy.serialize_json(
-                value["unauthorized_cache_control_header_strategy"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MethodSetting:
     out: MethodSetting = {}  # type: ignore[typeddict-item]
     if data.get("metricsEnabled") is not None:

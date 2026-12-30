@@ -21,21 +21,6 @@ class GetMigrationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMigrationsResponse) -> dict:
-    out: dict = {}
-    if "migration_summaries" in value:
-        import capo_lex_model_building_service.types.migration_summary_list
-
-        out["migrationSummaries"] = (
-            capo_lex_model_building_service.types.migration_summary_list.serialize_json(
-                value["migration_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetMigrationsResponse:
     out: GetMigrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("migrationSummaries") is not None:

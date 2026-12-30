@@ -29,20 +29,3 @@ def serialize_json(value: CreateCampaignRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateCampaignRequest:
-    out: CreateCampaignRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("WriteCampaignRequest") is not None:
-        import capo_pinpoint.types.write_campaign_request
-
-        out["write_campaign_request"] = (
-            capo_pinpoint.types.write_campaign_request.deserialize_json(
-                data["WriteCampaignRequest"]
-            )
-        )
-    return out

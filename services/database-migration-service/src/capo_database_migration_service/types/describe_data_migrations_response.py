@@ -19,21 +19,6 @@ class DescribeDataMigrationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDataMigrationsResponse) -> dict:
-    out: dict = {}
-    if "data_migrations" in value:
-        import capo_database_migration_service.types.data_migrations
-
-        out["DataMigrations"] = (
-            capo_database_migration_service.types.data_migrations.serialize_aws_json_1_1(
-                value["data_migrations"]
-            )
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDataMigrationsResponse:
     out: DescribeDataMigrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataMigrations") is not None:

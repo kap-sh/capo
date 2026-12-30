@@ -17,15 +17,6 @@ class CreateStudioOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStudioOutput) -> dict:
-    out: dict = {}
-    if "studio_id" in value:
-        out["StudioId"] = value["studio_id"]
-    if "url" in value:
-        out["Url"] = value["url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateStudioOutput:
     out: CreateStudioOutput = {}  # type: ignore[typeddict-item]
     if data.get("StudioId") is not None:

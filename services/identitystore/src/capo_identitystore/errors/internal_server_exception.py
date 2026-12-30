@@ -24,16 +24,6 @@ class InternalServerException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InternalServerException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    out["RetryAfterSeconds"] = value.get("retry_after_seconds", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InternalServerException_:
     out: InternalServerException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

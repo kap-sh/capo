@@ -26,15 +26,6 @@ def serialize_aws_json_1_0(value: IamInstanceProfileSpecification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IamInstanceProfileSpecification:
-    out: IamInstanceProfileSpecification = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: IamInstanceProfileSpecification) -> dict:
     out: dict = {}
@@ -42,13 +33,4 @@ def serialize_cbor(value: IamInstanceProfileSpecification) -> dict:
         out["Arn"] = value["arn"]
     if "name" in value:
         out["Name"] = value["name"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> IamInstanceProfileSpecification:
-    out: IamInstanceProfileSpecification = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
     return out

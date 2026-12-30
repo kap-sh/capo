@@ -33,39 +33,6 @@ class ProtectionGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProtectionGroup) -> dict:
-    out: dict = {}
-    out["ProtectionGroupId"] = value["protection_group_id"]
-    import capo_shield.types.protection_group_aggregation
-
-    out["Aggregation"] = (
-        capo_shield.types.protection_group_aggregation.serialize_aws_json_1_1(
-            value["aggregation"]
-        )
-    )
-    import capo_shield.types.protection_group_pattern
-
-    out["Pattern"] = capo_shield.types.protection_group_pattern.serialize_aws_json_1_1(
-        value["pattern"]
-    )
-    if "resource_type" in value:
-        import capo_shield.types.protected_resource_type
-
-        out["ResourceType"] = (
-            capo_shield.types.protected_resource_type.serialize_aws_json_1_1(
-                value["resource_type"]
-            )
-        )
-    import capo_shield.types.protection_group_members
-
-    out["Members"] = capo_shield.types.protection_group_members.serialize_aws_json_1_1(
-        value["members"]
-    )
-    if "protection_group_arn" in value:
-        out["ProtectionGroupArn"] = value["protection_group_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProtectionGroup:
     out: ProtectionGroup = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionGroupId") is not None:
@@ -125,35 +92,6 @@ def deserialize_aws_json_1_1(data: dict) -> ProtectionGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProtectionGroup) -> dict:
-    out: dict = {}
-    out["ProtectionGroupId"] = value["protection_group_id"]
-    import capo_shield.types.protection_group_aggregation
-
-    out["Aggregation"] = capo_shield.types.protection_group_aggregation.serialize_cbor(
-        value["aggregation"]
-    )
-    import capo_shield.types.protection_group_pattern
-
-    out["Pattern"] = capo_shield.types.protection_group_pattern.serialize_cbor(
-        value["pattern"]
-    )
-    if "resource_type" in value:
-        import capo_shield.types.protected_resource_type
-
-        out["ResourceType"] = capo_shield.types.protected_resource_type.serialize_cbor(
-            value["resource_type"]
-        )
-    import capo_shield.types.protection_group_members
-
-    out["Members"] = capo_shield.types.protection_group_members.serialize_cbor(
-        value["members"]
-    )
-    if "protection_group_arn" in value:
-        out["ProtectionGroupArn"] = value["protection_group_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProtectionGroup:
     out: ProtectionGroup = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionGroupId") is not None:

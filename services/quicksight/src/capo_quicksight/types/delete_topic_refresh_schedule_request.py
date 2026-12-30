@@ -23,20 +23,3 @@ class DeleteTopicRefreshScheduleRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteTopicRefreshScheduleRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTopicRefreshScheduleRequest:
-    out: DeleteTopicRefreshScheduleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("TopicId") is not None:
-        out["topic_id"] = data["TopicId"]
-    else:
-        out["topic_id"] = ""
-    if data.get("DatasetId") is not None:
-        out["dataset_id"] = data["DatasetId"]
-    else:
-        out["dataset_id"] = ""
-    return out

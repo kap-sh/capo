@@ -11,17 +11,6 @@ TagOptionSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagOptionSummaries) -> list:
-    import capo_service_catalog.types.tag_option_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_service_catalog.types.tag_option_summary.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> TagOptionSummaries:
     import capo_service_catalog.types.tag_option_summary
 
@@ -36,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> TagOptionSummaries:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagOptionSummaries) -> list:
-    import capo_service_catalog.types.tag_option_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_service_catalog.types.tag_option_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> TagOptionSummaries:
     import capo_service_catalog.types.tag_option_summary
 

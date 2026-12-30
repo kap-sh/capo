@@ -11,9 +11,5 @@ IntegrationV2Type: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationV2Type) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> IntegrationV2Type:
     return cast(IntegrationV2Type, data)

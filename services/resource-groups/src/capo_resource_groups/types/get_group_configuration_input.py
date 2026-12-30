@@ -19,10 +19,3 @@ def serialize_json(value: GetGroupConfigurationInput) -> dict:
     if "group" in value:
         out["Group"] = value["group"]
     return out
-
-
-def deserialize_json(data: dict) -> GetGroupConfigurationInput:
-    out: GetGroupConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Group") is not None:
-        out["group"] = data["Group"]
-    return out

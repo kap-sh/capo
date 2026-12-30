@@ -30,16 +30,3 @@ def serialize_aws_json_1_1(value: DataProviderDescriptorDefinition) -> dict:
     if "secrets_manager_access_role_arn" in value:
         out["SecretsManagerAccessRoleArn"] = value["secrets_manager_access_role_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DataProviderDescriptorDefinition:
-    out: DataProviderDescriptorDefinition = {}  # type: ignore[typeddict-item]
-    if data.get("DataProviderIdentifier") is not None:
-        out["data_provider_identifier"] = data["DataProviderIdentifier"]
-    else:
-        out["data_provider_identifier"] = ""
-    if data.get("SecretsManagerSecretId") is not None:
-        out["secrets_manager_secret_id"] = data["SecretsManagerSecretId"]
-    if data.get("SecretsManagerAccessRoleArn") is not None:
-        out["secrets_manager_access_role_arn"] = data["SecretsManagerAccessRoleArn"]
-    return out

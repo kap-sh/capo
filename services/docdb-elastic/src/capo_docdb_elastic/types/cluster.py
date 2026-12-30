@@ -49,44 +49,6 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Cluster) -> dict:
-    out: dict = {}
-    out["clusterName"] = value["cluster_name"]
-    out["clusterArn"] = value["cluster_arn"]
-    out["status"] = value["status"]
-    out["clusterEndpoint"] = value["cluster_endpoint"]
-    out["createTime"] = value["create_time"]
-    out["adminUserName"] = value["admin_user_name"]
-    out["authType"] = value["auth_type"]
-    out["shardCapacity"] = value["shard_capacity"]
-    out["shardCount"] = value["shard_count"]
-    import capo_docdb_elastic.types.string_list
-
-    out["vpcSecurityGroupIds"] = capo_docdb_elastic.types.string_list.serialize_json(
-        value["vpc_security_group_ids"]
-    )
-    import capo_docdb_elastic.types.string_list
-
-    out["subnetIds"] = capo_docdb_elastic.types.string_list.serialize_json(
-        value["subnet_ids"]
-    )
-    out["preferredMaintenanceWindow"] = value["preferred_maintenance_window"]
-    out["kmsKeyId"] = value["kms_key_id"]
-    if "shards" in value:
-        import capo_docdb_elastic.types.shard_list
-
-        out["shards"] = capo_docdb_elastic.types.shard_list.serialize_json(
-            value["shards"]
-        )
-    if "backup_retention_period" in value:
-        out["backupRetentionPeriod"] = value["backup_retention_period"]
-    if "preferred_backup_window" in value:
-        out["preferredBackupWindow"] = value["preferred_backup_window"]
-    if "shard_instance_count" in value:
-        out["shardInstanceCount"] = value["shard_instance_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:

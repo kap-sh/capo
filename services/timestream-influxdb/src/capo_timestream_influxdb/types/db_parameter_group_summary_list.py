@@ -11,19 +11,6 @@ DbParameterGroupSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DbParameterGroupSummaryList) -> list:
-    import capo_timestream_influxdb.types.db_parameter_group_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_timestream_influxdb.types.db_parameter_group_summary.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> DbParameterGroupSummaryList:
     import capo_timestream_influxdb.types.db_parameter_group_summary
 

@@ -16,19 +16,6 @@ class ListLibraryItemsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLibraryItemsOutput) -> dict:
-    out: dict = {}
-    if "library_items" in value:
-        import capo_qapps.types.library_item_list
-
-        out["libraryItems"] = capo_qapps.types.library_item_list.serialize_json(
-            value["library_items"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListLibraryItemsOutput:
     out: ListLibraryItemsOutput = {}  # type: ignore[typeddict-item]
     if data.get("libraryItems") is not None:

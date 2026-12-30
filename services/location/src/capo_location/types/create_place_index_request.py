@@ -53,32 +53,3 @@ def serialize_json(value: CreatePlaceIndexRequest) -> dict:
 
         out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreatePlaceIndexRequest:
-    out: CreatePlaceIndexRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("DataSource") is not None:
-        out["data_source"] = data["DataSource"]
-    else:
-        out["data_source"] = ""
-    if data.get("PricingPlan") is not None:
-        out["pricing_plan"] = data["PricingPlan"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DataSourceConfiguration") is not None:
-        import capo_location.types.data_source_configuration
-
-        out["data_source_configuration"] = (
-            capo_location.types.data_source_configuration.deserialize_json(
-                data["DataSourceConfiguration"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_location.types.tag_map
-
-        out["tags"] = capo_location.types.tag_map.deserialize_json(data["Tags"])
-    return out

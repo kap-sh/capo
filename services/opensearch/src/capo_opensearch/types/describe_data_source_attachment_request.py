@@ -20,16 +20,3 @@ def serialize_json(value: DescribeDataSourceAttachmentRequest) -> dict:
     out: dict = {}
     out["dataSourceArn"] = value["data_source_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeDataSourceAttachmentRequest:
-    out: DescribeDataSourceAttachmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("dataSourceArn") is not None:
-        out["data_source_arn"] = data["dataSourceArn"]
-    else:
-        out["data_source_arn"] = ""
-    return out

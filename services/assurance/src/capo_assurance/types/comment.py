@@ -43,34 +43,6 @@ class Comment(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Comment) -> dict:
-    out: dict = {}
-    out["environment"] = value["environment"]
-    out["project"] = value["project"]
-    out["framework"] = value["framework"]
-    out["frameworkVersion"] = value["framework_version"]
-    out["controlId"] = value["control_id"]
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    out["commentId"] = value["comment_id"]
-    out["content"] = value["content"]
-    if "added_by" in value:
-        out["addedBy"] = value["added_by"]
-    if "created_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["updatedAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Comment:
     out: Comment = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:

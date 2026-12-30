@@ -48,50 +48,6 @@ class DatasetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["description"] = value["description"]
-    if "source_type" in value:
-        import capo_iotsitewise.types.dataset_source_type
-
-        out["sourceType"] = capo_iotsitewise.types.dataset_source_type.serialize_json(
-            value["source_type"]
-        )
-    if "dataset_type" in value:
-        import capo_iotsitewise.types.dataset_type_enum
-
-        out["datasetType"] = capo_iotsitewise.types.dataset_type_enum.serialize_json(
-            value["dataset_type"]
-        )
-    import capo_iotsitewise.types.timestamp
-
-    out["creationDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["creation_date"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["lastUpdateDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["last_update_date"]
-    )
-    import capo_iotsitewise.types.dataset_status
-
-    out["status"] = capo_iotsitewise.types.dataset_status.serialize_json(
-        value["status"]
-    )
-    if "enrichment_status" in value:
-        import capo_iotsitewise.types.dataset_enrichment
-
-        out["enrichmentStatus"] = (
-            capo_iotsitewise.types.dataset_enrichment.serialize_json(
-                value["enrichment_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DatasetSummary:
     out: DatasetSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

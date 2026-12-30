@@ -50,63 +50,6 @@ class DescribeTestSetGenerationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTestSetGenerationResponse) -> dict:
-    out: dict = {}
-    if "test_set_generation_id" in value:
-        out["testSetGenerationId"] = value["test_set_generation_id"]
-    if "test_set_generation_status" in value:
-        import capo_lex_models_v2.types.test_set_generation_status
-
-        out["testSetGenerationStatus"] = (
-            capo_lex_models_v2.types.test_set_generation_status.serialize_json(
-                value["test_set_generation_status"]
-            )
-        )
-    if "failure_reasons" in value:
-        import capo_lex_models_v2.types.failure_reasons
-
-        out["failureReasons"] = capo_lex_models_v2.types.failure_reasons.serialize_json(
-            value["failure_reasons"]
-        )
-    if "test_set_id" in value:
-        out["testSetId"] = value["test_set_id"]
-    if "test_set_name" in value:
-        out["testSetName"] = value["test_set_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "storage_location" in value:
-        import capo_lex_models_v2.types.test_set_storage_location
-
-        out["storageLocation"] = (
-            capo_lex_models_v2.types.test_set_storage_location.serialize_json(
-                value["storage_location"]
-            )
-        )
-    if "generation_data_source" in value:
-        import capo_lex_models_v2.types.test_set_generation_data_source
-
-        out["generationDataSource"] = (
-            capo_lex_models_v2.types.test_set_generation_data_source.serialize_json(
-                value["generation_data_source"]
-            )
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastUpdatedDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["last_updated_date_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeTestSetGenerationResponse:
     out: DescribeTestSetGenerationResponse = {}  # type: ignore[typeddict-item]
     if data.get("testSetGenerationId") is not None:

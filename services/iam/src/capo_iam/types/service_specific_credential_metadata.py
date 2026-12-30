@@ -40,46 +40,6 @@ class ServiceSpecificCredentialMetadata(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ServiceSpecificCredentialMetadata, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}UserName", str(value["user_name"])))
-    import capo_iam.types.status_type
-
-    capo_iam.types.status_type.serialize_query(
-        value["status"], pairs, f"{key_prefix}Status"
-    )
-    pairs.append(
-        (f"{key_prefix}ServiceUserName", str(value.get("service_user_name", "")))
-    )
-    if "service_credential_alias" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ServiceCredentialAlias",
-                str(value["service_credential_alias"]),
-            )
-        )
-    import capo_iam.types.date_type
-
-    capo_iam.types.date_type.serialize_query(
-        value["create_date"], pairs, f"{key_prefix}CreateDate"
-    )
-    if "expiration_date" in value:
-        import capo_iam.types.date_type
-
-        capo_iam.types.date_type.serialize_query(
-            value["expiration_date"], pairs, f"{key_prefix}ExpirationDate"
-        )
-    pairs.append(
-        (
-            f"{key_prefix}ServiceSpecificCredentialId",
-            str(value["service_specific_credential_id"]),
-        )
-    )
-    pairs.append((f"{key_prefix}ServiceName", str(value["service_name"])))
-
-
 def deserialize_query(el: Element) -> ServiceSpecificCredentialMetadata:
     out: ServiceSpecificCredentialMetadata = {}  # type: ignore[typeddict-item]
     child_user_name = el.find("UserName")

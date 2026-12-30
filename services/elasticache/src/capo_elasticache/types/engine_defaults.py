@@ -26,35 +26,6 @@ class EngineDefaults(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: EngineDefaults, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cache_parameter_group_family" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CacheParameterGroupFamily",
-                str(value["cache_parameter_group_family"]),
-            )
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "parameters" in value:
-        import capo_elasticache.types.parameters_list
-
-        capo_elasticache.types.parameters_list.serialize_query(
-            value["parameters"], pairs, f"{key_prefix}Parameters"
-        )
-    if "cache_node_type_specific_parameters" in value:
-        import capo_elasticache.types.cache_node_type_specific_parameters_list
-
-        capo_elasticache.types.cache_node_type_specific_parameters_list.serialize_query(
-            value["cache_node_type_specific_parameters"],
-            pairs,
-            f"{key_prefix}CacheNodeTypeSpecificParameters",
-        )
-
-
 def deserialize_query(el: Element) -> EngineDefaults:
     out: EngineDefaults = {}  # type: ignore[typeddict-item]
     child_cache_parameter_group_family = el.find("CacheParameterGroupFamily")

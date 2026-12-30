@@ -22,16 +22,3 @@ def serialize_json(value: DataSetReference) -> dict:
     out["DataSetPlaceholder"] = value["data_set_placeholder"]
     out["DataSetArn"] = value["data_set_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DataSetReference:
-    out: DataSetReference = {}  # type: ignore[typeddict-item]
-    if data.get("DataSetPlaceholder") is not None:
-        out["data_set_placeholder"] = data["DataSetPlaceholder"]
-    else:
-        out["data_set_placeholder"] = ""
-    if data.get("DataSetArn") is not None:
-        out["data_set_arn"] = data["DataSetArn"]
-    else:
-        out["data_set_arn"] = ""
-    return out

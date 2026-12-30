@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_application_signals.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_application_signals.types.service_level_indicator_comparison_operator
     import capo_application_signals.types.service_level_indicator_metric_config
@@ -47,35 +45,4 @@ def serialize_json(value: ServiceLevelIndicatorConfig) -> dict:
             value.get("comparison_operator", "LessThan")
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> ServiceLevelIndicatorConfig:
-    out: ServiceLevelIndicatorConfig = {}  # type: ignore[typeddict-item]
-    if data.get("SliMetricConfig") is not None:
-        import capo_application_signals.types.service_level_indicator_metric_config
-
-        out["sli_metric_config"] = (
-            capo_application_signals.types.service_level_indicator_metric_config.deserialize_json(
-                data["SliMetricConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ServiceLevelIndicatorConfig.sli_metric_config required"
-        )
-    if data.get("MetricThreshold") is not None:
-        out["metric_threshold"] = float(data["MetricThreshold"])
-    else:
-        out["metric_threshold"] = 0
-    if data.get("ComparisonOperator") is not None:
-        import capo_application_signals.types.service_level_indicator_comparison_operator
-
-        out["comparison_operator"] = (
-            capo_application_signals.types.service_level_indicator_comparison_operator.deserialize_json(
-                data["ComparisonOperator"]
-            )
-        )
-    else:
-        out["comparison_operator"] = "LessThan"
     return out

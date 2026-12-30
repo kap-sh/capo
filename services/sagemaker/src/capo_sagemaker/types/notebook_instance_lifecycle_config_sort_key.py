@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sagemaker#NotebookInstanceLifecycleConfigSortKey``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 NotebookInstanceLifecycleConfigSortKey: TypeAlias = Literal[
     "Name",
@@ -12,7 +12,3 @@ NotebookInstanceLifecycleConfigSortKey: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: NotebookInstanceLifecycleConfigSortKey) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> NotebookInstanceLifecycleConfigSortKey:
-    return cast(NotebookInstanceLifecycleConfigSortKey, data)

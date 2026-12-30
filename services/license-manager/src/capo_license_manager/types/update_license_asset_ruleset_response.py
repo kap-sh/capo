@@ -14,12 +14,6 @@ class UpdateLicenseAssetRulesetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLicenseAssetRulesetResponse) -> dict:
-    out: dict = {}
-    out["LicenseAssetRulesetArn"] = value["license_asset_ruleset_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateLicenseAssetRulesetResponse:
     out: UpdateLicenseAssetRulesetResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseAssetRulesetArn") is not None:

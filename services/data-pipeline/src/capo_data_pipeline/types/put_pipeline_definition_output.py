@@ -24,28 +24,6 @@ class PutPipelineDefinitionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPipelineDefinitionOutput) -> dict:
-    out: dict = {}
-    if "validation_errors" in value:
-        import capo_data_pipeline.types.validation_errors
-
-        out["validationErrors"] = (
-            capo_data_pipeline.types.validation_errors.serialize_aws_json_1_1(
-                value["validation_errors"]
-            )
-        )
-    if "validation_warnings" in value:
-        import capo_data_pipeline.types.validation_warnings
-
-        out["validationWarnings"] = (
-            capo_data_pipeline.types.validation_warnings.serialize_aws_json_1_1(
-                value["validation_warnings"]
-            )
-        )
-    out["errored"] = value.get("errored", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutPipelineDefinitionOutput:
     out: PutPipelineDefinitionOutput = {}  # type: ignore[typeddict-item]
     if data.get("validationErrors") is not None:

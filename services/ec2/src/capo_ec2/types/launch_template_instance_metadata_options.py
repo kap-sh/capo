@@ -41,51 +41,6 @@ class LaunchTemplateInstanceMetadataOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: LaunchTemplateInstanceMetadataOptions,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "state" in value:
-        import capo_ec2.types.launch_template_instance_metadata_options_state
-
-        capo_ec2.types.launch_template_instance_metadata_options_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "http_tokens" in value:
-        import capo_ec2.types.launch_template_http_tokens_state
-
-        capo_ec2.types.launch_template_http_tokens_state.serialize_ec2_query(
-            value["http_tokens"], pairs, f"{key_prefix}HttpTokens"
-        )
-    if "http_put_response_hop_limit" in value:
-        pairs.append(
-            (
-                f"{key_prefix}HttpPutResponseHopLimit",
-                str(value["http_put_response_hop_limit"]),
-            )
-        )
-    if "http_endpoint" in value:
-        import capo_ec2.types.launch_template_instance_metadata_endpoint_state
-
-        capo_ec2.types.launch_template_instance_metadata_endpoint_state.serialize_ec2_query(
-            value["http_endpoint"], pairs, f"{key_prefix}HttpEndpoint"
-        )
-    if "http_protocol_ipv6" in value:
-        import capo_ec2.types.launch_template_instance_metadata_protocol_ipv6
-
-        capo_ec2.types.launch_template_instance_metadata_protocol_ipv6.serialize_ec2_query(
-            value["http_protocol_ipv6"], pairs, f"{key_prefix}HttpProtocolIpv6"
-        )
-    if "instance_metadata_tags" in value:
-        import capo_ec2.types.launch_template_instance_metadata_tags_state
-
-        capo_ec2.types.launch_template_instance_metadata_tags_state.serialize_ec2_query(
-            value["instance_metadata_tags"], pairs, f"{key_prefix}InstanceMetadataTags"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> LaunchTemplateInstanceMetadataOptions:
     out: LaunchTemplateInstanceMetadataOptions = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")

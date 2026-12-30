@@ -24,21 +24,6 @@ class SchemaShortInfoResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaShortInfoResponse) -> dict:
-    out: dict = {}
-    if "schema_id" in value:
-        out["SchemaId"] = value["schema_id"]
-    if "schema_name" in value:
-        out["SchemaName"] = value["schema_name"]
-    if "database_id" in value:
-        out["DatabaseId"] = value["database_id"]
-    if "database_name" in value:
-        out["DatabaseName"] = value["database_name"]
-    if "database_ip_address" in value:
-        out["DatabaseIpAddress"] = value["database_ip_address"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SchemaShortInfoResponse:
     out: SchemaShortInfoResponse = {}  # type: ignore[typeddict-item]
     if data.get("SchemaId") is not None:

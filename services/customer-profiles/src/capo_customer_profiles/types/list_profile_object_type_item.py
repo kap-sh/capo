@@ -37,37 +37,6 @@ class ListProfileObjectTypeItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProfileObjectTypeItem) -> dict:
-    out: dict = {}
-    out["ObjectTypeName"] = value["object_type_name"]
-    out["Description"] = value["description"]
-    if "created_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "max_profile_object_count" in value:
-        out["MaxProfileObjectCount"] = value["max_profile_object_count"]
-    if "max_available_profile_object_count" in value:
-        out["MaxAvailableProfileObjectCount"] = value[
-            "max_available_profile_object_count"
-        ]
-    if "source_priority" in value:
-        out["SourcePriority"] = value["source_priority"]
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListProfileObjectTypeItem:
     out: ListProfileObjectTypeItem = {}  # type: ignore[typeddict-item]
     if data.get("ObjectTypeName") is not None:

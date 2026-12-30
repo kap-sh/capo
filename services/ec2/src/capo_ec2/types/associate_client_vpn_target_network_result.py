@@ -19,22 +19,6 @@ class AssociateClientVpnTargetNetworkResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AssociateClientVpnTargetNetworkResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "association_id" in value:
-        pairs.append((f"{key_prefix}AssociationId", str(value["association_id"])))
-    if "status" in value:
-        import capo_ec2.types.association_status
-
-        capo_ec2.types.association_status.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AssociateClientVpnTargetNetworkResult:
     out: AssociateClientVpnTargetNetworkResult = {}  # type: ignore[typeddict-item]
     child_association_id = el.find("associationId")

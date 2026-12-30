@@ -33,20 +33,3 @@ def serialize_aws_json_1_1(value: UpdateDeviceInstanceRequest) -> dict:
             value["labels"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateDeviceInstanceRequest:
-    out: UpdateDeviceInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("profileArn") is not None:
-        out["profile_arn"] = data["profileArn"]
-    if data.get("labels") is not None:
-        import capo_device_farm.types.instance_labels
-
-        out["labels"] = capo_device_farm.types.instance_labels.deserialize_aws_json_1_1(
-            data["labels"]
-        )
-    return out

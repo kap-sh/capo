@@ -10,9 +10,5 @@ CommentStatusType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommentStatusType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CommentStatusType:
     return cast(CommentStatusType, data)

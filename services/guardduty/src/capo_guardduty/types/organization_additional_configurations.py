@@ -22,18 +22,3 @@ def serialize_json(value: OrganizationAdditionalConfigurations) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> OrganizationAdditionalConfigurations:
-    import capo_guardduty.types.organization_additional_configuration
-
-    out: OrganizationAdditionalConfigurations = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_guardduty.types.organization_additional_configuration.deserialize_json(
-                item
-            )
-        )
-    return out

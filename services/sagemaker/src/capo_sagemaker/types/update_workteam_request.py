@@ -63,36 +63,3 @@ def serialize_aws_json_1_1(value: UpdateWorkteamRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateWorkteamRequest:
-    out: UpdateWorkteamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkteamName") is not None:
-        out["workteam_name"] = data["WorkteamName"]
-    if data.get("MemberDefinitions") is not None:
-        import capo_sagemaker.types.member_definitions
-
-        out["member_definitions"] = (
-            capo_sagemaker.types.member_definitions.deserialize_aws_json_1_1(
-                data["MemberDefinitions"]
-            )
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("NotificationConfiguration") is not None:
-        import capo_sagemaker.types.notification_configuration
-
-        out["notification_configuration"] = (
-            capo_sagemaker.types.notification_configuration.deserialize_aws_json_1_1(
-                data["NotificationConfiguration"]
-            )
-        )
-    if data.get("WorkerAccessConfiguration") is not None:
-        import capo_sagemaker.types.worker_access_configuration
-
-        out["worker_access_configuration"] = (
-            capo_sagemaker.types.worker_access_configuration.deserialize_aws_json_1_1(
-                data["WorkerAccessConfiguration"]
-            )
-        )
-    return out

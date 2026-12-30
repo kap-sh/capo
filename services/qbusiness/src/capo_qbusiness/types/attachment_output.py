@@ -26,27 +26,6 @@ class AttachmentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachmentOutput) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        import capo_qbusiness.types.attachment_status
-
-        out["status"] = capo_qbusiness.types.attachment_status.serialize_json(
-            value["status"]
-        )
-    if "error" in value:
-        import capo_qbusiness.types.error_detail
-
-        out["error"] = capo_qbusiness.types.error_detail.serialize_json(value["error"])
-    if "attachment_id" in value:
-        out["attachmentId"] = value["attachment_id"]
-    if "conversation_id" in value:
-        out["conversationId"] = value["conversation_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> AttachmentOutput:
     out: AttachmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

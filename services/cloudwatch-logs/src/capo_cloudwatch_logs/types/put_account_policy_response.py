@@ -21,27 +21,6 @@ class PutAccountPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAccountPolicyResponse) -> dict:
-    out: dict = {}
-    if "account_policy" in value:
-        import capo_cloudwatch_logs.types.account_policy
-
-        out["accountPolicy"] = (
-            capo_cloudwatch_logs.types.account_policy.serialize_aws_json_1_1(
-                value["account_policy"]
-            )
-        )
-    if "dry_run_result" in value:
-        import capo_cloudwatch_logs.types.dry_run_result
-
-        out["dryRunResult"] = (
-            capo_cloudwatch_logs.types.dry_run_result.serialize_aws_json_1_1(
-                value["dry_run_result"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutAccountPolicyResponse:
     out: PutAccountPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountPolicy") is not None:

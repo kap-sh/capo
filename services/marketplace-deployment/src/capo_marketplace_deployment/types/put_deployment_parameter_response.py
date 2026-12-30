@@ -23,20 +23,6 @@ class PutDeploymentParameterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDeploymentParameterResponse) -> dict:
-    out: dict = {}
-    out["resourceArn"] = value["resource_arn"]
-    out["agreementId"] = value["agreement_id"]
-    out["deploymentParameterId"] = value["deployment_parameter_id"]
-    if "tags" in value:
-        import capo_marketplace_deployment.types.tags_map
-
-        out["tags"] = capo_marketplace_deployment.types.tags_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PutDeploymentParameterResponse:
     out: PutDeploymentParameterResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:

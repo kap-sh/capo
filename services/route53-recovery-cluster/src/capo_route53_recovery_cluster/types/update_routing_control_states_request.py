@@ -37,26 +37,3 @@ def serialize_aws_json_1_0(value: UpdateRoutingControlStatesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateRoutingControlStatesRequest:
-    out: UpdateRoutingControlStatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UpdateRoutingControlStateEntries") is not None:
-        import capo_route53_recovery_cluster.types.update_routing_control_state_entries
-
-        out["update_routing_control_state_entries"] = (
-            capo_route53_recovery_cluster.types.update_routing_control_state_entries.deserialize_aws_json_1_0(
-                data["UpdateRoutingControlStateEntries"]
-            )
-        )
-    else:
-        out["update_routing_control_state_entries"] = []
-    if data.get("SafetyRulesToOverride") is not None:
-        import capo_route53_recovery_cluster.types.arns
-
-        out["safety_rules_to_override"] = (
-            capo_route53_recovery_cluster.types.arns.deserialize_aws_json_1_0(
-                data["SafetyRulesToOverride"]
-            )
-        )
-    return out

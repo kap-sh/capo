@@ -11,15 +11,6 @@ class RemoveFlowMediaStreamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveFlowMediaStreamResponse) -> dict:
-    out: dict = {}
-    if "flow_arn" in value:
-        out["flowArn"] = value["flow_arn"]
-    if "media_stream_name" in value:
-        out["mediaStreamName"] = value["media_stream_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> RemoveFlowMediaStreamResponse:
     out: RemoveFlowMediaStreamResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:

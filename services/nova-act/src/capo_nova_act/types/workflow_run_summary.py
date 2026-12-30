@@ -28,35 +28,6 @@ class WorkflowRunSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowRunSummary) -> dict:
-    out: dict = {}
-    out["workflowRunArn"] = value["workflow_run_arn"]
-    out["workflowRunId"] = value["workflow_run_id"]
-    import capo_nova_act.types.workflow_run_status
-
-    out["status"] = capo_nova_act.types.workflow_run_status.serialize_json(
-        value["status"]
-    )
-    import capo_nova_act.types.date_timestamp
-
-    out["startedAt"] = capo_nova_act.types.date_timestamp.serialize_json(
-        value["started_at"]
-    )
-    if "ended_at" in value:
-        import capo_nova_act.types.date_timestamp
-
-        out["endedAt"] = capo_nova_act.types.date_timestamp.serialize_json(
-            value["ended_at"]
-        )
-    if "trace_location" in value:
-        import capo_nova_act.types.trace_location
-
-        out["traceLocation"] = capo_nova_act.types.trace_location.serialize_json(
-            value["trace_location"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WorkflowRunSummary:
     out: WorkflowRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("workflowRunArn") is not None:

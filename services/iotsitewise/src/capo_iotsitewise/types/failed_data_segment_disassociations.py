@@ -11,19 +11,6 @@ FailedDataSegmentDisassociations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedDataSegmentDisassociations) -> list:
-    import capo_iotsitewise.types.failed_data_segment_disassociation
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_iotsitewise.types.failed_data_segment_disassociation.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> FailedDataSegmentDisassociations:
     import capo_iotsitewise.types.failed_data_segment_disassociation
 

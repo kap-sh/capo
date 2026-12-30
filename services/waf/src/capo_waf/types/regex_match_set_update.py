@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_waf.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_waf.types.change_action
     import capo_waf.types.regex_match_tuple
@@ -29,29 +27,4 @@ def serialize_aws_json_1_1(value: RegexMatchSetUpdate) -> dict:
     out["RegexMatchTuple"] = capo_waf.types.regex_match_tuple.serialize_aws_json_1_1(
         value["regex_match_tuple"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RegexMatchSetUpdate:
-    out: RegexMatchSetUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Action") is not None:
-        import capo_waf.types.change_action
-
-        out["action"] = capo_waf.types.change_action.deserialize_aws_json_1_1(
-            data["Action"]
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast("capo_waf.types.change_action.ChangeAction", "")
-    if data.get("RegexMatchTuple") is not None:
-        import capo_waf.types.regex_match_tuple
-
-        out["regex_match_tuple"] = (
-            capo_waf.types.regex_match_tuple.deserialize_aws_json_1_1(
-                data["RegexMatchTuple"]
-            )
-        )
-    else:
-        raise DeserializationError("RegexMatchSetUpdate.regex_match_tuple required")
     return out

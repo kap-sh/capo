@@ -13,7 +13,3 @@ PropertiesToDelete: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: PropertiesToDelete) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> PropertiesToDelete:
-    return [item for item in data if item is not None]

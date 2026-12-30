@@ -20,14 +20,5 @@ def serialize_cbor(input_to_serialize: EventMetadataMap) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> EventMetadataMap:
-    out: EventMetadataMap = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        out[key] = value
-    return out
-
-
 def redact_sensitive(value: EventMetadataMap) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

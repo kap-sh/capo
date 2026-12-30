@@ -17,14 +17,6 @@ class S3ContentBaseLocationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3ContentBaseLocationDescription) -> dict:
-    out: dict = {}
-    out["BucketARN"] = value["bucket_arn"]
-    if "base_path" in value:
-        out["BasePath"] = value["base_path"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> S3ContentBaseLocationDescription:
     out: S3ContentBaseLocationDescription = {}  # type: ignore[typeddict-item]
     if data.get("BucketARN") is not None:

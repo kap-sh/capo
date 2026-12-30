@@ -16,14 +16,6 @@ class CreateClusterOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateClusterOutput) -> dict:
-    out: dict = {}
-    import capo_docdb_elastic.types.cluster
-
-    out["cluster"] = capo_docdb_elastic.types.cluster.serialize_json(value["cluster"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateClusterOutput:
     out: CreateClusterOutput = {}  # type: ignore[typeddict-item]
     if data.get("cluster") is not None:

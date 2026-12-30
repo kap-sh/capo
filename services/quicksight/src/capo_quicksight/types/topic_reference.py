@@ -22,16 +22,3 @@ def serialize_json(value: TopicReference) -> dict:
     out["TopicPlaceholder"] = value["topic_placeholder"]
     out["TopicArn"] = value["topic_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> TopicReference:
-    out: TopicReference = {}  # type: ignore[typeddict-item]
-    if data.get("TopicPlaceholder") is not None:
-        out["topic_placeholder"] = data["TopicPlaceholder"]
-    else:
-        out["topic_placeholder"] = ""
-    if data.get("TopicArn") is not None:
-        out["topic_arn"] = data["TopicArn"]
-    else:
-        out["topic_arn"] = ""
-    return out

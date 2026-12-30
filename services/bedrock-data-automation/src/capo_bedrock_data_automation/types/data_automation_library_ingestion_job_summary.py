@@ -24,46 +24,6 @@ class DataAutomationLibraryIngestionJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAutomationLibraryIngestionJobSummary) -> dict:
-    out: dict = {}
-    out["jobArn"] = value["job_arn"]
-    import capo_bedrock_data_automation.types.library_ingestion_job_status
-
-    out["jobStatus"] = (
-        capo_bedrock_data_automation.types.library_ingestion_job_status.serialize_json(
-            value["job_status"]
-        )
-    )
-    import capo_bedrock_data_automation.types.entity_type
-
-    out["entityType"] = capo_bedrock_data_automation.types.entity_type.serialize_json(
-        value["entity_type"]
-    )
-    import capo_bedrock_data_automation.types.library_ingestion_job_operation_type
-
-    out["operationType"] = (
-        capo_bedrock_data_automation.types.library_ingestion_job_operation_type.serialize_json(
-            value["operation_type"]
-        )
-    )
-    import capo_bedrock_data_automation.types.date_timestamp
-
-    out["creationTime"] = (
-        capo_bedrock_data_automation.types.date_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    )
-    if "completion_time" in value:
-        import capo_bedrock_data_automation.types.date_timestamp
-
-        out["completionTime"] = (
-            capo_bedrock_data_automation.types.date_timestamp.serialize_json(
-                value["completion_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataAutomationLibraryIngestionJobSummary:
     out: DataAutomationLibraryIngestionJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:

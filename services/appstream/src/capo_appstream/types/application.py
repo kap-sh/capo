@@ -50,63 +50,6 @@ class Application(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Application) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "icon_url" in value:
-        out["IconURL"] = value["icon_url"]
-    if "launch_path" in value:
-        out["LaunchPath"] = value["launch_path"]
-    if "launch_parameters" in value:
-        out["LaunchParameters"] = value["launch_parameters"]
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "metadata" in value:
-        import capo_appstream.types.metadata
-
-        out["Metadata"] = capo_appstream.types.metadata.serialize_aws_json_1_1(
-            value["metadata"]
-        )
-    if "working_directory" in value:
-        out["WorkingDirectory"] = value["working_directory"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "app_block_arn" in value:
-        out["AppBlockArn"] = value["app_block_arn"]
-    if "icon_s3_location" in value:
-        import capo_appstream.types.s3_location
-
-        out["IconS3Location"] = capo_appstream.types.s3_location.serialize_aws_json_1_1(
-            value["icon_s3_location"]
-        )
-    if "platforms" in value:
-        import capo_appstream.types.platforms
-
-        out["Platforms"] = capo_appstream.types.platforms.serialize_aws_json_1_1(
-            value["platforms"]
-        )
-    if "instance_families" in value:
-        import capo_appstream.types.string_list
-
-        out["InstanceFamilies"] = (
-            capo_appstream.types.string_list.serialize_aws_json_1_1(
-                value["instance_families"]
-            )
-        )
-    if "created_time" in value:
-        import capo_appstream.types.timestamp
-
-        out["CreatedTime"] = capo_appstream.types.timestamp.serialize_aws_json_1_1(
-            value["created_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Application:
     out: Application = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -167,61 +110,6 @@ def deserialize_aws_json_1_1(data: dict) -> Application:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Application) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "icon_url" in value:
-        out["IconURL"] = value["icon_url"]
-    if "launch_path" in value:
-        out["LaunchPath"] = value["launch_path"]
-    if "launch_parameters" in value:
-        out["LaunchParameters"] = value["launch_parameters"]
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "metadata" in value:
-        import capo_appstream.types.metadata
-
-        out["Metadata"] = capo_appstream.types.metadata.serialize_cbor(
-            value["metadata"]
-        )
-    if "working_directory" in value:
-        out["WorkingDirectory"] = value["working_directory"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "app_block_arn" in value:
-        out["AppBlockArn"] = value["app_block_arn"]
-    if "icon_s3_location" in value:
-        import capo_appstream.types.s3_location
-
-        out["IconS3Location"] = capo_appstream.types.s3_location.serialize_cbor(
-            value["icon_s3_location"]
-        )
-    if "platforms" in value:
-        import capo_appstream.types.platforms
-
-        out["Platforms"] = capo_appstream.types.platforms.serialize_cbor(
-            value["platforms"]
-        )
-    if "instance_families" in value:
-        import capo_appstream.types.string_list
-
-        out["InstanceFamilies"] = capo_appstream.types.string_list.serialize_cbor(
-            value["instance_families"]
-        )
-    if "created_time" in value:
-        import capo_appstream.types.timestamp
-
-        out["CreatedTime"] = capo_appstream.types.timestamp.serialize_cbor(
-            value["created_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Application:
     out: Application = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

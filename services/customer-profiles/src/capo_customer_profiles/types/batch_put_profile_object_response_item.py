@@ -17,13 +17,6 @@ class BatchPutProfileObjectResponseItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutProfileObjectResponseItem) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["ProfileObjectUniqueKey"] = value["profile_object_unique_key"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchPutProfileObjectResponseItem:
     out: BatchPutProfileObjectResponseItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

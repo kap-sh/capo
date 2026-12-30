@@ -19,23 +19,6 @@ class ListApplicationAssignmentsForPrincipalResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListApplicationAssignmentsForPrincipalResponse,
-) -> dict:
-    out: dict = {}
-    if "application_assignments" in value:
-        import capo_sso_admin.types.application_assignment_list_for_principal
-
-        out["ApplicationAssignments"] = (
-            capo_sso_admin.types.application_assignment_list_for_principal.serialize_aws_json_1_1(
-                value["application_assignments"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListApplicationAssignmentsForPrincipalResponse:

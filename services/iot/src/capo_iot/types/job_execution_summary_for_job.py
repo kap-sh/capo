@@ -19,21 +19,6 @@ class JobExecutionSummaryForJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobExecutionSummaryForJob) -> dict:
-    out: dict = {}
-    if "thing_arn" in value:
-        out["thingArn"] = value["thing_arn"]
-    if "job_execution_summary" in value:
-        import capo_iot.types.job_execution_summary
-
-        out["jobExecutionSummary"] = (
-            capo_iot.types.job_execution_summary.serialize_json(
-                value["job_execution_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> JobExecutionSummaryForJob:
     out: JobExecutionSummaryForJob = {}  # type: ignore[typeddict-item]
     if data.get("thingArn") is not None:

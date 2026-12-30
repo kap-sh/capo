@@ -21,16 +21,3 @@ def serialize_json(value: UpdateIndexTypeInput) -> dict:
     out["Arn"] = value["arn"]
     out["Type"] = value["type"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateIndexTypeInput:
-    out: UpdateIndexTypeInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("Type") is not None:
-        out["type"] = data["Type"]
-    else:
-        out["type"] = ""
-    return out

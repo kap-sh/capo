@@ -26,29 +26,6 @@ class GetMetricDataOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetMetricDataOutput) -> dict:
-    out: dict = {}
-    if "metric_data_results" in value:
-        import capo_cloudwatch.types.metric_data_results
-
-        out["MetricDataResults"] = (
-            capo_cloudwatch.types.metric_data_results.serialize_aws_json_1_0(
-                value["metric_data_results"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "messages" in value:
-        import capo_cloudwatch.types.metric_data_result_messages
-
-        out["Messages"] = (
-            capo_cloudwatch.types.metric_data_result_messages.serialize_aws_json_1_0(
-                value["messages"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetMetricDataOutput:
     out: GetMetricDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("MetricDataResults") is not None:
@@ -73,26 +50,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetMetricDataOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetMetricDataOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "metric_data_results" in value:
-        import capo_cloudwatch.types.metric_data_results
-
-        capo_cloudwatch.types.metric_data_results.serialize_query(
-            value["metric_data_results"], pairs, f"{key_prefix}MetricDataResults"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "messages" in value:
-        import capo_cloudwatch.types.metric_data_result_messages
-
-        capo_cloudwatch.types.metric_data_result_messages.serialize_query(
-            value["messages"], pairs, f"{key_prefix}Messages"
-        )
-
-
 def deserialize_query(el: Element) -> GetMetricDataOutput:
     out: GetMetricDataOutput = {}  # type: ignore[typeddict-item]
     child_metric_data_results = el.find("MetricDataResults")
@@ -120,29 +77,6 @@ def deserialize_query(el: Element) -> GetMetricDataOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetMetricDataOutput) -> dict:
-    out: dict = {}
-    if "metric_data_results" in value:
-        import capo_cloudwatch.types.metric_data_results
-
-        out["MetricDataResults"] = (
-            capo_cloudwatch.types.metric_data_results.serialize_cbor(
-                value["metric_data_results"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "messages" in value:
-        import capo_cloudwatch.types.metric_data_result_messages
-
-        out["Messages"] = (
-            capo_cloudwatch.types.metric_data_result_messages.serialize_cbor(
-                value["messages"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetMetricDataOutput:
     out: GetMetricDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("MetricDataResults") is not None:

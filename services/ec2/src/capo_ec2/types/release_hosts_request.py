@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.request_host_id_list
 
@@ -26,15 +24,3 @@ def serialize_ec2_query(
         capo_ec2.types.request_host_id_list.serialize_ec2_query(
             value["host_ids"], pairs, f"{key_prefix}HostId"
         )
-
-
-def deserialize_ec2_query(el: Element) -> ReleaseHostsRequest:
-    out: ReleaseHostsRequest = {}  # type: ignore[typeddict-item]
-    child_host_ids = el.find("hostId")
-    if child_host_ids is not None:
-        import capo_ec2.types.request_host_id_list
-
-        out["host_ids"] = capo_ec2.types.request_host_id_list.deserialize_ec2_query(
-            child_host_ids
-        )
-    return out

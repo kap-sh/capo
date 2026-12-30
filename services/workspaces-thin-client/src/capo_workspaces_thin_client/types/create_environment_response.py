@@ -16,19 +16,6 @@ class CreateEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEnvironmentResponse) -> dict:
-    out: dict = {}
-    if "environment" in value:
-        import capo_workspaces_thin_client.types.environment_summary
-
-        out["environment"] = (
-            capo_workspaces_thin_client.types.environment_summary.serialize_json(
-                value["environment"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateEnvironmentResponse:
     out: CreateEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:

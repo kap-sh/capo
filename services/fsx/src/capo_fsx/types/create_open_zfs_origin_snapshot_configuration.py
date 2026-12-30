@@ -31,18 +31,3 @@ def serialize_aws_json_1_1(value: CreateOpenZFSOriginSnapshotConfiguration) -> d
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateOpenZFSOriginSnapshotConfiguration:
-    out: CreateOpenZFSOriginSnapshotConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("SnapshotARN") is not None:
-        out["snapshot_arn"] = data["SnapshotARN"]
-    if data.get("CopyStrategy") is not None:
-        import capo_fsx.types.open_zfs_copy_strategy
-
-        out["copy_strategy"] = (
-            capo_fsx.types.open_zfs_copy_strategy.deserialize_aws_json_1_1(
-                data["CopyStrategy"]
-            )
-        )
-    return out

@@ -41,36 +41,3 @@ def serialize_json(value: CreateOutput) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateOutput:
-    out: CreateOutput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("outputConfig") is not None:
-        import capo_elementalinference.types.output_config
-
-        out["output_config"] = (
-            capo_elementalinference.types.output_config.deserialize_json(
-                data["outputConfig"]
-            )
-        )
-    else:
-        out["output_config"] = {"$unknown": {"name": ""}}
-    if data.get("status") is not None:
-        import capo_elementalinference.types.output_status
-
-        out["status"] = capo_elementalinference.types.output_status.deserialize_json(
-            data["status"]
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_elementalinference.types.output_status.OutputStatus", ""
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

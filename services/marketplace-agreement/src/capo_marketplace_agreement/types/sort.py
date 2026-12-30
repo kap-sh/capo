@@ -32,21 +32,6 @@ def serialize_aws_json_1_0(value: Sort) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Sort:
-    out: Sort = {}  # type: ignore[typeddict-item]
-    if data.get("sortBy") is not None:
-        out["sort_by"] = data["sortBy"]
-    if data.get("sortOrder") is not None:
-        import capo_marketplace_agreement.types.sort_order
-
-        out["sort_order"] = (
-            capo_marketplace_agreement.types.sort_order.deserialize_aws_json_1_0(
-                data["sortOrder"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: Sort) -> dict:
     out: dict = {}
@@ -57,20 +42,5 @@ def serialize_cbor(value: Sort) -> dict:
 
         out["sortOrder"] = capo_marketplace_agreement.types.sort_order.serialize_cbor(
             value["sort_order"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> Sort:
-    out: Sort = {}  # type: ignore[typeddict-item]
-    if data.get("sortBy") is not None:
-        out["sort_by"] = data["sortBy"]
-    if data.get("sortOrder") is not None:
-        import capo_marketplace_agreement.types.sort_order
-
-        out["sort_order"] = (
-            capo_marketplace_agreement.types.sort_order.deserialize_cbor(
-                data["sortOrder"]
-            )
         )
     return out

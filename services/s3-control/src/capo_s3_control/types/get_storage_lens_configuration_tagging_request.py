@@ -23,13 +23,3 @@ def serialize_xml(
     value: GetStorageLensConfigurationTaggingRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> GetStorageLensConfigurationTaggingRequest:
-    out: GetStorageLensConfigurationTaggingRequest = {}  # type: ignore[typeddict-item]
-    child_config_id = el.find("ConfigId")
-    if child_config_id is not None:
-        out["config_id"] = str(child_config_id.text or "")
-    else:
-        out["config_id"] = ""
-    return out

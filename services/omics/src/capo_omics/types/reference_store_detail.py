@@ -32,28 +32,6 @@ class ReferenceStoreDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceStoreDetail) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "sse_config" in value:
-        import capo_omics.types.sse_config
-
-        out["sseConfig"] = capo_omics.types.sse_config.serialize_json(
-            value["sse_config"]
-        )
-    import capo_omics._protocol.serialize
-
-    out["creationTime"] = capo_omics._protocol.serialize.fmt_date_time(
-        value["creation_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ReferenceStoreDetail:
     out: ReferenceStoreDetail = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

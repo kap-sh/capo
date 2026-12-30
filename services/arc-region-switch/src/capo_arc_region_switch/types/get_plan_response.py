@@ -14,17 +14,6 @@ class GetPlanResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetPlanResponse) -> dict:
-    out: dict = {}
-    if "plan" in value:
-        import capo_arc_region_switch.types.plan
-
-        out["plan"] = capo_arc_region_switch.types.plan.serialize_aws_json_1_0(
-            value["plan"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetPlanResponse:
     out: GetPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("plan") is not None:
@@ -37,15 +26,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetPlanResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPlanResponse) -> dict:
-    out: dict = {}
-    if "plan" in value:
-        import capo_arc_region_switch.types.plan
-
-        out["plan"] = capo_arc_region_switch.types.plan.serialize_cbor(value["plan"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetPlanResponse:
     out: GetPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("plan") is not None:

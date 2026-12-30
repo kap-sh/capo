@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.authentication_profile_name_string
 
@@ -29,13 +27,3 @@ def serialize_query(
                 str(value["authentication_profile_name"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> DeleteAuthenticationProfileMessage:
-    out: DeleteAuthenticationProfileMessage = {}  # type: ignore[typeddict-item]
-    child_authentication_profile_name = el.find("AuthenticationProfileName")
-    if child_authentication_profile_name is not None:
-        out["authentication_profile_name"] = str(
-            child_authentication_profile_name.text or ""
-        )
-    return out

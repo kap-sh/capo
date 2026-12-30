@@ -11,9 +11,5 @@ DecisionReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DecisionReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DecisionReason:
     return cast(DecisionReason, data)

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_simspaceweaver.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_simspaceweaver.types.s3_destination
     import capo_simspaceweaver.types.sim_space_weaver_resource_name
@@ -27,21 +25,4 @@ def serialize_json(value: CreateSnapshotInput) -> dict:
     out["Destination"] = capo_simspaceweaver.types.s3_destination.serialize_json(
         value["destination"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateSnapshotInput:
-    out: CreateSnapshotInput = {}  # type: ignore[typeddict-item]
-    if data.get("Simulation") is not None:
-        out["simulation"] = data["Simulation"]
-    else:
-        out["simulation"] = ""
-    if data.get("Destination") is not None:
-        import capo_simspaceweaver.types.s3_destination
-
-        out["destination"] = capo_simspaceweaver.types.s3_destination.deserialize_json(
-            data["Destination"]
-        )
-    else:
-        raise DeserializationError("CreateSnapshotInput.destination required")
     return out

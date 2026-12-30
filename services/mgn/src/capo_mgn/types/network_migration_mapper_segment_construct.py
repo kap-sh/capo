@@ -51,55 +51,6 @@ class NetworkMigrationMapperSegmentConstruct(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkMigrationMapperSegmentConstruct) -> dict:
-    out: dict = {}
-    if "construct_id" in value:
-        out["constructID"] = value["construct_id"]
-    if "construct_type" in value:
-        out["constructType"] = value["construct_type"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "logical_id" in value:
-        out["logicalID"] = value["logical_id"]
-    if "excluded" in value:
-        out["excluded"] = value["excluded"]
-    if "created_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["createdAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["updatedAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "properties" in value:
-        import capo_mgn.types.construct_properties
-
-        out["properties"] = capo_mgn.types.construct_properties.serialize_json(
-            value["properties"]
-        )
-    if "enriched_properties" in value:
-        import capo_mgn.types.enriched_properties
-
-        out["enrichedProperties"] = capo_mgn.types.enriched_properties.serialize_json(
-            value["enriched_properties"]
-        )
-    if "configuration" in value:
-        import capo_mgn.types.operation_configuration_union
-
-        out["configuration"] = (
-            capo_mgn.types.operation_configuration_union.serialize_json(
-                value["configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkMigrationMapperSegmentConstruct:
     out: NetworkMigrationMapperSegmentConstruct = {}  # type: ignore[typeddict-item]
     if data.get("constructID") is not None:

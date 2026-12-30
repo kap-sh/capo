@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.include_managed_resources
     import capo_auto_scaling.types.max_records
@@ -76,45 +74,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
     if "max_records" in value:
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
-
-
-def deserialize_query(el: Element) -> DescribeScheduledActionsType:
-    out: DescribeScheduledActionsType = {}  # type: ignore[typeddict-item]
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_scheduled_action_names = el.find("ScheduledActionNames")
-    if child_scheduled_action_names is not None:
-        import capo_auto_scaling.types.scheduled_action_names
-
-        out["scheduled_action_names"] = (
-            capo_auto_scaling.types.scheduled_action_names.deserialize_query(
-                child_scheduled_action_names
-            )
-        )
-    child_start_time = el.find("StartTime")
-    if child_start_time is not None:
-        import capo_auto_scaling.types.timestamp_type
-
-        out["start_time"] = capo_auto_scaling.types.timestamp_type.deserialize_query(
-            child_start_time
-        )
-    child_end_time = el.find("EndTime")
-    if child_end_time is not None:
-        import capo_auto_scaling.types.timestamp_type
-
-        out["end_time"] = capo_auto_scaling.types.timestamp_type.deserialize_query(
-            child_end_time
-        )
-    child_include_managed_resources = el.find("IncludeManagedResources")
-    if child_include_managed_resources is not None:
-        out["include_managed_resources"] = (
-            child_include_managed_resources.text or ""
-        ).lower() == "true"
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    return out

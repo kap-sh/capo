@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetRepositoryTriggersInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRepositoryTriggersInput:
-    out: GetRepositoryTriggersInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    return out

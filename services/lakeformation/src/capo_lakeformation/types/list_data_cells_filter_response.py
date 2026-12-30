@@ -19,21 +19,6 @@ class ListDataCellsFilterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataCellsFilterResponse) -> dict:
-    out: dict = {}
-    if "data_cells_filters" in value:
-        import capo_lakeformation.types.data_cells_filter_list
-
-        out["DataCellsFilters"] = (
-            capo_lakeformation.types.data_cells_filter_list.serialize_json(
-                value["data_cells_filters"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDataCellsFilterResponse:
     out: ListDataCellsFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataCellsFilters") is not None:

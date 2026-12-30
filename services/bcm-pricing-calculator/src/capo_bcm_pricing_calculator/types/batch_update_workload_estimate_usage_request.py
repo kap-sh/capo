@@ -28,22 +28,3 @@ def serialize_aws_json_1_0(value: BatchUpdateWorkloadEstimateUsageRequest) -> di
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> BatchUpdateWorkloadEstimateUsageRequest:
-    out: BatchUpdateWorkloadEstimateUsageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workloadEstimateId") is not None:
-        out["workload_estimate_id"] = data["workloadEstimateId"]
-    else:
-        out["workload_estimate_id"] = ""
-    if data.get("usage") is not None:
-        import capo_bcm_pricing_calculator.types.batch_update_workload_estimate_usage_entries
-
-        out["usage"] = (
-            capo_bcm_pricing_calculator.types.batch_update_workload_estimate_usage_entries.deserialize_aws_json_1_0(
-                data["usage"]
-            )
-        )
-    else:
-        out["usage"] = []
-    return out

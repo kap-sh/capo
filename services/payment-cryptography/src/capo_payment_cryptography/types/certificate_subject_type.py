@@ -37,24 +37,3 @@ def serialize_aws_json_1_0(value: CertificateSubjectType) -> dict:
     if "email_address" in value:
         out["EmailAddress"] = value["email_address"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CertificateSubjectType:
-    out: CertificateSubjectType = {}  # type: ignore[typeddict-item]
-    if data.get("CommonName") is not None:
-        out["common_name"] = data["CommonName"]
-    else:
-        out["common_name"] = ""
-    if data.get("OrganizationUnit") is not None:
-        out["organization_unit"] = data["OrganizationUnit"]
-    if data.get("Organization") is not None:
-        out["organization"] = data["Organization"]
-    if data.get("City") is not None:
-        out["city"] = data["City"]
-    if data.get("Country") is not None:
-        out["country"] = data["Country"]
-    if data.get("StateOrProvince") is not None:
-        out["state_or_province"] = data["StateOrProvince"]
-    if data.get("EmailAddress") is not None:
-        out["email_address"] = data["EmailAddress"]
-    return out

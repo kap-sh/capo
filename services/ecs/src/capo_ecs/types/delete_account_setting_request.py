@@ -25,18 +25,3 @@ def serialize_aws_json_1_1(value: DeleteAccountSettingRequest) -> dict:
     if "principal_arn" in value:
         out["principalArn"] = value["principal_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAccountSettingRequest:
-    out: DeleteAccountSettingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_ecs.types.setting_name
-
-        out["name"] = capo_ecs.types.setting_name.deserialize_aws_json_1_1(data["name"])
-    else:
-        import typing
-
-        out["name"] = typing.cast("capo_ecs.types.setting_name.SettingName", "")
-    if data.get("principalArn") is not None:
-        out["principal_arn"] = data["principalArn"]
-    return out

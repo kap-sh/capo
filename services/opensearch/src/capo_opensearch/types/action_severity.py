@@ -10,9 +10,5 @@ ActionSeverity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionSeverity) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ActionSeverity:
     return cast(ActionSeverity, data)

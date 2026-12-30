@@ -31,31 +31,6 @@ class WorkloadJiraConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadJiraConfigurationOutput) -> dict:
-    out: dict = {}
-    if "issue_management_status" in value:
-        import capo_wellarchitected.types.workload_issue_management_status
-
-        out["IssueManagementStatus"] = (
-            capo_wellarchitected.types.workload_issue_management_status.serialize_json(
-                value["issue_management_status"]
-            )
-        )
-    if "issue_management_type" in value:
-        import capo_wellarchitected.types.issue_management_type
-
-        out["IssueManagementType"] = (
-            capo_wellarchitected.types.issue_management_type.serialize_json(
-                value["issue_management_type"]
-            )
-        )
-    if "jira_project_key" in value:
-        out["JiraProjectKey"] = value["jira_project_key"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkloadJiraConfigurationOutput:
     out: WorkloadJiraConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("IssueManagementStatus") is not None:

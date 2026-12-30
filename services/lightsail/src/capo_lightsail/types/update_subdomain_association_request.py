@@ -34,29 +34,3 @@ def serialize_aws_json_1_1(value: UpdateSubdomainAssociationRequest) -> dict:
     if "target_resource_arn" in value:
         out["targetResourceArn"] = value["target_resource_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateSubdomainAssociationRequest:
-    out: UpdateSubdomainAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("subdomainName") is not None:
-        out["subdomain_name"] = data["subdomainName"]
-    else:
-        out["subdomain_name"] = ""
-    if data.get("action") is not None:
-        import capo_lightsail.types.subdomain_association_action
-
-        out["action"] = (
-            capo_lightsail.types.subdomain_association_action.deserialize_aws_json_1_1(
-                data["action"]
-            )
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast(
-            "capo_lightsail.types.subdomain_association_action.SubdomainAssociationAction",
-            "",
-        )
-    if data.get("targetResourceArn") is not None:
-        out["target_resource_arn"] = data["targetResourceArn"]
-    return out

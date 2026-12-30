@@ -8,11 +8,6 @@ class DeleteAgentSpaceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAgentSpaceOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAgentSpaceOutput:
     out: DeleteAgentSpaceOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -35,20 +35,3 @@ def serialize_aws_json_1_1(value: GetAnomalyMonitorsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetAnomalyMonitorsRequest:
-    out: GetAnomalyMonitorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MonitorArnList") is not None:
-        import capo_cost_explorer.types.values
-
-        out["monitor_arn_list"] = (
-            capo_cost_explorer.types.values.deserialize_aws_json_1_1(
-                data["MonitorArnList"]
-            )
-        )
-    if data.get("NextPageToken") is not None:
-        out["next_page_token"] = data["NextPageToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

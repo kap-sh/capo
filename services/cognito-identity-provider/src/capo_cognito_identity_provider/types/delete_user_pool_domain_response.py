@@ -8,11 +8,6 @@ class DeleteUserPoolDomainResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteUserPoolDomainResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteUserPoolDomainResponse:
     out: DeleteUserPoolDomainResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -20,19 +20,6 @@ class MultiRegionParameterGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MultiRegionParameterGroup) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "family" in value:
-        out["Family"] = value["family"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MultiRegionParameterGroup:
     out: MultiRegionParameterGroup = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -47,19 +34,6 @@ def deserialize_aws_json_1_1(data: dict) -> MultiRegionParameterGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MultiRegionParameterGroup) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "family" in value:
-        out["Family"] = value["family"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MultiRegionParameterGroup:
     out: MultiRegionParameterGroup = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

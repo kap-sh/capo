@@ -33,14 +33,3 @@ def serialize_json(value: MigrationReportPrefixes) -> dict:
     if "object_migration_report" in value:
         out["objectMigrationReport"] = value["object_migration_report"]
     return out
-
-
-def deserialize_json(data: dict) -> MigrationReportPrefixes:
-    out: MigrationReportPrefixes = {}  # type: ignore[typeddict-item]
-    if data.get("tableCompatibilityReport") is not None:
-        out["table_compatibility_report"] = data["tableCompatibilityReport"]
-    if data.get("objectCompatibilityReport") is not None:
-        out["object_compatibility_report"] = data["objectCompatibilityReport"]
-    if data.get("objectMigrationReport") is not None:
-        out["object_migration_report"] = data["objectMigrationReport"]
-    return out

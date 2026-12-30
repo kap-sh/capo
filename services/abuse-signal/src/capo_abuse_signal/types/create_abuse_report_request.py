@@ -32,23 +32,6 @@ def serialize_json(value: CreateAbuseReportRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateAbuseReportRequest:
-    out: CreateAbuseReportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("report") is not None:
-        import capo_abuse_signal.types.report_data
-
-        out["report"] = capo_abuse_signal.types.report_data.deserialize_json(
-            data["report"]
-        )
-    else:
-        out["report"] = {"$unknown": {"name": ""}}
-    if data.get("correlationId") is not None:
-        out["correlation_id"] = data["correlationId"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateAbuseReportRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "report" in value:

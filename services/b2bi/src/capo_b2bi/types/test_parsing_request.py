@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_b2bi.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_b2bi.types.advanced_options
     import capo_b2bi.types.edi_type
@@ -46,45 +44,6 @@ def serialize_aws_json_1_0(value: TestParsingRequest) -> dict:
         out["advancedOptions"] = (
             capo_b2bi.types.advanced_options.serialize_aws_json_1_0(
                 value["advanced_options"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TestParsingRequest:
-    out: TestParsingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("inputFile") is not None:
-        import capo_b2bi.types.s3_location
-
-        out["input_file"] = capo_b2bi.types.s3_location.deserialize_aws_json_1_0(
-            data["inputFile"]
-        )
-    else:
-        raise DeserializationError("TestParsingRequest.input_file required")
-    if data.get("fileFormat") is not None:
-        import capo_b2bi.types.file_format
-
-        out["file_format"] = capo_b2bi.types.file_format.deserialize_aws_json_1_0(
-            data["fileFormat"]
-        )
-    else:
-        import typing
-
-        out["file_format"] = typing.cast("capo_b2bi.types.file_format.FileFormat", "")
-    if data.get("ediType") is not None:
-        import capo_b2bi.types.edi_type
-
-        out["edi_type"] = capo_b2bi.types.edi_type.deserialize_aws_json_1_0(
-            data["ediType"]
-        )
-    else:
-        out["edi_type"] = {"$unknown": {"name": ""}}
-    if data.get("advancedOptions") is not None:
-        import capo_b2bi.types.advanced_options
-
-        out["advanced_options"] = (
-            capo_b2bi.types.advanced_options.deserialize_aws_json_1_0(
-                data["advancedOptions"]
             )
         )
     return out

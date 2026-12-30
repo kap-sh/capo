@@ -19,23 +19,6 @@ class Page(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Page) -> dict:
-    out: dict = {}
-    if "line_range" in value:
-        import capo_macie2.types.range
-
-        out["lineRange"] = capo_macie2.types.range.serialize_json(value["line_range"])
-    if "offset_range" in value:
-        import capo_macie2.types.range
-
-        out["offsetRange"] = capo_macie2.types.range.serialize_json(
-            value["offset_range"]
-        )
-    if "page_number" in value:
-        out["pageNumber"] = value["page_number"]
-    return out
-
-
 def deserialize_json(data: dict) -> Page:
     out: Page = {}  # type: ignore[typeddict-item]
     if data.get("lineRange") is not None:

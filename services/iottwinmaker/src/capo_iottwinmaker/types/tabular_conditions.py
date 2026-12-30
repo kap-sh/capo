@@ -36,22 +36,3 @@ def serialize_json(value: TabularConditions) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TabularConditions:
-    out: TabularConditions = {}  # type: ignore[typeddict-item]
-    if data.get("orderBy") is not None:
-        import capo_iottwinmaker.types.order_by_list
-
-        out["order_by"] = capo_iottwinmaker.types.order_by_list.deserialize_json(
-            data["orderBy"]
-        )
-    if data.get("propertyFilters") is not None:
-        import capo_iottwinmaker.types.property_filters
-
-        out["property_filters"] = (
-            capo_iottwinmaker.types.property_filters.deserialize_json(
-                data["propertyFilters"]
-            )
-        )
-    return out

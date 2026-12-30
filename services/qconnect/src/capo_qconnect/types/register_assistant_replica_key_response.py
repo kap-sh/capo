@@ -15,16 +15,6 @@ class RegisterAssistantReplicaKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterAssistantReplicaKeyResponse) -> dict:
-    out: dict = {}
-    import capo_qconnect.types.assistant_data
-
-    out["assistant"] = capo_qconnect.types.assistant_data.serialize_json(
-        value["assistant"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterAssistantReplicaKeyResponse:
     out: RegisterAssistantReplicaKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("assistant") is not None:

@@ -18,15 +18,6 @@ class ResourceUnavailableException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceUnavailableException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceUnavailableException_:
     out: ResourceUnavailableException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

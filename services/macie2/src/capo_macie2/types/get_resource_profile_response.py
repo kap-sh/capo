@@ -25,27 +25,6 @@ class GetResourceProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourceProfileResponse) -> dict:
-    out: dict = {}
-    if "profile_updated_at" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["profileUpdatedAt"] = capo_macie2.types.__timestamp_iso8601.serialize_json(
-            value["profile_updated_at"]
-        )
-    if "sensitivity_score" in value:
-        out["sensitivityScore"] = value["sensitivity_score"]
-    if "sensitivity_score_overridden" in value:
-        out["sensitivityScoreOverridden"] = value["sensitivity_score_overridden"]
-    if "statistics" in value:
-        import capo_macie2.types.resource_statistics
-
-        out["statistics"] = capo_macie2.types.resource_statistics.serialize_json(
-            value["statistics"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetResourceProfileResponse:
     out: GetResourceProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileUpdatedAt") is not None:

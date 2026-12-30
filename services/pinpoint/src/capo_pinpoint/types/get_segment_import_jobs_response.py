@@ -15,19 +15,6 @@ class GetSegmentImportJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSegmentImportJobsResponse) -> dict:
-    out: dict = {}
-    if "import_jobs_response" in value:
-        import capo_pinpoint.types.import_jobs_response
-
-        out["ImportJobsResponse"] = (
-            capo_pinpoint.types.import_jobs_response.serialize_json(
-                value["import_jobs_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSegmentImportJobsResponse:
     out: GetSegmentImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImportJobsResponse") is not None:

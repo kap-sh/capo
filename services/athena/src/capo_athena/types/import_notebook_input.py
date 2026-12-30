@@ -44,30 +44,3 @@ def serialize_json(value: ImportNotebookInput) -> dict:
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ImportNotebookInput:
-    out: ImportNotebookInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Payload") is not None:
-        out["payload"] = data["Payload"]
-    if data.get("Type") is not None:
-        import capo_athena.types.notebook_type
-
-        out["type"] = capo_athena.types.notebook_type.deserialize_json(data["Type"])
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_athena.types.notebook_type.NotebookType", "")
-    if data.get("NotebookS3LocationUri") is not None:
-        out["notebook_s3_location_uri"] = data["NotebookS3LocationUri"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

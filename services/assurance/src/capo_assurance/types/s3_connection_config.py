@@ -25,14 +25,3 @@ def serialize_cbor(value: S3ConnectionConfig) -> dict:
     if "expected_bucket_owner" in value:
         out["expectedBucketOwner"] = value["expected_bucket_owner"]
     return out
-
-
-def deserialize_cbor(data: dict) -> S3ConnectionConfig:
-    out: S3ConnectionConfig = {}  # type: ignore[typeddict-item]
-    if data.get("sourceUri") is not None:
-        out["source_uri"] = data["sourceUri"]
-    else:
-        out["source_uri"] = ""
-    if data.get("expectedBucketOwner") is not None:
-        out["expected_bucket_owner"] = data["expectedBucketOwner"]
-    return out

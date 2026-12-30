@@ -24,16 +24,3 @@ def serialize_cbor(value: DisassociateCurationPolicyRequest) -> dict:
     out["agentContextId"] = value["agent_context_id"]
     out["curationPolicyId"] = value["curation_policy_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> DisassociateCurationPolicyRequest:
-    out: DisassociateCurationPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentContextId") is not None:
-        out["agent_context_id"] = data["agentContextId"]
-    else:
-        out["agent_context_id"] = ""
-    if data.get("curationPolicyId") is not None:
-        out["curation_policy_id"] = data["curationPolicyId"]
-    else:
-        out["curation_policy_id"] = ""
-    return out

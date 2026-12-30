@@ -18,12 +18,3 @@ def serialize_cbor(value: GetViewRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetViewRequest:
-    out: GetViewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    return out

@@ -46,45 +46,6 @@ class GetLogAnomalyDetectorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLogAnomalyDetectorResponse) -> dict:
-    out: dict = {}
-    if "detector_name" in value:
-        out["detectorName"] = value["detector_name"]
-    if "log_group_arn_list" in value:
-        import capo_cloudwatch_logs.types.log_group_arn_list
-
-        out["logGroupArnList"] = (
-            capo_cloudwatch_logs.types.log_group_arn_list.serialize_aws_json_1_1(
-                value["log_group_arn_list"]
-            )
-        )
-    if "evaluation_frequency" in value:
-        import capo_cloudwatch_logs.types.evaluation_frequency
-
-        out["evaluationFrequency"] = (
-            capo_cloudwatch_logs.types.evaluation_frequency.serialize_aws_json_1_1(
-                value["evaluation_frequency"]
-            )
-        )
-    if "filter_pattern" in value:
-        out["filterPattern"] = value["filter_pattern"]
-    if "anomaly_detector_status" in value:
-        import capo_cloudwatch_logs.types.anomaly_detector_status
-
-        out["anomalyDetectorStatus"] = (
-            capo_cloudwatch_logs.types.anomaly_detector_status.serialize_aws_json_1_1(
-                value["anomaly_detector_status"]
-            )
-        )
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    out["creationTimeStamp"] = value.get("creation_time_stamp", 0)
-    out["lastModifiedTimeStamp"] = value.get("last_modified_time_stamp", 0)
-    if "anomaly_visibility_time" in value:
-        out["anomalyVisibilityTime"] = value["anomaly_visibility_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetLogAnomalyDetectorResponse:
     out: GetLogAnomalyDetectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("detectorName") is not None:

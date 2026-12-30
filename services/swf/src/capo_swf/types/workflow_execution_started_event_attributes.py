@@ -56,53 +56,6 @@ class WorkflowExecutionStartedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkflowExecutionStartedEventAttributes) -> dict:
-    out: dict = {}
-    if "input" in value:
-        out["input"] = value["input"]
-    if "execution_start_to_close_timeout" in value:
-        out["executionStartToCloseTimeout"] = value["execution_start_to_close_timeout"]
-    if "task_start_to_close_timeout" in value:
-        out["taskStartToCloseTimeout"] = value["task_start_to_close_timeout"]
-    import capo_swf.types.child_policy
-
-    out["childPolicy"] = capo_swf.types.child_policy.serialize_aws_json_1_0(
-        value["child_policy"]
-    )
-    import capo_swf.types.task_list
-
-    out["taskList"] = capo_swf.types.task_list.serialize_aws_json_1_0(
-        value["task_list"]
-    )
-    if "task_priority" in value:
-        out["taskPriority"] = value["task_priority"]
-    import capo_swf.types.workflow_type
-
-    out["workflowType"] = capo_swf.types.workflow_type.serialize_aws_json_1_0(
-        value["workflow_type"]
-    )
-    if "tag_list" in value:
-        import capo_swf.types.tag_list
-
-        out["tagList"] = capo_swf.types.tag_list.serialize_aws_json_1_0(
-            value["tag_list"]
-        )
-    if "continued_execution_run_id" in value:
-        out["continuedExecutionRunId"] = value["continued_execution_run_id"]
-    if "parent_workflow_execution" in value:
-        import capo_swf.types.workflow_execution
-
-        out["parentWorkflowExecution"] = (
-            capo_swf.types.workflow_execution.serialize_aws_json_1_0(
-                value["parent_workflow_execution"]
-            )
-        )
-    out["parentInitiatedEventId"] = value.get("parent_initiated_event_id", 0)
-    if "lambda_role" in value:
-        out["lambdaRole"] = value["lambda_role"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionStartedEventAttributes:
     out: WorkflowExecutionStartedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("input") is not None:

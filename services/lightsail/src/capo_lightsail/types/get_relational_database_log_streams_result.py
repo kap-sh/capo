@@ -14,17 +14,6 @@ class GetRelationalDatabaseLogStreamsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRelationalDatabaseLogStreamsResult) -> dict:
-    out: dict = {}
-    if "log_streams" in value:
-        import capo_lightsail.types.string_list
-
-        out["logStreams"] = capo_lightsail.types.string_list.serialize_aws_json_1_1(
-            value["log_streams"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseLogStreamsResult:
     out: GetRelationalDatabaseLogStreamsResult = {}  # type: ignore[typeddict-item]
     if data.get("logStreams") is not None:

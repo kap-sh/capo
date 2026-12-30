@@ -37,59 +37,6 @@ class ImportClientBrandingResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportClientBrandingResult) -> dict:
-    out: dict = {}
-    if "device_type_windows" in value:
-        import capo_workspaces.types.default_client_branding_attributes
-
-        out["DeviceTypeWindows"] = (
-            capo_workspaces.types.default_client_branding_attributes.serialize_aws_json_1_1(
-                value["device_type_windows"]
-            )
-        )
-    if "device_type_osx" in value:
-        import capo_workspaces.types.default_client_branding_attributes
-
-        out["DeviceTypeOsx"] = (
-            capo_workspaces.types.default_client_branding_attributes.serialize_aws_json_1_1(
-                value["device_type_osx"]
-            )
-        )
-    if "device_type_android" in value:
-        import capo_workspaces.types.default_client_branding_attributes
-
-        out["DeviceTypeAndroid"] = (
-            capo_workspaces.types.default_client_branding_attributes.serialize_aws_json_1_1(
-                value["device_type_android"]
-            )
-        )
-    if "device_type_ios" in value:
-        import capo_workspaces.types.ios_client_branding_attributes
-
-        out["DeviceTypeIos"] = (
-            capo_workspaces.types.ios_client_branding_attributes.serialize_aws_json_1_1(
-                value["device_type_ios"]
-            )
-        )
-    if "device_type_linux" in value:
-        import capo_workspaces.types.default_client_branding_attributes
-
-        out["DeviceTypeLinux"] = (
-            capo_workspaces.types.default_client_branding_attributes.serialize_aws_json_1_1(
-                value["device_type_linux"]
-            )
-        )
-    if "device_type_web" in value:
-        import capo_workspaces.types.default_client_branding_attributes
-
-        out["DeviceTypeWeb"] = (
-            capo_workspaces.types.default_client_branding_attributes.serialize_aws_json_1_1(
-                value["device_type_web"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImportClientBrandingResult:
     out: ImportClientBrandingResult = {}  # type: ignore[typeddict-item]
     if data.get("DeviceTypeWindows") is not None:
@@ -144,59 +91,6 @@ def deserialize_aws_json_1_1(data: dict) -> ImportClientBrandingResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportClientBrandingResult) -> dict:
-    out: dict = {}
-    if "device_type_windows" in value:
-        import capo_workspaces.types.default_client_branding_attributes
-
-        out["DeviceTypeWindows"] = (
-            capo_workspaces.types.default_client_branding_attributes.serialize_cbor(
-                value["device_type_windows"]
-            )
-        )
-    if "device_type_osx" in value:
-        import capo_workspaces.types.default_client_branding_attributes
-
-        out["DeviceTypeOsx"] = (
-            capo_workspaces.types.default_client_branding_attributes.serialize_cbor(
-                value["device_type_osx"]
-            )
-        )
-    if "device_type_android" in value:
-        import capo_workspaces.types.default_client_branding_attributes
-
-        out["DeviceTypeAndroid"] = (
-            capo_workspaces.types.default_client_branding_attributes.serialize_cbor(
-                value["device_type_android"]
-            )
-        )
-    if "device_type_ios" in value:
-        import capo_workspaces.types.ios_client_branding_attributes
-
-        out["DeviceTypeIos"] = (
-            capo_workspaces.types.ios_client_branding_attributes.serialize_cbor(
-                value["device_type_ios"]
-            )
-        )
-    if "device_type_linux" in value:
-        import capo_workspaces.types.default_client_branding_attributes
-
-        out["DeviceTypeLinux"] = (
-            capo_workspaces.types.default_client_branding_attributes.serialize_cbor(
-                value["device_type_linux"]
-            )
-        )
-    if "device_type_web" in value:
-        import capo_workspaces.types.default_client_branding_attributes
-
-        out["DeviceTypeWeb"] = (
-            capo_workspaces.types.default_client_branding_attributes.serialize_cbor(
-                value["device_type_web"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ImportClientBrandingResult:
     out: ImportClientBrandingResult = {}  # type: ignore[typeddict-item]
     if data.get("DeviceTypeWindows") is not None:

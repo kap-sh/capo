@@ -24,19 +24,6 @@ class ConfiguredTeam(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfiguredTeam) -> dict:
-    out: dict = {}
-    out["TenantId"] = value["tenant_id"]
-    out["TeamId"] = value["team_id"]
-    if "team_name" in value:
-        out["TeamName"] = value["team_name"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConfiguredTeam:
     out: ConfiguredTeam = {}  # type: ignore[typeddict-item]
     if data.get("TenantId") is not None:

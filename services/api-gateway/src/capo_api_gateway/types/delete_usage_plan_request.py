@@ -17,12 +17,3 @@ class DeleteUsagePlanRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteUsagePlanRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteUsagePlanRequest:
-    out: DeleteUsagePlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("usagePlanId") is not None:
-        out["usage_plan_id"] = data["usagePlanId"]
-    else:
-        out["usage_plan_id"] = ""
-    return out

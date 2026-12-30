@@ -17,12 +17,3 @@ class CreatePresignedNotebookUrlRequest(TypedDict, closed=True):
 def serialize_json(value: CreatePresignedNotebookUrlRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CreatePresignedNotebookUrlRequest:
-    out: CreatePresignedNotebookUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SessionId") is not None:
-        out["session_id"] = data["SessionId"]
-    else:
-        out["session_id"] = ""
-    return out

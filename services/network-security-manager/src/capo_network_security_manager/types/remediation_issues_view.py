@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_network_security_manager.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_network_security_manager.types._unknown import UnknownUnionMember
 
@@ -33,31 +32,6 @@ RemediationIssuesView: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationIssuesView) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"RemediationIssuesView: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "issues" in value:
-        import capo_network_security_manager.types.remediation_issues
-
-        return {
-            "issues": capo_network_security_manager.types.remediation_issues.serialize_json(
-                value["issues"]
-            )
-        }
-    elif "notVisible" in value:
-        import capo_network_security_manager.types.not_visible_marker
-
-        return {
-            "notVisible": capo_network_security_manager.types.not_visible_marker.serialize_json(
-                value["notVisible"]
-            )
-        }
-    else:
-        raise SerializationError("RemediationIssuesView: no variant present")
-
-
 def deserialize_json(data: dict) -> RemediationIssuesView:
     if data.get("issues") is not None:
         import capo_network_security_manager.types.remediation_issues

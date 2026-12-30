@@ -17,12 +17,3 @@ class DeleteFarmRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteFarmRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteFarmRequest:
-    out: DeleteFarmRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    return out

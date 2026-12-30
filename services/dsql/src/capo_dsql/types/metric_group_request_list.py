@@ -18,14 +18,3 @@ def serialize_json(value: MetricGroupRequestList) -> list:
     for item in value:
         out.append(capo_dsql.types.metric_group_request.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> MetricGroupRequestList:
-    import capo_dsql.types.metric_group_request
-
-    out: MetricGroupRequestList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_dsql.types.metric_group_request.deserialize_json(item))
-    return out

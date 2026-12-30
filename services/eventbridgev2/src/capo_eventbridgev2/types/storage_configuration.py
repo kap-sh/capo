@@ -21,10 +21,3 @@ def serialize_cbor(value: StorageConfiguration) -> dict:
     if "retention_period_in_days" in value:
         out["RetentionPeriodInDays"] = value["retention_period_in_days"]
     return out
-
-
-def deserialize_cbor(data: dict) -> StorageConfiguration:
-    out: StorageConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("RetentionPeriodInDays") is not None:
-        out["retention_period_in_days"] = data["RetentionPeriodInDays"]
-    return out

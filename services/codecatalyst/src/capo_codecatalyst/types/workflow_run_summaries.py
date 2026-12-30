@@ -11,15 +11,6 @@ WorkflowRunSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowRunSummaries) -> list:
-    import capo_codecatalyst.types.workflow_run_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_codecatalyst.types.workflow_run_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> WorkflowRunSummaries:
     import capo_codecatalyst.types.workflow_run_summary
 

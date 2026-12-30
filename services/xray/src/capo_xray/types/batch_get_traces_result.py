@@ -22,25 +22,6 @@ class BatchGetTracesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetTracesResult) -> dict:
-    out: dict = {}
-    if "traces" in value:
-        import capo_xray.types.trace_list
-
-        out["Traces"] = capo_xray.types.trace_list.serialize_json(value["traces"])
-    if "unprocessed_trace_ids" in value:
-        import capo_xray.types.unprocessed_trace_id_list
-
-        out["UnprocessedTraceIds"] = (
-            capo_xray.types.unprocessed_trace_id_list.serialize_json(
-                value["unprocessed_trace_ids"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetTracesResult:
     out: BatchGetTracesResult = {}  # type: ignore[typeddict-item]
     if data.get("Traces") is not None:

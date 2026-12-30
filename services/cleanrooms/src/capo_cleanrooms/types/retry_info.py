@@ -9,13 +9,6 @@ class RetryInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetryInfo) -> dict:
-    out: dict = {}
-    if "retryable" in value:
-        out["retryable"] = value["retryable"]
-    return out
-
-
 def deserialize_json(data: dict) -> RetryInfo:
     out: RetryInfo = {}  # type: ignore[typeddict-item]
     if data.get("retryable") is not None:

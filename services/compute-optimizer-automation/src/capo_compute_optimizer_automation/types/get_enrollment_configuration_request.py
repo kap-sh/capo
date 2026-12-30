@@ -13,17 +13,7 @@ def serialize_aws_json_1_0(value: GetEnrollmentConfigurationRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetEnrollmentConfigurationRequest:
-    out: GetEnrollmentConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetEnrollmentConfigurationRequest) -> dict:
     out: dict = {}
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetEnrollmentConfigurationRequest:
-    out: GetEnrollmentConfigurationRequest = {}  # type: ignore[typeddict-item]
     return out

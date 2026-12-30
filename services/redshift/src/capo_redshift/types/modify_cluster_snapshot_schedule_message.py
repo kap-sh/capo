@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.boolean_optional
     import capo_redshift.types.string
@@ -44,19 +42,3 @@ def serialize_query(
                 "true" if value["disassociate_schedule"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> ModifyClusterSnapshotScheduleMessage:
-    out: ModifyClusterSnapshotScheduleMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_schedule_identifier = el.find("ScheduleIdentifier")
-    if child_schedule_identifier is not None:
-        out["schedule_identifier"] = str(child_schedule_identifier.text or "")
-    child_disassociate_schedule = el.find("DisassociateSchedule")
-    if child_disassociate_schedule is not None:
-        out["disassociate_schedule"] = (
-            child_disassociate_schedule.text or ""
-        ).lower() == "true"
-    return out

@@ -9,15 +9,6 @@ DataPointsList: TypeAlias = list["capo_pi.types.data_point.DataPoint"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataPointsList) -> list:
-    import capo_pi.types.data_point
-
-    out: list = []
-    for item in value:
-        out.append(capo_pi.types.data_point.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DataPointsList:
     import capo_pi.types.data_point
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> DataPointsList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DataPointsList) -> list:
-    import capo_pi.types.data_point
-
-    out: list = []
-    for item in value:
-        out.append(capo_pi.types.data_point.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> DataPointsList:
     import capo_pi.types.data_point
 

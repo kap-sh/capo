@@ -43,26 +43,3 @@ def serialize_json(value: CreateModelCopyJobRequest) -> dict:
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateModelCopyJobRequest:
-    out: CreateModelCopyJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceModelArn") is not None:
-        out["source_model_arn"] = data["sourceModelArn"]
-    else:
-        out["source_model_arn"] = ""
-    if data.get("targetModelName") is not None:
-        out["target_model_name"] = data["targetModelName"]
-    else:
-        out["target_model_name"] = ""
-    if data.get("modelKmsKeyId") is not None:
-        out["model_kms_key_id"] = data["modelKmsKeyId"]
-    if data.get("targetModelTags") is not None:
-        import capo_bedrock.types.tag_list
-
-        out["target_model_tags"] = capo_bedrock.types.tag_list.deserialize_json(
-            data["targetModelTags"]
-        )
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    return out

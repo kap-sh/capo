@@ -14,15 +14,6 @@ class Stages(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Stages) -> dict:
-    out: dict = {}
-    if "item" in value:
-        import capo_api_gateway.types.list_of_stage
-
-        out["item"] = capo_api_gateway.types.list_of_stage.serialize_json(value["item"])
-    return out
-
-
 def deserialize_json(data: dict) -> Stages:
     out: Stages = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:

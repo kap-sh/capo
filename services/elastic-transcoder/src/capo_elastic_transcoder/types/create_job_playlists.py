@@ -20,16 +20,3 @@ def serialize_json(value: CreateJobPlaylists) -> list:
             capo_elastic_transcoder.types.create_job_playlist.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> CreateJobPlaylists:
-    import capo_elastic_transcoder.types.create_job_playlist
-
-    out: CreateJobPlaylists = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_elastic_transcoder.types.create_job_playlist.deserialize_json(item)
-        )
-    return out

@@ -49,33 +49,6 @@ def serialize_json(value: UpdateBackendAuthVerificationMessageConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateBackendAuthVerificationMessageConfig:
-    out: UpdateBackendAuthVerificationMessageConfig = {}  # type: ignore[typeddict-item]
-    if data.get("deliveryMethod") is not None:
-        import capo_amplifybackend.types.delivery_method
-
-        out["delivery_method"] = (
-            capo_amplifybackend.types.delivery_method.deserialize_json(
-                data["deliveryMethod"]
-            )
-        )
-    if data.get("emailSettings") is not None:
-        import capo_amplifybackend.types.email_settings
-
-        out["email_settings"] = (
-            capo_amplifybackend.types.email_settings.deserialize_json(
-                data["emailSettings"]
-            )
-        )
-    if data.get("smsSettings") is not None:
-        import capo_amplifybackend.types.sms_settings
-
-        out["sms_settings"] = capo_amplifybackend.types.sms_settings.deserialize_json(
-            data["smsSettings"]
-        )
-    return out
-
-
 def redact_sensitive(
     value: UpdateBackendAuthVerificationMessageConfig,
 ) -> dict[str, Any]:

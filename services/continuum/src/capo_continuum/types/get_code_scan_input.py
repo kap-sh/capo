@@ -20,16 +20,3 @@ class GetCodeScanInput(TypedDict, closed=True):
 def serialize_json(value: GetCodeScanInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCodeScanInput:
-    out: GetCodeScanInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("scanRunId") is not None:
-        out["scan_run_id"] = data["scanRunId"]
-    else:
-        out["scan_run_id"] = ""
-    return out

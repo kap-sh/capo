@@ -24,18 +24,3 @@ def serialize_json(value: ExecuteFastResetInput) -> dict:
     if "token" in value:
         out["token"] = value["token"]
     return out
-
-
-def deserialize_json(data: dict) -> ExecuteFastResetInput:
-    out: ExecuteFastResetInput = {}  # type: ignore[typeddict-item]
-    if data.get("action") is not None:
-        import capo_neptunedata.types.action
-
-        out["action"] = capo_neptunedata.types.action.deserialize_json(data["action"])
-    else:
-        import typing
-
-        out["action"] = typing.cast("capo_neptunedata.types.action.Action", "")
-    if data.get("token") is not None:
-        out["token"] = data["token"]
-    return out

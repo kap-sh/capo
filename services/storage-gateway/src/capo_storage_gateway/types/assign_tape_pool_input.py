@@ -29,18 +29,3 @@ def serialize_aws_json_1_1(value: AssignTapePoolInput) -> dict:
     if "bypass_governance_retention" in value:
         out["BypassGovernanceRetention"] = value["bypass_governance_retention"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssignTapePoolInput:
-    out: AssignTapePoolInput = {}  # type: ignore[typeddict-item]
-    if data.get("TapeARN") is not None:
-        out["tape_arn"] = data["TapeARN"]
-    else:
-        out["tape_arn"] = ""
-    if data.get("PoolId") is not None:
-        out["pool_id"] = data["PoolId"]
-    else:
-        out["pool_id"] = ""
-    if data.get("BypassGovernanceRetention") is not None:
-        out["bypass_governance_retention"] = data["BypassGovernanceRetention"]
-    return out

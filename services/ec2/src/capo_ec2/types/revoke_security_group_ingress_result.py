@@ -27,30 +27,6 @@ RevokeSecurityGroupIngressResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: RevokeSecurityGroupIngressResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "return" in value:
-        pairs.append((f"{key_prefix}Return", "true" if value["return"] else "false"))
-    if "unknown_ip_permissions" in value:
-        import capo_ec2.types.ip_permission_list
-
-        capo_ec2.types.ip_permission_list.serialize_ec2_query(
-            value["unknown_ip_permissions"],
-            pairs,
-            f"{key_prefix}UnknownIpPermissionSet",
-        )
-    if "revoked_security_group_rules" in value:
-        import capo_ec2.types.revoked_security_group_rule_list
-
-        capo_ec2.types.revoked_security_group_rule_list.serialize_ec2_query(
-            value["revoked_security_group_rules"],
-            pairs,
-            f"{key_prefix}RevokedSecurityGroupRuleSet",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> RevokeSecurityGroupIngressResult:
     out: RevokeSecurityGroupIngressResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")

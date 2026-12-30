@@ -40,33 +40,6 @@ def serialize_json(value: CreateAssetTypeInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateAssetTypeInput:
-    out: CreateAssetTypeInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("formsInput") is not None:
-        import capo_datazone.types.forms_input_map
-
-        out["forms_input"] = capo_datazone.types.forms_input_map.deserialize_json(
-            data["formsInput"]
-        )
-    else:
-        out["forms_input"] = {}
-    if data.get("owningProjectIdentifier") is not None:
-        out["owning_project_identifier"] = data["owningProjectIdentifier"]
-    else:
-        out["owning_project_identifier"] = ""
-    return out
-
-
 def redact_sensitive(value: CreateAssetTypeInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

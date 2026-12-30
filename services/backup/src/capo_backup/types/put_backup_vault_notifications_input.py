@@ -42,34 +42,3 @@ def serialize_json(value: PutBackupVaultNotificationsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutBackupVaultNotificationsInput:
-    out: PutBackupVaultNotificationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("BackupVaultName") is not None:
-        out["backup_vault_name"] = data["BackupVaultName"]
-    else:
-        out["backup_vault_name"] = ""
-    if data.get("SNSTopicArn") is not None:
-        out["sns_topic_arn"] = data["SNSTopicArn"]
-    else:
-        out["sns_topic_arn"] = ""
-    if data.get("BackupVaultEvents") is not None:
-        import capo_backup.types.backup_vault_events
-
-        out["backup_vault_events"] = (
-            capo_backup.types.backup_vault_events.deserialize_json(
-                data["BackupVaultEvents"]
-            )
-        )
-    else:
-        out["backup_vault_events"] = []
-    if data.get("ReportsInS3") is not None:
-        import capo_backup.types.reports_in_s3_configuration
-
-        out["reports_in_s3"] = (
-            capo_backup.types.reports_in_s3_configuration.deserialize_json(
-                data["ReportsInS3"]
-            )
-        )
-    return out

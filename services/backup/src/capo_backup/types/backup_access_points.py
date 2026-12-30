@@ -11,15 +11,6 @@ BackupAccessPoints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackupAccessPoints) -> list:
-    import capo_backup.types.list_access_points_member
-
-    out: list = []
-    for item in value:
-        out.append(capo_backup.types.list_access_points_member.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> BackupAccessPoints:
     import capo_backup.types.list_access_points_member
 

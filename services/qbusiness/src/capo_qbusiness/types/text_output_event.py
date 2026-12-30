@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_qbusiness._protocol.eventstream import HeaderValue, Message
+from capo_qbusiness._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_qbusiness.types.conversation_id
@@ -30,27 +30,6 @@ class TextOutputEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextOutputEvent) -> dict:
-    out: dict = {}
-    if "system_message_type" in value:
-        import capo_qbusiness.types.system_message_type
-
-        out["systemMessageType"] = (
-            capo_qbusiness.types.system_message_type.serialize_json(
-                value["system_message_type"]
-            )
-        )
-    if "conversation_id" in value:
-        out["conversationId"] = value["conversation_id"]
-    if "user_message_id" in value:
-        out["userMessageId"] = value["user_message_id"]
-    if "system_message_id" in value:
-        out["systemMessageId"] = value["system_message_id"]
-    if "system_message" in value:
-        out["systemMessage"] = value["system_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> TextOutputEvent:
     out: TextOutputEvent = {}  # type: ignore[typeddict-item]
     if data.get("systemMessageType") is not None:
@@ -70,17 +49,6 @@ def deserialize_json(data: dict) -> TextOutputEvent:
     if data.get("systemMessage") is not None:
         out["system_message"] = data["systemMessage"]
     return out
-
-
-def serialize_event_json(value: TextOutputEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "textEvent",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> TextOutputEvent:

@@ -27,16 +27,3 @@ def serialize_json(value: InputConfigurationRequest) -> dict:
             value["interface"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> InputConfigurationRequest:
-    out: InputConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("inputPort") is not None:
-        out["input_port"] = data["inputPort"]
-    if data.get("interface") is not None:
-        import capo_mediaconnect.types.interface_request
-
-        out["interface"] = capo_mediaconnect.types.interface_request.deserialize_json(
-            data["interface"]
-        )
-    return out

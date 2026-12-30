@@ -11,7 +11,3 @@ RedirectUris: TypeAlias = list["capo_sso_oidc.types.uri.URI"]
 # --- restJson1 ser/de ---
 def serialize_json(value: RedirectUris) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> RedirectUris:
-    return [item for item in data if item is not None]

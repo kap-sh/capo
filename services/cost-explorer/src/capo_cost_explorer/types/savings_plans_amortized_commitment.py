@@ -24,17 +24,6 @@ class SavingsPlansAmortizedCommitment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SavingsPlansAmortizedCommitment) -> dict:
-    out: dict = {}
-    if "amortized_recurring_commitment" in value:
-        out["AmortizedRecurringCommitment"] = value["amortized_recurring_commitment"]
-    if "amortized_upfront_commitment" in value:
-        out["AmortizedUpfrontCommitment"] = value["amortized_upfront_commitment"]
-    if "total_amortized_commitment" in value:
-        out["TotalAmortizedCommitment"] = value["total_amortized_commitment"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SavingsPlansAmortizedCommitment:
     out: SavingsPlansAmortizedCommitment = {}  # type: ignore[typeddict-item]
     if data.get("AmortizedRecurringCommitment") is not None:

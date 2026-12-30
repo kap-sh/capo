@@ -22,18 +22,3 @@ def serialize_json(value: BatchPutLimitEntries) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> BatchPutLimitEntries:
-    import capo_bedrock_agentcore_control.types.batch_put_limit_entry
-
-    out: BatchPutLimitEntries = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agentcore_control.types.batch_put_limit_entry.deserialize_json(
-                item
-            )
-        )
-    return out

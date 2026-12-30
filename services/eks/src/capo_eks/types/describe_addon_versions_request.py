@@ -33,30 +33,3 @@ class DescribeAddonVersionsRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeAddonVersionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeAddonVersionsRequest:
-    out: DescribeAddonVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("kubernetesVersion") is not None:
-        out["kubernetes_version"] = data["kubernetesVersion"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("addonName") is not None:
-        out["addon_name"] = data["addonName"]
-    if data.get("types") is not None:
-        import capo_eks.types.string_list
-
-        out["types"] = capo_eks.types.string_list.deserialize_json(data["types"])
-    if data.get("publishers") is not None:
-        import capo_eks.types.string_list
-
-        out["publishers"] = capo_eks.types.string_list.deserialize_json(
-            data["publishers"]
-        )
-    if data.get("owners") is not None:
-        import capo_eks.types.string_list
-
-        out["owners"] = capo_eks.types.string_list.deserialize_json(data["owners"])
-    return out

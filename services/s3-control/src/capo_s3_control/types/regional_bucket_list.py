@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.regional_bucket
@@ -13,14 +13,6 @@ RegionalBucketList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: RegionalBucketList, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    for item in value:
-        import capo_s3_control.types.regional_bucket
-
-        capo_s3_control.types.regional_bucket.serialize_xml(item, el, "RegionalBucket")
-
-
 def deserialize_xml(el: Element) -> RegionalBucketList:
     import capo_s3_control.types.regional_bucket
 
@@ -28,14 +20,6 @@ def deserialize_xml(el: Element) -> RegionalBucketList:
     for child in el.findall("RegionalBucket"):
         out.append(capo_s3_control.types.regional_bucket.deserialize_xml(child))
     return out
-
-
-def serialize_xml_flat(value: RegionalBucketList, parent: Element, tag: str) -> None:
-    """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
-    for item in value:
-        import capo_s3_control.types.regional_bucket
-
-        capo_s3_control.types.regional_bucket.serialize_xml(item, parent, tag)
 
 
 def deserialize_xml_flat(parent: Element, tag: str) -> RegionalBucketList:

@@ -15,16 +15,6 @@ class RetryableConflictException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RetryableConflictException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RetryableConflictException_:
     out: RetryableConflictException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -39,16 +29,6 @@ def deserialize_aws_json_1_0(data: dict) -> RetryableConflictException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RetryableConflictException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RetryableConflictException_:
     out: RetryableConflictException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

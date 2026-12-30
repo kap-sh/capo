@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: ImportSshPublicKeyRequest) -> dict:
     out["SshPublicKeyBody"] = value["ssh_public_key_body"]
     out["UserName"] = value["user_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ImportSshPublicKeyRequest:
-    out: ImportSshPublicKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServerId") is not None:
-        out["server_id"] = data["ServerId"]
-    else:
-        out["server_id"] = ""
-    if data.get("SshPublicKeyBody") is not None:
-        out["ssh_public_key_body"] = data["SshPublicKeyBody"]
-    else:
-        out["ssh_public_key_body"] = ""
-    if data.get("UserName") is not None:
-        out["user_name"] = data["UserName"]
-    else:
-        out["user_name"] = ""
-    return out

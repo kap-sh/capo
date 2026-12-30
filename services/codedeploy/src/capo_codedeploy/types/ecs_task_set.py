@@ -35,41 +35,6 @@ class ECSTaskSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ECSTaskSet) -> dict:
-    out: dict = {}
-    if "identifer" in value:
-        out["identifer"] = value["identifer"]
-    out["desiredCount"] = value.get("desired_count", 0)
-    out["pendingCount"] = value.get("pending_count", 0)
-    out["runningCount"] = value.get("running_count", 0)
-    if "status" in value:
-        out["status"] = value["status"]
-    out["trafficWeight"] = (
-        "NaN"
-        if value.get("traffic_weight", 0) != value.get("traffic_weight", 0)
-        else "Infinity"
-        if value.get("traffic_weight", 0) == float("inf")
-        else "-Infinity"
-        if value.get("traffic_weight", 0) == float("-inf")
-        else value.get("traffic_weight", 0)
-    )
-    if "target_group" in value:
-        import capo_codedeploy.types.target_group_info
-
-        out["targetGroup"] = (
-            capo_codedeploy.types.target_group_info.serialize_aws_json_1_1(
-                value["target_group"]
-            )
-        )
-    if "task_set_label" in value:
-        import capo_codedeploy.types.target_label
-
-        out["taskSetLabel"] = capo_codedeploy.types.target_label.serialize_aws_json_1_1(
-            value["task_set_label"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ECSTaskSet:
     out: ECSTaskSet = {}  # type: ignore[typeddict-item]
     if data.get("identifer") is not None:
@@ -112,31 +77,6 @@ def deserialize_aws_json_1_1(data: dict) -> ECSTaskSet:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ECSTaskSet) -> dict:
-    out: dict = {}
-    if "identifer" in value:
-        out["identifer"] = value["identifer"]
-    out["desiredCount"] = value.get("desired_count", 0)
-    out["pendingCount"] = value.get("pending_count", 0)
-    out["runningCount"] = value.get("running_count", 0)
-    if "status" in value:
-        out["status"] = value["status"]
-    out["trafficWeight"] = value.get("traffic_weight", 0)
-    if "target_group" in value:
-        import capo_codedeploy.types.target_group_info
-
-        out["targetGroup"] = capo_codedeploy.types.target_group_info.serialize_cbor(
-            value["target_group"]
-        )
-    if "task_set_label" in value:
-        import capo_codedeploy.types.target_label
-
-        out["taskSetLabel"] = capo_codedeploy.types.target_label.serialize_cbor(
-            value["task_set_label"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ECSTaskSet:
     out: ECSTaskSet = {}  # type: ignore[typeddict-item]
     if data.get("identifer") is not None:

@@ -26,20 +26,3 @@ def serialize_json(value: EnrichmentSourceS3Configuration) -> dict:
     out["s3BucketOwner"] = value["s3_bucket_owner"]
     out["s3Key"] = value["s3_key"]
     return out
-
-
-def deserialize_json(data: dict) -> EnrichmentSourceS3Configuration:
-    out: EnrichmentSourceS3Configuration = {}  # type: ignore[typeddict-item]
-    if data.get("s3Bucket") is not None:
-        out["s3_bucket"] = data["s3Bucket"]
-    else:
-        out["s3_bucket"] = ""
-    if data.get("s3BucketOwner") is not None:
-        out["s3_bucket_owner"] = data["s3BucketOwner"]
-    else:
-        out["s3_bucket_owner"] = ""
-    if data.get("s3Key") is not None:
-        out["s3_key"] = data["s3Key"]
-    else:
-        out["s3_key"] = ""
-    return out

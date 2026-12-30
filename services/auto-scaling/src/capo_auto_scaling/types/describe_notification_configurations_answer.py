@@ -21,24 +21,6 @@ class DescribeNotificationConfigurationsAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeNotificationConfigurationsAnswer,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "notification_configurations" in value:
-        import capo_auto_scaling.types.notification_configurations
-
-        capo_auto_scaling.types.notification_configurations.serialize_query(
-            value["notification_configurations"],
-            pairs,
-            f"{key_prefix}NotificationConfigurations",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> DescribeNotificationConfigurationsAnswer:
     out: DescribeNotificationConfigurationsAnswer = {}  # type: ignore[typeddict-item]
     child_notification_configurations = el.find("NotificationConfigurations")

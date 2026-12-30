@@ -19,20 +19,6 @@ class ListProtectedQueriesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProtectedQueriesOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_cleanrooms.types.protected_query_summary_list
-
-    out["protectedQueries"] = (
-        capo_cleanrooms.types.protected_query_summary_list.serialize_json(
-            value["protected_queries"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListProtectedQueriesOutput:
     out: ListProtectedQueriesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

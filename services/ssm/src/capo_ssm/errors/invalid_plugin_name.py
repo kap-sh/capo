@@ -11,11 +11,6 @@ class InvalidPluginName_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidPluginName_) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidPluginName_:
     out: InvalidPluginName_ = {}  # type: ignore[typeddict-item]
     return out

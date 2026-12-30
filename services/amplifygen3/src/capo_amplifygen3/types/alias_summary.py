@@ -32,35 +32,6 @@ class AliasSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AliasSummary) -> dict:
-    out: dict = {}
-    out["AliasName"] = value["alias_name"]
-    out["AliasArn"] = value["alias_arn"]
-    import capo_amplifygen3.types.alias_type
-
-    out["Type"] = capo_amplifygen3.types.alias_type.serialize_json(value["type"])
-    if "url" in value:
-        out["Url"] = value["url"]
-    if "routing_config" in value:
-        import capo_amplifygen3.types.routing_config
-
-        out["RoutingConfig"] = capo_amplifygen3.types.routing_config.serialize_json(
-            value["routing_config"]
-        )
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_amplifygen3.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AliasSummary:
     out: AliasSummary = {}  # type: ignore[typeddict-item]
     if data.get("AliasName") is not None:

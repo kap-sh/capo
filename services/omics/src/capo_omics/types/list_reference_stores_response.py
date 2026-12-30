@@ -19,20 +19,6 @@ class ListReferenceStoresResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReferenceStoresResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_omics.types.reference_store_detail_list
-
-    out["referenceStores"] = (
-        capo_omics.types.reference_store_detail_list.serialize_json(
-            value["reference_stores"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListReferenceStoresResponse:
     out: ListReferenceStoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

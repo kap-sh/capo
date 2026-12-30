@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_amplifygen3.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_amplifygen3.types.app_environment_type
     import capo_amplifygen3.types.environment_backend_config_request
@@ -57,53 +55,6 @@ def serialize_json(value: DefaultEnvironmentConfiguration) -> dict:
         out["Backend"] = (
             capo_amplifygen3.types.environment_backend_config_request.serialize_json(
                 value["backend"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> DefaultEnvironmentConfiguration:
-    out: DefaultEnvironmentConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("EnvironmentType") is not None:
-        import capo_amplifygen3.types.app_environment_type
-
-        out["environment_type"] = (
-            capo_amplifygen3.types.app_environment_type.deserialize_json(
-                data["EnvironmentType"]
-            )
-        )
-    else:
-        import typing
-
-        out["environment_type"] = typing.cast(
-            "capo_amplifygen3.types.app_environment_type.AppEnvironmentType", ""
-        )
-    if data.get("EnvironmentPermissionsConfig") is not None:
-        import capo_amplifygen3.types.environment_permissions_config_request
-
-        out["environment_permissions_config"] = (
-            capo_amplifygen3.types.environment_permissions_config_request.deserialize_json(
-                data["EnvironmentPermissionsConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "DefaultEnvironmentConfiguration.environment_permissions_config required"
-        )
-    if data.get("EnvironmentNetworkConfig") is not None:
-        import capo_amplifygen3.types.environment_network_config_request
-
-        out["environment_network_config"] = (
-            capo_amplifygen3.types.environment_network_config_request.deserialize_json(
-                data["EnvironmentNetworkConfig"]
-            )
-        )
-    if data.get("Backend") is not None:
-        import capo_amplifygen3.types.environment_backend_config_request
-
-        out["backend"] = (
-            capo_amplifygen3.types.environment_backend_config_request.deserialize_json(
-                data["Backend"]
             )
         )
     return out

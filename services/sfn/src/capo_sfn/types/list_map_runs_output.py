@@ -17,18 +17,6 @@ class ListMapRunsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListMapRunsOutput) -> dict:
-    out: dict = {}
-    import capo_sfn.types.map_run_list
-
-    out["mapRuns"] = capo_sfn.types.map_run_list.serialize_aws_json_1_0(
-        value["map_runs"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListMapRunsOutput:
     out: ListMapRunsOutput = {}  # type: ignore[typeddict-item]
     if data.get("mapRuns") is not None:

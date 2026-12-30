@@ -60,46 +60,6 @@ def serialize_aws_json_1_1(value: RegisterTargetWithMaintenanceWindowRequest) ->
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RegisterTargetWithMaintenanceWindowRequest:
-    out: RegisterTargetWithMaintenanceWindowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WindowId") is not None:
-        out["window_id"] = data["WindowId"]
-    else:
-        out["window_id"] = ""
-    if data.get("ResourceType") is not None:
-        import capo_ssm.types.maintenance_window_resource_type
-
-        out["resource_type"] = (
-            capo_ssm.types.maintenance_window_resource_type.deserialize_aws_json_1_1(
-                data["ResourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_ssm.types.maintenance_window_resource_type.MaintenanceWindowResourceType",
-            "",
-        )
-    if data.get("Targets") is not None:
-        import capo_ssm.types.targets
-
-        out["targets"] = capo_ssm.types.targets.deserialize_aws_json_1_1(
-            data["Targets"]
-        )
-    else:
-        out["targets"] = []
-    if data.get("OwnerInformation") is not None:
-        out["owner_information"] = data["OwnerInformation"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(
     value: RegisterTargetWithMaintenanceWindowRequest,
 ) -> dict[str, Any]:

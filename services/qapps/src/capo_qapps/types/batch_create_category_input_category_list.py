@@ -20,16 +20,3 @@ def serialize_json(value: BatchCreateCategoryInputCategoryList) -> list:
             capo_qapps.types.batch_create_category_input_category.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> BatchCreateCategoryInputCategoryList:
-    import capo_qapps.types.batch_create_category_input_category
-
-    out: BatchCreateCategoryInputCategoryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_qapps.types.batch_create_category_input_category.deserialize_json(item)
-        )
-    return out

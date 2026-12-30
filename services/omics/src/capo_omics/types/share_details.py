@@ -36,39 +36,6 @@ class ShareDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShareDetails) -> dict:
-    out: dict = {}
-    if "share_id" in value:
-        out["shareId"] = value["share_id"]
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "principal_subscriber" in value:
-        out["principalSubscriber"] = value["principal_subscriber"]
-    if "owner_id" in value:
-        out["ownerId"] = value["owner_id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "share_name" in value:
-        out["shareName"] = value["share_name"]
-    if "creation_time" in value:
-        import capo_omics.types.creation_time
-
-        out["creationTime"] = capo_omics.types.creation_time.serialize_json(
-            value["creation_time"]
-        )
-    if "update_time" in value:
-        import capo_omics.types.update_time
-
-        out["updateTime"] = capo_omics.types.update_time.serialize_json(
-            value["update_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ShareDetails:
     out: ShareDetails = {}  # type: ignore[typeddict-item]
     if data.get("shareId") is not None:

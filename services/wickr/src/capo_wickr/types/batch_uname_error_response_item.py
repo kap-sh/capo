@@ -19,16 +19,6 @@ class BatchUnameErrorResponseItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUnameErrorResponseItem) -> dict:
-    out: dict = {}
-    if "field" in value:
-        out["field"] = value["field"]
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    out["uname"] = value["uname"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchUnameErrorResponseItem:
     out: BatchUnameErrorResponseItem = {}  # type: ignore[typeddict-item]
     if data.get("field") is not None:

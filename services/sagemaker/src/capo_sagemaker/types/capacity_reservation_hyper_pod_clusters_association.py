@@ -22,29 +22,6 @@ class CapacityReservationHyperPodClustersAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: CapacityReservationHyperPodClustersAssociation,
-) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_sagemaker.types.capacity_reservation_opt_in_status
-
-        out["Status"] = (
-            capo_sagemaker.types.capacity_reservation_opt_in_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "associated_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["AssociatedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["associated_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> CapacityReservationHyperPodClustersAssociation:

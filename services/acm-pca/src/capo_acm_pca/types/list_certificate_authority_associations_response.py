@@ -22,29 +22,6 @@ class ListCertificateAuthorityAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCertificateAuthorityAssociationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "associations" in value:
-        import capo_acm_pca.types.association_list
-
-        out["Associations"] = (
-            capo_acm_pca.types.association_list.serialize_aws_json_1_1(
-                value["associations"]
-            )
-        )
-    if "service_affiliation" in value:
-        import capo_acm_pca.types.service_affiliation
-
-        out["ServiceAffiliation"] = (
-            capo_acm_pca.types.service_affiliation.serialize_aws_json_1_1(
-                value["service_affiliation"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListCertificateAuthorityAssociationsResponse:
@@ -71,27 +48,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListCertificateAuthorityAssociationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "associations" in value:
-        import capo_acm_pca.types.association_list
-
-        out["Associations"] = capo_acm_pca.types.association_list.serialize_cbor(
-            value["associations"]
-        )
-    if "service_affiliation" in value:
-        import capo_acm_pca.types.service_affiliation
-
-        out["ServiceAffiliation"] = (
-            capo_acm_pca.types.service_affiliation.serialize_cbor(
-                value["service_affiliation"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListCertificateAuthorityAssociationsResponse:
     out: ListCertificateAuthorityAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

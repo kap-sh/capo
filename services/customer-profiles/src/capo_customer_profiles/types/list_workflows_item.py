@@ -27,31 +27,6 @@ class ListWorkflowsItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkflowsItem) -> dict:
-    out: dict = {}
-    import capo_customer_profiles.types.workflow_type
-
-    out["WorkflowType"] = capo_customer_profiles.types.workflow_type.serialize_json(
-        value["workflow_type"]
-    )
-    out["WorkflowId"] = value["workflow_id"]
-    import capo_customer_profiles.types.status
-
-    out["Status"] = capo_customer_profiles.types.status.serialize_json(value["status"])
-    out["StatusDescription"] = value["status_description"]
-    import capo_customer_profiles.types.timestamp
-
-    out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_customer_profiles.types.timestamp
-
-    out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["last_updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListWorkflowsItem:
     out: ListWorkflowsItem = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowType") is not None:

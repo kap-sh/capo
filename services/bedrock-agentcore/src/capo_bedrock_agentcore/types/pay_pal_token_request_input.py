@@ -11,8 +11,3 @@ class PayPalTokenRequestInput(TypedDict, closed=True):
 def serialize_json(value: PayPalTokenRequestInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> PayPalTokenRequestInput:
-    out: PayPalTokenRequestInput = {}  # type: ignore[typeddict-item]
-    return out

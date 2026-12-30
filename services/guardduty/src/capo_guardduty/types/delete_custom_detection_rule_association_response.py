@@ -8,11 +8,6 @@ class DeleteCustomDetectionRuleAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCustomDetectionRuleAssociationResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteCustomDetectionRuleAssociationResponse:
     out: DeleteCustomDetectionRuleAssociationResponse = {}  # type: ignore[typeddict-item]
     return out

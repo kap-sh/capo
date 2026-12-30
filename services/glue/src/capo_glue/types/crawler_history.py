@@ -42,50 +42,6 @@ class CrawlerHistory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CrawlerHistory) -> dict:
-    out: dict = {}
-    if "crawl_id" in value:
-        out["CrawlId"] = value["crawl_id"]
-    if "state" in value:
-        import capo_glue.types.crawler_history_state
-
-        out["State"] = capo_glue.types.crawler_history_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "start_time" in value:
-        import capo_glue.types.timestamp
-
-        out["StartTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_glue.types.timestamp
-
-        out["EndTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "summary" in value:
-        out["Summary"] = value["summary"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "log_group" in value:
-        out["LogGroup"] = value["log_group"]
-    if "log_stream" in value:
-        out["LogStream"] = value["log_stream"]
-    if "message_prefix" in value:
-        out["MessagePrefix"] = value["message_prefix"]
-    out["DPUHour"] = (
-        "NaN"
-        if value.get("dpu_hour", 0) != value.get("dpu_hour", 0)
-        else "Infinity"
-        if value.get("dpu_hour", 0) == float("inf")
-        else "-Infinity"
-        if value.get("dpu_hour", 0) == float("-inf")
-        else value.get("dpu_hour", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CrawlerHistory:
     out: CrawlerHistory = {}  # type: ignore[typeddict-item]
     if data.get("CrawlId") is not None:

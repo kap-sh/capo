@@ -18,18 +18,6 @@ class RejectEnvironmentAccountConnectionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RejectEnvironmentAccountConnectionOutput) -> dict:
-    out: dict = {}
-    import capo_proton.types.environment_account_connection
-
-    out["environmentAccountConnection"] = (
-        capo_proton.types.environment_account_connection.serialize_aws_json_1_0(
-            value["environment_account_connection"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RejectEnvironmentAccountConnectionOutput:
     out: RejectEnvironmentAccountConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentAccountConnection") is not None:

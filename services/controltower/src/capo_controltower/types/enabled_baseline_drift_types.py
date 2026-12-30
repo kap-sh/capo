@@ -21,27 +21,6 @@ class EnabledBaselineDriftTypes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledBaselineDriftTypes) -> dict:
-    out: dict = {}
-    if "inheritance" in value:
-        import capo_controltower.types.enabled_baseline_inheritance_drift
-
-        out["inheritance"] = (
-            capo_controltower.types.enabled_baseline_inheritance_drift.serialize_json(
-                value["inheritance"]
-            )
-        )
-    if "source" in value:
-        import capo_controltower.types.enabled_baseline_source_drift
-
-        out["source"] = (
-            capo_controltower.types.enabled_baseline_source_drift.serialize_json(
-                value["source"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnabledBaselineDriftTypes:
     out: EnabledBaselineDriftTypes = {}  # type: ignore[typeddict-item]
     if data.get("inheritance") is not None:

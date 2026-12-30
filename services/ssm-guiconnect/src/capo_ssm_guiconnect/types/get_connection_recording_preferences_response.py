@@ -19,21 +19,6 @@ class GetConnectionRecordingPreferencesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectionRecordingPreferencesResponse) -> dict:
-    out: dict = {}
-    if "client_token" in value:
-        out["ClientToken"] = value["client_token"]
-    if "connection_recording_preferences" in value:
-        import capo_ssm_guiconnect.types.connection_recording_preferences
-
-        out["ConnectionRecordingPreferences"] = (
-            capo_ssm_guiconnect.types.connection_recording_preferences.serialize_json(
-                value["connection_recording_preferences"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetConnectionRecordingPreferencesResponse:
     out: GetConnectionRecordingPreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClientToken") is not None:

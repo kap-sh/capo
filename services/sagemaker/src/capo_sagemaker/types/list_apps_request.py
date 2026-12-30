@@ -59,30 +59,3 @@ def serialize_aws_json_1_1(value: ListAppsRequest) -> dict:
     if "space_name_equals" in value:
         out["SpaceNameEquals"] = value["space_name_equals"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListAppsRequest:
-    out: ListAppsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("SortOrder") is not None:
-        import capo_sagemaker.types.sort_order
-
-        out["sort_order"] = capo_sagemaker.types.sort_order.deserialize_aws_json_1_1(
-            data["SortOrder"]
-        )
-    if data.get("SortBy") is not None:
-        import capo_sagemaker.types.app_sort_key
-
-        out["sort_by"] = capo_sagemaker.types.app_sort_key.deserialize_aws_json_1_1(
-            data["SortBy"]
-        )
-    if data.get("DomainIdEquals") is not None:
-        out["domain_id_equals"] = data["DomainIdEquals"]
-    if data.get("UserProfileNameEquals") is not None:
-        out["user_profile_name_equals"] = data["UserProfileNameEquals"]
-    if data.get("SpaceNameEquals") is not None:
-        out["space_name_equals"] = data["SpaceNameEquals"]
-    return out

@@ -22,19 +22,6 @@ def serialize_json(value: MatterClusters) -> list:
     return out
 
 
-def deserialize_json(data: list) -> MatterClusters:
-    import capo_iot_managed_integrations.types.matter_cluster
-
-    out: MatterClusters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_iot_managed_integrations.types.matter_cluster.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: MatterClusters) -> list[Any]:
     import capo_iot_managed_integrations.types.matter_cluster
 

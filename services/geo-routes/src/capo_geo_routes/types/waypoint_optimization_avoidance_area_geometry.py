@@ -25,17 +25,6 @@ def serialize_json(value: WaypointOptimizationAvoidanceAreaGeometry) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WaypointOptimizationAvoidanceAreaGeometry:
-    out: WaypointOptimizationAvoidanceAreaGeometry = {}  # type: ignore[typeddict-item]
-    if data.get("BoundingBox") is not None:
-        import capo_geo_routes.types.bounding_box
-
-        out["bounding_box"] = capo_geo_routes.types.bounding_box.deserialize_json(
-            data["BoundingBox"]
-        )
-    return out
-
-
 def redact_sensitive(
     value: WaypointOptimizationAvoidanceAreaGeometry,
 ) -> dict[str, Any]:

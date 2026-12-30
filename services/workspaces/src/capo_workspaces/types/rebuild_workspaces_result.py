@@ -16,19 +16,6 @@ class RebuildWorkspacesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RebuildWorkspacesResult) -> dict:
-    out: dict = {}
-    if "failed_requests" in value:
-        import capo_workspaces.types.failed_rebuild_workspace_requests
-
-        out["FailedRequests"] = (
-            capo_workspaces.types.failed_rebuild_workspace_requests.serialize_aws_json_1_1(
-                value["failed_requests"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RebuildWorkspacesResult:
     out: RebuildWorkspacesResult = {}  # type: ignore[typeddict-item]
     if data.get("FailedRequests") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> RebuildWorkspacesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RebuildWorkspacesResult) -> dict:
-    out: dict = {}
-    if "failed_requests" in value:
-        import capo_workspaces.types.failed_rebuild_workspace_requests
-
-        out["FailedRequests"] = (
-            capo_workspaces.types.failed_rebuild_workspace_requests.serialize_cbor(
-                value["failed_requests"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RebuildWorkspacesResult:
     out: RebuildWorkspacesResult = {}  # type: ignore[typeddict-item]
     if data.get("FailedRequests") is not None:

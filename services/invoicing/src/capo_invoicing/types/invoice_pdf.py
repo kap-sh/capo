@@ -29,31 +29,6 @@ class InvoicePDF(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvoicePDF) -> dict:
-    out: dict = {}
-    if "invoice_id" in value:
-        out["InvoiceId"] = value["invoice_id"]
-    if "document_url" in value:
-        out["DocumentUrl"] = value["document_url"]
-    if "document_url_expiration_date" in value:
-        import capo_invoicing.types._prelude.timestamp
-
-        out["DocumentUrlExpirationDate"] = (
-            capo_invoicing.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["document_url_expiration_date"]
-            )
-        )
-    if "supplemental_documents" in value:
-        import capo_invoicing.types.supplemental_documents
-
-        out["SupplementalDocuments"] = (
-            capo_invoicing.types.supplemental_documents.serialize_aws_json_1_0(
-                value["supplemental_documents"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InvoicePDF:
     out: InvoicePDF = {}  # type: ignore[typeddict-item]
     if data.get("InvoiceId") is not None:

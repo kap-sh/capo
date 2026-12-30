@@ -26,20 +26,3 @@ def serialize_cbor(value: UpdateProxyAttributesRequest) -> dict:
         value["attributes"]
     )
     return out
-
-
-def deserialize_cbor(data: dict) -> UpdateProxyAttributesRequest:
-    out: UpdateProxyAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("proxyIdentifier") is not None:
-        out["proxy_identifier"] = data["proxyIdentifier"]
-    else:
-        out["proxy_identifier"] = ""
-    if data.get("attributes") is not None:
-        import capo_elb_proxy.types.proxy_attribute_list
-
-        out["attributes"] = capo_elb_proxy.types.proxy_attribute_list.deserialize_cbor(
-            data["attributes"]
-        )
-    else:
-        out["attributes"] = []
-    return out

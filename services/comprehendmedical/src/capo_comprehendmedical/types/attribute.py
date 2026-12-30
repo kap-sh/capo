@@ -40,69 +40,6 @@ class Attribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Attribute) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_comprehendmedical.types.entity_sub_type
-
-        out["Type"] = (
-            capo_comprehendmedical.types.entity_sub_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "score" in value:
-        out["Score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    if "relationship_score" in value:
-        out["RelationshipScore"] = (
-            "NaN"
-            if value["relationship_score"] != value["relationship_score"]
-            else "Infinity"
-            if value["relationship_score"] == float("inf")
-            else "-Infinity"
-            if value["relationship_score"] == float("-inf")
-            else value["relationship_score"]
-        )
-    if "relationship_type" in value:
-        import capo_comprehendmedical.types.relationship_type
-
-        out["RelationshipType"] = (
-            capo_comprehendmedical.types.relationship_type.serialize_aws_json_1_1(
-                value["relationship_type"]
-            )
-        )
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "category" in value:
-        import capo_comprehendmedical.types.entity_type
-
-        out["Category"] = (
-            capo_comprehendmedical.types.entity_type.serialize_aws_json_1_1(
-                value["category"]
-            )
-        )
-    if "traits" in value:
-        import capo_comprehendmedical.types.trait_list
-
-        out["Traits"] = capo_comprehendmedical.types.trait_list.serialize_aws_json_1_1(
-            value["traits"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Attribute:
     out: Attribute = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
@@ -153,49 +90,6 @@ def deserialize_aws_json_1_1(data: dict) -> Attribute:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Attribute) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_comprehendmedical.types.entity_sub_type
-
-        out["Type"] = capo_comprehendmedical.types.entity_sub_type.serialize_cbor(
-            value["type"]
-        )
-    if "score" in value:
-        out["Score"] = value["score"]
-    if "relationship_score" in value:
-        out["RelationshipScore"] = value["relationship_score"]
-    if "relationship_type" in value:
-        import capo_comprehendmedical.types.relationship_type
-
-        out["RelationshipType"] = (
-            capo_comprehendmedical.types.relationship_type.serialize_cbor(
-                value["relationship_type"]
-            )
-        )
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "category" in value:
-        import capo_comprehendmedical.types.entity_type
-
-        out["Category"] = capo_comprehendmedical.types.entity_type.serialize_cbor(
-            value["category"]
-        )
-    if "traits" in value:
-        import capo_comprehendmedical.types.trait_list
-
-        out["Traits"] = capo_comprehendmedical.types.trait_list.serialize_cbor(
-            value["traits"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Attribute:
     out: Attribute = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

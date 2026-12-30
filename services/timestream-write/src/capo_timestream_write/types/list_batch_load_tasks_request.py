@@ -37,20 +37,3 @@ def serialize_aws_json_1_0(value: ListBatchLoadTasksRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListBatchLoadTasksRequest:
-    out: ListBatchLoadTasksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("TaskStatus") is not None:
-        import capo_timestream_write.types.batch_load_status
-
-        out["task_status"] = (
-            capo_timestream_write.types.batch_load_status.deserialize_aws_json_1_0(
-                data["TaskStatus"]
-            )
-        )
-    return out

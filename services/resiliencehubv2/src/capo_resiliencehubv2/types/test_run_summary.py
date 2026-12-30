@@ -46,51 +46,6 @@ class TestRunSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestRunSummary) -> dict:
-    out: dict = {}
-    out["testRunId"] = value["test_run_id"]
-    import capo_resiliencehubv2.types.test_run_status
-
-    out["status"] = capo_resiliencehubv2.types.test_run_status.serialize_json(
-        value["status"]
-    )
-    import capo_resiliencehubv2.types._prelude.timestamp
-
-    out["startedAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-        value["started_at"]
-    )
-    if "ended_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["endedAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["ended_at"]
-        )
-    out["testTemplateArn"] = value["test_template_arn"]
-    if "test_template_version" in value:
-        out["testTemplateVersion"] = value["test_template_version"]
-    if "service_arn" in value:
-        out["serviceArn"] = value["service_arn"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "reason_code" in value:
-        import capo_resiliencehubv2.types.test_run_reason_code
-
-        out["reasonCode"] = (
-            capo_resiliencehubv2.types.test_run_reason_code.serialize_json(
-                value["reason_code"]
-            )
-        )
-    if "account_targeting" in value:
-        import capo_resiliencehubv2.types.account_targeting
-
-        out["accountTargeting"] = (
-            capo_resiliencehubv2.types.account_targeting.serialize_json(
-                value["account_targeting"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TestRunSummary:
     out: TestRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("testRunId") is not None:

@@ -33,9 +33,5 @@ FindingResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingResourceType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FindingResourceType:
     return cast(FindingResourceType, data)

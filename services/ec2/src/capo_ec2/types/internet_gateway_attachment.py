@@ -19,20 +19,6 @@ class InternetGatewayAttachment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InternetGatewayAttachment, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "state" in value:
-        import capo_ec2.types.attachment_status
-
-        capo_ec2.types.attachment_status.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "vpc_id" in value:
-        pairs.append((f"{key_prefix}VpcId", str(value["vpc_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> InternetGatewayAttachment:
     out: InternetGatewayAttachment = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")

@@ -18,9 +18,5 @@ MigrationFailureCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationFailureCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MigrationFailureCode:
     return cast(MigrationFailureCode, data)

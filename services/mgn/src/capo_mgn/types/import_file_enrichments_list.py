@@ -11,15 +11,6 @@ ImportFileEnrichmentsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportFileEnrichmentsList) -> list:
-    import capo_mgn.types.import_file_enrichment
-
-    out: list = []
-    for item in value:
-        out.append(capo_mgn.types.import_file_enrichment.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ImportFileEnrichmentsList:
     import capo_mgn.types.import_file_enrichment
 

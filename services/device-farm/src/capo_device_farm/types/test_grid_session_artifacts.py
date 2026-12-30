@@ -11,19 +11,6 @@ TestGridSessionArtifacts: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestGridSessionArtifacts) -> list:
-    import capo_device_farm.types.test_grid_session_artifact
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_device_farm.types.test_grid_session_artifact.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> TestGridSessionArtifacts:
     import capo_device_farm.types.test_grid_session_artifact
 

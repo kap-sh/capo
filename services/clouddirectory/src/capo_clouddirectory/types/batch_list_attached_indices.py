@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_clouddirectory.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_clouddirectory.types.next_token
     import capo_clouddirectory.types.number_results
@@ -33,23 +31,4 @@ def serialize_json(value: BatchListAttachedIndices) -> dict:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_json(data: dict) -> BatchListAttachedIndices:
-    out: BatchListAttachedIndices = {}  # type: ignore[typeddict-item]
-    if data.get("TargetReference") is not None:
-        import capo_clouddirectory.types.object_reference
-
-        out["target_reference"] = (
-            capo_clouddirectory.types.object_reference.deserialize_json(
-                data["TargetReference"]
-            )
-        )
-    else:
-        raise DeserializationError("BatchListAttachedIndices.target_reference required")
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

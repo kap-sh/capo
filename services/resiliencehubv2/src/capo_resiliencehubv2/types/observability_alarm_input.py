@@ -18,12 +18,3 @@ def serialize_json(value: ObservabilityAlarmInput) -> dict:
     out: dict = {}
     out["alarmArn"] = value["alarm_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> ObservabilityAlarmInput:
-    out: ObservabilityAlarmInput = {}  # type: ignore[typeddict-item]
-    if data.get("alarmArn") is not None:
-        out["alarm_arn"] = data["alarmArn"]
-    else:
-        out["alarm_arn"] = ""
-    return out

@@ -16,19 +16,6 @@ class GetComplianceDetailResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetComplianceDetailResponse) -> dict:
-    out: dict = {}
-    if "policy_compliance_detail" in value:
-        import capo_fms.types.policy_compliance_detail
-
-        out["PolicyComplianceDetail"] = (
-            capo_fms.types.policy_compliance_detail.serialize_aws_json_1_1(
-                value["policy_compliance_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetComplianceDetailResponse:
     out: GetComplianceDetailResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyComplianceDetail") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetComplianceDetailResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetComplianceDetailResponse) -> dict:
-    out: dict = {}
-    if "policy_compliance_detail" in value:
-        import capo_fms.types.policy_compliance_detail
-
-        out["PolicyComplianceDetail"] = (
-            capo_fms.types.policy_compliance_detail.serialize_cbor(
-                value["policy_compliance_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetComplianceDetailResponse:
     out: GetComplianceDetailResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyComplianceDetail") is not None:

@@ -19,21 +19,6 @@ class DescribeRegistryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRegistryResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "replication_configuration" in value:
-        import capo_ecr.types.replication_configuration
-
-        out["replicationConfiguration"] = (
-            capo_ecr.types.replication_configuration.serialize_aws_json_1_1(
-                value["replication_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeRegistryResponse:
     out: DescribeRegistryResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

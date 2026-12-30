@@ -23,12 +23,3 @@ def serialize_json(value: AnywhereSettings) -> dict:
     if "cluster_id" in value:
         out["clusterId"] = value["cluster_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AnywhereSettings:
-    out: AnywhereSettings = {}  # type: ignore[typeddict-item]
-    if data.get("channelPlacementGroupId") is not None:
-        out["channel_placement_group_id"] = data["channelPlacementGroupId"]
-    if data.get("clusterId") is not None:
-        out["cluster_id"] = data["clusterId"]
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.elementalinference#DataSourceSport``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DataSourceSport: TypeAlias = Literal[
     "basketball",
@@ -13,7 +13,3 @@ DataSourceSport: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DataSourceSport) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DataSourceSport:
-    return cast(DataSourceSport, data)

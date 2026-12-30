@@ -30,43 +30,6 @@ class DeleteFileSystemResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFileSystemResponse) -> dict:
-    out: dict = {}
-    if "file_system_id" in value:
-        out["FileSystemId"] = value["file_system_id"]
-    if "lifecycle" in value:
-        import capo_fsx.types.file_system_lifecycle
-
-        out["Lifecycle"] = capo_fsx.types.file_system_lifecycle.serialize_aws_json_1_1(
-            value["lifecycle"]
-        )
-    if "windows_response" in value:
-        import capo_fsx.types.delete_file_system_windows_response
-
-        out["WindowsResponse"] = (
-            capo_fsx.types.delete_file_system_windows_response.serialize_aws_json_1_1(
-                value["windows_response"]
-            )
-        )
-    if "lustre_response" in value:
-        import capo_fsx.types.delete_file_system_lustre_response
-
-        out["LustreResponse"] = (
-            capo_fsx.types.delete_file_system_lustre_response.serialize_aws_json_1_1(
-                value["lustre_response"]
-            )
-        )
-    if "open_zfs_response" in value:
-        import capo_fsx.types.delete_file_system_open_zfs_response
-
-        out["OpenZFSResponse"] = (
-            capo_fsx.types.delete_file_system_open_zfs_response.serialize_aws_json_1_1(
-                value["open_zfs_response"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteFileSystemResponse:
     out: DeleteFileSystemResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileSystemId") is not None:

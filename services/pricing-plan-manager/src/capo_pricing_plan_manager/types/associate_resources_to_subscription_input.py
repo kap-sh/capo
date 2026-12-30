@@ -35,24 +35,3 @@ def serialize_json(value: AssociateResourcesToSubscriptionInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateResourcesToSubscriptionInput:
-    out: AssociateResourcesToSubscriptionInput = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("resourceArns") is not None:
-        import capo_pricing_plan_manager.types.resource_arns
-
-        out["resource_arns"] = (
-            capo_pricing_plan_manager.types.resource_arns.deserialize_json(
-                data["resourceArns"]
-            )
-        )
-    else:
-        out["resource_arns"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

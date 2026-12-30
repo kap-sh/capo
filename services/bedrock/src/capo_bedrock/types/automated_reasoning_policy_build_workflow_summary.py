@@ -30,33 +30,6 @@ class AutomatedReasoningPolicyBuildWorkflowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyBuildWorkflowSummary) -> dict:
-    out: dict = {}
-    out["policyArn"] = value["policy_arn"]
-    out["buildWorkflowId"] = value["build_workflow_id"]
-    import capo_bedrock.types.automated_reasoning_policy_build_workflow_status
-
-    out["status"] = (
-        capo_bedrock.types.automated_reasoning_policy_build_workflow_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock.types.automated_reasoning_policy_build_workflow_type
-
-    out["buildWorkflowType"] = (
-        capo_bedrock.types.automated_reasoning_policy_build_workflow_type.serialize_json(
-            value["build_workflow_type"]
-        )
-    )
-    import capo_bedrock.types.timestamp
-
-    out["createdAt"] = capo_bedrock.types.timestamp.serialize_json(value["created_at"])
-    import capo_bedrock.types.timestamp
-
-    out["updatedAt"] = capo_bedrock.types.timestamp.serialize_json(value["updated_at"])
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildWorkflowSummary:
     out: AutomatedReasoningPolicyBuildWorkflowSummary = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:

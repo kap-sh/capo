@@ -22,14 +22,3 @@ class DeleteCustomLogSourceRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteCustomLogSourceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCustomLogSourceRequest:
-    out: DeleteCustomLogSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceName") is not None:
-        out["source_name"] = data["sourceName"]
-    else:
-        out["source_name"] = ""
-    if data.get("sourceVersion") is not None:
-        out["source_version"] = data["sourceVersion"]
-    return out

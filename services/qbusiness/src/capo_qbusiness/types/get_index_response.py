@@ -55,69 +55,6 @@ class GetIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIndexResponse) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    if "index_id" in value:
-        out["indexId"] = value["index_id"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "index_arn" in value:
-        out["indexArn"] = value["index_arn"]
-    if "status" in value:
-        import capo_qbusiness.types.index_status
-
-        out["status"] = capo_qbusiness.types.index_status.serialize_json(
-            value["status"]
-        )
-    if "type" in value:
-        import capo_qbusiness.types.index_type
-
-        out["type"] = capo_qbusiness.types.index_type.serialize_json(value["type"])
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["createdAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["updatedAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "capacity_configuration" in value:
-        import capo_qbusiness.types.index_capacity_configuration
-
-        out["capacityConfiguration"] = (
-            capo_qbusiness.types.index_capacity_configuration.serialize_json(
-                value["capacity_configuration"]
-            )
-        )
-    if "document_attribute_configurations" in value:
-        import capo_qbusiness.types.document_attribute_configurations
-
-        out["documentAttributeConfigurations"] = (
-            capo_qbusiness.types.document_attribute_configurations.serialize_json(
-                value["document_attribute_configurations"]
-            )
-        )
-    if "error" in value:
-        import capo_qbusiness.types.error_detail
-
-        out["error"] = capo_qbusiness.types.error_detail.serialize_json(value["error"])
-    if "index_statistics" in value:
-        import capo_qbusiness.types.index_statistics
-
-        out["indexStatistics"] = capo_qbusiness.types.index_statistics.serialize_json(
-            value["index_statistics"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetIndexResponse:
     out: GetIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

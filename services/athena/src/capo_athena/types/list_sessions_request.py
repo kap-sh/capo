@@ -28,22 +28,3 @@ class ListSessionsRequest(TypedDict, closed=True):
 def serialize_json(value: ListSessionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListSessionsRequest:
-    out: ListSessionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
-    if data.get("StateFilter") is not None:
-        import capo_athena.types.session_state
-
-        out["state_filter"] = capo_athena.types.session_state.deserialize_json(
-            data["StateFilter"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

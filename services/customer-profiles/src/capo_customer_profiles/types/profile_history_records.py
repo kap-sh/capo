@@ -11,17 +11,6 @@ ProfileHistoryRecords: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileHistoryRecords) -> list:
-    import capo_customer_profiles.types.profile_history_record
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_customer_profiles.types.profile_history_record.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ProfileHistoryRecords:
     import capo_customer_profiles.types.profile_history_record
 

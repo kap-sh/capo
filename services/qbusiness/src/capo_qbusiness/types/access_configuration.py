@@ -31,22 +31,3 @@ def serialize_json(value: AccessConfiguration) -> dict:
             value["member_relation"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> AccessConfiguration:
-    out: AccessConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("accessControls") is not None:
-        import capo_qbusiness.types.access_controls
-
-        out["access_controls"] = capo_qbusiness.types.access_controls.deserialize_json(
-            data["accessControls"]
-        )
-    else:
-        out["access_controls"] = []
-    if data.get("memberRelation") is not None:
-        import capo_qbusiness.types.member_relation
-
-        out["member_relation"] = capo_qbusiness.types.member_relation.deserialize_json(
-            data["memberRelation"]
-        )
-    return out

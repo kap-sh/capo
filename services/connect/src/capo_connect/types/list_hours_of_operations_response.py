@@ -19,21 +19,6 @@ class ListHoursOfOperationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListHoursOfOperationsResponse) -> dict:
-    out: dict = {}
-    if "hours_of_operation_summary_list" in value:
-        import capo_connect.types.hours_of_operation_summary_list
-
-        out["HoursOfOperationSummaryList"] = (
-            capo_connect.types.hours_of_operation_summary_list.serialize_json(
-                value["hours_of_operation_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListHoursOfOperationsResponse:
     out: ListHoursOfOperationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("HoursOfOperationSummaryList") is not None:

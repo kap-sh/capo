@@ -12,9 +12,5 @@ FindingVerdict: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingVerdict) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FindingVerdict:
     return cast(FindingVerdict, data)

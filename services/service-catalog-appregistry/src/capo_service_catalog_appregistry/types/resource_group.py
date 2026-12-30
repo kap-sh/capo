@@ -22,23 +22,6 @@ class ResourceGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceGroup) -> dict:
-    out: dict = {}
-    if "state" in value:
-        import capo_service_catalog_appregistry.types.resource_group_state
-
-        out["state"] = (
-            capo_service_catalog_appregistry.types.resource_group_state.serialize_json(
-                value["state"]
-            )
-        )
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceGroup:
     out: ResourceGroup = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:

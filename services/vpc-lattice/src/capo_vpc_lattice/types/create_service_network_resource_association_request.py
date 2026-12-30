@@ -39,26 +39,3 @@ def serialize_json(value: CreateServiceNetworkResourceAssociationRequest) -> dic
 
         out["tags"] = capo_vpc_lattice.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateServiceNetworkResourceAssociationRequest:
-    out: CreateServiceNetworkResourceAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("resourceConfigurationIdentifier") is not None:
-        out["resource_configuration_identifier"] = data[
-            "resourceConfigurationIdentifier"
-        ]
-    else:
-        out["resource_configuration_identifier"] = ""
-    if data.get("serviceNetworkIdentifier") is not None:
-        out["service_network_identifier"] = data["serviceNetworkIdentifier"]
-    else:
-        out["service_network_identifier"] = ""
-    if data.get("privateDnsEnabled") is not None:
-        out["private_dns_enabled"] = data["privateDnsEnabled"]
-    if data.get("tags") is not None:
-        import capo_vpc_lattice.types.tag_map
-
-        out["tags"] = capo_vpc_lattice.types.tag_map.deserialize_json(data["tags"])
-    return out

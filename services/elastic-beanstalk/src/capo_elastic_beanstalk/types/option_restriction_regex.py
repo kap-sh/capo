@@ -19,16 +19,6 @@ class OptionRestrictionRegex(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: OptionRestrictionRegex, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "pattern" in value:
-        pairs.append((f"{key_prefix}Pattern", str(value["pattern"])))
-    if "label" in value:
-        pairs.append((f"{key_prefix}Label", str(value["label"])))
-
-
 def deserialize_query(el: Element) -> OptionRestrictionRegex:
     out: OptionRestrictionRegex = {}  # type: ignore[typeddict-item]
     child_pattern = el.find("Pattern")

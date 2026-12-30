@@ -39,34 +39,6 @@ def serialize_json(value: MetadataConfigurationForReranking) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MetadataConfigurationForReranking:
-    out: MetadataConfigurationForReranking = {}  # type: ignore[typeddict-item]
-    if data.get("selectionMode") is not None:
-        import capo_bedrock_agent_runtime.types.reranking_metadata_selection_mode
-
-        out["selection_mode"] = (
-            capo_bedrock_agent_runtime.types.reranking_metadata_selection_mode.deserialize_json(
-                data["selectionMode"]
-            )
-        )
-    else:
-        import typing
-
-        out["selection_mode"] = typing.cast(
-            "capo_bedrock_agent_runtime.types.reranking_metadata_selection_mode.RerankingMetadataSelectionMode",
-            "",
-        )
-    if data.get("selectiveModeConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.reranking_metadata_selective_mode_configuration
-
-        out["selective_mode_configuration"] = (
-            capo_bedrock_agent_runtime.types.reranking_metadata_selective_mode_configuration.deserialize_json(
-                data["selectiveModeConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: MetadataConfigurationForReranking) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "selective_mode_configuration" in value:

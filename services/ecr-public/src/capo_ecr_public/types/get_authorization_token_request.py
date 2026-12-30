@@ -11,8 +11,3 @@ class GetAuthorizationTokenRequest(TypedDict, closed=True):
 def serialize_aws_json_1_1(value: GetAuthorizationTokenRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetAuthorizationTokenRequest:
-    out: GetAuthorizationTokenRequest = {}  # type: ignore[typeddict-item]
-    return out

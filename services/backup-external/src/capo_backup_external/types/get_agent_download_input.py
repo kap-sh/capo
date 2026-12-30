@@ -20,24 +20,3 @@ class GetAgentDownloadInput(TypedDict, closed=True):
 def serialize_json(value: GetAgentDownloadInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAgentDownloadInput:
-    out: GetAgentDownloadInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplianceArn") is not None:
-        out["appliance_arn"] = data["ApplianceArn"]
-    else:
-        out["appliance_arn"] = ""
-    if data.get("Platform") is not None:
-        import capo_backup_external.types.agent_platform
-
-        out["platform"] = capo_backup_external.types.agent_platform.deserialize_json(
-            data["Platform"]
-        )
-    else:
-        import typing
-
-        out["platform"] = typing.cast(
-            "capo_backup_external.types.agent_platform.AgentPlatform", ""
-        )
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.environment_id
     import capo_elastic_beanstalk.types.environment_info_type
@@ -39,29 +37,3 @@ def serialize_query(
     capo_elastic_beanstalk.types.environment_info_type.serialize_query(
         value["info_type"], pairs, f"{key_prefix}InfoType"
     )
-
-
-def deserialize_query(el: Element) -> RequestEnvironmentInfoMessage:
-    out: RequestEnvironmentInfoMessage = {}  # type: ignore[typeddict-item]
-    child_environment_id = el.find("EnvironmentId")
-    if child_environment_id is not None:
-        out["environment_id"] = str(child_environment_id.text or "")
-    child_environment_name = el.find("EnvironmentName")
-    if child_environment_name is not None:
-        out["environment_name"] = str(child_environment_name.text or "")
-    child_info_type = el.find("InfoType")
-    if child_info_type is not None:
-        import capo_elastic_beanstalk.types.environment_info_type
-
-        out["info_type"] = (
-            capo_elastic_beanstalk.types.environment_info_type.deserialize_query(
-                child_info_type
-            )
-        )
-    else:
-        import typing
-
-        out["info_type"] = typing.cast(
-            "capo_elastic_beanstalk.types.environment_info_type.EnvironmentInfoType", ""
-        )
-    return out

@@ -17,12 +17,3 @@ class CancelMetadataTransferJobRequest(TypedDict, closed=True):
 def serialize_json(value: CancelMetadataTransferJobRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CancelMetadataTransferJobRequest:
-    out: CancelMetadataTransferJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("metadataTransferJobId") is not None:
-        out["metadata_transfer_job_id"] = data["metadataTransferJobId"]
-    else:
-        out["metadata_transfer_job_id"] = ""
-    return out

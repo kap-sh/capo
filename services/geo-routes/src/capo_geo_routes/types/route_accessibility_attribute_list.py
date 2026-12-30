@@ -22,18 +22,5 @@ def serialize_json(value: RouteAccessibilityAttributeList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> RouteAccessibilityAttributeList:
-    import capo_geo_routes.types.route_accessibility_attribute
-
-    out: RouteAccessibilityAttributeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_routes.types.route_accessibility_attribute.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: RouteAccessibilityAttributeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

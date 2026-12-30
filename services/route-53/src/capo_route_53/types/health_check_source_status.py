@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 HealthCheckSourceStatus: TypeAlias = Literal[
     "CREATE_PENDING",
@@ -17,16 +17,8 @@ HealthCheckSourceStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: HealthCheckSourceStatus) -> str:
-    return value
-
-
 def from_xml_text(text: str) -> HealthCheckSourceStatus:
     return cast(HealthCheckSourceStatus, text)
-
-
-def serialize_xml(value: HealthCheckSourceStatus, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
 
 
 def deserialize_xml(el: Element) -> HealthCheckSourceStatus:

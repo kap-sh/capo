@@ -33,18 +33,3 @@ def serialize_json(value: DescribeJobQueuesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeJobQueuesRequest:
-    out: DescribeJobQueuesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobQueues") is not None:
-        import capo_batch.types.string_list
-
-        out["job_queues"] = capo_batch.types.string_list.deserialize_json(
-            data["jobQueues"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

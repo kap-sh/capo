@@ -45,46 +45,6 @@ class CommandPlugin(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CommandPlugin) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_ssm.types.command_plugin_status
-
-        out["Status"] = capo_ssm.types.command_plugin_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_details" in value:
-        out["StatusDetails"] = value["status_details"]
-    out["ResponseCode"] = value.get("response_code", 0)
-    if "response_start_date_time" in value:
-        import capo_ssm.types.date_time
-
-        out["ResponseStartDateTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["response_start_date_time"]
-        )
-    if "response_finish_date_time" in value:
-        import capo_ssm.types.date_time
-
-        out["ResponseFinishDateTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["response_finish_date_time"]
-        )
-    if "output" in value:
-        out["Output"] = value["output"]
-    if "standard_output_url" in value:
-        out["StandardOutputUrl"] = value["standard_output_url"]
-    if "standard_error_url" in value:
-        out["StandardErrorUrl"] = value["standard_error_url"]
-    if "output_s3_region" in value:
-        out["OutputS3Region"] = value["output_s3_region"]
-    if "output_s3_bucket_name" in value:
-        out["OutputS3BucketName"] = value["output_s3_bucket_name"]
-    if "output_s3_key_prefix" in value:
-        out["OutputS3KeyPrefix"] = value["output_s3_key_prefix"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CommandPlugin:
     out: CommandPlugin = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

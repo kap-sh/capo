@@ -18,16 +18,6 @@ class DescribeAnomalyDetectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAnomalyDetectorResponse) -> dict:
-    out: dict = {}
-    import capo_amp.types.anomaly_detector_description
-
-    out["anomalyDetector"] = capo_amp.types.anomaly_detector_description.serialize_json(
-        value["anomaly_detector"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAnomalyDetectorResponse:
     out: DescribeAnomalyDetectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("anomalyDetector") is not None:

@@ -30,22 +30,3 @@ def serialize_aws_json_1_0(value: TagResourceRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_pinpoint_sms_voice_v2.types.non_empty_tag_list
-
-        out["tags"] = (
-            capo_pinpoint_sms_voice_v2.types.non_empty_tag_list.deserialize_aws_json_1_0(
-                data["Tags"]
-            )
-        )
-    else:
-        out["tags"] = []
-    return out

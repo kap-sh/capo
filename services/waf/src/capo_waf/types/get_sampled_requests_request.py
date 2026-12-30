@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_waf.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_waf.types.get_sampled_requests_max_items
     import capo_waf.types.resource_id
@@ -36,29 +34,4 @@ def serialize_aws_json_1_1(value: GetSampledRequestsRequest) -> dict:
         value["time_window"]
     )
     out["MaxItems"] = value["max_items"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetSampledRequestsRequest:
-    out: GetSampledRequestsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WebAclId") is not None:
-        out["web_acl_id"] = data["WebAclId"]
-    else:
-        out["web_acl_id"] = ""
-    if data.get("RuleId") is not None:
-        out["rule_id"] = data["RuleId"]
-    else:
-        out["rule_id"] = ""
-    if data.get("TimeWindow") is not None:
-        import capo_waf.types.time_window
-
-        out["time_window"] = capo_waf.types.time_window.deserialize_aws_json_1_1(
-            data["TimeWindow"]
-        )
-    else:
-        raise DeserializationError("GetSampledRequestsRequest.time_window required")
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
-    else:
-        out["max_items"] = 0
     return out

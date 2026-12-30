@@ -17,12 +17,3 @@ class DescribeRouteCalculatorRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeRouteCalculatorRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeRouteCalculatorRequest:
-    out: DescribeRouteCalculatorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CalculatorName") is not None:
-        out["calculator_name"] = data["CalculatorName"]
-    else:
-        out["calculator_name"] = ""
-    return out

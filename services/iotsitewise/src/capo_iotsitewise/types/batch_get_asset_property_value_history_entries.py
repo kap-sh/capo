@@ -22,18 +22,3 @@ def serialize_json(value: BatchGetAssetPropertyValueHistoryEntries) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> BatchGetAssetPropertyValueHistoryEntries:
-    import capo_iotsitewise.types.batch_get_asset_property_value_history_entry
-
-    out: BatchGetAssetPropertyValueHistoryEntries = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_iotsitewise.types.batch_get_asset_property_value_history_entry.deserialize_json(
-                item
-            )
-        )
-    return out

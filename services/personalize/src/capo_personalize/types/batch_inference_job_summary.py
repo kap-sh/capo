@@ -35,41 +35,6 @@ class BatchInferenceJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchInferenceJobSummary) -> dict:
-    out: dict = {}
-    if "batch_inference_job_arn" in value:
-        out["batchInferenceJobArn"] = value["batch_inference_job_arn"]
-    if "job_name" in value:
-        out["jobName"] = value["job_name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "creation_date_time" in value:
-        import capo_personalize.types.date
-
-        out["creationDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_personalize.types.date
-
-        out["lastUpdatedDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["last_updated_date_time"]
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    if "solution_version_arn" in value:
-        out["solutionVersionArn"] = value["solution_version_arn"]
-    if "batch_inference_job_mode" in value:
-        import capo_personalize.types.batch_inference_job_mode
-
-        out["batchInferenceJobMode"] = (
-            capo_personalize.types.batch_inference_job_mode.serialize_aws_json_1_1(
-                value["batch_inference_job_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchInferenceJobSummary:
     out: BatchInferenceJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("batchInferenceJobArn") is not None:

@@ -44,38 +44,3 @@ def serialize_aws_json_1_1(value: CreateModelRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateModelRequest:
-    out: CreateModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    if data.get("modelType") is not None:
-        import capo_frauddetector.types.model_type_enum
-
-        out["model_type"] = (
-            capo_frauddetector.types.model_type_enum.deserialize_aws_json_1_1(
-                data["modelType"]
-            )
-        )
-    else:
-        import typing
-
-        out["model_type"] = typing.cast(
-            "capo_frauddetector.types.model_type_enum.ModelTypeEnum", ""
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("eventTypeName") is not None:
-        out["event_type_name"] = data["eventTypeName"]
-    else:
-        out["event_type_name"] = ""
-    if data.get("tags") is not None:
-        import capo_frauddetector.types.tag_list
-
-        out["tags"] = capo_frauddetector.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out

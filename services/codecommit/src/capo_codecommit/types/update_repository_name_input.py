@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: UpdateRepositoryNameInput) -> dict:
     out["oldName"] = value["old_name"]
     out["newName"] = value["new_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateRepositoryNameInput:
-    out: UpdateRepositoryNameInput = {}  # type: ignore[typeddict-item]
-    if data.get("oldName") is not None:
-        out["old_name"] = data["oldName"]
-    else:
-        out["old_name"] = ""
-    if data.get("newName") is not None:
-        out["new_name"] = data["newName"]
-    else:
-        out["new_name"] = ""
-    return out

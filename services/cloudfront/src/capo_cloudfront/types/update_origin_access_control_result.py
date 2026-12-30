@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.origin_access_control
@@ -21,18 +21,6 @@ class UpdateOriginAccessControlResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: UpdateOriginAccessControlResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "origin_access_control" in value:
-        import capo_cloudfront.types.origin_access_control
-
-        capo_cloudfront.types.origin_access_control.serialize_xml(
-            value["origin_access_control"], el, "OriginAccessControl"
-        )
-
-
 def deserialize_xml(el: Element) -> UpdateOriginAccessControlResult:
     out: UpdateOriginAccessControlResult = {}  # type: ignore[typeddict-item]
     child_origin_access_control = el.find("OriginAccessControl")

@@ -20,16 +20,3 @@ class DisassociateCertificateRequest(TypedDict, closed=True):
 def serialize_json(value: DisassociateCertificateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateCertificateRequest:
-    out: DisassociateCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayId") is not None:
-        out["gateway_id"] = data["gatewayId"]
-    else:
-        out["gateway_id"] = ""
-    if data.get("acmCertificateArn") is not None:
-        out["acm_certificate_arn"] = data["acmCertificateArn"]
-    else:
-        out["acm_certificate_arn"] = ""
-    return out

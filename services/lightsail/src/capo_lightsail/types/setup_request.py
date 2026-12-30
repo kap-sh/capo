@@ -24,29 +24,6 @@ class SetupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetupRequest) -> dict:
-    out: dict = {}
-    if "instance_name" in value:
-        out["instanceName"] = value["instance_name"]
-    if "domain_names" in value:
-        import capo_lightsail.types.setup_domain_name_list
-
-        out["domainNames"] = (
-            capo_lightsail.types.setup_domain_name_list.serialize_aws_json_1_1(
-                value["domain_names"]
-            )
-        )
-    if "certificate_provider" in value:
-        import capo_lightsail.types.certificate_provider
-
-        out["certificateProvider"] = (
-            capo_lightsail.types.certificate_provider.serialize_aws_json_1_1(
-                value["certificate_provider"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SetupRequest:
     out: SetupRequest = {}  # type: ignore[typeddict-item]
     if data.get("instanceName") is not None:

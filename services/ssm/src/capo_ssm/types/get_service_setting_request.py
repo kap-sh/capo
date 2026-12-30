@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetServiceSettingRequest) -> dict:
     out: dict = {}
     out["SettingId"] = value["setting_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetServiceSettingRequest:
-    out: GetServiceSettingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SettingId") is not None:
-        out["setting_id"] = data["SettingId"]
-    else:
-        out["setting_id"] = ""
-    return out

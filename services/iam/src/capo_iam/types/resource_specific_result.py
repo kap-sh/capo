@@ -41,44 +41,6 @@ class ResourceSpecificResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ResourceSpecificResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}EvalResourceName", str(value["eval_resource_name"])))
-    import capo_iam.types.policy_evaluation_decision_type
-
-    capo_iam.types.policy_evaluation_decision_type.serialize_query(
-        value["eval_resource_decision"], pairs, f"{key_prefix}EvalResourceDecision"
-    )
-    if "matched_statements" in value:
-        import capo_iam.types.statement_list_type
-
-        capo_iam.types.statement_list_type.serialize_query(
-            value["matched_statements"], pairs, f"{key_prefix}MatchedStatements"
-        )
-    if "missing_context_values" in value:
-        import capo_iam.types.context_key_names_result_list_type
-
-        capo_iam.types.context_key_names_result_list_type.serialize_query(
-            value["missing_context_values"], pairs, f"{key_prefix}MissingContextValues"
-        )
-    if "eval_decision_details" in value:
-        import capo_iam.types.eval_decision_details_type
-
-        capo_iam.types.eval_decision_details_type.serialize_query(
-            value["eval_decision_details"], pairs, f"{key_prefix}EvalDecisionDetails"
-        )
-    if "permissions_boundary_decision_detail" in value:
-        import capo_iam.types.permissions_boundary_decision_detail
-
-        capo_iam.types.permissions_boundary_decision_detail.serialize_query(
-            value["permissions_boundary_decision_detail"],
-            pairs,
-            f"{key_prefix}PermissionsBoundaryDecisionDetail",
-        )
-
-
 def deserialize_query(el: Element) -> ResourceSpecificResult:
     out: ResourceSpecificResult = {}  # type: ignore[typeddict-item]
     child_eval_resource_name = el.find("EvalResourceName")

@@ -17,19 +17,6 @@ class ListGatewaysOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListGatewaysOutput) -> dict:
-    out: dict = {}
-    if "gateways" in value:
-        import capo_backup_gateway.types.gateways
-
-        out["Gateways"] = capo_backup_gateway.types.gateways.serialize_aws_json_1_0(
-            value["gateways"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListGatewaysOutput:
     out: ListGatewaysOutput = {}  # type: ignore[typeddict-item]
     if data.get("Gateways") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListGatewaysOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListGatewaysOutput) -> dict:
-    out: dict = {}
-    if "gateways" in value:
-        import capo_backup_gateway.types.gateways
-
-        out["Gateways"] = capo_backup_gateway.types.gateways.serialize_cbor(
-            value["gateways"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListGatewaysOutput:
     out: ListGatewaysOutput = {}  # type: ignore[typeddict-item]
     if data.get("Gateways") is not None:

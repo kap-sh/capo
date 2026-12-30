@@ -26,27 +26,6 @@ class TopicInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicInfo) -> dict:
-    out: dict = {}
-    if "topic_arn" in value:
-        out["topicArn"] = value["topic_arn"]
-    if "topic_name" in value:
-        out["topicName"] = value["topic_name"]
-    if "replication_factor" in value:
-        out["replicationFactor"] = value["replication_factor"]
-    if "partition_count" in value:
-        out["partitionCount"] = value["partition_count"]
-    if "out_of_sync_replica_count" in value:
-        out["outOfSyncReplicaCount"] = value["out_of_sync_replica_count"]
-    if "replica_ids" in value:
-        import capo_kafka.types.__list_of__integer
-
-        out["replicaIds"] = capo_kafka.types.__list_of__integer.serialize_json(
-            value["replica_ids"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TopicInfo:
     out: TopicInfo = {}  # type: ignore[typeddict-item]
     if data.get("topicArn") is not None:

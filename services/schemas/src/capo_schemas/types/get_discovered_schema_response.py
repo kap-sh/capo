@@ -14,13 +14,6 @@ class GetDiscoveredSchemaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDiscoveredSchemaResponse) -> dict:
-    out: dict = {}
-    if "content" in value:
-        out["Content"] = value["content"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDiscoveredSchemaResponse:
     out: GetDiscoveredSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:

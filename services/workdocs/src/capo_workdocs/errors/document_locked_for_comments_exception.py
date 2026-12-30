@@ -16,13 +16,6 @@ class DocumentLockedForCommentsException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentLockedForCommentsException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> DocumentLockedForCommentsException_:
     out: DocumentLockedForCommentsException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

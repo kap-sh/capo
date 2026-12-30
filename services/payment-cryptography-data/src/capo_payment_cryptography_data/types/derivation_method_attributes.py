@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_payment_cryptography_data.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_payment_cryptography_data.types._unknown import UnknownUnionMember
@@ -98,58 +97,6 @@ def serialize_json(value: DerivationMethodAttributes) -> dict:
         }
     else:
         raise SerializationError("DerivationMethodAttributes: no variant present")
-
-
-def deserialize_json(data: dict) -> DerivationMethodAttributes:
-    if data.get("EmvCommon") is not None:
-        import capo_payment_cryptography_data.types.emv_common_attributes
-
-        return {
-            "EmvCommon": capo_payment_cryptography_data.types.emv_common_attributes.deserialize_json(
-                data["EmvCommon"]
-            )
-        }
-    elif data.get("Amex") is not None:
-        import capo_payment_cryptography_data.types.amex_attributes
-
-        return {
-            "Amex": capo_payment_cryptography_data.types.amex_attributes.deserialize_json(
-                data["Amex"]
-            )
-        }
-    elif data.get("Visa") is not None:
-        import capo_payment_cryptography_data.types.visa_attributes
-
-        return {
-            "Visa": capo_payment_cryptography_data.types.visa_attributes.deserialize_json(
-                data["Visa"]
-            )
-        }
-    elif data.get("Emv2000") is not None:
-        import capo_payment_cryptography_data.types.emv2000_attributes
-
-        return {
-            "Emv2000": capo_payment_cryptography_data.types.emv2000_attributes.deserialize_json(
-                data["Emv2000"]
-            )
-        }
-    elif data.get("Mastercard") is not None:
-        import capo_payment_cryptography_data.types.master_card_attributes
-
-        return {
-            "Mastercard": capo_payment_cryptography_data.types.master_card_attributes.deserialize_json(
-                data["Mastercard"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "DerivationMethodAttributes: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: DerivationMethodAttributes) -> dict[str, Any]:

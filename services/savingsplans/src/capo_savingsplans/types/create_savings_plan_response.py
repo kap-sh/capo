@@ -16,13 +16,6 @@ class CreateSavingsPlanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSavingsPlanResponse) -> dict:
-    out: dict = {}
-    if "savings_plan_id" in value:
-        out["savingsPlanId"] = value["savings_plan_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSavingsPlanResponse:
     out: CreateSavingsPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("savingsPlanId") is not None:

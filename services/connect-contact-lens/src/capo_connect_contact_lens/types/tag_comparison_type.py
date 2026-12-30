@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connectcontactlens#TagComparisonType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TagComparisonType: TypeAlias = Literal[
     "EQUALS",
@@ -11,7 +11,3 @@ TagComparisonType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TagComparisonType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TagComparisonType:
-    return cast(TagComparisonType, data)

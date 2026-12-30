@@ -21,16 +21,3 @@ def serialize_json(value: PutDefaultApplicationSettingRequest) -> dict:
     out["applicationArn"] = value["application_arn"]
     out["setAsDefault"] = value["set_as_default"]
     return out
-
-
-def deserialize_json(data: dict) -> PutDefaultApplicationSettingRequest:
-    out: PutDefaultApplicationSettingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationArn") is not None:
-        out["application_arn"] = data["applicationArn"]
-    else:
-        out["application_arn"] = ""
-    if data.get("setAsDefault") is not None:
-        out["set_as_default"] = data["setAsDefault"]
-    else:
-        out["set_as_default"] = False
-    return out

@@ -18,21 +18,6 @@ class DescribeSubscriptionFiltersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSubscriptionFiltersResponse) -> dict:
-    out: dict = {}
-    if "subscription_filters" in value:
-        import capo_cloudwatch_logs.types.subscription_filters
-
-        out["subscriptionFilters"] = (
-            capo_cloudwatch_logs.types.subscription_filters.serialize_aws_json_1_1(
-                value["subscription_filters"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeSubscriptionFiltersResponse:
     out: DescribeSubscriptionFiltersResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscriptionFilters") is not None:

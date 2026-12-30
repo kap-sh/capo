@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_qconnect.errors import DeserializationError, SerializationError
+from capo_qconnect.errors import DeserializationError
 from capo_qconnect.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -36,39 +36,6 @@ DataReference: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataReference) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"DataReference: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "contentReference" in value:
-        import capo_qconnect.types.content_reference
-
-        return {
-            "contentReference": capo_qconnect.types.content_reference.serialize_json(
-                value["contentReference"]
-            )
-        }
-    elif "generativeReference" in value:
-        import capo_qconnect.types.generative_reference
-
-        return {
-            "generativeReference": capo_qconnect.types.generative_reference.serialize_json(
-                value["generativeReference"]
-            )
-        }
-    elif "suggestedMessageReference" in value:
-        import capo_qconnect.types.suggested_message_reference
-
-        return {
-            "suggestedMessageReference": capo_qconnect.types.suggested_message_reference.serialize_json(
-                value["suggestedMessageReference"]
-            )
-        }
-    else:
-        raise SerializationError("DataReference: no variant present")
-
-
 def deserialize_json(data: dict) -> DataReference:
     if data.get("contentReference") is not None:
         import capo_qconnect.types.content_reference

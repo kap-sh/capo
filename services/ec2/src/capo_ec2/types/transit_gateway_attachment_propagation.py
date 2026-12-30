@@ -21,27 +21,6 @@ class TransitGatewayAttachmentPropagation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayAttachmentPropagation,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_route_table_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TransitGatewayRouteTableId",
-                str(value["transit_gateway_route_table_id"]),
-            )
-        )
-    if "state" in value:
-        import capo_ec2.types.transit_gateway_propagation_state
-
-        capo_ec2.types.transit_gateway_propagation_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TransitGatewayAttachmentPropagation:
     out: TransitGatewayAttachmentPropagation = {}  # type: ignore[typeddict-item]
     child_transit_gateway_route_table_id = el.find("transitGatewayRouteTableId")

@@ -51,59 +51,6 @@ class DescribedWebApp(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribedWebApp) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["WebAppId"] = value["web_app_id"]
-    if "described_identity_provider_details" in value:
-        import capo_transfer.types.described_web_app_identity_provider_details
-
-        out["DescribedIdentityProviderDetails"] = (
-            capo_transfer.types.described_web_app_identity_provider_details.serialize_aws_json_1_1(
-                value["described_identity_provider_details"]
-            )
-        )
-    if "access_endpoint" in value:
-        out["AccessEndpoint"] = value["access_endpoint"]
-    if "web_app_endpoint" in value:
-        out["WebAppEndpoint"] = value["web_app_endpoint"]
-    if "web_app_units" in value:
-        import capo_transfer.types.web_app_units
-
-        out["WebAppUnits"] = capo_transfer.types.web_app_units.serialize_aws_json_1_1(
-            value["web_app_units"]
-        )
-    if "tags" in value:
-        import capo_transfer.types.tags
-
-        out["Tags"] = capo_transfer.types.tags.serialize_aws_json_1_1(value["tags"])
-    if "web_app_endpoint_policy" in value:
-        import capo_transfer.types.web_app_endpoint_policy
-
-        out["WebAppEndpointPolicy"] = (
-            capo_transfer.types.web_app_endpoint_policy.serialize_aws_json_1_1(
-                value["web_app_endpoint_policy"]
-            )
-        )
-    if "endpoint_type" in value:
-        import capo_transfer.types.web_app_endpoint_type
-
-        out["EndpointType"] = (
-            capo_transfer.types.web_app_endpoint_type.serialize_aws_json_1_1(
-                value["endpoint_type"]
-            )
-        )
-    if "described_endpoint_details" in value:
-        import capo_transfer.types.described_web_app_endpoint_details
-
-        out["DescribedEndpointDetails"] = (
-            capo_transfer.types.described_web_app_endpoint_details.serialize_aws_json_1_1(
-                value["described_endpoint_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribedWebApp:
     out: DescribedWebApp = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

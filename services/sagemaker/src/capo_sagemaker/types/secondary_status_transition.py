@@ -22,31 +22,6 @@ class SecondaryStatusTransition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SecondaryStatusTransition) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_sagemaker.types.secondary_status
-
-        out["Status"] = capo_sagemaker.types.secondary_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "start_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["StartTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["EndTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SecondaryStatusTransition:
     out: SecondaryStatusTransition = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

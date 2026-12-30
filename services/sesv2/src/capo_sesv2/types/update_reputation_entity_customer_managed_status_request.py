@@ -32,38 +32,3 @@ def serialize_json(value: UpdateReputationEntityCustomerManagedStatusRequest) ->
         value["sending_status"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateReputationEntityCustomerManagedStatusRequest:
-    out: UpdateReputationEntityCustomerManagedStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ReputationEntityType") is not None:
-        import capo_sesv2.types.reputation_entity_type
-
-        out["reputation_entity_type"] = (
-            capo_sesv2.types.reputation_entity_type.deserialize_json(
-                data["ReputationEntityType"]
-            )
-        )
-    else:
-        import typing
-
-        out["reputation_entity_type"] = typing.cast(
-            "capo_sesv2.types.reputation_entity_type.ReputationEntityType", ""
-        )
-    if data.get("ReputationEntityReference") is not None:
-        out["reputation_entity_reference"] = data["ReputationEntityReference"]
-    else:
-        out["reputation_entity_reference"] = ""
-    if data.get("SendingStatus") is not None:
-        import capo_sesv2.types.sending_status
-
-        out["sending_status"] = capo_sesv2.types.sending_status.deserialize_json(
-            data["SendingStatus"]
-        )
-    else:
-        import typing
-
-        out["sending_status"] = typing.cast(
-            "capo_sesv2.types.sending_status.SendingStatus", ""
-        )
-    return out

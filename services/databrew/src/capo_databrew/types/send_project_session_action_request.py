@@ -52,33 +52,6 @@ def serialize_json(value: SendProjectSessionActionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SendProjectSessionActionRequest:
-    out: SendProjectSessionActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Preview") is not None:
-        out["preview"] = data["Preview"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("RecipeStep") is not None:
-        import capo_databrew.types.recipe_step
-
-        out["recipe_step"] = capo_databrew.types.recipe_step.deserialize_json(
-            data["RecipeStep"]
-        )
-    if data.get("StepIndex") is not None:
-        out["step_index"] = data["StepIndex"]
-    if data.get("ClientSessionId") is not None:
-        out["client_session_id"] = data["ClientSessionId"]
-    if data.get("ViewFrame") is not None:
-        import capo_databrew.types.view_frame
-
-        out["view_frame"] = capo_databrew.types.view_frame.deserialize_json(
-            data["ViewFrame"]
-        )
-    return out
-
-
 def redact_sensitive(value: SendProjectSessionActionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_session_id" in value:

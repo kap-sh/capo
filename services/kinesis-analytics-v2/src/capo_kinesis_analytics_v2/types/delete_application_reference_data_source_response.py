@@ -21,15 +21,6 @@ class DeleteApplicationReferenceDataSourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteApplicationReferenceDataSourceResponse) -> dict:
-    out: dict = {}
-    if "application_arn" in value:
-        out["ApplicationARN"] = value["application_arn"]
-    if "application_version_id" in value:
-        out["ApplicationVersionId"] = value["application_version_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DeleteApplicationReferenceDataSourceResponse:

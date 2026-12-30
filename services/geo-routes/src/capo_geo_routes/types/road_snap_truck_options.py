@@ -61,45 +61,6 @@ def serialize_json(value: RoadSnapTruckOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RoadSnapTruckOptions:
-    out: RoadSnapTruckOptions = {}  # type: ignore[typeddict-item]
-    if data.get("GrossWeight") is not None:
-        out["gross_weight"] = data["GrossWeight"]
-    else:
-        out["gross_weight"] = 0
-    if data.get("HazardousCargos") is not None:
-        import capo_geo_routes.types.road_snap_hazardous_cargo_type_list
-
-        out["hazardous_cargos"] = (
-            capo_geo_routes.types.road_snap_hazardous_cargo_type_list.deserialize_json(
-                data["HazardousCargos"]
-            )
-        )
-    if data.get("Height") is not None:
-        out["height"] = data["Height"]
-    else:
-        out["height"] = 0
-    if data.get("Length") is not None:
-        out["length"] = data["Length"]
-    else:
-        out["length"] = 0
-    if data.get("Trailer") is not None:
-        import capo_geo_routes.types.road_snap_trailer_options
-
-        out["trailer"] = (
-            capo_geo_routes.types.road_snap_trailer_options.deserialize_json(
-                data["Trailer"]
-            )
-        )
-    if data.get("TunnelRestrictionCode") is not None:
-        out["tunnel_restriction_code"] = data["TunnelRestrictionCode"]
-    if data.get("Width") is not None:
-        out["width"] = data["Width"]
-    else:
-        out["width"] = 0
-    return out
-
-
 def redact_sensitive(value: RoadSnapTruckOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "gross_weight" in value:

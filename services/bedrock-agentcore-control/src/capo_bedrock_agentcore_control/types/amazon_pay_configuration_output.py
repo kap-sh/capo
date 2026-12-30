@@ -40,45 +40,6 @@ class AmazonPayConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonPayConfigurationOutput) -> dict:
-    out: dict = {}
-    out["merchantId"] = value["merchant_id"]
-    out["storeId"] = value["store_id"]
-    import capo_bedrock_agentcore_control.types.secret
-
-    out["authorizationTokenArn"] = (
-        capo_bedrock_agentcore_control.types.secret.serialize_json(
-            value["authorization_token_arn"]
-        )
-    )
-    if "authorization_token_json_key" in value:
-        out["authorizationTokenJsonKey"] = value["authorization_token_json_key"]
-    if "authorization_token_source" in value:
-        import capo_bedrock_agentcore_control.types.secret_source_type
-
-        out["authorizationTokenSource"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.serialize_json(
-                value["authorization_token_source"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types.amazon_pay_environment_type
-
-    out["environment"] = (
-        capo_bedrock_agentcore_control.types.amazon_pay_environment_type.serialize_json(
-            value["environment"]
-        )
-    )
-    if "amazon_pay_region" in value:
-        import capo_bedrock_agentcore_control.types.amazon_pay_region_type
-
-        out["amazonPayRegion"] = (
-            capo_bedrock_agentcore_control.types.amazon_pay_region_type.serialize_json(
-                value["amazon_pay_region"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AmazonPayConfigurationOutput:
     out: AmazonPayConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("merchantId") is not None:

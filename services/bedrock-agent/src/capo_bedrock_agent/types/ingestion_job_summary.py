@@ -36,45 +36,6 @@ class IngestionJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionJobSummary) -> dict:
-    out: dict = {}
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    out["dataSourceId"] = value["data_source_id"]
-    out["ingestionJobId"] = value["ingestion_job_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agent.types.ingestion_job_status
-
-    out["status"] = capo_bedrock_agent.types.ingestion_job_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["startedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["started_at"]
-    )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "text_ready_at" in value:
-        import capo_bedrock_agent.types.date_timestamp
-
-        out["textReadyAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-            value["text_ready_at"]
-        )
-    if "statistics" in value:
-        import capo_bedrock_agent.types.ingestion_job_statistics
-
-        out["statistics"] = (
-            capo_bedrock_agent.types.ingestion_job_statistics.serialize_json(
-                value["statistics"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IngestionJobSummary:
     out: IngestionJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:

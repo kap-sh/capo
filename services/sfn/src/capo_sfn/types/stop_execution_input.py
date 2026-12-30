@@ -30,19 +30,6 @@ def serialize_aws_json_1_0(value: StopExecutionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StopExecutionInput:
-    out: StopExecutionInput = {}  # type: ignore[typeddict-item]
-    if data.get("executionArn") is not None:
-        out["execution_arn"] = data["executionArn"]
-    else:
-        out["execution_arn"] = ""
-    if data.get("error") is not None:
-        out["error"] = data["error"]
-    if data.get("cause") is not None:
-        out["cause"] = data["cause"]
-    return out
-
-
 def redact_sensitive(value: StopExecutionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:

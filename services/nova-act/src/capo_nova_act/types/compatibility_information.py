@@ -19,19 +19,6 @@ class CompatibilityInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompatibilityInformation) -> dict:
-    out: dict = {}
-    out["clientCompatibilityVersion"] = value["client_compatibility_version"]
-    import capo_nova_act.types.model_id_list
-
-    out["supportedModelIds"] = capo_nova_act.types.model_id_list.serialize_json(
-        value["supported_model_ids"]
-    )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> CompatibilityInformation:
     out: CompatibilityInformation = {}  # type: ignore[typeddict-item]
     if data.get("clientCompatibilityVersion") is not None:

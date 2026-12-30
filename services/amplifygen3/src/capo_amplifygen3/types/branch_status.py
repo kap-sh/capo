@@ -14,9 +14,5 @@ BranchStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BranchStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BranchStatus:
     return cast(BranchStatus, data)

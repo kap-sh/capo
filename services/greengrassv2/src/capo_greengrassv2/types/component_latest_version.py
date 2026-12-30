@@ -34,33 +34,6 @@ class ComponentLatestVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentLatestVersion) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "component_version" in value:
-        out["componentVersion"] = value["component_version"]
-    if "creation_timestamp" in value:
-        import capo_greengrassv2.types.timestamp
-
-        out["creationTimestamp"] = capo_greengrassv2.types.timestamp.serialize_json(
-            value["creation_timestamp"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "publisher" in value:
-        out["publisher"] = value["publisher"]
-    if "platforms" in value:
-        import capo_greengrassv2.types.component_platform_list
-
-        out["platforms"] = (
-            capo_greengrassv2.types.component_platform_list.serialize_json(
-                value["platforms"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ComponentLatestVersion:
     out: ComponentLatestVersion = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

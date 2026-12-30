@@ -10,9 +10,5 @@ NsdOnboardingState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NsdOnboardingState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> NsdOnboardingState:
     return cast(NsdOnboardingState, data)

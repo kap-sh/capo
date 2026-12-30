@@ -30,26 +30,6 @@ class AssetModelCompositeModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetModelCompositeModelSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    if "external_id" in value:
-        out["externalId"] = value["external_id"]
-    out["name"] = value["name"]
-    out["type"] = value["type"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "path" in value:
-        import capo_iotsitewise.types.asset_model_composite_model_path
-
-        out["path"] = (
-            capo_iotsitewise.types.asset_model_composite_model_path.serialize_json(
-                value["path"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssetModelCompositeModelSummary:
     out: AssetModelCompositeModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

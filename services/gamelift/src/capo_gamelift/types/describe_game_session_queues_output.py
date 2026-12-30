@@ -21,21 +21,6 @@ class DescribeGameSessionQueuesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeGameSessionQueuesOutput) -> dict:
-    out: dict = {}
-    if "game_session_queues" in value:
-        import capo_gamelift.types.game_session_queue_list
-
-        out["GameSessionQueues"] = (
-            capo_gamelift.types.game_session_queue_list.serialize_aws_json_1_1(
-                value["game_session_queues"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeGameSessionQueuesOutput:
     out: DescribeGameSessionQueuesOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionQueues") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGameSessionQueuesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeGameSessionQueuesOutput) -> dict:
-    out: dict = {}
-    if "game_session_queues" in value:
-        import capo_gamelift.types.game_session_queue_list
-
-        out["GameSessionQueues"] = (
-            capo_gamelift.types.game_session_queue_list.serialize_cbor(
-                value["game_session_queues"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeGameSessionQueuesOutput:
     out: DescribeGameSessionQueuesOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionQueues") is not None:

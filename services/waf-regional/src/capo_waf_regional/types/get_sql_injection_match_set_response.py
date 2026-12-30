@@ -16,19 +16,6 @@ class GetSqlInjectionMatchSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSqlInjectionMatchSetResponse) -> dict:
-    out: dict = {}
-    if "sql_injection_match_set" in value:
-        import capo_waf_regional.types.sql_injection_match_set
-
-        out["SqlInjectionMatchSet"] = (
-            capo_waf_regional.types.sql_injection_match_set.serialize_aws_json_1_1(
-                value["sql_injection_match_set"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSqlInjectionMatchSetResponse:
     out: GetSqlInjectionMatchSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("SqlInjectionMatchSet") is not None:

@@ -44,32 +44,3 @@ def serialize_aws_json_1_1(value: ListRotationShiftsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListRotationShiftsRequest:
-    out: ListRotationShiftsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RotationId") is not None:
-        out["rotation_id"] = data["RotationId"]
-    else:
-        out["rotation_id"] = ""
-    if data.get("StartTime") is not None:
-        import capo_ssm_contacts.types.date_time
-
-        out["start_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_ssm_contacts.types.date_time
-
-        out["end_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
-            data["EndTime"]
-        )
-    else:
-        import datetime
-
-        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

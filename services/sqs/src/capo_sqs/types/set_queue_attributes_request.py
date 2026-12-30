@@ -26,20 +26,3 @@ def serialize_aws_json_1_0(value: SetQueueAttributesRequest) -> dict:
         value["attributes"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SetQueueAttributesRequest:
-    out: SetQueueAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueueUrl") is not None:
-        out["queue_url"] = data["QueueUrl"]
-    else:
-        out["queue_url"] = ""
-    if data.get("Attributes") is not None:
-        import capo_sqs.types.queue_attribute_map
-
-        out["attributes"] = capo_sqs.types.queue_attribute_map.deserialize_aws_json_1_0(
-            data["Attributes"]
-        )
-    else:
-        out["attributes"] = {}
-    return out

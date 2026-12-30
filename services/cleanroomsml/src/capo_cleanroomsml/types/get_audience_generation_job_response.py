@@ -62,67 +62,6 @@ class GetAudienceGenerationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAudienceGenerationJobResponse) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    out["audienceGenerationJobArn"] = value["audience_generation_job_arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_cleanroomsml.types.audience_generation_job_status
-
-    out["status"] = (
-        capo_cleanroomsml.types.audience_generation_job_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "status_details" in value:
-        import capo_cleanroomsml.types.status_details
-
-        out["statusDetails"] = capo_cleanroomsml.types.status_details.serialize_json(
-            value["status_details"]
-        )
-    out["configuredAudienceModelArn"] = value["configured_audience_model_arn"]
-    if "seed_audience" in value:
-        import capo_cleanroomsml.types.audience_generation_job_data_source
-
-        out["seedAudience"] = (
-            capo_cleanroomsml.types.audience_generation_job_data_source.serialize_json(
-                value["seed_audience"]
-            )
-        )
-    if "include_seed_in_output" in value:
-        out["includeSeedInOutput"] = value["include_seed_in_output"]
-    if "collaboration_id" in value:
-        out["collaborationId"] = value["collaboration_id"]
-    if "metrics" in value:
-        import capo_cleanroomsml.types.audience_quality_metrics
-
-        out["metrics"] = (
-            capo_cleanroomsml.types.audience_quality_metrics.serialize_json(
-                value["metrics"]
-            )
-        )
-    if "started_by" in value:
-        out["startedBy"] = value["started_by"]
-    if "tags" in value:
-        import capo_cleanroomsml.types.tag_map
-
-        out["tags"] = capo_cleanroomsml.types.tag_map.serialize_json(value["tags"])
-    if "protected_query_identifier" in value:
-        out["protectedQueryIdentifier"] = value["protected_query_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetAudienceGenerationJobResponse:
     out: GetAudienceGenerationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:

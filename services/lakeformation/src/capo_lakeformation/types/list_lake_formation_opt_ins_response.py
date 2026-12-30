@@ -19,21 +19,6 @@ class ListLakeFormationOptInsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLakeFormationOptInsResponse) -> dict:
-    out: dict = {}
-    if "lake_formation_opt_ins_info_list" in value:
-        import capo_lakeformation.types.lake_formation_opt_ins_info_list
-
-        out["LakeFormationOptInsInfoList"] = (
-            capo_lakeformation.types.lake_formation_opt_ins_info_list.serialize_json(
-                value["lake_formation_opt_ins_info_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListLakeFormationOptInsResponse:
     out: ListLakeFormationOptInsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LakeFormationOptInsInfoList") is not None:

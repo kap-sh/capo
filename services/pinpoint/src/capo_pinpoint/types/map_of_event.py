@@ -19,14 +19,3 @@ def serialize_json(input_to_serialize: MapOfEvent) -> dict:
 
         out[key] = capo_pinpoint.types.event.serialize_json(value)
     return out
-
-
-def deserialize_json(data: dict) -> MapOfEvent:
-    out: MapOfEvent = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_pinpoint.types.event
-
-        out[key] = capo_pinpoint.types.event.deserialize_json(value)
-    return out

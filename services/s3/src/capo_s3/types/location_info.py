@@ -27,16 +27,3 @@ def serialize_xml(value: LocationInfo, parent: Element, tag: str) -> None:
         capo_s3.types.location_type.serialize_xml(value["type"], el, "Type")
     if "name" in value:
         SubElement(el, "Name").text = str(value["name"])
-
-
-def deserialize_xml(el: Element) -> LocationInfo:
-    out: LocationInfo = {}  # type: ignore[typeddict-item]
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_s3.types.location_type
-
-        out["type"] = capo_s3.types.location_type.deserialize_xml(child_type)
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    return out

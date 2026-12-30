@@ -22,27 +22,6 @@ class Route(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Route) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.route_leg_list
-
-    out["Legs"] = capo_geo_routes.types.route_leg_list.serialize_json(value["legs"])
-    import capo_geo_routes.types.route_major_road_label_list
-
-    out["MajorRoadLabels"] = (
-        capo_geo_routes.types.route_major_road_label_list.serialize_json(
-            value["major_road_labels"]
-        )
-    )
-    if "summary" in value:
-        import capo_geo_routes.types.route_summary
-
-        out["Summary"] = capo_geo_routes.types.route_summary.serialize_json(
-            value["summary"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Route:
     out: Route = {}  # type: ignore[typeddict-item]
     if data.get("Legs") is not None:

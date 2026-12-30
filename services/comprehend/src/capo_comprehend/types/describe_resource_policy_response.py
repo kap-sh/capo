@@ -24,29 +24,6 @@ class DescribeResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeResourcePolicyResponse) -> dict:
-    out: dict = {}
-    if "resource_policy" in value:
-        out["ResourcePolicy"] = value["resource_policy"]
-    if "creation_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["CreationTime"] = capo_comprehend.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["LastModifiedTime"] = (
-            capo_comprehend.types.timestamp.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "policy_revision_id" in value:
-        out["PolicyRevisionId"] = value["policy_revision_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeResourcePolicyResponse:
     out: DescribeResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourcePolicy") is not None:
@@ -71,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeResourcePolicyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeResourcePolicyResponse) -> dict:
-    out: dict = {}
-    if "resource_policy" in value:
-        out["ResourcePolicy"] = value["resource_policy"]
-    if "creation_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["CreationTime"] = capo_comprehend.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["LastModifiedTime"] = capo_comprehend.types.timestamp.serialize_cbor(
-            value["last_modified_time"]
-        )
-    if "policy_revision_id" in value:
-        out["PolicyRevisionId"] = value["policy_revision_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeResourcePolicyResponse:
     out: DescribeResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourcePolicy") is not None:

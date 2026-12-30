@@ -28,29 +28,6 @@ class GetSchemaByDefinitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSchemaByDefinitionResponse) -> dict:
-    out: dict = {}
-    if "schema_version_id" in value:
-        out["SchemaVersionId"] = value["schema_version_id"]
-    if "schema_arn" in value:
-        out["SchemaArn"] = value["schema_arn"]
-    if "data_format" in value:
-        import capo_glue.types.data_format
-
-        out["DataFormat"] = capo_glue.types.data_format.serialize_aws_json_1_1(
-            value["data_format"]
-        )
-    if "status" in value:
-        import capo_glue.types.schema_version_status
-
-        out["Status"] = capo_glue.types.schema_version_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "created_time" in value:
-        out["CreatedTime"] = value["created_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSchemaByDefinitionResponse:
     out: GetSchemaByDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("SchemaVersionId") is not None:

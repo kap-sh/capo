@@ -20,25 +20,6 @@ class ReplicateKeyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicateKeyResponse) -> dict:
-    out: dict = {}
-    if "replica_key_metadata" in value:
-        import capo_kms.types.key_metadata
-
-        out["ReplicaKeyMetadata"] = capo_kms.types.key_metadata.serialize_aws_json_1_1(
-            value["replica_key_metadata"]
-        )
-    if "replica_policy" in value:
-        out["ReplicaPolicy"] = value["replica_policy"]
-    if "replica_tags" in value:
-        import capo_kms.types.tag_list
-
-        out["ReplicaTags"] = capo_kms.types.tag_list.serialize_aws_json_1_1(
-            value["replica_tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicateKeyResponse:
     out: ReplicateKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReplicaKeyMetadata") is not None:

@@ -19,19 +19,6 @@ class ListEngineVersionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEngineVersionsOutput) -> dict:
-    out: dict = {}
-    if "engine_versions" in value:
-        import capo_athena.types.engine_versions_list
-
-        out["EngineVersions"] = capo_athena.types.engine_versions_list.serialize_json(
-            value["engine_versions"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEngineVersionsOutput:
     out: ListEngineVersionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("EngineVersions") is not None:

@@ -19,16 +19,3 @@ class StopTopicReassignmentRequest(TypedDict, closed=True):
 def serialize_json(value: StopTopicReassignmentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> StopTopicReassignmentRequest:
-    out: StopTopicReassignmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("TopicReassignmentOperationArn") is not None:
-        out["topic_reassignment_operation_arn"] = data["TopicReassignmentOperationArn"]
-    else:
-        out["topic_reassignment_operation_arn"] = ""
-    return out

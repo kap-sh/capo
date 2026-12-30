@@ -14,17 +14,6 @@ class GetStaticIpResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetStaticIpResult) -> dict:
-    out: dict = {}
-    if "static_ip" in value:
-        import capo_lightsail.types.static_ip
-
-        out["staticIp"] = capo_lightsail.types.static_ip.serialize_aws_json_1_1(
-            value["static_ip"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetStaticIpResult:
     out: GetStaticIpResult = {}  # type: ignore[typeddict-item]
     if data.get("staticIp") is not None:

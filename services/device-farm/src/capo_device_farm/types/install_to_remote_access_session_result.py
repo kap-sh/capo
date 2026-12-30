@@ -14,17 +14,6 @@ class InstallToRemoteAccessSessionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstallToRemoteAccessSessionResult) -> dict:
-    out: dict = {}
-    if "app_upload" in value:
-        import capo_device_farm.types.upload
-
-        out["appUpload"] = capo_device_farm.types.upload.serialize_aws_json_1_1(
-            value["app_upload"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstallToRemoteAccessSessionResult:
     out: InstallToRemoteAccessSessionResult = {}  # type: ignore[typeddict-item]
     if data.get("appUpload") is not None:

@@ -33,43 +33,6 @@ class BaselineOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BaselineOperation) -> dict:
-    out: dict = {}
-    if "operation_identifier" in value:
-        out["operationIdentifier"] = value["operation_identifier"]
-    if "operation_type" in value:
-        import capo_controltower.types.baseline_operation_type
-
-        out["operationType"] = (
-            capo_controltower.types.baseline_operation_type.serialize_json(
-                value["operation_type"]
-            )
-        )
-    if "status" in value:
-        import capo_controltower.types.baseline_operation_status
-
-        out["status"] = (
-            capo_controltower.types.baseline_operation_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "start_time" in value:
-        import capo_controltower.types.timestamp
-
-        out["startTime"] = capo_controltower.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_controltower.types.timestamp
-
-        out["endTime"] = capo_controltower.types.timestamp.serialize_json(
-            value["end_time"]
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BaselineOperation:
     out: BaselineOperation = {}  # type: ignore[typeddict-item]
     if data.get("operationIdentifier") is not None:

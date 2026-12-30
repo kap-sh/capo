@@ -16,9 +16,5 @@ ResourceCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceCategory) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ResourceCategory:
     return cast(ResourceCategory, data)

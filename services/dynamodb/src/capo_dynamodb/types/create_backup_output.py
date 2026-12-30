@@ -14,19 +14,6 @@ class CreateBackupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateBackupOutput) -> dict:
-    out: dict = {}
-    if "backup_details" in value:
-        import capo_dynamodb.types.backup_details
-
-        out["BackupDetails"] = (
-            capo_dynamodb.types.backup_details.serialize_aws_json_1_0(
-                value["backup_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateBackupOutput:
     out: CreateBackupOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupDetails") is not None:

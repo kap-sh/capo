@@ -21,27 +21,6 @@ class ConverseStreamTrace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConverseStreamTrace) -> dict:
-    out: dict = {}
-    if "guardrail" in value:
-        import capo_bedrock_runtime.types.guardrail_trace_assessment
-
-        out["guardrail"] = (
-            capo_bedrock_runtime.types.guardrail_trace_assessment.serialize_json(
-                value["guardrail"]
-            )
-        )
-    if "prompt_router" in value:
-        import capo_bedrock_runtime.types.prompt_router_trace
-
-        out["promptRouter"] = (
-            capo_bedrock_runtime.types.prompt_router_trace.serialize_json(
-                value["prompt_router"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConverseStreamTrace:
     out: ConverseStreamTrace = {}  # type: ignore[typeddict-item]
     if data.get("guardrail") is not None:

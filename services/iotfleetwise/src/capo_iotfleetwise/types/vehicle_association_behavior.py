@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotfleetwise#VehicleAssociationBehavior``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 VehicleAssociationBehavior: TypeAlias = Literal[
     "CreateIotThing",
@@ -11,7 +11,3 @@ VehicleAssociationBehavior: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: VehicleAssociationBehavior) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> VehicleAssociationBehavior:
-    return cast(VehicleAssociationBehavior, data)

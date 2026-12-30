@@ -17,12 +17,3 @@ class GetOTAUpdateRequest(TypedDict, closed=True):
 def serialize_json(value: GetOTAUpdateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetOTAUpdateRequest:
-    out: GetOTAUpdateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("otaUpdateId") is not None:
-        out["ota_update_id"] = data["otaUpdateId"]
-    else:
-        out["ota_update_id"] = ""
-    return out

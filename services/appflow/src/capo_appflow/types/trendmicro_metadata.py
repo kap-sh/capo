@@ -8,11 +8,6 @@ class TrendmicroMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrendmicroMetadata) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> TrendmicroMetadata:
     out: TrendmicroMetadata = {}  # type: ignore[typeddict-item]
     return out

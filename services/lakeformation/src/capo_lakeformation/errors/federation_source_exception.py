@@ -22,21 +22,6 @@ class FederationSourceException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FederationSourceException_) -> dict:
-    out: dict = {}
-    if "federation_source_error_code" in value:
-        import capo_lakeformation.types.federation_source_error_code
-
-        out["FederationSourceErrorCode"] = (
-            capo_lakeformation.types.federation_source_error_code.serialize_json(
-                value["federation_source_error_code"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> FederationSourceException_:
     out: FederationSourceException_ = {}  # type: ignore[typeddict-item]
     if data.get("FederationSourceErrorCode") is not None:

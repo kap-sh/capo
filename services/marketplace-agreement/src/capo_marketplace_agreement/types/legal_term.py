@@ -24,23 +24,6 @@ class LegalTerm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LegalTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "documents" in value:
-        import capo_marketplace_agreement.types.document_list
-
-        out["documents"] = (
-            capo_marketplace_agreement.types.document_list.serialize_aws_json_1_0(
-                value["documents"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LegalTerm:
     out: LegalTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
@@ -59,23 +42,6 @@ def deserialize_aws_json_1_0(data: dict) -> LegalTerm:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LegalTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "documents" in value:
-        import capo_marketplace_agreement.types.document_list
-
-        out["documents"] = (
-            capo_marketplace_agreement.types.document_list.serialize_cbor(
-                value["documents"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> LegalTerm:
     out: LegalTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

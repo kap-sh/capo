@@ -26,23 +26,6 @@ class ContainerGroupPortMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerGroupPortMapping) -> dict:
-    out: dict = {}
-    if "container_name" in value:
-        out["ContainerName"] = value["container_name"]
-    if "container_runtime_id" in value:
-        out["ContainerRuntimeId"] = value["container_runtime_id"]
-    if "container_port_mappings" in value:
-        import capo_gamelift.types.container_port_mapping_list
-
-        out["ContainerPortMappings"] = (
-            capo_gamelift.types.container_port_mapping_list.serialize_aws_json_1_1(
-                value["container_port_mappings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ContainerGroupPortMapping:
     out: ContainerGroupPortMapping = {}  # type: ignore[typeddict-item]
     if data.get("ContainerName") is not None:
@@ -61,23 +44,6 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerGroupPortMapping:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerGroupPortMapping) -> dict:
-    out: dict = {}
-    if "container_name" in value:
-        out["ContainerName"] = value["container_name"]
-    if "container_runtime_id" in value:
-        out["ContainerRuntimeId"] = value["container_runtime_id"]
-    if "container_port_mappings" in value:
-        import capo_gamelift.types.container_port_mapping_list
-
-        out["ContainerPortMappings"] = (
-            capo_gamelift.types.container_port_mapping_list.serialize_cbor(
-                value["container_port_mappings"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ContainerGroupPortMapping:
     out: ContainerGroupPortMapping = {}  # type: ignore[typeddict-item]
     if data.get("ContainerName") is not None:

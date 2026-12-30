@@ -27,24 +27,3 @@ def serialize_json(value: StartBotResourceGenerationRequest) -> dict:
     out: dict = {}
     out["generationInputPrompt"] = value["generation_input_prompt"]
     return out
-
-
-def deserialize_json(data: dict) -> StartBotResourceGenerationRequest:
-    out: StartBotResourceGenerationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("generationInputPrompt") is not None:
-        out["generation_input_prompt"] = data["generationInputPrompt"]
-    else:
-        out["generation_input_prompt"] = ""
-    if data.get("botId") is not None:
-        out["bot_id"] = data["botId"]
-    else:
-        out["bot_id"] = ""
-    if data.get("botVersion") is not None:
-        out["bot_version"] = data["botVersion"]
-    else:
-        out["bot_version"] = ""
-    if data.get("localeId") is not None:
-        out["locale_id"] = data["localeId"]
-    else:
-        out["locale_id"] = ""
-    return out

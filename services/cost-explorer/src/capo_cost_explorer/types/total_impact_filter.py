@@ -47,30 +47,3 @@ def serialize_aws_json_1_1(value: TotalImpactFilter) -> dict:
         else value.get("end_value", 0)
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TotalImpactFilter:
-    out: TotalImpactFilter = {}  # type: ignore[typeddict-item]
-    if data.get("NumericOperator") is not None:
-        import capo_cost_explorer.types.numeric_operator
-
-        out["numeric_operator"] = (
-            capo_cost_explorer.types.numeric_operator.deserialize_aws_json_1_1(
-                data["NumericOperator"]
-            )
-        )
-    else:
-        import typing
-
-        out["numeric_operator"] = typing.cast(
-            "capo_cost_explorer.types.numeric_operator.NumericOperator", ""
-        )
-    if data.get("StartValue") is not None:
-        out["start_value"] = float(data["StartValue"])
-    else:
-        out["start_value"] = 0
-    if data.get("EndValue") is not None:
-        out["end_value"] = float(data["EndValue"])
-    else:
-        out["end_value"] = 0
-    return out

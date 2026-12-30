@@ -29,41 +29,6 @@ class GetRotationOverrideResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRotationOverrideResult) -> dict:
-    out: dict = {}
-    if "rotation_override_id" in value:
-        out["RotationOverrideId"] = value["rotation_override_id"]
-    if "rotation_arn" in value:
-        out["RotationArn"] = value["rotation_arn"]
-    if "new_contact_ids" in value:
-        import capo_ssm_contacts.types.ssm_contacts_arn_list
-
-        out["NewContactIds"] = (
-            capo_ssm_contacts.types.ssm_contacts_arn_list.serialize_aws_json_1_1(
-                value["new_contact_ids"]
-            )
-        )
-    if "start_time" in value:
-        import capo_ssm_contacts.types.date_time
-
-        out["StartTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_ssm_contacts.types.date_time
-
-        out["EndTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "create_time" in value:
-        import capo_ssm_contacts.types.date_time
-
-        out["CreateTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
-            value["create_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRotationOverrideResult:
     out: GetRotationOverrideResult = {}  # type: ignore[typeddict-item]
     if data.get("RotationOverrideId") is not None:

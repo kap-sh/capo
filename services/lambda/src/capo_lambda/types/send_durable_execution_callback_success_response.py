@@ -8,11 +8,6 @@ class SendDurableExecutionCallbackSuccessResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendDurableExecutionCallbackSuccessResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> SendDurableExecutionCallbackSuccessResponse:
     out: SendDurableExecutionCallbackSuccessResponse = {}  # type: ignore[typeddict-item]
     return out

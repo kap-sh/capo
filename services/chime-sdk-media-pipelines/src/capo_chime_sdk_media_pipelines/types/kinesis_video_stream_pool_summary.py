@@ -24,17 +24,6 @@ class KinesisVideoStreamPoolSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KinesisVideoStreamPoolSummary) -> dict:
-    out: dict = {}
-    if "pool_name" in value:
-        out["PoolName"] = value["pool_name"]
-    if "pool_id" in value:
-        out["PoolId"] = value["pool_id"]
-    if "pool_arn" in value:
-        out["PoolArn"] = value["pool_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> KinesisVideoStreamPoolSummary:
     out: KinesisVideoStreamPoolSummary = {}  # type: ignore[typeddict-item]
     if data.get("PoolName") is not None:

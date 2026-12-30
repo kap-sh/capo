@@ -41,49 +41,6 @@ class GetTargetGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTargetGroupResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "config" in value:
-        import capo_vpc_lattice.types.target_group_config
-
-        out["config"] = capo_vpc_lattice.types.target_group_config.serialize_json(
-            value["config"]
-        )
-    if "created_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["lastUpdatedAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "service_arns" in value:
-        import capo_vpc_lattice.types.service_arn_list
-
-        out["serviceArns"] = capo_vpc_lattice.types.service_arn_list.serialize_json(
-            value["service_arns"]
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    if "failure_code" in value:
-        out["failureCode"] = value["failure_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetTargetGroupResponse:
     out: GetTargetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

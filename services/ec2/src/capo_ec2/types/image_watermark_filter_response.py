@@ -25,32 +25,6 @@ class ImageWatermarkFilterResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ImageWatermarkFilterResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "watermark_key" in value:
-        pairs.append((f"{key_prefix}WatermarkKey", str(value["watermark_key"])))
-    if "source_image_region" in value:
-        pairs.append(
-            (f"{key_prefix}SourceImageRegion", str(value["source_image_region"]))
-        )
-    if "maximum_days_since_source_image_created" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaximumDaysSinceSourceImageCreated",
-                str(value["maximum_days_since_source_image_created"]),
-            )
-        )
-    if "maximum_days_since_watermark_created" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaximumDaysSinceWatermarkCreated",
-                str(value["maximum_days_since_watermark_created"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ImageWatermarkFilterResponse:
     out: ImageWatermarkFilterResponse = {}  # type: ignore[typeddict-item]
     child_watermark_key = el.find("watermarkKey")

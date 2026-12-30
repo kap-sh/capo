@@ -17,19 +17,6 @@ class GetVpcLinksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVpcLinksResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_apigatewayv2.types.__list_of_vpc_link
-
-        out["items"] = capo_apigatewayv2.types.__list_of_vpc_link.serialize_json(
-            value["items"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetVpcLinksResponse:
     out: GetVpcLinksResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

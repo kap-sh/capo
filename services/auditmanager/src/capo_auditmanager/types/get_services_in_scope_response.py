@@ -16,19 +16,6 @@ class GetServicesInScopeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServicesInScopeResponse) -> dict:
-    out: dict = {}
-    if "service_metadata" in value:
-        import capo_auditmanager.types.service_metadata_list
-
-        out["serviceMetadata"] = (
-            capo_auditmanager.types.service_metadata_list.serialize_json(
-                value["service_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetServicesInScopeResponse:
     out: GetServicesInScopeResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceMetadata") is not None:

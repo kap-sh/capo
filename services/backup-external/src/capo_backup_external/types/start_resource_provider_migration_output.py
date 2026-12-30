@@ -14,19 +14,6 @@ class StartResourceProviderMigrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartResourceProviderMigrationOutput) -> dict:
-    out: dict = {}
-    if "migration_started_at" in value:
-        import capo_backup_external.types._prelude.timestamp
-
-        out["MigrationStartedAt"] = (
-            capo_backup_external.types._prelude.timestamp.serialize_json(
-                value["migration_started_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartResourceProviderMigrationOutput:
     out: StartResourceProviderMigrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("MigrationStartedAt") is not None:

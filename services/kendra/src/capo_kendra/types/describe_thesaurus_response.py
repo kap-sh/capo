@@ -46,53 +46,6 @@ class DescribeThesaurusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeThesaurusResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "index_id" in value:
-        out["IndexId"] = value["index_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_kendra.types.thesaurus_status
-
-        out["Status"] = capo_kendra.types.thesaurus_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "created_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["CreatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["UpdatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "source_s3_path" in value:
-        import capo_kendra.types.s3_path
-
-        out["SourceS3Path"] = capo_kendra.types.s3_path.serialize_aws_json_1_1(
-            value["source_s3_path"]
-        )
-    if "file_size_bytes" in value:
-        out["FileSizeBytes"] = value["file_size_bytes"]
-    if "term_count" in value:
-        out["TermCount"] = value["term_count"]
-    if "synonym_rule_count" in value:
-        out["SynonymRuleCount"] = value["synonym_rule_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeThesaurusResponse:
     out: DescribeThesaurusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

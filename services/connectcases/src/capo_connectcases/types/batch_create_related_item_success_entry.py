@@ -22,18 +22,6 @@ class BatchCreateRelatedItemSuccessEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateRelatedItemSuccessEntry) -> dict:
-    out: dict = {}
-    import capo_connectcases.types.case_identifier
-
-    out["caseIdentifier"] = capo_connectcases.types.case_identifier.serialize_json(
-        value["case_identifier"]
-    )
-    out["relatedItemId"] = value["related_item_id"]
-    out["relatedItemArn"] = value["related_item_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchCreateRelatedItemSuccessEntry:
     out: BatchCreateRelatedItemSuccessEntry = {}  # type: ignore[typeddict-item]
     if data.get("caseIdentifier") is not None:

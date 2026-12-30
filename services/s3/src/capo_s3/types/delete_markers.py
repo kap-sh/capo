@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.delete_marker_entry
@@ -11,14 +11,6 @@ DeleteMarkers: TypeAlias = list["capo_s3.types.delete_marker_entry.DeleteMarkerE
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DeleteMarkers, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    for item in value:
-        import capo_s3.types.delete_marker_entry
-
-        capo_s3.types.delete_marker_entry.serialize_xml(item, el, "member")
-
-
 def deserialize_xml(el: Element) -> DeleteMarkers:
     import capo_s3.types.delete_marker_entry
 
@@ -26,14 +18,6 @@ def deserialize_xml(el: Element) -> DeleteMarkers:
     for child in el.findall("member"):
         out.append(capo_s3.types.delete_marker_entry.deserialize_xml(child))
     return out
-
-
-def serialize_xml_flat(value: DeleteMarkers, parent: Element, tag: str) -> None:
-    """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
-    for item in value:
-        import capo_s3.types.delete_marker_entry
-
-        capo_s3.types.delete_marker_entry.serialize_xml(item, parent, tag)
 
 
 def deserialize_xml_flat(parent: Element, tag: str) -> DeleteMarkers:

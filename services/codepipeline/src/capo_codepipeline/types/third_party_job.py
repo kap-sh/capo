@@ -17,15 +17,6 @@ class ThirdPartyJob(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ThirdPartyJob) -> dict:
-    out: dict = {}
-    if "client_id" in value:
-        out["clientId"] = value["client_id"]
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ThirdPartyJob:
     out: ThirdPartyJob = {}  # type: ignore[typeddict-item]
     if data.get("clientId") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> ThirdPartyJob:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ThirdPartyJob) -> dict:
-    out: dict = {}
-    if "client_id" in value:
-        out["clientId"] = value["client_id"]
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ThirdPartyJob:
     out: ThirdPartyJob = {}  # type: ignore[typeddict-item]
     if data.get("clientId") is not None:

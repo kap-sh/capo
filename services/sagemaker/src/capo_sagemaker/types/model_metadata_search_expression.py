@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: ModelMetadataSearchExpression) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ModelMetadataSearchExpression:
-    out: ModelMetadataSearchExpression = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_sagemaker.types.model_metadata_filters
-
-        out["filters"] = (
-            capo_sagemaker.types.model_metadata_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    return out

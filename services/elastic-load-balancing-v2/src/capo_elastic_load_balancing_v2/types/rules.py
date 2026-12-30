@@ -11,18 +11,6 @@ Rules: TypeAlias = list["capo_elastic_load_balancing_v2.types.rule.Rule"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Rules, pairs: list[tuple[str, str]], prefix: str) -> None:
-    import capo_elastic_load_balancing_v2.types.rule
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing_v2.types.rule.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> Rules:
     import capo_elastic_load_balancing_v2.types.rule
 
@@ -30,20 +18,6 @@ def deserialize_query(el: Element) -> Rules:
     for child in el.findall("member"):
         out.append(capo_elastic_load_balancing_v2.types.rule.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: Rules, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_load_balancing_v2.types.rule
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing_v2.types.rule.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> Rules:

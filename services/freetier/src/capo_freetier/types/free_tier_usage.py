@@ -33,53 +33,6 @@ class FreeTierUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FreeTierUsage) -> dict:
-    out: dict = {}
-    if "service" in value:
-        out["service"] = value["service"]
-    if "operation" in value:
-        out["operation"] = value["operation"]
-    if "usage_type" in value:
-        out["usageType"] = value["usage_type"]
-    if "region" in value:
-        out["region"] = value["region"]
-    out["actualUsageAmount"] = (
-        "NaN"
-        if value.get("actual_usage_amount", 0) != value.get("actual_usage_amount", 0)
-        else "Infinity"
-        if value.get("actual_usage_amount", 0) == float("inf")
-        else "-Infinity"
-        if value.get("actual_usage_amount", 0) == float("-inf")
-        else value.get("actual_usage_amount", 0)
-    )
-    out["forecastedUsageAmount"] = (
-        "NaN"
-        if value.get("forecasted_usage_amount", 0)
-        != value.get("forecasted_usage_amount", 0)
-        else "Infinity"
-        if value.get("forecasted_usage_amount", 0) == float("inf")
-        else "-Infinity"
-        if value.get("forecasted_usage_amount", 0) == float("-inf")
-        else value.get("forecasted_usage_amount", 0)
-    )
-    out["limit"] = (
-        "NaN"
-        if value.get("limit", 0) != value.get("limit", 0)
-        else "Infinity"
-        if value.get("limit", 0) == float("inf")
-        else "-Infinity"
-        if value.get("limit", 0) == float("-inf")
-        else value.get("limit", 0)
-    )
-    if "unit" in value:
-        out["unit"] = value["unit"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "free_tier_type" in value:
-        out["freeTierType"] = value["free_tier_type"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FreeTierUsage:
     out: FreeTierUsage = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:

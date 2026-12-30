@@ -17,12 +17,3 @@ class DeleteWirelessDeviceImportTaskRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteWirelessDeviceImportTaskRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteWirelessDeviceImportTaskRequest:
-    out: DeleteWirelessDeviceImportTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    return out

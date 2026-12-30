@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.associate_public_ip_address
     import capo_auto_scaling.types.block_device_mappings
@@ -178,99 +176,3 @@ def serialize_query(
         capo_auto_scaling.types.instance_metadata_options.serialize_query(
             value["metadata_options"], pairs, f"{key_prefix}MetadataOptions"
         )
-
-
-def deserialize_query(el: Element) -> CreateLaunchConfigurationType:
-    out: CreateLaunchConfigurationType = {}  # type: ignore[typeddict-item]
-    child_launch_configuration_name = el.find("LaunchConfigurationName")
-    if child_launch_configuration_name is not None:
-        out["launch_configuration_name"] = str(
-            child_launch_configuration_name.text or ""
-        )
-    child_image_id = el.find("ImageId")
-    if child_image_id is not None:
-        out["image_id"] = str(child_image_id.text or "")
-    child_key_name = el.find("KeyName")
-    if child_key_name is not None:
-        out["key_name"] = str(child_key_name.text or "")
-    child_security_groups = el.find("SecurityGroups")
-    if child_security_groups is not None:
-        import capo_auto_scaling.types.security_groups
-
-        out["security_groups"] = (
-            capo_auto_scaling.types.security_groups.deserialize_query(
-                child_security_groups
-            )
-        )
-    child_classic_link_vpc_id = el.find("ClassicLinkVPCId")
-    if child_classic_link_vpc_id is not None:
-        out["classic_link_vpc_id"] = str(child_classic_link_vpc_id.text or "")
-    child_classic_link_vpc_security_groups = el.find("ClassicLinkVPCSecurityGroups")
-    if child_classic_link_vpc_security_groups is not None:
-        import capo_auto_scaling.types.classic_link_vpc_security_groups
-
-        out["classic_link_vpc_security_groups"] = (
-            capo_auto_scaling.types.classic_link_vpc_security_groups.deserialize_query(
-                child_classic_link_vpc_security_groups
-            )
-        )
-    child_user_data = el.find("UserData")
-    if child_user_data is not None:
-        out["user_data"] = str(child_user_data.text or "")
-    child_instance_id = el.find("InstanceId")
-    if child_instance_id is not None:
-        out["instance_id"] = str(child_instance_id.text or "")
-    child_instance_type = el.find("InstanceType")
-    if child_instance_type is not None:
-        out["instance_type"] = str(child_instance_type.text or "")
-    child_kernel_id = el.find("KernelId")
-    if child_kernel_id is not None:
-        out["kernel_id"] = str(child_kernel_id.text or "")
-    child_ramdisk_id = el.find("RamdiskId")
-    if child_ramdisk_id is not None:
-        out["ramdisk_id"] = str(child_ramdisk_id.text or "")
-    child_block_device_mappings = el.find("BlockDeviceMappings")
-    if child_block_device_mappings is not None:
-        import capo_auto_scaling.types.block_device_mappings
-
-        out["block_device_mappings"] = (
-            capo_auto_scaling.types.block_device_mappings.deserialize_query(
-                child_block_device_mappings
-            )
-        )
-    child_instance_monitoring = el.find("InstanceMonitoring")
-    if child_instance_monitoring is not None:
-        import capo_auto_scaling.types.instance_monitoring
-
-        out["instance_monitoring"] = (
-            capo_auto_scaling.types.instance_monitoring.deserialize_query(
-                child_instance_monitoring
-            )
-        )
-    child_spot_price = el.find("SpotPrice")
-    if child_spot_price is not None:
-        out["spot_price"] = str(child_spot_price.text or "")
-    child_iam_instance_profile = el.find("IamInstanceProfile")
-    if child_iam_instance_profile is not None:
-        out["iam_instance_profile"] = str(child_iam_instance_profile.text or "")
-    child_ebs_optimized = el.find("EbsOptimized")
-    if child_ebs_optimized is not None:
-        out["ebs_optimized"] = (child_ebs_optimized.text or "").lower() == "true"
-    child_associate_public_ip_address = el.find("AssociatePublicIpAddress")
-    if child_associate_public_ip_address is not None:
-        out["associate_public_ip_address"] = (
-            child_associate_public_ip_address.text or ""
-        ).lower() == "true"
-    child_placement_tenancy = el.find("PlacementTenancy")
-    if child_placement_tenancy is not None:
-        out["placement_tenancy"] = str(child_placement_tenancy.text or "")
-    child_metadata_options = el.find("MetadataOptions")
-    if child_metadata_options is not None:
-        import capo_auto_scaling.types.instance_metadata_options
-
-        out["metadata_options"] = (
-            capo_auto_scaling.types.instance_metadata_options.deserialize_query(
-                child_metadata_options
-            )
-        )
-    return out

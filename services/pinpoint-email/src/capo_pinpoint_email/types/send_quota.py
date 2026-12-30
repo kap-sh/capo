@@ -20,38 +20,6 @@ class SendQuota(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendQuota) -> dict:
-    out: dict = {}
-    out["Max24HourSend"] = (
-        "NaN"
-        if value.get("max24_hour_send", 0) != value.get("max24_hour_send", 0)
-        else "Infinity"
-        if value.get("max24_hour_send", 0) == float("inf")
-        else "-Infinity"
-        if value.get("max24_hour_send", 0) == float("-inf")
-        else value.get("max24_hour_send", 0)
-    )
-    out["MaxSendRate"] = (
-        "NaN"
-        if value.get("max_send_rate", 0) != value.get("max_send_rate", 0)
-        else "Infinity"
-        if value.get("max_send_rate", 0) == float("inf")
-        else "-Infinity"
-        if value.get("max_send_rate", 0) == float("-inf")
-        else value.get("max_send_rate", 0)
-    )
-    out["SentLast24Hours"] = (
-        "NaN"
-        if value.get("sent_last24_hours", 0) != value.get("sent_last24_hours", 0)
-        else "Infinity"
-        if value.get("sent_last24_hours", 0) == float("inf")
-        else "-Infinity"
-        if value.get("sent_last24_hours", 0) == float("-inf")
-        else value.get("sent_last24_hours", 0)
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SendQuota:
     out: SendQuota = {}  # type: ignore[typeddict-item]
     if data.get("Max24HourSend") is not None:

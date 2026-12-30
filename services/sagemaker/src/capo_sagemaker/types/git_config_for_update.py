@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: GitConfigForUpdate) -> dict:
     if "secret_arn" in value:
         out["SecretArn"] = value["secret_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GitConfigForUpdate:
-    out: GitConfigForUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("SecretArn") is not None:
-        out["secret_arn"] = data["SecretArn"]
-    return out

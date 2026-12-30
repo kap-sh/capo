@@ -6,9 +6,5 @@ PagerDutyScopesList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PagerDutyScopesList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> PagerDutyScopesList:
     return [item for item in data if item is not None]

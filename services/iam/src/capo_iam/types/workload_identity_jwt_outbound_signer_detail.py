@@ -26,28 +26,6 @@ class WorkloadIdentityJwtOutboundSignerDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: WorkloadIdentityJwtOutboundSignerDetail,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "signing_algorithm" in value:
-        pairs.append((f"{key_prefix}SigningAlgorithm", str(value["signing_algorithm"])))
-    if "configuration" in value:
-        import capo_iam.types.workload_identity_jwt_signer_configuration
-
-        capo_iam.types.workload_identity_jwt_signer_configuration.serialize_query(
-            value["configuration"], pairs, f"{key_prefix}Configuration"
-        )
-    if "start_signing_time" in value:
-        import capo_iam.types.date_type
-
-        capo_iam.types.date_type.serialize_query(
-            value["start_signing_time"], pairs, f"{key_prefix}StartSigningTime"
-        )
-
-
 def deserialize_query(el: Element) -> WorkloadIdentityJwtOutboundSignerDetail:
     out: WorkloadIdentityJwtOutboundSignerDetail = {}  # type: ignore[typeddict-item]
     child_signing_algorithm = el.find("SigningAlgorithm")

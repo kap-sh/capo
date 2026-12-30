@@ -24,20 +24,3 @@ def serialize_aws_json_1_1(value: PutAccountSettingDefaultRequest) -> dict:
     out["name"] = capo_ecs.types.setting_name.serialize_aws_json_1_1(value["name"])
     out["value"] = value["value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutAccountSettingDefaultRequest:
-    out: PutAccountSettingDefaultRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_ecs.types.setting_name
-
-        out["name"] = capo_ecs.types.setting_name.deserialize_aws_json_1_1(data["name"])
-    else:
-        import typing
-
-        out["name"] = typing.cast("capo_ecs.types.setting_name.SettingName", "")
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    else:
-        out["value"] = ""
-    return out

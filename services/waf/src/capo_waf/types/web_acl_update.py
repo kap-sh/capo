@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_waf.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_waf.types.activated_rule
     import capo_waf.types.change_action
@@ -29,27 +27,4 @@ def serialize_aws_json_1_1(value: WebACLUpdate) -> dict:
     out["ActivatedRule"] = capo_waf.types.activated_rule.serialize_aws_json_1_1(
         value["activated_rule"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> WebACLUpdate:
-    out: WebACLUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Action") is not None:
-        import capo_waf.types.change_action
-
-        out["action"] = capo_waf.types.change_action.deserialize_aws_json_1_1(
-            data["Action"]
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast("capo_waf.types.change_action.ChangeAction", "")
-    if data.get("ActivatedRule") is not None:
-        import capo_waf.types.activated_rule
-
-        out["activated_rule"] = capo_waf.types.activated_rule.deserialize_aws_json_1_1(
-            data["ActivatedRule"]
-        )
-    else:
-        raise DeserializationError("WebACLUpdate.activated_rule required")
     return out

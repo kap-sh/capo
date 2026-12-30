@@ -23,20 +23,3 @@ class DescribeDataTableAttributeRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeDataTableAttributeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeDataTableAttributeRequest:
-    out: DescribeDataTableAttributeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("DataTableId") is not None:
-        out["data_table_id"] = data["DataTableId"]
-    else:
-        out["data_table_id"] = ""
-    if data.get("AttributeName") is not None:
-        out["attribute_name"] = data["AttributeName"]
-    else:
-        out["attribute_name"] = ""
-    return out

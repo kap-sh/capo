@@ -4,9 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-from capo_elastic_beanstalk.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.configuration_option_settings_list
     import capo_elastic_beanstalk.types.environment_name
@@ -63,48 +60,3 @@ def serialize_query(
         capo_elastic_beanstalk.types.tags.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreatePlatformVersionRequest:
-    out: CreatePlatformVersionRequest = {}  # type: ignore[typeddict-item]
-    child_platform_name = el.find("PlatformName")
-    if child_platform_name is not None:
-        out["platform_name"] = str(child_platform_name.text or "")
-    else:
-        out["platform_name"] = ""
-    child_platform_version = el.find("PlatformVersion")
-    if child_platform_version is not None:
-        out["platform_version"] = str(child_platform_version.text or "")
-    else:
-        out["platform_version"] = ""
-    child_platform_definition_bundle = el.find("PlatformDefinitionBundle")
-    if child_platform_definition_bundle is not None:
-        import capo_elastic_beanstalk.types.s3_location
-
-        out["platform_definition_bundle"] = (
-            capo_elastic_beanstalk.types.s3_location.deserialize_query(
-                child_platform_definition_bundle
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreatePlatformVersionRequest.platform_definition_bundle required"
-        )
-    child_environment_name = el.find("EnvironmentName")
-    if child_environment_name is not None:
-        out["environment_name"] = str(child_environment_name.text or "")
-    child_option_settings = el.find("OptionSettings")
-    if child_option_settings is not None:
-        import capo_elastic_beanstalk.types.configuration_option_settings_list
-
-        out["option_settings"] = (
-            capo_elastic_beanstalk.types.configuration_option_settings_list.deserialize_query(
-                child_option_settings
-            )
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_elastic_beanstalk.types.tags
-
-        out["tags"] = capo_elastic_beanstalk.types.tags.deserialize_query(child_tags)
-    return out

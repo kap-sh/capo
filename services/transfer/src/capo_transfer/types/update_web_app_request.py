@@ -60,38 +60,3 @@ def serialize_aws_json_1_1(value: UpdateWebAppRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateWebAppRequest:
-    out: UpdateWebAppRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WebAppId") is not None:
-        out["web_app_id"] = data["WebAppId"]
-    else:
-        out["web_app_id"] = ""
-    if data.get("IdentityProviderDetails") is not None:
-        import capo_transfer.types.update_web_app_identity_provider_details
-
-        out["identity_provider_details"] = (
-            capo_transfer.types.update_web_app_identity_provider_details.deserialize_aws_json_1_1(
-                data["IdentityProviderDetails"]
-            )
-        )
-    if data.get("AccessEndpoint") is not None:
-        out["access_endpoint"] = data["AccessEndpoint"]
-    if data.get("WebAppUnits") is not None:
-        import capo_transfer.types.web_app_units
-
-        out["web_app_units"] = (
-            capo_transfer.types.web_app_units.deserialize_aws_json_1_1(
-                data["WebAppUnits"]
-            )
-        )
-    if data.get("EndpointDetails") is not None:
-        import capo_transfer.types.update_web_app_endpoint_details
-
-        out["endpoint_details"] = (
-            capo_transfer.types.update_web_app_endpoint_details.deserialize_aws_json_1_1(
-                data["EndpointDetails"]
-            )
-        )
-    return out

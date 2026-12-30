@@ -27,23 +27,6 @@ class AgenticPersonaConfigurationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgenticPersonaConfigurationSummary) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "agentic_management_mode" in value:
-        import capo_workspaces.types.agentic_management_mode
-
-        out["AgenticManagementMode"] = (
-            capo_workspaces.types.agentic_management_mode.serialize_aws_json_1_1(
-                value["agentic_management_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfigurationSummary:
     out: AgenticPersonaConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -68,23 +51,6 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfigurationSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticPersonaConfigurationSummary) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "agentic_management_mode" in value:
-        import capo_workspaces.types.agentic_management_mode
-
-        out["AgenticManagementMode"] = (
-            capo_workspaces.types.agentic_management_mode.serialize_cbor(
-                value["agentic_management_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgenticPersonaConfigurationSummary:
     out: AgenticPersonaConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

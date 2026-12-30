@@ -45,49 +45,6 @@ class GetLineageNodeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLineageNodeResponse) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["TypeName"] = value["type_name"]
-    if "source_identifier" in value:
-        out["SourceIdentifier"] = value["source_identifier"]
-    if "event_timestamp" in value:
-        import capo_glue.types.lineage_event_timestamp
-
-        out["EventTimestamp"] = (
-            capo_glue.types.lineage_event_timestamp.serialize_aws_json_1_1(
-                value["event_timestamp"]
-            )
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "upstream_nodes" in value:
-        import capo_glue.types.lineage_node_reference_list
-
-        out["UpstreamNodes"] = (
-            capo_glue.types.lineage_node_reference_list.serialize_aws_json_1_1(
-                value["upstream_nodes"]
-            )
-        )
-    if "downstream_nodes" in value:
-        import capo_glue.types.lineage_node_reference_list
-
-        out["DownstreamNodes"] = (
-            capo_glue.types.lineage_node_reference_list.serialize_aws_json_1_1(
-                value["downstream_nodes"]
-            )
-        )
-    if "forms_output" in value:
-        import capo_glue.types.lineage_form_list
-
-        out["FormsOutput"] = capo_glue.types.lineage_form_list.serialize_aws_json_1_1(
-            value["forms_output"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetLineageNodeResponse:
     out: GetLineageNodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

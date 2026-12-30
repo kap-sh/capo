@@ -28,22 +28,3 @@ def serialize_aws_json_1_0(value: SendMessageBatchRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SendMessageBatchRequest:
-    out: SendMessageBatchRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueueUrl") is not None:
-        out["queue_url"] = data["QueueUrl"]
-    else:
-        out["queue_url"] = ""
-    if data.get("Entries") is not None:
-        import capo_sqs.types.send_message_batch_request_entry_list
-
-        out["entries"] = (
-            capo_sqs.types.send_message_batch_request_entry_list.deserialize_aws_json_1_0(
-                data["Entries"]
-            )
-        )
-    else:
-        out["entries"] = []
-    return out

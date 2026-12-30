@@ -16,13 +16,6 @@ class UpdateSMBFileShareOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSMBFileShareOutput) -> dict:
-    out: dict = {}
-    if "file_share_arn" in value:
-        out["FileShareARN"] = value["file_share_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateSMBFileShareOutput:
     out: UpdateSMBFileShareOutput = {}  # type: ignore[typeddict-item]
     if data.get("FileShareARN") is not None:

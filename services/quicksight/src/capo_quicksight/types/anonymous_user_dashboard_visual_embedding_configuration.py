@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_quicksight.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_quicksight.types.dashboard_visual_id
 
@@ -27,21 +25,4 @@ def serialize_json(value: AnonymousUserDashboardVisualEmbeddingConfiguration) ->
             value["initial_dashboard_visual_id"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> AnonymousUserDashboardVisualEmbeddingConfiguration:
-    out: AnonymousUserDashboardVisualEmbeddingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("InitialDashboardVisualId") is not None:
-        import capo_quicksight.types.dashboard_visual_id
-
-        out["initial_dashboard_visual_id"] = (
-            capo_quicksight.types.dashboard_visual_id.deserialize_json(
-                data["InitialDashboardVisualId"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AnonymousUserDashboardVisualEmbeddingConfiguration.initial_dashboard_visual_id required"
-        )
     return out

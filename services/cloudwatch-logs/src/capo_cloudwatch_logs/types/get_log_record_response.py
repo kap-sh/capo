@@ -14,17 +14,6 @@ class GetLogRecordResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLogRecordResponse) -> dict:
-    out: dict = {}
-    if "log_record" in value:
-        import capo_cloudwatch_logs.types.log_record
-
-        out["logRecord"] = capo_cloudwatch_logs.types.log_record.serialize_aws_json_1_1(
-            value["log_record"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetLogRecordResponse:
     out: GetLogRecordResponse = {}  # type: ignore[typeddict-item]
     if data.get("logRecord") is not None:

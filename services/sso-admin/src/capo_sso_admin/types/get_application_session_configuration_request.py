@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetApplicationSessionConfigurationRequest) -> 
     out: dict = {}
     out["ApplicationArn"] = value["application_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetApplicationSessionConfigurationRequest:
-    out: GetApplicationSessionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationArn") is not None:
-        out["application_arn"] = data["ApplicationArn"]
-    else:
-        out["application_arn"] = ""
-    return out

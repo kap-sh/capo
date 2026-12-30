@@ -70,57 +70,6 @@ def serialize_json(value: GuardrailTopicConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GuardrailTopicConfig:
-    out: GuardrailTopicConfig = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("definition") is not None:
-        out["definition"] = data["definition"]
-    else:
-        out["definition"] = ""
-    if data.get("examples") is not None:
-        import capo_bedrock.types.guardrail_topic_examples
-
-        out["examples"] = capo_bedrock.types.guardrail_topic_examples.deserialize_json(
-            data["examples"]
-        )
-    if data.get("type") is not None:
-        import capo_bedrock.types.guardrail_topic_type
-
-        out["type"] = capo_bedrock.types.guardrail_topic_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock.types.guardrail_topic_type.GuardrailTopicType", ""
-        )
-    if data.get("inputAction") is not None:
-        import capo_bedrock.types.guardrail_topic_action
-
-        out["input_action"] = (
-            capo_bedrock.types.guardrail_topic_action.deserialize_json(
-                data["inputAction"]
-            )
-        )
-    if data.get("outputAction") is not None:
-        import capo_bedrock.types.guardrail_topic_action
-
-        out["output_action"] = (
-            capo_bedrock.types.guardrail_topic_action.deserialize_json(
-                data["outputAction"]
-            )
-        )
-    if data.get("inputEnabled") is not None:
-        out["input_enabled"] = data["inputEnabled"]
-    if data.get("outputEnabled") is not None:
-        out["output_enabled"] = data["outputEnabled"]
-    return out
-
-
 def redact_sensitive(value: GuardrailTopicConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

@@ -19,25 +19,6 @@ class BatchPermissionsFailureEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPermissionsFailureEntry) -> dict:
-    out: dict = {}
-    if "request_entry" in value:
-        import capo_lakeformation.types.batch_permissions_request_entry
-
-        out["RequestEntry"] = (
-            capo_lakeformation.types.batch_permissions_request_entry.serialize_json(
-                value["request_entry"]
-            )
-        )
-    if "error" in value:
-        import capo_lakeformation.types.error_detail
-
-        out["Error"] = capo_lakeformation.types.error_detail.serialize_json(
-            value["error"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchPermissionsFailureEntry:
     out: BatchPermissionsFailureEntry = {}  # type: ignore[typeddict-item]
     if data.get("RequestEntry") is not None:

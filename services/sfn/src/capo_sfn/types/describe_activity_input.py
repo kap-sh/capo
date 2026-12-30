@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DescribeActivityInput) -> dict:
     out: dict = {}
     out["activityArn"] = value["activity_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeActivityInput:
-    out: DescribeActivityInput = {}  # type: ignore[typeddict-item]
-    if data.get("activityArn") is not None:
-        out["activity_arn"] = data["activityArn"]
-    else:
-        out["activity_arn"] = ""
-    return out

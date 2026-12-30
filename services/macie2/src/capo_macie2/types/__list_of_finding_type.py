@@ -16,14 +16,3 @@ def serialize_json(value: __listOfFindingType) -> list:
     for item in value:
         out.append(capo_macie2.types.finding_type.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfFindingType:
-    import capo_macie2.types.finding_type
-
-    out: __listOfFindingType = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_macie2.types.finding_type.deserialize_json(item))
-    return out

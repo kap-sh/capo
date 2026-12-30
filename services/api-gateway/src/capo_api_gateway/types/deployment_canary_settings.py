@@ -43,24 +43,3 @@ def serialize_json(value: DeploymentCanarySettings) -> dict:
         )
     out["useStageCache"] = value.get("use_stage_cache", False)
     return out
-
-
-def deserialize_json(data: dict) -> DeploymentCanarySettings:
-    out: DeploymentCanarySettings = {}  # type: ignore[typeddict-item]
-    if data.get("percentTraffic") is not None:
-        out["percent_traffic"] = float(data["percentTraffic"])
-    else:
-        out["percent_traffic"] = 0
-    if data.get("stageVariableOverrides") is not None:
-        import capo_api_gateway.types.map_of_string_to_string
-
-        out["stage_variable_overrides"] = (
-            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
-                data["stageVariableOverrides"]
-            )
-        )
-    if data.get("useStageCache") is not None:
-        out["use_stage_cache"] = data["useStageCache"]
-    else:
-        out["use_stage_cache"] = False
-    return out

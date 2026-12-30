@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.filter_list
@@ -53,34 +51,3 @@ def serialize_ec2_query(
         capo_ec2.types.filter_list.serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
-
-
-def deserialize_ec2_query(el: Element) -> DescribePlacementGroupsRequest:
-    out: DescribePlacementGroupsRequest = {}  # type: ignore[typeddict-item]
-    child_group_ids = el.find("GroupId")
-    if child_group_ids is not None:
-        import capo_ec2.types.placement_group_id_string_list
-
-        out["group_ids"] = (
-            capo_ec2.types.placement_group_id_string_list.deserialize_ec2_query(
-                child_group_ids
-            )
-        )
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_group_names = el.find("groupName")
-    if child_group_names is not None:
-        import capo_ec2.types.placement_group_string_list
-
-        out["group_names"] = (
-            capo_ec2.types.placement_group_string_list.deserialize_ec2_query(
-                child_group_names
-            )
-        )
-    child_filters = el.find("Filter")
-    if child_filters is not None:
-        import capo_ec2.types.filter_list
-
-        out["filters"] = capo_ec2.types.filter_list.deserialize_ec2_query(child_filters)
-    return out

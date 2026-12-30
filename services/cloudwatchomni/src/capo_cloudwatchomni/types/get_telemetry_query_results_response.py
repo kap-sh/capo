@@ -24,28 +24,6 @@ class GetTelemetryQueryResultsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetTelemetryQueryResultsResponse) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.query_status
-
-    out["status"] = capo_cloudwatchomni.types.query_status.serialize_cbor(
-        value["status"]
-    )
-    if "rows" in value:
-        import capo_cloudwatchomni.types.row_list
-
-        out["rows"] = capo_cloudwatchomni.types.row_list.serialize_cbor(value["rows"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "statistics" in value:
-        import capo_cloudwatchomni.types.query_statistics
-
-        out["statistics"] = capo_cloudwatchomni.types.query_statistics.serialize_cbor(
-            value["statistics"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetTelemetryQueryResultsResponse:
     out: GetTelemetryQueryResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

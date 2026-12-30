@@ -35,39 +35,3 @@ def serialize_json(value: SpaceQuicksightSearchFilter) -> dict:
     )
     out["value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> SpaceQuicksightSearchFilter:
-    out: SpaceQuicksightSearchFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_quicksight.types.space_quick_sight_search_filter_name
-
-        out["name"] = (
-            capo_quicksight.types.space_quick_sight_search_filter_name.deserialize_json(
-                data["name"]
-            )
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_quicksight.types.space_quick_sight_search_filter_name.SpaceQuickSightSearchFilterName",
-            "",
-        )
-    if data.get("operator") is not None:
-        import capo_quicksight.types.space_search_operator
-
-        out["operator"] = capo_quicksight.types.space_search_operator.deserialize_json(
-            data["operator"]
-        )
-    else:
-        import typing
-
-        out["operator"] = typing.cast(
-            "capo_quicksight.types.space_search_operator.SpaceSearchOperator", ""
-        )
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    else:
-        out["value"] = ""
-    return out

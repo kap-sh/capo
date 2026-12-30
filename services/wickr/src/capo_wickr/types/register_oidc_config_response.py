@@ -41,36 +41,6 @@ class RegisterOidcConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterOidcConfigResponse) -> dict:
-    out: dict = {}
-    if "application_name" in value:
-        out["applicationName"] = value["application_name"]
-    if "client_id" in value:
-        out["clientId"] = value["client_id"]
-    out["companyId"] = value["company_id"]
-    out["scopes"] = value["scopes"]
-    out["issuer"] = value["issuer"]
-    if "client_secret" in value:
-        out["clientSecret"] = value["client_secret"]
-    if "secret" in value:
-        out["secret"] = value["secret"]
-    if "redirect_url" in value:
-        out["redirectUrl"] = value["redirect_url"]
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    if "custom_username" in value:
-        out["customUsername"] = value["custom_username"]
-    if "ca_certificate" in value:
-        out["caCertificate"] = value["ca_certificate"]
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    if "sso_token_buffer_minutes" in value:
-        out["ssoTokenBufferMinutes"] = value["sso_token_buffer_minutes"]
-    if "extra_auth_params" in value:
-        out["extraAuthParams"] = value["extra_auth_params"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterOidcConfigResponse:
     out: RegisterOidcConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:

@@ -33,35 +33,6 @@ class EcsClusterDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsClusterDetails) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "active_services_count" in value:
-        out["activeServicesCount"] = value["active_services_count"]
-    if "registered_container_instances_count" in value:
-        out["registeredContainerInstancesCount"] = value[
-            "registered_container_instances_count"
-        ]
-    if "running_tasks_count" in value:
-        out["runningTasksCount"] = value["running_tasks_count"]
-    if "tags" in value:
-        import capo_guardduty.types.tags
-
-        out["tags"] = capo_guardduty.types.tags.serialize_json(value["tags"])
-    if "task_details" in value:
-        import capo_guardduty.types.ecs_task_details
-
-        out["taskDetails"] = capo_guardduty.types.ecs_task_details.serialize_json(
-            value["task_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EcsClusterDetails:
     out: EcsClusterDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

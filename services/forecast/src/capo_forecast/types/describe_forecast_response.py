@@ -43,57 +43,6 @@ class DescribeForecastResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeForecastResponse) -> dict:
-    out: dict = {}
-    if "forecast_arn" in value:
-        out["ForecastArn"] = value["forecast_arn"]
-    if "forecast_name" in value:
-        out["ForecastName"] = value["forecast_name"]
-    if "forecast_types" in value:
-        import capo_forecast.types.forecast_types
-
-        out["ForecastTypes"] = (
-            capo_forecast.types.forecast_types.serialize_aws_json_1_1(
-                value["forecast_types"]
-            )
-        )
-    if "predictor_arn" in value:
-        out["PredictorArn"] = value["predictor_arn"]
-    if "dataset_group_arn" in value:
-        out["DatasetGroupArn"] = value["dataset_group_arn"]
-    if "estimated_time_remaining_in_minutes" in value:
-        out["EstimatedTimeRemainingInMinutes"] = value[
-            "estimated_time_remaining_in_minutes"
-        ]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    if "time_series_selector" in value:
-        import capo_forecast.types.time_series_selector
-
-        out["TimeSeriesSelector"] = (
-            capo_forecast.types.time_series_selector.serialize_aws_json_1_1(
-                value["time_series_selector"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeForecastResponse:
     out: DescribeForecastResponse = {}  # type: ignore[typeddict-item]
     if data.get("ForecastArn") is not None:

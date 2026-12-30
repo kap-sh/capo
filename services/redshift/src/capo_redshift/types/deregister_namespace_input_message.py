@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.consumer_identifier_list
     import capo_redshift.types.namespace_identifier_union
@@ -39,26 +37,3 @@ def serialize_query(
         capo_redshift.types.consumer_identifier_list.serialize_query(
             value["consumer_identifiers"], pairs, f"{key_prefix}ConsumerIdentifiers"
         )
-
-
-def deserialize_query(el: Element) -> DeregisterNamespaceInputMessage:
-    out: DeregisterNamespaceInputMessage = {}  # type: ignore[typeddict-item]
-    child_namespace_identifier = el.find("NamespaceIdentifier")
-    if child_namespace_identifier is not None:
-        import capo_redshift.types.namespace_identifier_union
-
-        out["namespace_identifier"] = (
-            capo_redshift.types.namespace_identifier_union.deserialize_query(
-                child_namespace_identifier
-            )
-        )
-    child_consumer_identifiers = el.find("ConsumerIdentifiers")
-    if child_consumer_identifiers is not None:
-        import capo_redshift.types.consumer_identifier_list
-
-        out["consumer_identifiers"] = (
-            capo_redshift.types.consumer_identifier_list.deserialize_query(
-                child_consumer_identifiers
-            )
-        )
-    return out

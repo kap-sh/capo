@@ -11,8 +11,3 @@ class GetMacieSessionRequest(TypedDict, closed=True):
 def serialize_json(value: GetMacieSessionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMacieSessionRequest:
-    out: GetMacieSessionRequest = {}  # type: ignore[typeddict-item]
-    return out

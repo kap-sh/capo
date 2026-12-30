@@ -47,37 +47,6 @@ def serialize_json(value: CreateAssetFilterInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateAssetFilterInput:
-    out: CreateAssetFilterInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("assetIdentifier") is not None:
-        out["asset_identifier"] = data["assetIdentifier"]
-    else:
-        out["asset_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("configuration") is not None:
-        import capo_datazone.types.asset_filter_configuration
-
-        out["configuration"] = (
-            capo_datazone.types.asset_filter_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    else:
-        out["configuration"] = {"$unknown": {"name": ""}}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateAssetFilterInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

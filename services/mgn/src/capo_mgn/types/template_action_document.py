@@ -55,47 +55,6 @@ class TemplateActionDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateActionDocument) -> dict:
-    out: dict = {}
-    if "action_id" in value:
-        out["actionID"] = value["action_id"]
-    if "action_name" in value:
-        out["actionName"] = value["action_name"]
-    if "document_identifier" in value:
-        out["documentIdentifier"] = value["document_identifier"]
-    if "order" in value:
-        out["order"] = value["order"]
-    if "document_version" in value:
-        out["documentVersion"] = value["document_version"]
-    if "active" in value:
-        out["active"] = value["active"]
-    if "timeout_seconds" in value:
-        out["timeoutSeconds"] = value["timeout_seconds"]
-    if "must_succeed_for_cutover" in value:
-        out["mustSucceedForCutover"] = value["must_succeed_for_cutover"]
-    if "parameters" in value:
-        import capo_mgn.types.ssm_document_parameters
-
-        out["parameters"] = capo_mgn.types.ssm_document_parameters.serialize_json(
-            value["parameters"]
-        )
-    if "operating_system" in value:
-        out["operatingSystem"] = value["operating_system"]
-    if "external_parameters" in value:
-        import capo_mgn.types.ssm_document_external_parameters
-
-        out["externalParameters"] = (
-            capo_mgn.types.ssm_document_external_parameters.serialize_json(
-                value["external_parameters"]
-            )
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "category" in value:
-        out["category"] = value["category"]
-    return out
-
-
 def deserialize_json(data: dict) -> TemplateActionDocument:
     out: TemplateActionDocument = {}  # type: ignore[typeddict-item]
     if data.get("actionID") is not None:

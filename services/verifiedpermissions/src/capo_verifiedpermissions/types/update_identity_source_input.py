@@ -45,31 +45,6 @@ def serialize_aws_json_1_0(value: UpdateIdentitySourceInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateIdentitySourceInput:
-    out: UpdateIdentitySourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("policyStoreId") is not None:
-        out["policy_store_id"] = data["policyStoreId"]
-    else:
-        out["policy_store_id"] = ""
-    if data.get("identitySourceId") is not None:
-        out["identity_source_id"] = data["identitySourceId"]
-    else:
-        out["identity_source_id"] = ""
-    if data.get("updateConfiguration") is not None:
-        import capo_verifiedpermissions.types.update_configuration
-
-        out["update_configuration"] = (
-            capo_verifiedpermissions.types.update_configuration.deserialize_aws_json_1_0(
-                data["updateConfiguration"]
-            )
-        )
-    else:
-        out["update_configuration"] = {"$unknown": {"name": ""}}
-    if data.get("principalEntityType") is not None:
-        out["principal_entity_type"] = data["principalEntityType"]
-    return out
-
-
 def redact_sensitive(value: UpdateIdentitySourceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "update_configuration" in value:

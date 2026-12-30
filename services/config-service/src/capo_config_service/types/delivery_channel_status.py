@@ -28,37 +28,6 @@ class DeliveryChannelStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeliveryChannelStatus) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "config_snapshot_delivery_info" in value:
-        import capo_config_service.types.config_export_delivery_info
-
-        out["configSnapshotDeliveryInfo"] = (
-            capo_config_service.types.config_export_delivery_info.serialize_aws_json_1_1(
-                value["config_snapshot_delivery_info"]
-            )
-        )
-    if "config_history_delivery_info" in value:
-        import capo_config_service.types.config_export_delivery_info
-
-        out["configHistoryDeliveryInfo"] = (
-            capo_config_service.types.config_export_delivery_info.serialize_aws_json_1_1(
-                value["config_history_delivery_info"]
-            )
-        )
-    if "config_stream_delivery_info" in value:
-        import capo_config_service.types.config_stream_delivery_info
-
-        out["configStreamDeliveryInfo"] = (
-            capo_config_service.types.config_stream_delivery_info.serialize_aws_json_1_1(
-                value["config_stream_delivery_info"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeliveryChannelStatus:
     out: DeliveryChannelStatus = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

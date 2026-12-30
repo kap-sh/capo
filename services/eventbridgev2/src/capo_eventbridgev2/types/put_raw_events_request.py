@@ -56,41 +56,6 @@ def serialize_cbor(value: PutRawEventsRequest) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> PutRawEventsRequest:
-    out: PutRawEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventBusArn") is not None:
-        out["event_bus_arn"] = data["EventBusArn"]
-    else:
-        out["event_bus_arn"] = ""
-    if data.get("Entries") is not None:
-        import capo_eventbridgev2.types.put_raw_events_request_entry_list
-
-        out["entries"] = (
-            capo_eventbridgev2.types.put_raw_events_request_entry_list.deserialize_cbor(
-                data["Entries"]
-            )
-        )
-    else:
-        out["entries"] = []
-    if data.get("SchemaRegistryConfiguration") is not None:
-        import capo_eventbridgev2.types.schema_registry_configuration
-
-        out["schema_registry_configuration"] = (
-            capo_eventbridgev2.types.schema_registry_configuration.deserialize_cbor(
-                data["SchemaRegistryConfiguration"]
-            )
-        )
-    if data.get("DeduplicationConfiguration") is not None:
-        import capo_eventbridgev2.types.deduplication_configuration
-
-        out["deduplication_configuration"] = (
-            capo_eventbridgev2.types.deduplication_configuration.deserialize_cbor(
-                data["DeduplicationConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: PutRawEventsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entries" in value:

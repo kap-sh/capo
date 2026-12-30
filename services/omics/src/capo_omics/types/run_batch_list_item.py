@@ -38,25 +38,6 @@ class RunBatchListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RunBatchListItem) -> dict:
-    out: dict = {}
-    if "run_setting_id" in value:
-        out["runSettingId"] = value["run_setting_id"]
-    if "run_id" in value:
-        out["runId"] = value["run_id"]
-    if "run_internal_uuid" in value:
-        out["runInternalUuid"] = value["run_internal_uuid"]
-    if "run_arn" in value:
-        out["runArn"] = value["run_arn"]
-    if "submission_status" in value:
-        out["submissionStatus"] = value["submission_status"]
-    if "submission_failure_reason" in value:
-        out["submissionFailureReason"] = value["submission_failure_reason"]
-    if "submission_failure_message" in value:
-        out["submissionFailureMessage"] = value["submission_failure_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> RunBatchListItem:
     out: RunBatchListItem = {}  # type: ignore[typeddict-item]
     if data.get("runSettingId") is not None:

@@ -40,24 +40,3 @@ def serialize_aws_json_1_0(value: BillingFeatureFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> BillingFeatureFilter:
-    out: BillingFeatureFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_billing.types.billing_feature_filter_name
-
-        out["name"] = (
-            capo_billing.types.billing_feature_filter_name.deserialize_aws_json_1_0(
-                data["name"]
-            )
-        )
-    if data.get("value") is not None:
-        import capo_billing.types.billing_feature_filter_values
-
-        out["value"] = (
-            capo_billing.types.billing_feature_filter_values.deserialize_aws_json_1_0(
-                data["value"]
-            )
-        )
-    return out

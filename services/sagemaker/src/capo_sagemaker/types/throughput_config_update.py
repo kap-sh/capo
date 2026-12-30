@@ -38,20 +38,3 @@ def serialize_aws_json_1_1(value: ThroughputConfigUpdate) -> dict:
     if "provisioned_write_capacity_units" in value:
         out["ProvisionedWriteCapacityUnits"] = value["provisioned_write_capacity_units"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ThroughputConfigUpdate:
-    out: ThroughputConfigUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("ThroughputMode") is not None:
-        import capo_sagemaker.types.throughput_mode
-
-        out["throughput_mode"] = (
-            capo_sagemaker.types.throughput_mode.deserialize_aws_json_1_1(
-                data["ThroughputMode"]
-            )
-        )
-    if data.get("ProvisionedReadCapacityUnits") is not None:
-        out["provisioned_read_capacity_units"] = data["ProvisionedReadCapacityUnits"]
-    if data.get("ProvisionedWriteCapacityUnits") is not None:
-        out["provisioned_write_capacity_units"] = data["ProvisionedWriteCapacityUnits"]
-    return out

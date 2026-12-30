@@ -32,31 +32,6 @@ class DebugRuleEvaluationStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DebugRuleEvaluationStatus) -> dict:
-    out: dict = {}
-    if "rule_configuration_name" in value:
-        out["RuleConfigurationName"] = value["rule_configuration_name"]
-    if "rule_evaluation_job_arn" in value:
-        out["RuleEvaluationJobArn"] = value["rule_evaluation_job_arn"]
-    if "rule_evaluation_status" in value:
-        import capo_sagemaker.types.rule_evaluation_status
-
-        out["RuleEvaluationStatus"] = (
-            capo_sagemaker.types.rule_evaluation_status.serialize_aws_json_1_1(
-                value["rule_evaluation_status"]
-            )
-        )
-    if "status_details" in value:
-        out["StatusDetails"] = value["status_details"]
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DebugRuleEvaluationStatus:
     out: DebugRuleEvaluationStatus = {}  # type: ignore[typeddict-item]
     if data.get("RuleConfigurationName") is not None:

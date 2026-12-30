@@ -11,15 +11,6 @@ ListOfClientCertificate: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfClientCertificate) -> list:
-    import capo_api_gateway.types.client_certificate
-
-    out: list = []
-    for item in value:
-        out.append(capo_api_gateway.types.client_certificate.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListOfClientCertificate:
     import capo_api_gateway.types.client_certificate
 

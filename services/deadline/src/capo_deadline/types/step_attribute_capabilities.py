@@ -11,15 +11,6 @@ StepAttributeCapabilities: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepAttributeCapabilities) -> list:
-    import capo_deadline.types.step_attribute_capability
-
-    out: list = []
-    for item in value:
-        out.append(capo_deadline.types.step_attribute_capability.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> StepAttributeCapabilities:
     import capo_deadline.types.step_attribute_capability
 

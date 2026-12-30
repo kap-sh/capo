@@ -55,61 +55,6 @@ class DisableDNSViewOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisableDNSViewOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    import capo_route53globalresolver.types.dns_sec_validation_type
-
-    out["dnssecValidation"] = (
-        capo_route53globalresolver.types.dns_sec_validation_type.serialize_json(
-            value["dnssec_validation"]
-        )
-    )
-    import capo_route53globalresolver.types.edns_client_subnet_type
-
-    out["ednsClientSubnet"] = (
-        capo_route53globalresolver.types.edns_client_subnet_type.serialize_json(
-            value["edns_client_subnet"]
-        )
-    )
-    import capo_route53globalresolver.types.firewall_rules_fail_open_type
-
-    out["firewallRulesFailOpen"] = (
-        capo_route53globalresolver.types.firewall_rules_fail_open_type.serialize_json(
-            value["firewall_rules_fail_open"]
-        )
-    )
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["globalResolverId"] = value["global_resolver_id"]
-    import capo_route53globalresolver.types.iso8601_time_string
-
-    out["createdAt"] = (
-        capo_route53globalresolver.types.iso8601_time_string.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_route53globalresolver.types.iso8601_time_string
-
-    out["updatedAt"] = (
-        capo_route53globalresolver.types.iso8601_time_string.serialize_json(
-            value["updated_at"]
-        )
-    )
-    import capo_route53globalresolver.types.profile_resource_status
-
-    out["status"] = (
-        capo_route53globalresolver.types.profile_resource_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DisableDNSViewOutput:
     out: DisableDNSViewOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -16,12 +16,3 @@ class GetDependencyInsightsRequest(TypedDict, closed=True):
 def serialize_json(value: GetDependencyInsightsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDependencyInsightsRequest:
-    out: GetDependencyInsightsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    return out

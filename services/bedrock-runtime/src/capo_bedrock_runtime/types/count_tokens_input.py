@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_runtime.errors import SerializationError
 from capo_bedrock_runtime.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -51,32 +51,6 @@ def serialize_json(value: CountTokensInput) -> dict:
         }
     else:
         raise SerializationError("CountTokensInput: no variant present")
-
-
-def deserialize_json(data: dict) -> CountTokensInput:
-    if data.get("invokeModel") is not None:
-        import capo_bedrock_runtime.types.invoke_model_tokens_request
-
-        return {
-            "invokeModel": capo_bedrock_runtime.types.invoke_model_tokens_request.deserialize_json(
-                data["invokeModel"]
-            )
-        }
-    elif data.get("converse") is not None:
-        import capo_bedrock_runtime.types.converse_tokens_request
-
-        return {
-            "converse": capo_bedrock_runtime.types.converse_tokens_request.deserialize_json(
-                data["converse"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("CountTokensInput: no recognized variant key")
 
 
 def redact_sensitive(value: CountTokensInput) -> dict[str, Any]:

@@ -43,27 +43,6 @@ class UpdateServiceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateServiceResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "custom_domain_name" in value:
-        out["customDomainName"] = value["custom_domain_name"]
-    if "certificate_arn" in value:
-        out["certificateArn"] = value["certificate_arn"]
-    if "auth_type" in value:
-        out["authType"] = value["auth_type"]
-    if "idle_timeout_seconds" in value:
-        out["idleTimeoutSeconds"] = value["idle_timeout_seconds"]
-    if "max_request_duration_seconds" in value:
-        out["maxRequestDurationSeconds"] = value["max_request_duration_seconds"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateServiceResponse:
     out: UpdateServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

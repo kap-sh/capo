@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.image_id
@@ -41,24 +39,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> CreateStoreImageTaskRequest:
-    out: CreateStoreImageTaskRequest = {}  # type: ignore[typeddict-item]
-    child_image_id = el.find("ImageId")
-    if child_image_id is not None:
-        out["image_id"] = str(child_image_id.text or "")
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    child_s3_object_tags = el.find("S3ObjectTag")
-    if child_s3_object_tags is not None:
-        import capo_ec2.types.s3_object_tag_list
-
-        out["s3_object_tags"] = capo_ec2.types.s3_object_tag_list.deserialize_ec2_query(
-            child_s3_object_tags
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

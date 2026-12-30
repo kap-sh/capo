@@ -40,47 +40,6 @@ class GpuDeviceInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GpuDeviceInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "name" in value:
-        pairs.append((f"{key_prefix}Name", str(value["name"])))
-    if "manufacturer" in value:
-        pairs.append((f"{key_prefix}Manufacturer", str(value["manufacturer"])))
-    if "count" in value:
-        pairs.append((f"{key_prefix}Count", str(value["count"])))
-    if "logical_gpu_count" in value:
-        pairs.append((f"{key_prefix}LogicalGpuCount", str(value["logical_gpu_count"])))
-    if "gpu_partition_size" in value:
-        pairs.append(
-            (
-                f"{key_prefix}GpuPartitionSize",
-                (
-                    "NaN"
-                    if value["gpu_partition_size"] != value["gpu_partition_size"]
-                    else "Infinity"
-                    if value["gpu_partition_size"] == float("inf")
-                    else "-Infinity"
-                    if value["gpu_partition_size"] == float("-inf")
-                    else str(value["gpu_partition_size"])
-                ),
-            )
-        )
-    if "workloads" in value:
-        import capo_ec2.types.workloads_list
-
-        capo_ec2.types.workloads_list.serialize_ec2_query(
-            value["workloads"], pairs, f"{key_prefix}WorkloadSet"
-        )
-    if "memory_info" in value:
-        import capo_ec2.types.gpu_device_memory_info
-
-        capo_ec2.types.gpu_device_memory_info.serialize_ec2_query(
-            value["memory_info"], pairs, f"{key_prefix}MemoryInfo"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> GpuDeviceInfo:
     out: GpuDeviceInfo = {}  # type: ignore[typeddict-item]
     child_name = el.find("name")

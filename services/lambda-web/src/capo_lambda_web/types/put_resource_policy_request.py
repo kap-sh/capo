@@ -28,18 +28,3 @@ def serialize_json(value: PutResourcePolicyRequest) -> dict:
     if "revision_id" in value:
         out["RevisionId"] = value["revision_id"]
     return out
-
-
-def deserialize_json(data: dict) -> PutResourcePolicyRequest:
-    out: PutResourcePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("Policy") is not None:
-        out["policy"] = data["Policy"]
-    else:
-        out["policy"] = ""
-    if data.get("RevisionId") is not None:
-        out["revision_id"] = data["RevisionId"]
-    return out

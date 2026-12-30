@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: SortCriteria) -> list:
     for item in value:
         out.append(capo_glue.types.sort_criterion.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> SortCriteria:
-    import capo_glue.types.sort_criterion
-
-    out: SortCriteria = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_glue.types.sort_criterion.deserialize_aws_json_1_1(item))
-    return out

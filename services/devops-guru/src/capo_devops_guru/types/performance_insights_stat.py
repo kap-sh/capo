@@ -21,23 +21,6 @@ class PerformanceInsightsStat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerformanceInsightsStat) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "value" in value:
-        out["Value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PerformanceInsightsStat:
     out: PerformanceInsightsStat = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

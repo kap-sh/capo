@@ -11,15 +11,6 @@ CodeSnippetResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSnippetResultList) -> list:
-    import capo_inspector2.types.code_snippet_result
-
-    out: list = []
-    for item in value:
-        out.append(capo_inspector2.types.code_snippet_result.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CodeSnippetResultList:
     import capo_inspector2.types.code_snippet_result
 

@@ -21,19 +21,6 @@ class EvaluationFormAIVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormAIVersionSummary) -> dict:
-    out: dict = {}
-    out["AIVersionName"] = value["ai_version_name"]
-    import capo_connect.types.evaluation_form_ai_version_lifecycle
-
-    out["AIVersionLifecycle"] = (
-        capo_connect.types.evaluation_form_ai_version_lifecycle.serialize_json(
-            value["ai_version_lifecycle"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationFormAIVersionSummary:
     out: EvaluationFormAIVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("AIVersionName") is not None:

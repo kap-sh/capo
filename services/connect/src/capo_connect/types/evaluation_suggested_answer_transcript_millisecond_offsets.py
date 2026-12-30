@@ -14,14 +14,6 @@ class EvaluationSuggestedAnswerTranscriptMillisecondOffsets(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: EvaluationSuggestedAnswerTranscriptMillisecondOffsets,
-) -> dict:
-    out: dict = {}
-    out["BeginOffsetMillis"] = value.get("begin_offset_millis", 0)
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> EvaluationSuggestedAnswerTranscriptMillisecondOffsets:

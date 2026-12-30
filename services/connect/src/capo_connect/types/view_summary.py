@@ -29,27 +29,6 @@ class ViewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ViewSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_connect.types.view_type
-
-        out["Type"] = capo_connect.types.view_type.serialize_json(value["type"])
-    if "status" in value:
-        import capo_connect.types.view_status
-
-        out["Status"] = capo_connect.types.view_status.serialize_json(value["status"])
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> ViewSummary:
     out: ViewSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

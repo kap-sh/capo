@@ -37,29 +37,6 @@ class ListInventoryEntriesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInventoryEntriesResult) -> dict:
-    out: dict = {}
-    if "type_name" in value:
-        out["TypeName"] = value["type_name"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "schema_version" in value:
-        out["SchemaVersion"] = value["schema_version"]
-    if "capture_time" in value:
-        out["CaptureTime"] = value["capture_time"]
-    if "entries" in value:
-        import capo_ssm.types.inventory_item_entry_list
-
-        out["Entries"] = (
-            capo_ssm.types.inventory_item_entry_list.serialize_aws_json_1_1(
-                value["entries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListInventoryEntriesResult:
     out: ListInventoryEntriesResult = {}  # type: ignore[typeddict-item]
     if data.get("TypeName") is not None:

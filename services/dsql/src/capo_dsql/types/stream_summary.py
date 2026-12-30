@@ -26,22 +26,6 @@ class StreamSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamSummary) -> dict:
-    out: dict = {}
-    out["clusterIdentifier"] = value["cluster_identifier"]
-    out["streamIdentifier"] = value["stream_identifier"]
-    out["arn"] = value["arn"]
-    import capo_dsql.types.stream_creation_time
-
-    out["creationTime"] = capo_dsql.types.stream_creation_time.serialize_json(
-        value["creation_time"]
-    )
-    import capo_dsql.types.stream_status
-
-    out["status"] = capo_dsql.types.stream_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> StreamSummary:
     out: StreamSummary = {}  # type: ignore[typeddict-item]
     if data.get("clusterIdentifier") is not None:

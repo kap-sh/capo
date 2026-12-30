@@ -24,29 +24,6 @@ class CoreNetworkSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreNetworkSegment) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "edge_locations" in value:
-        import capo_networkmanager.types.external_region_code_list
-
-        out["EdgeLocations"] = (
-            capo_networkmanager.types.external_region_code_list.serialize_json(
-                value["edge_locations"]
-            )
-        )
-    if "shared_segments" in value:
-        import capo_networkmanager.types.constrained_string_list
-
-        out["SharedSegments"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
-                value["shared_segments"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CoreNetworkSegment:
     out: CoreNetworkSegment = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

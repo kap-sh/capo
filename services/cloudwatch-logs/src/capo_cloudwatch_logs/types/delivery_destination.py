@@ -37,47 +37,6 @@ class DeliveryDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeliveryDestination) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "delivery_destination_type" in value:
-        import capo_cloudwatch_logs.types.delivery_destination_type
-
-        out["deliveryDestinationType"] = (
-            capo_cloudwatch_logs.types.delivery_destination_type.serialize_aws_json_1_1(
-                value["delivery_destination_type"]
-            )
-        )
-    if "output_format" in value:
-        import capo_cloudwatch_logs.types.output_format
-
-        out["outputFormat"] = (
-            capo_cloudwatch_logs.types.output_format.serialize_aws_json_1_1(
-                value["output_format"]
-            )
-        )
-    if "delivery_destination_configuration" in value:
-        import capo_cloudwatch_logs.types.delivery_destination_configuration
-
-        out["deliveryDestinationConfiguration"] = (
-            capo_cloudwatch_logs.types.delivery_destination_configuration.serialize_aws_json_1_1(
-                value["delivery_destination_configuration"]
-            )
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "tags" in value:
-        import capo_cloudwatch_logs.types.tags
-
-        out["tags"] = capo_cloudwatch_logs.types.tags.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeliveryDestination:
     out: DeliveryDestination = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

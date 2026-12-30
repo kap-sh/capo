@@ -28,39 +28,6 @@ class BucketStatisticsBySensitivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BucketStatisticsBySensitivity) -> dict:
-    out: dict = {}
-    if "classification_error" in value:
-        import capo_macie2.types.sensitivity_aggregations
-
-        out["classificationError"] = (
-            capo_macie2.types.sensitivity_aggregations.serialize_json(
-                value["classification_error"]
-            )
-        )
-    if "not_classified" in value:
-        import capo_macie2.types.sensitivity_aggregations
-
-        out["notClassified"] = (
-            capo_macie2.types.sensitivity_aggregations.serialize_json(
-                value["not_classified"]
-            )
-        )
-    if "not_sensitive" in value:
-        import capo_macie2.types.sensitivity_aggregations
-
-        out["notSensitive"] = capo_macie2.types.sensitivity_aggregations.serialize_json(
-            value["not_sensitive"]
-        )
-    if "sensitive" in value:
-        import capo_macie2.types.sensitivity_aggregations
-
-        out["sensitive"] = capo_macie2.types.sensitivity_aggregations.serialize_json(
-            value["sensitive"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BucketStatisticsBySensitivity:
     out: BucketStatisticsBySensitivity = {}  # type: ignore[typeddict-item]
     if data.get("classificationError") is not None:

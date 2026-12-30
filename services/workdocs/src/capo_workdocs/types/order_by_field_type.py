@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.workdocs#OrderByFieldType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 OrderByFieldType: TypeAlias = Literal[
     "RELEVANCE",
@@ -14,7 +14,3 @@ OrderByFieldType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: OrderByFieldType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> OrderByFieldType:
-    return cast(OrderByFieldType, data)

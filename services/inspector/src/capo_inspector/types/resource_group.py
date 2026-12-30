@@ -20,22 +20,6 @@ class ResourceGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceGroup) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    import capo_inspector.types.resource_group_tags
-
-    out["tags"] = capo_inspector.types.resource_group_tags.serialize_aws_json_1_1(
-        value["tags"]
-    )
-    import capo_inspector.types.timestamp
-
-    out["createdAt"] = capo_inspector.types.timestamp.serialize_aws_json_1_1(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceGroup:
     out: ResourceGroup = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

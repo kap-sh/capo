@@ -24,31 +24,6 @@ class PolicyStatement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyStatement) -> dict:
-    out: dict = {}
-    if "effect" in value:
-        out["Effect"] = value["effect"]
-    if "principal" in value:
-        import capo_signin.types.principal
-
-        out["Principal"] = capo_signin.types.principal.serialize_json(
-            value["principal"]
-        )
-    if "action" in value:
-        import capo_signin.types.policy_actions
-
-        out["Action"] = capo_signin.types.policy_actions.serialize_json(value["action"])
-    if "resource" in value:
-        out["Resource"] = value["resource"]
-    if "condition" in value:
-        import capo_signin.types.condition_block
-
-        out["Condition"] = capo_signin.types.condition_block.serialize_json(
-            value["condition"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyStatement:
     out: PolicyStatement = {}  # type: ignore[typeddict-item]
     if data.get("Effect") is not None:

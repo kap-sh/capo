@@ -10,12 +10,6 @@ class DeleteSMSSandboxPhoneNumberResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeleteSMSSandboxPhoneNumberResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pass
-
-
 def deserialize_query(el: Element) -> DeleteSMSSandboxPhoneNumberResult:
     out: DeleteSMSSandboxPhoneNumberResult = {}  # type: ignore[typeddict-item]
     return out

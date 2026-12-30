@@ -22,27 +22,6 @@ class Step(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Step) -> dict:
-    out: dict = {}
-    if "expiry" in value:
-        import capo_connect.types.expiry
-
-        out["Expiry"] = capo_connect.types.expiry.serialize_json(value["expiry"])
-    if "expression" in value:
-        import capo_connect.types.expression
-
-        out["Expression"] = capo_connect.types.expression.serialize_json(
-            value["expression"]
-        )
-    if "status" in value:
-        import capo_connect.types.routing_criteria_step_status
-
-        out["Status"] = capo_connect.types.routing_criteria_step_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Step:
     out: Step = {}  # type: ignore[typeddict-item]
     if data.get("Expiry") is not None:

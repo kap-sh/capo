@@ -30,30 +30,6 @@ class ProtectConfigurationRuleSetNumberOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProtectConfigurationRuleSetNumberOverride) -> dict:
-    out: dict = {}
-    out["DestinationPhoneNumber"] = value["destination_phone_number"]
-    import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = (
-        capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_timestamp"]
-        )
-    )
-    out["Action"] = value["action"]
-    if "iso_country_code" in value:
-        out["IsoCountryCode"] = value["iso_country_code"]
-    if "expiration_timestamp" in value:
-        import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-        out["ExpirationTimestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["expiration_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ProtectConfigurationRuleSetNumberOverride:
     out: ProtectConfigurationRuleSetNumberOverride = {}  # type: ignore[typeddict-item]
     if data.get("DestinationPhoneNumber") is not None:

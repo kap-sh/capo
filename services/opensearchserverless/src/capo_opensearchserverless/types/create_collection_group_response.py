@@ -16,19 +16,6 @@ class CreateCollectionGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateCollectionGroupResponse) -> dict:
-    out: dict = {}
-    if "create_collection_group_detail" in value:
-        import capo_opensearchserverless.types.create_collection_group_detail
-
-        out["createCollectionGroupDetail"] = (
-            capo_opensearchserverless.types.create_collection_group_detail.serialize_aws_json_1_0(
-                value["create_collection_group_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateCollectionGroupResponse:
     out: CreateCollectionGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("createCollectionGroupDetail") is not None:

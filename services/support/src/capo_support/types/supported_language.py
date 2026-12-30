@@ -20,17 +20,6 @@ class SupportedLanguage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SupportedLanguage) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["code"] = value["code"]
-    if "language" in value:
-        out["language"] = value["language"]
-    if "display" in value:
-        out["display"] = value["display"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SupportedLanguage:
     out: SupportedLanguage = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

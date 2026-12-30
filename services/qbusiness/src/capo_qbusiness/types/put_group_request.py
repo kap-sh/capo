@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_qbusiness.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_qbusiness.types.application_id
     import capo_qbusiness.types.data_source_id
@@ -48,45 +46,4 @@ def serialize_json(value: PutGroupRequest) -> dict:
     )
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
-    return out
-
-
-def deserialize_json(data: dict) -> PutGroupRequest:
-    out: PutGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("indexId") is not None:
-        out["index_id"] = data["indexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("groupName") is not None:
-        out["group_name"] = data["groupName"]
-    else:
-        out["group_name"] = ""
-    if data.get("dataSourceId") is not None:
-        out["data_source_id"] = data["dataSourceId"]
-    if data.get("type") is not None:
-        import capo_qbusiness.types.membership_type
-
-        out["type"] = capo_qbusiness.types.membership_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_qbusiness.types.membership_type.MembershipType", ""
-        )
-    if data.get("groupMembers") is not None:
-        import capo_qbusiness.types.group_members
-
-        out["group_members"] = capo_qbusiness.types.group_members.deserialize_json(
-            data["groupMembers"]
-        )
-    else:
-        raise DeserializationError("PutGroupRequest.group_members required")
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
     return out

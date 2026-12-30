@@ -17,15 +17,6 @@ class UserIdentityInfoLite(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserIdentityInfoLite) -> dict:
-    out: dict = {}
-    if "first_name" in value:
-        out["FirstName"] = value["first_name"]
-    if "last_name" in value:
-        out["LastName"] = value["last_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> UserIdentityInfoLite:
     out: UserIdentityInfoLite = {}  # type: ignore[typeddict-item]
     if data.get("FirstName") is not None:

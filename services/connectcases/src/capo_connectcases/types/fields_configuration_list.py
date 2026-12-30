@@ -18,14 +18,3 @@ def serialize_json(value: FieldsConfigurationList) -> list:
     for item in value:
         out.append(capo_connectcases.types.fields_configuration.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> FieldsConfigurationList:
-    import capo_connectcases.types.fields_configuration
-
-    out: FieldsConfigurationList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connectcases.types.fields_configuration.deserialize_json(item))
-    return out

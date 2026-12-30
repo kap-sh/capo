@@ -17,18 +17,6 @@ class ListActivitiesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListActivitiesOutput) -> dict:
-    out: dict = {}
-    import capo_sfn.types.activity_list
-
-    out["activities"] = capo_sfn.types.activity_list.serialize_aws_json_1_0(
-        value["activities"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListActivitiesOutput:
     out: ListActivitiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("activities") is not None:

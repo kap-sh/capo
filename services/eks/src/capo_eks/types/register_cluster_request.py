@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_eks.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_eks.types.cluster_name
     import capo_eks.types.connector_config_request
@@ -39,29 +37,4 @@ def serialize_json(value: RegisterClusterRequest) -> dict:
         import capo_eks.types.tag_map
 
         out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> RegisterClusterRequest:
-    out: RegisterClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("connectorConfig") is not None:
-        import capo_eks.types.connector_config_request
-
-        out["connector_config"] = (
-            capo_eks.types.connector_config_request.deserialize_json(
-                data["connectorConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("RegisterClusterRequest.connector_config required")
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("tags") is not None:
-        import capo_eks.types.tag_map
-
-        out["tags"] = capo_eks.types.tag_map.deserialize_json(data["tags"])
     return out

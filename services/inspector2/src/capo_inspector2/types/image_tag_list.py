@@ -9,9 +9,5 @@ ImageTagList: TypeAlias = list["capo_inspector2.types.non_empty_string.NonEmptyS
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageTagList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> ImageTagList:
     return [item for item in data if item is not None]

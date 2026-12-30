@@ -27,18 +27,3 @@ def serialize_json(value: UpdateUserHierarchyRequest) -> dict:
     if "hierarchy_group_id" in value:
         out["HierarchyGroupId"] = value["hierarchy_group_id"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateUserHierarchyRequest:
-    out: UpdateUserHierarchyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HierarchyGroupId") is not None:
-        out["hierarchy_group_id"] = data["HierarchyGroupId"]
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    return out

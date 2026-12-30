@@ -27,16 +27,3 @@ def serialize_json(value: ConfigurationOverrides) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ConfigurationOverrides:
-    out: ConfigurationOverrides = {}  # type: ignore[typeddict-item]
-    if data.get("Tracking") is not None:
-        import capo_sesv2.types.tracking_configuration_overrides
-
-        out["tracking"] = (
-            capo_sesv2.types.tracking_configuration_overrides.deserialize_json(
-                data["Tracking"]
-            )
-        )
-    return out

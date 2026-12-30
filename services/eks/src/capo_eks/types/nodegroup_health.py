@@ -14,15 +14,6 @@ class NodegroupHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodegroupHealth) -> dict:
-    out: dict = {}
-    if "issues" in value:
-        import capo_eks.types.issue_list
-
-        out["issues"] = capo_eks.types.issue_list.serialize_json(value["issues"])
-    return out
-
-
 def deserialize_json(data: dict) -> NodegroupHealth:
     out: NodegroupHealth = {}  # type: ignore[typeddict-item]
     if data.get("issues") is not None:

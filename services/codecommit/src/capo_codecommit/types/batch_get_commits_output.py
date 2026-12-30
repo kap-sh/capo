@@ -19,27 +19,6 @@ class BatchGetCommitsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetCommitsOutput) -> dict:
-    out: dict = {}
-    if "commits" in value:
-        import capo_codecommit.types.commit_objects_list
-
-        out["commits"] = (
-            capo_codecommit.types.commit_objects_list.serialize_aws_json_1_1(
-                value["commits"]
-            )
-        )
-    if "errors" in value:
-        import capo_codecommit.types.batch_get_commits_errors_list
-
-        out["errors"] = (
-            capo_codecommit.types.batch_get_commits_errors_list.serialize_aws_json_1_1(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetCommitsOutput:
     out: BatchGetCommitsOutput = {}  # type: ignore[typeddict-item]
     if data.get("commits") is not None:

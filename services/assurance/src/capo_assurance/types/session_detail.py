@@ -14,12 +14,6 @@ class SessionDetail(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SessionDetail) -> dict:
-    out: dict = {}
-    out["sessionId"] = value["session_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SessionDetail:
     out: SessionDetail = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

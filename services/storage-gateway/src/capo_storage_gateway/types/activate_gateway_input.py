@@ -58,36 +58,3 @@ def serialize_aws_json_1_1(value: ActivateGatewayInput) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ActivateGatewayInput:
-    out: ActivateGatewayInput = {}  # type: ignore[typeddict-item]
-    if data.get("ActivationKey") is not None:
-        out["activation_key"] = data["ActivationKey"]
-    else:
-        out["activation_key"] = ""
-    if data.get("GatewayName") is not None:
-        out["gateway_name"] = data["GatewayName"]
-    else:
-        out["gateway_name"] = ""
-    if data.get("GatewayTimezone") is not None:
-        out["gateway_timezone"] = data["GatewayTimezone"]
-    else:
-        out["gateway_timezone"] = ""
-    if data.get("GatewayRegion") is not None:
-        out["gateway_region"] = data["GatewayRegion"]
-    else:
-        out["gateway_region"] = ""
-    if data.get("GatewayType") is not None:
-        out["gateway_type"] = data["GatewayType"]
-    if data.get("TapeDriveType") is not None:
-        out["tape_drive_type"] = data["TapeDriveType"]
-    if data.get("MediumChangerType") is not None:
-        out["medium_changer_type"] = data["MediumChangerType"]
-    if data.get("Tags") is not None:
-        import capo_storage_gateway.types.tags
-
-        out["tags"] = capo_storage_gateway.types.tags.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

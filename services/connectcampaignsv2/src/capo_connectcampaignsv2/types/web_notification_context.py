@@ -22,12 +22,3 @@ def serialize_json(value: WebNotificationContext) -> dict:
     if "browser_id" in value:
         out["browserId"] = value["browser_id"]
     return out
-
-
-def deserialize_json(data: dict) -> WebNotificationContext:
-    out: WebNotificationContext = {}  # type: ignore[typeddict-item]
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    if data.get("browserId") is not None:
-        out["browser_id"] = data["browserId"]
-    return out

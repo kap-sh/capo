@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteLicenseRequest) -> dict:
     out["LicenseArn"] = value["license_arn"]
     out["SourceVersion"] = value["source_version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteLicenseRequest:
-    out: DeleteLicenseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LicenseArn") is not None:
-        out["license_arn"] = data["LicenseArn"]
-    else:
-        out["license_arn"] = ""
-    if data.get("SourceVersion") is not None:
-        out["source_version"] = data["SourceVersion"]
-    else:
-        out["source_version"] = ""
-    return out

@@ -19,25 +19,6 @@ class BatchDisassociateAssessmentReportEvidenceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDisassociateAssessmentReportEvidenceResponse) -> dict:
-    out: dict = {}
-    if "evidence_ids" in value:
-        import capo_auditmanager.types.evidence_ids
-
-        out["evidenceIds"] = capo_auditmanager.types.evidence_ids.serialize_json(
-            value["evidence_ids"]
-        )
-    if "errors" in value:
-        import capo_auditmanager.types.assessment_report_evidence_errors
-
-        out["errors"] = (
-            capo_auditmanager.types.assessment_report_evidence_errors.serialize_json(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDisassociateAssessmentReportEvidenceResponse:
     out: BatchDisassociateAssessmentReportEvidenceResponse = {}  # type: ignore[typeddict-item]
     if data.get("evidenceIds") is not None:

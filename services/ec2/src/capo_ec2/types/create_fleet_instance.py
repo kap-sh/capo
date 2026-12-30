@@ -43,52 +43,6 @@ class CreateFleetInstance(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateFleetInstance, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "launch_template_and_overrides" in value:
-        import capo_ec2.types.launch_template_and_overrides_response
-
-        capo_ec2.types.launch_template_and_overrides_response.serialize_ec2_query(
-            value["launch_template_and_overrides"],
-            pairs,
-            f"{key_prefix}LaunchTemplateAndOverrides",
-        )
-    if "lifecycle" in value:
-        import capo_ec2.types.instance_lifecycle
-
-        capo_ec2.types.instance_lifecycle.serialize_ec2_query(
-            value["lifecycle"], pairs, f"{key_prefix}Lifecycle"
-        )
-    if "instance_ids" in value:
-        import capo_ec2.types.instance_ids_set
-
-        capo_ec2.types.instance_ids_set.serialize_ec2_query(
-            value["instance_ids"], pairs, f"{key_prefix}InstanceIds"
-        )
-    if "instance_type" in value:
-        import capo_ec2.types.instance_type
-
-        capo_ec2.types.instance_type.serialize_ec2_query(
-            value["instance_type"], pairs, f"{key_prefix}InstanceType"
-        )
-    if "platform" in value:
-        import capo_ec2.types.platform_values
-
-        capo_ec2.types.platform_values.serialize_ec2_query(
-            value["platform"], pairs, f"{key_prefix}Platform"
-        )
-    if "availability_zone_id" in value:
-        pairs.append(
-            (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
-        )
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "subnet_id" in value:
-        pairs.append((f"{key_prefix}SubnetId", str(value["subnet_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> CreateFleetInstance:
     out: CreateFleetInstance = {}  # type: ignore[typeddict-item]
     child_launch_template_and_overrides = el.find("launchTemplateAndOverrides")

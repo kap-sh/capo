@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: PutAccountSettingsRequest) -> dict:
         value["settings"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PutAccountSettingsRequest:
-    out: PutAccountSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("settings") is not None:
-        import capo_evs.types.account_setting_list
-
-        out["settings"] = capo_evs.types.account_setting_list.deserialize_aws_json_1_0(
-            data["settings"]
-        )
-    else:
-        out["settings"] = []
-    return out

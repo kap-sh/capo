@@ -26,31 +26,6 @@ class KnowledgeBaseRefreshScheduleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseRefreshScheduleSummary) -> dict:
-    out: dict = {}
-    out["ScheduleId"] = value["schedule_id"]
-    import capo_quicksight.types.knowledge_base_refresh_frequency
-
-    out["ScheduleFrequency"] = (
-        capo_quicksight.types.knowledge_base_refresh_frequency.serialize_json(
-            value["schedule_frequency"]
-        )
-    )
-    if "start_time" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["StartTime"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "state" in value:
-        import capo_quicksight.types.schedule_state
-
-        out["State"] = capo_quicksight.types.schedule_state.serialize_json(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KnowledgeBaseRefreshScheduleSummary:
     out: KnowledgeBaseRefreshScheduleSummary = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleId") is not None:

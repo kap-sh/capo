@@ -16,19 +16,6 @@ class DeleteDeploymentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDeploymentOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_launch_wizard.types.deployment_status
-
-        out["status"] = capo_launch_wizard.types.deployment_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteDeploymentOutput:
     out: DeleteDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -65,53 +65,6 @@ def serialize_json(value: CreateBlueprintRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateBlueprintRequest:
-    out: CreateBlueprintRequest = {}  # type: ignore[typeddict-item]
-    if data.get("blueprintName") is not None:
-        out["blueprint_name"] = data["blueprintName"]
-    else:
-        out["blueprint_name"] = ""
-    if data.get("type") is not None:
-        import capo_bedrock_data_automation.types.type
-
-        out["type"] = capo_bedrock_data_automation.types.type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_bedrock_data_automation.types.type.Type", "")
-    if data.get("blueprintStage") is not None:
-        import capo_bedrock_data_automation.types.blueprint_stage
-
-        out["blueprint_stage"] = (
-            capo_bedrock_data_automation.types.blueprint_stage.deserialize_json(
-                data["blueprintStage"]
-            )
-        )
-    if data.get("schema") is not None:
-        out["schema"] = data["schema"]
-    else:
-        out["schema"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("encryptionConfiguration") is not None:
-        import capo_bedrock_data_automation.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_bedrock_data_automation.types.encryption_configuration.deserialize_json(
-                data["encryptionConfiguration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_bedrock_data_automation.types.tag_list
-
-        out["tags"] = capo_bedrock_data_automation.types.tag_list.deserialize_json(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateBlueprintRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "blueprint_name" in value:

@@ -28,38 +28,6 @@ class SamplingTargetDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamplingTargetDocument) -> dict:
-    out: dict = {}
-    if "rule_name" in value:
-        out["RuleName"] = value["rule_name"]
-    out["FixedRate"] = (
-        "NaN"
-        if value.get("fixed_rate", 0) != value.get("fixed_rate", 0)
-        else "Infinity"
-        if value.get("fixed_rate", 0) == float("inf")
-        else "-Infinity"
-        if value.get("fixed_rate", 0) == float("-inf")
-        else value.get("fixed_rate", 0)
-    )
-    if "reservoir_quota" in value:
-        out["ReservoirQuota"] = value["reservoir_quota"]
-    if "reservoir_quota_ttl" in value:
-        import capo_xray.types.timestamp
-
-        out["ReservoirQuotaTTL"] = capo_xray.types.timestamp.serialize_json(
-            value["reservoir_quota_ttl"]
-        )
-    if "interval" in value:
-        out["Interval"] = value["interval"]
-    if "sampling_boost" in value:
-        import capo_xray.types.sampling_boost
-
-        out["SamplingBoost"] = capo_xray.types.sampling_boost.serialize_json(
-            value["sampling_boost"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SamplingTargetDocument:
     out: SamplingTargetDocument = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:

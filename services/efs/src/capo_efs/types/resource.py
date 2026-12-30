@@ -10,9 +10,5 @@ Resource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resource) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> Resource:
     return cast(Resource, data)

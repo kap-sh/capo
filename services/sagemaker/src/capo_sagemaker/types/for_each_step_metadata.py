@@ -30,35 +30,6 @@ class ForEachStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ForEachStepMetadata) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_sagemaker.types.for_each_status
-
-        out["Status"] = capo_sagemaker.types.for_each_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "input_item_count" in value:
-        out["InputItemCount"] = value["input_item_count"]
-    if "total_step_count" in value:
-        out["TotalStepCount"] = value["total_step_count"]
-    if "succeeded_step_count" in value:
-        out["SucceededStepCount"] = value["succeeded_step_count"]
-    if "failed_step_count" in value:
-        out["FailedStepCount"] = value["failed_step_count"]
-    if "stopped_step_count" in value:
-        out["StoppedStepCount"] = value["stopped_step_count"]
-    if "selector" in value:
-        import capo_sagemaker.types.for_each_selector_result
-
-        out["Selector"] = (
-            capo_sagemaker.types.for_each_selector_result.serialize_aws_json_1_1(
-                value["selector"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ForEachStepMetadata:
     out: ForEachStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

@@ -18,14 +18,3 @@ def serialize_cbor(value: OntologyReferenceList) -> list:
     for item in value:
         out.append(capo_context.types.ontology_reference.serialize_cbor(item))
     return out
-
-
-def deserialize_cbor(data: list) -> OntologyReferenceList:
-    import capo_context.types.ontology_reference
-
-    out: OntologyReferenceList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_context.types.ontology_reference.deserialize_cbor(item))
-    return out

@@ -30,39 +30,6 @@ class BlueprintSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlueprintSummary) -> dict:
-    out: dict = {}
-    out["blueprintArn"] = value["blueprint_arn"]
-    if "blueprint_version" in value:
-        out["blueprintVersion"] = value["blueprint_version"]
-    if "blueprint_stage" in value:
-        import capo_bedrock_data_automation.types.blueprint_stage
-
-        out["blueprintStage"] = (
-            capo_bedrock_data_automation.types.blueprint_stage.serialize_json(
-                value["blueprint_stage"]
-            )
-        )
-    if "blueprint_name" in value:
-        out["blueprintName"] = value["blueprint_name"]
-    import capo_bedrock_data_automation.types.date_timestamp
-
-    out["creationTime"] = (
-        capo_bedrock_data_automation.types.date_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    )
-    if "last_modified_time" in value:
-        import capo_bedrock_data_automation.types.date_timestamp
-
-        out["lastModifiedTime"] = (
-            capo_bedrock_data_automation.types.date_timestamp.serialize_json(
-                value["last_modified_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BlueprintSummary:
     out: BlueprintSummary = {}  # type: ignore[typeddict-item]
     if data.get("blueprintArn") is not None:

@@ -12,9 +12,5 @@ ProposalStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProposalStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ProposalStatus:
     return cast(ProposalStatus, data)

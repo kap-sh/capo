@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_applicationcostprofiler.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_applicationcostprofiler.types.source_s3_location
 
@@ -27,21 +25,4 @@ def serialize_json(value: ImportApplicationUsageRequest) -> dict:
             value["source_s3_location"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> ImportApplicationUsageRequest:
-    out: ImportApplicationUsageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceS3Location") is not None:
-        import capo_applicationcostprofiler.types.source_s3_location
-
-        out["source_s3_location"] = (
-            capo_applicationcostprofiler.types.source_s3_location.deserialize_json(
-                data["sourceS3Location"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ImportApplicationUsageRequest.source_s3_location required"
-        )
     return out

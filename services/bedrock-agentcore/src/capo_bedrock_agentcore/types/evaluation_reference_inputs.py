@@ -20,18 +20,3 @@ def serialize_json(value: EvaluationReferenceInputs) -> list:
             capo_bedrock_agentcore.types.evaluation_reference_input.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> EvaluationReferenceInputs:
-    import capo_bedrock_agentcore.types.evaluation_reference_input
-
-    out: EvaluationReferenceInputs = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agentcore.types.evaluation_reference_input.deserialize_json(
-                item
-            )
-        )
-    return out

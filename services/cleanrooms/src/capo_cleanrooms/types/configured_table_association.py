@@ -54,47 +54,6 @@ class ConfiguredTableAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfiguredTableAssociation) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["id"] = value["id"]
-    out["configuredTableId"] = value["configured_table_id"]
-    out["configuredTableArn"] = value["configured_table_arn"]
-    out["membershipId"] = value["membership_id"]
-    out["membershipArn"] = value["membership_arn"]
-    out["roleArn"] = value["role_arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "analysis_rule_types" in value:
-        import capo_cleanrooms.types.configured_table_association_analysis_rule_type_list
-
-        out["analysisRuleTypes"] = (
-            capo_cleanrooms.types.configured_table_association_analysis_rule_type_list.serialize_json(
-                value["analysis_rule_types"]
-            )
-        )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    if "child_resources" in value:
-        import capo_cleanrooms.types.child_resource_list
-
-        out["childResources"] = (
-            capo_cleanrooms.types.child_resource_list.serialize_json(
-                value["child_resources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfiguredTableAssociation:
     out: ConfiguredTableAssociation = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

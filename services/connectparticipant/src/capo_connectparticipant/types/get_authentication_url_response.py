@@ -16,13 +16,6 @@ class GetAuthenticationUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAuthenticationUrlResponse) -> dict:
-    out: dict = {}
-    if "authentication_url" in value:
-        out["AuthenticationUrl"] = value["authentication_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetAuthenticationUrlResponse:
     out: GetAuthenticationUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationUrl") is not None:

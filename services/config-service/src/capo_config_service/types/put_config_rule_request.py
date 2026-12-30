@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_config_service.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_config_service.types.config_rule
     import capo_config_service.types.tags_list
@@ -31,26 +29,5 @@ def serialize_aws_json_1_1(value: PutConfigRuleRequest) -> dict:
 
         out["Tags"] = capo_config_service.types.tags_list.serialize_aws_json_1_1(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutConfigRuleRequest:
-    out: PutConfigRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigRule") is not None:
-        import capo_config_service.types.config_rule
-
-        out["config_rule"] = (
-            capo_config_service.types.config_rule.deserialize_aws_json_1_1(
-                data["ConfigRule"]
-            )
-        )
-    else:
-        raise DeserializationError("PutConfigRuleRequest.config_rule required")
-    if data.get("Tags") is not None:
-        import capo_config_service.types.tags_list
-
-        out["tags"] = capo_config_service.types.tags_list.deserialize_aws_json_1_1(
-            data["Tags"]
         )
     return out

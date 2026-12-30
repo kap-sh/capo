@@ -19,23 +19,6 @@ class DescribeRepositoryAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRepositoryAssociationResponse) -> dict:
-    out: dict = {}
-    if "repository_association" in value:
-        import capo_codeguru_reviewer.types.repository_association
-
-        out["RepositoryAssociation"] = (
-            capo_codeguru_reviewer.types.repository_association.serialize_json(
-                value["repository_association"]
-            )
-        )
-    if "tags" in value:
-        import capo_codeguru_reviewer.types.tag_map
-
-        out["Tags"] = capo_codeguru_reviewer.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeRepositoryAssociationResponse:
     out: DescribeRepositoryAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryAssociation") is not None:

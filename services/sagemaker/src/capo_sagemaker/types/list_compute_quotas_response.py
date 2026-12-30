@@ -19,21 +19,6 @@ class ListComputeQuotasResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListComputeQuotasResponse) -> dict:
-    out: dict = {}
-    if "compute_quota_summaries" in value:
-        import capo_sagemaker.types.compute_quota_summary_list
-
-        out["ComputeQuotaSummaries"] = (
-            capo_sagemaker.types.compute_quota_summary_list.serialize_aws_json_1_1(
-                value["compute_quota_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListComputeQuotasResponse:
     out: ListComputeQuotasResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComputeQuotaSummaries") is not None:

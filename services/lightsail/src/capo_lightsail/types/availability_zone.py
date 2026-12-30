@@ -16,15 +16,6 @@ class AvailabilityZone(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AvailabilityZone) -> dict:
-    out: dict = {}
-    if "zone_name" in value:
-        out["zoneName"] = value["zone_name"]
-    if "state" in value:
-        out["state"] = value["state"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AvailabilityZone:
     out: AvailabilityZone = {}  # type: ignore[typeddict-item]
     if data.get("zoneName") is not None:

@@ -21,20 +21,6 @@ class VpcPeeringConnectionStateReason(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VpcPeeringConnectionStateReason, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "code" in value:
-        import capo_ec2.types.vpc_peering_connection_state_reason_code
-
-        capo_ec2.types.vpc_peering_connection_state_reason_code.serialize_ec2_query(
-            value["code"], pairs, f"{key_prefix}Code"
-        )
-    if "message" in value:
-        pairs.append((f"{key_prefix}Message", str(value["message"])))
-
-
 def deserialize_ec2_query(el: Element) -> VpcPeeringConnectionStateReason:
     out: VpcPeeringConnectionStateReason = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")

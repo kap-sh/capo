@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_forecast.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_forecast.types.arn
     import capo_forecast.types.data_destination
@@ -42,39 +40,6 @@ def serialize_aws_json_1_1(value: CreatePredictorBacktestExportJobRequest) -> di
         out["Tags"] = capo_forecast.types.tags.serialize_aws_json_1_1(value["tags"])
     if "format" in value:
         out["Format"] = value["format"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreatePredictorBacktestExportJobRequest:
-    out: CreatePredictorBacktestExportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PredictorBacktestExportJobName") is not None:
-        out["predictor_backtest_export_job_name"] = data[
-            "PredictorBacktestExportJobName"
-        ]
-    else:
-        out["predictor_backtest_export_job_name"] = ""
-    if data.get("PredictorArn") is not None:
-        out["predictor_arn"] = data["PredictorArn"]
-    else:
-        out["predictor_arn"] = ""
-    if data.get("Destination") is not None:
-        import capo_forecast.types.data_destination
-
-        out["destination"] = (
-            capo_forecast.types.data_destination.deserialize_aws_json_1_1(
-                data["Destination"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreatePredictorBacktestExportJobRequest.destination required"
-        )
-    if data.get("Tags") is not None:
-        import capo_forecast.types.tags
-
-        out["tags"] = capo_forecast.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("Format") is not None:
-        out["format"] = data["Format"]
     return out
 
 

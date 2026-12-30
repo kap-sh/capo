@@ -66,45 +66,6 @@ class UltraServer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UltraServer) -> dict:
-    out: dict = {}
-    if "ultra_server_id" in value:
-        out["UltraServerId"] = value["ultra_server_id"]
-    if "ultra_server_type" in value:
-        out["UltraServerType"] = value["ultra_server_type"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "instance_type" in value:
-        import capo_sagemaker.types.reserved_capacity_instance_type
-
-        out["InstanceType"] = (
-            capo_sagemaker.types.reserved_capacity_instance_type.serialize_aws_json_1_1(
-                value["instance_type"]
-            )
-        )
-    if "total_instance_count" in value:
-        out["TotalInstanceCount"] = value["total_instance_count"]
-    if "configured_spare_instance_count" in value:
-        out["ConfiguredSpareInstanceCount"] = value["configured_spare_instance_count"]
-    if "available_instance_count" in value:
-        out["AvailableInstanceCount"] = value["available_instance_count"]
-    if "in_use_instance_count" in value:
-        out["InUseInstanceCount"] = value["in_use_instance_count"]
-    if "available_spare_instance_count" in value:
-        out["AvailableSpareInstanceCount"] = value["available_spare_instance_count"]
-    if "unhealthy_instance_count" in value:
-        out["UnhealthyInstanceCount"] = value["unhealthy_instance_count"]
-    if "health_status" in value:
-        import capo_sagemaker.types.ultra_server_health_status
-
-        out["HealthStatus"] = (
-            capo_sagemaker.types.ultra_server_health_status.serialize_aws_json_1_1(
-                value["health_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UltraServer:
     out: UltraServer = {}  # type: ignore[typeddict-item]
     if data.get("UltraServerId") is not None:

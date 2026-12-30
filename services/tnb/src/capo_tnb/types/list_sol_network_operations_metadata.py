@@ -23,23 +23,6 @@ class ListSolNetworkOperationsMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSolNetworkOperationsMetadata) -> dict:
-    out: dict = {}
-    if "nsd_info_id" in value:
-        out["nsdInfoId"] = value["nsd_info_id"]
-    if "vnf_instance_id" in value:
-        out["vnfInstanceId"] = value["vnf_instance_id"]
-    import capo_tnb._protocol.serialize
-
-    out["createdAt"] = capo_tnb._protocol.serialize.fmt_date_time(value["created_at"])
-    import capo_tnb._protocol.serialize
-
-    out["lastModified"] = capo_tnb._protocol.serialize.fmt_date_time(
-        value["last_modified"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListSolNetworkOperationsMetadata:
     out: ListSolNetworkOperationsMetadata = {}  # type: ignore[typeddict-item]
     if data.get("nsdInfoId") is not None:

@@ -60,69 +60,6 @@ class DescribeEdgePackagingJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEdgePackagingJobResponse) -> dict:
-    out: dict = {}
-    if "edge_packaging_job_arn" in value:
-        out["EdgePackagingJobArn"] = value["edge_packaging_job_arn"]
-    if "edge_packaging_job_name" in value:
-        out["EdgePackagingJobName"] = value["edge_packaging_job_name"]
-    if "compilation_job_name" in value:
-        out["CompilationJobName"] = value["compilation_job_name"]
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "model_version" in value:
-        out["ModelVersion"] = value["model_version"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "output_config" in value:
-        import capo_sagemaker.types.edge_output_config
-
-        out["OutputConfig"] = (
-            capo_sagemaker.types.edge_output_config.serialize_aws_json_1_1(
-                value["output_config"]
-            )
-        )
-    if "resource_key" in value:
-        out["ResourceKey"] = value["resource_key"]
-    if "edge_packaging_job_status" in value:
-        import capo_sagemaker.types.edge_packaging_job_status
-
-        out["EdgePackagingJobStatus"] = (
-            capo_sagemaker.types.edge_packaging_job_status.serialize_aws_json_1_1(
-                value["edge_packaging_job_status"]
-            )
-        )
-    if "edge_packaging_job_status_message" in value:
-        out["EdgePackagingJobStatusMessage"] = value[
-            "edge_packaging_job_status_message"
-        ]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "model_artifact" in value:
-        out["ModelArtifact"] = value["model_artifact"]
-    if "model_signature" in value:
-        out["ModelSignature"] = value["model_signature"]
-    if "preset_deployment_output" in value:
-        import capo_sagemaker.types.edge_preset_deployment_output
-
-        out["PresetDeploymentOutput"] = (
-            capo_sagemaker.types.edge_preset_deployment_output.serialize_aws_json_1_1(
-                value["preset_deployment_output"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEdgePackagingJobResponse:
     out: DescribeEdgePackagingJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("EdgePackagingJobArn") is not None:

@@ -46,24 +46,3 @@ def serialize_json(value: DisassociateUserRequest) -> dict:
     if "domain" in value:
         out["Domain"] = value["domain"]
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateUserRequest:
-    out: DisassociateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    if data.get("IdentityProvider") is not None:
-        import capo_license_manager_user_subscriptions.types.identity_provider
-
-        out["identity_provider"] = (
-            capo_license_manager_user_subscriptions.types.identity_provider.deserialize_json(
-                data["IdentityProvider"]
-            )
-        )
-    if data.get("InstanceUserArn") is not None:
-        out["instance_user_arn"] = data["InstanceUserArn"]
-    if data.get("Domain") is not None:
-        out["domain"] = data["Domain"]
-    return out

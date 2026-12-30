@@ -27,16 +27,3 @@ def serialize_json(value: GetWorkUnitsRequest) -> dict:
         out["PageSize"] = value["page_size"]
     out["QueryId"] = value["query_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetWorkUnitsRequest:
-    out: GetWorkUnitsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("QueryId") is not None:
-        out["query_id"] = data["QueryId"]
-    else:
-        out["query_id"] = ""
-    return out

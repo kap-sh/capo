@@ -16,15 +16,6 @@ class S3BucketOwner(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3BucketOwner) -> dict:
-    out: dict = {}
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "id" in value:
-        out["id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3BucketOwner:
     out: S3BucketOwner = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:

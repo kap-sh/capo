@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.amd_sev_snp_specification
     import capo_ec2.types.integer
@@ -48,32 +46,3 @@ def serialize_ec2_query(
         capo_ec2.types.nested_virtualization_specification.serialize_ec2_query(
             value["nested_virtualization"], pairs, f"{key_prefix}NestedVirtualization"
         )
-
-
-def deserialize_ec2_query(el: Element) -> CpuOptionsRequest:
-    out: CpuOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_core_count = el.find("CoreCount")
-    if child_core_count is not None:
-        out["core_count"] = int(child_core_count.text or "")
-    child_threads_per_core = el.find("ThreadsPerCore")
-    if child_threads_per_core is not None:
-        out["threads_per_core"] = int(child_threads_per_core.text or "")
-    child_amd_sev_snp = el.find("AmdSevSnp")
-    if child_amd_sev_snp is not None:
-        import capo_ec2.types.amd_sev_snp_specification
-
-        out["amd_sev_snp"] = (
-            capo_ec2.types.amd_sev_snp_specification.deserialize_ec2_query(
-                child_amd_sev_snp
-            )
-        )
-    child_nested_virtualization = el.find("NestedVirtualization")
-    if child_nested_virtualization is not None:
-        import capo_ec2.types.nested_virtualization_specification
-
-        out["nested_virtualization"] = (
-            capo_ec2.types.nested_virtualization_specification.deserialize_ec2_query(
-                child_nested_virtualization
-            )
-        )
-    return out

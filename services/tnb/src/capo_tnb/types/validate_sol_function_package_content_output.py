@@ -28,23 +28,6 @@ class ValidateSolFunctionPackageContentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidateSolFunctionPackageContentOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["vnfdId"] = value["vnfd_id"]
-    out["vnfProductName"] = value["vnf_product_name"]
-    out["vnfProvider"] = value["vnf_provider"]
-    out["vnfdVersion"] = value["vnfd_version"]
-    import capo_tnb.types.validate_sol_function_package_content_metadata
-
-    out["metadata"] = (
-        capo_tnb.types.validate_sol_function_package_content_metadata.serialize_json(
-            value["metadata"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ValidateSolFunctionPackageContentOutput:
     out: ValidateSolFunctionPackageContentOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

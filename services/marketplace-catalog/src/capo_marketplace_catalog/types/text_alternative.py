@@ -17,13 +17,6 @@ class TextAlternative(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextAlternative) -> dict:
-    out: dict = {}
-    out["Value"] = value["value"]
-    out["Rationale"] = value["rationale"]
-    return out
-
-
 def deserialize_json(data: dict) -> TextAlternative:
     out: TextAlternative = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

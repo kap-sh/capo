@@ -46,24 +46,3 @@ def serialize_json(value: ScanSbomRequest) -> dict:
     if "use_vendor_advisories" in value:
         out["useVendorAdvisories"] = value["use_vendor_advisories"]
     return out
-
-
-def deserialize_json(data: dict) -> ScanSbomRequest:
-    out: ScanSbomRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sbom") is not None:
-        out["sbom"] = data["sbom"]
-    else:
-        out["sbom"] = None
-    if data.get("outputFormat") is not None:
-        import capo_inspector_scan.types.output_format
-
-        out["output_format"] = capo_inspector_scan.types.output_format.deserialize_json(
-            data["outputFormat"]
-        )
-    if data.get("truncated") is not None:
-        out["truncated"] = data["truncated"]
-    if data.get("scanDuplicates") is not None:
-        out["scan_duplicates"] = data["scanDuplicates"]
-    if data.get("useVendorAdvisories") is not None:
-        out["use_vendor_advisories"] = data["useVendorAdvisories"]
-    return out

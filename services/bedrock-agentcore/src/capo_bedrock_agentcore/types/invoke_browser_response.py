@@ -17,16 +17,6 @@ class InvokeBrowserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeBrowserResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.browser_action_result
-
-    out["result"] = capo_bedrock_agentcore.types.browser_action_result.serialize_json(
-        value["result"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> InvokeBrowserResponse:
     out: InvokeBrowserResponse = {}  # type: ignore[typeddict-item]
     if data.get("result") is not None:

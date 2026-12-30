@@ -16,19 +16,6 @@ class PluginDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginDescription) -> dict:
-    out: dict = {}
-    if "custom_plugin" in value:
-        import capo_kafkaconnect.types.custom_plugin_description
-
-        out["customPlugin"] = (
-            capo_kafkaconnect.types.custom_plugin_description.serialize_json(
-                value["custom_plugin"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PluginDescription:
     out: PluginDescription = {}  # type: ignore[typeddict-item]
     if data.get("customPlugin") is not None:

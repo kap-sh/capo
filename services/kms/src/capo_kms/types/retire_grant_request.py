@@ -34,16 +34,3 @@ def serialize_aws_json_1_1(value: RetireGrantRequest) -> dict:
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RetireGrantRequest:
-    out: RetireGrantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GrantToken") is not None:
-        out["grant_token"] = data["GrantToken"]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    if data.get("GrantId") is not None:
-        out["grant_id"] = data["GrantId"]
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.arn
     import capo_rds.types.boolean_optional
@@ -80,47 +78,3 @@ def serialize_query(
         capo_rds.types.string_list.serialize_query(
             value["security_groups"], pairs, f"{key_prefix}SecurityGroups"
         )
-
-
-def deserialize_query(el: Element) -> ModifyDBProxyRequest:
-    out: ModifyDBProxyRequest = {}  # type: ignore[typeddict-item]
-    child_db_proxy_name = el.find("DBProxyName")
-    if child_db_proxy_name is not None:
-        out["db_proxy_name"] = str(child_db_proxy_name.text or "")
-    child_new_db_proxy_name = el.find("NewDBProxyName")
-    if child_new_db_proxy_name is not None:
-        out["new_db_proxy_name"] = str(child_new_db_proxy_name.text or "")
-    child_default_auth_scheme = el.find("DefaultAuthScheme")
-    if child_default_auth_scheme is not None:
-        import capo_rds.types.default_auth_scheme
-
-        out["default_auth_scheme"] = (
-            capo_rds.types.default_auth_scheme.deserialize_query(
-                child_default_auth_scheme
-            )
-        )
-    child_auth = el.find("Auth")
-    if child_auth is not None:
-        import capo_rds.types.user_auth_config_list
-
-        out["auth"] = capo_rds.types.user_auth_config_list.deserialize_query(child_auth)
-    child_require_tls = el.find("RequireTLS")
-    if child_require_tls is not None:
-        out["require_tls"] = (child_require_tls.text or "").lower() == "true"
-    child_idle_client_timeout = el.find("IdleClientTimeout")
-    if child_idle_client_timeout is not None:
-        out["idle_client_timeout"] = int(child_idle_client_timeout.text or "")
-    child_debug_logging = el.find("DebugLogging")
-    if child_debug_logging is not None:
-        out["debug_logging"] = (child_debug_logging.text or "").lower() == "true"
-    child_role_arn = el.find("RoleArn")
-    if child_role_arn is not None:
-        out["role_arn"] = str(child_role_arn.text or "")
-    child_security_groups = el.find("SecurityGroups")
-    if child_security_groups is not None:
-        import capo_rds.types.string_list
-
-        out["security_groups"] = capo_rds.types.string_list.deserialize_query(
-            child_security_groups
-        )
-    return out

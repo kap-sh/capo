@@ -30,28 +30,6 @@ class SupportedEndpointType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SupportedEndpointType) -> dict:
-    out: dict = {}
-    if "engine_name" in value:
-        out["EngineName"] = value["engine_name"]
-    out["SupportsCDC"] = value.get("supports_cdc", False)
-    if "endpoint_type" in value:
-        import capo_database_migration_service.types.replication_endpoint_type_value
-
-        out["EndpointType"] = (
-            capo_database_migration_service.types.replication_endpoint_type_value.serialize_aws_json_1_1(
-                value["endpoint_type"]
-            )
-        )
-    if "replication_instance_engine_minimum_version" in value:
-        out["ReplicationInstanceEngineMinimumVersion"] = value[
-            "replication_instance_engine_minimum_version"
-        ]
-    if "engine_display_name" in value:
-        out["EngineDisplayName"] = value["engine_display_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SupportedEndpointType:
     out: SupportedEndpointType = {}  # type: ignore[typeddict-item]
     if data.get("EngineName") is not None:

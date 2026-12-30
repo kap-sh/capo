@@ -24,19 +24,6 @@ def serialize_json(value: UnsubscribeRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UnsubscribeRequest:
-    out: UnsubscribeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("TargetAddress") is not None:
-        out["target_address"] = data["TargetAddress"]
-    else:
-        out["target_address"] = ""
-    return out
-
-
 def redact_sensitive(value: UnsubscribeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_address" in value:

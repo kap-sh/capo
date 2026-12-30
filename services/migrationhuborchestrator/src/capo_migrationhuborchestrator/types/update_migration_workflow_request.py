@@ -53,35 +53,6 @@ def serialize_json(value: UpdateMigrationWorkflowRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateMigrationWorkflowRequest:
-    out: UpdateMigrationWorkflowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("inputParameters") is not None:
-        import capo_migrationhuborchestrator.types.step_input_parameters
-
-        out["input_parameters"] = (
-            capo_migrationhuborchestrator.types.step_input_parameters.deserialize_json(
-                data["inputParameters"]
-            )
-        )
-    if data.get("stepTargets") is not None:
-        import capo_migrationhuborchestrator.types.string_list
-
-        out["step_targets"] = (
-            capo_migrationhuborchestrator.types.string_list.deserialize_json(
-                data["stepTargets"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateMigrationWorkflowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_parameters" in value:

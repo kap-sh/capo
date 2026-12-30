@@ -21,23 +21,6 @@ class UpdateApplicationMaintenanceConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: UpdateApplicationMaintenanceConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    if "application_arn" in value:
-        out["ApplicationARN"] = value["application_arn"]
-    if "application_maintenance_configuration_description" in value:
-        import capo_kinesis_analytics_v2.types.application_maintenance_configuration_description
-
-        out["ApplicationMaintenanceConfigurationDescription"] = (
-            capo_kinesis_analytics_v2.types.application_maintenance_configuration_description.serialize_aws_json_1_1(
-                value["application_maintenance_configuration_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> UpdateApplicationMaintenanceConfigurationResponse:

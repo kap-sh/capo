@@ -25,30 +25,6 @@ class ProvisionedBandwidth(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ProvisionedBandwidth, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "provision_time" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["provision_time"], pairs, f"{key_prefix}ProvisionTime"
-        )
-    if "provisioned" in value:
-        pairs.append((f"{key_prefix}Provisioned", str(value["provisioned"])))
-    if "request_time" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["request_time"], pairs, f"{key_prefix}RequestTime"
-        )
-    if "requested" in value:
-        pairs.append((f"{key_prefix}Requested", str(value["requested"])))
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-
-
 def deserialize_ec2_query(el: Element) -> ProvisionedBandwidth:
     out: ProvisionedBandwidth = {}  # type: ignore[typeddict-item]
     child_provision_time = el.find("provisionTime")

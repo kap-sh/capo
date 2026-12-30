@@ -19,23 +19,6 @@ class GetOrganizationConfigRuleDetailedStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: GetOrganizationConfigRuleDetailedStatusResponse,
-) -> dict:
-    out: dict = {}
-    if "organization_config_rule_detailed_status" in value:
-        import capo_config_service.types.organization_config_rule_detailed_status
-
-        out["OrganizationConfigRuleDetailedStatus"] = (
-            capo_config_service.types.organization_config_rule_detailed_status.serialize_aws_json_1_1(
-                value["organization_config_rule_detailed_status"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> GetOrganizationConfigRuleDetailedStatusResponse:

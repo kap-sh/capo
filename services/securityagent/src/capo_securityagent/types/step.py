@@ -23,33 +23,6 @@ class Step(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Step) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_securityagent.types.step_name
-
-        out["name"] = capo_securityagent.types.step_name.serialize_json(value["name"])
-    if "status" in value:
-        import capo_securityagent.types.step_status
-
-        out["status"] = capo_securityagent.types.step_status.serialize_json(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["createdAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Step:
     out: Step = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

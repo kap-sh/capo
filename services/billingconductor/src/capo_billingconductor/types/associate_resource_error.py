@@ -19,21 +19,6 @@ class AssociateResourceError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateResourceError) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "reason" in value:
-        import capo_billingconductor.types.associate_resource_error_reason
-
-        out["Reason"] = (
-            capo_billingconductor.types.associate_resource_error_reason.serialize_json(
-                value["reason"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateResourceError:
     out: AssociateResourceError = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

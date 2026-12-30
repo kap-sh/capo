@@ -19,21 +19,6 @@ class GetContainerLogResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContainerLogResult) -> dict:
-    out: dict = {}
-    if "log_events" in value:
-        import capo_lightsail.types.container_service_log_event_list
-
-        out["logEvents"] = (
-            capo_lightsail.types.container_service_log_event_list.serialize_aws_json_1_1(
-                value["log_events"]
-            )
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetContainerLogResult:
     out: GetContainerLogResult = {}  # type: ignore[typeddict-item]
     if data.get("logEvents") is not None:

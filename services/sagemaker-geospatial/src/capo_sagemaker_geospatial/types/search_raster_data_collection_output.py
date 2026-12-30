@@ -21,20 +21,6 @@ class SearchRasterDataCollectionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchRasterDataCollectionOutput) -> dict:
-    out: dict = {}
-    out["ApproximateResultCount"] = value["approximate_result_count"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "items" in value:
-        import capo_sagemaker_geospatial.types.item_source_list
-
-        out["Items"] = capo_sagemaker_geospatial.types.item_source_list.serialize_json(
-            value["items"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SearchRasterDataCollectionOutput:
     out: SearchRasterDataCollectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ApproximateResultCount") is not None:

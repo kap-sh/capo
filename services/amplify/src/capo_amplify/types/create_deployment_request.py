@@ -27,20 +27,3 @@ def serialize_json(value: CreateDeploymentRequest) -> dict:
 
         out["fileMap"] = capo_amplify.types.file_map.serialize_json(value["file_map"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateDeploymentRequest:
-    out: CreateDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("branchName") is not None:
-        out["branch_name"] = data["branchName"]
-    else:
-        out["branch_name"] = ""
-    if data.get("fileMap") is not None:
-        import capo_amplify.types.file_map
-
-        out["file_map"] = capo_amplify.types.file_map.deserialize_json(data["fileMap"])
-    return out

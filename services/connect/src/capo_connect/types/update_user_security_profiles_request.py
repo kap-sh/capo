@@ -28,26 +28,3 @@ def serialize_json(value: UpdateUserSecurityProfilesRequest) -> dict:
         value["security_profile_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateUserSecurityProfilesRequest:
-    out: UpdateUserSecurityProfilesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SecurityProfileIds") is not None:
-        import capo_connect.types.security_profile_ids
-
-        out["security_profile_ids"] = (
-            capo_connect.types.security_profile_ids.deserialize_json(
-                data["SecurityProfileIds"]
-            )
-        )
-    else:
-        out["security_profile_ids"] = []
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    return out

@@ -16,17 +16,6 @@ class UpdateSubscriberResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSubscriberResponse) -> dict:
-    out: dict = {}
-    if "subscriber" in value:
-        import capo_securitylake.types.subscriber_resource
-
-        out["subscriber"] = capo_securitylake.types.subscriber_resource.serialize_json(
-            value["subscriber"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSubscriberResponse:
     out: UpdateSubscriberResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscriber") is not None:

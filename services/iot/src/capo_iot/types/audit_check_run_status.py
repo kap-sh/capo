@@ -13,9 +13,5 @@ AuditCheckRunStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditCheckRunStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AuditCheckRunStatus:
     return cast(AuditCheckRunStatus, data)

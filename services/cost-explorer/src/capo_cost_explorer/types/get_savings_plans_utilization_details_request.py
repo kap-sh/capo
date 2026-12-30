@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cost_explorer.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cost_explorer.types.date_interval
     import capo_cost_explorer.types.expression
@@ -63,48 +61,5 @@ def serialize_aws_json_1_1(value: GetSavingsPlansUtilizationDetailsRequest) -> d
 
         out["SortBy"] = capo_cost_explorer.types.sort_definition.serialize_aws_json_1_1(
             value["sort_by"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetSavingsPlansUtilizationDetailsRequest:
-    out: GetSavingsPlansUtilizationDetailsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TimePeriod") is not None:
-        import capo_cost_explorer.types.date_interval
-
-        out["time_period"] = (
-            capo_cost_explorer.types.date_interval.deserialize_aws_json_1_1(
-                data["TimePeriod"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GetSavingsPlansUtilizationDetailsRequest.time_period required"
-        )
-    if data.get("Filter") is not None:
-        import capo_cost_explorer.types.expression
-
-        out["filter"] = capo_cost_explorer.types.expression.deserialize_aws_json_1_1(
-            data["Filter"]
-        )
-    if data.get("DataType") is not None:
-        import capo_cost_explorer.types.savings_plans_data_types
-
-        out["data_type"] = (
-            capo_cost_explorer.types.savings_plans_data_types.deserialize_aws_json_1_1(
-                data["DataType"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("SortBy") is not None:
-        import capo_cost_explorer.types.sort_definition
-
-        out["sort_by"] = (
-            capo_cost_explorer.types.sort_definition.deserialize_aws_json_1_1(
-                data["SortBy"]
-            )
         )
     return out

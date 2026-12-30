@@ -26,20 +26,3 @@ def serialize_json(value: CustomPromptProfile) -> dict:
     out["SubscriptionId"] = value["subscription_id"]
     out["QbsAwsAccountId"] = value["qbs_aws_account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CustomPromptProfile:
-    out: CustomPromptProfile = {}  # type: ignore[typeddict-item]
-    if data.get("ModelProfileId") is not None:
-        out["model_profile_id"] = data["ModelProfileId"]
-    else:
-        out["model_profile_id"] = ""
-    if data.get("SubscriptionId") is not None:
-        out["subscription_id"] = data["SubscriptionId"]
-    else:
-        out["subscription_id"] = ""
-    if data.get("QbsAwsAccountId") is not None:
-        out["qbs_aws_account_id"] = data["QbsAwsAccountId"]
-    else:
-        out["qbs_aws_account_id"] = ""
-    return out

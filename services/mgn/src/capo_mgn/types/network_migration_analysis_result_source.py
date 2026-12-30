@@ -17,15 +17,6 @@ class NetworkMigrationAnalysisResultSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkMigrationAnalysisResultSource) -> dict:
-    out: dict = {}
-    if "vpc_id" in value:
-        out["vpcID"] = value["vpc_id"]
-    if "subnet_id" in value:
-        out["subnetID"] = value["subnet_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkMigrationAnalysisResultSource:
     out: NetworkMigrationAnalysisResultSource = {}  # type: ignore[typeddict-item]
     if data.get("vpcID") is not None:

@@ -45,26 +45,3 @@ def serialize_aws_json_1_1(value: DescribeSnapshotsRequest) -> dict:
     if "include_shared" in value:
         out["IncludeShared"] = value["include_shared"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeSnapshotsRequest:
-    out: DescribeSnapshotsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SnapshotIds") is not None:
-        import capo_fsx.types.snapshot_ids
-
-        out["snapshot_ids"] = capo_fsx.types.snapshot_ids.deserialize_aws_json_1_1(
-            data["SnapshotIds"]
-        )
-    if data.get("Filters") is not None:
-        import capo_fsx.types.snapshot_filters
-
-        out["filters"] = capo_fsx.types.snapshot_filters.deserialize_aws_json_1_1(
-            data["Filters"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("IncludeShared") is not None:
-        out["include_shared"] = data["IncludeShared"]
-    return out

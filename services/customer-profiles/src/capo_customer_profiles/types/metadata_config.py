@@ -27,16 +27,3 @@ def serialize_json(value: MetadataConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> MetadataConfig:
-    out: MetadataConfig = {}  # type: ignore[typeddict-item]
-    if data.get("MetadataColumns") is not None:
-        import capo_customer_profiles.types.metadata_columns_list
-
-        out["metadata_columns"] = (
-            capo_customer_profiles.types.metadata_columns_list.deserialize_json(
-                data["MetadataColumns"]
-            )
-        )
-    return out

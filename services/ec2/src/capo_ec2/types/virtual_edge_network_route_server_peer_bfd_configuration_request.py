@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boxed_integer
 
@@ -28,16 +26,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Duration", str(value["duration"])))
     if "multiplier" in value:
         pairs.append((f"{key_prefix}Multiplier", str(value["multiplier"])))
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest:
-    out: VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest = {}  # type: ignore[typeddict-item]
-    child_duration = el.find("Duration")
-    if child_duration is not None:
-        out["duration"] = int(child_duration.text or "")
-    child_multiplier = el.find("Multiplier")
-    if child_multiplier is not None:
-        out["multiplier"] = int(child_multiplier.text or "")
-    return out

@@ -29,19 +29,6 @@ def serialize_json(value: SnapshotUserConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SnapshotUserConfiguration:
-    out: SnapshotUserConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("AnonymousUsers") is not None:
-        import capo_quicksight.types.snapshot_anonymous_user_list
-
-        out["anonymous_users"] = (
-            capo_quicksight.types.snapshot_anonymous_user_list.deserialize_json(
-                data["AnonymousUsers"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: SnapshotUserConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "anonymous_users" in value:

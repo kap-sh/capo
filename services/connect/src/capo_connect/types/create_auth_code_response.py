@@ -25,23 +25,6 @@ class CreateAuthCodeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAuthCodeResponse) -> dict:
-    out: dict = {}
-    if "auth_code" in value:
-        out["AuthCode"] = value["auth_code"]
-    if "session_id" in value:
-        out["SessionId"] = value["session_id"]
-    if "entity_type" in value:
-        import capo_connect.types.auth_code_entity_type
-
-        out["EntityType"] = capo_connect.types.auth_code_entity_type.serialize_json(
-            value["entity_type"]
-        )
-    if "entity_id" in value:
-        out["EntityId"] = value["entity_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAuthCodeResponse:
     out: CreateAuthCodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthCode") is not None:

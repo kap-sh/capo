@@ -18,18 +18,6 @@ class DescribeAccountAttributesResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeAccountAttributesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "resource_quotas" in value:
-        import capo_elastic_beanstalk.types.resource_quotas
-
-        capo_elastic_beanstalk.types.resource_quotas.serialize_query(
-            value["resource_quotas"], pairs, f"{key_prefix}ResourceQuotas"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeAccountAttributesResult:
     out: DescribeAccountAttributesResult = {}  # type: ignore[typeddict-item]
     child_resource_quotas = el.find("ResourceQuotas")

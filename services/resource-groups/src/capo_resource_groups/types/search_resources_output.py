@@ -24,27 +24,6 @@ class SearchResourcesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResourcesOutput) -> dict:
-    out: dict = {}
-    if "resource_identifiers" in value:
-        import capo_resource_groups.types.resource_identifier_list
-
-        out["ResourceIdentifiers"] = (
-            capo_resource_groups.types.resource_identifier_list.serialize_json(
-                value["resource_identifiers"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "query_errors" in value:
-        import capo_resource_groups.types.query_error_list
-
-        out["QueryErrors"] = capo_resource_groups.types.query_error_list.serialize_json(
-            value["query_errors"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SearchResourcesOutput:
     out: SearchResourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceIdentifiers") is not None:

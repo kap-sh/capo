@@ -32,42 +32,6 @@ class PrivatePricingAddendum(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PrivatePricingAddendum) -> dict:
-    out: dict = {}
-    out["contractArn"] = value["contract_arn"]
-    import capo_billing.types.interval
-
-    out["contractTerm"] = capo_billing.types.interval.serialize_aws_json_1_0(
-        value["contract_term"]
-    )
-    import capo_billing.types.account_list
-
-    out["eligiblePayerAccounts"] = (
-        capo_billing.types.account_list.serialize_aws_json_1_0(
-            value["eligible_payer_accounts"]
-        )
-    )
-    import capo_billing.types.account_list
-
-    out["investmentAccounts"] = capo_billing.types.account_list.serialize_aws_json_1_0(
-        value["investment_accounts"]
-    )
-    import capo_billing.types.legal_entities
-
-    out["legalEntities"] = capo_billing.types.legal_entities.serialize_aws_json_1_0(
-        value["legal_entities"]
-    )
-    if "contract_restrictions" in value:
-        import capo_billing.types.contract_restrictions
-
-        out["contractRestrictions"] = (
-            capo_billing.types.contract_restrictions.serialize_aws_json_1_0(
-                value["contract_restrictions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PrivatePricingAddendum:
     out: PrivatePricingAddendum = {}  # type: ignore[typeddict-item]
     if data.get("contractArn") is not None:

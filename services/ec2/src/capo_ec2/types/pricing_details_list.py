@@ -11,17 +11,6 @@ PricingDetailsList: TypeAlias = list["capo_ec2.types.pricing_detail.PricingDetai
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PricingDetailsList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.pricing_detail
-
-        capo_ec2.types.pricing_detail.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> PricingDetailsList:
     import capo_ec2.types.pricing_detail
 

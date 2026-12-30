@@ -28,39 +28,6 @@ class CreateVocabularyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateVocabularyResponse) -> dict:
-    out: dict = {}
-    if "vocabulary_name" in value:
-        out["VocabularyName"] = value["vocabulary_name"]
-    if "language_code" in value:
-        import capo_transcribe.types.language_code
-
-        out["LanguageCode"] = (
-            capo_transcribe.types.language_code.serialize_aws_json_1_1(
-                value["language_code"]
-            )
-        )
-    if "vocabulary_state" in value:
-        import capo_transcribe.types.vocabulary_state
-
-        out["VocabularyState"] = (
-            capo_transcribe.types.vocabulary_state.serialize_aws_json_1_1(
-                value["vocabulary_state"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["LastModifiedTime"] = (
-            capo_transcribe.types.date_time.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateVocabularyResponse:
     out: CreateVocabularyResponse = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyName") is not None:
@@ -95,33 +62,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateVocabularyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateVocabularyResponse) -> dict:
-    out: dict = {}
-    if "vocabulary_name" in value:
-        out["VocabularyName"] = value["vocabulary_name"]
-    if "language_code" in value:
-        import capo_transcribe.types.language_code
-
-        out["LanguageCode"] = capo_transcribe.types.language_code.serialize_cbor(
-            value["language_code"]
-        )
-    if "vocabulary_state" in value:
-        import capo_transcribe.types.vocabulary_state
-
-        out["VocabularyState"] = capo_transcribe.types.vocabulary_state.serialize_cbor(
-            value["vocabulary_state"]
-        )
-    if "last_modified_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["LastModifiedTime"] = capo_transcribe.types.date_time.serialize_cbor(
-            value["last_modified_time"]
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateVocabularyResponse:
     out: CreateVocabularyResponse = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyName") is not None:

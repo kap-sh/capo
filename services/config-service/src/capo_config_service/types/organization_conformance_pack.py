@@ -42,38 +42,6 @@ class OrganizationConformancePack(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationConformancePack) -> dict:
-    out: dict = {}
-    out["OrganizationConformancePackName"] = value["organization_conformance_pack_name"]
-    out["OrganizationConformancePackArn"] = value["organization_conformance_pack_arn"]
-    if "delivery_s3_bucket" in value:
-        out["DeliveryS3Bucket"] = value["delivery_s3_bucket"]
-    if "delivery_s3_key_prefix" in value:
-        out["DeliveryS3KeyPrefix"] = value["delivery_s3_key_prefix"]
-    if "conformance_pack_input_parameters" in value:
-        import capo_config_service.types.conformance_pack_input_parameters
-
-        out["ConformancePackInputParameters"] = (
-            capo_config_service.types.conformance_pack_input_parameters.serialize_aws_json_1_1(
-                value["conformance_pack_input_parameters"]
-            )
-        )
-    if "excluded_accounts" in value:
-        import capo_config_service.types.excluded_accounts
-
-        out["ExcludedAccounts"] = (
-            capo_config_service.types.excluded_accounts.serialize_aws_json_1_1(
-                value["excluded_accounts"]
-            )
-        )
-    import capo_config_service.types.date
-
-    out["LastUpdateTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-        value["last_update_time"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OrganizationConformancePack:
     out: OrganizationConformancePack = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationConformancePackName") is not None:

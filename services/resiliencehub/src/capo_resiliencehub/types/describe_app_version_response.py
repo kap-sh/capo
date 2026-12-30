@@ -22,21 +22,6 @@ class DescribeAppVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAppVersionResponse) -> dict:
-    out: dict = {}
-    out["appArn"] = value["app_arn"]
-    out["appVersion"] = value["app_version"]
-    if "additional_info" in value:
-        import capo_resiliencehub.types.additional_info_map
-
-        out["additionalInfo"] = (
-            capo_resiliencehub.types.additional_info_map.serialize_json(
-                value["additional_info"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAppVersionResponse:
     out: DescribeAppVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:

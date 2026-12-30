@@ -88,65 +88,6 @@ def serialize_json(value: CreateClusterInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateClusterInput:
-    out: CreateClusterInput = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("authType") is not None:
-        out["auth_type"] = data["authType"]
-    else:
-        out["auth_type"] = ""
-    if data.get("adminUserName") is not None:
-        out["admin_user_name"] = data["adminUserName"]
-    else:
-        out["admin_user_name"] = ""
-    if data.get("adminUserPassword") is not None:
-        out["admin_user_password"] = data["adminUserPassword"]
-    else:
-        out["admin_user_password"] = ""
-    if data.get("shardCapacity") is not None:
-        out["shard_capacity"] = data["shardCapacity"]
-    else:
-        out["shard_capacity"] = 0
-    if data.get("shardCount") is not None:
-        out["shard_count"] = data["shardCount"]
-    else:
-        out["shard_count"] = 0
-    if data.get("vpcSecurityGroupIds") is not None:
-        import capo_docdb_elastic.types.string_list
-
-        out["vpc_security_group_ids"] = (
-            capo_docdb_elastic.types.string_list.deserialize_json(
-                data["vpcSecurityGroupIds"]
-            )
-        )
-    if data.get("subnetIds") is not None:
-        import capo_docdb_elastic.types.string_list
-
-        out["subnet_ids"] = capo_docdb_elastic.types.string_list.deserialize_json(
-            data["subnetIds"]
-        )
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("preferredMaintenanceWindow") is not None:
-        out["preferred_maintenance_window"] = data["preferredMaintenanceWindow"]
-    if data.get("tags") is not None:
-        import capo_docdb_elastic.types.tag_map
-
-        out["tags"] = capo_docdb_elastic.types.tag_map.deserialize_json(data["tags"])
-    if data.get("backupRetentionPeriod") is not None:
-        out["backup_retention_period"] = data["backupRetentionPeriod"]
-    if data.get("preferredBackupWindow") is not None:
-        out["preferred_backup_window"] = data["preferredBackupWindow"]
-    if data.get("shardInstanceCount") is not None:
-        out["shard_instance_count"] = data["shardInstanceCount"]
-    return out
-
-
 def redact_sensitive(value: CreateClusterInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_user_password" in value:

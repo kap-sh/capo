@@ -41,43 +41,6 @@ class ProcessDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProcessDetails) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "executable_path" in value:
-        out["executablePath"] = value["executable_path"]
-    if "executable_sha256" in value:
-        out["executableSha256"] = value["executable_sha256"]
-    if "namespace_pid" in value:
-        out["namespacePid"] = value["namespace_pid"]
-    if "pwd" in value:
-        out["pwd"] = value["pwd"]
-    if "pid" in value:
-        out["pid"] = value["pid"]
-    if "start_time" in value:
-        import capo_guardduty.types.timestamp
-
-        out["startTime"] = capo_guardduty.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "uuid" in value:
-        out["uuid"] = value["uuid"]
-    if "parent_uuid" in value:
-        out["parentUuid"] = value["parent_uuid"]
-    if "user" in value:
-        out["user"] = value["user"]
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    if "euid" in value:
-        out["euid"] = value["euid"]
-    if "lineage" in value:
-        import capo_guardduty.types.lineage
-
-        out["lineage"] = capo_guardduty.types.lineage.serialize_json(value["lineage"])
-    return out
-
-
 def deserialize_json(data: dict) -> ProcessDetails:
     out: ProcessDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

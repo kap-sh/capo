@@ -33,47 +33,6 @@ class EventDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventDestination) -> dict:
-    out: dict = {}
-    if "cloud_watch_logs_destination" in value:
-        import capo_pinpoint_sms_voice.types.cloud_watch_logs_destination
-
-        out["CloudWatchLogsDestination"] = (
-            capo_pinpoint_sms_voice.types.cloud_watch_logs_destination.serialize_json(
-                value["cloud_watch_logs_destination"]
-            )
-        )
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "kinesis_firehose_destination" in value:
-        import capo_pinpoint_sms_voice.types.kinesis_firehose_destination
-
-        out["KinesisFirehoseDestination"] = (
-            capo_pinpoint_sms_voice.types.kinesis_firehose_destination.serialize_json(
-                value["kinesis_firehose_destination"]
-            )
-        )
-    if "matching_event_types" in value:
-        import capo_pinpoint_sms_voice.types.event_types
-
-        out["MatchingEventTypes"] = (
-            capo_pinpoint_sms_voice.types.event_types.serialize_json(
-                value["matching_event_types"]
-            )
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "sns_destination" in value:
-        import capo_pinpoint_sms_voice.types.sns_destination
-
-        out["SnsDestination"] = (
-            capo_pinpoint_sms_voice.types.sns_destination.serialize_json(
-                value["sns_destination"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EventDestination:
     out: EventDestination = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchLogsDestination") is not None:

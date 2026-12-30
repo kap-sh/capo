@@ -14,17 +14,6 @@ class DescribeJobExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeJobExecutionResponse) -> dict:
-    out: dict = {}
-    if "execution" in value:
-        import capo_iot.types.job_execution
-
-        out["execution"] = capo_iot.types.job_execution.serialize_json(
-            value["execution"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeJobExecutionResponse:
     out: DescribeJobExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("execution") is not None:

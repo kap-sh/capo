@@ -14,10 +14,3 @@ def serialize_json(value: IsolineVehicleLicensePlate) -> dict:
     if "last_character" in value:
         out["LastCharacter"] = value["last_character"]
     return out
-
-
-def deserialize_json(data: dict) -> IsolineVehicleLicensePlate:
-    out: IsolineVehicleLicensePlate = {}  # type: ignore[typeddict-item]
-    if data.get("LastCharacter") is not None:
-        out["last_character"] = data["LastCharacter"]
-    return out

@@ -11,15 +11,6 @@ __listOfCustomPluginSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfCustomPluginSummary) -> list:
-    import capo_kafkaconnect.types.custom_plugin_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_kafkaconnect.types.custom_plugin_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfCustomPluginSummary:
     import capo_kafkaconnect.types.custom_plugin_summary
 

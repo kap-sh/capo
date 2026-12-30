@@ -17,23 +17,6 @@ class GetExternalDataViewAccessDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetExternalDataViewAccessDetailsResponse) -> dict:
-    out: dict = {}
-    if "credentials" in value:
-        import capo_finspace_data.types.aws_credentials
-
-        out["credentials"] = capo_finspace_data.types.aws_credentials.serialize_json(
-            value["credentials"]
-        )
-    if "s3_location" in value:
-        import capo_finspace_data.types.s3_location
-
-        out["s3Location"] = capo_finspace_data.types.s3_location.serialize_json(
-            value["s3_location"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetExternalDataViewAccessDetailsResponse:
     out: GetExternalDataViewAccessDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("credentials") is not None:

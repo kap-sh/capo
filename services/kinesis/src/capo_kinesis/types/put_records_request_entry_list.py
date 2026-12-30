@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: PutRecordsRequestEntryList) -> list:
             capo_kinesis.types.put_records_request_entry.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> PutRecordsRequestEntryList:
-    import capo_kinesis.types.put_records_request_entry
-
-    out: PutRecordsRequestEntryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_kinesis.types.put_records_request_entry.deserialize_aws_json_1_1(item)
-        )
-    return out

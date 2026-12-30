@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_customer_profiles.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_customer_profiles.types.batches
     import capo_customer_profiles.types.flow_definition
@@ -30,27 +28,6 @@ def serialize_json(value: AppflowIntegration) -> dict:
 
         out["Batches"] = capo_customer_profiles.types.batches.serialize_json(
             value["batches"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> AppflowIntegration:
-    out: AppflowIntegration = {}  # type: ignore[typeddict-item]
-    if data.get("FlowDefinition") is not None:
-        import capo_customer_profiles.types.flow_definition
-
-        out["flow_definition"] = (
-            capo_customer_profiles.types.flow_definition.deserialize_json(
-                data["FlowDefinition"]
-            )
-        )
-    else:
-        raise DeserializationError("AppflowIntegration.flow_definition required")
-    if data.get("Batches") is not None:
-        import capo_customer_profiles.types.batches
-
-        out["batches"] = capo_customer_profiles.types.batches.deserialize_json(
-            data["Batches"]
         )
     return out
 

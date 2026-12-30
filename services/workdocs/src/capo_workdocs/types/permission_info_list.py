@@ -11,15 +11,6 @@ PermissionInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionInfoList) -> list:
-    import capo_workdocs.types.permission_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_workdocs.types.permission_info.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PermissionInfoList:
     import capo_workdocs.types.permission_info
 

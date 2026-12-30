@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.deprecated_status
     import capo_cloudformation.types.max_results
@@ -62,39 +60,3 @@ def serialize_query(
         )
     if "publisher_id" in value:
         pairs.append((f"{key_prefix}PublisherId", str(value["publisher_id"])))
-
-
-def deserialize_query(el: Element) -> ListTypeVersionsInput:
-    out: ListTypeVersionsInput = {}  # type: ignore[typeddict-item]
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_cloudformation.types.registry_type
-
-        out["type"] = capo_cloudformation.types.registry_type.deserialize_query(
-            child_type
-        )
-    child_type_name = el.find("TypeName")
-    if child_type_name is not None:
-        out["type_name"] = str(child_type_name.text or "")
-    child_arn = el.find("Arn")
-    if child_arn is not None:
-        out["arn"] = str(child_arn.text or "")
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_deprecated_status = el.find("DeprecatedStatus")
-    if child_deprecated_status is not None:
-        import capo_cloudformation.types.deprecated_status
-
-        out["deprecated_status"] = (
-            capo_cloudformation.types.deprecated_status.deserialize_query(
-                child_deprecated_status
-            )
-        )
-    child_publisher_id = el.find("PublisherId")
-    if child_publisher_id is not None:
-        out["publisher_id"] = str(child_publisher_id.text or "")
-    return out

@@ -28,32 +28,6 @@ class RegisteredMCPServerDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredMCPServerDetails) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["endpoint"] = value["endpoint"]
-    import capo_devops_agent.types.mcp_server_authorization_method
-
-    out["authorizationMethod"] = (
-        capo_devops_agent.types.mcp_server_authorization_method.serialize_json(
-            value["authorization_method"]
-        )
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "api_key_header" in value:
-        out["apiKeyHeader"] = value["api_key_header"]
-    if "custom_header_names" in value:
-        import capo_devops_agent.types.custom_header_names
-
-        out["customHeaderNames"] = (
-            capo_devops_agent.types.custom_header_names.serialize_json(
-                value["custom_header_names"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RegisteredMCPServerDetails:
     out: RegisteredMCPServerDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

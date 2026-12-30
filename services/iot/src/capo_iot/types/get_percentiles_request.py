@@ -40,22 +40,3 @@ def serialize_json(value: GetPercentilesRequest) -> dict:
 
         out["percents"] = capo_iot.types.percent_list.serialize_json(value["percents"])
     return out
-
-
-def deserialize_json(data: dict) -> GetPercentilesRequest:
-    out: GetPercentilesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    if data.get("queryString") is not None:
-        out["query_string"] = data["queryString"]
-    else:
-        out["query_string"] = ""
-    if data.get("aggregationField") is not None:
-        out["aggregation_field"] = data["aggregationField"]
-    if data.get("queryVersion") is not None:
-        out["query_version"] = data["queryVersion"]
-    if data.get("percents") is not None:
-        import capo_iot.types.percent_list
-
-        out["percents"] = capo_iot.types.percent_list.deserialize_json(data["percents"])
-    return out

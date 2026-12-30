@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: GetDataflowGraphRequest) -> dict:
     if "python_script" in value:
         out["PythonScript"] = value["python_script"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDataflowGraphRequest:
-    out: GetDataflowGraphRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PythonScript") is not None:
-        out["python_script"] = data["PythonScript"]
-    return out

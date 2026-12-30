@@ -54,60 +54,6 @@ class GetIdMappingWorkflowOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIdMappingWorkflowOutput) -> dict:
-    out: dict = {}
-    out["workflowName"] = value["workflow_name"]
-    out["workflowArn"] = value["workflow_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_entityresolution.types.id_mapping_workflow_input_source_config
-
-    out["inputSourceConfig"] = (
-        capo_entityresolution.types.id_mapping_workflow_input_source_config.serialize_json(
-            value["input_source_config"]
-        )
-    )
-    if "output_source_config" in value:
-        import capo_entityresolution.types.id_mapping_workflow_output_source_config
-
-        out["outputSourceConfig"] = (
-            capo_entityresolution.types.id_mapping_workflow_output_source_config.serialize_json(
-                value["output_source_config"]
-            )
-        )
-    import capo_entityresolution.types.id_mapping_techniques
-
-    out["idMappingTechniques"] = (
-        capo_entityresolution.types.id_mapping_techniques.serialize_json(
-            value["id_mapping_techniques"]
-        )
-    )
-    import capo_entityresolution.types._prelude.timestamp
-
-    out["createdAt"] = capo_entityresolution.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_entityresolution.types._prelude.timestamp
-
-    out["updatedAt"] = capo_entityresolution.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "incremental_run_config" in value:
-        import capo_entityresolution.types.id_mapping_incremental_run_config
-
-        out["incrementalRunConfig"] = (
-            capo_entityresolution.types.id_mapping_incremental_run_config.serialize_json(
-                value["incremental_run_config"]
-            )
-        )
-    out["roleArn"] = value.get("role_arn", "")
-    if "tags" in value:
-        import capo_entityresolution.types.tag_map
-
-        out["tags"] = capo_entityresolution.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetIdMappingWorkflowOutput:
     out: GetIdMappingWorkflowOutput = {}  # type: ignore[typeddict-item]
     if data.get("workflowName") is not None:

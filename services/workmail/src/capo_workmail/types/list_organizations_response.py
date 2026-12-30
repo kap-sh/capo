@@ -19,21 +19,6 @@ class ListOrganizationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOrganizationsResponse) -> dict:
-    out: dict = {}
-    if "organization_summaries" in value:
-        import capo_workmail.types.organization_summaries
-
-        out["OrganizationSummaries"] = (
-            capo_workmail.types.organization_summaries.serialize_aws_json_1_1(
-                value["organization_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListOrganizationsResponse:
     out: ListOrganizationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationSummaries") is not None:

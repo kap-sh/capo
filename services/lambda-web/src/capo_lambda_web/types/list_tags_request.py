@@ -17,12 +17,3 @@ class ListTagsRequest(TypedDict, closed=True):
 def serialize_json(value: ListTagsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListTagsRequest:
-    out: ListTagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resource") is not None:
-        out["resource"] = data["resource"]
-    else:
-        out["resource"] = ""
-    return out

@@ -38,18 +38,3 @@ def serialize_json(value: UpdateNotificationConfigurationRequest) -> dict:
     if "aggregation_duration" in value:
         out["aggregationDuration"] = value["aggregation_duration"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateNotificationConfigurationRequest:
-    out: UpdateNotificationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("aggregationDuration") is not None:
-        out["aggregation_duration"] = data["aggregationDuration"]
-    return out

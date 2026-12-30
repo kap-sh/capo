@@ -19,22 +19,6 @@ class ListCollaborationConfiguredModelAlgorithmAssociationsResponse(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: ListCollaborationConfiguredModelAlgorithmAssociationsResponse,
-) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_cleanroomsml.types.collaboration_configured_model_algorithm_association_list
-
-    out["collaborationConfiguredModelAlgorithmAssociations"] = (
-        capo_cleanroomsml.types.collaboration_configured_model_algorithm_association_list.serialize_json(
-            value["collaboration_configured_model_algorithm_associations"]
-        )
-    )
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> ListCollaborationConfiguredModelAlgorithmAssociationsResponse:

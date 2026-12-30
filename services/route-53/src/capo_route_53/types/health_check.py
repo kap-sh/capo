@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 from capo_route_53.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -34,30 +34,6 @@ class HealthCheck(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: HealthCheck, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Id").text = str(value["id"])
-    SubElement(el, "CallerReference").text = str(value["caller_reference"])
-    if "linked_service" in value:
-        import capo_route_53.types.linked_service
-
-        capo_route_53.types.linked_service.serialize_xml(
-            value["linked_service"], el, "LinkedService"
-        )
-    import capo_route_53.types.health_check_config
-
-    capo_route_53.types.health_check_config.serialize_xml(
-        value["health_check_config"], el, "HealthCheckConfig"
-    )
-    SubElement(el, "HealthCheckVersion").text = str(value["health_check_version"])
-    if "cloud_watch_alarm_configuration" in value:
-        import capo_route_53.types.cloud_watch_alarm_configuration
-
-        capo_route_53.types.cloud_watch_alarm_configuration.serialize_xml(
-            value["cloud_watch_alarm_configuration"], el, "CloudWatchAlarmConfiguration"
-        )
-
-
 def deserialize_xml(el: Element) -> HealthCheck:
     out: HealthCheck = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

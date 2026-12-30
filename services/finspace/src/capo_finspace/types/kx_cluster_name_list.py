@@ -9,9 +9,5 @@ KxClusterNameList: TypeAlias = list["capo_finspace.types.kx_cluster_name.KxClust
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxClusterNameList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> KxClusterNameList:
     return [item for item in data if item is not None]

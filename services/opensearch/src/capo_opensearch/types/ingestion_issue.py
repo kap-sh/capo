@@ -17,19 +17,6 @@ class IngestionIssue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionIssue) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_opensearch.types.ingestion_issue_code
-
-        out["Code"] = capo_opensearch.types.ingestion_issue_code.serialize_json(
-            value["code"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> IngestionIssue:
     out: IngestionIssue = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

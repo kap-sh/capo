@@ -20,24 +20,6 @@ class FlowTraceNodeInputEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowTraceNodeInputEvent) -> dict:
-    out: dict = {}
-    out["nodeName"] = value["node_name"]
-    import capo_bedrock_agent_runtime.types.date_timestamp
-
-    out["timestamp"] = capo_bedrock_agent_runtime.types.date_timestamp.serialize_json(
-        value["timestamp"]
-    )
-    import capo_bedrock_agent_runtime.types.flow_trace_node_input_fields
-
-    out["fields"] = (
-        capo_bedrock_agent_runtime.types.flow_trace_node_input_fields.serialize_json(
-            value["fields"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> FlowTraceNodeInputEvent:
     out: FlowTraceNodeInputEvent = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:

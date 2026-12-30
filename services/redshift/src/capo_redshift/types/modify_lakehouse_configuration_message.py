@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.boolean_optional
     import capo_redshift.types.catalog_name_string
@@ -71,40 +69,3 @@ def serialize_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_query(el: Element) -> ModifyLakehouseConfigurationMessage:
-    out: ModifyLakehouseConfigurationMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_lakehouse_registration = el.find("LakehouseRegistration")
-    if child_lakehouse_registration is not None:
-        import capo_redshift.types.lakehouse_registration
-
-        out["lakehouse_registration"] = (
-            capo_redshift.types.lakehouse_registration.deserialize_query(
-                child_lakehouse_registration
-            )
-        )
-    child_catalog_name = el.find("CatalogName")
-    if child_catalog_name is not None:
-        out["catalog_name"] = str(child_catalog_name.text or "")
-    child_lakehouse_idc_registration = el.find("LakehouseIdcRegistration")
-    if child_lakehouse_idc_registration is not None:
-        import capo_redshift.types.lakehouse_idc_registration
-
-        out["lakehouse_idc_registration"] = (
-            capo_redshift.types.lakehouse_idc_registration.deserialize_query(
-                child_lakehouse_idc_registration
-            )
-        )
-    child_lakehouse_idc_application_arn = el.find("LakehouseIdcApplicationArn")
-    if child_lakehouse_idc_application_arn is not None:
-        out["lakehouse_idc_application_arn"] = str(
-            child_lakehouse_idc_application_arn.text or ""
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

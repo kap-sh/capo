@@ -49,56 +49,6 @@ class DescribeProjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeProjectResponse) -> dict:
-    out: dict = {}
-    if "create_date" in value:
-        import capo_databrew.types.date
-
-        out["CreateDate"] = capo_databrew.types.date.serialize_json(
-            value["create_date"]
-        )
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "dataset_name" in value:
-        out["DatasetName"] = value["dataset_name"]
-    if "last_modified_date" in value:
-        import capo_databrew.types.date
-
-        out["LastModifiedDate"] = capo_databrew.types.date.serialize_json(
-            value["last_modified_date"]
-        )
-    if "last_modified_by" in value:
-        out["LastModifiedBy"] = value["last_modified_by"]
-    out["Name"] = value["name"]
-    if "recipe_name" in value:
-        out["RecipeName"] = value["recipe_name"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "sample" in value:
-        import capo_databrew.types.sample
-
-        out["Sample"] = capo_databrew.types.sample.serialize_json(value["sample"])
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "tags" in value:
-        import capo_databrew.types.tag_map
-
-        out["Tags"] = capo_databrew.types.tag_map.serialize_json(value["tags"])
-    if "session_status" in value:
-        import capo_databrew.types.session_status
-
-        out["SessionStatus"] = capo_databrew.types.session_status.serialize_json(
-            value["session_status"]
-        )
-    if "opened_by" in value:
-        out["OpenedBy"] = value["opened_by"]
-    if "open_date" in value:
-        import capo_databrew.types.date
-
-        out["OpenDate"] = capo_databrew.types.date.serialize_json(value["open_date"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeProjectResponse:
     out: DescribeProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreateDate") is not None:

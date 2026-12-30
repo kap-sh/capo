@@ -21,19 +21,6 @@ class StopTopicReassignmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopTopicReassignmentResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_kafka.types.topic_reassignment_status
-
-        out["status"] = capo_kafka.types.topic_reassignment_status.serialize_json(
-            value["status"]
-        )
-    if "topic_reassignment_operation_arn" in value:
-        out["topicReassignmentOperationArn"] = value["topic_reassignment_operation_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> StopTopicReassignmentResponse:
     out: StopTopicReassignmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

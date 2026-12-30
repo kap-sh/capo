@@ -24,27 +24,6 @@ class IntegrationStatistics(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: IntegrationStatistics, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "replication_lag_milliseconds" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ReplicationLagMilliseconds",
-                str(value["replication_lag_milliseconds"]),
-            )
-        )
-    if "tables_replicating" in value:
-        pairs.append(
-            (f"{key_prefix}TablesReplicating", str(value["tables_replicating"]))
-        )
-    if "tables_errored" in value:
-        pairs.append((f"{key_prefix}TablesErrored", str(value["tables_errored"])))
-    if "tables_dropped" in value:
-        pairs.append((f"{key_prefix}TablesDropped", str(value["tables_dropped"])))
-
-
 def deserialize_query(el: Element) -> IntegrationStatistics:
     out: IntegrationStatistics = {}  # type: ignore[typeddict-item]
     child_replication_lag_milliseconds = el.find("ReplicationLagMilliseconds")

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_securityhub.errors import DeserializationError, SerializationError
+from capo_securityhub.errors import DeserializationError
 from capo_securityhub.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -19,23 +19,6 @@ ExportOutputSummary: TypeAlias = ExportOutputSummaryFindingsMember | UnknownUnio
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportOutputSummary) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ExportOutputSummary: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "Findings" in value:
-        import capo_securityhub.types.findings_output_summary
-
-        return {
-            "Findings": capo_securityhub.types.findings_output_summary.serialize_json(
-                value["Findings"]
-            )
-        }
-    else:
-        raise SerializationError("ExportOutputSummary: no variant present")
-
-
 def deserialize_json(data: dict) -> ExportOutputSummary:
     if data.get("Findings") is not None:
         import capo_securityhub.types.findings_output_summary

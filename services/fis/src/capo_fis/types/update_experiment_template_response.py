@@ -16,17 +16,6 @@ class UpdateExperimentTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateExperimentTemplateResponse) -> dict:
-    out: dict = {}
-    if "experiment_template" in value:
-        import capo_fis.types.experiment_template
-
-        out["experimentTemplate"] = capo_fis.types.experiment_template.serialize_json(
-            value["experiment_template"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateExperimentTemplateResponse:
     out: UpdateExperimentTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("experimentTemplate") is not None:

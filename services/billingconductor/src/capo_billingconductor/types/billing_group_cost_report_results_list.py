@@ -11,19 +11,6 @@ BillingGroupCostReportResultsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BillingGroupCostReportResultsList) -> list:
-    import capo_billingconductor.types.billing_group_cost_report_result_element
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_billingconductor.types.billing_group_cost_report_result_element.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BillingGroupCostReportResultsList:
     import capo_billingconductor.types.billing_group_cost_report_result_element
 

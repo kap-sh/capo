@@ -16,19 +16,6 @@ class DisassociateConnectPeerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateConnectPeerResponse) -> dict:
-    out: dict = {}
-    if "connect_peer_association" in value:
-        import capo_networkmanager.types.connect_peer_association
-
-        out["ConnectPeerAssociation"] = (
-            capo_networkmanager.types.connect_peer_association.serialize_json(
-                value["connect_peer_association"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DisassociateConnectPeerResponse:
     out: DisassociateConnectPeerResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectPeerAssociation") is not None:

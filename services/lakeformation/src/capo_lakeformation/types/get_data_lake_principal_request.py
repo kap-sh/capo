@@ -11,8 +11,3 @@ class GetDataLakePrincipalRequest(TypedDict, closed=True):
 def serialize_json(value: GetDataLakePrincipalRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDataLakePrincipalRequest:
-    out: GetDataLakePrincipalRequest = {}  # type: ignore[typeddict-item]
-    return out

@@ -19,12 +19,3 @@ class StopBatchEvaluationRequest(TypedDict, closed=True):
 def serialize_json(value: StopBatchEvaluationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> StopBatchEvaluationRequest:
-    out: StopBatchEvaluationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("batchEvaluationId") is not None:
-        out["batch_evaluation_id"] = data["batchEvaluationId"]
-    else:
-        out["batch_evaluation_id"] = ""
-    return out

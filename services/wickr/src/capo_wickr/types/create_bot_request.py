@@ -34,29 +34,6 @@ def serialize_json(value: CreateBotRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateBotRequest:
-    out: CreateBotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    else:
-        out["network_id"] = ""
-    if data.get("username") is not None:
-        out["username"] = data["username"]
-    else:
-        out["username"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("groupId") is not None:
-        out["group_id"] = data["groupId"]
-    else:
-        out["group_id"] = ""
-    if data.get("challenge") is not None:
-        out["challenge"] = data["challenge"]
-    else:
-        out["challenge"] = ""
-    return out
-
-
 def redact_sensitive(value: CreateBotRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "challenge" in value:

@@ -24,20 +24,3 @@ def serialize_json(
             )
         )
     return out
-
-
-def deserialize_json(
-    data: list,
-) -> AnonymousUserDashboardEmbeddingConfigurationDisabledFeatures:
-    import capo_quicksight.types.anonymous_user_dashboard_embedding_configuration_disabled_feature
-
-    out: AnonymousUserDashboardEmbeddingConfigurationDisabledFeatures = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_quicksight.types.anonymous_user_dashboard_embedding_configuration_disabled_feature.deserialize_json(
-                item
-            )
-        )
-    return out

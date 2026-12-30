@@ -17,17 +17,6 @@ class RouteWeightConstraint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteWeightConstraint) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.route_weight_constraint_type
-
-    out["Type"] = capo_geo_routes.types.route_weight_constraint_type.serialize_json(
-        value["type"]
-    )
-    out["Value"] = value.get("value", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> RouteWeightConstraint:
     out: RouteWeightConstraint = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

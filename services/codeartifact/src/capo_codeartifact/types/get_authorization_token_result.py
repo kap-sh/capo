@@ -17,19 +17,6 @@ class GetAuthorizationTokenResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAuthorizationTokenResult) -> dict:
-    out: dict = {}
-    if "authorization_token" in value:
-        out["authorizationToken"] = value["authorization_token"]
-    if "expiration" in value:
-        import capo_codeartifact.types.timestamp
-
-        out["expiration"] = capo_codeartifact.types.timestamp.serialize_json(
-            value["expiration"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAuthorizationTokenResult:
     out: GetAuthorizationTokenResult = {}  # type: ignore[typeddict-item]
     if data.get("authorizationToken") is not None:

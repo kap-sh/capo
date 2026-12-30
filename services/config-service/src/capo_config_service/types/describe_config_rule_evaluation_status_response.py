@@ -19,21 +19,6 @@ class DescribeConfigRuleEvaluationStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConfigRuleEvaluationStatusResponse) -> dict:
-    out: dict = {}
-    if "config_rules_evaluation_status" in value:
-        import capo_config_service.types.config_rule_evaluation_status_list
-
-        out["ConfigRulesEvaluationStatus"] = (
-            capo_config_service.types.config_rule_evaluation_status_list.serialize_aws_json_1_1(
-                value["config_rules_evaluation_status"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeConfigRuleEvaluationStatusResponse:
     out: DescribeConfigRuleEvaluationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigRulesEvaluationStatus") is not None:

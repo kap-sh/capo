@@ -11,19 +11,6 @@ ConfiguredTableAnalysisRuleTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfiguredTableAnalysisRuleTypeList) -> list:
-    import capo_cleanrooms.types.configured_table_analysis_rule_type
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cleanrooms.types.configured_table_analysis_rule_type.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ConfiguredTableAnalysisRuleTypeList:
     import capo_cleanrooms.types.configured_table_analysis_rule_type
 

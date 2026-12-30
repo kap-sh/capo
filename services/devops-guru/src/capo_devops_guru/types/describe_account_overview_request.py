@@ -30,24 +30,3 @@ def serialize_json(value: DescribeAccountOverviewRequest) -> dict:
             value["to_time"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> DescribeAccountOverviewRequest:
-    out: DescribeAccountOverviewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FromTime") is not None:
-        import capo_devops_guru.types.timestamp
-
-        out["from_time"] = capo_devops_guru.types.timestamp.deserialize_json(
-            data["FromTime"]
-        )
-    else:
-        import datetime
-
-        out["from_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("ToTime") is not None:
-        import capo_devops_guru.types.timestamp
-
-        out["to_time"] = capo_devops_guru.types.timestamp.deserialize_json(
-            data["ToTime"]
-        )
-    return out

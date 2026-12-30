@@ -8,11 +8,6 @@ class UpdateMulticastGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMulticastGroupResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateMulticastGroupResponse:
     out: UpdateMulticastGroupResponse = {}  # type: ignore[typeddict-item]
     return out

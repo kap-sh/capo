@@ -26,33 +26,6 @@ class ListInventoryFindingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInventoryFindingsOutput) -> dict:
-    out: dict = {}
-    import capo_acm.types.inventory_finding_list
-
-    out["Findings"] = capo_acm.types.inventory_finding_list.serialize_aws_json_1_1(
-        value["findings"]
-    )
-    import capo_acm.types.certificate_health_severity
-
-    out["HighestFindingSeverity"] = (
-        capo_acm.types.certificate_health_severity.serialize_aws_json_1_1(
-            value["highest_finding_severity"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    out["TotalCount"] = value["total_count"]
-    import capo_acm.types.total_count_relation
-
-    out["TotalCountRelation"] = (
-        capo_acm.types.total_count_relation.serialize_aws_json_1_1(
-            value["total_count_relation"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListInventoryFindingsOutput:
     out: ListInventoryFindingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Findings") is not None:

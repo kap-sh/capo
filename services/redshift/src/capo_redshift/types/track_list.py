@@ -11,20 +11,6 @@ TrackList: TypeAlias = list["capo_redshift.types.maintenance_track.MaintenanceTr
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TrackList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.maintenance_track
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.maintenance_track.serialize_query(
-            item, pairs, f"{prefix}.MaintenanceTrack.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> TrackList:
     import capo_redshift.types.maintenance_track
 
@@ -32,20 +18,6 @@ def deserialize_query(el: Element) -> TrackList:
     for child in el.findall("MaintenanceTrack"):
         out.append(capo_redshift.types.maintenance_track.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: TrackList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.maintenance_track
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.maintenance_track.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> TrackList:

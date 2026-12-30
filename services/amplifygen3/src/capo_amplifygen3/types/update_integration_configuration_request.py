@@ -65,41 +65,6 @@ def serialize_json(value: UpdateIntegrationConfigurationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateIntegrationConfigurationRequest:
-    out: UpdateIntegrationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IntegrationName") is not None:
-        out["integration_name"] = data["IntegrationName"]
-    else:
-        out["integration_name"] = ""
-    if data.get("IntegrationTypeId") is not None:
-        out["integration_type_id"] = data["IntegrationTypeId"]
-    if data.get("ResourceConfiguration") is not None:
-        import capo_amplifygen3.types.resource_configuration
-
-        out["resource_configuration"] = (
-            capo_amplifygen3.types.resource_configuration.deserialize_json(
-                data["ResourceConfiguration"]
-            )
-        )
-    if data.get("EnvironmentVariables") is not None:
-        import capo_amplifygen3.types.integration_environment_variable_input_list
-
-        out["environment_variables"] = (
-            capo_amplifygen3.types.integration_environment_variable_input_list.deserialize_json(
-                data["EnvironmentVariables"]
-            )
-        )
-    if data.get("RemoveEnvironmentVariableKeys") is not None:
-        import capo_amplifygen3.types.integration_environment_variable_key_list
-
-        out["remove_environment_variable_keys"] = (
-            capo_amplifygen3.types.integration_environment_variable_key_list.deserialize_json(
-                data["RemoveEnvironmentVariableKeys"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateIntegrationConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:

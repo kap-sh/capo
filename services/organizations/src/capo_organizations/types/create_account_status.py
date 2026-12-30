@@ -41,51 +41,6 @@ class CreateAccountStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAccountStatus) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "account_name" in value:
-        out["AccountName"] = value["account_name"]
-    if "state" in value:
-        import capo_organizations.types.create_account_state
-
-        out["State"] = (
-            capo_organizations.types.create_account_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "requested_timestamp" in value:
-        import capo_organizations.types.timestamp
-
-        out["RequestedTimestamp"] = (
-            capo_organizations.types.timestamp.serialize_aws_json_1_1(
-                value["requested_timestamp"]
-            )
-        )
-    if "completed_timestamp" in value:
-        import capo_organizations.types.timestamp
-
-        out["CompletedTimestamp"] = (
-            capo_organizations.types.timestamp.serialize_aws_json_1_1(
-                value["completed_timestamp"]
-            )
-        )
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "gov_cloud_account_id" in value:
-        out["GovCloudAccountId"] = value["gov_cloud_account_id"]
-    if "failure_reason" in value:
-        import capo_organizations.types.create_account_failure_reason
-
-        out["FailureReason"] = (
-            capo_organizations.types.create_account_failure_reason.serialize_aws_json_1_1(
-                value["failure_reason"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateAccountStatus:
     out: CreateAccountStatus = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

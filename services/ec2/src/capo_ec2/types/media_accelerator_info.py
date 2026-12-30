@@ -23,25 +23,6 @@ class MediaAcceleratorInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: MediaAcceleratorInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "accelerators" in value:
-        import capo_ec2.types.media_device_info_list
-
-        capo_ec2.types.media_device_info_list.serialize_ec2_query(
-            value["accelerators"], pairs, f"{key_prefix}Accelerators"
-        )
-    if "total_media_memory_in_mi_b" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TotalMediaMemoryInMiB",
-                str(value["total_media_memory_in_mi_b"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> MediaAcceleratorInfo:
     out: MediaAcceleratorInfo = {}  # type: ignore[typeddict-item]
     child_accelerators = el.find("accelerators")

@@ -17,18 +17,6 @@ class ListChatSessionsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListChatSessionsOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.chat_session_summary_list
-
-    out["sessions"] = capo_assurance.types.chat_session_summary_list.serialize_cbor(
-        value["sessions"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListChatSessionsOutput:
     out: ListChatSessionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("sessions") is not None:

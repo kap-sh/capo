@@ -46,49 +46,6 @@ class StandardsControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardsControl) -> dict:
-    out: dict = {}
-    if "standards_control_arn" in value:
-        out["StandardsControlArn"] = value["standards_control_arn"]
-    if "control_status" in value:
-        import capo_securityhub.types.control_status
-
-        out["ControlStatus"] = capo_securityhub.types.control_status.serialize_json(
-            value["control_status"]
-        )
-    if "disabled_reason" in value:
-        out["DisabledReason"] = value["disabled_reason"]
-    if "control_status_updated_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["ControlStatusUpdatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["control_status_updated_at"]
-        )
-    if "control_id" in value:
-        out["ControlId"] = value["control_id"]
-    if "title" in value:
-        out["Title"] = value["title"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "remediation_url" in value:
-        out["RemediationUrl"] = value["remediation_url"]
-    if "severity_rating" in value:
-        import capo_securityhub.types.severity_rating
-
-        out["SeverityRating"] = capo_securityhub.types.severity_rating.serialize_json(
-            value["severity_rating"]
-        )
-    if "related_requirements" in value:
-        import capo_securityhub.types.related_requirements_list
-
-        out["RelatedRequirements"] = (
-            capo_securityhub.types.related_requirements_list.serialize_json(
-                value["related_requirements"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StandardsControl:
     out: StandardsControl = {}  # type: ignore[typeddict-item]
     if data.get("StandardsControlArn") is not None:

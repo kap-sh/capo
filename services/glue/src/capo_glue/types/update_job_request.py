@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.job_update
     import capo_glue.types.name_string
@@ -27,23 +25,6 @@ def serialize_aws_json_1_1(value: UpdateJobRequest) -> dict:
     out["JobUpdate"] = capo_glue.types.job_update.serialize_aws_json_1_1(
         value["job_update"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateJobRequest:
-    out: UpdateJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    else:
-        out["job_name"] = ""
-    if data.get("JobUpdate") is not None:
-        import capo_glue.types.job_update
-
-        out["job_update"] = capo_glue.types.job_update.deserialize_aws_json_1_1(
-            data["JobUpdate"]
-        )
-    else:
-        raise DeserializationError("UpdateJobRequest.job_update required")
     return out
 
 

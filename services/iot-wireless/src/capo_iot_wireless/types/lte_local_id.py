@@ -22,16 +22,3 @@ def serialize_json(value: LteLocalId) -> dict:
     out["Pci"] = value["pci"]
     out["Earfcn"] = value["earfcn"]
     return out
-
-
-def deserialize_json(data: dict) -> LteLocalId:
-    out: LteLocalId = {}  # type: ignore[typeddict-item]
-    if data.get("Pci") is not None:
-        out["pci"] = data["Pci"]
-    else:
-        out["pci"] = 0
-    if data.get("Earfcn") is not None:
-        out["earfcn"] = data["Earfcn"]
-    else:
-        out["earfcn"] = 0
-    return out

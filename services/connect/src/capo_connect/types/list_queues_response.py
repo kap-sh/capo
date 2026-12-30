@@ -19,19 +19,6 @@ class ListQueuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQueuesResponse) -> dict:
-    out: dict = {}
-    if "queue_summary_list" in value:
-        import capo_connect.types.queue_summary_list
-
-        out["QueueSummaryList"] = capo_connect.types.queue_summary_list.serialize_json(
-            value["queue_summary_list"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListQueuesResponse:
     out: ListQueuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("QueueSummaryList") is not None:

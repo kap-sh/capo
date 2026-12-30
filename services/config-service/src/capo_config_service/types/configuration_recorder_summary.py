@@ -28,28 +28,6 @@ class ConfigurationRecorderSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigurationRecorderSummary) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    if "service_principal" in value:
-        out["servicePrincipal"] = value["service_principal"]
-    import capo_config_service.types.recording_scope
-
-    out["recordingScope"] = (
-        capo_config_service.types.recording_scope.serialize_aws_json_1_1(
-            value["recording_scope"]
-        )
-    )
-    if "provider" in value:
-        import capo_config_service.types.provider
-
-        out["provider"] = capo_config_service.types.provider.serialize_aws_json_1_1(
-            value["provider"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorderSummary:
     out: ConfigurationRecorderSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

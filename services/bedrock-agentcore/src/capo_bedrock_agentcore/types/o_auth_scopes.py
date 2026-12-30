@@ -11,7 +11,3 @@ OAuthScopes: TypeAlias = list["capo_bedrock_agentcore.types.o_auth_scope.OAuthSc
 # --- restJson1 ser/de ---
 def serialize_json(value: OAuthScopes) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> OAuthScopes:
-    return [item for item in data if item is not None]

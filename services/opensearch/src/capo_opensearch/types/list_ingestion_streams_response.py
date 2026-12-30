@@ -19,21 +19,6 @@ class ListIngestionStreamsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIngestionStreamsResponse) -> dict:
-    out: dict = {}
-    if "ingestion_stream_summaries" in value:
-        import capo_opensearch.types.ingestion_stream_summaries
-
-        out["IngestionStreamSummaries"] = (
-            capo_opensearch.types.ingestion_stream_summaries.serialize_json(
-                value["ingestion_stream_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListIngestionStreamsResponse:
     out: ListIngestionStreamsResponse = {}  # type: ignore[typeddict-item]
     if data.get("IngestionStreamSummaries") is not None:

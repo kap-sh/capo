@@ -18,21 +18,6 @@ class ResourcePendingMaintenanceAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcePendingMaintenanceAction) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    if "pending_maintenance_action_details" in value:
-        import capo_docdb_elastic.types.pending_maintenance_action_details_list
-
-        out["pendingMaintenanceActionDetails"] = (
-            capo_docdb_elastic.types.pending_maintenance_action_details_list.serialize_json(
-                value["pending_maintenance_action_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourcePendingMaintenanceAction:
     out: ResourcePendingMaintenanceAction = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:

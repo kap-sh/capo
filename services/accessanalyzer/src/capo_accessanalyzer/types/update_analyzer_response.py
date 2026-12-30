@@ -15,19 +15,6 @@ class UpdateAnalyzerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAnalyzerResponse) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_accessanalyzer.types.analyzer_configuration
-
-        out["configuration"] = (
-            capo_accessanalyzer.types.analyzer_configuration.serialize_json(
-                value["configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAnalyzerResponse:
     out: UpdateAnalyzerResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:

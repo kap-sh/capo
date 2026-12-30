@@ -14,13 +14,6 @@ class CreateCentralizationRuleForOrganizationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCentralizationRuleForOrganizationOutput) -> dict:
-    out: dict = {}
-    if "rule_arn" in value:
-        out["RuleArn"] = value["rule_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCentralizationRuleForOrganizationOutput:
     out: CreateCentralizationRuleForOrganizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("RuleArn") is not None:

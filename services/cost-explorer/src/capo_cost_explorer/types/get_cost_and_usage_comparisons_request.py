@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cost_explorer.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cost_explorer.types.billing_view_arn
     import capo_cost_explorer.types.cost_and_usage_comparisons_max_results
@@ -78,57 +76,4 @@ def serialize_aws_json_1_1(value: GetCostAndUsageComparisonsRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_page_token" in value:
         out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCostAndUsageComparisonsRequest:
-    out: GetCostAndUsageComparisonsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BillingViewArn") is not None:
-        out["billing_view_arn"] = data["BillingViewArn"]
-    if data.get("BaselineTimePeriod") is not None:
-        import capo_cost_explorer.types.date_interval
-
-        out["baseline_time_period"] = (
-            capo_cost_explorer.types.date_interval.deserialize_aws_json_1_1(
-                data["BaselineTimePeriod"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GetCostAndUsageComparisonsRequest.baseline_time_period required"
-        )
-    if data.get("ComparisonTimePeriod") is not None:
-        import capo_cost_explorer.types.date_interval
-
-        out["comparison_time_period"] = (
-            capo_cost_explorer.types.date_interval.deserialize_aws_json_1_1(
-                data["ComparisonTimePeriod"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GetCostAndUsageComparisonsRequest.comparison_time_period required"
-        )
-    if data.get("MetricForComparison") is not None:
-        out["metric_for_comparison"] = data["MetricForComparison"]
-    else:
-        out["metric_for_comparison"] = ""
-    if data.get("Filter") is not None:
-        import capo_cost_explorer.types.expression
-
-        out["filter"] = capo_cost_explorer.types.expression.deserialize_aws_json_1_1(
-            data["Filter"]
-        )
-    if data.get("GroupBy") is not None:
-        import capo_cost_explorer.types.group_definitions
-
-        out["group_by"] = (
-            capo_cost_explorer.types.group_definitions.deserialize_aws_json_1_1(
-                data["GroupBy"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextPageToken") is not None:
-        out["next_page_token"] = data["NextPageToken"]
     return out

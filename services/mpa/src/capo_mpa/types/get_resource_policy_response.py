@@ -25,19 +25,6 @@ class GetResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourcePolicyResponse) -> dict:
-    out: dict = {}
-    out["ResourceArn"] = value["resource_arn"]
-    import capo_mpa.types.policy_type
-
-    out["PolicyType"] = capo_mpa.types.policy_type.serialize_json(value["policy_type"])
-    if "policy_version_arn" in value:
-        out["PolicyVersionArn"] = value["policy_version_arn"]
-    out["PolicyName"] = value["policy_name"]
-    out["PolicyDocument"] = value["policy_document"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetResourcePolicyResponse:
     out: GetResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

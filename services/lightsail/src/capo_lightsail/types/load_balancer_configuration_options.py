@@ -13,21 +13,6 @@ LoadBalancerConfigurationOptions: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    input_to_serialize: LoadBalancerConfigurationOptions,
-) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_lightsail.types.load_balancer_attribute_name
-
-        out[
-            capo_lightsail.types.load_balancer_attribute_name.serialize_aws_json_1_1(
-                key
-            )
-        ] = value
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LoadBalancerConfigurationOptions:
     out: LoadBalancerConfigurationOptions = {}
     for key, value in data.items():

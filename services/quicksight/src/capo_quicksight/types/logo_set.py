@@ -18,20 +18,6 @@ class LogoSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogoSet) -> dict:
-    out: dict = {}
-    import capo_quicksight.types.image_set
-
-    out["Primary"] = capo_quicksight.types.image_set.serialize_json(value["primary"])
-    if "favicon" in value:
-        import capo_quicksight.types.image_set
-
-        out["Favicon"] = capo_quicksight.types.image_set.serialize_json(
-            value["favicon"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LogoSet:
     out: LogoSet = {}  # type: ignore[typeddict-item]
     if data.get("Primary") is not None:

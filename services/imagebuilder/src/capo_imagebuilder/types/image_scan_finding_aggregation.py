@@ -31,43 +31,6 @@ class ImageScanFindingAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageScanFindingAggregation) -> dict:
-    out: dict = {}
-    if "account_aggregation" in value:
-        import capo_imagebuilder.types.account_aggregation
-
-        out["accountAggregation"] = (
-            capo_imagebuilder.types.account_aggregation.serialize_json(
-                value["account_aggregation"]
-            )
-        )
-    if "image_aggregation" in value:
-        import capo_imagebuilder.types.image_aggregation
-
-        out["imageAggregation"] = (
-            capo_imagebuilder.types.image_aggregation.serialize_json(
-                value["image_aggregation"]
-            )
-        )
-    if "image_pipeline_aggregation" in value:
-        import capo_imagebuilder.types.image_pipeline_aggregation
-
-        out["imagePipelineAggregation"] = (
-            capo_imagebuilder.types.image_pipeline_aggregation.serialize_json(
-                value["image_pipeline_aggregation"]
-            )
-        )
-    if "vulnerability_id_aggregation" in value:
-        import capo_imagebuilder.types.vulnerability_id_aggregation
-
-        out["vulnerabilityIdAggregation"] = (
-            capo_imagebuilder.types.vulnerability_id_aggregation.serialize_json(
-                value["vulnerability_id_aggregation"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImageScanFindingAggregation:
     out: ImageScanFindingAggregation = {}  # type: ignore[typeddict-item]
     if data.get("accountAggregation") is not None:

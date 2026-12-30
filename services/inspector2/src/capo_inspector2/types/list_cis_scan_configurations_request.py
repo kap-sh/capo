@@ -61,34 +61,3 @@ def serialize_json(value: ListCisScanConfigurationsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListCisScanConfigurationsRequest:
-    out: ListCisScanConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filterCriteria") is not None:
-        import capo_inspector2.types.list_cis_scan_configurations_filter_criteria
-
-        out["filter_criteria"] = (
-            capo_inspector2.types.list_cis_scan_configurations_filter_criteria.deserialize_json(
-                data["filterCriteria"]
-            )
-        )
-    if data.get("sortBy") is not None:
-        import capo_inspector2.types.cis_scan_configurations_sort_by
-
-        out["sort_by"] = (
-            capo_inspector2.types.cis_scan_configurations_sort_by.deserialize_json(
-                data["sortBy"]
-            )
-        )
-    if data.get("sortOrder") is not None:
-        import capo_inspector2.types.cis_sort_order
-
-        out["sort_order"] = capo_inspector2.types.cis_sort_order.deserialize_json(
-            data["sortOrder"]
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

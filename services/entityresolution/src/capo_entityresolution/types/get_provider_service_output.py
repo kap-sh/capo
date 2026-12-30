@@ -53,61 +53,6 @@ class GetProviderServiceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProviderServiceOutput) -> dict:
-    out: dict = {}
-    out["providerName"] = value["provider_name"]
-    out["providerServiceName"] = value["provider_service_name"]
-    out["providerServiceDisplayName"] = value["provider_service_display_name"]
-    import capo_entityresolution.types.service_type
-
-    out["providerServiceType"] = (
-        capo_entityresolution.types.service_type.serialize_json(
-            value["provider_service_type"]
-        )
-    )
-    out["providerServiceArn"] = value["provider_service_arn"]
-    if "provider_configuration_definition" in value:
-        out["providerConfigurationDefinition"] = value[
-            "provider_configuration_definition"
-        ]
-    if "provider_id_name_space_configuration" in value:
-        import capo_entityresolution.types.provider_id_name_space_configuration
-
-        out["providerIdNameSpaceConfiguration"] = (
-            capo_entityresolution.types.provider_id_name_space_configuration.serialize_json(
-                value["provider_id_name_space_configuration"]
-            )
-        )
-    if "provider_job_configuration" in value:
-        out["providerJobConfiguration"] = value["provider_job_configuration"]
-    import capo_entityresolution.types.provider_endpoint_configuration
-
-    out["providerEndpointConfiguration"] = (
-        capo_entityresolution.types.provider_endpoint_configuration.serialize_json(
-            value["provider_endpoint_configuration"]
-        )
-    )
-    out["anonymizedOutput"] = value["anonymized_output"]
-    out["providerEntityOutputDefinition"] = value["provider_entity_output_definition"]
-    if "provider_intermediate_data_access_configuration" in value:
-        import capo_entityresolution.types.provider_intermediate_data_access_configuration
-
-        out["providerIntermediateDataAccessConfiguration"] = (
-            capo_entityresolution.types.provider_intermediate_data_access_configuration.serialize_json(
-                value["provider_intermediate_data_access_configuration"]
-            )
-        )
-    if "provider_component_schema" in value:
-        import capo_entityresolution.types.provider_component_schema
-
-        out["providerComponentSchema"] = (
-            capo_entityresolution.types.provider_component_schema.serialize_json(
-                value["provider_component_schema"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetProviderServiceOutput:
     out: GetProviderServiceOutput = {}  # type: ignore[typeddict-item]
     if data.get("providerName") is not None:

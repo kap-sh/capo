@@ -20,18 +20,3 @@ def serialize_aws_json_1_0(value: CloseStatusFilter) -> dict:
 
     out["status"] = capo_swf.types.close_status.serialize_aws_json_1_0(value["status"])
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CloseStatusFilter:
-    out: CloseStatusFilter = {}  # type: ignore[typeddict-item]
-    if data.get("status") is not None:
-        import capo_swf.types.close_status
-
-        out["status"] = capo_swf.types.close_status.deserialize_aws_json_1_0(
-            data["status"]
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast("capo_swf.types.close_status.CloseStatus", "")
-    return out

@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: SampleDataSource) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SampleDataSource:
-    out: SampleDataSource = {}  # type: ignore[typeddict-item]
-    if data.get("S3Uri") is not None:
-        out["s3_uri"] = data["S3Uri"]
-    else:
-        out["s3_uri"] = ""
-    return out

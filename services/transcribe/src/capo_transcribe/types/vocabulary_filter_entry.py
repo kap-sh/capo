@@ -40,31 +40,6 @@ def serialize_aws_json_1_1(value: VocabularyFilterEntry) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VocabularyFilterEntry:
-    out: VocabularyFilterEntry = {}  # type: ignore[typeddict-item]
-    if data.get("Language") is not None:
-        import capo_transcribe.types.sync_language
-
-        out["language"] = capo_transcribe.types.sync_language.deserialize_aws_json_1_1(
-            data["Language"]
-        )
-    else:
-        import typing
-
-        out["language"] = typing.cast(
-            "capo_transcribe.types.sync_language.SyncLanguage", ""
-        )
-    if data.get("VocabularyFilterName") is not None:
-        out["vocabulary_filter_name"] = data["VocabularyFilterName"]
-    if data.get("Words") is not None:
-        import capo_transcribe.types.words
-
-        out["words"] = capo_transcribe.types.words.deserialize_aws_json_1_1(
-            data["Words"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: VocabularyFilterEntry) -> dict:
     out: dict = {}
@@ -79,27 +54,4 @@ def serialize_cbor(value: VocabularyFilterEntry) -> dict:
         import capo_transcribe.types.words
 
         out["Words"] = capo_transcribe.types.words.serialize_cbor(value["words"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> VocabularyFilterEntry:
-    out: VocabularyFilterEntry = {}  # type: ignore[typeddict-item]
-    if data.get("Language") is not None:
-        import capo_transcribe.types.sync_language
-
-        out["language"] = capo_transcribe.types.sync_language.deserialize_cbor(
-            data["Language"]
-        )
-    else:
-        import typing
-
-        out["language"] = typing.cast(
-            "capo_transcribe.types.sync_language.SyncLanguage", ""
-        )
-    if data.get("VocabularyFilterName") is not None:
-        out["vocabulary_filter_name"] = data["VocabularyFilterName"]
-    if data.get("Words") is not None:
-        import capo_transcribe.types.words
-
-        out["words"] = capo_transcribe.types.words.deserialize_cbor(data["Words"])
     return out

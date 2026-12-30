@@ -26,16 +26,3 @@ def serialize_aws_json_1_0(value: StartDbNodeInput) -> dict:
         out["exadbVmClusterId"] = value["exadb_vm_cluster_id"]
     out["dbNodeId"] = value["db_node_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StartDbNodeInput:
-    out: StartDbNodeInput = {}  # type: ignore[typeddict-item]
-    if data.get("cloudVmClusterId") is not None:
-        out["cloud_vm_cluster_id"] = data["cloudVmClusterId"]
-    if data.get("exadbVmClusterId") is not None:
-        out["exadb_vm_cluster_id"] = data["exadbVmClusterId"]
-    if data.get("dbNodeId") is not None:
-        out["db_node_id"] = data["dbNodeId"]
-    else:
-        out["db_node_id"] = ""
-    return out

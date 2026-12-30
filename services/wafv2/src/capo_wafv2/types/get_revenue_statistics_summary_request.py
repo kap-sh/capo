@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_wafv2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_wafv2.types.currency
     import capo_wafv2.types.monetization_filter_list
@@ -48,47 +46,6 @@ def serialize_aws_json_1_1(value: GetRevenueStatisticsSummaryRequest) -> dict:
         out["Filters"] = (
             capo_wafv2.types.monetization_filter_list.serialize_aws_json_1_1(
                 value["filters"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRevenueStatisticsSummaryRequest:
-    out: GetRevenueStatisticsSummaryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TimeWindow") is not None:
-        import capo_wafv2.types.time_window
-
-        out["time_window"] = capo_wafv2.types.time_window.deserialize_aws_json_1_1(
-            data["TimeWindow"]
-        )
-    else:
-        raise DeserializationError(
-            "GetRevenueStatisticsSummaryRequest.time_window required"
-        )
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_wafv2.types.scope.Scope", "")
-    if data.get("Currency") is not None:
-        import capo_wafv2.types.currency
-
-        out["currency"] = capo_wafv2.types.currency.deserialize_aws_json_1_1(
-            data["Currency"]
-        )
-    else:
-        import typing
-
-        out["currency"] = typing.cast("capo_wafv2.types.currency.Currency", "")
-    if data.get("Filters") is not None:
-        import capo_wafv2.types.monetization_filter_list
-
-        out["filters"] = (
-            capo_wafv2.types.monetization_filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
             )
         )
     return out

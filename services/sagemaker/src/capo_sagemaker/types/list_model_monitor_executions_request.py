@@ -61,38 +61,3 @@ def serialize_aws_json_1_1(value: ListModelMonitorExecutionsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListModelMonitorExecutionsRequest:
-    out: ListModelMonitorExecutionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelMonitorConfigNameOrArn") is not None:
-        out["model_monitor_config_name_or_arn"] = data["ModelMonitorConfigNameOrArn"]
-    if data.get("StatusEquals") is not None:
-        import capo_sagemaker.types.model_monitor_execution_status
-
-        out["status_equals"] = (
-            capo_sagemaker.types.model_monitor_execution_status.deserialize_aws_json_1_1(
-                data["StatusEquals"]
-            )
-        )
-    if data.get("ScheduledAfter") is not None:
-        import capo_sagemaker.types.timestamp
-
-        out["scheduled_after"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
-                data["ScheduledAfter"]
-            )
-        )
-    if data.get("ScheduledBefore") is not None:
-        import capo_sagemaker.types.timestamp
-
-        out["scheduled_before"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
-                data["ScheduledBefore"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

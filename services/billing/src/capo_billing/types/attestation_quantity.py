@@ -16,16 +16,3 @@ def serialize_aws_json_1_0(value: AttestationQuantity) -> dict:
     out["attestationVolume"] = value["attestation_volume"]
     out["attestationUnit"] = value["attestation_unit"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AttestationQuantity:
-    out: AttestationQuantity = {}  # type: ignore[typeddict-item]
-    if data.get("attestationVolume") is not None:
-        out["attestation_volume"] = data["attestationVolume"]
-    else:
-        out["attestation_volume"] = ""
-    if data.get("attestationUnit") is not None:
-        out["attestation_unit"] = data["attestationUnit"]
-    else:
-        out["attestation_unit"] = ""
-    return out

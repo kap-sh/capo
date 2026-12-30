@@ -53,58 +53,6 @@ class AccessControlApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessControlApplicationSummary) -> dict:
-    out: dict = {}
-    out["ApplicationId"] = value["application_id"]
-    out["Arn"] = value["arn"]
-    out["Name"] = value["name"]
-    out["Namespace"] = value["namespace"]
-    import capo_quicksight.types.access_control_application_authentication_type
-
-    out["AuthenticationType"] = (
-        capo_quicksight.types.access_control_application_authentication_type.serialize_json(
-            value["authentication_type"]
-        )
-    )
-    import capo_quicksight.types.access_control_application_status
-
-    out["Status"] = (
-        capo_quicksight.types.access_control_application_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_quicksight.types._prelude.timestamp
-
-    out["CreatedTime"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-        value["created_time"]
-    )
-    import capo_quicksight.types._prelude.timestamp
-
-    out["LastUpdatedTime"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-        value["last_updated_time"]
-    )
-    out["TenantUrl"] = value["tenant_url"]
-    if "idp_authorizing_configuration" in value:
-        import capo_quicksight.types.idp_authorizing_config_summary
-
-        out["IdpAuthorizingConfiguration"] = (
-            capo_quicksight.types.idp_authorizing_config_summary.serialize_json(
-                value["idp_authorizing_configuration"]
-            )
-        )
-    if "quick_authentication_configuration" in value:
-        import capo_quicksight.types.quick_authentication_config
-
-        out["QuickAuthenticationConfiguration"] = (
-            capo_quicksight.types.quick_authentication_config.serialize_json(
-                value["quick_authentication_configuration"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccessControlApplicationSummary:
     out: AccessControlApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

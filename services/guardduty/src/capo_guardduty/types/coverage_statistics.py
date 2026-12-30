@@ -21,27 +21,6 @@ class CoverageStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoverageStatistics) -> dict:
-    out: dict = {}
-    if "count_by_resource_type" in value:
-        import capo_guardduty.types.count_by_resource_type
-
-        out["countByResourceType"] = (
-            capo_guardduty.types.count_by_resource_type.serialize_json(
-                value["count_by_resource_type"]
-            )
-        )
-    if "count_by_coverage_status" in value:
-        import capo_guardduty.types.count_by_coverage_status
-
-        out["countByCoverageStatus"] = (
-            capo_guardduty.types.count_by_coverage_status.serialize_json(
-                value["count_by_coverage_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CoverageStatistics:
     out: CoverageStatistics = {}  # type: ignore[typeddict-item]
     if data.get("countByResourceType") is not None:

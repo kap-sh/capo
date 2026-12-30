@@ -24,18 +24,3 @@ def serialize_aws_json_1_1(value: StartDataCollectionByAgentIdsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartDataCollectionByAgentIdsRequest:
-    out: StartDataCollectionByAgentIdsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentIds") is not None:
-        import capo_application_discovery_service.types.agent_ids
-
-        out["agent_ids"] = (
-            capo_application_discovery_service.types.agent_ids.deserialize_aws_json_1_1(
-                data["agentIds"]
-            )
-        )
-    else:
-        out["agent_ids"] = []
-    return out

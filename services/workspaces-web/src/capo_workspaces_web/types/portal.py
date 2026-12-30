@@ -79,64 +79,6 @@ class Portal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Portal) -> dict:
-    out: dict = {}
-    out["portalArn"] = value["portal_arn"]
-    if "renderer_type" in value:
-        out["rendererType"] = value["renderer_type"]
-    if "browser_type" in value:
-        out["browserType"] = value["browser_type"]
-    if "portal_status" in value:
-        out["portalStatus"] = value["portal_status"]
-    if "portal_endpoint" in value:
-        out["portalEndpoint"] = value["portal_endpoint"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "creation_date" in value:
-        import capo_workspaces_web.types.timestamp
-
-        out["creationDate"] = capo_workspaces_web.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "browser_settings_arn" in value:
-        out["browserSettingsArn"] = value["browser_settings_arn"]
-    if "data_protection_settings_arn" in value:
-        out["dataProtectionSettingsArn"] = value["data_protection_settings_arn"]
-    if "user_settings_arn" in value:
-        out["userSettingsArn"] = value["user_settings_arn"]
-    if "network_settings_arn" in value:
-        out["networkSettingsArn"] = value["network_settings_arn"]
-    if "session_logger_arn" in value:
-        out["sessionLoggerArn"] = value["session_logger_arn"]
-    if "trust_store_arn" in value:
-        out["trustStoreArn"] = value["trust_store_arn"]
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "user_access_logging_settings_arn" in value:
-        out["userAccessLoggingSettingsArn"] = value["user_access_logging_settings_arn"]
-    if "authentication_type" in value:
-        out["authenticationType"] = value["authentication_type"]
-    if "ip_access_settings_arn" in value:
-        out["ipAccessSettingsArn"] = value["ip_access_settings_arn"]
-    if "customer_managed_key" in value:
-        out["customerManagedKey"] = value["customer_managed_key"]
-    if "additional_encryption_context" in value:
-        import capo_workspaces_web.types.encryption_context_map
-
-        out["additionalEncryptionContext"] = (
-            capo_workspaces_web.types.encryption_context_map.serialize_json(
-                value["additional_encryption_context"]
-            )
-        )
-    if "instance_type" in value:
-        out["instanceType"] = value["instance_type"]
-    if "max_concurrent_sessions" in value:
-        out["maxConcurrentSessions"] = value["max_concurrent_sessions"]
-    if "portal_custom_domain" in value:
-        out["portalCustomDomain"] = value["portal_custom_domain"]
-    return out
-
-
 def deserialize_json(data: dict) -> Portal:
     out: Portal = {}  # type: ignore[typeddict-item]
     if data.get("portalArn") is not None:

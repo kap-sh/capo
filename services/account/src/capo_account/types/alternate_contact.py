@@ -28,21 +28,6 @@ class AlternateContact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlternateContact) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "title" in value:
-        out["Title"] = value["title"]
-    if "email_address" in value:
-        out["EmailAddress"] = value["email_address"]
-    if "phone_number" in value:
-        out["PhoneNumber"] = value["phone_number"]
-    if "alternate_contact_type" in value:
-        out["AlternateContactType"] = value["alternate_contact_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> AlternateContact:
     out: AlternateContact = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

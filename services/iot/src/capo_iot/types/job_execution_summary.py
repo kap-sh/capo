@@ -27,35 +27,6 @@ class JobExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobExecutionSummary) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_iot.types.job_execution_status
-
-        out["status"] = capo_iot.types.job_execution_status.serialize_json(
-            value["status"]
-        )
-    if "queued_at" in value:
-        import capo_iot.types.date_type
-
-        out["queuedAt"] = capo_iot.types.date_type.serialize_json(value["queued_at"])
-    if "started_at" in value:
-        import capo_iot.types.date_type
-
-        out["startedAt"] = capo_iot.types.date_type.serialize_json(value["started_at"])
-    if "last_updated_at" in value:
-        import capo_iot.types.date_type
-
-        out["lastUpdatedAt"] = capo_iot.types.date_type.serialize_json(
-            value["last_updated_at"]
-        )
-    if "execution_number" in value:
-        out["executionNumber"] = value["execution_number"]
-    if "retry_attempt" in value:
-        out["retryAttempt"] = value["retry_attempt"]
-    return out
-
-
 def deserialize_json(data: dict) -> JobExecutionSummary:
     out: JobExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -30,28 +30,3 @@ def serialize_json(value: UpdateContactScheduleRequest) -> dict:
         value["scheduled_time"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateContactScheduleRequest:
-    out: UpdateContactScheduleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("ScheduledTime") is not None:
-        import capo_connect.types.timestamp
-
-        out["scheduled_time"] = capo_connect.types.timestamp.deserialize_json(
-            data["ScheduledTime"]
-        )
-    else:
-        import datetime
-
-        out["scheduled_time"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    return out

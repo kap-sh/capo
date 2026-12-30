@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_sesv2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sesv2.types.vdm_attributes
 
@@ -23,19 +21,4 @@ def serialize_json(value: PutAccountVdmAttributesRequest) -> dict:
     out["VdmAttributes"] = capo_sesv2.types.vdm_attributes.serialize_json(
         value["vdm_attributes"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> PutAccountVdmAttributesRequest:
-    out: PutAccountVdmAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VdmAttributes") is not None:
-        import capo_sesv2.types.vdm_attributes
-
-        out["vdm_attributes"] = capo_sesv2.types.vdm_attributes.deserialize_json(
-            data["VdmAttributes"]
-        )
-    else:
-        raise DeserializationError(
-            "PutAccountVdmAttributesRequest.vdm_attributes required"
-        )
     return out

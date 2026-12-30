@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteReportDefinitionRequest) -> dict:
     out: dict = {}
     out["ReportName"] = value["report_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteReportDefinitionRequest:
-    out: DeleteReportDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ReportName") is not None:
-        out["report_name"] = data["ReportName"]
-    else:
-        out["report_name"] = ""
-    return out

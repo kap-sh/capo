@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: EMRContainersConfig) -> dict:
     if "job_run_id" in value:
         out["JobRunId"] = value["job_run_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EMRContainersConfig:
-    out: EMRContainersConfig = {}  # type: ignore[typeddict-item]
-    if data.get("JobRunId") is not None:
-        out["job_run_id"] = data["JobRunId"]
-    return out

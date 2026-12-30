@@ -9,15 +9,6 @@ EntityList: TypeAlias = list["capo_transcribe_streaming.types.entity.Entity"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityList) -> list:
-    import capo_transcribe_streaming.types.entity
-
-    out: list = []
-    for item in value:
-        out.append(capo_transcribe_streaming.types.entity.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> EntityList:
     import capo_transcribe_streaming.types.entity
 

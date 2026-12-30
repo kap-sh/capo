@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_securityagent.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_securityagent.types.finding_id_list
     import capo_securityagent.types.issue_destination
@@ -42,37 +40,4 @@ def serialize_json(value: BatchExportFindingsInput) -> dict:
     out["findingIds"] = capo_securityagent.types.finding_id_list.serialize_json(
         value["finding_ids"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> BatchExportFindingsInput:
-    out: BatchExportFindingsInput = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("pentestJobId") is not None:
-        out["pentest_job_id"] = data["pentestJobId"]
-    if data.get("codeReviewJobId") is not None:
-        out["code_review_job_id"] = data["codeReviewJobId"]
-    if data.get("issueDestination") is not None:
-        import capo_securityagent.types.issue_destination
-
-        out["issue_destination"] = (
-            capo_securityagent.types.issue_destination.deserialize_json(
-                data["issueDestination"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "BatchExportFindingsInput.issue_destination required"
-        )
-    if data.get("findingIds") is not None:
-        import capo_securityagent.types.finding_id_list
-
-        out["finding_ids"] = capo_securityagent.types.finding_id_list.deserialize_json(
-            data["findingIds"]
-        )
-    else:
-        out["finding_ids"] = []
     return out

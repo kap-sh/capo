@@ -48,41 +48,6 @@ class ProgressEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProgressEvent) -> dict:
-    out: dict = {}
-    if "type_name" in value:
-        out["TypeName"] = value["type_name"]
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    if "request_token" in value:
-        out["RequestToken"] = value["request_token"]
-    if "hooks_request_token" in value:
-        out["HooksRequestToken"] = value["hooks_request_token"]
-    if "operation" in value:
-        out["Operation"] = value["operation"]
-    if "operation_status" in value:
-        out["OperationStatus"] = value["operation_status"]
-    if "event_time" in value:
-        import capo_cloudcontrol.types.timestamp
-
-        out["EventTime"] = capo_cloudcontrol.types.timestamp.serialize_aws_json_1_0(
-            value["event_time"]
-        )
-    if "resource_model" in value:
-        out["ResourceModel"] = value["resource_model"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "retry_after" in value:
-        import capo_cloudcontrol.types.timestamp
-
-        out["RetryAfter"] = capo_cloudcontrol.types.timestamp.serialize_aws_json_1_0(
-            value["retry_after"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ProgressEvent:
     out: ProgressEvent = {}  # type: ignore[typeddict-item]
     if data.get("TypeName") is not None:

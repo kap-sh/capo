@@ -18,12 +18,3 @@ def serialize_json(value: GetFindingsStatisticsRequest) -> dict:
     out: dict = {}
     out["analyzerArn"] = value["analyzer_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> GetFindingsStatisticsRequest:
-    out: GetFindingsStatisticsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("analyzerArn") is not None:
-        out["analyzer_arn"] = data["analyzerArn"]
-    else:
-        out["analyzer_arn"] = ""
-    return out

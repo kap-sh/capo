@@ -31,45 +31,6 @@ class LicenseOperationFailure(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LicenseOperationFailure) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "resource_type" in value:
-        import capo_license_manager.types.resource_type
-
-        out["ResourceType"] = (
-            capo_license_manager.types.resource_type.serialize_aws_json_1_1(
-                value["resource_type"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "failure_time" in value:
-        import capo_license_manager.types.date_time
-
-        out["FailureTime"] = (
-            capo_license_manager.types.date_time.serialize_aws_json_1_1(
-                value["failure_time"]
-            )
-        )
-    if "operation_name" in value:
-        out["OperationName"] = value["operation_name"]
-    if "resource_owner_id" in value:
-        out["ResourceOwnerId"] = value["resource_owner_id"]
-    if "operation_requested_by" in value:
-        out["OperationRequestedBy"] = value["operation_requested_by"]
-    if "metadata_list" in value:
-        import capo_license_manager.types.metadata_list
-
-        out["MetadataList"] = (
-            capo_license_manager.types.metadata_list.serialize_aws_json_1_1(
-                value["metadata_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LicenseOperationFailure:
     out: LicenseOperationFailure = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

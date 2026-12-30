@@ -32,20 +32,3 @@ def serialize_aws_json_1_0(value: GetMemoryInput) -> dict:
     if "strategy_name" in value:
         out["strategyName"] = value["strategy_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetMemoryInput:
-    out: GetMemoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("memoryId") is not None:
-        out["memory_id"] = data["memoryId"]
-    else:
-        out["memory_id"] = ""
-    if data.get("actorId") is not None:
-        out["actor_id"] = data["actorId"]
-    if data.get("strategyName") is not None:
-        out["strategy_name"] = data["strategyName"]
-    return out

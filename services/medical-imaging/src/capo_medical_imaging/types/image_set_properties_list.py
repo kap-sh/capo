@@ -11,15 +11,6 @@ ImageSetPropertiesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageSetPropertiesList) -> list:
-    import capo_medical_imaging.types.image_set_properties
-
-    out: list = []
-    for item in value:
-        out.append(capo_medical_imaging.types.image_set_properties.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ImageSetPropertiesList:
     import capo_medical_imaging.types.image_set_properties
 

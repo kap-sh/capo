@@ -31,19 +31,6 @@ class CancelIngestionJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelIngestionJobResponse) -> dict:
-    out: dict = {}
-    if "ingestion_job_id" in value:
-        out["ingestionJobId"] = value["ingestion_job_id"]
-    if "collection_id" in value:
-        out["collectionId"] = value["collection_id"]
-    if "ingestion_job_name" in value:
-        out["ingestionJobName"] = value["ingestion_job_name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CancelIngestionJobResponse:
     out: CancelIngestionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ingestionJobId") is not None:

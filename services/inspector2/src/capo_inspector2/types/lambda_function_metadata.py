@@ -22,27 +22,6 @@ class LambdaFunctionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaFunctionMetadata) -> dict:
-    out: dict = {}
-    if "function_tags" in value:
-        import capo_inspector2.types.tag_map
-
-        out["functionTags"] = capo_inspector2.types.tag_map.serialize_json(
-            value["function_tags"]
-        )
-    if "layers" in value:
-        import capo_inspector2.types.lambda_layer_list
-
-        out["layers"] = capo_inspector2.types.lambda_layer_list.serialize_json(
-            value["layers"]
-        )
-    if "function_name" in value:
-        out["functionName"] = value["function_name"]
-    if "runtime" in value:
-        out["runtime"] = value["runtime"]
-    return out
-
-
 def deserialize_json(data: dict) -> LambdaFunctionMetadata:
     out: LambdaFunctionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("functionTags") is not None:

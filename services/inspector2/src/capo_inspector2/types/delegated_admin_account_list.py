@@ -11,15 +11,6 @@ DelegatedAdminAccountList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DelegatedAdminAccountList) -> list:
-    import capo_inspector2.types.delegated_admin_account
-
-    out: list = []
-    for item in value:
-        out.append(capo_inspector2.types.delegated_admin_account.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DelegatedAdminAccountList:
     import capo_inspector2.types.delegated_admin_account
 

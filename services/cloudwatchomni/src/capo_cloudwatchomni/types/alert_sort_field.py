@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.cloudwatchomni#AlertSortField``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """Field by which alerts can be sorted."""
 AlertSortField: TypeAlias = Literal[
@@ -12,7 +12,3 @@ AlertSortField: TypeAlias = Literal[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AlertSortField) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> AlertSortField:
-    return cast(AlertSortField, data)

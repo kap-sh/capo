@@ -26,21 +26,6 @@ def serialize_json(value: TagResourceRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_chime_sdk_voice.types.tag_list
-
-        out["tags"] = capo_chime_sdk_voice.types.tag_list.deserialize_json(data["Tags"])
-    else:
-        out["tags"] = []
-    return out
-
-
 def redact_sensitive(value: TagResourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resource_arn" in value:

@@ -19,17 +19,6 @@ class ConflictingItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConflictingItem) -> dict:
-    out: dict = {}
-    if "query_text" in value:
-        out["QueryText"] = value["query_text"]
-    if "set_name" in value:
-        out["SetName"] = value["set_name"]
-    if "set_id" in value:
-        out["SetId"] = value["set_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConflictingItem:
     out: ConflictingItem = {}  # type: ignore[typeddict-item]
     if data.get("QueryText") is not None:

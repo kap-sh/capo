@@ -49,28 +49,3 @@ def serialize_json(value: NodeConfiguration) -> dict:
             value["state_db"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> NodeConfiguration:
-    out: NodeConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceType") is not None:
-        out["instance_type"] = data["InstanceType"]
-    else:
-        out["instance_type"] = ""
-    if data.get("AvailabilityZone") is not None:
-        out["availability_zone"] = data["AvailabilityZone"]
-    if data.get("LogPublishingConfiguration") is not None:
-        import capo_managedblockchain.types.node_log_publishing_configuration
-
-        out["log_publishing_configuration"] = (
-            capo_managedblockchain.types.node_log_publishing_configuration.deserialize_json(
-                data["LogPublishingConfiguration"]
-            )
-        )
-    if data.get("StateDB") is not None:
-        import capo_managedblockchain.types.state_db_type
-
-        out["state_db"] = capo_managedblockchain.types.state_db_type.deserialize_json(
-            data["StateDB"]
-        )
-    return out

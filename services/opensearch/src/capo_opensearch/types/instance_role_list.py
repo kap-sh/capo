@@ -9,9 +9,5 @@ InstanceRoleList: TypeAlias = list["capo_opensearch.types.instance_role.Instance
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceRoleList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> InstanceRoleList:
     return [item for item in data if item is not None]

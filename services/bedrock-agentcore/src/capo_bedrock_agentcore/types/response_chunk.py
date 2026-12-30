@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agentcore._protocol.eventstream import HeaderValue, Message
+from capo_bedrock_agentcore._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_bedrock_agentcore.types.content_delta_event
@@ -29,35 +29,6 @@ class ResponseChunk(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseChunk) -> dict:
-    out: dict = {}
-    if "content_start" in value:
-        import capo_bedrock_agentcore.types.content_start_event
-
-        out["contentStart"] = (
-            capo_bedrock_agentcore.types.content_start_event.serialize_json(
-                value["content_start"]
-            )
-        )
-    if "content_delta" in value:
-        import capo_bedrock_agentcore.types.content_delta_event
-
-        out["contentDelta"] = (
-            capo_bedrock_agentcore.types.content_delta_event.serialize_json(
-                value["content_delta"]
-            )
-        )
-    if "content_stop" in value:
-        import capo_bedrock_agentcore.types.content_stop_event
-
-        out["contentStop"] = (
-            capo_bedrock_agentcore.types.content_stop_event.serialize_json(
-                value["content_stop"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResponseChunk:
     out: ResponseChunk = {}  # type: ignore[typeddict-item]
     if data.get("contentStart") is not None:
@@ -85,17 +56,6 @@ def deserialize_json(data: dict) -> ResponseChunk:
             )
         )
     return out
-
-
-def serialize_event_json(value: ResponseChunk) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "chunk",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> ResponseChunk:

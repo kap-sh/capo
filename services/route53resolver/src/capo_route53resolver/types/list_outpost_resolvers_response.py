@@ -19,21 +19,6 @@ class ListOutpostResolversResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOutpostResolversResponse) -> dict:
-    out: dict = {}
-    if "outpost_resolvers" in value:
-        import capo_route53resolver.types.outpost_resolver_list
-
-        out["OutpostResolvers"] = (
-            capo_route53resolver.types.outpost_resolver_list.serialize_aws_json_1_1(
-                value["outpost_resolvers"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListOutpostResolversResponse:
     out: ListOutpostResolversResponse = {}  # type: ignore[typeddict-item]
     if data.get("OutpostResolvers") is not None:

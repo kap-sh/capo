@@ -21,21 +21,6 @@ class ListContainerAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListContainerAssociationsResponse) -> dict:
-    out: dict = {}
-    if "container_associations" in value:
-        import capo_network_firewall.types.container_associations
-
-        out["ContainerAssociations"] = (
-            capo_network_firewall.types.container_associations.serialize_aws_json_1_0(
-                value["container_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListContainerAssociationsResponse:
     out: ListContainerAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContainerAssociations") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListContainerAssociationsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListContainerAssociationsResponse) -> dict:
-    out: dict = {}
-    if "container_associations" in value:
-        import capo_network_firewall.types.container_associations
-
-        out["ContainerAssociations"] = (
-            capo_network_firewall.types.container_associations.serialize_cbor(
-                value["container_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListContainerAssociationsResponse:
     out: ListContainerAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContainerAssociations") is not None:

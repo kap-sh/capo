@@ -18,21 +18,6 @@ class DescribeStorageVirtualMachinesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeStorageVirtualMachinesResponse) -> dict:
-    out: dict = {}
-    if "storage_virtual_machines" in value:
-        import capo_fsx.types.storage_virtual_machines
-
-        out["StorageVirtualMachines"] = (
-            capo_fsx.types.storage_virtual_machines.serialize_aws_json_1_1(
-                value["storage_virtual_machines"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeStorageVirtualMachinesResponse:
     out: DescribeStorageVirtualMachinesResponse = {}  # type: ignore[typeddict-item]
     if data.get("StorageVirtualMachines") is not None:

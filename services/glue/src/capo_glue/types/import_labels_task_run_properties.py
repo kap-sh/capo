@@ -17,14 +17,6 @@ class ImportLabelsTaskRunProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportLabelsTaskRunProperties) -> dict:
-    out: dict = {}
-    if "input_s3_path" in value:
-        out["InputS3Path"] = value["input_s3_path"]
-    out["Replace"] = value.get("replace", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImportLabelsTaskRunProperties:
     out: ImportLabelsTaskRunProperties = {}  # type: ignore[typeddict-item]
     if data.get("InputS3Path") is not None:

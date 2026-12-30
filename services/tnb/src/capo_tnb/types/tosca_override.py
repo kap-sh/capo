@@ -11,15 +11,6 @@ class ToscaOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToscaOverride) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "default_value" in value:
-        out["defaultValue"] = value["default_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> ToscaOverride:
     out: ToscaOverride = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

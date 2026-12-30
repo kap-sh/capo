@@ -26,20 +26,3 @@ class ListEvaluationFormVersionsRequest(TypedDict, closed=True):
 def serialize_json(value: ListEvaluationFormVersionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListEvaluationFormVersionsRequest:
-    out: ListEvaluationFormVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("EvaluationFormId") is not None:
-        out["evaluation_form_id"] = data["EvaluationFormId"]
-    else:
-        out["evaluation_form_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

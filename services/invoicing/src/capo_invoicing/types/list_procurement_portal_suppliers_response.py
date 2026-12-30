@@ -21,20 +21,6 @@ class ListProcurementPortalSuppliersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListProcurementPortalSuppliersResponse) -> dict:
-    out: dict = {}
-    import capo_invoicing.types.procurement_portal_suppliers
-
-    out["ProcurementPortalSuppliers"] = (
-        capo_invoicing.types.procurement_portal_suppliers.serialize_aws_json_1_0(
-            value["procurement_portal_suppliers"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListProcurementPortalSuppliersResponse:
     out: ListProcurementPortalSuppliersResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProcurementPortalSuppliers") is not None:

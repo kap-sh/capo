@@ -11,9 +11,5 @@ MigrationNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationNameList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> MigrationNameList:
     return [item for item in data if item is not None]

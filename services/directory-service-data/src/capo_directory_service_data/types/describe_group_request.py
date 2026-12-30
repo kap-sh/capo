@@ -39,26 +39,3 @@ def serialize_json(value: DescribeGroupRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DescribeGroupRequest:
-    out: DescribeGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("Realm") is not None:
-        out["realm"] = data["Realm"]
-    if data.get("SAMAccountName") is not None:
-        out["sam_account_name"] = data["SAMAccountName"]
-    else:
-        out["sam_account_name"] = ""
-    if data.get("OtherAttributes") is not None:
-        import capo_directory_service_data.types.ldap_display_name_list
-
-        out["other_attributes"] = (
-            capo_directory_service_data.types.ldap_display_name_list.deserialize_json(
-                data["OtherAttributes"]
-            )
-        )
-    return out

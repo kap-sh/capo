@@ -39,34 +39,6 @@ class RevenueAttributionAllocationSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevenueAttributionAllocationSummary) -> dict:
-    out: dict = {}
-    out["RevenueAttributionAllocationId"] = value["revenue_attribution_allocation_id"]
-    out["RevenueAttributionIdentifier"] = value["revenue_attribution_identifier"]
-    import capo_partnercentral_revenue_measurement.types.entity_type
-
-    out["EntityType"] = (
-        capo_partnercentral_revenue_measurement.types.entity_type.serialize_cbor(
-            value["entity_type"]
-        )
-    )
-    out["EntityIdentifier"] = value["entity_identifier"]
-    if "entity_name" in value:
-        out["EntityName"] = value["entity_name"]
-    out["CustomerAwsAccountId"] = value["customer_aws_account_id"]
-    out["RevenueSharePercent"] = value["revenue_share_percent"]
-    out["EffectiveFrom"] = value["effective_from"]
-    out["EffectiveUntil"] = value["effective_until"]
-    import capo_partnercentral_revenue_measurement.types.allocation_status
-
-    out["Status"] = (
-        capo_partnercentral_revenue_measurement.types.allocation_status.serialize_cbor(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RevenueAttributionAllocationSummary:
     out: RevenueAttributionAllocationSummary = {}  # type: ignore[typeddict-item]
     if data.get("RevenueAttributionAllocationId") is not None:

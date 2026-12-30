@@ -20,18 +20,3 @@ def serialize_aws_json_1_0(value: ResourceTypeList) -> list:
             capo_cost_optimization_hub.types.resource_type.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> ResourceTypeList:
-    import capo_cost_optimization_hub.types.resource_type
-
-    out: ResourceTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cost_optimization_hub.types.resource_type.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

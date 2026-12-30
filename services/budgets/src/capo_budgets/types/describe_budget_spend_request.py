@@ -56,37 +56,6 @@ def serialize_aws_json_1_1(value: DescribeBudgetSpendRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetSpendRequest:
-    out: DescribeBudgetSpendRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("BudgetName") is not None:
-        out["budget_name"] = data["BudgetName"]
-    else:
-        out["budget_name"] = ""
-    if data.get("GroupBy") is not None:
-        import capo_budgets.types.group_definitions
-
-        out["group_by"] = capo_budgets.types.group_definitions.deserialize_aws_json_1_1(
-            data["GroupBy"]
-        )
-    if data.get("FilterExpression") is not None:
-        import capo_budgets.types.expression
-
-        out["filter_expression"] = (
-            capo_budgets.types.expression.deserialize_aws_json_1_1(
-                data["FilterExpression"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 def redact_sensitive(value: DescribeBudgetSpendRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter_expression" in value:

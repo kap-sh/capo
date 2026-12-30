@@ -29,29 +29,6 @@ class SyncResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyncResourceSummary) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "external_id" in value:
-        out["externalId"] = value["external_id"]
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "status" in value:
-        import capo_iottwinmaker.types.sync_resource_status
-
-        out["status"] = capo_iottwinmaker.types.sync_resource_status.serialize_json(
-            value["status"]
-        )
-    if "update_date_time" in value:
-        import capo_iottwinmaker.types.timestamp
-
-        out["updateDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-            value["update_date_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SyncResourceSummary:
     out: SyncResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

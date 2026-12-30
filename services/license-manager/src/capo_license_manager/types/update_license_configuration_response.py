@@ -8,11 +8,6 @@ class UpdateLicenseConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLicenseConfigurationResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateLicenseConfigurationResponse:
     out: UpdateLicenseConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -8,11 +8,6 @@ class PublishWhatsAppFlowOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishWhatsAppFlowOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PublishWhatsAppFlowOutput:
     out: PublishWhatsAppFlowOutput = {}  # type: ignore[typeddict-item]
     return out

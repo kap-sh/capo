@@ -38,16 +38,3 @@ def serialize_json(value: StrategyOption) -> dict:
     if "is_preferred" in value:
         out["isPreferred"] = value["is_preferred"]
     return out
-
-
-def deserialize_json(data: dict) -> StrategyOption:
-    out: StrategyOption = {}  # type: ignore[typeddict-item]
-    if data.get("strategy") is not None:
-        out["strategy"] = data["strategy"]
-    if data.get("toolName") is not None:
-        out["tool_name"] = data["toolName"]
-    if data.get("targetDestination") is not None:
-        out["target_destination"] = data["targetDestination"]
-    if data.get("isPreferred") is not None:
-        out["is_preferred"] = data["isPreferred"]
-    return out

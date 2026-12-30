@@ -9,9 +9,5 @@ ParentList: TypeAlias = list["capo_codecommit.types.object_id.ObjectId"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParentList) -> list:
-    return list(value)
-
-
 def deserialize_aws_json_1_1(data: list) -> ParentList:
     return [item for item in data if item is not None]

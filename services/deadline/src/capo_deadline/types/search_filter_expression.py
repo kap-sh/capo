@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_deadline.errors import DeserializationError, SerializationError
+from capo_deadline.errors import SerializationError
 from capo_deadline.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -115,61 +115,3 @@ def serialize_json(value: SearchFilterExpression) -> dict:
         }
     else:
         raise SerializationError("SearchFilterExpression: no variant present")
-
-
-def deserialize_json(data: dict) -> SearchFilterExpression:
-    if data.get("dateTimeFilter") is not None:
-        import capo_deadline.types.date_time_filter_expression
-
-        return {
-            "dateTimeFilter": capo_deadline.types.date_time_filter_expression.deserialize_json(
-                data["dateTimeFilter"]
-            )
-        }
-    elif data.get("parameterFilter") is not None:
-        import capo_deadline.types.parameter_filter_expression
-
-        return {
-            "parameterFilter": capo_deadline.types.parameter_filter_expression.deserialize_json(
-                data["parameterFilter"]
-            )
-        }
-    elif data.get("searchTermFilter") is not None:
-        import capo_deadline.types.search_term_filter_expression
-
-        return {
-            "searchTermFilter": capo_deadline.types.search_term_filter_expression.deserialize_json(
-                data["searchTermFilter"]
-            )
-        }
-    elif data.get("stringFilter") is not None:
-        import capo_deadline.types.string_filter_expression
-
-        return {
-            "stringFilter": capo_deadline.types.string_filter_expression.deserialize_json(
-                data["stringFilter"]
-            )
-        }
-    elif data.get("stringListFilter") is not None:
-        import capo_deadline.types.string_list_filter_expression
-
-        return {
-            "stringListFilter": capo_deadline.types.string_list_filter_expression.deserialize_json(
-                data["stringListFilter"]
-            )
-        }
-    elif data.get("groupFilter") is not None:
-        import capo_deadline.types.search_grouped_filter_expressions
-
-        return {
-            "groupFilter": capo_deadline.types.search_grouped_filter_expressions.deserialize_json(
-                data["groupFilter"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("SearchFilterExpression: no recognized variant key")

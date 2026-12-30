@@ -27,20 +27,6 @@ class TemplateParameter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TemplateParameter, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "parameter_key" in value:
-        pairs.append((f"{key_prefix}ParameterKey", str(value["parameter_key"])))
-    if "default_value" in value:
-        pairs.append((f"{key_prefix}DefaultValue", str(value["default_value"])))
-    if "no_echo" in value:
-        pairs.append((f"{key_prefix}NoEcho", "true" if value["no_echo"] else "false"))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-
-
 def deserialize_query(el: Element) -> TemplateParameter:
     out: TemplateParameter = {}  # type: ignore[typeddict-item]
     child_parameter_key = el.find("ParameterKey")

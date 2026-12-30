@@ -16,13 +16,6 @@ class CreateEntityRecognizerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEntityRecognizerResponse) -> dict:
-    out: dict = {}
-    if "entity_recognizer_arn" in value:
-        out["EntityRecognizerArn"] = value["entity_recognizer_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateEntityRecognizerResponse:
     out: CreateEntityRecognizerResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntityRecognizerArn") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateEntityRecognizerResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateEntityRecognizerResponse) -> dict:
-    out: dict = {}
-    if "entity_recognizer_arn" in value:
-        out["EntityRecognizerArn"] = value["entity_recognizer_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateEntityRecognizerResponse:
     out: CreateEntityRecognizerResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntityRecognizerArn") is not None:

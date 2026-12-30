@@ -23,23 +23,6 @@ class CreateEventDestinationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateEventDestinationResult) -> dict:
-    out: dict = {}
-    if "configuration_set_arn" in value:
-        out["ConfigurationSetArn"] = value["configuration_set_arn"]
-    if "configuration_set_name" in value:
-        out["ConfigurationSetName"] = value["configuration_set_name"]
-    if "event_destination" in value:
-        import capo_pinpoint_sms_voice_v2.types.event_destination
-
-        out["EventDestination"] = (
-            capo_pinpoint_sms_voice_v2.types.event_destination.serialize_aws_json_1_0(
-                value["event_destination"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateEventDestinationResult:
     out: CreateEventDestinationResult = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSetArn") is not None:

@@ -29,21 +29,6 @@ def serialize_json(value: APIKeyConnectionMetadata) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> APIKeyConnectionMetadata:
-    out: APIKeyConnectionMetadata = {}  # type: ignore[typeddict-item]
-    if data.get("BaseEndpoint") is not None:
-        out["base_endpoint"] = data["BaseEndpoint"]
-    else:
-        out["base_endpoint"] = ""
-    if data.get("ApiKey") is not None:
-        out["api_key"] = data["ApiKey"]
-    else:
-        out["api_key"] = ""
-    if data.get("Email") is not None:
-        out["email"] = data["Email"]
-    return out
-
-
 def redact_sensitive(value: APIKeyConnectionMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key" in value:

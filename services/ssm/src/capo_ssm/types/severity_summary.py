@@ -26,17 +26,6 @@ class SeveritySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SeveritySummary) -> dict:
-    out: dict = {}
-    out["CriticalCount"] = value.get("critical_count", 0)
-    out["HighCount"] = value.get("high_count", 0)
-    out["MediumCount"] = value.get("medium_count", 0)
-    out["LowCount"] = value.get("low_count", 0)
-    out["InformationalCount"] = value.get("informational_count", 0)
-    out["UnspecifiedCount"] = value.get("unspecified_count", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SeveritySummary:
     out: SeveritySummary = {}  # type: ignore[typeddict-item]
     if data.get("CriticalCount") is not None:

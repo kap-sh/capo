@@ -32,18 +32,3 @@ def serialize_json(value: ListFulfillmentOptionsInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListFulfillmentOptionsInput:
-    out: ListFulfillmentOptionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("locale") is not None:
-        out["locale"] = data["locale"]
-    if data.get("productId") is not None:
-        out["product_id"] = data["productId"]
-    else:
-        out["product_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

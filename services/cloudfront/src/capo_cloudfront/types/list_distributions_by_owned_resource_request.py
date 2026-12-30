@@ -25,19 +25,3 @@ def serialize_xml(
     value: ListDistributionsByOwnedResourceRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> ListDistributionsByOwnedResourceRequest:
-    out: ListDistributionsByOwnedResourceRequest = {}  # type: ignore[typeddict-item]
-    child_resource_arn = el.find("ResourceArn")
-    if child_resource_arn is not None:
-        out["resource_arn"] = str(child_resource_arn.text or "")
-    else:
-        out["resource_arn"] = ""
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_max_items = el.find("MaxItems")
-    if child_max_items is not None:
-        out["max_items"] = int(child_max_items.text or "")
-    return out

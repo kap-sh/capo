@@ -33,36 +33,6 @@ class ForecastedEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForecastedEvent) -> dict:
-    out: dict = {}
-    out["EventId"] = value["event_id"]
-    out["GeofenceId"] = value["geofence_id"]
-    out["IsDeviceInGeofence"] = value["is_device_in_geofence"]
-    out["NearestDistance"] = (
-        "NaN"
-        if value.get("nearest_distance", 0) != value.get("nearest_distance", 0)
-        else "Infinity"
-        if value.get("nearest_distance", 0) == float("inf")
-        else "-Infinity"
-        if value.get("nearest_distance", 0) == float("-inf")
-        else value.get("nearest_distance", 0)
-    )
-    out["EventType"] = value["event_type"]
-    if "forecasted_breach_time" in value:
-        import capo_location.types.timestamp
-
-        out["ForecastedBreachTime"] = capo_location.types.timestamp.serialize_json(
-            value["forecasted_breach_time"]
-        )
-    if "geofence_properties" in value:
-        import capo_location.types.property_map
-
-        out["GeofenceProperties"] = capo_location.types.property_map.serialize_json(
-            value["geofence_properties"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ForecastedEvent:
     out: ForecastedEvent = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:

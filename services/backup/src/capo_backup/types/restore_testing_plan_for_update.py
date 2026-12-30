@@ -39,24 +39,3 @@ def serialize_json(value: RestoreTestingPlanForUpdate) -> dict:
         out["ScheduleExpressionTimezone"] = value["schedule_expression_timezone"]
     out["StartWindowHours"] = value.get("start_window_hours", 0)
     return out
-
-
-def deserialize_json(data: dict) -> RestoreTestingPlanForUpdate:
-    out: RestoreTestingPlanForUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("RecoveryPointSelection") is not None:
-        import capo_backup.types.restore_testing_recovery_point_selection
-
-        out["recovery_point_selection"] = (
-            capo_backup.types.restore_testing_recovery_point_selection.deserialize_json(
-                data["RecoveryPointSelection"]
-            )
-        )
-    if data.get("ScheduleExpression") is not None:
-        out["schedule_expression"] = data["ScheduleExpression"]
-    if data.get("ScheduleExpressionTimezone") is not None:
-        out["schedule_expression_timezone"] = data["ScheduleExpressionTimezone"]
-    if data.get("StartWindowHours") is not None:
-        out["start_window_hours"] = data["StartWindowHours"]
-    else:
-        out["start_window_hours"] = 0
-    return out

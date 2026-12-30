@@ -26,28 +26,6 @@ class DisassociateVpcCidrBlockResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DisassociateVpcCidrBlockResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipv6_cidr_block_association" in value:
-        import capo_ec2.types.vpc_ipv6_cidr_block_association
-
-        capo_ec2.types.vpc_ipv6_cidr_block_association.serialize_ec2_query(
-            value["ipv6_cidr_block_association"],
-            pairs,
-            f"{key_prefix}Ipv6CidrBlockAssociation",
-        )
-    if "cidr_block_association" in value:
-        import capo_ec2.types.vpc_cidr_block_association
-
-        capo_ec2.types.vpc_cidr_block_association.serialize_ec2_query(
-            value["cidr_block_association"], pairs, f"{key_prefix}CidrBlockAssociation"
-        )
-    if "vpc_id" in value:
-        pairs.append((f"{key_prefix}VpcId", str(value["vpc_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> DisassociateVpcCidrBlockResult:
     out: DisassociateVpcCidrBlockResult = {}  # type: ignore[typeddict-item]
     child_ipv6_cidr_block_association = el.find("ipv6CidrBlockAssociation")

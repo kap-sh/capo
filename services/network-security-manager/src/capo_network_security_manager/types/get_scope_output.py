@@ -61,52 +61,6 @@ class GetScopeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetScopeOutput) -> dict:
-    out: dict = {}
-    out["scopeId"] = value["scope_id"]
-    out["scopeArn"] = value["scope_arn"]
-    out["scopeName"] = value["scope_name"]
-    if "scope_description" in value:
-        out["scopeDescription"] = value["scope_description"]
-    if "scope_configuration" in value:
-        import capo_network_security_manager.types.scope_configuration
-
-        out["scopeConfiguration"] = (
-            capo_network_security_manager.types.scope_configuration.serialize_json(
-                value["scope_configuration"]
-            )
-        )
-    if "specialized_scope_type" in value:
-        import capo_network_security_manager.types.specialized_scope_type
-
-        out["specializedScopeType"] = (
-            capo_network_security_manager.types.specialized_scope_type.serialize_json(
-                value["specialized_scope_type"]
-            )
-        )
-    import capo_network_security_manager.types.entity_status
-
-    out["status"] = capo_network_security_manager.types.entity_status.serialize_json(
-        value["status"]
-    )
-    out["version"] = value["version"]
-    if "update_token" in value:
-        out["updateToken"] = value["update_token"]
-    if "is_snapshot" in value:
-        out["isSnapshot"] = value["is_snapshot"]
-    if "has_published_version" in value:
-        out["hasPublishedVersion"] = value["has_published_version"]
-    if "updated_at" in value:
-        import capo_network_security_manager.types.date_timestamp
-
-        out["updatedAt"] = (
-            capo_network_security_manager.types.date_timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetScopeOutput:
     out: GetScopeOutput = {}  # type: ignore[typeddict-item]
     if data.get("scopeId") is not None:

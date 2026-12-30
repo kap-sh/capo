@@ -16,19 +16,6 @@ class UpdateAliasRoutingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAliasRoutingResponse) -> dict:
-    out: dict = {}
-    if "gradual_rollout_state" in value:
-        import capo_amplifygen3.types.gradual_rollout_state
-
-        out["GradualRolloutState"] = (
-            capo_amplifygen3.types.gradual_rollout_state.serialize_json(
-                value["gradual_rollout_state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAliasRoutingResponse:
     out: UpdateAliasRoutingResponse = {}  # type: ignore[typeddict-item]
     if data.get("GradualRolloutState") is not None:

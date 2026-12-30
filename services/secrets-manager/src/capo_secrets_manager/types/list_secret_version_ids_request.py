@@ -37,18 +37,3 @@ def serialize_aws_json_1_1(value: ListSecretVersionIdsRequest) -> dict:
     if "include_deprecated" in value:
         out["IncludeDeprecated"] = value["include_deprecated"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListSecretVersionIdsRequest:
-    out: ListSecretVersionIdsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SecretId") is not None:
-        out["secret_id"] = data["SecretId"]
-    else:
-        out["secret_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("IncludeDeprecated") is not None:
-        out["include_deprecated"] = data["IncludeDeprecated"]
-    return out

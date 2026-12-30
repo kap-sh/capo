@@ -16,18 +16,6 @@ class DeleteCoipPoolResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteCoipPoolResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "coip_pool" in value:
-        import capo_ec2.types.coip_pool
-
-        capo_ec2.types.coip_pool.serialize_ec2_query(
-            value["coip_pool"], pairs, f"{key_prefix}CoipPool"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteCoipPoolResult:
     out: DeleteCoipPoolResult = {}  # type: ignore[typeddict-item]
     child_coip_pool = el.find("coipPool")

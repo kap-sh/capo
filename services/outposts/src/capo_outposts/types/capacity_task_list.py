@@ -11,15 +11,6 @@ CapacityTaskList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityTaskList) -> list:
-    import capo_outposts.types.capacity_task_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_outposts.types.capacity_task_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CapacityTaskList:
     import capo_outposts.types.capacity_task_summary
 

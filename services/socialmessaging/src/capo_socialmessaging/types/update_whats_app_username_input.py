@@ -33,21 +33,6 @@ def serialize_json(value: UpdateWhatsAppUsernameInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateWhatsAppUsernameInput:
-    out: UpdateWhatsAppUsernameInput = {}  # type: ignore[typeddict-item]
-    if data.get("originationPhoneNumberId") is not None:
-        out["origination_phone_number_id"] = data["originationPhoneNumberId"]
-    else:
-        out["origination_phone_number_id"] = ""
-    if data.get("username") is not None:
-        out["username"] = data["username"]
-    else:
-        out["username"] = ""
-    if data.get("transferAction") is not None:
-        out["transfer_action"] = data["transferAction"]
-    return out
-
-
 def redact_sensitive(value: UpdateWhatsAppUsernameInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:

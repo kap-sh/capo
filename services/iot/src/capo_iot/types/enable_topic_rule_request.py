@@ -17,12 +17,3 @@ class EnableTopicRuleRequest(TypedDict, closed=True):
 def serialize_json(value: EnableTopicRuleRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> EnableTopicRuleRequest:
-    out: EnableTopicRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ruleName") is not None:
-        out["rule_name"] = data["ruleName"]
-    else:
-        out["rule_name"] = ""
-    return out

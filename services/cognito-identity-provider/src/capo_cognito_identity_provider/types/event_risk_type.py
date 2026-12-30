@@ -26,31 +26,6 @@ class EventRiskType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventRiskType) -> dict:
-    out: dict = {}
-    if "risk_decision" in value:
-        import capo_cognito_identity_provider.types.risk_decision_type
-
-        out["RiskDecision"] = (
-            capo_cognito_identity_provider.types.risk_decision_type.serialize_aws_json_1_1(
-                value["risk_decision"]
-            )
-        )
-    if "risk_level" in value:
-        import capo_cognito_identity_provider.types.risk_level_type
-
-        out["RiskLevel"] = (
-            capo_cognito_identity_provider.types.risk_level_type.serialize_aws_json_1_1(
-                value["risk_level"]
-            )
-        )
-    if "compromised_credentials_detected" in value:
-        out["CompromisedCredentialsDetected"] = value[
-            "compromised_credentials_detected"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventRiskType:
     out: EventRiskType = {}  # type: ignore[typeddict-item]
     if data.get("RiskDecision") is not None:

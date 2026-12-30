@@ -19,21 +19,6 @@ class ListCustomDetectionRuleAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCustomDetectionRuleAssociationsResponse) -> dict:
-    out: dict = {}
-    if "rule_associations" in value:
-        import capo_guardduty.types.association_summary_list
-
-        out["ruleAssociations"] = (
-            capo_guardduty.types.association_summary_list.serialize_json(
-                value["rule_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCustomDetectionRuleAssociationsResponse:
     out: ListCustomDetectionRuleAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ruleAssociations") is not None:

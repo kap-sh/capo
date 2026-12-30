@@ -66,34 +66,3 @@ def serialize_aws_json_1_1(value: QuerySchemaVersionMetadataInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> QuerySchemaVersionMetadataInput:
-    out: QuerySchemaVersionMetadataInput = {}  # type: ignore[typeddict-item]
-    if data.get("SchemaId") is not None:
-        import capo_glue.types.schema_id
-
-        out["schema_id"] = capo_glue.types.schema_id.deserialize_aws_json_1_1(
-            data["SchemaId"]
-        )
-    if data.get("SchemaVersionNumber") is not None:
-        import capo_glue.types.schema_version_number
-
-        out["schema_version_number"] = (
-            capo_glue.types.schema_version_number.deserialize_aws_json_1_1(
-                data["SchemaVersionNumber"]
-            )
-        )
-    if data.get("SchemaVersionId") is not None:
-        out["schema_version_id"] = data["SchemaVersionId"]
-    if data.get("MetadataList") is not None:
-        import capo_glue.types.metadata_list
-
-        out["metadata_list"] = capo_glue.types.metadata_list.deserialize_aws_json_1_1(
-            data["MetadataList"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

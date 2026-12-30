@@ -45,37 +45,6 @@ def serialize_json(value: BatchGetCalculatedAttributeForProfileRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchGetCalculatedAttributeForProfileRequest:
-    out: BatchGetCalculatedAttributeForProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CalculatedAttributeName") is not None:
-        out["calculated_attribute_name"] = data["CalculatedAttributeName"]
-    else:
-        out["calculated_attribute_name"] = ""
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("ProfileIds") is not None:
-        import capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_id_list
-
-        out["profile_ids"] = (
-            capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_id_list.deserialize_json(
-                data["ProfileIds"]
-            )
-        )
-    else:
-        out["profile_ids"] = []
-    if data.get("ConditionOverrides") is not None:
-        import capo_customer_profiles.types.condition_overrides
-
-        out["condition_overrides"] = (
-            capo_customer_profiles.types.condition_overrides.deserialize_json(
-                data["ConditionOverrides"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(
     value: BatchGetCalculatedAttributeForProfileRequest,
 ) -> dict[str, Any]:

@@ -9,15 +9,6 @@ PolicyList: TypeAlias = list["capo_continuum.types.policy_list_entry.PolicyListE
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyList) -> list:
-    import capo_continuum.types.policy_list_entry
-
-    out: list = []
-    for item in value:
-        out.append(capo_continuum.types.policy_list_entry.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PolicyList:
     import capo_continuum.types.policy_list_entry
 

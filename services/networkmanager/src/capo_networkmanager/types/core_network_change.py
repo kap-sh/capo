@@ -35,43 +35,6 @@ class CoreNetworkChange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreNetworkChange) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_networkmanager.types.change_type
-
-        out["Type"] = capo_networkmanager.types.change_type.serialize_json(
-            value["type"]
-        )
-    if "action" in value:
-        import capo_networkmanager.types.change_action
-
-        out["Action"] = capo_networkmanager.types.change_action.serialize_json(
-            value["action"]
-        )
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    if "previous_values" in value:
-        import capo_networkmanager.types.core_network_change_values
-
-        out["PreviousValues"] = (
-            capo_networkmanager.types.core_network_change_values.serialize_json(
-                value["previous_values"]
-            )
-        )
-    if "new_values" in value:
-        import capo_networkmanager.types.core_network_change_values
-
-        out["NewValues"] = (
-            capo_networkmanager.types.core_network_change_values.serialize_json(
-                value["new_values"]
-            )
-        )
-    if "identifier_path" in value:
-        out["IdentifierPath"] = value["identifier_path"]
-    return out
-
-
 def deserialize_json(data: dict) -> CoreNetworkChange:
     out: CoreNetworkChange = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

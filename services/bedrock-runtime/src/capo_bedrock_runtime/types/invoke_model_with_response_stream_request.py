@@ -64,19 +64,6 @@ def serialize_json(value: InvokeModelWithResponseStreamRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InvokeModelWithResponseStreamRequest:
-    out: InvokeModelWithResponseStreamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("body") is not None:
-        import capo_bedrock_runtime.types.body
-
-        out["body"] = capo_bedrock_runtime.types.body.deserialize_json(data["body"])
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    return out
-
-
 def redact_sensitive(value: InvokeModelWithResponseStreamRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:

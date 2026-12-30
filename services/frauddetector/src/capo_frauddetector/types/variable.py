@@ -34,37 +34,6 @@ class Variable(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Variable) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "data_type" in value:
-        import capo_frauddetector.types.data_type
-
-        out["dataType"] = capo_frauddetector.types.data_type.serialize_aws_json_1_1(
-            value["data_type"]
-        )
-    if "data_source" in value:
-        import capo_frauddetector.types.data_source
-
-        out["dataSource"] = capo_frauddetector.types.data_source.serialize_aws_json_1_1(
-            value["data_source"]
-        )
-    if "default_value" in value:
-        out["defaultValue"] = value["default_value"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "variable_type" in value:
-        out["variableType"] = value["variable_type"]
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    if "created_time" in value:
-        out["createdTime"] = value["created_time"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Variable:
     out: Variable = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

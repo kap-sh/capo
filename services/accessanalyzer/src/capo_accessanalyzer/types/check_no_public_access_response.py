@@ -23,21 +23,6 @@ class CheckNoPublicAccessResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckNoPublicAccessResponse) -> dict:
-    out: dict = {}
-    if "result" in value:
-        out["result"] = value["result"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "reasons" in value:
-        import capo_accessanalyzer.types.reason_summary_list
-
-        out["reasons"] = capo_accessanalyzer.types.reason_summary_list.serialize_json(
-            value["reasons"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CheckNoPublicAccessResponse:
     out: CheckNoPublicAccessResponse = {}  # type: ignore[typeddict-item]
     if data.get("result") is not None:

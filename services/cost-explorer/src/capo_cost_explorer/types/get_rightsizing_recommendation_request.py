@@ -53,30 +53,3 @@ def serialize_aws_json_1_1(value: GetRightsizingRecommendationRequest) -> dict:
     if "next_page_token" in value:
         out["NextPageToken"] = value["next_page_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRightsizingRecommendationRequest:
-    out: GetRightsizingRecommendationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filter") is not None:
-        import capo_cost_explorer.types.expression
-
-        out["filter"] = capo_cost_explorer.types.expression.deserialize_aws_json_1_1(
-            data["Filter"]
-        )
-    if data.get("Configuration") is not None:
-        import capo_cost_explorer.types.rightsizing_recommendation_configuration
-
-        out["configuration"] = (
-            capo_cost_explorer.types.rightsizing_recommendation_configuration.deserialize_aws_json_1_1(
-                data["Configuration"]
-            )
-        )
-    if data.get("Service") is not None:
-        out["service"] = data["Service"]
-    else:
-        out["service"] = ""
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("NextPageToken") is not None:
-        out["next_page_token"] = data["NextPageToken"]
-    return out

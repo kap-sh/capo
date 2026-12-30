@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import TypedDict
 
 from capo_cloudfront._protocol.xml import Element, SubElement
-from capo_cloudfront.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.invalidation_batch
@@ -27,26 +26,3 @@ def serialize_xml(value: CreateInvalidationRequest, parent: Element, tag: str) -
     capo_cloudfront.types.invalidation_batch.serialize_xml(
         value["invalidation_batch"], el, "InvalidationBatch"
     )
-
-
-def deserialize_xml(el: Element) -> CreateInvalidationRequest:
-    out: CreateInvalidationRequest = {}  # type: ignore[typeddict-item]
-    child_distribution_id = el.find("DistributionId")
-    if child_distribution_id is not None:
-        out["distribution_id"] = str(child_distribution_id.text or "")
-    else:
-        out["distribution_id"] = ""
-    child_invalidation_batch = el.find("InvalidationBatch")
-    if child_invalidation_batch is not None:
-        import capo_cloudfront.types.invalidation_batch
-
-        out["invalidation_batch"] = (
-            capo_cloudfront.types.invalidation_batch.deserialize_xml(
-                child_invalidation_batch
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateInvalidationRequest.invalidation_batch required"
-        )
-    return out

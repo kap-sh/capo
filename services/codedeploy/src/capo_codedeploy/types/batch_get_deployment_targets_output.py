@@ -16,19 +16,6 @@ class BatchGetDeploymentTargetsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetDeploymentTargetsOutput) -> dict:
-    out: dict = {}
-    if "deployment_targets" in value:
-        import capo_codedeploy.types.deployment_target_list
-
-        out["deploymentTargets"] = (
-            capo_codedeploy.types.deployment_target_list.serialize_aws_json_1_1(
-                value["deployment_targets"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetDeploymentTargetsOutput:
     out: BatchGetDeploymentTargetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentTargets") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetDeploymentTargetsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetDeploymentTargetsOutput) -> dict:
-    out: dict = {}
-    if "deployment_targets" in value:
-        import capo_codedeploy.types.deployment_target_list
-
-        out["deploymentTargets"] = (
-            capo_codedeploy.types.deployment_target_list.serialize_cbor(
-                value["deployment_targets"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetDeploymentTargetsOutput:
     out: BatchGetDeploymentTargetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentTargets") is not None:

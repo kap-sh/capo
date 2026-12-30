@@ -61,67 +61,6 @@ class BackupRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackupRule) -> dict:
-    out: dict = {}
-    out["RuleName"] = value["rule_name"]
-    out["TargetBackupVaultName"] = value["target_backup_vault_name"]
-    if "target_logically_air_gapped_backup_vault_arn" in value:
-        out["TargetLogicallyAirGappedBackupVaultArn"] = value[
-            "target_logically_air_gapped_backup_vault_arn"
-        ]
-    if "schedule_expression" in value:
-        out["ScheduleExpression"] = value["schedule_expression"]
-    if "start_window_minutes" in value:
-        out["StartWindowMinutes"] = value["start_window_minutes"]
-    if "completion_window_minutes" in value:
-        out["CompletionWindowMinutes"] = value["completion_window_minutes"]
-    if "lifecycle" in value:
-        import capo_backup.types.lifecycle
-
-        out["Lifecycle"] = capo_backup.types.lifecycle.serialize_json(
-            value["lifecycle"]
-        )
-    if "recovery_point_tags" in value:
-        import capo_backup.types.tags
-
-        out["RecoveryPointTags"] = capo_backup.types.tags.serialize_json(
-            value["recovery_point_tags"]
-        )
-    if "rule_id" in value:
-        out["RuleId"] = value["rule_id"]
-    if "copy_actions" in value:
-        import capo_backup.types.copy_actions
-
-        out["CopyActions"] = capo_backup.types.copy_actions.serialize_json(
-            value["copy_actions"]
-        )
-    if "enable_continuous_backup" in value:
-        out["EnableContinuousBackup"] = value["enable_continuous_backup"]
-    if "schedule_expression_timezone" in value:
-        out["ScheduleExpressionTimezone"] = value["schedule_expression_timezone"]
-    if "index_actions" in value:
-        import capo_backup.types.index_actions
-
-        out["IndexActions"] = capo_backup.types.index_actions.serialize_json(
-            value["index_actions"]
-        )
-    if "scan_actions" in value:
-        import capo_backup.types.scan_actions
-
-        out["ScanActions"] = capo_backup.types.scan_actions.serialize_json(
-            value["scan_actions"]
-        )
-    if "local_backup_configuration" in value:
-        import capo_backup.types.local_backup_configuration
-
-        out["LocalBackupConfiguration"] = (
-            capo_backup.types.local_backup_configuration.serialize_json(
-                value["local_backup_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BackupRule:
     out: BackupRule = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:

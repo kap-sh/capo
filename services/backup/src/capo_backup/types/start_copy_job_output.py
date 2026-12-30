@@ -20,20 +20,6 @@ class StartCopyJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCopyJobOutput) -> dict:
-    out: dict = {}
-    if "copy_job_id" in value:
-        out["CopyJobId"] = value["copy_job_id"]
-    if "creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    out["IsParent"] = value.get("is_parent", False)
-    return out
-
-
 def deserialize_json(data: dict) -> StartCopyJobOutput:
     out: StartCopyJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("CopyJobId") is not None:

@@ -29,21 +29,6 @@ class LiveTailSessionLogEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LiveTailSessionLogEvent) -> dict:
-    out: dict = {}
-    if "log_stream_name" in value:
-        out["logStreamName"] = value["log_stream_name"]
-    if "log_group_identifier" in value:
-        out["logGroupIdentifier"] = value["log_group_identifier"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "timestamp" in value:
-        out["timestamp"] = value["timestamp"]
-    if "ingestion_time" in value:
-        out["ingestionTime"] = value["ingestion_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LiveTailSessionLogEvent:
     out: LiveTailSessionLogEvent = {}  # type: ignore[typeddict-item]
     if data.get("logStreamName") is not None:

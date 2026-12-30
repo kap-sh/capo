@@ -46,22 +46,3 @@ def serialize_aws_json_1_1(value: UpdateClusterSchedulerConfigRequest) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateClusterSchedulerConfigRequest:
-    out: UpdateClusterSchedulerConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterSchedulerConfigId") is not None:
-        out["cluster_scheduler_config_id"] = data["ClusterSchedulerConfigId"]
-    if data.get("TargetVersion") is not None:
-        out["target_version"] = data["TargetVersion"]
-    if data.get("SchedulerConfig") is not None:
-        import capo_sagemaker.types.scheduler_config
-
-        out["scheduler_config"] = (
-            capo_sagemaker.types.scheduler_config.deserialize_aws_json_1_1(
-                data["SchedulerConfig"]
-            )
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

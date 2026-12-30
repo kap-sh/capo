@@ -16,12 +16,6 @@ class StartResourceActivitiesQueryOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartResourceActivitiesQueryOutput) -> dict:
-    out: dict = {}
-    out["queryId"] = value["query_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartResourceActivitiesQueryOutput:
     out: StartResourceActivitiesQueryOutput = {}  # type: ignore[typeddict-item]
     if data.get("queryId") is not None:

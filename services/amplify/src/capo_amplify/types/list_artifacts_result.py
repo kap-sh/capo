@@ -17,16 +17,6 @@ class ListArtifactsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListArtifactsResult) -> dict:
-    out: dict = {}
-    import capo_amplify.types.artifacts
-
-    out["artifacts"] = capo_amplify.types.artifacts.serialize_json(value["artifacts"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListArtifactsResult:
     out: ListArtifactsResult = {}  # type: ignore[typeddict-item]
     if data.get("artifacts") is not None:

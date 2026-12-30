@@ -58,39 +58,6 @@ def serialize_json(value: CreateIntermediateTableInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateIntermediateTableInput:
-    out: CreateIntermediateTableInput = {}  # type: ignore[typeddict-item]
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("populationAnalysisConfiguration") is not None:
-        import capo_cleanrooms.types.population_analysis_configuration
-
-        out["population_analysis_configuration"] = (
-            capo_cleanrooms.types.population_analysis_configuration.deserialize_json(
-                data["populationAnalysisConfiguration"]
-            )
-        )
-    else:
-        out["population_analysis_configuration"] = {"$unknown": {"name": ""}}
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("retentionInDays") is not None:
-        out["retention_in_days"] = data["retentionInDays"]
-    if data.get("tags") is not None:
-        import capo_cleanrooms.types.tag_map
-
-        out["tags"] = capo_cleanrooms.types.tag_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateIntermediateTableInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "population_analysis_configuration" in value:

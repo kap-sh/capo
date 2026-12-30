@@ -18,18 +18,6 @@ class VirtualEdgeNetworkRouteServerPeerBfdConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VirtualEdgeNetworkRouteServerPeerBfdConfiguration,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "duration" in value:
-        pairs.append((f"{key_prefix}Duration", str(value["duration"])))
-    if "multiplier" in value:
-        pairs.append((f"{key_prefix}Multiplier", str(value["multiplier"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> VirtualEdgeNetworkRouteServerPeerBfdConfiguration:

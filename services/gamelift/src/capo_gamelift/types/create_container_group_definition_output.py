@@ -16,19 +16,6 @@ class CreateContainerGroupDefinitionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateContainerGroupDefinitionOutput) -> dict:
-    out: dict = {}
-    if "container_group_definition" in value:
-        import capo_gamelift.types.container_group_definition
-
-        out["ContainerGroupDefinition"] = (
-            capo_gamelift.types.container_group_definition.serialize_aws_json_1_1(
-                value["container_group_definition"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateContainerGroupDefinitionOutput:
     out: CreateContainerGroupDefinitionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContainerGroupDefinition") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateContainerGroupDefinitionOutput
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateContainerGroupDefinitionOutput) -> dict:
-    out: dict = {}
-    if "container_group_definition" in value:
-        import capo_gamelift.types.container_group_definition
-
-        out["ContainerGroupDefinition"] = (
-            capo_gamelift.types.container_group_definition.serialize_cbor(
-                value["container_group_definition"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateContainerGroupDefinitionOutput:
     out: CreateContainerGroupDefinitionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContainerGroupDefinition") is not None:

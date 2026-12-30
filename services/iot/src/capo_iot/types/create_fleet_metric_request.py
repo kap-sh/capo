@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iot.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot.types.aggregation_field
     import capo_iot.types.aggregation_type
@@ -69,47 +67,4 @@ def serialize_json(value: CreateFleetMetricRequest) -> dict:
         import capo_iot.types.tag_list
 
         out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateFleetMetricRequest:
-    out: CreateFleetMetricRequest = {}  # type: ignore[typeddict-item]
-    if data.get("metricName") is not None:
-        out["metric_name"] = data["metricName"]
-    else:
-        out["metric_name"] = ""
-    if data.get("queryString") is not None:
-        out["query_string"] = data["queryString"]
-    else:
-        out["query_string"] = ""
-    if data.get("aggregationType") is not None:
-        import capo_iot.types.aggregation_type
-
-        out["aggregation_type"] = capo_iot.types.aggregation_type.deserialize_json(
-            data["aggregationType"]
-        )
-    else:
-        raise DeserializationError("CreateFleetMetricRequest.aggregation_type required")
-    if data.get("period") is not None:
-        out["period"] = data["period"]
-    else:
-        out["period"] = 0
-    if data.get("aggregationField") is not None:
-        out["aggregation_field"] = data["aggregationField"]
-    else:
-        out["aggregation_field"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("queryVersion") is not None:
-        out["query_version"] = data["queryVersion"]
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    if data.get("unit") is not None:
-        import capo_iot.types.fleet_metric_unit
-
-        out["unit"] = capo_iot.types.fleet_metric_unit.deserialize_json(data["unit"])
-    if data.get("tags") is not None:
-        import capo_iot.types.tag_list
-
-        out["tags"] = capo_iot.types.tag_list.deserialize_json(data["tags"])
     return out

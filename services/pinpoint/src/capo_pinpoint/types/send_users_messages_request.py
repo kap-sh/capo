@@ -29,20 +29,3 @@ def serialize_json(value: SendUsersMessagesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SendUsersMessagesRequest:
-    out: SendUsersMessagesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("SendUsersMessageRequest") is not None:
-        import capo_pinpoint.types.send_users_message_request
-
-        out["send_users_message_request"] = (
-            capo_pinpoint.types.send_users_message_request.deserialize_json(
-                data["SendUsersMessageRequest"]
-            )
-        )
-    return out

@@ -61,60 +61,6 @@ class GetVectorEnrichmentJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVectorEnrichmentJobOutput) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Type"] = value["type"]
-    out["Name"] = value["name"]
-    import capo_sagemaker_geospatial._protocol.serialize
-
-    out["CreationTime"] = capo_sagemaker_geospatial._protocol.serialize.fmt_date_time(
-        value["creation_time"]
-    )
-    out["DurationInSeconds"] = value["duration_in_seconds"]
-    out["Status"] = value["status"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    import capo_sagemaker_geospatial.types.vector_enrichment_job_input_config
-
-    out["InputConfig"] = (
-        capo_sagemaker_geospatial.types.vector_enrichment_job_input_config.serialize_json(
-            value["input_config"]
-        )
-    )
-    import capo_sagemaker_geospatial.types.vector_enrichment_job_config
-
-    out["JobConfig"] = (
-        capo_sagemaker_geospatial.types.vector_enrichment_job_config.serialize_json(
-            value["job_config"]
-        )
-    )
-    out["ExecutionRoleArn"] = value["execution_role_arn"]
-    if "error_details" in value:
-        import capo_sagemaker_geospatial.types.vector_enrichment_job_error_details
-
-        out["ErrorDetails"] = (
-            capo_sagemaker_geospatial.types.vector_enrichment_job_error_details.serialize_json(
-                value["error_details"]
-            )
-        )
-    if "export_status" in value:
-        out["ExportStatus"] = value["export_status"]
-    if "export_error_details" in value:
-        import capo_sagemaker_geospatial.types.vector_enrichment_job_export_error_details
-
-        out["ExportErrorDetails"] = (
-            capo_sagemaker_geospatial.types.vector_enrichment_job_export_error_details.serialize_json(
-                value["export_error_details"]
-            )
-        )
-    if "tags" in value:
-        import capo_sagemaker_geospatial.types.tags
-
-        out["Tags"] = capo_sagemaker_geospatial.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetVectorEnrichmentJobOutput:
     out: GetVectorEnrichmentJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

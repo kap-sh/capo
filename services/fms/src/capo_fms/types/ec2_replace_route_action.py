@@ -29,30 +29,6 @@ class EC2ReplaceRouteAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EC2ReplaceRouteAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "destination_cidr_block" in value:
-        out["DestinationCidrBlock"] = value["destination_cidr_block"]
-    if "destination_prefix_list_id" in value:
-        out["DestinationPrefixListId"] = value["destination_prefix_list_id"]
-    if "destination_ipv6_cidr_block" in value:
-        out["DestinationIpv6CidrBlock"] = value["destination_ipv6_cidr_block"]
-    if "gateway_id" in value:
-        import capo_fms.types.action_target
-
-        out["GatewayId"] = capo_fms.types.action_target.serialize_aws_json_1_1(
-            value["gateway_id"]
-        )
-    import capo_fms.types.action_target
-
-    out["RouteTableId"] = capo_fms.types.action_target.serialize_aws_json_1_1(
-        value["route_table_id"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EC2ReplaceRouteAction:
     out: EC2ReplaceRouteAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
@@ -81,30 +57,6 @@ def deserialize_aws_json_1_1(data: dict) -> EC2ReplaceRouteAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EC2ReplaceRouteAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "destination_cidr_block" in value:
-        out["DestinationCidrBlock"] = value["destination_cidr_block"]
-    if "destination_prefix_list_id" in value:
-        out["DestinationPrefixListId"] = value["destination_prefix_list_id"]
-    if "destination_ipv6_cidr_block" in value:
-        out["DestinationIpv6CidrBlock"] = value["destination_ipv6_cidr_block"]
-    if "gateway_id" in value:
-        import capo_fms.types.action_target
-
-        out["GatewayId"] = capo_fms.types.action_target.serialize_cbor(
-            value["gateway_id"]
-        )
-    import capo_fms.types.action_target
-
-    out["RouteTableId"] = capo_fms.types.action_target.serialize_cbor(
-        value["route_table_id"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EC2ReplaceRouteAction:
     out: EC2ReplaceRouteAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

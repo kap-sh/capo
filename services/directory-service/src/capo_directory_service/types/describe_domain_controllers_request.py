@@ -43,27 +43,6 @@ def serialize_aws_json_1_1(value: DescribeDomainControllersRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeDomainControllersRequest:
-    out: DescribeDomainControllersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("DomainControllerIds") is not None:
-        import capo_directory_service.types.domain_controller_ids
-
-        out["domain_controller_ids"] = (
-            capo_directory_service.types.domain_controller_ids.deserialize_aws_json_1_1(
-                data["DomainControllerIds"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeDomainControllersRequest) -> dict:
     out: dict = {}
@@ -80,25 +59,4 @@ def serialize_cbor(value: DescribeDomainControllersRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "limit" in value:
         out["Limit"] = value["limit"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeDomainControllersRequest:
-    out: DescribeDomainControllersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("DomainControllerIds") is not None:
-        import capo_directory_service.types.domain_controller_ids
-
-        out["domain_controller_ids"] = (
-            capo_directory_service.types.domain_controller_ids.deserialize_cbor(
-                data["DomainControllerIds"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
     return out

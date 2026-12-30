@@ -11,9 +11,5 @@ SocialConnectionStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SocialConnectionStatus) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> SocialConnectionStatus:
     return cast(SocialConnectionStatus, data)

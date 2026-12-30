@@ -9,15 +9,6 @@ ProjectMembers: TypeAlias = list["capo_datazone.types.project_member.ProjectMemb
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectMembers) -> list:
-    import capo_datazone.types.project_member
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.project_member.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ProjectMembers:
     import capo_datazone.types.project_member
 

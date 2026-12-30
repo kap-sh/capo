@@ -18,12 +18,3 @@ def serialize_cbor(value: DeleteOntologyRequest) -> dict:
     out: dict = {}
     out["ontologyId"] = value["ontology_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> DeleteOntologyRequest:
-    out: DeleteOntologyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ontologyId") is not None:
-        out["ontology_id"] = data["ontologyId"]
-    else:
-        out["ontology_id"] = ""
-    return out

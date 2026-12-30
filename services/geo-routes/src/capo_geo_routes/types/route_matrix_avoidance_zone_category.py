@@ -29,19 +29,6 @@ def serialize_json(value: RouteMatrixAvoidanceZoneCategory) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RouteMatrixAvoidanceZoneCategory:
-    out: RouteMatrixAvoidanceZoneCategory = {}  # type: ignore[typeddict-item]
-    if data.get("Category") is not None:
-        import capo_geo_routes.types.route_matrix_zone_category
-
-        out["category"] = (
-            capo_geo_routes.types.route_matrix_zone_category.deserialize_json(
-                data["Category"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: RouteMatrixAvoidanceZoneCategory) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "category" in value:

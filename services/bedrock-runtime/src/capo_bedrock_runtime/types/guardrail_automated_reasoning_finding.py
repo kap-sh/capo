@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_runtime.errors import DeserializationError
 from capo_bedrock_runtime.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -60,73 +60,6 @@ GuardrailAutomatedReasoningFinding: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailAutomatedReasoningFinding) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"GuardrailAutomatedReasoningFinding: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "valid" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_valid_finding
-
-        return {
-            "valid": capo_bedrock_runtime.types.guardrail_automated_reasoning_valid_finding.serialize_json(
-                value["valid"]
-            )
-        }
-    elif "invalid" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_invalid_finding
-
-        return {
-            "invalid": capo_bedrock_runtime.types.guardrail_automated_reasoning_invalid_finding.serialize_json(
-                value["invalid"]
-            )
-        }
-    elif "satisfiable" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_satisfiable_finding
-
-        return {
-            "satisfiable": capo_bedrock_runtime.types.guardrail_automated_reasoning_satisfiable_finding.serialize_json(
-                value["satisfiable"]
-            )
-        }
-    elif "impossible" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_impossible_finding
-
-        return {
-            "impossible": capo_bedrock_runtime.types.guardrail_automated_reasoning_impossible_finding.serialize_json(
-                value["impossible"]
-            )
-        }
-    elif "translationAmbiguous" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_translation_ambiguous_finding
-
-        return {
-            "translationAmbiguous": capo_bedrock_runtime.types.guardrail_automated_reasoning_translation_ambiguous_finding.serialize_json(
-                value["translationAmbiguous"]
-            )
-        }
-    elif "tooComplex" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_too_complex_finding
-
-        return {
-            "tooComplex": capo_bedrock_runtime.types.guardrail_automated_reasoning_too_complex_finding.serialize_json(
-                value["tooComplex"]
-            )
-        }
-    elif "noTranslations" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_no_translations_finding
-
-        return {
-            "noTranslations": capo_bedrock_runtime.types.guardrail_automated_reasoning_no_translations_finding.serialize_json(
-                value["noTranslations"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "GuardrailAutomatedReasoningFinding: no variant present"
-        )
-
-
 def deserialize_json(data: dict) -> GuardrailAutomatedReasoningFinding:
     if data.get("valid") is not None:
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_valid_finding

@@ -17,12 +17,3 @@ class GetScheduleGroupInput(TypedDict, closed=True):
 def serialize_json(value: GetScheduleGroupInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetScheduleGroupInput:
-    out: GetScheduleGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    return out

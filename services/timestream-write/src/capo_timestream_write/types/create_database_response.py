@@ -14,17 +14,6 @@ class CreateDatabaseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDatabaseResponse) -> dict:
-    out: dict = {}
-    if "database" in value:
-        import capo_timestream_write.types.database
-
-        out["Database"] = capo_timestream_write.types.database.serialize_aws_json_1_0(
-            value["database"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateDatabaseResponse:
     out: CreateDatabaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("Database") is not None:

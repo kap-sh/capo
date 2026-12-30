@@ -11,15 +11,6 @@ ListOfActivityResponse: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfActivityResponse) -> list:
-    import capo_pinpoint.types.activity_response
-
-    out: list = []
-    for item in value:
-        out.append(capo_pinpoint.types.activity_response.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListOfActivityResponse:
     import capo_pinpoint.types.activity_response
 

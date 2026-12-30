@@ -29,37 +29,6 @@ class DocumentGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentGroup) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "split_documents" in value:
-        import capo_textract.types.split_document_list
-
-        out["SplitDocuments"] = (
-            capo_textract.types.split_document_list.serialize_aws_json_1_1(
-                value["split_documents"]
-            )
-        )
-    if "detected_signatures" in value:
-        import capo_textract.types.detected_signature_list
-
-        out["DetectedSignatures"] = (
-            capo_textract.types.detected_signature_list.serialize_aws_json_1_1(
-                value["detected_signatures"]
-            )
-        )
-    if "undetected_signatures" in value:
-        import capo_textract.types.undetected_signature_list
-
-        out["UndetectedSignatures"] = (
-            capo_textract.types.undetected_signature_list.serialize_aws_json_1_1(
-                value["undetected_signatures"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DocumentGroup:
     out: DocumentGroup = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
@@ -92,35 +61,6 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DocumentGroup) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "split_documents" in value:
-        import capo_textract.types.split_document_list
-
-        out["SplitDocuments"] = capo_textract.types.split_document_list.serialize_cbor(
-            value["split_documents"]
-        )
-    if "detected_signatures" in value:
-        import capo_textract.types.detected_signature_list
-
-        out["DetectedSignatures"] = (
-            capo_textract.types.detected_signature_list.serialize_cbor(
-                value["detected_signatures"]
-            )
-        )
-    if "undetected_signatures" in value:
-        import capo_textract.types.undetected_signature_list
-
-        out["UndetectedSignatures"] = (
-            capo_textract.types.undetected_signature_list.serialize_cbor(
-                value["undetected_signatures"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DocumentGroup:
     out: DocumentGroup = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

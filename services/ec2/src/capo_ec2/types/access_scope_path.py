@@ -23,30 +23,6 @@ class AccessScopePath(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AccessScopePath, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "source" in value:
-        import capo_ec2.types.path_statement
-
-        capo_ec2.types.path_statement.serialize_ec2_query(
-            value["source"], pairs, f"{key_prefix}Source"
-        )
-    if "destination" in value:
-        import capo_ec2.types.path_statement
-
-        capo_ec2.types.path_statement.serialize_ec2_query(
-            value["destination"], pairs, f"{key_prefix}Destination"
-        )
-    if "through_resources" in value:
-        import capo_ec2.types.through_resources_statement_list
-
-        capo_ec2.types.through_resources_statement_list.serialize_ec2_query(
-            value["through_resources"], pairs, f"{key_prefix}ThroughResourceSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AccessScopePath:
     out: AccessScopePath = {}  # type: ignore[typeddict-item]
     child_source = el.find("source")

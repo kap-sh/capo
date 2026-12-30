@@ -10,9 +10,5 @@ ZoneStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ZoneStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ZoneStatus:
     return cast(ZoneStatus, data)

@@ -21,21 +21,6 @@ class EC2CopyRouteTableAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EC2CopyRouteTableAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_fms.types.action_target
-
-    out["VpcId"] = capo_fms.types.action_target.serialize_aws_json_1_1(value["vpc_id"])
-    import capo_fms.types.action_target
-
-    out["RouteTableId"] = capo_fms.types.action_target.serialize_aws_json_1_1(
-        value["route_table_id"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EC2CopyRouteTableAction:
     out: EC2CopyRouteTableAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
@@ -60,21 +45,6 @@ def deserialize_aws_json_1_1(data: dict) -> EC2CopyRouteTableAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EC2CopyRouteTableAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_fms.types.action_target
-
-    out["VpcId"] = capo_fms.types.action_target.serialize_cbor(value["vpc_id"])
-    import capo_fms.types.action_target
-
-    out["RouteTableId"] = capo_fms.types.action_target.serialize_cbor(
-        value["route_table_id"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EC2CopyRouteTableAction:
     out: EC2CopyRouteTableAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

@@ -23,31 +23,6 @@ class AtigData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AtigData) -> dict:
-    out: dict = {}
-    if "first_seen" in value:
-        import capo_inspector2.types.first_seen
-
-        out["firstSeen"] = capo_inspector2.types.first_seen.serialize_json(
-            value["first_seen"]
-        )
-    if "last_seen" in value:
-        import capo_inspector2.types.last_seen
-
-        out["lastSeen"] = capo_inspector2.types.last_seen.serialize_json(
-            value["last_seen"]
-        )
-    if "targets" in value:
-        import capo_inspector2.types.targets
-
-        out["targets"] = capo_inspector2.types.targets.serialize_json(value["targets"])
-    if "ttps" in value:
-        import capo_inspector2.types.ttps
-
-        out["ttps"] = capo_inspector2.types.ttps.serialize_json(value["ttps"])
-    return out
-
-
 def deserialize_json(data: dict) -> AtigData:
     out: AtigData = {}  # type: ignore[typeddict-item]
     if data.get("firstSeen") is not None:

@@ -35,25 +35,6 @@ def serialize_json(value: UpdateProjectRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateProjectRequest:
-    out: UpdateProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("projectIdentifier") is not None:
-        out["project_identifier"] = data["projectIdentifier"]
-    else:
-        out["project_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("dataRetention") is not None:
-        import capo_bedrock.types.project_data_retention
-
-        out["data_retention"] = (
-            capo_bedrock.types.project_data_retention.deserialize_json(
-                data["dataRetention"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateProjectRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

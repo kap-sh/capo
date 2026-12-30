@@ -44,31 +44,6 @@ def serialize_aws_json_1_1(value: CopyWorkspaceImageRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CopyWorkspaceImageRequest:
-    out: CopyWorkspaceImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("SourceImageId") is not None:
-        out["source_image_id"] = data["SourceImageId"]
-    else:
-        out["source_image_id"] = ""
-    if data.get("SourceRegion") is not None:
-        out["source_region"] = data["SourceRegion"]
-    else:
-        out["source_region"] = ""
-    if data.get("Tags") is not None:
-        import capo_workspaces.types.tag_list
-
-        out["tags"] = capo_workspaces.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CopyWorkspaceImageRequest) -> dict:
     out: dict = {}
@@ -81,27 +56,4 @@ def serialize_cbor(value: CopyWorkspaceImageRequest) -> dict:
         import capo_workspaces.types.tag_list
 
         out["Tags"] = capo_workspaces.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CopyWorkspaceImageRequest:
-    out: CopyWorkspaceImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("SourceImageId") is not None:
-        out["source_image_id"] = data["SourceImageId"]
-    else:
-        out["source_image_id"] = ""
-    if data.get("SourceRegion") is not None:
-        out["source_region"] = data["SourceRegion"]
-    else:
-        out["source_region"] = ""
-    if data.get("Tags") is not None:
-        import capo_workspaces.types.tag_list
-
-        out["tags"] = capo_workspaces.types.tag_list.deserialize_cbor(data["Tags"])
     return out

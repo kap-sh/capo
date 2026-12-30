@@ -21,21 +21,6 @@ class ListUserSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListUserSettingsResponse) -> dict:
-    out: dict = {}
-    if "user_settings" in value:
-        import capo_workspaces_web.types.user_settings_list
-
-        out["userSettings"] = (
-            capo_workspaces_web.types.user_settings_list.serialize_json(
-                value["user_settings"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListUserSettingsResponse:
     out: ListUserSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("userSettings") is not None:

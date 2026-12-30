@@ -18,16 +18,6 @@ class CapacityReservationGroup(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CapacityReservationGroup, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "group_arn" in value:
-        pairs.append((f"{key_prefix}GroupArn", str(value["group_arn"])))
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> CapacityReservationGroup:
     out: CapacityReservationGroup = {}  # type: ignore[typeddict-item]
     child_group_arn = el.find("groupArn")

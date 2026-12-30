@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: TableListToReload) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> TableListToReload:
-    import capo_database_migration_service.types.table_to_reload
-
-    out: TableListToReload = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_database_migration_service.types.table_to_reload.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

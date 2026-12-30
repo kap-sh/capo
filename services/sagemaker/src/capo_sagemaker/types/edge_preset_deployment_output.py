@@ -29,31 +29,6 @@ class EdgePresetDeploymentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EdgePresetDeploymentOutput) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_sagemaker.types.edge_preset_deployment_type
-
-        out["Type"] = (
-            capo_sagemaker.types.edge_preset_deployment_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "artifact" in value:
-        out["Artifact"] = value["artifact"]
-    if "status" in value:
-        import capo_sagemaker.types.edge_preset_deployment_status
-
-        out["Status"] = (
-            capo_sagemaker.types.edge_preset_deployment_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EdgePresetDeploymentOutput:
     out: EdgePresetDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

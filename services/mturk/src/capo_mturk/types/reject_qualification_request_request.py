@@ -22,14 +22,3 @@ def serialize_aws_json_1_1(value: RejectQualificationRequestRequest) -> dict:
     if "reason" in value:
         out["Reason"] = value["reason"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RejectQualificationRequestRequest:
-    out: RejectQualificationRequestRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QualificationRequestId") is not None:
-        out["qualification_request_id"] = data["QualificationRequestId"]
-    else:
-        out["qualification_request_id"] = ""
-    if data.get("Reason") is not None:
-        out["reason"] = data["Reason"]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_appintegrations.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_appintegrations.types.application_config
     import capo_appintegrations.types.application_name
@@ -146,96 +144,5 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
 
         out["AuthConfig"] = capo_appintegrations.types.auth_config.serialize_json(
             value["auth_config"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateApplicationRequest:
-    out: CreateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    else:
-        out["namespace"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ApplicationSourceConfig") is not None:
-        import capo_appintegrations.types.application_source_config
-
-        out["application_source_config"] = (
-            capo_appintegrations.types.application_source_config.deserialize_json(
-                data["ApplicationSourceConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateApplicationRequest.application_source_config required"
-        )
-    if data.get("Subscriptions") is not None:
-        import capo_appintegrations.types.subscription_list
-
-        out["subscriptions"] = (
-            capo_appintegrations.types.subscription_list.deserialize_json(
-                data["Subscriptions"]
-            )
-        )
-    if data.get("Publications") is not None:
-        import capo_appintegrations.types.publication_list
-
-        out["publications"] = (
-            capo_appintegrations.types.publication_list.deserialize_json(
-                data["Publications"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_appintegrations.types.tag_map
-
-        out["tags"] = capo_appintegrations.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("Permissions") is not None:
-        import capo_appintegrations.types.permission_list
-
-        out["permissions"] = (
-            capo_appintegrations.types.permission_list.deserialize_json(
-                data["Permissions"]
-            )
-        )
-    if data.get("IsService") is not None:
-        out["is_service"] = data["IsService"]
-    if data.get("InitializationTimeout") is not None:
-        out["initialization_timeout"] = data["InitializationTimeout"]
-    if data.get("ApplicationConfig") is not None:
-        import capo_appintegrations.types.application_config
-
-        out["application_config"] = (
-            capo_appintegrations.types.application_config.deserialize_json(
-                data["ApplicationConfig"]
-            )
-        )
-    if data.get("IframeConfig") is not None:
-        import capo_appintegrations.types.iframe_config
-
-        out["iframe_config"] = (
-            capo_appintegrations.types.iframe_config.deserialize_json(
-                data["IframeConfig"]
-            )
-        )
-    if data.get("ApplicationType") is not None:
-        import capo_appintegrations.types.application_type
-
-        out["application_type"] = (
-            capo_appintegrations.types.application_type.deserialize_json(
-                data["ApplicationType"]
-            )
-        )
-    if data.get("AuthConfig") is not None:
-        import capo_appintegrations.types.auth_config
-
-        out["auth_config"] = capo_appintegrations.types.auth_config.deserialize_json(
-            data["AuthConfig"]
         )
     return out

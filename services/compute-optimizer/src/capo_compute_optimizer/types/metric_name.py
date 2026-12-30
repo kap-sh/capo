@@ -23,18 +23,10 @@ MetricName: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricName) -> str:
-    return value
-
-
 def deserialize_aws_json_1_0(data: str) -> MetricName:
     return cast(MetricName, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricName) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> MetricName:
     return cast(MetricName, data)

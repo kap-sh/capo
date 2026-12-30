@@ -19,12 +19,3 @@ class DescribeCertificateProviderRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeCertificateProviderRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeCertificateProviderRequest:
-    out: DescribeCertificateProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("certificateProviderName") is not None:
-        out["certificate_provider_name"] = data["certificateProviderName"]
-    else:
-        out["certificate_provider_name"] = ""
-    return out

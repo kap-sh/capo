@@ -16,19 +16,6 @@ class PendingMaintenance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PendingMaintenance) -> dict:
-    out: dict = {}
-    if "schedule" in value:
-        import capo_m2.types.maintenance_schedule
-
-        out["schedule"] = capo_m2.types.maintenance_schedule.serialize_json(
-            value["schedule"]
-        )
-    if "engine_version" in value:
-        out["engineVersion"] = value["engine_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> PendingMaintenance:
     out: PendingMaintenance = {}  # type: ignore[typeddict-item]
     if data.get("schedule") is not None:

@@ -11,15 +11,6 @@ CodeSigningConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSigningConfigList) -> list:
-    import capo_lambda.types.code_signing_config
-
-    out: list = []
-    for item in value:
-        out.append(capo_lambda.types.code_signing_config.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CodeSigningConfigList:
     import capo_lambda.types.code_signing_config
 

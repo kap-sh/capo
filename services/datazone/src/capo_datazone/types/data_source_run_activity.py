@@ -44,46 +44,6 @@ class DataSourceRunActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceRunActivity) -> dict:
-    out: dict = {}
-    out["database"] = value["database"]
-    out["dataSourceRunId"] = value["data_source_run_id"]
-    out["technicalName"] = value["technical_name"]
-    import capo_datazone.types.data_asset_activity_status
-
-    out["dataAssetStatus"] = (
-        capo_datazone.types.data_asset_activity_status.serialize_json(
-            value["data_asset_status"]
-        )
-    )
-    out["projectId"] = value["project_id"]
-    if "data_asset_id" in value:
-        out["dataAssetId"] = value["data_asset_id"]
-    if "technical_description" in value:
-        out["technicalDescription"] = value["technical_description"]
-    if "error_message" in value:
-        import capo_datazone.types.data_source_error_message
-
-        out["errorMessage"] = (
-            capo_datazone.types.data_source_error_message.serialize_json(
-                value["error_message"]
-            )
-        )
-    if "lineage_summary" in value:
-        import capo_datazone.types.lineage_info
-
-        out["lineageSummary"] = capo_datazone.types.lineage_info.serialize_json(
-            value["lineage_summary"]
-        )
-    import capo_datazone.types.date_time
-
-    out["createdAt"] = capo_datazone.types.date_time.serialize_json(value["created_at"])
-    import capo_datazone.types.date_time
-
-    out["updatedAt"] = capo_datazone.types.date_time.serialize_json(value["updated_at"])
-    return out
-
-
 def deserialize_json(data: dict) -> DataSourceRunActivity:
     out: DataSourceRunActivity = {}  # type: ignore[typeddict-item]
     if data.get("database") is not None:

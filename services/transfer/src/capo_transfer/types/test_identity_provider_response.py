@@ -23,17 +23,6 @@ class TestIdentityProviderResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestIdentityProviderResponse) -> dict:
-    out: dict = {}
-    if "response" in value:
-        out["Response"] = value["response"]
-    out["StatusCode"] = value.get("status_code", 0)
-    if "message" in value:
-        out["Message"] = value["message"]
-    out["Url"] = value["url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TestIdentityProviderResponse:
     out: TestIdentityProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("Response") is not None:

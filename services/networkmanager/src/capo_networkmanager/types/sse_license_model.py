@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.networkmanager#SseLicenseModel``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SseLicenseModel: TypeAlias = Literal[
     "BRING_YOUR_OWN_LICENSE",
@@ -11,7 +11,3 @@ SseLicenseModel: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SseLicenseModel) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SseLicenseModel:
-    return cast(SseLicenseModel, data)

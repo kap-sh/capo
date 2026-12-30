@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_runtime.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_runtime.types.guardrail_checks_config
     import capo_bedrock_runtime.types.guardrail_checks_message_list
@@ -33,31 +31,6 @@ def serialize_json(value: InvokeGuardrailChecksRequest) -> dict:
     out["checks"] = capo_bedrock_runtime.types.guardrail_checks_config.serialize_json(
         value["checks"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> InvokeGuardrailChecksRequest:
-    out: InvokeGuardrailChecksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("messages") is not None:
-        import capo_bedrock_runtime.types.guardrail_checks_message_list
-
-        out["messages"] = (
-            capo_bedrock_runtime.types.guardrail_checks_message_list.deserialize_json(
-                data["messages"]
-            )
-        )
-    else:
-        out["messages"] = []
-    if data.get("checks") is not None:
-        import capo_bedrock_runtime.types.guardrail_checks_config
-
-        out["checks"] = (
-            capo_bedrock_runtime.types.guardrail_checks_config.deserialize_json(
-                data["checks"]
-            )
-        )
-    else:
-        raise DeserializationError("InvokeGuardrailChecksRequest.checks required")
     return out
 
 

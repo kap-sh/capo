@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_resiliencehubv2.errors import DeserializationError, SerializationError
+from capo_resiliencehubv2.errors import SerializationError
 from capo_resiliencehubv2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -72,36 +72,6 @@ def serialize_json(value: ResourceConfiguration) -> dict:
         return {"designFileS3Url": value["designFileS3Url"]}
     else:
         raise SerializationError("ResourceConfiguration: no variant present")
-
-
-def deserialize_json(data: dict) -> ResourceConfiguration:
-    if data.get("resourceTags") is not None:
-        import capo_resiliencehubv2.types.resource_tag_list
-
-        return {
-            "resourceTags": capo_resiliencehubv2.types.resource_tag_list.deserialize_json(
-                data["resourceTags"]
-            )
-        }
-    elif data.get("cfnStackArn") is not None:
-        return {"cfnStackArn": data["cfnStackArn"]}
-    elif data.get("tfStateFileUrl") is not None:
-        return {"tfStateFileUrl": data["tfStateFileUrl"]}
-    elif data.get("eks") is not None:
-        import capo_resiliencehubv2.types.eks_source
-
-        return {
-            "eks": capo_resiliencehubv2.types.eks_source.deserialize_json(data["eks"])
-        }
-    elif data.get("designFileS3Url") is not None:
-        return {"designFileS3Url": data["designFileS3Url"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ResourceConfiguration: no recognized variant key")
 
 
 def redact_sensitive(value: ResourceConfiguration) -> dict[str, Any]:

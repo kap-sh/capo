@@ -17,14 +17,6 @@ class TestAvailabilityConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestAvailabilityConfigurationResponse) -> dict:
-    out: dict = {}
-    out["TestPassed"] = value.get("test_passed", False)
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TestAvailabilityConfigurationResponse:
     out: TestAvailabilityConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("TestPassed") is not None:

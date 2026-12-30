@@ -21,22 +21,6 @@ class ModifyInstanceNetworkPerformanceResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyInstanceNetworkPerformanceResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-    if "bandwidth_weighting" in value:
-        import capo_ec2.types.instance_bandwidth_weighting
-
-        capo_ec2.types.instance_bandwidth_weighting.serialize_ec2_query(
-            value["bandwidth_weighting"], pairs, f"{key_prefix}BandwidthWeighting"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyInstanceNetworkPerformanceResult:
     out: ModifyInstanceNetworkPerformanceResult = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")

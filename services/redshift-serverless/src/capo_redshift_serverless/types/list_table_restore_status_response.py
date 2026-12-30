@@ -21,21 +21,6 @@ class ListTableRestoreStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTableRestoreStatusResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "table_restore_statuses" in value:
-        import capo_redshift_serverless.types.table_restore_status_list
-
-        out["tableRestoreStatuses"] = (
-            capo_redshift_serverless.types.table_restore_status_list.serialize_aws_json_1_1(
-                value["table_restore_statuses"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTableRestoreStatusResponse:
     out: ListTableRestoreStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

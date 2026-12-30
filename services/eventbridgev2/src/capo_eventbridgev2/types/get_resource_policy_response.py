@@ -23,15 +23,6 @@ class GetResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetResourcePolicyResponse) -> dict:
-    out: dict = {}
-    out["ResourceArn"] = value["resource_arn"]
-    out["PolicyDocument"] = value["policy_document"]
-    out["PolicyName"] = value["policy_name"]
-    out["RevisionId"] = value["revision_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetResourcePolicyResponse:
     out: GetResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

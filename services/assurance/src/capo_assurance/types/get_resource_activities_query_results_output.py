@@ -22,28 +22,6 @@ class GetResourceActivitiesQueryResultsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetResourceActivitiesQueryResultsOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.resource_activities_query_status
-
-    out["status"] = (
-        capo_assurance.types.resource_activities_query_status.serialize_cbor(
-            value["status"]
-        )
-    )
-    if "entries" in value:
-        import capo_assurance.types.resource_activities_entry_list
-
-        out["entries"] = (
-            capo_assurance.types.resource_activities_entry_list.serialize_cbor(
-                value["entries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetResourceActivitiesQueryResultsOutput:
     out: GetResourceActivitiesQueryResultsOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

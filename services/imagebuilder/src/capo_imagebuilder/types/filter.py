@@ -28,16 +28,3 @@ def serialize_json(value: Filter) -> dict:
             value["values"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("values") is not None:
-        import capo_imagebuilder.types.filter_values
-
-        out["values"] = capo_imagebuilder.types.filter_values.deserialize_json(
-            data["values"]
-        )
-    return out

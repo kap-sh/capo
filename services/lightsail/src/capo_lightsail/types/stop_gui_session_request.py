@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: StopGUISessionRequest) -> dict:
     out: dict = {}
     out["resourceName"] = value["resource_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopGUISessionRequest:
-    out: StopGUISessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceName") is not None:
-        out["resource_name"] = data["resourceName"]
-    else:
-        out["resource_name"] = ""
-    return out

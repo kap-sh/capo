@@ -19,23 +19,6 @@ class DescribeReservedElasticsearchInstanceOfferingsResponse(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: DescribeReservedElasticsearchInstanceOfferingsResponse,
-) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "reserved_elasticsearch_instance_offerings" in value:
-        import capo_elasticsearch_service.types.reserved_elasticsearch_instance_offering_list
-
-        out["ReservedElasticsearchInstanceOfferings"] = (
-            capo_elasticsearch_service.types.reserved_elasticsearch_instance_offering_list.serialize_json(
-                value["reserved_elasticsearch_instance_offerings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> DescribeReservedElasticsearchInstanceOfferingsResponse:

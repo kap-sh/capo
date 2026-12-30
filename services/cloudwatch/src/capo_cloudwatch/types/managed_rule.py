@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.amazon_resource_name
     import capo_cloudwatch.types.tag_list
@@ -39,21 +37,6 @@ def serialize_aws_json_1_0(value: ManagedRule) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ManagedRule:
-    out: ManagedRule = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateName") is not None:
-        out["template_name"] = data["TemplateName"]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    if data.get("Tags") is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: ManagedRule, pairs: list[tuple[str, str]], prefix: str
@@ -71,22 +54,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> ManagedRule:
-    out: ManagedRule = {}  # type: ignore[typeddict-item]
-    child_template_name = el.find("TemplateName")
-    if child_template_name is not None:
-        out["template_name"] = str(child_template_name.text or "")
-    child_resource_arn = el.find("ResourceARN")
-    if child_resource_arn is not None:
-        out["resource_arn"] = str(child_resource_arn.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_query(child_tags)
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ManagedRule) -> dict:
     out: dict = {}
@@ -98,17 +65,4 @@ def serialize_cbor(value: ManagedRule) -> dict:
         import capo_cloudwatch.types.tag_list
 
         out["Tags"] = capo_cloudwatch.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> ManagedRule:
-    out: ManagedRule = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateName") is not None:
-        out["template_name"] = data["TemplateName"]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    if data.get("Tags") is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_cbor(data["Tags"])
     return out

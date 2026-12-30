@@ -19,21 +19,6 @@ class GetNetworkResourceCountsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNetworkResourceCountsResponse) -> dict:
-    out: dict = {}
-    if "network_resource_counts" in value:
-        import capo_networkmanager.types.network_resource_count_list
-
-        out["NetworkResourceCounts"] = (
-            capo_networkmanager.types.network_resource_count_list.serialize_json(
-                value["network_resource_counts"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetNetworkResourceCountsResponse:
     out: GetNetworkResourceCountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NetworkResourceCounts") is not None:

@@ -33,41 +33,6 @@ class ActionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionSummary) -> dict:
-    out: dict = {}
-    if "action_arn" in value:
-        out["ActionArn"] = value["action_arn"]
-    if "action_name" in value:
-        out["ActionName"] = value["action_name"]
-    if "source" in value:
-        import capo_sagemaker.types.action_source
-
-        out["Source"] = capo_sagemaker.types.action_source.serialize_aws_json_1_1(
-            value["source"]
-        )
-    if "action_type" in value:
-        out["ActionType"] = value["action_type"]
-    if "status" in value:
-        import capo_sagemaker.types.action_status
-
-        out["Status"] = capo_sagemaker.types.action_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ActionSummary:
     out: ActionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ActionArn") is not None:

@@ -18,18 +18,6 @@ class RoutePassThroughWaypoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutePassThroughWaypoint) -> dict:
-    out: dict = {}
-    if "geometry_offset" in value:
-        out["GeometryOffset"] = value["geometry_offset"]
-    import capo_geo_routes.types.route_pass_through_place
-
-    out["Place"] = capo_geo_routes.types.route_pass_through_place.serialize_json(
-        value["place"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RoutePassThroughWaypoint:
     out: RoutePassThroughWaypoint = {}  # type: ignore[typeddict-item]
     if data.get("GeometryOffset") is not None:

@@ -24,23 +24,6 @@ class IdentityMailFromDomainAttributes(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: IdentityMailFromDomainAttributes, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}MailFromDomain", str(value["mail_from_domain"])))
-    import capo_ses.types.custom_mail_from_status
-
-    capo_ses.types.custom_mail_from_status.serialize_query(
-        value["mail_from_domain_status"], pairs, f"{key_prefix}MailFromDomainStatus"
-    )
-    import capo_ses.types.behavior_on_mx_failure
-
-    capo_ses.types.behavior_on_mx_failure.serialize_query(
-        value["behavior_on_mx_failure"], pairs, f"{key_prefix}BehaviorOnMXFailure"
-    )
-
-
 def deserialize_query(el: Element) -> IdentityMailFromDomainAttributes:
     out: IdentityMailFromDomainAttributes = {}  # type: ignore[typeddict-item]
     child_mail_from_domain = el.find("MailFromDomain")

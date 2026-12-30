@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_dynamodb.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_dynamodb.types.client_token
     import capo_dynamodb.types.input_compression_type
@@ -74,61 +72,4 @@ def serialize_aws_json_1_0(value: ImportTableInput) -> dict:
             value["table_creation_parameters"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ImportTableInput:
-    out: ImportTableInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("S3BucketSource") is not None:
-        import capo_dynamodb.types.s3_bucket_source
-
-        out["s3_bucket_source"] = (
-            capo_dynamodb.types.s3_bucket_source.deserialize_aws_json_1_0(
-                data["S3BucketSource"]
-            )
-        )
-    else:
-        raise DeserializationError("ImportTableInput.s3_bucket_source required")
-    if data.get("InputFormat") is not None:
-        import capo_dynamodb.types.input_format
-
-        out["input_format"] = capo_dynamodb.types.input_format.deserialize_aws_json_1_0(
-            data["InputFormat"]
-        )
-    else:
-        import typing
-
-        out["input_format"] = typing.cast(
-            "capo_dynamodb.types.input_format.InputFormat", ""
-        )
-    if data.get("InputFormatOptions") is not None:
-        import capo_dynamodb.types.input_format_options
-
-        out["input_format_options"] = (
-            capo_dynamodb.types.input_format_options.deserialize_aws_json_1_0(
-                data["InputFormatOptions"]
-            )
-        )
-    if data.get("InputCompressionType") is not None:
-        import capo_dynamodb.types.input_compression_type
-
-        out["input_compression_type"] = (
-            capo_dynamodb.types.input_compression_type.deserialize_aws_json_1_0(
-                data["InputCompressionType"]
-            )
-        )
-    if data.get("TableCreationParameters") is not None:
-        import capo_dynamodb.types.table_creation_parameters
-
-        out["table_creation_parameters"] = (
-            capo_dynamodb.types.table_creation_parameters.deserialize_aws_json_1_0(
-                data["TableCreationParameters"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ImportTableInput.table_creation_parameters required"
-        )
     return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.disk_image_list
@@ -56,40 +54,6 @@ def serialize_ec2_query(
         capo_ec2.types.platform_values.serialize_ec2_query(
             value["platform"], pairs, f"{key_prefix}Platform"
         )
-
-
-def deserialize_ec2_query(el: Element) -> ImportInstanceRequest:
-    out: ImportInstanceRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_description = el.find("description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_launch_specification = el.find("launchSpecification")
-    if child_launch_specification is not None:
-        import capo_ec2.types.import_instance_launch_specification
-
-        out["launch_specification"] = (
-            capo_ec2.types.import_instance_launch_specification.deserialize_ec2_query(
-                child_launch_specification
-            )
-        )
-    child_disk_images = el.find("diskImage")
-    if child_disk_images is not None:
-        import capo_ec2.types.disk_image_list
-
-        out["disk_images"] = capo_ec2.types.disk_image_list.deserialize_ec2_query(
-            child_disk_images
-        )
-    child_platform = el.find("platform")
-    if child_platform is not None:
-        import capo_ec2.types.platform_values
-
-        out["platform"] = capo_ec2.types.platform_values.deserialize_ec2_query(
-            child_platform
-        )
-    return out
 
 
 def redact_sensitive(value: ImportInstanceRequest) -> dict[str, Any]:

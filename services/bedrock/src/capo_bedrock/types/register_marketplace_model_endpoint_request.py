@@ -23,16 +23,3 @@ def serialize_json(value: RegisterMarketplaceModelEndpointRequest) -> dict:
     out: dict = {}
     out["modelSourceIdentifier"] = value["model_source_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> RegisterMarketplaceModelEndpointRequest:
-    out: RegisterMarketplaceModelEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("endpointIdentifier") is not None:
-        out["endpoint_identifier"] = data["endpointIdentifier"]
-    else:
-        out["endpoint_identifier"] = ""
-    if data.get("modelSourceIdentifier") is not None:
-        out["model_source_identifier"] = data["modelSourceIdentifier"]
-    else:
-        out["model_source_identifier"] = ""
-    return out

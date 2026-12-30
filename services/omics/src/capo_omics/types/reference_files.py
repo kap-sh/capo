@@ -16,21 +16,6 @@ class ReferenceFiles(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceFiles) -> dict:
-    out: dict = {}
-    if "source" in value:
-        import capo_omics.types.file_information
-
-        out["source"] = capo_omics.types.file_information.serialize_json(
-            value["source"]
-        )
-    if "index" in value:
-        import capo_omics.types.file_information
-
-        out["index"] = capo_omics.types.file_information.serialize_json(value["index"])
-    return out
-
-
 def deserialize_json(data: dict) -> ReferenceFiles:
     out: ReferenceFiles = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:

@@ -19,25 +19,6 @@ class GetParametersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetParametersResult) -> dict:
-    out: dict = {}
-    if "parameters" in value:
-        import capo_ssm.types.parameter_list
-
-        out["Parameters"] = capo_ssm.types.parameter_list.serialize_aws_json_1_1(
-            value["parameters"]
-        )
-    if "invalid_parameters" in value:
-        import capo_ssm.types.parameter_name_list
-
-        out["InvalidParameters"] = (
-            capo_ssm.types.parameter_name_list.serialize_aws_json_1_1(
-                value["invalid_parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetParametersResult:
     out: GetParametersResult = {}  # type: ignore[typeddict-item]
     if data.get("Parameters") is not None:

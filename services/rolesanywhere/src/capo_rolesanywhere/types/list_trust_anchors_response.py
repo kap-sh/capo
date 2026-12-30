@@ -18,21 +18,6 @@ class ListTrustAnchorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTrustAnchorsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "trust_anchors" in value:
-        import capo_rolesanywhere.types.trust_anchor_details
-
-        out["trustAnchors"] = (
-            capo_rolesanywhere.types.trust_anchor_details.serialize_json(
-                value["trust_anchors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListTrustAnchorsResponse:
     out: ListTrustAnchorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

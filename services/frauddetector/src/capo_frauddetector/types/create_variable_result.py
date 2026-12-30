@@ -8,11 +8,6 @@ class CreateVariableResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateVariableResult) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateVariableResult:
     out: CreateVariableResult = {}  # type: ignore[typeddict-item]
     return out

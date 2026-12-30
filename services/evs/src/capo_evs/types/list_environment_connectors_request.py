@@ -28,16 +28,3 @@ def serialize_aws_json_1_0(value: ListEnvironmentConnectorsRequest) -> dict:
         out["maxResults"] = value["max_results"]
     out["environmentId"] = value["environment_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentConnectorsRequest:
-    out: ListEnvironmentConnectorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    return out

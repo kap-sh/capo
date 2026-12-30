@@ -37,49 +37,6 @@ class AggregateEvaluationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregateEvaluationResult) -> dict:
-    out: dict = {}
-    if "evaluation_result_identifier" in value:
-        import capo_config_service.types.evaluation_result_identifier
-
-        out["EvaluationResultIdentifier"] = (
-            capo_config_service.types.evaluation_result_identifier.serialize_aws_json_1_1(
-                value["evaluation_result_identifier"]
-            )
-        )
-    if "compliance_type" in value:
-        import capo_config_service.types.compliance_type
-
-        out["ComplianceType"] = (
-            capo_config_service.types.compliance_type.serialize_aws_json_1_1(
-                value["compliance_type"]
-            )
-        )
-    if "result_recorded_time" in value:
-        import capo_config_service.types.date
-
-        out["ResultRecordedTime"] = (
-            capo_config_service.types.date.serialize_aws_json_1_1(
-                value["result_recorded_time"]
-            )
-        )
-    if "config_rule_invoked_time" in value:
-        import capo_config_service.types.date
-
-        out["ConfigRuleInvokedTime"] = (
-            capo_config_service.types.date.serialize_aws_json_1_1(
-                value["config_rule_invoked_time"]
-            )
-        )
-    if "annotation" in value:
-        out["Annotation"] = value["annotation"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "aws_region" in value:
-        out["AwsRegion"] = value["aws_region"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AggregateEvaluationResult:
     out: AggregateEvaluationResult = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationResultIdentifier") is not None:

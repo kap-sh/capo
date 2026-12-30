@@ -24,29 +24,6 @@ class ListTranscriptionJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTranscriptionJobsResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_transcribe.types.transcription_job_status
-
-        out["Status"] = (
-            capo_transcribe.types.transcription_job_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "transcription_job_summaries" in value:
-        import capo_transcribe.types.transcription_job_summaries
-
-        out["TranscriptionJobSummaries"] = (
-            capo_transcribe.types.transcription_job_summaries.serialize_aws_json_1_1(
-                value["transcription_job_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTranscriptionJobsResponse:
     out: ListTranscriptionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
@@ -71,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListTranscriptionJobsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTranscriptionJobsResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_transcribe.types.transcription_job_status
-
-        out["Status"] = capo_transcribe.types.transcription_job_status.serialize_cbor(
-            value["status"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "transcription_job_summaries" in value:
-        import capo_transcribe.types.transcription_job_summaries
-
-        out["TranscriptionJobSummaries"] = (
-            capo_transcribe.types.transcription_job_summaries.serialize_cbor(
-                value["transcription_job_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListTranscriptionJobsResponse:
     out: ListTranscriptionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

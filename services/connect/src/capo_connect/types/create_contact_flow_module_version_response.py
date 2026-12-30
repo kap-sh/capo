@@ -17,15 +17,6 @@ class CreateContactFlowModuleVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateContactFlowModuleVersionResponse) -> dict:
-    out: dict = {}
-    if "contact_flow_module_arn" in value:
-        out["ContactFlowModuleArn"] = value["contact_flow_module_arn"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateContactFlowModuleVersionResponse:
     out: CreateContactFlowModuleVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactFlowModuleArn") is not None:

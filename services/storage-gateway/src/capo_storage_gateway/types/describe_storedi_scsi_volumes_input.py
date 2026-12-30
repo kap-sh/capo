@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: DescribeStorediSCSIVolumesInput) -> dict:
         value["volume_ar_ns"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeStorediSCSIVolumesInput:
-    out: DescribeStorediSCSIVolumesInput = {}  # type: ignore[typeddict-item]
-    if data.get("VolumeARNs") is not None:
-        import capo_storage_gateway.types.volume_ar_ns
-
-        out["volume_ar_ns"] = (
-            capo_storage_gateway.types.volume_ar_ns.deserialize_aws_json_1_1(
-                data["VolumeARNs"]
-            )
-        )
-    else:
-        out["volume_ar_ns"] = []
-    return out

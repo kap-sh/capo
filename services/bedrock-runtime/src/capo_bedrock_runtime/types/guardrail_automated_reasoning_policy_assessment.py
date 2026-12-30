@@ -16,19 +16,6 @@ class GuardrailAutomatedReasoningPolicyAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailAutomatedReasoningPolicyAssessment) -> dict:
-    out: dict = {}
-    if "findings" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_finding_list
-
-        out["findings"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_finding_list.serialize_json(
-                value["findings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailAutomatedReasoningPolicyAssessment:
     out: GuardrailAutomatedReasoningPolicyAssessment = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:

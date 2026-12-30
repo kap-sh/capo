@@ -44,22 +44,3 @@ def serialize_aws_json_1_1(value: ListCostCategoryDefinitionsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListCostCategoryDefinitionsRequest:
-    out: ListCostCategoryDefinitionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EffectiveOn") is not None:
-        out["effective_on"] = data["EffectiveOn"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("SupportedResourceTypes") is not None:
-        import capo_cost_explorer.types.resource_types_filter_input
-
-        out["supported_resource_types"] = (
-            capo_cost_explorer.types.resource_types_filter_input.deserialize_aws_json_1_1(
-                data["SupportedResourceTypes"]
-            )
-        )
-    return out

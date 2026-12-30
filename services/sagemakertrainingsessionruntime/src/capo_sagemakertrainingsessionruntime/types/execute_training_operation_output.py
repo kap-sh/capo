@@ -14,12 +14,6 @@ class ExecuteTrainingOperationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteTrainingOperationOutput) -> dict:
-    out: dict = {}
-    out["operationId"] = value["operation_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExecuteTrainingOperationOutput:
     out: ExecuteTrainingOperationOutput = {}  # type: ignore[typeddict-item]
     if data.get("operationId") is not None:

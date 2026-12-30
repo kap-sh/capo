@@ -19,14 +19,6 @@ class PutActionRevisionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutActionRevisionOutput) -> dict:
-    out: dict = {}
-    out["newRevision"] = value.get("new_revision", False)
-    if "pipeline_execution_id" in value:
-        out["pipelineExecutionId"] = value["pipeline_execution_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutActionRevisionOutput:
     out: PutActionRevisionOutput = {}  # type: ignore[typeddict-item]
     if data.get("newRevision") is not None:
@@ -39,14 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> PutActionRevisionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutActionRevisionOutput) -> dict:
-    out: dict = {}
-    out["newRevision"] = value.get("new_revision", False)
-    if "pipeline_execution_id" in value:
-        out["pipelineExecutionId"] = value["pipeline_execution_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PutActionRevisionOutput:
     out: PutActionRevisionOutput = {}  # type: ignore[typeddict-item]
     if data.get("newRevision") is not None:

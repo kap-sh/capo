@@ -24,20 +24,3 @@ def serialize_json(value: ResourceStateUpdateIncludeResources) -> dict:
     out["snapshots"] = value.get("snapshots", False)
     out["containers"] = value.get("containers", False)
     return out
-
-
-def deserialize_json(data: dict) -> ResourceStateUpdateIncludeResources:
-    out: ResourceStateUpdateIncludeResources = {}  # type: ignore[typeddict-item]
-    if data.get("amis") is not None:
-        out["amis"] = data["amis"]
-    else:
-        out["amis"] = False
-    if data.get("snapshots") is not None:
-        out["snapshots"] = data["snapshots"]
-    else:
-        out["snapshots"] = False
-    if data.get("containers") is not None:
-        out["containers"] = data["containers"]
-    else:
-        out["containers"] = False
-    return out

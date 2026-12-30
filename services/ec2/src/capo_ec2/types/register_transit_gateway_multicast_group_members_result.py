@@ -18,22 +18,6 @@ class RegisterTransitGatewayMulticastGroupMembersResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: RegisterTransitGatewayMulticastGroupMembersResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "registered_multicast_group_members" in value:
-        import capo_ec2.types.transit_gateway_multicast_registered_group_members
-
-        capo_ec2.types.transit_gateway_multicast_registered_group_members.serialize_ec2_query(
-            value["registered_multicast_group_members"],
-            pairs,
-            f"{key_prefix}RegisteredMulticastGroupMembers",
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> RegisterTransitGatewayMulticastGroupMembersResult:

@@ -15,16 +15,6 @@ class SubscriptionRequiredException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriptionRequiredException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    if "subscription_url" in value:
-        out["subscriptionUrl"] = value["subscription_url"]
-    if "product_name" in value:
-        out["productName"] = value["product_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> SubscriptionRequiredException_:
     out: SubscriptionRequiredException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

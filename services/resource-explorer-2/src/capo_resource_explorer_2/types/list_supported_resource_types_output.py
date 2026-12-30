@@ -18,21 +18,6 @@ class ListSupportedResourceTypesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSupportedResourceTypesOutput) -> dict:
-    out: dict = {}
-    if "resource_types" in value:
-        import capo_resource_explorer_2.types.resource_type_list
-
-        out["ResourceTypes"] = (
-            capo_resource_explorer_2.types.resource_type_list.serialize_json(
-                value["resource_types"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSupportedResourceTypesOutput:
     out: ListSupportedResourceTypesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceTypes") is not None:

@@ -23,17 +23,6 @@ class JiraProjectMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JiraProjectMetadata) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["providerResourceId"] = value["provider_resource_id"]
-    out["projectKey"] = value["project_key"]
-    out["projectId"] = value["project_id"]
-    if "project_name" in value:
-        out["projectName"] = value["project_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> JiraProjectMetadata:
     out: JiraProjectMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

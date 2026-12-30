@@ -24,18 +24,3 @@ def serialize_aws_json_1_1(value: RemoveTagsFromCertificateRequest) -> dict:
 
     out["Tags"] = capo_acm.types.tag_list.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemoveTagsFromCertificateRequest:
-    out: RemoveTagsFromCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateArn") is not None:
-        out["certificate_arn"] = data["CertificateArn"]
-    else:
-        out["certificate_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_acm.types.tag_list
-
-        out["tags"] = capo_acm.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    else:
-        out["tags"] = []
-    return out

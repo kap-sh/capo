@@ -16,17 +16,6 @@ class GitConnectionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitConnectionSummary) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.git_provider
-
-    out["Provider"] = capo_amplifygen3.types.git_provider.serialize_json(
-        value["provider"]
-    )
-    out["Owner"] = value["owner"]
-    return out
-
-
 def deserialize_json(data: dict) -> GitConnectionSummary:
     out: GitConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Provider") is not None:

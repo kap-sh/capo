@@ -11,15 +11,6 @@ AssessmentTargetList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssessmentTargetList) -> list:
-    import capo_inspector.types.assessment_target
-
-    out: list = []
-    for item in value:
-        out.append(capo_inspector.types.assessment_target.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AssessmentTargetList:
     import capo_inspector.types.assessment_target
 

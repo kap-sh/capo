@@ -24,18 +24,3 @@ def serialize_aws_json_1_1(value: PartitionIndex) -> dict:
     out["Keys"] = capo_glue.types.key_list.serialize_aws_json_1_1(value["keys"])
     out["IndexName"] = value["index_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PartitionIndex:
-    out: PartitionIndex = {}  # type: ignore[typeddict-item]
-    if data.get("Keys") is not None:
-        import capo_glue.types.key_list
-
-        out["keys"] = capo_glue.types.key_list.deserialize_aws_json_1_1(data["Keys"])
-    else:
-        out["keys"] = []
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    return out

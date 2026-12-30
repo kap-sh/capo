@@ -18,12 +18,3 @@ def serialize_json(value: ModelPackageArnDataSource) -> dict:
     out: dict = {}
     out["modelPackageArn"] = value["model_package_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> ModelPackageArnDataSource:
-    out: ModelPackageArnDataSource = {}  # type: ignore[typeddict-item]
-    if data.get("modelPackageArn") is not None:
-        out["model_package_arn"] = data["modelPackageArn"]
-    else:
-        out["model_package_arn"] = ""
-    return out

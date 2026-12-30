@@ -49,43 +49,6 @@ class Metadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Metadata) -> dict:
-    out: dict = {}
-    if "timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["Timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["timestamp"]
-            )
-        )
-    if "ingress_point_id" in value:
-        out["IngressPointId"] = value["ingress_point_id"]
-    if "traffic_policy_id" in value:
-        out["TrafficPolicyId"] = value["traffic_policy_id"]
-    if "rule_set_id" in value:
-        out["RuleSetId"] = value["rule_set_id"]
-    if "sender_hostname" in value:
-        out["SenderHostname"] = value["sender_hostname"]
-    if "sender_ip_address" in value:
-        out["SenderIpAddress"] = value["sender_ip_address"]
-    if "tls_cipher_suite" in value:
-        out["TlsCipherSuite"] = value["tls_cipher_suite"]
-    if "tls_protocol" in value:
-        out["TlsProtocol"] = value["tls_protocol"]
-    if "sending_method" in value:
-        out["SendingMethod"] = value["sending_method"]
-    if "source_identity" in value:
-        out["SourceIdentity"] = value["source_identity"]
-    if "sending_pool" in value:
-        out["SendingPool"] = value["sending_pool"]
-    if "configuration_set" in value:
-        out["ConfigurationSet"] = value["configuration_set"]
-    if "source_arn" in value:
-        out["SourceArn"] = value["source_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Metadata:
     out: Metadata = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
@@ -124,41 +87,6 @@ def deserialize_aws_json_1_0(data: dict) -> Metadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Metadata) -> dict:
-    out: dict = {}
-    if "timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["Timestamp"] = capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-            value["timestamp"]
-        )
-    if "ingress_point_id" in value:
-        out["IngressPointId"] = value["ingress_point_id"]
-    if "traffic_policy_id" in value:
-        out["TrafficPolicyId"] = value["traffic_policy_id"]
-    if "rule_set_id" in value:
-        out["RuleSetId"] = value["rule_set_id"]
-    if "sender_hostname" in value:
-        out["SenderHostname"] = value["sender_hostname"]
-    if "sender_ip_address" in value:
-        out["SenderIpAddress"] = value["sender_ip_address"]
-    if "tls_cipher_suite" in value:
-        out["TlsCipherSuite"] = value["tls_cipher_suite"]
-    if "tls_protocol" in value:
-        out["TlsProtocol"] = value["tls_protocol"]
-    if "sending_method" in value:
-        out["SendingMethod"] = value["sending_method"]
-    if "source_identity" in value:
-        out["SourceIdentity"] = value["source_identity"]
-    if "sending_pool" in value:
-        out["SendingPool"] = value["sending_pool"]
-    if "configuration_set" in value:
-        out["ConfigurationSet"] = value["configuration_set"]
-    if "source_arn" in value:
-        out["SourceArn"] = value["source_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Metadata:
     out: Metadata = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:

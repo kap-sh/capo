@@ -24,19 +24,6 @@ def serialize_json(value: CurrentPinAttributes) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CurrentPinAttributes:
-    out: CurrentPinAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("CurrentPinPekIdentifier") is not None:
-        out["current_pin_pek_identifier"] = data["CurrentPinPekIdentifier"]
-    else:
-        out["current_pin_pek_identifier"] = ""
-    if data.get("CurrentEncryptedPinBlock") is not None:
-        out["current_encrypted_pin_block"] = data["CurrentEncryptedPinBlock"]
-    else:
-        out["current_encrypted_pin_block"] = ""
-    return out
-
-
 def redact_sensitive(value: CurrentPinAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "current_encrypted_pin_block" in value:

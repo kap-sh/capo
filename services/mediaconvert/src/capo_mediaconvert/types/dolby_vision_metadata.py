@@ -29,35 +29,6 @@ class DolbyVisionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DolbyVisionMetadata) -> dict:
-    out: dict = {}
-    if "base_layer" in value:
-        import capo_mediaconvert.types.dolby_vision_presence
-
-        out["baseLayer"] = capo_mediaconvert.types.dolby_vision_presence.serialize_json(
-            value["base_layer"]
-        )
-    if "enhancement_layer" in value:
-        import capo_mediaconvert.types.dolby_vision_presence
-
-        out["enhancementLayer"] = (
-            capo_mediaconvert.types.dolby_vision_presence.serialize_json(
-                value["enhancement_layer"]
-            )
-        )
-    if "level" in value:
-        out["level"] = value["level"]
-    if "profile" in value:
-        out["profile"] = value["profile"]
-    if "rpu" in value:
-        import capo_mediaconvert.types.dolby_vision_presence
-
-        out["rpu"] = capo_mediaconvert.types.dolby_vision_presence.serialize_json(
-            value["rpu"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DolbyVisionMetadata:
     out: DolbyVisionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("baseLayer") is not None:

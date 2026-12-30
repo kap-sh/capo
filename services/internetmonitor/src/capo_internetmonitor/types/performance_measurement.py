@@ -22,51 +22,6 @@ class PerformanceMeasurement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerformanceMeasurement) -> dict:
-    out: dict = {}
-    if "experience_score" in value:
-        out["ExperienceScore"] = (
-            "NaN"
-            if value["experience_score"] != value["experience_score"]
-            else "Infinity"
-            if value["experience_score"] == float("inf")
-            else "-Infinity"
-            if value["experience_score"] == float("-inf")
-            else value["experience_score"]
-        )
-    if "percent_of_total_traffic_impacted" in value:
-        out["PercentOfTotalTrafficImpacted"] = (
-            "NaN"
-            if value["percent_of_total_traffic_impacted"]
-            != value["percent_of_total_traffic_impacted"]
-            else "Infinity"
-            if value["percent_of_total_traffic_impacted"] == float("inf")
-            else "-Infinity"
-            if value["percent_of_total_traffic_impacted"] == float("-inf")
-            else value["percent_of_total_traffic_impacted"]
-        )
-    if "percent_of_client_location_impacted" in value:
-        out["PercentOfClientLocationImpacted"] = (
-            "NaN"
-            if value["percent_of_client_location_impacted"]
-            != value["percent_of_client_location_impacted"]
-            else "Infinity"
-            if value["percent_of_client_location_impacted"] == float("inf")
-            else "-Infinity"
-            if value["percent_of_client_location_impacted"] == float("-inf")
-            else value["percent_of_client_location_impacted"]
-        )
-    if "round_trip_time" in value:
-        import capo_internetmonitor.types.round_trip_time
-
-        out["RoundTripTime"] = (
-            capo_internetmonitor.types.round_trip_time.serialize_json(
-                value["round_trip_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PerformanceMeasurement:
     out: PerformanceMeasurement = {}  # type: ignore[typeddict-item]
     if data.get("ExperienceScore") is not None:

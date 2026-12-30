@@ -19,12 +19,3 @@ class DeleteAudienceGenerationJobRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAudienceGenerationJobRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAudienceGenerationJobRequest:
-    out: DeleteAudienceGenerationJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("audienceGenerationJobArn") is not None:
-        out["audience_generation_job_arn"] = data["audienceGenerationJobArn"]
-    else:
-        out["audience_generation_job_arn"] = ""
-    return out

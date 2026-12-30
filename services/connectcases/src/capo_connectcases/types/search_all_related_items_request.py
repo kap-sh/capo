@@ -54,35 +54,6 @@ def serialize_json(value: SearchAllRelatedItemsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SearchAllRelatedItemsRequest:
-    out: SearchAllRelatedItemsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("filters") is not None:
-        import capo_connectcases.types.related_item_filter_list
-
-        out["filters"] = (
-            capo_connectcases.types.related_item_filter_list.deserialize_json(
-                data["filters"]
-            )
-        )
-    if data.get("sorts") is not None:
-        import capo_connectcases.types.search_all_related_items_sort_list
-
-        out["sorts"] = (
-            capo_connectcases.types.search_all_related_items_sort_list.deserialize_json(
-                data["sorts"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: SearchAllRelatedItemsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:

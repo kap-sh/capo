@@ -19,21 +19,6 @@ class ErrorDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ErrorDetail) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_data" in value:
-        import capo_emr.types.error_data
-
-        out["ErrorData"] = capo_emr.types.error_data.serialize_aws_json_1_1(
-            value["error_data"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ErrorDetail:
     out: ErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

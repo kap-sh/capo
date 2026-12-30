@@ -16,16 +16,6 @@ class CreateRepositoryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateRepositoryOutput) -> dict:
-    out: dict = {}
-    import capo_proton.types.repository
-
-    out["repository"] = capo_proton.types.repository.serialize_aws_json_1_0(
-        value["repository"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateRepositoryOutput:
     out: CreateRepositoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("repository") is not None:

@@ -8,11 +8,6 @@ class DeleteAIPromptResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAIPromptResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAIPromptResponse:
     out: DeleteAIPromptResponse = {}  # type: ignore[typeddict-item]
     return out

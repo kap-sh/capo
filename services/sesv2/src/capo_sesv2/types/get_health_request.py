@@ -11,8 +11,3 @@ class GetHealthRequest(TypedDict, closed=True):
 def serialize_json(value: GetHealthRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetHealthRequest:
-    out: GetHealthRequest = {}  # type: ignore[typeddict-item]
-    return out

@@ -11,19 +11,6 @@ ObjectIdentifierAndLinkNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectIdentifierAndLinkNameList) -> list:
-    import capo_clouddirectory.types.object_identifier_and_link_name_tuple
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_clouddirectory.types.object_identifier_and_link_name_tuple.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ObjectIdentifierAndLinkNameList:
     import capo_clouddirectory.types.object_identifier_and_link_name_tuple
 

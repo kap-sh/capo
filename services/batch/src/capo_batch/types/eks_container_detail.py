@@ -48,61 +48,6 @@ class EksContainerDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksContainerDetail) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "image" in value:
-        out["image"] = value["image"]
-    if "image_pull_policy" in value:
-        out["imagePullPolicy"] = value["image_pull_policy"]
-    if "command" in value:
-        import capo_batch.types.string_list
-
-        out["command"] = capo_batch.types.string_list.serialize_json(value["command"])
-    if "args" in value:
-        import capo_batch.types.string_list
-
-        out["args"] = capo_batch.types.string_list.serialize_json(value["args"])
-    if "env" in value:
-        import capo_batch.types.eks_container_environment_variables
-
-        out["env"] = (
-            capo_batch.types.eks_container_environment_variables.serialize_json(
-                value["env"]
-            )
-        )
-    if "resources" in value:
-        import capo_batch.types.eks_container_resource_requirements
-
-        out["resources"] = (
-            capo_batch.types.eks_container_resource_requirements.serialize_json(
-                value["resources"]
-            )
-        )
-    if "exit_code" in value:
-        out["exitCode"] = value["exit_code"]
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    if "volume_mounts" in value:
-        import capo_batch.types.eks_container_volume_mounts
-
-        out["volumeMounts"] = (
-            capo_batch.types.eks_container_volume_mounts.serialize_json(
-                value["volume_mounts"]
-            )
-        )
-    if "security_context" in value:
-        import capo_batch.types.eks_container_security_context
-
-        out["securityContext"] = (
-            capo_batch.types.eks_container_security_context.serialize_json(
-                value["security_context"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EksContainerDetail:
     out: EksContainerDetail = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

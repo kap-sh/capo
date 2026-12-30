@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.group_name_type
     import capo_iam.types.path_type
@@ -30,19 +28,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}NewPath", str(value["new_path"])))
     if "new_group_name" in value:
         pairs.append((f"{key_prefix}NewGroupName", str(value["new_group_name"])))
-
-
-def deserialize_query(el: Element) -> UpdateGroupRequest:
-    out: UpdateGroupRequest = {}  # type: ignore[typeddict-item]
-    child_group_name = el.find("GroupName")
-    if child_group_name is not None:
-        out["group_name"] = str(child_group_name.text or "")
-    else:
-        out["group_name"] = ""
-    child_new_path = el.find("NewPath")
-    if child_new_path is not None:
-        out["new_path"] = str(child_new_path.text or "")
-    child_new_group_name = el.find("NewGroupName")
-    if child_new_group_name is not None:
-        out["new_group_name"] = str(child_new_group_name.text or "")
-    return out

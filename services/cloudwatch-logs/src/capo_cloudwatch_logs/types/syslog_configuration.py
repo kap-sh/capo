@@ -27,25 +27,6 @@ class SyslogConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SyslogConfiguration) -> dict:
-    out: dict = {}
-    if "log_group_arn" in value:
-        out["logGroupArn"] = value["log_group_arn"]
-    if "source_type" in value:
-        import capo_cloudwatch_logs.types.syslog_source_type
-
-        out["sourceType"] = (
-            capo_cloudwatch_logs.types.syslog_source_type.serialize_aws_json_1_1(
-                value["source_type"]
-            )
-        )
-    if "vpc_endpoint_id" in value:
-        out["vpcEndpointId"] = value["vpc_endpoint_id"]
-    if "created_at" in value:
-        out["createdAt"] = value["created_at"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SyslogConfiguration:
     out: SyslogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("logGroupArn") is not None:

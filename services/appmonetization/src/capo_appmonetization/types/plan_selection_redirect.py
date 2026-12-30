@@ -20,20 +20,6 @@ class PlanSelectionRedirect(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlanSelectionRedirect) -> dict:
-    out: dict = {}
-    out["pricingUrl"] = value["pricing_url"]
-    if "session_token" in value:
-        out["sessionToken"] = value["session_token"]
-    if "expires_at" in value:
-        import capo_appmonetization.types.timestamp
-
-        out["expiresAt"] = capo_appmonetization.types.timestamp.serialize_json(
-            value["expires_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PlanSelectionRedirect:
     out: PlanSelectionRedirect = {}  # type: ignore[typeddict-item]
     if data.get("pricingUrl") is not None:

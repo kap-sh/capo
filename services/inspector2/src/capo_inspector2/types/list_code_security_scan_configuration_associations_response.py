@@ -19,23 +19,6 @@ class ListCodeSecurityScanConfigurationAssociationsResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: ListCodeSecurityScanConfigurationAssociationsResponse,
-) -> dict:
-    out: dict = {}
-    if "associations" in value:
-        import capo_inspector2.types.code_security_scan_configuration_association_summaries
-
-        out["associations"] = (
-            capo_inspector2.types.code_security_scan_configuration_association_summaries.serialize_json(
-                value["associations"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> ListCodeSecurityScanConfigurationAssociationsResponse:

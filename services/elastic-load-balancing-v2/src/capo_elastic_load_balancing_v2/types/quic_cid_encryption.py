@@ -28,26 +28,6 @@ class QuicCidEncryption(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: QuicCidEncryption, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "secret_arn" in value:
-        pairs.append((f"{key_prefix}SecretArn", str(value["secret_arn"])))
-    if "secret_status" in value:
-        import capo_elastic_load_balancing_v2.types.quic_cid_encryption_secret_status_enum
-
-        capo_elastic_load_balancing_v2.types.quic_cid_encryption_secret_status_enum.serialize_query(
-            value["secret_status"], pairs, f"{key_prefix}SecretStatus"
-        )
-    if "reason" in value:
-        import capo_elastic_load_balancing_v2.types.quic_cid_encryption_secret_reason_enum
-
-        capo_elastic_load_balancing_v2.types.quic_cid_encryption_secret_reason_enum.serialize_query(
-            value["reason"], pairs, f"{key_prefix}Reason"
-        )
-
-
 def deserialize_query(el: Element) -> QuicCidEncryption:
     out: QuicCidEncryption = {}  # type: ignore[typeddict-item]
     child_secret_arn = el.find("SecretArn")

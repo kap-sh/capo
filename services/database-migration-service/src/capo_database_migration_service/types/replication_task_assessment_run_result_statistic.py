@@ -24,17 +24,6 @@ class ReplicationTaskAssessmentRunResultStatistic(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationTaskAssessmentRunResultStatistic) -> dict:
-    out: dict = {}
-    out["Passed"] = value.get("passed", 0)
-    out["Failed"] = value.get("failed", 0)
-    out["Error"] = value.get("error", 0)
-    out["Warning"] = value.get("warning", 0)
-    out["Cancelled"] = value.get("cancelled", 0)
-    out["Skipped"] = value.get("skipped", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicationTaskAssessmentRunResultStatistic:
     out: ReplicationTaskAssessmentRunResultStatistic = {}  # type: ignore[typeddict-item]
     if data.get("Passed") is not None:

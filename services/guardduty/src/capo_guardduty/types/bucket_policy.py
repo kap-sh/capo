@@ -16,15 +16,6 @@ class BucketPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BucketPolicy) -> dict:
-    out: dict = {}
-    if "allows_public_read_access" in value:
-        out["allowsPublicReadAccess"] = value["allows_public_read_access"]
-    if "allows_public_write_access" in value:
-        out["allowsPublicWriteAccess"] = value["allows_public_write_access"]
-    return out
-
-
 def deserialize_json(data: dict) -> BucketPolicy:
     out: BucketPolicy = {}  # type: ignore[typeddict-item]
     if data.get("allowsPublicReadAccess") is not None:

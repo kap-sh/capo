@@ -19,17 +19,6 @@ class UpdateConsumableResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConsumableResourceResponse) -> dict:
-    out: dict = {}
-    if "consumable_resource_name" in value:
-        out["consumableResourceName"] = value["consumable_resource_name"]
-    if "consumable_resource_arn" in value:
-        out["consumableResourceArn"] = value["consumable_resource_arn"]
-    if "total_quantity" in value:
-        out["totalQuantity"] = value["total_quantity"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateConsumableResourceResponse:
     out: UpdateConsumableResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("consumableResourceName") is not None:

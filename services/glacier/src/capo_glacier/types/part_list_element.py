@@ -16,15 +16,6 @@ class PartListElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PartListElement) -> dict:
-    out: dict = {}
-    if "range_in_bytes" in value:
-        out["RangeInBytes"] = value["range_in_bytes"]
-    if "sha256_tree_hash" in value:
-        out["SHA256TreeHash"] = value["sha256_tree_hash"]
-    return out
-
-
 def deserialize_json(data: dict) -> PartListElement:
     out: PartListElement = {}  # type: ignore[typeddict-item]
     if data.get("RangeInBytes") is not None:

@@ -28,29 +28,6 @@ class LayersListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayersListItem) -> dict:
-    out: dict = {}
-    if "layer_name" in value:
-        out["LayerName"] = value["layer_name"]
-    if "layer_arn" in value:
-        out["LayerArn"] = value["layer_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "state" in value:
-        import capo_lambda.types.layer_state
-
-        out["State"] = capo_lambda.types.layer_state.serialize_json(value["state"])
-    if "latest_matching_version" in value:
-        import capo_lambda.types.layer_versions_list_item
-
-        out["LatestMatchingVersion"] = (
-            capo_lambda.types.layer_versions_list_item.serialize_json(
-                value["latest_matching_version"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LayersListItem:
     out: LayersListItem = {}  # type: ignore[typeddict-item]
     if data.get("LayerName") is not None:

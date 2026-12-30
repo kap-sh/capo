@@ -18,12 +18,3 @@ def serialize_json(value: FlushStreamConfiguration) -> dict:
     out: dict = {}
     out["Force"] = value.get("force", False)
     return out
-
-
-def deserialize_json(data: dict) -> FlushStreamConfiguration:
-    out: FlushStreamConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Force") is not None:
-        out["force"] = data["Force"]
-    else:
-        out["force"] = False
-    return out

@@ -30,35 +30,6 @@ class DescribeCodeRepositoryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCodeRepositoryOutput) -> dict:
-    out: dict = {}
-    if "code_repository_name" in value:
-        out["CodeRepositoryName"] = value["code_repository_name"]
-    if "code_repository_arn" in value:
-        out["CodeRepositoryArn"] = value["code_repository_arn"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.creation_time
-
-        out["CreationTime"] = capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.last_modified_time
-
-        out["LastModifiedTime"] = (
-            capo_sagemaker.types.last_modified_time.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "git_config" in value:
-        import capo_sagemaker.types.git_config
-
-        out["GitConfig"] = capo_sagemaker.types.git_config.serialize_aws_json_1_1(
-            value["git_config"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeCodeRepositoryOutput:
     out: DescribeCodeRepositoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("CodeRepositoryName") is not None:

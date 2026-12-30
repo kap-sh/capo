@@ -22,25 +22,6 @@ class VpnConnectionDeviceType(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VpnConnectionDeviceType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpn_connection_device_type_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VpnConnectionDeviceTypeId",
-                str(value["vpn_connection_device_type_id"]),
-            )
-        )
-    if "vendor" in value:
-        pairs.append((f"{key_prefix}Vendor", str(value["vendor"])))
-    if "platform" in value:
-        pairs.append((f"{key_prefix}Platform", str(value["platform"])))
-    if "software" in value:
-        pairs.append((f"{key_prefix}Software", str(value["software"])))
-
-
 def deserialize_ec2_query(el: Element) -> VpnConnectionDeviceType:
     out: VpnConnectionDeviceType = {}  # type: ignore[typeddict-item]
     child_vpn_connection_device_type_id = el.find("vpnConnectionDeviceTypeId")

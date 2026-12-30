@@ -25,14 +25,3 @@ def serialize_json(value: GetSessionInput) -> dict:
     if "principal_arn" in value:
         out["principalArn"] = value["principal_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> GetSessionInput:
-    out: GetSessionInput = {}  # type: ignore[typeddict-item]
-    if data.get("sessionArn") is not None:
-        out["session_arn"] = data["sessionArn"]
-    else:
-        out["session_arn"] = ""
-    if data.get("principalArn") is not None:
-        out["principal_arn"] = data["principalArn"]
-    return out

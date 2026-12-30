@@ -43,26 +43,3 @@ def serialize_json(value: UpdateFacetRequest) -> dict:
             value["object_type"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFacetRequest:
-    out: UpdateFacetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("AttributeUpdates") is not None:
-        import capo_clouddirectory.types.facet_attribute_update_list
-
-        out["attribute_updates"] = (
-            capo_clouddirectory.types.facet_attribute_update_list.deserialize_json(
-                data["AttributeUpdates"]
-            )
-        )
-    if data.get("ObjectType") is not None:
-        import capo_clouddirectory.types.object_type
-
-        out["object_type"] = capo_clouddirectory.types.object_type.deserialize_json(
-            data["ObjectType"]
-        )
-    return out

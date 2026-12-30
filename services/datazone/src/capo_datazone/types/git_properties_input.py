@@ -19,20 +19,3 @@ def serialize_json(value: GitPropertiesInput) -> dict:
     out["repositoryId"] = value["repository_id"]
     out["defaultBranch"] = value["default_branch"]
     return out
-
-
-def deserialize_json(data: dict) -> GitPropertiesInput:
-    out: GitPropertiesInput = {}  # type: ignore[typeddict-item]
-    if data.get("codeConnectionArn") is not None:
-        out["code_connection_arn"] = data["codeConnectionArn"]
-    else:
-        out["code_connection_arn"] = ""
-    if data.get("repositoryId") is not None:
-        out["repository_id"] = data["repositoryId"]
-    else:
-        out["repository_id"] = ""
-    if data.get("defaultBranch") is not None:
-        out["default_branch"] = data["defaultBranch"]
-    else:
-        out["default_branch"] = ""
-    return out

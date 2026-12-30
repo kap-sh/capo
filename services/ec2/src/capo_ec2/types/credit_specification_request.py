@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.string
 
@@ -22,11 +20,3 @@ def serialize_ec2_query(
     key_prefix = f"{prefix}." if prefix else ""
     if "cpu_credits" in value:
         pairs.append((f"{key_prefix}CpuCredits", str(value["cpu_credits"])))
-
-
-def deserialize_ec2_query(el: Element) -> CreditSpecificationRequest:
-    out: CreditSpecificationRequest = {}  # type: ignore[typeddict-item]
-    child_cpu_credits = el.find("CpuCredits")
-    if child_cpu_credits is not None:
-        out["cpu_credits"] = str(child_cpu_credits.text or "")
-    return out

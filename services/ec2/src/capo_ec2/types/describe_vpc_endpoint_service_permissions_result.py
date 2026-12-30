@@ -21,22 +21,6 @@ class DescribeVpcEndpointServicePermissionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeVpcEndpointServicePermissionsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "allowed_principals" in value:
-        import capo_ec2.types.allowed_principal_set
-
-        capo_ec2.types.allowed_principal_set.serialize_ec2_query(
-            value["allowed_principals"], pairs, f"{key_prefix}AllowedPrincipals"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeVpcEndpointServicePermissionsResult:
     out: DescribeVpcEndpointServicePermissionsResult = {}  # type: ignore[typeddict-item]
     child_allowed_principals = el.find("allowedPrincipals")

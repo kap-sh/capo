@@ -29,19 +29,6 @@ def serialize_aws_json_1_0(value: AcceptAgreementApprovalInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AcceptAgreementApprovalInput:
-    out: AcceptAgreementApprovalInput = {}  # type: ignore[typeddict-item]
-    if data.get("buyerAgreementApprovalApproverInput") is not None:
-        import capo_marketplace_agreement.types.buyer_agreement_approval_approver_input
-
-        out["buyer_agreement_approval_approver_input"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_approver_input.deserialize_aws_json_1_0(
-                data["buyerAgreementApprovalApproverInput"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AcceptAgreementApprovalInput) -> dict:
     out: dict = {}
@@ -51,19 +38,6 @@ def serialize_cbor(value: AcceptAgreementApprovalInput) -> dict:
         out["buyerAgreementApprovalApproverInput"] = (
             capo_marketplace_agreement.types.buyer_agreement_approval_approver_input.serialize_cbor(
                 value["buyer_agreement_approval_approver_input"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> AcceptAgreementApprovalInput:
-    out: AcceptAgreementApprovalInput = {}  # type: ignore[typeddict-item]
-    if data.get("buyerAgreementApprovalApproverInput") is not None:
-        import capo_marketplace_agreement.types.buyer_agreement_approval_approver_input
-
-        out["buyer_agreement_approval_approver_input"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_approver_input.deserialize_cbor(
-                data["buyerAgreementApprovalApproverInput"]
             )
         )
     return out

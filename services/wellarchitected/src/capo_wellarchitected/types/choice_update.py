@@ -37,22 +37,3 @@ def serialize_json(value: ChoiceUpdate) -> dict:
     if "notes" in value:
         out["Notes"] = value["notes"]
     return out
-
-
-def deserialize_json(data: dict) -> ChoiceUpdate:
-    out: ChoiceUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Status") is not None:
-        import capo_wellarchitected.types.choice_status
-
-        out["status"] = capo_wellarchitected.types.choice_status.deserialize_json(
-            data["Status"]
-        )
-    if data.get("Reason") is not None:
-        import capo_wellarchitected.types.choice_reason
-
-        out["reason"] = capo_wellarchitected.types.choice_reason.deserialize_json(
-            data["Reason"]
-        )
-    if data.get("Notes") is not None:
-        out["notes"] = data["Notes"]
-    return out

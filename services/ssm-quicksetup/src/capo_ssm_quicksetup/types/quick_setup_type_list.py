@@ -11,17 +11,6 @@ QuickSetupTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickSetupTypeList) -> list:
-    import capo_ssm_quicksetup.types.quick_setup_type_output
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_ssm_quicksetup.types.quick_setup_type_output.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> QuickSetupTypeList:
     import capo_ssm_quicksetup.types.quick_setup_type_output
 

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.endusermessaging#NotifyChannel``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The channel that delivers a verification code to the recipient.</p>"""
 NotifyChannel: TypeAlias = Literal[
@@ -13,7 +13,3 @@ NotifyChannel: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: NotifyChannel) -> str:
     return value
-
-
-def deserialize_json(data: str) -> NotifyChannel:
-    return cast(NotifyChannel, data)

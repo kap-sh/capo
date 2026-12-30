@@ -8,11 +8,6 @@ class DeleteAssetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAssetResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteAssetResponse:
     out: DeleteAssetResponse = {}  # type: ignore[typeddict-item]
     return out

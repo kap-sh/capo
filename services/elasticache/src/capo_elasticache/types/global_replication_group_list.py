@@ -13,20 +13,6 @@ GlobalReplicationGroupList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GlobalReplicationGroupList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.global_replication_group
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.global_replication_group.serialize_query(
-            item, pairs, f"{prefix}.GlobalReplicationGroup.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> GlobalReplicationGroupList:
     import capo_elasticache.types.global_replication_group
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> GlobalReplicationGroupList:
             capo_elasticache.types.global_replication_group.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: GlobalReplicationGroupList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.global_replication_group
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.global_replication_group.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> GlobalReplicationGroupList:

@@ -34,38 +34,6 @@ class CreateDictionaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDictionaryResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    out["id"] = value["id"]
-    import capo_elementalinference.types.dictionary_language
-
-    out["language"] = capo_elementalinference.types.dictionary_language.serialize_json(
-        value["language"]
-    )
-    import capo_elementalinference.types.dictionary_status
-
-    out["status"] = capo_elementalinference.types.dictionary_status.serialize_json(
-        value["status"]
-    )
-    if "references" in value:
-        import capo_elementalinference.types.feed_references
-
-        out["references"] = (
-            capo_elementalinference.types.feed_references.serialize_json(
-                value["references"]
-            )
-        )
-    if "tags" in value:
-        import capo_elementalinference.types.tag_map
-
-        out["tags"] = capo_elementalinference.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDictionaryResponse:
     out: CreateDictionaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

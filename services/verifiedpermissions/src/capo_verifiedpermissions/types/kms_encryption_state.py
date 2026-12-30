@@ -19,19 +19,6 @@ class KmsEncryptionState(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KmsEncryptionState) -> dict:
-    out: dict = {}
-    out["key"] = value["key"]
-    import capo_verifiedpermissions.types.encryption_context
-
-    out["encryptionContext"] = (
-        capo_verifiedpermissions.types.encryption_context.serialize_aws_json_1_0(
-            value["encryption_context"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> KmsEncryptionState:
     out: KmsEncryptionState = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

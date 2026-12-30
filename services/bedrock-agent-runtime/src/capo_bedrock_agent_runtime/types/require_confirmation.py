@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentruntime#RequireConfirmation``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RequireConfirmation: TypeAlias = Literal[
     "ENABLED",
@@ -11,7 +11,3 @@ RequireConfirmation: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: RequireConfirmation) -> str:
     return value
-
-
-def deserialize_json(data: str) -> RequireConfirmation:
-    return cast(RequireConfirmation, data)

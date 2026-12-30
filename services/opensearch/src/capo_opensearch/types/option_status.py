@@ -25,27 +25,6 @@ class OptionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OptionStatus) -> dict:
-    out: dict = {}
-    import capo_opensearch.types.update_timestamp
-
-    out["CreationDate"] = capo_opensearch.types.update_timestamp.serialize_json(
-        value["creation_date"]
-    )
-    import capo_opensearch.types.update_timestamp
-
-    out["UpdateDate"] = capo_opensearch.types.update_timestamp.serialize_json(
-        value["update_date"]
-    )
-    out["UpdateVersion"] = value.get("update_version", 0)
-    import capo_opensearch.types.option_state
-
-    out["State"] = capo_opensearch.types.option_state.serialize_json(value["state"])
-    if "pending_deletion" in value:
-        out["PendingDeletion"] = value["pending_deletion"]
-    return out
-
-
 def deserialize_json(data: dict) -> OptionStatus:
     out: OptionStatus = {}  # type: ignore[typeddict-item]
     if data.get("CreationDate") is not None:

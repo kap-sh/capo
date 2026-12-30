@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.context#TraceFormat``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The trace schema of the documents in a PutTrace request.</p>"""
 TraceFormat: TypeAlias = Literal[
@@ -14,7 +14,3 @@ TraceFormat: TypeAlias = Literal[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TraceFormat) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> TraceFormat:
-    return cast(TraceFormat, data)

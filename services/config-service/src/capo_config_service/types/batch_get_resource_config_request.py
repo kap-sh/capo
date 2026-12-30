@@ -24,18 +24,3 @@ def serialize_aws_json_1_1(value: BatchGetResourceConfigRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchGetResourceConfigRequest:
-    out: BatchGetResourceConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceKeys") is not None:
-        import capo_config_service.types.resource_keys
-
-        out["resource_keys"] = (
-            capo_config_service.types.resource_keys.deserialize_aws_json_1_1(
-                data["resourceKeys"]
-            )
-        )
-    else:
-        out["resource_keys"] = []
-    return out

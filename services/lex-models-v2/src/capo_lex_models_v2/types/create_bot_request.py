@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lex_models_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lex_models_v2.types.bot_members
     import capo_lex_models_v2.types.bot_type
@@ -86,65 +84,6 @@ def serialize_json(value: CreateBotRequest) -> dict:
         out["errorLogSettings"] = (
             capo_lex_models_v2.types.error_log_settings.serialize_json(
                 value["error_log_settings"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateBotRequest:
-    out: CreateBotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("botName") is not None:
-        out["bot_name"] = data["botName"]
-    else:
-        out["bot_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("dataPrivacy") is not None:
-        import capo_lex_models_v2.types.data_privacy
-
-        out["data_privacy"] = capo_lex_models_v2.types.data_privacy.deserialize_json(
-            data["dataPrivacy"]
-        )
-    else:
-        raise DeserializationError("CreateBotRequest.data_privacy required")
-    if data.get("idleSessionTTLInSeconds") is not None:
-        out["idle_session_ttl_in_seconds"] = data["idleSessionTTLInSeconds"]
-    else:
-        out["idle_session_ttl_in_seconds"] = 0
-    if data.get("botTags") is not None:
-        import capo_lex_models_v2.types.tag_map
-
-        out["bot_tags"] = capo_lex_models_v2.types.tag_map.deserialize_json(
-            data["botTags"]
-        )
-    if data.get("testBotAliasTags") is not None:
-        import capo_lex_models_v2.types.tag_map
-
-        out["test_bot_alias_tags"] = capo_lex_models_v2.types.tag_map.deserialize_json(
-            data["testBotAliasTags"]
-        )
-    if data.get("botType") is not None:
-        import capo_lex_models_v2.types.bot_type
-
-        out["bot_type"] = capo_lex_models_v2.types.bot_type.deserialize_json(
-            data["botType"]
-        )
-    if data.get("botMembers") is not None:
-        import capo_lex_models_v2.types.bot_members
-
-        out["bot_members"] = capo_lex_models_v2.types.bot_members.deserialize_json(
-            data["botMembers"]
-        )
-    if data.get("errorLogSettings") is not None:
-        import capo_lex_models_v2.types.error_log_settings
-
-        out["error_log_settings"] = (
-            capo_lex_models_v2.types.error_log_settings.deserialize_json(
-                data["errorLogSettings"]
             )
         )
     return out

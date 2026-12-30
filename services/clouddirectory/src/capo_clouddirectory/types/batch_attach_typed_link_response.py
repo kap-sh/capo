@@ -16,19 +16,6 @@ class BatchAttachTypedLinkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchAttachTypedLinkResponse) -> dict:
-    out: dict = {}
-    if "typed_link_specifier" in value:
-        import capo_clouddirectory.types.typed_link_specifier
-
-        out["TypedLinkSpecifier"] = (
-            capo_clouddirectory.types.typed_link_specifier.serialize_json(
-                value["typed_link_specifier"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchAttachTypedLinkResponse:
     out: BatchAttachTypedLinkResponse = {}  # type: ignore[typeddict-item]
     if data.get("TypedLinkSpecifier") is not None:

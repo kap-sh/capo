@@ -27,18 +27,3 @@ def serialize_xml(
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Policy").text = str(value["policy"])
-
-
-def deserialize_xml(el: Element) -> PutAccessPointPolicyRequest:
-    out: PutAccessPointPolicyRequest = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    else:
-        out["name"] = ""
-    child_policy = el.find("Policy")
-    if child_policy is not None:
-        out["policy"] = str(child_policy.text or "")
-    else:
-        out["policy"] = ""
-    return out

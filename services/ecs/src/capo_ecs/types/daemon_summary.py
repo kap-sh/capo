@@ -22,31 +22,6 @@ class DaemonSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonSummary) -> dict:
-    out: dict = {}
-    if "daemon_arn" in value:
-        out["daemonArn"] = value["daemon_arn"]
-    if "status" in value:
-        import capo_ecs.types.daemon_status
-
-        out["status"] = capo_ecs.types.daemon_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["createdAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["updatedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DaemonSummary:
     out: DaemonSummary = {}  # type: ignore[typeddict-item]
     if data.get("daemonArn") is not None:

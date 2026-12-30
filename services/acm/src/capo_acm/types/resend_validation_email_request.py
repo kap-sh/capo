@@ -25,20 +25,3 @@ def serialize_aws_json_1_1(value: ResendValidationEmailRequest) -> dict:
     out["Domain"] = value["domain"]
     out["ValidationDomain"] = value["validation_domain"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ResendValidationEmailRequest:
-    out: ResendValidationEmailRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateArn") is not None:
-        out["certificate_arn"] = data["CertificateArn"]
-    else:
-        out["certificate_arn"] = ""
-    if data.get("Domain") is not None:
-        out["domain"] = data["Domain"]
-    else:
-        out["domain"] = ""
-    if data.get("ValidationDomain") is not None:
-        out["validation_domain"] = data["ValidationDomain"]
-    else:
-        out["validation_domain"] = ""
-    return out

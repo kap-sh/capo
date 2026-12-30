@@ -29,24 +29,3 @@ def serialize_aws_json_1_1(value: DescribeEffectivePolicyRequest) -> dict:
     if "target_id" in value:
         out["TargetId"] = value["target_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeEffectivePolicyRequest:
-    out: DescribeEffectivePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PolicyType") is not None:
-        import capo_organizations.types.effective_policy_type
-
-        out["policy_type"] = (
-            capo_organizations.types.effective_policy_type.deserialize_aws_json_1_1(
-                data["PolicyType"]
-            )
-        )
-    else:
-        import typing
-
-        out["policy_type"] = typing.cast(
-            "capo_organizations.types.effective_policy_type.EffectivePolicyType", ""
-        )
-    if data.get("TargetId") is not None:
-        out["target_id"] = data["TargetId"]
-    return out

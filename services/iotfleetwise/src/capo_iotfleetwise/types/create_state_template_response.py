@@ -20,17 +20,6 @@ class CreateStateTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateStateTemplateResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateStateTemplateResponse:
     out: CreateStateTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

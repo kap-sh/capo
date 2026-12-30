@@ -24,19 +24,6 @@ def serialize_json(value: GetWorkloadAccessTokenForJWTRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetWorkloadAccessTokenForJWTRequest:
-    out: GetWorkloadAccessTokenForJWTRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workloadName") is not None:
-        out["workload_name"] = data["workloadName"]
-    else:
-        out["workload_name"] = ""
-    if data.get("userToken") is not None:
-        out["user_token"] = data["userToken"]
-    else:
-        out["user_token"] = ""
-    return out
-
-
 def redact_sensitive(value: GetWorkloadAccessTokenForJWTRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_token" in value:

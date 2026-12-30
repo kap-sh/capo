@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.application_name
     import capo_elastic_beanstalk.types.environment_id_list
@@ -88,50 +86,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
     if "next_token" in value:
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
-def deserialize_query(el: Element) -> DescribeEnvironmentsMessage:
-    out: DescribeEnvironmentsMessage = {}  # type: ignore[typeddict-item]
-    child_application_name = el.find("ApplicationName")
-    if child_application_name is not None:
-        out["application_name"] = str(child_application_name.text or "")
-    child_version_label = el.find("VersionLabel")
-    if child_version_label is not None:
-        out["version_label"] = str(child_version_label.text or "")
-    child_environment_ids = el.find("EnvironmentIds")
-    if child_environment_ids is not None:
-        import capo_elastic_beanstalk.types.environment_id_list
-
-        out["environment_ids"] = (
-            capo_elastic_beanstalk.types.environment_id_list.deserialize_query(
-                child_environment_ids
-            )
-        )
-    child_environment_names = el.find("EnvironmentNames")
-    if child_environment_names is not None:
-        import capo_elastic_beanstalk.types.environment_names_list
-
-        out["environment_names"] = (
-            capo_elastic_beanstalk.types.environment_names_list.deserialize_query(
-                child_environment_names
-            )
-        )
-    child_include_deleted = el.find("IncludeDeleted")
-    if child_include_deleted is not None:
-        out["include_deleted"] = (child_include_deleted.text or "").lower() == "true"
-    child_included_deleted_back_to = el.find("IncludedDeletedBackTo")
-    if child_included_deleted_back_to is not None:
-        import capo_elastic_beanstalk.types.include_deleted_back_to
-
-        out["included_deleted_back_to"] = (
-            capo_elastic_beanstalk.types.include_deleted_back_to.deserialize_query(
-                child_included_deleted_back_to
-            )
-        )
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    return out

@@ -18,17 +18,6 @@ class BulkDeploymentMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BulkDeploymentMetrics) -> dict:
-    out: dict = {}
-    if "invalid_input_records" in value:
-        out["InvalidInputRecords"] = value["invalid_input_records"]
-    if "records_processed" in value:
-        out["RecordsProcessed"] = value["records_processed"]
-    if "retry_attempts" in value:
-        out["RetryAttempts"] = value["retry_attempts"]
-    return out
-
-
 def deserialize_json(data: dict) -> BulkDeploymentMetrics:
     out: BulkDeploymentMetrics = {}  # type: ignore[typeddict-item]
     if data.get("InvalidInputRecords") is not None:

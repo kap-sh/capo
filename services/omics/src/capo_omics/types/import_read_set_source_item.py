@@ -51,36 +51,6 @@ class ImportReadSetSourceItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportReadSetSourceItem) -> dict:
-    out: dict = {}
-    import capo_omics.types.source_files
-
-    out["sourceFiles"] = capo_omics.types.source_files.serialize_json(
-        value["source_files"]
-    )
-    out["sourceFileType"] = value["source_file_type"]
-    out["status"] = value["status"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    out["subjectId"] = value["subject_id"]
-    out["sampleId"] = value["sample_id"]
-    if "generated_from" in value:
-        out["generatedFrom"] = value["generated_from"]
-    if "reference_arn" in value:
-        out["referenceArn"] = value["reference_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "tags" in value:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
-    if "read_set_id" in value:
-        out["readSetId"] = value["read_set_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImportReadSetSourceItem:
     out: ImportReadSetSourceItem = {}  # type: ignore[typeddict-item]
     if data.get("sourceFiles") is not None:

@@ -50,32 +50,3 @@ def serialize_json(value: CreateProfilingGroupRequest) -> dict:
 
         out["tags"] = capo_codeguruprofiler.types.tags_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateProfilingGroupRequest:
-    out: CreateProfilingGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profilingGroupName") is not None:
-        out["profiling_group_name"] = data["profilingGroupName"]
-    else:
-        out["profiling_group_name"] = ""
-    if data.get("computePlatform") is not None:
-        out["compute_platform"] = data["computePlatform"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("agentOrchestrationConfig") is not None:
-        import capo_codeguruprofiler.types.agent_orchestration_config
-
-        out["agent_orchestration_config"] = (
-            capo_codeguruprofiler.types.agent_orchestration_config.deserialize_json(
-                data["agentOrchestrationConfig"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_codeguruprofiler.types.tags_map
-
-        out["tags"] = capo_codeguruprofiler.types.tags_map.deserialize_json(
-            data["tags"]
-        )
-    return out

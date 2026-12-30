@@ -29,43 +29,6 @@ class ConsumableDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConsumableDetails) -> dict:
-    out: dict = {}
-    if "allocated_amount" in value:
-        import capo_partnercentral_benefits.types.monetary_value
-
-        out["AllocatedAmount"] = (
-            capo_partnercentral_benefits.types.monetary_value.serialize_aws_json_1_0(
-                value["allocated_amount"]
-            )
-        )
-    if "remaining_amount" in value:
-        import capo_partnercentral_benefits.types.monetary_value
-
-        out["RemainingAmount"] = (
-            capo_partnercentral_benefits.types.monetary_value.serialize_aws_json_1_0(
-                value["remaining_amount"]
-            )
-        )
-    if "utilized_amount" in value:
-        import capo_partnercentral_benefits.types.monetary_value
-
-        out["UtilizedAmount"] = (
-            capo_partnercentral_benefits.types.monetary_value.serialize_aws_json_1_0(
-                value["utilized_amount"]
-            )
-        )
-    if "issuance_details" in value:
-        import capo_partnercentral_benefits.types.issuance_detail
-
-        out["IssuanceDetails"] = (
-            capo_partnercentral_benefits.types.issuance_detail.serialize_aws_json_1_0(
-                value["issuance_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ConsumableDetails:
     out: ConsumableDetails = {}  # type: ignore[typeddict-item]
     if data.get("AllocatedAmount") is not None:

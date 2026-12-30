@@ -24,19 +24,6 @@ def serialize_json(value: SessionTag) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SessionTag:
-    out: SessionTag = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    else:
-        out["key"] = ""
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    return out
-
-
 def redact_sensitive(value: SessionTag) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:

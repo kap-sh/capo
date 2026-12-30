@@ -20,15 +20,6 @@ class AppLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppLimit) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Region"] = value["region"]
-    out["Current"] = value["current"]
-    out["TargetLimit"] = value["target_limit"]
-    return out
-
-
 def deserialize_json(data: dict) -> AppLimit:
     out: AppLimit = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

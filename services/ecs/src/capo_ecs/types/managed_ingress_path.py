@@ -41,59 +41,6 @@ class ManagedIngressPath(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedIngressPath) -> dict:
-    out: dict = {}
-    import capo_ecs.types.access_type
-
-    out["accessType"] = capo_ecs.types.access_type.serialize_aws_json_1_1(
-        value["access_type"]
-    )
-    out["endpoint"] = value["endpoint"]
-    if "load_balancer" in value:
-        import capo_ecs.types.managed_load_balancer
-
-        out["loadBalancer"] = (
-            capo_ecs.types.managed_load_balancer.serialize_aws_json_1_1(
-                value["load_balancer"]
-            )
-        )
-    if "load_balancer_security_groups" in value:
-        import capo_ecs.types.managed_security_groups
-
-        out["loadBalancerSecurityGroups"] = (
-            capo_ecs.types.managed_security_groups.serialize_aws_json_1_1(
-                value["load_balancer_security_groups"]
-            )
-        )
-    if "certificate" in value:
-        import capo_ecs.types.managed_certificate
-
-        out["certificate"] = capo_ecs.types.managed_certificate.serialize_aws_json_1_1(
-            value["certificate"]
-        )
-    if "listener" in value:
-        import capo_ecs.types.managed_listener
-
-        out["listener"] = capo_ecs.types.managed_listener.serialize_aws_json_1_1(
-            value["listener"]
-        )
-    if "rule" in value:
-        import capo_ecs.types.managed_listener_rule
-
-        out["rule"] = capo_ecs.types.managed_listener_rule.serialize_aws_json_1_1(
-            value["rule"]
-        )
-    if "target_groups" in value:
-        import capo_ecs.types.managed_target_groups
-
-        out["targetGroups"] = (
-            capo_ecs.types.managed_target_groups.serialize_aws_json_1_1(
-                value["target_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedIngressPath:
     out: ManagedIngressPath = {}  # type: ignore[typeddict-item]
     if data.get("accessType") is not None:

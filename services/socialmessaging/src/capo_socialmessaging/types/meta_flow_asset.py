@@ -20,14 +20,6 @@ class MetaFlowAsset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetaFlowAsset) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["assetType"] = value["asset_type"]
-    out["downloadUrl"] = value["download_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> MetaFlowAsset:
     out: MetaFlowAsset = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -57,34 +57,3 @@ def serialize_json(value: UpdateRuleInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRuleInput:
-    out: UpdateRuleInput = {}  # type: ignore[typeddict-item]
-    if data.get("ruleIdentifier") is not None:
-        out["rule_identifier"] = data["ruleIdentifier"]
-    else:
-        out["rule_identifier"] = ""
-    if data.get("updateToken") is not None:
-        out["update_token"] = data["updateToken"]
-    else:
-        out["update_token"] = ""
-    if data.get("ruleType") is not None:
-        import capo_network_security_manager.types.rule_type
-
-        out["rule_type"] = (
-            capo_network_security_manager.types.rule_type.deserialize_json(
-                data["ruleType"]
-            )
-        )
-    if data.get("ruleDescription") is not None:
-        out["rule_description"] = data["ruleDescription"]
-    if data.get("configuration") is not None:
-        out["configuration"] = data["configuration"]
-    if data.get("isPublished") is not None:
-        out["is_published"] = data["isPublished"]
-    else:
-        out["is_published"] = False
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

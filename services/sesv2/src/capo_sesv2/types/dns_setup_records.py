@@ -28,41 +28,6 @@ class DnsSetupRecords(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsSetupRecords) -> dict:
-    out: dict = {}
-    if "dkim" in value:
-        import capo_sesv2.types.dns_setup_records_result
-
-        out["Dkim"] = capo_sesv2.types.dns_setup_records_result.serialize_json(
-            value["dkim"]
-        )
-    if "mail_from" in value:
-        import capo_sesv2.types.dns_setup_records_result
-
-        out["MailFrom"] = capo_sesv2.types.dns_setup_records_result.serialize_json(
-            value["mail_from"]
-        )
-    if "dmarc" in value:
-        import capo_sesv2.types.dns_setup_records_result
-
-        out["Dmarc"] = capo_sesv2.types.dns_setup_records_result.serialize_json(
-            value["dmarc"]
-        )
-    if "tracking" in value:
-        import capo_sesv2.types.dns_setup_records_result
-
-        out["Tracking"] = capo_sesv2.types.dns_setup_records_result.serialize_json(
-            value["tracking"]
-        )
-    if "bimi" in value:
-        import capo_sesv2.types.dns_setup_records_result
-
-        out["Bimi"] = capo_sesv2.types.dns_setup_records_result.serialize_json(
-            value["bimi"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DnsSetupRecords:
     out: DnsSetupRecords = {}  # type: ignore[typeddict-item]
     if data.get("Dkim") is not None:

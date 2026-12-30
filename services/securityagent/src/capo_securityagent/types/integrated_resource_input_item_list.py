@@ -20,18 +20,3 @@ def serialize_json(value: IntegratedResourceInputItemList) -> list:
             capo_securityagent.types.integrated_resource_input_item.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> IntegratedResourceInputItemList:
-    import capo_securityagent.types.integrated_resource_input_item
-
-    out: IntegratedResourceInputItemList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_securityagent.types.integrated_resource_input_item.deserialize_json(
-                item
-            )
-        )
-    return out

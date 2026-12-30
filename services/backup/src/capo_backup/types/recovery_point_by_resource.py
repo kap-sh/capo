@@ -58,66 +58,6 @@ class RecoveryPointByResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPointByResource) -> dict:
-    out: dict = {}
-    if "recovery_point_arn" in value:
-        out["RecoveryPointArn"] = value["recovery_point_arn"]
-    if "creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "status" in value:
-        import capo_backup.types.recovery_point_status
-
-        out["Status"] = capo_backup.types.recovery_point_status.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "encryption_key_arn" in value:
-        out["EncryptionKeyArn"] = value["encryption_key_arn"]
-    if "backup_size_bytes" in value:
-        out["BackupSizeBytes"] = value["backup_size_bytes"]
-    if "backup_vault_name" in value:
-        out["BackupVaultName"] = value["backup_vault_name"]
-    out["IsParent"] = value.get("is_parent", False)
-    if "parent_recovery_point_arn" in value:
-        out["ParentRecoveryPointArn"] = value["parent_recovery_point_arn"]
-    if "resource_name" in value:
-        out["ResourceName"] = value["resource_name"]
-    if "vault_type" in value:
-        import capo_backup.types.vault_type
-
-        out["VaultType"] = capo_backup.types.vault_type.serialize_json(
-            value["vault_type"]
-        )
-    if "index_status" in value:
-        import capo_backup.types.index_status
-
-        out["IndexStatus"] = capo_backup.types.index_status.serialize_json(
-            value["index_status"]
-        )
-    if "index_status_message" in value:
-        out["IndexStatusMessage"] = value["index_status_message"]
-    if "encryption_key_type" in value:
-        import capo_backup.types.encryption_key_type
-
-        out["EncryptionKeyType"] = capo_backup.types.encryption_key_type.serialize_json(
-            value["encryption_key_type"]
-        )
-    if "aggregated_scan_result" in value:
-        import capo_backup.types.aggregated_scan_result
-
-        out["AggregatedScanResult"] = (
-            capo_backup.types.aggregated_scan_result.serialize_json(
-                value["aggregated_scan_result"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecoveryPointByResource:
     out: RecoveryPointByResource = {}  # type: ignore[typeddict-item]
     if data.get("RecoveryPointArn") is not None:

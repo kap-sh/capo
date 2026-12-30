@@ -21,21 +21,6 @@ class ListAnalysisReportsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAnalysisReportsResponse) -> dict:
-    out: dict = {}
-    if "analysis_reports" in value:
-        import capo_network_firewall.types.analysis_reports
-
-        out["AnalysisReports"] = (
-            capo_network_firewall.types.analysis_reports.serialize_aws_json_1_0(
-                value["analysis_reports"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAnalysisReportsResponse:
     out: ListAnalysisReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReports") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListAnalysisReportsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAnalysisReportsResponse) -> dict:
-    out: dict = {}
-    if "analysis_reports" in value:
-        import capo_network_firewall.types.analysis_reports
-
-        out["AnalysisReports"] = (
-            capo_network_firewall.types.analysis_reports.serialize_cbor(
-                value["analysis_reports"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAnalysisReportsResponse:
     out: ListAnalysisReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReports") is not None:

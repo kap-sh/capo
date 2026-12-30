@@ -23,25 +23,6 @@ class PredictQAResultsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredictQAResultsResponse) -> dict:
-    out: dict = {}
-    if "primary_result" in value:
-        import capo_quicksight.types.qa_result
-
-        out["PrimaryResult"] = capo_quicksight.types.qa_result.serialize_json(
-            value["primary_result"]
-        )
-    if "additional_results" in value:
-        import capo_quicksight.types.qa_results
-
-        out["AdditionalResults"] = capo_quicksight.types.qa_results.serialize_json(
-            value["additional_results"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> PredictQAResultsResponse:
     out: PredictQAResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryResult") is not None:

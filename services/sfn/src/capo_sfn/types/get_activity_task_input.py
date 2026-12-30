@@ -23,14 +23,3 @@ def serialize_aws_json_1_0(value: GetActivityTaskInput) -> dict:
     if "worker_name" in value:
         out["workerName"] = value["worker_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetActivityTaskInput:
-    out: GetActivityTaskInput = {}  # type: ignore[typeddict-item]
-    if data.get("activityArn") is not None:
-        out["activity_arn"] = data["activityArn"]
-    else:
-        out["activity_arn"] = ""
-    if data.get("workerName") is not None:
-        out["worker_name"] = data["workerName"]
-    return out

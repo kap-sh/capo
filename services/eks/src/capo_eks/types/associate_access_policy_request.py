@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_eks.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_eks.types.access_scope
     import capo_eks.types.string
@@ -31,29 +29,4 @@ def serialize_json(value: AssociateAccessPolicyRequest) -> dict:
     out["accessScope"] = capo_eks.types.access_scope.serialize_json(
         value["access_scope"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> AssociateAccessPolicyRequest:
-    out: AssociateAccessPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("principalArn") is not None:
-        out["principal_arn"] = data["principalArn"]
-    else:
-        out["principal_arn"] = ""
-    if data.get("policyArn") is not None:
-        out["policy_arn"] = data["policyArn"]
-    else:
-        out["policy_arn"] = ""
-    if data.get("accessScope") is not None:
-        import capo_eks.types.access_scope
-
-        out["access_scope"] = capo_eks.types.access_scope.deserialize_json(
-            data["accessScope"]
-        )
-    else:
-        raise DeserializationError("AssociateAccessPolicyRequest.access_scope required")
     return out

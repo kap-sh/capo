@@ -17,13 +17,6 @@ class ComplianceContributorCount(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComplianceContributorCount) -> dict:
-    out: dict = {}
-    out["CappedCount"] = value.get("capped_count", 0)
-    out["CapExceeded"] = value.get("cap_exceeded", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ComplianceContributorCount:
     out: ComplianceContributorCount = {}  # type: ignore[typeddict-item]
     if data.get("CappedCount") is not None:

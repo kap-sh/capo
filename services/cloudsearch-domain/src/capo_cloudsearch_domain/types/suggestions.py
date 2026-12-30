@@ -11,15 +11,6 @@ Suggestions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Suggestions) -> list:
-    import capo_cloudsearch_domain.types.suggestion_match
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudsearch_domain.types.suggestion_match.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Suggestions:
     import capo_cloudsearch_domain.types.suggestion_match
 

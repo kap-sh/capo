@@ -48,45 +48,6 @@ class AlarmRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlarmRecommendation) -> dict:
-    out: dict = {}
-    out["recommendationId"] = value["recommendation_id"]
-    out["referenceId"] = value["reference_id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_resiliencehub.types.alarm_type
-
-    out["type"] = capo_resiliencehub.types.alarm_type.serialize_json(value["type"])
-    if "app_component_name" in value:
-        out["appComponentName"] = value["app_component_name"]
-    if "items" in value:
-        import capo_resiliencehub.types.recommendation_item_list
-
-        out["items"] = capo_resiliencehub.types.recommendation_item_list.serialize_json(
-            value["items"]
-        )
-    if "prerequisite" in value:
-        out["prerequisite"] = value["prerequisite"]
-    if "app_component_names" in value:
-        import capo_resiliencehub.types.app_component_name_list
-
-        out["appComponentNames"] = (
-            capo_resiliencehub.types.app_component_name_list.serialize_json(
-                value["app_component_names"]
-            )
-        )
-    if "recommendation_status" in value:
-        import capo_resiliencehub.types.recommendation_status
-
-        out["recommendationStatus"] = (
-            capo_resiliencehub.types.recommendation_status.serialize_json(
-                value["recommendation_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AlarmRecommendation:
     out: AlarmRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("recommendationId") is not None:

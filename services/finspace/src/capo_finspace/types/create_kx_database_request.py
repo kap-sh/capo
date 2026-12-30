@@ -37,26 +37,3 @@ def serialize_json(value: CreateKxDatabaseRequest) -> dict:
         out["tags"] = capo_finspace.types.tag_map.serialize_json(value["tags"])
     out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateKxDatabaseRequest:
-    out: CreateKxDatabaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("databaseName") is not None:
-        out["database_name"] = data["databaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_finspace.types.tag_map
-
-        out["tags"] = capo_finspace.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    return out

@@ -22,17 +22,6 @@ class AttributedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributedResource) -> dict:
-    out: dict = {}
-    out["identifier"] = value["identifier"]
-    out["resourceType"] = value["resource_type"]
-    out["awsRegion"] = value["aws_region"]
-    if "name" in value:
-        out["name"] = value["name"]
-    out["queryCount"] = value["query_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> AttributedResource:
     out: AttributedResource = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:

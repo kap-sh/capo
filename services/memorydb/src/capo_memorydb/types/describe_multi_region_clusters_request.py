@@ -37,19 +37,6 @@ def serialize_aws_json_1_1(value: DescribeMultiRegionClustersRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeMultiRegionClustersRequest:
-    out: DescribeMultiRegionClustersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MultiRegionClusterName") is not None:
-        out["multi_region_cluster_name"] = data["MultiRegionClusterName"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("ShowClusterDetails") is not None:
-        out["show_cluster_details"] = data["ShowClusterDetails"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeMultiRegionClustersRequest) -> dict:
     out: dict = {}
@@ -61,17 +48,4 @@ def serialize_cbor(value: DescribeMultiRegionClustersRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "show_cluster_details" in value:
         out["ShowClusterDetails"] = value["show_cluster_details"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeMultiRegionClustersRequest:
-    out: DescribeMultiRegionClustersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MultiRegionClusterName") is not None:
-        out["multi_region_cluster_name"] = data["MultiRegionClusterName"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("ShowClusterDetails") is not None:
-        out["show_cluster_details"] = data["ShowClusterDetails"]
     return out

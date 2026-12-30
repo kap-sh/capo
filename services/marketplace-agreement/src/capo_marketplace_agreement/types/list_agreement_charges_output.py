@@ -17,19 +17,6 @@ class ListAgreementChargesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAgreementChargesOutput) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_marketplace_agreement.types.charges
-
-        out["items"] = capo_marketplace_agreement.types.charges.serialize_aws_json_1_0(
-            value["items"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAgreementChargesOutput:
     out: ListAgreementChargesOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
@@ -46,19 +33,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListAgreementChargesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAgreementChargesOutput) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_marketplace_agreement.types.charges
-
-        out["items"] = capo_marketplace_agreement.types.charges.serialize_cbor(
-            value["items"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAgreementChargesOutput:
     out: ListAgreementChargesOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

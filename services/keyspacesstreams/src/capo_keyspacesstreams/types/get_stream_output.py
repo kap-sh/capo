@@ -39,46 +39,6 @@ class GetStreamOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetStreamOutput) -> dict:
-    out: dict = {}
-    out["streamArn"] = value["stream_arn"]
-    out["streamLabel"] = value["stream_label"]
-    import capo_keyspacesstreams.types.stream_status
-
-    out["streamStatus"] = (
-        capo_keyspacesstreams.types.stream_status.serialize_aws_json_1_0(
-            value["stream_status"]
-        )
-    )
-    import capo_keyspacesstreams.types.stream_view_type
-
-    out["streamViewType"] = (
-        capo_keyspacesstreams.types.stream_view_type.serialize_aws_json_1_0(
-            value["stream_view_type"]
-        )
-    )
-    import capo_keyspacesstreams.types.date
-
-    out["creationRequestDateTime"] = (
-        capo_keyspacesstreams.types.date.serialize_aws_json_1_0(
-            value["creation_request_date_time"]
-        )
-    )
-    out["keyspaceName"] = value["keyspace_name"]
-    out["tableName"] = value["table_name"]
-    if "shards" in value:
-        import capo_keyspacesstreams.types.shard_description_list
-
-        out["shards"] = (
-            capo_keyspacesstreams.types.shard_description_list.serialize_aws_json_1_0(
-                value["shards"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetStreamOutput:
     out: GetStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("streamArn") is not None:

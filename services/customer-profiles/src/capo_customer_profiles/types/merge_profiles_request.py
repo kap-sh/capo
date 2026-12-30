@@ -44,34 +44,3 @@ def serialize_json(value: MergeProfilesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> MergeProfilesRequest:
-    out: MergeProfilesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("MainProfileId") is not None:
-        out["main_profile_id"] = data["MainProfileId"]
-    else:
-        out["main_profile_id"] = ""
-    if data.get("ProfileIdsToBeMerged") is not None:
-        import capo_customer_profiles.types.profile_id_to_be_merged_list
-
-        out["profile_ids_to_be_merged"] = (
-            capo_customer_profiles.types.profile_id_to_be_merged_list.deserialize_json(
-                data["ProfileIdsToBeMerged"]
-            )
-        )
-    else:
-        out["profile_ids_to_be_merged"] = []
-    if data.get("FieldSourceProfileIds") is not None:
-        import capo_customer_profiles.types.field_source_profile_ids
-
-        out["field_source_profile_ids"] = (
-            capo_customer_profiles.types.field_source_profile_ids.deserialize_json(
-                data["FieldSourceProfileIds"]
-            )
-        )
-    return out

@@ -20,12 +20,3 @@ def serialize_cbor(value: GetAgentContextRequest) -> dict:
     out: dict = {}
     out["agentContextId"] = value["agent_context_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetAgentContextRequest:
-    out: GetAgentContextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentContextId") is not None:
-        out["agent_context_id"] = data["agentContextId"]
-    else:
-        out["agent_context_id"] = ""
-    return out

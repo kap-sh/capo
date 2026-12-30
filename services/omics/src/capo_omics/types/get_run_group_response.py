@@ -34,35 +34,6 @@ class GetRunGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRunGroupResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "max_cpus" in value:
-        out["maxCpus"] = value["max_cpus"]
-    if "max_runs" in value:
-        out["maxRuns"] = value["max_runs"]
-    if "max_duration" in value:
-        out["maxDuration"] = value["max_duration"]
-    if "creation_time" in value:
-        import capo_omics.types.run_group_timestamp
-
-        out["creationTime"] = capo_omics.types.run_group_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "tags" in value:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
-    if "max_gpus" in value:
-        out["maxGpus"] = value["max_gpus"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetRunGroupResponse:
     out: GetRunGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

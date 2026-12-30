@@ -22,16 +22,3 @@ def serialize_json(value: BatchPutMessageRequest) -> dict:
         value["messages"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchPutMessageRequest:
-    out: BatchPutMessageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("messages") is not None:
-        import capo_iot_events_data.types.messages
-
-        out["messages"] = capo_iot_events_data.types.messages.deserialize_json(
-            data["messages"]
-        )
-    else:
-        out["messages"] = []
-    return out

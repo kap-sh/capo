@@ -22,29 +22,6 @@ class EventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventDetails) -> dict:
-    out: dict = {}
-    if "event" in value:
-        import capo_health.types.event
-
-        out["event"] = capo_health.types.event.serialize_aws_json_1_1(value["event"])
-    if "event_description" in value:
-        import capo_health.types.event_description
-
-        out["eventDescription"] = (
-            capo_health.types.event_description.serialize_aws_json_1_1(
-                value["event_description"]
-            )
-        )
-    if "event_metadata" in value:
-        import capo_health.types.event_metadata
-
-        out["eventMetadata"] = capo_health.types.event_metadata.serialize_aws_json_1_1(
-            value["event_metadata"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventDetails:
     out: EventDetails = {}  # type: ignore[typeddict-item]
     if data.get("event") is not None:
@@ -71,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> EventDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventDetails) -> dict:
-    out: dict = {}
-    if "event" in value:
-        import capo_health.types.event
-
-        out["event"] = capo_health.types.event.serialize_cbor(value["event"])
-    if "event_description" in value:
-        import capo_health.types.event_description
-
-        out["eventDescription"] = capo_health.types.event_description.serialize_cbor(
-            value["event_description"]
-        )
-    if "event_metadata" in value:
-        import capo_health.types.event_metadata
-
-        out["eventMetadata"] = capo_health.types.event_metadata.serialize_cbor(
-            value["event_metadata"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EventDetails:
     out: EventDetails = {}  # type: ignore[typeddict-item]
     if data.get("event") is not None:

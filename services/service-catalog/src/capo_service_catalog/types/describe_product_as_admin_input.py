@@ -37,19 +37,6 @@ def serialize_aws_json_1_1(value: DescribeProductAsAdminInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeProductAsAdminInput:
-    out: DescribeProductAsAdminInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("SourcePortfolioId") is not None:
-        out["source_portfolio_id"] = data["SourcePortfolioId"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeProductAsAdminInput) -> dict:
     out: dict = {}
@@ -61,17 +48,4 @@ def serialize_cbor(value: DescribeProductAsAdminInput) -> dict:
         out["Name"] = value["name"]
     if "source_portfolio_id" in value:
         out["SourcePortfolioId"] = value["source_portfolio_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeProductAsAdminInput:
-    out: DescribeProductAsAdminInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("SourcePortfolioId") is not None:
-        out["source_portfolio_id"] = data["SourcePortfolioId"]
     return out

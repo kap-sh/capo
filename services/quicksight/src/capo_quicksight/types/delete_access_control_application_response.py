@@ -18,14 +18,6 @@ class DeleteAccessControlApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAccessControlApplicationResponse) -> dict:
-    out: dict = {}
-    out["RequestId"] = value["request_id"]
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAccessControlApplicationResponse:
     out: DeleteAccessControlApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

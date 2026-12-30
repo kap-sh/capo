@@ -53,34 +53,3 @@ def serialize_json(value: CreatePublishingDestinationRequest) -> dict:
 
         out["tags"] = capo_guardduty.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreatePublishingDestinationRequest:
-    out: CreatePublishingDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("destinationType") is not None:
-        import capo_guardduty.types.destination_type
-
-        out["destination_type"] = (
-            capo_guardduty.types.destination_type.deserialize_json(
-                data["destinationType"]
-            )
-        )
-    if data.get("destinationProperties") is not None:
-        import capo_guardduty.types.destination_properties
-
-        out["destination_properties"] = (
-            capo_guardduty.types.destination_properties.deserialize_json(
-                data["destinationProperties"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_guardduty.types.tag_map
-
-        out["tags"] = capo_guardduty.types.tag_map.deserialize_json(data["tags"])
-    return out

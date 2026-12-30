@@ -16,20 +16,6 @@ class ListExadbVmClustersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListExadbVmClustersOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_odb.types.exadb_vm_cluster_list
-
-    out["exadbVmClusters"] = (
-        capo_odb.types.exadb_vm_cluster_list.serialize_aws_json_1_0(
-            value["exadb_vm_clusters"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListExadbVmClustersOutput:
     out: ListExadbVmClustersOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

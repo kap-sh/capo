@@ -59,30 +59,3 @@ def serialize_json(value: ComponentUpdateRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ComponentUpdateRequest:
-    out: ComponentUpdateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("updateType") is not None:
-        out["update_type"] = data["updateType"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("componentTypeId") is not None:
-        out["component_type_id"] = data["componentTypeId"]
-    if data.get("propertyUpdates") is not None:
-        import capo_iottwinmaker.types.property_requests
-
-        out["property_updates"] = (
-            capo_iottwinmaker.types.property_requests.deserialize_json(
-                data["propertyUpdates"]
-            )
-        )
-    if data.get("propertyGroupUpdates") is not None:
-        import capo_iottwinmaker.types.component_property_group_requests
-
-        out["property_group_updates"] = (
-            capo_iottwinmaker.types.component_property_group_requests.deserialize_json(
-                data["propertyGroupUpdates"]
-            )
-        )
-    return out

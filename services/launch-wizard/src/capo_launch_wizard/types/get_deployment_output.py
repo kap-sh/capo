@@ -14,17 +14,6 @@ class GetDeploymentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDeploymentOutput) -> dict:
-    out: dict = {}
-    if "deployment" in value:
-        import capo_launch_wizard.types.deployment_data
-
-        out["deployment"] = capo_launch_wizard.types.deployment_data.serialize_json(
-            value["deployment"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDeploymentOutput:
     out: GetDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("deployment") is not None:

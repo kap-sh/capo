@@ -35,28 +35,3 @@ def serialize_json(value: SchemaChangeRequestDetails) -> dict:
         value["schema_change_at"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> SchemaChangeRequestDetails:
-    out: SchemaChangeRequestDetails = {}  # type: ignore[typeddict-item]
-    if data.get("Changes") is not None:
-        import capo_dataexchange.types.list_of_schema_change_details
-
-        out["changes"] = (
-            capo_dataexchange.types.list_of_schema_change_details.deserialize_json(
-                data["Changes"]
-            )
-        )
-    if data.get("SchemaChangeAt") is not None:
-        import capo_dataexchange.types.timestamp
-
-        out["schema_change_at"] = capo_dataexchange.types.timestamp.deserialize_json(
-            data["SchemaChangeAt"]
-        )
-    else:
-        import datetime
-
-        out["schema_change_at"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    return out

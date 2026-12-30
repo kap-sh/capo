@@ -80,58 +80,6 @@ def serialize_aws_json_1_0(value: ListChannelContractsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListChannelContractsRequest:
-    out: ListChannelContractsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("catalog") is not None:
-        out["catalog"] = data["catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("contractType") is not None:
-        import capo_partnercentral_channel.types.channel_contract_type
-
-        out["contract_type"] = (
-            capo_partnercentral_channel.types.channel_contract_type.deserialize_aws_json_1_0(
-                data["contractType"]
-            )
-        )
-    else:
-        import typing
-
-        out["contract_type"] = typing.cast(
-            "capo_partnercentral_channel.types.channel_contract_type.ChannelContractType",
-            "",
-        )
-    if data.get("statuses") is not None:
-        import capo_partnercentral_channel.types.channel_contract_status_filter_list
-
-        out["statuses"] = (
-            capo_partnercentral_channel.types.channel_contract_status_filter_list.deserialize_aws_json_1_0(
-                data["statuses"]
-            )
-        )
-    if data.get("contractTypeFilters") is not None:
-        import capo_partnercentral_channel.types.list_channel_contracts_type_filters
-
-        out["contract_type_filters"] = (
-            capo_partnercentral_channel.types.list_channel_contracts_type_filters.deserialize_aws_json_1_0(
-                data["contractTypeFilters"]
-            )
-        )
-    if data.get("contractTypeSort") is not None:
-        import capo_partnercentral_channel.types.list_channel_contracts_type_sort
-
-        out["contract_type_sort"] = (
-            capo_partnercentral_channel.types.list_channel_contracts_type_sort.deserialize_aws_json_1_0(
-                data["contractTypeSort"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 def redact_sensitive(value: ListChannelContractsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contract_type_filters" in value:

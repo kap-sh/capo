@@ -14,13 +14,6 @@ class CreateLocationFsxOntapResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLocationFsxOntapResponse) -> dict:
-    out: dict = {}
-    if "location_arn" in value:
-        out["LocationArn"] = value["location_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateLocationFsxOntapResponse:
     out: CreateLocationFsxOntapResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateLocationFsxOntapResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLocationFsxOntapResponse) -> dict:
-    out: dict = {}
-    if "location_arn" in value:
-        out["LocationArn"] = value["location_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateLocationFsxOntapResponse:
     out: CreateLocationFsxOntapResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:

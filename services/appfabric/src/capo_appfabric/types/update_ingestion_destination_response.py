@@ -18,18 +18,6 @@ class UpdateIngestionDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIngestionDestinationResponse) -> dict:
-    out: dict = {}
-    import capo_appfabric.types.ingestion_destination
-
-    out["ingestionDestination"] = (
-        capo_appfabric.types.ingestion_destination.serialize_json(
-            value["ingestion_destination"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateIngestionDestinationResponse:
     out: UpdateIngestionDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ingestionDestination") is not None:

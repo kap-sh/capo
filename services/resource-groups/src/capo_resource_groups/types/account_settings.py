@@ -26,31 +26,6 @@ class AccountSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountSettings) -> dict:
-    out: dict = {}
-    if "group_lifecycle_events_desired_status" in value:
-        import capo_resource_groups.types.group_lifecycle_events_desired_status
-
-        out["GroupLifecycleEventsDesiredStatus"] = (
-            capo_resource_groups.types.group_lifecycle_events_desired_status.serialize_json(
-                value["group_lifecycle_events_desired_status"]
-            )
-        )
-    if "group_lifecycle_events_status" in value:
-        import capo_resource_groups.types.group_lifecycle_events_status
-
-        out["GroupLifecycleEventsStatus"] = (
-            capo_resource_groups.types.group_lifecycle_events_status.serialize_json(
-                value["group_lifecycle_events_status"]
-            )
-        )
-    if "group_lifecycle_events_status_message" in value:
-        out["GroupLifecycleEventsStatusMessage"] = value[
-            "group_lifecycle_events_status_message"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> AccountSettings:
     out: AccountSettings = {}  # type: ignore[typeddict-item]
     if data.get("GroupLifecycleEventsDesiredStatus") is not None:

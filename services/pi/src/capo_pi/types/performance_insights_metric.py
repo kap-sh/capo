@@ -24,37 +24,6 @@ class PerformanceInsightsMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PerformanceInsightsMetric) -> dict:
-    out: dict = {}
-    if "metric" in value:
-        out["Metric"] = value["metric"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "dimensions" in value:
-        import capo_pi.types.descriptive_map
-
-        out["Dimensions"] = capo_pi.types.descriptive_map.serialize_aws_json_1_1(
-            value["dimensions"]
-        )
-    if "filter" in value:
-        import capo_pi.types.descriptive_map
-
-        out["Filter"] = capo_pi.types.descriptive_map.serialize_aws_json_1_1(
-            value["filter"]
-        )
-    if "value" in value:
-        out["Value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PerformanceInsightsMetric:
     out: PerformanceInsightsMetric = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
@@ -79,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> PerformanceInsightsMetric:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PerformanceInsightsMetric) -> dict:
-    out: dict = {}
-    if "metric" in value:
-        out["Metric"] = value["metric"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "dimensions" in value:
-        import capo_pi.types.descriptive_map
-
-        out["Dimensions"] = capo_pi.types.descriptive_map.serialize_cbor(
-            value["dimensions"]
-        )
-    if "filter" in value:
-        import capo_pi.types.descriptive_map
-
-        out["Filter"] = capo_pi.types.descriptive_map.serialize_cbor(value["filter"])
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PerformanceInsightsMetric:
     out: PerformanceInsightsMetric = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:

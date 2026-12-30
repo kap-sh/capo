@@ -19,21 +19,6 @@ class GetRelationalDatabaseBundlesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRelationalDatabaseBundlesResult) -> dict:
-    out: dict = {}
-    if "bundles" in value:
-        import capo_lightsail.types.relational_database_bundle_list
-
-        out["bundles"] = (
-            capo_lightsail.types.relational_database_bundle_list.serialize_aws_json_1_1(
-                value["bundles"]
-            )
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseBundlesResult:
     out: GetRelationalDatabaseBundlesResult = {}  # type: ignore[typeddict-item]
     if data.get("bundles") is not None:

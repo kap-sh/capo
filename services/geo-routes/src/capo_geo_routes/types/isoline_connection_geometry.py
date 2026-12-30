@@ -17,19 +17,6 @@ class IsolineConnectionGeometry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsolineConnectionGeometry) -> dict:
-    out: dict = {}
-    if "line_string" in value:
-        import capo_geo_routes.types.line_string
-
-        out["LineString"] = capo_geo_routes.types.line_string.serialize_json(
-            value["line_string"]
-        )
-    if "polyline" in value:
-        out["Polyline"] = value["polyline"]
-    return out
-
-
 def deserialize_json(data: dict) -> IsolineConnectionGeometry:
     out: IsolineConnectionGeometry = {}  # type: ignore[typeddict-item]
     if data.get("LineString") is not None:

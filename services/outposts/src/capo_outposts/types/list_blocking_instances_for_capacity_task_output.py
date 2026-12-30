@@ -18,21 +18,6 @@ class ListBlockingInstancesForCapacityTaskOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBlockingInstancesForCapacityTaskOutput) -> dict:
-    out: dict = {}
-    if "blocking_instances" in value:
-        import capo_outposts.types.blocking_instances_list
-
-        out["BlockingInstances"] = (
-            capo_outposts.types.blocking_instances_list.serialize_json(
-                value["blocking_instances"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBlockingInstancesForCapacityTaskOutput:
     out: ListBlockingInstancesForCapacityTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("BlockingInstances") is not None:

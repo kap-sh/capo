@@ -32,37 +32,6 @@ class Message(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Message) -> dict:
-    out: dict = {}
-    if "message_id" in value:
-        out["MessageId"] = value["message_id"]
-    if "receipt_handle" in value:
-        out["ReceiptHandle"] = value["receipt_handle"]
-    if "md5_of_body" in value:
-        out["MD5OfBody"] = value["md5_of_body"]
-    if "body" in value:
-        out["Body"] = value["body"]
-    if "attributes" in value:
-        import capo_sqs.types.message_system_attribute_map
-
-        out["Attributes"] = (
-            capo_sqs.types.message_system_attribute_map.serialize_aws_json_1_0(
-                value["attributes"]
-            )
-        )
-    if "md5_of_message_attributes" in value:
-        out["MD5OfMessageAttributes"] = value["md5_of_message_attributes"]
-    if "message_attributes" in value:
-        import capo_sqs.types.message_body_attribute_map
-
-        out["MessageAttributes"] = (
-            capo_sqs.types.message_body_attribute_map.serialize_aws_json_1_0(
-                value["message_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Message:
     out: Message = {}  # type: ignore[typeddict-item]
     if data.get("MessageId") is not None:

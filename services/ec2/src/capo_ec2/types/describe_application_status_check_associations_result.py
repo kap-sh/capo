@@ -24,28 +24,6 @@ class DescribeApplicationStatusCheckAssociationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeApplicationStatusCheckAssociationsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "associations" in value:
-        import capo_ec2.types.application_status_check_association_set
-
-        capo_ec2.types.application_status_check_association_set.serialize_ec2_query(
-            value["associations"], pairs, f"{key_prefix}AssociationSet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DescribeApplicationStatusCheckAssociationsResult:

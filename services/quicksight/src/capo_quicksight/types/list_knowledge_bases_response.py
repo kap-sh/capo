@@ -25,22 +25,6 @@ class ListKnowledgeBasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListKnowledgeBasesResponse) -> dict:
-    out: dict = {}
-    import capo_quicksight.types.knowledge_base_summaries
-
-    out["KnowledgeBaseSummaries"] = (
-        capo_quicksight.types.knowledge_base_summaries.serialize_json(
-            value["knowledge_base_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListKnowledgeBasesResponse:
     out: ListKnowledgeBasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("KnowledgeBaseSummaries") is not None:

@@ -57,36 +57,3 @@ def serialize_json(value: TestCaseSearchCriteria) -> dict:
             value["status_condition"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> TestCaseSearchCriteria:
-    out: TestCaseSearchCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("OrConditions") is not None:
-        import capo_connect.types.test_case_search_condition_list
-
-        out["or_conditions"] = (
-            capo_connect.types.test_case_search_condition_list.deserialize_json(
-                data["OrConditions"]
-            )
-        )
-    if data.get("AndConditions") is not None:
-        import capo_connect.types.test_case_search_condition_list
-
-        out["and_conditions"] = (
-            capo_connect.types.test_case_search_condition_list.deserialize_json(
-                data["AndConditions"]
-            )
-        )
-    if data.get("StringCondition") is not None:
-        import capo_connect.types.string_condition
-
-        out["string_condition"] = capo_connect.types.string_condition.deserialize_json(
-            data["StringCondition"]
-        )
-    if data.get("StatusCondition") is not None:
-        import capo_connect.types.test_case_status
-
-        out["status_condition"] = capo_connect.types.test_case_status.deserialize_json(
-            data["StatusCondition"]
-        )
-    return out

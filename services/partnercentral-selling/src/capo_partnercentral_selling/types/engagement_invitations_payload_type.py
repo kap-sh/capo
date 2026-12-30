@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: EngagementInvitationsPayloadType) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> EngagementInvitationsPayloadType:
-    import capo_partnercentral_selling.types.engagement_invitation_payload_type
-
-    out: EngagementInvitationsPayloadType = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_selling.types.engagement_invitation_payload_type.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

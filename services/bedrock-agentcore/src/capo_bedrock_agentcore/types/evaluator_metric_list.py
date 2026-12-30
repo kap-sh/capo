@@ -11,15 +11,6 @@ EvaluatorMetricList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluatorMetricList) -> list:
-    import capo_bedrock_agentcore.types.evaluator_metric
-
-    out: list = []
-    for item in value:
-        out.append(capo_bedrock_agentcore.types.evaluator_metric.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> EvaluatorMetricList:
     import capo_bedrock_agentcore.types.evaluator_metric
 

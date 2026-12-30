@@ -11,8 +11,3 @@ class GetChangeTokenRequest(TypedDict, closed=True):
 def serialize_aws_json_1_1(value: GetChangeTokenRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetChangeTokenRequest:
-    out: GetChangeTokenRequest = {}  # type: ignore[typeddict-item]
-    return out

@@ -45,43 +45,6 @@ class RepositoryAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepositoryAssociationSummary) -> dict:
-    out: dict = {}
-    if "association_arn" in value:
-        out["AssociationArn"] = value["association_arn"]
-    if "connection_arn" in value:
-        out["ConnectionArn"] = value["connection_arn"]
-    if "last_updated_time_stamp" in value:
-        import capo_codeguru_reviewer.types.time_stamp
-
-        out["LastUpdatedTimeStamp"] = (
-            capo_codeguru_reviewer.types.time_stamp.serialize_json(
-                value["last_updated_time_stamp"]
-            )
-        )
-    if "association_id" in value:
-        out["AssociationId"] = value["association_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "provider_type" in value:
-        import capo_codeguru_reviewer.types.provider_type
-
-        out["ProviderType"] = capo_codeguru_reviewer.types.provider_type.serialize_json(
-            value["provider_type"]
-        )
-    if "state" in value:
-        import capo_codeguru_reviewer.types.repository_association_state
-
-        out["State"] = (
-            capo_codeguru_reviewer.types.repository_association_state.serialize_json(
-                value["state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RepositoryAssociationSummary:
     out: RepositoryAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("AssociationArn") is not None:

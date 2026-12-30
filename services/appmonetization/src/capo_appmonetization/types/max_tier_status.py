@@ -11,9 +11,5 @@ MaxTierStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MaxTierStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MaxTierStatus:
     return cast(MaxTierStatus, data)

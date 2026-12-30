@@ -8,11 +8,6 @@ class DeleteProvisioningTemplateVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteProvisioningTemplateVersionResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteProvisioningTemplateVersionResponse:
     out: DeleteProvisioningTemplateVersionResponse = {}  # type: ignore[typeddict-item]
     return out

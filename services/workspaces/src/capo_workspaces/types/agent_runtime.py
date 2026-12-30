@@ -17,13 +17,6 @@ class AgentRuntime(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentRuntime) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgentRuntime:
     out: AgentRuntime = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -38,13 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> AgentRuntime:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentRuntime) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgentRuntime:
     out: AgentRuntime = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

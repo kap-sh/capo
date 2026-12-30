@@ -22,21 +22,6 @@ class BuyerAgreementApprovalPolicySource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BuyerAgreementApprovalPolicySource) -> dict:
-    out: dict = {}
-    out["approvalPolicyId"] = value["approval_policy_id"]
-    if "approval_policy_revision" in value:
-        out["approvalPolicyRevision"] = value["approval_policy_revision"]
-    import capo_marketplace_agreement.types.buyer_agreement_approval_policy_rules
-
-    out["matchedRules"] = (
-        capo_marketplace_agreement.types.buyer_agreement_approval_policy_rules.serialize_aws_json_1_0(
-            value["matched_rules"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPolicySource:
     out: BuyerAgreementApprovalPolicySource = {}  # type: ignore[typeddict-item]
     if data.get("approvalPolicyId") is not None:
@@ -59,21 +44,6 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPolicySource:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BuyerAgreementApprovalPolicySource) -> dict:
-    out: dict = {}
-    out["approvalPolicyId"] = value["approval_policy_id"]
-    if "approval_policy_revision" in value:
-        out["approvalPolicyRevision"] = value["approval_policy_revision"]
-    import capo_marketplace_agreement.types.buyer_agreement_approval_policy_rules
-
-    out["matchedRules"] = (
-        capo_marketplace_agreement.types.buyer_agreement_approval_policy_rules.serialize_cbor(
-            value["matched_rules"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BuyerAgreementApprovalPolicySource:
     out: BuyerAgreementApprovalPolicySource = {}  # type: ignore[typeddict-item]
     if data.get("approvalPolicyId") is not None:

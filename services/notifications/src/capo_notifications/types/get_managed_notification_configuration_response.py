@@ -24,16 +24,6 @@ class GetManagedNotificationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetManagedNotificationConfigurationResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["description"] = value["description"]
-    out["category"] = value["category"]
-    out["subCategory"] = value["sub_category"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetManagedNotificationConfigurationResponse:
     out: GetManagedNotificationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

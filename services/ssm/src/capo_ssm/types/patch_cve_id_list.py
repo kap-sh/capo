@@ -9,9 +9,5 @@ PatchCVEIdList: TypeAlias = list["capo_ssm.types.patch_cve_id.PatchCVEId"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PatchCVEIdList) -> list:
-    return list(value)
-
-
 def deserialize_aws_json_1_1(data: list) -> PatchCVEIdList:
     return [item for item in data if item is not None]

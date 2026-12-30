@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.efs#IpAddressType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 IpAddressType: TypeAlias = Literal[
     "IPV4_ONLY",
@@ -12,7 +12,3 @@ IpAddressType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: IpAddressType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> IpAddressType:
-    return cast(IpAddressType, data)

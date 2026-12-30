@@ -29,22 +29,3 @@ def serialize_aws_json_1_1(value: RestoreFromRecoveryPointRequest) -> dict:
     if "maintain_integration" in value:
         out["maintainIntegration"] = value["maintain_integration"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RestoreFromRecoveryPointRequest:
-    out: RestoreFromRecoveryPointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recoveryPointId") is not None:
-        out["recovery_point_id"] = data["recoveryPointId"]
-    else:
-        out["recovery_point_id"] = ""
-    if data.get("namespaceName") is not None:
-        out["namespace_name"] = data["namespaceName"]
-    else:
-        out["namespace_name"] = ""
-    if data.get("workgroupName") is not None:
-        out["workgroup_name"] = data["workgroupName"]
-    else:
-        out["workgroup_name"] = ""
-    if data.get("maintainIntegration") is not None:
-        out["maintain_integration"] = data["maintainIntegration"]
-    return out

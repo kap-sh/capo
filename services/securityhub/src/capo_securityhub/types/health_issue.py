@@ -17,19 +17,6 @@ class HealthIssue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HealthIssue) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_securityhub.types.health_issue_code
-
-        out["Code"] = capo_securityhub.types.health_issue_code.serialize_json(
-            value["code"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> HealthIssue:
     out: HealthIssue = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

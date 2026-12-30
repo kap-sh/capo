@@ -20,22 +20,6 @@ class GetOfferTermsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOfferTermsOutput) -> dict:
-    out: dict = {}
-    if "locale" in value:
-        out["locale"] = value["locale"]
-    import capo_marketplace_discovery.types.offer_terms_list
-
-    out["offerTerms"] = (
-        capo_marketplace_discovery.types.offer_terms_list.serialize_json(
-            value["offer_terms"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetOfferTermsOutput:
     out: GetOfferTermsOutput = {}  # type: ignore[typeddict-item]
     if data.get("locale") is not None:

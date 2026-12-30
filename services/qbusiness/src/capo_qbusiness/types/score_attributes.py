@@ -16,17 +16,6 @@ class ScoreAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScoreAttributes) -> dict:
-    out: dict = {}
-    if "score_confidence" in value:
-        import capo_qbusiness.types.score_confidence
-
-        out["scoreConfidence"] = capo_qbusiness.types.score_confidence.serialize_json(
-            value["score_confidence"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScoreAttributes:
     out: ScoreAttributes = {}  # type: ignore[typeddict-item]
     if data.get("scoreConfidence") is not None:

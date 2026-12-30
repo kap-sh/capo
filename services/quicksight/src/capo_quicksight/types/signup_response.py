@@ -21,18 +21,6 @@ class SignupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignupResponse) -> dict:
-    out: dict = {}
-    out["IAMUser"] = value.get("iam_user", False)
-    if "user_login_name" in value:
-        out["userLoginName"] = value["user_login_name"]
-    if "account_name" in value:
-        out["accountName"] = value["account_name"]
-    if "directory_type" in value:
-        out["directoryType"] = value["directory_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> SignupResponse:
     out: SignupResponse = {}  # type: ignore[typeddict-item]
     if data.get("IAMUser") is not None:

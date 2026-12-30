@@ -48,35 +48,6 @@ def serialize_json(value: StartAppInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartAppInput:
-    out: StartAppInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Simulation") is not None:
-        out["simulation"] = data["Simulation"]
-    else:
-        out["simulation"] = ""
-    if data.get("Domain") is not None:
-        out["domain"] = data["Domain"]
-    else:
-        out["domain"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("LaunchOverrides") is not None:
-        import capo_simspaceweaver.types.launch_overrides
-
-        out["launch_overrides"] = (
-            capo_simspaceweaver.types.launch_overrides.deserialize_json(
-                data["LaunchOverrides"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: StartAppInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:

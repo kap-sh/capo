@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: ListPagesByEngagementRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListPagesByEngagementRequest:
-    out: ListPagesByEngagementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EngagementId") is not None:
-        out["engagement_id"] = data["EngagementId"]
-    else:
-        out["engagement_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

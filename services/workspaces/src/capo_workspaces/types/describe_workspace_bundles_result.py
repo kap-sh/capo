@@ -17,19 +17,6 @@ class DescribeWorkspaceBundlesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkspaceBundlesResult) -> dict:
-    out: dict = {}
-    if "bundles" in value:
-        import capo_workspaces.types.bundle_list
-
-        out["Bundles"] = capo_workspaces.types.bundle_list.serialize_aws_json_1_1(
-            value["bundles"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceBundlesResult:
     out: DescribeWorkspaceBundlesResult = {}  # type: ignore[typeddict-item]
     if data.get("Bundles") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceBundlesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeWorkspaceBundlesResult) -> dict:
-    out: dict = {}
-    if "bundles" in value:
-        import capo_workspaces.types.bundle_list
-
-        out["Bundles"] = capo_workspaces.types.bundle_list.serialize_cbor(
-            value["bundles"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeWorkspaceBundlesResult:
     out: DescribeWorkspaceBundlesResult = {}  # type: ignore[typeddict-item]
     if data.get("Bundles") is not None:

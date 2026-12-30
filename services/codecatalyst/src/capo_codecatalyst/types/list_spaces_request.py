@@ -14,10 +14,3 @@ def serialize_json(value: ListSpacesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListSpacesRequest:
-    out: ListSpacesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

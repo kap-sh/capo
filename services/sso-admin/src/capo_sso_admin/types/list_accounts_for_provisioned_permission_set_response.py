@@ -17,21 +17,6 @@ class ListAccountsForProvisionedPermissionSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListAccountsForProvisionedPermissionSetResponse,
-) -> dict:
-    out: dict = {}
-    if "account_ids" in value:
-        import capo_sso_admin.types.account_list
-
-        out["AccountIds"] = capo_sso_admin.types.account_list.serialize_aws_json_1_1(
-            value["account_ids"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListAccountsForProvisionedPermissionSetResponse:

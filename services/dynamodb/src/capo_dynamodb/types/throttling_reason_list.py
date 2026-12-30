@@ -11,15 +11,6 @@ ThrottlingReasonList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ThrottlingReasonList) -> list:
-    import capo_dynamodb.types.throttling_reason
-
-    out: list = []
-    for item in value:
-        out.append(capo_dynamodb.types.throttling_reason.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> ThrottlingReasonList:
     import capo_dynamodb.types.throttling_reason
 

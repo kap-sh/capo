@@ -60,36 +60,3 @@ def serialize_json(value: UpdateInboundConnectorRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateInboundConnectorRequest:
-    out: UpdateInboundConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("InboundConnectorId") is not None:
-        out["inbound_connector_id"] = data["InboundConnectorId"]
-    else:
-        out["inbound_connector_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("InboundConnectorConfiguration") is not None:
-        import capo_quicksight.types.inbound_connector_config
-
-        out["inbound_connector_configuration"] = (
-            capo_quicksight.types.inbound_connector_config.deserialize_json(
-                data["InboundConnectorConfiguration"]
-            )
-        )
-    if data.get("InboundConnectorStatus") is not None:
-        import capo_quicksight.types.inbound_connector_status
-
-        out["inbound_connector_status"] = (
-            capo_quicksight.types.inbound_connector_status.deserialize_json(
-                data["InboundConnectorStatus"]
-            )
-        )
-    return out

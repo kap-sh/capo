@@ -52,55 +52,6 @@ class GetSubscriptionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSubscriptionOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["createdBy"] = value["created_by"]
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    out["domainId"] = value["domain_id"]
-    import capo_datazone.types.subscription_status
-
-    out["status"] = capo_datazone.types.subscription_status.serialize_json(
-        value["status"]
-    )
-    import capo_datazone.types.created_at
-
-    out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-        value["created_at"]
-    )
-    import capo_datazone.types.updated_at
-
-    out["updatedAt"] = capo_datazone.types.updated_at.serialize_json(
-        value["updated_at"]
-    )
-    import capo_datazone.types.subscribed_principal
-
-    out["subscribedPrincipal"] = (
-        capo_datazone.types.subscribed_principal.serialize_json(
-            value["subscribed_principal"]
-        )
-    )
-    import capo_datazone.types.subscribed_listing
-
-    out["subscribedListing"] = capo_datazone.types.subscribed_listing.serialize_json(
-        value["subscribed_listing"]
-    )
-    if "subscription_request_id" in value:
-        out["subscriptionRequestId"] = value["subscription_request_id"]
-    if "retain_permissions" in value:
-        out["retainPermissions"] = value["retain_permissions"]
-    if "default_subscribed_location" in value:
-        import capo_datazone.types.subscribed_location
-
-        out["defaultSubscribedLocation"] = (
-            capo_datazone.types.subscribed_location.serialize_json(
-                value["default_subscribed_location"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSubscriptionOutput:
     out: GetSubscriptionOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -11,9 +11,5 @@ RevisionState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevisionState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RevisionState:
     return cast(RevisionState, data)

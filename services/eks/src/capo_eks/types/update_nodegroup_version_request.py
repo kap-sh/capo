@@ -49,32 +49,3 @@ def serialize_json(value: UpdateNodegroupVersionRequest) -> dict:
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateNodegroupVersionRequest:
-    out: UpdateNodegroupVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("nodegroupName") is not None:
-        out["nodegroup_name"] = data["nodegroupName"]
-    else:
-        out["nodegroup_name"] = ""
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    if data.get("releaseVersion") is not None:
-        out["release_version"] = data["releaseVersion"]
-    if data.get("launchTemplate") is not None:
-        import capo_eks.types.launch_template_specification
-
-        out["launch_template"] = (
-            capo_eks.types.launch_template_specification.deserialize_json(
-                data["launchTemplate"]
-            )
-        )
-    if data.get("force") is not None:
-        out["force"] = data["force"]
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    return out

@@ -32,18 +32,3 @@ def serialize_json(value: InputDeviceConfigurableAudioChannelPairConfig) -> dict
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> InputDeviceConfigurableAudioChannelPairConfig:
-    out: InputDeviceConfigurableAudioChannelPairConfig = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("profile") is not None:
-        import capo_medialive.types.input_device_configurable_audio_channel_pair_profile
-
-        out["profile"] = (
-            capo_medialive.types.input_device_configurable_audio_channel_pair_profile.deserialize_json(
-                data["profile"]
-            )
-        )
-    return out

@@ -18,15 +18,6 @@ class PreProcessingParsedResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreProcessingParsedResponse) -> dict:
-    out: dict = {}
-    if "rationale" in value:
-        out["rationale"] = value["rationale"]
-    if "is_valid" in value:
-        out["isValid"] = value["is_valid"]
-    return out
-
-
 def deserialize_json(data: dict) -> PreProcessingParsedResponse:
     out: PreProcessingParsedResponse = {}  # type: ignore[typeddict-item]
     if data.get("rationale") is not None:

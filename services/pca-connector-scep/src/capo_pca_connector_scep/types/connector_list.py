@@ -11,15 +11,6 @@ ConnectorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorList) -> list:
-    import capo_pca_connector_scep.types.connector_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_pca_connector_scep.types.connector_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ConnectorList:
     import capo_pca_connector_scep.types.connector_summary
 

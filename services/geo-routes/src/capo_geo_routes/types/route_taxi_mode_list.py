@@ -20,16 +20,5 @@ def serialize_json(value: RouteTaxiModeList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> RouteTaxiModeList:
-    import capo_geo_routes.types.route_taxi_mode
-
-    out: RouteTaxiModeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_geo_routes.types.route_taxi_mode.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: RouteTaxiModeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

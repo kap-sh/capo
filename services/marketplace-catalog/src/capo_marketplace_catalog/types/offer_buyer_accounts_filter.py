@@ -21,10 +21,3 @@ def serialize_json(value: OfferBuyerAccountsFilter) -> dict:
     if "wild_card_value" in value:
         out["WildCardValue"] = value["wild_card_value"]
     return out
-
-
-def deserialize_json(data: dict) -> OfferBuyerAccountsFilter:
-    out: OfferBuyerAccountsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("WildCardValue") is not None:
-        out["wild_card_value"] = data["WildCardValue"]
-    return out

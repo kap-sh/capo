@@ -32,29 +32,6 @@ class ListRecommendedIntentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecommendedIntentsResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "locale_id" in value:
-        out["localeId"] = value["locale_id"]
-    if "bot_recommendation_id" in value:
-        out["botRecommendationId"] = value["bot_recommendation_id"]
-    if "summary_list" in value:
-        import capo_lex_models_v2.types.recommended_intent_summary_list
-
-        out["summaryList"] = (
-            capo_lex_models_v2.types.recommended_intent_summary_list.serialize_json(
-                value["summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRecommendedIntentsResponse:
     out: ListRecommendedIntentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

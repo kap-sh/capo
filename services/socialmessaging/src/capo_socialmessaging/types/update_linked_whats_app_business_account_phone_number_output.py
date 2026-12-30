@@ -16,12 +16,6 @@ class UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput) -> dict:
-    out: dict = {}
-    out["phoneNumberId"] = value["phone_number_id"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput:

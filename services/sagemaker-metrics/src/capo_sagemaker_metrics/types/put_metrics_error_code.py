@@ -11,9 +11,5 @@ PutMetricsErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutMetricsErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PutMetricsErrorCode:
     return cast(PutMetricsErrorCode, data)

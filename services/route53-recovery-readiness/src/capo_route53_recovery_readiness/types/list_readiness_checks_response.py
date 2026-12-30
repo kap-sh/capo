@@ -19,21 +19,6 @@ class ListReadinessChecksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReadinessChecksResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "readiness_checks" in value:
-        import capo_route53_recovery_readiness.types.__list_of_readiness_check_output
-
-        out["readinessChecks"] = (
-            capo_route53_recovery_readiness.types.__list_of_readiness_check_output.serialize_json(
-                value["readiness_checks"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListReadinessChecksResponse:
     out: ListReadinessChecksResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

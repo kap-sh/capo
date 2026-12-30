@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_networkmanager.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_networkmanager.types.constrained_string_list
     import capo_networkmanager.types.filter_map
@@ -128,89 +126,4 @@ def serialize_json(value: GetNetworkRoutesRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> GetNetworkRoutesRequest:
-    out: GetNetworkRoutesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GlobalNetworkId") is not None:
-        out["global_network_id"] = data["GlobalNetworkId"]
-    else:
-        out["global_network_id"] = ""
-    if data.get("RouteTableIdentifier") is not None:
-        import capo_networkmanager.types.route_table_identifier
-
-        out["route_table_identifier"] = (
-            capo_networkmanager.types.route_table_identifier.deserialize_json(
-                data["RouteTableIdentifier"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GetNetworkRoutesRequest.route_table_identifier required"
-        )
-    if data.get("ExactCidrMatches") is not None:
-        import capo_networkmanager.types.constrained_string_list
-
-        out["exact_cidr_matches"] = (
-            capo_networkmanager.types.constrained_string_list.deserialize_json(
-                data["ExactCidrMatches"]
-            )
-        )
-    if data.get("LongestPrefixMatches") is not None:
-        import capo_networkmanager.types.constrained_string_list
-
-        out["longest_prefix_matches"] = (
-            capo_networkmanager.types.constrained_string_list.deserialize_json(
-                data["LongestPrefixMatches"]
-            )
-        )
-    if data.get("SubnetOfMatches") is not None:
-        import capo_networkmanager.types.constrained_string_list
-
-        out["subnet_of_matches"] = (
-            capo_networkmanager.types.constrained_string_list.deserialize_json(
-                data["SubnetOfMatches"]
-            )
-        )
-    if data.get("SupernetOfMatches") is not None:
-        import capo_networkmanager.types.constrained_string_list
-
-        out["supernet_of_matches"] = (
-            capo_networkmanager.types.constrained_string_list.deserialize_json(
-                data["SupernetOfMatches"]
-            )
-        )
-    if data.get("PrefixListIds") is not None:
-        import capo_networkmanager.types.constrained_string_list
-
-        out["prefix_list_ids"] = (
-            capo_networkmanager.types.constrained_string_list.deserialize_json(
-                data["PrefixListIds"]
-            )
-        )
-    if data.get("States") is not None:
-        import capo_networkmanager.types.route_state_list
-
-        out["states"] = capo_networkmanager.types.route_state_list.deserialize_json(
-            data["States"]
-        )
-    if data.get("Types") is not None:
-        import capo_networkmanager.types.route_type_list
-
-        out["types"] = capo_networkmanager.types.route_type_list.deserialize_json(
-            data["Types"]
-        )
-    if data.get("DestinationFilters") is not None:
-        import capo_networkmanager.types.filter_map
-
-        out["destination_filters"] = (
-            capo_networkmanager.types.filter_map.deserialize_json(
-                data["DestinationFilters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

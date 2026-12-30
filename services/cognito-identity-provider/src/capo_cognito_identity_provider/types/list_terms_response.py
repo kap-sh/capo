@@ -19,20 +19,6 @@ class ListTermsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTermsResponse) -> dict:
-    out: dict = {}
-    import capo_cognito_identity_provider.types.terms_description_list_type
-
-    out["Terms"] = (
-        capo_cognito_identity_provider.types.terms_description_list_type.serialize_aws_json_1_1(
-            value["terms"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTermsResponse:
     out: ListTermsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Terms") is not None:

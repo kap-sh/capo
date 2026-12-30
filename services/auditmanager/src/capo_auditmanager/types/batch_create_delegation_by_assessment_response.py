@@ -19,25 +19,6 @@ class BatchCreateDelegationByAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateDelegationByAssessmentResponse) -> dict:
-    out: dict = {}
-    if "delegations" in value:
-        import capo_auditmanager.types.delegations
-
-        out["delegations"] = capo_auditmanager.types.delegations.serialize_json(
-            value["delegations"]
-        )
-    if "errors" in value:
-        import capo_auditmanager.types.batch_create_delegation_by_assessment_errors
-
-        out["errors"] = (
-            capo_auditmanager.types.batch_create_delegation_by_assessment_errors.serialize_json(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchCreateDelegationByAssessmentResponse:
     out: BatchCreateDelegationByAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("delegations") is not None:

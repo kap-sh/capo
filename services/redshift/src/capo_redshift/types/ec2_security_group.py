@@ -23,31 +23,6 @@ class EC2SecurityGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: EC2SecurityGroup, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-    if "ec2_security_group_name" in value:
-        pairs.append(
-            (f"{key_prefix}EC2SecurityGroupName", str(value["ec2_security_group_name"]))
-        )
-    if "ec2_security_group_owner_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}EC2SecurityGroupOwnerId",
-                str(value["ec2_security_group_owner_id"]),
-            )
-        )
-    if "tags" in value:
-        import capo_redshift.types.tag_list
-
-        capo_redshift.types.tag_list.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-
-
 def deserialize_query(el: Element) -> EC2SecurityGroup:
     out: EC2SecurityGroup = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")

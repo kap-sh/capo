@@ -44,41 +44,6 @@ class GetCloudConnectorResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCloudConnectorResult) -> dict:
-    out: dict = {}
-    if "cloud_connector_arn" in value:
-        out["CloudConnectorArn"] = value["cloud_connector_arn"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "configuration" in value:
-        import capo_ssm.types.cloud_connector_configuration
-
-        out["Configuration"] = (
-            capo_ssm.types.cloud_connector_configuration.serialize_aws_json_1_1(
-                value["configuration"]
-            )
-        )
-    if "config_connector_arn" in value:
-        out["ConfigConnectorArn"] = value["config_connector_arn"]
-    if "created_at" in value:
-        import capo_ssm.types.date_time
-
-        out["CreatedAt"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_ssm.types.date_time
-
-        out["UpdatedAt"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCloudConnectorResult:
     out: GetCloudConnectorResult = {}  # type: ignore[typeddict-item]
     if data.get("CloudConnectorArn") is not None:

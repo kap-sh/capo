@@ -25,29 +25,6 @@ class PlayerConnectionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PlayerConnectionDetail) -> dict:
-    out: dict = {}
-    if "player_id" in value:
-        out["PlayerId"] = value["player_id"]
-    if "endpoints" in value:
-        import capo_gamelift.types.player_connection_endpoint_list
-
-        out["Endpoints"] = (
-            capo_gamelift.types.player_connection_endpoint_list.serialize_aws_json_1_1(
-                value["endpoints"]
-            )
-        )
-    if "player_gateway_token" in value:
-        out["PlayerGatewayToken"] = value["player_gateway_token"]
-    if "expiration" in value:
-        import capo_gamelift.types.timestamp
-
-        out["Expiration"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["expiration"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PlayerConnectionDetail:
     out: PlayerConnectionDetail = {}  # type: ignore[typeddict-item]
     if data.get("PlayerId") is not None:
@@ -72,29 +49,6 @@ def deserialize_aws_json_1_1(data: dict) -> PlayerConnectionDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PlayerConnectionDetail) -> dict:
-    out: dict = {}
-    if "player_id" in value:
-        out["PlayerId"] = value["player_id"]
-    if "endpoints" in value:
-        import capo_gamelift.types.player_connection_endpoint_list
-
-        out["Endpoints"] = (
-            capo_gamelift.types.player_connection_endpoint_list.serialize_cbor(
-                value["endpoints"]
-            )
-        )
-    if "player_gateway_token" in value:
-        out["PlayerGatewayToken"] = value["player_gateway_token"]
-    if "expiration" in value:
-        import capo_gamelift.types.timestamp
-
-        out["Expiration"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["expiration"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PlayerConnectionDetail:
     out: PlayerConnectionDetail = {}  # type: ignore[typeddict-item]
     if data.get("PlayerId") is not None:

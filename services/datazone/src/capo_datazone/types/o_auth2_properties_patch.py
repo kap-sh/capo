@@ -55,34 +55,3 @@ def serialize_json(value: OAuth2PropertiesPatch) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> OAuth2PropertiesPatch:
-    out: OAuth2PropertiesPatch = {}  # type: ignore[typeddict-item]
-    if data.get("oAuth2GrantType") is not None:
-        import capo_datazone.types.o_auth2_grant_type
-
-        out["o_auth2_grant_type"] = (
-            capo_datazone.types.o_auth2_grant_type.deserialize_json(
-                data["oAuth2GrantType"]
-            )
-        )
-    if data.get("oAuth2ClientApplication") is not None:
-        import capo_datazone.types.o_auth2_client_application
-
-        out["o_auth2_client_application"] = (
-            capo_datazone.types.o_auth2_client_application.deserialize_json(
-                data["oAuth2ClientApplication"]
-            )
-        )
-    if data.get("tokenUrl") is not None:
-        out["token_url"] = data["tokenUrl"]
-    if data.get("tokenUrlParametersMap") is not None:
-        import capo_datazone.types.token_url_parameters_map
-
-        out["token_url_parameters_map"] = (
-            capo_datazone.types.token_url_parameters_map.deserialize_json(
-                data["tokenUrlParametersMap"]
-            )
-        )
-    return out

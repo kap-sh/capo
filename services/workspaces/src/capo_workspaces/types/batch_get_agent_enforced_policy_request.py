@@ -26,21 +26,6 @@ def serialize_aws_json_1_1(value: BatchGetAgentEnforcedPolicyRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchGetAgentEnforcedPolicyRequest:
-    out: BatchGetAgentEnforcedPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PolicyIds") is not None:
-        import capo_workspaces.types.agent_enforced_policy_lookup_id_list
-
-        out["policy_ids"] = (
-            capo_workspaces.types.agent_enforced_policy_lookup_id_list.deserialize_aws_json_1_1(
-                data["PolicyIds"]
-            )
-        )
-    else:
-        out["policy_ids"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: BatchGetAgentEnforcedPolicyRequest) -> dict:
     out: dict = {}
@@ -51,19 +36,4 @@ def serialize_cbor(value: BatchGetAgentEnforcedPolicyRequest) -> dict:
             value["policy_ids"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> BatchGetAgentEnforcedPolicyRequest:
-    out: BatchGetAgentEnforcedPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PolicyIds") is not None:
-        import capo_workspaces.types.agent_enforced_policy_lookup_id_list
-
-        out["policy_ids"] = (
-            capo_workspaces.types.agent_enforced_policy_lookup_id_list.deserialize_cbor(
-                data["PolicyIds"]
-            )
-        )
-    else:
-        out["policy_ids"] = []
     return out

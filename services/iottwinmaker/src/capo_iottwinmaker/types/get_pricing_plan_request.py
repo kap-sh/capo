@@ -11,8 +11,3 @@ class GetPricingPlanRequest(TypedDict, closed=True):
 def serialize_json(value: GetPricingPlanRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetPricingPlanRequest:
-    out: GetPricingPlanRequest = {}  # type: ignore[typeddict-item]
-    return out

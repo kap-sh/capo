@@ -22,16 +22,3 @@ def serialize_json(value: GetComponentInput) -> dict:
     out["ApplicationId"] = value["application_id"]
     out["ComponentId"] = value["component_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetComponentInput:
-    out: GetComponentInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("ComponentId") is not None:
-        out["component_id"] = data["ComponentId"]
-    else:
-        out["component_id"] = ""
-    return out

@@ -34,35 +34,6 @@ class InferenceEventSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InferenceEventSummary) -> dict:
-    out: dict = {}
-    if "inference_scheduler_arn" in value:
-        out["InferenceSchedulerArn"] = value["inference_scheduler_arn"]
-    if "inference_scheduler_name" in value:
-        out["InferenceSchedulerName"] = value["inference_scheduler_name"]
-    if "event_start_time" in value:
-        import capo_lookoutequipment.types.timestamp
-
-        out["EventStartTime"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
-                value["event_start_time"]
-            )
-        )
-    if "event_end_time" in value:
-        import capo_lookoutequipment.types.timestamp
-
-        out["EventEndTime"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
-                value["event_end_time"]
-            )
-        )
-    if "diagnostics" in value:
-        out["Diagnostics"] = value["diagnostics"]
-    if "event_duration_in_seconds" in value:
-        out["EventDurationInSeconds"] = value["event_duration_in_seconds"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InferenceEventSummary:
     out: InferenceEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("InferenceSchedulerArn") is not None:

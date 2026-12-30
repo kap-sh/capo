@@ -18,14 +18,3 @@ def serialize_json(value: WiFiAccessPointList) -> list:
     for item in value:
         out.append(capo_location.types.wi_fi_access_point.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> WiFiAccessPointList:
-    import capo_location.types.wi_fi_access_point
-
-    out: WiFiAccessPointList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_location.types.wi_fi_access_point.deserialize_json(item))
-    return out

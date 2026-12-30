@@ -64,45 +64,6 @@ def serialize_aws_json_1_1(value: CreateAgenticContextRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateAgenticContextRequest:
-    out: CreateAgenticContextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ContextType") is not None:
-        import capo_workspaces.types.agentic_context_type
-
-        out["context_type"] = (
-            capo_workspaces.types.agentic_context_type.deserialize_aws_json_1_1(
-                data["ContextType"]
-            )
-        )
-    else:
-        import typing
-
-        out["context_type"] = typing.cast(
-            "capo_workspaces.types.agentic_context_type.AgenticContextType", ""
-        )
-    if data.get("TargetFilePath") is not None:
-        out["target_file_path"] = data["TargetFilePath"]
-    else:
-        out["target_file_path"] = ""
-    if data.get("ContextBody") is not None:
-        out["context_body"] = data["ContextBody"]
-    if data.get("Tags") is not None:
-        import capo_workspaces.types.tag_list
-
-        out["tags"] = capo_workspaces.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateAgenticContextRequest) -> dict:
     out: dict = {}
@@ -123,43 +84,6 @@ def serialize_cbor(value: CreateAgenticContextRequest) -> dict:
         import capo_workspaces.types.tag_list
 
         out["Tags"] = capo_workspaces.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateAgenticContextRequest:
-    out: CreateAgenticContextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ContextType") is not None:
-        import capo_workspaces.types.agentic_context_type
-
-        out["context_type"] = (
-            capo_workspaces.types.agentic_context_type.deserialize_cbor(
-                data["ContextType"]
-            )
-        )
-    else:
-        import typing
-
-        out["context_type"] = typing.cast(
-            "capo_workspaces.types.agentic_context_type.AgenticContextType", ""
-        )
-    if data.get("TargetFilePath") is not None:
-        out["target_file_path"] = data["TargetFilePath"]
-    else:
-        out["target_file_path"] = ""
-    if data.get("ContextBody") is not None:
-        out["context_body"] = data["ContextBody"]
-    if data.get("Tags") is not None:
-        import capo_workspaces.types.tag_list
-
-        out["tags"] = capo_workspaces.types.tag_list.deserialize_cbor(data["Tags"])
     return out
 
 

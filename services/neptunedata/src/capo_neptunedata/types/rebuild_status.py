@@ -14,9 +14,5 @@ RebuildStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RebuildStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RebuildStatus:
     return cast(RebuildStatus, data)

@@ -19,21 +19,6 @@ class GetWorkloadIdentityTemplateAttestationPolicyResponse(TypedDict, closed=Tru
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetWorkloadIdentityTemplateAttestationPolicyResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append(
-        (
-            f"{key_prefix}WorkloadIdentityTemplateArn",
-            str(value["workload_identity_template_arn"]),
-        )
-    )
-    pairs.append((f"{key_prefix}AttestationPolicy", str(value["attestation_policy"])))
-
-
 def deserialize_query(
     el: Element,
 ) -> GetWorkloadIdentityTemplateAttestationPolicyResponse:

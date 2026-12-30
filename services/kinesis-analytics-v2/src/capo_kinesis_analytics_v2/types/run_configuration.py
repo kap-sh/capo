@@ -53,32 +53,3 @@ def serialize_aws_json_1_1(value: RunConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RunConfiguration:
-    out: RunConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("FlinkRunConfiguration") is not None:
-        import capo_kinesis_analytics_v2.types.flink_run_configuration
-
-        out["flink_run_configuration"] = (
-            capo_kinesis_analytics_v2.types.flink_run_configuration.deserialize_aws_json_1_1(
-                data["FlinkRunConfiguration"]
-            )
-        )
-    if data.get("SqlRunConfigurations") is not None:
-        import capo_kinesis_analytics_v2.types.sql_run_configurations
-
-        out["sql_run_configurations"] = (
-            capo_kinesis_analytics_v2.types.sql_run_configurations.deserialize_aws_json_1_1(
-                data["SqlRunConfigurations"]
-            )
-        )
-    if data.get("ApplicationRestoreConfiguration") is not None:
-        import capo_kinesis_analytics_v2.types.application_restore_configuration
-
-        out["application_restore_configuration"] = (
-            capo_kinesis_analytics_v2.types.application_restore_configuration.deserialize_aws_json_1_1(
-                data["ApplicationRestoreConfiguration"]
-            )
-        )
-    return out

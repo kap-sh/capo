@@ -19,21 +19,6 @@ class ListTeamsChannelConfigurationsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTeamsChannelConfigurationsResult) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "team_channel_configurations" in value:
-        import capo_chatbot.types.team_channel_configurations_list
-
-        out["TeamChannelConfigurations"] = (
-            capo_chatbot.types.team_channel_configurations_list.serialize_json(
-                value["team_channel_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListTeamsChannelConfigurationsResult:
     out: ListTeamsChannelConfigurationsResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

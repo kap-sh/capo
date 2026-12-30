@@ -21,24 +21,6 @@ class PropertyLatestValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyLatestValue) -> dict:
-    out: dict = {}
-    import capo_iottwinmaker.types.entity_property_reference
-
-    out["propertyReference"] = (
-        capo_iottwinmaker.types.entity_property_reference.serialize_json(
-            value["property_reference"]
-        )
-    )
-    if "property_value" in value:
-        import capo_iottwinmaker.types.data_value
-
-        out["propertyValue"] = capo_iottwinmaker.types.data_value.serialize_json(
-            value["property_value"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PropertyLatestValue:
     out: PropertyLatestValue = {}  # type: ignore[typeddict-item]
     if data.get("propertyReference") is not None:

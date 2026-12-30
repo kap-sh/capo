@@ -23,28 +23,6 @@ class ClusterParameterGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ClusterParameterGroup, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "parameter_group_name" in value:
-        pairs.append(
-            (f"{key_prefix}ParameterGroupName", str(value["parameter_group_name"]))
-        )
-    if "parameter_group_family" in value:
-        pairs.append(
-            (f"{key_prefix}ParameterGroupFamily", str(value["parameter_group_family"]))
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "tags" in value:
-        import capo_redshift.types.tag_list
-
-        capo_redshift.types.tag_list.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-
-
 def deserialize_query(el: Element) -> ClusterParameterGroup:
     out: ClusterParameterGroup = {}  # type: ignore[typeddict-item]
     child_parameter_group_name = el.find("ParameterGroupName")

@@ -34,18 +34,3 @@ def serialize_json(value: SidewalkSendDataToDevice) -> dict:
     if "ack_mode_retry_duration_secs" in value:
         out["AckModeRetryDurationSecs"] = value["ack_mode_retry_duration_secs"]
     return out
-
-
-def deserialize_json(data: dict) -> SidewalkSendDataToDevice:
-    out: SidewalkSendDataToDevice = {}  # type: ignore[typeddict-item]
-    if data.get("Seq") is not None:
-        out["seq"] = data["Seq"]
-    if data.get("MessageType") is not None:
-        import capo_iot_wireless.types.message_type
-
-        out["message_type"] = capo_iot_wireless.types.message_type.deserialize_json(
-            data["MessageType"]
-        )
-    if data.get("AckModeRetryDurationSecs") is not None:
-        out["ack_mode_retry_duration_secs"] = data["AckModeRetryDurationSecs"]
-    return out

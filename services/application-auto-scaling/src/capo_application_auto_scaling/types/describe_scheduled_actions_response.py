@@ -19,21 +19,6 @@ class DescribeScheduledActionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeScheduledActionsResponse) -> dict:
-    out: dict = {}
-    if "scheduled_actions" in value:
-        import capo_application_auto_scaling.types.scheduled_actions
-
-        out["ScheduledActions"] = (
-            capo_application_auto_scaling.types.scheduled_actions.serialize_aws_json_1_1(
-                value["scheduled_actions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeScheduledActionsResponse:
     out: DescribeScheduledActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScheduledActions") is not None:

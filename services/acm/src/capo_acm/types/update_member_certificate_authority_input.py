@@ -46,28 +46,3 @@ def serialize_aws_json_1_1(value: UpdateMemberCertificateAuthorityInput) -> dict
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateMemberCertificateAuthorityInput:
-    out: UpdateMemberCertificateAuthorityInput = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
-    if data.get("Status") is not None:
-        import capo_acm.types.private_ca_certificate_authority_status
-
-        out["status"] = (
-            capo_acm.types.private_ca_certificate_authority_status.deserialize_aws_json_1_1(
-                data["Status"]
-            )
-        )
-    if data.get("RevocationConfiguration") is not None:
-        import capo_acm.types.private_ca_revocation_configuration
-
-        out["revocation_configuration"] = (
-            capo_acm.types.private_ca_revocation_configuration.deserialize_aws_json_1_1(
-                data["RevocationConfiguration"]
-            )
-        )
-    return out

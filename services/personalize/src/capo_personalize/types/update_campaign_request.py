@@ -42,24 +42,3 @@ def serialize_aws_json_1_1(value: UpdateCampaignRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateCampaignRequest:
-    out: UpdateCampaignRequest = {}  # type: ignore[typeddict-item]
-    if data.get("campaignArn") is not None:
-        out["campaign_arn"] = data["campaignArn"]
-    else:
-        out["campaign_arn"] = ""
-    if data.get("solutionVersionArn") is not None:
-        out["solution_version_arn"] = data["solutionVersionArn"]
-    if data.get("minProvisionedTPS") is not None:
-        out["min_provisioned_tps"] = data["minProvisionedTPS"]
-    if data.get("campaignConfig") is not None:
-        import capo_personalize.types.campaign_config
-
-        out["campaign_config"] = (
-            capo_personalize.types.campaign_config.deserialize_aws_json_1_1(
-                data["campaignConfig"]
-            )
-        )
-    return out

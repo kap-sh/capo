@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.serial_number_type
     import capo_iam.types.tag_key_list_type
@@ -29,22 +27,3 @@ def serialize_query(
     capo_iam.types.tag_key_list_type.serialize_query(
         value["tag_keys"], pairs, f"{key_prefix}TagKeys"
     )
-
-
-def deserialize_query(el: Element) -> UntagMFADeviceRequest:
-    out: UntagMFADeviceRequest = {}  # type: ignore[typeddict-item]
-    child_serial_number = el.find("SerialNumber")
-    if child_serial_number is not None:
-        out["serial_number"] = str(child_serial_number.text or "")
-    else:
-        out["serial_number"] = ""
-    child_tag_keys = el.find("TagKeys")
-    if child_tag_keys is not None:
-        import capo_iam.types.tag_key_list_type
-
-        out["tag_keys"] = capo_iam.types.tag_key_list_type.deserialize_query(
-            child_tag_keys
-        )
-    else:
-        out["tag_keys"] = []
-    return out

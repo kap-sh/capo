@@ -25,21 +25,6 @@ class ManagedLoginBrandingAssociationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedLoginBrandingAssociationType) -> dict:
-    out: dict = {}
-    out["UserPoolId"] = value["user_pool_id"]
-    out["ManagedLoginBrandingId"] = value["managed_login_branding_id"]
-    out["ClientId"] = value["client_id"]
-    import capo_cognito_identity_provider.types.date_type
-
-    out["CreationDate"] = (
-        capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-            value["creation_date"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedLoginBrandingAssociationType:
     out: ManagedLoginBrandingAssociationType = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:

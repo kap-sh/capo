@@ -9,15 +9,6 @@ TraceSpanList: TypeAlias = list["capo_xray.types.retrieved_trace.RetrievedTrace"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TraceSpanList) -> list:
-    import capo_xray.types.retrieved_trace
-
-    out: list = []
-    for item in value:
-        out.append(capo_xray.types.retrieved_trace.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TraceSpanList:
     import capo_xray.types.retrieved_trace
 

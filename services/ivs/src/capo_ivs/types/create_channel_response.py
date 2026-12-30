@@ -17,19 +17,6 @@ class CreateChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelResponse) -> dict:
-    out: dict = {}
-    if "channel" in value:
-        import capo_ivs.types.channel
-
-        out["channel"] = capo_ivs.types.channel.serialize_json(value["channel"])
-    if "stream_key" in value:
-        import capo_ivs.types.stream_key
-
-        out["streamKey"] = capo_ivs.types.stream_key.serialize_json(value["stream_key"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateChannelResponse:
     out: CreateChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("channel") is not None:

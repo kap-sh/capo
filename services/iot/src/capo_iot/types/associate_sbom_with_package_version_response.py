@@ -24,27 +24,6 @@ class AssociateSbomWithPackageVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateSbomWithPackageVersionResponse) -> dict:
-    out: dict = {}
-    if "package_name" in value:
-        out["packageName"] = value["package_name"]
-    if "version_name" in value:
-        out["versionName"] = value["version_name"]
-    if "sbom" in value:
-        import capo_iot.types.sbom
-
-        out["sbom"] = capo_iot.types.sbom.serialize_json(value["sbom"])
-    if "sbom_validation_status" in value:
-        import capo_iot.types.sbom_validation_status
-
-        out["sbomValidationStatus"] = (
-            capo_iot.types.sbom_validation_status.serialize_json(
-                value["sbom_validation_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateSbomWithPackageVersionResponse:
     out: AssociateSbomWithPackageVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("packageName") is not None:

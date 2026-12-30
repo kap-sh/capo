@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.application_name
     import capo_elastic_beanstalk.types.configuration_option_settings_list
@@ -107,60 +105,3 @@ def serialize_query(
         capo_elastic_beanstalk.types.options_specifier_list.serialize_query(
             value["options_to_remove"], pairs, f"{key_prefix}OptionsToRemove"
         )
-
-
-def deserialize_query(el: Element) -> UpdateEnvironmentMessage:
-    out: UpdateEnvironmentMessage = {}  # type: ignore[typeddict-item]
-    child_application_name = el.find("ApplicationName")
-    if child_application_name is not None:
-        out["application_name"] = str(child_application_name.text or "")
-    child_environment_id = el.find("EnvironmentId")
-    if child_environment_id is not None:
-        out["environment_id"] = str(child_environment_id.text or "")
-    child_environment_name = el.find("EnvironmentName")
-    if child_environment_name is not None:
-        out["environment_name"] = str(child_environment_name.text or "")
-    child_group_name = el.find("GroupName")
-    if child_group_name is not None:
-        out["group_name"] = str(child_group_name.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_tier = el.find("Tier")
-    if child_tier is not None:
-        import capo_elastic_beanstalk.types.environment_tier
-
-        out["tier"] = capo_elastic_beanstalk.types.environment_tier.deserialize_query(
-            child_tier
-        )
-    child_version_label = el.find("VersionLabel")
-    if child_version_label is not None:
-        out["version_label"] = str(child_version_label.text or "")
-    child_template_name = el.find("TemplateName")
-    if child_template_name is not None:
-        out["template_name"] = str(child_template_name.text or "")
-    child_solution_stack_name = el.find("SolutionStackName")
-    if child_solution_stack_name is not None:
-        out["solution_stack_name"] = str(child_solution_stack_name.text or "")
-    child_platform_arn = el.find("PlatformArn")
-    if child_platform_arn is not None:
-        out["platform_arn"] = str(child_platform_arn.text or "")
-    child_option_settings = el.find("OptionSettings")
-    if child_option_settings is not None:
-        import capo_elastic_beanstalk.types.configuration_option_settings_list
-
-        out["option_settings"] = (
-            capo_elastic_beanstalk.types.configuration_option_settings_list.deserialize_query(
-                child_option_settings
-            )
-        )
-    child_options_to_remove = el.find("OptionsToRemove")
-    if child_options_to_remove is not None:
-        import capo_elastic_beanstalk.types.options_specifier_list
-
-        out["options_to_remove"] = (
-            capo_elastic_beanstalk.types.options_specifier_list.deserialize_query(
-                child_options_to_remove
-            )
-        )
-    return out

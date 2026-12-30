@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_devops_guru.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_devops_guru.types.list_insights_max_results
     import capo_devops_guru.types.list_insights_status_filter
@@ -39,23 +37,4 @@ def serialize_json(value: ListInsightsRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> ListInsightsRequest:
-    out: ListInsightsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StatusFilter") is not None:
-        import capo_devops_guru.types.list_insights_status_filter
-
-        out["status_filter"] = (
-            capo_devops_guru.types.list_insights_status_filter.deserialize_json(
-                data["StatusFilter"]
-            )
-        )
-    else:
-        raise DeserializationError("ListInsightsRequest.status_filter required")
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

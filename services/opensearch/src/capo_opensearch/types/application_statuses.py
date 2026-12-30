@@ -18,14 +18,3 @@ def serialize_json(value: ApplicationStatuses) -> list:
     for item in value:
         out.append(capo_opensearch.types.application_status.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ApplicationStatuses:
-    import capo_opensearch.types.application_status
-
-    out: ApplicationStatuses = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_opensearch.types.application_status.deserialize_json(item))
-    return out

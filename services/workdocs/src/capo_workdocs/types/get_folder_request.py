@@ -27,17 +27,6 @@ def serialize_json(value: GetFolderRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetFolderRequest:
-    out: GetFolderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FolderId") is not None:
-        out["folder_id"] = data["FolderId"]
-    else:
-        out["folder_id"] = ""
-    if data.get("IncludeCustomMetadata") is not None:
-        out["include_custom_metadata"] = data["IncludeCustomMetadata"]
-    return out
-
-
 def redact_sensitive(value: GetFolderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

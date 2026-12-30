@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.dns_name
@@ -31,29 +31,6 @@ class ListHostedZonesByNameResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListHostedZonesByNameResponse, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.hosted_zones
-
-    capo_route_53.types.hosted_zones.serialize_xml(
-        value["hosted_zones"], el, "HostedZones"
-    )
-    if "dns_name" in value:
-        SubElement(el, "DNSName").text = str(value["dns_name"])
-    if "hosted_zone_id" in value:
-        SubElement(el, "HostedZoneId").text = str(value["hosted_zone_id"])
-    SubElement(el, "IsTruncated").text = (
-        "true" if value.get("is_truncated", False) else "false"
-    )
-    if "next_dns_name" in value:
-        SubElement(el, "NextDNSName").text = str(value["next_dns_name"])
-    if "next_hosted_zone_id" in value:
-        SubElement(el, "NextHostedZoneId").text = str(value["next_hosted_zone_id"])
-    SubElement(el, "MaxItems").text = str(value["max_items"])
-
-
 def deserialize_xml(el: Element) -> ListHostedZonesByNameResponse:
     out: ListHostedZonesByNameResponse = {}  # type: ignore[typeddict-item]
     child_hosted_zones = el.find("HostedZones")

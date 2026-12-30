@@ -21,27 +21,6 @@ class VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions(TypedDict, closed
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "route_propagation_enabled" in value:
-        pairs.append(
-            (
-                f"{key_prefix}RoutePropagationEnabled",
-                "true" if value["route_propagation_enabled"] else "false",
-            )
-        )
-    if "route_filter" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_route_table_association_route_filter
-
-        capo_ec2.types.virtual_edge_network_gateway_route_table_association_route_filter.serialize_ec2_query(
-            value["route_filter"], pairs, f"{key_prefix}RouteFilter"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions:

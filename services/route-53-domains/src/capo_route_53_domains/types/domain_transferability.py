@@ -13,19 +13,6 @@ class DomainTransferability(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainTransferability) -> dict:
-    out: dict = {}
-    if "transferable" in value:
-        import capo_route_53_domains.types.transferable
-
-        out["Transferable"] = (
-            capo_route_53_domains.types.transferable.serialize_aws_json_1_1(
-                value["transferable"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DomainTransferability:
     out: DomainTransferability = {}  # type: ignore[typeddict-item]
     if data.get("Transferable") is not None:
@@ -40,17 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> DomainTransferability:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DomainTransferability) -> dict:
-    out: dict = {}
-    if "transferable" in value:
-        import capo_route_53_domains.types.transferable
-
-        out["Transferable"] = capo_route_53_domains.types.transferable.serialize_cbor(
-            value["transferable"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DomainTransferability:
     out: DomainTransferability = {}  # type: ignore[typeddict-item]
     if data.get("Transferable") is not None:

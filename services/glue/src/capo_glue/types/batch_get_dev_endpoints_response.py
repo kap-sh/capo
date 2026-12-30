@@ -19,25 +19,6 @@ class BatchGetDevEndpointsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetDevEndpointsResponse) -> dict:
-    out: dict = {}
-    if "dev_endpoints" in value:
-        import capo_glue.types.dev_endpoint_list
-
-        out["DevEndpoints"] = capo_glue.types.dev_endpoint_list.serialize_aws_json_1_1(
-            value["dev_endpoints"]
-        )
-    if "dev_endpoints_not_found" in value:
-        import capo_glue.types.dev_endpoint_names
-
-        out["DevEndpointsNotFound"] = (
-            capo_glue.types.dev_endpoint_names.serialize_aws_json_1_1(
-                value["dev_endpoints_not_found"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetDevEndpointsResponse:
     out: BatchGetDevEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DevEndpoints") is not None:

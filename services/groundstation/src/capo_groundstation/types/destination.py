@@ -24,29 +24,6 @@ class Destination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Destination) -> dict:
-    out: dict = {}
-    if "config_type" in value:
-        import capo_groundstation.types.config_capability_type
-
-        out["configType"] = (
-            capo_groundstation.types.config_capability_type.serialize_json(
-                value["config_type"]
-            )
-        )
-    if "config_id" in value:
-        out["configId"] = value["config_id"]
-    if "config_details" in value:
-        import capo_groundstation.types.config_details
-
-        out["configDetails"] = capo_groundstation.types.config_details.serialize_json(
-            value["config_details"]
-        )
-    if "dataflow_destination_region" in value:
-        out["dataflowDestinationRegion"] = value["dataflow_destination_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> Destination:
     out: Destination = {}  # type: ignore[typeddict-item]
     if data.get("configType") is not None:

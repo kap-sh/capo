@@ -26,14 +26,3 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
 
         out["tags"] = capo_pinpoint.types.map_of__string.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateApplicationRequest:
-    out: CreateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("tags") is not None:
-        import capo_pinpoint.types.map_of__string
-
-        out["tags"] = capo_pinpoint.types.map_of__string.deserialize_json(data["tags"])
-    return out

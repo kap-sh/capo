@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.db_and_cluster_arn
     import capo_rds.types.kms_key_id_or_arn
@@ -26,16 +24,3 @@ def serialize_query(
     pairs.append((f"{key_prefix}SourceArn", str(value["source_arn"])))
     if "target_kms_key_id" in value:
         pairs.append((f"{key_prefix}TargetKmsKeyId", str(value["target_kms_key_id"])))
-
-
-def deserialize_query(el: Element) -> TargetResourceConfiguration:
-    out: TargetResourceConfiguration = {}  # type: ignore[typeddict-item]
-    child_source_arn = el.find("SourceArn")
-    if child_source_arn is not None:
-        out["source_arn"] = str(child_source_arn.text or "")
-    else:
-        out["source_arn"] = ""
-    child_target_kms_key_id = el.find("TargetKmsKeyId")
-    if child_target_kms_key_id is not None:
-        out["target_kms_key_id"] = str(child_target_kms_key_id.text or "")
-    return out

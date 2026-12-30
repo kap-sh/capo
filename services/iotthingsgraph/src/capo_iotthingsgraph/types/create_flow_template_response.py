@@ -16,19 +16,6 @@ class CreateFlowTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFlowTemplateResponse) -> dict:
-    out: dict = {}
-    if "summary" in value:
-        import capo_iotthingsgraph.types.flow_template_summary
-
-        out["summary"] = (
-            capo_iotthingsgraph.types.flow_template_summary.serialize_aws_json_1_1(
-                value["summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateFlowTemplateResponse:
     out: CreateFlowTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("summary") is not None:

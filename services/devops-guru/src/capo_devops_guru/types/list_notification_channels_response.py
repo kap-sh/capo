@@ -17,19 +17,6 @@ class ListNotificationChannelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNotificationChannelsResponse) -> dict:
-    out: dict = {}
-    if "channels" in value:
-        import capo_devops_guru.types.channels
-
-        out["Channels"] = capo_devops_guru.types.channels.serialize_json(
-            value["channels"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListNotificationChannelsResponse:
     out: ListNotificationChannelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Channels") is not None:

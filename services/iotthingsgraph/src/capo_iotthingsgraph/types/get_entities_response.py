@@ -16,19 +16,6 @@ class GetEntitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEntitiesResponse) -> dict:
-    out: dict = {}
-    if "descriptions" in value:
-        import capo_iotthingsgraph.types.entity_descriptions
-
-        out["descriptions"] = (
-            capo_iotthingsgraph.types.entity_descriptions.serialize_aws_json_1_1(
-                value["descriptions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetEntitiesResponse:
     out: GetEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("descriptions") is not None:

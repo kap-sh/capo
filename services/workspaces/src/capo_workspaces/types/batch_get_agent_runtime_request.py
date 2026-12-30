@@ -28,21 +28,6 @@ def serialize_aws_json_1_1(value: BatchGetAgentRuntimeRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchGetAgentRuntimeRequest:
-    out: BatchGetAgentRuntimeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgentRuntimeIds") is not None:
-        import capo_workspaces.types.agent_runtime_lookup_id_list
-
-        out["agent_runtime_ids"] = (
-            capo_workspaces.types.agent_runtime_lookup_id_list.deserialize_aws_json_1_1(
-                data["AgentRuntimeIds"]
-            )
-        )
-    else:
-        out["agent_runtime_ids"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: BatchGetAgentRuntimeRequest) -> dict:
     out: dict = {}
@@ -53,19 +38,4 @@ def serialize_cbor(value: BatchGetAgentRuntimeRequest) -> dict:
             value["agent_runtime_ids"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> BatchGetAgentRuntimeRequest:
-    out: BatchGetAgentRuntimeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgentRuntimeIds") is not None:
-        import capo_workspaces.types.agent_runtime_lookup_id_list
-
-        out["agent_runtime_ids"] = (
-            capo_workspaces.types.agent_runtime_lookup_id_list.deserialize_cbor(
-                data["AgentRuntimeIds"]
-            )
-        )
-    else:
-        out["agent_runtime_ids"] = []
     return out

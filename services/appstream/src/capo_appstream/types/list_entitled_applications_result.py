@@ -19,21 +19,6 @@ class ListEntitledApplicationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEntitledApplicationsResult) -> dict:
-    out: dict = {}
-    if "entitled_applications" in value:
-        import capo_appstream.types.entitled_application_list
-
-        out["EntitledApplications"] = (
-            capo_appstream.types.entitled_application_list.serialize_aws_json_1_1(
-                value["entitled_applications"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListEntitledApplicationsResult:
     out: ListEntitledApplicationsResult = {}  # type: ignore[typeddict-item]
     if data.get("EntitledApplications") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListEntitledApplicationsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListEntitledApplicationsResult) -> dict:
-    out: dict = {}
-    if "entitled_applications" in value:
-        import capo_appstream.types.entitled_application_list
-
-        out["EntitledApplications"] = (
-            capo_appstream.types.entitled_application_list.serialize_cbor(
-                value["entitled_applications"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListEntitledApplicationsResult:
     out: ListEntitledApplicationsResult = {}  # type: ignore[typeddict-item]
     if data.get("EntitledApplications") is not None:

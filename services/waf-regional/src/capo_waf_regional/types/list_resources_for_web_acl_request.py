@@ -29,20 +29,3 @@ def serialize_aws_json_1_1(value: ListResourcesForWebACLRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListResourcesForWebACLRequest:
-    out: ListResourcesForWebACLRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WebACLId") is not None:
-        out["web_acl_id"] = data["WebACLId"]
-    else:
-        out["web_acl_id"] = ""
-    if data.get("ResourceType") is not None:
-        import capo_waf_regional.types.resource_type
-
-        out["resource_type"] = (
-            capo_waf_regional.types.resource_type.deserialize_aws_json_1_1(
-                data["ResourceType"]
-            )
-        )
-    return out

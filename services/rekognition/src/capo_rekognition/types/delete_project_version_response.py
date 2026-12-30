@@ -16,19 +16,6 @@ class DeleteProjectVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteProjectVersionResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_rekognition.types.project_version_status
-
-        out["Status"] = (
-            capo_rekognition.types.project_version_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteProjectVersionResponse:
     out: DeleteProjectVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

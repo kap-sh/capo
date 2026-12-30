@@ -17,12 +17,3 @@ class GetMessagingStreamingConfigurationsRequest(TypedDict, closed=True):
 def serialize_json(value: GetMessagingStreamingConfigurationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMessagingStreamingConfigurationsRequest:
-    out: GetMessagingStreamingConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppInstanceArn") is not None:
-        out["app_instance_arn"] = data["AppInstanceArn"]
-    else:
-        out["app_instance_arn"] = ""
-    return out

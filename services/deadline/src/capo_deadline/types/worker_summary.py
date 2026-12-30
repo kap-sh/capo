@@ -43,43 +43,6 @@ class WorkerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerSummary) -> dict:
-    out: dict = {}
-    out["farmId"] = value["farm_id"]
-    out["fleetId"] = value["fleet_id"]
-    out["workerId"] = value["worker_id"]
-    if "host_properties" in value:
-        import capo_deadline.types.host_properties_response
-
-        out["hostProperties"] = (
-            capo_deadline.types.host_properties_response.serialize_json(
-                value["host_properties"]
-            )
-        )
-    import capo_deadline.types.worker_status
-
-    out["status"] = capo_deadline.types.worker_status.serialize_json(value["status"])
-    if "log" in value:
-        import capo_deadline.types.log_configuration
-
-        out["log"] = capo_deadline.types.log_configuration.serialize_json(value["log"])
-    import capo_deadline.types.created_at
-
-    out["createdAt"] = capo_deadline.types.created_at.serialize_json(
-        value["created_at"]
-    )
-    out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_deadline.types.updated_at
-
-        out["updatedAt"] = capo_deadline.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkerSummary:
     out: WorkerSummary = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:

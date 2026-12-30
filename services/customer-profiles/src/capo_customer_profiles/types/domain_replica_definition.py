@@ -27,25 +27,6 @@ class DomainReplicaDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainReplicaDefinition) -> dict:
-    out: dict = {}
-    out["Region"] = value["region"]
-    out["KmsKey"] = value["kms_key"]
-    if "dead_letter_queue_url" in value:
-        out["DeadLetterQueueUrl"] = value["dead_letter_queue_url"]
-    import capo_customer_profiles.types.timestamp
-
-    out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_customer_profiles.types.timestamp
-
-    out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["last_updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DomainReplicaDefinition:
     out: DomainReplicaDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:

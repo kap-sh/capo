@@ -33,38 +33,3 @@ def serialize_json(value: UpdateAssessmentFrameworkShareRequest) -> dict:
         value["action"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAssessmentFrameworkShareRequest:
-    out: UpdateAssessmentFrameworkShareRequest = {}  # type: ignore[typeddict-item]
-    if data.get("requestId") is not None:
-        out["request_id"] = data["requestId"]
-    else:
-        out["request_id"] = ""
-    if data.get("requestType") is not None:
-        import capo_auditmanager.types.share_request_type
-
-        out["request_type"] = (
-            capo_auditmanager.types.share_request_type.deserialize_json(
-                data["requestType"]
-            )
-        )
-    else:
-        import typing
-
-        out["request_type"] = typing.cast(
-            "capo_auditmanager.types.share_request_type.ShareRequestType", ""
-        )
-    if data.get("action") is not None:
-        import capo_auditmanager.types.share_request_action
-
-        out["action"] = capo_auditmanager.types.share_request_action.deserialize_json(
-            data["action"]
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast(
-            "capo_auditmanager.types.share_request_action.ShareRequestAction", ""
-        )
-    return out

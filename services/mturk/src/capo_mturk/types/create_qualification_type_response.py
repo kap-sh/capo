@@ -16,19 +16,6 @@ class CreateQualificationTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateQualificationTypeResponse) -> dict:
-    out: dict = {}
-    if "qualification_type" in value:
-        import capo_mturk.types.qualification_type
-
-        out["QualificationType"] = (
-            capo_mturk.types.qualification_type.serialize_aws_json_1_1(
-                value["qualification_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateQualificationTypeResponse:
     out: CreateQualificationTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("QualificationType") is not None:

@@ -11,15 +11,6 @@ class GroupMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupMetadata) -> dict:
-    out: dict = {}
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> GroupMetadata:
     out: GroupMetadata = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:

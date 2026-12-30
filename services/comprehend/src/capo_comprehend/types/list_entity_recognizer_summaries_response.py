@@ -19,21 +19,6 @@ class ListEntityRecognizerSummariesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEntityRecognizerSummariesResponse) -> dict:
-    out: dict = {}
-    if "entity_recognizer_summaries_list" in value:
-        import capo_comprehend.types.entity_recognizer_summaries_list
-
-        out["EntityRecognizerSummariesList"] = (
-            capo_comprehend.types.entity_recognizer_summaries_list.serialize_aws_json_1_1(
-                value["entity_recognizer_summaries_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListEntityRecognizerSummariesResponse:
     out: ListEntityRecognizerSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntityRecognizerSummariesList") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListEntityRecognizerSummariesRespons
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListEntityRecognizerSummariesResponse) -> dict:
-    out: dict = {}
-    if "entity_recognizer_summaries_list" in value:
-        import capo_comprehend.types.entity_recognizer_summaries_list
-
-        out["EntityRecognizerSummariesList"] = (
-            capo_comprehend.types.entity_recognizer_summaries_list.serialize_cbor(
-                value["entity_recognizer_summaries_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListEntityRecognizerSummariesResponse:
     out: ListEntityRecognizerSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntityRecognizerSummariesList") is not None:

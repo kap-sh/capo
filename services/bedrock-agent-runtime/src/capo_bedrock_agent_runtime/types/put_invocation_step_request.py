@@ -56,45 +56,6 @@ def serialize_json(value: PutInvocationStepRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutInvocationStepRequest:
-    out: PutInvocationStepRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sessionIdentifier") is not None:
-        out["session_identifier"] = data["sessionIdentifier"]
-    else:
-        out["session_identifier"] = ""
-    if data.get("invocationIdentifier") is not None:
-        out["invocation_identifier"] = data["invocationIdentifier"]
-    else:
-        out["invocation_identifier"] = ""
-    if data.get("invocationStepTime") is not None:
-        import capo_bedrock_agent_runtime.types.date_timestamp
-
-        out["invocation_step_time"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.deserialize_json(
-                data["invocationStepTime"]
-            )
-        )
-    else:
-        import datetime
-
-        out["invocation_step_time"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    if data.get("payload") is not None:
-        import capo_bedrock_agent_runtime.types.invocation_step_payload
-
-        out["payload"] = (
-            capo_bedrock_agent_runtime.types.invocation_step_payload.deserialize_json(
-                data["payload"]
-            )
-        )
-    else:
-        out["payload"] = {"$unknown": {"name": ""}}
-    if data.get("invocationStepId") is not None:
-        out["invocation_step_id"] = data["invocationStepId"]
-    return out
-
-
 def redact_sensitive(value: PutInvocationStepRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:

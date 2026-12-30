@@ -9,9 +9,5 @@ VideoColorRange: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VideoColorRange) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> VideoColorRange:
     return cast(VideoColorRange, data)

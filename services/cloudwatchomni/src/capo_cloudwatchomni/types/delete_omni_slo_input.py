@@ -26,18 +26,3 @@ def serialize_cbor(value: DeleteOmniSloInput) -> dict:
     if "force" in value:
         out["force"] = value["force"]
     return out
-
-
-def deserialize_cbor(data: dict) -> DeleteOmniSloInput:
-    out: DeleteOmniSloInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("sloId") is not None:
-        out["slo_id"] = data["sloId"]
-    else:
-        out["slo_id"] = ""
-    if data.get("force") is not None:
-        out["force"] = data["force"]
-    return out

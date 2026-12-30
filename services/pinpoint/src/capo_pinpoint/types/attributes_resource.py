@@ -19,21 +19,6 @@ class AttributesResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributesResource) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "attribute_type" in value:
-        out["AttributeType"] = value["attribute_type"]
-    if "attributes" in value:
-        import capo_pinpoint.types.list_of__string
-
-        out["Attributes"] = capo_pinpoint.types.list_of__string.serialize_json(
-            value["attributes"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AttributesResource:
     out: AttributesResource = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

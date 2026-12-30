@@ -38,39 +38,6 @@ class ExtensionDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtensionDetails) -> dict:
-    out: dict = {}
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    if "extension_arn" in value:
-        out["ExtensionArn"] = value["extension_arn"]
-    if "extension_name" in value:
-        out["ExtensionName"] = value["extension_name"]
-    if "extension_version" in value:
-        out["ExtensionVersion"] = value["extension_version"]
-    if "status" in value:
-        import capo_sagemaker.types.extension_status
-
-        out["Status"] = capo_sagemaker.types.extension_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "configuration_values" in value:
-        out["ConfigurationValues"] = value["configuration_values"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExtensionDetails:
     out: ExtensionDetails = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:

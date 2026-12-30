@@ -9,13 +9,6 @@ class CodegenJobAsset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodegenJobAsset) -> dict:
-    out: dict = {}
-    if "download_url" in value:
-        out["downloadUrl"] = value["download_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> CodegenJobAsset:
     out: CodegenJobAsset = {}  # type: ignore[typeddict-item]
     if data.get("downloadUrl") is not None:

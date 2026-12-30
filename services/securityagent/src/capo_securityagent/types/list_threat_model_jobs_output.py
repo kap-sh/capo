@@ -19,21 +19,6 @@ class ListThreatModelJobsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListThreatModelJobsOutput) -> dict:
-    out: dict = {}
-    if "threat_model_job_summaries" in value:
-        import capo_securityagent.types.threat_model_job_summary_list
-
-        out["threatModelJobSummaries"] = (
-            capo_securityagent.types.threat_model_job_summary_list.serialize_json(
-                value["threat_model_job_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListThreatModelJobsOutput:
     out: ListThreatModelJobsOutput = {}  # type: ignore[typeddict-item]
     if data.get("threatModelJobSummaries") is not None:

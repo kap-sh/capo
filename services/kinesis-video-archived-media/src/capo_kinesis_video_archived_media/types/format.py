@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kinesisvideoarchivedmedia#Format``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Format: TypeAlias = Literal[
     "JPEG",
@@ -11,7 +11,3 @@ Format: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Format) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Format:
-    return cast(Format, data)

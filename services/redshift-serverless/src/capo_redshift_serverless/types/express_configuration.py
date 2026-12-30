@@ -35,43 +35,6 @@ class ExpressConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpressConfiguration) -> dict:
-    out: dict = {}
-    if "workgroup_arn" in value:
-        out["workgroupArn"] = value["workgroup_arn"]
-    if "workgroup_name" in value:
-        out["workgroupName"] = value["workgroup_name"]
-    if "config_parameters" in value:
-        import capo_redshift_serverless.types.config_parameter_list
-
-        out["configParameters"] = (
-            capo_redshift_serverless.types.config_parameter_list.serialize_aws_json_1_1(
-                value["config_parameters"]
-            )
-        )
-    if "max_capacity" in value:
-        out["maxCapacity"] = value["max_capacity"]
-    if "endpoint" in value:
-        import capo_redshift_serverless.types.endpoint
-
-        out["endpoint"] = (
-            capo_redshift_serverless.types.endpoint.serialize_aws_json_1_1(
-                value["endpoint"]
-            )
-        )
-    if "db_name" in value:
-        out["dbName"] = value["db_name"]
-    if "logging_configuration" in value:
-        import capo_redshift_serverless.types.logging_configuration_status
-
-        out["loggingConfiguration"] = (
-            capo_redshift_serverless.types.logging_configuration_status.serialize_aws_json_1_1(
-                value["logging_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExpressConfiguration:
     out: ExpressConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("workgroupArn") is not None:

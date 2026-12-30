@@ -40,27 +40,6 @@ class GetAnnotationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAnnotationOutput) -> dict:
-    out: dict = {}
-    out["environmentArn"] = value["environment_arn"]
-    out["project"] = value["project"]
-    out["framework"] = value["framework"]
-    out["frameworkVersion"] = value["framework_version"]
-    out["controlId"] = value["control_id"]
-    out["assessmentId"] = value["assessment_id"]
-    out["evidenceId"] = value["evidence_id"]
-    out["evidenceVersion"] = value["evidence_version"]
-    if "notes" in value:
-        out["notes"] = value["notes"]
-    if "created_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAnnotationOutput:
     out: GetAnnotationOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentArn") is not None:

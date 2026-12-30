@@ -14,13 +14,6 @@ class DeleteExperimentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteExperimentResponse) -> dict:
-    out: dict = {}
-    if "experiment_arn" in value:
-        out["ExperimentArn"] = value["experiment_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteExperimentResponse:
     out: DeleteExperimentResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExperimentArn") is not None:

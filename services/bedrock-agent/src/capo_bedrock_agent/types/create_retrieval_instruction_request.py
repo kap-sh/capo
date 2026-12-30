@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agent.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent.types.client_token
     import capo_bedrock_agent.types.kms_key_arn
@@ -55,37 +53,6 @@ def serialize_json(value: CreateRetrievalInstructionRequest) -> dict:
         import capo_bedrock_agent.types.tags_map
 
         out["tags"] = capo_bedrock_agent.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateRetrievalInstructionRequest:
-    out: CreateRetrievalInstructionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("instruction") is not None:
-        import capo_bedrock_agent.types.retrieval_instruction_content
-
-        out["instruction"] = (
-            capo_bedrock_agent.types.retrieval_instruction_content.deserialize_json(
-                data["instruction"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateRetrievalInstructionRequest.instruction required"
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("customerEncryptionKeyArn") is not None:
-        out["customer_encryption_key_arn"] = data["customerEncryptionKeyArn"]
-    if data.get("tags") is not None:
-        import capo_bedrock_agent.types.tags_map
-
-        out["tags"] = capo_bedrock_agent.types.tags_map.deserialize_json(data["tags"])
     return out
 
 

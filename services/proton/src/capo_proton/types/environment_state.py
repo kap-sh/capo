@@ -26,16 +26,6 @@ class EnvironmentState(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EnvironmentState) -> dict:
-    out: dict = {}
-    if "spec" in value:
-        out["spec"] = value["spec"]
-    out["templateName"] = value["template_name"]
-    out["templateMajorVersion"] = value["template_major_version"]
-    out["templateMinorVersion"] = value["template_minor_version"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EnvironmentState:
     out: EnvironmentState = {}  # type: ignore[typeddict-item]
     if data.get("spec") is not None:

@@ -41,36 +41,3 @@ def serialize_json(value: CreateScheduleActionRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> CreateScheduleActionRequest:
-    out: CreateScheduleActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("actionName") is not None:
-        out["action_name"] = data["actionName"]
-    else:
-        out["action_name"] = ""
-    if data.get("startConfiguration") is not None:
-        import capo_elementalinference.types.schedule_action_start_configuration
-
-        out["start_configuration"] = (
-            capo_elementalinference.types.schedule_action_start_configuration.deserialize_json(
-                data["startConfiguration"]
-            )
-        )
-    else:
-        out["start_configuration"] = {"$unknown": {"name": ""}}
-    if data.get("operations") is not None:
-        import capo_elementalinference.types.schedule_action_operations
-
-        out["operations"] = (
-            capo_elementalinference.types.schedule_action_operations.deserialize_json(
-                data["operations"]
-            )
-        )
-    else:
-        out["operations"] = []
-    return out

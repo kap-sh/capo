@@ -33,34 +33,3 @@ def serialize_json(value: FilterParameter) -> dict:
         value["values"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> FilterParameter:
-    out: FilterParameter = {}  # type: ignore[typeddict-item]
-    if data.get("field") is not None:
-        out["field"] = data["field"]
-    else:
-        out["field"] = ""
-    if data.get("operator") is not None:
-        import capo_networkflowmonitor.types.filter_operator
-
-        out["operator"] = (
-            capo_networkflowmonitor.types.filter_operator.deserialize_json(
-                data["operator"]
-            )
-        )
-    else:
-        import typing
-
-        out["operator"] = typing.cast(
-            "capo_networkflowmonitor.types.filter_operator.FilterOperator", ""
-        )
-    if data.get("values") is not None:
-        import capo_networkflowmonitor.types.filter_values
-
-        out["values"] = capo_networkflowmonitor.types.filter_values.deserialize_json(
-            data["values"]
-        )
-    else:
-        out["values"] = []
-    return out

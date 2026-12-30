@@ -20,17 +20,6 @@ def serialize_json(value: ProviderParameterList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> ProviderParameterList:
-    import capo_securityhub.types.provider_parameter
-
-    out: ProviderParameterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_securityhub.types.provider_parameter.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: ProviderParameterList) -> list[Any]:
     import capo_securityhub.types.provider_parameter
 

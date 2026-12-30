@@ -31,20 +31,3 @@ def serialize_json(value: UpdateTriggerRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTriggerRequest:
-    out: UpdateTriggerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("triggerId") is not None:
-        out["trigger_id"] = data["triggerId"]
-    else:
-        out["trigger_id"] = ""
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

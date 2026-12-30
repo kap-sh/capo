@@ -51,58 +51,6 @@ class SigningJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SigningJob) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "source" in value:
-        import capo_signer.types.source
-
-        out["source"] = capo_signer.types.source.serialize_json(value["source"])
-    if "signed_object" in value:
-        import capo_signer.types.signed_object
-
-        out["signedObject"] = capo_signer.types.signed_object.serialize_json(
-            value["signed_object"]
-        )
-    if "signing_material" in value:
-        import capo_signer.types.signing_material
-
-        out["signingMaterial"] = capo_signer.types.signing_material.serialize_json(
-            value["signing_material"]
-        )
-    if "created_at" in value:
-        import capo_signer.types.timestamp
-
-        out["createdAt"] = capo_signer.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "status" in value:
-        import capo_signer.types.signing_status
-
-        out["status"] = capo_signer.types.signing_status.serialize_json(value["status"])
-    out["isRevoked"] = value.get("is_revoked", False)
-    if "profile_name" in value:
-        out["profileName"] = value["profile_name"]
-    if "profile_version" in value:
-        out["profileVersion"] = value["profile_version"]
-    if "platform_id" in value:
-        out["platformId"] = value["platform_id"]
-    if "platform_display_name" in value:
-        out["platformDisplayName"] = value["platform_display_name"]
-    if "signature_expires_at" in value:
-        import capo_signer.types.timestamp
-
-        out["signatureExpiresAt"] = capo_signer.types.timestamp.serialize_json(
-            value["signature_expires_at"]
-        )
-    if "job_owner" in value:
-        out["jobOwner"] = value["job_owner"]
-    if "job_invoker" in value:
-        out["jobInvoker"] = value["job_invoker"]
-    return out
-
-
 def deserialize_json(data: dict) -> SigningJob:
     out: SigningJob = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

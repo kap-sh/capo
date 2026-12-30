@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetTrackRequest) -> dict:
     out: dict = {}
     out["trackName"] = value["track_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetTrackRequest:
-    out: GetTrackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("trackName") is not None:
-        out["track_name"] = data["trackName"]
-    else:
-        out["track_name"] = ""
-    return out

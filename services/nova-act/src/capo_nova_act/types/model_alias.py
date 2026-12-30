@@ -18,15 +18,6 @@ class ModelAlias(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelAlias) -> dict:
-    out: dict = {}
-    out["aliasName"] = value["alias_name"]
-    out["latestModelId"] = value["latest_model_id"]
-    if "resolved_model_id" in value:
-        out["resolvedModelId"] = value["resolved_model_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ModelAlias:
     out: ModelAlias = {}  # type: ignore[typeddict-item]
     if data.get("aliasName") is not None:

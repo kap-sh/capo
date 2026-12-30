@@ -37,42 +37,6 @@ class CreateWorkflowResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateWorkflowResponse) -> dict:
-    out: dict = {}
-    out["WorkflowArn"] = value["workflow_arn"]
-    if "created_at" in value:
-        import capo_mwaa_serverless.types.timestamp_value
-
-        out["CreatedAt"] = (
-            capo_mwaa_serverless.types.timestamp_value.serialize_aws_json_1_0(
-                value["created_at"]
-            )
-        )
-    if "revision_id" in value:
-        out["RevisionId"] = value["revision_id"]
-    if "workflow_status" in value:
-        import capo_mwaa_serverless.types.workflow_status
-
-        out["WorkflowStatus"] = (
-            capo_mwaa_serverless.types.workflow_status.serialize_aws_json_1_0(
-                value["workflow_status"]
-            )
-        )
-    if "workflow_version" in value:
-        out["WorkflowVersion"] = value["workflow_version"]
-    if "is_latest_version" in value:
-        out["IsLatestVersion"] = value["is_latest_version"]
-    if "warnings" in value:
-        import capo_mwaa_serverless.types.warning_messages
-
-        out["Warnings"] = (
-            capo_mwaa_serverless.types.warning_messages.serialize_aws_json_1_0(
-                value["warnings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateWorkflowResponse:
     out: CreateWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowArn") is not None:

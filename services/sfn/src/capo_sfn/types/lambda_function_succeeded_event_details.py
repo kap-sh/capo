@@ -19,21 +19,6 @@ class LambdaFunctionSucceededEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LambdaFunctionSucceededEventDetails) -> dict:
-    out: dict = {}
-    if "output" in value:
-        out["output"] = value["output"]
-    if "output_details" in value:
-        import capo_sfn.types.history_event_execution_data_details
-
-        out["outputDetails"] = (
-            capo_sfn.types.history_event_execution_data_details.serialize_aws_json_1_0(
-                value["output_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionSucceededEventDetails:
     out: LambdaFunctionSucceededEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("output") is not None:

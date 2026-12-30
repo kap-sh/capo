@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: CancelTimerDecisionAttributes) -> dict:
     out: dict = {}
     out["timerId"] = value["timer_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CancelTimerDecisionAttributes:
-    out: CancelTimerDecisionAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("timerId") is not None:
-        out["timer_id"] = data["timerId"]
-    else:
-        out["timer_id"] = ""
-    return out

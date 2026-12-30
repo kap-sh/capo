@@ -16,17 +16,6 @@ class Tags(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Tags) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_api_gateway.types.map_of_string_to_string
-
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Tags:
     out: Tags = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:

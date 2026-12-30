@@ -40,26 +40,3 @@ def serialize_json(value: EnableRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> EnableRequest:
-    out: EnableRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountIds") is not None:
-        import capo_inspector2.types.account_id_set
-
-        out["account_ids"] = capo_inspector2.types.account_id_set.deserialize_json(
-            data["accountIds"]
-        )
-    if data.get("resourceTypes") is not None:
-        import capo_inspector2.types.enable_resource_type_list
-
-        out["resource_types"] = (
-            capo_inspector2.types.enable_resource_type_list.deserialize_json(
-                data["resourceTypes"]
-            )
-        )
-    else:
-        out["resource_types"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

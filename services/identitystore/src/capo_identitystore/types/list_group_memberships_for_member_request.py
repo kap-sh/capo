@@ -36,24 +36,3 @@ def serialize_aws_json_1_1(value: ListGroupMembershipsForMemberRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListGroupMembershipsForMemberRequest:
-    out: ListGroupMembershipsForMemberRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityStoreId") is not None:
-        out["identity_store_id"] = data["IdentityStoreId"]
-    else:
-        out["identity_store_id"] = ""
-    if data.get("MemberId") is not None:
-        import capo_identitystore.types.member_id
-
-        out["member_id"] = capo_identitystore.types.member_id.deserialize_aws_json_1_1(
-            data["MemberId"]
-        )
-    else:
-        out["member_id"] = {"$unknown": {"name": ""}}
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

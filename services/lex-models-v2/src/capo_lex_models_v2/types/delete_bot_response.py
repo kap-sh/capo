@@ -17,19 +17,6 @@ class DeleteBotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBotResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "bot_status" in value:
-        import capo_lex_models_v2.types.bot_status
-
-        out["botStatus"] = capo_lex_models_v2.types.bot_status.serialize_json(
-            value["bot_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteBotResponse:
     out: DeleteBotResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kinesisvideo#APIName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 APIName: TypeAlias = Literal[
     "PUT_MEDIA",
@@ -17,7 +17,3 @@ APIName: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: APIName) -> str:
     return value
-
-
-def deserialize_json(data: str) -> APIName:
-    return cast(APIName, data)

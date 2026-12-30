@@ -40,49 +40,6 @@ class Location(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Location) -> dict:
-    out: dict = {}
-    if "location_code" in value:
-        out["locationCode"] = value["location_code"]
-    if "location_name" in value:
-        out["locationName"] = value["location_name"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "available_port_speeds" in value:
-        import capo_direct_connect.types.available_port_speeds
-
-        out["availablePortSpeeds"] = (
-            capo_direct_connect.types.available_port_speeds.serialize_aws_json_1_1(
-                value["available_port_speeds"]
-            )
-        )
-    if "available_providers" in value:
-        import capo_direct_connect.types.provider_list
-
-        out["availableProviders"] = (
-            capo_direct_connect.types.provider_list.serialize_aws_json_1_1(
-                value["available_providers"]
-            )
-        )
-    if "available_mac_sec_port_speeds" in value:
-        import capo_direct_connect.types.available_mac_sec_port_speeds
-
-        out["availableMacSecPortSpeeds"] = (
-            capo_direct_connect.types.available_mac_sec_port_speeds.serialize_aws_json_1_1(
-                value["available_mac_sec_port_speeds"]
-            )
-        )
-    if "available_billing_modes" in value:
-        import capo_direct_connect.types.available_billing_mode_list
-
-        out["availableBillingModes"] = (
-            capo_direct_connect.types.available_billing_mode_list.serialize_aws_json_1_1(
-                value["available_billing_modes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Location:
     out: Location = {}  # type: ignore[typeddict-item]
     if data.get("locationCode") is not None:
@@ -127,49 +84,6 @@ def deserialize_aws_json_1_1(data: dict) -> Location:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Location) -> dict:
-    out: dict = {}
-    if "location_code" in value:
-        out["locationCode"] = value["location_code"]
-    if "location_name" in value:
-        out["locationName"] = value["location_name"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "available_port_speeds" in value:
-        import capo_direct_connect.types.available_port_speeds
-
-        out["availablePortSpeeds"] = (
-            capo_direct_connect.types.available_port_speeds.serialize_cbor(
-                value["available_port_speeds"]
-            )
-        )
-    if "available_providers" in value:
-        import capo_direct_connect.types.provider_list
-
-        out["availableProviders"] = (
-            capo_direct_connect.types.provider_list.serialize_cbor(
-                value["available_providers"]
-            )
-        )
-    if "available_mac_sec_port_speeds" in value:
-        import capo_direct_connect.types.available_mac_sec_port_speeds
-
-        out["availableMacSecPortSpeeds"] = (
-            capo_direct_connect.types.available_mac_sec_port_speeds.serialize_cbor(
-                value["available_mac_sec_port_speeds"]
-            )
-        )
-    if "available_billing_modes" in value:
-        import capo_direct_connect.types.available_billing_mode_list
-
-        out["availableBillingModes"] = (
-            capo_direct_connect.types.available_billing_mode_list.serialize_cbor(
-                value["available_billing_modes"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Location:
     out: Location = {}  # type: ignore[typeddict-item]
     if data.get("locationCode") is not None:

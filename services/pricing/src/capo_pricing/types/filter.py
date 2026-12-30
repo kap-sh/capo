@@ -28,26 +28,3 @@ def serialize_aws_json_1_1(value: Filter) -> dict:
     out["Field"] = value["field"]
     out["Value"] = value["value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_pricing.types.filter_type
-
-        out["type"] = capo_pricing.types.filter_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_pricing.types.filter_type.FilterType", "")
-    if data.get("Field") is not None:
-        out["field"] = data["Field"]
-    else:
-        out["field"] = ""
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    return out

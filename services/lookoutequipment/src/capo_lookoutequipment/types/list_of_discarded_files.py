@@ -9,15 +9,6 @@ ListOfDiscardedFiles: TypeAlias = list["capo_lookoutequipment.types.s3_object.S3
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListOfDiscardedFiles) -> list:
-    import capo_lookoutequipment.types.s3_object
-
-    out: list = []
-    for item in value:
-        out.append(capo_lookoutequipment.types.s3_object.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> ListOfDiscardedFiles:
     import capo_lookoutequipment.types.s3_object
 

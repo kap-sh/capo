@@ -49,30 +49,3 @@ def serialize_json(value: DetectionRuleFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DetectionRuleFilter:
-    out: DetectionRuleFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_guardduty.types.filter_field_name
-
-        out["name"] = capo_guardduty.types.filter_field_name.deserialize_json(
-            data["name"]
-        )
-    if data.get("values") is not None:
-        import capo_guardduty.types.detection_rule_filter_values
-
-        out["values"] = (
-            capo_guardduty.types.detection_rule_filter_values.deserialize_json(
-                data["values"]
-            )
-        )
-    if data.get("condition") is not None:
-        import capo_guardduty.types.detection_rule_filter_condition
-
-        out["condition"] = (
-            capo_guardduty.types.detection_rule_filter_condition.deserialize_json(
-                data["condition"]
-            )
-        )
-    return out

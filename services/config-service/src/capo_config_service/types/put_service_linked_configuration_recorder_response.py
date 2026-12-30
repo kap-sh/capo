@@ -19,17 +19,6 @@ class PutServiceLinkedConfigurationRecorderResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: PutServiceLinkedConfigurationRecorderResponse,
-) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> PutServiceLinkedConfigurationRecorderResponse:

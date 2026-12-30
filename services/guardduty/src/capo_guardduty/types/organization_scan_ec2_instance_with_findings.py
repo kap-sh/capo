@@ -27,16 +27,3 @@ def serialize_json(value: OrganizationScanEc2InstanceWithFindings) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> OrganizationScanEc2InstanceWithFindings:
-    out: OrganizationScanEc2InstanceWithFindings = {}  # type: ignore[typeddict-item]
-    if data.get("ebsVolumes") is not None:
-        import capo_guardduty.types.organization_ebs_volumes
-
-        out["ebs_volumes"] = (
-            capo_guardduty.types.organization_ebs_volumes.deserialize_json(
-                data["ebsVolumes"]
-            )
-        )
-    return out

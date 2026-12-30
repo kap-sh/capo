@@ -21,9 +21,5 @@ ObservationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObservationType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ObservationType:
     return cast(ObservationType, data)

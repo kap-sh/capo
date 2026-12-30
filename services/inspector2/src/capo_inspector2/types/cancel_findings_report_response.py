@@ -14,12 +14,6 @@ class CancelFindingsReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelFindingsReportResponse) -> dict:
-    out: dict = {}
-    out["reportId"] = value["report_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CancelFindingsReportResponse:
     out: CancelFindingsReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:

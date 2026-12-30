@@ -20,16 +20,3 @@ class GetAvailableModuleVersionRequest(TypedDict, closed=True):
 def serialize_json(value: GetAvailableModuleVersionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAvailableModuleVersionRequest:
-    out: GetAvailableModuleVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("moduleId") is not None:
-        out["module_id"] = data["moduleId"]
-    else:
-        out["module_id"] = ""
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    else:
-        out["version"] = ""
-    return out

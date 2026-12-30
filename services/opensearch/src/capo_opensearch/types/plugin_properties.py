@@ -30,21 +30,6 @@ class PluginProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginProperties) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "class_name" in value:
-        out["ClassName"] = value["class_name"]
-    if "uncompressed_size_in_bytes" in value:
-        out["UncompressedSizeInBytes"] = value["uncompressed_size_in_bytes"]
-    return out
-
-
 def deserialize_json(data: dict) -> PluginProperties:
     out: PluginProperties = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

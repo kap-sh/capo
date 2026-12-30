@@ -19,20 +19,6 @@ class PutPartnerEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPartnerEventsResponse) -> dict:
-    out: dict = {}
-    out["FailedEntryCount"] = value.get("failed_entry_count", 0)
-    if "entries" in value:
-        import capo_cloudwatch_events.types.put_partner_events_result_entry_list
-
-        out["Entries"] = (
-            capo_cloudwatch_events.types.put_partner_events_result_entry_list.serialize_aws_json_1_1(
-                value["entries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutPartnerEventsResponse:
     out: PutPartnerEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedEntryCount") is not None:

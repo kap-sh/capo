@@ -36,45 +36,6 @@ class AdminInitiateAuthResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminInitiateAuthResponse) -> dict:
-    out: dict = {}
-    if "challenge_name" in value:
-        import capo_cognito_identity_provider.types.challenge_name_type
-
-        out["ChallengeName"] = (
-            capo_cognito_identity_provider.types.challenge_name_type.serialize_aws_json_1_1(
-                value["challenge_name"]
-            )
-        )
-    if "session" in value:
-        out["Session"] = value["session"]
-    if "challenge_parameters" in value:
-        import capo_cognito_identity_provider.types.challenge_parameters_type
-
-        out["ChallengeParameters"] = (
-            capo_cognito_identity_provider.types.challenge_parameters_type.serialize_aws_json_1_1(
-                value["challenge_parameters"]
-            )
-        )
-    if "authentication_result" in value:
-        import capo_cognito_identity_provider.types.authentication_result_type
-
-        out["AuthenticationResult"] = (
-            capo_cognito_identity_provider.types.authentication_result_type.serialize_aws_json_1_1(
-                value["authentication_result"]
-            )
-        )
-    if "available_challenges" in value:
-        import capo_cognito_identity_provider.types.available_challenge_list_type
-
-        out["AvailableChallenges"] = (
-            capo_cognito_identity_provider.types.available_challenge_list_type.serialize_aws_json_1_1(
-                value["available_challenges"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AdminInitiateAuthResponse:
     out: AdminInitiateAuthResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChallengeName") is not None:

@@ -18,19 +18,6 @@ class ResourceNotFoundException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceNotFoundException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    import capo_partnercentral_account.types.resource_not_found_exception_reason
-
-    out["Reason"] = (
-        capo_partnercentral_account.types.resource_not_found_exception_reason.serialize_aws_json_1_0(
-            value["reason"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

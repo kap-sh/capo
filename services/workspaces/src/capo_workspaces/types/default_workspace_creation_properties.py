@@ -35,25 +35,6 @@ class DefaultWorkspaceCreationProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DefaultWorkspaceCreationProperties) -> dict:
-    out: dict = {}
-    if "enable_internet_access" in value:
-        out["EnableInternetAccess"] = value["enable_internet_access"]
-    if "default_ou" in value:
-        out["DefaultOu"] = value["default_ou"]
-    if "custom_security_group_id" in value:
-        out["CustomSecurityGroupId"] = value["custom_security_group_id"]
-    if "user_enabled_as_local_administrator" in value:
-        out["UserEnabledAsLocalAdministrator"] = value[
-            "user_enabled_as_local_administrator"
-        ]
-    if "enable_maintenance_mode" in value:
-        out["EnableMaintenanceMode"] = value["enable_maintenance_mode"]
-    if "instance_iam_role_arn" in value:
-        out["InstanceIamRoleArn"] = value["instance_iam_role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DefaultWorkspaceCreationProperties:
     out: DefaultWorkspaceCreationProperties = {}  # type: ignore[typeddict-item]
     if data.get("EnableInternetAccess") is not None:
@@ -74,25 +55,6 @@ def deserialize_aws_json_1_1(data: dict) -> DefaultWorkspaceCreationProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DefaultWorkspaceCreationProperties) -> dict:
-    out: dict = {}
-    if "enable_internet_access" in value:
-        out["EnableInternetAccess"] = value["enable_internet_access"]
-    if "default_ou" in value:
-        out["DefaultOu"] = value["default_ou"]
-    if "custom_security_group_id" in value:
-        out["CustomSecurityGroupId"] = value["custom_security_group_id"]
-    if "user_enabled_as_local_administrator" in value:
-        out["UserEnabledAsLocalAdministrator"] = value[
-            "user_enabled_as_local_administrator"
-        ]
-    if "enable_maintenance_mode" in value:
-        out["EnableMaintenanceMode"] = value["enable_maintenance_mode"]
-    if "instance_iam_role_arn" in value:
-        out["InstanceIamRoleArn"] = value["instance_iam_role_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DefaultWorkspaceCreationProperties:
     out: DefaultWorkspaceCreationProperties = {}  # type: ignore[typeddict-item]
     if data.get("EnableInternetAccess") is not None:

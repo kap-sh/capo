@@ -25,25 +25,6 @@ class PutAutoScalingPolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAutoScalingPolicyOutput) -> dict:
-    out: dict = {}
-    if "cluster_id" in value:
-        out["ClusterId"] = value["cluster_id"]
-    if "instance_group_id" in value:
-        out["InstanceGroupId"] = value["instance_group_id"]
-    if "auto_scaling_policy" in value:
-        import capo_emr.types.auto_scaling_policy_description
-
-        out["AutoScalingPolicy"] = (
-            capo_emr.types.auto_scaling_policy_description.serialize_aws_json_1_1(
-                value["auto_scaling_policy"]
-            )
-        )
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutAutoScalingPolicyOutput:
     out: PutAutoScalingPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("ClusterId") is not None:

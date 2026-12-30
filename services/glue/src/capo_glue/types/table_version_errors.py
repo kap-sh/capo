@@ -11,15 +11,6 @@ TableVersionErrors: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableVersionErrors) -> list:
-    import capo_glue.types.table_version_error
-
-    out: list = []
-    for item in value:
-        out.append(capo_glue.types.table_version_error.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> TableVersionErrors:
     import capo_glue.types.table_version_error
 

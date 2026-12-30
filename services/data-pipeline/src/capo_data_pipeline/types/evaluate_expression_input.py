@@ -25,20 +25,3 @@ def serialize_aws_json_1_1(value: EvaluateExpressionInput) -> dict:
     out["objectId"] = value["object_id"]
     out["expression"] = value["expression"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EvaluateExpressionInput:
-    out: EvaluateExpressionInput = {}  # type: ignore[typeddict-item]
-    if data.get("pipelineId") is not None:
-        out["pipeline_id"] = data["pipelineId"]
-    else:
-        out["pipeline_id"] = ""
-    if data.get("objectId") is not None:
-        out["object_id"] = data["objectId"]
-    else:
-        out["object_id"] = ""
-    if data.get("expression") is not None:
-        out["expression"] = data["expression"]
-    else:
-        out["expression"] = ""
-    return out

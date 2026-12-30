@@ -18,12 +18,3 @@ def serialize_cbor(value: S3ConnectionKey) -> dict:
     out: dict = {}
     out["sourceUri"] = value["source_uri"]
     return out
-
-
-def deserialize_cbor(data: dict) -> S3ConnectionKey:
-    out: S3ConnectionKey = {}  # type: ignore[typeddict-item]
-    if data.get("sourceUri") is not None:
-        out["source_uri"] = data["sourceUri"]
-    else:
-        out["source_uri"] = ""
-    return out

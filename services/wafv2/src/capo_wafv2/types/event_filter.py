@@ -30,28 +30,3 @@ def serialize_aws_json_1_1(value: EventFilter) -> dict:
         value["values"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EventFilter:
-    out: EventFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        import capo_wafv2.types.event_filter_key
-
-        out["name"] = capo_wafv2.types.event_filter_key.deserialize_aws_json_1_1(
-            data["Name"]
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_wafv2.types.event_filter_key.EventFilterKey", ""
-        )
-    if data.get("Values") is not None:
-        import capo_wafv2.types.filter_value_list
-
-        out["values"] = capo_wafv2.types.filter_value_list.deserialize_aws_json_1_1(
-            data["Values"]
-        )
-    else:
-        out["values"] = []
-    return out

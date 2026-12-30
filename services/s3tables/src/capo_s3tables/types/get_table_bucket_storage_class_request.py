@@ -17,12 +17,3 @@ class GetTableBucketStorageClassRequest(TypedDict, closed=True):
 def serialize_json(value: GetTableBucketStorageClassRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTableBucketStorageClassRequest:
-    out: GetTableBucketStorageClassRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tableBucketARN") is not None:
-        out["table_bucket_arn"] = data["tableBucketARN"]
-    else:
-        out["table_bucket_arn"] = ""
-    return out

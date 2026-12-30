@@ -56,41 +56,6 @@ def serialize_json(value: CreateChimeWebhookConfigurationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateChimeWebhookConfigurationRequest:
-    out: CreateChimeWebhookConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WebhookDescription") is not None:
-        out["webhook_description"] = data["WebhookDescription"]
-    else:
-        out["webhook_description"] = ""
-    if data.get("WebhookUrl") is not None:
-        out["webhook_url"] = data["WebhookUrl"]
-    else:
-        out["webhook_url"] = ""
-    if data.get("SnsTopicArns") is not None:
-        import capo_chatbot.types.sns_topic_arn_list
-
-        out["sns_topic_arns"] = capo_chatbot.types.sns_topic_arn_list.deserialize_json(
-            data["SnsTopicArns"]
-        )
-    else:
-        out["sns_topic_arns"] = []
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    else:
-        out["iam_role_arn"] = ""
-    if data.get("ConfigurationName") is not None:
-        out["configuration_name"] = data["ConfigurationName"]
-    else:
-        out["configuration_name"] = ""
-    if data.get("LoggingLevel") is not None:
-        out["logging_level"] = data["LoggingLevel"]
-    if data.get("Tags") is not None:
-        import capo_chatbot.types.tags
-
-        out["tags"] = capo_chatbot.types.tags.deserialize_json(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: CreateChimeWebhookConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "webhook_description" in value:

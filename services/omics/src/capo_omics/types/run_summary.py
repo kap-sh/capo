@@ -23,27 +23,6 @@ class RunSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RunSummary) -> dict:
-    out: dict = {}
-    if "pending_run_count" in value:
-        out["pendingRunCount"] = value["pending_run_count"]
-    if "starting_run_count" in value:
-        out["startingRunCount"] = value["starting_run_count"]
-    if "running_run_count" in value:
-        out["runningRunCount"] = value["running_run_count"]
-    if "stopping_run_count" in value:
-        out["stoppingRunCount"] = value["stopping_run_count"]
-    if "completed_run_count" in value:
-        out["completedRunCount"] = value["completed_run_count"]
-    if "deleted_run_count" in value:
-        out["deletedRunCount"] = value["deleted_run_count"]
-    if "failed_run_count" in value:
-        out["failedRunCount"] = value["failed_run_count"]
-    if "cancelled_run_count" in value:
-        out["cancelledRunCount"] = value["cancelled_run_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> RunSummary:
     out: RunSummary = {}  # type: ignore[typeddict-item]
     if data.get("pendingRunCount") is not None:

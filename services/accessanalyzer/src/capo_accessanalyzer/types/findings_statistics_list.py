@@ -11,15 +11,6 @@ FindingsStatisticsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingsStatisticsList) -> list:
-    import capo_accessanalyzer.types.findings_statistics
-
-    out: list = []
-    for item in value:
-        out.append(capo_accessanalyzer.types.findings_statistics.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FindingsStatisticsList:
     import capo_accessanalyzer.types.findings_statistics
 

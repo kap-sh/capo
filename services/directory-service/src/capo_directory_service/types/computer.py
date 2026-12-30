@@ -24,23 +24,6 @@ class Computer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Computer) -> dict:
-    out: dict = {}
-    if "computer_id" in value:
-        out["ComputerId"] = value["computer_id"]
-    if "computer_name" in value:
-        out["ComputerName"] = value["computer_name"]
-    if "computer_attributes" in value:
-        import capo_directory_service.types.attributes
-
-        out["ComputerAttributes"] = (
-            capo_directory_service.types.attributes.serialize_aws_json_1_1(
-                value["computer_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Computer:
     out: Computer = {}  # type: ignore[typeddict-item]
     if data.get("ComputerId") is not None:
@@ -59,23 +42,6 @@ def deserialize_aws_json_1_1(data: dict) -> Computer:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Computer) -> dict:
-    out: dict = {}
-    if "computer_id" in value:
-        out["ComputerId"] = value["computer_id"]
-    if "computer_name" in value:
-        out["ComputerName"] = value["computer_name"]
-    if "computer_attributes" in value:
-        import capo_directory_service.types.attributes
-
-        out["ComputerAttributes"] = (
-            capo_directory_service.types.attributes.serialize_cbor(
-                value["computer_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Computer:
     out: Computer = {}  # type: ignore[typeddict-item]
     if data.get("ComputerId") is not None:

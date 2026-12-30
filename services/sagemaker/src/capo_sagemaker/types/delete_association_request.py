@@ -27,12 +27,3 @@ def serialize_aws_json_1_1(value: DeleteAssociationRequest) -> dict:
     if "destination_arn" in value:
         out["DestinationArn"] = value["destination_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAssociationRequest:
-    out: DeleteAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceArn") is not None:
-        out["source_arn"] = data["SourceArn"]
-    if data.get("DestinationArn") is not None:
-        out["destination_arn"] = data["DestinationArn"]
-    return out

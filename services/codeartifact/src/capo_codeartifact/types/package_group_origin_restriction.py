@@ -30,37 +30,6 @@ class PackageGroupOriginRestriction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageGroupOriginRestriction) -> dict:
-    out: dict = {}
-    if "mode" in value:
-        import capo_codeartifact.types.package_group_origin_restriction_mode
-
-        out["mode"] = (
-            capo_codeartifact.types.package_group_origin_restriction_mode.serialize_json(
-                value["mode"]
-            )
-        )
-    if "effective_mode" in value:
-        import capo_codeartifact.types.package_group_origin_restriction_mode
-
-        out["effectiveMode"] = (
-            capo_codeartifact.types.package_group_origin_restriction_mode.serialize_json(
-                value["effective_mode"]
-            )
-        )
-    if "inherited_from" in value:
-        import capo_codeartifact.types.package_group_reference
-
-        out["inheritedFrom"] = (
-            capo_codeartifact.types.package_group_reference.serialize_json(
-                value["inherited_from"]
-            )
-        )
-    if "repositories_count" in value:
-        out["repositoriesCount"] = value["repositories_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> PackageGroupOriginRestriction:
     out: PackageGroupOriginRestriction = {}  # type: ignore[typeddict-item]
     if data.get("mode") is not None:

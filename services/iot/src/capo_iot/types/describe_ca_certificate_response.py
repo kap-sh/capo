@@ -21,25 +21,6 @@ class DescribeCACertificateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeCACertificateResponse) -> dict:
-    out: dict = {}
-    if "certificate_description" in value:
-        import capo_iot.types.ca_certificate_description
-
-        out["certificateDescription"] = (
-            capo_iot.types.ca_certificate_description.serialize_json(
-                value["certificate_description"]
-            )
-        )
-    if "registration_config" in value:
-        import capo_iot.types.registration_config
-
-        out["registrationConfig"] = capo_iot.types.registration_config.serialize_json(
-            value["registration_config"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeCACertificateResponse:
     out: DescribeCACertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificateDescription") is not None:

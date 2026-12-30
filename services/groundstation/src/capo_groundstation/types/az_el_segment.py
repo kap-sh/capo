@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_groundstation.errors import DeserializationError
-
 if TYPE_CHECKING:
     import datetime
 
@@ -40,39 +38,4 @@ def serialize_json(value: AzElSegment) -> dict:
     out["azElList"] = capo_groundstation.types.time_az_el_list.serialize_json(
         value["az_el_list"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> AzElSegment:
-    out: AzElSegment = {}  # type: ignore[typeddict-item]
-    if data.get("referenceEpoch") is not None:
-        import datetime
-
-        out["reference_epoch"] = datetime.datetime.fromisoformat(
-            data["referenceEpoch"].replace("Z", "+00:00")
-        )
-    else:
-        import datetime
-
-        out["reference_epoch"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    if data.get("validTimeRange") is not None:
-        import capo_groundstation.types.iso8601_time_range
-
-        out["valid_time_range"] = (
-            capo_groundstation.types.iso8601_time_range.deserialize_json(
-                data["validTimeRange"]
-            )
-        )
-    else:
-        raise DeserializationError("AzElSegment.valid_time_range required")
-    if data.get("azElList") is not None:
-        import capo_groundstation.types.time_az_el_list
-
-        out["az_el_list"] = capo_groundstation.types.time_az_el_list.deserialize_json(
-            data["azElList"]
-        )
-    else:
-        out["az_el_list"] = []
     return out

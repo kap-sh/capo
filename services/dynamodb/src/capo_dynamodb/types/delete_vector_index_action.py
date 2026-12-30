@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteVectorIndexAction) -> dict:
     out: dict = {}
     out["IndexName"] = value["index_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteVectorIndexAction:
-    out: DeleteVectorIndexAction = {}  # type: ignore[typeddict-item]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    return out

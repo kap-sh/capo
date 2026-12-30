@@ -19,21 +19,6 @@ class ParticipatingResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipatingResource) -> dict:
-    out: dict = {}
-    if "participating_resource_id" in value:
-        import capo_drs.types.participating_resource_id
-
-        out["participatingResourceID"] = (
-            capo_drs.types.participating_resource_id.serialize_json(
-                value["participating_resource_id"]
-            )
-        )
-    if "launch_status" in value:
-        out["launchStatus"] = value["launch_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> ParticipatingResource:
     out: ParticipatingResource = {}  # type: ignore[typeddict-item]
     if data.get("participatingResourceID") is not None:

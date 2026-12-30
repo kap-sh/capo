@@ -25,24 +25,6 @@ class AddressAttribute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AddressAttribute, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "public_ip" in value:
-        pairs.append((f"{key_prefix}PublicIp", str(value["public_ip"])))
-    if "allocation_id" in value:
-        pairs.append((f"{key_prefix}AllocationId", str(value["allocation_id"])))
-    if "ptr_record" in value:
-        pairs.append((f"{key_prefix}PtrRecord", str(value["ptr_record"])))
-    if "ptr_record_update" in value:
-        import capo_ec2.types.ptr_update_status
-
-        capo_ec2.types.ptr_update_status.serialize_ec2_query(
-            value["ptr_record_update"], pairs, f"{key_prefix}PtrRecordUpdate"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AddressAttribute:
     out: AddressAttribute = {}  # type: ignore[typeddict-item]
     child_public_ip = el.find("publicIp")

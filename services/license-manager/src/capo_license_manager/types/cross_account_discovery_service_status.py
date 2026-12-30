@@ -14,13 +14,6 @@ class CrossAccountDiscoveryServiceStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CrossAccountDiscoveryServiceStatus) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CrossAccountDiscoveryServiceStatus:
     out: CrossAccountDiscoveryServiceStatus = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -19,25 +19,6 @@ class CurrentMetricResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CurrentMetricResult) -> dict:
-    out: dict = {}
-    if "dimensions" in value:
-        import capo_connect.types.dimensions
-
-        out["Dimensions"] = capo_connect.types.dimensions.serialize_json(
-            value["dimensions"]
-        )
-    if "collections" in value:
-        import capo_connect.types.current_metric_data_collections
-
-        out["Collections"] = (
-            capo_connect.types.current_metric_data_collections.serialize_json(
-                value["collections"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CurrentMetricResult:
     out: CurrentMetricResult = {}  # type: ignore[typeddict-item]
     if data.get("Dimensions") is not None:

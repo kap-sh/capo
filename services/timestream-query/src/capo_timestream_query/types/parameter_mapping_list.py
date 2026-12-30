@@ -11,17 +11,6 @@ ParameterMappingList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ParameterMappingList) -> list:
-    import capo_timestream_query.types.parameter_mapping
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_timestream_query.types.parameter_mapping.serialize_aws_json_1_0(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> ParameterMappingList:
     import capo_timestream_query.types.parameter_mapping
 

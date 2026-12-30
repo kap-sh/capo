@@ -31,39 +31,6 @@ class GetAbuseReportStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAbuseReportStatusResponse) -> dict:
-    out: dict = {}
-    out["reportId"] = value["report_id"]
-    if "correlation_id" in value:
-        out["correlationId"] = value["correlation_id"]
-    import capo_abuse_signal.types.report_submission_status
-
-    out["status"] = capo_abuse_signal.types.report_submission_status.serialize_json(
-        value["status"]
-    )
-    out["description"] = value["description"]
-    if "reason_code" in value:
-        import capo_abuse_signal.types.reason_code
-
-        out["reasonCode"] = capo_abuse_signal.types.reason_code.serialize_json(
-            value["reason_code"]
-        )
-    import capo_abuse_signal.types._prelude.timestamp
-
-    out["submittedAt"] = capo_abuse_signal.types._prelude.timestamp.serialize_json(
-        value["submitted_at"]
-    )
-    if "last_updated_at" in value:
-        import capo_abuse_signal.types._prelude.timestamp
-
-        out["lastUpdatedAt"] = (
-            capo_abuse_signal.types._prelude.timestamp.serialize_json(
-                value["last_updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAbuseReportStatusResponse:
     out: GetAbuseReportStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:

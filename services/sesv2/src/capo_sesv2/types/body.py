@@ -27,16 +27,3 @@ def serialize_json(value: Body) -> dict:
 
         out["Html"] = capo_sesv2.types.content.serialize_json(value["html"])
     return out
-
-
-def deserialize_json(data: dict) -> Body:
-    out: Body = {}  # type: ignore[typeddict-item]
-    if data.get("Text") is not None:
-        import capo_sesv2.types.content
-
-        out["text"] = capo_sesv2.types.content.deserialize_json(data["Text"])
-    if data.get("Html") is not None:
-        import capo_sesv2.types.content
-
-        out["html"] = capo_sesv2.types.content.deserialize_json(data["Html"])
-    return out

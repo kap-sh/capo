@@ -16,19 +16,6 @@ class MaintenanceSchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MaintenanceSchedule) -> dict:
-    out: dict = {}
-    if "start_time" in value:
-        import capo_m2.types.timestamp
-
-        out["startTime"] = capo_m2.types.timestamp.serialize_json(value["start_time"])
-    if "end_time" in value:
-        import capo_m2.types.timestamp
-
-        out["endTime"] = capo_m2.types.timestamp.serialize_json(value["end_time"])
-    return out
-
-
 def deserialize_json(data: dict) -> MaintenanceSchedule:
     out: MaintenanceSchedule = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:

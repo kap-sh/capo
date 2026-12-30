@@ -21,14 +21,6 @@ class MppPaymentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MppPaymentOutput) -> dict:
-    out: dict = {}
-    out["version"] = value["version"]
-    out["selectedPaymentId"] = value["selected_payment_id"]
-    out["paymentCredential"] = value["payment_credential"]
-    return out
-
-
 def deserialize_json(data: dict) -> MppPaymentOutput:
     out: MppPaymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:

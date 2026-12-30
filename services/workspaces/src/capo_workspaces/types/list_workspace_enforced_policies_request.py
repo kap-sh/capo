@@ -35,23 +35,6 @@ def serialize_aws_json_1_1(value: ListWorkspaceEnforcedPoliciesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListWorkspaceEnforcedPoliciesRequest:
-    out: ListWorkspaceEnforcedPoliciesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Owner") is not None:
-        import capo_workspaces.types.resource_owner_type
-
-        out["owner"] = (
-            capo_workspaces.types.resource_owner_type.deserialize_aws_json_1_1(
-                data["Owner"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListWorkspaceEnforcedPoliciesRequest) -> dict:
     out: dict = {}
@@ -65,19 +48,4 @@ def serialize_cbor(value: ListWorkspaceEnforcedPoliciesRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListWorkspaceEnforcedPoliciesRequest:
-    out: ListWorkspaceEnforcedPoliciesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Owner") is not None:
-        import capo_workspaces.types.resource_owner_type
-
-        out["owner"] = capo_workspaces.types.resource_owner_type.deserialize_cbor(
-            data["Owner"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

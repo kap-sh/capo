@@ -29,28 +29,6 @@ class ConnectionItem(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionItem) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_assurance.types.connection_item_kind
-
-    out["kind"] = capo_assurance.types.connection_item_kind.serialize_cbor(
-        value["kind"]
-    )
-    out["name"] = value["name"]
-    if "url" in value:
-        out["url"] = value["url"]
-    if "size_bytes" in value:
-        out["sizeBytes"] = value["size_bytes"]
-    if "updated_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["updatedAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConnectionItem:
     out: ConnectionItem = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

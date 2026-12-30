@@ -11,15 +11,6 @@ QuestionMetrics: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuestionMetrics) -> list:
-    import capo_wellarchitected.types.question_metric
-
-    out: list = []
-    for item in value:
-        out.append(capo_wellarchitected.types.question_metric.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> QuestionMetrics:
     import capo_wellarchitected.types.question_metric
 

@@ -15,19 +15,6 @@ class VerifyOTPMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerifyOTPMessageResponse) -> dict:
-    out: dict = {}
-    if "verification_response" in value:
-        import capo_pinpoint.types.verification_response
-
-        out["VerificationResponse"] = (
-            capo_pinpoint.types.verification_response.serialize_json(
-                value["verification_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VerifyOTPMessageResponse:
     out: VerifyOTPMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("VerificationResponse") is not None:

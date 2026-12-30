@@ -22,16 +22,3 @@ def serialize_json(value: GetMinuteUsageRequest) -> dict:
     out["month"] = value["month"]
     out["year"] = value["year"]
     return out
-
-
-def deserialize_json(data: dict) -> GetMinuteUsageRequest:
-    out: GetMinuteUsageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("month") is not None:
-        out["month"] = data["month"]
-    else:
-        out["month"] = 0
-    if data.get("year") is not None:
-        out["year"] = data["year"]
-    else:
-        out["year"] = 0
-    return out

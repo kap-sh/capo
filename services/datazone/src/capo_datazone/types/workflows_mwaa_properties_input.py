@@ -14,10 +14,3 @@ def serialize_json(value: WorkflowsMwaaPropertiesInput) -> dict:
     if "mwaa_environment_name" in value:
         out["mwaaEnvironmentName"] = value["mwaa_environment_name"]
     return out
-
-
-def deserialize_json(data: dict) -> WorkflowsMwaaPropertiesInput:
-    out: WorkflowsMwaaPropertiesInput = {}  # type: ignore[typeddict-item]
-    if data.get("mwaaEnvironmentName") is not None:
-        out["mwaa_environment_name"] = data["mwaaEnvironmentName"]
-    return out

@@ -60,48 +60,6 @@ def serialize_json(value: EmvEncryptionAttributes) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EmvEncryptionAttributes:
-    out: EmvEncryptionAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("MajorKeyDerivationMode") is not None:
-        import capo_payment_cryptography_data.types.emv_major_key_derivation_mode
-
-        out["major_key_derivation_mode"] = (
-            capo_payment_cryptography_data.types.emv_major_key_derivation_mode.deserialize_json(
-                data["MajorKeyDerivationMode"]
-            )
-        )
-    else:
-        import typing
-
-        out["major_key_derivation_mode"] = typing.cast(
-            "capo_payment_cryptography_data.types.emv_major_key_derivation_mode.EmvMajorKeyDerivationMode",
-            "",
-        )
-    if data.get("PrimaryAccountNumber") is not None:
-        out["primary_account_number"] = data["PrimaryAccountNumber"]
-    else:
-        out["primary_account_number"] = ""
-    if data.get("PanSequenceNumber") is not None:
-        out["pan_sequence_number"] = data["PanSequenceNumber"]
-    else:
-        out["pan_sequence_number"] = ""
-    if data.get("SessionDerivationData") is not None:
-        out["session_derivation_data"] = data["SessionDerivationData"]
-    else:
-        out["session_derivation_data"] = ""
-    if data.get("Mode") is not None:
-        import capo_payment_cryptography_data.types.emv_encryption_mode
-
-        out["mode"] = (
-            capo_payment_cryptography_data.types.emv_encryption_mode.deserialize_json(
-                data["Mode"]
-            )
-        )
-    if data.get("InitializationVector") is not None:
-        out["initialization_vector"] = data["InitializationVector"]
-    return out
-
-
 def redact_sensitive(value: EmvEncryptionAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:

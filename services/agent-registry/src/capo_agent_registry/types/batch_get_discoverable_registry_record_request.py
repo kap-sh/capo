@@ -26,18 +26,3 @@ def serialize_json(value: BatchGetDiscoverableRegistryRecordRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetDiscoverableRegistryRecordRequest:
-    out: BatchGetDiscoverableRegistryRecordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("entries") is not None:
-        import capo_agent_registry.types.registry_records_entry_list
-
-        out["entries"] = (
-            capo_agent_registry.types.registry_records_entry_list.deserialize_json(
-                data["entries"]
-            )
-        )
-    else:
-        out["entries"] = []
-    return out

@@ -11,15 +11,6 @@ FailedAccountList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedAccountList) -> list:
-    import capo_wellarchitected.types.failed_account
-
-    out: list = []
-    for item in value:
-        out.append(capo_wellarchitected.types.failed_account.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FailedAccountList:
     import capo_wellarchitected.types.failed_account
 

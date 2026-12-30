@@ -24,27 +24,6 @@ class CredentialSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialSummary) -> dict:
-    out: dict = {}
-    if "seen_at" in value:
-        import capo_rolesanywhere._protocol.serialize
-
-        out["seenAt"] = capo_rolesanywhere._protocol.serialize.fmt_date_time(
-            value["seen_at"]
-        )
-    if "serial_number" in value:
-        out["serialNumber"] = value["serial_number"]
-    if "issuer" in value:
-        out["issuer"] = value["issuer"]
-    if "enabled" in value:
-        out["enabled"] = value["enabled"]
-    if "x509_certificate_data" in value:
-        out["x509CertificateData"] = value["x509_certificate_data"]
-    if "failed" in value:
-        out["failed"] = value["failed"]
-    return out
-
-
 def deserialize_json(data: dict) -> CredentialSummary:
     out: CredentialSummary = {}  # type: ignore[typeddict-item]
     if data.get("seenAt") is not None:

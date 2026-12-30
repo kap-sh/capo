@@ -20,15 +20,6 @@ class BatchDeleteEvaluationJobError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteEvaluationJobError) -> dict:
-    out: dict = {}
-    out["jobIdentifier"] = value["job_identifier"]
-    out["code"] = value["code"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDeleteEvaluationJobError:
     out: BatchDeleteEvaluationJobError = {}  # type: ignore[typeddict-item]
     if data.get("jobIdentifier") is not None:

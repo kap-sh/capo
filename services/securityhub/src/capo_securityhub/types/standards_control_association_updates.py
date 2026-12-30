@@ -22,18 +22,3 @@ def serialize_json(value: StandardsControlAssociationUpdates) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> StandardsControlAssociationUpdates:
-    import capo_securityhub.types.standards_control_association_update
-
-    out: StandardsControlAssociationUpdates = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_securityhub.types.standards_control_association_update.deserialize_json(
-                item
-            )
-        )
-    return out

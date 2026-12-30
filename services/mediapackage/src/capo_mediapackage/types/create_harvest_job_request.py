@@ -39,22 +39,3 @@ def serialize_json(value: CreateHarvestJobRequest) -> dict:
     if "start_time" in value:
         out["startTime"] = value["start_time"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateHarvestJobRequest:
-    out: CreateHarvestJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("endTime") is not None:
-        out["end_time"] = data["endTime"]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("originEndpointId") is not None:
-        out["origin_endpoint_id"] = data["originEndpointId"]
-    if data.get("s3Destination") is not None:
-        import capo_mediapackage.types.s3_destination
-
-        out["s3_destination"] = capo_mediapackage.types.s3_destination.deserialize_json(
-            data["s3Destination"]
-        )
-    if data.get("startTime") is not None:
-        out["start_time"] = data["startTime"]
-    return out

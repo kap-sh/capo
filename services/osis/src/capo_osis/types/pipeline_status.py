@@ -17,9 +17,5 @@ PipelineStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PipelineStatus:
     return cast(PipelineStatus, data)

@@ -19,29 +19,6 @@ class OFIModelPerformance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OFIModelPerformance) -> dict:
-    out: dict = {}
-    if "auc" in value:
-        out["auc"] = (
-            "NaN"
-            if value["auc"] != value["auc"]
-            else "Infinity"
-            if value["auc"] == float("inf")
-            else "-Infinity"
-            if value["auc"] == float("-inf")
-            else value["auc"]
-        )
-    if "uncertainty_range" in value:
-        import capo_frauddetector.types.uncertainty_range
-
-        out["uncertaintyRange"] = (
-            capo_frauddetector.types.uncertainty_range.serialize_aws_json_1_1(
-                value["uncertainty_range"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OFIModelPerformance:
     out: OFIModelPerformance = {}  # type: ignore[typeddict-item]
     if data.get("auc") is not None:

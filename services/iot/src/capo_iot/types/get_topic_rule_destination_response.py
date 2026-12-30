@@ -16,19 +16,6 @@ class GetTopicRuleDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTopicRuleDestinationResponse) -> dict:
-    out: dict = {}
-    if "topic_rule_destination" in value:
-        import capo_iot.types.topic_rule_destination
-
-        out["topicRuleDestination"] = (
-            capo_iot.types.topic_rule_destination.serialize_json(
-                value["topic_rule_destination"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTopicRuleDestinationResponse:
     out: GetTopicRuleDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("topicRuleDestination") is not None:

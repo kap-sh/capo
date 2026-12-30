@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotsitewise#TraversalDirection``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TraversalDirection: TypeAlias = Literal[
     "PARENT",
@@ -11,7 +11,3 @@ TraversalDirection: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TraversalDirection) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TraversalDirection:
-    return cast(TraversalDirection, data)

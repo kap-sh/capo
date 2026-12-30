@@ -41,39 +41,6 @@ class GetCloudConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCloudConnectorResponse) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    import capo_iot_managed_integrations.types.endpoint_config
-
-    out["EndpointConfig"] = (
-        capo_iot_managed_integrations.types.endpoint_config.serialize_json(
-            value["endpoint_config"]
-        )
-    )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "endpoint_type" in value:
-        import capo_iot_managed_integrations.types.endpoint_type
-
-        out["EndpointType"] = (
-            capo_iot_managed_integrations.types.endpoint_type.serialize_json(
-                value["endpoint_type"]
-            )
-        )
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "type" in value:
-        import capo_iot_managed_integrations.types.cloud_connector_type
-
-        out["Type"] = (
-            capo_iot_managed_integrations.types.cloud_connector_type.serialize_json(
-                value["type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCloudConnectorResponse:
     out: GetCloudConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

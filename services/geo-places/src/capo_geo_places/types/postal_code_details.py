@@ -30,37 +30,6 @@ class PostalCodeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostalCodeDetails) -> dict:
-    out: dict = {}
-    if "postal_code" in value:
-        out["PostalCode"] = value["postal_code"]
-    if "postal_authority" in value:
-        import capo_geo_places.types.postal_authority
-
-        out["PostalAuthority"] = capo_geo_places.types.postal_authority.serialize_json(
-            value["postal_authority"]
-        )
-    if "postal_code_type" in value:
-        import capo_geo_places.types.postal_code_type
-
-        out["PostalCodeType"] = capo_geo_places.types.postal_code_type.serialize_json(
-            value["postal_code_type"]
-        )
-    if "usps_zip" in value:
-        import capo_geo_places.types.usps_zip
-
-        out["UspsZip"] = capo_geo_places.types.usps_zip.serialize_json(
-            value["usps_zip"]
-        )
-    if "usps_zip_plus4" in value:
-        import capo_geo_places.types.usps_zip_plus4
-
-        out["UspsZipPlus4"] = capo_geo_places.types.usps_zip_plus4.serialize_json(
-            value["usps_zip_plus4"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PostalCodeDetails:
     out: PostalCodeDetails = {}  # type: ignore[typeddict-item]
     if data.get("PostalCode") is not None:

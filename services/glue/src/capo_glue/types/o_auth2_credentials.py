@@ -40,21 +40,6 @@ def serialize_aws_json_1_1(value: OAuth2Credentials) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OAuth2Credentials:
-    out: OAuth2Credentials = {}  # type: ignore[typeddict-item]
-    if data.get("UserManagedClientApplicationClientSecret") is not None:
-        out["user_managed_client_application_client_secret"] = data[
-            "UserManagedClientApplicationClientSecret"
-        ]
-    if data.get("AccessToken") is not None:
-        out["access_token"] = data["AccessToken"]
-    if data.get("RefreshToken") is not None:
-        out["refresh_token"] = data["RefreshToken"]
-    if data.get("JwtToken") is not None:
-        out["jwt_token"] = data["JwtToken"]
-    return out
-
-
 def redact_sensitive(value: OAuth2Credentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_managed_client_application_client_secret" in value:

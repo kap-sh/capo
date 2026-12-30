@@ -21,10 +21,3 @@ def serialize_json(value: RecordVisibilityConfigurationDelete) -> dict:
     if "revision" in value:
         out["revision"] = value["revision"]
     return out
-
-
-def deserialize_json(data: dict) -> RecordVisibilityConfigurationDelete:
-    out: RecordVisibilityConfigurationDelete = {}  # type: ignore[typeddict-item]
-    if data.get("revision") is not None:
-        out["revision"] = data["revision"]
-    return out

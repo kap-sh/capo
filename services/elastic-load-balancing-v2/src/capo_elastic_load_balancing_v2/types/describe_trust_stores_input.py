@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing_v2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.marker
     import capo_elastic_load_balancing_v2.types.page_size
@@ -49,32 +47,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
     if "page_size" in value:
         pairs.append((f"{key_prefix}PageSize", str(value["page_size"])))
-
-
-def deserialize_query(el: Element) -> DescribeTrustStoresInput:
-    out: DescribeTrustStoresInput = {}  # type: ignore[typeddict-item]
-    child_trust_store_arns = el.find("TrustStoreArns")
-    if child_trust_store_arns is not None:
-        import capo_elastic_load_balancing_v2.types.trust_store_arns
-
-        out["trust_store_arns"] = (
-            capo_elastic_load_balancing_v2.types.trust_store_arns.deserialize_query(
-                child_trust_store_arns
-            )
-        )
-    child_names = el.find("Names")
-    if child_names is not None:
-        import capo_elastic_load_balancing_v2.types.trust_store_names
-
-        out["names"] = (
-            capo_elastic_load_balancing_v2.types.trust_store_names.deserialize_query(
-                child_names
-            )
-        )
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_page_size = el.find("PageSize")
-    if child_page_size is not None:
-        out["page_size"] = int(child_page_size.text or "")
-    return out

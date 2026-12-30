@@ -8,11 +8,6 @@ class DeleteFrameworkOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteFrameworkOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteFrameworkOutput:
     out: DeleteFrameworkOutput = {}  # type: ignore[typeddict-item]
     return out

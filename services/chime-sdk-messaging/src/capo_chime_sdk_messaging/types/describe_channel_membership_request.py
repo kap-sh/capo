@@ -26,18 +26,3 @@ class DescribeChannelMembershipRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeChannelMembershipRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeChannelMembershipRequest:
-    out: DescribeChannelMembershipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelArn") is not None:
-        out["channel_arn"] = data["ChannelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("MemberArn") is not None:
-        out["member_arn"] = data["MemberArn"]
-    else:
-        out["member_arn"] = ""
-    if data.get("SubChannelId") is not None:
-        out["sub_channel_id"] = data["SubChannelId"]
-    return out

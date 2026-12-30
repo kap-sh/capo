@@ -11,15 +11,6 @@ MatchedPolicyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchedPolicyList) -> list:
-    import capo_iam_toolbox.types.matched_policy
-
-    out: list = []
-    for item in value:
-        out.append(capo_iam_toolbox.types.matched_policy.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> MatchedPolicyList:
     import capo_iam_toolbox.types.matched_policy
 

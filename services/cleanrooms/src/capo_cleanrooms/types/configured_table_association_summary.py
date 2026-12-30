@@ -39,35 +39,6 @@ class ConfiguredTableAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfiguredTableAssociationSummary) -> dict:
-    out: dict = {}
-    out["configuredTableId"] = value["configured_table_id"]
-    out["membershipId"] = value["membership_id"]
-    out["membershipArn"] = value["membership_arn"]
-    out["name"] = value["name"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    if "analysis_rule_types" in value:
-        import capo_cleanrooms.types.configured_table_association_analysis_rule_type_list
-
-        out["analysisRuleTypes"] = (
-            capo_cleanrooms.types.configured_table_association_analysis_rule_type_list.serialize_json(
-                value["analysis_rule_types"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfiguredTableAssociationSummary:
     out: ConfiguredTableAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("configuredTableId") is not None:

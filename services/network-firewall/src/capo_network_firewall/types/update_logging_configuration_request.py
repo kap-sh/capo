@@ -57,33 +57,6 @@ def serialize_aws_json_1_0(value: UpdateLoggingConfigurationRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateLoggingConfigurationRequest:
-    out: UpdateLoggingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("FirewallType") is not None:
-        import capo_network_firewall.types.firewall_type
-
-        out["firewall_type"] = (
-            capo_network_firewall.types.firewall_type.deserialize_aws_json_1_0(
-                data["FirewallType"]
-            )
-        )
-    if data.get("LoggingConfiguration") is not None:
-        import capo_network_firewall.types.logging_configuration
-
-        out["logging_configuration"] = (
-            capo_network_firewall.types.logging_configuration.deserialize_aws_json_1_0(
-                data["LoggingConfiguration"]
-            )
-        )
-    if data.get("EnableMonitoringDashboard") is not None:
-        out["enable_monitoring_dashboard"] = data["EnableMonitoringDashboard"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateLoggingConfigurationRequest) -> dict:
     out: dict = {}
@@ -107,31 +80,4 @@ def serialize_cbor(value: UpdateLoggingConfigurationRequest) -> dict:
         )
     if "enable_monitoring_dashboard" in value:
         out["EnableMonitoringDashboard"] = value["enable_monitoring_dashboard"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateLoggingConfigurationRequest:
-    out: UpdateLoggingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("FirewallType") is not None:
-        import capo_network_firewall.types.firewall_type
-
-        out["firewall_type"] = (
-            capo_network_firewall.types.firewall_type.deserialize_cbor(
-                data["FirewallType"]
-            )
-        )
-    if data.get("LoggingConfiguration") is not None:
-        import capo_network_firewall.types.logging_configuration
-
-        out["logging_configuration"] = (
-            capo_network_firewall.types.logging_configuration.deserialize_cbor(
-                data["LoggingConfiguration"]
-            )
-        )
-    if data.get("EnableMonitoringDashboard") is not None:
-        out["enable_monitoring_dashboard"] = data["EnableMonitoringDashboard"]
     return out

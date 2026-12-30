@@ -31,20 +31,3 @@ def serialize_json(value: UpdateDataLakeRequest) -> dict:
     if "meta_store_manager_role_arn" in value:
         out["metaStoreManagerRoleArn"] = value["meta_store_manager_role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDataLakeRequest:
-    out: UpdateDataLakeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configurations") is not None:
-        import capo_securitylake.types.data_lake_configuration_list
-
-        out["configurations"] = (
-            capo_securitylake.types.data_lake_configuration_list.deserialize_json(
-                data["configurations"]
-            )
-        )
-    else:
-        out["configurations"] = []
-    if data.get("metaStoreManagerRoleArn") is not None:
-        out["meta_store_manager_role_arn"] = data["metaStoreManagerRoleArn"]
-    return out

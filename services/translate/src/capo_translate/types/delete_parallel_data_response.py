@@ -17,21 +17,6 @@ class DeleteParallelDataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteParallelDataResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_translate.types.parallel_data_status
-
-        out["Status"] = (
-            capo_translate.types.parallel_data_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteParallelDataResponse:
     out: DeleteParallelDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -48,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteParallelDataResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteParallelDataResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_translate.types.parallel_data_status
-
-        out["Status"] = capo_translate.types.parallel_data_status.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteParallelDataResponse:
     out: DeleteParallelDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: GetDbServerInput) -> dict:
     out["cloudExadataInfrastructureId"] = value["cloud_exadata_infrastructure_id"]
     out["dbServerId"] = value["db_server_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetDbServerInput:
-    out: GetDbServerInput = {}  # type: ignore[typeddict-item]
-    if data.get("cloudExadataInfrastructureId") is not None:
-        out["cloud_exadata_infrastructure_id"] = data["cloudExadataInfrastructureId"]
-    else:
-        out["cloud_exadata_infrastructure_id"] = ""
-    if data.get("dbServerId") is not None:
-        out["db_server_id"] = data["dbServerId"]
-    else:
-        out["db_server_id"] = ""
-    return out

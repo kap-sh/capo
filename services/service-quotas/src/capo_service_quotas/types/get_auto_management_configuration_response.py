@@ -30,43 +30,6 @@ class GetAutoManagementConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAutoManagementConfigurationResponse) -> dict:
-    out: dict = {}
-    if "opt_in_level" in value:
-        import capo_service_quotas.types.opt_in_level
-
-        out["OptInLevel"] = (
-            capo_service_quotas.types.opt_in_level.serialize_aws_json_1_1(
-                value["opt_in_level"]
-            )
-        )
-    if "opt_in_type" in value:
-        import capo_service_quotas.types.opt_in_type
-
-        out["OptInType"] = capo_service_quotas.types.opt_in_type.serialize_aws_json_1_1(
-            value["opt_in_type"]
-        )
-    if "notification_arn" in value:
-        out["NotificationArn"] = value["notification_arn"]
-    if "opt_in_status" in value:
-        import capo_service_quotas.types.opt_in_status
-
-        out["OptInStatus"] = (
-            capo_service_quotas.types.opt_in_status.serialize_aws_json_1_1(
-                value["opt_in_status"]
-            )
-        )
-    if "exclusion_list" in value:
-        import capo_service_quotas.types.exclusion_quota_list
-
-        out["ExclusionList"] = (
-            capo_service_quotas.types.exclusion_quota_list.serialize_aws_json_1_1(
-                value["exclusion_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAutoManagementConfigurationResponse:
     out: GetAutoManagementConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("OptInLevel") is not None:

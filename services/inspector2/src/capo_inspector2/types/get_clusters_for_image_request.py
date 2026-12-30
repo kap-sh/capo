@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_inspector2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_inspector2.types.cluster_for_image_filter_criteria
     import capo_inspector2.types.get_clusters_for_image_next_token
@@ -36,23 +34,4 @@ def serialize_json(value: GetClustersForImageRequest) -> dict:
         out["maxResults"] = value["max_results"]
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> GetClustersForImageRequest:
-    out: GetClustersForImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filter") is not None:
-        import capo_inspector2.types.cluster_for_image_filter_criteria
-
-        out["filter"] = (
-            capo_inspector2.types.cluster_for_image_filter_criteria.deserialize_json(
-                data["filter"]
-            )
-        )
-    else:
-        raise DeserializationError("GetClustersForImageRequest.filter required")
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

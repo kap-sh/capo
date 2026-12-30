@@ -39,31 +39,6 @@ class Insights(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Insights) -> dict:
-    out: dict = {}
-    if "active_assessments_count" in value:
-        out["activeAssessmentsCount"] = value["active_assessments_count"]
-    if "noncompliant_evidence_count" in value:
-        out["noncompliantEvidenceCount"] = value["noncompliant_evidence_count"]
-    if "compliant_evidence_count" in value:
-        out["compliantEvidenceCount"] = value["compliant_evidence_count"]
-    if "inconclusive_evidence_count" in value:
-        out["inconclusiveEvidenceCount"] = value["inconclusive_evidence_count"]
-    if "assessment_controls_count_by_noncompliant_evidence" in value:
-        out["assessmentControlsCountByNoncompliantEvidence"] = value[
-            "assessment_controls_count_by_noncompliant_evidence"
-        ]
-    if "total_assessment_controls_count" in value:
-        out["totalAssessmentControlsCount"] = value["total_assessment_controls_count"]
-    if "last_updated" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["lastUpdated"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["last_updated"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Insights:
     out: Insights = {}  # type: ignore[typeddict-item]
     if data.get("activeAssessmentsCount") is not None:

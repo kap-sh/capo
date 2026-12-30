@@ -14,15 +14,6 @@ class GetFolderPathResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFolderPathResponse) -> dict:
-    out: dict = {}
-    if "path" in value:
-        import capo_workdocs.types.resource_path
-
-        out["Path"] = capo_workdocs.types.resource_path.serialize_json(value["path"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetFolderPathResponse:
     out: GetFolderPathResponse = {}  # type: ignore[typeddict-item]
     if data.get("Path") is not None:

@@ -14,17 +14,6 @@ class RegisterComputeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterComputeOutput) -> dict:
-    out: dict = {}
-    if "compute" in value:
-        import capo_gamelift.types.compute
-
-        out["Compute"] = capo_gamelift.types.compute.serialize_aws_json_1_1(
-            value["compute"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegisterComputeOutput:
     out: RegisterComputeOutput = {}  # type: ignore[typeddict-item]
     if data.get("Compute") is not None:
@@ -37,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> RegisterComputeOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegisterComputeOutput) -> dict:
-    out: dict = {}
-    if "compute" in value:
-        import capo_gamelift.types.compute
-
-        out["Compute"] = capo_gamelift.types.compute.serialize_cbor(value["compute"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> RegisterComputeOutput:
     out: RegisterComputeOutput = {}  # type: ignore[typeddict-item]
     if data.get("Compute") is not None:

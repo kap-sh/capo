@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: DescribeServiceRevisionsRequest) -> dict:
         value["service_revision_arns"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeServiceRevisionsRequest:
-    out: DescribeServiceRevisionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceRevisionArns") is not None:
-        import capo_ecs.types.string_list
-
-        out["service_revision_arns"] = (
-            capo_ecs.types.string_list.deserialize_aws_json_1_1(
-                data["serviceRevisionArns"]
-            )
-        )
-    else:
-        out["service_revision_arns"] = []
-    return out

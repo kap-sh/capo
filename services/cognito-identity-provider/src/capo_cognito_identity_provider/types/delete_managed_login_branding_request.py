@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: DeleteManagedLoginBrandingRequest) -> dict:
     out["ManagedLoginBrandingId"] = value["managed_login_branding_id"]
     out["UserPoolId"] = value["user_pool_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteManagedLoginBrandingRequest:
-    out: DeleteManagedLoginBrandingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ManagedLoginBrandingId") is not None:
-        out["managed_login_branding_id"] = data["ManagedLoginBrandingId"]
-    else:
-        out["managed_login_branding_id"] = ""
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    return out

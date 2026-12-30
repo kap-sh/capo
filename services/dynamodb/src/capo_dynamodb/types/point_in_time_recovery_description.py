@@ -26,37 +26,6 @@ class PointInTimeRecoveryDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PointInTimeRecoveryDescription) -> dict:
-    out: dict = {}
-    if "point_in_time_recovery_status" in value:
-        import capo_dynamodb.types.point_in_time_recovery_status
-
-        out["PointInTimeRecoveryStatus"] = (
-            capo_dynamodb.types.point_in_time_recovery_status.serialize_aws_json_1_0(
-                value["point_in_time_recovery_status"]
-            )
-        )
-    if "recovery_period_in_days" in value:
-        out["RecoveryPeriodInDays"] = value["recovery_period_in_days"]
-    if "earliest_restorable_date_time" in value:
-        import capo_dynamodb.types.date
-
-        out["EarliestRestorableDateTime"] = (
-            capo_dynamodb.types.date.serialize_aws_json_1_0(
-                value["earliest_restorable_date_time"]
-            )
-        )
-    if "latest_restorable_date_time" in value:
-        import capo_dynamodb.types.date
-
-        out["LatestRestorableDateTime"] = (
-            capo_dynamodb.types.date.serialize_aws_json_1_0(
-                value["latest_restorable_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PointInTimeRecoveryDescription:
     out: PointInTimeRecoveryDescription = {}  # type: ignore[typeddict-item]
     if data.get("PointInTimeRecoveryStatus") is not None:

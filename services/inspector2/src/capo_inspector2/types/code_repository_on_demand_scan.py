@@ -21,25 +21,6 @@ class CodeRepositoryOnDemandScan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeRepositoryOnDemandScan) -> dict:
-    out: dict = {}
-    if "last_scanned_commit_id" in value:
-        out["lastScannedCommitId"] = value["last_scanned_commit_id"]
-    if "last_scan_at" in value:
-        import capo_inspector2.types.date_time_timestamp
-
-        out["lastScanAt"] = capo_inspector2.types.date_time_timestamp.serialize_json(
-            value["last_scan_at"]
-        )
-    if "scan_status" in value:
-        import capo_inspector2.types.scan_status
-
-        out["scanStatus"] = capo_inspector2.types.scan_status.serialize_json(
-            value["scan_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CodeRepositoryOnDemandScan:
     out: CodeRepositoryOnDemandScan = {}  # type: ignore[typeddict-item]
     if data.get("lastScannedCommitId") is not None:

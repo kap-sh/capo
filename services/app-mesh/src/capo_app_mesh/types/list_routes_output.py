@@ -16,16 +16,6 @@ class ListRoutesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRoutesOutput) -> dict:
-    out: dict = {}
-    import capo_app_mesh.types.route_list
-
-    out["routes"] = capo_app_mesh.types.route_list.serialize_json(value["routes"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRoutesOutput:
     out: ListRoutesOutput = {}  # type: ignore[typeddict-item]
     if data.get("routes") is not None:

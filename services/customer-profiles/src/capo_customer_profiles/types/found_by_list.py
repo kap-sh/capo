@@ -11,15 +11,6 @@ foundByList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: foundByList) -> list:
-    import capo_customer_profiles.types.found_by_key_value
-
-    out: list = []
-    for item in value:
-        out.append(capo_customer_profiles.types.found_by_key_value.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> foundByList:
     import capo_customer_profiles.types.found_by_key_value
 

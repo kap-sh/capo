@@ -51,51 +51,6 @@ class RunListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RunListItem) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "workflow_id" in value:
-        out["workflowId"] = value["workflow_id"]
-    if "batch_id" in value:
-        out["batchId"] = value["batch_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "priority" in value:
-        out["priority"] = value["priority"]
-    if "storage_capacity" in value:
-        out["storageCapacity"] = value["storage_capacity"]
-    if "creation_time" in value:
-        import capo_omics.types.run_timestamp
-
-        out["creationTime"] = capo_omics.types.run_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "start_time" in value:
-        import capo_omics.types.run_timestamp
-
-        out["startTime"] = capo_omics.types.run_timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "stop_time" in value:
-        import capo_omics.types.run_timestamp
-
-        out["stopTime"] = capo_omics.types.run_timestamp.serialize_json(
-            value["stop_time"]
-        )
-    if "storage_type" in value:
-        out["storageType"] = value["storage_type"]
-    if "workflow_version_name" in value:
-        out["workflowVersionName"] = value["workflow_version_name"]
-    if "workflow_name" in value:
-        out["workflowName"] = value["workflow_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> RunListItem:
     out: RunListItem = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

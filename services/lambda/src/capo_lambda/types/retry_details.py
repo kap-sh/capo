@@ -19,14 +19,6 @@ class RetryDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetryDetails) -> dict:
-    out: dict = {}
-    out["CurrentAttempt"] = value.get("current_attempt", 0)
-    if "next_attempt_delay_seconds" in value:
-        out["NextAttemptDelaySeconds"] = value["next_attempt_delay_seconds"]
-    return out
-
-
 def deserialize_json(data: dict) -> RetryDetails:
     out: RetryDetails = {}  # type: ignore[typeddict-item]
     if data.get("CurrentAttempt") is not None:

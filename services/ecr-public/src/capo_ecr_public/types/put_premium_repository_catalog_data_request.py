@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ecr_public.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ecr_public.types.registry_id
     import capo_ecr_public.types.repository_catalog_data_input
@@ -36,27 +34,4 @@ def serialize_aws_json_1_1(value: PutPremiumRepositoryCatalogDataRequest) -> dic
             value["catalog_data"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutPremiumRepositoryCatalogDataRequest:
-    out: PutPremiumRepositoryCatalogDataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("catalogData") is not None:
-        import capo_ecr_public.types.repository_catalog_data_input
-
-        out["catalog_data"] = (
-            capo_ecr_public.types.repository_catalog_data_input.deserialize_aws_json_1_1(
-                data["catalogData"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutPremiumRepositoryCatalogDataRequest.catalog_data required"
-        )
     return out

@@ -33,18 +33,3 @@ def serialize_json(value: GetStatisticsRequest) -> dict:
     if "query_version" in value:
         out["queryVersion"] = value["query_version"]
     return out
-
-
-def deserialize_json(data: dict) -> GetStatisticsRequest:
-    out: GetStatisticsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    if data.get("queryString") is not None:
-        out["query_string"] = data["queryString"]
-    else:
-        out["query_string"] = ""
-    if data.get("aggregationField") is not None:
-        out["aggregation_field"] = data["aggregationField"]
-    if data.get("queryVersion") is not None:
-        out["query_version"] = data["queryVersion"]
-    return out

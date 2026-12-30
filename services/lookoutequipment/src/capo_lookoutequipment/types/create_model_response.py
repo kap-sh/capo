@@ -17,19 +17,6 @@ class CreateModelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateModelResponse) -> dict:
-    out: dict = {}
-    if "model_arn" in value:
-        out["ModelArn"] = value["model_arn"]
-    if "status" in value:
-        import capo_lookoutequipment.types.model_status
-
-        out["Status"] = capo_lookoutequipment.types.model_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateModelResponse:
     out: CreateModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelArn") is not None:

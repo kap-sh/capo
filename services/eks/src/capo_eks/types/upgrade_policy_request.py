@@ -23,14 +23,3 @@ def serialize_json(value: UpgradePolicyRequest) -> dict:
             value["support_type"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpgradePolicyRequest:
-    out: UpgradePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("supportType") is not None:
-        import capo_eks.types.support_type
-
-        out["support_type"] = capo_eks.types.support_type.deserialize_json(
-            data["supportType"]
-        )
-    return out

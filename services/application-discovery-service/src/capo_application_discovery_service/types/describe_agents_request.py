@@ -50,28 +50,3 @@ def serialize_aws_json_1_1(value: DescribeAgentsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeAgentsRequest:
-    out: DescribeAgentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentIds") is not None:
-        import capo_application_discovery_service.types.agent_ids
-
-        out["agent_ids"] = (
-            capo_application_discovery_service.types.agent_ids.deserialize_aws_json_1_1(
-                data["agentIds"]
-            )
-        )
-    if data.get("filters") is not None:
-        import capo_application_discovery_service.types.filters
-
-        out["filters"] = (
-            capo_application_discovery_service.types.filters.deserialize_aws_json_1_1(
-                data["filters"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -60,38 +60,3 @@ def serialize_aws_json_1_0(value: SendMessageRequest) -> dict:
     if "message_group_id" in value:
         out["MessageGroupId"] = value["message_group_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SendMessageRequest:
-    out: SendMessageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueueUrl") is not None:
-        out["queue_url"] = data["QueueUrl"]
-    else:
-        out["queue_url"] = ""
-    if data.get("MessageBody") is not None:
-        out["message_body"] = data["MessageBody"]
-    else:
-        out["message_body"] = ""
-    if data.get("DelaySeconds") is not None:
-        out["delay_seconds"] = data["DelaySeconds"]
-    if data.get("MessageAttributes") is not None:
-        import capo_sqs.types.message_body_attribute_map
-
-        out["message_attributes"] = (
-            capo_sqs.types.message_body_attribute_map.deserialize_aws_json_1_0(
-                data["MessageAttributes"]
-            )
-        )
-    if data.get("MessageSystemAttributes") is not None:
-        import capo_sqs.types.message_body_system_attribute_map
-
-        out["message_system_attributes"] = (
-            capo_sqs.types.message_body_system_attribute_map.deserialize_aws_json_1_0(
-                data["MessageSystemAttributes"]
-            )
-        )
-    if data.get("MessageDeduplicationId") is not None:
-        out["message_deduplication_id"] = data["MessageDeduplicationId"]
-    if data.get("MessageGroupId") is not None:
-        out["message_group_id"] = data["MessageGroupId"]
-    return out

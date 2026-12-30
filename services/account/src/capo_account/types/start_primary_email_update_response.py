@@ -16,13 +16,6 @@ class StartPrimaryEmailUpdateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartPrimaryEmailUpdateResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["Status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartPrimaryEmailUpdateResponse:
     out: StartPrimaryEmailUpdateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

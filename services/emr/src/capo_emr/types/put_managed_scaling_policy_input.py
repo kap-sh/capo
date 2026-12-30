@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: PutManagedScalingPolicyInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutManagedScalingPolicyInput:
-    out: PutManagedScalingPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    if data.get("ManagedScalingPolicy") is not None:
-        import capo_emr.types.managed_scaling_policy
-
-        out["managed_scaling_policy"] = (
-            capo_emr.types.managed_scaling_policy.deserialize_aws_json_1_1(
-                data["ManagedScalingPolicy"]
-            )
-        )
-    return out

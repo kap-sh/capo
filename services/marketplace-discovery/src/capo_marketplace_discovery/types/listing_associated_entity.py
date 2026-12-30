@@ -21,27 +21,6 @@ class ListingAssociatedEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingAssociatedEntity) -> dict:
-    out: dict = {}
-    if "product" in value:
-        import capo_marketplace_discovery.types.product_information
-
-        out["product"] = (
-            capo_marketplace_discovery.types.product_information.serialize_json(
-                value["product"]
-            )
-        )
-    if "offer" in value:
-        import capo_marketplace_discovery.types.offer_information
-
-        out["offer"] = (
-            capo_marketplace_discovery.types.offer_information.serialize_json(
-                value["offer"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListingAssociatedEntity:
     out: ListingAssociatedEntity = {}  # type: ignore[typeddict-item]
     if data.get("product") is not None:

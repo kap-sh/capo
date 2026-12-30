@@ -19,20 +19,6 @@ class ListAppAssessmentComplianceDriftsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAppAssessmentComplianceDriftsResponse) -> dict:
-    out: dict = {}
-    import capo_resiliencehub.types.compliance_drift_list
-
-    out["complianceDrifts"] = (
-        capo_resiliencehub.types.compliance_drift_list.serialize_json(
-            value["compliance_drifts"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAppAssessmentComplianceDriftsResponse:
     out: ListAppAssessmentComplianceDriftsResponse = {}  # type: ignore[typeddict-item]
     if data.get("complianceDrifts") is not None:

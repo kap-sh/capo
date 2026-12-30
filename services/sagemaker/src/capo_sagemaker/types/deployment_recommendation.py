@@ -21,27 +21,6 @@ class DeploymentRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentRecommendation) -> dict:
-    out: dict = {}
-    if "recommendation_status" in value:
-        import capo_sagemaker.types.recommendation_status
-
-        out["RecommendationStatus"] = (
-            capo_sagemaker.types.recommendation_status.serialize_aws_json_1_1(
-                value["recommendation_status"]
-            )
-        )
-    if "real_time_inference_recommendations" in value:
-        import capo_sagemaker.types.real_time_inference_recommendations
-
-        out["RealTimeInferenceRecommendations"] = (
-            capo_sagemaker.types.real_time_inference_recommendations.serialize_aws_json_1_1(
-                value["real_time_inference_recommendations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeploymentRecommendation:
     out: DeploymentRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationStatus") is not None:

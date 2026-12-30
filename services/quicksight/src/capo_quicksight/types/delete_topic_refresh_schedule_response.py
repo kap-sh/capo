@@ -25,19 +25,6 @@ class DeleteTopicRefreshScheduleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTopicRefreshScheduleResponse) -> dict:
-    out: dict = {}
-    if "topic_id" in value:
-        out["TopicId"] = value["topic_id"]
-    if "topic_arn" in value:
-        out["TopicArn"] = value["topic_arn"]
-    if "dataset_arn" in value:
-        out["DatasetArn"] = value["dataset_arn"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteTopicRefreshScheduleResponse:
     out: DeleteTopicRefreshScheduleResponse = {}  # type: ignore[typeddict-item]
     if data.get("TopicId") is not None:

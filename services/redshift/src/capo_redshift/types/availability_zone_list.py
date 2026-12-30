@@ -13,20 +13,6 @@ AvailabilityZoneList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AvailabilityZoneList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.availability_zone
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.availability_zone.serialize_query(
-            item, pairs, f"{prefix}.AvailabilityZone.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> AvailabilityZoneList:
     import capo_redshift.types.availability_zone
 
@@ -34,20 +20,6 @@ def deserialize_query(el: Element) -> AvailabilityZoneList:
     for child in el.findall("AvailabilityZone"):
         out.append(capo_redshift.types.availability_zone.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: AvailabilityZoneList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.availability_zone
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.availability_zone.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> AvailabilityZoneList:

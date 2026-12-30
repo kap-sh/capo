@@ -19,21 +19,6 @@ class ListAccountAssociationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccountAssociationsOutput) -> dict:
-    out: dict = {}
-    if "linked_accounts" in value:
-        import capo_billingconductor.types.account_associations_list
-
-        out["LinkedAccounts"] = (
-            capo_billingconductor.types.account_associations_list.serialize_json(
-                value["linked_accounts"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAccountAssociationsOutput:
     out: ListAccountAssociationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("LinkedAccounts") is not None:

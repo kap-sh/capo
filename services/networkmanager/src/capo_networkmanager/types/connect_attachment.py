@@ -24,27 +24,6 @@ class ConnectAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectAttachment) -> dict:
-    out: dict = {}
-    if "attachment" in value:
-        import capo_networkmanager.types.attachment
-
-        out["Attachment"] = capo_networkmanager.types.attachment.serialize_json(
-            value["attachment"]
-        )
-    if "transport_attachment_id" in value:
-        out["TransportAttachmentId"] = value["transport_attachment_id"]
-    if "options" in value:
-        import capo_networkmanager.types.connect_attachment_options
-
-        out["Options"] = (
-            capo_networkmanager.types.connect_attachment_options.serialize_json(
-                value["options"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectAttachment:
     out: ConnectAttachment = {}  # type: ignore[typeddict-item]
     if data.get("Attachment") is not None:

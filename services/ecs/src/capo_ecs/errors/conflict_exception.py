@@ -20,19 +20,6 @@ class ConflictException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConflictException_) -> dict:
-    out: dict = {}
-    if "resource_ids" in value:
-        import capo_ecs.types.resource_ids
-
-        out["resourceIds"] = capo_ecs.types.resource_ids.serialize_aws_json_1_1(
-            value["resource_ids"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConflictException_:
     out: ConflictException_ = {}  # type: ignore[typeddict-item]
     if data.get("resourceIds") is not None:

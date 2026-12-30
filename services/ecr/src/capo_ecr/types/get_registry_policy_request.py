@@ -11,8 +11,3 @@ class GetRegistryPolicyRequest(TypedDict, closed=True):
 def serialize_aws_json_1_1(value: GetRegistryPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRegistryPolicyRequest:
-    out: GetRegistryPolicyRequest = {}  # type: ignore[typeddict-item]
-    return out

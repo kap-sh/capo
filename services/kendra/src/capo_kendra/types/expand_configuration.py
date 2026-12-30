@@ -23,12 +23,3 @@ def serialize_aws_json_1_1(value: ExpandConfiguration) -> dict:
     if "max_expanded_results_per_item" in value:
         out["MaxExpandedResultsPerItem"] = value["max_expanded_results_per_item"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ExpandConfiguration:
-    out: ExpandConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResultItemsToExpand") is not None:
-        out["max_result_items_to_expand"] = data["MaxResultItemsToExpand"]
-    if data.get("MaxExpandedResultsPerItem") is not None:
-        out["max_expanded_results_per_item"] = data["MaxExpandedResultsPerItem"]
-    return out

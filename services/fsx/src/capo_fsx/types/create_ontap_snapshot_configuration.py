@@ -41,24 +41,3 @@ def serialize_aws_json_1_1(value: CreateOntapSnapshotConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateOntapSnapshotConfiguration:
-    out: CreateOntapSnapshotConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("SnapmirrorLabel") is not None:
-        out["snapmirror_label"] = data["SnapmirrorLabel"]
-    if data.get("ExpiryTime") is not None:
-        import capo_fsx.types.expiry_time
-
-        out["expiry_time"] = capo_fsx.types.expiry_time.deserialize_aws_json_1_1(
-            data["ExpiryTime"]
-        )
-    if data.get("SnaplockExpiryTime") is not None:
-        import capo_fsx.types.snaplock_expiry_time
-
-        out["snaplock_expiry_time"] = (
-            capo_fsx.types.snaplock_expiry_time.deserialize_aws_json_1_1(
-                data["SnaplockExpiryTime"]
-            )
-        )
-    return out

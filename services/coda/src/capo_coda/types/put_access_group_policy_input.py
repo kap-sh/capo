@@ -27,18 +27,3 @@ def serialize_aws_json_1_0(value: PutAccessGroupPolicyInput) -> dict:
     out["AccessGroupArn"] = value["access_group_arn"]
     out["PolicyDocument"] = value["policy_document"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PutAccessGroupPolicyInput:
-    out: PutAccessGroupPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("AccessGroupArn") is not None:
-        out["access_group_arn"] = data["AccessGroupArn"]
-    else:
-        out["access_group_arn"] = ""
-    if data.get("PolicyDocument") is not None:
-        out["policy_document"] = data["PolicyDocument"]
-    else:
-        out["policy_document"] = ""
-    return out

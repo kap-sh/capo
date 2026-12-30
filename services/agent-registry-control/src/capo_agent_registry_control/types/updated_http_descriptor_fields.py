@@ -29,19 +29,6 @@ def serialize_json(value: UpdatedHttpDescriptorFields) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatedHttpDescriptorFields:
-    out: UpdatedHttpDescriptorFields = {}  # type: ignore[typeddict-item]
-    if data.get("source") is not None:
-        import capo_agent_registry_control.types.updated_descriptor_source
-
-        out["source"] = (
-            capo_agent_registry_control.types.updated_descriptor_source.deserialize_json(
-                data["source"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatedHttpDescriptorFields) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:

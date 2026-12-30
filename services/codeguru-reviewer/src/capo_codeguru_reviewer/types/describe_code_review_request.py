@@ -17,12 +17,3 @@ class DescribeCodeReviewRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeCodeReviewRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeCodeReviewRequest:
-    out: DescribeCodeReviewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CodeReviewArn") is not None:
-        out["code_review_arn"] = data["CodeReviewArn"]
-    else:
-        out["code_review_arn"] = ""
-    return out

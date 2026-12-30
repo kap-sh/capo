@@ -35,30 +35,3 @@ def serialize_aws_json_1_1(value: GetRateBasedStatementManagedKeysRequest) -> di
         out["RuleGroupRuleName"] = value["rule_group_rule_name"]
     out["RuleName"] = value["rule_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRateBasedStatementManagedKeysRequest:
-    out: GetRateBasedStatementManagedKeysRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_wafv2.types.scope.Scope", "")
-    if data.get("WebACLName") is not None:
-        out["web_acl_name"] = data["WebACLName"]
-    else:
-        out["web_acl_name"] = ""
-    if data.get("WebACLId") is not None:
-        out["web_acl_id"] = data["WebACLId"]
-    else:
-        out["web_acl_id"] = ""
-    if data.get("RuleGroupRuleName") is not None:
-        out["rule_group_rule_name"] = data["RuleGroupRuleName"]
-    if data.get("RuleName") is not None:
-        out["rule_name"] = data["RuleName"]
-    else:
-        out["rule_name"] = ""
-    return out

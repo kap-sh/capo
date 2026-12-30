@@ -16,14 +16,3 @@ def serialize_json(value: MessageHeaderList) -> list:
     for item in value:
         out.append(capo_sesv2.types.message_header.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> MessageHeaderList:
-    import capo_sesv2.types.message_header
-
-    out: MessageHeaderList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_sesv2.types.message_header.deserialize_json(item))
-    return out

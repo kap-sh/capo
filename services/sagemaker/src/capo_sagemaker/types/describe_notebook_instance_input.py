@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DescribeNotebookInstanceInput) -> dict:
     if "notebook_instance_name" in value:
         out["NotebookInstanceName"] = value["notebook_instance_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeNotebookInstanceInput:
-    out: DescribeNotebookInstanceInput = {}  # type: ignore[typeddict-item]
-    if data.get("NotebookInstanceName") is not None:
-        out["notebook_instance_name"] = data["NotebookInstanceName"]
-    return out

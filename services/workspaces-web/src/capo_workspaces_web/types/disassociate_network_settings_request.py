@@ -17,12 +17,3 @@ class DisassociateNetworkSettingsRequest(TypedDict, closed=True):
 def serialize_json(value: DisassociateNetworkSettingsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateNetworkSettingsRequest:
-    out: DisassociateNetworkSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("portalArn") is not None:
-        out["portal_arn"] = data["portalArn"]
-    else:
-        out["portal_arn"] = ""
-    return out

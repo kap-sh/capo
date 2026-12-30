@@ -60,67 +60,6 @@ class GetConfiguredAudienceModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfiguredAudienceModelResponse) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    out["configuredAudienceModelArn"] = value["configured_audience_model_arn"]
-    out["name"] = value["name"]
-    out["audienceModelArn"] = value["audience_model_arn"]
-    import capo_cleanroomsml.types.configured_audience_model_output_config
-
-    out["outputConfig"] = (
-        capo_cleanroomsml.types.configured_audience_model_output_config.serialize_json(
-            value["output_config"]
-        )
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_cleanroomsml.types.configured_audience_model_status
-
-    out["status"] = (
-        capo_cleanroomsml.types.configured_audience_model_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_cleanroomsml.types.metrics_list
-
-    out["sharedAudienceMetrics"] = capo_cleanroomsml.types.metrics_list.serialize_json(
-        value["shared_audience_metrics"]
-    )
-    if "min_matching_seed_size" in value:
-        out["minMatchingSeedSize"] = value["min_matching_seed_size"]
-    if "audience_size_config" in value:
-        import capo_cleanroomsml.types.audience_size_config
-
-        out["audienceSizeConfig"] = (
-            capo_cleanroomsml.types.audience_size_config.serialize_json(
-                value["audience_size_config"]
-            )
-        )
-    if "tags" in value:
-        import capo_cleanroomsml.types.tag_map
-
-        out["tags"] = capo_cleanroomsml.types.tag_map.serialize_json(value["tags"])
-    if "child_resource_tag_on_create_policy" in value:
-        import capo_cleanroomsml.types.tag_on_create_policy
-
-        out["childResourceTagOnCreatePolicy"] = (
-            capo_cleanroomsml.types.tag_on_create_policy.serialize_json(
-                value["child_resource_tag_on_create_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetConfiguredAudienceModelResponse:
     out: GetConfiguredAudienceModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:

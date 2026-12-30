@@ -32,39 +32,6 @@ class GetFederationTokenResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetFederationTokenResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "credentials" in value:
-        import capo_sts.types.credentials
-
-        capo_sts.types.credentials.serialize_query(
-            value["credentials"], pairs, f"{key_prefix}Credentials"
-        )
-    if "federated_user" in value:
-        import capo_sts.types.federated_user
-
-        capo_sts.types.federated_user.serialize_query(
-            value["federated_user"], pairs, f"{key_prefix}FederatedUser"
-        )
-    if "packed_policy_size" in value:
-        pairs.append(
-            (f"{key_prefix}PackedPolicySize", str(value["packed_policy_size"]))
-        )
-    if "session_token_utilization" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SessionTokenUtilization",
-                str(value["session_token_utilization"]),
-            )
-        )
-    if "session_token_size" in value:
-        pairs.append(
-            (f"{key_prefix}SessionTokenSize", str(value["session_token_size"]))
-        )
-
-
 def deserialize_query(el: Element) -> GetFederationTokenResponse:
     out: GetFederationTokenResponse = {}  # type: ignore[typeddict-item]
     child_credentials = el.find("Credentials")

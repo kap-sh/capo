@@ -17,10 +17,3 @@ class GetCompatibleKafkaVersionsRequest(TypedDict, closed=True):
 def serialize_json(value: GetCompatibleKafkaVersionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCompatibleKafkaVersionsRequest:
-    out: GetCompatibleKafkaVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    return out

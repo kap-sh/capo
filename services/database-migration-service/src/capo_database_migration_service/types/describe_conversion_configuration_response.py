@@ -20,15 +20,6 @@ class DescribeConversionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConversionConfigurationResponse) -> dict:
-    out: dict = {}
-    if "migration_project_identifier" in value:
-        out["MigrationProjectIdentifier"] = value["migration_project_identifier"]
-    if "conversion_configuration" in value:
-        out["ConversionConfiguration"] = value["conversion_configuration"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeConversionConfigurationResponse:
     out: DescribeConversionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("MigrationProjectIdentifier") is not None:

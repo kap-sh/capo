@@ -11,15 +11,6 @@ DomainConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainConfigurations) -> list:
-    import capo_iot.types.domain_configuration_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_iot.types.domain_configuration_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DomainConfigurations:
     import capo_iot.types.domain_configuration_summary
 

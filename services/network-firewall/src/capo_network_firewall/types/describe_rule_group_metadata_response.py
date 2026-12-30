@@ -44,47 +44,6 @@ class DescribeRuleGroupMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRuleGroupMetadataResponse) -> dict:
-    out: dict = {}
-    out["RuleGroupArn"] = value["rule_group_arn"]
-    out["RuleGroupName"] = value["rule_group_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "type" in value:
-        import capo_network_firewall.types.rule_group_type
-
-        out["Type"] = (
-            capo_network_firewall.types.rule_group_type.serialize_aws_json_1_0(
-                value["type"]
-            )
-        )
-    if "capacity" in value:
-        out["Capacity"] = value["capacity"]
-    if "stateful_rule_options" in value:
-        import capo_network_firewall.types.stateful_rule_options
-
-        out["StatefulRuleOptions"] = (
-            capo_network_firewall.types.stateful_rule_options.serialize_aws_json_1_0(
-                value["stateful_rule_options"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_network_firewall.types.last_update_time
-
-        out["LastModifiedTime"] = (
-            capo_network_firewall.types.last_update_time.serialize_aws_json_1_0(
-                value["last_modified_time"]
-            )
-        )
-    if "vendor_name" in value:
-        out["VendorName"] = value["vendor_name"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "listing_name" in value:
-        out["ListingName"] = value["listing_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupMetadataResponse:
     out: DescribeRuleGroupMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupArn") is not None:
@@ -133,45 +92,6 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupMetadataResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeRuleGroupMetadataResponse) -> dict:
-    out: dict = {}
-    out["RuleGroupArn"] = value["rule_group_arn"]
-    out["RuleGroupName"] = value["rule_group_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "type" in value:
-        import capo_network_firewall.types.rule_group_type
-
-        out["Type"] = capo_network_firewall.types.rule_group_type.serialize_cbor(
-            value["type"]
-        )
-    if "capacity" in value:
-        out["Capacity"] = value["capacity"]
-    if "stateful_rule_options" in value:
-        import capo_network_firewall.types.stateful_rule_options
-
-        out["StatefulRuleOptions"] = (
-            capo_network_firewall.types.stateful_rule_options.serialize_cbor(
-                value["stateful_rule_options"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_network_firewall.types.last_update_time
-
-        out["LastModifiedTime"] = (
-            capo_network_firewall.types.last_update_time.serialize_cbor(
-                value["last_modified_time"]
-            )
-        )
-    if "vendor_name" in value:
-        out["VendorName"] = value["vendor_name"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "listing_name" in value:
-        out["ListingName"] = value["listing_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeRuleGroupMetadataResponse:
     out: DescribeRuleGroupMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupArn") is not None:

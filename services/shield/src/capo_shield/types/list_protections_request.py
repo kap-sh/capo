@@ -39,23 +39,6 @@ def serialize_aws_json_1_1(value: ListProtectionsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListProtectionsRequest:
-    out: ListProtectionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("InclusionFilters") is not None:
-        import capo_shield.types.inclusion_protection_filters
-
-        out["inclusion_filters"] = (
-            capo_shield.types.inclusion_protection_filters.deserialize_aws_json_1_1(
-                data["InclusionFilters"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListProtectionsRequest) -> dict:
     out: dict = {}
@@ -69,23 +52,6 @@ def serialize_cbor(value: ListProtectionsRequest) -> dict:
         out["InclusionFilters"] = (
             capo_shield.types.inclusion_protection_filters.serialize_cbor(
                 value["inclusion_filters"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListProtectionsRequest:
-    out: ListProtectionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("InclusionFilters") is not None:
-        import capo_shield.types.inclusion_protection_filters
-
-        out["inclusion_filters"] = (
-            capo_shield.types.inclusion_protection_filters.deserialize_cbor(
-                data["InclusionFilters"]
             )
         )
     return out

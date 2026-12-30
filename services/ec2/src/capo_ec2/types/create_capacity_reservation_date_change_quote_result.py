@@ -18,22 +18,6 @@ class CreateCapacityReservationDateChangeQuoteResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateCapacityReservationDateChangeQuoteResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "capacity_reservation_modification_quote" in value:
-        import capo_ec2.types.capacity_reservation_modification_quote
-
-        capo_ec2.types.capacity_reservation_modification_quote.serialize_ec2_query(
-            value["capacity_reservation_modification_quote"],
-            pairs,
-            f"{key_prefix}CapacityReservationModificationQuote",
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> CreateCapacityReservationDateChangeQuoteResult:

@@ -16,13 +16,6 @@ class AcceleratorNotDisabledException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcceleratorNotDisabledException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AcceleratorNotDisabledException_:
     out: AcceleratorNotDisabledException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

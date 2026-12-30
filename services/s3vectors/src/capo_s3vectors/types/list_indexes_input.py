@@ -47,18 +47,3 @@ def serialize_json(value: ListIndexesInput) -> dict:
     if "prefix" in value:
         out["prefix"] = value["prefix"]
     return out
-
-
-def deserialize_json(data: dict) -> ListIndexesInput:
-    out: ListIndexesInput = {}  # type: ignore[typeddict-item]
-    if data.get("vectorBucketName") is not None:
-        out["vector_bucket_name"] = data["vectorBucketName"]
-    if data.get("vectorBucketArn") is not None:
-        out["vector_bucket_arn"] = data["vectorBucketArn"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("prefix") is not None:
-        out["prefix"] = data["prefix"]
-    return out

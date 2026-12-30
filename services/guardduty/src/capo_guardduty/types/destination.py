@@ -22,25 +22,6 @@ class Destination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Destination) -> dict:
-    out: dict = {}
-    if "destination_id" in value:
-        out["destinationId"] = value["destination_id"]
-    if "destination_type" in value:
-        import capo_guardduty.types.destination_type
-
-        out["destinationType"] = capo_guardduty.types.destination_type.serialize_json(
-            value["destination_type"]
-        )
-    if "status" in value:
-        import capo_guardduty.types.publishing_status
-
-        out["status"] = capo_guardduty.types.publishing_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Destination:
     out: Destination = {}  # type: ignore[typeddict-item]
     if data.get("destinationId") is not None:

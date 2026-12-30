@@ -20,17 +20,6 @@ def serialize_aws_json_1_1(value: LocationFilterList) -> list:
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> LocationFilterList:
-    import capo_gamelift.types.location_filter
-
-    out: LocationFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_gamelift.types.location_filter.deserialize_aws_json_1_1(item))
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: LocationFilterList) -> list:
     import capo_gamelift.types.location_filter
@@ -38,15 +27,4 @@ def serialize_cbor(value: LocationFilterList) -> list:
     out: list = []
     for item in value:
         out.append(capo_gamelift.types.location_filter.serialize_cbor(item))
-    return out
-
-
-def deserialize_cbor(data: list) -> LocationFilterList:
-    import capo_gamelift.types.location_filter
-
-    out: LocationFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_gamelift.types.location_filter.deserialize_cbor(item))
     return out

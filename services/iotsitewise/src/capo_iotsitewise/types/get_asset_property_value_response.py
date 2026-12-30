@@ -16,19 +16,6 @@ class GetAssetPropertyValueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssetPropertyValueResponse) -> dict:
-    out: dict = {}
-    if "property_value" in value:
-        import capo_iotsitewise.types.asset_property_value
-
-        out["propertyValue"] = (
-            capo_iotsitewise.types.asset_property_value.serialize_json(
-                value["property_value"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAssetPropertyValueResponse:
     out: GetAssetPropertyValueResponse = {}  # type: ignore[typeddict-item]
     if data.get("propertyValue") is not None:

@@ -28,15 +28,6 @@ def serialize_json(value: Target) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Target:
-    out: Target = {}  # type: ignore[typeddict-item]
-    if data.get("TargetType") is not None:
-        out["target_type"] = data["TargetType"]
-    if data.get("TargetAddress") is not None:
-        out["target_address"] = data["TargetAddress"]
-    return out
-
-
 def redact_sensitive(value: Target) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_address" in value:

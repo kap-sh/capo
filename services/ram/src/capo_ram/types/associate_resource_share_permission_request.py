@@ -48,30 +48,3 @@ def serialize_json(value: AssociateResourceSharePermissionRequest) -> dict:
     if "permission_version" in value:
         out["permissionVersion"] = value["permission_version"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateResourceSharePermissionRequest:
-    out: AssociateResourceSharePermissionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceShareArn") is not None:
-        out["resource_share_arn"] = data["resourceShareArn"]
-    else:
-        out["resource_share_arn"] = ""
-    if data.get("permissionArn") is not None:
-        out["permission_arn"] = data["permissionArn"]
-    else:
-        out["permission_arn"] = ""
-    if data.get("permissionTemplateParameters") is not None:
-        import capo_ram.types.permission_template_parameter_input_list
-
-        out["permission_template_parameters"] = (
-            capo_ram.types.permission_template_parameter_input_list.deserialize_json(
-                data["permissionTemplateParameters"]
-            )
-        )
-    if data.get("replace") is not None:
-        out["replace"] = data["replace"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("permissionVersion") is not None:
-        out["permission_version"] = data["permissionVersion"]
-    return out

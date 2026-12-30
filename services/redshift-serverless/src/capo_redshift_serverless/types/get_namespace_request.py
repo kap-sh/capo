@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetNamespaceRequest) -> dict:
     out: dict = {}
     out["namespaceName"] = value["namespace_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetNamespaceRequest:
-    out: GetNamespaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("namespaceName") is not None:
-        out["namespace_name"] = data["namespaceName"]
-    else:
-        out["namespace_name"] = ""
-    return out

@@ -9,9 +9,5 @@ DeleteUniqueIdStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteUniqueIdStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DeleteUniqueIdStatus:
     return cast(DeleteUniqueIdStatus, data)

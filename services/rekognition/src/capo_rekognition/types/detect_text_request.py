@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.detect_text_filters
     import capo_rekognition.types.image
@@ -30,27 +28,6 @@ def serialize_aws_json_1_1(value: DetectTextRequest) -> dict:
         out["Filters"] = (
             capo_rekognition.types.detect_text_filters.serialize_aws_json_1_1(
                 value["filters"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DetectTextRequest:
-    out: DetectTextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Image") is not None:
-        import capo_rekognition.types.image
-
-        out["image"] = capo_rekognition.types.image.deserialize_aws_json_1_1(
-            data["Image"]
-        )
-    else:
-        raise DeserializationError("DetectTextRequest.image required")
-    if data.get("Filters") is not None:
-        import capo_rekognition.types.detect_text_filters
-
-        out["filters"] = (
-            capo_rekognition.types.detect_text_filters.deserialize_aws_json_1_1(
-                data["Filters"]
             )
         )
     return out

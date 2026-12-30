@@ -38,37 +38,6 @@ class ScheduledReportSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScheduledReportSummary) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["dashboardArn"] = value["dashboard_arn"]
-    out["scheduleExpression"] = value["schedule_expression"]
-    import capo_bcm_dashboards.types.schedule_state
-
-    out["state"] = capo_bcm_dashboards.types.schedule_state.serialize_aws_json_1_0(
-        value["state"]
-    )
-    import capo_bcm_dashboards.types.health_status
-
-    out["healthStatus"] = (
-        capo_bcm_dashboards.types.health_status.serialize_aws_json_1_0(
-            value["health_status"]
-        )
-    )
-    if "schedule_expression_time_zone" in value:
-        out["scheduleExpressionTimeZone"] = value["schedule_expression_time_zone"]
-    if "widget_ids" in value:
-        import capo_bcm_dashboards.types.widget_id_list
-
-        out["widgetIds"] = (
-            capo_bcm_dashboards.types.widget_id_list.serialize_aws_json_1_0(
-                value["widget_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ScheduledReportSummary:
     out: ScheduledReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

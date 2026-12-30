@@ -17,23 +17,6 @@ class Denied(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Denied) -> dict:
-    out: dict = {}
-    if "implicit_deny" in value:
-        import capo_iot.types.implicit_deny
-
-        out["implicitDeny"] = capo_iot.types.implicit_deny.serialize_json(
-            value["implicit_deny"]
-        )
-    if "explicit_deny" in value:
-        import capo_iot.types.explicit_deny
-
-        out["explicitDeny"] = capo_iot.types.explicit_deny.serialize_json(
-            value["explicit_deny"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Denied:
     out: Denied = {}  # type: ignore[typeddict-item]
     if data.get("implicitDeny") is not None:

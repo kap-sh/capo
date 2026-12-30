@@ -35,24 +35,3 @@ def serialize_aws_json_1_0(value: Dimension) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> Dimension:
-    out: Dimension = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    if data.get("DimensionValueType") is not None:
-        import capo_timestream_write.types.dimension_value_type
-
-        out["dimension_value_type"] = (
-            capo_timestream_write.types.dimension_value_type.deserialize_aws_json_1_0(
-                data["DimensionValueType"]
-            )
-        )
-    return out

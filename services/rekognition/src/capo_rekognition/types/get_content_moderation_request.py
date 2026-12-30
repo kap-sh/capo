@@ -54,32 +54,3 @@ def serialize_aws_json_1_1(value: GetContentModerationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetContentModerationRequest:
-    out: GetContentModerationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobId") is not None:
-        out["job_id"] = data["JobId"]
-    else:
-        out["job_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("SortBy") is not None:
-        import capo_rekognition.types.content_moderation_sort_by
-
-        out["sort_by"] = (
-            capo_rekognition.types.content_moderation_sort_by.deserialize_aws_json_1_1(
-                data["SortBy"]
-            )
-        )
-    if data.get("AggregateBy") is not None:
-        import capo_rekognition.types.content_moderation_aggregate_by
-
-        out["aggregate_by"] = (
-            capo_rekognition.types.content_moderation_aggregate_by.deserialize_aws_json_1_1(
-                data["AggregateBy"]
-            )
-        )
-    return out

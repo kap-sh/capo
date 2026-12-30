@@ -21,19 +21,6 @@ class ListComplianceInquiriesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListComplianceInquiriesResponse) -> dict:
-    out: dict = {}
-    if "compliance_inquiries" in value:
-        import capo_artifact.types.inquiries_list
-
-        out["complianceInquiries"] = capo_artifact.types.inquiries_list.serialize_json(
-            value["compliance_inquiries"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListComplianceInquiriesResponse:
     out: ListComplianceInquiriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("complianceInquiries") is not None:

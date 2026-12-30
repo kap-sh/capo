@@ -36,28 +36,3 @@ def serialize_json(value: UpdateFeedRequest) -> dict:
         value["outputs"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFeedRequest:
-    out: UpdateFeedRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("accessRoleArn") is not None:
-        out["access_role_arn"] = data["accessRoleArn"]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("outputs") is not None:
-        import capo_elementalinference.types.update_output_list
-
-        out["outputs"] = (
-            capo_elementalinference.types.update_output_list.deserialize_json(
-                data["outputs"]
-            )
-        )
-    else:
-        out["outputs"] = []
-    return out

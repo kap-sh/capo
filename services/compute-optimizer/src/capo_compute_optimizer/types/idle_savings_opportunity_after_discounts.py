@@ -19,29 +19,6 @@ class IdleSavingsOpportunityAfterDiscounts(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IdleSavingsOpportunityAfterDiscounts) -> dict:
-    out: dict = {}
-    out["savingsOpportunityPercentage"] = (
-        "NaN"
-        if value.get("savings_opportunity_percentage", 0)
-        != value.get("savings_opportunity_percentage", 0)
-        else "Infinity"
-        if value.get("savings_opportunity_percentage", 0) == float("inf")
-        else "-Infinity"
-        if value.get("savings_opportunity_percentage", 0) == float("-inf")
-        else value.get("savings_opportunity_percentage", 0)
-    )
-    if "estimated_monthly_savings" in value:
-        import capo_compute_optimizer.types.idle_estimated_monthly_savings
-
-        out["estimatedMonthlySavings"] = (
-            capo_compute_optimizer.types.idle_estimated_monthly_savings.serialize_aws_json_1_0(
-                value["estimated_monthly_savings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> IdleSavingsOpportunityAfterDiscounts:
     out: IdleSavingsOpportunityAfterDiscounts = {}  # type: ignore[typeddict-item]
     if data.get("savingsOpportunityPercentage") is not None:
@@ -62,20 +39,6 @@ def deserialize_aws_json_1_0(data: dict) -> IdleSavingsOpportunityAfterDiscounts
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IdleSavingsOpportunityAfterDiscounts) -> dict:
-    out: dict = {}
-    out["savingsOpportunityPercentage"] = value.get("savings_opportunity_percentage", 0)
-    if "estimated_monthly_savings" in value:
-        import capo_compute_optimizer.types.idle_estimated_monthly_savings
-
-        out["estimatedMonthlySavings"] = (
-            capo_compute_optimizer.types.idle_estimated_monthly_savings.serialize_cbor(
-                value["estimated_monthly_savings"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> IdleSavingsOpportunityAfterDiscounts:
     out: IdleSavingsOpportunityAfterDiscounts = {}  # type: ignore[typeddict-item]
     if data.get("savingsOpportunityPercentage") is not None:

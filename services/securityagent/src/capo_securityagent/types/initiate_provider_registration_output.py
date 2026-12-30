@@ -17,13 +17,6 @@ class InitiateProviderRegistrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InitiateProviderRegistrationOutput) -> dict:
-    out: dict = {}
-    out["redirectTo"] = value["redirect_to"]
-    out["csrfState"] = value["csrf_state"]
-    return out
-
-
 def deserialize_json(data: dict) -> InitiateProviderRegistrationOutput:
     out: InitiateProviderRegistrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("redirectTo") is not None:

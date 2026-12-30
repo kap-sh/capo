@@ -33,22 +33,3 @@ def serialize_json(value: CreateDomainNameRequest) -> dict:
 
         out["tags"] = capo_appsync.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateDomainNameRequest:
-    out: CreateDomainNameRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainName") is not None:
-        out["domain_name"] = data["domainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("certificateArn") is not None:
-        out["certificate_arn"] = data["certificateArn"]
-    else:
-        out["certificate_arn"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_appsync.types.tag_map
-
-        out["tags"] = capo_appsync.types.tag_map.deserialize_json(data["tags"])
-    return out

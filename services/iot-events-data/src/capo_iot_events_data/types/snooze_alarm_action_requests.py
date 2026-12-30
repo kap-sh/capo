@@ -20,18 +20,3 @@ def serialize_json(value: SnoozeAlarmActionRequests) -> list:
             capo_iot_events_data.types.snooze_alarm_action_request.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> SnoozeAlarmActionRequests:
-    import capo_iot_events_data.types.snooze_alarm_action_request
-
-    out: SnoozeAlarmActionRequests = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_iot_events_data.types.snooze_alarm_action_request.deserialize_json(
-                item
-            )
-        )
-    return out

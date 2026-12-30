@@ -19,10 +19,3 @@ def serialize_json(value: InputWhitelistRuleCidr) -> dict:
     if "cidr" in value:
         out["cidr"] = value["cidr"]
     return out
-
-
-def deserialize_json(data: dict) -> InputWhitelistRuleCidr:
-    out: InputWhitelistRuleCidr = {}  # type: ignore[typeddict-item]
-    if data.get("cidr") is not None:
-        out["cidr"] = data["cidr"]
-    return out

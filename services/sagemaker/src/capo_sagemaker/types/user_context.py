@@ -21,23 +21,6 @@ class UserContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserContext) -> dict:
-    out: dict = {}
-    if "user_profile_arn" in value:
-        out["UserProfileArn"] = value["user_profile_arn"]
-    if "user_profile_name" in value:
-        out["UserProfileName"] = value["user_profile_name"]
-    if "domain_id" in value:
-        out["DomainId"] = value["domain_id"]
-    if "iam_identity" in value:
-        import capo_sagemaker.types.iam_identity
-
-        out["IamIdentity"] = capo_sagemaker.types.iam_identity.serialize_aws_json_1_1(
-            value["iam_identity"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UserContext:
     out: UserContext = {}  # type: ignore[typeddict-item]
     if data.get("UserProfileArn") is not None:

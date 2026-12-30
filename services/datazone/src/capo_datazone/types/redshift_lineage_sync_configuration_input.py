@@ -29,16 +29,3 @@ def serialize_json(value: RedshiftLineageSyncConfigurationInput) -> dict:
             value["schedule"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RedshiftLineageSyncConfigurationInput:
-    out: RedshiftLineageSyncConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    if data.get("schedule") is not None:
-        import capo_datazone.types.lineage_sync_schedule
-
-        out["schedule"] = capo_datazone.types.lineage_sync_schedule.deserialize_json(
-            data["schedule"]
-        )
-    return out

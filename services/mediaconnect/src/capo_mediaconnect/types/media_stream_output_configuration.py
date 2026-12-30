@@ -26,35 +26,6 @@ class MediaStreamOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaStreamOutputConfiguration) -> dict:
-    out: dict = {}
-    if "destination_configurations" in value:
-        import capo_mediaconnect.types.__list_of_destination_configuration
-
-        out["destinationConfigurations"] = (
-            capo_mediaconnect.types.__list_of_destination_configuration.serialize_json(
-                value["destination_configurations"]
-            )
-        )
-    if "encoding_name" in value:
-        import capo_mediaconnect.types.encoding_name
-
-        out["encodingName"] = capo_mediaconnect.types.encoding_name.serialize_json(
-            value["encoding_name"]
-        )
-    if "encoding_parameters" in value:
-        import capo_mediaconnect.types.encoding_parameters
-
-        out["encodingParameters"] = (
-            capo_mediaconnect.types.encoding_parameters.serialize_json(
-                value["encoding_parameters"]
-            )
-        )
-    if "media_stream_name" in value:
-        out["mediaStreamName"] = value["media_stream_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> MediaStreamOutputConfiguration:
     out: MediaStreamOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("destinationConfigurations") is not None:

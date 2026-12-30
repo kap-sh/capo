@@ -17,15 +17,6 @@ class ExecutionFailedEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExecutionFailedEventDetails) -> dict:
-    out: dict = {}
-    if "error" in value:
-        out["error"] = value["error"]
-    if "cause" in value:
-        out["cause"] = value["cause"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ExecutionFailedEventDetails:
     out: ExecutionFailedEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:

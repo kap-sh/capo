@@ -20,16 +20,3 @@ class DeleteProvisioningTemplateVersionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteProvisioningTemplateVersionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteProvisioningTemplateVersionRequest:
-    out: DeleteProvisioningTemplateVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("versionId") is not None:
-        out["version_id"] = data["versionId"]
-    else:
-        out["version_id"] = 0
-    return out

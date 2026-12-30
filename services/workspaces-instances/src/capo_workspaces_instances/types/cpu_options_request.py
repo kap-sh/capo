@@ -55,31 +55,6 @@ def serialize_aws_json_1_0(value: CpuOptionsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CpuOptionsRequest:
-    out: CpuOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AmdSevSnp") is not None:
-        import capo_workspaces_instances.types.amd_sev_snp_enum
-
-        out["amd_sev_snp"] = (
-            capo_workspaces_instances.types.amd_sev_snp_enum.deserialize_aws_json_1_0(
-                data["AmdSevSnp"]
-            )
-        )
-    if data.get("CoreCount") is not None:
-        out["core_count"] = data["CoreCount"]
-    if data.get("ThreadsPerCore") is not None:
-        out["threads_per_core"] = data["ThreadsPerCore"]
-    if data.get("NestedVirtualization") is not None:
-        import capo_workspaces_instances.types.nested_virtualization_enum
-
-        out["nested_virtualization"] = (
-            capo_workspaces_instances.types.nested_virtualization_enum.deserialize_aws_json_1_0(
-                data["NestedVirtualization"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CpuOptionsRequest) -> dict:
     out: dict = {}
@@ -101,31 +76,6 @@ def serialize_cbor(value: CpuOptionsRequest) -> dict:
         out["NestedVirtualization"] = (
             capo_workspaces_instances.types.nested_virtualization_enum.serialize_cbor(
                 value["nested_virtualization"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CpuOptionsRequest:
-    out: CpuOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AmdSevSnp") is not None:
-        import capo_workspaces_instances.types.amd_sev_snp_enum
-
-        out["amd_sev_snp"] = (
-            capo_workspaces_instances.types.amd_sev_snp_enum.deserialize_cbor(
-                data["AmdSevSnp"]
-            )
-        )
-    if data.get("CoreCount") is not None:
-        out["core_count"] = data["CoreCount"]
-    if data.get("ThreadsPerCore") is not None:
-        out["threads_per_core"] = data["ThreadsPerCore"]
-    if data.get("NestedVirtualization") is not None:
-        import capo_workspaces_instances.types.nested_virtualization_enum
-
-        out["nested_virtualization"] = (
-            capo_workspaces_instances.types.nested_virtualization_enum.deserialize_cbor(
-                data["NestedVirtualization"]
             )
         )
     return out

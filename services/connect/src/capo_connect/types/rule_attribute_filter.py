@@ -48,30 +48,3 @@ def serialize_json(value: RuleAttributeFilter) -> dict:
             value["tag_condition"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RuleAttributeFilter:
-    out: RuleAttributeFilter = {}  # type: ignore[typeddict-item]
-    if data.get("OrConditions") is not None:
-        import capo_connect.types.rule_attribute_or_condition_list
-
-        out["or_conditions"] = (
-            capo_connect.types.rule_attribute_or_condition_list.deserialize_json(
-                data["OrConditions"]
-            )
-        )
-    if data.get("AndCondition") is not None:
-        import capo_connect.types.rule_attribute_and_condition
-
-        out["and_condition"] = (
-            capo_connect.types.rule_attribute_and_condition.deserialize_json(
-                data["AndCondition"]
-            )
-        )
-    if data.get("TagCondition") is not None:
-        import capo_connect.types.tag_condition
-
-        out["tag_condition"] = capo_connect.types.tag_condition.deserialize_json(
-            data["TagCondition"]
-        )
-    return out

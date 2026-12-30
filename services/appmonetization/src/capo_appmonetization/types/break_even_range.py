@@ -20,26 +20,6 @@ class BreakEvenRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BreakEvenRange) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.break_even_point
-
-    out["expected"] = capo_appmonetization.types.break_even_point.serialize_json(
-        value["expected"]
-    )
-    import capo_appmonetization.types.break_even_point
-
-    out["low"] = capo_appmonetization.types.break_even_point.serialize_json(
-        value["low"]
-    )
-    import capo_appmonetization.types.break_even_point
-
-    out["high"] = capo_appmonetization.types.break_even_point.serialize_json(
-        value["high"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BreakEvenRange:
     out: BreakEvenRange = {}  # type: ignore[typeddict-item]
     if data.get("expected") is not None:

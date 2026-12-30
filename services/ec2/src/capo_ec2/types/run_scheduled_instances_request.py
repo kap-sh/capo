@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.integer
@@ -52,32 +50,6 @@ def serialize_ec2_query(
         pairs.append(
             (f"{key_prefix}ScheduledInstanceId", str(value["scheduled_instance_id"]))
         )
-
-
-def deserialize_ec2_query(el: Element) -> RunScheduledInstancesRequest:
-    out: RunScheduledInstancesRequest = {}  # type: ignore[typeddict-item]
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_instance_count = el.find("InstanceCount")
-    if child_instance_count is not None:
-        out["instance_count"] = int(child_instance_count.text or "")
-    child_launch_specification = el.find("LaunchSpecification")
-    if child_launch_specification is not None:
-        import capo_ec2.types.scheduled_instances_launch_specification
-
-        out["launch_specification"] = (
-            capo_ec2.types.scheduled_instances_launch_specification.deserialize_ec2_query(
-                child_launch_specification
-            )
-        )
-    child_scheduled_instance_id = el.find("ScheduledInstanceId")
-    if child_scheduled_instance_id is not None:
-        out["scheduled_instance_id"] = str(child_scheduled_instance_id.text or "")
-    return out
 
 
 def redact_sensitive(value: RunScheduledInstancesRequest) -> dict[str, Any]:

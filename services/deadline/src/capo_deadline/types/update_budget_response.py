@@ -8,11 +8,6 @@ class UpdateBudgetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBudgetResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateBudgetResponse:
     out: UpdateBudgetResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -26,29 +26,6 @@ class AnalysisResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AnalysisResult) -> dict:
-    out: dict = {}
-    if "identified_rule_ids" in value:
-        import capo_network_firewall.types.rule_id_list
-
-        out["IdentifiedRuleIds"] = (
-            capo_network_firewall.types.rule_id_list.serialize_aws_json_1_0(
-                value["identified_rule_ids"]
-            )
-        )
-    if "identified_type" in value:
-        import capo_network_firewall.types.identified_type
-
-        out["IdentifiedType"] = (
-            capo_network_firewall.types.identified_type.serialize_aws_json_1_0(
-                value["identified_type"]
-            )
-        )
-    if "analysis_detail" in value:
-        out["AnalysisDetail"] = value["analysis_detail"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AnalysisResult:
     out: AnalysisResult = {}  # type: ignore[typeddict-item]
     if data.get("IdentifiedRuleIds") is not None:
@@ -73,29 +50,6 @@ def deserialize_aws_json_1_0(data: dict) -> AnalysisResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AnalysisResult) -> dict:
-    out: dict = {}
-    if "identified_rule_ids" in value:
-        import capo_network_firewall.types.rule_id_list
-
-        out["IdentifiedRuleIds"] = (
-            capo_network_firewall.types.rule_id_list.serialize_cbor(
-                value["identified_rule_ids"]
-            )
-        )
-    if "identified_type" in value:
-        import capo_network_firewall.types.identified_type
-
-        out["IdentifiedType"] = (
-            capo_network_firewall.types.identified_type.serialize_cbor(
-                value["identified_type"]
-            )
-        )
-    if "analysis_detail" in value:
-        out["AnalysisDetail"] = value["analysis_detail"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AnalysisResult:
     out: AnalysisResult = {}  # type: ignore[typeddict-item]
     if data.get("IdentifiedRuleIds") is not None:

@@ -11,15 +11,6 @@ StorageVirtualMachines: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StorageVirtualMachines) -> list:
-    import capo_fsx.types.storage_virtual_machine
-
-    out: list = []
-    for item in value:
-        out.append(capo_fsx.types.storage_virtual_machine.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> StorageVirtualMachines:
     import capo_fsx.types.storage_virtual_machine
 

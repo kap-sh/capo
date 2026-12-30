@@ -20,15 +20,6 @@ class GuardrailPolicyResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailPolicyResult) -> dict:
-    out: dict = {}
-    out["policyType"] = value["policy_type"]
-    out["action"] = value["action"]
-    if "details" in value:
-        out["details"] = value["details"]
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailPolicyResult:
     out: GuardrailPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("policyType") is not None:

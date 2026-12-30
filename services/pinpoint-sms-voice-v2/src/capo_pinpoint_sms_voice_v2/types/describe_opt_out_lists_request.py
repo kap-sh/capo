@@ -42,22 +42,3 @@ def serialize_aws_json_1_0(value: DescribeOptOutListsRequest) -> dict:
     if "owner" in value:
         out["Owner"] = value["owner"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeOptOutListsRequest:
-    out: DescribeOptOutListsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OptOutListNames") is not None:
-        import capo_pinpoint_sms_voice_v2.types.opt_out_list_name_list
-
-        out["opt_out_list_names"] = (
-            capo_pinpoint_sms_voice_v2.types.opt_out_list_name_list.deserialize_aws_json_1_0(
-                data["OptOutListNames"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Owner") is not None:
-        out["owner"] = data["Owner"]
-    return out

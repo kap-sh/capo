@@ -19,27 +19,6 @@ class FileLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileLocation) -> dict:
-    out: dict = {}
-    if "s3_file_location" in value:
-        import capo_transfer.types.s3_file_location
-
-        out["S3FileLocation"] = (
-            capo_transfer.types.s3_file_location.serialize_aws_json_1_1(
-                value["s3_file_location"]
-            )
-        )
-    if "efs_file_location" in value:
-        import capo_transfer.types.efs_file_location
-
-        out["EfsFileLocation"] = (
-            capo_transfer.types.efs_file_location.serialize_aws_json_1_1(
-                value["efs_file_location"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FileLocation:
     out: FileLocation = {}  # type: ignore[typeddict-item]
     if data.get("S3FileLocation") is not None:

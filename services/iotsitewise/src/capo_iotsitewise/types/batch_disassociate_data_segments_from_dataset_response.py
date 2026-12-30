@@ -20,20 +20,6 @@ class BatchDisassociateDataSegmentsFromDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDisassociateDataSegmentsFromDatasetResponse) -> dict:
-    out: dict = {}
-    out["datasetId"] = value["dataset_id"]
-    out["datasetVersion"] = value["dataset_version"]
-    import capo_iotsitewise.types.failed_data_segment_disassociations
-
-    out["failedDisassociations"] = (
-        capo_iotsitewise.types.failed_data_segment_disassociations.serialize_json(
-            value["failed_disassociations"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDisassociateDataSegmentsFromDatasetResponse:
     out: BatchDisassociateDataSegmentsFromDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:

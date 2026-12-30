@@ -17,21 +17,6 @@ class ListTrialsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTrialsResponse) -> dict:
-    out: dict = {}
-    if "trial_summaries" in value:
-        import capo_sagemaker.types.trial_summaries
-
-        out["TrialSummaries"] = (
-            capo_sagemaker.types.trial_summaries.serialize_aws_json_1_1(
-                value["trial_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTrialsResponse:
     out: ListTrialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrialSummaries") is not None:

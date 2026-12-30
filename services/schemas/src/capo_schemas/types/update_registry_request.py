@@ -24,14 +24,3 @@ def serialize_json(value: UpdateRegistryRequest) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRegistryRequest:
-    out: UpdateRegistryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RegistryName") is not None:
-        out["registry_name"] = data["RegistryName"]
-    else:
-        out["registry_name"] = ""
-    return out

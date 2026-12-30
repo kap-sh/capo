@@ -27,18 +27,3 @@ def serialize_json(value: DisallowIntermediateTableInput) -> dict:
     if "include_descendants" in value:
         out["includeDescendants"] = value["include_descendants"]
     return out
-
-
-def deserialize_json(data: dict) -> DisallowIntermediateTableInput:
-    out: DisallowIntermediateTableInput = {}  # type: ignore[typeddict-item]
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("intermediateTableName") is not None:
-        out["intermediate_table_name"] = data["intermediateTableName"]
-    else:
-        out["intermediate_table_name"] = ""
-    if data.get("includeDescendants") is not None:
-        out["include_descendants"] = data["includeDescendants"]
-    return out

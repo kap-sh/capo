@@ -23,20 +23,3 @@ def serialize_json(value: UpdateGuestUserRequest) -> dict:
     out: dict = {}
     out["block"] = value["block"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateGuestUserRequest:
-    out: UpdateGuestUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    else:
-        out["network_id"] = ""
-    if data.get("usernameHash") is not None:
-        out["username_hash"] = data["usernameHash"]
-    else:
-        out["username_hash"] = ""
-    if data.get("block") is not None:
-        out["block"] = data["block"]
-    else:
-        out["block"] = False
-    return out

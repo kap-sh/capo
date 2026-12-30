@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iotsitewise.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iotsitewise.types.client_token
     import capo_iotsitewise.types.description
@@ -46,33 +44,4 @@ def serialize_json(value: CreateWorkspaceRequest) -> dict:
         out["tags"] = capo_iotsitewise.types.tag_map.serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateWorkspaceRequest:
-    out: CreateWorkspaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("workspaceDescription") is not None:
-        out["workspace_description"] = data["workspaceDescription"]
-    if data.get("encryptionConfiguration") is not None:
-        import capo_iotsitewise.types.workspace_encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_iotsitewise.types.workspace_encryption_configuration.deserialize_json(
-                data["encryptionConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateWorkspaceRequest.encryption_configuration required"
-        )
-    if data.get("tags") is not None:
-        import capo_iotsitewise.types.tag_map
-
-        out["tags"] = capo_iotsitewise.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

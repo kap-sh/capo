@@ -22,18 +22,3 @@ def serialize_json(value: MemoryMetadataFilterList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> MemoryMetadataFilterList:
-    import capo_bedrock_agentcore.types.memory_metadata_filter_expression
-
-    out: MemoryMetadataFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agentcore.types.memory_metadata_filter_expression.deserialize_json(
-                item
-            )
-        )
-    return out

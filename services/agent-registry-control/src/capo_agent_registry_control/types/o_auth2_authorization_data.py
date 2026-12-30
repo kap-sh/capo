@@ -27,24 +27,6 @@ class OAuth2AuthorizationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuth2AuthorizationData) -> dict:
-    out: dict = {}
-    out["authorizationUrl"] = value["authorization_url"]
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    if "authorization_attempt_id" in value:
-        out["authorizationAttemptId"] = value["authorization_attempt_id"]
-    if "expires_at" in value:
-        import capo_agent_registry_control.types.date_timestamp
-
-        out["expiresAt"] = (
-            capo_agent_registry_control.types.date_timestamp.serialize_json(
-                value["expires_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OAuth2AuthorizationData:
     out: OAuth2AuthorizationData = {}  # type: ignore[typeddict-item]
     if data.get("authorizationUrl") is not None:

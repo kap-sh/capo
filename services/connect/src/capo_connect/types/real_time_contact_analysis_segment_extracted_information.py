@@ -36,33 +36,6 @@ class RealTimeContactAnalysisSegmentExtractedInformation(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeContactAnalysisSegmentExtractedInformation) -> dict:
-    out: dict = {}
-    out["ExtractionDefinitionId"] = value["extraction_definition_id"]
-    out["ExtractionDefinitionName"] = value["extraction_definition_name"]
-    if "extraction_definition_display_label" in value:
-        out["ExtractionDefinitionDisplayLabel"] = value[
-            "extraction_definition_display_label"
-        ]
-    if "extracted_values" in value:
-        import capo_connect.types.real_time_contact_analysis_extracted_information_values
-
-        out["ExtractedValues"] = (
-            capo_connect.types.real_time_contact_analysis_extracted_information_values.serialize_json(
-                value["extracted_values"]
-            )
-        )
-    if "failure_code" in value:
-        import capo_connect.types.real_time_contact_analysis_extracted_information_failure_code
-
-        out["FailureCode"] = (
-            capo_connect.types.real_time_contact_analysis_extracted_information_failure_code.serialize_json(
-                value["failure_code"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentExtractedInformation:
     out: RealTimeContactAnalysisSegmentExtractedInformation = {}  # type: ignore[typeddict-item]
     if data.get("ExtractionDefinitionId") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.string
     import capo_elasticache.types.tag_list
@@ -47,25 +45,3 @@ def serialize_query(
         capo_elasticache.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CopySnapshotMessage:
-    out: CopySnapshotMessage = {}  # type: ignore[typeddict-item]
-    child_source_snapshot_name = el.find("SourceSnapshotName")
-    if child_source_snapshot_name is not None:
-        out["source_snapshot_name"] = str(child_source_snapshot_name.text or "")
-    child_target_snapshot_name = el.find("TargetSnapshotName")
-    if child_target_snapshot_name is not None:
-        out["target_snapshot_name"] = str(child_target_snapshot_name.text or "")
-    child_target_bucket = el.find("TargetBucket")
-    if child_target_bucket is not None:
-        out["target_bucket"] = str(child_target_bucket.text or "")
-    child_kms_key_id = el.find("KmsKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_elasticache.types.tag_list
-
-        out["tags"] = capo_elasticache.types.tag_list.deserialize_query(child_tags)
-    return out

@@ -17,16 +17,6 @@ class CreateEventStreamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEventStreamResponse) -> dict:
-    out: dict = {}
-    out["EventStreamArn"] = value["event_stream_arn"]
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateEventStreamResponse:
     out: CreateEventStreamResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventStreamArn") is not None:

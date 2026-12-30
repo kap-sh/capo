@@ -46,32 +46,3 @@ def serialize_json(value: BatchPutLimitEntry) -> dict:
         value["entries"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchPutLimitEntry:
-    out: BatchPutLimitEntry = {}  # type: ignore[typeddict-item]
-    if data.get("rateLimitId") is not None:
-        out["rate_limit_id"] = data["rateLimitId"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("dimensionKeys") is not None:
-        import capo_bedrock_agentcore_control.types.dimension_keys
-
-        out["dimension_keys"] = (
-            capo_bedrock_agentcore_control.types.dimension_keys.deserialize_json(
-                data["dimensionKeys"]
-            )
-        )
-    else:
-        out["dimension_keys"] = []
-    if data.get("entries") is not None:
-        import capo_bedrock_agentcore_control.types.limit_entries
-
-        out["entries"] = (
-            capo_bedrock_agentcore_control.types.limit_entries.deserialize_json(
-                data["entries"]
-            )
-        )
-    else:
-        out["entries"] = []
-    return out

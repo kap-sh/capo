@@ -56,35 +56,6 @@ def serialize_json(value: IsolineDestinationOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IsolineDestinationOptions:
-    out: IsolineDestinationOptions = {}  # type: ignore[typeddict-item]
-    if data.get("AvoidActionsForDistance") is not None:
-        out["avoid_actions_for_distance"] = data["AvoidActionsForDistance"]
-    else:
-        out["avoid_actions_for_distance"] = 0
-    if data.get("Heading") is not None:
-        out["heading"] = float(data["Heading"])
-    else:
-        out["heading"] = 0
-    if data.get("Matching") is not None:
-        import capo_geo_routes.types.isoline_matching_options
-
-        out["matching"] = (
-            capo_geo_routes.types.isoline_matching_options.deserialize_json(
-                data["Matching"]
-            )
-        )
-    if data.get("SideOfStreet") is not None:
-        import capo_geo_routes.types.isoline_side_of_street_options
-
-        out["side_of_street"] = (
-            capo_geo_routes.types.isoline_side_of_street_options.deserialize_json(
-                data["SideOfStreet"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: IsolineDestinationOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "avoid_actions_for_distance" in value:

@@ -35,18 +35,3 @@ def serialize_json(value: ListLifecyclePoliciesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListLifecyclePoliciesRequest:
-    out: ListLifecyclePoliciesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filters") is not None:
-        import capo_imagebuilder.types.filter_list
-
-        out["filters"] = capo_imagebuilder.types.filter_list.deserialize_json(
-            data["filters"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

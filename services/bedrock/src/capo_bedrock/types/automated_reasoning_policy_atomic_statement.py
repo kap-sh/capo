@@ -22,20 +22,6 @@ class AutomatedReasoningPolicyAtomicStatement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyAtomicStatement) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["text"] = value["text"]
-    import capo_bedrock.types.automated_reasoning_policy_statement_location
-
-    out["location"] = (
-        capo_bedrock.types.automated_reasoning_policy_statement_location.serialize_json(
-            value["location"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyAtomicStatement:
     out: AutomatedReasoningPolicyAtomicStatement = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

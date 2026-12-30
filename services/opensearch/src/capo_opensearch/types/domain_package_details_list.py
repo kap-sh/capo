@@ -11,15 +11,6 @@ DomainPackageDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainPackageDetailsList) -> list:
-    import capo_opensearch.types.domain_package_details
-
-    out: list = []
-    for item in value:
-        out.append(capo_opensearch.types.domain_package_details.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DomainPackageDetailsList:
     import capo_opensearch.types.domain_package_details
 

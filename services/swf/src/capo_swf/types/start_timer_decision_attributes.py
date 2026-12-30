@@ -27,18 +27,3 @@ def serialize_aws_json_1_0(value: StartTimerDecisionAttributes) -> dict:
         out["control"] = value["control"]
     out["startToFireTimeout"] = value["start_to_fire_timeout"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StartTimerDecisionAttributes:
-    out: StartTimerDecisionAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("timerId") is not None:
-        out["timer_id"] = data["timerId"]
-    else:
-        out["timer_id"] = ""
-    if data.get("control") is not None:
-        out["control"] = data["control"]
-    if data.get("startToFireTimeout") is not None:
-        out["start_to_fire_timeout"] = data["startToFireTimeout"]
-    else:
-        out["start_to_fire_timeout"] = ""
-    return out

@@ -24,21 +24,6 @@ class PackageVersionHistory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageVersionHistory) -> dict:
-    out: dict = {}
-    if "package_version" in value:
-        out["PackageVersion"] = value["package_version"]
-    if "commit_message" in value:
-        out["CommitMessage"] = value["commit_message"]
-    if "created_at" in value:
-        import capo_elasticsearch_service.types.created_at
-
-        out["CreatedAt"] = capo_elasticsearch_service.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PackageVersionHistory:
     out: PackageVersionHistory = {}  # type: ignore[typeddict-item]
     if data.get("PackageVersion") is not None:

@@ -20,21 +20,6 @@ class BatchCreateChannelMembershipError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateChannelMembershipError) -> dict:
-    out: dict = {}
-    if "member_arn" in value:
-        out["MemberArn"] = value["member_arn"]
-    if "error_code" in value:
-        import capo_chime_sdk_messaging.types.error_code
-
-        out["ErrorCode"] = capo_chime_sdk_messaging.types.error_code.serialize_json(
-            value["error_code"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchCreateChannelMembershipError:
     out: BatchCreateChannelMembershipError = {}  # type: ignore[typeddict-item]
     if data.get("MemberArn") is not None:

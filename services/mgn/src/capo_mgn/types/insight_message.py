@@ -19,17 +19,6 @@ class InsightMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightMessage) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["code"] = value["code"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "topic" in value:
-        out["topic"] = value["topic"]
-    return out
-
-
 def deserialize_json(data: dict) -> InsightMessage:
     out: InsightMessage = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

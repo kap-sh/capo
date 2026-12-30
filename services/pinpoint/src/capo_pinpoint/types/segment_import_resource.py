@@ -27,29 +27,6 @@ class SegmentImportResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentImportResource) -> dict:
-    out: dict = {}
-    if "channel_counts" in value:
-        import capo_pinpoint.types.map_of__integer
-
-        out["ChannelCounts"] = capo_pinpoint.types.map_of__integer.serialize_json(
-            value["channel_counts"]
-        )
-    if "external_id" in value:
-        out["ExternalId"] = value["external_id"]
-    if "format" in value:
-        import capo_pinpoint.types.format
-
-        out["Format"] = capo_pinpoint.types.format.serialize_json(value["format"])
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "s3_url" in value:
-        out["S3Url"] = value["s3_url"]
-    if "size" in value:
-        out["Size"] = value["size"]
-    return out
-
-
 def deserialize_json(data: dict) -> SegmentImportResource:
     out: SegmentImportResource = {}  # type: ignore[typeddict-item]
     if data.get("ChannelCounts") is not None:

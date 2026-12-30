@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
@@ -54,32 +53,6 @@ def serialize_json(value: DataSourceType) -> dict:
         }
     else:
         raise SerializationError("DataSourceType: no variant present")
-
-
-def deserialize_json(data: dict) -> DataSourceType:
-    if data.get("inlineExamples") is not None:
-        import capo_bedrock_agentcore_control.types.inline_examples_source
-
-        return {
-            "inlineExamples": capo_bedrock_agentcore_control.types.inline_examples_source.deserialize_json(
-                data["inlineExamples"]
-            )
-        }
-    elif data.get("s3Source") is not None:
-        import capo_bedrock_agentcore_control.types.s3_source
-
-        return {
-            "s3Source": capo_bedrock_agentcore_control.types.s3_source.deserialize_json(
-                data["s3Source"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("DataSourceType: no recognized variant key")
 
 
 def redact_sensitive(value: DataSourceType) -> dict[str, Any]:

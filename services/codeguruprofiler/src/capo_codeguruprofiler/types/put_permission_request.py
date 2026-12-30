@@ -35,26 +35,3 @@ def serialize_json(value: PutPermissionRequest) -> dict:
     if "revision_id" in value:
         out["revisionId"] = value["revision_id"]
     return out
-
-
-def deserialize_json(data: dict) -> PutPermissionRequest:
-    out: PutPermissionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profilingGroupName") is not None:
-        out["profiling_group_name"] = data["profilingGroupName"]
-    else:
-        out["profiling_group_name"] = ""
-    if data.get("actionGroup") is not None:
-        out["action_group"] = data["actionGroup"]
-    else:
-        out["action_group"] = ""
-    if data.get("principals") is not None:
-        import capo_codeguruprofiler.types.principals
-
-        out["principals"] = capo_codeguruprofiler.types.principals.deserialize_json(
-            data["principals"]
-        )
-    else:
-        out["principals"] = []
-    if data.get("revisionId") is not None:
-        out["revision_id"] = data["revisionId"]
-    return out

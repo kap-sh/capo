@@ -24,18 +24,3 @@ def serialize_aws_json_1_0(value: BatchGetVpcEndpointRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> BatchGetVpcEndpointRequest:
-    out: BatchGetVpcEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ids") is not None:
-        import capo_opensearchserverless.types.vpc_endpoint_ids
-
-        out["ids"] = (
-            capo_opensearchserverless.types.vpc_endpoint_ids.deserialize_aws_json_1_0(
-                data["ids"]
-            )
-        )
-    else:
-        out["ids"] = []
-    return out

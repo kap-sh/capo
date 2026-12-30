@@ -29,39 +29,6 @@ class DnsOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DnsOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "dns_record_ip_type" in value:
-        import capo_ec2.types.dns_record_ip_type
-
-        capo_ec2.types.dns_record_ip_type.serialize_ec2_query(
-            value["dns_record_ip_type"], pairs, f"{key_prefix}DnsRecordIpType"
-        )
-    if "private_dns_only_for_inbound_resolver_endpoint" in value:
-        pairs.append(
-            (
-                f"{key_prefix}PrivateDnsOnlyForInboundResolverEndpoint",
-                "true"
-                if value["private_dns_only_for_inbound_resolver_endpoint"]
-                else "false",
-            )
-        )
-    if "private_dns_preference" in value:
-        pairs.append(
-            (f"{key_prefix}PrivateDnsPreference", str(value["private_dns_preference"]))
-        )
-    if "private_dns_specified_domains" in value:
-        import capo_ec2.types.private_dns_specified_domain_set
-
-        capo_ec2.types.private_dns_specified_domain_set.serialize_ec2_query(
-            value["private_dns_specified_domains"],
-            pairs,
-            f"{key_prefix}PrivateDnsSpecifiedDomainSet",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DnsOptions:
     out: DnsOptions = {}  # type: ignore[typeddict-item]
     child_dns_record_ip_type = el.find("dnsRecordIpType")

@@ -36,28 +36,3 @@ def serialize_json(value: AddProfilePermissionRequest) -> dict:
         out["revisionId"] = value["revision_id"]
     out["statementId"] = value["statement_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AddProfilePermissionRequest:
-    out: AddProfilePermissionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileName") is not None:
-        out["profile_name"] = data["profileName"]
-    else:
-        out["profile_name"] = ""
-    if data.get("profileVersion") is not None:
-        out["profile_version"] = data["profileVersion"]
-    if data.get("action") is not None:
-        out["action"] = data["action"]
-    else:
-        out["action"] = ""
-    if data.get("principal") is not None:
-        out["principal"] = data["principal"]
-    else:
-        out["principal"] = ""
-    if data.get("revisionId") is not None:
-        out["revision_id"] = data["revisionId"]
-    if data.get("statementId") is not None:
-        out["statement_id"] = data["statementId"]
-    else:
-        out["statement_id"] = ""
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_swf.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_swf.types.activity_id
     import capo_swf.types.activity_type
@@ -75,43 +73,4 @@ def serialize_aws_json_1_0(value: ScheduleActivityTaskDecisionAttributes) -> dic
         out["startToCloseTimeout"] = value["start_to_close_timeout"]
     if "heartbeat_timeout" in value:
         out["heartbeatTimeout"] = value["heartbeat_timeout"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ScheduleActivityTaskDecisionAttributes:
-    out: ScheduleActivityTaskDecisionAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("activityType") is not None:
-        import capo_swf.types.activity_type
-
-        out["activity_type"] = capo_swf.types.activity_type.deserialize_aws_json_1_0(
-            data["activityType"]
-        )
-    else:
-        raise DeserializationError(
-            "ScheduleActivityTaskDecisionAttributes.activity_type required"
-        )
-    if data.get("activityId") is not None:
-        out["activity_id"] = data["activityId"]
-    else:
-        out["activity_id"] = ""
-    if data.get("control") is not None:
-        out["control"] = data["control"]
-    if data.get("input") is not None:
-        out["input"] = data["input"]
-    if data.get("scheduleToCloseTimeout") is not None:
-        out["schedule_to_close_timeout"] = data["scheduleToCloseTimeout"]
-    if data.get("taskList") is not None:
-        import capo_swf.types.task_list
-
-        out["task_list"] = capo_swf.types.task_list.deserialize_aws_json_1_0(
-            data["taskList"]
-        )
-    if data.get("taskPriority") is not None:
-        out["task_priority"] = data["taskPriority"]
-    if data.get("scheduleToStartTimeout") is not None:
-        out["schedule_to_start_timeout"] = data["scheduleToStartTimeout"]
-    if data.get("startToCloseTimeout") is not None:
-        out["start_to_close_timeout"] = data["startToCloseTimeout"]
-    if data.get("heartbeatTimeout") is not None:
-        out["heartbeat_timeout"] = data["heartbeatTimeout"]
     return out

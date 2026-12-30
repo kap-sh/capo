@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.rekognition#PersonTrackingSortBy``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PersonTrackingSortBy: TypeAlias = Literal[
     "INDEX",
@@ -11,7 +11,3 @@ PersonTrackingSortBy: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: PersonTrackingSortBy) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> PersonTrackingSortBy:
-    return cast(PersonTrackingSortBy, data)

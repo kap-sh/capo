@@ -26,18 +26,3 @@ def serialize_aws_json_1_1(
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ExternalModelEndpointDataBlobMap:
-    out: ExternalModelEndpointDataBlobMap = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_frauddetector.types.model_endpoint_data_blob
-
-        out[key] = (
-            capo_frauddetector.types.model_endpoint_data_blob.deserialize_aws_json_1_1(
-                value
-            )
-        )
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_quicksight.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_quicksight.types.aws_account_id
     import capo_quicksight.types.string
@@ -36,33 +34,4 @@ def serialize_json(value: UpdateTopicRefreshScheduleRequest) -> dict:
             value["refresh_schedule"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateTopicRefreshScheduleRequest:
-    out: UpdateTopicRefreshScheduleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("TopicId") is not None:
-        out["topic_id"] = data["TopicId"]
-    else:
-        out["topic_id"] = ""
-    if data.get("DatasetId") is not None:
-        out["dataset_id"] = data["DatasetId"]
-    else:
-        out["dataset_id"] = ""
-    if data.get("RefreshSchedule") is not None:
-        import capo_quicksight.types.topic_refresh_schedule
-
-        out["refresh_schedule"] = (
-            capo_quicksight.types.topic_refresh_schedule.deserialize_json(
-                data["RefreshSchedule"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateTopicRefreshScheduleRequest.refresh_schedule required"
-        )
     return out

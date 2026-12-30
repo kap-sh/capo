@@ -25,23 +25,6 @@ class NetworkPorts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkPorts) -> dict:
-    out: dict = {}
-    if "target_port" in value:
-        out["targetPort"] = value["target_port"]
-    if "remote_port" in value:
-        out["remotePort"] = value["remote_port"]
-    if "resolver_port" in value:
-        out["resolverPort"] = value["resolver_port"]
-    if "ports" in value:
-        out["ports"] = value["ports"]
-    if "ports_used" in value:
-        out["portsUsed"] = value["ports_used"]
-    if "port_count" in value:
-        out["portCount"] = value["port_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkPorts:
     out: NetworkPorts = {}  # type: ignore[typeddict-item]
     if data.get("targetPort") is not None:

@@ -11,8 +11,3 @@ class DeleteRegistrationCodeRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRegistrationCodeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRegistrationCodeRequest:
-    out: DeleteRegistrationCodeRequest = {}  # type: ignore[typeddict-item]
-    return out

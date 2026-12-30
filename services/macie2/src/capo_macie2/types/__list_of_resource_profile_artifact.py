@@ -11,15 +11,6 @@ __listOfResourceProfileArtifact: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfResourceProfileArtifact) -> list:
-    import capo_macie2.types.resource_profile_artifact
-
-    out: list = []
-    for item in value:
-        out.append(capo_macie2.types.resource_profile_artifact.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfResourceProfileArtifact:
     import capo_macie2.types.resource_profile_artifact
 

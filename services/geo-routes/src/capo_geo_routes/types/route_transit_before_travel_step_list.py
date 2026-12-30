@@ -11,17 +11,6 @@ RouteTransitBeforeTravelStepList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTransitBeforeTravelStepList) -> list:
-    import capo_geo_routes.types.route_transit_before_travel_step
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_geo_routes.types.route_transit_before_travel_step.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> RouteTransitBeforeTravelStepList:
     import capo_geo_routes.types.route_transit_before_travel_step
 

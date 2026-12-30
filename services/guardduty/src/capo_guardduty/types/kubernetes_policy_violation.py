@@ -29,23 +29,6 @@ class KubernetesPolicyViolation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubernetesPolicyViolation) -> dict:
-    out: dict = {}
-    if "violation_type" in value:
-        out["violationType"] = value["violation_type"]
-    if "affected_resource" in value:
-        out["affectedResource"] = value["affected_resource"]
-    if "subject" in value:
-        out["subject"] = value["subject"]
-    if "granted_access" in value:
-        out["grantedAccess"] = value["granted_access"]
-    if "exposure_vector" in value:
-        out["exposureVector"] = value["exposure_vector"]
-    if "misconfiguration_impact" in value:
-        out["misconfigurationImpact"] = value["misconfiguration_impact"]
-    return out
-
-
 def deserialize_json(data: dict) -> KubernetesPolicyViolation:
     out: KubernetesPolicyViolation = {}  # type: ignore[typeddict-item]
     if data.get("violationType") is not None:

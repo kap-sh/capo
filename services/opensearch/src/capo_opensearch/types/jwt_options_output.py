@@ -24,21 +24,6 @@ class JWTOptionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JWTOptionsOutput) -> dict:
-    out: dict = {}
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "subject_key" in value:
-        out["SubjectKey"] = value["subject_key"]
-    if "roles_key" in value:
-        out["RolesKey"] = value["roles_key"]
-    if "jwks_url" in value:
-        out["JwksUrl"] = value["jwks_url"]
-    if "public_key" in value:
-        out["PublicKey"] = value["public_key"]
-    return out
-
-
 def deserialize_json(data: dict) -> JWTOptionsOutput:
     out: JWTOptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:

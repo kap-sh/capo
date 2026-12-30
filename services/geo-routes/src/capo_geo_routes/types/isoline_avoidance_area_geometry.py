@@ -69,45 +69,6 @@ def serialize_json(value: IsolineAvoidanceAreaGeometry) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IsolineAvoidanceAreaGeometry:
-    out: IsolineAvoidanceAreaGeometry = {}  # type: ignore[typeddict-item]
-    if data.get("BoundingBox") is not None:
-        import capo_geo_routes.types.bounding_box
-
-        out["bounding_box"] = capo_geo_routes.types.bounding_box.deserialize_json(
-            data["BoundingBox"]
-        )
-    if data.get("Corridor") is not None:
-        import capo_geo_routes.types.corridor
-
-        out["corridor"] = capo_geo_routes.types.corridor.deserialize_json(
-            data["Corridor"]
-        )
-    if data.get("Polygon") is not None:
-        import capo_geo_routes.types.linear_rings
-
-        out["polygon"] = capo_geo_routes.types.linear_rings.deserialize_json(
-            data["Polygon"]
-        )
-    if data.get("PolylineCorridor") is not None:
-        import capo_geo_routes.types.polyline_corridor
-
-        out["polyline_corridor"] = (
-            capo_geo_routes.types.polyline_corridor.deserialize_json(
-                data["PolylineCorridor"]
-            )
-        )
-    if data.get("PolylinePolygon") is not None:
-        import capo_geo_routes.types.polyline_ring_list
-
-        out["polyline_polygon"] = (
-            capo_geo_routes.types.polyline_ring_list.deserialize_json(
-                data["PolylinePolygon"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: IsolineAvoidanceAreaGeometry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bounding_box" in value:

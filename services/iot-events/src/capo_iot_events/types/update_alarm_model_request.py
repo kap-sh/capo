@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iot_events.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot_events.types.alarm_capabilities
     import capo_iot_events.types.alarm_event_actions
@@ -79,55 +77,6 @@ def serialize_json(value: UpdateAlarmModelRequest) -> dict:
         out["alarmCapabilities"] = (
             capo_iot_events.types.alarm_capabilities.serialize_json(
                 value["alarm_capabilities"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateAlarmModelRequest:
-    out: UpdateAlarmModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("alarmModelName") is not None:
-        out["alarm_model_name"] = data["alarmModelName"]
-    else:
-        out["alarm_model_name"] = ""
-    if data.get("alarmModelDescription") is not None:
-        out["alarm_model_description"] = data["alarmModelDescription"]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("severity") is not None:
-        out["severity"] = data["severity"]
-    if data.get("alarmRule") is not None:
-        import capo_iot_events.types.alarm_rule
-
-        out["alarm_rule"] = capo_iot_events.types.alarm_rule.deserialize_json(
-            data["alarmRule"]
-        )
-    else:
-        raise DeserializationError("UpdateAlarmModelRequest.alarm_rule required")
-    if data.get("alarmNotification") is not None:
-        import capo_iot_events.types.alarm_notification
-
-        out["alarm_notification"] = (
-            capo_iot_events.types.alarm_notification.deserialize_json(
-                data["alarmNotification"]
-            )
-        )
-    if data.get("alarmEventActions") is not None:
-        import capo_iot_events.types.alarm_event_actions
-
-        out["alarm_event_actions"] = (
-            capo_iot_events.types.alarm_event_actions.deserialize_json(
-                data["alarmEventActions"]
-            )
-        )
-    if data.get("alarmCapabilities") is not None:
-        import capo_iot_events.types.alarm_capabilities
-
-        out["alarm_capabilities"] = (
-            capo_iot_events.types.alarm_capabilities.deserialize_json(
-                data["alarmCapabilities"]
             )
         )
     return out

@@ -19,10 +19,3 @@ def serialize_json(value: UpdateAbpV1_0_x) -> dict:
     if "f_cnt_start" in value:
         out["FCntStart"] = value["f_cnt_start"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAbpV1_0_x:
-    out: UpdateAbpV1_0_x = {}  # type: ignore[typeddict-item]
-    if data.get("FCntStart") is not None:
-        out["f_cnt_start"] = data["FCntStart"]
-    return out

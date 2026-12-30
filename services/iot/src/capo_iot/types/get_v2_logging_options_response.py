@@ -25,28 +25,6 @@ class GetV2LoggingOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetV2LoggingOptionsResponse) -> dict:
-    out: dict = {}
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "default_log_level" in value:
-        import capo_iot.types.log_level
-
-        out["defaultLogLevel"] = capo_iot.types.log_level.serialize_json(
-            value["default_log_level"]
-        )
-    out["disableAllLogs"] = value.get("disable_all_logs", False)
-    if "event_configurations" in value:
-        import capo_iot.types.log_event_configurations
-
-        out["eventConfigurations"] = (
-            capo_iot.types.log_event_configurations.serialize_json(
-                value["event_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetV2LoggingOptionsResponse:
     out: GetV2LoggingOptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:

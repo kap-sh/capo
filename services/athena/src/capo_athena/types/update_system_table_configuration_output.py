@@ -22,31 +22,6 @@ class UpdateSystemTableConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSystemTableConfigurationOutput) -> dict:
-    out: dict = {}
-    if "table_name" in value:
-        import capo_athena.types.system_table_name
-
-        out["TableName"] = capo_athena.types.system_table_name.serialize_json(
-            value["table_name"]
-        )
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    if "created_at" in value:
-        import capo_athena.types.timestamp
-
-        out["CreatedAt"] = capo_athena.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_modified_at" in value:
-        import capo_athena.types.timestamp
-
-        out["LastModifiedAt"] = capo_athena.types.timestamp.serialize_json(
-            value["last_modified_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSystemTableConfigurationOutput:
     out: UpdateSystemTableConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:

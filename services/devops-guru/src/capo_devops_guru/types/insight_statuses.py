@@ -16,14 +16,3 @@ def serialize_json(value: InsightStatuses) -> list:
     for item in value:
         out.append(capo_devops_guru.types.insight_status.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> InsightStatuses:
-    import capo_devops_guru.types.insight_status
-
-    out: InsightStatuses = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_devops_guru.types.insight_status.deserialize_json(item))
-    return out

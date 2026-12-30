@@ -13,17 +13,6 @@ AnomalyProfileFeatures: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: AnomalyProfileFeatures) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_guardduty.types.anomaly_profile_feature_objects
-
-        out[key] = capo_guardduty.types.anomaly_profile_feature_objects.serialize_json(
-            value
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AnomalyProfileFeatures:
     out: AnomalyProfileFeatures = {}
     for key, value in data.items():

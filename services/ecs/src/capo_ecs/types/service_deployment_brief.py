@@ -34,45 +34,6 @@ class ServiceDeploymentBrief(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceDeploymentBrief) -> dict:
-    out: dict = {}
-    if "service_deployment_arn" in value:
-        out["serviceDeploymentArn"] = value["service_deployment_arn"]
-    if "service_arn" in value:
-        out["serviceArn"] = value["service_arn"]
-    if "cluster_arn" in value:
-        out["clusterArn"] = value["cluster_arn"]
-    if "started_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["startedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["started_at"]
-        )
-    if "created_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["createdAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "finished_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["finishedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["finished_at"]
-        )
-    if "target_service_revision_arn" in value:
-        out["targetServiceRevisionArn"] = value["target_service_revision_arn"]
-    if "status" in value:
-        import capo_ecs.types.service_deployment_status
-
-        out["status"] = capo_ecs.types.service_deployment_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceDeploymentBrief:
     out: ServiceDeploymentBrief = {}  # type: ignore[typeddict-item]
     if data.get("serviceDeploymentArn") is not None:

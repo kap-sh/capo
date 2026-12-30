@@ -50,45 +50,6 @@ class Meeting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Meeting) -> dict:
-    out: dict = {}
-    if "meeting_id" in value:
-        out["MeetingId"] = value["meeting_id"]
-    if "meeting_host_id" in value:
-        out["MeetingHostId"] = value["meeting_host_id"]
-    if "external_meeting_id" in value:
-        out["ExternalMeetingId"] = value["external_meeting_id"]
-    if "media_region" in value:
-        out["MediaRegion"] = value["media_region"]
-    if "media_placement" in value:
-        import capo_chime_sdk_meetings.types.media_placement
-
-        out["MediaPlacement"] = (
-            capo_chime_sdk_meetings.types.media_placement.serialize_json(
-                value["media_placement"]
-            )
-        )
-    if "meeting_features" in value:
-        import capo_chime_sdk_meetings.types.meeting_features_configuration
-
-        out["MeetingFeatures"] = (
-            capo_chime_sdk_meetings.types.meeting_features_configuration.serialize_json(
-                value["meeting_features"]
-            )
-        )
-    if "primary_meeting_id" in value:
-        out["PrimaryMeetingId"] = value["primary_meeting_id"]
-    if "tenant_ids" in value:
-        import capo_chime_sdk_meetings.types.tenant_id_list
-
-        out["TenantIds"] = capo_chime_sdk_meetings.types.tenant_id_list.serialize_json(
-            value["tenant_ids"]
-        )
-    if "meeting_arn" in value:
-        out["MeetingArn"] = value["meeting_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Meeting:
     out: Meeting = {}  # type: ignore[typeddict-item]
     if data.get("MeetingId") is not None:

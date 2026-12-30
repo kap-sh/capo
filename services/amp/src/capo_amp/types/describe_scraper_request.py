@@ -17,12 +17,3 @@ class DescribeScraperRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeScraperRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeScraperRequest:
-    out: DescribeScraperRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scraperId") is not None:
-        out["scraper_id"] = data["scraperId"]
-    else:
-        out["scraper_id"] = ""
-    return out

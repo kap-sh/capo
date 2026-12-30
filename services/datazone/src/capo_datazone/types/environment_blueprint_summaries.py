@@ -11,17 +11,6 @@ EnvironmentBlueprintSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentBlueprintSummaries) -> list:
-    import capo_datazone.types.environment_blueprint_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_datazone.types.environment_blueprint_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> EnvironmentBlueprintSummaries:
     import capo_datazone.types.environment_blueprint_summary
 

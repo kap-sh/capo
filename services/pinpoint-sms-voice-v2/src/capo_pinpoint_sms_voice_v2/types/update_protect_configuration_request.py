@@ -22,14 +22,3 @@ def serialize_aws_json_1_0(value: UpdateProtectConfigurationRequest) -> dict:
     if "deletion_protection_enabled" in value:
         out["DeletionProtectionEnabled"] = value["deletion_protection_enabled"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateProtectConfigurationRequest:
-    out: UpdateProtectConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProtectConfigurationId") is not None:
-        out["protect_configuration_id"] = data["ProtectConfigurationId"]
-    else:
-        out["protect_configuration_id"] = ""
-    if data.get("DeletionProtectionEnabled") is not None:
-        out["deletion_protection_enabled"] = data["DeletionProtectionEnabled"]
-    return out

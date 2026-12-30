@@ -11,19 +11,6 @@ TrafficDistributionGroupUserSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrafficDistributionGroupUserSummaryList) -> list:
-    import capo_connect.types.traffic_distribution_group_user_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_connect.types.traffic_distribution_group_user_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> TrafficDistributionGroupUserSummaryList:
     import capo_connect.types.traffic_distribution_group_user_summary
 

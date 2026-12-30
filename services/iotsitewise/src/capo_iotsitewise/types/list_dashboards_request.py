@@ -23,16 +23,3 @@ class ListDashboardsRequest(TypedDict, closed=True):
 def serialize_json(value: ListDashboardsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListDashboardsRequest:
-    out: ListDashboardsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("projectId") is not None:
-        out["project_id"] = data["projectId"]
-    else:
-        out["project_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

@@ -22,26 +22,8 @@ def serialize_aws_json_1_0(value: GetAddonSubscriptionRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetAddonSubscriptionRequest:
-    out: GetAddonSubscriptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AddonSubscriptionId") is not None:
-        out["addon_subscription_id"] = data["AddonSubscriptionId"]
-    else:
-        out["addon_subscription_id"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetAddonSubscriptionRequest) -> dict:
     out: dict = {}
     out["AddonSubscriptionId"] = value["addon_subscription_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetAddonSubscriptionRequest:
-    out: GetAddonSubscriptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AddonSubscriptionId") is not None:
-        out["addon_subscription_id"] = data["AddonSubscriptionId"]
-    else:
-        out["addon_subscription_id"] = ""
     return out

@@ -11,20 +11,6 @@ ExportTasksList: TypeAlias = list["capo_rds.types.export_task.ExportTask"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ExportTasksList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.export_task
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.export_task.serialize_query(
-            item, pairs, f"{prefix}.ExportTask.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ExportTasksList:
     import capo_rds.types.export_task
 
@@ -32,18 +18,6 @@ def deserialize_query(el: Element) -> ExportTasksList:
     for child in el.findall("ExportTask"):
         out.append(capo_rds.types.export_task.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: ExportTasksList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.export_task
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.export_task.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> ExportTasksList:

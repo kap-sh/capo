@@ -20,16 +20,3 @@ def serialize_aws_json_1_0(value: ParameterizedStatements) -> list:
             capo_dynamodb.types.parameterized_statement.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> ParameterizedStatements:
-    import capo_dynamodb.types.parameterized_statement
-
-    out: ParameterizedStatements = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_dynamodb.types.parameterized_statement.deserialize_aws_json_1_0(item)
-        )
-    return out

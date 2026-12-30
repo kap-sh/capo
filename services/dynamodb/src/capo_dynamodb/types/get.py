@@ -44,28 +44,3 @@ def serialize_aws_json_1_0(value: Get) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> Get:
-    out: Get = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        import capo_dynamodb.types.key
-
-        out["key"] = capo_dynamodb.types.key.deserialize_aws_json_1_0(data["Key"])
-    else:
-        out["key"] = {}
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("ProjectionExpression") is not None:
-        out["projection_expression"] = data["ProjectionExpression"]
-    if data.get("ExpressionAttributeNames") is not None:
-        import capo_dynamodb.types.expression_attribute_name_map
-
-        out["expression_attribute_names"] = (
-            capo_dynamodb.types.expression_attribute_name_map.deserialize_aws_json_1_0(
-                data["ExpressionAttributeNames"]
-            )
-        )
-    return out

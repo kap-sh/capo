@@ -55,57 +55,6 @@ class CoreNetwork(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreNetwork) -> dict:
-    out: dict = {}
-    if "global_network_id" in value:
-        out["GlobalNetworkId"] = value["global_network_id"]
-    if "core_network_id" in value:
-        out["CoreNetworkId"] = value["core_network_id"]
-    if "core_network_arn" in value:
-        out["CoreNetworkArn"] = value["core_network_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_at" in value:
-        import capo_networkmanager.types.date_time
-
-        out["CreatedAt"] = capo_networkmanager.types.date_time.serialize_json(
-            value["created_at"]
-        )
-    if "state" in value:
-        import capo_networkmanager.types.core_network_state
-
-        out["State"] = capo_networkmanager.types.core_network_state.serialize_json(
-            value["state"]
-        )
-    if "segments" in value:
-        import capo_networkmanager.types.core_network_segment_list
-
-        out["Segments"] = (
-            capo_networkmanager.types.core_network_segment_list.serialize_json(
-                value["segments"]
-            )
-        )
-    if "network_function_groups" in value:
-        import capo_networkmanager.types.core_network_network_function_group_list
-
-        out["NetworkFunctionGroups"] = (
-            capo_networkmanager.types.core_network_network_function_group_list.serialize_json(
-                value["network_function_groups"]
-            )
-        )
-    if "edges" in value:
-        import capo_networkmanager.types.core_network_edge_list
-
-        out["Edges"] = capo_networkmanager.types.core_network_edge_list.serialize_json(
-            value["edges"]
-        )
-    if "tags" in value:
-        import capo_networkmanager.types.tag_list
-
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CoreNetwork:
     out: CoreNetwork = {}  # type: ignore[typeddict-item]
     if data.get("GlobalNetworkId") is not None:

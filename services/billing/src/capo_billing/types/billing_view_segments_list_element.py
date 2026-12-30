@@ -28,31 +28,6 @@ class BillingViewSegmentsListElement(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillingViewSegmentsListElement) -> dict:
-    out: dict = {}
-    if "domain" in value:
-        import capo_billing.types.billing_domain
-
-        out["domain"] = capo_billing.types.billing_domain.serialize_aws_json_1_0(
-            value["domain"]
-        )
-    if "time_range" in value:
-        import capo_billing.types.billing_view_segment_time_range
-
-        out["timeRange"] = (
-            capo_billing.types.billing_view_segment_time_range.serialize_aws_json_1_0(
-                value["time_range"]
-            )
-        )
-    if "billing_transfer_account_id" in value:
-        out["billingTransferAccountId"] = value["billing_transfer_account_id"]
-    if "management_account_id" in value:
-        out["managementAccountId"] = value["management_account_id"]
-    if "billing_group_primary_account_id" in value:
-        out["billingGroupPrimaryAccountId"] = value["billing_group_primary_account_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BillingViewSegmentsListElement:
     out: BillingViewSegmentsListElement = {}  # type: ignore[typeddict-item]
     if data.get("domain") is not None:

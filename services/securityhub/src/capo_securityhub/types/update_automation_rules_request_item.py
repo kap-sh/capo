@@ -68,38 +68,3 @@ def serialize_json(value: UpdateAutomationRulesRequestItem) -> dict:
             value["actions"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAutomationRulesRequestItem:
-    out: UpdateAutomationRulesRequestItem = {}  # type: ignore[typeddict-item]
-    if data.get("RuleArn") is not None:
-        out["rule_arn"] = data["RuleArn"]
-    if data.get("RuleStatus") is not None:
-        import capo_securityhub.types.rule_status
-
-        out["rule_status"] = capo_securityhub.types.rule_status.deserialize_json(
-            data["RuleStatus"]
-        )
-    if data.get("RuleOrder") is not None:
-        out["rule_order"] = data["RuleOrder"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RuleName") is not None:
-        out["rule_name"] = data["RuleName"]
-    if data.get("IsTerminal") is not None:
-        out["is_terminal"] = data["IsTerminal"]
-    if data.get("Criteria") is not None:
-        import capo_securityhub.types.automation_rules_finding_filters
-
-        out["criteria"] = (
-            capo_securityhub.types.automation_rules_finding_filters.deserialize_json(
-                data["Criteria"]
-            )
-        )
-    if data.get("Actions") is not None:
-        import capo_securityhub.types.action_list
-
-        out["actions"] = capo_securityhub.types.action_list.deserialize_json(
-            data["Actions"]
-        )
-    return out

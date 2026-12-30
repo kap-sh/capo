@@ -19,14 +19,6 @@ class ConversationState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationState) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConversationState:
     out: ConversationState = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

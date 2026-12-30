@@ -20,15 +20,6 @@ class BatchPutPolicyAssignmentSuccess(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutPolicyAssignmentSuccess) -> dict:
-    out: dict = {}
-    out["PrincipalArn"] = value["principal_arn"]
-    if "replaced_policy_arn" in value:
-        out["ReplacedPolicyArn"] = value["replaced_policy_arn"]
-    out["Revision"] = value["revision"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchPutPolicyAssignmentSuccess:
     out: BatchPutPolicyAssignmentSuccess = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalArn") is not None:

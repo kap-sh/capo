@@ -21,30 +21,6 @@ class BatchGetServiceLevelObjectiveBudgetReportOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetServiceLevelObjectiveBudgetReportOutput) -> dict:
-    out: dict = {}
-    import capo_application_signals.types._prelude.timestamp
-
-    out["Timestamp"] = capo_application_signals.types._prelude.timestamp.serialize_json(
-        value["timestamp"]
-    )
-    import capo_application_signals.types.service_level_objective_budget_reports
-
-    out["Reports"] = (
-        capo_application_signals.types.service_level_objective_budget_reports.serialize_json(
-            value["reports"]
-        )
-    )
-    import capo_application_signals.types.service_level_objective_budget_report_errors
-
-    out["Errors"] = (
-        capo_application_signals.types.service_level_objective_budget_report_errors.serialize_json(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetServiceLevelObjectiveBudgetReportOutput:
     out: BatchGetServiceLevelObjectiveBudgetReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:

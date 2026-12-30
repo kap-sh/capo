@@ -66,36 +66,3 @@ def serialize_aws_json_1_1(value: ListTasksRequest) -> dict:
     if "daemon_name" in value:
         out["daemonName"] = value["daemon_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTasksRequest:
-    out: ListTasksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("containerInstance") is not None:
-        out["container_instance"] = data["containerInstance"]
-    if data.get("family") is not None:
-        out["family"] = data["family"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("startedBy") is not None:
-        out["started_by"] = data["startedBy"]
-    if data.get("serviceName") is not None:
-        out["service_name"] = data["serviceName"]
-    if data.get("desiredStatus") is not None:
-        import capo_ecs.types.desired_status
-
-        out["desired_status"] = capo_ecs.types.desired_status.deserialize_aws_json_1_1(
-            data["desiredStatus"]
-        )
-    if data.get("launchType") is not None:
-        import capo_ecs.types.launch_type
-
-        out["launch_type"] = capo_ecs.types.launch_type.deserialize_aws_json_1_1(
-            data["launchType"]
-        )
-    if data.get("daemonName") is not None:
-        out["daemon_name"] = data["daemonName"]
-    return out

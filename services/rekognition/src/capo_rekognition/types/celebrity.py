@@ -28,41 +28,6 @@ class Celebrity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Celebrity) -> dict:
-    out: dict = {}
-    if "urls" in value:
-        import capo_rekognition.types.urls
-
-        out["Urls"] = capo_rekognition.types.urls.serialize_aws_json_1_1(value["urls"])
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "face" in value:
-        import capo_rekognition.types.compared_face
-
-        out["Face"] = capo_rekognition.types.compared_face.serialize_aws_json_1_1(
-            value["face"]
-        )
-    if "match_confidence" in value:
-        out["MatchConfidence"] = (
-            "NaN"
-            if value["match_confidence"] != value["match_confidence"]
-            else "Infinity"
-            if value["match_confidence"] == float("inf")
-            else "-Infinity"
-            if value["match_confidence"] == float("-inf")
-            else value["match_confidence"]
-        )
-    if "known_gender" in value:
-        import capo_rekognition.types.known_gender
-
-        out["KnownGender"] = capo_rekognition.types.known_gender.serialize_aws_json_1_1(
-            value["known_gender"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Celebrity:
     out: Celebrity = {}  # type: ignore[typeddict-item]
     if data.get("Urls") is not None:

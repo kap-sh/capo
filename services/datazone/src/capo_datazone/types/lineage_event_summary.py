@@ -37,43 +37,6 @@ class LineageEventSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineageEventSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "domain_id" in value:
-        out["domainId"] = value["domain_id"]
-    if "processing_status" in value:
-        import capo_datazone.types.lineage_event_processing_status
-
-        out["processingStatus"] = (
-            capo_datazone.types.lineage_event_processing_status.serialize_json(
-                value["processing_status"]
-            )
-        )
-    if "event_time" in value:
-        import capo_datazone.types._prelude.timestamp
-
-        out["eventTime"] = capo_datazone.types._prelude.timestamp.serialize_json(
-            value["event_time"]
-        )
-    if "event_summary" in value:
-        import capo_datazone.types.event_summary
-
-        out["eventSummary"] = capo_datazone.types.event_summary.serialize_json(
-            value["event_summary"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LineageEventSummary:
     out: LineageEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

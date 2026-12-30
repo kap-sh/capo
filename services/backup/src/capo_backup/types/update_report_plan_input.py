@@ -51,30 +51,3 @@ def serialize_json(value: UpdateReportPlanInput) -> dict:
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateReportPlanInput:
-    out: UpdateReportPlanInput = {}  # type: ignore[typeddict-item]
-    if data.get("ReportPlanName") is not None:
-        out["report_plan_name"] = data["ReportPlanName"]
-    else:
-        out["report_plan_name"] = ""
-    if data.get("ReportPlanDescription") is not None:
-        out["report_plan_description"] = data["ReportPlanDescription"]
-    if data.get("ReportDeliveryChannel") is not None:
-        import capo_backup.types.report_delivery_channel
-
-        out["report_delivery_channel"] = (
-            capo_backup.types.report_delivery_channel.deserialize_json(
-                data["ReportDeliveryChannel"]
-            )
-        )
-    if data.get("ReportSetting") is not None:
-        import capo_backup.types.report_setting
-
-        out["report_setting"] = capo_backup.types.report_setting.deserialize_json(
-            data["ReportSetting"]
-        )
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    return out

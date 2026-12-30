@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.publish_batch_request_entry_list
     import capo_sns.types.topic_arn
@@ -33,24 +31,3 @@ def serialize_query(
         pairs,
         f"{key_prefix}PublishBatchRequestEntries",
     )
-
-
-def deserialize_query(el: Element) -> PublishBatchInput:
-    out: PublishBatchInput = {}  # type: ignore[typeddict-item]
-    child_topic_arn = el.find("TopicArn")
-    if child_topic_arn is not None:
-        out["topic_arn"] = str(child_topic_arn.text or "")
-    else:
-        out["topic_arn"] = ""
-    child_publish_batch_request_entries = el.find("PublishBatchRequestEntries")
-    if child_publish_batch_request_entries is not None:
-        import capo_sns.types.publish_batch_request_entry_list
-
-        out["publish_batch_request_entries"] = (
-            capo_sns.types.publish_batch_request_entry_list.deserialize_query(
-                child_publish_batch_request_entries
-            )
-        )
-    else:
-        out["publish_batch_request_entries"] = []
-    return out

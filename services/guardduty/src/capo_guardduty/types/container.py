@@ -30,33 +30,6 @@ class Container(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Container) -> dict:
-    out: dict = {}
-    if "container_runtime" in value:
-        out["containerRuntime"] = value["container_runtime"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "image" in value:
-        out["image"] = value["image"]
-    if "image_prefix" in value:
-        out["imagePrefix"] = value["image_prefix"]
-    if "volume_mounts" in value:
-        import capo_guardduty.types.volume_mounts
-
-        out["volumeMounts"] = capo_guardduty.types.volume_mounts.serialize_json(
-            value["volume_mounts"]
-        )
-    if "security_context" in value:
-        import capo_guardduty.types.security_context
-
-        out["securityContext"] = capo_guardduty.types.security_context.serialize_json(
-            value["security_context"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Container:
     out: Container = {}  # type: ignore[typeddict-item]
     if data.get("containerRuntime") is not None:

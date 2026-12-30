@@ -23,14 +23,3 @@ def serialize_json(value: GetWorkingLocationRequest) -> dict:
             value["location_type"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> GetWorkingLocationRequest:
-    out: GetWorkingLocationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("locationType") is not None:
-        import capo_finspace_data.types.location_type
-
-        out["location_type"] = capo_finspace_data.types.location_type.deserialize_json(
-            data["locationType"]
-        )
-    return out

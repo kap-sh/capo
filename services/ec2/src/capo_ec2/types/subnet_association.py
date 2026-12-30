@@ -21,20 +21,6 @@ class SubnetAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SubnetAssociation, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "subnet_id" in value:
-        pairs.append((f"{key_prefix}SubnetId", str(value["subnet_id"])))
-    if "state" in value:
-        import capo_ec2.types.transit_gateway_mulitcast_domain_association_state
-
-        capo_ec2.types.transit_gateway_mulitcast_domain_association_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> SubnetAssociation:
     out: SubnetAssociation = {}  # type: ignore[typeddict-item]
     child_subnet_id = el.find("subnetId")

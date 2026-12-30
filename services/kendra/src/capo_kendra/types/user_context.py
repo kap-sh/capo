@@ -44,26 +44,3 @@ def serialize_aws_json_1_1(value: UserContext) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UserContext:
-    out: UserContext = {}  # type: ignore[typeddict-item]
-    if data.get("Token") is not None:
-        out["token"] = data["Token"]
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    if data.get("Groups") is not None:
-        import capo_kendra.types.groups
-
-        out["groups"] = capo_kendra.types.groups.deserialize_aws_json_1_1(
-            data["Groups"]
-        )
-    if data.get("DataSourceGroups") is not None:
-        import capo_kendra.types.data_source_groups
-
-        out["data_source_groups"] = (
-            capo_kendra.types.data_source_groups.deserialize_aws_json_1_1(
-                data["DataSourceGroups"]
-            )
-        )
-    return out

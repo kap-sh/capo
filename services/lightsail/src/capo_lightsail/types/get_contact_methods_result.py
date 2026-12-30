@@ -16,19 +16,6 @@ class GetContactMethodsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContactMethodsResult) -> dict:
-    out: dict = {}
-    if "contact_methods" in value:
-        import capo_lightsail.types.contact_methods_list
-
-        out["contactMethods"] = (
-            capo_lightsail.types.contact_methods_list.serialize_aws_json_1_1(
-                value["contact_methods"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetContactMethodsResult:
     out: GetContactMethodsResult = {}  # type: ignore[typeddict-item]
     if data.get("contactMethods") is not None:

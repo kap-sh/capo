@@ -11,15 +11,6 @@ ApiInventoryItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiInventoryItemList) -> list:
-    import capo_apiportal.types.api_inventory_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_apiportal.types.api_inventory_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ApiInventoryItemList:
     import capo_apiportal.types.api_inventory_item
 

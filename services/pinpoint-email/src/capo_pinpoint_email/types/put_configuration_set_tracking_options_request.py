@@ -26,14 +26,3 @@ def serialize_json(value: PutConfigurationSetTrackingOptionsRequest) -> dict:
     if "custom_redirect_domain" in value:
         out["CustomRedirectDomain"] = value["custom_redirect_domain"]
     return out
-
-
-def deserialize_json(data: dict) -> PutConfigurationSetTrackingOptionsRequest:
-    out: PutConfigurationSetTrackingOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    if data.get("CustomRedirectDomain") is not None:
-        out["custom_redirect_domain"] = data["CustomRedirectDomain"]
-    return out

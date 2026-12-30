@@ -19,19 +19,6 @@ class ListSessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSessionsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "sessions" in value:
-        import capo_mpa.types.list_sessions_response_sessions
-
-        out["Sessions"] = capo_mpa.types.list_sessions_response_sessions.serialize_json(
-            value["sessions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListSessionsResponse:
     out: ListSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

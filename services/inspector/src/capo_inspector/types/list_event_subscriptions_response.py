@@ -17,20 +17,6 @@ class ListEventSubscriptionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEventSubscriptionsResponse) -> dict:
-    out: dict = {}
-    import capo_inspector.types.subscription_list
-
-    out["subscriptions"] = (
-        capo_inspector.types.subscription_list.serialize_aws_json_1_1(
-            value["subscriptions"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListEventSubscriptionsResponse:
     out: ListEventSubscriptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscriptions") is not None:

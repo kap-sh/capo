@@ -17,12 +17,3 @@ class GetIdMappingWorkflowInput(TypedDict, closed=True):
 def serialize_json(value: GetIdMappingWorkflowInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetIdMappingWorkflowInput:
-    out: GetIdMappingWorkflowInput = {}  # type: ignore[typeddict-item]
-    if data.get("workflowName") is not None:
-        out["workflow_name"] = data["workflowName"]
-    else:
-        out["workflow_name"] = ""
-    return out

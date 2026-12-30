@@ -17,12 +17,3 @@ class DeleteSpendingLimitRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteSpendingLimitRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSpendingLimitRequest:
-    out: DeleteSpendingLimitRequest = {}  # type: ignore[typeddict-item]
-    if data.get("spendingLimitArn") is not None:
-        out["spending_limit_arn"] = data["spendingLimitArn"]
-    else:
-        out["spending_limit_arn"] = ""
-    return out

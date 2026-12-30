@@ -58,24 +58,3 @@ def serialize_json(value: UpdateRemoteSourceActionRequest) -> dict:
     if "account_id" in value:
         out["accountID"] = value["account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRemoteSourceActionRequest:
-    out: UpdateRemoteSourceActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("remoteSourceActionID") is not None:
-        out["remote_source_action_id"] = data["remoteSourceActionID"]
-    else:
-        out["remote_source_action_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("ssmParameterName") is not None:
-        out["ssm_parameter_name"] = data["ssmParameterName"]
-    if data.get("timeoutSeconds") is not None:
-        out["timeout_seconds"] = data["timeoutSeconds"]
-    if data.get("operatingSystem") is not None:
-        out["operating_system"] = data["operatingSystem"]
-    if data.get("accountID") is not None:
-        out["account_id"] = data["accountID"]
-    return out

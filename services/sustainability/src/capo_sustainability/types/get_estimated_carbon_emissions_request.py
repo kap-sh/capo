@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sustainability.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sustainability.types.dimension_list
     import capo_sustainability.types.emissions_type_list
@@ -90,59 +88,4 @@ def serialize_json(value: GetEstimatedCarbonEmissionsRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> GetEstimatedCarbonEmissionsRequest:
-    out: GetEstimatedCarbonEmissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TimePeriod") is not None:
-        import capo_sustainability.types.time_period
-
-        out["time_period"] = capo_sustainability.types.time_period.deserialize_json(
-            data["TimePeriod"]
-        )
-    else:
-        raise DeserializationError(
-            "GetEstimatedCarbonEmissionsRequest.time_period required"
-        )
-    if data.get("GroupBy") is not None:
-        import capo_sustainability.types.dimension_list
-
-        out["group_by"] = capo_sustainability.types.dimension_list.deserialize_json(
-            data["GroupBy"]
-        )
-    if data.get("FilterBy") is not None:
-        import capo_sustainability.types.filter_expression
-
-        out["filter_by"] = capo_sustainability.types.filter_expression.deserialize_json(
-            data["FilterBy"]
-        )
-    if data.get("EmissionsTypes") is not None:
-        import capo_sustainability.types.emissions_type_list
-
-        out["emissions_types"] = (
-            capo_sustainability.types.emissions_type_list.deserialize_json(
-                data["EmissionsTypes"]
-            )
-        )
-    if data.get("Granularity") is not None:
-        import capo_sustainability.types.time_granularity
-
-        out["granularity"] = (
-            capo_sustainability.types.time_granularity.deserialize_json(
-                data["Granularity"]
-            )
-        )
-    if data.get("GranularityConfiguration") is not None:
-        import capo_sustainability.types.granularity_configuration
-
-        out["granularity_configuration"] = (
-            capo_sustainability.types.granularity_configuration.deserialize_json(
-                data["GranularityConfiguration"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

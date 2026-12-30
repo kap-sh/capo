@@ -11,15 +11,6 @@ PriorityCountList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PriorityCountList) -> list:
-    import capo_wellarchitected.types.priority_count
-
-    out: list = []
-    for item in value:
-        out.append(capo_wellarchitected.types.priority_count.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PriorityCountList:
     import capo_wellarchitected.types.priority_count
 

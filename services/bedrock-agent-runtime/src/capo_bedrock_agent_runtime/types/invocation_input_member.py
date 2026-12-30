@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_agent_runtime.errors import DeserializationError
 from capo_bedrock_agent_runtime.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,31 +30,6 @@ InvocationInputMember: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvocationInputMember) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"InvocationInputMember: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "apiInvocationInput" in value:
-        import capo_bedrock_agent_runtime.types.api_invocation_input
-
-        return {
-            "apiInvocationInput": capo_bedrock_agent_runtime.types.api_invocation_input.serialize_json(
-                value["apiInvocationInput"]
-            )
-        }
-    elif "functionInvocationInput" in value:
-        import capo_bedrock_agent_runtime.types.function_invocation_input
-
-        return {
-            "functionInvocationInput": capo_bedrock_agent_runtime.types.function_invocation_input.serialize_json(
-                value["functionInvocationInput"]
-            )
-        }
-    else:
-        raise SerializationError("InvocationInputMember: no variant present")
-
-
 def deserialize_json(data: dict) -> InvocationInputMember:
     if data.get("apiInvocationInput") is not None:
         import capo_bedrock_agent_runtime.types.api_invocation_input

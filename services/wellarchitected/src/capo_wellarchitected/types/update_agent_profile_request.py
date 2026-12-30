@@ -73,41 +73,6 @@ def serialize_json(value: UpdateAgentProfileRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAgentProfileRequest:
-    out: UpdateAgentProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("profileArn") is not None:
-        out["profile_arn"] = data["profileArn"]
-    else:
-        out["profile_arn"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("executionRoleArn") is not None:
-        out["execution_role_arn"] = data["executionRoleArn"]
-    if data.get("aggregationConfiguration") is not None:
-        import capo_wellarchitected.types.aggregation_configurations
-
-        out["aggregation_configuration"] = (
-            capo_wellarchitected.types.aggregation_configurations.deserialize_json(
-                data["aggregationConfiguration"]
-            )
-        )
-    if data.get("businessOverview") is not None:
-        out["business_overview"] = data["businessOverview"]
-    if data.get("pillars") is not None:
-        import capo_wellarchitected.types.pillars
-
-        out["pillars"] = capo_wellarchitected.types.pillars.deserialize_json(
-            data["pillars"]
-        )
-    if data.get("deletionProtection") is not None:
-        out["deletion_protection"] = data["deletionProtection"]
-    return out
-
-
 def redact_sensitive(value: UpdateAgentProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:

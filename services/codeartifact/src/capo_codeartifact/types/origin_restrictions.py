@@ -27,22 +27,3 @@ def serialize_json(input_to_serialize: OriginRestrictions) -> dict:
             value
         )
     return out
-
-
-def deserialize_json(data: dict) -> OriginRestrictions:
-    out: OriginRestrictions = {}
-    for key, value in data.items():
-        import capo_codeartifact.types.package_group_origin_restriction_type
-
-        if value is None:
-            continue
-        import capo_codeartifact.types.package_group_origin_restriction_mode
-
-        out[
-            capo_codeartifact.types.package_group_origin_restriction_type.deserialize_json(
-                key
-            )
-        ] = capo_codeartifact.types.package_group_origin_restriction_mode.deserialize_json(
-            value
-        )
-    return out

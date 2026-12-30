@@ -51,69 +51,6 @@ class MonitoringSchedule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringSchedule) -> dict:
-    out: dict = {}
-    if "monitoring_schedule_arn" in value:
-        out["MonitoringScheduleArn"] = value["monitoring_schedule_arn"]
-    if "monitoring_schedule_name" in value:
-        out["MonitoringScheduleName"] = value["monitoring_schedule_name"]
-    if "monitoring_schedule_status" in value:
-        import capo_sagemaker.types.schedule_status
-
-        out["MonitoringScheduleStatus"] = (
-            capo_sagemaker.types.schedule_status.serialize_aws_json_1_1(
-                value["monitoring_schedule_status"]
-            )
-        )
-    if "monitoring_type" in value:
-        import capo_sagemaker.types.monitoring_type
-
-        out["MonitoringType"] = (
-            capo_sagemaker.types.monitoring_type.serialize_aws_json_1_1(
-                value["monitoring_type"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "monitoring_schedule_config" in value:
-        import capo_sagemaker.types.monitoring_schedule_config
-
-        out["MonitoringScheduleConfig"] = (
-            capo_sagemaker.types.monitoring_schedule_config.serialize_aws_json_1_1(
-                value["monitoring_schedule_config"]
-            )
-        )
-    if "endpoint_name" in value:
-        out["EndpointName"] = value["endpoint_name"]
-    if "last_monitoring_execution_summary" in value:
-        import capo_sagemaker.types.monitoring_execution_summary
-
-        out["LastMonitoringExecutionSummary"] = (
-            capo_sagemaker.types.monitoring_execution_summary.serialize_aws_json_1_1(
-                value["last_monitoring_execution_summary"]
-            )
-        )
-    if "tags" in value:
-        import capo_sagemaker.types.tag_list
-
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MonitoringSchedule:
     out: MonitoringSchedule = {}  # type: ignore[typeddict-item]
     if data.get("MonitoringScheduleArn") is not None:

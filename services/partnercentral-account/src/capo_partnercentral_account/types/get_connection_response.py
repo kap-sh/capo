@@ -31,29 +31,6 @@ class GetConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetConnectionResponse) -> dict:
-    out: dict = {}
-    out["Catalog"] = value["catalog"]
-    out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    out["OtherParticipantAccountId"] = value["other_participant_account_id"]
-    import capo_partnercentral_account.types.date_time
-
-    out["UpdatedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    )
-    import capo_partnercentral_account.types.connection_type_detail_map
-
-    out["ConnectionTypes"] = (
-        capo_partnercentral_account.types.connection_type_detail_map.serialize_aws_json_1_0(
-            value["connection_types"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetConnectionResponse:
     out: GetConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:

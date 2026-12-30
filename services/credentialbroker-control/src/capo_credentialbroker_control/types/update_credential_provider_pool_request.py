@@ -51,32 +51,3 @@ def serialize_json(value: UpdateCredentialProviderPoolRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCredentialProviderPoolRequest:
-    out: UpdateCredentialProviderPoolRequest = {}  # type: ignore[typeddict-item]
-    if data.get("credentialProviderPoolIdentifier") is not None:
-        out["credential_provider_pool_identifier"] = data[
-            "credentialProviderPoolIdentifier"
-        ]
-    else:
-        out["credential_provider_pool_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("encryptionConfiguration") is not None:
-        import capo_credentialbroker_control.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_credentialbroker_control.types.encryption_configuration.deserialize_json(
-                data["encryptionConfiguration"]
-            )
-        )
-    if data.get("identityCenterUpdate") is not None:
-        import capo_credentialbroker_control.types.identity_center_update
-
-        out["identity_center_update"] = (
-            capo_credentialbroker_control.types.identity_center_update.deserialize_json(
-                data["identityCenterUpdate"]
-            )
-        )
-    return out

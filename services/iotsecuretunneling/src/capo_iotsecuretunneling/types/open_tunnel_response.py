@@ -26,19 +26,6 @@ class OpenTunnelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenTunnelResponse) -> dict:
-    out: dict = {}
-    if "tunnel_id" in value:
-        out["tunnelId"] = value["tunnel_id"]
-    if "tunnel_arn" in value:
-        out["tunnelArn"] = value["tunnel_arn"]
-    if "source_access_token" in value:
-        out["sourceAccessToken"] = value["source_access_token"]
-    if "destination_access_token" in value:
-        out["destinationAccessToken"] = value["destination_access_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OpenTunnelResponse:
     out: OpenTunnelResponse = {}  # type: ignore[typeddict-item]
     if data.get("tunnelId") is not None:

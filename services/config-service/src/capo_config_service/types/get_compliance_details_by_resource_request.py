@@ -53,24 +53,3 @@ def serialize_aws_json_1_1(value: GetComplianceDetailsByResourceRequest) -> dict
     if "resource_evaluation_id" in value:
         out["ResourceEvaluationId"] = value["resource_evaluation_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetComplianceDetailsByResourceRequest:
-    out: GetComplianceDetailsByResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceType") is not None:
-        out["resource_type"] = data["ResourceType"]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    if data.get("ComplianceTypes") is not None:
-        import capo_config_service.types.compliance_types
-
-        out["compliance_types"] = (
-            capo_config_service.types.compliance_types.deserialize_aws_json_1_1(
-                data["ComplianceTypes"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("ResourceEvaluationId") is not None:
-        out["resource_evaluation_id"] = data["ResourceEvaluationId"]
-    return out

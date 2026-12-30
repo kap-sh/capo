@@ -23,20 +23,3 @@ class GetJourneyRunsRequest(TypedDict, closed=True):
 def serialize_json(value: GetJourneyRunsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetJourneyRunsRequest:
-    out: GetJourneyRunsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("JourneyId") is not None:
-        out["journey_id"] = data["JourneyId"]
-    else:
-        out["journey_id"] = ""
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("Token") is not None:
-        out["token"] = data["Token"]
-    return out

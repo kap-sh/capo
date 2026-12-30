@@ -18,18 +18,6 @@ class StackInstanceComprehensiveStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: StackInstanceComprehensiveStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "detailed_status" in value:
-        import capo_cloudformation.types.stack_instance_detailed_status
-
-        capo_cloudformation.types.stack_instance_detailed_status.serialize_query(
-            value["detailed_status"], pairs, f"{key_prefix}DetailedStatus"
-        )
-
-
 def deserialize_query(el: Element) -> StackInstanceComprehensiveStatus:
     out: StackInstanceComprehensiveStatus = {}  # type: ignore[typeddict-item]
     child_detailed_status = el.find("DetailedStatus")

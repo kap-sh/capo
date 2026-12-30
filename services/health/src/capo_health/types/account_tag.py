@@ -20,21 +20,6 @@ class AccountTag(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountTag) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["key"] = value["key"]
-    if "value" in value:
-        out["value"] = value["value"]
-    if "type" in value:
-        import capo_health.types.account_tag_type
-
-        out["type"] = capo_health.types.account_tag_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AccountTag:
     out: AccountTag = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
@@ -51,19 +36,6 @@ def deserialize_aws_json_1_1(data: dict) -> AccountTag:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccountTag) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["key"] = value["key"]
-    if "value" in value:
-        out["value"] = value["value"]
-    if "type" in value:
-        import capo_health.types.account_tag_type
-
-        out["type"] = capo_health.types.account_tag_type.serialize_cbor(value["type"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> AccountTag:
     out: AccountTag = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

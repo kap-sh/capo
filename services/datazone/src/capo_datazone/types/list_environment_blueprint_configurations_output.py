@@ -19,21 +19,6 @@ class ListEnvironmentBlueprintConfigurationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEnvironmentBlueprintConfigurationsOutput) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_datazone.types.environment_blueprint_configurations
-
-        out["items"] = (
-            capo_datazone.types.environment_blueprint_configurations.serialize_json(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEnvironmentBlueprintConfigurationsOutput:
     out: ListEnvironmentBlueprintConfigurationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

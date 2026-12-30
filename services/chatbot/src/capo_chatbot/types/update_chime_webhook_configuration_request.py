@@ -55,29 +55,6 @@ def serialize_json(value: UpdateChimeWebhookConfigurationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateChimeWebhookConfigurationRequest:
-    out: UpdateChimeWebhookConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChatConfigurationArn") is not None:
-        out["chat_configuration_arn"] = data["ChatConfigurationArn"]
-    else:
-        out["chat_configuration_arn"] = ""
-    if data.get("WebhookDescription") is not None:
-        out["webhook_description"] = data["WebhookDescription"]
-    if data.get("WebhookUrl") is not None:
-        out["webhook_url"] = data["WebhookUrl"]
-    if data.get("SnsTopicArns") is not None:
-        import capo_chatbot.types.sns_topic_arn_list
-
-        out["sns_topic_arns"] = capo_chatbot.types.sns_topic_arn_list.deserialize_json(
-            data["SnsTopicArns"]
-        )
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    if data.get("LoggingLevel") is not None:
-        out["logging_level"] = data["LoggingLevel"]
-    return out
-
-
 def redact_sensitive(value: UpdateChimeWebhookConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "webhook_description" in value:

@@ -20,14 +20,6 @@ class SpanToolUseValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpanToolUseValue) -> dict:
-    out: dict = {}
-    out["toolUseId"] = value["tool_use_id"]
-    out["name"] = value["name"]
-    out["arguments"] = value["arguments"]
-    return out
-
-
 def deserialize_json(data: dict) -> SpanToolUseValue:
     out: SpanToolUseValue = {}  # type: ignore[typeddict-item]
     if data.get("toolUseId") is not None:

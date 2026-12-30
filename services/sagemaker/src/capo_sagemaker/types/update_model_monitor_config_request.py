@@ -64,32 +64,3 @@ def serialize_aws_json_1_1(value: UpdateModelMonitorConfigRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateModelMonitorConfigRequest:
-    out: UpdateModelMonitorConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelMonitorConfigNameOrArn") is not None:
-        out["model_monitor_config_name_or_arn"] = data["ModelMonitorConfigNameOrArn"]
-    if data.get("EvaluationConfig") is not None:
-        import capo_sagemaker.types.evaluation_config
-
-        out["evaluation_config"] = (
-            capo_sagemaker.types.evaluation_config.deserialize_aws_json_1_1(
-                data["EvaluationConfig"]
-            )
-        )
-    if data.get("ScheduleConfig") is not None:
-        import capo_sagemaker.types.model_monitor_schedule_config
-
-        out["schedule_config"] = (
-            capo_sagemaker.types.model_monitor_schedule_config.deserialize_aws_json_1_1(
-                data["ScheduleConfig"]
-            )
-        )
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

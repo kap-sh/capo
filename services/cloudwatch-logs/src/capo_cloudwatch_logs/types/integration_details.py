@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cloudwatch_logs.errors import DeserializationError, SerializationError
+from capo_cloudwatch_logs.errors import DeserializationError
 from capo_cloudwatch_logs.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -21,23 +21,6 @@ IntegrationDetails: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IntegrationDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"IntegrationDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "openSearchIntegrationDetails" in value:
-        import capo_cloudwatch_logs.types.open_search_integration_details
-
-        return {
-            "openSearchIntegrationDetails": capo_cloudwatch_logs.types.open_search_integration_details.serialize_aws_json_1_1(
-                value["openSearchIntegrationDetails"]
-            )
-        }
-    else:
-        raise SerializationError("IntegrationDetails: no variant present")
-
-
 def deserialize_aws_json_1_1(data: dict) -> IntegrationDetails:
     if data.get("openSearchIntegrationDetails") is not None:
         import capo_cloudwatch_logs.types.open_search_integration_details

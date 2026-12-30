@@ -11,15 +11,6 @@ DirectoryConfigList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectoryConfigList) -> list:
-    import capo_appstream.types.directory_config
-
-    out: list = []
-    for item in value:
-        out.append(capo_appstream.types.directory_config.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DirectoryConfigList:
     import capo_appstream.types.directory_config
 
@@ -32,15 +23,6 @@ def deserialize_aws_json_1_1(data: list) -> DirectoryConfigList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DirectoryConfigList) -> list:
-    import capo_appstream.types.directory_config
-
-    out: list = []
-    for item in value:
-        out.append(capo_appstream.types.directory_config.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> DirectoryConfigList:
     import capo_appstream.types.directory_config
 

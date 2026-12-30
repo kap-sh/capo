@@ -59,67 +59,6 @@ class WorkspaceImage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspaceImage) -> dict:
-    out: dict = {}
-    if "image_id" in value:
-        out["ImageId"] = value["image_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "operating_system" in value:
-        import capo_workspaces.types.operating_system
-
-        out["OperatingSystem"] = (
-            capo_workspaces.types.operating_system.serialize_aws_json_1_1(
-                value["operating_system"]
-            )
-        )
-    if "state" in value:
-        import capo_workspaces.types.workspace_image_state
-
-        out["State"] = (
-            capo_workspaces.types.workspace_image_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "required_tenancy" in value:
-        import capo_workspaces.types.workspace_image_required_tenancy
-
-        out["RequiredTenancy"] = (
-            capo_workspaces.types.workspace_image_required_tenancy.serialize_aws_json_1_1(
-                value["required_tenancy"]
-            )
-        )
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "created" in value:
-        import capo_workspaces.types.timestamp
-
-        out["Created"] = capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-            value["created"]
-        )
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    if "updates" in value:
-        import capo_workspaces.types.update_result
-
-        out["Updates"] = capo_workspaces.types.update_result.serialize_aws_json_1_1(
-            value["updates"]
-        )
-    if "error_details" in value:
-        import capo_workspaces.types.error_details_list
-
-        out["ErrorDetails"] = (
-            capo_workspaces.types.error_details_list.serialize_aws_json_1_1(
-                value["error_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WorkspaceImage:
     out: WorkspaceImage = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:
@@ -182,61 +121,6 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceImage:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspaceImage) -> dict:
-    out: dict = {}
-    if "image_id" in value:
-        out["ImageId"] = value["image_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "operating_system" in value:
-        import capo_workspaces.types.operating_system
-
-        out["OperatingSystem"] = capo_workspaces.types.operating_system.serialize_cbor(
-            value["operating_system"]
-        )
-    if "state" in value:
-        import capo_workspaces.types.workspace_image_state
-
-        out["State"] = capo_workspaces.types.workspace_image_state.serialize_cbor(
-            value["state"]
-        )
-    if "required_tenancy" in value:
-        import capo_workspaces.types.workspace_image_required_tenancy
-
-        out["RequiredTenancy"] = (
-            capo_workspaces.types.workspace_image_required_tenancy.serialize_cbor(
-                value["required_tenancy"]
-            )
-        )
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "created" in value:
-        import capo_workspaces.types.timestamp
-
-        out["Created"] = capo_workspaces.types.timestamp.serialize_cbor(
-            value["created"]
-        )
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    if "updates" in value:
-        import capo_workspaces.types.update_result
-
-        out["Updates"] = capo_workspaces.types.update_result.serialize_cbor(
-            value["updates"]
-        )
-    if "error_details" in value:
-        import capo_workspaces.types.error_details_list
-
-        out["ErrorDetails"] = capo_workspaces.types.error_details_list.serialize_cbor(
-            value["error_details"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> WorkspaceImage:
     out: WorkspaceImage = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:

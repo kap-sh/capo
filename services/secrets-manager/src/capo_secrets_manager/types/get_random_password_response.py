@@ -16,13 +16,6 @@ class GetRandomPasswordResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRandomPasswordResponse) -> dict:
-    out: dict = {}
-    if "random_password" in value:
-        out["RandomPassword"] = value["random_password"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRandomPasswordResponse:
     out: GetRandomPasswordResponse = {}  # type: ignore[typeddict-item]
     if data.get("RandomPassword") is not None:

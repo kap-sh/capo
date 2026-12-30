@@ -13,18 +13,8 @@ CapacityReservationStateEnum: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: CapacityReservationStateEnum) -> str:
-    return value
-
-
 def from_query_text(text: str) -> CapacityReservationStateEnum:
     return cast(CapacityReservationStateEnum, text)
-
-
-def serialize_query(
-    value: CapacityReservationStateEnum, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pairs.append((prefix, to_query_text(value)))
 
 
 def deserialize_query(el: Element) -> CapacityReservationStateEnum:

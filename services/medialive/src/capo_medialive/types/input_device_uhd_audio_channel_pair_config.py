@@ -19,21 +19,6 @@ class InputDeviceUhdAudioChannelPairConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDeviceUhdAudioChannelPairConfig) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "profile" in value:
-        import capo_medialive.types.input_device_uhd_audio_channel_pair_profile
-
-        out["profile"] = (
-            capo_medialive.types.input_device_uhd_audio_channel_pair_profile.serialize_json(
-                value["profile"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InputDeviceUhdAudioChannelPairConfig:
     out: InputDeviceUhdAudioChannelPairConfig = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

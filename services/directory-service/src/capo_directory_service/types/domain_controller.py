@@ -54,51 +54,6 @@ class DomainController(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainController) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "domain_controller_id" in value:
-        out["DomainControllerId"] = value["domain_controller_id"]
-    if "dns_ip_addr" in value:
-        out["DnsIpAddr"] = value["dns_ip_addr"]
-    if "dns_ipv6_addr" in value:
-        out["DnsIpv6Addr"] = value["dns_ipv6_addr"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "subnet_id" in value:
-        out["SubnetId"] = value["subnet_id"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "status" in value:
-        import capo_directory_service.types.domain_controller_status
-
-        out["Status"] = (
-            capo_directory_service.types.domain_controller_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "launch_time" in value:
-        import capo_directory_service.types.launch_time
-
-        out["LaunchTime"] = (
-            capo_directory_service.types.launch_time.serialize_aws_json_1_1(
-                value["launch_time"]
-            )
-        )
-    if "status_last_updated_date_time" in value:
-        import capo_directory_service.types.last_updated_date_time
-
-        out["StatusLastUpdatedDateTime"] = (
-            capo_directory_service.types.last_updated_date_time.serialize_aws_json_1_1(
-                value["status_last_updated_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DomainController:
     out: DomainController = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
@@ -145,49 +100,6 @@ def deserialize_aws_json_1_1(data: dict) -> DomainController:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DomainController) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "domain_controller_id" in value:
-        out["DomainControllerId"] = value["domain_controller_id"]
-    if "dns_ip_addr" in value:
-        out["DnsIpAddr"] = value["dns_ip_addr"]
-    if "dns_ipv6_addr" in value:
-        out["DnsIpv6Addr"] = value["dns_ipv6_addr"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "subnet_id" in value:
-        out["SubnetId"] = value["subnet_id"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "status" in value:
-        import capo_directory_service.types.domain_controller_status
-
-        out["Status"] = (
-            capo_directory_service.types.domain_controller_status.serialize_cbor(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "launch_time" in value:
-        import capo_directory_service.types.launch_time
-
-        out["LaunchTime"] = capo_directory_service.types.launch_time.serialize_cbor(
-            value["launch_time"]
-        )
-    if "status_last_updated_date_time" in value:
-        import capo_directory_service.types.last_updated_date_time
-
-        out["StatusLastUpdatedDateTime"] = (
-            capo_directory_service.types.last_updated_date_time.serialize_cbor(
-                value["status_last_updated_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DomainController:
     out: DomainController = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

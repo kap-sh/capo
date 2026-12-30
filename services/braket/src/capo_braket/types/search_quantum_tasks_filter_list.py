@@ -18,14 +18,3 @@ def serialize_json(value: SearchQuantumTasksFilterList) -> list:
     for item in value:
         out.append(capo_braket.types.search_quantum_tasks_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SearchQuantumTasksFilterList:
-    import capo_braket.types.search_quantum_tasks_filter
-
-    out: SearchQuantumTasksFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_braket.types.search_quantum_tasks_filter.deserialize_json(item))
-    return out

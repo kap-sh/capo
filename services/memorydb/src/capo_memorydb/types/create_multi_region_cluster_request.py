@@ -58,37 +58,6 @@ def serialize_aws_json_1_1(value: CreateMultiRegionClusterRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateMultiRegionClusterRequest:
-    out: CreateMultiRegionClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MultiRegionClusterNameSuffix") is not None:
-        out["multi_region_cluster_name_suffix"] = data["MultiRegionClusterNameSuffix"]
-    else:
-        out["multi_region_cluster_name_suffix"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Engine") is not None:
-        out["engine"] = data["Engine"]
-    if data.get("EngineVersion") is not None:
-        out["engine_version"] = data["EngineVersion"]
-    if data.get("NodeType") is not None:
-        out["node_type"] = data["NodeType"]
-    else:
-        out["node_type"] = ""
-    if data.get("MultiRegionParameterGroupName") is not None:
-        out["multi_region_parameter_group_name"] = data["MultiRegionParameterGroupName"]
-    if data.get("NumShards") is not None:
-        out["num_shards"] = data["NumShards"]
-    if data.get("TLSEnabled") is not None:
-        out["tls_enabled"] = data["TLSEnabled"]
-    if data.get("Tags") is not None:
-        import capo_memorydb.types.tag_list
-
-        out["tags"] = capo_memorydb.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateMultiRegionClusterRequest) -> dict:
     out: dict = {}
@@ -112,33 +81,4 @@ def serialize_cbor(value: CreateMultiRegionClusterRequest) -> dict:
         import capo_memorydb.types.tag_list
 
         out["Tags"] = capo_memorydb.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateMultiRegionClusterRequest:
-    out: CreateMultiRegionClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MultiRegionClusterNameSuffix") is not None:
-        out["multi_region_cluster_name_suffix"] = data["MultiRegionClusterNameSuffix"]
-    else:
-        out["multi_region_cluster_name_suffix"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Engine") is not None:
-        out["engine"] = data["Engine"]
-    if data.get("EngineVersion") is not None:
-        out["engine_version"] = data["EngineVersion"]
-    if data.get("NodeType") is not None:
-        out["node_type"] = data["NodeType"]
-    else:
-        out["node_type"] = ""
-    if data.get("MultiRegionParameterGroupName") is not None:
-        out["multi_region_parameter_group_name"] = data["MultiRegionParameterGroupName"]
-    if data.get("NumShards") is not None:
-        out["num_shards"] = data["NumShards"]
-    if data.get("TLSEnabled") is not None:
-        out["tls_enabled"] = data["TLSEnabled"]
-    if data.get("Tags") is not None:
-        import capo_memorydb.types.tag_list
-
-        out["tags"] = capo_memorydb.types.tag_list.deserialize_cbor(data["Tags"])
     return out

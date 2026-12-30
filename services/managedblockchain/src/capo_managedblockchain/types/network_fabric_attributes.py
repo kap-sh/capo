@@ -17,19 +17,6 @@ class NetworkFabricAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkFabricAttributes) -> dict:
-    out: dict = {}
-    if "ordering_service_endpoint" in value:
-        out["OrderingServiceEndpoint"] = value["ordering_service_endpoint"]
-    if "edition" in value:
-        import capo_managedblockchain.types.edition
-
-        out["Edition"] = capo_managedblockchain.types.edition.serialize_json(
-            value["edition"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkFabricAttributes:
     out: NetworkFabricAttributes = {}  # type: ignore[typeddict-item]
     if data.get("OrderingServiceEndpoint") is not None:

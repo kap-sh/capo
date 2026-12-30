@@ -17,19 +17,6 @@ class SubscribedUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscribedUser) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "details" in value:
-        import capo_datazone.types.user_profile_details
-
-        out["details"] = capo_datazone.types.user_profile_details.serialize_json(
-            value["details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SubscribedUser:
     out: SubscribedUser = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

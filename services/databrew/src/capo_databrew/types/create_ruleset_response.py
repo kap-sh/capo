@@ -14,12 +14,6 @@ class CreateRulesetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRulesetResponse) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateRulesetResponse:
     out: CreateRulesetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

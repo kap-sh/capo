@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_compute_optimizer_automation.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_compute_optimizer_automation.types._unknown import UnknownUnionMember
 
@@ -22,23 +21,6 @@ ResourceDetails: TypeAlias = ResourceDetailsEbsVolumeMember | UnknownUnionMember
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ResourceDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "ebsVolume" in value:
-        import capo_compute_optimizer_automation.types.ebs_volume
-
-        return {
-            "ebsVolume": capo_compute_optimizer_automation.types.ebs_volume.serialize_aws_json_1_0(
-                value["ebsVolume"]
-            )
-        }
-    else:
-        raise SerializationError("ResourceDetails: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
     if data.get("ebsVolume") is not None:
         import capo_compute_optimizer_automation.types.ebs_volume
@@ -58,23 +40,6 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ResourceDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "ebsVolume" in value:
-        import capo_compute_optimizer_automation.types.ebs_volume
-
-        return {
-            "ebsVolume": capo_compute_optimizer_automation.types.ebs_volume.serialize_cbor(
-                value["ebsVolume"]
-            )
-        }
-    else:
-        raise SerializationError("ResourceDetails: no variant present")
-
-
 def deserialize_cbor(data: dict) -> ResourceDetails:
     if data.get("ebsVolume") is not None:
         import capo_compute_optimizer_automation.types.ebs_volume

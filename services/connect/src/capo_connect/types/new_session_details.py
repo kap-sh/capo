@@ -60,38 +60,3 @@ def serialize_json(value: NewSessionDetails) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> NewSessionDetails:
-    out: NewSessionDetails = {}  # type: ignore[typeddict-item]
-    if data.get("SupportedMessagingContentTypes") is not None:
-        import capo_connect.types.supported_messaging_content_types
-
-        out["supported_messaging_content_types"] = (
-            capo_connect.types.supported_messaging_content_types.deserialize_json(
-                data["SupportedMessagingContentTypes"]
-            )
-        )
-    if data.get("ParticipantDetails") is not None:
-        import capo_connect.types.participant_details
-
-        out["participant_details"] = (
-            capo_connect.types.participant_details.deserialize_json(
-                data["ParticipantDetails"]
-            )
-        )
-    if data.get("Attributes") is not None:
-        import capo_connect.types.attributes
-
-        out["attributes"] = capo_connect.types.attributes.deserialize_json(
-            data["Attributes"]
-        )
-    if data.get("StreamingConfiguration") is not None:
-        import capo_connect.types.chat_streaming_configuration
-
-        out["streaming_configuration"] = (
-            capo_connect.types.chat_streaming_configuration.deserialize_json(
-                data["StreamingConfiguration"]
-            )
-        )
-    return out

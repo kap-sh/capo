@@ -22,27 +22,6 @@ class PredictedIntent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredictedIntent) -> dict:
-    out: dict = {}
-    if "intent_name" in value:
-        out["intentName"] = value["intent_name"]
-    if "nlu_intent_confidence" in value:
-        import capo_lex_runtime_service.types.intent_confidence
-
-        out["nluIntentConfidence"] = (
-            capo_lex_runtime_service.types.intent_confidence.serialize_json(
-                value["nlu_intent_confidence"]
-            )
-        )
-    if "slots" in value:
-        import capo_lex_runtime_service.types.string_map
-
-        out["slots"] = capo_lex_runtime_service.types.string_map.serialize_json(
-            value["slots"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PredictedIntent:
     out: PredictedIntent = {}  # type: ignore[typeddict-item]
     if data.get("intentName") is not None:

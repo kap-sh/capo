@@ -16,17 +16,6 @@ class GetIdentityDkimAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetIdentityDkimAttributesResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_ses.types.dkim_attributes
-
-    capo_ses.types.dkim_attributes.serialize_query(
-        value["dkim_attributes"], pairs, f"{key_prefix}DkimAttributes"
-    )
-
-
 def deserialize_query(el: Element) -> GetIdentityDkimAttributesResponse:
     out: GetIdentityDkimAttributesResponse = {}  # type: ignore[typeddict-item]
     child_dkim_attributes = el.find("DkimAttributes")

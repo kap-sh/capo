@@ -16,16 +16,6 @@ class DeleteVirtualGatewayOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVirtualGatewayOutput) -> dict:
-    out: dict = {}
-    import capo_app_mesh.types.virtual_gateway_data
-
-    out["virtualGateway"] = capo_app_mesh.types.virtual_gateway_data.serialize_json(
-        value["virtual_gateway"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteVirtualGatewayOutput:
     out: DeleteVirtualGatewayOutput = {}  # type: ignore[typeddict-item]
     if data.get("virtualGateway") is not None:

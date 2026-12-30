@@ -8,11 +8,6 @@ class DeleteConfigurationSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConfigurationSetResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteConfigurationSetResponse:
     out: DeleteConfigurationSetResponse = {}  # type: ignore[typeddict-item]
     return out

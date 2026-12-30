@@ -11,11 +11,6 @@ class InvalidFilterKey_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidFilterKey_) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidFilterKey_:
     out: InvalidFilterKey_ = {}  # type: ignore[typeddict-item]
     return out

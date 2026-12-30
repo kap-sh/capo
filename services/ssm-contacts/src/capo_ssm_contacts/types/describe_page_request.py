@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribePageRequest) -> dict:
     out: dict = {}
     out["PageId"] = value["page_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribePageRequest:
-    out: DescribePageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PageId") is not None:
-        out["page_id"] = data["PageId"]
-    else:
-        out["page_id"] = ""
-    return out

@@ -8,11 +8,6 @@ class RemoveKnowledgeBaseTemplateUriResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveKnowledgeBaseTemplateUriResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> RemoveKnowledgeBaseTemplateUriResponse:
     out: RemoveKnowledgeBaseTemplateUriResponse = {}  # type: ignore[typeddict-item]
     return out

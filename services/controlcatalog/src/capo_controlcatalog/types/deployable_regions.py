@@ -9,9 +9,5 @@ DeployableRegions: TypeAlias = list["capo_controlcatalog.types.region_code.Regio
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeployableRegions) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> DeployableRegions:
     return [item for item in data if item is not None]

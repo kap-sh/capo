@@ -30,28 +30,6 @@ class PatchBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PatchBody) -> dict:
-    out: dict = {}
-    out["patch"] = value["patch"]
-    if "format" in value:
-        import capo_continuum.types.patch_format
-
-        out["format"] = capo_continuum.types.patch_format.serialize_json(
-            value["format"]
-        )
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    out["patchSha256"] = value["patch_sha256"]
-    out["sizeBytes"] = value["size_bytes"]
-    if "delivery" in value:
-        import capo_continuum.types.patch_delivery
-
-        out["delivery"] = capo_continuum.types.patch_delivery.serialize_json(
-            value["delivery"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PatchBody:
     out: PatchBody = {}  # type: ignore[typeddict-item]
     if data.get("patch") is not None:

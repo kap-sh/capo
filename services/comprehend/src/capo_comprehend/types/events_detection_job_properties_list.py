@@ -11,19 +11,6 @@ EventsDetectionJobPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventsDetectionJobPropertiesList) -> list:
-    import capo_comprehend.types.events_detection_job_properties
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_comprehend.types.events_detection_job_properties.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> EventsDetectionJobPropertiesList:
     import capo_comprehend.types.events_detection_job_properties
 
@@ -40,17 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> EventsDetectionJobPropertiesList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventsDetectionJobPropertiesList) -> list:
-    import capo_comprehend.types.events_detection_job_properties
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_comprehend.types.events_detection_job_properties.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> EventsDetectionJobPropertiesList:
     import capo_comprehend.types.events_detection_job_properties
 

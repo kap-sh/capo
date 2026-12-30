@@ -22,22 +22,6 @@ class GetConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_appconfigcloudextension.types.configuration_content
-
-    out["content"] = (
-        capo_appconfigcloudextension.types.configuration_content.serialize_aws_json_1_1(
-            value["content"]
-        )
-    )
-    out["contentType"] = value["content_type"]
-    out["revision"] = value["revision"]
-    if "version_label" in value:
-        out["versionLabel"] = value["version_label"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetConfigurationResponse:
     out: GetConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetCloudConnectorRequest) -> dict:
     out: dict = {}
     out["CloudConnectorId"] = value["cloud_connector_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCloudConnectorRequest:
-    out: GetCloudConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CloudConnectorId") is not None:
-        out["cloud_connector_id"] = data["CloudConnectorId"]
-    else:
-        out["cloud_connector_id"] = ""
-    return out

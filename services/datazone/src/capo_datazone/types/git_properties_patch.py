@@ -18,12 +18,3 @@ def serialize_json(value: GitPropertiesPatch) -> dict:
     if "default_branch" in value:
         out["defaultBranch"] = value["default_branch"]
     return out
-
-
-def deserialize_json(data: dict) -> GitPropertiesPatch:
-    out: GitPropertiesPatch = {}  # type: ignore[typeddict-item]
-    if data.get("codeConnectionArn") is not None:
-        out["code_connection_arn"] = data["codeConnectionArn"]
-    if data.get("defaultBranch") is not None:
-        out["default_branch"] = data["defaultBranch"]
-    return out

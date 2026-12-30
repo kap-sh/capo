@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_sagemaker.errors import DeserializationError, SerializationError
+from capo_sagemaker.errors import DeserializationError
 from capo_sagemaker.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,33 +34,6 @@ AutoMLProblemTypeResolvedAttributes: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLProblemTypeResolvedAttributes) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AutoMLProblemTypeResolvedAttributes: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "TabularResolvedAttributes" in value:
-        import capo_sagemaker.types.tabular_resolved_attributes
-
-        return {
-            "TabularResolvedAttributes": capo_sagemaker.types.tabular_resolved_attributes.serialize_aws_json_1_1(
-                value["TabularResolvedAttributes"]
-            )
-        }
-    elif "TextGenerationResolvedAttributes" in value:
-        import capo_sagemaker.types.text_generation_resolved_attributes
-
-        return {
-            "TextGenerationResolvedAttributes": capo_sagemaker.types.text_generation_resolved_attributes.serialize_aws_json_1_1(
-                value["TextGenerationResolvedAttributes"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "AutoMLProblemTypeResolvedAttributes: no variant present"
-        )
-
-
 def deserialize_aws_json_1_1(data: dict) -> AutoMLProblemTypeResolvedAttributes:
     if data.get("TabularResolvedAttributes") is not None:
         import capo_sagemaker.types.tabular_resolved_attributes

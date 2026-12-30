@@ -13,20 +13,6 @@ ResourceDetails: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ResourceDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudformation.types.resource_detail
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudformation.types.resource_detail.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ResourceDetails:
     import capo_cloudformation.types.resource_detail
 
@@ -34,20 +20,6 @@ def deserialize_query(el: Element) -> ResourceDetails:
     for child in el.findall("member"):
         out.append(capo_cloudformation.types.resource_detail.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: ResourceDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudformation.types.resource_detail
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudformation.types.resource_detail.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> ResourceDetails:

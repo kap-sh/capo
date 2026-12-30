@@ -9,9 +9,5 @@ Urls: TypeAlias = list["capo_rekognition.types.url.Url"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Urls) -> list:
-    return list(value)
-
-
 def deserialize_aws_json_1_1(data: list) -> Urls:
     return [item for item in data if item is not None]

@@ -30,33 +30,6 @@ class Member(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Member) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "email" in value:
-        out["Email"] = value["email"]
-    if "master_id" in value:
-        out["MasterId"] = value["master_id"]
-    if "administrator_id" in value:
-        out["AdministratorId"] = value["administrator_id"]
-    if "member_status" in value:
-        out["MemberStatus"] = value["member_status"]
-    if "invited_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["InvitedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["invited_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["UpdatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Member:
     out: Member = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

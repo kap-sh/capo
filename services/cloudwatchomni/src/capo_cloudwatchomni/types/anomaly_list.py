@@ -9,15 +9,6 @@ AnomalyList: TypeAlias = list["capo_cloudwatchomni.types.anomaly.Anomaly"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AnomalyList) -> list:
-    import capo_cloudwatchomni.types.anomaly
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatchomni.types.anomaly.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> AnomalyList:
     import capo_cloudwatchomni.types.anomaly
 

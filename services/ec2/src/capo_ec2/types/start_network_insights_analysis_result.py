@@ -18,20 +18,6 @@ class StartNetworkInsightsAnalysisResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: StartNetworkInsightsAnalysisResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "network_insights_analysis" in value:
-        import capo_ec2.types.network_insights_analysis
-
-        capo_ec2.types.network_insights_analysis.serialize_ec2_query(
-            value["network_insights_analysis"],
-            pairs,
-            f"{key_prefix}NetworkInsightsAnalysis",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> StartNetworkInsightsAnalysisResult:
     out: StartNetworkInsightsAnalysisResult = {}  # type: ignore[typeddict-item]
     child_network_insights_analysis = el.find("networkInsightsAnalysis")

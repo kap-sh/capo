@@ -19,21 +19,6 @@ class DeviceSelectionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceSelectionResult) -> dict:
-    out: dict = {}
-    if "filters" in value:
-        import capo_device_farm.types.device_filters
-
-        out["filters"] = capo_device_farm.types.device_filters.serialize_aws_json_1_1(
-            value["filters"]
-        )
-    if "matched_devices_count" in value:
-        out["matchedDevicesCount"] = value["matched_devices_count"]
-    if "max_devices" in value:
-        out["maxDevices"] = value["max_devices"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeviceSelectionResult:
     out: DeviceSelectionResult = {}  # type: ignore[typeddict-item]
     if data.get("filters") is not None:

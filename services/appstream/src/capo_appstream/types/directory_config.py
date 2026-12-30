@@ -32,43 +32,6 @@ class DirectoryConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectoryConfig) -> dict:
-    out: dict = {}
-    if "directory_name" in value:
-        out["DirectoryName"] = value["directory_name"]
-    if "organizational_unit_distinguished_names" in value:
-        import capo_appstream.types.organizational_unit_distinguished_names_list
-
-        out["OrganizationalUnitDistinguishedNames"] = (
-            capo_appstream.types.organizational_unit_distinguished_names_list.serialize_aws_json_1_1(
-                value["organizational_unit_distinguished_names"]
-            )
-        )
-    if "service_account_credentials" in value:
-        import capo_appstream.types.service_account_credentials
-
-        out["ServiceAccountCredentials"] = (
-            capo_appstream.types.service_account_credentials.serialize_aws_json_1_1(
-                value["service_account_credentials"]
-            )
-        )
-    if "created_time" in value:
-        import capo_appstream.types.timestamp
-
-        out["CreatedTime"] = capo_appstream.types.timestamp.serialize_aws_json_1_1(
-            value["created_time"]
-        )
-    if "certificate_based_auth_properties" in value:
-        import capo_appstream.types.certificate_based_auth_properties
-
-        out["CertificateBasedAuthProperties"] = (
-            capo_appstream.types.certificate_based_auth_properties.serialize_aws_json_1_1(
-                value["certificate_based_auth_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DirectoryConfig:
     out: DirectoryConfig = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryName") is not None:
@@ -107,43 +70,6 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DirectoryConfig) -> dict:
-    out: dict = {}
-    if "directory_name" in value:
-        out["DirectoryName"] = value["directory_name"]
-    if "organizational_unit_distinguished_names" in value:
-        import capo_appstream.types.organizational_unit_distinguished_names_list
-
-        out["OrganizationalUnitDistinguishedNames"] = (
-            capo_appstream.types.organizational_unit_distinguished_names_list.serialize_cbor(
-                value["organizational_unit_distinguished_names"]
-            )
-        )
-    if "service_account_credentials" in value:
-        import capo_appstream.types.service_account_credentials
-
-        out["ServiceAccountCredentials"] = (
-            capo_appstream.types.service_account_credentials.serialize_cbor(
-                value["service_account_credentials"]
-            )
-        )
-    if "created_time" in value:
-        import capo_appstream.types.timestamp
-
-        out["CreatedTime"] = capo_appstream.types.timestamp.serialize_cbor(
-            value["created_time"]
-        )
-    if "certificate_based_auth_properties" in value:
-        import capo_appstream.types.certificate_based_auth_properties
-
-        out["CertificateBasedAuthProperties"] = (
-            capo_appstream.types.certificate_based_auth_properties.serialize_cbor(
-                value["certificate_based_auth_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DirectoryConfig:
     out: DirectoryConfig = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryName") is not None:

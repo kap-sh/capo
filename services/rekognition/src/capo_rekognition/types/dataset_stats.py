@@ -20,19 +20,6 @@ class DatasetStats(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetStats) -> dict:
-    out: dict = {}
-    if "labeled_entries" in value:
-        out["LabeledEntries"] = value["labeled_entries"]
-    if "total_entries" in value:
-        out["TotalEntries"] = value["total_entries"]
-    if "total_labels" in value:
-        out["TotalLabels"] = value["total_labels"]
-    if "error_entries" in value:
-        out["ErrorEntries"] = value["error_entries"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatasetStats:
     out: DatasetStats = {}  # type: ignore[typeddict-item]
     if data.get("LabeledEntries") is not None:

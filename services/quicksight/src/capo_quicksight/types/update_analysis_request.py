@@ -79,53 +79,6 @@ def serialize_json(value: UpdateAnalysisRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAnalysisRequest:
-    out: UpdateAnalysisRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("AnalysisId") is not None:
-        out["analysis_id"] = data["AnalysisId"]
-    else:
-        out["analysis_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Parameters") is not None:
-        import capo_quicksight.types.parameters
-
-        out["parameters"] = capo_quicksight.types.parameters.deserialize_json(
-            data["Parameters"]
-        )
-    if data.get("SourceEntity") is not None:
-        import capo_quicksight.types.analysis_source_entity
-
-        out["source_entity"] = (
-            capo_quicksight.types.analysis_source_entity.deserialize_json(
-                data["SourceEntity"]
-            )
-        )
-    if data.get("ThemeArn") is not None:
-        out["theme_arn"] = data["ThemeArn"]
-    if data.get("Definition") is not None:
-        import capo_quicksight.types.analysis_definition
-
-        out["definition"] = capo_quicksight.types.analysis_definition.deserialize_json(
-            data["Definition"]
-        )
-    if data.get("ValidationStrategy") is not None:
-        import capo_quicksight.types.validation_strategy
-
-        out["validation_strategy"] = (
-            capo_quicksight.types.validation_strategy.deserialize_json(
-                data["ValidationStrategy"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateAnalysisRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:

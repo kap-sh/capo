@@ -35,28 +35,3 @@ def serialize_json(value: UpdateDistributionConfigurationRequest) -> dict:
     )
     out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDistributionConfigurationRequest:
-    out: UpdateDistributionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("distributionConfigurationArn") is not None:
-        out["distribution_configuration_arn"] = data["distributionConfigurationArn"]
-    else:
-        out["distribution_configuration_arn"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("distributions") is not None:
-        import capo_imagebuilder.types.distribution_list
-
-        out["distributions"] = (
-            capo_imagebuilder.types.distribution_list.deserialize_json(
-                data["distributions"]
-            )
-        )
-    else:
-        out["distributions"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    return out

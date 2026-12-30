@@ -46,28 +46,3 @@ def serialize_aws_json_1_0(value: ExecuteTransactionInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ExecuteTransactionInput:
-    out: ExecuteTransactionInput = {}  # type: ignore[typeddict-item]
-    if data.get("TransactStatements") is not None:
-        import capo_dynamodb.types.parameterized_statements
-
-        out["transact_statements"] = (
-            capo_dynamodb.types.parameterized_statements.deserialize_aws_json_1_0(
-                data["TransactStatements"]
-            )
-        )
-    else:
-        out["transact_statements"] = []
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("ReturnConsumedCapacity") is not None:
-        import capo_dynamodb.types.return_consumed_capacity
-
-        out["return_consumed_capacity"] = (
-            capo_dynamodb.types.return_consumed_capacity.deserialize_aws_json_1_0(
-                data["ReturnConsumedCapacity"]
-            )
-        )
-    return out

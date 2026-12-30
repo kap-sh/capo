@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 ChangeStatus: TypeAlias = Literal[
     "PENDING",
@@ -11,16 +11,8 @@ ChangeStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: ChangeStatus) -> str:
-    return value
-
-
 def from_xml_text(text: str) -> ChangeStatus:
     return cast(ChangeStatus, text)
-
-
-def serialize_xml(value: ChangeStatus, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
 
 
 def deserialize_xml(el: Element) -> ChangeStatus:

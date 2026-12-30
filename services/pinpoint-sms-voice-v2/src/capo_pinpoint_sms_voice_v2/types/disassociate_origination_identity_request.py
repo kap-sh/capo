@@ -36,20 +36,3 @@ def serialize_aws_json_1_0(value: DisassociateOriginationIdentityRequest) -> dic
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DisassociateOriginationIdentityRequest:
-    out: DisassociateOriginationIdentityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PoolId") is not None:
-        out["pool_id"] = data["PoolId"]
-    else:
-        out["pool_id"] = ""
-    if data.get("OriginationIdentity") is not None:
-        out["origination_identity"] = data["OriginationIdentity"]
-    else:
-        out["origination_identity"] = ""
-    if data.get("IsoCountryCode") is not None:
-        out["iso_country_code"] = data["IsoCountryCode"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

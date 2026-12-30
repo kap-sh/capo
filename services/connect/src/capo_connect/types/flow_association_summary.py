@@ -21,23 +21,6 @@ class FlowAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowAssociationSummary) -> dict:
-    out: dict = {}
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "flow_id" in value:
-        out["FlowId"] = value["flow_id"]
-    if "resource_type" in value:
-        import capo_connect.types.list_flow_association_resource_type
-
-        out["ResourceType"] = (
-            capo_connect.types.list_flow_association_resource_type.serialize_json(
-                value["resource_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FlowAssociationSummary:
     out: FlowAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:

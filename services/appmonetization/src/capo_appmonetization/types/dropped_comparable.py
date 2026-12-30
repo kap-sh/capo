@@ -22,16 +22,6 @@ class DroppedComparable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DroppedComparable) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_appmonetization.types.price
-
-    out["price"] = capo_appmonetization.types.price.serialize_json(value["price"])
-    out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> DroppedComparable:
     out: DroppedComparable = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

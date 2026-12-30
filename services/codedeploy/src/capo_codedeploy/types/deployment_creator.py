@@ -15,18 +15,10 @@ DeploymentCreator: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentCreator) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> DeploymentCreator:
     return cast(DeploymentCreator, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeploymentCreator) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> DeploymentCreator:
     return cast(DeploymentCreator, data)

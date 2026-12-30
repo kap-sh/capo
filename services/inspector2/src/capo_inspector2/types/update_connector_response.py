@@ -14,13 +14,6 @@ class UpdateConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConnectorResponse) -> dict:
-    out: dict = {}
-    if "connector_arn" in value:
-        out["connectorArn"] = value["connector_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateConnectorResponse:
     out: UpdateConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectorArn") is not None:

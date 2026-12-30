@@ -17,9 +17,5 @@ VerificationError: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerificationError) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> VerificationError:
     return cast(VerificationError, data)

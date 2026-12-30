@@ -41,24 +41,3 @@ def serialize_aws_json_1_1(value: GetConnectionRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetConnectionRequest:
-    out: GetConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("HidePassword") is not None:
-        out["hide_password"] = data["HidePassword"]
-    if data.get("ApplyOverrideForComputeEnvironment") is not None:
-        import capo_glue.types.compute_environment
-
-        out["apply_override_for_compute_environment"] = (
-            capo_glue.types.compute_environment.deserialize_aws_json_1_1(
-                data["ApplyOverrideForComputeEnvironment"]
-            )
-        )
-    return out

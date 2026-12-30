@@ -14,13 +14,6 @@ class AutoMLResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLResult) -> dict:
-    out: dict = {}
-    if "best_recipe_arn" in value:
-        out["bestRecipeArn"] = value["best_recipe_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AutoMLResult:
     out: AutoMLResult = {}  # type: ignore[typeddict-item]
     if data.get("bestRecipeArn") is not None:

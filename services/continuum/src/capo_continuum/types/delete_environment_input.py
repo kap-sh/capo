@@ -17,12 +17,3 @@ class DeleteEnvironmentInput(TypedDict, closed=True):
 def serialize_json(value: DeleteEnvironmentInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteEnvironmentInput:
-    out: DeleteEnvironmentInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    return out

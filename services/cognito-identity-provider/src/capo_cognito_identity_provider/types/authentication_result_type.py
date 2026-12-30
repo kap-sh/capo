@@ -37,28 +37,6 @@ class AuthenticationResultType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthenticationResultType) -> dict:
-    out: dict = {}
-    if "access_token" in value:
-        out["AccessToken"] = value["access_token"]
-    out["ExpiresIn"] = value.get("expires_in", 0)
-    if "token_type" in value:
-        out["TokenType"] = value["token_type"]
-    if "refresh_token" in value:
-        out["RefreshToken"] = value["refresh_token"]
-    if "id_token" in value:
-        out["IdToken"] = value["id_token"]
-    if "new_device_metadata" in value:
-        import capo_cognito_identity_provider.types.new_device_metadata_type
-
-        out["NewDeviceMetadata"] = (
-            capo_cognito_identity_provider.types.new_device_metadata_type.serialize_aws_json_1_1(
-                value["new_device_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AuthenticationResultType:
     out: AuthenticationResultType = {}  # type: ignore[typeddict-item]
     if data.get("AccessToken") is not None:

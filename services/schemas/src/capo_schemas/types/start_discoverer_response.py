@@ -17,19 +17,6 @@ class StartDiscovererResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDiscovererResponse) -> dict:
-    out: dict = {}
-    if "discoverer_id" in value:
-        out["DiscovererId"] = value["discoverer_id"]
-    if "state" in value:
-        import capo_schemas.types.discoverer_state
-
-        out["State"] = capo_schemas.types.discoverer_state.serialize_json(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartDiscovererResponse:
     out: StartDiscovererResponse = {}  # type: ignore[typeddict-item]
     if data.get("DiscovererId") is not None:

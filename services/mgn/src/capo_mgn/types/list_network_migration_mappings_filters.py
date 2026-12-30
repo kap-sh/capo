@@ -27,16 +27,3 @@ def serialize_json(value: ListNetworkMigrationMappingsFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListNetworkMigrationMappingsFilters:
-    out: ListNetworkMigrationMappingsFilters = {}  # type: ignore[typeddict-item]
-    if data.get("jobIDs") is not None:
-        import capo_mgn.types.list_network_migration_mappings_i_ds_filter
-
-        out["job_i_ds"] = (
-            capo_mgn.types.list_network_migration_mappings_i_ds_filter.deserialize_json(
-                data["jobIDs"]
-            )
-        )
-    return out

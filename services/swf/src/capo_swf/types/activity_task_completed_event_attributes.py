@@ -19,15 +19,6 @@ class ActivityTaskCompletedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ActivityTaskCompletedEventAttributes) -> dict:
-    out: dict = {}
-    if "result" in value:
-        out["result"] = value["result"]
-    out["scheduledEventId"] = value.get("scheduled_event_id", 0)
-    out["startedEventId"] = value.get("started_event_id", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ActivityTaskCompletedEventAttributes:
     out: ActivityTaskCompletedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("result") is not None:

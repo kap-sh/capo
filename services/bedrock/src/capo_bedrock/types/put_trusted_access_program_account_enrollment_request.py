@@ -25,27 +25,3 @@ def serialize_json(value: PutTrustedAccessProgramAccountEnrollmentRequest) -> di
         value["opt_in"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutTrustedAccessProgramAccountEnrollmentRequest:
-    out: PutTrustedAccessProgramAccountEnrollmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("programIdentifier") is not None:
-        out["program_identifier"] = data["programIdentifier"]
-    else:
-        out["program_identifier"] = ""
-    if data.get("optIn") is not None:
-        import capo_bedrock.types.trusted_access_program_opt_in
-
-        out["opt_in"] = (
-            capo_bedrock.types.trusted_access_program_opt_in.deserialize_json(
-                data["optIn"]
-            )
-        )
-    else:
-        import typing
-
-        out["opt_in"] = typing.cast(
-            "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
-            "",
-        )
-    return out

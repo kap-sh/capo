@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_quicksight.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_quicksight.types.anonymous_user_embedding_experience_configuration
     import capo_quicksight.types.arn_list
@@ -64,55 +62,6 @@ def serialize_json(value: GenerateEmbedUrlForAnonymousUserRequest) -> dict:
 
         out["AllowedDomains"] = capo_quicksight.types.string_list.serialize_json(
             value["allowed_domains"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> GenerateEmbedUrlForAnonymousUserRequest:
-    out: GenerateEmbedUrlForAnonymousUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("SessionLifetimeInMinutes") is not None:
-        out["session_lifetime_in_minutes"] = data["SessionLifetimeInMinutes"]
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    else:
-        out["namespace"] = ""
-    if data.get("SessionTags") is not None:
-        import capo_quicksight.types.session_tag_list
-
-        out["session_tags"] = capo_quicksight.types.session_tag_list.deserialize_json(
-            data["SessionTags"]
-        )
-    if data.get("AuthorizedResourceArns") is not None:
-        import capo_quicksight.types.arn_list
-
-        out["authorized_resource_arns"] = (
-            capo_quicksight.types.arn_list.deserialize_json(
-                data["AuthorizedResourceArns"]
-            )
-        )
-    else:
-        out["authorized_resource_arns"] = []
-    if data.get("ExperienceConfiguration") is not None:
-        import capo_quicksight.types.anonymous_user_embedding_experience_configuration
-
-        out["experience_configuration"] = (
-            capo_quicksight.types.anonymous_user_embedding_experience_configuration.deserialize_json(
-                data["ExperienceConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GenerateEmbedUrlForAnonymousUserRequest.experience_configuration required"
-        )
-    if data.get("AllowedDomains") is not None:
-        import capo_quicksight.types.string_list
-
-        out["allowed_domains"] = capo_quicksight.types.string_list.deserialize_json(
-            data["AllowedDomains"]
         )
     return out
 

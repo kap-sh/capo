@@ -19,20 +19,6 @@ class SAMLKeyHashEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SAMLKeyHashEntry, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "issuer_url" in value:
-        pairs.append((f"{key_prefix}IssuerURL", str(value["issuer_url"])))
-    if "key_hashes" in value:
-        import capo_iam.types.key_hash_list_type
-
-        capo_iam.types.key_hash_list_type.serialize_query(
-            value["key_hashes"], pairs, f"{key_prefix}KeyHashes"
-        )
-
-
 def deserialize_query(el: Element) -> SAMLKeyHashEntry:
     out: SAMLKeyHashEntry = {}  # type: ignore[typeddict-item]
     child_issuer_url = el.find("IssuerURL")

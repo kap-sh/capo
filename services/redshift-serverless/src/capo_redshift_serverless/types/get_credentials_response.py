@@ -23,31 +23,6 @@ class GetCredentialsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCredentialsResponse) -> dict:
-    out: dict = {}
-    if "db_user" in value:
-        out["dbUser"] = value["db_user"]
-    if "db_password" in value:
-        out["dbPassword"] = value["db_password"]
-    if "expiration" in value:
-        import capo_redshift_serverless.types._prelude.timestamp
-
-        out["expiration"] = (
-            capo_redshift_serverless.types._prelude.timestamp.serialize_aws_json_1_1(
-                value["expiration"]
-            )
-        )
-    if "next_refresh_time" in value:
-        import capo_redshift_serverless.types._prelude.timestamp
-
-        out["nextRefreshTime"] = (
-            capo_redshift_serverless.types._prelude.timestamp.serialize_aws_json_1_1(
-                value["next_refresh_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCredentialsResponse:
     out: GetCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dbUser") is not None:

@@ -36,39 +36,6 @@ class ServiceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["lastUpdatedAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "dns_entry" in value:
-        import capo_vpc_lattice.types.dns_entry
-
-        out["dnsEntry"] = capo_vpc_lattice.types.dns_entry.serialize_json(
-            value["dns_entry"]
-        )
-    if "custom_domain_name" in value:
-        out["customDomainName"] = value["custom_domain_name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceSummary:
     out: ServiceSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

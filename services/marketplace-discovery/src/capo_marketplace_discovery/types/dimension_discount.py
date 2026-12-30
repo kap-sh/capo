@@ -19,14 +19,6 @@ class DimensionDiscount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DimensionDiscount) -> dict:
-    out: dict = {}
-    out["dimensionKey"] = value["dimension_key"]
-    out["displayName"] = value["display_name"]
-    out["discountPercentage"] = value["discount_percentage"]
-    return out
-
-
 def deserialize_json(data: dict) -> DimensionDiscount:
     out: DimensionDiscount = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:

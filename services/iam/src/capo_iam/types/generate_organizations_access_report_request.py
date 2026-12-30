@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.organizations_entity_path_type
     import capo_iam.types.organizations_policy_id_type
@@ -37,16 +35,3 @@ def serialize_query(
                 str(value["organizations_policy_id"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> GenerateOrganizationsAccessReportRequest:
-    out: GenerateOrganizationsAccessReportRequest = {}  # type: ignore[typeddict-item]
-    child_entity_path = el.find("EntityPath")
-    if child_entity_path is not None:
-        out["entity_path"] = str(child_entity_path.text or "")
-    else:
-        out["entity_path"] = ""
-    child_organizations_policy_id = el.find("OrganizationsPolicyId")
-    if child_organizations_policy_id is not None:
-        out["organizations_policy_id"] = str(child_organizations_policy_id.text or "")
-    return out

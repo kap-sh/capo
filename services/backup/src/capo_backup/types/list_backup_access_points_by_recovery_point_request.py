@@ -24,16 +24,3 @@ class ListBackupAccessPointsByRecoveryPointRequest(TypedDict, closed=True):
 def serialize_json(value: ListBackupAccessPointsByRecoveryPointRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListBackupAccessPointsByRecoveryPointRequest:
-    out: ListBackupAccessPointsByRecoveryPointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("RecoveryPointArn") is not None:
-        out["recovery_point_arn"] = data["RecoveryPointArn"]
-    else:
-        out["recovery_point_arn"] = ""
-    return out

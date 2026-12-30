@@ -18,18 +18,6 @@ class DescribeStackResourcesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeStackResourcesOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "stack_resources" in value:
-        import capo_cloudformation.types.stack_resources
-
-        capo_cloudformation.types.stack_resources.serialize_query(
-            value["stack_resources"], pairs, f"{key_prefix}StackResources"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeStackResourcesOutput:
     out: DescribeStackResourcesOutput = {}  # type: ignore[typeddict-item]
     child_stack_resources = el.find("StackResources")

@@ -38,41 +38,6 @@ class UpgradeDomainResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpgradeDomainResponse) -> dict:
-    out: dict = {}
-    if "upgrade_id" in value:
-        out["UpgradeId"] = value["upgrade_id"]
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "target_version" in value:
-        out["TargetVersion"] = value["target_version"]
-    if "perform_check_only" in value:
-        out["PerformCheckOnly"] = value["perform_check_only"]
-    if "advanced_options" in value:
-        import capo_opensearch.types.advanced_options
-
-        out["AdvancedOptions"] = capo_opensearch.types.advanced_options.serialize_json(
-            value["advanced_options"]
-        )
-    if "deployment_strategy_options" in value:
-        import capo_opensearch.types.deployment_strategy_override_options
-
-        out["DeploymentStrategyOptions"] = (
-            capo_opensearch.types.deployment_strategy_override_options.serialize_json(
-                value["deployment_strategy_options"]
-            )
-        )
-    if "change_progress_details" in value:
-        import capo_opensearch.types.change_progress_details
-
-        out["ChangeProgressDetails"] = (
-            capo_opensearch.types.change_progress_details.serialize_json(
-                value["change_progress_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpgradeDomainResponse:
     out: UpgradeDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpgradeId") is not None:

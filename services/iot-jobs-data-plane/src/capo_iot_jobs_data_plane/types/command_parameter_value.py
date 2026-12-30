@@ -77,28 +77,3 @@ def serialize_json(value: CommandParameterValue) -> dict:
     if "ul" in value:
         out["UL"] = value["ul"]
     return out
-
-
-def deserialize_json(data: dict) -> CommandParameterValue:
-    out: CommandParameterValue = {}  # type: ignore[typeddict-item]
-    if data.get("S") is not None:
-        out["s"] = data["S"]
-    if data.get("B") is not None:
-        out["b"] = data["B"]
-    if data.get("I") is not None:
-        out["i"] = data["I"]
-    if data.get("L") is not None:
-        out["l"] = data["L"]
-    if data.get("D") is not None:
-        out["d"] = float(data["D"])
-    if data.get("BIN") is not None:
-        import capo_iot_jobs_data_plane.types.binary_parameter_value
-
-        out["bin"] = (
-            capo_iot_jobs_data_plane.types.binary_parameter_value.deserialize_json(
-                data["BIN"]
-            )
-        )
-    if data.get("UL") is not None:
-        out["ul"] = data["UL"]
-    return out

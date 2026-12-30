@@ -48,67 +48,6 @@ class WorkflowRun(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkflowRun) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "workflow_run_id" in value:
-        out["WorkflowRunId"] = value["workflow_run_id"]
-    if "previous_run_id" in value:
-        out["PreviousRunId"] = value["previous_run_id"]
-    if "workflow_run_properties" in value:
-        import capo_glue.types.workflow_run_properties
-
-        out["WorkflowRunProperties"] = (
-            capo_glue.types.workflow_run_properties.serialize_aws_json_1_1(
-                value["workflow_run_properties"]
-            )
-        )
-    if "started_on" in value:
-        import capo_glue.types.timestamp_value
-
-        out["StartedOn"] = capo_glue.types.timestamp_value.serialize_aws_json_1_1(
-            value["started_on"]
-        )
-    if "completed_on" in value:
-        import capo_glue.types.timestamp_value
-
-        out["CompletedOn"] = capo_glue.types.timestamp_value.serialize_aws_json_1_1(
-            value["completed_on"]
-        )
-    if "status" in value:
-        import capo_glue.types.workflow_run_status
-
-        out["Status"] = capo_glue.types.workflow_run_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "statistics" in value:
-        import capo_glue.types.workflow_run_statistics
-
-        out["Statistics"] = (
-            capo_glue.types.workflow_run_statistics.serialize_aws_json_1_1(
-                value["statistics"]
-            )
-        )
-    if "graph" in value:
-        import capo_glue.types.workflow_graph
-
-        out["Graph"] = capo_glue.types.workflow_graph.serialize_aws_json_1_1(
-            value["graph"]
-        )
-    if "starting_event_batch_condition" in value:
-        import capo_glue.types.starting_event_batch_condition
-
-        out["StartingEventBatchCondition"] = (
-            capo_glue.types.starting_event_batch_condition.serialize_aws_json_1_1(
-                value["starting_event_batch_condition"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WorkflowRun:
     out: WorkflowRun = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

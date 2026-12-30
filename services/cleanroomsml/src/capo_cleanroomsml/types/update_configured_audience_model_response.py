@@ -14,12 +14,6 @@ class UpdateConfiguredAudienceModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfiguredAudienceModelResponse) -> dict:
-    out: dict = {}
-    out["configuredAudienceModelArn"] = value["configured_audience_model_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateConfiguredAudienceModelResponse:
     out: UpdateConfiguredAudienceModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuredAudienceModelArn") is not None:

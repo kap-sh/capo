@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: StopEdgePackagingJobRequest) -> dict:
     if "edge_packaging_job_name" in value:
         out["EdgePackagingJobName"] = value["edge_packaging_job_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopEdgePackagingJobRequest:
-    out: StopEdgePackagingJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EdgePackagingJobName") is not None:
-        out["edge_packaging_job_name"] = data["EdgePackagingJobName"]
-    return out

@@ -12,9 +12,5 @@ DistributionDimension: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DistributionDimension) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DistributionDimension:
     return cast(DistributionDimension, data)

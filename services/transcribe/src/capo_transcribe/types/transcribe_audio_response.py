@@ -21,27 +21,6 @@ class TranscribeAudioResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TranscribeAudioResponse) -> dict:
-    out: dict = {}
-    if "output_configuration" in value:
-        import capo_transcribe.types.sync_output_configuration
-
-        out["OutputConfiguration"] = (
-            capo_transcribe.types.sync_output_configuration.serialize_aws_json_1_1(
-                value["output_configuration"]
-            )
-        )
-    if "transcript_response" in value:
-        import capo_transcribe.types.transcript_response
-
-        out["TranscriptResponse"] = (
-            capo_transcribe.types.transcript_response.serialize_aws_json_1_1(
-                value["transcript_response"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TranscribeAudioResponse:
     out: TranscribeAudioResponse = {}  # type: ignore[typeddict-item]
     if data.get("OutputConfiguration") is not None:
@@ -64,27 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> TranscribeAudioResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TranscribeAudioResponse) -> dict:
-    out: dict = {}
-    if "output_configuration" in value:
-        import capo_transcribe.types.sync_output_configuration
-
-        out["OutputConfiguration"] = (
-            capo_transcribe.types.sync_output_configuration.serialize_cbor(
-                value["output_configuration"]
-            )
-        )
-    if "transcript_response" in value:
-        import capo_transcribe.types.transcript_response
-
-        out["TranscriptResponse"] = (
-            capo_transcribe.types.transcript_response.serialize_cbor(
-                value["transcript_response"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TranscribeAudioResponse:
     out: TranscribeAudioResponse = {}  # type: ignore[typeddict-item]
     if data.get("OutputConfiguration") is not None:

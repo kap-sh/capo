@@ -11,19 +11,6 @@ DescribeEventDetailsForOrganizationSuccessfulSet: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeEventDetailsForOrganizationSuccessfulSet,
-) -> list:
-    import capo_health.types.organization_event_details
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_health.types.organization_event_details.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: list,
 ) -> DescribeEventDetailsForOrganizationSuccessfulSet:
@@ -40,15 +27,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEventDetailsForOrganizationSuccessfulSet) -> list:
-    import capo_health.types.organization_event_details
-
-    out: list = []
-    for item in value:
-        out.append(capo_health.types.organization_event_details.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> DescribeEventDetailsForOrganizationSuccessfulSet:
     import capo_health.types.organization_event_details
 

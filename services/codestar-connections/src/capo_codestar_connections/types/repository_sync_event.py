@@ -23,20 +23,6 @@ class RepositorySyncEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RepositorySyncEvent) -> dict:
-    out: dict = {}
-    out["Event"] = value["event"]
-    if "external_id" in value:
-        out["ExternalId"] = value["external_id"]
-    import capo_codestar_connections.types.timestamp
-
-    out["Time"] = capo_codestar_connections.types.timestamp.serialize_aws_json_1_0(
-        value["time"]
-    )
-    out["Type"] = value["type"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RepositorySyncEvent:
     out: RepositorySyncEvent = {}  # type: ignore[typeddict-item]
     if data.get("Event") is not None:

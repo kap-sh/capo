@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: ListApplicationAssignmentsFilter) -> dict:
     if "application_arn" in value:
         out["ApplicationArn"] = value["application_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListApplicationAssignmentsFilter:
-    out: ListApplicationAssignmentsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationArn") is not None:
-        out["application_arn"] = data["ApplicationArn"]
-    return out

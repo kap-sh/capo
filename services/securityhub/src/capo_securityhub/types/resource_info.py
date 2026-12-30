@@ -14,17 +14,6 @@ class ResourceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceInfo) -> dict:
-    out: dict = {}
-    if "ai_details" in value:
-        import capo_securityhub.types.ai_details
-
-        out["AIDetails"] = capo_securityhub.types.ai_details.serialize_json(
-            value["ai_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceInfo:
     out: ResourceInfo = {}  # type: ignore[typeddict-item]
     if data.get("AIDetails") is not None:

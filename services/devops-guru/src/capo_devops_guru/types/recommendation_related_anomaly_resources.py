@@ -11,19 +11,6 @@ RecommendationRelatedAnomalyResources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationRelatedAnomalyResources) -> list:
-    import capo_devops_guru.types.recommendation_related_anomaly_resource
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_devops_guru.types.recommendation_related_anomaly_resource.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> RecommendationRelatedAnomalyResources:
     import capo_devops_guru.types.recommendation_related_anomaly_resource
 

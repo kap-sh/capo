@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_location.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_location.types.device_state
     import capo_location.types.distance_unit
@@ -31,25 +29,6 @@ def serialize_json(value: VerifyDevicePositionRequest) -> dict:
     )
     if "distance_unit" in value:
         out["DistanceUnit"] = value["distance_unit"]
-    return out
-
-
-def deserialize_json(data: dict) -> VerifyDevicePositionRequest:
-    out: VerifyDevicePositionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrackerName") is not None:
-        out["tracker_name"] = data["TrackerName"]
-    else:
-        out["tracker_name"] = ""
-    if data.get("DeviceState") is not None:
-        import capo_location.types.device_state
-
-        out["device_state"] = capo_location.types.device_state.deserialize_json(
-            data["DeviceState"]
-        )
-    else:
-        raise DeserializationError("VerifyDevicePositionRequest.device_state required")
-    if data.get("DistanceUnit") is not None:
-        out["distance_unit"] = data["DistanceUnit"]
     return out
 
 

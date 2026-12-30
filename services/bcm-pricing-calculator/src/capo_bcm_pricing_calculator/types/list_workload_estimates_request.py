@@ -64,36 +64,3 @@ def serialize_aws_json_1_0(value: ListWorkloadEstimatesRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListWorkloadEstimatesRequest:
-    out: ListWorkloadEstimatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("createdAtFilter") is not None:
-        import capo_bcm_pricing_calculator.types.filter_timestamp
-
-        out["created_at_filter"] = (
-            capo_bcm_pricing_calculator.types.filter_timestamp.deserialize_aws_json_1_0(
-                data["createdAtFilter"]
-            )
-        )
-    if data.get("expiresAtFilter") is not None:
-        import capo_bcm_pricing_calculator.types.filter_timestamp
-
-        out["expires_at_filter"] = (
-            capo_bcm_pricing_calculator.types.filter_timestamp.deserialize_aws_json_1_0(
-                data["expiresAtFilter"]
-            )
-        )
-    if data.get("filters") is not None:
-        import capo_bcm_pricing_calculator.types.list_workload_estimates_filters
-
-        out["filters"] = (
-            capo_bcm_pricing_calculator.types.list_workload_estimates_filters.deserialize_aws_json_1_0(
-                data["filters"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

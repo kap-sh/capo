@@ -20,16 +20,3 @@ class GetProbeInput(TypedDict, closed=True):
 def serialize_json(value: GetProbeInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetProbeInput:
-    out: GetProbeInput = {}  # type: ignore[typeddict-item]
-    if data.get("monitorName") is not None:
-        out["monitor_name"] = data["monitorName"]
-    else:
-        out["monitor_name"] = ""
-    if data.get("probeId") is not None:
-        out["probe_id"] = data["probeId"]
-    else:
-        out["probe_id"] = ""
-    return out

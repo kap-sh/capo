@@ -11,19 +11,6 @@ InheritedAdditionalAnalysesSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InheritedAdditionalAnalysesSourceList) -> list:
-    import capo_cleanrooms.types.inherited_additional_analyses_source
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cleanrooms.types.inherited_additional_analyses_source.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> InheritedAdditionalAnalysesSourceList:
     import capo_cleanrooms.types.inherited_additional_analyses_source
 

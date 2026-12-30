@@ -14,17 +14,6 @@ class DeleteBranchOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteBranchOutput) -> dict:
-    out: dict = {}
-    if "deleted_branch" in value:
-        import capo_codecommit.types.branch_info
-
-        out["deletedBranch"] = capo_codecommit.types.branch_info.serialize_aws_json_1_1(
-            value["deleted_branch"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteBranchOutput:
     out: DeleteBranchOutput = {}  # type: ignore[typeddict-item]
     if data.get("deletedBranch") is not None:

@@ -17,12 +17,3 @@ class DeleteMediaPipelineRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteMediaPipelineRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteMediaPipelineRequest:
-    out: DeleteMediaPipelineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MediaPipelineId") is not None:
-        out["media_pipeline_id"] = data["MediaPipelineId"]
-    else:
-        out["media_pipeline_id"] = ""
-    return out

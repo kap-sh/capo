@@ -25,16 +25,3 @@ def serialize_json(value: CreatePackageRequest) -> dict:
 
         out["Tags"] = capo_panorama.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreatePackageRequest:
-    out: CreatePackageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PackageName") is not None:
-        out["package_name"] = data["PackageName"]
-    else:
-        out["package_name"] = ""
-    if data.get("Tags") is not None:
-        import capo_panorama.types.tag_map
-
-        out["tags"] = capo_panorama.types.tag_map.deserialize_json(data["Tags"])
-    return out

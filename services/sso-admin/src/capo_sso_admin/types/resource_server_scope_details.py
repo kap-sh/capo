@@ -16,15 +16,6 @@ class ResourceServerScopeDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceServerScopeDetails) -> dict:
-    out: dict = {}
-    if "long_description" in value:
-        out["LongDescription"] = value["long_description"]
-    if "detailed_title" in value:
-        out["DetailedTitle"] = value["detailed_title"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceServerScopeDetails:
     out: ResourceServerScopeDetails = {}  # type: ignore[typeddict-item]
     if data.get("LongDescription") is not None:

@@ -25,31 +25,6 @@ class DescribeOrganizationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeOrganizationConfigurationResponse) -> dict:
-    out: dict = {}
-    if "auto_enable" in value:
-        out["AutoEnable"] = value["auto_enable"]
-    if "member_account_limit_reached" in value:
-        out["MemberAccountLimitReached"] = value["member_account_limit_reached"]
-    if "auto_enable_standards" in value:
-        import capo_securityhub.types.auto_enable_standards
-
-        out["AutoEnableStandards"] = (
-            capo_securityhub.types.auto_enable_standards.serialize_json(
-                value["auto_enable_standards"]
-            )
-        )
-    if "organization_configuration" in value:
-        import capo_securityhub.types.organization_configuration
-
-        out["OrganizationConfiguration"] = (
-            capo_securityhub.types.organization_configuration.serialize_json(
-                value["organization_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeOrganizationConfigurationResponse:
     out: DescribeOrganizationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AutoEnable") is not None:

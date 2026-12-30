@@ -11,15 +11,6 @@ RoutingProfileList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingProfileList) -> list:
-    import capo_connect.types.routing_profile
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.routing_profile.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RoutingProfileList:
     import capo_connect.types.routing_profile
 

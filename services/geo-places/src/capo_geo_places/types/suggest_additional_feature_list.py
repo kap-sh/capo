@@ -20,16 +20,3 @@ def serialize_json(value: SuggestAdditionalFeatureList) -> list:
             capo_geo_places.types.suggest_additional_feature.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> SuggestAdditionalFeatureList:
-    import capo_geo_places.types.suggest_additional_feature
-
-    out: SuggestAdditionalFeatureList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_places.types.suggest_additional_feature.deserialize_json(item)
-        )
-    return out

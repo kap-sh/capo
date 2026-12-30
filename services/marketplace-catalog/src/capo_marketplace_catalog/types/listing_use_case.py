@@ -34,19 +34,6 @@ class ListingUseCase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingUseCase) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Rank"] = value["rank"]
-    out["Name"] = value["name"]
-    out["Group"] = value["group"]
-    out["Subgroup"] = value["subgroup"]
-    if "use_case_details" in value:
-        out["UseCaseDetails"] = value["use_case_details"]
-    out["Rationale"] = value["rationale"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListingUseCase:
     out: ListingUseCase = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

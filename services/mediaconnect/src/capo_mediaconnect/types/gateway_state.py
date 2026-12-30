@@ -13,9 +13,5 @@ GatewayState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GatewayState:
     return cast(GatewayState, data)

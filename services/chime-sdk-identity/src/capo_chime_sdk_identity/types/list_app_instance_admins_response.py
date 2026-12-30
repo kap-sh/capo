@@ -22,23 +22,6 @@ class ListAppInstanceAdminsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAppInstanceAdminsResponse) -> dict:
-    out: dict = {}
-    if "app_instance_arn" in value:
-        out["AppInstanceArn"] = value["app_instance_arn"]
-    if "app_instance_admins" in value:
-        import capo_chime_sdk_identity.types.app_instance_admin_list
-
-        out["AppInstanceAdmins"] = (
-            capo_chime_sdk_identity.types.app_instance_admin_list.serialize_json(
-                value["app_instance_admins"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAppInstanceAdminsResponse:
     out: ListAppInstanceAdminsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceArn") is not None:

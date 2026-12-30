@@ -19,21 +19,6 @@ class GetCustomerGatewayAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCustomerGatewayAssociationsResponse) -> dict:
-    out: dict = {}
-    if "customer_gateway_associations" in value:
-        import capo_networkmanager.types.customer_gateway_association_list
-
-        out["CustomerGatewayAssociations"] = (
-            capo_networkmanager.types.customer_gateway_association_list.serialize_json(
-                value["customer_gateway_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetCustomerGatewayAssociationsResponse:
     out: GetCustomerGatewayAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CustomerGatewayAssociations") is not None:

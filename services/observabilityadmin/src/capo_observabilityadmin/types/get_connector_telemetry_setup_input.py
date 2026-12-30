@@ -29,18 +29,3 @@ def serialize_json(value: GetConnectorTelemetrySetupInput) -> dict:
             value["format"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> GetConnectorTelemetrySetupInput:
-    out: GetConnectorTelemetrySetupInput = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorIdentifier") is not None:
-        out["connector_identifier"] = data["ConnectorIdentifier"]
-    else:
-        out["connector_identifier"] = ""
-    if data.get("Format") is not None:
-        import capo_observabilityadmin.types.setup_format
-
-        out["format"] = capo_observabilityadmin.types.setup_format.deserialize_json(
-            data["Format"]
-        )
-    return out

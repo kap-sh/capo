@@ -16,19 +16,6 @@ class SubjectStructure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubjectStructure) -> dict:
-    out: dict = {}
-    if "count" in value:
-        out["count"] = value["count"]
-    if "predicates" in value:
-        import capo_neptunedata.types.predicates
-
-        out["predicates"] = capo_neptunedata.types.predicates.serialize_json(
-            value["predicates"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SubjectStructure:
     out: SubjectStructure = {}  # type: ignore[typeddict-item]
     if data.get("count") is not None:

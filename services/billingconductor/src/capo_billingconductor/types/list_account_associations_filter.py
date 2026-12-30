@@ -37,20 +37,3 @@ def serialize_json(value: ListAccountAssociationsFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListAccountAssociationsFilter:
-    out: ListAccountAssociationsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Association") is not None:
-        out["association"] = data["Association"]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("AccountIds") is not None:
-        import capo_billingconductor.types.account_id_filter_list
-
-        out["account_ids"] = (
-            capo_billingconductor.types.account_id_filter_list.deserialize_json(
-                data["AccountIds"]
-            )
-        )
-    return out

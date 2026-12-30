@@ -11,9 +11,5 @@ MigrationAlertReferenceURLs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationAlertReferenceURLs) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> MigrationAlertReferenceURLs:
     return [item for item in data if item is not None]

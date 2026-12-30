@@ -14,18 +14,6 @@ class EnableDefaultKeyReplicationRegionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EnableDefaultKeyReplicationRegionsOutput) -> dict:
-    out: dict = {}
-    import capo_payment_cryptography.types.regions
-
-    out["EnabledReplicationRegions"] = (
-        capo_payment_cryptography.types.regions.serialize_aws_json_1_0(
-            value["enabled_replication_regions"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EnableDefaultKeyReplicationRegionsOutput:
     out: EnableDefaultKeyReplicationRegionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("EnabledReplicationRegions") is not None:

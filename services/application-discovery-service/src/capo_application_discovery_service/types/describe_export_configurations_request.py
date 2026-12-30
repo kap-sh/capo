@@ -39,20 +39,3 @@ def serialize_aws_json_1_1(value: DescribeExportConfigurationsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeExportConfigurationsRequest:
-    out: DescribeExportConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("exportIds") is not None:
-        import capo_application_discovery_service.types.export_ids
-
-        out["export_ids"] = (
-            capo_application_discovery_service.types.export_ids.deserialize_aws_json_1_1(
-                data["exportIds"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

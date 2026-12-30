@@ -19,15 +19,6 @@ class ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary(TypedDict, closed=
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary,
-) -> dict:
-    out: dict = {}
-    out["ClientId"] = value["client_id"]
-    out["IssuerUrl"] = value["issuer_url"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary:

@@ -18,20 +18,6 @@ class LaunchTemplateInstanceMaintenanceOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: LaunchTemplateInstanceMaintenanceOptions,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "auto_recovery" in value:
-        import capo_ec2.types.launch_template_auto_recovery_state
-
-        capo_ec2.types.launch_template_auto_recovery_state.serialize_ec2_query(
-            value["auto_recovery"], pairs, f"{key_prefix}AutoRecovery"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> LaunchTemplateInstanceMaintenanceOptions:
     out: LaunchTemplateInstanceMaintenanceOptions = {}  # type: ignore[typeddict-item]
     child_auto_recovery = el.find("autoRecovery")

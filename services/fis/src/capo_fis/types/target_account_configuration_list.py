@@ -11,17 +11,6 @@ TargetAccountConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetAccountConfigurationList) -> list:
-    import capo_fis.types.target_account_configuration_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_fis.types.target_account_configuration_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> TargetAccountConfigurationList:
     import capo_fis.types.target_account_configuration_summary
 

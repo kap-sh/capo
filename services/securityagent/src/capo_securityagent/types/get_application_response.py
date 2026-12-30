@@ -32,27 +32,6 @@ class GetApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApplicationResponse) -> dict:
-    out: dict = {}
-    out["applicationId"] = value["application_id"]
-    out["domain"] = value["domain"]
-    if "application_name" in value:
-        out["applicationName"] = value["application_name"]
-    if "idc_configuration" in value:
-        import capo_securityagent.types.id_c_configuration
-
-        out["idcConfiguration"] = (
-            capo_securityagent.types.id_c_configuration.serialize_json(
-                value["idc_configuration"]
-            )
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "default_kms_key_id" in value:
-        out["defaultKmsKeyId"] = value["default_kms_key_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetApplicationResponse:
     out: GetApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

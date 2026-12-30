@@ -21,19 +21,6 @@ class TargetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "port" in value:
-        out["port"] = value["port"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "reason_code" in value:
-        out["reasonCode"] = value["reason_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> TargetSummary:
     out: TargetSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

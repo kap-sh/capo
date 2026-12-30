@@ -33,39 +33,6 @@ class SparkGluePropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SparkGluePropertiesOutput) -> dict:
-    out: dict = {}
-    if "additional_args" in value:
-        import capo_datazone.types.spark_glue_args
-
-        out["additionalArgs"] = capo_datazone.types.spark_glue_args.serialize_json(
-            value["additional_args"]
-        )
-    if "glue_connection_name" in value:
-        out["glueConnectionName"] = value["glue_connection_name"]
-    if "glue_connection_names" in value:
-        import capo_datazone.types.glue_connection_names
-
-        out["glueConnectionNames"] = (
-            capo_datazone.types.glue_connection_names.serialize_json(
-                value["glue_connection_names"]
-            )
-        )
-    if "glue_version" in value:
-        out["glueVersion"] = value["glue_version"]
-    if "idle_timeout" in value:
-        out["idleTimeout"] = value["idle_timeout"]
-    if "java_virtual_env" in value:
-        out["javaVirtualEnv"] = value["java_virtual_env"]
-    if "number_of_workers" in value:
-        out["numberOfWorkers"] = value["number_of_workers"]
-    if "python_virtual_env" in value:
-        out["pythonVirtualEnv"] = value["python_virtual_env"]
-    if "worker_type" in value:
-        out["workerType"] = value["worker_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> SparkGluePropertiesOutput:
     out: SparkGluePropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("additionalArgs") is not None:

@@ -90,59 +90,6 @@ def serialize_json(value: SendNotifyCodeVerificationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SendNotifyCodeVerificationInput:
-    out: SendNotifyCodeVerificationInput = {}  # type: ignore[typeddict-item]
-    if data.get("channel") is not None:
-        import capo_endusermessaging.types.notify_channel
-
-        out["channel"] = capo_endusermessaging.types.notify_channel.deserialize_json(
-            data["channel"]
-        )
-    else:
-        import typing
-
-        out["channel"] = typing.cast(
-            "capo_endusermessaging.types.notify_channel.NotifyChannel", ""
-        )
-    if data.get("destinationIdentity") is not None:
-        out["destination_identity"] = data["destinationIdentity"]
-    else:
-        out["destination_identity"] = ""
-    if data.get("originationIdentity") is not None:
-        out["origination_identity"] = data["originationIdentity"]
-    else:
-        out["origination_identity"] = ""
-    if data.get("notifyCodeConfiguration") is not None:
-        out["notify_code_configuration"] = data["notifyCodeConfiguration"]
-    if data.get("overrideChannelParameters") is not None:
-        import capo_endusermessaging.types.channel_parameters
-
-        out["override_channel_parameters"] = (
-            capo_endusermessaging.types.channel_parameters.deserialize_json(
-                data["overrideChannelParameters"]
-            )
-        )
-    if data.get("overrideCodeConfigurationParameters") is not None:
-        import capo_endusermessaging.types.code_configuration_parameters
-
-        out["override_code_configuration_parameters"] = (
-            capo_endusermessaging.types.code_configuration_parameters.deserialize_json(
-                data["overrideCodeConfigurationParameters"]
-            )
-        )
-    if data.get("configurationSetName") is not None:
-        out["configuration_set_name"] = data["configurationSetName"]
-    if data.get("context") is not None:
-        import capo_endusermessaging.types.context_map
-
-        out["context"] = capo_endusermessaging.types.context_map.deserialize_json(
-            data["context"]
-        )
-    if data.get("referenceId") is not None:
-        out["reference_id"] = data["referenceId"]
-    return out
-
-
 def redact_sensitive(value: SendNotifyCodeVerificationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination_identity" in value:

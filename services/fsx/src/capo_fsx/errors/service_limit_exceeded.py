@@ -19,19 +19,6 @@ class ServiceLimitExceeded_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceLimitExceeded_) -> dict:
-    out: dict = {}
-    if "limit" in value:
-        import capo_fsx.types.service_limit
-
-        out["Limit"] = capo_fsx.types.service_limit.serialize_aws_json_1_1(
-            value["limit"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceLimitExceeded_:
     out: ServiceLimitExceeded_ = {}  # type: ignore[typeddict-item]
     if data.get("Limit") is not None:

@@ -22,21 +22,6 @@ class GetClassificationScopeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetClassificationScopeResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "s3" in value:
-        import capo_macie2.types.s3_classification_scope
-
-        out["s3"] = capo_macie2.types.s3_classification_scope.serialize_json(
-            value["s3"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetClassificationScopeResponse:
     out: GetClassificationScopeResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

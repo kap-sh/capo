@@ -16,14 +16,3 @@ def serialize_json(value: FiltersV2List) -> list:
     for item in value:
         out.append(capo_connect.types.filter_v2.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> FiltersV2List:
-    import capo_connect.types.filter_v2
-
-    out: FiltersV2List = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.filter_v2.deserialize_json(item))
-    return out

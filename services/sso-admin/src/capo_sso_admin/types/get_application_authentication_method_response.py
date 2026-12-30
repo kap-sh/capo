@@ -16,19 +16,6 @@ class GetApplicationAuthenticationMethodResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetApplicationAuthenticationMethodResponse) -> dict:
-    out: dict = {}
-    if "authentication_method" in value:
-        import capo_sso_admin.types.authentication_method
-
-        out["AuthenticationMethod"] = (
-            capo_sso_admin.types.authentication_method.serialize_aws_json_1_1(
-                value["authentication_method"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetApplicationAuthenticationMethodResponse:
     out: GetApplicationAuthenticationMethodResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationMethod") is not None:

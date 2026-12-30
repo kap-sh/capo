@@ -16,14 +16,3 @@ def serialize_json(value: UsageFeatureList) -> list:
     for item in value:
         out.append(capo_guardduty.types.usage_feature.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> UsageFeatureList:
-    import capo_guardduty.types.usage_feature
-
-    out: UsageFeatureList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_guardduty.types.usage_feature.deserialize_json(item))
-    return out

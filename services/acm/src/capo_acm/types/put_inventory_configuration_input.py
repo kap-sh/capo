@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_acm.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_acm.types.account_scope
     import capo_acm.types.inventory_expiry_notification
@@ -77,66 +75,5 @@ def serialize_aws_json_1_1(value: PutInventoryConfigurationInput) -> dict:
 
         out["InventoryTier"] = capo_acm.types.inventory_tier.serialize_aws_json_1_1(
             value["inventory_tier"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutInventoryConfigurationInput:
-    out: PutInventoryConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("RegionalScope") is not None:
-        import capo_acm.types.regional_scope
-
-        out["regional_scope"] = capo_acm.types.regional_scope.deserialize_aws_json_1_1(
-            data["RegionalScope"]
-        )
-    else:
-        raise DeserializationError(
-            "PutInventoryConfigurationInput.regional_scope required"
-        )
-    if data.get("AccountScope") is not None:
-        import capo_acm.types.account_scope
-
-        out["account_scope"] = capo_acm.types.account_scope.deserialize_aws_json_1_1(
-            data["AccountScope"]
-        )
-    else:
-        raise DeserializationError(
-            "PutInventoryConfigurationInput.account_scope required"
-        )
-    if data.get("DataRetentionDays") is not None:
-        out["data_retention_days"] = data["DataRetentionDays"]
-    if data.get("Status") is not None:
-        import capo_acm.types.inventory_status
-
-        out["status"] = capo_acm.types.inventory_status.deserialize_aws_json_1_1(
-            data["Status"]
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_acm.types.inventory_status.InventoryStatus", ""
-        )
-    if data.get("LifecycleManagement") is not None:
-        import capo_acm.types.lifecycle_management
-
-        out["lifecycle_management"] = (
-            capo_acm.types.lifecycle_management.deserialize_aws_json_1_1(
-                data["LifecycleManagement"]
-            )
-        )
-    if data.get("ExpiryNotification") is not None:
-        import capo_acm.types.inventory_expiry_notification
-
-        out["expiry_notification"] = (
-            capo_acm.types.inventory_expiry_notification.deserialize_aws_json_1_1(
-                data["ExpiryNotification"]
-            )
-        )
-    if data.get("InventoryTier") is not None:
-        import capo_acm.types.inventory_tier
-
-        out["inventory_tier"] = capo_acm.types.inventory_tier.deserialize_aws_json_1_1(
-            data["InventoryTier"]
         )
     return out

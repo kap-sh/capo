@@ -19,20 +19,6 @@ class ImportAssetsFromRedshiftDataSharesResponseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportAssetsFromRedshiftDataSharesResponseDetails) -> dict:
-    out: dict = {}
-    import capo_dataexchange.types.list_of_redshift_data_share_asset_source_entry
-
-    out["AssetSources"] = (
-        capo_dataexchange.types.list_of_redshift_data_share_asset_source_entry.serialize_json(
-            value["asset_sources"]
-        )
-    )
-    out["DataSetId"] = value["data_set_id"]
-    out["RevisionId"] = value["revision_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImportAssetsFromRedshiftDataSharesResponseDetails:
     out: ImportAssetsFromRedshiftDataSharesResponseDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssetSources") is not None:

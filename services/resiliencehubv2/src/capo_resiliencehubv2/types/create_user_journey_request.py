@@ -33,22 +33,3 @@ def serialize_json(value: CreateUserJourneyRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateUserJourneyRequest:
-    out: CreateUserJourneyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("systemArn") is not None:
-        out["system_arn"] = data["systemArn"]
-    else:
-        out["system_arn"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("policyArn") is not None:
-        out["policy_arn"] = data["policyArn"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

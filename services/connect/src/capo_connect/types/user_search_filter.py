@@ -37,24 +37,3 @@ def serialize_json(value: UserSearchFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UserSearchFilter:
-    out: UserSearchFilter = {}  # type: ignore[typeddict-item]
-    if data.get("TagFilter") is not None:
-        import capo_connect.types.control_plane_tag_filter
-
-        out["tag_filter"] = (
-            capo_connect.types.control_plane_tag_filter.deserialize_json(
-                data["TagFilter"]
-            )
-        )
-    if data.get("UserAttributeFilter") is not None:
-        import capo_connect.types.control_plane_user_attribute_filter
-
-        out["user_attribute_filter"] = (
-            capo_connect.types.control_plane_user_attribute_filter.deserialize_json(
-                data["UserAttributeFilter"]
-            )
-        )
-    return out

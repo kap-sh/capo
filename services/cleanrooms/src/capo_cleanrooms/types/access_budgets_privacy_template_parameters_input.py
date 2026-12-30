@@ -26,22 +26,3 @@ def serialize_json(value: AccessBudgetsPrivacyTemplateParametersInput) -> dict:
     )
     out["resourceArn"] = value["resource_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AccessBudgetsPrivacyTemplateParametersInput:
-    out: AccessBudgetsPrivacyTemplateParametersInput = {}  # type: ignore[typeddict-item]
-    if data.get("budgetParameters") is not None:
-        import capo_cleanrooms.types.budget_parameters
-
-        out["budget_parameters"] = (
-            capo_cleanrooms.types.budget_parameters.deserialize_json(
-                data["budgetParameters"]
-            )
-        )
-    else:
-        out["budget_parameters"] = []
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    return out

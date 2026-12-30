@@ -58,34 +58,3 @@ def serialize_aws_json_1_1(value: UpdateMetricAttributionRequest) -> dict:
     if "metric_attribution_arn" in value:
         out["metricAttributionArn"] = value["metric_attribution_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateMetricAttributionRequest:
-    out: UpdateMetricAttributionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("addMetrics") is not None:
-        import capo_personalize.types.metric_attributes
-
-        out["add_metrics"] = (
-            capo_personalize.types.metric_attributes.deserialize_aws_json_1_1(
-                data["addMetrics"]
-            )
-        )
-    if data.get("removeMetrics") is not None:
-        import capo_personalize.types.metric_attributes_names_list
-
-        out["remove_metrics"] = (
-            capo_personalize.types.metric_attributes_names_list.deserialize_aws_json_1_1(
-                data["removeMetrics"]
-            )
-        )
-    if data.get("metricsOutputConfig") is not None:
-        import capo_personalize.types.metric_attribution_output
-
-        out["metrics_output_config"] = (
-            capo_personalize.types.metric_attribution_output.deserialize_aws_json_1_1(
-                data["metricsOutputConfig"]
-            )
-        )
-    if data.get("metricAttributionArn") is not None:
-        out["metric_attribution_arn"] = data["metricAttributionArn"]
-    return out

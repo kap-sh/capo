@@ -14,17 +14,6 @@ class DeleteTaskSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTaskSetResponse) -> dict:
-    out: dict = {}
-    if "task_set" in value:
-        import capo_ecs.types.task_set
-
-        out["taskSet"] = capo_ecs.types.task_set.serialize_aws_json_1_1(
-            value["task_set"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteTaskSetResponse:
     out: DeleteTaskSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskSet") is not None:

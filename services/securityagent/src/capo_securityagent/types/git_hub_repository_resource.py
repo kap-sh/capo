@@ -22,16 +22,3 @@ def serialize_json(value: GitHubRepositoryResource) -> dict:
     out["name"] = value["name"]
     out["owner"] = value["owner"]
     return out
-
-
-def deserialize_json(data: dict) -> GitHubRepositoryResource:
-    out: GitHubRepositoryResource = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("owner") is not None:
-        out["owner"] = data["owner"]
-    else:
-        out["owner"] = ""
-    return out

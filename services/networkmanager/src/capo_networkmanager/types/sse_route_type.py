@@ -9,9 +9,5 @@ SseRouteType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SseRouteType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SseRouteType:
     return cast(SseRouteType, data)

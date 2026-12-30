@@ -18,26 +18,6 @@ class CapacityReservationTargetResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CapacityReservationTargetResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "capacity_reservation_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CapacityReservationId",
-                str(value["capacity_reservation_id"]),
-            )
-        )
-    if "capacity_reservation_resource_group_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CapacityReservationResourceGroupArn",
-                str(value["capacity_reservation_resource_group_arn"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CapacityReservationTargetResponse:
     out: CapacityReservationTargetResponse = {}  # type: ignore[typeddict-item]
     child_capacity_reservation_id = el.find("capacityReservationId")

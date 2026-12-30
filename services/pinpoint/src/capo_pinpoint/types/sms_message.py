@@ -65,36 +65,3 @@ def serialize_json(value: SMSMessage) -> dict:
     if "template_id" in value:
         out["TemplateId"] = value["template_id"]
     return out
-
-
-def deserialize_json(data: dict) -> SMSMessage:
-    out: SMSMessage = {}  # type: ignore[typeddict-item]
-    if data.get("Body") is not None:
-        out["body"] = data["Body"]
-    if data.get("Keyword") is not None:
-        out["keyword"] = data["Keyword"]
-    if data.get("MediaUrl") is not None:
-        out["media_url"] = data["MediaUrl"]
-    if data.get("MessageType") is not None:
-        import capo_pinpoint.types.message_type
-
-        out["message_type"] = capo_pinpoint.types.message_type.deserialize_json(
-            data["MessageType"]
-        )
-    if data.get("OriginationNumber") is not None:
-        out["origination_number"] = data["OriginationNumber"]
-    if data.get("SenderId") is not None:
-        out["sender_id"] = data["SenderId"]
-    if data.get("Substitutions") is not None:
-        import capo_pinpoint.types.map_of_list_of__string
-
-        out["substitutions"] = (
-            capo_pinpoint.types.map_of_list_of__string.deserialize_json(
-                data["Substitutions"]
-            )
-        )
-    if data.get("EntityId") is not None:
-        out["entity_id"] = data["EntityId"]
-    if data.get("TemplateId") is not None:
-        out["template_id"] = data["TemplateId"]
-    return out

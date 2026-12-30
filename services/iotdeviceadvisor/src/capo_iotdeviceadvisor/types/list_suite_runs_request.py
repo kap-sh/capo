@@ -28,16 +28,3 @@ class ListSuiteRunsRequest(TypedDict, closed=True):
 def serialize_json(value: ListSuiteRunsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListSuiteRunsRequest:
-    out: ListSuiteRunsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("suiteDefinitionId") is not None:
-        out["suite_definition_id"] = data["suiteDefinitionId"]
-    if data.get("suiteDefinitionVersion") is not None:
-        out["suite_definition_version"] = data["suiteDefinitionVersion"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

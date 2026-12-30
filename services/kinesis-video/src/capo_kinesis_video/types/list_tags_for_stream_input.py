@@ -29,14 +29,3 @@ def serialize_json(value: ListTagsForStreamInput) -> dict:
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
     return out
-
-
-def deserialize_json(data: dict) -> ListTagsForStreamInput:
-    out: ListTagsForStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    return out

@@ -21,27 +21,6 @@ class WalletPasswordSourceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WalletPasswordSourceSummary) -> dict:
-    out: dict = {}
-    if "password_source" in value:
-        import capo_odb.types.wallet_password_source
-
-        out["passwordSource"] = (
-            capo_odb.types.wallet_password_source.serialize_aws_json_1_0(
-                value["password_source"]
-            )
-        )
-    if "password_source_configuration" in value:
-        import capo_odb.types.wallet_password_source_configuration
-
-        out["passwordSourceConfiguration"] = (
-            capo_odb.types.wallet_password_source_configuration.serialize_aws_json_1_0(
-                value["password_source_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WalletPasswordSourceSummary:
     out: WalletPasswordSourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("passwordSource") is not None:

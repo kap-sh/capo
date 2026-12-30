@@ -27,30 +27,6 @@ class ChangeProgressStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChangeProgressStatus) -> dict:
-    out: dict = {}
-    if "start_time" in value:
-        import capo_osis.types.timestamp
-
-        out["StartTime"] = capo_osis.types.timestamp.serialize_json(value["start_time"])
-    if "status" in value:
-        import capo_osis.types.change_progress_statuses
-
-        out["Status"] = capo_osis.types.change_progress_statuses.serialize_json(
-            value["status"]
-        )
-    out["TotalNumberOfStages"] = value.get("total_number_of_stages", 0)
-    if "change_progress_stages" in value:
-        import capo_osis.types.change_progress_stage_list
-
-        out["ChangeProgressStages"] = (
-            capo_osis.types.change_progress_stage_list.serialize_json(
-                value["change_progress_stages"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ChangeProgressStatus:
     out: ChangeProgressStatus = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:

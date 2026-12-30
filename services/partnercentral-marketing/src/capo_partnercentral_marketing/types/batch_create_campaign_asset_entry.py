@@ -20,12 +20,3 @@ def serialize_cbor(value: BatchCreateCampaignAssetEntry) -> dict:
     out: dict = {}
     out["SourceAssetTemplateIdentifier"] = value["source_asset_template_identifier"]
     return out
-
-
-def deserialize_cbor(data: dict) -> BatchCreateCampaignAssetEntry:
-    out: BatchCreateCampaignAssetEntry = {}  # type: ignore[typeddict-item]
-    if data.get("SourceAssetTemplateIdentifier") is not None:
-        out["source_asset_template_identifier"] = data["SourceAssetTemplateIdentifier"]
-    else:
-        out["source_asset_template_identifier"] = ""
-    return out

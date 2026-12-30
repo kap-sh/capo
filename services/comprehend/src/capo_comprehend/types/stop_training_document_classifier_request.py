@@ -22,26 +22,8 @@ def serialize_aws_json_1_1(value: StopTrainingDocumentClassifierRequest) -> dict
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StopTrainingDocumentClassifierRequest:
-    out: StopTrainingDocumentClassifierRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentClassifierArn") is not None:
-        out["document_classifier_arn"] = data["DocumentClassifierArn"]
-    else:
-        out["document_classifier_arn"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StopTrainingDocumentClassifierRequest) -> dict:
     out: dict = {}
     out["DocumentClassifierArn"] = value["document_classifier_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> StopTrainingDocumentClassifierRequest:
-    out: StopTrainingDocumentClassifierRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentClassifierArn") is not None:
-        out["document_classifier_arn"] = data["DocumentClassifierArn"]
-    else:
-        out["document_classifier_arn"] = ""
     return out

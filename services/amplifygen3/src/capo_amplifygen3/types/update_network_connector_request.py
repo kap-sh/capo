@@ -48,28 +48,3 @@ def serialize_json(value: UpdateNetworkConnectorRequest) -> dict:
     if "network_connector_role_arn" in value:
         out["NetworkConnectorRoleArn"] = value["network_connector_role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateNetworkConnectorRequest:
-    out: UpdateNetworkConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NetworkConnectorName") is not None:
-        out["network_connector_name"] = data["NetworkConnectorName"]
-    else:
-        out["network_connector_name"] = ""
-    if data.get("SubnetIds") is not None:
-        import capo_amplifygen3.types.subnet_id_list
-
-        out["subnet_ids"] = capo_amplifygen3.types.subnet_id_list.deserialize_json(
-            data["SubnetIds"]
-        )
-    if data.get("SecurityGroupIds") is not None:
-        import capo_amplifygen3.types.security_group_id_list
-
-        out["security_group_ids"] = (
-            capo_amplifygen3.types.security_group_id_list.deserialize_json(
-                data["SecurityGroupIds"]
-            )
-        )
-    if data.get("NetworkConnectorRoleArn") is not None:
-        out["network_connector_role_arn"] = data["NetworkConnectorRoleArn"]
-    return out

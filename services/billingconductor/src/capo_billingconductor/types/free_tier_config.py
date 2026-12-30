@@ -14,12 +14,6 @@ class FreeTierConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FreeTierConfig) -> dict:
-    out: dict = {}
-    out["Activated"] = value["activated"]
-    return out
-
-
 def deserialize_json(data: dict) -> FreeTierConfig:
     out: FreeTierConfig = {}  # type: ignore[typeddict-item]
     if data.get("Activated") is not None:

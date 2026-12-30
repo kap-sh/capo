@@ -36,23 +36,6 @@ class PhoneNumberCapabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberCapabilities) -> dict:
-    out: dict = {}
-    if "inbound_call" in value:
-        out["InboundCall"] = value["inbound_call"]
-    if "outbound_call" in value:
-        out["OutboundCall"] = value["outbound_call"]
-    if "inbound_sms" in value:
-        out["InboundSMS"] = value["inbound_sms"]
-    if "outbound_sms" in value:
-        out["OutboundSMS"] = value["outbound_sms"]
-    if "inbound_mms" in value:
-        out["InboundMMS"] = value["inbound_mms"]
-    if "outbound_mms" in value:
-        out["OutboundMMS"] = value["outbound_mms"]
-    return out
-
-
 def deserialize_json(data: dict) -> PhoneNumberCapabilities:
     out: PhoneNumberCapabilities = {}  # type: ignore[typeddict-item]
     if data.get("InboundCall") is not None:

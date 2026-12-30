@@ -28,32 +28,6 @@ class DefaultConnectionTrackingConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DefaultConnectionTrackingConfiguration,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "default_tcp_established_timeout" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DefaultTcpEstablishedTimeout",
-                str(value["default_tcp_established_timeout"]),
-            )
-        )
-    if "default_udp_timeout" in value:
-        pairs.append(
-            (f"{key_prefix}DefaultUdpTimeout", str(value["default_udp_timeout"]))
-        )
-    if "default_udp_stream_timeout" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DefaultUdpStreamTimeout",
-                str(value["default_udp_stream_timeout"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DefaultConnectionTrackingConfiguration:
     out: DefaultConnectionTrackingConfiguration = {}  # type: ignore[typeddict-item]
     child_default_tcp_established_timeout = el.find("defaultTcpEstablishedTimeout")

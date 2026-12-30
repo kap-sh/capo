@@ -16,12 +16,6 @@ class StartWebAuthnRegistrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartWebAuthnRegistrationResponse) -> dict:
-    out: dict = {}
-    out["CredentialCreationOptions"] = value["credential_creation_options"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartWebAuthnRegistrationResponse:
     out: StartWebAuthnRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("CredentialCreationOptions") is not None:

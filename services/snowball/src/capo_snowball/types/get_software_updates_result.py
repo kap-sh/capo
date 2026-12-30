@@ -14,13 +14,6 @@ class GetSoftwareUpdatesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSoftwareUpdatesResult) -> dict:
-    out: dict = {}
-    if "updates_uri" in value:
-        out["UpdatesURI"] = value["updates_uri"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSoftwareUpdatesResult:
     out: GetSoftwareUpdatesResult = {}  # type: ignore[typeddict-item]
     if data.get("UpdatesURI") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetSoftwareUpdatesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetSoftwareUpdatesResult) -> dict:
-    out: dict = {}
-    if "updates_uri" in value:
-        out["UpdatesURI"] = value["updates_uri"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetSoftwareUpdatesResult:
     out: GetSoftwareUpdatesResult = {}  # type: ignore[typeddict-item]
     if data.get("UpdatesURI") is not None:

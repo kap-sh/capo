@@ -9,9 +9,5 @@ CompatibilityStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompatibilityStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CompatibilityStatus:
     return cast(CompatibilityStatus, data)

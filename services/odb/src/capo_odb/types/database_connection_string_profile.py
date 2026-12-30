@@ -25,29 +25,6 @@ class DatabaseConnectionStringProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DatabaseConnectionStringProfile) -> dict:
-    out: dict = {}
-    if "consumer_group" in value:
-        out["consumerGroup"] = value["consumer_group"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "host_format" in value:
-        out["hostFormat"] = value["host_format"]
-    if "is_regional" in value:
-        out["isRegional"] = value["is_regional"]
-    if "protocol" in value:
-        out["protocol"] = value["protocol"]
-    if "session_mode" in value:
-        out["sessionMode"] = value["session_mode"]
-    if "syntax_format" in value:
-        out["syntaxFormat"] = value["syntax_format"]
-    if "tls_authentication" in value:
-        out["tlsAuthentication"] = value["tls_authentication"]
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DatabaseConnectionStringProfile:
     out: DatabaseConnectionStringProfile = {}  # type: ignore[typeddict-item]
     if data.get("consumerGroup") is not None:

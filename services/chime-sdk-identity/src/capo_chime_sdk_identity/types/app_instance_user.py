@@ -34,41 +34,6 @@ class AppInstanceUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppInstanceUser) -> dict:
-    out: dict = {}
-    if "app_instance_user_arn" in value:
-        out["AppInstanceUserArn"] = value["app_instance_user_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "metadata" in value:
-        out["Metadata"] = value["metadata"]
-    if "created_timestamp" in value:
-        import capo_chime_sdk_identity.types.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        import capo_chime_sdk_identity.types.timestamp
-
-        out["LastUpdatedTimestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.serialize_json(
-                value["last_updated_timestamp"]
-            )
-        )
-    if "expiration_settings" in value:
-        import capo_chime_sdk_identity.types.expiration_settings
-
-        out["ExpirationSettings"] = (
-            capo_chime_sdk_identity.types.expiration_settings.serialize_json(
-                value["expiration_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AppInstanceUser:
     out: AppInstanceUser = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceUserArn") is not None:

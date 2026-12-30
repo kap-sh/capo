@@ -73,49 +73,6 @@ def serialize_json(value: UpdateThreatModelInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateThreatModelInput:
-    out: UpdateThreatModelInput = {}  # type: ignore[typeddict-item]
-    if data.get("threatModelId") is not None:
-        out["threat_model_id"] = data["threatModelId"]
-    else:
-        out["threat_model_id"] = ""
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("assets") is not None:
-        import capo_securityagent.types.assets
-
-        out["assets"] = capo_securityagent.types.assets.deserialize_json(data["assets"])
-    if data.get("scopeDocs") is not None:
-        import capo_securityagent.types.document_list
-
-        out["scope_docs"] = capo_securityagent.types.document_list.deserialize_json(
-            data["scopeDocs"]
-        )
-    if data.get("serviceRole") is not None:
-        out["service_role"] = data["serviceRole"]
-    if data.get("logConfig") is not None:
-        import capo_securityagent.types.cloud_watch_log
-
-        out["log_config"] = capo_securityagent.types.cloud_watch_log.deserialize_json(
-            data["logConfig"]
-        )
-    if data.get("reportDestination") is not None:
-        import capo_securityagent.types.report_destination
-
-        out["report_destination"] = (
-            capo_securityagent.types.report_destination.deserialize_json(
-                data["reportDestination"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateThreatModelInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assets" in value:

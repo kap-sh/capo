@@ -17,21 +17,6 @@ class ListUserProfilesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUserProfilesResponse) -> dict:
-    out: dict = {}
-    if "user_profiles" in value:
-        import capo_sagemaker.types.user_profile_list
-
-        out["UserProfiles"] = (
-            capo_sagemaker.types.user_profile_list.serialize_aws_json_1_1(
-                value["user_profiles"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListUserProfilesResponse:
     out: ListUserProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserProfiles") is not None:

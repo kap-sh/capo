@@ -31,20 +31,3 @@ def serialize_json(value: PutRumMetricsDestinationRequest) -> dict:
     if "iam_role_arn" in value:
         out["IamRoleArn"] = value["iam_role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> PutRumMetricsDestinationRequest:
-    out: PutRumMetricsDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppMonitorName") is not None:
-        out["app_monitor_name"] = data["AppMonitorName"]
-    else:
-        out["app_monitor_name"] = ""
-    if data.get("Destination") is not None:
-        out["destination"] = data["Destination"]
-    else:
-        out["destination"] = ""
-    if data.get("DestinationArn") is not None:
-        out["destination_arn"] = data["DestinationArn"]
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    return out

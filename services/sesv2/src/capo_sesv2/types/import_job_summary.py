@@ -32,35 +32,6 @@ class ImportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportJobSummary) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "import_destination" in value:
-        import capo_sesv2.types.import_destination
-
-        out["ImportDestination"] = capo_sesv2.types.import_destination.serialize_json(
-            value["import_destination"]
-        )
-    if "job_status" in value:
-        import capo_sesv2.types.job_status
-
-        out["JobStatus"] = capo_sesv2.types.job_status.serialize_json(
-            value["job_status"]
-        )
-    if "created_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["CreatedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "processed_records_count" in value:
-        out["ProcessedRecordsCount"] = value["processed_records_count"]
-    if "failed_records_count" in value:
-        out["FailedRecordsCount"] = value["failed_records_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImportJobSummary:
     out: ImportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

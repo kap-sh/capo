@@ -16,14 +16,6 @@ class DBClusterGroupMember(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBClusterGroupMember, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster_arn" in value:
-        pairs.append((f"{key_prefix}DBClusterArn", str(value["db_cluster_arn"])))
-
-
 def deserialize_query(el: Element) -> DBClusterGroupMember:
     out: DBClusterGroupMember = {}  # type: ignore[typeddict-item]
     child_db_cluster_arn = el.find("DBClusterArn")

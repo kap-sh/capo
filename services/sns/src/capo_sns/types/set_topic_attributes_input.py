@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.attribute_name
     import capo_sns.types.attribute_value
@@ -30,21 +28,3 @@ def serialize_query(
     pairs.append((f"{key_prefix}AttributeName", str(value["attribute_name"])))
     if "attribute_value" in value:
         pairs.append((f"{key_prefix}AttributeValue", str(value["attribute_value"])))
-
-
-def deserialize_query(el: Element) -> SetTopicAttributesInput:
-    out: SetTopicAttributesInput = {}  # type: ignore[typeddict-item]
-    child_topic_arn = el.find("TopicArn")
-    if child_topic_arn is not None:
-        out["topic_arn"] = str(child_topic_arn.text or "")
-    else:
-        out["topic_arn"] = ""
-    child_attribute_name = el.find("AttributeName")
-    if child_attribute_name is not None:
-        out["attribute_name"] = str(child_attribute_name.text or "")
-    else:
-        out["attribute_name"] = ""
-    child_attribute_value = el.find("AttributeValue")
-    if child_attribute_value is not None:
-        out["attribute_value"] = str(child_attribute_value.text or "")
-    return out

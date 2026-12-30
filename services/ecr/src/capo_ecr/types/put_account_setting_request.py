@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: PutAccountSettingRequest) -> dict:
     out["name"] = value["name"]
     out["value"] = value["value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutAccountSettingRequest:
-    out: PutAccountSettingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    else:
-        out["value"] = ""
-    return out

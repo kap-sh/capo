@@ -22,28 +22,6 @@ class GetRequestAuthorizationDetailsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRequestAuthorizationDetailsOutput) -> dict:
-    out: dict = {}
-    import capo_iam_toolbox.types.authorization_context
-
-    out["requestContext"] = capo_iam_toolbox.types.authorization_context.serialize_json(
-        value["request_context"]
-    )
-    import capo_iam_toolbox.types.evaluations
-
-    out["evaluations"] = capo_iam_toolbox.types.evaluations.serialize_json(
-        value["evaluations"]
-    )
-    import capo_iam_toolbox.types.policy_info_list
-
-    out["policies"] = capo_iam_toolbox.types.policy_info_list.serialize_json(
-        value["policies"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetRequestAuthorizationDetailsOutput:
     out: GetRequestAuthorizationDetailsOutput = {}  # type: ignore[typeddict-item]
     if data.get("requestContext") is not None:

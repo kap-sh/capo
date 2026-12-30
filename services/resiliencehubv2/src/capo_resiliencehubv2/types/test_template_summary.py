@@ -44,40 +44,6 @@ class TestTemplateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestTemplateSummary) -> dict:
-    out: dict = {}
-    out["testTemplateArn"] = value["test_template_arn"]
-    out["name"] = value["name"]
-    out["description"] = value["description"]
-    if "test_boundary" in value:
-        import capo_resiliencehubv2.types.test_template_test_boundary
-
-        out["testBoundary"] = (
-            capo_resiliencehubv2.types.test_template_test_boundary.serialize_json(
-                value["test_boundary"]
-            )
-        )
-    if "latest_version" in value:
-        out["latestVersion"] = value["latest_version"]
-    if "source" in value:
-        import capo_resiliencehubv2.types.test_template_source
-
-        out["source"] = capo_resiliencehubv2.types.test_template_source.serialize_json(
-            value["source"]
-        )
-    if "created_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["createdAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "sharing_enabled" in value:
-        out["sharingEnabled"] = value["sharing_enabled"]
-    if "organization_id" in value:
-        out["organizationId"] = value["organization_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> TestTemplateSummary:
     out: TestTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("testTemplateArn") is not None:

@@ -23,14 +23,3 @@ def serialize_aws_json_1_0(value: UpdateAliasInput) -> dict:
     if "key_arn" in value:
         out["KeyArn"] = value["key_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateAliasInput:
-    out: UpdateAliasInput = {}  # type: ignore[typeddict-item]
-    if data.get("AliasName") is not None:
-        out["alias_name"] = data["AliasName"]
-    else:
-        out["alias_name"] = ""
-    if data.get("KeyArn") is not None:
-        out["key_arn"] = data["KeyArn"]
-    return out

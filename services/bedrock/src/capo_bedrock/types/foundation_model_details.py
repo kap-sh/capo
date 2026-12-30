@@ -48,55 +48,6 @@ class FoundationModelDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FoundationModelDetails) -> dict:
-    out: dict = {}
-    out["modelArn"] = value["model_arn"]
-    out["modelId"] = value["model_id"]
-    if "model_name" in value:
-        out["modelName"] = value["model_name"]
-    if "provider_name" in value:
-        out["providerName"] = value["provider_name"]
-    if "input_modalities" in value:
-        import capo_bedrock.types.model_modality_list
-
-        out["inputModalities"] = capo_bedrock.types.model_modality_list.serialize_json(
-            value["input_modalities"]
-        )
-    if "output_modalities" in value:
-        import capo_bedrock.types.model_modality_list
-
-        out["outputModalities"] = capo_bedrock.types.model_modality_list.serialize_json(
-            value["output_modalities"]
-        )
-    if "response_streaming_supported" in value:
-        out["responseStreamingSupported"] = value["response_streaming_supported"]
-    if "customizations_supported" in value:
-        import capo_bedrock.types.model_customization_list
-
-        out["customizationsSupported"] = (
-            capo_bedrock.types.model_customization_list.serialize_json(
-                value["customizations_supported"]
-            )
-        )
-    if "inference_types_supported" in value:
-        import capo_bedrock.types.inference_type_list
-
-        out["inferenceTypesSupported"] = (
-            capo_bedrock.types.inference_type_list.serialize_json(
-                value["inference_types_supported"]
-            )
-        )
-    if "model_lifecycle" in value:
-        import capo_bedrock.types.foundation_model_lifecycle
-
-        out["modelLifecycle"] = (
-            capo_bedrock.types.foundation_model_lifecycle.serialize_json(
-                value["model_lifecycle"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FoundationModelDetails:
     out: FoundationModelDetails = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:

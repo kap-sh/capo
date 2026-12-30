@@ -21,19 +21,6 @@ class RollbackServiceSoftwareOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RollbackServiceSoftwareOptions) -> dict:
-    out: dict = {}
-    if "current_version" in value:
-        out["CurrentVersion"] = value["current_version"]
-    if "new_version" in value:
-        out["NewVersion"] = value["new_version"]
-    if "rollback_available" in value:
-        out["RollbackAvailable"] = value["rollback_available"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> RollbackServiceSoftwareOptions:
     out: RollbackServiceSoftwareOptions = {}  # type: ignore[typeddict-item]
     if data.get("CurrentVersion") is not None:

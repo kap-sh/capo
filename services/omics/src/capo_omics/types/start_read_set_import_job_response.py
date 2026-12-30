@@ -27,20 +27,6 @@ class StartReadSetImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartReadSetImportJobResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["sequenceStoreId"] = value["sequence_store_id"]
-    out["roleArn"] = value["role_arn"]
-    out["status"] = value["status"]
-    import capo_omics._protocol.serialize
-
-    out["creationTime"] = capo_omics._protocol.serialize.fmt_date_time(
-        value["creation_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StartReadSetImportJobResponse:
     out: StartReadSetImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

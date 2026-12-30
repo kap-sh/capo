@@ -41,39 +41,6 @@ class ProposalSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProposalSummary) -> dict:
-    out: dict = {}
-    if "proposal_id" in value:
-        out["ProposalId"] = value["proposal_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "proposed_by_member_id" in value:
-        out["ProposedByMemberId"] = value["proposed_by_member_id"]
-    if "proposed_by_member_name" in value:
-        out["ProposedByMemberName"] = value["proposed_by_member_name"]
-    if "status" in value:
-        import capo_managedblockchain.types.proposal_status
-
-        out["Status"] = capo_managedblockchain.types.proposal_status.serialize_json(
-            value["status"]
-        )
-    if "creation_date" in value:
-        import capo_managedblockchain.types.timestamp
-
-        out["CreationDate"] = capo_managedblockchain.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "expiration_date" in value:
-        import capo_managedblockchain.types.timestamp
-
-        out["ExpirationDate"] = capo_managedblockchain.types.timestamp.serialize_json(
-            value["expiration_date"]
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProposalSummary:
     out: ProposalSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProposalId") is not None:

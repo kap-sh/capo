@@ -13,9 +13,5 @@ VolumeState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VolumeState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> VolumeState:
     return cast(VolumeState, data)

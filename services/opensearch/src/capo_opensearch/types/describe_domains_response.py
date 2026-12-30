@@ -14,16 +14,6 @@ class DescribeDomainsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDomainsResponse) -> dict:
-    out: dict = {}
-    import capo_opensearch.types.domain_status_list
-
-    out["DomainStatusList"] = capo_opensearch.types.domain_status_list.serialize_json(
-        value["domain_status_list"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDomainsResponse:
     out: DescribeDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainStatusList") is not None:

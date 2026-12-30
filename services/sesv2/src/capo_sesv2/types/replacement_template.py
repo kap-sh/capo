@@ -21,10 +21,3 @@ def serialize_json(value: ReplacementTemplate) -> dict:
     if "replacement_template_data" in value:
         out["ReplacementTemplateData"] = value["replacement_template_data"]
     return out
-
-
-def deserialize_json(data: dict) -> ReplacementTemplate:
-    out: ReplacementTemplate = {}  # type: ignore[typeddict-item]
-    if data.get("ReplacementTemplateData") is not None:
-        out["replacement_template_data"] = data["ReplacementTemplateData"]
-    return out

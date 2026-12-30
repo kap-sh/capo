@@ -16,19 +16,6 @@ class CreateVpcEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateVpcEndpointResponse) -> dict:
-    out: dict = {}
-    if "create_vpc_endpoint_detail" in value:
-        import capo_opensearchserverless.types.create_vpc_endpoint_detail
-
-        out["createVpcEndpointDetail"] = (
-            capo_opensearchserverless.types.create_vpc_endpoint_detail.serialize_aws_json_1_0(
-                value["create_vpc_endpoint_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateVpcEndpointResponse:
     out: CreateVpcEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("createVpcEndpointDetail") is not None:

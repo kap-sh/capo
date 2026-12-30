@@ -19,21 +19,6 @@ class ListAttachmentRoutingPolicyAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAttachmentRoutingPolicyAssociationsResponse) -> dict:
-    out: dict = {}
-    if "attachment_routing_policy_associations" in value:
-        import capo_networkmanager.types.attachment_routing_policy_associations_list
-
-        out["AttachmentRoutingPolicyAssociations"] = (
-            capo_networkmanager.types.attachment_routing_policy_associations_list.serialize_json(
-                value["attachment_routing_policy_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAttachmentRoutingPolicyAssociationsResponse:
     out: ListAttachmentRoutingPolicyAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttachmentRoutingPolicyAssociations") is not None:

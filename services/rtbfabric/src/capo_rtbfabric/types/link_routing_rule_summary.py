@@ -34,37 +34,6 @@ class LinkRoutingRuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkRoutingRuleSummary) -> dict:
-    out: dict = {}
-    out["ruleId"] = value["rule_id"]
-    out["priority"] = value["priority"]
-    import capo_rtbfabric.types.rule_condition
-
-    out["conditions"] = capo_rtbfabric.types.rule_condition.serialize_json(
-        value["conditions"]
-    )
-    import capo_rtbfabric.types.rule_status
-
-    out["status"] = capo_rtbfabric.types.rule_status.serialize_json(value["status"])
-    import capo_rtbfabric.types._prelude.timestamp
-
-    out["createdAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_rtbfabric.types._prelude.timestamp
-
-    out["updatedAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "error_details" in value:
-        import capo_rtbfabric.types.error_details
-
-        out["errorDetails"] = capo_rtbfabric.types.error_details.serialize_json(
-            value["error_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LinkRoutingRuleSummary:
     out: LinkRoutingRuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:

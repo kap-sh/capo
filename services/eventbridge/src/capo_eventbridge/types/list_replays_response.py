@@ -17,19 +17,6 @@ class ListReplaysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListReplaysResponse) -> dict:
-    out: dict = {}
-    if "replays" in value:
-        import capo_eventbridge.types.replay_list
-
-        out["Replays"] = capo_eventbridge.types.replay_list.serialize_aws_json_1_1(
-            value["replays"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListReplaysResponse:
     out: ListReplaysResponse = {}  # type: ignore[typeddict-item]
     if data.get("Replays") is not None:

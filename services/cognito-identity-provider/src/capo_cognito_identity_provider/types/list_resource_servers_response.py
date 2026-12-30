@@ -19,20 +19,6 @@ class ListResourceServersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourceServersResponse) -> dict:
-    out: dict = {}
-    import capo_cognito_identity_provider.types.resource_servers_list_type
-
-    out["ResourceServers"] = (
-        capo_cognito_identity_provider.types.resource_servers_list_type.serialize_aws_json_1_1(
-            value["resource_servers"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListResourceServersResponse:
     out: ListResourceServersResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceServers") is not None:

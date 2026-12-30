@@ -19,25 +19,6 @@ class SystemEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemEvent) -> dict:
-    out: dict = {}
-    if "event_type" in value:
-        import capo_iot_events_data.types.event_type
-
-        out["eventType"] = capo_iot_events_data.types.event_type.serialize_json(
-            value["event_type"]
-        )
-    if "state_change_configuration" in value:
-        import capo_iot_events_data.types.state_change_configuration
-
-        out["stateChangeConfiguration"] = (
-            capo_iot_events_data.types.state_change_configuration.serialize_json(
-                value["state_change_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SystemEvent:
     out: SystemEvent = {}  # type: ignore[typeddict-item]
     if data.get("eventType") is not None:

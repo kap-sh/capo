@@ -28,24 +28,3 @@ def serialize_json(value: UpdateFirewallDomainsInput) -> dict:
     )
     out["operation"] = value["operation"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFirewallDomainsInput:
-    out: UpdateFirewallDomainsInput = {}  # type: ignore[typeddict-item]
-    if data.get("domains") is not None:
-        import capo_route53globalresolver.types.domains
-
-        out["domains"] = capo_route53globalresolver.types.domains.deserialize_json(
-            data["domains"]
-        )
-    else:
-        out["domains"] = []
-    if data.get("firewallDomainListId") is not None:
-        out["firewall_domain_list_id"] = data["firewallDomainListId"]
-    else:
-        out["firewall_domain_list_id"] = ""
-    if data.get("operation") is not None:
-        out["operation"] = data["operation"]
-    else:
-        out["operation"] = ""
-    return out

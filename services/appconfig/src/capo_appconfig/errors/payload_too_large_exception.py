@@ -21,37 +21,6 @@ class PayloadTooLargeException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PayloadTooLargeException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "measure" in value:
-        import capo_appconfig.types.bytes_measure
-
-        out["Measure"] = capo_appconfig.types.bytes_measure.serialize_json(
-            value["measure"]
-        )
-    out["Limit"] = (
-        "NaN"
-        if value.get("limit", 0) != value.get("limit", 0)
-        else "Infinity"
-        if value.get("limit", 0) == float("inf")
-        else "-Infinity"
-        if value.get("limit", 0) == float("-inf")
-        else value.get("limit", 0)
-    )
-    out["Size"] = (
-        "NaN"
-        if value.get("size", 0) != value.get("size", 0)
-        else "Infinity"
-        if value.get("size", 0) == float("inf")
-        else "-Infinity"
-        if value.get("size", 0) == float("-inf")
-        else value.get("size", 0)
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PayloadTooLargeException_:
     out: PayloadTooLargeException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

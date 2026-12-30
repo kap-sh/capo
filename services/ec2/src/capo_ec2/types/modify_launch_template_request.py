@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.launch_template_id
@@ -49,23 +47,3 @@ def serialize_ec2_query(
         )
     if "default_version" in value:
         pairs.append((f"{key_prefix}SetDefaultVersion", str(value["default_version"])))
-
-
-def deserialize_ec2_query(el: Element) -> ModifyLaunchTemplateRequest:
-    out: ModifyLaunchTemplateRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_launch_template_id = el.find("LaunchTemplateId")
-    if child_launch_template_id is not None:
-        out["launch_template_id"] = str(child_launch_template_id.text or "")
-    child_launch_template_name = el.find("LaunchTemplateName")
-    if child_launch_template_name is not None:
-        out["launch_template_name"] = str(child_launch_template_name.text or "")
-    child_default_version = el.find("SetDefaultVersion")
-    if child_default_version is not None:
-        out["default_version"] = str(child_default_version.text or "")
-    return out

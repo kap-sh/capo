@@ -49,26 +49,3 @@ def serialize_json(value: UpdateFilterRequest) -> dict:
     if "reason" in value:
         out["reason"] = value["reason"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFilterRequest:
-    out: UpdateFilterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("action") is not None:
-        out["action"] = data["action"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("filterCriteria") is not None:
-        import capo_inspector2.types.filter_criteria
-
-        out["filter_criteria"] = capo_inspector2.types.filter_criteria.deserialize_json(
-            data["filterCriteria"]
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("filterArn") is not None:
-        out["filter_arn"] = data["filterArn"]
-    else:
-        out["filter_arn"] = ""
-    if data.get("reason") is not None:
-        out["reason"] = data["reason"]
-    return out

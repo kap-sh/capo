@@ -44,35 +44,6 @@ class ConfigurationProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationProfile) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "location_uri" in value:
-        out["LocationUri"] = value["location_uri"]
-    if "retrieval_role_arn" in value:
-        out["RetrievalRoleArn"] = value["retrieval_role_arn"]
-    if "validators" in value:
-        import capo_appconfig.types.validator_list
-
-        out["Validators"] = capo_appconfig.types.validator_list.serialize_json(
-            value["validators"]
-        )
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    if "kms_key_identifier" in value:
-        out["KmsKeyIdentifier"] = value["kms_key_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationProfile:
     out: ConfigurationProfile = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

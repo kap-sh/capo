@@ -11,19 +11,6 @@ ListKeysResponseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListKeysResponseList) -> list:
-    import capo_cloudfront_keyvaluestore.types.list_keys_response_list_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudfront_keyvaluestore.types.list_keys_response_list_item.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ListKeysResponseList:
     import capo_cloudfront_keyvaluestore.types.list_keys_response_list_item
 

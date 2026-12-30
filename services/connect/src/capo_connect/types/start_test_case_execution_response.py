@@ -23,21 +23,6 @@ class StartTestCaseExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTestCaseExecutionResponse) -> dict:
-    out: dict = {}
-    if "test_case_execution_id" in value:
-        out["TestCaseExecutionId"] = value["test_case_execution_id"]
-    if "test_case_id" in value:
-        out["TestCaseId"] = value["test_case_id"]
-    if "status" in value:
-        import capo_connect.types.test_case_execution_status
-
-        out["Status"] = capo_connect.types.test_case_execution_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartTestCaseExecutionResponse:
     out: StartTestCaseExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("TestCaseExecutionId") is not None:

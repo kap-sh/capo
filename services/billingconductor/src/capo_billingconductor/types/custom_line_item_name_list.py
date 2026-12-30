@@ -15,9 +15,5 @@ def serialize_json(value: CustomLineItemNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> CustomLineItemNameList:
-    return [item for item in data if item is not None]
-
-
 def redact_sensitive(value: CustomLineItemNameList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

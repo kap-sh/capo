@@ -33,39 +33,6 @@ class OrganizationFindingsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationFindingsSummary) -> dict:
-    out: dict = {}
-    if "total_findings" in value:
-        out["totalFindings"] = value["total_findings"]
-    if "severity_breakdown" in value:
-        import capo_guardduty.types.severity_breakdown
-
-        out["severityBreakdown"] = (
-            capo_guardduty.types.severity_breakdown.serialize_json(
-                value["severity_breakdown"]
-            )
-        )
-    if "top_finding_types" in value:
-        import capo_guardduty.types.finding_type_counts
-
-        out["topFindingTypes"] = (
-            capo_guardduty.types.finding_type_counts.serialize_json(
-                value["top_finding_types"]
-            )
-        )
-    if "by_time_window" in value:
-        import capo_guardduty.types.time_window_groups
-
-        out["byTimeWindow"] = capo_guardduty.types.time_window_groups.serialize_json(
-            value["by_time_window"]
-        )
-    if "total_account_count" in value:
-        out["totalAccountCount"] = value["total_account_count"]
-    if "affected_account_count" in value:
-        out["affectedAccountCount"] = value["affected_account_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> OrganizationFindingsSummary:
     out: OrganizationFindingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("totalFindings") is not None:

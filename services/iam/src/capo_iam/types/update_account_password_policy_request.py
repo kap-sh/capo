@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.boolean_object_type
     import capo_iam.types.boolean_type
@@ -103,43 +101,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}HardExpiry", "true" if value["hard_expiry"] else "false")
         )
-
-
-def deserialize_query(el: Element) -> UpdateAccountPasswordPolicyRequest:
-    out: UpdateAccountPasswordPolicyRequest = {}  # type: ignore[typeddict-item]
-    child_minimum_password_length = el.find("MinimumPasswordLength")
-    if child_minimum_password_length is not None:
-        out["minimum_password_length"] = int(child_minimum_password_length.text or "")
-    child_require_symbols = el.find("RequireSymbols")
-    if child_require_symbols is not None:
-        out["require_symbols"] = (child_require_symbols.text or "").lower() == "true"
-    child_require_numbers = el.find("RequireNumbers")
-    if child_require_numbers is not None:
-        out["require_numbers"] = (child_require_numbers.text or "").lower() == "true"
-    child_require_uppercase_characters = el.find("RequireUppercaseCharacters")
-    if child_require_uppercase_characters is not None:
-        out["require_uppercase_characters"] = (
-            child_require_uppercase_characters.text or ""
-        ).lower() == "true"
-    child_require_lowercase_characters = el.find("RequireLowercaseCharacters")
-    if child_require_lowercase_characters is not None:
-        out["require_lowercase_characters"] = (
-            child_require_lowercase_characters.text or ""
-        ).lower() == "true"
-    child_allow_users_to_change_password = el.find("AllowUsersToChangePassword")
-    if child_allow_users_to_change_password is not None:
-        out["allow_users_to_change_password"] = (
-            child_allow_users_to_change_password.text or ""
-        ).lower() == "true"
-    child_max_password_age = el.find("MaxPasswordAge")
-    if child_max_password_age is not None:
-        out["max_password_age"] = int(child_max_password_age.text or "")
-    child_password_reuse_prevention = el.find("PasswordReusePrevention")
-    if child_password_reuse_prevention is not None:
-        out["password_reuse_prevention"] = int(
-            child_password_reuse_prevention.text or ""
-        )
-    child_hard_expiry = el.find("HardExpiry")
-    if child_hard_expiry is not None:
-        out["hard_expiry"] = (child_hard_expiry.text or "").lower() == "true"
-    return out

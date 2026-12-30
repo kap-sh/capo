@@ -20,19 +20,6 @@ class UpdateAppVersionAppComponentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAppVersionAppComponentResponse) -> dict:
-    out: dict = {}
-    out["appArn"] = value["app_arn"]
-    out["appVersion"] = value["app_version"]
-    if "app_component" in value:
-        import capo_resiliencehub.types.app_component
-
-        out["appComponent"] = capo_resiliencehub.types.app_component.serialize_json(
-            value["app_component"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAppVersionAppComponentResponse:
     out: UpdateAppVersionAppComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:

@@ -44,31 +44,6 @@ def serialize_aws_json_1_0(value: UpdateCognitoUserPoolConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateCognitoUserPoolConfiguration:
-    out: UpdateCognitoUserPoolConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("userPoolArn") is not None:
-        out["user_pool_arn"] = data["userPoolArn"]
-    else:
-        out["user_pool_arn"] = ""
-    if data.get("clientIds") is not None:
-        import capo_verifiedpermissions.types.client_ids
-
-        out["client_ids"] = (
-            capo_verifiedpermissions.types.client_ids.deserialize_aws_json_1_0(
-                data["clientIds"]
-            )
-        )
-    if data.get("groupConfiguration") is not None:
-        import capo_verifiedpermissions.types.update_cognito_group_configuration
-
-        out["group_configuration"] = (
-            capo_verifiedpermissions.types.update_cognito_group_configuration.deserialize_aws_json_1_0(
-                data["groupConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateCognitoUserPoolConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_ids" in value:

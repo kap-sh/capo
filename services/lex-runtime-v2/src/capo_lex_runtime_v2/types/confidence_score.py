@@ -14,20 +14,6 @@ class ConfidenceScore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfidenceScore) -> dict:
-    out: dict = {}
-    out["score"] = (
-        "NaN"
-        if value.get("score", 0) != value.get("score", 0)
-        else "Infinity"
-        if value.get("score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("score", 0) == float("-inf")
-        else value.get("score", 0)
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfidenceScore:
     out: ConfidenceScore = {}  # type: ignore[typeddict-item]
     if data.get("score") is not None:

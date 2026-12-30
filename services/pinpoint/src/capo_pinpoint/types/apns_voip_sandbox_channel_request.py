@@ -48,24 +48,3 @@ def serialize_json(value: APNSVoipSandboxChannelRequest) -> dict:
     if "token_key_id" in value:
         out["TokenKeyId"] = value["token_key_id"]
     return out
-
-
-def deserialize_json(data: dict) -> APNSVoipSandboxChannelRequest:
-    out: APNSVoipSandboxChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BundleId") is not None:
-        out["bundle_id"] = data["BundleId"]
-    if data.get("Certificate") is not None:
-        out["certificate"] = data["Certificate"]
-    if data.get("DefaultAuthenticationMethod") is not None:
-        out["default_authentication_method"] = data["DefaultAuthenticationMethod"]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    if data.get("PrivateKey") is not None:
-        out["private_key"] = data["PrivateKey"]
-    if data.get("TeamId") is not None:
-        out["team_id"] = data["TeamId"]
-    if data.get("TokenKey") is not None:
-        out["token_key"] = data["TokenKey"]
-    if data.get("TokenKeyId") is not None:
-        out["token_key_id"] = data["TokenKeyId"]
-    return out

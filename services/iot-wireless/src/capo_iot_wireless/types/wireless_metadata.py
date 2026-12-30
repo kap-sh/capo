@@ -40,24 +40,3 @@ def serialize_json(value: WirelessMetadata) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> WirelessMetadata:
-    out: WirelessMetadata = {}  # type: ignore[typeddict-item]
-    if data.get("LoRaWAN") is not None:
-        import capo_iot_wireless.types.lo_ra_wan_send_data_to_device
-
-        out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_send_data_to_device.deserialize_json(
-                data["LoRaWAN"]
-            )
-        )
-    if data.get("Sidewalk") is not None:
-        import capo_iot_wireless.types.sidewalk_send_data_to_device
-
-        out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_send_data_to_device.deserialize_json(
-                data["Sidewalk"]
-            )
-        )
-    return out

@@ -14,12 +14,6 @@ class AssociatedScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedScope) -> dict:
-    out: dict = {}
-    out["scopeArn"] = value["scope_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociatedScope:
     out: AssociatedScope = {}  # type: ignore[typeddict-item]
     if data.get("scopeArn") is not None:

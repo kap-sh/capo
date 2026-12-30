@@ -39,22 +39,3 @@ def serialize_aws_json_1_1(value: DescribeResourcePoliciesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeResourcePoliciesRequest:
-    out: DescribeResourcePoliciesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    if data.get("policyScope") is not None:
-        import capo_cloudwatch_logs.types.policy_scope
-
-        out["policy_scope"] = (
-            capo_cloudwatch_logs.types.policy_scope.deserialize_aws_json_1_1(
-                data["policyScope"]
-            )
-        )
-    return out

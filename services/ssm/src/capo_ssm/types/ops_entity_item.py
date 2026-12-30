@@ -21,21 +21,6 @@ class OpsEntityItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpsEntityItem) -> dict:
-    out: dict = {}
-    if "capture_time" in value:
-        out["CaptureTime"] = value["capture_time"]
-    if "content" in value:
-        import capo_ssm.types.ops_entity_item_entry_list
-
-        out["Content"] = (
-            capo_ssm.types.ops_entity_item_entry_list.serialize_aws_json_1_1(
-                value["content"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OpsEntityItem:
     out: OpsEntityItem = {}  # type: ignore[typeddict-item]
     if data.get("CaptureTime") is not None:

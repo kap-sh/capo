@@ -41,53 +41,6 @@ class FlexCostAllocationPolicyAssociationDescription(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: FlexCostAllocationPolicyAssociationDescription,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "fca_policy_association_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}FcaPolicyAssociationId",
-                str(value["fca_policy_association_id"]),
-            )
-        )
-    if "fca_policy_id" in value:
-        pairs.append((f"{key_prefix}FcaPolicyId", str(value["fca_policy_id"])))
-    if "network_resource_id" in value:
-        pairs.append(
-            (f"{key_prefix}NetworkResourceId", str(value["network_resource_id"]))
-        )
-    if "owner_account" in value:
-        pairs.append((f"{key_prefix}OwnerAccount", str(value["owner_account"])))
-    if "associated_at" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["associated_at"], pairs, f"{key_prefix}AssociatedAt"
-        )
-    if "expected_effective_at" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["expected_effective_at"], pairs, f"{key_prefix}ExpectedEffectiveAt"
-        )
-    if "association_mode" in value:
-        import capo_ec2.types.flex_cost_allocation_association_mode
-
-        capo_ec2.types.flex_cost_allocation_association_mode.serialize_ec2_query(
-            value["association_mode"], pairs, f"{key_prefix}AssociationMode"
-        )
-    if "managed_by" in value:
-        import capo_ec2.types.managed_by
-
-        capo_ec2.types.managed_by.serialize_ec2_query(
-            value["managed_by"], pairs, f"{key_prefix}ManagedBy"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> FlexCostAllocationPolicyAssociationDescription:

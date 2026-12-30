@@ -23,27 +23,6 @@ class SuggestResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuggestResponse) -> dict:
-    out: dict = {}
-    if "result_items" in value:
-        import capo_geo_places.types.suggest_result_item_list
-
-        out["ResultItems"] = (
-            capo_geo_places.types.suggest_result_item_list.serialize_json(
-                value["result_items"]
-            )
-        )
-    if "query_refinements" in value:
-        import capo_geo_places.types.query_refinement_list
-
-        out["QueryRefinements"] = (
-            capo_geo_places.types.query_refinement_list.serialize_json(
-                value["query_refinements"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SuggestResponse:
     out: SuggestResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultItems") is not None:

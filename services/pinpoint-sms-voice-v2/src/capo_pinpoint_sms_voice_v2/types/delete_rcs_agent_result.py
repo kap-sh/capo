@@ -48,38 +48,6 @@ class DeleteRcsAgentResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteRcsAgentResult) -> dict:
-    out: dict = {}
-    out["RcsAgentArn"] = value["rcs_agent_arn"]
-    out["RcsAgentId"] = value["rcs_agent_id"]
-    out["Status"] = value["status"]
-    import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = (
-        capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_timestamp"]
-        )
-    )
-    out["DeletionProtectionEnabled"] = value.get("deletion_protection_enabled", False)
-    if "opt_out_list_name" in value:
-        out["OptOutListName"] = value["opt_out_list_name"]
-    out["SelfManagedOptOutsEnabled"] = value.get("self_managed_opt_outs_enabled", False)
-    if "two_way_channel_arn" in value:
-        out["TwoWayChannelArn"] = value["two_way_channel_arn"]
-    if "two_way_channel_role" in value:
-        out["TwoWayChannelRole"] = value["two_way_channel_role"]
-    out["TwoWayEnabled"] = value.get("two_way_enabled", False)
-    if "two_way_rcs_events_enabled" in value:
-        import capo_pinpoint_sms_voice_v2.types.rcs_event_type_list
-
-        out["TwoWayRcsEventsEnabled"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_event_type_list.serialize_aws_json_1_0(
-                value["two_way_rcs_events_enabled"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteRcsAgentResult:
     out: DeleteRcsAgentResult = {}  # type: ignore[typeddict-item]
     if data.get("RcsAgentArn") is not None:

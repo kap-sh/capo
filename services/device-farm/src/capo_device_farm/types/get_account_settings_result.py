@@ -16,19 +16,6 @@ class GetAccountSettingsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAccountSettingsResult) -> dict:
-    out: dict = {}
-    if "account_settings" in value:
-        import capo_device_farm.types.account_settings
-
-        out["accountSettings"] = (
-            capo_device_farm.types.account_settings.serialize_aws_json_1_1(
-                value["account_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAccountSettingsResult:
     out: GetAccountSettingsResult = {}  # type: ignore[typeddict-item]
     if data.get("accountSettings") is not None:

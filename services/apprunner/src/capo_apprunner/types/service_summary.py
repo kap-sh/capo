@@ -33,37 +33,6 @@ class ServiceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServiceSummary) -> dict:
-    out: dict = {}
-    if "service_name" in value:
-        out["ServiceName"] = value["service_name"]
-    if "service_id" in value:
-        out["ServiceId"] = value["service_id"]
-    if "service_arn" in value:
-        out["ServiceArn"] = value["service_arn"]
-    if "service_url" in value:
-        out["ServiceUrl"] = value["service_url"]
-    if "created_at" in value:
-        import capo_apprunner.types.timestamp
-
-        out["CreatedAt"] = capo_apprunner.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_apprunner.types.timestamp
-
-        out["UpdatedAt"] = capo_apprunner.types.timestamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    if "status" in value:
-        import capo_apprunner.types.service_status
-
-        out["Status"] = capo_apprunner.types.service_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ServiceSummary:
     out: ServiceSummary = {}  # type: ignore[typeddict-item]
     if data.get("ServiceName") is not None:

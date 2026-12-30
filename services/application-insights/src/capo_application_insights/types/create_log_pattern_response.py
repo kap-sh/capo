@@ -19,21 +19,6 @@ class CreateLogPatternResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLogPatternResponse) -> dict:
-    out: dict = {}
-    if "log_pattern" in value:
-        import capo_application_insights.types.log_pattern
-
-        out["LogPattern"] = (
-            capo_application_insights.types.log_pattern.serialize_aws_json_1_1(
-                value["log_pattern"]
-            )
-        )
-    if "resource_group_name" in value:
-        out["ResourceGroupName"] = value["resource_group_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateLogPatternResponse:
     out: CreateLogPatternResponse = {}  # type: ignore[typeddict-item]
     if data.get("LogPattern") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateLogPatternResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLogPatternResponse) -> dict:
-    out: dict = {}
-    if "log_pattern" in value:
-        import capo_application_insights.types.log_pattern
-
-        out["LogPattern"] = capo_application_insights.types.log_pattern.serialize_cbor(
-            value["log_pattern"]
-        )
-    if "resource_group_name" in value:
-        out["ResourceGroupName"] = value["resource_group_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateLogPatternResponse:
     out: CreateLogPatternResponse = {}  # type: ignore[typeddict-item]
     if data.get("LogPattern") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.appmonetization#UsageSpread``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """How similar customers of one type are in how much they use the app."""
 UsageSpread: TypeAlias = Literal[
@@ -14,7 +14,3 @@ UsageSpread: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: UsageSpread) -> str:
     return value
-
-
-def deserialize_json(data: str) -> UsageSpread:
-    return cast(UsageSpread, data)

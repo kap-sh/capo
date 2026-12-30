@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.chimesdkmessaging#NetworkType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 NetworkType: TypeAlias = Literal[
     "IPV4_ONLY",
@@ -11,7 +11,3 @@ NetworkType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: NetworkType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> NetworkType:
-    return cast(NetworkType, data)

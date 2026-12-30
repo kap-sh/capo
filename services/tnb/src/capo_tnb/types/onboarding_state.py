@@ -10,9 +10,5 @@ OnboardingState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnboardingState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> OnboardingState:
     return cast(OnboardingState, data)

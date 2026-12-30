@@ -21,26 +21,6 @@ class BatchDeleteInstrumentationConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteInstrumentationConfigurationsResponse) -> dict:
-    out: dict = {}
-    out["DeletedCount"] = value["deleted_count"]
-    import capo_application_signals.types.batch_delete_successful_deletion_list
-
-    out["SuccessfulDeletions"] = (
-        capo_application_signals.types.batch_delete_successful_deletion_list.serialize_json(
-            value["successful_deletions"]
-        )
-    )
-    import capo_application_signals.types.batch_delete_error_list
-
-    out["Errors"] = (
-        capo_application_signals.types.batch_delete_error_list.serialize_json(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDeleteInstrumentationConfigurationsResponse:
     out: BatchDeleteInstrumentationConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeletedCount") is not None:

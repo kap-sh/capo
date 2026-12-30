@@ -16,13 +16,6 @@ class CreateEdgeDeploymentPlanResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEdgeDeploymentPlanResponse) -> dict:
-    out: dict = {}
-    if "edge_deployment_plan_arn" in value:
-        out["EdgeDeploymentPlanArn"] = value["edge_deployment_plan_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateEdgeDeploymentPlanResponse:
     out: CreateEdgeDeploymentPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("EdgeDeploymentPlanArn") is not None:

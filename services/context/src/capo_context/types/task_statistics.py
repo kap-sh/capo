@@ -13,19 +13,6 @@ class TaskStatistics(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskStatistics) -> dict:
-    out: dict = {}
-    if "number_of_documents_analyzed" in value:
-        out["numberOfDocumentsAnalyzed"] = value["number_of_documents_analyzed"]
-    if "number_of_change_sets_created" in value:
-        out["numberOfChangeSetsCreated"] = value["number_of_change_sets_created"]
-    if "number_of_change_sets_auto_approved" in value:
-        out["numberOfChangeSetsAutoApproved"] = value[
-            "number_of_change_sets_auto_approved"
-        ]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TaskStatistics:
     out: TaskStatistics = {}  # type: ignore[typeddict-item]
     if data.get("numberOfDocumentsAnalyzed") is not None:

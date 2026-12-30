@@ -32,29 +32,6 @@ class AppflowIntegrationWorkflowStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppflowIntegrationWorkflowStep) -> dict:
-    out: dict = {}
-    out["FlowName"] = value["flow_name"]
-    import capo_customer_profiles.types.status
-
-    out["Status"] = capo_customer_profiles.types.status.serialize_json(value["status"])
-    out["ExecutionMessage"] = value["execution_message"]
-    out["RecordsProcessed"] = value.get("records_processed", 0)
-    out["BatchRecordsStartTime"] = value["batch_records_start_time"]
-    out["BatchRecordsEndTime"] = value["batch_records_end_time"]
-    import capo_customer_profiles.types.timestamp
-
-    out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_customer_profiles.types.timestamp
-
-    out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["last_updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AppflowIntegrationWorkflowStep:
     out: AppflowIntegrationWorkflowStep = {}  # type: ignore[typeddict-item]
     if data.get("FlowName") is not None:

@@ -19,19 +19,6 @@ class ListReadSetUploadPartsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReadSetUploadPartsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "parts" in value:
-        import capo_omics.types.read_set_upload_part_list
-
-        out["parts"] = capo_omics.types.read_set_upload_part_list.serialize_json(
-            value["parts"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListReadSetUploadPartsResponse:
     out: ListReadSetUploadPartsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

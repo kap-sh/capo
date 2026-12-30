@@ -20,15 +20,6 @@ class ApplicationDependencySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationDependencySummary) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    if "semantic_version" in value:
-        out["semanticVersion"] = value["semantic_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApplicationDependencySummary:
     out: ApplicationDependencySummary = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

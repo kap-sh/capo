@@ -35,36 +35,6 @@ class ParentSavingsPlanOffering(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParentSavingsPlanOffering) -> dict:
-    out: dict = {}
-    if "offering_id" in value:
-        out["offeringId"] = value["offering_id"]
-    if "payment_option" in value:
-        import capo_savingsplans.types.savings_plan_payment_option
-
-        out["paymentOption"] = (
-            capo_savingsplans.types.savings_plan_payment_option.serialize_json(
-                value["payment_option"]
-            )
-        )
-    if "plan_type" in value:
-        import capo_savingsplans.types.savings_plan_type
-
-        out["planType"] = capo_savingsplans.types.savings_plan_type.serialize_json(
-            value["plan_type"]
-        )
-    out["durationSeconds"] = value.get("duration_seconds", 0)
-    if "currency" in value:
-        import capo_savingsplans.types.currency_code
-
-        out["currency"] = capo_savingsplans.types.currency_code.serialize_json(
-            value["currency"]
-        )
-    if "plan_description" in value:
-        out["planDescription"] = value["plan_description"]
-    return out
-
-
 def deserialize_json(data: dict) -> ParentSavingsPlanOffering:
     out: ParentSavingsPlanOffering = {}  # type: ignore[typeddict-item]
     if data.get("offeringId") is not None:

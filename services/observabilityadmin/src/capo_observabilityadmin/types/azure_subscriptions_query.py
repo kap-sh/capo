@@ -21,10 +21,3 @@ def serialize_json(value: AzureSubscriptionsQuery) -> dict:
     if "management_group_id" in value:
         out["ManagementGroupId"] = value["management_group_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AzureSubscriptionsQuery:
-    out: AzureSubscriptionsQuery = {}  # type: ignore[typeddict-item]
-    if data.get("ManagementGroupId") is not None:
-        out["management_group_id"] = data["ManagementGroupId"]
-    return out

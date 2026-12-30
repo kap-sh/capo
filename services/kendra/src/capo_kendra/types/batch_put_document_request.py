@@ -44,30 +44,3 @@ def serialize_aws_json_1_1(value: BatchPutDocumentRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchPutDocumentRequest:
-    out: BatchPutDocumentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("Documents") is not None:
-        import capo_kendra.types.document_list
-
-        out["documents"] = capo_kendra.types.document_list.deserialize_aws_json_1_1(
-            data["Documents"]
-        )
-    else:
-        out["documents"] = []
-    if data.get("CustomDocumentEnrichmentConfiguration") is not None:
-        import capo_kendra.types.custom_document_enrichment_configuration
-
-        out["custom_document_enrichment_configuration"] = (
-            capo_kendra.types.custom_document_enrichment_configuration.deserialize_aws_json_1_1(
-                data["CustomDocumentEnrichmentConfiguration"]
-            )
-        )
-    return out

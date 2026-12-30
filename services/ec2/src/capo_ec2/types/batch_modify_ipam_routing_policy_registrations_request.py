@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.boxed_boolean
@@ -50,29 +48,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Force", "true" if value["force"] else "false"))
     if "client_token" in value:
         pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> BatchModifyIpamRoutingPolicyRegistrationsRequest:
-    out: BatchModifyIpamRoutingPolicyRegistrationsRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_ipam_internet_registry_association_id = el.find(
-        "IpamInternetRegistryAssociationId"
-    )
-    if child_ipam_internet_registry_association_id is not None:
-        out["ipam_internet_registry_association_id"] = str(
-            child_ipam_internet_registry_association_id.text or ""
-        )
-    child_delta_json = el.find("DeltaJson")
-    if child_delta_json is not None:
-        out["delta_json"] = str(child_delta_json.text or "")
-    child_force = el.find("Force")
-    if child_force is not None:
-        out["force"] = (child_force.text or "").lower() == "true"
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    return out

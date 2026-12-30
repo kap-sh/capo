@@ -14,13 +14,6 @@ class EnableSharingWithAwsOrganizationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableSharingWithAwsOrganizationResponse) -> dict:
-    out: dict = {}
-    if "return_value" in value:
-        out["returnValue"] = value["return_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> EnableSharingWithAwsOrganizationResponse:
     out: EnableSharingWithAwsOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("returnValue") is not None:

@@ -32,34 +32,6 @@ class UpdateDomainOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDomainOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    if "root_domain_unit_id" in value:
-        out["rootDomainUnitId"] = value["root_domain_unit_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "single_sign_on" in value:
-        import capo_datazone.types.single_sign_on
-
-        out["singleSignOn"] = capo_datazone.types.single_sign_on.serialize_json(
-            value["single_sign_on"]
-        )
-    if "domain_execution_role" in value:
-        out["domainExecutionRole"] = value["domain_execution_role"]
-    if "service_role" in value:
-        out["serviceRole"] = value["service_role"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "last_updated_at" in value:
-        import capo_datazone.types.updated_at
-
-        out["lastUpdatedAt"] = capo_datazone.types.updated_at.serialize_json(
-            value["last_updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDomainOutput:
     out: UpdateDomainOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -17,19 +17,6 @@ class UserStorageMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserStorageMetadata) -> dict:
-    out: dict = {}
-    if "storage_utilized_in_bytes" in value:
-        out["StorageUtilizedInBytes"] = value["storage_utilized_in_bytes"]
-    if "storage_rule" in value:
-        import capo_workdocs.types.storage_rule_type
-
-        out["StorageRule"] = capo_workdocs.types.storage_rule_type.serialize_json(
-            value["storage_rule"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UserStorageMetadata:
     out: UserStorageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("StorageUtilizedInBytes") is not None:

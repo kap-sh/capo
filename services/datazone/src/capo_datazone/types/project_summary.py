@@ -43,45 +43,6 @@ class ProjectSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectSummary) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "project_status" in value:
-        import capo_datazone.types.project_status
-
-        out["projectStatus"] = capo_datazone.types.project_status.serialize_json(
-            value["project_status"]
-        )
-    if "failure_reasons" in value:
-        import capo_datazone.types.failure_reasons
-
-        out["failureReasons"] = capo_datazone.types.failure_reasons.serialize_json(
-            value["failure_reasons"]
-        )
-    out["createdBy"] = value["created_by"]
-    if "created_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["createdAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["updatedAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    if "domain_unit_id" in value:
-        out["domainUnitId"] = value["domain_unit_id"]
-    if "project_category" in value:
-        out["projectCategory"] = value["project_category"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProjectSummary:
     out: ProjectSummary = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

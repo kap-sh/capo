@@ -17,15 +17,6 @@ class RemotePortDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemotePortDetails) -> dict:
-    out: dict = {}
-    if "port" in value:
-        out["port"] = value["port"]
-    if "port_name" in value:
-        out["portName"] = value["port_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> RemotePortDetails:
     out: RemotePortDetails = {}  # type: ignore[typeddict-item]
     if data.get("port") is not None:

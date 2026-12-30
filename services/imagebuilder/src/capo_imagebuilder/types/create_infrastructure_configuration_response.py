@@ -22,19 +22,6 @@ class CreateInfrastructureConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInfrastructureConfigurationResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    if "infrastructure_configuration_arn" in value:
-        out["infrastructureConfigurationArn"] = value[
-            "infrastructure_configuration_arn"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateInfrastructureConfigurationResponse:
     out: CreateInfrastructureConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

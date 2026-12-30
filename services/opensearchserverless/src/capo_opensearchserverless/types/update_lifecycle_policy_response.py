@@ -16,19 +16,6 @@ class UpdateLifecyclePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateLifecyclePolicyResponse) -> dict:
-    out: dict = {}
-    if "lifecycle_policy_detail" in value:
-        import capo_opensearchserverless.types.lifecycle_policy_detail
-
-        out["lifecyclePolicyDetail"] = (
-            capo_opensearchserverless.types.lifecycle_policy_detail.serialize_aws_json_1_0(
-                value["lifecycle_policy_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateLifecyclePolicyResponse:
     out: UpdateLifecyclePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("lifecyclePolicyDetail") is not None:

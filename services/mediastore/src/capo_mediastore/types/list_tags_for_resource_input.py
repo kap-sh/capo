@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: ListTagsForResourceInput) -> dict:
     out: dict = {}
     out["Resource"] = value["resource"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceInput:
-    out: ListTagsForResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("Resource") is not None:
-        out["resource"] = data["Resource"]
-    else:
-        out["resource"] = ""
-    return out

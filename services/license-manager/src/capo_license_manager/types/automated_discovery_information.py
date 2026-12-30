@@ -14,19 +14,6 @@ class AutomatedDiscoveryInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutomatedDiscoveryInformation) -> dict:
-    out: dict = {}
-    if "last_run_time" in value:
-        import capo_license_manager.types.date_time
-
-        out["LastRunTime"] = (
-            capo_license_manager.types.date_time.serialize_aws_json_1_1(
-                value["last_run_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AutomatedDiscoveryInformation:
     out: AutomatedDiscoveryInformation = {}  # type: ignore[typeddict-item]
     if data.get("LastRunTime") is not None:

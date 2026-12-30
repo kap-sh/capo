@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.vpc_endpoint_service_id_list
@@ -35,20 +33,3 @@ def serialize_ec2_query(
         capo_ec2.types.vpc_endpoint_service_id_list.serialize_ec2_query(
             value["service_ids"], pairs, f"{key_prefix}ServiceId"
         )
-
-
-def deserialize_ec2_query(el: Element) -> DeleteVpcEndpointServiceConfigurationsRequest:
-    out: DeleteVpcEndpointServiceConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_service_ids = el.find("ServiceId")
-    if child_service_ids is not None:
-        import capo_ec2.types.vpc_endpoint_service_id_list
-
-        out["service_ids"] = (
-            capo_ec2.types.vpc_endpoint_service_id_list.deserialize_ec2_query(
-                child_service_ids
-            )
-        )
-    return out

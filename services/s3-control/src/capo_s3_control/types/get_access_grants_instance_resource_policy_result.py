@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.creation_timestamp
@@ -24,22 +24,6 @@ class GetAccessGrantsInstanceResourcePolicyResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: GetAccessGrantsInstanceResourcePolicyResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "policy" in value:
-        SubElement(el, "Policy").text = str(value["policy"])
-    if "organization" in value:
-        SubElement(el, "Organization").text = str(value["organization"])
-    if "created_at" in value:
-        import capo_s3_control.types.creation_timestamp
-
-        capo_s3_control.types.creation_timestamp.serialize_xml(
-            value["created_at"], el, "CreatedAt"
-        )
-
-
 def deserialize_xml(el: Element) -> GetAccessGrantsInstanceResourcePolicyResult:
     out: GetAccessGrantsInstanceResourcePolicyResult = {}  # type: ignore[typeddict-item]
     child_policy = el.find("Policy")

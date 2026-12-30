@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: DeactivatePipelineInput) -> dict:
     if "cancel_active" in value:
         out["cancelActive"] = value["cancel_active"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeactivatePipelineInput:
-    out: DeactivatePipelineInput = {}  # type: ignore[typeddict-item]
-    if data.get("pipelineId") is not None:
-        out["pipeline_id"] = data["pipelineId"]
-    else:
-        out["pipeline_id"] = ""
-    if data.get("cancelActive") is not None:
-        out["cancel_active"] = data["cancelActive"]
-    return out

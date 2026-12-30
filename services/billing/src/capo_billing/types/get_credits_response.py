@@ -14,17 +14,6 @@ class GetCreditsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetCreditsResponse) -> dict:
-    out: dict = {}
-    if "credits" in value:
-        import capo_billing.types.credit_data_list
-
-        out["credits"] = capo_billing.types.credit_data_list.serialize_aws_json_1_0(
-            value["credits"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetCreditsResponse:
     out: GetCreditsResponse = {}  # type: ignore[typeddict-item]
     if data.get("credits") is not None:

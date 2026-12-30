@@ -26,28 +26,3 @@ class ListRepositoriesRequest(TypedDict, closed=True):
 def serialize_json(value: ListRepositoriesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListRepositoriesRequest:
-    out: ListRepositoriesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Provider") is not None:
-        import capo_amplifygen3.types.git_provider
-
-        out["provider"] = capo_amplifygen3.types.git_provider.deserialize_json(
-            data["Provider"]
-        )
-    else:
-        import typing
-
-        out["provider"] = typing.cast(
-            "capo_amplifygen3.types.git_provider.GitProvider", ""
-        )
-    if data.get("Owner") is not None:
-        out["owner"] = data["Owner"]
-    else:
-        out["owner"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

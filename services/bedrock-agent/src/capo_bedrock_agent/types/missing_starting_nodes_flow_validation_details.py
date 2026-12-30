@@ -8,11 +8,6 @@ class MissingStartingNodesFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MissingStartingNodesFlowValidationDetails) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> MissingStartingNodesFlowValidationDetails:
     out: MissingStartingNodesFlowValidationDetails = {}  # type: ignore[typeddict-item]
     return out

@@ -30,35 +30,3 @@ def serialize_json(value: ConnectorTypeFilter) -> dict:
 
     out["value"] = capo_inspector2.types.connector_type.serialize_json(value["value"])
     return out
-
-
-def deserialize_json(data: dict) -> ConnectorTypeFilter:
-    out: ConnectorTypeFilter = {}  # type: ignore[typeddict-item]
-    if data.get("comparison") is not None:
-        import capo_inspector2.types.connector_type_comparison
-
-        out["comparison"] = (
-            capo_inspector2.types.connector_type_comparison.deserialize_json(
-                data["comparison"]
-            )
-        )
-    else:
-        import typing
-
-        out["comparison"] = typing.cast(
-            "capo_inspector2.types.connector_type_comparison.ConnectorTypeComparison",
-            "",
-        )
-    if data.get("value") is not None:
-        import capo_inspector2.types.connector_type
-
-        out["value"] = capo_inspector2.types.connector_type.deserialize_json(
-            data["value"]
-        )
-    else:
-        import typing
-
-        out["value"] = typing.cast(
-            "capo_inspector2.types.connector_type.ConnectorType", ""
-        )
-    return out

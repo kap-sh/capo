@@ -21,10 +21,3 @@ def serialize_json(value: WebSearchUserLocation) -> dict:
     if "country" in value:
         out["country"] = value["country"]
     return out
-
-
-def deserialize_json(data: dict) -> WebSearchUserLocation:
-    out: WebSearchUserLocation = {}  # type: ignore[typeddict-item]
-    if data.get("country") is not None:
-        out["country"] = data["country"]
-    return out

@@ -17,21 +17,6 @@ class BatchRemoveRoleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchRemoveRoleOutput) -> dict:
-    out: dict = {}
-    import capo_repostspace.types.accessor_id_list
-
-    out["removedAccessorIds"] = capo_repostspace.types.accessor_id_list.serialize_json(
-        value["removed_accessor_ids"]
-    )
-    import capo_repostspace.types.batch_error_list
-
-    out["errors"] = capo_repostspace.types.batch_error_list.serialize_json(
-        value["errors"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchRemoveRoleOutput:
     out: BatchRemoveRoleOutput = {}  # type: ignore[typeddict-item]
     if data.get("removedAccessorIds") is not None:

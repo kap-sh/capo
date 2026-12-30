@@ -96,55 +96,6 @@ def serialize_json(value: UpdateMemoryInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateMemoryInput:
-    out: UpdateMemoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("memoryId") is not None:
-        out["memory_id"] = data["memoryId"]
-    else:
-        out["memory_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("eventExpiryDuration") is not None:
-        out["event_expiry_duration"] = data["eventExpiryDuration"]
-    if data.get("memoryExecutionRoleArn") is not None:
-        out["memory_execution_role_arn"] = data["memoryExecutionRoleArn"]
-    if data.get("memoryStrategies") is not None:
-        import capo_bedrock_agentcore_control.types.modify_memory_strategies
-
-        out["memory_strategies"] = (
-            capo_bedrock_agentcore_control.types.modify_memory_strategies.deserialize_json(
-                data["memoryStrategies"]
-            )
-        )
-    if data.get("addIndexedKeys") is not None:
-        import capo_bedrock_agentcore_control.types.indexed_keys_list
-
-        out["add_indexed_keys"] = (
-            capo_bedrock_agentcore_control.types.indexed_keys_list.deserialize_json(
-                data["addIndexedKeys"]
-            )
-        )
-    if data.get("namespaceKeys") is not None:
-        import capo_bedrock_agentcore_control.types.namespace_keys_list
-
-        out["namespace_keys"] = (
-            capo_bedrock_agentcore_control.types.namespace_keys_list.deserialize_json(
-                data["namespaceKeys"]
-            )
-        )
-    if data.get("streamDeliveryResources") is not None:
-        import capo_bedrock_agentcore_control.types.stream_delivery_resources
-
-        out["stream_delivery_resources"] = (
-            capo_bedrock_agentcore_control.types.stream_delivery_resources.deserialize_json(
-                data["streamDeliveryResources"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateMemoryInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

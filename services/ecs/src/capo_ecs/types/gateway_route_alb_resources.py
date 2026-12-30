@@ -30,35 +30,6 @@ class GatewayRouteAlbResources(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayRouteAlbResources) -> dict:
-    out: dict = {}
-    if "acm_certificate_arn" in value:
-        out["acmCertificateArn"] = value["acm_certificate_arn"]
-    if "load_balancer_arn" in value:
-        out["loadBalancerArn"] = value["load_balancer_arn"]
-    if "listener_arn" in value:
-        out["listenerArn"] = value["listener_arn"]
-    if "listener_rule_arn" in value:
-        out["listenerRuleArn"] = value["listener_rule_arn"]
-    if "test_listener_rule_arns" in value:
-        import capo_ecs.types.string_list
-
-        out["testListenerRuleArns"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
-            value["test_listener_rule_arns"]
-        )
-    if "load_balancer_security_groups" in value:
-        import capo_ecs.types.gateway_route_load_balancer_security_group_list
-
-        out["loadBalancerSecurityGroups"] = (
-            capo_ecs.types.gateway_route_load_balancer_security_group_list.serialize_aws_json_1_1(
-                value["load_balancer_security_groups"]
-            )
-        )
-    if "service_security_group_arn" in value:
-        out["serviceSecurityGroupArn"] = value["service_security_group_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GatewayRouteAlbResources:
     out: GatewayRouteAlbResources = {}  # type: ignore[typeddict-item]
     if data.get("acmCertificateArn") is not None:

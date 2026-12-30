@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: ImportCatalogToGlueRequest) -> dict:
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ImportCatalogToGlueRequest:
-    out: ImportCatalogToGlueRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    return out

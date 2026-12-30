@@ -24,18 +24,3 @@ def serialize_json(value: BatchDeleteFirewallRuleInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteFirewallRuleInput:
-    out: BatchDeleteFirewallRuleInput = {}  # type: ignore[typeddict-item]
-    if data.get("firewallRules") is not None:
-        import capo_route53globalresolver.types.batch_delete_firewall_rule_input_items
-
-        out["firewall_rules"] = (
-            capo_route53globalresolver.types.batch_delete_firewall_rule_input_items.deserialize_json(
-                data["firewallRules"]
-            )
-        )
-    else:
-        out["firewall_rules"] = []
-    return out

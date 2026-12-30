@@ -30,37 +30,6 @@ class EventType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventType) -> dict:
-    out: dict = {}
-    if "service" in value:
-        out["service"] = value["service"]
-    if "code" in value:
-        out["code"] = value["code"]
-    if "category" in value:
-        import capo_health.types.event_type_category
-
-        out["category"] = capo_health.types.event_type_category.serialize_aws_json_1_1(
-            value["category"]
-        )
-    if "actionability" in value:
-        import capo_health.types.event_type_actionability
-
-        out["actionability"] = (
-            capo_health.types.event_type_actionability.serialize_aws_json_1_1(
-                value["actionability"]
-            )
-        )
-    if "personas" in value:
-        import capo_health.types.event_type_persona_list
-
-        out["personas"] = (
-            capo_health.types.event_type_persona_list.serialize_aws_json_1_1(
-                value["personas"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventType:
     out: EventType = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:
@@ -95,35 +64,6 @@ def deserialize_aws_json_1_1(data: dict) -> EventType:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventType) -> dict:
-    out: dict = {}
-    if "service" in value:
-        out["service"] = value["service"]
-    if "code" in value:
-        out["code"] = value["code"]
-    if "category" in value:
-        import capo_health.types.event_type_category
-
-        out["category"] = capo_health.types.event_type_category.serialize_cbor(
-            value["category"]
-        )
-    if "actionability" in value:
-        import capo_health.types.event_type_actionability
-
-        out["actionability"] = (
-            capo_health.types.event_type_actionability.serialize_cbor(
-                value["actionability"]
-            )
-        )
-    if "personas" in value:
-        import capo_health.types.event_type_persona_list
-
-        out["personas"] = capo_health.types.event_type_persona_list.serialize_cbor(
-            value["personas"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EventType:
     out: EventType = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:

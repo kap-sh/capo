@@ -16,16 +16,6 @@ class VerifiedAccessInstanceOpenVpnClientConfigurationRoute(TypedDict, closed=Tr
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VerifiedAccessInstanceOpenVpnClientConfigurationRoute,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cidr" in value:
-        pairs.append((f"{key_prefix}Cidr", str(value["cidr"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> VerifiedAccessInstanceOpenVpnClientConfigurationRoute:

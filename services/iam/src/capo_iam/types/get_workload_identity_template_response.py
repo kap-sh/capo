@@ -46,44 +46,6 @@ class GetWorkloadIdentityTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetWorkloadIdentityTemplateResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}Name", str(value["name"])))
-    pairs.append((f"{key_prefix}TemplateId", str(value["template_id"])))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    import capo_iam.types.workload_identity_resource_scope_type
-
-    capo_iam.types.workload_identity_resource_scope_type.serialize_query(
-        value["resource_scope"], pairs, f"{key_prefix}ResourceScope"
-    )
-    pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-    pairs.append(
-        (
-            f"{key_prefix}WorkloadIdentityProviderArn",
-            str(value["workload_identity_provider_arn"]),
-        )
-    )
-    if "path_prefix" in value:
-        pairs.append((f"{key_prefix}PathPrefix", str(value["path_prefix"])))
-    pairs.append((f"{key_prefix}PathPattern", str(value["path_pattern"])))
-    if "tags" in value:
-        import capo_iam.types.tag_list_type
-
-        capo_iam.types.tag_list_type.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-    import capo_iam.types.date_type
-
-    capo_iam.types.date_type.serialize_query(
-        value["create_date"], pairs, f"{key_prefix}CreateDate"
-    )
-
-
 def deserialize_query(el: Element) -> GetWorkloadIdentityTemplateResponse:
     out: GetWorkloadIdentityTemplateResponse = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")

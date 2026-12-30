@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentcore#HarnessOpenAiApiFormat``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 HarnessOpenAiApiFormat: TypeAlias = Literal[
     "chat_completions",
@@ -11,7 +11,3 @@ HarnessOpenAiApiFormat: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: HarnessOpenAiApiFormat) -> str:
     return value
-
-
-def deserialize_json(data: str) -> HarnessOpenAiApiFormat:
-    return cast(HarnessOpenAiApiFormat, data)

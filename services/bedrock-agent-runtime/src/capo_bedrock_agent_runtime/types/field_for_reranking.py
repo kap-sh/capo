@@ -13,12 +13,3 @@ def serialize_json(value: FieldForReranking) -> dict:
     out: dict = {}
     out["fieldName"] = value["field_name"]
     return out
-
-
-def deserialize_json(data: dict) -> FieldForReranking:
-    out: FieldForReranking = {}  # type: ignore[typeddict-item]
-    if data.get("fieldName") is not None:
-        out["field_name"] = data["fieldName"]
-    else:
-        out["field_name"] = ""
-    return out

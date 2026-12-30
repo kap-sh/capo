@@ -48,65 +48,6 @@ class Bundle(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Bundle) -> dict:
-    out: dict = {}
-    if "price" in value:
-        out["price"] = (
-            "NaN"
-            if value["price"] != value["price"]
-            else "Infinity"
-            if value["price"] == float("inf")
-            else "-Infinity"
-            if value["price"] == float("-inf")
-            else value["price"]
-        )
-    if "cpu_count" in value:
-        out["cpuCount"] = value["cpu_count"]
-    if "disk_size_in_gb" in value:
-        out["diskSizeInGb"] = value["disk_size_in_gb"]
-    if "bundle_id" in value:
-        out["bundleId"] = value["bundle_id"]
-    if "instance_type" in value:
-        out["instanceType"] = value["instance_type"]
-    if "is_active" in value:
-        out["isActive"] = value["is_active"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "power" in value:
-        out["power"] = value["power"]
-    if "ram_size_in_gb" in value:
-        out["ramSizeInGb"] = (
-            "NaN"
-            if value["ram_size_in_gb"] != value["ram_size_in_gb"]
-            else "Infinity"
-            if value["ram_size_in_gb"] == float("inf")
-            else "-Infinity"
-            if value["ram_size_in_gb"] == float("-inf")
-            else value["ram_size_in_gb"]
-        )
-    if "transfer_per_month_in_gb" in value:
-        out["transferPerMonthInGb"] = value["transfer_per_month_in_gb"]
-    if "supported_platforms" in value:
-        import capo_lightsail.types.instance_platform_list
-
-        out["supportedPlatforms"] = (
-            capo_lightsail.types.instance_platform_list.serialize_aws_json_1_1(
-                value["supported_platforms"]
-            )
-        )
-    if "supported_app_categories" in value:
-        import capo_lightsail.types.app_category_list
-
-        out["supportedAppCategories"] = (
-            capo_lightsail.types.app_category_list.serialize_aws_json_1_1(
-                value["supported_app_categories"]
-            )
-        )
-    if "public_ipv4_address_count" in value:
-        out["publicIpv4AddressCount"] = value["public_ipv4_address_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Bundle:
     out: Bundle = {}  # type: ignore[typeddict-item]
     if data.get("price") is not None:

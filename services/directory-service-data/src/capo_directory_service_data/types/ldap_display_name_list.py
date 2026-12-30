@@ -13,7 +13,3 @@ LdapDisplayNameList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: LdapDisplayNameList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> LdapDisplayNameList:
-    return [item for item in data if item is not None]

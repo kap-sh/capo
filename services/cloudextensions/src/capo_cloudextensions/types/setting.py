@@ -28,23 +28,6 @@ class Setting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Setting) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["displayName"] = value["display_name"]
-    out["description"] = value["description"]
-    if "required" in value:
-        out["required"] = value["required"]
-    if "active_when" in value:
-        out["activeWhen"] = value["active_when"]
-    import capo_cloudextensions.types.setting_definition
-
-    out["definition"] = capo_cloudextensions.types.setting_definition.serialize_json(
-        value["definition"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Setting:
     out: Setting = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

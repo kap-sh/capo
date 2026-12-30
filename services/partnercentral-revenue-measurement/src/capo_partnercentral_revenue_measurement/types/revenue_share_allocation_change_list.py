@@ -24,21 +24,6 @@ def serialize_cbor(value: RevenueShareAllocationChangeList) -> list:
     return out
 
 
-def deserialize_cbor(data: list) -> RevenueShareAllocationChangeList:
-    import capo_partnercentral_revenue_measurement.types.revenue_share_allocation
-
-    out: RevenueShareAllocationChangeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_revenue_measurement.types.revenue_share_allocation.deserialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: RevenueShareAllocationChangeList) -> list[Any]:
     import capo_partnercentral_revenue_measurement.types.revenue_share_allocation
 

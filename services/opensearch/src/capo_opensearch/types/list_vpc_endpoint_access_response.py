@@ -19,19 +19,6 @@ class ListVpcEndpointAccessResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVpcEndpointAccessResponse) -> dict:
-    out: dict = {}
-    import capo_opensearch.types.authorized_principal_list
-
-    out["AuthorizedPrincipalList"] = (
-        capo_opensearch.types.authorized_principal_list.serialize_json(
-            value["authorized_principal_list"]
-        )
-    )
-    out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListVpcEndpointAccessResponse:
     out: ListVpcEndpointAccessResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthorizedPrincipalList") is not None:

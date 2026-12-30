@@ -18,17 +18,6 @@ class EventBus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventBus) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventBus:
     out: EventBus = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

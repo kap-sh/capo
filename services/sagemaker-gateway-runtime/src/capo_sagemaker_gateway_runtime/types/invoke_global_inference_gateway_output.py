@@ -16,19 +16,6 @@ class InvokeGlobalInferenceGatewayOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeGlobalInferenceGatewayOutput) -> dict:
-    out: dict = {}
-    if "body" in value:
-        import capo_sagemaker_gateway_runtime.types.response_payload_blob
-
-        out["Body"] = (
-            capo_sagemaker_gateway_runtime.types.response_payload_blob.serialize_json(
-                value["body"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvokeGlobalInferenceGatewayOutput:
     out: InvokeGlobalInferenceGatewayOutput = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:

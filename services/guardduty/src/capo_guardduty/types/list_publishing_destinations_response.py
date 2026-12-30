@@ -17,19 +17,6 @@ class ListPublishingDestinationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPublishingDestinationsResponse) -> dict:
-    out: dict = {}
-    if "destinations" in value:
-        import capo_guardduty.types.destinations
-
-        out["destinations"] = capo_guardduty.types.destinations.serialize_json(
-            value["destinations"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPublishingDestinationsResponse:
     out: ListPublishingDestinationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("destinations") is not None:

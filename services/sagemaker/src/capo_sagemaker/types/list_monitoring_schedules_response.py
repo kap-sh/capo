@@ -19,21 +19,6 @@ class ListMonitoringSchedulesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMonitoringSchedulesResponse) -> dict:
-    out: dict = {}
-    if "monitoring_schedule_summaries" in value:
-        import capo_sagemaker.types.monitoring_schedule_summary_list
-
-        out["MonitoringScheduleSummaries"] = (
-            capo_sagemaker.types.monitoring_schedule_summary_list.serialize_aws_json_1_1(
-                value["monitoring_schedule_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListMonitoringSchedulesResponse:
     out: ListMonitoringSchedulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("MonitoringScheduleSummaries") is not None:

@@ -21,21 +21,6 @@ class OpenSearchLifecyclePolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenSearchLifecyclePolicy) -> dict:
-    out: dict = {}
-    if "policy_name" in value:
-        out["policyName"] = value["policy_name"]
-    if "status" in value:
-        import capo_cloudwatch_logs.types.open_search_resource_status
-
-        out["status"] = (
-            capo_cloudwatch_logs.types.open_search_resource_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OpenSearchLifecyclePolicy:
     out: OpenSearchLifecyclePolicy = {}  # type: ignore[typeddict-item]
     if data.get("policyName") is not None:

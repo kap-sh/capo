@@ -19,21 +19,6 @@ class ListAccountAssignmentsForPrincipalResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAccountAssignmentsForPrincipalResponse) -> dict:
-    out: dict = {}
-    if "account_assignments" in value:
-        import capo_sso_admin.types.account_assignment_list_for_principal
-
-        out["AccountAssignments"] = (
-            capo_sso_admin.types.account_assignment_list_for_principal.serialize_aws_json_1_1(
-                value["account_assignments"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAccountAssignmentsForPrincipalResponse:
     out: ListAccountAssignmentsForPrincipalResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountAssignments") is not None:

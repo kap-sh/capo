@@ -33,24 +33,3 @@ def serialize_json(value: ListAnnotationStoreVersionsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListAnnotationStoreVersionsRequest:
-    out: ListAnnotationStoreVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("filter") is not None:
-        import capo_omics.types.list_annotation_store_versions_filter
-
-        out["filter"] = (
-            capo_omics.types.list_annotation_store_versions_filter.deserialize_json(
-                data["filter"]
-            )
-        )
-    return out

@@ -36,33 +36,6 @@ class QueueRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueueRecord) -> dict:
-    out: dict = {}
-    out["ReceiptHandle"] = value["receipt_handle"]
-    out["RecordId"] = value["record_id"]
-    if "partition_key" in value:
-        out["PartitionKey"] = value["partition_key"]
-    import capo_kinesis.types.data
-
-    out["Data"] = capo_kinesis.types.data.serialize_aws_json_1_1(value["data"])
-    import capo_kinesis.types.approximate_arrival_timestamp
-
-    out["ApproximateArrivalTimestamp"] = (
-        capo_kinesis.types.approximate_arrival_timestamp.serialize_aws_json_1_1(
-            value["approximate_arrival_timestamp"]
-        )
-    )
-    import capo_kinesis.types.first_receive_timestamp
-
-    out["FirstReceiveTimestamp"] = (
-        capo_kinesis.types.first_receive_timestamp.serialize_aws_json_1_1(
-            value["first_receive_timestamp"]
-        )
-    )
-    out["ReceiveCount"] = value["receive_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QueueRecord:
     out: QueueRecord = {}  # type: ignore[typeddict-item]
     if data.get("ReceiptHandle") is not None:

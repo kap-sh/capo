@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_inspector2.errors import DeserializationError, SerializationError
+from capo_inspector2.errors import DeserializationError
 from capo_inspector2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -32,31 +32,6 @@ ClusterMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterMetadata) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ClusterMetadata: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "awsEcsMetadataDetails" in value:
-        import capo_inspector2.types.aws_ecs_metadata_details
-
-        return {
-            "awsEcsMetadataDetails": capo_inspector2.types.aws_ecs_metadata_details.serialize_json(
-                value["awsEcsMetadataDetails"]
-            )
-        }
-    elif "awsEksMetadataDetails" in value:
-        import capo_inspector2.types.aws_eks_metadata_details
-
-        return {
-            "awsEksMetadataDetails": capo_inspector2.types.aws_eks_metadata_details.serialize_json(
-                value["awsEksMetadataDetails"]
-            )
-        }
-    else:
-        raise SerializationError("ClusterMetadata: no variant present")
-
-
 def deserialize_json(data: dict) -> ClusterMetadata:
     if data.get("awsEcsMetadataDetails") is not None:
         import capo_inspector2.types.aws_ecs_metadata_details

@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: BatchDescribeModelPackageInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageInput:
-    out: BatchDescribeModelPackageInput = {}  # type: ignore[typeddict-item]
-    if data.get("ModelPackageArnList") is not None:
-        import capo_sagemaker.types.model_package_arn_list
-
-        out["model_package_arn_list"] = (
-            capo_sagemaker.types.model_package_arn_list.deserialize_aws_json_1_1(
-                data["ModelPackageArnList"]
-            )
-        )
-    return out

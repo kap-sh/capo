@@ -16,19 +16,6 @@ class UpdateUserAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateUserAttributesResponse) -> dict:
-    out: dict = {}
-    if "code_delivery_details_list" in value:
-        import capo_cognito_identity_provider.types.code_delivery_details_list_type
-
-        out["CodeDeliveryDetailsList"] = (
-            capo_cognito_identity_provider.types.code_delivery_details_list_type.serialize_aws_json_1_1(
-                value["code_delivery_details_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateUserAttributesResponse:
     out: UpdateUserAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("CodeDeliveryDetailsList") is not None:

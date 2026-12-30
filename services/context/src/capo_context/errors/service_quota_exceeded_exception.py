@@ -25,24 +25,6 @@ class ServiceQuotaExceededException_(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceQuotaExceededException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    if "quota_code" in value:
-        out["quotaCode"] = value["quota_code"]
-    if "service_code" in value:
-        out["serviceCode"] = value["service_code"]
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "resource_type" in value:
-        import capo_context.types.resource_type
-
-        out["resourceType"] = capo_context.types.resource_type.serialize_cbor(
-            value["resource_type"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ServiceQuotaExceededException_:
     out: ServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

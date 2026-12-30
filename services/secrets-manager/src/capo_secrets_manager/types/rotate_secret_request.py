@@ -74,36 +74,3 @@ def serialize_aws_json_1_1(value: RotateSecretRequest) -> dict:
     if "rotate_immediately" in value:
         out["RotateImmediately"] = value["rotate_immediately"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RotateSecretRequest:
-    out: RotateSecretRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SecretId") is not None:
-        out["secret_id"] = data["SecretId"]
-    else:
-        out["secret_id"] = ""
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("RotationLambdaARN") is not None:
-        out["rotation_lambda_arn"] = data["RotationLambdaARN"]
-    if data.get("RotationRules") is not None:
-        import capo_secrets_manager.types.rotation_rules_type
-
-        out["rotation_rules"] = (
-            capo_secrets_manager.types.rotation_rules_type.deserialize_aws_json_1_1(
-                data["RotationRules"]
-            )
-        )
-    if data.get("ExternalSecretRotationMetadata") is not None:
-        import capo_secrets_manager.types.external_secret_rotation_metadata_type
-
-        out["external_secret_rotation_metadata"] = (
-            capo_secrets_manager.types.external_secret_rotation_metadata_type.deserialize_aws_json_1_1(
-                data["ExternalSecretRotationMetadata"]
-            )
-        )
-    if data.get("ExternalSecretRotationRoleArn") is not None:
-        out["external_secret_rotation_role_arn"] = data["ExternalSecretRotationRoleArn"]
-    if data.get("RotateImmediately") is not None:
-        out["rotate_immediately"] = data["RotateImmediately"]
-    return out

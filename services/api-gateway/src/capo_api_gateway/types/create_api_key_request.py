@@ -60,32 +60,3 @@ def serialize_json(value: CreateApiKeyRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateApiKeyRequest:
-    out: CreateApiKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    if data.get("generateDistinctId") is not None:
-        out["generate_distinct_id"] = data["generateDistinctId"]
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    if data.get("stageKeys") is not None:
-        import capo_api_gateway.types.list_of_stage_keys
-
-        out["stage_keys"] = capo_api_gateway.types.list_of_stage_keys.deserialize_json(
-            data["stageKeys"]
-        )
-    if data.get("customerId") is not None:
-        out["customer_id"] = data["customerId"]
-    if data.get("tags") is not None:
-        import capo_api_gateway.types.map_of_string_to_string
-
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.deserialize_json(
-            data["tags"]
-        )
-    return out

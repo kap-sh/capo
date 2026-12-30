@@ -19,19 +19,6 @@ class FetchTimeWindow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FetchTimeWindow) -> dict:
-    out: dict = {}
-    if "started_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["startedAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["started_at"]
-        )
-    if "duration_in_minutes" in value:
-        out["durationInMinutes"] = value["duration_in_minutes"]
-    return out
-
-
 def deserialize_json(data: dict) -> FetchTimeWindow:
     out: FetchTimeWindow = {}  # type: ignore[typeddict-item]
     if data.get("startedAt") is not None:

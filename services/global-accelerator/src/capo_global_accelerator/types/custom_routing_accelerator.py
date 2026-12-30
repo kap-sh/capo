@@ -41,57 +41,6 @@ class CustomRoutingAccelerator(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomRoutingAccelerator) -> dict:
-    out: dict = {}
-    if "accelerator_arn" in value:
-        out["AcceleratorArn"] = value["accelerator_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "ip_address_type" in value:
-        import capo_global_accelerator.types.ip_address_type
-
-        out["IpAddressType"] = (
-            capo_global_accelerator.types.ip_address_type.serialize_aws_json_1_1(
-                value["ip_address_type"]
-            )
-        )
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "ip_sets" in value:
-        import capo_global_accelerator.types.ip_sets
-
-        out["IpSets"] = capo_global_accelerator.types.ip_sets.serialize_aws_json_1_1(
-            value["ip_sets"]
-        )
-    if "dns_name" in value:
-        out["DnsName"] = value["dns_name"]
-    if "status" in value:
-        import capo_global_accelerator.types.custom_routing_accelerator_status
-
-        out["Status"] = (
-            capo_global_accelerator.types.custom_routing_accelerator_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "created_time" in value:
-        import capo_global_accelerator.types.timestamp
-
-        out["CreatedTime"] = (
-            capo_global_accelerator.types.timestamp.serialize_aws_json_1_1(
-                value["created_time"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_global_accelerator.types.timestamp
-
-        out["LastModifiedTime"] = (
-            capo_global_accelerator.types.timestamp.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CustomRoutingAccelerator:
     out: CustomRoutingAccelerator = {}  # type: ignore[typeddict-item]
     if data.get("AcceleratorArn") is not None:

@@ -41,28 +41,3 @@ def serialize_json(value: BatchDescribeUserLimitsRequest) -> dict:
             value["resource_types"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDescribeUserLimitsRequest:
-    out: BatchDescribeUserLimitsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("users") is not None:
-        import capo_quicksight.types.batch_describe_user_limits_request_users_list
-
-        out["users"] = (
-            capo_quicksight.types.batch_describe_user_limits_request_users_list.deserialize_json(
-                data["users"]
-            )
-        )
-    if data.get("resourceTypes") is not None:
-        import capo_quicksight.types.resource_type_list
-
-        out["resource_types"] = (
-            capo_quicksight.types.resource_type_list.deserialize_json(
-                data["resourceTypes"]
-            )
-        )
-    return out

@@ -35,24 +35,3 @@ def serialize_json(value: AutomatedSnapshotPauseRequestOptions) -> dict:
             value["end_time"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> AutomatedSnapshotPauseRequestOptions:
-    out: AutomatedSnapshotPauseRequestOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    else:
-        out["enabled"] = False
-    if data.get("StartTime") is not None:
-        import capo_opensearch.types.timestamp
-
-        out["start_time"] = capo_opensearch.types.timestamp.deserialize_json(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_opensearch.types.timestamp
-
-        out["end_time"] = capo_opensearch.types.timestamp.deserialize_json(
-            data["EndTime"]
-        )
-    return out

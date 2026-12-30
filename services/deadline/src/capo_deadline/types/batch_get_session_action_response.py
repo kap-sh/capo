@@ -19,23 +19,6 @@ class BatchGetSessionActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetSessionActionResponse) -> dict:
-    out: dict = {}
-    import capo_deadline.types.batch_get_session_action_items
-
-    out["sessionActions"] = (
-        capo_deadline.types.batch_get_session_action_items.serialize_json(
-            value["session_actions"]
-        )
-    )
-    import capo_deadline.types.batch_get_session_action_errors
-
-    out["errors"] = capo_deadline.types.batch_get_session_action_errors.serialize_json(
-        value["errors"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetSessionActionResponse:
     out: BatchGetSessionActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionActions") is not None:

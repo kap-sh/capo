@@ -30,37 +30,6 @@ class GroupConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupConfiguration) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_resource_groups.types.group_configuration_list
-
-        out["Configuration"] = (
-            capo_resource_groups.types.group_configuration_list.serialize_json(
-                value["configuration"]
-            )
-        )
-    if "proposed_configuration" in value:
-        import capo_resource_groups.types.group_configuration_list
-
-        out["ProposedConfiguration"] = (
-            capo_resource_groups.types.group_configuration_list.serialize_json(
-                value["proposed_configuration"]
-            )
-        )
-    if "status" in value:
-        import capo_resource_groups.types.group_configuration_status
-
-        out["Status"] = (
-            capo_resource_groups.types.group_configuration_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> GroupConfiguration:
     out: GroupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:

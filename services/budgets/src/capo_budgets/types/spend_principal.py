@@ -28,27 +28,6 @@ def serialize_aws_json_1_1(value: SpendPrincipal) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SpendPrincipal:
-    out: SpendPrincipal = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_budgets.types.spend_principal_type
-
-        out["type"] = capo_budgets.types.spend_principal_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_budgets.types.spend_principal_type.SpendPrincipalType", ""
-        )
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    return out
-
-
 def redact_sensitive(value: SpendPrincipal) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "id" in value:

@@ -11,9 +11,5 @@ HarnessHookEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessHookEventType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> HarnessHookEventType:
     return cast(HarnessHookEventType, data)

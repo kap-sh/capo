@@ -19,20 +19,6 @@ class ListSupplementalTaxRegistrationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSupplementalTaxRegistrationsResponse) -> dict:
-    out: dict = {}
-    import capo_taxsettings.types.supplemental_tax_registration_list
-
-    out["taxRegistrations"] = (
-        capo_taxsettings.types.supplemental_tax_registration_list.serialize_json(
-            value["tax_registrations"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSupplementalTaxRegistrationsResponse:
     out: ListSupplementalTaxRegistrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("taxRegistrations") is not None:

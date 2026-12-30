@@ -27,37 +27,6 @@ class IcebergRetentionMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergRetentionMetrics) -> dict:
-    out: dict = {}
-    out["NumberOfDataFilesDeleted"] = value.get("number_of_data_files_deleted", 0)
-    out["NumberOfManifestFilesDeleted"] = value.get(
-        "number_of_manifest_files_deleted", 0
-    )
-    out["NumberOfManifestListsDeleted"] = value.get(
-        "number_of_manifest_lists_deleted", 0
-    )
-    out["DpuHours"] = (
-        "NaN"
-        if value.get("dpu_hours", 0) != value.get("dpu_hours", 0)
-        else "Infinity"
-        if value.get("dpu_hours", 0) == float("inf")
-        else "-Infinity"
-        if value.get("dpu_hours", 0) == float("-inf")
-        else value.get("dpu_hours", 0)
-    )
-    out["NumberOfDpus"] = value.get("number_of_dpus", 0)
-    out["JobDurationInHour"] = (
-        "NaN"
-        if value.get("job_duration_in_hour", 0) != value.get("job_duration_in_hour", 0)
-        else "Infinity"
-        if value.get("job_duration_in_hour", 0) == float("inf")
-        else "-Infinity"
-        if value.get("job_duration_in_hour", 0) == float("-inf")
-        else value.get("job_duration_in_hour", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IcebergRetentionMetrics:
     out: IcebergRetentionMetrics = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfDataFilesDeleted") is not None:

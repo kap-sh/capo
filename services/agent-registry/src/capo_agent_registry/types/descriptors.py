@@ -40,61 +40,6 @@ class Descriptors(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Descriptors) -> dict:
-    out: dict = {}
-    if "mcp_server" in value:
-        import capo_agent_registry.types.mcp_server_descriptor
-
-        out["mcpServer"] = (
-            capo_agent_registry.types.mcp_server_descriptor.serialize_json(
-                value["mcp_server"]
-            )
-        )
-    if "a2a_agent_card" in value:
-        import capo_agent_registry.types.a2a_agent_card_descriptor
-
-        out["a2aAgentCard"] = (
-            capo_agent_registry.types.a2a_agent_card_descriptor.serialize_json(
-                value["a2a_agent_card"]
-            )
-        )
-    if "agent_skills_definition" in value:
-        import capo_agent_registry.types.agent_skills_definition_descriptor
-
-        out["agentSkillsDefinition"] = (
-            capo_agent_registry.types.agent_skills_definition_descriptor.serialize_json(
-                value["agent_skills_definition"]
-            )
-        )
-    if "custom" in value:
-        import capo_agent_registry.types.custom_descriptor
-
-        out["custom"] = capo_agent_registry.types.custom_descriptor.serialize_json(
-            value["custom"]
-        )
-    if "http" in value:
-        import capo_agent_registry.types.http_descriptor
-
-        out["http"] = capo_agent_registry.types.http_descriptor.serialize_json(
-            value["http"]
-        )
-    if "agui" in value:
-        import capo_agent_registry.types.ag_ui_descriptor
-
-        out["agui"] = capo_agent_registry.types.ag_ui_descriptor.serialize_json(
-            value["agui"]
-        )
-    if "signature_agent_card" in value:
-        import capo_agent_registry.types.signature_agent_card_descriptor
-
-        out["signatureAgentCard"] = (
-            capo_agent_registry.types.signature_agent_card_descriptor.serialize_json(
-                value["signature_agent_card"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Descriptors:
     out: Descriptors = {}  # type: ignore[typeddict-item]
     if data.get("mcpServer") is not None:

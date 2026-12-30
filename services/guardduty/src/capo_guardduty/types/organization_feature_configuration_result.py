@@ -22,29 +22,6 @@ class OrganizationFeatureConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationFeatureConfigurationResult) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_guardduty.types.org_feature
-
-        out["name"] = capo_guardduty.types.org_feature.serialize_json(value["name"])
-    if "auto_enable" in value:
-        import capo_guardduty.types.org_feature_status
-
-        out["autoEnable"] = capo_guardduty.types.org_feature_status.serialize_json(
-            value["auto_enable"]
-        )
-    if "additional_configuration" in value:
-        import capo_guardduty.types.organization_additional_configuration_results
-
-        out["additionalConfiguration"] = (
-            capo_guardduty.types.organization_additional_configuration_results.serialize_json(
-                value["additional_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OrganizationFeatureConfigurationResult:
     out: OrganizationFeatureConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

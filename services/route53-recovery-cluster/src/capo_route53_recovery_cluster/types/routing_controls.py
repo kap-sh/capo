@@ -11,19 +11,6 @@ RoutingControls: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RoutingControls) -> list:
-    import capo_route53_recovery_cluster.types.routing_control
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_route53_recovery_cluster.types.routing_control.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> RoutingControls:
     import capo_route53_recovery_cluster.types.routing_control
 

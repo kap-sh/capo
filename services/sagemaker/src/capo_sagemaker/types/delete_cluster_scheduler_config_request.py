@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DeleteClusterSchedulerConfigRequest) -> dict:
     if "cluster_scheduler_config_id" in value:
         out["ClusterSchedulerConfigId"] = value["cluster_scheduler_config_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteClusterSchedulerConfigRequest:
-    out: DeleteClusterSchedulerConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterSchedulerConfigId") is not None:
-        out["cluster_scheduler_config_id"] = data["ClusterSchedulerConfigId"]
-    return out

@@ -22,18 +22,3 @@ def serialize_json(value: BatchGetRecordIdentifiers) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> BatchGetRecordIdentifiers:
-    import capo_sagemaker_featurestore_runtime.types.batch_get_record_identifier
-
-    out: BatchGetRecordIdentifiers = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_sagemaker_featurestore_runtime.types.batch_get_record_identifier.deserialize_json(
-                item
-            )
-        )
-    return out

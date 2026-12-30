@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import SerializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -51,30 +51,6 @@ def serialize_json(value: HarnessGatewayOutboundAuth) -> dict:
         }
     else:
         raise SerializationError("HarnessGatewayOutboundAuth: no variant present")
-
-
-def deserialize_json(data: dict) -> HarnessGatewayOutboundAuth:
-    if data.get("awsIam") is not None:
-        return {"awsIam": None}
-    elif data.get("none") is not None:
-        return {"none": None}
-    elif data.get("oauth") is not None:
-        import capo_bedrock_agentcore.types.o_auth_credential_provider
-
-        return {
-            "oauth": capo_bedrock_agentcore.types.o_auth_credential_provider.deserialize_json(
-                data["oauth"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "HarnessGatewayOutboundAuth: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: HarnessGatewayOutboundAuth) -> dict[str, Any]:

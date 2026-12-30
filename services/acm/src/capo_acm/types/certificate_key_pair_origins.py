@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: CertificateKeyPairOrigins) -> list:
             capo_acm.types.certificate_key_pair_origin.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> CertificateKeyPairOrigins:
-    import capo_acm.types.certificate_key_pair_origin
-
-    out: CertificateKeyPairOrigins = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_acm.types.certificate_key_pair_origin.deserialize_aws_json_1_1(item)
-        )
-    return out

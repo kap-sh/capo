@@ -29,29 +29,6 @@ class ResourceTargetMetadataForVmwareVm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTargetMetadataForVmwareVm) -> dict:
-    out: dict = {}
-    if "guest_os_type" in value:
-        out["GuestOsType"] = value["guest_os_type"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "logical_size_in_bytes" in value:
-        out["LogicalSizeInBytes"] = value["logical_size_in_bytes"]
-    if "resource_pool_path" in value:
-        out["ResourcePoolPath"] = value["resource_pool_path"]
-    if "virtual_hardware_version" in value:
-        out["VirtualHardwareVersion"] = value["virtual_hardware_version"]
-    if "vm_folder_path" in value:
-        out["VmFolderPath"] = value["vm_folder_path"]
-    if "vm_name" in value:
-        out["VmName"] = value["vm_name"]
-    if "vm_mo_id" in value:
-        out["VmMoId"] = value["vm_mo_id"]
-    if "vmware_tools_status" in value:
-        out["VmwareToolsStatus"] = value["vmware_tools_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceTargetMetadataForVmwareVm:
     out: ResourceTargetMetadataForVmwareVm = {}  # type: ignore[typeddict-item]
     if data.get("GuestOsType") is not None:

@@ -42,28 +42,3 @@ def serialize_json(value: UpdateRetrieverRequest) -> dict:
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRetrieverRequest:
-    out: UpdateRetrieverRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("retrieverId") is not None:
-        out["retriever_id"] = data["retrieverId"]
-    else:
-        out["retriever_id"] = ""
-    if data.get("configuration") is not None:
-        import capo_qbusiness.types.retriever_configuration
-
-        out["configuration"] = (
-            capo_qbusiness.types.retriever_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    return out

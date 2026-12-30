@@ -22,21 +22,6 @@ class ConnectorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorSummary) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    import capo_observabilityadmin.types.connector_provider
-
-    out["Provider"] = capo_observabilityadmin.types.connector_provider.serialize_json(
-        value["provider"]
-    )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "created_time_stamp" in value:
-        out["CreatedTimeStamp"] = value["created_time_stamp"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectorSummary:
     out: ConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

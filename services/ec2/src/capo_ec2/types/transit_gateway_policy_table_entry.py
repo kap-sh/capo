@@ -31,32 +31,6 @@ class TransitGatewayPolicyTableEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayPolicyTableEntry, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "policy_rule_number" in value:
-        pairs.append(
-            (f"{key_prefix}PolicyRuleNumber", str(value["policy_rule_number"]))
-        )
-    if "policy_rule" in value:
-        import capo_ec2.types.transit_gateway_policy_rule
-
-        capo_ec2.types.transit_gateway_policy_rule.serialize_ec2_query(
-            value["policy_rule"], pairs, f"{key_prefix}PolicyRule"
-        )
-    if "target_route_table_id" in value:
-        pairs.append(
-            (f"{key_prefix}TargetRouteTableId", str(value["target_route_table_id"]))
-        )
-    if "state" in value:
-        import capo_ec2.types.transit_gateway_policy_table_entry_state
-
-        capo_ec2.types.transit_gateway_policy_table_entry_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TransitGatewayPolicyTableEntry:
     out: TransitGatewayPolicyTableEntry = {}  # type: ignore[typeddict-item]
     child_policy_rule_number = el.find("policyRuleNumber")

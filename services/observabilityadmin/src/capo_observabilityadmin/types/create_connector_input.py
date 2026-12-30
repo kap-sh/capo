@@ -50,37 +50,6 @@ def serialize_json(value: CreateConnectorInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateConnectorInput:
-    out: CreateConnectorInput = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorConfiguration") is not None:
-        import capo_observabilityadmin.types.connector_configuration
-
-        out["connector_configuration"] = (
-            capo_observabilityadmin.types.connector_configuration.deserialize_json(
-                data["ConnectorConfiguration"]
-            )
-        )
-    else:
-        out["connector_configuration"] = {"$unknown": {"name": ""}}
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Tags") is not None:
-        import capo_observabilityadmin.types.tag_map_input
-
-        out["tags"] = capo_observabilityadmin.types.tag_map_input.deserialize_json(
-            data["Tags"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateConnectorInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:

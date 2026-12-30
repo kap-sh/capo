@@ -34,29 +34,6 @@ class ServiceTopologyEdgeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceTopologyEdgeSummary) -> dict:
-    out: dict = {}
-    out["sourceResourceIdentifier"] = value["source_resource_identifier"]
-    out["destinationResourceIdentifier"] = value["destination_resource_identifier"]
-    if "source_region" in value:
-        out["sourceRegion"] = value["source_region"]
-    if "destination_region" in value:
-        out["destinationRegion"] = value["destination_region"]
-    if "source_account" in value:
-        out["sourceAccount"] = value["source_account"]
-    if "destination_account" in value:
-        out["destinationAccount"] = value["destination_account"]
-    if "properties" in value:
-        import capo_resiliencehubv2.types.edge_property_list
-
-        out["properties"] = (
-            capo_resiliencehubv2.types.edge_property_list.serialize_json(
-                value["properties"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceTopologyEdgeSummary:
     out: ServiceTopologyEdgeSummary = {}  # type: ignore[typeddict-item]
     if data.get("sourceResourceIdentifier") is not None:

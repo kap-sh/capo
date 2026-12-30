@@ -16,19 +16,6 @@ class DetectProfileObjectTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectProfileObjectTypeResponse) -> dict:
-    out: dict = {}
-    if "detected_profile_object_types" in value:
-        import capo_customer_profiles.types.detected_profile_object_types
-
-        out["DetectedProfileObjectTypes"] = (
-            capo_customer_profiles.types.detected_profile_object_types.serialize_json(
-                value["detected_profile_object_types"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DetectProfileObjectTypeResponse:
     out: DetectProfileObjectTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("DetectedProfileObjectTypes") is not None:

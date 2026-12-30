@@ -64,36 +64,3 @@ def serialize_aws_json_1_1(value: DescribeMaintenanceWindowScheduleRequest) -> d
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeMaintenanceWindowScheduleRequest:
-    out: DescribeMaintenanceWindowScheduleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WindowId") is not None:
-        out["window_id"] = data["WindowId"]
-    if data.get("Targets") is not None:
-        import capo_ssm.types.targets
-
-        out["targets"] = capo_ssm.types.targets.deserialize_aws_json_1_1(
-            data["Targets"]
-        )
-    if data.get("ResourceType") is not None:
-        import capo_ssm.types.maintenance_window_resource_type
-
-        out["resource_type"] = (
-            capo_ssm.types.maintenance_window_resource_type.deserialize_aws_json_1_1(
-                data["ResourceType"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_ssm.types.patch_orchestrator_filter_list
-
-        out["filters"] = (
-            capo_ssm.types.patch_orchestrator_filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

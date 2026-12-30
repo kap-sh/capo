@@ -30,22 +30,3 @@ def serialize_json(value: PutServerlessDataRetentionResourcesRequest) -> dict:
     if "password_recovery_kms_key_arn" in value:
         out["passwordRecoveryKmsKeyArn"] = value["password_recovery_kms_key_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> PutServerlessDataRetentionResourcesRequest:
-    out: PutServerlessDataRetentionResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    else:
-        out["network_id"] = ""
-    if data.get("s3BucketName") is not None:
-        out["s3_bucket_name"] = data["s3BucketName"]
-    else:
-        out["s3_bucket_name"] = ""
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    else:
-        out["kms_key_arn"] = ""
-    if data.get("passwordRecoveryKmsKeyArn") is not None:
-        out["password_recovery_kms_key_arn"] = data["passwordRecoveryKmsKeyArn"]
-    return out

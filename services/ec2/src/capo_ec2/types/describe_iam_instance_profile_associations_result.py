@@ -21,24 +21,6 @@ class DescribeIamInstanceProfileAssociationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeIamInstanceProfileAssociationsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "iam_instance_profile_associations" in value:
-        import capo_ec2.types.iam_instance_profile_association_set
-
-        capo_ec2.types.iam_instance_profile_association_set.serialize_ec2_query(
-            value["iam_instance_profile_associations"],
-            pairs,
-            f"{key_prefix}IamInstanceProfileAssociationSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeIamInstanceProfileAssociationsResult:
     out: DescribeIamInstanceProfileAssociationsResult = {}  # type: ignore[typeddict-item]
     child_iam_instance_profile_associations = el.find(

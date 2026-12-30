@@ -57,56 +57,6 @@ class CreateConsentPortalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConsentPortalResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.consent_portal_sources
-
-    out["sources"] = (
-        capo_bedrock_agentcore_control.types.consent_portal_sources.serialize_json(
-            value["sources"]
-        )
-    )
-    out["consentPortalArn"] = value["consent_portal_arn"]
-    out["consentPortalId"] = value["consent_portal_id"]
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    out["executionRoleArn"] = value["execution_role_arn"]
-    import capo_bedrock_agentcore_control.types.consent_portal_idp_config
-
-    out["idpConfig"] = (
-        capo_bedrock_agentcore_control.types.consent_portal_idp_config.serialize_json(
-            value["idp_config"]
-        )
-    )
-    out["name"] = value["name"]
-    if "portal_url" in value:
-        out["portalUrl"] = value["portal_url"]
-    import capo_bedrock_agentcore_control.types.consent_portal_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.consent_portal_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateConsentPortalResponse:
     out: CreateConsentPortalResponse = {}  # type: ignore[typeddict-item]
     if data.get("sources") is not None:

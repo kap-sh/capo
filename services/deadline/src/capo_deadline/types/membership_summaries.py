@@ -11,15 +11,6 @@ MembershipSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipSummaries) -> list:
-    import capo_deadline.types.membership_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_deadline.types.membership_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> MembershipSummaries:
     import capo_deadline.types.membership_summary
 

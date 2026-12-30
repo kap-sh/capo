@@ -15,9 +15,5 @@ PrivateCaMetadataCertificateAuthorityStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrivateCaMetadataCertificateAuthorityStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> PrivateCaMetadataCertificateAuthorityStatus:
     return cast(PrivateCaMetadataCertificateAuthorityStatus, data)

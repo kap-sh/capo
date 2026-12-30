@@ -60,36 +60,3 @@ def serialize_json(value: CreateCredentialProviderPoolRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateCredentialProviderPoolRequest:
-    out: CreateCredentialProviderPoolRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("encryptionConfiguration") is not None:
-        import capo_credentialbroker_control.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_credentialbroker_control.types.encryption_configuration.deserialize_json(
-                data["encryptionConfiguration"]
-            )
-        )
-    if data.get("identityCenterConfiguration") is not None:
-        import capo_credentialbroker_control.types.identity_center_configuration
-
-        out["identity_center_configuration"] = (
-            capo_credentialbroker_control.types.identity_center_configuration.deserialize_json(
-                data["identityCenterConfiguration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_credentialbroker_control.types.tag_map
-
-        out["tags"] = capo_credentialbroker_control.types.tag_map.deserialize_json(
-            data["tags"]
-        )
-    return out

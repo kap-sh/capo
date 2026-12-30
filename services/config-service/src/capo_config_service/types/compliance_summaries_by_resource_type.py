@@ -11,19 +11,6 @@ ComplianceSummariesByResourceType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComplianceSummariesByResourceType) -> list:
-    import capo_config_service.types.compliance_summary_by_resource_type
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_config_service.types.compliance_summary_by_resource_type.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ComplianceSummariesByResourceType:
     import capo_config_service.types.compliance_summary_by_resource_type
 

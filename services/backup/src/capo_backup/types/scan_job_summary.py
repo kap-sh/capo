@@ -39,44 +39,6 @@ class ScanJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanJobSummary) -> dict:
-    out: dict = {}
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "state" in value:
-        import capo_backup.types.scan_job_status
-
-        out["State"] = capo_backup.types.scan_job_status.serialize_json(value["state"])
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    out["Count"] = value.get("count", 0)
-    if "start_time" in value:
-        import capo_backup.types.timestamp
-
-        out["StartTime"] = capo_backup.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_backup.types.timestamp
-
-        out["EndTime"] = capo_backup.types.timestamp.serialize_json(value["end_time"])
-    if "malware_scanner" in value:
-        import capo_backup.types.malware_scanner
-
-        out["MalwareScanner"] = capo_backup.types.malware_scanner.serialize_json(
-            value["malware_scanner"]
-        )
-    if "scan_result_status" in value:
-        import capo_backup.types.scan_result_status
-
-        out["ScanResultStatus"] = capo_backup.types.scan_result_status.serialize_json(
-            value["scan_result_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScanJobSummary:
     out: ScanJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:

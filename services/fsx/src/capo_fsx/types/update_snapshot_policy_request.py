@@ -32,14 +32,3 @@ def serialize_aws_json_1_1(value: UpdateSnapshotPolicyRequest) -> dict:
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateSnapshotPolicyRequest:
-    out: UpdateSnapshotPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("SnapshotPolicyId") is not None:
-        out["snapshot_policy_id"] = data["SnapshotPolicyId"]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    return out

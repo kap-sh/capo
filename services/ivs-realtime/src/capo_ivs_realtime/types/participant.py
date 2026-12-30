@@ -102,67 +102,6 @@ class Participant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Participant) -> dict:
-    out: dict = {}
-    if "participant_id" in value:
-        out["participantId"] = value["participant_id"]
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    if "state" in value:
-        out["state"] = value["state"]
-    if "first_join_time" in value:
-        import capo_ivs_realtime.types.time
-
-        out["firstJoinTime"] = capo_ivs_realtime.types.time.serialize_json(
-            value["first_join_time"]
-        )
-    if "attributes" in value:
-        import capo_ivs_realtime.types.participant_attributes
-
-        out["attributes"] = (
-            capo_ivs_realtime.types.participant_attributes.serialize_json(
-                value["attributes"]
-            )
-        )
-    out["published"] = value.get("published", False)
-    if "isp_name" in value:
-        out["ispName"] = value["isp_name"]
-    if "os_name" in value:
-        out["osName"] = value["os_name"]
-    if "os_version" in value:
-        out["osVersion"] = value["os_version"]
-    if "browser_name" in value:
-        out["browserName"] = value["browser_name"]
-    if "browser_version" in value:
-        out["browserVersion"] = value["browser_version"]
-    if "sdk_version" in value:
-        out["sdkVersion"] = value["sdk_version"]
-    if "recording_s3_bucket_name" in value:
-        out["recordingS3BucketName"] = value["recording_s3_bucket_name"]
-    if "recording_s3_prefix" in value:
-        out["recordingS3Prefix"] = value["recording_s3_prefix"]
-    if "recording_state" in value:
-        out["recordingState"] = value["recording_state"]
-    if "protocol" in value:
-        import capo_ivs_realtime.types.participant_protocol
-
-        out["protocol"] = capo_ivs_realtime.types.participant_protocol.serialize_json(
-            value["protocol"]
-        )
-    if "replication_type" in value:
-        out["replicationType"] = value["replication_type"]
-    if "replication_state" in value:
-        out["replicationState"] = value["replication_state"]
-    if "source_stage_arn" in value:
-        out["sourceStageArn"] = value["source_stage_arn"]
-    if "source_session_id" in value:
-        out["sourceSessionId"] = value["source_session_id"]
-    out["redundantIngest"] = value.get("redundant_ingest", False)
-    if "ingest_configuration_arn" in value:
-        out["ingestConfigurationArn"] = value["ingest_configuration_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Participant:
     out: Participant = {}  # type: ignore[typeddict-item]
     if data.get("participantId") is not None:

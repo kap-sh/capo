@@ -17,17 +17,6 @@ class ListTagsForResourceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTagsForResourceOutput) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_athena.types.tag_list
-
-        out["Tags"] = capo_athena.types.tag_list.serialize_json(value["tags"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

@@ -22,27 +22,6 @@ class DescribeFirewallResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeFirewallResponse) -> dict:
-    out: dict = {}
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    if "firewall" in value:
-        import capo_network_firewall.types.firewall
-
-        out["Firewall"] = capo_network_firewall.types.firewall.serialize_aws_json_1_0(
-            value["firewall"]
-        )
-    if "firewall_status" in value:
-        import capo_network_firewall.types.firewall_status
-
-        out["FirewallStatus"] = (
-            capo_network_firewall.types.firewall_status.serialize_aws_json_1_0(
-                value["firewall_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeFirewallResponse:
     out: DescribeFirewallResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
@@ -65,27 +44,6 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeFirewallResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeFirewallResponse) -> dict:
-    out: dict = {}
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    if "firewall" in value:
-        import capo_network_firewall.types.firewall
-
-        out["Firewall"] = capo_network_firewall.types.firewall.serialize_cbor(
-            value["firewall"]
-        )
-    if "firewall_status" in value:
-        import capo_network_firewall.types.firewall_status
-
-        out["FirewallStatus"] = (
-            capo_network_firewall.types.firewall_status.serialize_cbor(
-                value["firewall_status"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeFirewallResponse:
     out: DescribeFirewallResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:

@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: CancelDataRepositoryTaskRequest) -> dict:
     if "task_id" in value:
         out["TaskId"] = value["task_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CancelDataRepositoryTaskRequest:
-    out: CancelDataRepositoryTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TaskId") is not None:
-        out["task_id"] = data["TaskId"]
-    return out

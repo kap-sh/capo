@@ -29,18 +29,3 @@ def serialize_aws_json_1_0(value: CancelIngestionJobRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CancelIngestionJobRequest:
-    out: CancelIngestionJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("collectionId") is not None:
-        out["collection_id"] = data["collectionId"]
-    else:
-        out["collection_id"] = ""
-    if data.get("ingestionJobId") is not None:
-        out["ingestion_job_id"] = data["ingestionJobId"]
-    else:
-        out["ingestion_job_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

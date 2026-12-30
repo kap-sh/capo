@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.job_id_type
     import capo_iam.types.marker_type
@@ -33,19 +31,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxItems", str(value["max_items"])))
     if "marker" in value:
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
-def deserialize_query(el: Element) -> GetServiceLastAccessedDetailsRequest:
-    out: GetServiceLastAccessedDetailsRequest = {}  # type: ignore[typeddict-item]
-    child_job_id = el.find("JobId")
-    if child_job_id is not None:
-        out["job_id"] = str(child_job_id.text or "")
-    else:
-        out["job_id"] = ""
-    child_max_items = el.find("MaxItems")
-    if child_max_items is not None:
-        out["max_items"] = int(child_max_items.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

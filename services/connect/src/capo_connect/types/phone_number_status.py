@@ -21,19 +21,6 @@ class PhoneNumberStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberStatus) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_connect.types.phone_number_workflow_status
-
-        out["Status"] = capo_connect.types.phone_number_workflow_status.serialize_json(
-            value["status"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> PhoneNumberStatus:
     out: PhoneNumberStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

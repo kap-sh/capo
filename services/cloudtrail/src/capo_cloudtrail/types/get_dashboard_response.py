@@ -46,57 +46,6 @@ class GetDashboardResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDashboardResponse) -> dict:
-    out: dict = {}
-    if "dashboard_arn" in value:
-        out["DashboardArn"] = value["dashboard_arn"]
-    if "type" in value:
-        import capo_cloudtrail.types.dashboard_type
-
-        out["Type"] = capo_cloudtrail.types.dashboard_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "status" in value:
-        import capo_cloudtrail.types.dashboard_status
-
-        out["Status"] = capo_cloudtrail.types.dashboard_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "widgets" in value:
-        import capo_cloudtrail.types.widget_list
-
-        out["Widgets"] = capo_cloudtrail.types.widget_list.serialize_aws_json_1_1(
-            value["widgets"]
-        )
-    if "refresh_schedule" in value:
-        import capo_cloudtrail.types.refresh_schedule
-
-        out["RefreshSchedule"] = (
-            capo_cloudtrail.types.refresh_schedule.serialize_aws_json_1_1(
-                value["refresh_schedule"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_cloudtrail.types.date
-
-        out["CreatedTimestamp"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
-            value["created_timestamp"]
-        )
-    if "updated_timestamp" in value:
-        import capo_cloudtrail.types.date
-
-        out["UpdatedTimestamp"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
-            value["updated_timestamp"]
-        )
-    if "last_refresh_id" in value:
-        out["LastRefreshId"] = value["last_refresh_id"]
-    if "last_refresh_failure_reason" in value:
-        out["LastRefreshFailureReason"] = value["last_refresh_failure_reason"]
-    if "termination_protection_enabled" in value:
-        out["TerminationProtectionEnabled"] = value["termination_protection_enabled"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDashboardResponse:
     out: GetDashboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("DashboardArn") is not None:

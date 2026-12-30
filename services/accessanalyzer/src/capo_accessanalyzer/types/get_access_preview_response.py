@@ -16,16 +16,6 @@ class GetAccessPreviewResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccessPreviewResponse) -> dict:
-    out: dict = {}
-    import capo_accessanalyzer.types.access_preview
-
-    out["accessPreview"] = capo_accessanalyzer.types.access_preview.serialize_json(
-        value["access_preview"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAccessPreviewResponse:
     out: GetAccessPreviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessPreview") is not None:

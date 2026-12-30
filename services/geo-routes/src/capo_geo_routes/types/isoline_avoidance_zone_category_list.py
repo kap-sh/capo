@@ -20,16 +20,3 @@ def serialize_json(value: IsolineAvoidanceZoneCategoryList) -> list:
             capo_geo_routes.types.isoline_avoidance_zone_category.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> IsolineAvoidanceZoneCategoryList:
-    import capo_geo_routes.types.isoline_avoidance_zone_category
-
-    out: IsolineAvoidanceZoneCategoryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_routes.types.isoline_avoidance_zone_category.deserialize_json(item)
-        )
-    return out

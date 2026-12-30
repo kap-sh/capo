@@ -19,21 +19,6 @@ class ReplacePermissionAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplacePermissionAssociationsResponse) -> dict:
-    out: dict = {}
-    if "replace_permission_associations_work" in value:
-        import capo_ram.types.replace_permission_associations_work
-
-        out["replacePermissionAssociationsWork"] = (
-            capo_ram.types.replace_permission_associations_work.serialize_json(
-                value["replace_permission_associations_work"]
-            )
-        )
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReplacePermissionAssociationsResponse:
     out: ReplacePermissionAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("replacePermissionAssociationsWork") is not None:

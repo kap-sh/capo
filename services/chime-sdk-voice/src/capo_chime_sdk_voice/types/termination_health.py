@@ -19,19 +19,6 @@ class TerminationHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TerminationHealth) -> dict:
-    out: dict = {}
-    if "timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["Timestamp"] = capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-            value["timestamp"]
-        )
-    if "source" in value:
-        out["Source"] = value["source"]
-    return out
-
-
 def deserialize_json(data: dict) -> TerminationHealth:
     out: TerminationHealth = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:

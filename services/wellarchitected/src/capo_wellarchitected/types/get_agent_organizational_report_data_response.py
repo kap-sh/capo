@@ -16,17 +16,6 @@ class GetAgentOrganizationalReportDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAgentOrganizationalReportDataResponse) -> dict:
-    out: dict = {}
-    out["downloadUrl"] = value["download_url"]
-    import capo_wellarchitected._protocol.serialize
-
-    out["expiresAt"] = capo_wellarchitected._protocol.serialize.fmt_date_time(
-        value["expires_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAgentOrganizationalReportDataResponse:
     out: GetAgentOrganizationalReportDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("downloadUrl") is not None:

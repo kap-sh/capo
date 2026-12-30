@@ -19,12 +19,3 @@ class GetBrandProfileInput(TypedDict, closed=True):
 def serialize_json(value: GetBrandProfileInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetBrandProfileInput:
-    out: GetBrandProfileInput = {}  # type: ignore[typeddict-item]
-    if data.get("brandProfileId") is not None:
-        out["brand_profile_id"] = data["brandProfileId"]
-    else:
-        out["brand_profile_id"] = ""
-    return out

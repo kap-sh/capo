@@ -24,18 +24,3 @@ def serialize_json(input_to_serialize: CompositeComponentUpdatesMapRequest) -> d
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CompositeComponentUpdatesMapRequest:
-    out: CompositeComponentUpdatesMapRequest = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_iottwinmaker.types.composite_component_update_request
-
-        out[key] = (
-            capo_iottwinmaker.types.composite_component_update_request.deserialize_json(
-                value
-            )
-        )
-    return out

@@ -16,14 +16,6 @@ class UpdateInboundConnectorApplicationAssociationsResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: UpdateInboundConnectorApplicationAssociationsResponse,
-) -> dict:
-    out: dict = {}
-    out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> UpdateInboundConnectorApplicationAssociationsResponse:

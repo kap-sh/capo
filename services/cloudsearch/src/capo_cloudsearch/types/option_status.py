@@ -27,35 +27,6 @@ class OptionStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: OptionStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_cloudsearch.types.update_timestamp
-
-    capo_cloudsearch.types.update_timestamp.serialize_query(
-        value["creation_date"], pairs, f"{key_prefix}CreationDate"
-    )
-    import capo_cloudsearch.types.update_timestamp
-
-    capo_cloudsearch.types.update_timestamp.serialize_query(
-        value["update_date"], pairs, f"{key_prefix}UpdateDate"
-    )
-    pairs.append((f"{key_prefix}UpdateVersion", str(value.get("update_version", 0))))
-    import capo_cloudsearch.types.option_state
-
-    capo_cloudsearch.types.option_state.serialize_query(
-        value["state"], pairs, f"{key_prefix}State"
-    )
-    if "pending_deletion" in value:
-        pairs.append(
-            (
-                f"{key_prefix}PendingDeletion",
-                "true" if value["pending_deletion"] else "false",
-            )
-        )
-
-
 def deserialize_query(el: Element) -> OptionStatus:
     out: OptionStatus = {}  # type: ignore[typeddict-item]
     child_creation_date = el.find("CreationDate")

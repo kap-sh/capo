@@ -39,55 +39,6 @@ class AgreementInvoiceLineItemGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AgreementInvoiceLineItemGroupSummary) -> dict:
-    out: dict = {}
-    if "agreement_id" in value:
-        out["agreementId"] = value["agreement_id"]
-    if "invoice_id" in value:
-        out["invoiceId"] = value["invoice_id"]
-    if "pricing_currency_amount" in value:
-        import capo_marketplace_agreement.types.pricing_currency_amount
-
-        out["pricingCurrencyAmount"] = (
-            capo_marketplace_agreement.types.pricing_currency_amount.serialize_aws_json_1_0(
-                value["pricing_currency_amount"]
-            )
-        )
-    if "invoice_billing_period" in value:
-        import capo_marketplace_agreement.types.invoice_billing_period
-
-        out["invoiceBillingPeriod"] = (
-            capo_marketplace_agreement.types.invoice_billing_period.serialize_aws_json_1_0(
-                value["invoice_billing_period"]
-            )
-        )
-    if "issued_time" in value:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["issuedTime"] = (
-            capo_marketplace_agreement.types.timestamp.serialize_aws_json_1_0(
-                value["issued_time"]
-            )
-        )
-    if "invoice_type" in value:
-        import capo_marketplace_agreement.types.invoice_type
-
-        out["invoiceType"] = (
-            capo_marketplace_agreement.types.invoice_type.serialize_aws_json_1_0(
-                value["invoice_type"]
-            )
-        )
-    if "invoicing_entity" in value:
-        import capo_marketplace_agreement.types.invoicing_entity
-
-        out["invoicingEntity"] = (
-            capo_marketplace_agreement.types.invoicing_entity.serialize_aws_json_1_0(
-                value["invoicing_entity"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AgreementInvoiceLineItemGroupSummary:
     out: AgreementInvoiceLineItemGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("agreementId") is not None:
@@ -138,53 +89,6 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementInvoiceLineItemGroupSummary
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgreementInvoiceLineItemGroupSummary) -> dict:
-    out: dict = {}
-    if "agreement_id" in value:
-        out["agreementId"] = value["agreement_id"]
-    if "invoice_id" in value:
-        out["invoiceId"] = value["invoice_id"]
-    if "pricing_currency_amount" in value:
-        import capo_marketplace_agreement.types.pricing_currency_amount
-
-        out["pricingCurrencyAmount"] = (
-            capo_marketplace_agreement.types.pricing_currency_amount.serialize_cbor(
-                value["pricing_currency_amount"]
-            )
-        )
-    if "invoice_billing_period" in value:
-        import capo_marketplace_agreement.types.invoice_billing_period
-
-        out["invoiceBillingPeriod"] = (
-            capo_marketplace_agreement.types.invoice_billing_period.serialize_cbor(
-                value["invoice_billing_period"]
-            )
-        )
-    if "issued_time" in value:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["issuedTime"] = capo_marketplace_agreement.types.timestamp.serialize_cbor(
-            value["issued_time"]
-        )
-    if "invoice_type" in value:
-        import capo_marketplace_agreement.types.invoice_type
-
-        out["invoiceType"] = (
-            capo_marketplace_agreement.types.invoice_type.serialize_cbor(
-                value["invoice_type"]
-            )
-        )
-    if "invoicing_entity" in value:
-        import capo_marketplace_agreement.types.invoicing_entity
-
-        out["invoicingEntity"] = (
-            capo_marketplace_agreement.types.invoicing_entity.serialize_cbor(
-                value["invoicing_entity"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgreementInvoiceLineItemGroupSummary:
     out: AgreementInvoiceLineItemGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("agreementId") is not None:

@@ -16,18 +16,6 @@ class DescribeQueryLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeQueryLoggingConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_amp.types.query_logging_configuration_metadata
-
-    out["queryLoggingConfiguration"] = (
-        capo_amp.types.query_logging_configuration_metadata.serialize_json(
-            value["query_logging_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeQueryLoggingConfigurationResponse:
     out: DescribeQueryLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("queryLoggingConfiguration") is not None:

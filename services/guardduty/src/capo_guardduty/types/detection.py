@@ -17,21 +17,6 @@ class Detection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Detection) -> dict:
-    out: dict = {}
-    if "anomaly" in value:
-        import capo_guardduty.types.anomaly
-
-        out["anomaly"] = capo_guardduty.types.anomaly.serialize_json(value["anomaly"])
-    if "sequence" in value:
-        import capo_guardduty.types.sequence
-
-        out["sequence"] = capo_guardduty.types.sequence.serialize_json(
-            value["sequence"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Detection:
     out: Detection = {}  # type: ignore[typeddict-item]
     if data.get("anomaly") is not None:

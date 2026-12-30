@@ -29,26 +29,6 @@ class ResourceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceMetadata) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["version"] = value["version"]
-    out["uid"] = value["uid"]
-    import capo_app_mesh.types._prelude.timestamp
-
-    out["createdAt"] = capo_app_mesh.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_app_mesh.types._prelude.timestamp
-
-    out["lastUpdatedAt"] = capo_app_mesh.types._prelude.timestamp.serialize_json(
-        value["last_updated_at"]
-    )
-    out["meshOwner"] = value["mesh_owner"]
-    out["resourceOwner"] = value["resource_owner"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceMetadata:
     out: ResourceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

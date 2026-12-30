@@ -21,21 +21,6 @@ class ListInvitationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInvitationsOutput) -> dict:
-    out: dict = {}
-    if "invitations" in value:
-        import capo_managedblockchain.types.invitation_list
-
-        out["Invitations"] = (
-            capo_managedblockchain.types.invitation_list.serialize_json(
-                value["invitations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListInvitationsOutput:
     out: ListInvitationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Invitations") is not None:

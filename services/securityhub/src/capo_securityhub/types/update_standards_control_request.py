@@ -32,20 +32,3 @@ def serialize_json(value: UpdateStandardsControlRequest) -> dict:
     if "disabled_reason" in value:
         out["DisabledReason"] = value["disabled_reason"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateStandardsControlRequest:
-    out: UpdateStandardsControlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StandardsControlArn") is not None:
-        out["standards_control_arn"] = data["StandardsControlArn"]
-    else:
-        out["standards_control_arn"] = ""
-    if data.get("ControlStatus") is not None:
-        import capo_securityhub.types.control_status
-
-        out["control_status"] = capo_securityhub.types.control_status.deserialize_json(
-            data["ControlStatus"]
-        )
-    if data.get("DisabledReason") is not None:
-        out["disabled_reason"] = data["DisabledReason"]
-    return out

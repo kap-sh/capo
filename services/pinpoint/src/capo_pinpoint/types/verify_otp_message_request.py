@@ -29,20 +29,3 @@ def serialize_json(value: VerifyOTPMessageRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> VerifyOTPMessageRequest:
-    out: VerifyOTPMessageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("VerifyOTPMessageRequestParameters") is not None:
-        import capo_pinpoint.types.verify_otp_message_request_parameters
-
-        out["verify_otp_message_request_parameters"] = (
-            capo_pinpoint.types.verify_otp_message_request_parameters.deserialize_json(
-                data["VerifyOTPMessageRequestParameters"]
-            )
-        )
-    return out

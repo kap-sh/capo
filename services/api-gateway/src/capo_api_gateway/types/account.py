@@ -24,29 +24,6 @@ class Account(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Account) -> dict:
-    out: dict = {}
-    if "cloudwatch_role_arn" in value:
-        out["cloudwatchRoleArn"] = value["cloudwatch_role_arn"]
-    if "throttle_settings" in value:
-        import capo_api_gateway.types.throttle_settings
-
-        out["throttleSettings"] = (
-            capo_api_gateway.types.throttle_settings.serialize_json(
-                value["throttle_settings"]
-            )
-        )
-    if "features" in value:
-        import capo_api_gateway.types.list_of_string
-
-        out["features"] = capo_api_gateway.types.list_of_string.serialize_json(
-            value["features"]
-        )
-    if "api_key_version" in value:
-        out["apiKeyVersion"] = value["api_key_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> Account:
     out: Account = {}  # type: ignore[typeddict-item]
     if data.get("cloudwatchRoleArn") is not None:

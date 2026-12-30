@@ -22,14 +22,3 @@ def serialize_json(value: ArgoCdAwsIdcConfigRequest) -> dict:
     if "idc_region" in value:
         out["idcRegion"] = value["idc_region"]
     return out
-
-
-def deserialize_json(data: dict) -> ArgoCdAwsIdcConfigRequest:
-    out: ArgoCdAwsIdcConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("idcInstanceArn") is not None:
-        out["idc_instance_arn"] = data["idcInstanceArn"]
-    else:
-        out["idc_instance_arn"] = ""
-    if data.get("idcRegion") is not None:
-        out["idc_region"] = data["idcRegion"]
-    return out

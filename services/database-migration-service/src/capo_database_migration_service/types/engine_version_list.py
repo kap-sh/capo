@@ -11,19 +11,6 @@ EngineVersionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EngineVersionList) -> list:
-    import capo_database_migration_service.types.engine_version
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_database_migration_service.types.engine_version.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> EngineVersionList:
     import capo_database_migration_service.types.engine_version
 

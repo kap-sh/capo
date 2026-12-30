@@ -46,59 +46,6 @@ class CapacityProvider(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityProvider) -> dict:
-    out: dict = {}
-    if "capacity_provider_arn" in value:
-        out["capacityProviderArn"] = value["capacity_provider_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "cluster" in value:
-        out["cluster"] = value["cluster"]
-    if "status" in value:
-        import capo_ecs.types.capacity_provider_status
-
-        out["status"] = capo_ecs.types.capacity_provider_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "auto_scaling_group_provider" in value:
-        import capo_ecs.types.auto_scaling_group_provider
-
-        out["autoScalingGroupProvider"] = (
-            capo_ecs.types.auto_scaling_group_provider.serialize_aws_json_1_1(
-                value["auto_scaling_group_provider"]
-            )
-        )
-    if "managed_instances_provider" in value:
-        import capo_ecs.types.managed_instances_provider
-
-        out["managedInstancesProvider"] = (
-            capo_ecs.types.managed_instances_provider.serialize_aws_json_1_1(
-                value["managed_instances_provider"]
-            )
-        )
-    if "update_status" in value:
-        import capo_ecs.types.capacity_provider_update_status
-
-        out["updateStatus"] = (
-            capo_ecs.types.capacity_provider_update_status.serialize_aws_json_1_1(
-                value["update_status"]
-            )
-        )
-    if "update_status_reason" in value:
-        out["updateStatusReason"] = value["update_status_reason"]
-    if "tags" in value:
-        import capo_ecs.types.tags
-
-        out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
-    if "type" in value:
-        import capo_ecs.types.capacity_provider_type
-
-        out["type"] = capo_ecs.types.capacity_provider_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CapacityProvider:
     out: CapacityProvider = {}  # type: ignore[typeddict-item]
     if data.get("capacityProviderArn") is not None:

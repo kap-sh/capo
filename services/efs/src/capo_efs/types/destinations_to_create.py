@@ -18,14 +18,3 @@ def serialize_json(value: DestinationsToCreate) -> list:
     for item in value:
         out.append(capo_efs.types.destination_to_create.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> DestinationsToCreate:
-    import capo_efs.types.destination_to_create
-
-    out: DestinationsToCreate = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_efs.types.destination_to_create.deserialize_json(item))
-    return out

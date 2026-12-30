@@ -52,26 +52,3 @@ def serialize_json(value: ListSessionsInput) -> dict:
     if "issued_before" in value:
         out["issuedBefore"] = value["issued_before"]
     return out
-
-
-def deserialize_json(data: dict) -> ListSessionsInput:
-    out: ListSessionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("principalArn") is not None:
-        out["principal_arn"] = data["principalArn"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("status") is not None:
-        import capo_signin.types.session_status
-
-        out["status"] = capo_signin.types.session_status.deserialize_json(
-            data["status"]
-        )
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    if data.get("issuedAfter") is not None:
-        out["issued_after"] = data["issuedAfter"]
-    if data.get("issuedBefore") is not None:
-        out["issued_before"] = data["issuedBefore"]
-    return out

@@ -24,16 +24,6 @@ class ApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationSummary) -> dict:
-    out: dict = {}
-    out["applicationId"] = value["application_id"]
-    out["applicationName"] = value["application_name"]
-    out["domain"] = value["domain"]
-    if "default_kms_key_id" in value:
-        out["defaultKmsKeyId"] = value["default_kms_key_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApplicationSummary:
     out: ApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

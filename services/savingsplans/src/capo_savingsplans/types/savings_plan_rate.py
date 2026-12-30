@@ -47,53 +47,6 @@ class SavingsPlanRate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SavingsPlanRate) -> dict:
-    out: dict = {}
-    if "rate" in value:
-        out["rate"] = value["rate"]
-    if "currency" in value:
-        import capo_savingsplans.types.currency_code
-
-        out["currency"] = capo_savingsplans.types.currency_code.serialize_json(
-            value["currency"]
-        )
-    if "unit" in value:
-        import capo_savingsplans.types.savings_plan_rate_unit
-
-        out["unit"] = capo_savingsplans.types.savings_plan_rate_unit.serialize_json(
-            value["unit"]
-        )
-    if "product_type" in value:
-        import capo_savingsplans.types.savings_plan_product_type
-
-        out["productType"] = (
-            capo_savingsplans.types.savings_plan_product_type.serialize_json(
-                value["product_type"]
-            )
-        )
-    if "service_code" in value:
-        import capo_savingsplans.types.savings_plan_rate_service_code
-
-        out["serviceCode"] = (
-            capo_savingsplans.types.savings_plan_rate_service_code.serialize_json(
-                value["service_code"]
-            )
-        )
-    if "usage_type" in value:
-        out["usageType"] = value["usage_type"]
-    if "operation" in value:
-        out["operation"] = value["operation"]
-    if "properties" in value:
-        import capo_savingsplans.types.savings_plan_rate_property_list
-
-        out["properties"] = (
-            capo_savingsplans.types.savings_plan_rate_property_list.serialize_json(
-                value["properties"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SavingsPlanRate:
     out: SavingsPlanRate = {}  # type: ignore[typeddict-item]
     if data.get("rate") is not None:

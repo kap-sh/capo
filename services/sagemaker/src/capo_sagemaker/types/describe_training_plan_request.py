@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DescribeTrainingPlanRequest) -> dict:
     if "training_plan_name" in value:
         out["TrainingPlanName"] = value["training_plan_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeTrainingPlanRequest:
-    out: DescribeTrainingPlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrainingPlanName") is not None:
-        out["training_plan_name"] = data["TrainingPlanName"]
-    return out

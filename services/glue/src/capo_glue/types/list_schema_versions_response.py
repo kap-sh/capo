@@ -19,19 +19,6 @@ class ListSchemaVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSchemaVersionsResponse) -> dict:
-    out: dict = {}
-    if "schemas" in value:
-        import capo_glue.types.schema_version_list
-
-        out["Schemas"] = capo_glue.types.schema_version_list.serialize_aws_json_1_1(
-            value["schemas"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSchemaVersionsResponse:
     out: ListSchemaVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Schemas") is not None:

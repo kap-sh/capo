@@ -24,24 +24,6 @@ class UpdateSpaceResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSpaceResourcesResponse) -> dict:
-    out: dict = {}
-    out["spaceId"] = value["space_id"]
-    if "space_arn" in value:
-        out["spaceArn"] = value["space_arn"]
-    if "failed_resource_operations" in value:
-        import capo_quicksight.types.failed_space_resource_operations
-
-        out["FailedResourceOperations"] = (
-            capo_quicksight.types.failed_space_resource_operations.serialize_json(
-                value["failed_resource_operations"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSpaceResourcesResponse:
     out: UpdateSpaceResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:

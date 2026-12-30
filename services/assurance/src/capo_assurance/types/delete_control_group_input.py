@@ -30,24 +30,3 @@ def serialize_cbor(value: DeleteControlGroupInput) -> dict:
     out["frameworkVersion"] = value["framework_version"]
     out["controlId"] = value["control_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> DeleteControlGroupInput:
-    out: DeleteControlGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("framework") is not None:
-        out["framework"] = data["framework"]
-    else:
-        out["framework"] = ""
-    if data.get("frameworkVersion") is not None:
-        out["framework_version"] = data["frameworkVersion"]
-    else:
-        out["framework_version"] = ""
-    if data.get("controlId") is not None:
-        out["control_id"] = data["controlId"]
-    else:
-        out["control_id"] = ""
-    return out

@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: SearchFlowTemplatesRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SearchFlowTemplatesRequest:
-    out: SearchFlowTemplatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filters") is not None:
-        import capo_iotthingsgraph.types.flow_template_filters
-
-        out["filters"] = (
-            capo_iotthingsgraph.types.flow_template_filters.deserialize_aws_json_1_1(
-                data["filters"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

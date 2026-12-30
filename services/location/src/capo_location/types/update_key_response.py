@@ -20,18 +20,6 @@ class UpdateKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateKeyResponse) -> dict:
-    out: dict = {}
-    out["KeyArn"] = value["key_arn"]
-    out["KeyName"] = value["key_name"]
-    import capo_location.types.timestamp
-
-    out["UpdateTime"] = capo_location.types.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateKeyResponse:
     out: UpdateKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:

@@ -29,14 +29,3 @@ def serialize_aws_json_1_1(value: AttachClusterNodeVolumeRequest) -> dict:
     if "volume_id" in value:
         out["VolumeId"] = value["volume_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AttachClusterNodeVolumeRequest:
-    out: AttachClusterNodeVolumeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    if data.get("NodeId") is not None:
-        out["node_id"] = data["NodeId"]
-    if data.get("VolumeId") is not None:
-        out["volume_id"] = data["VolumeId"]
-    return out

@@ -16,16 +16,6 @@ class UpdateVirtualRouterOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateVirtualRouterOutput) -> dict:
-    out: dict = {}
-    import capo_app_mesh.types.virtual_router_data
-
-    out["virtualRouter"] = capo_app_mesh.types.virtual_router_data.serialize_json(
-        value["virtual_router"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateVirtualRouterOutput:
     out: UpdateVirtualRouterOutput = {}  # type: ignore[typeddict-item]
     if data.get("virtualRouter") is not None:

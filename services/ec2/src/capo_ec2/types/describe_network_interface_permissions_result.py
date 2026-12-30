@@ -21,24 +21,6 @@ class DescribeNetworkInterfacePermissionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeNetworkInterfacePermissionsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "network_interface_permissions" in value:
-        import capo_ec2.types.network_interface_permission_list
-
-        capo_ec2.types.network_interface_permission_list.serialize_ec2_query(
-            value["network_interface_permissions"],
-            pairs,
-            f"{key_prefix}NetworkInterfacePermissions",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeNetworkInterfacePermissionsResult:
     out: DescribeNetworkInterfacePermissionsResult = {}  # type: ignore[typeddict-item]
     child_network_interface_permissions = el.find("networkInterfacePermissions")

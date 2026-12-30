@@ -17,15 +17,6 @@ class PutAuthPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAuthPolicyResponse) -> dict:
-    out: dict = {}
-    if "policy" in value:
-        out["policy"] = value["policy"]
-    if "state" in value:
-        out["state"] = value["state"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutAuthPolicyResponse:
     out: PutAuthPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policy") is not None:

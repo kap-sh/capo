@@ -17,18 +17,6 @@ class ListAccountPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccountPermissionsResponse) -> dict:
-    out: dict = {}
-    import capo_inspector2.types.permissions
-
-    out["permissions"] = capo_inspector2.types.permissions.serialize_json(
-        value["permissions"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAccountPermissionsResponse:
     out: ListAccountPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("permissions") is not None:

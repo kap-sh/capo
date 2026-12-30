@@ -16,13 +16,6 @@ class ServiceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceSettings) -> dict:
-    out: dict = {}
-    if "explorer_enabling_role_arn" in value:
-        out["ExplorerEnablingRoleArn"] = value["explorer_enabling_role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceSettings:
     out: ServiceSettings = {}  # type: ignore[typeddict-item]
     if data.get("ExplorerEnablingRoleArn") is not None:

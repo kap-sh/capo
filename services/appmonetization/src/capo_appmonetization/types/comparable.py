@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_appmonetization.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_appmonetization.types.alternative_quality
     import capo_appmonetization.types.comparable_mechanism
@@ -105,50 +103,5 @@ def serialize_json(value: Comparable) -> dict:
 
         out["features"] = capo_appmonetization.types.feature_score_map.serialize_json(
             value["features"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> Comparable:
-    out: Comparable = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("url") is not None:
-        out["url"] = data["url"]
-    else:
-        out["url"] = ""
-    if data.get("mechanism") is not None:
-        import capo_appmonetization.types.comparable_mechanism
-
-        out["mechanism"] = (
-            capo_appmonetization.types.comparable_mechanism.deserialize_json(
-                data["mechanism"]
-            )
-        )
-    else:
-        import typing
-
-        out["mechanism"] = typing.cast(
-            "capo_appmonetization.types.comparable_mechanism.ComparableMechanism", ""
-        )
-    if data.get("price") is not None:
-        import capo_appmonetization.types.price
-
-        out["price"] = capo_appmonetization.types.price.deserialize_json(data["price"])
-    else:
-        raise DeserializationError("Comparable.price required")
-    if data.get("cap") is not None:
-        out["cap"] = float(data["cap"])
-    if data.get("includedUnits") is not None:
-        out["included_units"] = float(data["includedUnits"])
-    if data.get("overageRate") is not None:
-        out["overage_rate"] = float(data["overageRate"])
-    if data.get("quality") is not None:
-        out["quality"] = float(data["quality"])
-    if data.get("features") is not None:
-        import capo_appmonetization.types.feature_score_map
-
-        out["features"] = capo_appmonetization.types.feature_score_map.deserialize_json(
-            data["features"]
         )
     return out

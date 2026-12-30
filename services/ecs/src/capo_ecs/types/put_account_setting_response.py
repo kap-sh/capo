@@ -14,15 +14,6 @@ class PutAccountSettingResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAccountSettingResponse) -> dict:
-    out: dict = {}
-    if "setting" in value:
-        import capo_ecs.types.setting
-
-        out["setting"] = capo_ecs.types.setting.serialize_aws_json_1_1(value["setting"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutAccountSettingResponse:
     out: PutAccountSettingResponse = {}  # type: ignore[typeddict-item]
     if data.get("setting") is not None:

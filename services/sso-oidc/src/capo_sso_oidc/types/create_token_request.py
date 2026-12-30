@@ -60,37 +60,6 @@ def serialize_json(value: CreateTokenRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateTokenRequest:
-    out: CreateTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("clientSecret") is not None:
-        out["client_secret"] = data["clientSecret"]
-    else:
-        out["client_secret"] = ""
-    if data.get("grantType") is not None:
-        out["grant_type"] = data["grantType"]
-    else:
-        out["grant_type"] = ""
-    if data.get("deviceCode") is not None:
-        out["device_code"] = data["deviceCode"]
-    if data.get("code") is not None:
-        out["code"] = data["code"]
-    if data.get("refreshToken") is not None:
-        out["refresh_token"] = data["refreshToken"]
-    if data.get("scope") is not None:
-        import capo_sso_oidc.types.scopes
-
-        out["scope"] = capo_sso_oidc.types.scopes.deserialize_json(data["scope"])
-    if data.get("redirectUri") is not None:
-        out["redirect_uri"] = data["redirectUri"]
-    if data.get("codeVerifier") is not None:
-        out["code_verifier"] = data["codeVerifier"]
-    return out
-
-
 def redact_sensitive(value: CreateTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:

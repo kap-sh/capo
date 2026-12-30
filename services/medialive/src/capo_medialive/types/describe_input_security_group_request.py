@@ -17,12 +17,3 @@ class DescribeInputSecurityGroupRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeInputSecurityGroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeInputSecurityGroupRequest:
-    out: DescribeInputSecurityGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InputSecurityGroupId") is not None:
-        out["input_security_group_id"] = data["InputSecurityGroupId"]
-    else:
-        out["input_security_group_id"] = ""
-    return out

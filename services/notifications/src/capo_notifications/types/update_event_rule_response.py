@@ -22,20 +22,6 @@ class UpdateEventRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEventRuleResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["notificationConfigurationArn"] = value["notification_configuration_arn"]
-    import capo_notifications.types.status_summary_by_region
-
-    out["statusSummaryByRegion"] = (
-        capo_notifications.types.status_summary_by_region.serialize_json(
-            value["status_summary_by_region"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateEventRuleResponse:
     out: UpdateEventRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

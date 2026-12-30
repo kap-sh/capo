@@ -17,15 +17,6 @@ class ResourceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceDescription) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    if "properties" in value:
-        out["Properties"] = value["properties"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResourceDescription:
     out: ResourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:

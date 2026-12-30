@@ -26,18 +26,3 @@ def serialize_json(value: CreateBillOfMaterialsImportJobRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateBillOfMaterialsImportJobRequest:
-    out: CreateBillOfMaterialsImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instanceId") is not None:
-        out["instance_id"] = data["instanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("s3uri") is not None:
-        out["s3uri"] = data["s3uri"]
-    else:
-        out["s3uri"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

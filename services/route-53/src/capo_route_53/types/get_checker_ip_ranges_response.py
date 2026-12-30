@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.checker_ip_ranges
@@ -16,15 +16,6 @@ class GetCheckerIpRangesResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetCheckerIpRangesResponse, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.checker_ip_ranges
-
-    capo_route_53.types.checker_ip_ranges.serialize_xml(
-        value["checker_ip_ranges"], el, "CheckerIpRanges"
-    )
-
-
 def deserialize_xml(el: Element) -> GetCheckerIpRangesResponse:
     out: GetCheckerIpRangesResponse = {}  # type: ignore[typeddict-item]
     child_checker_ip_ranges = el.find("CheckerIpRanges")

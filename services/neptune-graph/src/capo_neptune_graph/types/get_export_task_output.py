@@ -44,48 +44,6 @@ class GetExportTaskOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetExportTaskOutput) -> dict:
-    out: dict = {}
-    out["graphId"] = value["graph_id"]
-    out["roleArn"] = value["role_arn"]
-    out["taskId"] = value["task_id"]
-    import capo_neptune_graph.types.export_task_status
-
-    out["status"] = capo_neptune_graph.types.export_task_status.serialize_json(
-        value["status"]
-    )
-    import capo_neptune_graph.types.export_format
-
-    out["format"] = capo_neptune_graph.types.export_format.serialize_json(
-        value["format"]
-    )
-    out["destination"] = value["destination"]
-    out["kmsKeyIdentifier"] = value["kms_key_identifier"]
-    if "parquet_type" in value:
-        import capo_neptune_graph.types.parquet_type
-
-        out["parquetType"] = capo_neptune_graph.types.parquet_type.serialize_json(
-            value["parquet_type"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "export_task_details" in value:
-        import capo_neptune_graph.types.export_task_details
-
-        out["exportTaskDetails"] = (
-            capo_neptune_graph.types.export_task_details.serialize_json(
-                value["export_task_details"]
-            )
-        )
-    if "export_filter" in value:
-        import capo_neptune_graph.types.export_filter
-
-        out["exportFilter"] = capo_neptune_graph.types.export_filter.serialize_json(
-            value["export_filter"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetExportTaskOutput:
     out: GetExportTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("graphId") is not None:

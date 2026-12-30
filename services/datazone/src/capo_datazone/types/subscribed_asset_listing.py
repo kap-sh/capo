@@ -34,39 +34,6 @@ class SubscribedAssetListing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscribedAssetListing) -> dict:
-    out: dict = {}
-    if "entity_id" in value:
-        out["entityId"] = value["entity_id"]
-    if "entity_revision" in value:
-        out["entityRevision"] = value["entity_revision"]
-    if "entity_type" in value:
-        out["entityType"] = value["entity_type"]
-    if "forms" in value:
-        out["forms"] = value["forms"]
-    if "glossary_terms" in value:
-        import capo_datazone.types.detailed_glossary_terms
-
-        out["glossaryTerms"] = (
-            capo_datazone.types.detailed_glossary_terms.serialize_json(
-                value["glossary_terms"]
-            )
-        )
-    if "asset_scope" in value:
-        import capo_datazone.types.asset_scope
-
-        out["assetScope"] = capo_datazone.types.asset_scope.serialize_json(
-            value["asset_scope"]
-        )
-    if "permissions" in value:
-        import capo_datazone.types.permissions
-
-        out["permissions"] = capo_datazone.types.permissions.serialize_json(
-            value["permissions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SubscribedAssetListing:
     out: SubscribedAssetListing = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:

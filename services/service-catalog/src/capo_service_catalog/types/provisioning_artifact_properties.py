@@ -60,35 +60,6 @@ def serialize_aws_json_1_1(value: ProvisioningArtifactProperties) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactProperties:
-    out: ProvisioningArtifactProperties = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Info") is not None:
-        import capo_service_catalog.types.provisioning_artifact_info
-
-        out["info"] = (
-            capo_service_catalog.types.provisioning_artifact_info.deserialize_aws_json_1_1(
-                data["Info"]
-            )
-        )
-    if data.get("Type") is not None:
-        import capo_service_catalog.types.provisioning_artifact_type
-
-        out["type"] = (
-            capo_service_catalog.types.provisioning_artifact_type.deserialize_aws_json_1_1(
-                data["Type"]
-            )
-        )
-    if data.get("DisableTemplateValidation") is not None:
-        out["disable_template_validation"] = data["DisableTemplateValidation"]
-    else:
-        out["disable_template_validation"] = False
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ProvisioningArtifactProperties) -> dict:
     out: dict = {}
@@ -113,33 +84,4 @@ def serialize_cbor(value: ProvisioningArtifactProperties) -> dict:
             )
         )
     out["DisableTemplateValidation"] = value.get("disable_template_validation", False)
-    return out
-
-
-def deserialize_cbor(data: dict) -> ProvisioningArtifactProperties:
-    out: ProvisioningArtifactProperties = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Info") is not None:
-        import capo_service_catalog.types.provisioning_artifact_info
-
-        out["info"] = (
-            capo_service_catalog.types.provisioning_artifact_info.deserialize_cbor(
-                data["Info"]
-            )
-        )
-    if data.get("Type") is not None:
-        import capo_service_catalog.types.provisioning_artifact_type
-
-        out["type"] = (
-            capo_service_catalog.types.provisioning_artifact_type.deserialize_cbor(
-                data["Type"]
-            )
-        )
-    if data.get("DisableTemplateValidation") is not None:
-        out["disable_template_validation"] = data["DisableTemplateValidation"]
-    else:
-        out["disable_template_validation"] = False
     return out

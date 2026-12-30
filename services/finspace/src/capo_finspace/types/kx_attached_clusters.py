@@ -11,15 +11,6 @@ KxAttachedClusters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxAttachedClusters) -> list:
-    import capo_finspace.types.kx_attached_cluster
-
-    out: list = []
-    for item in value:
-        out.append(capo_finspace.types.kx_attached_cluster.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> KxAttachedClusters:
     import capo_finspace.types.kx_attached_cluster
 

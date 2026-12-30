@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cleanroomsml.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cleanroomsml.types.audience_generation_job_data_source
     import capo_cleanroomsml.types.configured_audience_model_arn
@@ -56,41 +54,6 @@ def serialize_json(value: StartAudienceGenerationJobRequest) -> dict:
         import capo_cleanroomsml.types.tag_map
 
         out["tags"] = capo_cleanroomsml.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> StartAudienceGenerationJobRequest:
-    out: StartAudienceGenerationJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("configuredAudienceModelArn") is not None:
-        out["configured_audience_model_arn"] = data["configuredAudienceModelArn"]
-    else:
-        out["configured_audience_model_arn"] = ""
-    if data.get("seedAudience") is not None:
-        import capo_cleanroomsml.types.audience_generation_job_data_source
-
-        out["seed_audience"] = (
-            capo_cleanroomsml.types.audience_generation_job_data_source.deserialize_json(
-                data["seedAudience"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartAudienceGenerationJobRequest.seed_audience required"
-        )
-    if data.get("includeSeedInOutput") is not None:
-        out["include_seed_in_output"] = data["includeSeedInOutput"]
-    if data.get("collaborationId") is not None:
-        out["collaboration_id"] = data["collaborationId"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_cleanroomsml.types.tag_map
-
-        out["tags"] = capo_cleanroomsml.types.tag_map.deserialize_json(data["tags"])
     return out
 
 

@@ -28,25 +28,6 @@ class ListTopicRefreshSchedulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTopicRefreshSchedulesResponse) -> dict:
-    out: dict = {}
-    if "topic_id" in value:
-        out["TopicId"] = value["topic_id"]
-    if "topic_arn" in value:
-        out["TopicArn"] = value["topic_arn"]
-    if "refresh_schedules" in value:
-        import capo_quicksight.types.topic_refresh_schedule_summaries
-
-        out["RefreshSchedules"] = (
-            capo_quicksight.types.topic_refresh_schedule_summaries.serialize_json(
-                value["refresh_schedules"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTopicRefreshSchedulesResponse:
     out: ListTopicRefreshSchedulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TopicId") is not None:

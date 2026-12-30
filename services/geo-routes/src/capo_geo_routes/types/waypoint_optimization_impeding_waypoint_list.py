@@ -11,19 +11,6 @@ WaypointOptimizationImpedingWaypointList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationImpedingWaypointList) -> list:
-    import capo_geo_routes.types.waypoint_optimization_impeding_waypoint
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_geo_routes.types.waypoint_optimization_impeding_waypoint.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> WaypointOptimizationImpedingWaypointList:
     import capo_geo_routes.types.waypoint_optimization_impeding_waypoint
 

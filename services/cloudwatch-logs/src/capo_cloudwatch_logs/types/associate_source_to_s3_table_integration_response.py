@@ -16,13 +16,6 @@ class AssociateSourceToS3TableIntegrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateSourceToS3TableIntegrationResponse) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["identifier"] = value["identifier"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociateSourceToS3TableIntegrationResponse:
     out: AssociateSourceToS3TableIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:

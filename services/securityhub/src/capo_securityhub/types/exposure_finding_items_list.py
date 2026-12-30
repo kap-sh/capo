@@ -11,15 +11,6 @@ ExposureFindingItemsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExposureFindingItemsList) -> list:
-    import capo_securityhub.types.exposure_finding
-
-    out: list = []
-    for item in value:
-        out.append(capo_securityhub.types.exposure_finding.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ExposureFindingItemsList:
     import capo_securityhub.types.exposure_finding
 

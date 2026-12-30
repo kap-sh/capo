@@ -28,23 +28,6 @@ def serialize_cbor(value: SqlQuery) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> SqlQuery:
-    out: SqlQuery = {}  # type: ignore[typeddict-item]
-    if data.get("statement") is not None:
-        out["statement"] = data["statement"]
-    else:
-        out["statement"] = ""
-    if data.get("tables") is not None:
-        import capo_context.types.sql_table_reference_list
-
-        out["tables"] = capo_context.types.sql_table_reference_list.deserialize_cbor(
-            data["tables"]
-        )
-    else:
-        out["tables"] = []
-    return out
-
-
 def redact_sensitive(value: SqlQuery) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "statement" in value:

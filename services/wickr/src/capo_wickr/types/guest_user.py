@@ -18,14 +18,6 @@ class GuestUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuestUser) -> dict:
-    out: dict = {}
-    out["billingPeriod"] = value["billing_period"]
-    out["username"] = value["username"]
-    out["usernameHash"] = value["username_hash"]
-    return out
-
-
 def deserialize_json(data: dict) -> GuestUser:
     out: GuestUser = {}  # type: ignore[typeddict-item]
     if data.get("billingPeriod") is not None:

@@ -27,29 +27,6 @@ class FleetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FleetSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["signalCatalogArn"] = value["signal_catalog_arn"]
-    import capo_iotfleetwise.types.timestamp
-
-    out["creationTime"] = capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-        value["creation_time"]
-    )
-    if "last_modification_time" in value:
-        import capo_iotfleetwise.types.timestamp
-
-        out["lastModificationTime"] = (
-            capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-                value["last_modification_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FleetSummary:
     out: FleetSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

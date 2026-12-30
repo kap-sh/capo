@@ -19,21 +19,6 @@ class ListClusterExtensionVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListClusterExtensionVersionsResponse) -> dict:
-    out: dict = {}
-    if "extension_versions" in value:
-        import capo_sagemaker.types.extension_version_summaries
-
-        out["ExtensionVersions"] = (
-            capo_sagemaker.types.extension_version_summaries.serialize_aws_json_1_1(
-                value["extension_versions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListClusterExtensionVersionsResponse:
     out: ListClusterExtensionVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExtensionVersions") is not None:

@@ -34,24 +34,3 @@ def serialize_json(value: Vpc) -> dict:
         value["subnets"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> Vpc:
-    out: Vpc = {}  # type: ignore[typeddict-item]
-    if data.get("securityGroups") is not None:
-        import capo_kafkaconnect.types.__list_of__string
-
-        out["security_groups"] = (
-            capo_kafkaconnect.types.__list_of__string.deserialize_json(
-                data["securityGroups"]
-            )
-        )
-    if data.get("subnets") is not None:
-        import capo_kafkaconnect.types.__list_of__string
-
-        out["subnets"] = capo_kafkaconnect.types.__list_of__string.deserialize_json(
-            data["subnets"]
-        )
-    else:
-        out["subnets"] = []
-    return out

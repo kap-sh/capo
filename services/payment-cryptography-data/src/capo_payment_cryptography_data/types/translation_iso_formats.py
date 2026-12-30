@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_payment_cryptography_data.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_payment_cryptography_data.types._unknown import UnknownUnionMember
@@ -94,56 +93,6 @@ def serialize_json(value: TranslationIsoFormats) -> dict:
         }
     else:
         raise SerializationError("TranslationIsoFormats: no variant present")
-
-
-def deserialize_json(data: dict) -> TranslationIsoFormats:
-    if data.get("IsoFormat0") is not None:
-        import capo_payment_cryptography_data.types.translation_pin_data_iso_format034
-
-        return {
-            "IsoFormat0": capo_payment_cryptography_data.types.translation_pin_data_iso_format034.deserialize_json(
-                data["IsoFormat0"]
-            )
-        }
-    elif data.get("IsoFormat1") is not None:
-        import capo_payment_cryptography_data.types.translation_pin_data_iso_format1
-
-        return {
-            "IsoFormat1": capo_payment_cryptography_data.types.translation_pin_data_iso_format1.deserialize_json(
-                data["IsoFormat1"]
-            )
-        }
-    elif data.get("IsoFormat3") is not None:
-        import capo_payment_cryptography_data.types.translation_pin_data_iso_format034
-
-        return {
-            "IsoFormat3": capo_payment_cryptography_data.types.translation_pin_data_iso_format034.deserialize_json(
-                data["IsoFormat3"]
-            )
-        }
-    elif data.get("IsoFormat4") is not None:
-        import capo_payment_cryptography_data.types.translation_pin_data_iso_format034
-
-        return {
-            "IsoFormat4": capo_payment_cryptography_data.types.translation_pin_data_iso_format034.deserialize_json(
-                data["IsoFormat4"]
-            )
-        }
-    elif data.get("As2805Format0") is not None:
-        import capo_payment_cryptography_data.types.translation_pin_data_as2805_format0
-
-        return {
-            "As2805Format0": capo_payment_cryptography_data.types.translation_pin_data_as2805_format0.deserialize_json(
-                data["As2805Format0"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("TranslationIsoFormats: no recognized variant key")
 
 
 def redact_sensitive(value: TranslationIsoFormats) -> dict[str, Any]:

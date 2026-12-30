@@ -29,35 +29,6 @@ class GroupingStatusesItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupingStatusesItem) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "action" in value:
-        import capo_resource_groups.types.grouping_type
-
-        out["Action"] = capo_resource_groups.types.grouping_type.serialize_json(
-            value["action"]
-        )
-    if "status" in value:
-        import capo_resource_groups.types.grouping_status
-
-        out["Status"] = capo_resource_groups.types.grouping_status.serialize_json(
-            value["status"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "updated_at" in value:
-        import capo_resource_groups.types.timestamp
-
-        out["UpdatedAt"] = capo_resource_groups.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GroupingStatusesItem:
     out: GroupingStatusesItem = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

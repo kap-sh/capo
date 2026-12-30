@@ -16,15 +16,6 @@ class PendingLogs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PendingLogs) -> dict:
-    out: dict = {}
-    if "audit" in value:
-        out["audit"] = value["audit"]
-    if "general" in value:
-        out["general"] = value["general"]
-    return out
-
-
 def deserialize_json(data: dict) -> PendingLogs:
     out: PendingLogs = {}  # type: ignore[typeddict-item]
     if data.get("audit") is not None:

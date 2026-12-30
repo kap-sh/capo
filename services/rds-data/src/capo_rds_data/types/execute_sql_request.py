@@ -34,24 +34,3 @@ def serialize_json(value: ExecuteSqlRequest) -> dict:
     if "schema" in value:
         out["schema"] = value["schema"]
     return out
-
-
-def deserialize_json(data: dict) -> ExecuteSqlRequest:
-    out: ExecuteSqlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("dbClusterOrInstanceArn") is not None:
-        out["db_cluster_or_instance_arn"] = data["dbClusterOrInstanceArn"]
-    else:
-        out["db_cluster_or_instance_arn"] = ""
-    if data.get("awsSecretStoreArn") is not None:
-        out["aws_secret_store_arn"] = data["awsSecretStoreArn"]
-    else:
-        out["aws_secret_store_arn"] = ""
-    if data.get("sqlStatements") is not None:
-        out["sql_statements"] = data["sqlStatements"]
-    else:
-        out["sql_statements"] = ""
-    if data.get("database") is not None:
-        out["database"] = data["database"]
-    if data.get("schema") is not None:
-        out["schema"] = data["schema"]
-    return out

@@ -17,13 +17,6 @@ class DeleteFlowAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteFlowAliasResponse) -> dict:
-    out: dict = {}
-    out["flowId"] = value["flow_id"]
-    out["id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteFlowAliasResponse:
     out: DeleteFlowAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowId") is not None:

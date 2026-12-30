@@ -32,33 +32,6 @@ class CreateKxEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKxEnvironmentResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        import capo_finspace.types.environment_status
-
-        out["status"] = capo_finspace.types.environment_status.serialize_json(
-            value["status"]
-        )
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "environment_arn" in value:
-        out["environmentArn"] = value["environment_arn"]
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    if "creation_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["creationTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["creation_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateKxEnvironmentResponse:
     out: CreateKxEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

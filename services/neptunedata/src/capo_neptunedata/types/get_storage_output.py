@@ -33,55 +33,6 @@ class GetStorageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStorageOutput) -> dict:
-    out: dict = {}
-    if "total_storage_bytes_used" in value:
-        out["totalStorageBytesUsed"] = value["total_storage_bytes_used"]
-    if "quads" in value:
-        import capo_neptunedata.types.quads_indexes_info
-
-        out["quads"] = capo_neptunedata.types.quads_indexes_info.serialize_json(
-            value["quads"]
-        )
-    if "dictionaries" in value:
-        import capo_neptunedata.types.dictionaries_info
-
-        out["dictionaries"] = capo_neptunedata.types.dictionaries_info.serialize_json(
-            value["dictionaries"]
-        )
-    if "undo_logs" in value:
-        import capo_neptunedata.types.undo_logs_metrics
-
-        out["undoLogs"] = capo_neptunedata.types.undo_logs_metrics.serialize_json(
-            value["undo_logs"]
-        )
-    if "streams" in value:
-        import capo_neptunedata.types.storage_metrics
-
-        out["streams"] = capo_neptunedata.types.storage_metrics.serialize_json(
-            value["streams"]
-        )
-    if "dfe_statistics" in value:
-        import capo_neptunedata.types.storage_metrics
-
-        out["dfeStatistics"] = capo_neptunedata.types.storage_metrics.serialize_json(
-            value["dfe_statistics"]
-        )
-    if "schema" in value:
-        import capo_neptunedata.types.storage_metrics
-
-        out["schema"] = capo_neptunedata.types.storage_metrics.serialize_json(
-            value["schema"]
-        )
-    if "internals" in value:
-        import capo_neptunedata.types.storage_metrics
-
-        out["internals"] = capo_neptunedata.types.storage_metrics.serialize_json(
-            value["internals"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetStorageOutput:
     out: GetStorageOutput = {}  # type: ignore[typeddict-item]
     if data.get("totalStorageBytesUsed") is not None:

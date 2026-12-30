@@ -17,19 +17,6 @@ class ListAliasesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAliasesOutput) -> dict:
-    out: dict = {}
-    if "aliases" in value:
-        import capo_gamelift.types.alias_list
-
-        out["Aliases"] = capo_gamelift.types.alias_list.serialize_aws_json_1_1(
-            value["aliases"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAliasesOutput:
     out: ListAliasesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Aliases") is not None:
@@ -44,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListAliasesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAliasesOutput) -> dict:
-    out: dict = {}
-    if "aliases" in value:
-        import capo_gamelift.types.alias_list
-
-        out["Aliases"] = capo_gamelift.types.alias_list.serialize_cbor(value["aliases"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAliasesOutput:
     out: ListAliasesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Aliases") is not None:

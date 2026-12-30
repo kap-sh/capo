@@ -17,12 +17,3 @@ class DeleteAppRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAppRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAppRequest:
-    out: DeleteAppRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    return out

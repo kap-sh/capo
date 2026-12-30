@@ -16,21 +16,6 @@ class CalculatedLifecycle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculatedLifecycle) -> dict:
-    out: dict = {}
-    if "move_to_cold_storage_at" in value:
-        import capo_backup.types.timestamp
-
-        out["MoveToColdStorageAt"] = capo_backup.types.timestamp.serialize_json(
-            value["move_to_cold_storage_at"]
-        )
-    if "delete_at" in value:
-        import capo_backup.types.timestamp
-
-        out["DeleteAt"] = capo_backup.types.timestamp.serialize_json(value["delete_at"])
-    return out
-
-
 def deserialize_json(data: dict) -> CalculatedLifecycle:
     out: CalculatedLifecycle = {}  # type: ignore[typeddict-item]
     if data.get("MoveToColdStorageAt") is not None:

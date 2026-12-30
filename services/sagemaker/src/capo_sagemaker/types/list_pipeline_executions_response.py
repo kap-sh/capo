@@ -19,21 +19,6 @@ class ListPipelineExecutionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPipelineExecutionsResponse) -> dict:
-    out: dict = {}
-    if "pipeline_execution_summaries" in value:
-        import capo_sagemaker.types.pipeline_execution_summary_list
-
-        out["PipelineExecutionSummaries"] = (
-            capo_sagemaker.types.pipeline_execution_summary_list.serialize_aws_json_1_1(
-                value["pipeline_execution_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPipelineExecutionsResponse:
     out: ListPipelineExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PipelineExecutionSummaries") is not None:

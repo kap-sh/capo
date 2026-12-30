@@ -61,41 +61,6 @@ def serialize_json(value: CreateGlossaryInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateGlossaryInput:
-    out: CreateGlossaryInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("owningProjectIdentifier") is not None:
-        out["owning_project_identifier"] = data["owningProjectIdentifier"]
-    else:
-        out["owning_project_identifier"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("status") is not None:
-        import capo_datazone.types.glossary_status
-
-        out["status"] = capo_datazone.types.glossary_status.deserialize_json(
-            data["status"]
-        )
-    if data.get("usageRestrictions") is not None:
-        import capo_datazone.types.glossary_usage_restrictions
-
-        out["usage_restrictions"] = (
-            capo_datazone.types.glossary_usage_restrictions.deserialize_json(
-                data["usageRestrictions"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateGlossaryInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

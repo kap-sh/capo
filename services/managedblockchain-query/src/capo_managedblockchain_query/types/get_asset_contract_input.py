@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_managedblockchain_query.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_managedblockchain_query.types.contract_identifier
 
@@ -27,19 +25,4 @@ def serialize_json(value: GetAssetContractInput) -> dict:
             value["contract_identifier"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> GetAssetContractInput:
-    out: GetAssetContractInput = {}  # type: ignore[typeddict-item]
-    if data.get("contractIdentifier") is not None:
-        import capo_managedblockchain_query.types.contract_identifier
-
-        out["contract_identifier"] = (
-            capo_managedblockchain_query.types.contract_identifier.deserialize_json(
-                data["contractIdentifier"]
-            )
-        )
-    else:
-        raise DeserializationError("GetAssetContractInput.contract_identifier required")
     return out

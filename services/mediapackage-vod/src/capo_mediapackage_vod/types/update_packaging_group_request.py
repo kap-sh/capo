@@ -27,20 +27,3 @@ def serialize_json(value: UpdatePackagingGroupRequest) -> dict:
             value["authorization"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePackagingGroupRequest:
-    out: UpdatePackagingGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("authorization") is not None:
-        import capo_mediapackage_vod.types.authorization
-
-        out["authorization"] = (
-            capo_mediapackage_vod.types.authorization.deserialize_json(
-                data["authorization"]
-            )
-        )
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    return out

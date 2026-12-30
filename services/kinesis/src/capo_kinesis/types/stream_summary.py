@@ -27,34 +27,6 @@ class StreamSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamSummary) -> dict:
-    out: dict = {}
-    out["StreamName"] = value["stream_name"]
-    out["StreamARN"] = value["stream_arn"]
-    import capo_kinesis.types.stream_status
-
-    out["StreamStatus"] = capo_kinesis.types.stream_status.serialize_aws_json_1_1(
-        value["stream_status"]
-    )
-    if "stream_mode_details" in value:
-        import capo_kinesis.types.stream_mode_details
-
-        out["StreamModeDetails"] = (
-            capo_kinesis.types.stream_mode_details.serialize_aws_json_1_1(
-                value["stream_mode_details"]
-            )
-        )
-    if "stream_creation_timestamp" in value:
-        import capo_kinesis.types.timestamp
-
-        out["StreamCreationTimestamp"] = (
-            capo_kinesis.types.timestamp.serialize_aws_json_1_1(
-                value["stream_creation_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StreamSummary:
     out: StreamSummary = {}  # type: ignore[typeddict-item]
     if data.get("StreamName") is not None:

@@ -18,12 +18,3 @@ def serialize_json(value: WindowsConfiguration) -> dict:
     out: dict = {}
     out["imageIndex"] = value["image_index"]
     return out
-
-
-def deserialize_json(data: dict) -> WindowsConfiguration:
-    out: WindowsConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("imageIndex") is not None:
-        out["image_index"] = data["imageIndex"]
-    else:
-        out["image_index"] = 0
-    return out

@@ -26,12 +26,3 @@ def serialize_aws_json_1_1(value: DeleteBackupRequest) -> dict:
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteBackupRequest:
-    out: DeleteBackupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BackupId") is not None:
-        out["backup_id"] = data["BackupId"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

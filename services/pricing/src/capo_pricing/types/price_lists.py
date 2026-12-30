@@ -9,15 +9,6 @@ PriceLists: TypeAlias = list["capo_pricing.types.price_list.PriceList"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PriceLists) -> list:
-    import capo_pricing.types.price_list
-
-    out: list = []
-    for item in value:
-        out.append(capo_pricing.types.price_list.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> PriceLists:
     import capo_pricing.types.price_list
 

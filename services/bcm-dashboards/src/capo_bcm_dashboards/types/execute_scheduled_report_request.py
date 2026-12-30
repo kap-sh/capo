@@ -27,16 +27,3 @@ def serialize_aws_json_1_0(value: ExecuteScheduledReportRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ExecuteScheduledReportRequest:
-    out: ExecuteScheduledReportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

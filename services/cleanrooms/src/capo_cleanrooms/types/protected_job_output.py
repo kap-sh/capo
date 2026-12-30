@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cleanrooms.errors import DeserializationError, SerializationError
+from capo_cleanrooms.errors import DeserializationError
 from capo_cleanrooms.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -26,31 +26,6 @@ ProtectedJobOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedJobOutput) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ProtectedJobOutput: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "s3" in value:
-        import capo_cleanrooms.types.protected_job_s3_output
-
-        return {
-            "s3": capo_cleanrooms.types.protected_job_s3_output.serialize_json(
-                value["s3"]
-            )
-        }
-    elif "memberList" in value:
-        import capo_cleanrooms.types.protected_job_member_output_list
-
-        return {
-            "memberList": capo_cleanrooms.types.protected_job_member_output_list.serialize_json(
-                value["memberList"]
-            )
-        }
-    else:
-        raise SerializationError("ProtectedJobOutput: no variant present")
-
-
 def deserialize_json(data: dict) -> ProtectedJobOutput:
     if data.get("s3") is not None:
         import capo_cleanrooms.types.protected_job_s3_output

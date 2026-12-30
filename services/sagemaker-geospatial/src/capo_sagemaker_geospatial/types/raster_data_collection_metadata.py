@@ -29,28 +29,6 @@ class RasterDataCollectionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RasterDataCollectionMetadata) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Arn"] = value["arn"]
-    out["Type"] = value["type"]
-    out["Description"] = value["description"]
-    if "description_page_url" in value:
-        out["DescriptionPageUrl"] = value["description_page_url"]
-    import capo_sagemaker_geospatial.types.filter_list
-
-    out["SupportedFilters"] = (
-        capo_sagemaker_geospatial.types.filter_list.serialize_json(
-            value["supported_filters"]
-        )
-    )
-    if "tags" in value:
-        import capo_sagemaker_geospatial.types.tags
-
-        out["Tags"] = capo_sagemaker_geospatial.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> RasterDataCollectionMetadata:
     out: RasterDataCollectionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -15,17 +15,6 @@ class GetChannelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChannelsResponse) -> dict:
-    out: dict = {}
-    if "channels_response" in value:
-        import capo_pinpoint.types.channels_response
-
-        out["ChannelsResponse"] = capo_pinpoint.types.channels_response.serialize_json(
-            value["channels_response"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetChannelsResponse:
     out: GetChannelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelsResponse") is not None:

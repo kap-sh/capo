@@ -9,15 +9,6 @@ ResultList: TypeAlias = list["capo_transcribe_streaming.types.result.Result"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultList) -> list:
-    import capo_transcribe_streaming.types.result
-
-    out: list = []
-    for item in value:
-        out.append(capo_transcribe_streaming.types.result.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ResultList:
     import capo_transcribe_streaming.types.result
 

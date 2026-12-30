@@ -39,35 +39,6 @@ class CreateServiceNetworkVpcAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateServiceNetworkVpcAssociationResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "security_group_ids" in value:
-        import capo_vpc_lattice.types.security_group_list
-
-        out["securityGroupIds"] = (
-            capo_vpc_lattice.types.security_group_list.serialize_json(
-                value["security_group_ids"]
-            )
-        )
-    if "private_dns_enabled" in value:
-        out["privateDnsEnabled"] = value["private_dns_enabled"]
-    if "dns_options" in value:
-        import capo_vpc_lattice.types.dns_options
-
-        out["dnsOptions"] = capo_vpc_lattice.types.dns_options.serialize_json(
-            value["dns_options"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateServiceNetworkVpcAssociationResponse:
     out: CreateServiceNetworkVpcAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

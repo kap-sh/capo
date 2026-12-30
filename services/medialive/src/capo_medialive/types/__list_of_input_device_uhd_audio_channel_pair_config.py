@@ -11,19 +11,6 @@ __listOfInputDeviceUhdAudioChannelPairConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfInputDeviceUhdAudioChannelPairConfig) -> list:
-    import capo_medialive.types.input_device_uhd_audio_channel_pair_config
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_medialive.types.input_device_uhd_audio_channel_pair_config.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> __listOfInputDeviceUhdAudioChannelPairConfig:
     import capo_medialive.types.input_device_uhd_audio_channel_pair_config
 

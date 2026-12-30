@@ -34,49 +34,6 @@ class GetVehicleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetVehicleResponse) -> dict:
-    out: dict = {}
-    if "vehicle_name" in value:
-        out["vehicleName"] = value["vehicle_name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "model_manifest_arn" in value:
-        out["modelManifestArn"] = value["model_manifest_arn"]
-    if "decoder_manifest_arn" in value:
-        out["decoderManifestArn"] = value["decoder_manifest_arn"]
-    if "attributes" in value:
-        import capo_iotfleetwise.types.attributes_map
-
-        out["attributes"] = (
-            capo_iotfleetwise.types.attributes_map.serialize_aws_json_1_0(
-                value["attributes"]
-            )
-        )
-    if "state_templates" in value:
-        import capo_iotfleetwise.types.state_template_associations
-
-        out["stateTemplates"] = (
-            capo_iotfleetwise.types.state_template_associations.serialize_aws_json_1_0(
-                value["state_templates"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_iotfleetwise.types.timestamp
-
-        out["creationTime"] = capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_iotfleetwise.types.timestamp
-
-        out["lastModificationTime"] = (
-            capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-                value["last_modification_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetVehicleResponse:
     out: GetVehicleResponse = {}  # type: ignore[typeddict-item]
     if data.get("vehicleName") is not None:

@@ -48,40 +48,6 @@ class BillScenarioUsageModificationItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillScenarioUsageModificationItem) -> dict:
-    out: dict = {}
-    out["serviceCode"] = value["service_code"]
-    out["usageType"] = value["usage_type"]
-    out["operation"] = value["operation"]
-    if "location" in value:
-        out["location"] = value["location"]
-    if "availability_zone" in value:
-        out["availabilityZone"] = value["availability_zone"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "group" in value:
-        out["group"] = value["group"]
-    if "usage_account_id" in value:
-        out["usageAccountId"] = value["usage_account_id"]
-    if "quantities" in value:
-        import capo_bcm_pricing_calculator.types.usage_quantities
-
-        out["quantities"] = (
-            capo_bcm_pricing_calculator.types.usage_quantities.serialize_aws_json_1_0(
-                value["quantities"]
-            )
-        )
-    if "historical_usage" in value:
-        import capo_bcm_pricing_calculator.types.historical_usage_entity
-
-        out["historicalUsage"] = (
-            capo_bcm_pricing_calculator.types.historical_usage_entity.serialize_aws_json_1_0(
-                value["historical_usage"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BillScenarioUsageModificationItem:
     out: BillScenarioUsageModificationItem = {}  # type: ignore[typeddict-item]
     if data.get("serviceCode") is not None:

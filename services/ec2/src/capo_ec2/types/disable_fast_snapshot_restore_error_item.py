@@ -21,24 +21,6 @@ class DisableFastSnapshotRestoreErrorItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DisableFastSnapshotRestoreErrorItem,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "snapshot_id" in value:
-        pairs.append((f"{key_prefix}SnapshotId", str(value["snapshot_id"])))
-    if "fast_snapshot_restore_state_errors" in value:
-        import capo_ec2.types.disable_fast_snapshot_restore_state_error_set
-
-        capo_ec2.types.disable_fast_snapshot_restore_state_error_set.serialize_ec2_query(
-            value["fast_snapshot_restore_state_errors"],
-            pairs,
-            f"{key_prefix}FastSnapshotRestoreStateErrorSet",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DisableFastSnapshotRestoreErrorItem:
     out: DisableFastSnapshotRestoreErrorItem = {}  # type: ignore[typeddict-item]
     child_snapshot_id = el.find("snapshotId")

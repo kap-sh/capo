@@ -9,13 +9,6 @@ class UpdateEnrollmentStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateEnrollmentStatusResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateEnrollmentStatusResponse:
     out: UpdateEnrollmentStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

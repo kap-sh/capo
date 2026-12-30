@@ -16,19 +16,6 @@ class WriteRecordsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WriteRecordsResponse) -> dict:
-    out: dict = {}
-    if "records_ingested" in value:
-        import capo_timestream_write.types.records_ingested
-
-        out["RecordsIngested"] = (
-            capo_timestream_write.types.records_ingested.serialize_aws_json_1_0(
-                value["records_ingested"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WriteRecordsResponse:
     out: WriteRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RecordsIngested") is not None:

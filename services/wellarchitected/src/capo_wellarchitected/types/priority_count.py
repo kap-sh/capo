@@ -16,17 +16,6 @@ class PriorityCount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PriorityCount) -> dict:
-    out: dict = {}
-    import capo_wellarchitected.types.priority
-
-    out["priority"] = capo_wellarchitected.types.priority.serialize_json(
-        value["priority"]
-    )
-    out["count"] = value["count"]
-    return out
-
-
 def deserialize_json(data: dict) -> PriorityCount:
     out: PriorityCount = {}  # type: ignore[typeddict-item]
     if data.get("priority") is not None:

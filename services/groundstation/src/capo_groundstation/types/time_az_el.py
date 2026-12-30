@@ -43,20 +43,3 @@ def serialize_json(value: TimeAzEl) -> dict:
         else value["el"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> TimeAzEl:
-    out: TimeAzEl = {}  # type: ignore[typeddict-item]
-    if data.get("dt") is not None:
-        out["dt"] = float(data["dt"])
-    else:
-        out["dt"] = 0.0
-    if data.get("az") is not None:
-        out["az"] = float(data["az"])
-    else:
-        out["az"] = 0.0
-    if data.get("el") is not None:
-        out["el"] = float(data["el"])
-    else:
-        out["el"] = 0.0
-    return out

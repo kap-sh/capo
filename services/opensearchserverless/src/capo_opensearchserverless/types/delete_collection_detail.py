@@ -27,19 +27,6 @@ class DeleteCollectionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteCollectionDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "deletion_protection" in value:
-        out["deletionProtection"] = value["deletion_protection"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteCollectionDetail:
     out: DeleteCollectionDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

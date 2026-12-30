@@ -11,15 +11,6 @@ AccessContributionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessContributionList) -> list:
-    import capo_lakeformation.types.access_contribution
-
-    out: list = []
-    for item in value:
-        out.append(capo_lakeformation.types.access_contribution.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AccessContributionList:
     import capo_lakeformation.types.access_contribution
 

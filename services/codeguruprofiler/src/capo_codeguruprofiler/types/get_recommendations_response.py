@@ -27,32 +27,6 @@ class GetRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecommendationsResponse) -> dict:
-    out: dict = {}
-    out["profilingGroupName"] = value["profiling_group_name"]
-    import capo_codeguruprofiler.types.timestamp
-
-    out["profileStartTime"] = capo_codeguruprofiler.types.timestamp.serialize_json(
-        value["profile_start_time"]
-    )
-    import capo_codeguruprofiler.types.timestamp
-
-    out["profileEndTime"] = capo_codeguruprofiler.types.timestamp.serialize_json(
-        value["profile_end_time"]
-    )
-    import capo_codeguruprofiler.types.recommendations
-
-    out["recommendations"] = capo_codeguruprofiler.types.recommendations.serialize_json(
-        value["recommendations"]
-    )
-    import capo_codeguruprofiler.types.anomalies
-
-    out["anomalies"] = capo_codeguruprofiler.types.anomalies.serialize_json(
-        value["anomalies"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRecommendationsResponse:
     out: GetRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("profilingGroupName") is not None:

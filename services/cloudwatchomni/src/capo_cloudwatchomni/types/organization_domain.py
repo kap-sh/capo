@@ -59,61 +59,6 @@ class OrganizationDomain(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationDomain) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["domainArn"] = value["domain_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    out["domainEndpointUrl"] = value["domain_endpoint_url"]
-    if "custom_endpoint_urls" in value:
-        import capo_cloudwatchomni.types.string_list
-
-        out["customEndpointUrls"] = (
-            capo_cloudwatchomni.types.string_list.serialize_cbor(
-                value["custom_endpoint_urls"]
-            )
-        )
-    out["organizationId"] = value["organization_id"]
-    out["ownerAccountId"] = value["owner_account_id"]
-    import capo_cloudwatchomni.types.identity_provider_list
-
-    out["identityProviders"] = (
-        capo_cloudwatchomni.types.identity_provider_list.serialize_cbor(
-            value["identity_providers"]
-        )
-    )
-    if "identity_provider_configuration" in value:
-        import capo_cloudwatchomni.types.identity_provider_configuration
-
-        out["identityProviderConfiguration"] = (
-            capo_cloudwatchomni.types.identity_provider_configuration.serialize_cbor(
-                value["identity_provider_configuration"]
-            )
-        )
-    if "identity_center_application_arn" in value:
-        out["identityCenterApplicationArn"] = value["identity_center_application_arn"]
-    out["region"] = value["region"]
-    import capo_cloudwatchomni.types.domain_status
-
-    out["status"] = capo_cloudwatchomni.types.domain_status.serialize_cbor(
-        value["status"]
-    )
-    if "domain_access_role_arn" in value:
-        out["domainAccessRoleArn"] = value["domain_access_role_arn"]
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> OrganizationDomain:
     out: OrganizationDomain = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

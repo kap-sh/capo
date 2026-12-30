@@ -22,25 +22,6 @@ class ExecuteGremlinQueryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteGremlinQueryOutput) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "status" in value:
-        import capo_neptunedata.types.gremlin_query_status_attributes
-
-        out["status"] = (
-            capo_neptunedata.types.gremlin_query_status_attributes.serialize_json(
-                value["status"]
-            )
-        )
-    if "result" in value:
-        out["result"] = value["result"]
-    if "meta" in value:
-        out["meta"] = value["meta"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExecuteGremlinQueryOutput:
     out: ExecuteGremlinQueryOutput = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

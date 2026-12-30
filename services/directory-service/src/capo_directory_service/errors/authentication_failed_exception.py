@@ -22,15 +22,6 @@ class AuthenticationFailedException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthenticationFailedException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AuthenticationFailedException_:
     out: AuthenticationFailedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -41,15 +32,6 @@ def deserialize_aws_json_1_1(data: dict) -> AuthenticationFailedException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AuthenticationFailedException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AuthenticationFailedException_:
     out: AuthenticationFailedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

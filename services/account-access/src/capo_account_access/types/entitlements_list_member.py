@@ -19,22 +19,6 @@ class EntitlementsListMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntitlementsListMember) -> dict:
-    out: dict = {}
-    out["entitlementId"] = value["entitlement_id"]
-    import capo_account_access.types.entitlement_summary
-
-    out["entitlement"] = capo_account_access.types.entitlement_summary.serialize_json(
-        value["entitlement"]
-    )
-    import capo_account_access.types.date_time
-
-    out["createdAt"] = capo_account_access.types.date_time.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> EntitlementsListMember:
     out: EntitlementsListMember = {}  # type: ignore[typeddict-item]
     if data.get("entitlementId") is not None:

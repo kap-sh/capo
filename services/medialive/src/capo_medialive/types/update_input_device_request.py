@@ -50,32 +50,3 @@ def serialize_json(value: UpdateInputDeviceRequest) -> dict:
     if "availability_zone" in value:
         out["availabilityZone"] = value["availability_zone"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateInputDeviceRequest:
-    out: UpdateInputDeviceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("hdDeviceSettings") is not None:
-        import capo_medialive.types.input_device_configurable_settings
-
-        out["hd_device_settings"] = (
-            capo_medialive.types.input_device_configurable_settings.deserialize_json(
-                data["hdDeviceSettings"]
-            )
-        )
-    if data.get("InputDeviceId") is not None:
-        out["input_device_id"] = data["InputDeviceId"]
-    else:
-        out["input_device_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("uhdDeviceSettings") is not None:
-        import capo_medialive.types.input_device_configurable_settings
-
-        out["uhd_device_settings"] = (
-            capo_medialive.types.input_device_configurable_settings.deserialize_json(
-                data["uhdDeviceSettings"]
-            )
-        )
-    if data.get("availabilityZone") is not None:
-        out["availability_zone"] = data["availabilityZone"]
-    return out

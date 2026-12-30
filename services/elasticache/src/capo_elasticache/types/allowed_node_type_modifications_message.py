@@ -22,28 +22,6 @@ class AllowedNodeTypeModificationsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AllowedNodeTypeModificationsMessage,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "scale_up_modifications" in value:
-        import capo_elasticache.types.node_type_list
-
-        capo_elasticache.types.node_type_list.serialize_query(
-            value["scale_up_modifications"], pairs, f"{key_prefix}ScaleUpModifications"
-        )
-    if "scale_down_modifications" in value:
-        import capo_elasticache.types.node_type_list
-
-        capo_elasticache.types.node_type_list.serialize_query(
-            value["scale_down_modifications"],
-            pairs,
-            f"{key_prefix}ScaleDownModifications",
-        )
-
-
 def deserialize_query(el: Element) -> AllowedNodeTypeModificationsMessage:
     out: AllowedNodeTypeModificationsMessage = {}  # type: ignore[typeddict-item]
     child_scale_up_modifications = el.find("ScaleUpModifications")

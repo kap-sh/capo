@@ -56,32 +56,3 @@ def serialize_json(value: CreateNetworkRequest) -> dict:
 
         out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateNetworkRequest:
-    out: CreateNetworkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ipPools") is not None:
-        import capo_medialive.types.__list_of_ip_pool_create_request
-
-        out["ip_pools"] = (
-            capo_medialive.types.__list_of_ip_pool_create_request.deserialize_json(
-                data["ipPools"]
-            )
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("requestId") is not None:
-        out["request_id"] = data["requestId"]
-    if data.get("routes") is not None:
-        import capo_medialive.types.__list_of_route_create_request
-
-        out["routes"] = (
-            capo_medialive.types.__list_of_route_create_request.deserialize_json(
-                data["routes"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_medialive.types.tags
-
-        out["tags"] = capo_medialive.types.tags.deserialize_json(data["tags"])
-    return out

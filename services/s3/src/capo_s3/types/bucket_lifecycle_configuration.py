@@ -23,14 +23,3 @@ def serialize_xml(
     import capo_s3.types.lifecycle_rules
 
     capo_s3.types.lifecycle_rules.serialize_xml_flat(value["rules"], el, "Rule")
-
-
-def deserialize_xml(el: Element) -> BucketLifecycleConfiguration:
-    out: BucketLifecycleConfiguration = {}  # type: ignore[typeddict-item]
-    if el.find("Rule") is not None:
-        import capo_s3.types.lifecycle_rules
-
-        out["rules"] = capo_s3.types.lifecycle_rules.deserialize_xml_flat(el, "Rule")
-    else:
-        out["rules"] = []
-    return out

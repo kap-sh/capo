@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.db_cluster_identifier
     import capo_rds.types.db_cluster_resource_id
@@ -50,27 +48,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}ProvisioningConfiguration",
         )
-
-
-def deserialize_query(el: Element) -> MemberClusterOverride:
-    out: MemberClusterOverride = {}  # type: ignore[typeddict-item]
-    child_source_db_cluster_resource_id = el.find("SourceDBClusterResourceId")
-    if child_source_db_cluster_resource_id is not None:
-        out["source_db_cluster_resource_id"] = str(
-            child_source_db_cluster_resource_id.text or ""
-        )
-    else:
-        out["source_db_cluster_resource_id"] = ""
-    child_db_cluster_identifier = el.find("DBClusterIdentifier")
-    if child_db_cluster_identifier is not None:
-        out["db_cluster_identifier"] = str(child_db_cluster_identifier.text or "")
-    child_provisioning_configuration = el.find("ProvisioningConfiguration")
-    if child_provisioning_configuration is not None:
-        import capo_rds.types.member_cluster_provisioning_configuration
-
-        out["provisioning_configuration"] = (
-            capo_rds.types.member_cluster_provisioning_configuration.deserialize_query(
-                child_provisioning_configuration
-            )
-        )
-    return out

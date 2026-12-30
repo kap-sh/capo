@@ -11,17 +11,6 @@ VpcEndpointErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcEndpointErrorList) -> list:
-    import capo_elasticsearch_service.types.vpc_endpoint_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_elasticsearch_service.types.vpc_endpoint_error.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> VpcEndpointErrorList:
     import capo_elasticsearch_service.types.vpc_endpoint_error
 

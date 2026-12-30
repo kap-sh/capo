@@ -34,25 +34,6 @@ class UsageLimit(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UsageLimit) -> dict:
-    out: dict = {}
-    if "usage_limit_id" in value:
-        out["usageLimitId"] = value["usage_limit_id"]
-    if "usage_limit_arn" in value:
-        out["usageLimitArn"] = value["usage_limit_arn"]
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    if "usage_type" in value:
-        out["usageType"] = value["usage_type"]
-    if "amount" in value:
-        out["amount"] = value["amount"]
-    if "period" in value:
-        out["period"] = value["period"]
-    if "breach_action" in value:
-        out["breachAction"] = value["breach_action"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UsageLimit:
     out: UsageLimit = {}  # type: ignore[typeddict-item]
     if data.get("usageLimitId") is not None:

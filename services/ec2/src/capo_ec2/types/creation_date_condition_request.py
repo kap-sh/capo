@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.maximum_days_since_created_value
 
@@ -29,13 +27,3 @@ def serialize_ec2_query(
                 str(value["maximum_days_since_created"]),
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreationDateConditionRequest:
-    out: CreationDateConditionRequest = {}  # type: ignore[typeddict-item]
-    child_maximum_days_since_created = el.find("MaximumDaysSinceCreated")
-    if child_maximum_days_since_created is not None:
-        out["maximum_days_since_created"] = int(
-            child_maximum_days_since_created.text or ""
-        )
-    return out

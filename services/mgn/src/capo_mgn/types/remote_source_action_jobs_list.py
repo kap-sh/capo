@@ -11,15 +11,6 @@ RemoteSourceActionJobsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteSourceActionJobsList) -> list:
-    import capo_mgn.types.remote_source_action_job
-
-    out: list = []
-    for item in value:
-        out.append(capo_mgn.types.remote_source_action_job.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RemoteSourceActionJobsList:
     import capo_mgn.types.remote_source_action_job
 

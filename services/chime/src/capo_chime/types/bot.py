@@ -38,39 +38,6 @@ class Bot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Bot) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["BotId"] = value["bot_id"]
-    if "user_id" in value:
-        out["UserId"] = value["user_id"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "bot_type" in value:
-        import capo_chime.types.bot_type
-
-        out["BotType"] = capo_chime.types.bot_type.serialize_json(value["bot_type"])
-    if "disabled" in value:
-        out["Disabled"] = value["disabled"]
-    if "created_timestamp" in value:
-        import capo_chime.types.iso8601_timestamp
-
-        out["CreatedTimestamp"] = capo_chime.types.iso8601_timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "updated_timestamp" in value:
-        import capo_chime.types.iso8601_timestamp
-
-        out["UpdatedTimestamp"] = capo_chime.types.iso8601_timestamp.serialize_json(
-            value["updated_timestamp"]
-        )
-    if "bot_email" in value:
-        out["BotEmail"] = value["bot_email"]
-    if "security_token" in value:
-        out["SecurityToken"] = value["security_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> Bot:
     out: Bot = {}  # type: ignore[typeddict-item]
     if data.get("BotId") is not None:

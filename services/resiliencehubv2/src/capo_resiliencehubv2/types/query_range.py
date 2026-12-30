@@ -23,31 +23,6 @@ class QueryRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryRange) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types._prelude.timestamp
-
-    out["startTime"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-        value["start_time"]
-    )
-    import capo_resiliencehubv2.types._prelude.timestamp
-
-    out["endTime"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-        value["end_time"]
-    )
-    import capo_resiliencehubv2.types.query_granularity
-
-    out["granularity"] = capo_resiliencehubv2.types.query_granularity.serialize_json(
-        value["granularity"]
-    )
-    import capo_resiliencehubv2.types.query_data_point_list
-
-    out["dataPoints"] = capo_resiliencehubv2.types.query_data_point_list.serialize_json(
-        value["data_points"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> QueryRange:
     out: QueryRange = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:

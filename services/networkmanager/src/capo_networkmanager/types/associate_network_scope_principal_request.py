@@ -21,16 +21,3 @@ def serialize_json(value: AssociateNetworkScopePrincipalRequest) -> dict:
     out: dict = {}
     out["Principal"] = value["principal"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateNetworkScopePrincipalRequest:
-    out: AssociateNetworkScopePrincipalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NetworkScopeId") is not None:
-        out["network_scope_id"] = data["NetworkScopeId"]
-    else:
-        out["network_scope_id"] = ""
-    if data.get("Principal") is not None:
-        out["principal"] = data["Principal"]
-    else:
-        out["principal"] = ""
-    return out

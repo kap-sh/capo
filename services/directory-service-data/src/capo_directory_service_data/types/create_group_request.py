@@ -63,45 +63,6 @@ def serialize_json(value: CreateGroupRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateGroupRequest:
-    out: CreateGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("SAMAccountName") is not None:
-        out["sam_account_name"] = data["SAMAccountName"]
-    else:
-        out["sam_account_name"] = ""
-    if data.get("GroupType") is not None:
-        import capo_directory_service_data.types.group_type
-
-        out["group_type"] = (
-            capo_directory_service_data.types.group_type.deserialize_json(
-                data["GroupType"]
-            )
-        )
-    if data.get("GroupScope") is not None:
-        import capo_directory_service_data.types.group_scope
-
-        out["group_scope"] = (
-            capo_directory_service_data.types.group_scope.deserialize_json(
-                data["GroupScope"]
-            )
-        )
-    if data.get("OtherAttributes") is not None:
-        import capo_directory_service_data.types.attributes
-
-        out["other_attributes"] = (
-            capo_directory_service_data.types.attributes.deserialize_json(
-                data["OtherAttributes"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateGroupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "other_attributes" in value:

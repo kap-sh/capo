@@ -23,22 +23,6 @@ class VpcEncryptionNonCompliantResource(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VpcEncryptionNonCompliantResource, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "id" in value:
-        pairs.append((f"{key_prefix}Id", str(value["id"])))
-    if "type" in value:
-        pairs.append((f"{key_prefix}Type", str(value["type"])))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "is_excludable" in value:
-        pairs.append(
-            (f"{key_prefix}IsExcludable", "true" if value["is_excludable"] else "false")
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VpcEncryptionNonCompliantResource:
     out: VpcEncryptionNonCompliantResource = {}  # type: ignore[typeddict-item]
     child_id = el.find("id")

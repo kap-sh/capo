@@ -17,21 +17,6 @@ class DescribeGatewayResourcesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeGatewayResourcesResponse) -> dict:
-    out: dict = {}
-    if "gateway_resources" in value:
-        import capo_ecs.types.gateway_resources
-
-        out["gatewayResources"] = (
-            capo_ecs.types.gateway_resources.serialize_aws_json_1_1(
-                value["gateway_resources"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayResourcesResponse:
     out: DescribeGatewayResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayResources") is not None:

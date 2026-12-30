@@ -23,15 +23,6 @@ class RepositoryBranch(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RepositoryBranch) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["provider"] = value["provider"]
-    out["name"] = value["name"]
-    out["branch"] = value["branch"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RepositoryBranch:
     out: RepositoryBranch = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -36,29 +36,6 @@ def serialize_aws_json_1_0(value: AssigneeContact) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AssigneeContact:
-    out: AssigneeContact = {}  # type: ignore[typeddict-item]
-    if data.get("Email") is not None:
-        out["email"] = data["Email"]
-    else:
-        out["email"] = ""
-    if data.get("FirstName") is not None:
-        out["first_name"] = data["FirstName"]
-    else:
-        out["first_name"] = ""
-    if data.get("LastName") is not None:
-        out["last_name"] = data["LastName"]
-    else:
-        out["last_name"] = ""
-    if data.get("Phone") is not None:
-        out["phone"] = data["Phone"]
-    if data.get("BusinessTitle") is not None:
-        out["business_title"] = data["BusinessTitle"]
-    else:
-        out["business_title"] = ""
-    return out
-
-
 def redact_sensitive(value: AssigneeContact) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:

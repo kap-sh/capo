@@ -15,19 +15,6 @@ class AccountSettingsDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountSettingsDetail) -> dict:
-    out: dict = {}
-    if "capacity_limits" in value:
-        import capo_opensearchserverless.types.capacity_limits
-
-        out["capacityLimits"] = (
-            capo_opensearchserverless.types.capacity_limits.serialize_aws_json_1_0(
-                value["capacity_limits"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AccountSettingsDetail:
     out: AccountSettingsDetail = {}  # type: ignore[typeddict-item]
     if data.get("capacityLimits") is not None:

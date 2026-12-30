@@ -19,21 +19,6 @@ class ListClientDevicesAssociatedWithCoreDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListClientDevicesAssociatedWithCoreDeviceResponse) -> dict:
-    out: dict = {}
-    if "associated_client_devices" in value:
-        import capo_greengrassv2.types.associated_client_device_list
-
-        out["associatedClientDevices"] = (
-            capo_greengrassv2.types.associated_client_device_list.serialize_json(
-                value["associated_client_devices"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListClientDevicesAssociatedWithCoreDeviceResponse:
     out: ListClientDevicesAssociatedWithCoreDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("associatedClientDevices") is not None:

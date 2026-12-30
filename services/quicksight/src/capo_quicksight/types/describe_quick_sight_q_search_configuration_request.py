@@ -17,12 +17,3 @@ class DescribeQuickSightQSearchConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeQuickSightQSearchConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeQuickSightQSearchConfigurationRequest:
-    out: DescribeQuickSightQSearchConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    return out

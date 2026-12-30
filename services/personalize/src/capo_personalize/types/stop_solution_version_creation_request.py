@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: StopSolutionVersionCreationRequest) -> dict:
     out: dict = {}
     out["solutionVersionArn"] = value["solution_version_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopSolutionVersionCreationRequest:
-    out: StopSolutionVersionCreationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("solutionVersionArn") is not None:
-        out["solution_version_arn"] = data["solutionVersionArn"]
-    else:
-        out["solution_version_arn"] = ""
-    return out

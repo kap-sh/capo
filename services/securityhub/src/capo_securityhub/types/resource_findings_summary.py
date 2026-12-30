@@ -24,25 +24,6 @@ class ResourceFindingsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceFindingsSummary) -> dict:
-    out: dict = {}
-    if "finding_type" in value:
-        out["FindingType"] = value["finding_type"]
-    if "product_name" in value:
-        out["ProductName"] = value["product_name"]
-    if "total_findings" in value:
-        out["TotalFindings"] = value["total_findings"]
-    if "severities" in value:
-        import capo_securityhub.types.resource_severity_breakdown
-
-        out["Severities"] = (
-            capo_securityhub.types.resource_severity_breakdown.serialize_json(
-                value["severities"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceFindingsSummary:
     out: ResourceFindingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("FindingType") is not None:

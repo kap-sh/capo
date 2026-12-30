@@ -14,17 +14,6 @@ class PutAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAttributesResponse) -> dict:
-    out: dict = {}
-    if "attributes" in value:
-        import capo_ecs.types.attributes
-
-        out["attributes"] = capo_ecs.types.attributes.serialize_aws_json_1_1(
-            value["attributes"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutAttributesResponse:
     out: PutAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:

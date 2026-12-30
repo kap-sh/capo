@@ -22,29 +22,6 @@ class GetCellReadinessSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCellReadinessSummaryResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "readiness" in value:
-        import capo_route53_recovery_readiness.types.readiness
-
-        out["readiness"] = (
-            capo_route53_recovery_readiness.types.readiness.serialize_json(
-                value["readiness"]
-            )
-        )
-    if "readiness_checks" in value:
-        import capo_route53_recovery_readiness.types.__list_of_readiness_check_summary
-
-        out["readinessChecks"] = (
-            capo_route53_recovery_readiness.types.__list_of_readiness_check_summary.serialize_json(
-                value["readiness_checks"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCellReadinessSummaryResponse:
     out: GetCellReadinessSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

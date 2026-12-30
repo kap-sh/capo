@@ -56,66 +56,6 @@ class GetTaskInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetTaskInstanceResponse) -> dict:
-    out: dict = {}
-    out["WorkflowArn"] = value["workflow_arn"]
-    out["RunId"] = value["run_id"]
-    out["TaskInstanceId"] = value["task_instance_id"]
-    if "workflow_version" in value:
-        out["WorkflowVersion"] = value["workflow_version"]
-    if "status" in value:
-        import capo_mwaa_serverless.types.task_instance_status
-
-        out["Status"] = (
-            capo_mwaa_serverless.types.task_instance_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "duration_in_seconds" in value:
-        out["DurationInSeconds"] = value["duration_in_seconds"]
-    if "operator_name" in value:
-        out["OperatorName"] = value["operator_name"]
-    if "modified_at" in value:
-        import capo_mwaa_serverless.types.timestamp_value
-
-        out["ModifiedAt"] = (
-            capo_mwaa_serverless.types.timestamp_value.serialize_aws_json_1_0(
-                value["modified_at"]
-            )
-        )
-    if "ended_at" in value:
-        import capo_mwaa_serverless.types.timestamp_value
-
-        out["EndedAt"] = (
-            capo_mwaa_serverless.types.timestamp_value.serialize_aws_json_1_0(
-                value["ended_at"]
-            )
-        )
-    if "started_at" in value:
-        import capo_mwaa_serverless.types.timestamp_value
-
-        out["StartedAt"] = (
-            capo_mwaa_serverless.types.timestamp_value.serialize_aws_json_1_0(
-                value["started_at"]
-            )
-        )
-    if "attempt_number" in value:
-        out["AttemptNumber"] = value["attempt_number"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "task_id" in value:
-        out["TaskId"] = value["task_id"]
-    if "log_stream" in value:
-        out["LogStream"] = value["log_stream"]
-    if "xcom" in value:
-        import capo_mwaa_serverless.types.generic_map
-
-        out["Xcom"] = capo_mwaa_serverless.types.generic_map.serialize_aws_json_1_0(
-            value["xcom"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetTaskInstanceResponse:
     out: GetTaskInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowArn") is not None:

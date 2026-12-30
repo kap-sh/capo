@@ -11,17 +11,6 @@ BatchStopJobRunErrorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchStopJobRunErrorList) -> list:
-    import capo_glue.types.batch_stop_job_run_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_glue.types.batch_stop_job_run_error.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> BatchStopJobRunErrorList:
     import capo_glue.types.batch_stop_job_run_error
 

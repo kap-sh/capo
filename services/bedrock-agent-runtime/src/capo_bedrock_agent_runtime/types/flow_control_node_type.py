@@ -9,9 +9,5 @@ FlowControlNodeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowControlNodeType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FlowControlNodeType:
     return cast(FlowControlNodeType, data)

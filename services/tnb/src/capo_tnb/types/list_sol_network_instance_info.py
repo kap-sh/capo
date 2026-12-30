@@ -35,25 +35,6 @@ class ListSolNetworkInstanceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSolNetworkInstanceInfo) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["nsInstanceName"] = value["ns_instance_name"]
-    out["nsInstanceDescription"] = value["ns_instance_description"]
-    out["nsdId"] = value["nsd_id"]
-    out["nsdInfoId"] = value["nsd_info_id"]
-    import capo_tnb.types.ns_state
-
-    out["nsState"] = capo_tnb.types.ns_state.serialize_json(value["ns_state"])
-    import capo_tnb.types.list_sol_network_instance_metadata
-
-    out["metadata"] = capo_tnb.types.list_sol_network_instance_metadata.serialize_json(
-        value["metadata"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListSolNetworkInstanceInfo:
     out: ListSolNetworkInstanceInfo = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

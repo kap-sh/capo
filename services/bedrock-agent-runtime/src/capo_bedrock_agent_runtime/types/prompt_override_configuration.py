@@ -33,20 +33,3 @@ def serialize_json(value: PromptOverrideConfiguration) -> dict:
     if "override_lambda" in value:
         out["overrideLambda"] = value["override_lambda"]
     return out
-
-
-def deserialize_json(data: dict) -> PromptOverrideConfiguration:
-    out: PromptOverrideConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("promptConfigurations") is not None:
-        import capo_bedrock_agent_runtime.types.prompt_configurations
-
-        out["prompt_configurations"] = (
-            capo_bedrock_agent_runtime.types.prompt_configurations.deserialize_json(
-                data["promptConfigurations"]
-            )
-        )
-    else:
-        out["prompt_configurations"] = []
-    if data.get("overrideLambda") is not None:
-        out["override_lambda"] = data["overrideLambda"]
-    return out

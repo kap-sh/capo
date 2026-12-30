@@ -20,12 +20,3 @@ def serialize_json(value: DeleteTeamsChannelConfigurationRequest) -> dict:
     out: dict = {}
     out["ChatConfigurationArn"] = value["chat_configuration_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTeamsChannelConfigurationRequest:
-    out: DeleteTeamsChannelConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChatConfigurationArn") is not None:
-        out["chat_configuration_arn"] = data["ChatConfigurationArn"]
-    else:
-        out["chat_configuration_arn"] = ""
-    return out

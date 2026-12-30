@@ -18,22 +18,6 @@ class CreateSpotDatafeedSubscriptionResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateSpotDatafeedSubscriptionResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "spot_datafeed_subscription" in value:
-        import capo_ec2.types.spot_datafeed_subscription
-
-        capo_ec2.types.spot_datafeed_subscription.serialize_ec2_query(
-            value["spot_datafeed_subscription"],
-            pairs,
-            f"{key_prefix}SpotDatafeedSubscription",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateSpotDatafeedSubscriptionResult:
     out: CreateSpotDatafeedSubscriptionResult = {}  # type: ignore[typeddict-item]
     child_spot_datafeed_subscription = el.find("spotDatafeedSubscription")

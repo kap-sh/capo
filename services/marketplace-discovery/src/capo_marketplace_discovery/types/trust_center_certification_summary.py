@@ -21,14 +21,6 @@ class TrustCenterCertificationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustCenterCertificationSummary) -> dict:
-    out: dict = {}
-    out["certificationType"] = value["certification_type"]
-    out["displayName"] = value["display_name"]
-    out["logoUrl"] = value["logo_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> TrustCenterCertificationSummary:
     out: TrustCenterCertificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("certificationType") is not None:

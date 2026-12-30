@@ -19,13 +19,6 @@ class DuplicateConditionExpressionFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DuplicateConditionExpressionFlowValidationDetails) -> dict:
-    out: dict = {}
-    out["node"] = value["node"]
-    out["expression"] = value["expression"]
-    return out
-
-
 def deserialize_json(data: dict) -> DuplicateConditionExpressionFlowValidationDetails:
     out: DuplicateConditionExpressionFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("node") is not None:

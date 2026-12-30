@@ -34,18 +34,3 @@ def serialize_json(value: SidewalkSingleStartImportInfo) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SidewalkSingleStartImportInfo:
-    out: SidewalkSingleStartImportInfo = {}  # type: ignore[typeddict-item]
-    if data.get("SidewalkManufacturingSn") is not None:
-        out["sidewalk_manufacturing_sn"] = data["SidewalkManufacturingSn"]
-    if data.get("Positioning") is not None:
-        import capo_iot_wireless.types.sidewalk_positioning
-
-        out["positioning"] = (
-            capo_iot_wireless.types.sidewalk_positioning.deserialize_json(
-                data["Positioning"]
-            )
-        )
-    return out

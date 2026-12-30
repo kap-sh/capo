@@ -28,41 +28,6 @@ class DatasetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetSummary) -> dict:
-    out: dict = {}
-    if "dataset_arn" in value:
-        out["DatasetArn"] = value["dataset_arn"]
-    if "dataset_name" in value:
-        out["DatasetName"] = value["dataset_name"]
-    if "dataset_type" in value:
-        import capo_forecast.types.dataset_type
-
-        out["DatasetType"] = capo_forecast.types.dataset_type.serialize_aws_json_1_1(
-            value["dataset_type"]
-        )
-    if "domain" in value:
-        import capo_forecast.types.domain
-
-        out["Domain"] = capo_forecast.types.domain.serialize_aws_json_1_1(
-            value["domain"]
-        )
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatasetSummary:
     out: DatasetSummary = {}  # type: ignore[typeddict-item]
     if data.get("DatasetArn") is not None:

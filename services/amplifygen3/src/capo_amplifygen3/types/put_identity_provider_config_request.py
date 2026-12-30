@@ -40,31 +40,6 @@ def serialize_json(value: PutIdentityProviderConfigRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutIdentityProviderConfigRequest:
-    out: PutIdentityProviderConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppName") is not None:
-        out["app_name"] = data["AppName"]
-    else:
-        out["app_name"] = ""
-    if data.get("IdentityProviderName") is not None:
-        out["identity_provider_name"] = data["IdentityProviderName"]
-    else:
-        out["identity_provider_name"] = ""
-    if data.get("IdentityProviderConfig") is not None:
-        import capo_amplifygen3.types.identity_provider_config_request
-
-        out["identity_provider_config"] = (
-            capo_amplifygen3.types.identity_provider_config_request.deserialize_json(
-                data["IdentityProviderConfig"]
-            )
-        )
-    else:
-        out["identity_provider_config"] = {"$unknown": {"name": ""}}
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(value: PutIdentityProviderConfigRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_provider_config" in value:

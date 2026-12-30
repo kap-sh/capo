@@ -28,31 +28,6 @@ class ApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "discovery_status" in value:
-        import capo_ssm_sap.types.application_discovery_status
-
-        out["DiscoveryStatus"] = (
-            capo_ssm_sap.types.application_discovery_status.serialize_json(
-                value["discovery_status"]
-            )
-        )
-    if "type" in value:
-        import capo_ssm_sap.types.application_type
-
-        out["Type"] = capo_ssm_sap.types.application_type.serialize_json(value["type"])
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "tags" in value:
-        import capo_ssm_sap.types.tag_map
-
-        out["Tags"] = capo_ssm_sap.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ApplicationSummary:
     out: ApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

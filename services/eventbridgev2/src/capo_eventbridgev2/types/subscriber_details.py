@@ -14,17 +14,6 @@ class SubscriberDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SubscriberDetails) -> dict:
-    out: dict = {}
-    if "msk_details" in value:
-        import capo_eventbridgev2.types.msk_details
-
-        out["MskDetails"] = capo_eventbridgev2.types.msk_details.serialize_cbor(
-            value["msk_details"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SubscriberDetails:
     out: SubscriberDetails = {}  # type: ignore[typeddict-item]
     if data.get("MskDetails") is not None:

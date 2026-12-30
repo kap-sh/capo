@@ -17,14 +17,6 @@ class SuggestStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuggestStatus) -> dict:
-    out: dict = {}
-    out["timems"] = value.get("timems", 0)
-    if "rid" in value:
-        out["rid"] = value["rid"]
-    return out
-
-
 def deserialize_json(data: dict) -> SuggestStatus:
     out: SuggestStatus = {}  # type: ignore[typeddict-item]
     if data.get("timems") is not None:

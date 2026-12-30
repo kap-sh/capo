@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.s3tables#CompressionCodec``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 CompressionCodec: TypeAlias = Literal[
     "zstd",
@@ -13,7 +13,3 @@ CompressionCodec: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: CompressionCodec) -> str:
     return value
-
-
-def deserialize_json(data: str) -> CompressionCodec:
-    return cast(CompressionCodec, data)

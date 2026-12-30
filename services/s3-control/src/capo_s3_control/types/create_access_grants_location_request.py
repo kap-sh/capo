@@ -35,23 +35,3 @@ def serialize_xml(
         import capo_s3_control.types.tag_list
 
         capo_s3_control.types.tag_list.serialize_xml(value["tags"], el, "Tags")
-
-
-def deserialize_xml(el: Element) -> CreateAccessGrantsLocationRequest:
-    out: CreateAccessGrantsLocationRequest = {}  # type: ignore[typeddict-item]
-    child_location_scope = el.find("LocationScope")
-    if child_location_scope is not None:
-        out["location_scope"] = str(child_location_scope.text or "")
-    else:
-        out["location_scope"] = ""
-    child_iam_role_arn = el.find("IAMRoleArn")
-    if child_iam_role_arn is not None:
-        out["iam_role_arn"] = str(child_iam_role_arn.text or "")
-    else:
-        out["iam_role_arn"] = ""
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_s3_control.types.tag_list
-
-        out["tags"] = capo_s3_control.types.tag_list.deserialize_xml(child_tags)
-    return out

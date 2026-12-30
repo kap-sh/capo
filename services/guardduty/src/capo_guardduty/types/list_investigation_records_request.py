@@ -43,24 +43,3 @@ def serialize_json(value: ListInvestigationRecordsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListInvestigationRecordsRequest:
-    out: ListInvestigationRecordsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("investigationId") is not None:
-        out["investigation_id"] = data["investigationId"]
-    if data.get("recordTypes") is not None:
-        import capo_guardduty.types.record_types
-
-        out["record_types"] = capo_guardduty.types.record_types.deserialize_json(
-            data["recordTypes"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -42,29 +42,6 @@ def serialize_aws_json_1_0(value: StartBusinessPlanAttachmentImportTaskRequest) 
     return out
 
 
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> StartBusinessPlanAttachmentImportTaskRequest:
-    out: StartBusinessPlanAttachmentImportTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("PlanIdentifier") is not None:
-        out["plan_identifier"] = data["PlanIdentifier"]
-    else:
-        out["plan_identifier"] = ""
-    if data.get("FileUrl") is not None:
-        out["file_url"] = data["FileUrl"]
-    else:
-        out["file_url"] = ""
-    if data.get("PlanItemId") is not None:
-        out["plan_item_id"] = data["PlanItemId"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(
     value: StartBusinessPlanAttachmentImportTaskRequest,
 ) -> dict[str, Any]:

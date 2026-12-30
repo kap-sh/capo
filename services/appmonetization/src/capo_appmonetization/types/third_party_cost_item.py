@@ -50,43 +50,6 @@ class ThirdPartyCostItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThirdPartyCostItem) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    out["costId"] = value["cost_id"]
-    out["label"] = value["label"]
-    out["amount"] = value["amount"]
-    import capo_appmonetization.types.third_party_cost_frequency
-
-    out["frequency"] = (
-        capo_appmonetization.types.third_party_cost_frequency.serialize_json(
-            value["frequency"]
-        )
-    )
-    import capo_appmonetization.types.currency
-
-    out["currency"] = capo_appmonetization.types.currency.serialize_json(
-        value["currency"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "effective_from" in value:
-        out["effectiveFrom"] = value["effective_from"]
-    if "effective_to" in value:
-        out["effectiveTo"] = value["effective_to"]
-    import capo_appmonetization.types.timestamp
-
-    out["createdAt"] = capo_appmonetization.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_appmonetization.types.timestamp
-
-    out["updatedAt"] = capo_appmonetization.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ThirdPartyCostItem:
     out: ThirdPartyCostItem = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

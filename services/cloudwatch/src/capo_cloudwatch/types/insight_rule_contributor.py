@@ -28,38 +28,6 @@ class InsightRuleContributor(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InsightRuleContributor) -> dict:
-    out: dict = {}
-    if "keys" in value:
-        import capo_cloudwatch.types.insight_rule_contributor_keys
-
-        out["Keys"] = (
-            capo_cloudwatch.types.insight_rule_contributor_keys.serialize_aws_json_1_0(
-                value["keys"]
-            )
-        )
-    if "approximate_aggregate_value" in value:
-        out["ApproximateAggregateValue"] = (
-            "NaN"
-            if value["approximate_aggregate_value"]
-            != value["approximate_aggregate_value"]
-            else "Infinity"
-            if value["approximate_aggregate_value"] == float("inf")
-            else "-Infinity"
-            if value["approximate_aggregate_value"] == float("-inf")
-            else value["approximate_aggregate_value"]
-        )
-    if "datapoints" in value:
-        import capo_cloudwatch.types.insight_rule_contributor_datapoints
-
-        out["Datapoints"] = (
-            capo_cloudwatch.types.insight_rule_contributor_datapoints.serialize_aws_json_1_0(
-                value["datapoints"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InsightRuleContributor:
     out: InsightRuleContributor = {}  # type: ignore[typeddict-item]
     if data.get("Keys") is not None:
@@ -84,40 +52,6 @@ def deserialize_aws_json_1_0(data: dict) -> InsightRuleContributor:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: InsightRuleContributor, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "keys" in value:
-        import capo_cloudwatch.types.insight_rule_contributor_keys
-
-        capo_cloudwatch.types.insight_rule_contributor_keys.serialize_query(
-            value["keys"], pairs, f"{key_prefix}Keys"
-        )
-    if "approximate_aggregate_value" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ApproximateAggregateValue",
-                (
-                    "NaN"
-                    if value["approximate_aggregate_value"]
-                    != value["approximate_aggregate_value"]
-                    else "Infinity"
-                    if value["approximate_aggregate_value"] == float("inf")
-                    else "-Infinity"
-                    if value["approximate_aggregate_value"] == float("-inf")
-                    else str(value["approximate_aggregate_value"])
-                ),
-            )
-        )
-    if "datapoints" in value:
-        import capo_cloudwatch.types.insight_rule_contributor_datapoints
-
-        capo_cloudwatch.types.insight_rule_contributor_datapoints.serialize_query(
-            value["datapoints"], pairs, f"{key_prefix}Datapoints"
-        )
-
-
 def deserialize_query(el: Element) -> InsightRuleContributor:
     out: InsightRuleContributor = {}  # type: ignore[typeddict-item]
     child_keys = el.find("Keys")
@@ -147,29 +81,6 @@ def deserialize_query(el: Element) -> InsightRuleContributor:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InsightRuleContributor) -> dict:
-    out: dict = {}
-    if "keys" in value:
-        import capo_cloudwatch.types.insight_rule_contributor_keys
-
-        out["Keys"] = (
-            capo_cloudwatch.types.insight_rule_contributor_keys.serialize_cbor(
-                value["keys"]
-            )
-        )
-    if "approximate_aggregate_value" in value:
-        out["ApproximateAggregateValue"] = value["approximate_aggregate_value"]
-    if "datapoints" in value:
-        import capo_cloudwatch.types.insight_rule_contributor_datapoints
-
-        out["Datapoints"] = (
-            capo_cloudwatch.types.insight_rule_contributor_datapoints.serialize_cbor(
-                value["datapoints"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> InsightRuleContributor:
     out: InsightRuleContributor = {}  # type: ignore[typeddict-item]
     if data.get("Keys") is not None:

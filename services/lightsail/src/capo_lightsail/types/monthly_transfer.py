@@ -14,13 +14,6 @@ class MonthlyTransfer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonthlyTransfer) -> dict:
-    out: dict = {}
-    if "gb_per_month_allocated" in value:
-        out["gbPerMonthAllocated"] = value["gb_per_month_allocated"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MonthlyTransfer:
     out: MonthlyTransfer = {}  # type: ignore[typeddict-item]
     if data.get("gbPerMonthAllocated") is not None:

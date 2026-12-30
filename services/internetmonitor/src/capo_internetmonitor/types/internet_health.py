@@ -21,27 +21,6 @@ class InternetHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternetHealth) -> dict:
-    out: dict = {}
-    if "availability" in value:
-        import capo_internetmonitor.types.availability_measurement
-
-        out["Availability"] = (
-            capo_internetmonitor.types.availability_measurement.serialize_json(
-                value["availability"]
-            )
-        )
-    if "performance" in value:
-        import capo_internetmonitor.types.performance_measurement
-
-        out["Performance"] = (
-            capo_internetmonitor.types.performance_measurement.serialize_json(
-                value["performance"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InternetHealth:
     out: InternetHealth = {}  # type: ignore[typeddict-item]
     if data.get("Availability") is not None:

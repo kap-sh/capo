@@ -14,12 +14,6 @@ class GetQueryStatusOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQueryStatusOutput) -> dict:
-    out: dict = {}
-    out["Status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetQueryStatusOutput:
     out: GetQueryStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

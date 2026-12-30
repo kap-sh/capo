@@ -24,34 +24,10 @@ def serialize_aws_json_1_1(value: BatchGetFleetsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchGetFleetsInput:
-    out: BatchGetFleetsInput = {}  # type: ignore[typeddict-item]
-    if data.get("names") is not None:
-        import capo_codebuild.types.fleet_names
-
-        out["names"] = capo_codebuild.types.fleet_names.deserialize_aws_json_1_1(
-            data["names"]
-        )
-    else:
-        out["names"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: BatchGetFleetsInput) -> dict:
     out: dict = {}
     import capo_codebuild.types.fleet_names
 
     out["names"] = capo_codebuild.types.fleet_names.serialize_cbor(value["names"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> BatchGetFleetsInput:
-    out: BatchGetFleetsInput = {}  # type: ignore[typeddict-item]
-    if data.get("names") is not None:
-        import capo_codebuild.types.fleet_names
-
-        out["names"] = capo_codebuild.types.fleet_names.deserialize_cbor(data["names"])
-    else:
-        out["names"] = []
     return out

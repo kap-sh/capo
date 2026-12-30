@@ -17,15 +17,6 @@ class AppBlockBuilderAppBlockAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AppBlockBuilderAppBlockAssociation) -> dict:
-    out: dict = {}
-    if "app_block_arn" in value:
-        out["AppBlockArn"] = value["app_block_arn"]
-    if "app_block_builder_name" in value:
-        out["AppBlockBuilderName"] = value["app_block_builder_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AppBlockBuilderAppBlockAssociation:
     out: AppBlockBuilderAppBlockAssociation = {}  # type: ignore[typeddict-item]
     if data.get("AppBlockArn") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> AppBlockBuilderAppBlockAssociation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AppBlockBuilderAppBlockAssociation) -> dict:
-    out: dict = {}
-    if "app_block_arn" in value:
-        out["AppBlockArn"] = value["app_block_arn"]
-    if "app_block_builder_name" in value:
-        out["AppBlockBuilderName"] = value["app_block_builder_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AppBlockBuilderAppBlockAssociation:
     out: AppBlockBuilderAppBlockAssociation = {}  # type: ignore[typeddict-item]
     if data.get("AppBlockArn") is not None:

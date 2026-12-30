@@ -25,27 +25,6 @@ class GetBackendAPIResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBackendAPIResponse) -> dict:
-    out: dict = {}
-    if "app_id" in value:
-        out["appId"] = value["app_id"]
-    if "backend_environment_name" in value:
-        out["backendEnvironmentName"] = value["backend_environment_name"]
-    if "error" in value:
-        out["error"] = value["error"]
-    if "resource_config" in value:
-        import capo_amplifybackend.types.backend_api_resource_config
-
-        out["resourceConfig"] = (
-            capo_amplifybackend.types.backend_api_resource_config.serialize_json(
-                value["resource_config"]
-            )
-        )
-    if "resource_name" in value:
-        out["resourceName"] = value["resource_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBackendAPIResponse:
     out: GetBackendAPIResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

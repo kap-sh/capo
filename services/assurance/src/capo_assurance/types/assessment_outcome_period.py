@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.assurance#AssessmentOutcomePeriod``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>Width of one bucket in the returned series.</p>"""
 AssessmentOutcomePeriod: TypeAlias = Literal[
@@ -12,7 +12,3 @@ AssessmentOutcomePeriod: TypeAlias = Literal[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AssessmentOutcomePeriod) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> AssessmentOutcomePeriod:
-    return cast(AssessmentOutcomePeriod, data)

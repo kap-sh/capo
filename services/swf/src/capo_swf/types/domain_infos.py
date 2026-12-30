@@ -17,18 +17,6 @@ class DomainInfos(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DomainInfos) -> dict:
-    out: dict = {}
-    import capo_swf.types.domain_info_list
-
-    out["domainInfos"] = capo_swf.types.domain_info_list.serialize_aws_json_1_0(
-        value["domain_infos"]
-    )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DomainInfos:
     out: DomainInfos = {}  # type: ignore[typeddict-item]
     if data.get("domainInfos") is not None:

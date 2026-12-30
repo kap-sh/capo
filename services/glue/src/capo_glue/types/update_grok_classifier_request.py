@@ -33,18 +33,3 @@ def serialize_aws_json_1_1(value: UpdateGrokClassifierRequest) -> dict:
     if "custom_patterns" in value:
         out["CustomPatterns"] = value["custom_patterns"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateGrokClassifierRequest:
-    out: UpdateGrokClassifierRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Classification") is not None:
-        out["classification"] = data["Classification"]
-    if data.get("GrokPattern") is not None:
-        out["grok_pattern"] = data["GrokPattern"]
-    if data.get("CustomPatterns") is not None:
-        out["custom_patterns"] = data["CustomPatterns"]
-    return out

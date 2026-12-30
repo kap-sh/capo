@@ -11,19 +11,6 @@ GetMssManifests: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMssManifests) -> list:
-    import capo_mediapackagev2.types.get_mss_manifest_configuration
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_mediapackagev2.types.get_mss_manifest_configuration.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> GetMssManifests:
     import capo_mediapackagev2.types.get_mss_manifest_configuration
 

@@ -17,19 +17,6 @@ class CreateAppInstanceAdminResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppInstanceAdminResponse) -> dict:
-    out: dict = {}
-    if "app_instance_admin" in value:
-        import capo_chime_sdk_identity.types.identity
-
-        out["AppInstanceAdmin"] = capo_chime_sdk_identity.types.identity.serialize_json(
-            value["app_instance_admin"]
-        )
-    if "app_instance_arn" in value:
-        out["AppInstanceArn"] = value["app_instance_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAppInstanceAdminResponse:
     out: CreateAppInstanceAdminResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceAdmin") is not None:

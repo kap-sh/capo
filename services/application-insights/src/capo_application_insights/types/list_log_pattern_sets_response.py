@@ -29,25 +29,6 @@ class ListLogPatternSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLogPatternSetsResponse) -> dict:
-    out: dict = {}
-    if "resource_group_name" in value:
-        out["ResourceGroupName"] = value["resource_group_name"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "log_pattern_sets" in value:
-        import capo_application_insights.types.log_pattern_set_list
-
-        out["LogPatternSets"] = (
-            capo_application_insights.types.log_pattern_set_list.serialize_aws_json_1_1(
-                value["log_pattern_sets"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListLogPatternSetsResponse:
     out: ListLogPatternSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceGroupName") is not None:
@@ -68,25 +49,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListLogPatternSetsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListLogPatternSetsResponse) -> dict:
-    out: dict = {}
-    if "resource_group_name" in value:
-        out["ResourceGroupName"] = value["resource_group_name"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "log_pattern_sets" in value:
-        import capo_application_insights.types.log_pattern_set_list
-
-        out["LogPatternSets"] = (
-            capo_application_insights.types.log_pattern_set_list.serialize_cbor(
-                value["log_pattern_sets"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListLogPatternSetsResponse:
     out: ListLogPatternSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceGroupName") is not None:

@@ -48,51 +48,6 @@ class DestinationPortMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DestinationPortMapping) -> dict:
-    out: dict = {}
-    if "accelerator_arn" in value:
-        out["AcceleratorArn"] = value["accelerator_arn"]
-    if "accelerator_socket_addresses" in value:
-        import capo_global_accelerator.types.socket_addresses
-
-        out["AcceleratorSocketAddresses"] = (
-            capo_global_accelerator.types.socket_addresses.serialize_aws_json_1_1(
-                value["accelerator_socket_addresses"]
-            )
-        )
-    if "endpoint_group_arn" in value:
-        out["EndpointGroupArn"] = value["endpoint_group_arn"]
-    if "endpoint_id" in value:
-        out["EndpointId"] = value["endpoint_id"]
-    if "endpoint_group_region" in value:
-        out["EndpointGroupRegion"] = value["endpoint_group_region"]
-    if "destination_socket_address" in value:
-        import capo_global_accelerator.types.socket_address
-
-        out["DestinationSocketAddress"] = (
-            capo_global_accelerator.types.socket_address.serialize_aws_json_1_1(
-                value["destination_socket_address"]
-            )
-        )
-    if "ip_address_type" in value:
-        import capo_global_accelerator.types.ip_address_type
-
-        out["IpAddressType"] = (
-            capo_global_accelerator.types.ip_address_type.serialize_aws_json_1_1(
-                value["ip_address_type"]
-            )
-        )
-    if "destination_traffic_state" in value:
-        import capo_global_accelerator.types.custom_routing_destination_traffic_state
-
-        out["DestinationTrafficState"] = (
-            capo_global_accelerator.types.custom_routing_destination_traffic_state.serialize_aws_json_1_1(
-                value["destination_traffic_state"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DestinationPortMapping:
     out: DestinationPortMapping = {}  # type: ignore[typeddict-item]
     if data.get("AcceleratorArn") is not None:

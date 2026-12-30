@@ -20,19 +20,6 @@ def serialize_json(value: OutboundRequestList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> OutboundRequestList:
-    import capo_connectcampaignsv2.types.outbound_request
-
-    out: OutboundRequestList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connectcampaignsv2.types.outbound_request.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: OutboundRequestList) -> list[Any]:
     import capo_connectcampaignsv2.types.outbound_request
 

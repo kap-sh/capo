@@ -16,12 +16,6 @@ class RollbackStageOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RollbackStageOutput) -> dict:
-    out: dict = {}
-    out["pipelineExecutionId"] = value["pipeline_execution_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RollbackStageOutput:
     out: RollbackStageOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:
@@ -32,12 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> RollbackStageOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RollbackStageOutput) -> dict:
-    out: dict = {}
-    out["pipelineExecutionId"] = value["pipeline_execution_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RollbackStageOutput:
     out: RollbackStageOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_deadline.errors import DeserializationError, SerializationError
+from capo_deadline.errors import SerializationError
 from capo_deadline.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -67,37 +67,3 @@ def serialize_json(value: SearchSortExpression) -> dict:
         }
     else:
         raise SerializationError("SearchSortExpression: no variant present")
-
-
-def deserialize_json(data: dict) -> SearchSortExpression:
-    if data.get("userJobsFirst") is not None:
-        import capo_deadline.types.user_jobs_first
-
-        return {
-            "userJobsFirst": capo_deadline.types.user_jobs_first.deserialize_json(
-                data["userJobsFirst"]
-            )
-        }
-    elif data.get("fieldSort") is not None:
-        import capo_deadline.types.field_sort_expression
-
-        return {
-            "fieldSort": capo_deadline.types.field_sort_expression.deserialize_json(
-                data["fieldSort"]
-            )
-        }
-    elif data.get("parameterSort") is not None:
-        import capo_deadline.types.parameter_sort_expression
-
-        return {
-            "parameterSort": capo_deadline.types.parameter_sort_expression.deserialize_json(
-                data["parameterSort"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("SearchSortExpression: no recognized variant key")

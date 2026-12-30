@@ -20,16 +20,3 @@ class DescribeSpacePermissionsRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeSpacePermissionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeSpacePermissionsRequest:
-    out: DescribeSpacePermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("SpaceId") is not None:
-        out["space_id"] = data["SpaceId"]
-    else:
-        out["space_id"] = ""
-    return out

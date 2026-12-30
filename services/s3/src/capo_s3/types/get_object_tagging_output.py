@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.object_version_id
@@ -19,13 +19,6 @@ class GetObjectTaggingOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetObjectTaggingOutput, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    import capo_s3.types.tag_set
-
-    capo_s3.types.tag_set.serialize_xml(value["tag_set"], el, "TagSet")
-
-
 def deserialize_xml(el: Element) -> GetObjectTaggingOutput:
     out: GetObjectTaggingOutput = {}  # type: ignore[typeddict-item]
     child_tag_set = el.find("TagSet")

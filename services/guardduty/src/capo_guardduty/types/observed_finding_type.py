@@ -25,31 +25,6 @@ class ObservedFindingType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObservedFindingType) -> dict:
-    out: dict = {}
-    if "finding_type" in value:
-        out["findingType"] = value["finding_type"]
-    if "count" in value:
-        out["count"] = value["count"]
-    if "severity_max" in value:
-        out["severityMax"] = (
-            "NaN"
-            if value["severity_max"] != value["severity_max"]
-            else "Infinity"
-            if value["severity_max"] == float("inf")
-            else "-Infinity"
-            if value["severity_max"] == float("-inf")
-            else value["severity_max"]
-        )
-    if "shared_resources" in value:
-        import capo_guardduty.types.shared_resources
-
-        out["sharedResources"] = capo_guardduty.types.shared_resources.serialize_json(
-            value["shared_resources"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ObservedFindingType:
     out: ObservedFindingType = {}  # type: ignore[typeddict-item]
     if data.get("findingType") is not None:

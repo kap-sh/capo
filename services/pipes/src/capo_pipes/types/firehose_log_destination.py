@@ -14,13 +14,6 @@ class FirehoseLogDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirehoseLogDestination) -> dict:
-    out: dict = {}
-    if "delivery_stream_arn" in value:
-        out["DeliveryStreamArn"] = value["delivery_stream_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> FirehoseLogDestination:
     out: FirehoseLogDestination = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryStreamArn") is not None:

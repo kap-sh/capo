@@ -50,36 +50,3 @@ def serialize_json(value: CreateListenerRequest) -> dict:
 
         out["tags"] = capo_vpc_lattice.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateListenerRequest:
-    out: CreateListenerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceIdentifier") is not None:
-        out["service_identifier"] = data["serviceIdentifier"]
-    else:
-        out["service_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("protocol") is not None:
-        out["protocol"] = data["protocol"]
-    else:
-        out["protocol"] = ""
-    if data.get("port") is not None:
-        out["port"] = data["port"]
-    if data.get("defaultAction") is not None:
-        import capo_vpc_lattice.types.rule_action
-
-        out["default_action"] = capo_vpc_lattice.types.rule_action.deserialize_json(
-            data["defaultAction"]
-        )
-    else:
-        out["default_action"] = {"$unknown": {"name": ""}}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_vpc_lattice.types.tag_map
-
-        out["tags"] = capo_vpc_lattice.types.tag_map.deserialize_json(data["tags"])
-    return out

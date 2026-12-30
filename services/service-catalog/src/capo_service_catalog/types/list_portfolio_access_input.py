@@ -41,23 +41,6 @@ def serialize_aws_json_1_1(value: ListPortfolioAccessInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListPortfolioAccessInput:
-    out: ListPortfolioAccessInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("PortfolioId") is not None:
-        out["portfolio_id"] = data["PortfolioId"]
-    else:
-        out["portfolio_id"] = ""
-    if data.get("OrganizationParentId") is not None:
-        out["organization_parent_id"] = data["OrganizationParentId"]
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListPortfolioAccessInput) -> dict:
     out: dict = {}
@@ -70,21 +53,4 @@ def serialize_cbor(value: ListPortfolioAccessInput) -> dict:
         out["PageToken"] = value["page_token"]
     if "page_size" in value:
         out["PageSize"] = value["page_size"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListPortfolioAccessInput:
-    out: ListPortfolioAccessInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("PortfolioId") is not None:
-        out["portfolio_id"] = data["PortfolioId"]
-    else:
-        out["portfolio_id"] = ""
-    if data.get("OrganizationParentId") is not None:
-        out["organization_parent_id"] = data["OrganizationParentId"]
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
     return out

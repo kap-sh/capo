@@ -8,11 +8,6 @@ class InitializeServiceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InitializeServiceResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> InitializeServiceResponse:
     out: InitializeServiceResponse = {}  # type: ignore[typeddict-item]
     return out

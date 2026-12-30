@@ -25,19 +25,6 @@ def serialize_json(value: GetRoleCredentialsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetRoleCredentialsRequest:
-    out: GetRoleCredentialsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("roleName") is not None:
-        out["role_name"] = data["roleName"]
-    else:
-        out["role_name"] = ""
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    return out
-
-
 def redact_sensitive(value: GetRoleCredentialsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:

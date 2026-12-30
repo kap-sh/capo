@@ -13,17 +13,6 @@ class Parameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Parameter) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> Parameter:
     out: Parameter = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

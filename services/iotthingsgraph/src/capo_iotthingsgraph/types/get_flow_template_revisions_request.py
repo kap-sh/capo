@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: GetFlowTemplateRevisionsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetFlowTemplateRevisionsRequest:
-    out: GetFlowTemplateRevisionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

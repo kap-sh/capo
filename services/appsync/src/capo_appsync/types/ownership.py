@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.appsync#Ownership``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Ownership: TypeAlias = Literal[
     "CURRENT_ACCOUNT",
@@ -11,7 +11,3 @@ Ownership: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Ownership) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Ownership:
-    return cast(Ownership, data)

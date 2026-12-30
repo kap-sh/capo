@@ -32,14 +32,3 @@ def serialize_json(value: UpdateConfigurationInheritance) -> dict:
     if "ami_configuration" in value:
         out["amiConfiguration"] = value["ami_configuration"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateConfigurationInheritance:
-    out: UpdateConfigurationInheritance = {}  # type: ignore[typeddict-item]
-    if data.get("ec2Configuration") is not None:
-        out["ec2_configuration"] = data["ec2Configuration"]
-    if data.get("ecrConfiguration") is not None:
-        out["ecr_configuration"] = data["ecrConfiguration"]
-    if data.get("amiConfiguration") is not None:
-        out["ami_configuration"] = data["amiConfiguration"]
-    return out

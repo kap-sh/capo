@@ -37,24 +37,3 @@ def serialize_aws_json_1_1(value: DescribeBudgetNotificationsForAccountRequest) 
             value["metrics"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DescribeBudgetNotificationsForAccountRequest:
-    out: DescribeBudgetNotificationsForAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Metrics") is not None:
-        import capo_budgets.types.metrics_filter
-
-        out["metrics"] = capo_budgets.types.metrics_filter.deserialize_aws_json_1_1(
-            data["Metrics"]
-        )
-    return out

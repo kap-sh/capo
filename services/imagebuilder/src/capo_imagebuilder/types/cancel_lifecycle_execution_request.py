@@ -24,16 +24,3 @@ def serialize_json(value: CancelLifecycleExecutionRequest) -> dict:
     out["lifecycleExecutionId"] = value["lifecycle_execution_id"]
     out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CancelLifecycleExecutionRequest:
-    out: CancelLifecycleExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("lifecycleExecutionId") is not None:
-        out["lifecycle_execution_id"] = data["lifecycleExecutionId"]
-    else:
-        out["lifecycle_execution_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    return out

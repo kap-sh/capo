@@ -23,14 +23,3 @@ class GetQAppInput(TypedDict, closed=True):
 def serialize_json(value: GetQAppInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetQAppInput:
-    out: GetQAppInput = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("appVersion") is not None:
-        out["app_version"] = data["appVersion"]
-    return out

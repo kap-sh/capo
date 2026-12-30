@@ -27,26 +27,6 @@ class DiskImageDescription(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DiskImageDescription, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "checksum" in value:
-        pairs.append((f"{key_prefix}Checksum", str(value["checksum"])))
-    if "format" in value:
-        import capo_ec2.types.disk_image_format
-
-        capo_ec2.types.disk_image_format.serialize_ec2_query(
-            value["format"], pairs, f"{key_prefix}Format"
-        )
-    if "import_manifest_url" in value:
-        pairs.append(
-            (f"{key_prefix}ImportManifestUrl", str(value["import_manifest_url"]))
-        )
-    if "size" in value:
-        pairs.append((f"{key_prefix}Size", str(value["size"])))
-
-
 def deserialize_ec2_query(el: Element) -> DiskImageDescription:
     out: DiskImageDescription = {}  # type: ignore[typeddict-item]
     child_checksum = el.find("checksum")

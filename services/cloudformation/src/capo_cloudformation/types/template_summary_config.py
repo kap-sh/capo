@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.treat_unrecognized_resource_types_as_warnings
 
@@ -31,15 +29,3 @@ def serialize_query(
                 else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> TemplateSummaryConfig:
-    out: TemplateSummaryConfig = {}  # type: ignore[typeddict-item]
-    child_treat_unrecognized_resource_types_as_warnings = el.find(
-        "TreatUnrecognizedResourceTypesAsWarnings"
-    )
-    if child_treat_unrecognized_resource_types_as_warnings is not None:
-        out["treat_unrecognized_resource_types_as_warnings"] = (
-            child_treat_unrecognized_resource_types_as_warnings.text or ""
-        ).lower() == "true"
-    return out

@@ -16,19 +16,6 @@ class VariableImportanceMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VariableImportanceMetrics) -> dict:
-    out: dict = {}
-    if "log_odds_metrics" in value:
-        import capo_frauddetector.types.list_of_log_odds_metrics
-
-        out["logOddsMetrics"] = (
-            capo_frauddetector.types.list_of_log_odds_metrics.serialize_aws_json_1_1(
-                value["log_odds_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VariableImportanceMetrics:
     out: VariableImportanceMetrics = {}  # type: ignore[typeddict-item]
     if data.get("logOddsMetrics") is not None:

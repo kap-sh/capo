@@ -16,19 +16,6 @@ class CreateVoiceConnectorGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVoiceConnectorGroupResponse) -> dict:
-    out: dict = {}
-    if "voice_connector_group" in value:
-        import capo_chime_sdk_voice.types.voice_connector_group
-
-        out["VoiceConnectorGroup"] = (
-            capo_chime_sdk_voice.types.voice_connector_group.serialize_json(
-                value["voice_connector_group"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateVoiceConnectorGroupResponse:
     out: CreateVoiceConnectorGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("VoiceConnectorGroup") is not None:

@@ -19,12 +19,3 @@ class GetLifecycleExecutionRequest(TypedDict, closed=True):
 def serialize_json(value: GetLifecycleExecutionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetLifecycleExecutionRequest:
-    out: GetLifecycleExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("lifecycleExecutionId") is not None:
-        out["lifecycle_execution_id"] = data["lifecycleExecutionId"]
-    else:
-        out["lifecycle_execution_id"] = ""
-    return out

@@ -19,22 +19,6 @@ class PutGeofenceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutGeofenceResponse) -> dict:
-    out: dict = {}
-    out["GeofenceId"] = value["geofence_id"]
-    import capo_location.types.timestamp
-
-    out["CreateTime"] = capo_location.types.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_location.types.timestamp
-
-    out["UpdateTime"] = capo_location.types.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PutGeofenceResponse:
     out: PutGeofenceResponse = {}  # type: ignore[typeddict-item]
     if data.get("GeofenceId") is not None:

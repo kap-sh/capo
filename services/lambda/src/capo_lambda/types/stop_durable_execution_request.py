@@ -26,19 +26,6 @@ def serialize_json(value: StopDurableExecutionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StopDurableExecutionRequest:
-    out: StopDurableExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DurableExecutionArn") is not None:
-        out["durable_execution_arn"] = data["DurableExecutionArn"]
-    else:
-        out["durable_execution_arn"] = ""
-    if data.get("Error") is not None:
-        import capo_lambda.types.error_object
-
-        out["error"] = capo_lambda.types.error_object.deserialize_json(data["Error"])
-    return out
-
-
 def redact_sensitive(value: StopDurableExecutionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:

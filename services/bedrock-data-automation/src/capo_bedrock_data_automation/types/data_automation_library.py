@@ -33,47 +33,6 @@ class DataAutomationLibrary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAutomationLibrary) -> dict:
-    out: dict = {}
-    out["libraryArn"] = value["library_arn"]
-    import capo_bedrock_data_automation.types.date_timestamp
-
-    out["creationTime"] = (
-        capo_bedrock_data_automation.types.date_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    )
-    out["libraryName"] = value["library_name"]
-    if "library_description" in value:
-        out["libraryDescription"] = value["library_description"]
-    import capo_bedrock_data_automation.types.data_automation_library_status
-
-    out["status"] = (
-        capo_bedrock_data_automation.types.data_automation_library_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "entity_types" in value:
-        import capo_bedrock_data_automation.types.entity_type_info_list
-
-        out["entityTypes"] = (
-            capo_bedrock_data_automation.types.entity_type_info_list.serialize_json(
-                value["entity_types"]
-            )
-        )
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    if "kms_encryption_context" in value:
-        import capo_bedrock_data_automation.types.kms_encryption_context
-
-        out["kmsEncryptionContext"] = (
-            capo_bedrock_data_automation.types.kms_encryption_context.serialize_json(
-                value["kms_encryption_context"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataAutomationLibrary:
     out: DataAutomationLibrary = {}  # type: ignore[typeddict-item]
     if data.get("libraryArn") is not None:

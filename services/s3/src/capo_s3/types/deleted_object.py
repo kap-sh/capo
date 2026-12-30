@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.delete_marker
@@ -27,22 +27,6 @@ class DeletedObject(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DeletedObject, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "key" in value:
-        SubElement(el, "Key").text = str(value["key"])
-    if "version_id" in value:
-        SubElement(el, "VersionId").text = str(value["version_id"])
-    if "delete_marker" in value:
-        SubElement(el, "DeleteMarker").text = (
-            "true" if value["delete_marker"] else "false"
-        )
-    if "delete_marker_version_id" in value:
-        SubElement(el, "DeleteMarkerVersionId").text = str(
-            value["delete_marker_version_id"]
-        )
-
-
 def deserialize_xml(el: Element) -> DeletedObject:
     out: DeletedObject = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")

@@ -38,24 +38,3 @@ def serialize_json(value: ContactEvaluationAttributeAndCondition) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ContactEvaluationAttributeAndCondition:
-    out: ContactEvaluationAttributeAndCondition = {}  # type: ignore[typeddict-item]
-    if data.get("TagConditions") is not None:
-        import capo_connect.types.tag_and_condition_list
-
-        out["tag_conditions"] = (
-            capo_connect.types.tag_and_condition_list.deserialize_json(
-                data["TagConditions"]
-            )
-        )
-    if data.get("AttributeConditions") is not None:
-        import capo_connect.types.contact_evaluation_attribute_condition_list
-
-        out["attribute_conditions"] = (
-            capo_connect.types.contact_evaluation_attribute_condition_list.deserialize_json(
-                data["AttributeConditions"]
-            )
-        )
-    return out

@@ -34,44 +34,6 @@ class AddressTransfer(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AddressTransfer, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "public_ip" in value:
-        pairs.append((f"{key_prefix}PublicIp", str(value["public_ip"])))
-    if "allocation_id" in value:
-        pairs.append((f"{key_prefix}AllocationId", str(value["allocation_id"])))
-    if "transfer_account_id" in value:
-        pairs.append(
-            (f"{key_prefix}TransferAccountId", str(value["transfer_account_id"]))
-        )
-    if "transfer_offer_expiration_timestamp" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["transfer_offer_expiration_timestamp"],
-            pairs,
-            f"{key_prefix}TransferOfferExpirationTimestamp",
-        )
-    if "transfer_offer_accepted_timestamp" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["transfer_offer_accepted_timestamp"],
-            pairs,
-            f"{key_prefix}TransferOfferAcceptedTimestamp",
-        )
-    if "address_transfer_status" in value:
-        import capo_ec2.types.address_transfer_status
-
-        capo_ec2.types.address_transfer_status.serialize_ec2_query(
-            value["address_transfer_status"],
-            pairs,
-            f"{key_prefix}AddressTransferStatus",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AddressTransfer:
     out: AddressTransfer = {}  # type: ignore[typeddict-item]
     child_public_ip = el.find("publicIp")

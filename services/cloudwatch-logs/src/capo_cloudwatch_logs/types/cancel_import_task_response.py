@@ -27,33 +27,6 @@ class CancelImportTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelImportTaskResponse) -> dict:
-    out: dict = {}
-    if "import_id" in value:
-        out["importId"] = value["import_id"]
-    if "import_statistics" in value:
-        import capo_cloudwatch_logs.types.import_statistics
-
-        out["importStatistics"] = (
-            capo_cloudwatch_logs.types.import_statistics.serialize_aws_json_1_1(
-                value["import_statistics"]
-            )
-        )
-    if "import_status" in value:
-        import capo_cloudwatch_logs.types.import_status
-
-        out["importStatus"] = (
-            capo_cloudwatch_logs.types.import_status.serialize_aws_json_1_1(
-                value["import_status"]
-            )
-        )
-    if "creation_time" in value:
-        out["creationTime"] = value["creation_time"]
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CancelImportTaskResponse:
     out: CancelImportTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("importId") is not None:

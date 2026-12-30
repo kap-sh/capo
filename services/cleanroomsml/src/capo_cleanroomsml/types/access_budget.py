@@ -22,18 +22,6 @@ class AccessBudget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessBudget) -> dict:
-    out: dict = {}
-    out["resourceArn"] = value["resource_arn"]
-    import capo_cleanroomsml.types.access_budget_details_list
-
-    out["details"] = capo_cleanroomsml.types.access_budget_details_list.serialize_json(
-        value["details"]
-    )
-    out["aggregateRemainingBudget"] = value["aggregate_remaining_budget"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccessBudget:
     out: AccessBudget = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:

@@ -28,35 +28,6 @@ class SessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionSummary) -> dict:
-    out: dict = {}
-    if "portal_arn" in value:
-        out["portalArn"] = value["portal_arn"]
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    if "username" in value:
-        out["username"] = value["username"]
-    if "status" in value:
-        import capo_workspaces_web.types.session_status
-
-        out["status"] = capo_workspaces_web.types.session_status.serialize_json(
-            value["status"]
-        )
-    if "start_time" in value:
-        import capo_workspaces_web.types.timestamp
-
-        out["startTime"] = capo_workspaces_web.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_workspaces_web.types.timestamp
-
-        out["endTime"] = capo_workspaces_web.types.timestamp.serialize_json(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SessionSummary:
     out: SessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("portalArn") is not None:

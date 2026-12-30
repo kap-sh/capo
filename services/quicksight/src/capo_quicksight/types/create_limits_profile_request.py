@@ -42,32 +42,3 @@ def serialize_json(value: CreateLimitsProfileRequest) -> dict:
     )
     out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateLimitsProfileRequest:
-    out: CreateLimitsProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("profileName") is not None:
-        out["profile_name"] = data["profileName"]
-    else:
-        out["profile_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("resourceLimits") is not None:
-        import capo_quicksight.types.create_limits_profile_request_resource_limits_map
-
-        out["resource_limits"] = (
-            capo_quicksight.types.create_limits_profile_request_resource_limits_map.deserialize_json(
-                data["resourceLimits"]
-            )
-        )
-    else:
-        out["resource_limits"] = {}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    return out

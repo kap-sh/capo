@@ -43,24 +43,3 @@ def serialize_aws_json_1_0(value: DescribeStreamInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeStreamInput:
-    out: DescribeStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamArn") is not None:
-        out["stream_arn"] = data["StreamArn"]
-    else:
-        out["stream_arn"] = ""
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("ExclusiveStartShardId") is not None:
-        out["exclusive_start_shard_id"] = data["ExclusiveStartShardId"]
-    if data.get("ShardFilter") is not None:
-        import capo_dynamodb_streams.types.shard_filter
-
-        out["shard_filter"] = (
-            capo_dynamodb_streams.types.shard_filter.deserialize_aws_json_1_0(
-                data["ShardFilter"]
-            )
-        )
-    return out

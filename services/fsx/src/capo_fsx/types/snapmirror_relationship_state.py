@@ -12,9 +12,5 @@ SnapmirrorRelationshipState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapmirrorRelationshipState) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> SnapmirrorRelationshipState:
     return cast(SnapmirrorRelationshipState, data)

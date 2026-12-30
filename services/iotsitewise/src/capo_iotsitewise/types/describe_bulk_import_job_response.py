@@ -58,55 +58,6 @@ class DescribeBulkImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBulkImportJobResponse) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    out["jobName"] = value["job_name"]
-    import capo_iotsitewise.types.job_status
-
-    out["jobStatus"] = capo_iotsitewise.types.job_status.serialize_json(
-        value["job_status"]
-    )
-    out["jobRoleArn"] = value["job_role_arn"]
-    import capo_iotsitewise.types.files
-
-    out["files"] = capo_iotsitewise.types.files.serialize_json(value["files"])
-    import capo_iotsitewise.types.error_report_location
-
-    out["errorReportLocation"] = (
-        capo_iotsitewise.types.error_report_location.serialize_json(
-            value["error_report_location"]
-        )
-    )
-    if "job_configuration" in value:
-        import capo_iotsitewise.types.job_configuration
-
-        out["jobConfiguration"] = (
-            capo_iotsitewise.types.job_configuration.serialize_json(
-                value["job_configuration"]
-            )
-        )
-    import capo_iotsitewise.types.timestamp
-
-    out["jobCreationDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["job_creation_date"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["jobLastUpdateDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["job_last_update_date"]
-    )
-    if "adaptive_ingestion" in value:
-        out["adaptiveIngestion"] = value["adaptive_ingestion"]
-    if "delete_files_after_import" in value:
-        out["deleteFilesAfterImport"] = value["delete_files_after_import"]
-    if "dataset_id" in value:
-        out["datasetId"] = value["dataset_id"]
-    if "workspace_name" in value:
-        out["workspaceName"] = value["workspace_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeBulkImportJobResponse:
     out: DescribeBulkImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_cognito_identity_provider.types.user_pool_tags_type
-
-        out["tags"] = (
-            capo_cognito_identity_provider.types.user_pool_tags_type.deserialize_aws_json_1_1(
-                data["Tags"]
-            )
-        )
-    else:
-        out["tags"] = {}
-    return out

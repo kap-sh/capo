@@ -16,21 +16,6 @@ class BatchDeleteBillScenarioCommitmentModificationResponse(TypedDict, closed=Tr
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: BatchDeleteBillScenarioCommitmentModificationResponse,
-) -> dict:
-    out: dict = {}
-    if "errors" in value:
-        import capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_commitment_modification_errors
-
-        out["errors"] = (
-            capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_commitment_modification_errors.serialize_aws_json_1_0(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> BatchDeleteBillScenarioCommitmentModificationResponse:

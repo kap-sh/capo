@@ -20,12 +20,3 @@ def serialize_json(value: ScaleInPolicyUpdate) -> dict:
     out: dict = {}
     out["cpuUtilizationPercentage"] = value.get("cpu_utilization_percentage", 0)
     return out
-
-
-def deserialize_json(data: dict) -> ScaleInPolicyUpdate:
-    out: ScaleInPolicyUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("cpuUtilizationPercentage") is not None:
-        out["cpu_utilization_percentage"] = data["cpuUtilizationPercentage"]
-    else:
-        out["cpu_utilization_percentage"] = 0
-    return out

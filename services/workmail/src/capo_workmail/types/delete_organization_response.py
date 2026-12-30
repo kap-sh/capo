@@ -17,15 +17,6 @@ class DeleteOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteOrganizationResponse) -> dict:
-    out: dict = {}
-    if "organization_id" in value:
-        out["OrganizationId"] = value["organization_id"]
-    if "state" in value:
-        out["State"] = value["state"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteOrganizationResponse:
     out: DeleteOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationId") is not None:

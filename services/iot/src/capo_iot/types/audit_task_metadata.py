@@ -20,25 +20,6 @@ class AuditTaskMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditTaskMetadata) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "task_status" in value:
-        import capo_iot.types.audit_task_status
-
-        out["taskStatus"] = capo_iot.types.audit_task_status.serialize_json(
-            value["task_status"]
-        )
-    if "task_type" in value:
-        import capo_iot.types.audit_task_type
-
-        out["taskType"] = capo_iot.types.audit_task_type.serialize_json(
-            value["task_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AuditTaskMetadata:
     out: AuditTaskMetadata = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

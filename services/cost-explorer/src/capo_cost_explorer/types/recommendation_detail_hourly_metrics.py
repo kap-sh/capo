@@ -30,23 +30,6 @@ class RecommendationDetailHourlyMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommendationDetailHourlyMetrics) -> dict:
-    out: dict = {}
-    if "start_time" in value:
-        out["StartTime"] = value["start_time"]
-    if "estimated_on_demand_cost" in value:
-        out["EstimatedOnDemandCost"] = value["estimated_on_demand_cost"]
-    if "current_coverage" in value:
-        out["CurrentCoverage"] = value["current_coverage"]
-    if "estimated_coverage" in value:
-        out["EstimatedCoverage"] = value["estimated_coverage"]
-    if "estimated_new_commitment_utilization" in value:
-        out["EstimatedNewCommitmentUtilization"] = value[
-            "estimated_new_commitment_utilization"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RecommendationDetailHourlyMetrics:
     out: RecommendationDetailHourlyMetrics = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:

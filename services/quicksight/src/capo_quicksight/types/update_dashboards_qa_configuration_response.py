@@ -22,21 +22,6 @@ class UpdateDashboardsQAConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDashboardsQAConfigurationResponse) -> dict:
-    out: dict = {}
-    if "dashboards_qa_status" in value:
-        import capo_quicksight.types.dashboards_qa_status
-
-        out["DashboardsQAStatus"] = (
-            capo_quicksight.types.dashboards_qa_status.serialize_json(
-                value["dashboards_qa_status"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDashboardsQAConfigurationResponse:
     out: UpdateDashboardsQAConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("DashboardsQAStatus") is not None:

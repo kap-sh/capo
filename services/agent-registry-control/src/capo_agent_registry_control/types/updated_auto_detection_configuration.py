@@ -27,16 +27,3 @@ def serialize_json(value: UpdatedAutoDetectionConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatedAutoDetectionConfiguration:
-    out: UpdatedAutoDetectionConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("optionalValue") is not None:
-        import capo_agent_registry_control.types.auto_detection_configuration
-
-        out["optional_value"] = (
-            capo_agent_registry_control.types.auto_detection_configuration.deserialize_json(
-                data["optionalValue"]
-            )
-        )
-    return out

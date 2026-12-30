@@ -32,20 +32,3 @@ def serialize_aws_json_1_1(value: ListIterableFormsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListIterableFormsRequest:
-    out: ListIterableFormsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssetIdentifier") is not None:
-        out["asset_identifier"] = data["AssetIdentifier"]
-    else:
-        out["asset_identifier"] = ""
-    if data.get("IterableFormName") is not None:
-        out["iterable_form_name"] = data["IterableFormName"]
-    else:
-        out["iterable_form_name"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

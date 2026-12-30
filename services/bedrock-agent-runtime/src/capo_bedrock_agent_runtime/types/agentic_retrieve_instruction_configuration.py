@@ -25,14 +25,3 @@ def serialize_json(value: AgenticRetrieveInstructionConfiguration) -> dict:
     if "version" in value:
         out["version"] = value["version"]
     return out
-
-
-def deserialize_json(data: dict) -> AgenticRetrieveInstructionConfiguration:
-    out: AgenticRetrieveInstructionConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("retrievalInstructionId") is not None:
-        out["retrieval_instruction_id"] = data["retrievalInstructionId"]
-    else:
-        out["retrieval_instruction_id"] = ""
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    return out

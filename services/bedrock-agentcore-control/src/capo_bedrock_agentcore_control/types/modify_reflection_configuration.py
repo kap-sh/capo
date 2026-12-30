@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
@@ -58,34 +57,6 @@ def serialize_json(value: ModifyReflectionConfiguration) -> dict:
         }
     else:
         raise SerializationError("ModifyReflectionConfiguration: no variant present")
-
-
-def deserialize_json(data: dict) -> ModifyReflectionConfiguration:
-    if data.get("episodicReflectionConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.episodic_reflection_configuration_input
-
-        return {
-            "episodicReflectionConfiguration": capo_bedrock_agentcore_control.types.episodic_reflection_configuration_input.deserialize_json(
-                data["episodicReflectionConfiguration"]
-            )
-        }
-    elif data.get("customReflectionConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.custom_reflection_configuration_input
-
-        return {
-            "customReflectionConfiguration": capo_bedrock_agentcore_control.types.custom_reflection_configuration_input.deserialize_json(
-                data["customReflectionConfiguration"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "ModifyReflectionConfiguration: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: ModifyReflectionConfiguration) -> dict[str, Any]:

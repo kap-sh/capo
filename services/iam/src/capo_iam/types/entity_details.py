@@ -20,23 +20,6 @@ class EntityDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: EntityDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.entity_info
-
-    capo_iam.types.entity_info.serialize_query(
-        value["entity_info"], pairs, f"{key_prefix}EntityInfo"
-    )
-    if "last_authenticated" in value:
-        import capo_iam.types.date_type
-
-        capo_iam.types.date_type.serialize_query(
-            value["last_authenticated"], pairs, f"{key_prefix}LastAuthenticated"
-        )
-
-
 def deserialize_query(el: Element) -> EntityDetails:
     out: EntityDetails = {}  # type: ignore[typeddict-item]
     child_entity_info = el.find("EntityInfo")

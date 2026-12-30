@@ -11,15 +11,6 @@ ResponsePartitionKeyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResponsePartitionKeyList) -> list:
-    import capo_pi.types.response_partition_key
-
-    out: list = []
-    for item in value:
-        out.append(capo_pi.types.response_partition_key.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ResponsePartitionKeyList:
     import capo_pi.types.response_partition_key
 
@@ -32,15 +23,6 @@ def deserialize_aws_json_1_1(data: list) -> ResponsePartitionKeyList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResponsePartitionKeyList) -> list:
-    import capo_pi.types.response_partition_key
-
-    out: list = []
-    for item in value:
-        out.append(capo_pi.types.response_partition_key.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ResponsePartitionKeyList:
     import capo_pi.types.response_partition_key
 

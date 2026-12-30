@@ -14,15 +14,6 @@ class DescribeInputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeInputResponse) -> dict:
-    out: dict = {}
-    if "input" in value:
-        import capo_iot_events.types.input
-
-        out["input"] = capo_iot_events.types.input.serialize_json(value["input"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeInputResponse:
     out: DescribeInputResponse = {}  # type: ignore[typeddict-item]
     if data.get("input") is not None:

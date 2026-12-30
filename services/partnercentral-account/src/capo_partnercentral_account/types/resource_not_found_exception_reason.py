@@ -23,9 +23,5 @@ ResourceNotFoundExceptionReason: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceNotFoundExceptionReason) -> str:
-    return value
-
-
 def deserialize_aws_json_1_0(data: str) -> ResourceNotFoundExceptionReason:
     return cast(ResourceNotFoundExceptionReason, data)

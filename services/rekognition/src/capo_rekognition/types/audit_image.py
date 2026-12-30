@@ -18,31 +18,6 @@ class AuditImage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuditImage) -> dict:
-    out: dict = {}
-    if "bytes" in value:
-        import capo_rekognition.types.liveness_image_blob
-
-        out["Bytes"] = (
-            capo_rekognition.types.liveness_image_blob.serialize_aws_json_1_1(
-                value["bytes"]
-            )
-        )
-    if "s3_object" in value:
-        import capo_rekognition.types.s3_object
-
-        out["S3Object"] = capo_rekognition.types.s3_object.serialize_aws_json_1_1(
-            value["s3_object"]
-        )
-    if "bounding_box" in value:
-        import capo_rekognition.types.bounding_box
-
-        out["BoundingBox"] = capo_rekognition.types.bounding_box.serialize_aws_json_1_1(
-            value["bounding_box"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AuditImage:
     out: AuditImage = {}  # type: ignore[typeddict-item]
     if data.get("Bytes") is not None:

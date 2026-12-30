@@ -26,21 +26,6 @@ def serialize_aws_json_1_1(value: BatchGetAgenticConnectorRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticConnectorRequest:
-    out: BatchGetAgenticConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgenticConnectorIds") is not None:
-        import capo_workspaces.types.agentic_connector_lookup_id_list
-
-        out["agentic_connector_ids"] = (
-            capo_workspaces.types.agentic_connector_lookup_id_list.deserialize_aws_json_1_1(
-                data["AgenticConnectorIds"]
-            )
-        )
-    else:
-        out["agentic_connector_ids"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: BatchGetAgenticConnectorRequest) -> dict:
     out: dict = {}
@@ -51,19 +36,4 @@ def serialize_cbor(value: BatchGetAgenticConnectorRequest) -> dict:
             value["agentic_connector_ids"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> BatchGetAgenticConnectorRequest:
-    out: BatchGetAgenticConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgenticConnectorIds") is not None:
-        import capo_workspaces.types.agentic_connector_lookup_id_list
-
-        out["agentic_connector_ids"] = (
-            capo_workspaces.types.agentic_connector_lookup_id_list.deserialize_cbor(
-                data["AgenticConnectorIds"]
-            )
-        )
-    else:
-        out["agentic_connector_ids"] = []
     return out

@@ -31,29 +31,6 @@ def serialize_json(value: UpdateChannelFlowRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateChannelFlowRequest:
-    out: UpdateChannelFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelFlowArn") is not None:
-        out["channel_flow_arn"] = data["ChannelFlowArn"]
-    else:
-        out["channel_flow_arn"] = ""
-    if data.get("Processors") is not None:
-        import capo_chime_sdk_messaging.types.processor_list
-
-        out["processors"] = (
-            capo_chime_sdk_messaging.types.processor_list.deserialize_json(
-                data["Processors"]
-            )
-        )
-    else:
-        out["processors"] = []
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    return out
-
-
 def redact_sensitive(value: UpdateChannelFlowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "processors" in value:

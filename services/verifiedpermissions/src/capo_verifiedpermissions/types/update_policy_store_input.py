@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_verifiedpermissions.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_verifiedpermissions.types.deletion_protection
     import capo_verifiedpermissions.types.policy_store_description
@@ -51,37 +49,6 @@ def serialize_aws_json_1_0(value: UpdatePolicyStoreInput) -> dict:
         )
     if "description" in value:
         out["description"] = value["description"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyStoreInput:
-    out: UpdatePolicyStoreInput = {}  # type: ignore[typeddict-item]
-    if data.get("policyStoreId") is not None:
-        out["policy_store_id"] = data["policyStoreId"]
-    else:
-        out["policy_store_id"] = ""
-    if data.get("validationSettings") is not None:
-        import capo_verifiedpermissions.types.validation_settings
-
-        out["validation_settings"] = (
-            capo_verifiedpermissions.types.validation_settings.deserialize_aws_json_1_0(
-                data["validationSettings"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdatePolicyStoreInput.validation_settings required"
-        )
-    if data.get("deletionProtection") is not None:
-        import capo_verifiedpermissions.types.deletion_protection
-
-        out["deletion_protection"] = (
-            capo_verifiedpermissions.types.deletion_protection.deserialize_aws_json_1_0(
-                data["deletionProtection"]
-            )
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
     return out
 
 

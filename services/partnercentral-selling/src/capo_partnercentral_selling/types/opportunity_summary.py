@@ -51,66 +51,6 @@ class OpportunitySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunitySummary) -> dict:
-    out: dict = {}
-    out["Catalog"] = value["catalog"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "partner_opportunity_identifier" in value:
-        out["PartnerOpportunityIdentifier"] = value["partner_opportunity_identifier"]
-    if "opportunity_type" in value:
-        import capo_partnercentral_selling.types.opportunity_type
-
-        out["OpportunityType"] = (
-            capo_partnercentral_selling.types.opportunity_type.serialize_aws_json_1_0(
-                value["opportunity_type"]
-            )
-        )
-    if "last_modified_date" in value:
-        import capo_partnercentral_selling.types.date_time
-
-        out["LastModifiedDate"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-                value["last_modified_date"]
-            )
-        )
-    if "created_date" in value:
-        import capo_partnercentral_selling.types.date_time
-
-        out["CreatedDate"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-                value["created_date"]
-            )
-        )
-    if "life_cycle" in value:
-        import capo_partnercentral_selling.types.life_cycle_summary
-
-        out["LifeCycle"] = (
-            capo_partnercentral_selling.types.life_cycle_summary.serialize_aws_json_1_0(
-                value["life_cycle"]
-            )
-        )
-    if "customer" in value:
-        import capo_partnercentral_selling.types.customer_summary
-
-        out["Customer"] = (
-            capo_partnercentral_selling.types.customer_summary.serialize_aws_json_1_0(
-                value["customer"]
-            )
-        )
-    if "project" in value:
-        import capo_partnercentral_selling.types.project_summary
-
-        out["Project"] = (
-            capo_partnercentral_selling.types.project_summary.serialize_aws_json_1_0(
-                value["project"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpportunitySummary:
     out: OpportunitySummary = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:

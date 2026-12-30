@@ -39,22 +39,3 @@ def serialize_json(value: ActivateReadSetFilter) -> dict:
             value["created_before"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ActivateReadSetFilter:
-    out: ActivateReadSetFilter = {}  # type: ignore[typeddict-item]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    if data.get("createdAfter") is not None:
-        import datetime
-
-        out["created_after"] = datetime.datetime.fromisoformat(
-            data["createdAfter"].replace("Z", "+00:00")
-        )
-    if data.get("createdBefore") is not None:
-        import datetime
-
-        out["created_before"] = datetime.datetime.fromisoformat(
-            data["createdBefore"].replace("Z", "+00:00")
-        )
-    return out

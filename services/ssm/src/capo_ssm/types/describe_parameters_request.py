@@ -51,28 +51,3 @@ def serialize_aws_json_1_1(value: DescribeParametersRequest) -> dict:
     if "shared" in value:
         out["Shared"] = value["shared"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeParametersRequest:
-    out: DescribeParametersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_ssm.types.parameters_filter_list
-
-        out["filters"] = capo_ssm.types.parameters_filter_list.deserialize_aws_json_1_1(
-            data["Filters"]
-        )
-    if data.get("ParameterFilters") is not None:
-        import capo_ssm.types.parameter_string_filter_list
-
-        out["parameter_filters"] = (
-            capo_ssm.types.parameter_string_filter_list.deserialize_aws_json_1_1(
-                data["ParameterFilters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Shared") is not None:
-        out["shared"] = data["Shared"]
-    return out

@@ -11,15 +11,6 @@ AlarmModelSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlarmModelSummaries) -> list:
-    import capo_iot_events.types.alarm_model_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_iot_events.types.alarm_model_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AlarmModelSummaries:
     import capo_iot_events.types.alarm_model_summary
 

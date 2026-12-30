@@ -24,18 +24,3 @@ def serialize_aws_json_1_1(value: BatchGetTableOptimizerRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchGetTableOptimizerRequest:
-    out: BatchGetTableOptimizerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Entries") is not None:
-        import capo_glue.types.batch_get_table_optimizer_entries
-
-        out["entries"] = (
-            capo_glue.types.batch_get_table_optimizer_entries.deserialize_aws_json_1_1(
-                data["Entries"]
-            )
-        )
-    else:
-        out["entries"] = []
-    return out

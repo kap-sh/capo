@@ -17,19 +17,6 @@ class TagInfoForResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagInfoForResource) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    if "tag_list" in value:
-        import capo_wafv2.types.tag_list
-
-        out["TagList"] = capo_wafv2.types.tag_list.serialize_aws_json_1_1(
-            value["tag_list"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TagInfoForResource:
     out: TagInfoForResource = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:

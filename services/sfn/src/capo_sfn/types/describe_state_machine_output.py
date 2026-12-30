@@ -59,69 +59,6 @@ class DescribeStateMachineOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeStateMachineOutput) -> dict:
-    out: dict = {}
-    out["stateMachineArn"] = value["state_machine_arn"]
-    out["name"] = value["name"]
-    if "status" in value:
-        import capo_sfn.types.state_machine_status
-
-        out["status"] = capo_sfn.types.state_machine_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    out["definition"] = value["definition"]
-    out["roleArn"] = value["role_arn"]
-    import capo_sfn.types.state_machine_type
-
-    out["type"] = capo_sfn.types.state_machine_type.serialize_aws_json_1_0(
-        value["type"]
-    )
-    import capo_sfn.types.timestamp
-
-    out["creationDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-        value["creation_date"]
-    )
-    if "logging_configuration" in value:
-        import capo_sfn.types.logging_configuration
-
-        out["loggingConfiguration"] = (
-            capo_sfn.types.logging_configuration.serialize_aws_json_1_0(
-                value["logging_configuration"]
-            )
-        )
-    if "tracing_configuration" in value:
-        import capo_sfn.types.tracing_configuration
-
-        out["tracingConfiguration"] = (
-            capo_sfn.types.tracing_configuration.serialize_aws_json_1_0(
-                value["tracing_configuration"]
-            )
-        )
-    if "label" in value:
-        out["label"] = value["label"]
-    if "revision_id" in value:
-        out["revisionId"] = value["revision_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "encryption_configuration" in value:
-        import capo_sfn.types.encryption_configuration
-
-        out["encryptionConfiguration"] = (
-            capo_sfn.types.encryption_configuration.serialize_aws_json_1_0(
-                value["encryption_configuration"]
-            )
-        )
-    if "variable_references" in value:
-        import capo_sfn.types.variable_references
-
-        out["variableReferences"] = (
-            capo_sfn.types.variable_references.serialize_aws_json_1_0(
-                value["variable_references"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineOutput:
     out: DescribeStateMachineOutput = {}  # type: ignore[typeddict-item]
     if data.get("stateMachineArn") is not None:

@@ -17,12 +17,3 @@ class DeleteIdNamespaceInput(TypedDict, closed=True):
 def serialize_json(value: DeleteIdNamespaceInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteIdNamespaceInput:
-    out: DeleteIdNamespaceInput = {}  # type: ignore[typeddict-item]
-    if data.get("idNamespaceName") is not None:
-        out["id_namespace_name"] = data["idNamespaceName"]
-    else:
-        out["id_namespace_name"] = ""
-    return out

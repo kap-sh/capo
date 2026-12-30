@@ -31,14 +31,3 @@ def serialize_aws_json_1_1(value: Device) -> dict:
     if "iot_thing_name" in value:
         out["IotThingName"] = value["iot_thing_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> Device:
-    out: Device = {}  # type: ignore[typeddict-item]
-    if data.get("DeviceName") is not None:
-        out["device_name"] = data["DeviceName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("IotThingName") is not None:
-        out["iot_thing_name"] = data["IotThingName"]
-    return out

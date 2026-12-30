@@ -30,33 +30,6 @@ class TriggerHistoryRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TriggerHistoryRecord) -> dict:
-    out: dict = {}
-    if "query_id" in value:
-        out["queryId"] = value["query_id"]
-    if "execution_status" in value:
-        import capo_cloudwatch_logs.types.execution_status
-
-        out["executionStatus"] = (
-            capo_cloudwatch_logs.types.execution_status.serialize_aws_json_1_1(
-                value["execution_status"]
-            )
-        )
-    if "triggered_timestamp" in value:
-        out["triggeredTimestamp"] = value["triggered_timestamp"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "destinations" in value:
-        import capo_cloudwatch_logs.types.scheduled_query_destination_list
-
-        out["destinations"] = (
-            capo_cloudwatch_logs.types.scheduled_query_destination_list.serialize_aws_json_1_1(
-                value["destinations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TriggerHistoryRecord:
     out: TriggerHistoryRecord = {}  # type: ignore[typeddict-item]
     if data.get("queryId") is not None:

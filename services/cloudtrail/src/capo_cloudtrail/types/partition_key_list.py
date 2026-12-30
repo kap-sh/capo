@@ -9,15 +9,6 @@ PartitionKeyList: TypeAlias = list["capo_cloudtrail.types.partition_key.Partitio
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartitionKeyList) -> list:
-    import capo_cloudtrail.types.partition_key
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudtrail.types.partition_key.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> PartitionKeyList:
     import capo_cloudtrail.types.partition_key
 

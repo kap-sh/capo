@@ -32,18 +32,3 @@ def serialize_json(value: PutGroupConfigurationInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutGroupConfigurationInput:
-    out: PutGroupConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Group") is not None:
-        out["group"] = data["Group"]
-    if data.get("Configuration") is not None:
-        import capo_resource_groups.types.group_configuration_list
-
-        out["configuration"] = (
-            capo_resource_groups.types.group_configuration_list.deserialize_json(
-                data["Configuration"]
-            )
-        )
-    return out

@@ -15,9 +15,5 @@ AdvancedPromptOptimizationJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdvancedPromptOptimizationJobStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AdvancedPromptOptimizationJobStatus:
     return cast(AdvancedPromptOptimizationJobStatus, data)

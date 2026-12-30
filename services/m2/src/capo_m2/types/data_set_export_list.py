@@ -18,14 +18,3 @@ def serialize_json(value: DataSetExportList) -> list:
     for item in value:
         out.append(capo_m2.types.data_set_export_item.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> DataSetExportList:
-    import capo_m2.types.data_set_export_item
-
-    out: DataSetExportList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_m2.types.data_set_export_item.deserialize_json(item))
-    return out

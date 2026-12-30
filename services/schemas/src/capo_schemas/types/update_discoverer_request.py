@@ -29,16 +29,3 @@ def serialize_json(value: UpdateDiscovererRequest) -> dict:
     if "cross_account" in value:
         out["CrossAccount"] = value["cross_account"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDiscovererRequest:
-    out: UpdateDiscovererRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DiscovererId") is not None:
-        out["discoverer_id"] = data["DiscovererId"]
-    else:
-        out["discoverer_id"] = ""
-    if data.get("CrossAccount") is not None:
-        out["cross_account"] = data["CrossAccount"]
-    return out

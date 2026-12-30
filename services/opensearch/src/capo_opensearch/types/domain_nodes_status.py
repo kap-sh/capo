@@ -39,45 +39,6 @@ class DomainNodesStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainNodesStatus) -> dict:
-    out: dict = {}
-    if "node_id" in value:
-        out["NodeId"] = value["node_id"]
-    if "node_type" in value:
-        import capo_opensearch.types.node_type
-
-        out["NodeType"] = capo_opensearch.types.node_type.serialize_json(
-            value["node_type"]
-        )
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "instance_type" in value:
-        import capo_opensearch.types.open_search_partition_instance_type
-
-        out["InstanceType"] = (
-            capo_opensearch.types.open_search_partition_instance_type.serialize_json(
-                value["instance_type"]
-            )
-        )
-    if "node_status" in value:
-        import capo_opensearch.types.node_status
-
-        out["NodeStatus"] = capo_opensearch.types.node_status.serialize_json(
-            value["node_status"]
-        )
-    if "storage_type" in value:
-        out["StorageType"] = value["storage_type"]
-    if "storage_volume_type" in value:
-        import capo_opensearch.types.volume_type
-
-        out["StorageVolumeType"] = capo_opensearch.types.volume_type.serialize_json(
-            value["storage_volume_type"]
-        )
-    if "storage_size" in value:
-        out["StorageSize"] = value["storage_size"]
-    return out
-
-
 def deserialize_json(data: dict) -> DomainNodesStatus:
     out: DomainNodesStatus = {}  # type: ignore[typeddict-item]
     if data.get("NodeId") is not None:

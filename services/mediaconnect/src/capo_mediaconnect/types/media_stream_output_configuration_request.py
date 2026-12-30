@@ -53,32 +53,3 @@ def serialize_json(value: MediaStreamOutputConfigurationRequest) -> dict:
     if "media_stream_name" in value:
         out["mediaStreamName"] = value["media_stream_name"]
     return out
-
-
-def deserialize_json(data: dict) -> MediaStreamOutputConfigurationRequest:
-    out: MediaStreamOutputConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("destinationConfigurations") is not None:
-        import capo_mediaconnect.types.__list_of_destination_configuration_request
-
-        out["destination_configurations"] = (
-            capo_mediaconnect.types.__list_of_destination_configuration_request.deserialize_json(
-                data["destinationConfigurations"]
-            )
-        )
-    if data.get("encodingName") is not None:
-        import capo_mediaconnect.types.encoding_name
-
-        out["encoding_name"] = capo_mediaconnect.types.encoding_name.deserialize_json(
-            data["encodingName"]
-        )
-    if data.get("encodingParameters") is not None:
-        import capo_mediaconnect.types.encoding_parameters_request
-
-        out["encoding_parameters"] = (
-            capo_mediaconnect.types.encoding_parameters_request.deserialize_json(
-                data["encodingParameters"]
-            )
-        )
-    if data.get("mediaStreamName") is not None:
-        out["media_stream_name"] = data["mediaStreamName"]
-    return out

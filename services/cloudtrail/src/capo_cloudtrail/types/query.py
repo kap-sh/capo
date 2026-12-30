@@ -20,25 +20,6 @@ class Query(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Query) -> dict:
-    out: dict = {}
-    if "query_id" in value:
-        out["QueryId"] = value["query_id"]
-    if "query_status" in value:
-        import capo_cloudtrail.types.query_status
-
-        out["QueryStatus"] = capo_cloudtrail.types.query_status.serialize_aws_json_1_1(
-            value["query_status"]
-        )
-    if "creation_time" in value:
-        import capo_cloudtrail.types.date
-
-        out["CreationTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Query:
     out: Query = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:

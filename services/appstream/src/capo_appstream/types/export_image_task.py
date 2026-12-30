@@ -42,49 +42,6 @@ class ExportImageTask(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportImageTask) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["TaskId"] = value["task_id"]
-    if "image_arn" in value:
-        out["ImageArn"] = value["image_arn"]
-    if "ami_name" in value:
-        out["AmiName"] = value["ami_name"]
-    if "created_date" in value:
-        import capo_appstream.types.timestamp
-
-        out["CreatedDate"] = capo_appstream.types.timestamp.serialize_aws_json_1_1(
-            value["created_date"]
-        )
-    if "ami_description" in value:
-        out["AmiDescription"] = value["ami_description"]
-    if "state" in value:
-        import capo_appstream.types.export_image_task_state
-
-        out["State"] = (
-            capo_appstream.types.export_image_task_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "ami_id" in value:
-        out["AmiId"] = value["ami_id"]
-    if "tag_specifications" in value:
-        import capo_appstream.types.tags
-
-        out["TagSpecifications"] = capo_appstream.types.tags.serialize_aws_json_1_1(
-            value["tag_specifications"]
-        )
-    if "error_details" in value:
-        import capo_appstream.types.error_details_list
-
-        out["ErrorDetails"] = (
-            capo_appstream.types.error_details_list.serialize_aws_json_1_1(
-                value["error_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExportImageTask:
     out: ExportImageTask = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:
@@ -129,45 +86,6 @@ def deserialize_aws_json_1_1(data: dict) -> ExportImageTask:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExportImageTask) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["TaskId"] = value["task_id"]
-    if "image_arn" in value:
-        out["ImageArn"] = value["image_arn"]
-    if "ami_name" in value:
-        out["AmiName"] = value["ami_name"]
-    if "created_date" in value:
-        import capo_appstream.types.timestamp
-
-        out["CreatedDate"] = capo_appstream.types.timestamp.serialize_cbor(
-            value["created_date"]
-        )
-    if "ami_description" in value:
-        out["AmiDescription"] = value["ami_description"]
-    if "state" in value:
-        import capo_appstream.types.export_image_task_state
-
-        out["State"] = capo_appstream.types.export_image_task_state.serialize_cbor(
-            value["state"]
-        )
-    if "ami_id" in value:
-        out["AmiId"] = value["ami_id"]
-    if "tag_specifications" in value:
-        import capo_appstream.types.tags
-
-        out["TagSpecifications"] = capo_appstream.types.tags.serialize_cbor(
-            value["tag_specifications"]
-        )
-    if "error_details" in value:
-        import capo_appstream.types.error_details_list
-
-        out["ErrorDetails"] = capo_appstream.types.error_details_list.serialize_cbor(
-            value["error_details"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExportImageTask:
     out: ExportImageTask = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:

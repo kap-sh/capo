@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: LifecyclePolicyResourceIdentifier) -> dict:
     out["type"] = value["type"]
     out["resource"] = value["resource"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> LifecyclePolicyResourceIdentifier:
-    out: LifecyclePolicyResourceIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("resource") is not None:
-        out["resource"] = data["resource"]
-    else:
-        out["resource"] = ""
-    return out

@@ -19,20 +19,6 @@ class PendingRecordVisibilityConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PendingRecordVisibilityConfiguration) -> dict:
-    out: dict = {}
-    import capo_agent_registry_control.types.record_visibility_configuration_change
-
-    out["change"] = (
-        capo_agent_registry_control.types.record_visibility_configuration_change.serialize_json(
-            value["change"]
-        )
-    )
-    if "document" in value:
-        out["document"] = value["document"]
-    return out
-
-
 def deserialize_json(data: dict) -> PendingRecordVisibilityConfiguration:
     out: PendingRecordVisibilityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("change") is not None:

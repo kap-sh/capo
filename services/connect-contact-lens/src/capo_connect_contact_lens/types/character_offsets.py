@@ -20,15 +20,6 @@ class CharacterOffsets(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CharacterOffsets) -> dict:
-    out: dict = {}
-    if "begin_offset_char" in value:
-        out["BeginOffsetChar"] = value["begin_offset_char"]
-    if "end_offset_char" in value:
-        out["EndOffsetChar"] = value["end_offset_char"]
-    return out
-
-
 def deserialize_json(data: dict) -> CharacterOffsets:
     out: CharacterOffsets = {}  # type: ignore[typeddict-item]
     if data.get("BeginOffsetChar") is not None:

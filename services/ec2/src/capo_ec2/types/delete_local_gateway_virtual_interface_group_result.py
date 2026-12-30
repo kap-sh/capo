@@ -18,22 +18,6 @@ class DeleteLocalGatewayVirtualInterfaceGroupResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteLocalGatewayVirtualInterfaceGroupResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "local_gateway_virtual_interface_group" in value:
-        import capo_ec2.types.local_gateway_virtual_interface_group
-
-        capo_ec2.types.local_gateway_virtual_interface_group.serialize_ec2_query(
-            value["local_gateway_virtual_interface_group"],
-            pairs,
-            f"{key_prefix}LocalGatewayVirtualInterfaceGroup",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteLocalGatewayVirtualInterfaceGroupResult:
     out: DeleteLocalGatewayVirtualInterfaceGroupResult = {}  # type: ignore[typeddict-item]
     child_local_gateway_virtual_interface_group = el.find(

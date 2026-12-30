@@ -22,18 +22,3 @@ def serialize_json(value: TaskRunManifestPropertiesListRequest) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> TaskRunManifestPropertiesListRequest:
-    import capo_deadline.types.task_run_manifest_properties_request
-
-    out: TaskRunManifestPropertiesListRequest = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_deadline.types.task_run_manifest_properties_request.deserialize_json(
-                item
-            )
-        )
-    return out

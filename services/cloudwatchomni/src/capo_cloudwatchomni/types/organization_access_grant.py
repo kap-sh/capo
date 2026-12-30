@@ -41,46 +41,6 @@ class OrganizationAccessGrant(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationAccessGrant) -> dict:
-    out: dict = {}
-    out["grantId"] = value["grant_id"]
-    out["grantArn"] = value["grant_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    out["domainId"] = value["domain_id"]
-    import capo_cloudwatchomni.types.organization_access_grant_principal
-
-    out["principal"] = (
-        capo_cloudwatchomni.types.organization_access_grant_principal.serialize_cbor(
-            value["principal"]
-        )
-    )
-    import capo_cloudwatchomni.types.organization_grant_permission
-
-    out["permission"] = (
-        capo_cloudwatchomni.types.organization_grant_permission.serialize_cbor(
-            value["permission"]
-        )
-    )
-    import capo_cloudwatchomni.types.access_grant_type
-
-    out["grantType"] = capo_cloudwatchomni.types.access_grant_type.serialize_cbor(
-        value["grant_type"]
-    )
-    out["createdBy"] = value["created_by"]
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> OrganizationAccessGrant:
     out: OrganizationAccessGrant = {}  # type: ignore[typeddict-item]
     if data.get("grantId") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetCommitmentPurchaseAnalysisRequest) -> dict:
     out: dict = {}
     out["AnalysisId"] = value["analysis_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCommitmentPurchaseAnalysisRequest:
-    out: GetCommitmentPurchaseAnalysisRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AnalysisId") is not None:
-        out["analysis_id"] = data["AnalysisId"]
-    else:
-        out["analysis_id"] = ""
-    return out

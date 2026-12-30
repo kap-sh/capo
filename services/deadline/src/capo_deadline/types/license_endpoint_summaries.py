@@ -11,15 +11,6 @@ LicenseEndpointSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LicenseEndpointSummaries) -> list:
-    import capo_deadline.types.license_endpoint_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_deadline.types.license_endpoint_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> LicenseEndpointSummaries:
     import capo_deadline.types.license_endpoint_summary
 

@@ -21,20 +21,6 @@ class LaunchConfigurationsType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: LaunchConfigurationsType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "launch_configurations" in value:
-        import capo_auto_scaling.types.launch_configurations
-
-        capo_auto_scaling.types.launch_configurations.serialize_query(
-            value["launch_configurations"], pairs, f"{key_prefix}LaunchConfigurations"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> LaunchConfigurationsType:
     out: LaunchConfigurationsType = {}  # type: ignore[typeddict-item]
     child_launch_configurations = el.find("LaunchConfigurations")

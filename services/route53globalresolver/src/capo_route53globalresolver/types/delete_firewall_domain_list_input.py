@@ -17,12 +17,3 @@ class DeleteFirewallDomainListInput(TypedDict, closed=True):
 def serialize_json(value: DeleteFirewallDomainListInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteFirewallDomainListInput:
-    out: DeleteFirewallDomainListInput = {}  # type: ignore[typeddict-item]
-    if data.get("firewallDomainListId") is not None:
-        out["firewall_domain_list_id"] = data["firewallDomainListId"]
-    else:
-        out["firewall_domain_list_id"] = ""
-    return out

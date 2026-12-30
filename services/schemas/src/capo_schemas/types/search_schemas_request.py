@@ -23,18 +23,3 @@ class SearchSchemasRequest(TypedDict, closed=True):
 def serialize_json(value: SearchSchemasRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> SearchSchemasRequest:
-    out: SearchSchemasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Keywords") is not None:
-        out["keywords"] = data["Keywords"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("RegistryName") is not None:
-        out["registry_name"] = data["RegistryName"]
-    else:
-        out["registry_name"] = ""
-    return out

@@ -16,16 +16,6 @@ class DeleteAttributeMappingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAttributeMappingResponse) -> dict:
-    out: dict = {}
-    import capo_rolesanywhere.types.profile_detail
-
-    out["profile"] = capo_rolesanywhere.types.profile_detail.serialize_json(
-        value["profile"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAttributeMappingResponse:
     out: DeleteAttributeMappingResponse = {}  # type: ignore[typeddict-item]
     if data.get("profile") is not None:

@@ -11,17 +11,6 @@ EntitledApplicationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntitledApplicationList) -> list:
-    import capo_appstream.types.entitled_application
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_appstream.types.entitled_application.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> EntitledApplicationList:
     import capo_appstream.types.entitled_application
 
@@ -36,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> EntitledApplicationList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntitledApplicationList) -> list:
-    import capo_appstream.types.entitled_application
-
-    out: list = []
-    for item in value:
-        out.append(capo_appstream.types.entitled_application.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> EntitledApplicationList:
     import capo_appstream.types.entitled_application
 

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.guardduty#DetectionRuleFilterCondition``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DetectionRuleFilterCondition: TypeAlias = Literal[
     "EQUALS",
@@ -11,7 +11,3 @@ DetectionRuleFilterCondition: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DetectionRuleFilterCondition) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DetectionRuleFilterCondition:
-    return cast(DetectionRuleFilterCondition, data)

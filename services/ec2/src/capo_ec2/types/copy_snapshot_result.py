@@ -19,20 +19,6 @@ class CopySnapshotResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CopySnapshotResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-    if "snapshot_id" in value:
-        pairs.append((f"{key_prefix}SnapshotId", str(value["snapshot_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> CopySnapshotResult:
     out: CopySnapshotResult = {}  # type: ignore[typeddict-item]
     child_tags = el.find("tagSet")

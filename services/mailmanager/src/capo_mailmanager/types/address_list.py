@@ -26,28 +26,6 @@ class AddressList(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AddressList) -> dict:
-    out: dict = {}
-    out["AddressListId"] = value["address_list_id"]
-    out["AddressListArn"] = value["address_list_arn"]
-    out["AddressListName"] = value["address_list_name"]
-    import capo_mailmanager.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = (
-        capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_timestamp"]
-        )
-    )
-    import capo_mailmanager.types._prelude.timestamp
-
-    out["LastUpdatedTimestamp"] = (
-        capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["last_updated_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AddressList:
     out: AddressList = {}  # type: ignore[typeddict-item]
     if data.get("AddressListId") is not None:
@@ -94,26 +72,6 @@ def deserialize_aws_json_1_0(data: dict) -> AddressList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AddressList) -> dict:
-    out: dict = {}
-    out["AddressListId"] = value["address_list_id"]
-    out["AddressListArn"] = value["address_list_arn"]
-    out["AddressListName"] = value["address_list_name"]
-    import capo_mailmanager.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-        value["created_timestamp"]
-    )
-    import capo_mailmanager.types._prelude.timestamp
-
-    out["LastUpdatedTimestamp"] = (
-        capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-            value["last_updated_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AddressList:
     out: AddressList = {}  # type: ignore[typeddict-item]
     if data.get("AddressListId") is not None:

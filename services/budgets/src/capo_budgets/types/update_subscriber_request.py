@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_budgets.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_budgets.types.account_id
     import capo_budgets.types.budget_name
@@ -46,43 +44,6 @@ def serialize_aws_json_1_1(value: UpdateSubscriberRequest) -> dict:
     out["NewSubscriber"] = capo_budgets.types.subscriber.serialize_aws_json_1_1(
         value["new_subscriber"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateSubscriberRequest:
-    out: UpdateSubscriberRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("BudgetName") is not None:
-        out["budget_name"] = data["BudgetName"]
-    else:
-        out["budget_name"] = ""
-    if data.get("Notification") is not None:
-        import capo_budgets.types.notification
-
-        out["notification"] = capo_budgets.types.notification.deserialize_aws_json_1_1(
-            data["Notification"]
-        )
-    else:
-        raise DeserializationError("UpdateSubscriberRequest.notification required")
-    if data.get("OldSubscriber") is not None:
-        import capo_budgets.types.subscriber
-
-        out["old_subscriber"] = capo_budgets.types.subscriber.deserialize_aws_json_1_1(
-            data["OldSubscriber"]
-        )
-    else:
-        raise DeserializationError("UpdateSubscriberRequest.old_subscriber required")
-    if data.get("NewSubscriber") is not None:
-        import capo_budgets.types.subscriber
-
-        out["new_subscriber"] = capo_budgets.types.subscriber.deserialize_aws_json_1_1(
-            data["NewSubscriber"]
-        )
-    else:
-        raise DeserializationError("UpdateSubscriberRequest.new_subscriber required")
     return out
 
 

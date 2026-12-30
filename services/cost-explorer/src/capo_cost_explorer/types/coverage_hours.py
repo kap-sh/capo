@@ -29,19 +29,6 @@ class CoverageHours(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CoverageHours) -> dict:
-    out: dict = {}
-    if "on_demand_hours" in value:
-        out["OnDemandHours"] = value["on_demand_hours"]
-    if "reserved_hours" in value:
-        out["ReservedHours"] = value["reserved_hours"]
-    if "total_running_hours" in value:
-        out["TotalRunningHours"] = value["total_running_hours"]
-    if "coverage_hours_percentage" in value:
-        out["CoverageHoursPercentage"] = value["coverage_hours_percentage"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CoverageHours:
     out: CoverageHours = {}  # type: ignore[typeddict-item]
     if data.get("OnDemandHours") is not None:

@@ -27,27 +27,6 @@ class JournalRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JournalRecord) -> dict:
-    out: dict = {}
-    out["agentSpaceId"] = value["agent_space_id"]
-    out["executionId"] = value["execution_id"]
-    out["recordId"] = value["record_id"]
-    out["content"] = value["content"]
-    import capo_devops_agent.types.journal_timestamp
-
-    out["createdAt"] = capo_devops_agent.types.journal_timestamp.serialize_json(
-        value["created_at"]
-    )
-    out["recordType"] = value["record_type"]
-    if "user_reference" in value:
-        import capo_devops_agent.types.user_reference
-
-        out["userReference"] = capo_devops_agent.types.user_reference.serialize_json(
-            value["user_reference"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> JournalRecord:
     out: JournalRecord = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:

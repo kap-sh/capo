@@ -51,35 +51,6 @@ def serialize_aws_json_1_1(value: CreateCIMDPolicyRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateCIMDPolicyRequest:
-    out: CreateCIMDPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("PolicyName") is not None:
-        out["policy_name"] = data["PolicyName"]
-    else:
-        out["policy_name"] = ""
-    if data.get("CacheDuration") is not None:
-        out["cache_duration"] = data["CacheDuration"]
-    if data.get("URLPatterns") is not None:
-        import capo_cognito_identity_provider.types.url_pattern_list_type
-
-        out["url_patterns"] = (
-            capo_cognito_identity_provider.types.url_pattern_list_type.deserialize_aws_json_1_1(
-                data["URLPatterns"]
-            )
-        )
-    else:
-        out["url_patterns"] = []
-    return out
-
-
 def redact_sensitive(value: CreateCIMDPolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:

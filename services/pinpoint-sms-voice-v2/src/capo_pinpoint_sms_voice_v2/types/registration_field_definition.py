@@ -45,46 +45,6 @@ class RegistrationFieldDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegistrationFieldDefinition) -> dict:
-    out: dict = {}
-    out["SectionPath"] = value["section_path"]
-    out["FieldPath"] = value["field_path"]
-    out["FieldType"] = value["field_type"]
-    out["FieldRequirement"] = value["field_requirement"]
-    if "select_validation" in value:
-        import capo_pinpoint_sms_voice_v2.types.select_validation
-
-        out["SelectValidation"] = (
-            capo_pinpoint_sms_voice_v2.types.select_validation.serialize_aws_json_1_0(
-                value["select_validation"]
-            )
-        )
-    if "text_validation" in value:
-        import capo_pinpoint_sms_voice_v2.types.text_validation
-
-        out["TextValidation"] = (
-            capo_pinpoint_sms_voice_v2.types.text_validation.serialize_aws_json_1_0(
-                value["text_validation"]
-            )
-        )
-    import capo_pinpoint_sms_voice_v2.types.registration_field_display_hints
-
-    out["DisplayHints"] = (
-        capo_pinpoint_sms_voice_v2.types.registration_field_display_hints.serialize_aws_json_1_0(
-            value["display_hints"]
-        )
-    )
-    if "conditional_behavior" in value:
-        import capo_pinpoint_sms_voice_v2.types.conditional_behavior
-
-        out["ConditionalBehavior"] = (
-            capo_pinpoint_sms_voice_v2.types.conditional_behavior.serialize_aws_json_1_0(
-                value["conditional_behavior"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RegistrationFieldDefinition:
     out: RegistrationFieldDefinition = {}  # type: ignore[typeddict-item]
     if data.get("SectionPath") is not None:

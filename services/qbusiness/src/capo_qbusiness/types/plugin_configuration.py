@@ -18,12 +18,3 @@ def serialize_json(value: PluginConfiguration) -> dict:
     out: dict = {}
     out["pluginId"] = value["plugin_id"]
     return out
-
-
-def deserialize_json(data: dict) -> PluginConfiguration:
-    out: PluginConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("pluginId") is not None:
-        out["plugin_id"] = data["pluginId"]
-    else:
-        out["plugin_id"] = ""
-    return out

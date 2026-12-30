@@ -31,32 +31,6 @@ class AccessPreview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessPreview) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["analyzerArn"] = value["analyzer_arn"]
-    import capo_accessanalyzer.types.configurations_map
-
-    out["configurations"] = capo_accessanalyzer.types.configurations_map.serialize_json(
-        value["configurations"]
-    )
-    import capo_accessanalyzer.types.timestamp
-
-    out["createdAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    out["status"] = value["status"]
-    if "status_reason" in value:
-        import capo_accessanalyzer.types.access_preview_status_reason
-
-        out["statusReason"] = (
-            capo_accessanalyzer.types.access_preview_status_reason.serialize_json(
-                value["status_reason"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccessPreview:
     out: AccessPreview = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

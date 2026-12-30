@@ -24,28 +24,6 @@ class ClassicLinkInstance(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ClassicLinkInstance, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "groups" in value:
-        import capo_ec2.types.group_identifier_list
-
-        capo_ec2.types.group_identifier_list.serialize_ec2_query(
-            value["groups"], pairs, f"{key_prefix}GroupSet"
-        )
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-    if "vpc_id" in value:
-        pairs.append((f"{key_prefix}VpcId", str(value["vpc_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> ClassicLinkInstance:
     out: ClassicLinkInstance = {}  # type: ignore[typeddict-item]
     child_groups = el.find("groupSet")

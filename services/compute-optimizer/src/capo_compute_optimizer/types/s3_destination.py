@@ -22,17 +22,6 @@ class S3Destination(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: S3Destination) -> dict:
-    out: dict = {}
-    if "bucket" in value:
-        out["bucket"] = value["bucket"]
-    if "key" in value:
-        out["key"] = value["key"]
-    if "metadata_key" in value:
-        out["metadataKey"] = value["metadata_key"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> S3Destination:
     out: S3Destination = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
@@ -45,17 +34,6 @@ def deserialize_aws_json_1_0(data: dict) -> S3Destination:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: S3Destination) -> dict:
-    out: dict = {}
-    if "bucket" in value:
-        out["bucket"] = value["bucket"]
-    if "key" in value:
-        out["key"] = value["key"]
-    if "metadata_key" in value:
-        out["metadataKey"] = value["metadata_key"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> S3Destination:
     out: S3Destination = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:

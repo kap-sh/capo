@@ -17,19 +17,6 @@ class DescribeImportTasksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeImportTasksResponse) -> dict:
-    out: dict = {}
-    if "imports" in value:
-        import capo_cloudwatch_logs.types.import_list
-
-        out["imports"] = capo_cloudwatch_logs.types.import_list.serialize_aws_json_1_1(
-            value["imports"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeImportTasksResponse:
     out: DescribeImportTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("imports") is not None:

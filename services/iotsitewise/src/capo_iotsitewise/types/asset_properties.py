@@ -9,15 +9,6 @@ AssetProperties: TypeAlias = list["capo_iotsitewise.types.asset_property.AssetPr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetProperties) -> list:
-    import capo_iotsitewise.types.asset_property
-
-    out: list = []
-    for item in value:
-        out.append(capo_iotsitewise.types.asset_property.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AssetProperties:
     import capo_iotsitewise.types.asset_property
 

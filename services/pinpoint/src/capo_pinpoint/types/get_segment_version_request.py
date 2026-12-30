@@ -21,20 +21,3 @@ class GetSegmentVersionRequest(TypedDict, closed=True):
 def serialize_json(value: GetSegmentVersionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSegmentVersionRequest:
-    out: GetSegmentVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("SegmentId") is not None:
-        out["segment_id"] = data["SegmentId"]
-    else:
-        out["segment_id"] = ""
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    else:
-        out["version"] = ""
-    return out

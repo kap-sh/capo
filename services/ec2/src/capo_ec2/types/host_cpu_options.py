@@ -16,18 +16,6 @@ class HostCpuOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: HostCpuOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "amd_sev_snp" in value:
-        import capo_ec2.types.amd_sev_snp
-
-        capo_ec2.types.amd_sev_snp.serialize_ec2_query(
-            value["amd_sev_snp"], pairs, f"{key_prefix}AmdSevSnp"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> HostCpuOptions:
     out: HostCpuOptions = {}  # type: ignore[typeddict-item]
     child_amd_sev_snp = el.find("amdSevSnp")

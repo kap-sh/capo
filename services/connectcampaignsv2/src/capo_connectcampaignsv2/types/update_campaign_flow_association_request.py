@@ -19,16 +19,3 @@ def serialize_json(value: UpdateCampaignFlowAssociationRequest) -> dict:
     out: dict = {}
     out["connectCampaignFlowArn"] = value["connect_campaign_flow_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCampaignFlowAssociationRequest:
-    out: UpdateCampaignFlowAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("connectCampaignFlowArn") is not None:
-        out["connect_campaign_flow_arn"] = data["connectCampaignFlowArn"]
-    else:
-        out["connect_campaign_flow_arn"] = ""
-    return out

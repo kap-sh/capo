@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.auditmanager#DataSourceType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DataSourceType: TypeAlias = Literal[
     "AWS_Cloudtrail",
@@ -14,7 +14,3 @@ DataSourceType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DataSourceType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DataSourceType:
-    return cast(DataSourceType, data)

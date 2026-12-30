@@ -26,14 +26,3 @@ def serialize_xml(
         SubElement(el, "Name").text = str(value["name"])
     if "arn" in value:
         SubElement(el, "ARN").text = str(value["arn"])
-
-
-def deserialize_xml(el: Element) -> GetRealtimeLogConfigRequest:
-    out: GetRealtimeLogConfigRequest = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    child_arn = el.find("ARN")
-    if child_arn is not None:
-        out["arn"] = str(child_arn.text or "")
-    return out

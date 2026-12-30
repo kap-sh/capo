@@ -34,38 +34,6 @@ class GetUploadStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetUploadStatusResponse) -> dict:
-    out: dict = {}
-    out["uploadId"] = value["upload_id"]
-    import capo_iotthingsgraph.types.upload_status
-
-    out["uploadStatus"] = (
-        capo_iotthingsgraph.types.upload_status.serialize_aws_json_1_1(
-            value["upload_status"]
-        )
-    )
-    if "namespace_arn" in value:
-        out["namespaceArn"] = value["namespace_arn"]
-    if "namespace_name" in value:
-        out["namespaceName"] = value["namespace_name"]
-    if "namespace_version" in value:
-        out["namespaceVersion"] = value["namespace_version"]
-    if "failure_reason" in value:
-        import capo_iotthingsgraph.types.string_list
-
-        out["failureReason"] = (
-            capo_iotthingsgraph.types.string_list.serialize_aws_json_1_1(
-                value["failure_reason"]
-            )
-        )
-    import capo_iotthingsgraph.types.timestamp
-
-    out["createdDate"] = capo_iotthingsgraph.types.timestamp.serialize_aws_json_1_1(
-        value["created_date"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetUploadStatusResponse:
     out: GetUploadStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("uploadId") is not None:

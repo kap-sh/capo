@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.mturk#ReviewPolicyLevel``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ReviewPolicyLevel: TypeAlias = Literal[
     "Assignment",
@@ -11,7 +11,3 @@ ReviewPolicyLevel: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ReviewPolicyLevel) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ReviewPolicyLevel:
-    return cast(ReviewPolicyLevel, data)

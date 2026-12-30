@@ -44,28 +44,3 @@ def serialize_json(value: CreateSdiSourceRequest) -> dict:
 
         out["type"] = capo_medialive.types.sdi_source_type.serialize_json(value["type"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateSdiSourceRequest:
-    out: CreateSdiSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("mode") is not None:
-        import capo_medialive.types.sdi_source_mode
-
-        out["mode"] = capo_medialive.types.sdi_source_mode.deserialize_json(
-            data["mode"]
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("requestId") is not None:
-        out["request_id"] = data["requestId"]
-    if data.get("tags") is not None:
-        import capo_medialive.types.tags
-
-        out["tags"] = capo_medialive.types.tags.deserialize_json(data["tags"])
-    if data.get("type") is not None:
-        import capo_medialive.types.sdi_source_type
-
-        out["type"] = capo_medialive.types.sdi_source_type.deserialize_json(
-            data["type"]
-        )
-    return out

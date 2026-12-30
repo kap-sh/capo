@@ -14,8 +14,3 @@ def serialize_xml(
     value: GetTrafficPolicyInstanceCountRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> GetTrafficPolicyInstanceCountRequest:
-    out: GetTrafficPolicyInstanceCountRequest = {}  # type: ignore[typeddict-item]
-    return out

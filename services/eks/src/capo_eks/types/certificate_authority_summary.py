@@ -39,55 +39,6 @@ class CertificateAuthoritySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CertificateAuthoritySummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "created_at" in value:
-        import capo_eks.types.timestamp
-
-        out["createdAt"] = capo_eks.types.timestamp.serialize_json(value["created_at"])
-    if "created_by" in value:
-        import capo_eks.types.certificate_authority_created_by
-
-        out["createdBy"] = (
-            capo_eks.types.certificate_authority_created_by.serialize_json(
-                value["created_by"]
-            )
-        )
-    if "activated_at" in value:
-        import capo_eks.types.timestamp
-
-        out["activatedAt"] = capo_eks.types.timestamp.serialize_json(
-            value["activated_at"]
-        )
-    if "activated_by" in value:
-        import capo_eks.types.certificate_authority_activated_by
-
-        out["activatedBy"] = (
-            capo_eks.types.certificate_authority_activated_by.serialize_json(
-                value["activated_by"]
-            )
-        )
-    if "signing_status" in value:
-        import capo_eks.types.certificate_authority_signing_status
-
-        out["signingStatus"] = (
-            capo_eks.types.certificate_authority_signing_status.serialize_json(
-                value["signing_status"]
-            )
-        )
-    if "distribution_status" in value:
-        import capo_eks.types.certificate_authority_distribution_status
-
-        out["distributionStatus"] = (
-            capo_eks.types.certificate_authority_distribution_status.serialize_json(
-                value["distribution_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CertificateAuthoritySummary:
     out: CertificateAuthoritySummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

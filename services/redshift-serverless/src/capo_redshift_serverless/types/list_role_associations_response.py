@@ -21,20 +21,6 @@ class ListRoleAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRoleAssociationsResponse) -> dict:
-    out: dict = {}
-    if "target_arn" in value:
-        out["targetArn"] = value["target_arn"]
-    import capo_redshift_serverless.types.role_association_list
-
-    out["roleAssociations"] = (
-        capo_redshift_serverless.types.role_association_list.serialize_aws_json_1_1(
-            value["role_associations"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListRoleAssociationsResponse:
     out: ListRoleAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("targetArn") is not None:

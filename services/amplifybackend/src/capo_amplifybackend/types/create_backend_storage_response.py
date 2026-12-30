@@ -20,19 +20,6 @@ class CreateBackendStorageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBackendStorageResponse) -> dict:
-    out: dict = {}
-    if "app_id" in value:
-        out["appId"] = value["app_id"]
-    if "backend_environment_name" in value:
-        out["backendEnvironmentName"] = value["backend_environment_name"]
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateBackendStorageResponse:
     out: CreateBackendStorageResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

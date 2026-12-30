@@ -19,23 +19,6 @@ class DescribeConfigurationAggregatorSourcesStatusResponse(TypedDict, closed=Tru
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeConfigurationAggregatorSourcesStatusResponse,
-) -> dict:
-    out: dict = {}
-    if "aggregated_source_status_list" in value:
-        import capo_config_service.types.aggregated_source_status_list
-
-        out["AggregatedSourceStatusList"] = (
-            capo_config_service.types.aggregated_source_status_list.serialize_aws_json_1_1(
-                value["aggregated_source_status_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeConfigurationAggregatorSourcesStatusResponse:

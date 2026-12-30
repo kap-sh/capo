@@ -9,15 +9,6 @@ RouteLegList: TypeAlias = list["capo_geo_routes.types.route_leg.RouteLeg"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteLegList) -> list:
-    import capo_geo_routes.types.route_leg
-
-    out: list = []
-    for item in value:
-        out.append(capo_geo_routes.types.route_leg.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RouteLegList:
     import capo_geo_routes.types.route_leg
 

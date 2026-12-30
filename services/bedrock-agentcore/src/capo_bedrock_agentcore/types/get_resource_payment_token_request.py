@@ -36,31 +36,6 @@ def serialize_json(value: GetResourcePaymentTokenRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetResourcePaymentTokenRequest:
-    out: GetResourcePaymentTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workloadIdentityToken") is not None:
-        out["workload_identity_token"] = data["workloadIdentityToken"]
-    else:
-        out["workload_identity_token"] = ""
-    if data.get("resourceCredentialProviderName") is not None:
-        out["resource_credential_provider_name"] = data[
-            "resourceCredentialProviderName"
-        ]
-    else:
-        out["resource_credential_provider_name"] = ""
-    if data.get("paymentTokenRequest") is not None:
-        import capo_bedrock_agentcore.types.payment_token_request_input
-
-        out["payment_token_request"] = (
-            capo_bedrock_agentcore.types.payment_token_request_input.deserialize_json(
-                data["paymentTokenRequest"]
-            )
-        )
-    else:
-        out["payment_token_request"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: GetResourcePaymentTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "workload_identity_token" in value:

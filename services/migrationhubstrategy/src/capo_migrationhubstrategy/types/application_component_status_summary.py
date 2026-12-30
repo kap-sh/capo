@@ -19,15 +19,6 @@ class ApplicationComponentStatusSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationComponentStatusSummary) -> dict:
-    out: dict = {}
-    if "src_code_or_db_analysis_status" in value:
-        out["srcCodeOrDbAnalysisStatus"] = value["src_code_or_db_analysis_status"]
-    if "count" in value:
-        out["count"] = value["count"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApplicationComponentStatusSummary:
     out: ApplicationComponentStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("srcCodeOrDbAnalysisStatus") is not None:

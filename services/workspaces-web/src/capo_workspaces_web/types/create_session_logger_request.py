@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_workspaces_web.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_workspaces_web.types.client_token
     import capo_workspaces_web.types.display_name_safe
@@ -70,49 +68,6 @@ def serialize_json(value: CreateSessionLoggerRequest) -> dict:
         out["tags"] = capo_workspaces_web.types.tag_list.serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateSessionLoggerRequest:
-    out: CreateSessionLoggerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("eventFilter") is not None:
-        import capo_workspaces_web.types.event_filter
-
-        out["event_filter"] = capo_workspaces_web.types.event_filter.deserialize_json(
-            data["eventFilter"]
-        )
-    else:
-        out["event_filter"] = {"$unknown": {"name": ""}}
-    if data.get("logConfiguration") is not None:
-        import capo_workspaces_web.types.log_configuration
-
-        out["log_configuration"] = (
-            capo_workspaces_web.types.log_configuration.deserialize_json(
-                data["logConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateSessionLoggerRequest.log_configuration required"
-        )
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("customerManagedKey") is not None:
-        out["customer_managed_key"] = data["customerManagedKey"]
-    if data.get("additionalEncryptionContext") is not None:
-        import capo_workspaces_web.types.encryption_context_map
-
-        out["additional_encryption_context"] = (
-            capo_workspaces_web.types.encryption_context_map.deserialize_json(
-                data["additionalEncryptionContext"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_workspaces_web.types.tag_list
-
-        out["tags"] = capo_workspaces_web.types.tag_list.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out
 
 

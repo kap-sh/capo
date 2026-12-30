@@ -22,25 +22,6 @@ class StageExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StageExecution) -> dict:
-    out: dict = {}
-    out["pipelineExecutionId"] = value["pipeline_execution_id"]
-    import capo_codepipeline.types.stage_execution_status
-
-    out["status"] = (
-        capo_codepipeline.types.stage_execution_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    )
-    if "type" in value:
-        import capo_codepipeline.types.execution_type
-
-        out["type"] = capo_codepipeline.types.execution_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StageExecution:
     out: StageExecution = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:
@@ -71,23 +52,6 @@ def deserialize_aws_json_1_1(data: dict) -> StageExecution:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StageExecution) -> dict:
-    out: dict = {}
-    out["pipelineExecutionId"] = value["pipeline_execution_id"]
-    import capo_codepipeline.types.stage_execution_status
-
-    out["status"] = capo_codepipeline.types.stage_execution_status.serialize_cbor(
-        value["status"]
-    )
-    if "type" in value:
-        import capo_codepipeline.types.execution_type
-
-        out["type"] = capo_codepipeline.types.execution_type.serialize_cbor(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> StageExecution:
     out: StageExecution = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:

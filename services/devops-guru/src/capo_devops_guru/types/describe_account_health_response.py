@@ -32,17 +32,6 @@ class DescribeAccountHealthResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAccountHealthResponse) -> dict:
-    out: dict = {}
-    out["OpenReactiveInsights"] = value.get("open_reactive_insights", 0)
-    out["OpenProactiveInsights"] = value.get("open_proactive_insights", 0)
-    out["MetricsAnalyzed"] = value.get("metrics_analyzed", 0)
-    out["ResourceHours"] = value["resource_hours"]
-    if "analyzed_resource_count" in value:
-        out["AnalyzedResourceCount"] = value["analyzed_resource_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAccountHealthResponse:
     out: DescribeAccountHealthResponse = {}  # type: ignore[typeddict-item]
     if data.get("OpenReactiveInsights") is not None:

@@ -81,45 +81,6 @@ def serialize_aws_json_1_0(value: CreateSpaceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateSpaceRequest:
-    out: CreateSpaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("memoryStrategies") is not None:
-        import capo_opensearchmemory.types.memory_strategy_list
-
-        out["memory_strategies"] = (
-            capo_opensearchmemory.types.memory_strategy_list.deserialize_aws_json_1_0(
-                data["memoryStrategies"]
-            )
-        )
-    if data.get("eventExpiryDays") is not None:
-        out["event_expiry_days"] = data["eventExpiryDays"]
-    if data.get("memoryExpiryDays") is not None:
-        out["memory_expiry_days"] = data["memoryExpiryDays"]
-    if data.get("extractionModelId") is not None:
-        out["extraction_model_id"] = data["extractionModelId"]
-    if data.get("encryptionConfiguration") is not None:
-        import capo_opensearchmemory.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_opensearchmemory.types.encryption_configuration.deserialize_aws_json_1_0(
-                data["encryptionConfiguration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_opensearchmemory.types.tag_list
-
-        out["tags"] = capo_opensearchmemory.types.tag_list.deserialize_aws_json_1_0(
-            data["tags"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateSpaceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "memory_strategies" in value:

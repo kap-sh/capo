@@ -11,17 +11,6 @@ ListSourceRepositoriesItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSourceRepositoriesItems) -> list:
-    import capo_codecatalyst.types.list_source_repositories_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_codecatalyst.types.list_source_repositories_item.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ListSourceRepositoriesItems:
     import capo_codecatalyst.types.list_source_repositories_item
 

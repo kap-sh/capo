@@ -12,9 +12,5 @@ LensStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LensStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> LensStatus:
     return cast(LensStatus, data)

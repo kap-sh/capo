@@ -21,12 +21,3 @@ def serialize_json(value: DescribeSchedulingPoliciesRequest) -> dict:
 
         out["arns"] = capo_batch.types.string_list.serialize_json(value["arns"])
     return out
-
-
-def deserialize_json(data: dict) -> DescribeSchedulingPoliciesRequest:
-    out: DescribeSchedulingPoliciesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arns") is not None:
-        import capo_batch.types.string_list
-
-        out["arns"] = capo_batch.types.string_list.deserialize_json(data["arns"])
-    return out

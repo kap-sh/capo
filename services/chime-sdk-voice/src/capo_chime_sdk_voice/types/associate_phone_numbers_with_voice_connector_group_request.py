@@ -40,27 +40,6 @@ def serialize_json(value: AssociatePhoneNumbersWithVoiceConnectorGroupRequest) -
     return out
 
 
-def deserialize_json(data: dict) -> AssociatePhoneNumbersWithVoiceConnectorGroupRequest:
-    out: AssociatePhoneNumbersWithVoiceConnectorGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VoiceConnectorGroupId") is not None:
-        out["voice_connector_group_id"] = data["VoiceConnectorGroupId"]
-    else:
-        out["voice_connector_group_id"] = ""
-    if data.get("E164PhoneNumbers") is not None:
-        import capo_chime_sdk_voice.types.e164_phone_number_list
-
-        out["e164_phone_numbers"] = (
-            capo_chime_sdk_voice.types.e164_phone_number_list.deserialize_json(
-                data["E164PhoneNumbers"]
-            )
-        )
-    else:
-        out["e164_phone_numbers"] = []
-    if data.get("ForceAssociate") is not None:
-        out["force_associate"] = data["ForceAssociate"]
-    return out
-
-
 def redact_sensitive(
     value: AssociatePhoneNumbersWithVoiceConnectorGroupRequest,
 ) -> dict[str, Any]:

@@ -13,9 +13,5 @@ def serialize_aws_json_1_1(value: TagKeys) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> TagKeys:
-    return [item for item in data if item is not None]
-
-
 def redact_sensitive(value: TagKeys) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

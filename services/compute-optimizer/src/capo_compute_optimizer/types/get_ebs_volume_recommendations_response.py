@@ -24,29 +24,6 @@ class GetEBSVolumeRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEBSVolumeRecommendationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "volume_recommendations" in value:
-        import capo_compute_optimizer.types.volume_recommendations
-
-        out["volumeRecommendations"] = (
-            capo_compute_optimizer.types.volume_recommendations.serialize_aws_json_1_0(
-                value["volume_recommendations"]
-            )
-        )
-    if "errors" in value:
-        import capo_compute_optimizer.types.get_recommendation_errors
-
-        out["errors"] = (
-            capo_compute_optimizer.types.get_recommendation_errors.serialize_aws_json_1_0(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetEBSVolumeRecommendationsResponse:
     out: GetEBSVolumeRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
@@ -71,29 +48,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetEBSVolumeRecommendationsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEBSVolumeRecommendationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "volume_recommendations" in value:
-        import capo_compute_optimizer.types.volume_recommendations
-
-        out["volumeRecommendations"] = (
-            capo_compute_optimizer.types.volume_recommendations.serialize_cbor(
-                value["volume_recommendations"]
-            )
-        )
-    if "errors" in value:
-        import capo_compute_optimizer.types.get_recommendation_errors
-
-        out["errors"] = (
-            capo_compute_optimizer.types.get_recommendation_errors.serialize_cbor(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetEBSVolumeRecommendationsResponse:
     out: GetEBSVolumeRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

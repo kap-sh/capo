@@ -17,12 +17,3 @@ class DeleteSchemaMappingInput(TypedDict, closed=True):
 def serialize_json(value: DeleteSchemaMappingInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSchemaMappingInput:
-    out: DeleteSchemaMappingInput = {}  # type: ignore[typeddict-item]
-    if data.get("schemaName") is not None:
-        out["schema_name"] = data["schemaName"]
-    else:
-        out["schema_name"] = ""
-    return out

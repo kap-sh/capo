@@ -18,12 +18,3 @@ def serialize_json(value: DisassociateClientDeviceFromCoreDeviceEntry) -> dict:
     out: dict = {}
     out["thingName"] = value["thing_name"]
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateClientDeviceFromCoreDeviceEntry:
-    out: DisassociateClientDeviceFromCoreDeviceEntry = {}  # type: ignore[typeddict-item]
-    if data.get("thingName") is not None:
-        out["thing_name"] = data["thingName"]
-    else:
-        out["thing_name"] = ""
-    return out

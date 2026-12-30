@@ -78,61 +78,6 @@ def serialize_aws_json_1_1(value: UpdateBudgetActionRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateBudgetActionRequest:
-    out: UpdateBudgetActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("BudgetName") is not None:
-        out["budget_name"] = data["BudgetName"]
-    else:
-        out["budget_name"] = ""
-    if data.get("ActionId") is not None:
-        out["action_id"] = data["ActionId"]
-    else:
-        out["action_id"] = ""
-    if data.get("NotificationType") is not None:
-        import capo_budgets.types.notification_type
-
-        out["notification_type"] = (
-            capo_budgets.types.notification_type.deserialize_aws_json_1_1(
-                data["NotificationType"]
-            )
-        )
-    if data.get("ActionThreshold") is not None:
-        import capo_budgets.types.action_threshold
-
-        out["action_threshold"] = (
-            capo_budgets.types.action_threshold.deserialize_aws_json_1_1(
-                data["ActionThreshold"]
-            )
-        )
-    if data.get("Definition") is not None:
-        import capo_budgets.types.definition
-
-        out["definition"] = capo_budgets.types.definition.deserialize_aws_json_1_1(
-            data["Definition"]
-        )
-    if data.get("ExecutionRoleArn") is not None:
-        out["execution_role_arn"] = data["ExecutionRoleArn"]
-    if data.get("ApprovalModel") is not None:
-        import capo_budgets.types.approval_model
-
-        out["approval_model"] = (
-            capo_budgets.types.approval_model.deserialize_aws_json_1_1(
-                data["ApprovalModel"]
-            )
-        )
-    if data.get("Subscribers") is not None:
-        import capo_budgets.types.subscribers
-
-        out["subscribers"] = capo_budgets.types.subscribers.deserialize_aws_json_1_1(
-            data["Subscribers"]
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateBudgetActionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "subscribers" in value:

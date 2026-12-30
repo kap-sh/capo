@@ -17,20 +17,6 @@ class ModifyGlobalReplicationGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ModifyGlobalReplicationGroupResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "global_replication_group" in value:
-        import capo_elasticache.types.global_replication_group
-
-        capo_elasticache.types.global_replication_group.serialize_query(
-            value["global_replication_group"],
-            pairs,
-            f"{key_prefix}GlobalReplicationGroup",
-        )
-
-
 def deserialize_query(el: Element) -> ModifyGlobalReplicationGroupResult:
     out: ModifyGlobalReplicationGroupResult = {}  # type: ignore[typeddict-item]
     child_global_replication_group = el.find("GlobalReplicationGroup")

@@ -23,16 +23,3 @@ class ListDetectorModelVersionsRequest(TypedDict, closed=True):
 def serialize_json(value: ListDetectorModelVersionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListDetectorModelVersionsRequest:
-    out: ListDetectorModelVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("detectorModelName") is not None:
-        out["detector_model_name"] = data["detectorModelName"]
-    else:
-        out["detector_model_name"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

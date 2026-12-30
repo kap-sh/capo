@@ -48,52 +48,6 @@ class SourceTableDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SourceTableDetails) -> dict:
-    out: dict = {}
-    out["TableName"] = value["table_name"]
-    out["TableId"] = value["table_id"]
-    if "table_arn" in value:
-        out["TableArn"] = value["table_arn"]
-    if "table_size_bytes" in value:
-        out["TableSizeBytes"] = value["table_size_bytes"]
-    import capo_dynamodb.types.key_schema
-
-    out["KeySchema"] = capo_dynamodb.types.key_schema.serialize_aws_json_1_0(
-        value["key_schema"]
-    )
-    import capo_dynamodb.types.table_creation_date_time
-
-    out["TableCreationDateTime"] = (
-        capo_dynamodb.types.table_creation_date_time.serialize_aws_json_1_0(
-            value["table_creation_date_time"]
-        )
-    )
-    import capo_dynamodb.types.provisioned_throughput
-
-    out["ProvisionedThroughput"] = (
-        capo_dynamodb.types.provisioned_throughput.serialize_aws_json_1_0(
-            value["provisioned_throughput"]
-        )
-    )
-    if "on_demand_throughput" in value:
-        import capo_dynamodb.types.on_demand_throughput
-
-        out["OnDemandThroughput"] = (
-            capo_dynamodb.types.on_demand_throughput.serialize_aws_json_1_0(
-                value["on_demand_throughput"]
-            )
-        )
-    if "item_count" in value:
-        out["ItemCount"] = value["item_count"]
-    if "billing_mode" in value:
-        import capo_dynamodb.types.billing_mode
-
-        out["BillingMode"] = capo_dynamodb.types.billing_mode.serialize_aws_json_1_0(
-            value["billing_mode"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SourceTableDetails:
     out: SourceTableDetails = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:

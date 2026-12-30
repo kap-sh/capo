@@ -45,22 +45,3 @@ def serialize_json(value: ApprovalAction) -> dict:
             value["action"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ApprovalAction:
-    out: ApprovalAction = {}  # type: ignore[typeddict-item]
-    if data.get("toolUseId") is not None:
-        out["tool_use_id"] = data["toolUseId"]
-    if data.get("interruptId") is not None:
-        out["interrupt_id"] = data["interruptId"]
-    if data.get("approvalId") is not None:
-        out["approval_id"] = data["approvalId"]
-    if data.get("buttonText") is not None:
-        out["button_text"] = data["buttonText"]
-    if data.get("action") is not None:
-        import capo_devops_agent.types.approval_action_type
-
-        out["action"] = capo_devops_agent.types.approval_action_type.deserialize_json(
-            data["action"]
-        )
-    return out

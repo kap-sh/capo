@@ -11,15 +11,6 @@ class BranchDatabaseConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BranchDatabaseConfiguration) -> dict:
-    out: dict = {}
-    if "max_backend_capacity_units" in value:
-        out["MaxBackendCapacityUnits"] = value["max_backend_capacity_units"]
-    if "backup_retention_days" in value:
-        out["BackupRetentionDays"] = value["backup_retention_days"]
-    return out
-
-
 def deserialize_json(data: dict) -> BranchDatabaseConfiguration:
     out: BranchDatabaseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MaxBackendCapacityUnits") is not None:

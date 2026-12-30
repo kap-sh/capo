@@ -14,17 +14,6 @@ class GpuInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GpuInfo) -> dict:
-    out: dict = {}
-    if "gpus" in value:
-        import capo_compute_optimizer.types.gpus
-
-        out["gpus"] = capo_compute_optimizer.types.gpus.serialize_aws_json_1_0(
-            value["gpus"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GpuInfo:
     out: GpuInfo = {}  # type: ignore[typeddict-item]
     if data.get("gpus") is not None:
@@ -37,15 +26,6 @@ def deserialize_aws_json_1_0(data: dict) -> GpuInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GpuInfo) -> dict:
-    out: dict = {}
-    if "gpus" in value:
-        import capo_compute_optimizer.types.gpus
-
-        out["gpus"] = capo_compute_optimizer.types.gpus.serialize_cbor(value["gpus"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> GpuInfo:
     out: GpuInfo = {}  # type: ignore[typeddict-item]
     if data.get("gpus") is not None:

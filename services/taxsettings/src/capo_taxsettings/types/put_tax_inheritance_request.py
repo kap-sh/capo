@@ -25,16 +25,3 @@ def serialize_json(value: PutTaxInheritanceRequest) -> dict:
             value["heritage_status"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutTaxInheritanceRequest:
-    out: PutTaxInheritanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("heritageStatus") is not None:
-        import capo_taxsettings.types.heritage_status
-
-        out["heritage_status"] = (
-            capo_taxsettings.types.heritage_status.deserialize_json(
-                data["heritageStatus"]
-            )
-        )
-    return out

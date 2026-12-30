@@ -14,13 +14,6 @@ class RouteTransponder(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTransponder) -> dict:
-    out: dict = {}
-    if "system_name" in value:
-        out["SystemName"] = value["system_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTransponder:
     out: RouteTransponder = {}  # type: ignore[typeddict-item]
     if data.get("SystemName") is not None:

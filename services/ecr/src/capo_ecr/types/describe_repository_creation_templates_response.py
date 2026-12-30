@@ -22,23 +22,6 @@ class DescribeRepositoryCreationTemplatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRepositoryCreationTemplatesResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "repository_creation_templates" in value:
-        import capo_ecr.types.repository_creation_template_list
-
-        out["repositoryCreationTemplates"] = (
-            capo_ecr.types.repository_creation_template_list.serialize_aws_json_1_1(
-                value["repository_creation_templates"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeRepositoryCreationTemplatesResponse:
     out: DescribeRepositoryCreationTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

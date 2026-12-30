@@ -30,27 +30,6 @@ class StopBotAnalyzerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopBotAnalyzerResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "locale_id" in value:
-        out["localeId"] = value["locale_id"]
-    if "bot_analyzer_status" in value:
-        import capo_lex_models_v2.types.bot_analyzer_status
-
-        out["botAnalyzerStatus"] = (
-            capo_lex_models_v2.types.bot_analyzer_status.serialize_json(
-                value["bot_analyzer_status"]
-            )
-        )
-    if "bot_analyzer_request_id" in value:
-        out["botAnalyzerRequestId"] = value["bot_analyzer_request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StopBotAnalyzerResponse:
     out: StopBotAnalyzerResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

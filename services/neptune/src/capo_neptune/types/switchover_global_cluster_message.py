@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_neptune._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_neptune.types.global_cluster_identifier
     import capo_neptune.types.string
@@ -39,18 +37,3 @@ def serialize_query(
                 str(value["target_db_cluster_identifier"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> SwitchoverGlobalClusterMessage:
-    out: SwitchoverGlobalClusterMessage = {}  # type: ignore[typeddict-item]
-    child_global_cluster_identifier = el.find("GlobalClusterIdentifier")
-    if child_global_cluster_identifier is not None:
-        out["global_cluster_identifier"] = str(
-            child_global_cluster_identifier.text or ""
-        )
-    child_target_db_cluster_identifier = el.find("TargetDbClusterIdentifier")
-    if child_target_db_cluster_identifier is not None:
-        out["target_db_cluster_identifier"] = str(
-            child_target_db_cluster_identifier.text or ""
-        )
-    return out

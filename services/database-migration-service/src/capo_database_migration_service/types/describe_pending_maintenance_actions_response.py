@@ -19,21 +19,6 @@ class DescribePendingMaintenanceActionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePendingMaintenanceActionsResponse) -> dict:
-    out: dict = {}
-    if "pending_maintenance_actions" in value:
-        import capo_database_migration_service.types.pending_maintenance_actions
-
-        out["PendingMaintenanceActions"] = (
-            capo_database_migration_service.types.pending_maintenance_actions.serialize_aws_json_1_1(
-                value["pending_maintenance_actions"]
-            )
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribePendingMaintenanceActionsResponse:
     out: DescribePendingMaintenanceActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PendingMaintenanceActions") is not None:

@@ -17,12 +17,3 @@ class DeleteJobTemplateRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteJobTemplateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteJobTemplateRequest:
-    out: DeleteJobTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobTemplateId") is not None:
-        out["job_template_id"] = data["jobTemplateId"]
-    else:
-        out["job_template_id"] = ""
-    return out

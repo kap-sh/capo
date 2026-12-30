@@ -52,28 +52,3 @@ def serialize_aws_json_1_1(value: DescribeProjectsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeProjectsRequest:
-    out: DescribeProjectsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("ProjectNames") is not None:
-        import capo_rekognition.types.project_names
-
-        out["project_names"] = (
-            capo_rekognition.types.project_names.deserialize_aws_json_1_1(
-                data["ProjectNames"]
-            )
-        )
-    if data.get("Features") is not None:
-        import capo_rekognition.types.customization_features
-
-        out["features"] = (
-            capo_rekognition.types.customization_features.deserialize_aws_json_1_1(
-                data["Features"]
-            )
-        )
-    return out

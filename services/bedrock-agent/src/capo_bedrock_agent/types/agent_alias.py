@@ -55,65 +55,6 @@ class AgentAlias(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentAlias) -> dict:
-    out: dict = {}
-    out["agentId"] = value["agent_id"]
-    out["agentAliasId"] = value["agent_alias_id"]
-    out["agentAliasName"] = value["agent_alias_name"]
-    out["agentAliasArn"] = value["agent_alias_arn"]
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agent.types.agent_alias_routing_configuration
-
-    out["routingConfiguration"] = (
-        capo_bedrock_agent.types.agent_alias_routing_configuration.serialize_json(
-            value["routing_configuration"]
-        )
-    )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "agent_alias_history_events" in value:
-        import capo_bedrock_agent.types.agent_alias_history_events
-
-        out["agentAliasHistoryEvents"] = (
-            capo_bedrock_agent.types.agent_alias_history_events.serialize_json(
-                value["agent_alias_history_events"]
-            )
-        )
-    import capo_bedrock_agent.types.agent_alias_status
-
-    out["agentAliasStatus"] = (
-        capo_bedrock_agent.types.agent_alias_status.serialize_json(
-            value["agent_alias_status"]
-        )
-    )
-    if "failure_reasons" in value:
-        import capo_bedrock_agent.types.failure_reasons
-
-        out["failureReasons"] = capo_bedrock_agent.types.failure_reasons.serialize_json(
-            value["failure_reasons"]
-        )
-    if "alias_invocation_state" in value:
-        import capo_bedrock_agent.types.alias_invocation_state
-
-        out["aliasInvocationState"] = (
-            capo_bedrock_agent.types.alias_invocation_state.serialize_json(
-                value["alias_invocation_state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentAlias:
     out: AgentAlias = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:

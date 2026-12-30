@@ -19,17 +19,6 @@ class AnnotationError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnnotationError) -> dict:
-    out: dict = {}
-    if "profile_id" in value:
-        out["ProfileId"] = value["profile_id"]
-    if "statistic_id" in value:
-        out["StatisticId"] = value["statistic_id"]
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AnnotationError:
     out: AnnotationError = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:

@@ -10,9 +10,5 @@ ArtifactStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArtifactStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ArtifactStatus:
     return cast(ArtifactStatus, data)

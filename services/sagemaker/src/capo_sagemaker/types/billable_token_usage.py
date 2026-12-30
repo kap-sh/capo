@@ -18,17 +18,6 @@ class BillableTokenUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BillableTokenUsage) -> dict:
-    out: dict = {}
-    if "prefill_token_count" in value:
-        out["PrefillTokenCount"] = value["prefill_token_count"]
-    if "sample_token_count" in value:
-        out["SampleTokenCount"] = value["sample_token_count"]
-    if "training_token_count" in value:
-        out["TrainingTokenCount"] = value["training_token_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BillableTokenUsage:
     out: BillableTokenUsage = {}  # type: ignore[typeddict-item]
     if data.get("PrefillTokenCount") is not None:

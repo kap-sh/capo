@@ -52,28 +52,3 @@ def serialize_aws_json_1_1(value: DescribeInstancePropertiesRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeInstancePropertiesRequest:
-    out: DescribeInstancePropertiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstancePropertyFilterList") is not None:
-        import capo_ssm.types.instance_property_filter_list
-
-        out["instance_property_filter_list"] = (
-            capo_ssm.types.instance_property_filter_list.deserialize_aws_json_1_1(
-                data["InstancePropertyFilterList"]
-            )
-        )
-    if data.get("FiltersWithOperator") is not None:
-        import capo_ssm.types.instance_property_string_filter_list
-
-        out["filters_with_operator"] = (
-            capo_ssm.types.instance_property_string_filter_list.deserialize_aws_json_1_1(
-                data["FiltersWithOperator"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

@@ -14,15 +14,6 @@ class DescribeAliasOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAliasOutput) -> dict:
-    out: dict = {}
-    if "alias" in value:
-        import capo_gamelift.types.alias
-
-        out["Alias"] = capo_gamelift.types.alias.serialize_aws_json_1_1(value["alias"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAliasOutput:
     out: DescribeAliasOutput = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
@@ -33,15 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAliasOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAliasOutput) -> dict:
-    out: dict = {}
-    if "alias" in value:
-        import capo_gamelift.types.alias
-
-        out["Alias"] = capo_gamelift.types.alias.serialize_cbor(value["alias"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeAliasOutput:
     out: DescribeAliasOutput = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:

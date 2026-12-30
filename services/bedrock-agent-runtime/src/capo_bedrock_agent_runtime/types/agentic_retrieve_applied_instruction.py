@@ -19,14 +19,6 @@ class AgenticRetrieveAppliedInstruction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveAppliedInstruction) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> AgenticRetrieveAppliedInstruction:
     out: AgenticRetrieveAppliedInstruction = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

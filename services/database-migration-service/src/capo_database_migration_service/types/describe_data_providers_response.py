@@ -19,21 +19,6 @@ class DescribeDataProvidersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDataProvidersResponse) -> dict:
-    out: dict = {}
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    if "data_providers" in value:
-        import capo_database_migration_service.types.data_provider_list
-
-        out["DataProviders"] = (
-            capo_database_migration_service.types.data_provider_list.serialize_aws_json_1_1(
-                value["data_providers"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDataProvidersResponse:
     out: DescribeDataProvidersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:

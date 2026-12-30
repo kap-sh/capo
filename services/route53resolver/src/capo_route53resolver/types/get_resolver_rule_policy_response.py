@@ -16,13 +16,6 @@ class GetResolverRulePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResolverRulePolicyResponse) -> dict:
-    out: dict = {}
-    if "resolver_rule_policy" in value:
-        out["ResolverRulePolicy"] = value["resolver_rule_policy"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetResolverRulePolicyResponse:
     out: GetResolverRulePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResolverRulePolicy") is not None:

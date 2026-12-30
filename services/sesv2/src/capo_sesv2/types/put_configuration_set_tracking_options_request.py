@@ -34,20 +34,3 @@ def serialize_json(value: PutConfigurationSetTrackingOptionsRequest) -> dict:
             value["https_policy"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutConfigurationSetTrackingOptionsRequest:
-    out: PutConfigurationSetTrackingOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    if data.get("CustomRedirectDomain") is not None:
-        out["custom_redirect_domain"] = data["CustomRedirectDomain"]
-    if data.get("HttpsPolicy") is not None:
-        import capo_sesv2.types.https_policy
-
-        out["https_policy"] = capo_sesv2.types.https_policy.deserialize_json(
-            data["HttpsPolicy"]
-        )
-    return out

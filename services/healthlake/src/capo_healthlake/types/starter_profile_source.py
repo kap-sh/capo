@@ -13,12 +13,3 @@ def serialize_aws_json_1_0(value: StarterProfileSource) -> dict:
     out: dict = {}
     out["StarterProfileName"] = value["starter_profile_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StarterProfileSource:
-    out: StarterProfileSource = {}  # type: ignore[typeddict-item]
-    if data.get("StarterProfileName") is not None:
-        out["starter_profile_name"] = data["StarterProfileName"]
-    else:
-        out["starter_profile_name"] = ""
-    return out

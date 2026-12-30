@@ -27,28 +27,6 @@ class Engagement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Engagement) -> dict:
-    out: dict = {}
-    out["EngagementArn"] = value["engagement_arn"]
-    out["ContactArn"] = value["contact_arn"]
-    out["Sender"] = value["sender"]
-    if "incident_id" in value:
-        out["IncidentId"] = value["incident_id"]
-    if "start_time" in value:
-        import capo_ssm_contacts.types.date_time
-
-        out["StartTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "stop_time" in value:
-        import capo_ssm_contacts.types.date_time
-
-        out["StopTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
-            value["stop_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Engagement:
     out: Engagement = {}  # type: ignore[typeddict-item]
     if data.get("EngagementArn") is not None:

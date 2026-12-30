@@ -20,12 +20,3 @@ class GetVpcLinksRequest(TypedDict, closed=True):
 def serialize_json(value: GetVpcLinksRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetVpcLinksRequest:
-    out: GetVpcLinksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("position") is not None:
-        out["position"] = data["position"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    return out

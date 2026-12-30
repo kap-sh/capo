@@ -29,18 +29,6 @@ class TemplateSyncConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TemplateSyncConfig) -> dict:
-    out: dict = {}
-    out["templateName"] = value["template_name"]
-    out["templateType"] = value["template_type"]
-    out["repositoryProvider"] = value["repository_provider"]
-    out["repositoryName"] = value["repository_name"]
-    out["branch"] = value["branch"]
-    if "subdirectory" in value:
-        out["subdirectory"] = value["subdirectory"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TemplateSyncConfig:
     out: TemplateSyncConfig = {}  # type: ignore[typeddict-item]
     if data.get("templateName") is not None:

@@ -19,14 +19,3 @@ class DeleteInAppTemplateRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteInAppTemplateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteInAppTemplateRequest:
-    out: DeleteInAppTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateName") is not None:
-        out["template_name"] = data["TemplateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    return out

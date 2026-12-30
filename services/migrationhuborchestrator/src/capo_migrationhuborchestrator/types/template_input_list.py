@@ -11,17 +11,6 @@ TemplateInputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateInputList) -> list:
-    import capo_migrationhuborchestrator.types.template_input
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_migrationhuborchestrator.types.template_input.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> TemplateInputList:
     import capo_migrationhuborchestrator.types.template_input
 

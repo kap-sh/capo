@@ -16,19 +16,6 @@ class GetResolverQueryLogConfigAssociationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResolverQueryLogConfigAssociationResponse) -> dict:
-    out: dict = {}
-    if "resolver_query_log_config_association" in value:
-        import capo_route53resolver.types.resolver_query_log_config_association
-
-        out["ResolverQueryLogConfigAssociation"] = (
-            capo_route53resolver.types.resolver_query_log_config_association.serialize_aws_json_1_1(
-                value["resolver_query_log_config_association"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> GetResolverQueryLogConfigAssociationResponse:

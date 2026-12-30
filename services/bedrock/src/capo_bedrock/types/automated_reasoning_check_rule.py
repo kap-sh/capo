@@ -21,15 +21,6 @@ class AutomatedReasoningCheckRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningCheckRule) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "policy_version_arn" in value:
-        out["policyVersionArn"] = value["policy_version_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningCheckRule:
     out: AutomatedReasoningCheckRule = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

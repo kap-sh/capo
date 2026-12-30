@@ -17,20 +17,6 @@ class OpenIdConnectAccessTokenConfigurationItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpenIdConnectAccessTokenConfigurationItem) -> dict:
-    out: dict = {}
-    out["principalIdClaim"] = value.get("principal_id_claim", "sub")
-    if "audiences" in value:
-        import capo_verifiedpermissions.types.audiences
-
-        out["audiences"] = (
-            capo_verifiedpermissions.types.audiences.serialize_aws_json_1_0(
-                value["audiences"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpenIdConnectAccessTokenConfigurationItem:
     out: OpenIdConnectAccessTokenConfigurationItem = {}  # type: ignore[typeddict-item]
     if data.get("principalIdClaim") is not None:

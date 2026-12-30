@@ -11,11 +11,6 @@ class DatabaseUnavailableException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseUnavailableException_) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DatabaseUnavailableException_:
     out: DatabaseUnavailableException_ = {}  # type: ignore[typeddict-item]
     return out

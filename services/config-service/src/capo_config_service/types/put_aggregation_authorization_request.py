@@ -31,22 +31,3 @@ def serialize_aws_json_1_1(value: PutAggregationAuthorizationRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutAggregationAuthorizationRequest:
-    out: PutAggregationAuthorizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AuthorizedAccountId") is not None:
-        out["authorized_account_id"] = data["AuthorizedAccountId"]
-    else:
-        out["authorized_account_id"] = ""
-    if data.get("AuthorizedAwsRegion") is not None:
-        out["authorized_aws_region"] = data["AuthorizedAwsRegion"]
-    else:
-        out["authorized_aws_region"] = ""
-    if data.get("Tags") is not None:
-        import capo_config_service.types.tags_list
-
-        out["tags"] = capo_config_service.types.tags_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

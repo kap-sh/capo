@@ -41,28 +41,3 @@ def serialize_aws_json_1_1(value: CreateResourceServerRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateResourceServerRequest:
-    out: CreateResourceServerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Scopes") is not None:
-        import capo_cognito_identity_provider.types.resource_server_scope_list_type
-
-        out["scopes"] = (
-            capo_cognito_identity_provider.types.resource_server_scope_list_type.deserialize_aws_json_1_1(
-                data["Scopes"]
-            )
-        )
-    return out

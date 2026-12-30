@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.auto_accept_shared_associations_value
     import capo_ec2.types.igmpv2_support_value
@@ -54,37 +52,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}AutoAcceptSharedAssociations",
         )
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> CreateTransitGatewayMulticastDomainRequestOptions:
-    out: CreateTransitGatewayMulticastDomainRequestOptions = {}  # type: ignore[typeddict-item]
-    child_igmpv2_support = el.find("Igmpv2Support")
-    if child_igmpv2_support is not None:
-        import capo_ec2.types.igmpv2_support_value
-
-        out["igmpv2_support"] = (
-            capo_ec2.types.igmpv2_support_value.deserialize_ec2_query(
-                child_igmpv2_support
-            )
-        )
-    child_static_sources_support = el.find("StaticSourcesSupport")
-    if child_static_sources_support is not None:
-        import capo_ec2.types.static_sources_support_value
-
-        out["static_sources_support"] = (
-            capo_ec2.types.static_sources_support_value.deserialize_ec2_query(
-                child_static_sources_support
-            )
-        )
-    child_auto_accept_shared_associations = el.find("AutoAcceptSharedAssociations")
-    if child_auto_accept_shared_associations is not None:
-        import capo_ec2.types.auto_accept_shared_associations_value
-
-        out["auto_accept_shared_associations"] = (
-            capo_ec2.types.auto_accept_shared_associations_value.deserialize_ec2_query(
-                child_auto_accept_shared_associations
-            )
-        )
-    return out

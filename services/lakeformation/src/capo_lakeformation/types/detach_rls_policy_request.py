@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lakeformation.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lakeformation.types.condition
     import capo_lakeformation.types.data_lake_principal
@@ -54,37 +52,4 @@ def serialize_json(value: DetachRLSPolicyRequest) -> dict:
         )
     if "remove_default" in value:
         out["RemoveDefault"] = value["remove_default"]
-    return out
-
-
-def deserialize_json(data: dict) -> DetachRLSPolicyRequest:
-    out: DetachRLSPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Resource") is not None:
-        import capo_lakeformation.types.resource
-
-        out["resource"] = capo_lakeformation.types.resource.deserialize_json(
-            data["Resource"]
-        )
-    else:
-        raise DeserializationError("DetachRLSPolicyRequest.resource required")
-    if data.get("Principal") is not None:
-        import capo_lakeformation.types.data_lake_principal
-
-        out["principal"] = (
-            capo_lakeformation.types.data_lake_principal.deserialize_json(
-                data["Principal"]
-            )
-        )
-    if data.get("Condition") is not None:
-        import capo_lakeformation.types.condition
-
-        out["condition"] = capo_lakeformation.types.condition.deserialize_json(
-            data["Condition"]
-        )
-    if data.get("RemoveDefault") is not None:
-        out["remove_default"] = data["RemoveDefault"]
     return out

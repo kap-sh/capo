@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: DeleteConformancePackRequest) -> dict:
     out: dict = {}
     out["ConformancePackName"] = value["conformance_pack_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteConformancePackRequest:
-    out: DeleteConformancePackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConformancePackName") is not None:
-        out["conformance_pack_name"] = data["ConformancePackName"]
-    else:
-        out["conformance_pack_name"] = ""
-    return out

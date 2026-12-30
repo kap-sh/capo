@@ -48,32 +48,3 @@ def serialize_json(value: CreateAccessEntryRequest) -> dict:
     if "type" in value:
         out["type"] = value["type"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateAccessEntryRequest:
-    out: CreateAccessEntryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("principalArn") is not None:
-        out["principal_arn"] = data["principalArn"]
-    else:
-        out["principal_arn"] = ""
-    if data.get("kubernetesGroups") is not None:
-        import capo_eks.types.string_list
-
-        out["kubernetes_groups"] = capo_eks.types.string_list.deserialize_json(
-            data["kubernetesGroups"]
-        )
-    if data.get("tags") is not None:
-        import capo_eks.types.tag_map
-
-        out["tags"] = capo_eks.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("username") is not None:
-        out["username"] = data["username"]
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    return out

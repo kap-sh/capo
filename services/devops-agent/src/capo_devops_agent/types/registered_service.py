@@ -44,51 +44,6 @@ class RegisteredService(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredService) -> dict:
-    out: dict = {}
-    out["serviceId"] = value["service_id"]
-    import capo_devops_agent.types.service
-
-    out["serviceType"] = capo_devops_agent.types.service.serialize_json(
-        value["service_type"]
-    )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "accessible_resources" in value:
-        import capo_devops_agent.types.document_list
-
-        out["accessibleResources"] = (
-            capo_devops_agent.types.document_list.serialize_json(
-                value["accessible_resources"]
-            )
-        )
-    if "additional_service_details" in value:
-        import capo_devops_agent.types.additional_service_details
-
-        out["additionalServiceDetails"] = (
-            capo_devops_agent.types.additional_service_details.serialize_json(
-                value["additional_service_details"]
-            )
-        )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "private_connection_name" in value:
-        out["privateConnectionName"] = value["private_connection_name"]
-    if "created_at" in value:
-        import capo_devops_agent._protocol.serialize
-
-        out["createdAt"] = capo_devops_agent._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_devops_agent._protocol.serialize
-
-        out["updatedAt"] = capo_devops_agent._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RegisteredService:
     out: RegisteredService = {}  # type: ignore[typeddict-item]
     if data.get("serviceId") is not None:

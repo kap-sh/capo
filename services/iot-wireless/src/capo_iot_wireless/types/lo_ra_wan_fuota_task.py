@@ -24,14 +24,3 @@ def serialize_json(value: LoRaWANFuotaTask) -> dict:
             value["rf_region"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> LoRaWANFuotaTask:
-    out: LoRaWANFuotaTask = {}  # type: ignore[typeddict-item]
-    if data.get("RfRegion") is not None:
-        import capo_iot_wireless.types.supported_rf_region
-
-        out["rf_region"] = capo_iot_wireless.types.supported_rf_region.deserialize_json(
-            data["RfRegion"]
-        )
-    return out

@@ -17,19 +17,6 @@ class DeleteSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSnapshotResponse) -> dict:
-    out: dict = {}
-    if "snapshot_id" in value:
-        out["SnapshotId"] = value["snapshot_id"]
-    if "lifecycle" in value:
-        import capo_fsx.types.snapshot_lifecycle
-
-        out["Lifecycle"] = capo_fsx.types.snapshot_lifecycle.serialize_aws_json_1_1(
-            value["lifecycle"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteSnapshotResponse:
     out: DeleteSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotId") is not None:

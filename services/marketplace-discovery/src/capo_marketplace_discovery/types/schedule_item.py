@@ -18,19 +18,6 @@ class ScheduleItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleItem) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types._prelude.timestamp
-
-    out["chargeDate"] = (
-        capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
-            value["charge_date"]
-        )
-    )
-    out["chargeAmount"] = value["charge_amount"]
-    return out
-
-
 def deserialize_json(data: dict) -> ScheduleItem:
     out: ScheduleItem = {}  # type: ignore[typeddict-item]
     if data.get("chargeDate") is not None:

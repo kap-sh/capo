@@ -64,43 +64,6 @@ def serialize_json(value: ListCustomLineItemsFilter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ListCustomLineItemsFilter:
-    out: ListCustomLineItemsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Names") is not None:
-        import capo_billingconductor.types.custom_line_item_name_list
-
-        out["names"] = (
-            capo_billingconductor.types.custom_line_item_name_list.deserialize_json(
-                data["Names"]
-            )
-        )
-    if data.get("BillingGroups") is not None:
-        import capo_billingconductor.types.billing_group_arn_list
-
-        out["billing_groups"] = (
-            capo_billingconductor.types.billing_group_arn_list.deserialize_json(
-                data["BillingGroups"]
-            )
-        )
-    if data.get("Arns") is not None:
-        import capo_billingconductor.types.custom_line_item_arns
-
-        out["arns"] = (
-            capo_billingconductor.types.custom_line_item_arns.deserialize_json(
-                data["Arns"]
-            )
-        )
-    if data.get("AccountIds") is not None:
-        import capo_billingconductor.types.account_id_list
-
-        out["account_ids"] = (
-            capo_billingconductor.types.account_id_list.deserialize_json(
-                data["AccountIds"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ListCustomLineItemsFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "names" in value:

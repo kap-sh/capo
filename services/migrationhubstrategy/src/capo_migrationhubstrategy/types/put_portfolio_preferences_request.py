@@ -60,34 +60,3 @@ def serialize_json(value: PutPortfolioPreferencesRequest) -> dict:
     if "application_mode" in value:
         out["applicationMode"] = value["application_mode"]
     return out
-
-
-def deserialize_json(data: dict) -> PutPortfolioPreferencesRequest:
-    out: PutPortfolioPreferencesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("prioritizeBusinessGoals") is not None:
-        import capo_migrationhubstrategy.types.prioritize_business_goals
-
-        out["prioritize_business_goals"] = (
-            capo_migrationhubstrategy.types.prioritize_business_goals.deserialize_json(
-                data["prioritizeBusinessGoals"]
-            )
-        )
-    if data.get("applicationPreferences") is not None:
-        import capo_migrationhubstrategy.types.application_preferences
-
-        out["application_preferences"] = (
-            capo_migrationhubstrategy.types.application_preferences.deserialize_json(
-                data["applicationPreferences"]
-            )
-        )
-    if data.get("databasePreferences") is not None:
-        import capo_migrationhubstrategy.types.database_preferences
-
-        out["database_preferences"] = (
-            capo_migrationhubstrategy.types.database_preferences.deserialize_json(
-                data["databasePreferences"]
-            )
-        )
-    if data.get("applicationMode") is not None:
-        out["application_mode"] = data["applicationMode"]
-    return out

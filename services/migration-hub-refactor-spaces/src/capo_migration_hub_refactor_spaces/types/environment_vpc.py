@@ -43,43 +43,6 @@ class EnvironmentVpc(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentVpc) -> dict:
-    out: dict = {}
-    if "environment_id" in value:
-        out["EnvironmentId"] = value["environment_id"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "cidr_blocks" in value:
-        import capo_migration_hub_refactor_spaces.types.cidr_blocks
-
-        out["CidrBlocks"] = (
-            capo_migration_hub_refactor_spaces.types.cidr_blocks.serialize_json(
-                value["cidr_blocks"]
-            )
-        )
-    if "vpc_name" in value:
-        out["VpcName"] = value["vpc_name"]
-    if "last_updated_time" in value:
-        import capo_migration_hub_refactor_spaces.types.timestamp
-
-        out["LastUpdatedTime"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.serialize_json(
-                value["last_updated_time"]
-            )
-        )
-    if "created_time" in value:
-        import capo_migration_hub_refactor_spaces.types.timestamp
-
-        out["CreatedTime"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.serialize_json(
-                value["created_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnvironmentVpc:
     out: EnvironmentVpc = {}  # type: ignore[typeddict-item]
     if data.get("EnvironmentId") is not None:

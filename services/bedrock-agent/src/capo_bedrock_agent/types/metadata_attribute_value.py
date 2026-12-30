@@ -59,37 +59,6 @@ def serialize_json(value: MetadataAttributeValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MetadataAttributeValue:
-    out: MetadataAttributeValue = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_bedrock_agent.types.metadata_value_type
-
-        out["type"] = capo_bedrock_agent.types.metadata_value_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock_agent.types.metadata_value_type.MetadataValueType", ""
-        )
-    if data.get("numberValue") is not None:
-        out["number_value"] = float(data["numberValue"])
-    if data.get("booleanValue") is not None:
-        out["boolean_value"] = data["booleanValue"]
-    if data.get("stringValue") is not None:
-        out["string_value"] = data["stringValue"]
-    if data.get("stringListValue") is not None:
-        import capo_bedrock_agent.types.string_list_value
-
-        out["string_list_value"] = (
-            capo_bedrock_agent.types.string_list_value.deserialize_json(
-                data["stringListValue"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: MetadataAttributeValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "number_value" in value:

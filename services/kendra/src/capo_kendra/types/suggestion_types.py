@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: SuggestionTypes) -> list:
     for item in value:
         out.append(capo_kendra.types.suggestion_type.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> SuggestionTypes:
-    import capo_kendra.types.suggestion_type
-
-    out: SuggestionTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_kendra.types.suggestion_type.deserialize_aws_json_1_1(item))
-    return out

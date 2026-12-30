@@ -29,30 +29,6 @@ class TranslateTextResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TranslateTextResponse) -> dict:
-    out: dict = {}
-    out["TranslatedText"] = value["translated_text"]
-    out["SourceLanguageCode"] = value["source_language_code"]
-    out["TargetLanguageCode"] = value["target_language_code"]
-    if "applied_terminologies" in value:
-        import capo_translate.types.applied_terminology_list
-
-        out["AppliedTerminologies"] = (
-            capo_translate.types.applied_terminology_list.serialize_aws_json_1_1(
-                value["applied_terminologies"]
-            )
-        )
-    if "applied_settings" in value:
-        import capo_translate.types.translation_settings
-
-        out["AppliedSettings"] = (
-            capo_translate.types.translation_settings.serialize_aws_json_1_1(
-                value["applied_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TranslateTextResponse:
     out: TranslateTextResponse = {}  # type: ignore[typeddict-item]
     if data.get("TranslatedText") is not None:
@@ -87,30 +63,6 @@ def deserialize_aws_json_1_1(data: dict) -> TranslateTextResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TranslateTextResponse) -> dict:
-    out: dict = {}
-    out["TranslatedText"] = value["translated_text"]
-    out["SourceLanguageCode"] = value["source_language_code"]
-    out["TargetLanguageCode"] = value["target_language_code"]
-    if "applied_terminologies" in value:
-        import capo_translate.types.applied_terminology_list
-
-        out["AppliedTerminologies"] = (
-            capo_translate.types.applied_terminology_list.serialize_cbor(
-                value["applied_terminologies"]
-            )
-        )
-    if "applied_settings" in value:
-        import capo_translate.types.translation_settings
-
-        out["AppliedSettings"] = (
-            capo_translate.types.translation_settings.serialize_cbor(
-                value["applied_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TranslateTextResponse:
     out: TranslateTextResponse = {}  # type: ignore[typeddict-item]
     if data.get("TranslatedText") is not None:

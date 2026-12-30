@@ -29,18 +29,3 @@ def serialize_json(
             )
         )
     return out
-
-
-def deserialize_json(
-    data: dict,
-) -> ExperimentTemplateReportConfigurationDataSourcesInput:
-    out: ExperimentTemplateReportConfigurationDataSourcesInput = {}  # type: ignore[typeddict-item]
-    if data.get("cloudWatchDashboards") is not None:
-        import capo_fis.types.report_configuration_cloud_watch_dashboard_input_list
-
-        out["cloud_watch_dashboards"] = (
-            capo_fis.types.report_configuration_cloud_watch_dashboard_input_list.deserialize_json(
-                data["cloudWatchDashboards"]
-            )
-        )
-    return out

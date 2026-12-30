@@ -22,17 +22,6 @@ def serialize_json(value: InvokeModelTokensRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InvokeModelTokensRequest:
-    out: InvokeModelTokensRequest = {}  # type: ignore[typeddict-item]
-    if data.get("body") is not None:
-        import capo_bedrock_runtime.types.body
-
-        out["body"] = capo_bedrock_runtime.types.body.deserialize_json(data["body"])
-    else:
-        out["body"] = b""
-    return out
-
-
 def redact_sensitive(value: InvokeModelTokensRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:

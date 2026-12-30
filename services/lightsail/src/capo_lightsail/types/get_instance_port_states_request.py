@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetInstancePortStatesRequest) -> dict:
     out: dict = {}
     out["instanceName"] = value["instance_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetInstancePortStatesRequest:
-    out: GetInstancePortStatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instanceName") is not None:
-        out["instance_name"] = data["instanceName"]
-    else:
-        out["instance_name"] = ""
-    return out

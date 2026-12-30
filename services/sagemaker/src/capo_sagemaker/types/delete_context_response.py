@@ -14,13 +14,6 @@ class DeleteContextResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteContextResponse) -> dict:
-    out: dict = {}
-    if "context_arn" in value:
-        out["ContextArn"] = value["context_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteContextResponse:
     out: DeleteContextResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContextArn") is not None:

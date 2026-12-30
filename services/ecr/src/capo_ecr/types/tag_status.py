@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ecr#TagStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TagStatus: TypeAlias = Literal[
     "TAGGED",
@@ -12,7 +12,3 @@ TagStatus: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: TagStatus) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> TagStatus:
-    return cast(TagStatus, data)

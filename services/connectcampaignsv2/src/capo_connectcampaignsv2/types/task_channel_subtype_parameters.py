@@ -94,57 +94,6 @@ def serialize_json(value: TaskChannelSubtypeParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TaskChannelSubtypeParameters:
-    out: TaskChannelSubtypeParameters = {}  # type: ignore[typeddict-item]
-    if data.get("taskName") is not None:
-        out["task_name"] = data["taskName"]
-    else:
-        out["task_name"] = ""
-    if data.get("taskDescription") is not None:
-        out["task_description"] = data["taskDescription"]
-    if data.get("contactFlowId") is not None:
-        out["contact_flow_id"] = data["contactFlowId"]
-    if data.get("quickConnectId") is not None:
-        out["quick_connect_id"] = data["quickConnectId"]
-    if data.get("taskTemplateId") is not None:
-        out["task_template_id"] = data["taskTemplateId"]
-    if data.get("attributes") is not None:
-        import capo_connectcampaignsv2.types.attributes
-
-        out["attributes"] = capo_connectcampaignsv2.types.attributes.deserialize_json(
-            data["attributes"]
-        )
-    if data.get("references") is not None:
-        import capo_connectcampaignsv2.types.task_references
-
-        out["references"] = (
-            capo_connectcampaignsv2.types.task_references.deserialize_json(
-                data["references"]
-            )
-        )
-    if data.get("scheduledTime") is not None:
-        import capo_connectcampaignsv2.types.time_stamp
-
-        out["scheduled_time"] = (
-            capo_connectcampaignsv2.types.time_stamp.deserialize_json(
-                data["scheduledTime"]
-            )
-        )
-    if data.get("previousContactId") is not None:
-        out["previous_contact_id"] = data["previousContactId"]
-    if data.get("relatedContactId") is not None:
-        out["related_contact_id"] = data["relatedContactId"]
-    if data.get("segmentAttributes") is not None:
-        import capo_connectcampaignsv2.types.segment_attributes
-
-        out["segment_attributes"] = (
-            capo_connectcampaignsv2.types.segment_attributes.deserialize_json(
-                data["segmentAttributes"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: TaskChannelSubtypeParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attributes" in value:

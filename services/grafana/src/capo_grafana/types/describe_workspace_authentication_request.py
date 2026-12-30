@@ -17,12 +17,3 @@ class DescribeWorkspaceAuthenticationRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeWorkspaceAuthenticationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeWorkspaceAuthenticationRequest:
-    out: DescribeWorkspaceAuthenticationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    return out

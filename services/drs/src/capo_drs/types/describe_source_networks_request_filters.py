@@ -37,20 +37,3 @@ def serialize_json(value: DescribeSourceNetworksRequestFilters) -> dict:
     if "origin_region" in value:
         out["originRegion"] = value["origin_region"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeSourceNetworksRequestFilters:
-    out: DescribeSourceNetworksRequestFilters = {}  # type: ignore[typeddict-item]
-    if data.get("sourceNetworkIDs") is not None:
-        import capo_drs.types.describe_source_networks_request_filters_i_ds
-
-        out["source_network_i_ds"] = (
-            capo_drs.types.describe_source_networks_request_filters_i_ds.deserialize_json(
-                data["sourceNetworkIDs"]
-            )
-        )
-    if data.get("originAccountID") is not None:
-        out["origin_account_id"] = data["originAccountID"]
-    if data.get("originRegion") is not None:
-        out["origin_region"] = data["originRegion"]
-    return out

@@ -11,15 +11,6 @@ SpaceSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SpaceSummaryList) -> list:
-    import capo_cloudwatchomni.types.space_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatchomni.types.space_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> SpaceSummaryList:
     import capo_cloudwatchomni.types.space_summary
 

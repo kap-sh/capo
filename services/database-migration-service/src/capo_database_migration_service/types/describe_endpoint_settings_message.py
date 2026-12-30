@@ -29,16 +29,3 @@ def serialize_aws_json_1_1(value: DescribeEndpointSettingsMessage) -> dict:
     if "marker" in value:
         out["Marker"] = value["marker"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeEndpointSettingsMessage:
-    out: DescribeEndpointSettingsMessage = {}  # type: ignore[typeddict-item]
-    if data.get("EngineName") is not None:
-        out["engine_name"] = data["EngineName"]
-    else:
-        out["engine_name"] = ""
-    if data.get("MaxRecords") is not None:
-        out["max_records"] = data["MaxRecords"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out

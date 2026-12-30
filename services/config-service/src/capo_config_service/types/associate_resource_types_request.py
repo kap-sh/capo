@@ -30,22 +30,3 @@ def serialize_aws_json_1_1(value: AssociateResourceTypesRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssociateResourceTypesRequest:
-    out: AssociateResourceTypesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationRecorderArn") is not None:
-        out["configuration_recorder_arn"] = data["ConfigurationRecorderArn"]
-    else:
-        out["configuration_recorder_arn"] = ""
-    if data.get("ResourceTypes") is not None:
-        import capo_config_service.types.resource_type_list
-
-        out["resource_types"] = (
-            capo_config_service.types.resource_type_list.deserialize_aws_json_1_1(
-                data["ResourceTypes"]
-            )
-        )
-    else:
-        out["resource_types"] = []
-    return out

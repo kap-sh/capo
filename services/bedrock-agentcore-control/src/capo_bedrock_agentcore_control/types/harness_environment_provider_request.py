@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
@@ -43,24 +42,4 @@ def serialize_json(value: HarnessEnvironmentProviderRequest) -> dict:
     else:
         raise SerializationError(
             "HarnessEnvironmentProviderRequest: no variant present"
-        )
-
-
-def deserialize_json(data: dict) -> HarnessEnvironmentProviderRequest:
-    if data.get("agentCoreRuntimeEnvironment") is not None:
-        import capo_bedrock_agentcore_control.types.harness_agent_core_runtime_environment_request
-
-        return {
-            "agentCoreRuntimeEnvironment": capo_bedrock_agentcore_control.types.harness_agent_core_runtime_environment_request.deserialize_json(
-                data["agentCoreRuntimeEnvironment"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "HarnessEnvironmentProviderRequest: no recognized variant key"
         )

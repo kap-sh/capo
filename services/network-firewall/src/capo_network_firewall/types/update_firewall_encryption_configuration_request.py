@@ -54,35 +54,6 @@ def serialize_aws_json_1_0(value: UpdateFirewallEncryptionConfigurationRequest) 
     return out
 
 
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> UpdateFirewallEncryptionConfigurationRequest:
-    out: UpdateFirewallEncryptionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_network_firewall.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_network_firewall.types.encryption_configuration.deserialize_aws_json_1_0(
-                data["EncryptionConfiguration"]
-            )
-        )
-    if data.get("FirewallType") is not None:
-        import capo_network_firewall.types.firewall_type
-
-        out["firewall_type"] = (
-            capo_network_firewall.types.firewall_type.deserialize_aws_json_1_0(
-                data["FirewallType"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateFirewallEncryptionConfigurationRequest) -> dict:
     out: dict = {}
@@ -105,32 +76,5 @@ def serialize_cbor(value: UpdateFirewallEncryptionConfigurationRequest) -> dict:
 
         out["FirewallType"] = capo_network_firewall.types.firewall_type.serialize_cbor(
             value["firewall_type"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateFirewallEncryptionConfigurationRequest:
-    out: UpdateFirewallEncryptionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_network_firewall.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_network_firewall.types.encryption_configuration.deserialize_cbor(
-                data["EncryptionConfiguration"]
-            )
-        )
-    if data.get("FirewallType") is not None:
-        import capo_network_firewall.types.firewall_type
-
-        out["firewall_type"] = (
-            capo_network_firewall.types.firewall_type.deserialize_cbor(
-                data["FirewallType"]
-            )
         )
     return out

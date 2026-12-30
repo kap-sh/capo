@@ -26,24 +26,3 @@ def serialize_aws_json_1_1(value: PlatformDevice) -> dict:
         value["type"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PlatformDevice:
-    out: PlatformDevice = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("type") is not None:
-        import capo_ecs.types.platform_device_type
-
-        out["type"] = capo_ecs.types.platform_device_type.deserialize_aws_json_1_1(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_ecs.types.platform_device_type.PlatformDeviceType", ""
-        )
-    return out

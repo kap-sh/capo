@@ -90,31 +90,6 @@ def serialize_xml(value: UploadPartCopyRequest, parent: Element, tag: str) -> No
     SubElement(parent, tag)
 
 
-def deserialize_xml(el: Element) -> UploadPartCopyRequest:
-    out: UploadPartCopyRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_key = el.find("Key")
-    if child_key is not None:
-        out["key"] = str(child_key.text or "")
-    else:
-        out["key"] = ""
-    child_part_number = el.find("PartNumber")
-    if child_part_number is not None:
-        out["part_number"] = int(child_part_number.text or "")
-    else:
-        out["part_number"] = 0
-    child_upload_id = el.find("UploadId")
-    if child_upload_id is not None:
-        out["upload_id"] = str(child_upload_id.text or "")
-    else:
-        out["upload_id"] = ""
-    return out
-
-
 def redact_sensitive(value: UploadPartCopyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sse_customer_key" in value:

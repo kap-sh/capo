@@ -8,11 +8,6 @@ class DeleteAgentContextResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteAgentContextResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteAgentContextResponse:
     out: DeleteAgentContextResponse = {}  # type: ignore[typeddict-item]
     return out

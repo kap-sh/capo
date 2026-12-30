@@ -16,21 +16,6 @@ class Bm25Score(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Bm25Score) -> dict:
-    out: dict = {}
-    out["metadataKey"] = value["metadata_key"]
-    out["score"] = (
-        "NaN"
-        if value["score"] != value["score"]
-        else "Infinity"
-        if value["score"] == float("inf")
-        else "-Infinity"
-        if value["score"] == float("-inf")
-        else value["score"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Bm25Score:
     out: Bm25Score = {}  # type: ignore[typeddict-item]
     if data.get("metadataKey") is not None:

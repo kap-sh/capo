@@ -15,13 +15,6 @@ ContributorAttributes: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: ContributorAttributes) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        out[key] = value
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ContributorAttributes:
     out: ContributorAttributes = {}
     for key, value in data.items():
@@ -32,14 +25,6 @@ def deserialize_aws_json_1_0(data: dict) -> ContributorAttributes:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    input_to_serialize: ContributorAttributes, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    for n, (key, value) in enumerate(input_to_serialize.items(), 1):
-        pairs.append((f"{prefix}.entry.{n}.key", str(key)))
-        pairs.append((f"{prefix}.entry.{n}.value", str(value)))
-
-
 def deserialize_query(el: Element) -> ContributorAttributes:
     out: ContributorAttributes = {}
     for entry in el.findall("entry"):
@@ -51,14 +36,6 @@ def deserialize_query(el: Element) -> ContributorAttributes:
         value = str(value_element.text or "")
         out[key] = value
     return out
-
-
-def serialize_query_flat(
-    input_to_serialize: ContributorAttributes, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    for n, (key, value) in enumerate(input_to_serialize.items(), 1):
-        pairs.append((f"{prefix}.{n}.key", str(key)))
-        pairs.append((f"{prefix}.{n}.value", str(value)))
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> ContributorAttributes:
@@ -75,13 +52,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> ContributorAttributes:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: ContributorAttributes) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        out[key] = value
-    return out
-
-
 def deserialize_cbor(data: dict) -> ContributorAttributes:
     out: ContributorAttributes = {}
     for key, value in data.items():

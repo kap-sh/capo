@@ -19,20 +19,6 @@ class ListGraphSnapshotsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGraphSnapshotsOutput) -> dict:
-    out: dict = {}
-    import capo_neptune_graph.types.graph_snapshot_summary_list
-
-    out["graphSnapshots"] = (
-        capo_neptune_graph.types.graph_snapshot_summary_list.serialize_json(
-            value["graph_snapshots"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListGraphSnapshotsOutput:
     out: ListGraphSnapshotsOutput = {}  # type: ignore[typeddict-item]
     if data.get("graphSnapshots") is not None:

@@ -21,16 +21,3 @@ def serialize_json(value: JsonSchemaDefinition) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> JsonSchemaDefinition:
-    out: JsonSchemaDefinition = {}  # type: ignore[typeddict-item]
-    if data.get("schema") is not None:
-        out["schema"] = data["schema"]
-    else:
-        out["schema"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

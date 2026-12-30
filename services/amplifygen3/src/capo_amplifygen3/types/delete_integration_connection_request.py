@@ -17,12 +17,3 @@ class DeleteIntegrationConnectionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteIntegrationConnectionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteIntegrationConnectionRequest:
-    out: DeleteIntegrationConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectionId") is not None:
-        out["connection_id"] = data["ConnectionId"]
-    else:
-        out["connection_id"] = ""
-    return out

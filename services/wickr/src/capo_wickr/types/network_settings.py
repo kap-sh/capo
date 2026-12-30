@@ -48,28 +48,3 @@ def serialize_json(value: NetworkSettings) -> dict:
             value["consent_popup"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> NetworkSettings:
-    out: NetworkSettings = {}  # type: ignore[typeddict-item]
-    if data.get("enableClientMetrics") is not None:
-        out["enable_client_metrics"] = data["enableClientMetrics"]
-    if data.get("readReceiptConfig") is not None:
-        import capo_wickr.types.read_receipt_config
-
-        out["read_receipt_config"] = (
-            capo_wickr.types.read_receipt_config.deserialize_json(
-                data["readReceiptConfig"]
-            )
-        )
-    if data.get("dataRetention") is not None:
-        out["data_retention"] = data["dataRetention"]
-    if data.get("enableTrustedDataFormat") is not None:
-        out["enable_trusted_data_format"] = data["enableTrustedDataFormat"]
-    if data.get("consentPopup") is not None:
-        import capo_wickr.types.consent_popup_config
-
-        out["consent_popup"] = capo_wickr.types.consent_popup_config.deserialize_json(
-            data["consentPopup"]
-        )
-    return out

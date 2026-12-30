@@ -23,16 +23,3 @@ class ListControlInsightsByControlDomainRequest(TypedDict, closed=True):
 def serialize_json(value: ListControlInsightsByControlDomainRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListControlInsightsByControlDomainRequest:
-    out: ListControlInsightsByControlDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("controlDomainId") is not None:
-        out["control_domain_id"] = data["controlDomainId"]
-    else:
-        out["control_domain_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

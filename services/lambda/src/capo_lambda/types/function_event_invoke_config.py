@@ -32,29 +32,6 @@ class FunctionEventInvokeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionEventInvokeConfig) -> dict:
-    out: dict = {}
-    if "last_modified" in value:
-        import capo_lambda.types.date
-
-        out["LastModified"] = capo_lambda.types.date.serialize_json(
-            value["last_modified"]
-        )
-    if "function_arn" in value:
-        out["FunctionArn"] = value["function_arn"]
-    if "maximum_retry_attempts" in value:
-        out["MaximumRetryAttempts"] = value["maximum_retry_attempts"]
-    if "maximum_event_age_in_seconds" in value:
-        out["MaximumEventAgeInSeconds"] = value["maximum_event_age_in_seconds"]
-    if "destination_config" in value:
-        import capo_lambda.types.destination_config
-
-        out["DestinationConfig"] = capo_lambda.types.destination_config.serialize_json(
-            value["destination_config"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FunctionEventInvokeConfig:
     out: FunctionEventInvokeConfig = {}  # type: ignore[typeddict-item]
     if data.get("LastModified") is not None:

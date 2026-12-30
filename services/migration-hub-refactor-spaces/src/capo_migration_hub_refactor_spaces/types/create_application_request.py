@@ -62,43 +62,6 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateApplicationRequest:
-    out: CreateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("EnvironmentIdentifier") is not None:
-        out["environment_identifier"] = data["EnvironmentIdentifier"]
-    else:
-        out["environment_identifier"] = ""
-    if data.get("VpcId") is not None:
-        out["vpc_id"] = data["VpcId"]
-    else:
-        out["vpc_id"] = ""
-    if data.get("ProxyType") is not None:
-        out["proxy_type"] = data["ProxyType"]
-    else:
-        out["proxy_type"] = ""
-    if data.get("ApiGatewayProxy") is not None:
-        import capo_migration_hub_refactor_spaces.types.api_gateway_proxy_input
-
-        out["api_gateway_proxy"] = (
-            capo_migration_hub_refactor_spaces.types.api_gateway_proxy_input.deserialize_json(
-                data["ApiGatewayProxy"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_migration_hub_refactor_spaces.types.tag_map
-
-        out["tags"] = capo_migration_hub_refactor_spaces.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateApplicationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

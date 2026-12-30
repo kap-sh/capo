@@ -20,18 +20,6 @@ class StartOntologyInductionResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartOntologyInductionResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_context.types.ontology_induction_status
-
-    out["status"] = capo_context.types.ontology_induction_status.serialize_cbor(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartOntologyInductionResponse:
     out: StartOntologyInductionResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

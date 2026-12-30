@@ -26,19 +26,6 @@ class CreateManagedEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateManagedEndpointResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "virtual_cluster_id" in value:
-        out["virtualClusterId"] = value["virtual_cluster_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateManagedEndpointResponse:
     out: CreateManagedEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

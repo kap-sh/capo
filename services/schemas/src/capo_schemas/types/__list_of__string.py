@@ -11,7 +11,3 @@ __listOf__string: TypeAlias = list["capo_schemas.types.__string.__string"]
 # --- restJson1 ser/de ---
 def serialize_json(value: __listOf__string) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> __listOf__string:
-    return [item for item in data if item is not None]

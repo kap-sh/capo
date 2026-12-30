@@ -19,21 +19,6 @@ class ListLicenseAssetRulesetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLicenseAssetRulesetsResponse) -> dict:
-    out: dict = {}
-    if "license_asset_rulesets" in value:
-        import capo_license_manager.types.license_asset_ruleset_list
-
-        out["LicenseAssetRulesets"] = (
-            capo_license_manager.types.license_asset_ruleset_list.serialize_aws_json_1_1(
-                value["license_asset_rulesets"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListLicenseAssetRulesetsResponse:
     out: ListLicenseAssetRulesetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseAssetRulesets") is not None:

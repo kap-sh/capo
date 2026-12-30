@@ -20,16 +20,3 @@ def serialize_json(value: AssociatedTranscriptFilters) -> list:
             capo_lex_models_v2.types.associated_transcript_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> AssociatedTranscriptFilters:
-    import capo_lex_models_v2.types.associated_transcript_filter
-
-    out: AssociatedTranscriptFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_lex_models_v2.types.associated_transcript_filter.deserialize_json(item)
-        )
-    return out

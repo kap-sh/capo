@@ -20,23 +20,6 @@ class BrokerCountUpdateInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrokerCountUpdateInfo) -> dict:
-    out: dict = {}
-    if "created_broker_ids" in value:
-        import capo_kafka.types.__list_of__double
-
-        out["createdBrokerIds"] = capo_kafka.types.__list_of__double.serialize_json(
-            value["created_broker_ids"]
-        )
-    if "deleted_broker_ids" in value:
-        import capo_kafka.types.__list_of__double
-
-        out["deletedBrokerIds"] = capo_kafka.types.__list_of__double.serialize_json(
-            value["deleted_broker_ids"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BrokerCountUpdateInfo:
     out: BrokerCountUpdateInfo = {}  # type: ignore[typeddict-item]
     if data.get("createdBrokerIds") is not None:

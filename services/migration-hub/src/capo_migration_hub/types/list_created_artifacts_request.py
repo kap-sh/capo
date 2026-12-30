@@ -38,20 +38,3 @@ def serialize_aws_json_1_1(value: ListCreatedArtifactsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListCreatedArtifactsRequest:
-    out: ListCreatedArtifactsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProgressUpdateStream") is not None:
-        out["progress_update_stream"] = data["ProgressUpdateStream"]
-    else:
-        out["progress_update_stream"] = ""
-    if data.get("MigrationTaskName") is not None:
-        out["migration_task_name"] = data["MigrationTaskName"]
-    else:
-        out["migration_task_name"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

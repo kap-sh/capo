@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rum.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rum.types.alias
     import capo_rum.types.app_monitor_details
@@ -53,47 +51,4 @@ def serialize_json(value: PutRumEventsRequest) -> dict:
         out["Alias"] = value["alias"]
     if "session_metadata" in value:
         out["SessionMetadata"] = value["session_metadata"]
-    return out
-
-
-def deserialize_json(data: dict) -> PutRumEventsRequest:
-    out: PutRumEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("BatchId") is not None:
-        out["batch_id"] = data["BatchId"]
-    else:
-        out["batch_id"] = ""
-    if data.get("AppMonitorDetails") is not None:
-        import capo_rum.types.app_monitor_details
-
-        out["app_monitor_details"] = (
-            capo_rum.types.app_monitor_details.deserialize_json(
-                data["AppMonitorDetails"]
-            )
-        )
-    else:
-        raise DeserializationError("PutRumEventsRequest.app_monitor_details required")
-    if data.get("UserDetails") is not None:
-        import capo_rum.types.user_details
-
-        out["user_details"] = capo_rum.types.user_details.deserialize_json(
-            data["UserDetails"]
-        )
-    else:
-        raise DeserializationError("PutRumEventsRequest.user_details required")
-    if data.get("RumEvents") is not None:
-        import capo_rum.types.rum_event_list
-
-        out["rum_events"] = capo_rum.types.rum_event_list.deserialize_json(
-            data["RumEvents"]
-        )
-    else:
-        out["rum_events"] = []
-    if data.get("Alias") is not None:
-        out["alias"] = data["Alias"]
-    if data.get("SessionMetadata") is not None:
-        out["session_metadata"] = data["SessionMetadata"]
     return out

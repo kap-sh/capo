@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import zapros
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 from capo_s3.errors import ServiceError
 
 if TYPE_CHECKING:
@@ -21,22 +21,6 @@ class InvalidObjectState_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: InvalidObjectState_, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "storage_class" in value:
-        import capo_s3.types.storage_class
-
-        capo_s3.types.storage_class.serialize_xml(
-            value["storage_class"], el, "StorageClass"
-        )
-    if "access_tier" in value:
-        import capo_s3.types.intelligent_tiering_access_tier
-
-        capo_s3.types.intelligent_tiering_access_tier.serialize_xml(
-            value["access_tier"], el, "AccessTier"
-        )
-
-
 def deserialize_xml(el: Element) -> InvalidObjectState_:
     out: InvalidObjectState_ = {}  # type: ignore[typeddict-item]
     child_storage_class = el.find("StorageClass")

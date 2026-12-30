@@ -21,24 +21,6 @@ class TrustedIdentityPropagationContext(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TrustedIdentityPropagationContext, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "origin_identity" in value:
-        import capo_sts.types.origin_identity
-
-        capo_sts.types.origin_identity.serialize_query(
-            value["origin_identity"], pairs, f"{key_prefix}OriginIdentity"
-        )
-    if "transaction_context" in value:
-        import capo_sts.types.transaction_context
-
-        capo_sts.types.transaction_context.serialize_query(
-            value["transaction_context"], pairs, f"{key_prefix}TransactionContext"
-        )
-
-
 def deserialize_query(el: Element) -> TrustedIdentityPropagationContext:
     out: TrustedIdentityPropagationContext = {}  # type: ignore[typeddict-item]
     child_origin_identity = el.find("OriginIdentity")

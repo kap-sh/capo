@@ -14,13 +14,6 @@ class WaitSucceededDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaitSucceededDetails) -> dict:
-    out: dict = {}
-    if "duration" in value:
-        out["Duration"] = value["duration"]
-    return out
-
-
 def deserialize_json(data: dict) -> WaitSucceededDetails:
     out: WaitSucceededDetails = {}  # type: ignore[typeddict-item]
     if data.get("Duration") is not None:

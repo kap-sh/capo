@@ -11,15 +11,6 @@ class Ide(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ide) -> dict:
-    out: dict = {}
-    if "runtime" in value:
-        out["runtime"] = value["runtime"]
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> Ide:
     out: Ide = {}  # type: ignore[typeddict-item]
     if data.get("runtime") is not None:

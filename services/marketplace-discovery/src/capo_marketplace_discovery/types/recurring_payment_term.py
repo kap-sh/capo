@@ -28,26 +28,6 @@ class RecurringPaymentTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecurringPaymentTerm) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_marketplace_discovery.types.term_type
-
-    out["type"] = capo_marketplace_discovery.types.term_type.serialize_json(
-        value["type"]
-    )
-    out["currencyCode"] = value["currency_code"]
-    import capo_marketplace_discovery.types.billing_period_type
-
-    out["billingPeriod"] = (
-        capo_marketplace_discovery.types.billing_period_type.serialize_json(
-            value["billing_period"]
-        )
-    )
-    out["price"] = value["price"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecurringPaymentTerm:
     out: RecurringPaymentTerm = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -32,37 +32,6 @@ class ClusterOperationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterOperationSummary) -> dict:
-    out: dict = {}
-    if "operation_id" in value:
-        out["OperationId"] = value["operation_id"]
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    if "type" in value:
-        import capo_sagemaker.types.cluster_operation_type
-
-        out["Type"] = (
-            capo_sagemaker.types.cluster_operation_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "status" in value:
-        import capo_sagemaker.types.cluster_operation_status
-
-        out["Status"] = (
-            capo_sagemaker.types.cluster_operation_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterOperationSummary:
     out: ClusterOperationSummary = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:

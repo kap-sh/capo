@@ -44,63 +44,6 @@ class S3Bucket(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Bucket) -> dict:
-    out: dict = {}
-    if "owner_id" in value:
-        out["ownerId"] = value["owner_id"]
-    if "created_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["createdAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "encryption_type" in value:
-        out["encryptionType"] = value["encryption_type"]
-    if "encryption_key_arn" in value:
-        out["encryptionKeyArn"] = value["encryption_key_arn"]
-    if "effective_permission" in value:
-        out["effectivePermission"] = value["effective_permission"]
-    if "public_read_access" in value:
-        import capo_guardduty.types.public_access_status
-
-        out["publicReadAccess"] = (
-            capo_guardduty.types.public_access_status.serialize_json(
-                value["public_read_access"]
-            )
-        )
-    if "public_write_access" in value:
-        import capo_guardduty.types.public_access_status
-
-        out["publicWriteAccess"] = (
-            capo_guardduty.types.public_access_status.serialize_json(
-                value["public_write_access"]
-            )
-        )
-    if "account_public_access" in value:
-        import capo_guardduty.types.public_access_configuration
-
-        out["accountPublicAccess"] = (
-            capo_guardduty.types.public_access_configuration.serialize_json(
-                value["account_public_access"]
-            )
-        )
-    if "bucket_public_access" in value:
-        import capo_guardduty.types.public_access_configuration
-
-        out["bucketPublicAccess"] = (
-            capo_guardduty.types.public_access_configuration.serialize_json(
-                value["bucket_public_access"]
-            )
-        )
-    if "s3_object_uids" in value:
-        import capo_guardduty.types.s3_object_uids
-
-        out["s3ObjectUids"] = capo_guardduty.types.s3_object_uids.serialize_json(
-            value["s3_object_uids"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> S3Bucket:
     out: S3Bucket = {}  # type: ignore[typeddict-item]
     if data.get("ownerId") is not None:

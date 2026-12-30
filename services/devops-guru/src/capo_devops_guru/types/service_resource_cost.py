@@ -27,40 +27,6 @@ class ServiceResourceCost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceResourceCost) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "state" in value:
-        import capo_devops_guru.types.cost_estimation_service_resource_state
-
-        out["State"] = (
-            capo_devops_guru.types.cost_estimation_service_resource_state.serialize_json(
-                value["state"]
-            )
-        )
-    out["Count"] = value.get("count", 0)
-    out["UnitCost"] = (
-        "NaN"
-        if value.get("unit_cost", 0) != value.get("unit_cost", 0)
-        else "Infinity"
-        if value.get("unit_cost", 0) == float("inf")
-        else "-Infinity"
-        if value.get("unit_cost", 0) == float("-inf")
-        else value.get("unit_cost", 0)
-    )
-    out["Cost"] = (
-        "NaN"
-        if value.get("cost", 0) != value.get("cost", 0)
-        else "Infinity"
-        if value.get("cost", 0) == float("inf")
-        else "-Infinity"
-        if value.get("cost", 0) == float("-inf")
-        else value.get("cost", 0)
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceResourceCost:
     out: ServiceResourceCost = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

@@ -18,20 +18,6 @@ class ClusterInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterInformation) -> dict:
-    out: dict = {}
-    out["clusterArn"] = value["cluster_arn"]
-    if "cluster_details" in value:
-        import capo_inspector2.types.cluster_details_list
-
-        out["clusterDetails"] = (
-            capo_inspector2.types.cluster_details_list.serialize_json(
-                value["cluster_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ClusterInformation:
     out: ClusterInformation = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:

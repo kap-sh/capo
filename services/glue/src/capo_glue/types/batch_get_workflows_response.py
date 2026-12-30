@@ -17,23 +17,6 @@ class BatchGetWorkflowsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetWorkflowsResponse) -> dict:
-    out: dict = {}
-    if "workflows" in value:
-        import capo_glue.types.workflows
-
-        out["Workflows"] = capo_glue.types.workflows.serialize_aws_json_1_1(
-            value["workflows"]
-        )
-    if "missing_workflows" in value:
-        import capo_glue.types.workflow_names
-
-        out["MissingWorkflows"] = capo_glue.types.workflow_names.serialize_aws_json_1_1(
-            value["missing_workflows"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetWorkflowsResponse:
     out: BatchGetWorkflowsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Workflows") is not None:

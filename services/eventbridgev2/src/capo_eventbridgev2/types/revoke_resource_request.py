@@ -18,12 +18,3 @@ def serialize_cbor(value: RevokeResourceRequest) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     return out
-
-
-def deserialize_cbor(data: dict) -> RevokeResourceRequest:
-    out: RevokeResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    return out

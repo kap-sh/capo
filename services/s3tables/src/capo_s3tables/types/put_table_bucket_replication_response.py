@@ -16,13 +16,6 @@ class PutTableBucketReplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutTableBucketReplicationResponse) -> dict:
-    out: dict = {}
-    out["versionToken"] = value["version_token"]
-    out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutTableBucketReplicationResponse:
     out: PutTableBucketReplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("versionToken") is not None:

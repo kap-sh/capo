@@ -22,21 +22,6 @@ class SqlInjectionMatchSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqlInjectionMatchSet) -> dict:
-    out: dict = {}
-    out["SqlInjectionMatchSetId"] = value["sql_injection_match_set_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    import capo_waf_regional.types.sql_injection_match_tuples
-
-    out["SqlInjectionMatchTuples"] = (
-        capo_waf_regional.types.sql_injection_match_tuples.serialize_aws_json_1_1(
-            value["sql_injection_match_tuples"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SqlInjectionMatchSet:
     out: SqlInjectionMatchSet = {}  # type: ignore[typeddict-item]
     if data.get("SqlInjectionMatchSetId") is not None:

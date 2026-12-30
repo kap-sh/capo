@@ -40,29 +40,6 @@ def serialize_json(value: StartAppAssessmentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartAppAssessmentRequest:
-    out: StartAppAssessmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    else:
-        out["app_arn"] = ""
-    if data.get("appVersion") is not None:
-        out["app_version"] = data["appVersion"]
-    else:
-        out["app_version"] = ""
-    if data.get("assessmentName") is not None:
-        out["assessment_name"] = data["assessmentName"]
-    else:
-        out["assessment_name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_resiliencehub.types.tag_map
-
-        out["tags"] = capo_resiliencehub.types.tag_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: StartAppAssessmentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

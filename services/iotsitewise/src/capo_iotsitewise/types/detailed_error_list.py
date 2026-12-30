@@ -11,15 +11,6 @@ DetailedErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetailedErrorList) -> list:
-    import capo_iotsitewise.types.detailed_pipeline_error
-
-    out: list = []
-    for item in value:
-        out.append(capo_iotsitewise.types.detailed_pipeline_error.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DetailedErrorList:
     import capo_iotsitewise.types.detailed_pipeline_error
 

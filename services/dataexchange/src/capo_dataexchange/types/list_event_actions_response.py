@@ -19,21 +19,6 @@ class ListEventActionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEventActionsResponse) -> dict:
-    out: dict = {}
-    if "event_actions" in value:
-        import capo_dataexchange.types.list_of_event_action_entry
-
-        out["EventActions"] = (
-            capo_dataexchange.types.list_of_event_action_entry.serialize_json(
-                value["event_actions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEventActionsResponse:
     out: ListEventActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventActions") is not None:

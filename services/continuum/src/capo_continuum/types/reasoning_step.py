@@ -24,24 +24,6 @@ class ReasoningStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReasoningStep) -> dict:
-    out: dict = {}
-    out["step"] = value["step"]
-    out["claim"] = value["claim"]
-    out["source"] = value["source"]
-    if "confidence" in value:
-        out["confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReasoningStep:
     out: ReasoningStep = {}  # type: ignore[typeddict-item]
     if data.get("step") is not None:

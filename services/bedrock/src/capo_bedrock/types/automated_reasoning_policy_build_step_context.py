@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock.errors import DeserializationError, SerializationError
+from capo_bedrock.errors import DeserializationError
 from capo_bedrock.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,33 +28,6 @@ AutomatedReasoningPolicyBuildStepContext: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyBuildStepContext) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AutomatedReasoningPolicyBuildStepContext: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "planning" in value:
-        import capo_bedrock.types.automated_reasoning_policy_planning
-
-        return {
-            "planning": capo_bedrock.types.automated_reasoning_policy_planning.serialize_json(
-                value["planning"]
-            )
-        }
-    elif "mutation" in value:
-        import capo_bedrock.types.automated_reasoning_policy_mutation
-
-        return {
-            "mutation": capo_bedrock.types.automated_reasoning_policy_mutation.serialize_json(
-                value["mutation"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "AutomatedReasoningPolicyBuildStepContext: no variant present"
-        )
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildStepContext:
     if data.get("planning") is not None:
         import capo_bedrock.types.automated_reasoning_policy_planning

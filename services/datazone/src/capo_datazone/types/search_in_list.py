@@ -16,14 +16,3 @@ def serialize_json(value: SearchInList) -> list:
     for item in value:
         out.append(capo_datazone.types.search_in_item.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SearchInList:
-    import capo_datazone.types.search_in_item
-
-    out: SearchInList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_datazone.types.search_in_item.deserialize_json(item))
-    return out

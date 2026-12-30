@@ -23,20 +23,6 @@ class UploadListElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UploadListElement) -> dict:
-    out: dict = {}
-    if "multipart_upload_id" in value:
-        out["MultipartUploadId"] = value["multipart_upload_id"]
-    if "vault_arn" in value:
-        out["VaultARN"] = value["vault_arn"]
-    if "archive_description" in value:
-        out["ArchiveDescription"] = value["archive_description"]
-    out["PartSizeInBytes"] = value.get("part_size_in_bytes", 0)
-    if "creation_date" in value:
-        out["CreationDate"] = value["creation_date"]
-    return out
-
-
 def deserialize_json(data: dict) -> UploadListElement:
     out: UploadListElement = {}  # type: ignore[typeddict-item]
     if data.get("MultipartUploadId") is not None:

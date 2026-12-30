@@ -20,14 +20,6 @@ class CodeErrorLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeErrorLocation) -> dict:
-    out: dict = {}
-    out["line"] = value.get("line", 0)
-    out["column"] = value.get("column", 0)
-    out["span"] = value.get("span", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> CodeErrorLocation:
     out: CodeErrorLocation = {}  # type: ignore[typeddict-item]
     if data.get("line") is not None:

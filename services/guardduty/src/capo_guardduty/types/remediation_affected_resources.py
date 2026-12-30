@@ -11,15 +11,6 @@ RemediationAffectedResources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationAffectedResources) -> list:
-    import capo_guardduty.types.affected_resource
-
-    out: list = []
-    for item in value:
-        out.append(capo_guardduty.types.affected_resource.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RemediationAffectedResources:
     import capo_guardduty.types.affected_resource
 

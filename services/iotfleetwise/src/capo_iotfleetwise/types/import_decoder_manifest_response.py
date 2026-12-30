@@ -17,13 +17,6 @@ class ImportDecoderManifestResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImportDecoderManifestResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ImportDecoderManifestResponse:
     out: ImportDecoderManifestResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -66,36 +66,3 @@ def serialize_aws_json_1_1(value: CreateHubRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateHubRequest:
-    out: CreateHubRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HubName") is not None:
-        out["hub_name"] = data["HubName"]
-    if data.get("HubDescription") is not None:
-        out["hub_description"] = data["HubDescription"]
-    if data.get("HubDisplayName") is not None:
-        out["hub_display_name"] = data["HubDisplayName"]
-    if data.get("HubSearchKeywords") is not None:
-        import capo_sagemaker.types.hub_search_keyword_list
-
-        out["hub_search_keywords"] = (
-            capo_sagemaker.types.hub_search_keyword_list.deserialize_aws_json_1_1(
-                data["HubSearchKeywords"]
-            )
-        )
-    if data.get("S3StorageConfig") is not None:
-        import capo_sagemaker.types.hub_s3_storage_config
-
-        out["s3_storage_config"] = (
-            capo_sagemaker.types.hub_s3_storage_config.deserialize_aws_json_1_1(
-                data["S3StorageConfig"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_sagemaker.types.tag_list
-
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

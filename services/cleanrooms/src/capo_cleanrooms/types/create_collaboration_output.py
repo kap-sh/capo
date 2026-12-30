@@ -16,16 +16,6 @@ class CreateCollaborationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCollaborationOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.collaboration
-
-    out["collaboration"] = capo_cleanrooms.types.collaboration.serialize_json(
-        value["collaboration"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCollaborationOutput:
     out: CreateCollaborationOutput = {}  # type: ignore[typeddict-item]
     if data.get("collaboration") is not None:

@@ -30,20 +30,3 @@ class DeleteAnalysisRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAnalysisRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAnalysisRequest:
-    out: DeleteAnalysisRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("AnalysisId") is not None:
-        out["analysis_id"] = data["AnalysisId"]
-    else:
-        out["analysis_id"] = ""
-    if data.get("RecoveryWindowInDays") is not None:
-        out["recovery_window_in_days"] = data["RecoveryWindowInDays"]
-    if data.get("ForceDeleteWithoutRecovery") is not None:
-        out["force_delete_without_recovery"] = data["ForceDeleteWithoutRecovery"]
-    return out

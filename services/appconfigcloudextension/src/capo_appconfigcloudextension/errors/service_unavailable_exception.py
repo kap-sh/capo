@@ -21,21 +21,6 @@ class ServiceUnavailableException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceUnavailableException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    import capo_appconfigcloudextension.types.service_unavailable_reason
-
-    out["reason"] = (
-        capo_appconfigcloudextension.types.service_unavailable_reason.serialize_aws_json_1_1(
-            value["reason"]
-        )
-    )
-    if "extension" in value:
-        out["extension"] = value["extension"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceUnavailableException_:
     out: ServiceUnavailableException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

@@ -50,33 +50,6 @@ def serialize_json(value: ConfigurationEvent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConfigurationEvent:
-    out: ConfigurationEvent = {}  # type: ignore[typeddict-item]
-    if data.get("chatMode") is not None:
-        import capo_qbusiness.types.chat_mode
-
-        out["chat_mode"] = capo_qbusiness.types.chat_mode.deserialize_json(
-            data["chatMode"]
-        )
-    if data.get("chatModeConfiguration") is not None:
-        import capo_qbusiness.types.chat_mode_configuration
-
-        out["chat_mode_configuration"] = (
-            capo_qbusiness.types.chat_mode_configuration.deserialize_json(
-                data["chatModeConfiguration"]
-            )
-        )
-    if data.get("attributeFilter") is not None:
-        import capo_qbusiness.types.attribute_filter
-
-        out["attribute_filter"] = (
-            capo_qbusiness.types.attribute_filter.deserialize_json(
-                data["attributeFilter"]
-            )
-        )
-    return out
-
-
 def serialize_event_json(value: ConfigurationEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
@@ -86,12 +59,3 @@ def serialize_event_json(value: ConfigurationEvent) -> bytes:
     payload = b""
     payload = json.dumps(serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()
-
-
-def deserialize_event_json(message: Message) -> ConfigurationEvent:
-    headers = message.headers  # noqa: F841
-    payload = message.payload  # noqa: F841
-    out: ConfigurationEvent = {}  # type: ignore[typeddict-item]
-    if payload:
-        out = deserialize_json(json.loads(payload))
-    return out

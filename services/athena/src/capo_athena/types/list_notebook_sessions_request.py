@@ -23,16 +23,3 @@ class ListNotebookSessionsRequest(TypedDict, closed=True):
 def serialize_json(value: ListNotebookSessionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListNotebookSessionsRequest:
-    out: ListNotebookSessionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NotebookId") is not None:
-        out["notebook_id"] = data["NotebookId"]
-    else:
-        out["notebook_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

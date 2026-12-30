@@ -10,9 +10,5 @@ TrackType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrackType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TrackType:
     return cast(TrackType, data)

@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: GatewayStatusList) -> list:
     for item in value:
         out.append(capo_ecs.types.gateway_status.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> GatewayStatusList:
-    import capo_ecs.types.gateway_status
-
-    out: GatewayStatusList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_ecs.types.gateway_status.deserialize_aws_json_1_1(item))
-    return out

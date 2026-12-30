@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: DeleteIndexRequest) -> dict:
     out["id"] = value["id"]
     out["indexName"] = value["index_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteIndexRequest:
-    out: DeleteIndexRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    else:
-        out["index_name"] = ""
-    return out

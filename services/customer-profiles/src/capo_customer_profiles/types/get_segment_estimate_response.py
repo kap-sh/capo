@@ -27,25 +27,6 @@ class GetSegmentEstimateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSegmentEstimateResponse) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "estimate_id" in value:
-        out["EstimateId"] = value["estimate_id"]
-    if "status" in value:
-        import capo_customer_profiles.types.estimate_status
-
-        out["Status"] = capo_customer_profiles.types.estimate_status.serialize_json(
-            value["status"]
-        )
-    if "estimate" in value:
-        out["Estimate"] = value["estimate"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetSegmentEstimateResponse:
     out: GetSegmentEstimateResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

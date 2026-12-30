@@ -23,16 +23,3 @@ class ListInterfaceRelationshipsRequest(TypedDict, closed=True):
 def serialize_json(value: ListInterfaceRelationshipsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListInterfaceRelationshipsRequest:
-    out: ListInterfaceRelationshipsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("interfaceAssetModelId") is not None:
-        out["interface_asset_model_id"] = data["interfaceAssetModelId"]
-    else:
-        out["interface_asset_model_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

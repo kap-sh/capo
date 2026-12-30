@@ -31,40 +31,6 @@ class CreateProvisioningRolesForOrganizationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateProvisioningRolesForOrganizationOutput) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.provisioning_role
-
-    out["provisioningRole"] = (
-        capo_cloudwatchomni.types.provisioning_role.serialize_cbor(
-            value["provisioning_role"]
-        )
-    )
-    import capo_cloudwatchomni.types.space_data_access_role
-
-    out["spaceDataAccessRole"] = (
-        capo_cloudwatchomni.types.space_data_access_role.serialize_cbor(
-            value["space_data_access_role"]
-        )
-    )
-    import capo_cloudwatchomni.types.dataset_integration_role
-
-    out["datasetIntegrationRole"] = (
-        capo_cloudwatchomni.types.dataset_integration_role.serialize_cbor(
-            value["dataset_integration_role"]
-        )
-    )
-    if "agent_core_evaluation_role" in value:
-        import capo_cloudwatchomni.types.agent_core_evaluation_role
-
-        out["agentCoreEvaluationRole"] = (
-            capo_cloudwatchomni.types.agent_core_evaluation_role.serialize_cbor(
-                value["agent_core_evaluation_role"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateProvisioningRolesForOrganizationOutput:
     out: CreateProvisioningRolesForOrganizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("provisioningRole") is not None:

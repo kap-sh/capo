@@ -34,35 +34,3 @@ def serialize_json(value: CisTargetStatusReasonFilter) -> dict:
         value["value"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> CisTargetStatusReasonFilter:
-    out: CisTargetStatusReasonFilter = {}  # type: ignore[typeddict-item]
-    if data.get("comparison") is not None:
-        import capo_inspector2.types.cis_target_status_comparison
-
-        out["comparison"] = (
-            capo_inspector2.types.cis_target_status_comparison.deserialize_json(
-                data["comparison"]
-            )
-        )
-    else:
-        import typing
-
-        out["comparison"] = typing.cast(
-            "capo_inspector2.types.cis_target_status_comparison.CisTargetStatusComparison",
-            "",
-        )
-    if data.get("value") is not None:
-        import capo_inspector2.types.cis_target_status_reason
-
-        out["value"] = capo_inspector2.types.cis_target_status_reason.deserialize_json(
-            data["value"]
-        )
-    else:
-        import typing
-
-        out["value"] = typing.cast(
-            "capo_inspector2.types.cis_target_status_reason.CisTargetStatusReason", ""
-        )
-    return out

@@ -19,23 +19,6 @@ class CreateComplianceInquiryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateComplianceInquiryResponse) -> dict:
-    out: dict = {}
-    if "compliance_inquiry_summary" in value:
-        import capo_artifact.types.inquiry_summary
-
-        out["complianceInquirySummary"] = (
-            capo_artifact.types.inquiry_summary.serialize_json(
-                value["compliance_inquiry_summary"]
-            )
-        )
-    if "tags" in value:
-        import capo_artifact.types.tags_map
-
-        out["tags"] = capo_artifact.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateComplianceInquiryResponse:
     out: CreateComplianceInquiryResponse = {}  # type: ignore[typeddict-item]
     if data.get("complianceInquirySummary") is not None:

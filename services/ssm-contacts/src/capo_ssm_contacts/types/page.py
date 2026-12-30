@@ -31,35 +31,6 @@ class Page(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Page) -> dict:
-    out: dict = {}
-    out["PageArn"] = value["page_arn"]
-    out["EngagementArn"] = value["engagement_arn"]
-    out["ContactArn"] = value["contact_arn"]
-    out["Sender"] = value["sender"]
-    if "incident_id" in value:
-        out["IncidentId"] = value["incident_id"]
-    if "sent_time" in value:
-        import capo_ssm_contacts.types.date_time
-
-        out["SentTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
-            value["sent_time"]
-        )
-    if "delivery_time" in value:
-        import capo_ssm_contacts.types.date_time
-
-        out["DeliveryTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
-            value["delivery_time"]
-        )
-    if "read_time" in value:
-        import capo_ssm_contacts.types.date_time
-
-        out["ReadTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
-            value["read_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Page:
     out: Page = {}  # type: ignore[typeddict-item]
     if data.get("PageArn") is not None:

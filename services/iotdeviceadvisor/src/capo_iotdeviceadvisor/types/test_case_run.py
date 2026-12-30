@@ -43,49 +43,6 @@ class TestCaseRun(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestCaseRun) -> dict:
-    out: dict = {}
-    if "test_case_run_id" in value:
-        out["testCaseRunId"] = value["test_case_run_id"]
-    if "test_case_definition_id" in value:
-        out["testCaseDefinitionId"] = value["test_case_definition_id"]
-    if "test_case_definition_name" in value:
-        out["testCaseDefinitionName"] = value["test_case_definition_name"]
-    if "status" in value:
-        import capo_iotdeviceadvisor.types.status
-
-        out["status"] = capo_iotdeviceadvisor.types.status.serialize_json(
-            value["status"]
-        )
-    if "start_time" in value:
-        import capo_iotdeviceadvisor.types.timestamp
-
-        out["startTime"] = capo_iotdeviceadvisor.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_iotdeviceadvisor.types.timestamp
-
-        out["endTime"] = capo_iotdeviceadvisor.types.timestamp.serialize_json(
-            value["end_time"]
-        )
-    if "log_url" in value:
-        out["logUrl"] = value["log_url"]
-    if "warnings" in value:
-        out["warnings"] = value["warnings"]
-    if "failure" in value:
-        out["failure"] = value["failure"]
-    if "test_scenarios" in value:
-        import capo_iotdeviceadvisor.types.test_case_scenarios_list
-
-        out["testScenarios"] = (
-            capo_iotdeviceadvisor.types.test_case_scenarios_list.serialize_json(
-                value["test_scenarios"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TestCaseRun:
     out: TestCaseRun = {}  # type: ignore[typeddict-item]
     if data.get("testCaseRunId") is not None:

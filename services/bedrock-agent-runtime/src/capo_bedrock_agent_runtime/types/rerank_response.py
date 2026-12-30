@@ -17,20 +17,6 @@ class RerankResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RerankResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent_runtime.types.rerank_results_list
-
-    out["results"] = (
-        capo_bedrock_agent_runtime.types.rerank_results_list.serialize_json(
-            value["results"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> RerankResponse:
     out: RerankResponse = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:

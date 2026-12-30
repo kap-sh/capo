@@ -46,69 +46,6 @@ class ModelDashboardModelCard(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelDashboardModelCard) -> dict:
-    out: dict = {}
-    if "model_card_arn" in value:
-        out["ModelCardArn"] = value["model_card_arn"]
-    if "model_card_name" in value:
-        out["ModelCardName"] = value["model_card_name"]
-    if "model_card_version" in value:
-        out["ModelCardVersion"] = value["model_card_version"]
-    if "model_card_status" in value:
-        import capo_sagemaker.types.model_card_status
-
-        out["ModelCardStatus"] = (
-            capo_sagemaker.types.model_card_status.serialize_aws_json_1_1(
-                value["model_card_status"]
-            )
-        )
-    if "security_config" in value:
-        import capo_sagemaker.types.model_card_security_config
-
-        out["SecurityConfig"] = (
-            capo_sagemaker.types.model_card_security_config.serialize_aws_json_1_1(
-                value["security_config"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "created_by" in value:
-        import capo_sagemaker.types.user_context
-
-        out["CreatedBy"] = capo_sagemaker.types.user_context.serialize_aws_json_1_1(
-            value["created_by"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "last_modified_by" in value:
-        import capo_sagemaker.types.user_context
-
-        out["LastModifiedBy"] = (
-            capo_sagemaker.types.user_context.serialize_aws_json_1_1(
-                value["last_modified_by"]
-            )
-        )
-    if "tags" in value:
-        import capo_sagemaker.types.tag_list
-
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "model_id" in value:
-        out["ModelId"] = value["model_id"]
-    if "risk_rating" in value:
-        out["RiskRating"] = value["risk_rating"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModelDashboardModelCard:
     out: ModelDashboardModelCard = {}  # type: ignore[typeddict-item]
     if data.get("ModelCardArn") is not None:

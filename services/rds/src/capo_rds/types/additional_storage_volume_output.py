@@ -38,46 +38,6 @@ class AdditionalStorageVolumeOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AdditionalStorageVolumeOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "volume_name" in value:
-        pairs.append((f"{key_prefix}VolumeName", str(value["volume_name"])))
-    if "storage_volume_status" in value:
-        pairs.append(
-            (f"{key_prefix}StorageVolumeStatus", str(value["storage_volume_status"]))
-        )
-    if "storage_operation_status" in value:
-        pairs.append(
-            (
-                f"{key_prefix}StorageOperationStatus",
-                str(value["storage_operation_status"]),
-            )
-        )
-    if "storage_operation_percent_progress" in value:
-        pairs.append(
-            (
-                f"{key_prefix}StorageOperationPercentProgress",
-                str(value["storage_operation_percent_progress"]),
-            )
-        )
-    if "allocated_storage" in value:
-        pairs.append((f"{key_prefix}AllocatedStorage", str(value["allocated_storage"])))
-    if "iops" in value:
-        pairs.append((f"{key_prefix}IOPS", str(value["iops"])))
-    if "max_allocated_storage" in value:
-        pairs.append(
-            (f"{key_prefix}MaxAllocatedStorage", str(value["max_allocated_storage"]))
-        )
-    if "storage_throughput" in value:
-        pairs.append(
-            (f"{key_prefix}StorageThroughput", str(value["storage_throughput"]))
-        )
-    if "storage_type" in value:
-        pairs.append((f"{key_prefix}StorageType", str(value["storage_type"])))
-
-
 def deserialize_query(el: Element) -> AdditionalStorageVolumeOutput:
     out: AdditionalStorageVolumeOutput = {}  # type: ignore[typeddict-item]
     child_volume_name = el.find("VolumeName")

@@ -24,29 +24,6 @@ class DescribeInferenceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeInferenceSettings) -> dict:
-    out: dict = {}
-    if "feed_arn" in value:
-        out["feedArn"] = value["feed_arn"]
-    if "audio_feed_inputs" in value:
-        import capo_medialive.types.__list_of_audio_feed_input
-
-        out["audioFeedInputs"] = (
-            capo_medialive.types.__list_of_audio_feed_input.serialize_json(
-                value["audio_feed_inputs"]
-            )
-        )
-    if "enrichment_methods" in value:
-        import capo_medialive.types.__list_of_enrichment_method
-
-        out["enrichmentMethods"] = (
-            capo_medialive.types.__list_of_enrichment_method.serialize_json(
-                value["enrichment_methods"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeInferenceSettings:
     out: DescribeInferenceSettings = {}  # type: ignore[typeddict-item]
     if data.get("feedArn") is not None:

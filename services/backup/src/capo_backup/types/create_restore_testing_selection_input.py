@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_backup.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_backup.types.restore_testing_selection_for_create
 
@@ -31,29 +29,6 @@ def serialize_json(value: CreateRestoreTestingSelectionInput) -> dict:
             value["restore_testing_selection"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateRestoreTestingSelectionInput:
-    out: CreateRestoreTestingSelectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("CreatorRequestId") is not None:
-        out["creator_request_id"] = data["CreatorRequestId"]
-    if data.get("RestoreTestingPlanName") is not None:
-        out["restore_testing_plan_name"] = data["RestoreTestingPlanName"]
-    else:
-        out["restore_testing_plan_name"] = ""
-    if data.get("RestoreTestingSelection") is not None:
-        import capo_backup.types.restore_testing_selection_for_create
-
-        out["restore_testing_selection"] = (
-            capo_backup.types.restore_testing_selection_for_create.deserialize_json(
-                data["RestoreTestingSelection"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateRestoreTestingSelectionInput.restore_testing_selection required"
-        )
     return out
 
 

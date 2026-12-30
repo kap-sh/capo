@@ -9,12 +9,6 @@ class AgenticRetrieveCitationReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveCitationReference) -> dict:
-    out: dict = {}
-    out["resultIndex"] = value["result_index"]
-    return out
-
-
 def deserialize_json(data: dict) -> AgenticRetrieveCitationReference:
     out: AgenticRetrieveCitationReference = {}  # type: ignore[typeddict-item]
     if data.get("resultIndex") is not None:

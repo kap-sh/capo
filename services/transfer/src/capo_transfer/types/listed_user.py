@@ -33,28 +33,6 @@ class ListedUser(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListedUser) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    if "home_directory" in value:
-        out["HomeDirectory"] = value["home_directory"]
-    if "home_directory_type" in value:
-        import capo_transfer.types.home_directory_type
-
-        out["HomeDirectoryType"] = (
-            capo_transfer.types.home_directory_type.serialize_aws_json_1_1(
-                value["home_directory_type"]
-            )
-        )
-    if "role" in value:
-        out["Role"] = value["role"]
-    if "ssh_public_key_count" in value:
-        out["SshPublicKeyCount"] = value["ssh_public_key_count"]
-    if "user_name" in value:
-        out["UserName"] = value["user_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListedUser:
     out: ListedUser = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

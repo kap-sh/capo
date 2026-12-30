@@ -26,23 +26,6 @@ class ExtensionHealthIssue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtensionHealthIssue) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_sagemaker.types.extension_health_issue_code
-
-        out["Code"] = (
-            capo_sagemaker.types.extension_health_issue_code.serialize_aws_json_1_1(
-                value["code"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "node_count" in value:
-        out["NodeCount"] = value["node_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExtensionHealthIssue:
     out: ExtensionHealthIssue = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

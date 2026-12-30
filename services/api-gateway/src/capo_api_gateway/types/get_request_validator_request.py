@@ -19,16 +19,3 @@ class GetRequestValidatorRequest(TypedDict, closed=True):
 def serialize_json(value: GetRequestValidatorRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetRequestValidatorRequest:
-    out: GetRequestValidatorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("restApiId") is not None:
-        out["rest_api_id"] = data["restApiId"]
-    else:
-        out["rest_api_id"] = ""
-    if data.get("requestValidatorId") is not None:
-        out["request_validator_id"] = data["requestValidatorId"]
-    else:
-        out["request_validator_id"] = ""
-    return out

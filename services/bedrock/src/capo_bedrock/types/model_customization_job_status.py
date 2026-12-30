@@ -12,9 +12,5 @@ ModelCustomizationJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelCustomizationJobStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ModelCustomizationJobStatus:
     return cast(ModelCustomizationJobStatus, data)

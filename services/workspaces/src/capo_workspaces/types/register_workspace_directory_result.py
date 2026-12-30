@@ -19,21 +19,6 @@ class RegisterWorkspaceDirectoryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterWorkspaceDirectoryResult) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "state" in value:
-        import capo_workspaces.types.workspace_directory_state
-
-        out["State"] = (
-            capo_workspaces.types.workspace_directory_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegisterWorkspaceDirectoryResult:
     out: RegisterWorkspaceDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> RegisterWorkspaceDirectoryResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegisterWorkspaceDirectoryResult) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "state" in value:
-        import capo_workspaces.types.workspace_directory_state
-
-        out["State"] = capo_workspaces.types.workspace_directory_state.serialize_cbor(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RegisterWorkspaceDirectoryResult:
     out: RegisterWorkspaceDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

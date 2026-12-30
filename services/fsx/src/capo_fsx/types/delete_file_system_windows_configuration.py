@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: DeleteFileSystemWindowsConfiguration) -> dict:
             value["final_backup_tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteFileSystemWindowsConfiguration:
-    out: DeleteFileSystemWindowsConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("SkipFinalBackup") is not None:
-        out["skip_final_backup"] = data["SkipFinalBackup"]
-    if data.get("FinalBackupTags") is not None:
-        import capo_fsx.types.tags
-
-        out["final_backup_tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(
-            data["FinalBackupTags"]
-        )
-    return out

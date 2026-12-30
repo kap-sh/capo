@@ -40,20 +40,3 @@ def serialize_json(value: ListWavesRequest) -> dict:
     if "account_id" in value:
         out["accountID"] = value["account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ListWavesRequest:
-    out: ListWavesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filters") is not None:
-        import capo_mgn.types.list_waves_request_filters
-
-        out["filters"] = capo_mgn.types.list_waves_request_filters.deserialize_json(
-            data["filters"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("accountID") is not None:
-        out["account_id"] = data["accountID"]
-    return out

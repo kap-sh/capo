@@ -17,23 +17,6 @@ class DescribeClustersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeClustersResponse) -> dict:
-    out: dict = {}
-    if "clusters" in value:
-        import capo_ecs.types.clusters
-
-        out["clusters"] = capo_ecs.types.clusters.serialize_aws_json_1_1(
-            value["clusters"]
-        )
-    if "failures" in value:
-        import capo_ecs.types.failures
-
-        out["failures"] = capo_ecs.types.failures.serialize_aws_json_1_1(
-            value["failures"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeClustersResponse:
     out: DescribeClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusters") is not None:

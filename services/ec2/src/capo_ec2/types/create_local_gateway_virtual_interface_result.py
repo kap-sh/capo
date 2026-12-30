@@ -18,22 +18,6 @@ class CreateLocalGatewayVirtualInterfaceResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateLocalGatewayVirtualInterfaceResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "local_gateway_virtual_interface" in value:
-        import capo_ec2.types.local_gateway_virtual_interface
-
-        capo_ec2.types.local_gateway_virtual_interface.serialize_ec2_query(
-            value["local_gateway_virtual_interface"],
-            pairs,
-            f"{key_prefix}LocalGatewayVirtualInterface",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateLocalGatewayVirtualInterfaceResult:
     out: CreateLocalGatewayVirtualInterfaceResult = {}  # type: ignore[typeddict-item]
     child_local_gateway_virtual_interface = el.find("localGatewayVirtualInterface")

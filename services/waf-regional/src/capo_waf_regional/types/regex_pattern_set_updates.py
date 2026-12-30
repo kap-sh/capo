@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: RegexPatternSetUpdates) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> RegexPatternSetUpdates:
-    import capo_waf_regional.types.regex_pattern_set_update
-
-    out: RegexPatternSetUpdates = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_waf_regional.types.regex_pattern_set_update.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

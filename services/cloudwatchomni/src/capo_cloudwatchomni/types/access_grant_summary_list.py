@@ -11,15 +11,6 @@ AccessGrantSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessGrantSummaryList) -> list:
-    import capo_cloudwatchomni.types.access_grant_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatchomni.types.access_grant_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> AccessGrantSummaryList:
     import capo_cloudwatchomni.types.access_grant_summary
 

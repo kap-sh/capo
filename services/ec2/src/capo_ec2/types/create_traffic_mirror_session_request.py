@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.integer
@@ -90,44 +88,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
     if "client_token" in value:
         pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
-
-
-def deserialize_ec2_query(el: Element) -> CreateTrafficMirrorSessionRequest:
-    out: CreateTrafficMirrorSessionRequest = {}  # type: ignore[typeddict-item]
-    child_network_interface_id = el.find("NetworkInterfaceId")
-    if child_network_interface_id is not None:
-        out["network_interface_id"] = str(child_network_interface_id.text or "")
-    child_traffic_mirror_target_id = el.find("TrafficMirrorTargetId")
-    if child_traffic_mirror_target_id is not None:
-        out["traffic_mirror_target_id"] = str(child_traffic_mirror_target_id.text or "")
-    child_traffic_mirror_filter_id = el.find("TrafficMirrorFilterId")
-    if child_traffic_mirror_filter_id is not None:
-        out["traffic_mirror_filter_id"] = str(child_traffic_mirror_filter_id.text or "")
-    child_packet_length = el.find("PacketLength")
-    if child_packet_length is not None:
-        out["packet_length"] = int(child_packet_length.text or "")
-    child_session_number = el.find("SessionNumber")
-    if child_session_number is not None:
-        out["session_number"] = int(child_session_number.text or "")
-    child_virtual_network_id = el.find("VirtualNetworkId")
-    if child_virtual_network_id is not None:
-        out["virtual_network_id"] = int(child_virtual_network_id.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    return out

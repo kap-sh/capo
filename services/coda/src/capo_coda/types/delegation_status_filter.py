@@ -31,26 +31,3 @@ def serialize_aws_json_1_0(value: DelegationStatusFilter) -> dict:
             value["value"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DelegationStatusFilter:
-    out: DelegationStatusFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Comparison") is not None:
-        import capo_coda.types.filter_comparison
-
-        out["comparison"] = capo_coda.types.filter_comparison.deserialize_aws_json_1_0(
-            data["Comparison"]
-        )
-    else:
-        import typing
-
-        out["comparison"] = typing.cast(
-            "capo_coda.types.filter_comparison.FilterComparison", ""
-        )
-    if data.get("Value") is not None:
-        import capo_coda.types.delegation_status
-
-        out["value"] = capo_coda.types.delegation_status.deserialize_aws_json_1_0(
-            data["Value"]
-        )
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.deadline#UsageGroupByField``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 UsageGroupByField: TypeAlias = Literal[
     "QUEUE_ID",
@@ -17,7 +17,3 @@ UsageGroupByField: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: UsageGroupByField) -> str:
     return value
-
-
-def deserialize_json(data: str) -> UsageGroupByField:
-    return cast(UsageGroupByField, data)

@@ -27,16 +27,3 @@ def serialize_json(value: ResourceStateUpdateExclusionRules) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ResourceStateUpdateExclusionRules:
-    out: ResourceStateUpdateExclusionRules = {}  # type: ignore[typeddict-item]
-    if data.get("amis") is not None:
-        import capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis
-
-        out["amis"] = (
-            capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis.deserialize_json(
-                data["amis"]
-            )
-        )
-    return out

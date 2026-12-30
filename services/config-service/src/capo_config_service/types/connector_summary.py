@@ -38,29 +38,6 @@ class ConnectorSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectorSummary) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    import capo_config_service.types.provider
-
-    out["provider"] = capo_config_service.types.provider.serialize_aws_json_1_1(
-        value["provider"]
-    )
-    if "tenant_identifier" in value:
-        out["tenantIdentifier"] = value["tenant_identifier"]
-    if "gcp_organization_id" in value:
-        out["gcpOrganizationId"] = value["gcp_organization_id"]
-    if "service_account_email" in value:
-        out["serviceAccountEmail"] = value["service_account_email"]
-    import capo_config_service.types.date
-
-    out["createdTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-        value["created_time"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConnectorSummary:
     out: ConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

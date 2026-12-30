@@ -68,49 +68,6 @@ def serialize_json(value: CreateSegmentDefinitionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateSegmentDefinitionRequest:
-    out: CreateSegmentDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("SegmentDefinitionName") is not None:
-        out["segment_definition_name"] = data["SegmentDefinitionName"]
-    else:
-        out["segment_definition_name"] = ""
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    else:
-        out["display_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("SegmentGroups") is not None:
-        import capo_customer_profiles.types.segment_group
-
-        out["segment_groups"] = (
-            capo_customer_profiles.types.segment_group.deserialize_json(
-                data["SegmentGroups"]
-            )
-        )
-    if data.get("SegmentSqlQuery") is not None:
-        out["segment_sql_query"] = data["SegmentSqlQuery"]
-    if data.get("SegmentSort") is not None:
-        import capo_customer_profiles.types.segment_sort
-
-        out["segment_sort"] = (
-            capo_customer_profiles.types.segment_sort.deserialize_json(
-                data["SegmentSort"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_customer_profiles.types.tag_map
-
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateSegmentDefinitionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: DeleteIntegrationRequest) -> dict:
     if "force" in value:
         out["force"] = value["force"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteIntegrationRequest:
-    out: DeleteIntegrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("integrationName") is not None:
-        out["integration_name"] = data["integrationName"]
-    else:
-        out["integration_name"] = ""
-    if data.get("force") is not None:
-        out["force"] = data["force"]
-    return out

@@ -23,20 +23,3 @@ class GetMedicalScribeListeningSessionInput(TypedDict, closed=True):
 def serialize_json(value: GetMedicalScribeListeningSessionInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMedicalScribeListeningSessionInput:
-    out: GetMedicalScribeListeningSessionInput = {}  # type: ignore[typeddict-item]
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("subscriptionId") is not None:
-        out["subscription_id"] = data["subscriptionId"]
-    else:
-        out["subscription_id"] = ""
-    return out

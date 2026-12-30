@@ -42,34 +42,3 @@ def serialize_json(value: RedactionConfiguration) -> dict:
             value["mask_mode"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RedactionConfiguration:
-    out: RedactionConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Behavior") is not None:
-        import capo_connect.types.behavior
-
-        out["behavior"] = capo_connect.types.behavior.deserialize_json(data["Behavior"])
-    else:
-        import typing
-
-        out["behavior"] = typing.cast("capo_connect.types.behavior.Behavior", "")
-    if data.get("Policy") is not None:
-        import capo_connect.types.policy
-
-        out["policy"] = capo_connect.types.policy.deserialize_json(data["Policy"])
-    else:
-        import typing
-
-        out["policy"] = typing.cast("capo_connect.types.policy.Policy", "")
-    if data.get("Entities") is not None:
-        import capo_connect.types.entities
-
-        out["entities"] = capo_connect.types.entities.deserialize_json(data["Entities"])
-    if data.get("MaskMode") is not None:
-        import capo_connect.types.mask_mode
-
-        out["mask_mode"] = capo_connect.types.mask_mode.deserialize_json(
-            data["MaskMode"]
-        )
-    return out

@@ -21,21 +21,6 @@ class NetworkScopePrincipalStateReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkScopePrincipalStateReason) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_networkmanager.types.network_scope_principal_state_reason_code
-
-        out["Code"] = (
-            capo_networkmanager.types.network_scope_principal_state_reason_code.serialize_json(
-                value["code"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkScopePrincipalStateReason:
     out: NetworkScopePrincipalStateReason = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

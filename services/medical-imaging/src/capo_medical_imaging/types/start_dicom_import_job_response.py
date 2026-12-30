@@ -23,23 +23,6 @@ class StartDICOMImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDICOMImportJobResponse) -> dict:
-    out: dict = {}
-    out["datastoreId"] = value["datastore_id"]
-    out["jobId"] = value["job_id"]
-    import capo_medical_imaging.types.job_status
-
-    out["jobStatus"] = capo_medical_imaging.types.job_status.serialize_json(
-        value["job_status"]
-    )
-    import capo_medical_imaging.types.date
-
-    out["submittedAt"] = capo_medical_imaging.types.date.serialize_json(
-        value["submitted_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StartDICOMImportJobResponse:
     out: StartDICOMImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("datastoreId") is not None:

@@ -26,29 +26,6 @@ class CreateGUISessionAccessDetailsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGUISessionAccessDetailsResult) -> dict:
-    out: dict = {}
-    if "resource_name" in value:
-        out["resourceName"] = value["resource_name"]
-    if "status" in value:
-        import capo_lightsail.types.status
-
-        out["status"] = capo_lightsail.types.status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "percentage_complete" in value:
-        out["percentageComplete"] = value["percentage_complete"]
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    if "sessions" in value:
-        import capo_lightsail.types.sessions
-
-        out["sessions"] = capo_lightsail.types.sessions.serialize_aws_json_1_1(
-            value["sessions"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateGUISessionAccessDetailsResult:
     out: CreateGUISessionAccessDetailsResult = {}  # type: ignore[typeddict-item]
     if data.get("resourceName") is not None:

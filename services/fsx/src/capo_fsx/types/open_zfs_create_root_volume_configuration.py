@@ -66,38 +66,3 @@ def serialize_aws_json_1_1(value: OpenZFSCreateRootVolumeConfiguration) -> dict:
     if "read_only" in value:
         out["ReadOnly"] = value["read_only"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> OpenZFSCreateRootVolumeConfiguration:
-    out: OpenZFSCreateRootVolumeConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("RecordSizeKiB") is not None:
-        out["record_size_ki_b"] = data["RecordSizeKiB"]
-    if data.get("DataCompressionType") is not None:
-        import capo_fsx.types.open_zfs_data_compression_type
-
-        out["data_compression_type"] = (
-            capo_fsx.types.open_zfs_data_compression_type.deserialize_aws_json_1_1(
-                data["DataCompressionType"]
-            )
-        )
-    if data.get("NfsExports") is not None:
-        import capo_fsx.types.open_zfs_nfs_exports
-
-        out["nfs_exports"] = (
-            capo_fsx.types.open_zfs_nfs_exports.deserialize_aws_json_1_1(
-                data["NfsExports"]
-            )
-        )
-    if data.get("UserAndGroupQuotas") is not None:
-        import capo_fsx.types.open_zfs_user_and_group_quotas
-
-        out["user_and_group_quotas"] = (
-            capo_fsx.types.open_zfs_user_and_group_quotas.deserialize_aws_json_1_1(
-                data["UserAndGroupQuotas"]
-            )
-        )
-    if data.get("CopyTagsToSnapshots") is not None:
-        out["copy_tags_to_snapshots"] = data["CopyTagsToSnapshots"]
-    if data.get("ReadOnly") is not None:
-        out["read_only"] = data["ReadOnly"]
-    return out

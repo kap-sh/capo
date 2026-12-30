@@ -16,13 +16,6 @@ class DataIntegrationFlowExecutionOutputMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowExecutionOutputMetadata) -> dict:
-    out: dict = {}
-    if "diagnostic_reports_root_s3_uri" in value:
-        out["diagnosticReportsRootS3URI"] = value["diagnostic_reports_root_s3_uri"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataIntegrationFlowExecutionOutputMetadata:
     out: DataIntegrationFlowExecutionOutputMetadata = {}  # type: ignore[typeddict-item]
     if data.get("diagnosticReportsRootS3URI") is not None:

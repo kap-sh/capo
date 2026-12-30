@@ -44,61 +44,6 @@ class DataQualityEvaluationConfigListDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityEvaluationConfigListDetails) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "evaluation_run_mode" in value:
-        import capo_glue.types.data_quality_evaluation_run_mode
-
-        out["EvaluationRunMode"] = (
-            capo_glue.types.data_quality_evaluation_run_mode.serialize_aws_json_1_1(
-                value["evaluation_run_mode"]
-            )
-        )
-    if "created_on" in value:
-        import capo_glue.types.timestamp
-
-        out["CreatedOn"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["created_on"]
-        )
-    if "last_modified_on" in value:
-        import capo_glue.types.timestamp
-
-        out["LastModifiedOn"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_on"]
-        )
-    if "level" in value:
-        import capo_glue.types.data_quality_evaluation_config_level
-
-        out["Level"] = (
-            capo_glue.types.data_quality_evaluation_config_level.serialize_aws_json_1_1(
-                value["level"]
-            )
-        )
-    if "data_source" in value:
-        import capo_glue.types.data_quality_evaluation_config_list_data_source
-
-        out["DataSource"] = (
-            capo_glue.types.data_quality_evaluation_config_list_data_source.serialize_aws_json_1_1(
-                value["data_source"]
-            )
-        )
-    if "ruleset_name" in value:
-        out["RulesetName"] = value["ruleset_name"]
-    if "managed_ruleset_name" in value:
-        import capo_glue.types.data_quality_evaluation_config_managed_ruleset
-
-        out["ManagedRulesetName"] = (
-            capo_glue.types.data_quality_evaluation_config_managed_ruleset.serialize_aws_json_1_1(
-                value["managed_ruleset_name"]
-            )
-        )
-    if "pause_runs" in value:
-        out["PauseRuns"] = value["pause_runs"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataQualityEvaluationConfigListDetails:
     out: DataQualityEvaluationConfigListDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

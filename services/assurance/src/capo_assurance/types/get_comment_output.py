@@ -16,14 +16,6 @@ class GetCommentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetCommentOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.comment
-
-    out["comment"] = capo_assurance.types.comment.serialize_cbor(value["comment"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetCommentOutput:
     out: GetCommentOutput = {}  # type: ignore[typeddict-item]
     if data.get("comment") is not None:

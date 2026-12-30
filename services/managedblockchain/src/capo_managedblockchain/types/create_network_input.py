@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_managedblockchain.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_managedblockchain.types.client_request_token_string
     import capo_managedblockchain.types.description_string
@@ -85,71 +83,6 @@ def serialize_json(value: CreateNetworkInput) -> dict:
 
         out["Tags"] = capo_managedblockchain.types.input_tag_map.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateNetworkInput:
-    out: CreateNetworkInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    else:
-        out["client_request_token"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Framework") is not None:
-        import capo_managedblockchain.types.framework
-
-        out["framework"] = capo_managedblockchain.types.framework.deserialize_json(
-            data["Framework"]
-        )
-    else:
-        import typing
-
-        out["framework"] = typing.cast(
-            "capo_managedblockchain.types.framework.Framework", ""
-        )
-    if data.get("FrameworkVersion") is not None:
-        out["framework_version"] = data["FrameworkVersion"]
-    else:
-        out["framework_version"] = ""
-    if data.get("FrameworkConfiguration") is not None:
-        import capo_managedblockchain.types.network_framework_configuration
-
-        out["framework_configuration"] = (
-            capo_managedblockchain.types.network_framework_configuration.deserialize_json(
-                data["FrameworkConfiguration"]
-            )
-        )
-    if data.get("VotingPolicy") is not None:
-        import capo_managedblockchain.types.voting_policy
-
-        out["voting_policy"] = (
-            capo_managedblockchain.types.voting_policy.deserialize_json(
-                data["VotingPolicy"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateNetworkInput.voting_policy required")
-    if data.get("MemberConfiguration") is not None:
-        import capo_managedblockchain.types.member_configuration
-
-        out["member_configuration"] = (
-            capo_managedblockchain.types.member_configuration.deserialize_json(
-                data["MemberConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateNetworkInput.member_configuration required")
-    if data.get("Tags") is not None:
-        import capo_managedblockchain.types.input_tag_map
-
-        out["tags"] = capo_managedblockchain.types.input_tag_map.deserialize_json(
-            data["Tags"]
         )
     return out
 

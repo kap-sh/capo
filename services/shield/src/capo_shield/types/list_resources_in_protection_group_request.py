@@ -30,19 +30,6 @@ def serialize_aws_json_1_1(value: ListResourcesInProtectionGroupRequest) -> dict
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListResourcesInProtectionGroupRequest:
-    out: ListResourcesInProtectionGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProtectionGroupId") is not None:
-        out["protection_group_id"] = data["ProtectionGroupId"]
-    else:
-        out["protection_group_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListResourcesInProtectionGroupRequest) -> dict:
     out: dict = {}
@@ -51,17 +38,4 @@ def serialize_cbor(value: ListResourcesInProtectionGroupRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListResourcesInProtectionGroupRequest:
-    out: ListResourcesInProtectionGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProtectionGroupId") is not None:
-        out["protection_group_id"] = data["ProtectionGroupId"]
-    else:
-        out["protection_group_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

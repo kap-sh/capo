@@ -18,18 +18,6 @@ class CreateTrustStoreOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateTrustStoreOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "trust_stores" in value:
-        import capo_elastic_load_balancing_v2.types.trust_stores
-
-        capo_elastic_load_balancing_v2.types.trust_stores.serialize_query(
-            value["trust_stores"], pairs, f"{key_prefix}TrustStores"
-        )
-
-
 def deserialize_query(el: Element) -> CreateTrustStoreOutput:
     out: CreateTrustStoreOutput = {}  # type: ignore[typeddict-item]
     child_trust_stores = el.find("TrustStores")

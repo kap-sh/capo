@@ -45,38 +45,3 @@ def serialize_cbor(value: AssignPermissionSetInput) -> dict:
             value["scopes"]
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> AssignPermissionSetInput:
-    out: AssignPermissionSetInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("principalType") is not None:
-        import capo_assurance.types.principal_type
-
-        out["principal_type"] = capo_assurance.types.principal_type.deserialize_cbor(
-            data["principalType"]
-        )
-    else:
-        import typing
-
-        out["principal_type"] = typing.cast(
-            "capo_assurance.types.principal_type.PrincipalType", ""
-        )
-    if data.get("principalId") is not None:
-        out["principal_id"] = data["principalId"]
-    else:
-        out["principal_id"] = ""
-    if data.get("permissionSetId") is not None:
-        out["permission_set_id"] = data["permissionSetId"]
-    else:
-        out["permission_set_id"] = ""
-    if data.get("scopes") is not None:
-        import capo_assurance.types.assignment_scope_list
-
-        out["scopes"] = capo_assurance.types.assignment_scope_list.deserialize_cbor(
-            data["scopes"]
-        )
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent_runtime.types.agentic_retrieve_configuration
     import capo_bedrock_agent_runtime.types.agentic_retrieve_instruction_configuration
@@ -106,79 +104,6 @@ def serialize_json(value: AgenticRetrieveStreamRequest) -> dict:
         )
     if "generate_response" in value:
         out["generateResponse"] = value["generate_response"]
-    return out
-
-
-def deserialize_json(data: dict) -> AgenticRetrieveStreamRequest:
-    out: AgenticRetrieveStreamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("messages") is not None:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_messages
-
-        out["messages"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_messages.deserialize_json(
-                data["messages"]
-            )
-        )
-    else:
-        out["messages"] = []
-    if data.get("retrievers") is not None:
-        import capo_bedrock_agent_runtime.types.agentic_retrievers
-
-        out["retrievers"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrievers.deserialize_json(
-                data["retrievers"]
-            )
-        )
-    else:
-        out["retrievers"] = []
-    if data.get("agenticRetrieveConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_configuration
-
-        out["agentic_retrieve_configuration"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_configuration.deserialize_json(
-                data["agenticRetrieveConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AgenticRetrieveStreamRequest.agentic_retrieve_configuration required"
-        )
-    if data.get("policyConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_policy_configuration
-
-        out["policy_configuration"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_policy_configuration.deserialize_json(
-                data["policyConfiguration"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("userContext") is not None:
-        import capo_bedrock_agent_runtime.types.user_context
-
-        out["user_context"] = (
-            capo_bedrock_agent_runtime.types.user_context.deserialize_json(
-                data["userContext"]
-            )
-        )
-    if data.get("memoryConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_configuration
-
-        out["memory_configuration"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_configuration.deserialize_json(
-                data["memoryConfiguration"]
-            )
-        )
-    if data.get("retrievalInstructionConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_instruction_configuration
-
-        out["retrieval_instruction_configuration"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_instruction_configuration.deserialize_json(
-                data["retrievalInstructionConfiguration"]
-            )
-        )
-    if data.get("generateResponse") is not None:
-        out["generate_response"] = data["generateResponse"]
     return out
 
 

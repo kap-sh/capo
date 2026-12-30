@@ -40,24 +40,3 @@ def serialize_json(value: AdminScopeSelectionInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AdminScopeSelectionInput:
-    out: AdminScopeSelectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("accounts") is not None:
-        import capo_network_security_manager.types.account_id_list
-
-        out["accounts"] = (
-            capo_network_security_manager.types.account_id_list.deserialize_json(
-                data["accounts"]
-            )
-        )
-    if data.get("organizationalUnits") is not None:
-        import capo_network_security_manager.types.organizational_unit_id_list
-
-        out["organizational_units"] = (
-            capo_network_security_manager.types.organizational_unit_id_list.deserialize_json(
-                data["organizationalUnits"]
-            )
-        )
-    return out

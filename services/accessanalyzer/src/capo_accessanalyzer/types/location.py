@@ -19,19 +19,6 @@ class Location(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Location) -> dict:
-    out: dict = {}
-    import capo_accessanalyzer.types.path_element_list
-
-    out["path"] = capo_accessanalyzer.types.path_element_list.serialize_json(
-        value["path"]
-    )
-    import capo_accessanalyzer.types.span
-
-    out["span"] = capo_accessanalyzer.types.span.serialize_json(value["span"])
-    return out
-
-
 def deserialize_json(data: dict) -> Location:
     out: Location = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:

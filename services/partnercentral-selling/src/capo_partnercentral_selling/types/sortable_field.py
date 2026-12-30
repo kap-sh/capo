@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.partnercentralselling#SortableField``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The fields that you can sort customer accounts by.</p>"""
 SortableField: TypeAlias = Literal[
@@ -15,7 +15,3 @@ SortableField: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: SortableField) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> SortableField:
-    return cast(SortableField, data)

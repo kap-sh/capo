@@ -16,19 +16,6 @@ class CreateCustomLogSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomLogSourceResponse) -> dict:
-    out: dict = {}
-    if "source" in value:
-        import capo_securitylake.types.custom_log_source_resource
-
-        out["source"] = (
-            capo_securitylake.types.custom_log_source_resource.serialize_json(
-                value["source"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCustomLogSourceResponse:
     out: CreateCustomLogSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:

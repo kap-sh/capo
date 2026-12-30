@@ -21,22 +21,6 @@ class TableRestoreStatusMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TableRestoreStatusMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "table_restore_status_details" in value:
-        import capo_redshift.types.table_restore_status_list
-
-        capo_redshift.types.table_restore_status_list.serialize_query(
-            value["table_restore_status_details"],
-            pairs,
-            f"{key_prefix}TableRestoreStatusDetails",
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> TableRestoreStatusMessage:
     out: TableRestoreStatusMessage = {}  # type: ignore[typeddict-item]
     child_table_restore_status_details = el.find("TableRestoreStatusDetails")

@@ -14,20 +14,6 @@ class ListCustomLineItemFlatChargeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCustomLineItemFlatChargeDetails) -> dict:
-    out: dict = {}
-    out["ChargeValue"] = (
-        "NaN"
-        if value["charge_value"] != value["charge_value"]
-        else "Infinity"
-        if value["charge_value"] == float("inf")
-        else "-Infinity"
-        if value["charge_value"] == float("-inf")
-        else value["charge_value"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListCustomLineItemFlatChargeDetails:
     out: ListCustomLineItemFlatChargeDetails = {}  # type: ignore[typeddict-item]
     if data.get("ChargeValue") is not None:

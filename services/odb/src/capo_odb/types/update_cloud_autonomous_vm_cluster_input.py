@@ -72,38 +72,3 @@ def serialize_aws_json_1_0(value: UpdateCloudAutonomousVmClusterInput) -> dict:
     if "total_container_databases" in value:
         out["totalContainerDatabases"] = value["total_container_databases"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateCloudAutonomousVmClusterInput:
-    out: UpdateCloudAutonomousVmClusterInput = {}  # type: ignore[typeddict-item]
-    if data.get("cloudAutonomousVmClusterId") is not None:
-        out["cloud_autonomous_vm_cluster_id"] = data["cloudAutonomousVmClusterId"]
-    else:
-        out["cloud_autonomous_vm_cluster_id"] = ""
-    if data.get("autonomousDataStorageSizeInTBs") is not None:
-        out["autonomous_data_storage_size_in_t_bs"] = float(
-            data["autonomousDataStorageSizeInTBs"]
-        )
-    if data.get("cpuCoreCountPerNode") is not None:
-        out["cpu_core_count_per_node"] = data["cpuCoreCountPerNode"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("licenseModel") is not None:
-        import capo_odb.types.license_model
-
-        out["license_model"] = capo_odb.types.license_model.deserialize_aws_json_1_0(
-            data["licenseModel"]
-        )
-    if data.get("maintenanceWindow") is not None:
-        import capo_odb.types.maintenance_window
-
-        out["maintenance_window"] = (
-            capo_odb.types.maintenance_window.deserialize_aws_json_1_0(
-                data["maintenanceWindow"]
-            )
-        )
-    if data.get("totalContainerDatabases") is not None:
-        out["total_container_databases"] = data["totalContainerDatabases"]
-    return out

@@ -20,23 +20,6 @@ class RetrievalResultContentColumn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalResultContentColumn) -> dict:
-    out: dict = {}
-    if "column_name" in value:
-        out["columnName"] = value["column_name"]
-    if "column_value" in value:
-        out["columnValue"] = value["column_value"]
-    if "type" in value:
-        import capo_bedrock_agent_runtime.types.retrieval_result_content_column_type
-
-        out["type"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_content_column_type.serialize_json(
-                value["type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RetrievalResultContentColumn:
     out: RetrievalResultContentColumn = {}  # type: ignore[typeddict-item]
     if data.get("columnName") is not None:

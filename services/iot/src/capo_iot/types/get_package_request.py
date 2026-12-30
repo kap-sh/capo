@@ -17,12 +17,3 @@ class GetPackageRequest(TypedDict, closed=True):
 def serialize_json(value: GetPackageRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetPackageRequest:
-    out: GetPackageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("packageName") is not None:
-        out["package_name"] = data["packageName"]
-    else:
-        out["package_name"] = ""
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.ena_srd_udp_specification
@@ -40,20 +38,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}EnaSrdUdpSpecification",
         )
-
-
-def deserialize_ec2_query(el: Element) -> EnaSrdSpecification:
-    out: EnaSrdSpecification = {}  # type: ignore[typeddict-item]
-    child_ena_srd_enabled = el.find("EnaSrdEnabled")
-    if child_ena_srd_enabled is not None:
-        out["ena_srd_enabled"] = (child_ena_srd_enabled.text or "").lower() == "true"
-    child_ena_srd_udp_specification = el.find("EnaSrdUdpSpecification")
-    if child_ena_srd_udp_specification is not None:
-        import capo_ec2.types.ena_srd_udp_specification
-
-        out["ena_srd_udp_specification"] = (
-            capo_ec2.types.ena_srd_udp_specification.deserialize_ec2_query(
-                child_ena_srd_udp_specification
-            )
-        )
-    return out

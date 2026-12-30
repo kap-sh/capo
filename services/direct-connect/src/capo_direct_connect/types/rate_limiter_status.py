@@ -21,16 +21,6 @@ class RateLimiterStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RateLimiterStatus) -> dict:
-    out: dict = {}
-    out["maxAllowed"] = value.get("max_allowed", 0)
-    out["inUse"] = value.get("in_use", 0)
-    out["remaining"] = value.get("remaining", 0)
-    if "total_bandwidth" in value:
-        out["totalBandwidth"] = value["total_bandwidth"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RateLimiterStatus:
     out: RateLimiterStatus = {}  # type: ignore[typeddict-item]
     if data.get("maxAllowed") is not None:
@@ -51,16 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> RateLimiterStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RateLimiterStatus) -> dict:
-    out: dict = {}
-    out["maxAllowed"] = value.get("max_allowed", 0)
-    out["inUse"] = value.get("in_use", 0)
-    out["remaining"] = value.get("remaining", 0)
-    if "total_bandwidth" in value:
-        out["totalBandwidth"] = value["total_bandwidth"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RateLimiterStatus:
     out: RateLimiterStatus = {}  # type: ignore[typeddict-item]
     if data.get("maxAllowed") is not None:

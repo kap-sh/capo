@@ -41,20 +41,3 @@ def serialize_aws_json_1_1(value: AuditContext) -> dict:
     if "all_columns_requested" in value:
         out["AllColumnsRequested"] = value["all_columns_requested"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AuditContext:
-    out: AuditContext = {}  # type: ignore[typeddict-item]
-    if data.get("AdditionalAuditContext") is not None:
-        out["additional_audit_context"] = data["AdditionalAuditContext"]
-    if data.get("RequestedColumns") is not None:
-        import capo_glue.types.audit_column_names_list
-
-        out["requested_columns"] = (
-            capo_glue.types.audit_column_names_list.deserialize_aws_json_1_1(
-                data["RequestedColumns"]
-            )
-        )
-    if data.get("AllColumnsRequested") is not None:
-        out["all_columns_requested"] = data["AllColumnsRequested"]
-    return out

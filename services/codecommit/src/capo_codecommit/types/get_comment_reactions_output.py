@@ -19,20 +19,6 @@ class GetCommentReactionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCommentReactionsOutput) -> dict:
-    out: dict = {}
-    import capo_codecommit.types.reactions_for_comment_list
-
-    out["reactionsForComment"] = (
-        capo_codecommit.types.reactions_for_comment_list.serialize_aws_json_1_1(
-            value["reactions_for_comment"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCommentReactionsOutput:
     out: GetCommentReactionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("reactionsForComment") is not None:

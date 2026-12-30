@@ -23,20 +23,3 @@ class GetBotChannelAssociationRequest(TypedDict, closed=True):
 def serialize_json(value: GetBotChannelAssociationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetBotChannelAssociationRequest:
-    out: GetBotChannelAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("botName") is not None:
-        out["bot_name"] = data["botName"]
-    else:
-        out["bot_name"] = ""
-    if data.get("botAlias") is not None:
-        out["bot_alias"] = data["botAlias"]
-    else:
-        out["bot_alias"] = ""
-    return out

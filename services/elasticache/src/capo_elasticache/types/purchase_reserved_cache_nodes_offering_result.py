@@ -17,20 +17,6 @@ class PurchaseReservedCacheNodesOfferingResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PurchaseReservedCacheNodesOfferingResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "reserved_cache_node" in value:
-        import capo_elasticache.types.reserved_cache_node
-
-        capo_elasticache.types.reserved_cache_node.serialize_query(
-            value["reserved_cache_node"], pairs, f"{key_prefix}ReservedCacheNode"
-        )
-
-
 def deserialize_query(el: Element) -> PurchaseReservedCacheNodesOfferingResult:
     out: PurchaseReservedCacheNodesOfferingResult = {}  # type: ignore[typeddict-item]
     child_reserved_cache_node = el.find("ReservedCacheNode")

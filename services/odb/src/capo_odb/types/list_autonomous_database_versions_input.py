@@ -31,18 +31,3 @@ def serialize_aws_json_1_0(value: ListAutonomousDatabaseVersionsInput) -> dict:
             value["db_workload"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListAutonomousDatabaseVersionsInput:
-    out: ListAutonomousDatabaseVersionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("dbWorkload") is not None:
-        import capo_odb.types.db_workload
-
-        out["db_workload"] = capo_odb.types.db_workload.deserialize_aws_json_1_0(
-            data["dbWorkload"]
-        )
-    return out

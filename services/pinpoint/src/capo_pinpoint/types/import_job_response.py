@@ -42,49 +42,6 @@ class ImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportJobResponse) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "completed_pieces" in value:
-        out["CompletedPieces"] = value["completed_pieces"]
-    if "completion_date" in value:
-        out["CompletionDate"] = value["completion_date"]
-    if "creation_date" in value:
-        out["CreationDate"] = value["creation_date"]
-    if "definition" in value:
-        import capo_pinpoint.types.import_job_resource
-
-        out["Definition"] = capo_pinpoint.types.import_job_resource.serialize_json(
-            value["definition"]
-        )
-    if "failed_pieces" in value:
-        out["FailedPieces"] = value["failed_pieces"]
-    if "failures" in value:
-        import capo_pinpoint.types.list_of__string
-
-        out["Failures"] = capo_pinpoint.types.list_of__string.serialize_json(
-            value["failures"]
-        )
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "job_status" in value:
-        import capo_pinpoint.types.job_status
-
-        out["JobStatus"] = capo_pinpoint.types.job_status.serialize_json(
-            value["job_status"]
-        )
-    if "total_failures" in value:
-        out["TotalFailures"] = value["total_failures"]
-    if "total_pieces" in value:
-        out["TotalPieces"] = value["total_pieces"]
-    if "total_processed" in value:
-        out["TotalProcessed"] = value["total_processed"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImportJobResponse:
     out: ImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

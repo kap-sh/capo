@@ -20,24 +20,6 @@ class SearchImageSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchImageSetsResponse) -> dict:
-    out: dict = {}
-    import capo_medical_imaging.types.image_sets_metadata_summaries
-
-    out["imageSetsMetadataSummaries"] = (
-        capo_medical_imaging.types.image_sets_metadata_summaries.serialize_json(
-            value["image_sets_metadata_summaries"]
-        )
-    )
-    if "sort" in value:
-        import capo_medical_imaging.types.sort
-
-        out["sort"] = capo_medical_imaging.types.sort.serialize_json(value["sort"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchImageSetsResponse:
     out: SearchImageSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("imageSetsMetadataSummaries") is not None:

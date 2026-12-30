@@ -16,19 +16,6 @@ class ListProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProfilesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "profiles" in value:
-        import capo_rolesanywhere.types.profile_details
-
-        out["profiles"] = capo_rolesanywhere.types.profile_details.serialize_json(
-            value["profiles"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListProfilesResponse:
     out: ListProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

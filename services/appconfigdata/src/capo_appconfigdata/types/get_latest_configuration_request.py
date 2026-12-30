@@ -17,12 +17,3 @@ class GetLatestConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetLatestConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetLatestConfigurationRequest:
-    out: GetLatestConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationToken") is not None:
-        out["configuration_token"] = data["ConfigurationToken"]
-    else:
-        out["configuration_token"] = ""
-    return out

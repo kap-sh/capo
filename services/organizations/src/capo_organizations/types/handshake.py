@@ -36,59 +36,6 @@ class Handshake(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Handshake) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "parties" in value:
-        import capo_organizations.types.handshake_parties
-
-        out["Parties"] = (
-            capo_organizations.types.handshake_parties.serialize_aws_json_1_1(
-                value["parties"]
-            )
-        )
-    if "state" in value:
-        import capo_organizations.types.handshake_state
-
-        out["State"] = capo_organizations.types.handshake_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "requested_timestamp" in value:
-        import capo_organizations.types.timestamp
-
-        out["RequestedTimestamp"] = (
-            capo_organizations.types.timestamp.serialize_aws_json_1_1(
-                value["requested_timestamp"]
-            )
-        )
-    if "expiration_timestamp" in value:
-        import capo_organizations.types.timestamp
-
-        out["ExpirationTimestamp"] = (
-            capo_organizations.types.timestamp.serialize_aws_json_1_1(
-                value["expiration_timestamp"]
-            )
-        )
-    if "action" in value:
-        import capo_organizations.types.action_type
-
-        out["Action"] = capo_organizations.types.action_type.serialize_aws_json_1_1(
-            value["action"]
-        )
-    if "resources" in value:
-        import capo_organizations.types.handshake_resources
-
-        out["Resources"] = (
-            capo_organizations.types.handshake_resources.serialize_aws_json_1_1(
-                value["resources"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Handshake:
     out: Handshake = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -35,33 +35,6 @@ class Deployment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Deployment) -> dict:
-    out: dict = {}
-    if "auto_deployed" in value:
-        out["autoDeployed"] = value["auto_deployed"]
-    if "created_date" in value:
-        import capo_apigatewayv2.types.__timestamp_iso8601
-
-        out["createdDate"] = capo_apigatewayv2.types.__timestamp_iso8601.serialize_json(
-            value["created_date"]
-        )
-    if "deployment_id" in value:
-        out["deploymentId"] = value["deployment_id"]
-    if "deployment_status" in value:
-        import capo_apigatewayv2.types.deployment_status
-
-        out["deploymentStatus"] = (
-            capo_apigatewayv2.types.deployment_status.serialize_json(
-                value["deployment_status"]
-            )
-        )
-    if "deployment_status_message" in value:
-        out["deploymentStatusMessage"] = value["deployment_status_message"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> Deployment:
     out: Deployment = {}  # type: ignore[typeddict-item]
     if data.get("autoDeployed") is not None:

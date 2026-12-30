@@ -20,12 +20,3 @@ class ListNetworkScopesRequest(TypedDict, closed=True):
 def serialize_json(value: ListNetworkScopesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListNetworkScopesRequest:
-    out: ListNetworkScopesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

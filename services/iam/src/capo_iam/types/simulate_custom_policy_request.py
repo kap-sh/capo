@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.action_name_list_type
     import capo_iam.types.context_entry_list_type
@@ -120,84 +118,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxItems", str(value["max_items"])))
     if "marker" in value:
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
-def deserialize_query(el: Element) -> SimulateCustomPolicyRequest:
-    out: SimulateCustomPolicyRequest = {}  # type: ignore[typeddict-item]
-    child_policy_input_list = el.find("PolicyInputList")
-    if child_policy_input_list is not None:
-        import capo_iam.types.simulation_policy_list_type
-
-        out["policy_input_list"] = (
-            capo_iam.types.simulation_policy_list_type.deserialize_query(
-                child_policy_input_list
-            )
-        )
-    else:
-        out["policy_input_list"] = []
-    child_permissions_boundary_policy_input_list = el.find(
-        "PermissionsBoundaryPolicyInputList"
-    )
-    if child_permissions_boundary_policy_input_list is not None:
-        import capo_iam.types.simulation_policy_list_type
-
-        out["permissions_boundary_policy_input_list"] = (
-            capo_iam.types.simulation_policy_list_type.deserialize_query(
-                child_permissions_boundary_policy_input_list
-            )
-        )
-    child_ordered_organization_policy_input_list = el.find(
-        "OrderedOrganizationPolicyInputList"
-    )
-    if child_ordered_organization_policy_input_list is not None:
-        import capo_iam.types.organization_policy_list_type
-
-        out["ordered_organization_policy_input_list"] = (
-            capo_iam.types.organization_policy_list_type.deserialize_query(
-                child_ordered_organization_policy_input_list
-            )
-        )
-    child_action_names = el.find("ActionNames")
-    if child_action_names is not None:
-        import capo_iam.types.action_name_list_type
-
-        out["action_names"] = capo_iam.types.action_name_list_type.deserialize_query(
-            child_action_names
-        )
-    else:
-        out["action_names"] = []
-    child_resource_arns = el.find("ResourceArns")
-    if child_resource_arns is not None:
-        import capo_iam.types.resource_name_list_type
-
-        out["resource_arns"] = capo_iam.types.resource_name_list_type.deserialize_query(
-            child_resource_arns
-        )
-    child_resource_policy = el.find("ResourcePolicy")
-    if child_resource_policy is not None:
-        out["resource_policy"] = str(child_resource_policy.text or "")
-    child_resource_owner = el.find("ResourceOwner")
-    if child_resource_owner is not None:
-        out["resource_owner"] = str(child_resource_owner.text or "")
-    child_caller_arn = el.find("CallerArn")
-    if child_caller_arn is not None:
-        out["caller_arn"] = str(child_caller_arn.text or "")
-    child_context_entries = el.find("ContextEntries")
-    if child_context_entries is not None:
-        import capo_iam.types.context_entry_list_type
-
-        out["context_entries"] = (
-            capo_iam.types.context_entry_list_type.deserialize_query(
-                child_context_entries
-            )
-        )
-    child_resource_handling_option = el.find("ResourceHandlingOption")
-    if child_resource_handling_option is not None:
-        out["resource_handling_option"] = str(child_resource_handling_option.text or "")
-    child_max_items = el.find("MaxItems")
-    if child_max_items is not None:
-        out["max_items"] = int(child_max_items.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

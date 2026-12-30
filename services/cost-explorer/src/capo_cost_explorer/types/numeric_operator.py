@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.costexplorer#NumericOperator``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 NumericOperator: TypeAlias = Literal[
     "EQUAL",
@@ -15,7 +15,3 @@ NumericOperator: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: NumericOperator) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> NumericOperator:
-    return cast(NumericOperator, data)

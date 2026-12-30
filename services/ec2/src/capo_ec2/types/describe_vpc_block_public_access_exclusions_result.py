@@ -21,24 +21,6 @@ class DescribeVpcBlockPublicAccessExclusionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeVpcBlockPublicAccessExclusionsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpc_block_public_access_exclusions" in value:
-        import capo_ec2.types.vpc_block_public_access_exclusion_list
-
-        capo_ec2.types.vpc_block_public_access_exclusion_list.serialize_ec2_query(
-            value["vpc_block_public_access_exclusions"],
-            pairs,
-            f"{key_prefix}VpcBlockPublicAccessExclusionSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeVpcBlockPublicAccessExclusionsResult:
     out: DescribeVpcBlockPublicAccessExclusionsResult = {}  # type: ignore[typeddict-item]
     child_vpc_block_public_access_exclusions = el.find(

@@ -18,12 +18,3 @@ def serialize_json(value: NoneConnectionMetadata) -> dict:
     out: dict = {}
     out["BaseEndpoint"] = value["base_endpoint"]
     return out
-
-
-def deserialize_json(data: dict) -> NoneConnectionMetadata:
-    out: NoneConnectionMetadata = {}  # type: ignore[typeddict-item]
-    if data.get("BaseEndpoint") is not None:
-        out["base_endpoint"] = data["BaseEndpoint"]
-    else:
-        out["base_endpoint"] = ""
-    return out

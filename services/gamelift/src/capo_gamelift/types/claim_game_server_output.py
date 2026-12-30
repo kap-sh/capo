@@ -14,17 +14,6 @@ class ClaimGameServerOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClaimGameServerOutput) -> dict:
-    out: dict = {}
-    if "game_server" in value:
-        import capo_gamelift.types.game_server
-
-        out["GameServer"] = capo_gamelift.types.game_server.serialize_aws_json_1_1(
-            value["game_server"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClaimGameServerOutput:
     out: ClaimGameServerOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameServer") is not None:
@@ -37,17 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> ClaimGameServerOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ClaimGameServerOutput) -> dict:
-    out: dict = {}
-    if "game_server" in value:
-        import capo_gamelift.types.game_server
-
-        out["GameServer"] = capo_gamelift.types.game_server.serialize_cbor(
-            value["game_server"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ClaimGameServerOutput:
     out: ClaimGameServerOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameServer") is not None:

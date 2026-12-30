@@ -45,45 +45,6 @@ class GetAutomatedReasoningPolicyBuildWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAutomatedReasoningPolicyBuildWorkflowResponse) -> dict:
-    out: dict = {}
-    out["policyArn"] = value["policy_arn"]
-    out["buildWorkflowId"] = value["build_workflow_id"]
-    import capo_bedrock.types.automated_reasoning_policy_build_workflow_status
-
-    out["status"] = (
-        capo_bedrock.types.automated_reasoning_policy_build_workflow_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock.types.automated_reasoning_policy_build_workflow_type
-
-    out["buildWorkflowType"] = (
-        capo_bedrock.types.automated_reasoning_policy_build_workflow_type.serialize_json(
-            value["build_workflow_type"]
-        )
-    )
-    if "document_name" in value:
-        out["documentName"] = value["document_name"]
-    if "document_content_type" in value:
-        import capo_bedrock.types.automated_reasoning_policy_build_document_content_type
-
-        out["documentContentType"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_document_content_type.serialize_json(
-                value["document_content_type"]
-            )
-        )
-    if "document_description" in value:
-        out["documentDescription"] = value["document_description"]
-    import capo_bedrock.types.timestamp
-
-    out["createdAt"] = capo_bedrock.types.timestamp.serialize_json(value["created_at"])
-    import capo_bedrock.types.timestamp
-
-    out["updatedAt"] = capo_bedrock.types.timestamp.serialize_json(value["updated_at"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetAutomatedReasoningPolicyBuildWorkflowResponse:
     out: GetAutomatedReasoningPolicyBuildWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:

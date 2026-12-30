@@ -14,13 +14,6 @@ class PublishSchemaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishSchemaResponse) -> dict:
-    out: dict = {}
-    if "published_schema_arn" in value:
-        out["PublishedSchemaArn"] = value["published_schema_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> PublishSchemaResponse:
     out: PublishSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("PublishedSchemaArn") is not None:

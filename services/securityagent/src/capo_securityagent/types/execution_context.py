@@ -20,25 +20,6 @@ class ExecutionContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionContext) -> dict:
-    out: dict = {}
-    if "context_type" in value:
-        import capo_securityagent.types.context_type
-
-        out["contextType"] = capo_securityagent.types.context_type.serialize_json(
-            value["context_type"]
-        )
-    if "context" in value:
-        out["context"] = value["context"]
-    if "timestamp" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["timestamp"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionContext:
     out: ExecutionContext = {}  # type: ignore[typeddict-item]
     if data.get("contextType") is not None:

@@ -34,26 +34,3 @@ def serialize_aws_json_1_1(value: CreateCustomRoutingListenerRequest) -> dict:
     )
     out["IdempotencyToken"] = value["idempotency_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateCustomRoutingListenerRequest:
-    out: CreateCustomRoutingListenerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AcceleratorArn") is not None:
-        out["accelerator_arn"] = data["AcceleratorArn"]
-    else:
-        out["accelerator_arn"] = ""
-    if data.get("PortRanges") is not None:
-        import capo_global_accelerator.types.port_ranges
-
-        out["port_ranges"] = (
-            capo_global_accelerator.types.port_ranges.deserialize_aws_json_1_1(
-                data["PortRanges"]
-            )
-        )
-    else:
-        out["port_ranges"] = []
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    else:
-        out["idempotency_token"] = ""
-    return out

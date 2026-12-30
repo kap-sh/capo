@@ -17,13 +17,6 @@ class UpdateAccessTokenOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccessTokenOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAccessTokenOutput:
     out: UpdateAccessTokenOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

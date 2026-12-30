@@ -25,17 +25,6 @@ def serialize_json(value: StartSourceNetworkRecoveryRequestNetworkEntry) -> dict
     return out
 
 
-def deserialize_json(data: dict) -> StartSourceNetworkRecoveryRequestNetworkEntry:
-    out: StartSourceNetworkRecoveryRequestNetworkEntry = {}  # type: ignore[typeddict-item]
-    if data.get("sourceNetworkID") is not None:
-        out["source_network_id"] = data["sourceNetworkID"]
-    else:
-        out["source_network_id"] = ""
-    if data.get("cfnStackName") is not None:
-        out["cfn_stack_name"] = data["cfnStackName"]
-    return out
-
-
 def redact_sensitive(
     value: StartSourceNetworkRecoveryRequestNetworkEntry,
 ) -> dict[str, Any]:

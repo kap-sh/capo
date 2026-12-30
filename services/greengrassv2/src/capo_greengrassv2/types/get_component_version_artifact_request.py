@@ -30,24 +30,3 @@ class GetComponentVersionArtifactRequest(TypedDict, closed=True):
 def serialize_json(value: GetComponentVersionArtifactRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetComponentVersionArtifactRequest:
-    out: GetComponentVersionArtifactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("artifactName") is not None:
-        out["artifact_name"] = data["artifactName"]
-    else:
-        out["artifact_name"] = ""
-    if data.get("s3EndpointType") is not None:
-        import capo_greengrassv2.types.s3_endpoint_type
-
-        out["s3_endpoint_type"] = (
-            capo_greengrassv2.types.s3_endpoint_type.deserialize_json(
-                data["s3EndpointType"]
-            )
-        )
-    return out

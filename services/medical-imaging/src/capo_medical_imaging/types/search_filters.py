@@ -18,17 +18,6 @@ def serialize_json(value: SearchFilters) -> list:
     return out
 
 
-def deserialize_json(data: list) -> SearchFilters:
-    import capo_medical_imaging.types.search_filter
-
-    out: SearchFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_medical_imaging.types.search_filter.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: SearchFilters) -> list[Any]:
     import capo_medical_imaging.types.search_filter
 

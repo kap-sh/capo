@@ -10,9 +10,5 @@ AutomatedReasoningPolicyBuildMessageType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyBuildMessageType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AutomatedReasoningPolicyBuildMessageType:
     return cast(AutomatedReasoningPolicyBuildMessageType, data)

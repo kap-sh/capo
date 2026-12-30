@@ -27,31 +27,6 @@ class JobDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobDetails) -> dict:
-    out: dict = {}
-    if "is_defined_in_job" in value:
-        import capo_macie2.types.is_defined_in_job
-
-        out["isDefinedInJob"] = capo_macie2.types.is_defined_in_job.serialize_json(
-            value["is_defined_in_job"]
-        )
-    if "is_monitored_by_job" in value:
-        import capo_macie2.types.is_monitored_by_job
-
-        out["isMonitoredByJob"] = capo_macie2.types.is_monitored_by_job.serialize_json(
-            value["is_monitored_by_job"]
-        )
-    if "last_job_id" in value:
-        out["lastJobId"] = value["last_job_id"]
-    if "last_job_run_time" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["lastJobRunTime"] = capo_macie2.types.__timestamp_iso8601.serialize_json(
-            value["last_job_run_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> JobDetails:
     out: JobDetails = {}  # type: ignore[typeddict-item]
     if data.get("isDefinedInJob") is not None:

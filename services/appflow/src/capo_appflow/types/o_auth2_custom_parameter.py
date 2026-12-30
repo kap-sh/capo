@@ -35,33 +35,6 @@ class OAuth2CustomParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuth2CustomParameter) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["key"] = value["key"]
-    out["isRequired"] = value.get("is_required", False)
-    if "label" in value:
-        out["label"] = value["label"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["isSensitiveField"] = value.get("is_sensitive_field", False)
-    if "connector_supplied_values" in value:
-        import capo_appflow.types.connector_supplied_value_list
-
-        out["connectorSuppliedValues"] = (
-            capo_appflow.types.connector_supplied_value_list.serialize_json(
-                value["connector_supplied_values"]
-            )
-        )
-    if "type" in value:
-        import capo_appflow.types.o_auth2_custom_prop_type
-
-        out["type"] = capo_appflow.types.o_auth2_custom_prop_type.serialize_json(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OAuth2CustomParameter:
     out: OAuth2CustomParameter = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

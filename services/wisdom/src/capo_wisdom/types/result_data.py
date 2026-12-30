@@ -22,24 +22,6 @@ class ResultData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultData) -> dict:
-    out: dict = {}
-    out["resultId"] = value["result_id"]
-    import capo_wisdom.types.document
-
-    out["document"] = capo_wisdom.types.document.serialize_json(value["document"])
-    out["relevanceScore"] = (
-        "NaN"
-        if value.get("relevance_score", 0) != value.get("relevance_score", 0)
-        else "Infinity"
-        if value.get("relevance_score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("relevance_score", 0) == float("-inf")
-        else value.get("relevance_score", 0)
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ResultData:
     out: ResultData = {}  # type: ignore[typeddict-item]
     if data.get("resultId") is not None:

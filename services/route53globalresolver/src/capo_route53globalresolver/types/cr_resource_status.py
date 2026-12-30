@@ -11,9 +11,5 @@ CRResourceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CRResourceStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CRResourceStatus:
     return cast(CRResourceStatus, data)

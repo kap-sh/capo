@@ -21,27 +21,6 @@ class ProjectCodeSecurityScanConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectCodeSecurityScanConfiguration) -> dict:
-    out: dict = {}
-    if "periodic_scan_configurations" in value:
-        import capo_inspector2.types.project_periodic_scan_configuration_list
-
-        out["periodicScanConfigurations"] = (
-            capo_inspector2.types.project_periodic_scan_configuration_list.serialize_json(
-                value["periodic_scan_configurations"]
-            )
-        )
-    if "continuous_integration_scan_configurations" in value:
-        import capo_inspector2.types.project_continuous_integration_scan_configuration_list
-
-        out["continuousIntegrationScanConfigurations"] = (
-            capo_inspector2.types.project_continuous_integration_scan_configuration_list.serialize_json(
-                value["continuous_integration_scan_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProjectCodeSecurityScanConfiguration:
     out: ProjectCodeSecurityScanConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("periodicScanConfigurations") is not None:

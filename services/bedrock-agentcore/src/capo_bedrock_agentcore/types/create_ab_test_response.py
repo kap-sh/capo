@@ -32,32 +32,6 @@ class CreateABTestResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateABTestResponse) -> dict:
-    out: dict = {}
-    out["abTestId"] = value["ab_test_id"]
-    out["abTestArn"] = value["ab_test_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    import capo_bedrock_agentcore.types.ab_test_status
-
-    out["status"] = capo_bedrock_agentcore.types.ab_test_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock_agentcore.types.ab_test_execution_status
-
-    out["executionStatus"] = (
-        capo_bedrock_agentcore.types.ab_test_execution_status.serialize_json(
-            value["execution_status"]
-        )
-    )
-    import capo_bedrock_agentcore.types._prelude.timestamp
-
-    out["createdAt"] = capo_bedrock_agentcore.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateABTestResponse:
     out: CreateABTestResponse = {}  # type: ignore[typeddict-item]
     if data.get("abTestId") is not None:

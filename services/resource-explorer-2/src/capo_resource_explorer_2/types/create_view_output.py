@@ -14,15 +14,6 @@ class CreateViewOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateViewOutput) -> dict:
-    out: dict = {}
-    if "view" in value:
-        import capo_resource_explorer_2.types.view
-
-        out["View"] = capo_resource_explorer_2.types.view.serialize_json(value["view"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateViewOutput:
     out: CreateViewOutput = {}  # type: ignore[typeddict-item]
     if data.get("View") is not None:

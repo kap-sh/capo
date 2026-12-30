@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_context.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_context.types.access_config
     import capo_context.types.acknowledgement_list
@@ -104,71 +102,4 @@ def serialize_cbor(value: CreateConnectionRequest) -> dict:
         import capo_context.types.tag_map
 
         out["tags"] = capo_context.types.tag_map.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateConnectionRequest:
-    out: CreateConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("dataSource") is not None:
-        import capo_context.types.data_source_reference
-
-        out["data_source"] = capo_context.types.data_source_reference.deserialize_cbor(
-            data["dataSource"]
-        )
-    else:
-        raise DeserializationError("CreateConnectionRequest.data_source required")
-    if data.get("scope") is not None:
-        import capo_context.types.data_source_scope
-
-        out["scope"] = capo_context.types.data_source_scope.deserialize_cbor(
-            data["scope"]
-        )
-    if data.get("accessConfig") is not None:
-        import capo_context.types.access_config
-
-        out["access_config"] = capo_context.types.access_config.deserialize_cbor(
-            data["accessConfig"]
-        )
-    if data.get("syncSchedule") is not None:
-        import capo_context.types.sync_schedule
-
-        out["sync_schedule"] = capo_context.types.sync_schedule.deserialize_cbor(
-            data["syncSchedule"]
-        )
-    if data.get("ingestionConfig") is not None:
-        import capo_context.types.ingestion_config
-
-        out["ingestion_config"] = capo_context.types.ingestion_config.deserialize_cbor(
-            data["ingestionConfig"]
-        )
-    else:
-        raise DeserializationError("CreateConnectionRequest.ingestion_config required")
-    if data.get("glueConnectionMappings") is not None:
-        import capo_context.types.glue_connection_mapping_list
-
-        out["glue_connection_mappings"] = (
-            capo_context.types.glue_connection_mapping_list.deserialize_cbor(
-                data["glueConnectionMappings"]
-            )
-        )
-    if data.get("publish") is not None:
-        out["publish"] = data["publish"]
-    if data.get("acknowledgements") is not None:
-        import capo_context.types.acknowledgement_list
-
-        out["acknowledgements"] = (
-            capo_context.types.acknowledgement_list.deserialize_cbor(
-                data["acknowledgements"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_context.types.tag_map
-
-        out["tags"] = capo_context.types.tag_map.deserialize_cbor(data["tags"])
     return out

@@ -21,25 +21,6 @@ class FleetCapabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FleetCapabilities) -> dict:
-    out: dict = {}
-    if "amounts" in value:
-        import capo_deadline.types.fleet_amount_capabilities
-
-        out["amounts"] = capo_deadline.types.fleet_amount_capabilities.serialize_json(
-            value["amounts"]
-        )
-    if "attributes" in value:
-        import capo_deadline.types.fleet_attribute_capabilities
-
-        out["attributes"] = (
-            capo_deadline.types.fleet_attribute_capabilities.serialize_json(
-                value["attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FleetCapabilities:
     out: FleetCapabilities = {}  # type: ignore[typeddict-item]
     if data.get("amounts") is not None:

@@ -21,26 +21,6 @@ class ModifyAuthenticationProfileResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ModifyAuthenticationProfileResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "authentication_profile_name" in value:
-        pairs.append(
-            (
-                f"{key_prefix}AuthenticationProfileName",
-                str(value["authentication_profile_name"]),
-            )
-        )
-    if "authentication_profile_content" in value:
-        pairs.append(
-            (
-                f"{key_prefix}AuthenticationProfileContent",
-                str(value["authentication_profile_content"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> ModifyAuthenticationProfileResult:
     out: ModifyAuthenticationProfileResult = {}  # type: ignore[typeddict-item]
     child_authentication_profile_name = el.find("AuthenticationProfileName")

@@ -17,12 +17,3 @@ class GetEventSourceMappingRequest(TypedDict, closed=True):
 def serialize_json(value: GetEventSourceMappingRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetEventSourceMappingRequest:
-    out: GetEventSourceMappingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UUID") is not None:
-        out["uuid"] = data["UUID"]
-    else:
-        out["uuid"] = ""
-    return out

@@ -37,50 +37,6 @@ class GetMLTaskRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMLTaskRunResponse) -> dict:
-    out: dict = {}
-    if "transform_id" in value:
-        out["TransformId"] = value["transform_id"]
-    if "task_run_id" in value:
-        out["TaskRunId"] = value["task_run_id"]
-    if "status" in value:
-        import capo_glue.types.task_status_type
-
-        out["Status"] = capo_glue.types.task_status_type.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "log_group_name" in value:
-        out["LogGroupName"] = value["log_group_name"]
-    if "properties" in value:
-        import capo_glue.types.task_run_properties
-
-        out["Properties"] = capo_glue.types.task_run_properties.serialize_aws_json_1_1(
-            value["properties"]
-        )
-    if "error_string" in value:
-        out["ErrorString"] = value["error_string"]
-    if "started_on" in value:
-        import capo_glue.types.timestamp
-
-        out["StartedOn"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["started_on"]
-        )
-    if "last_modified_on" in value:
-        import capo_glue.types.timestamp
-
-        out["LastModifiedOn"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_on"]
-        )
-    if "completed_on" in value:
-        import capo_glue.types.timestamp
-
-        out["CompletedOn"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["completed_on"]
-        )
-    out["ExecutionTime"] = value.get("execution_time", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetMLTaskRunResponse:
     out: GetMLTaskRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransformId") is not None:

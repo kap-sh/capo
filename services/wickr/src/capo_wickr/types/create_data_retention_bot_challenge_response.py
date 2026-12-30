@@ -14,12 +14,6 @@ class CreateDataRetentionBotChallengeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataRetentionBotChallengeResponse) -> dict:
-    out: dict = {}
-    out["challenge"] = value["challenge"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDataRetentionBotChallengeResponse:
     out: CreateDataRetentionBotChallengeResponse = {}  # type: ignore[typeddict-item]
     if data.get("challenge") is not None:

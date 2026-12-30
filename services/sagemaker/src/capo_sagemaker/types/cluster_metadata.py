@@ -20,23 +20,6 @@ class ClusterMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterMetadata) -> dict:
-    out: dict = {}
-    if "failure_message" in value:
-        out["FailureMessage"] = value["failure_message"]
-    if "eks_role_access_entries" in value:
-        import capo_sagemaker.types.eks_role_access_entries
-
-        out["EksRoleAccessEntries"] = (
-            capo_sagemaker.types.eks_role_access_entries.serialize_aws_json_1_1(
-                value["eks_role_access_entries"]
-            )
-        )
-    if "slr_access_entry" in value:
-        out["SlrAccessEntry"] = value["slr_access_entry"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterMetadata:
     out: ClusterMetadata = {}  # type: ignore[typeddict-item]
     if data.get("FailureMessage") is not None:

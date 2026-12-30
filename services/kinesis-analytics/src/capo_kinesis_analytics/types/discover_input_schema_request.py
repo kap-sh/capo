@@ -63,36 +63,3 @@ def serialize_aws_json_1_1(value: DiscoverInputSchemaRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DiscoverInputSchemaRequest:
-    out: DiscoverInputSchemaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    if data.get("RoleARN") is not None:
-        out["role_arn"] = data["RoleARN"]
-    if data.get("InputStartingPositionConfiguration") is not None:
-        import capo_kinesis_analytics.types.input_starting_position_configuration
-
-        out["input_starting_position_configuration"] = (
-            capo_kinesis_analytics.types.input_starting_position_configuration.deserialize_aws_json_1_1(
-                data["InputStartingPositionConfiguration"]
-            )
-        )
-    if data.get("S3Configuration") is not None:
-        import capo_kinesis_analytics.types.s3_configuration
-
-        out["s3_configuration"] = (
-            capo_kinesis_analytics.types.s3_configuration.deserialize_aws_json_1_1(
-                data["S3Configuration"]
-            )
-        )
-    if data.get("InputProcessingConfiguration") is not None:
-        import capo_kinesis_analytics.types.input_processing_configuration
-
-        out["input_processing_configuration"] = (
-            capo_kinesis_analytics.types.input_processing_configuration.deserialize_aws_json_1_1(
-                data["InputProcessingConfiguration"]
-            )
-        )
-    return out

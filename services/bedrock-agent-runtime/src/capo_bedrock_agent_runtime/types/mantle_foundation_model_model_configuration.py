@@ -25,14 +25,3 @@ def serialize_json(value: MantleFoundationModelModelConfiguration) -> dict:
     if "project_id" in value:
         out["projectId"] = value["project_id"]
     return out
-
-
-def deserialize_json(data: dict) -> MantleFoundationModelModelConfiguration:
-    out: MantleFoundationModelModelConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("modelArn") is not None:
-        out["model_arn"] = data["modelArn"]
-    else:
-        out["model_arn"] = ""
-    if data.get("projectId") is not None:
-        out["project_id"] = data["projectId"]
-    return out

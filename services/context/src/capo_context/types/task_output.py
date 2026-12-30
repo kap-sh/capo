@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_context.errors import DeserializationError, SerializationError
+from capo_context.errors import DeserializationError
 from capo_context.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -19,23 +19,6 @@ TaskOutput: TypeAlias = TaskOutputChangeSetMember | UnknownUnionMember
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskOutput) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"TaskOutput: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "changeSet" in value:
-        import capo_context.types.change_set_reference
-
-        return {
-            "changeSet": capo_context.types.change_set_reference.serialize_cbor(
-                value["changeSet"]
-            )
-        }
-    else:
-        raise SerializationError("TaskOutput: no variant present")
-
-
 def deserialize_cbor(data: dict) -> TaskOutput:
     if data.get("changeSet") is not None:
         import capo_context.types.change_set_reference

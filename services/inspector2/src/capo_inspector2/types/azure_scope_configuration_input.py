@@ -51,32 +51,3 @@ def serialize_json(value: AzureScopeConfigurationInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AzureScopeConfigurationInput:
-    out: AzureScopeConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("vmScanning") is not None:
-        import capo_inspector2.types.scope_configuration_input
-
-        out["vm_scanning"] = (
-            capo_inspector2.types.scope_configuration_input.deserialize_json(
-                data["vmScanning"]
-            )
-        )
-    if data.get("containerImageScanning") is not None:
-        import capo_inspector2.types.scope_configuration_input
-
-        out["container_image_scanning"] = (
-            capo_inspector2.types.scope_configuration_input.deserialize_json(
-                data["containerImageScanning"]
-            )
-        )
-    if data.get("serverlessScanning") is not None:
-        import capo_inspector2.types.scope_configuration_input
-
-        out["serverless_scanning"] = (
-            capo_inspector2.types.scope_configuration_input.deserialize_json(
-                data["serverlessScanning"]
-            )
-        )
-    return out

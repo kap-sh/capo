@@ -18,14 +18,3 @@ def serialize_json(value: WorkerAmountCapabilityList) -> list:
     for item in value:
         out.append(capo_deadline.types.worker_amount_capability.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> WorkerAmountCapabilityList:
-    import capo_deadline.types.worker_amount_capability
-
-    out: WorkerAmountCapabilityList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_deadline.types.worker_amount_capability.deserialize_json(item))
-    return out

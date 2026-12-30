@@ -17,15 +17,6 @@ class DescribeEmailMonitoringConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEmailMonitoringConfigurationResponse) -> dict:
-    out: dict = {}
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "log_group_arn" in value:
-        out["LogGroupArn"] = value["log_group_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeEmailMonitoringConfigurationResponse:

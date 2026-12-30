@@ -36,24 +36,3 @@ def serialize_aws_json_1_1(value: ListImageReferrersFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListImageReferrersFilter:
-    out: ListImageReferrersFilter = {}  # type: ignore[typeddict-item]
-    if data.get("artifactTypes") is not None:
-        import capo_ecr.types.artifact_type_list
-
-        out["artifact_types"] = (
-            capo_ecr.types.artifact_type_list.deserialize_aws_json_1_1(
-                data["artifactTypes"]
-            )
-        )
-    if data.get("artifactStatus") is not None:
-        import capo_ecr.types.artifact_status_filter
-
-        out["artifact_status"] = (
-            capo_ecr.types.artifact_status_filter.deserialize_aws_json_1_1(
-                data["artifactStatus"]
-            )
-        )
-    return out

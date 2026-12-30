@@ -11,17 +11,6 @@ AgentAliasHistoryEvents: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentAliasHistoryEvents) -> list:
-    import capo_bedrock_agent.types.agent_alias_history_event
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_agent.types.agent_alias_history_event.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AgentAliasHistoryEvents:
     import capo_bedrock_agent.types.agent_alias_history_event
 

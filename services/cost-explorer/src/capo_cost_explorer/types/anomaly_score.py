@@ -16,29 +16,6 @@ class AnomalyScore(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnomalyScore) -> dict:
-    out: dict = {}
-    out["MaxScore"] = (
-        "NaN"
-        if value.get("max_score", 0) != value.get("max_score", 0)
-        else "Infinity"
-        if value.get("max_score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("max_score", 0) == float("-inf")
-        else value.get("max_score", 0)
-    )
-    out["CurrentScore"] = (
-        "NaN"
-        if value.get("current_score", 0) != value.get("current_score", 0)
-        else "Infinity"
-        if value.get("current_score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("current_score", 0) == float("-inf")
-        else value.get("current_score", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AnomalyScore:
     out: AnomalyScore = {}  # type: ignore[typeddict-item]
     if data.get("MaxScore") is not None:

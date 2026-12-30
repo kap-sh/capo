@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.acmpca#RevocationReason``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RevocationReason: TypeAlias = Literal[
     "UNSPECIFIED",
@@ -19,14 +19,6 @@ def serialize_aws_json_1_1(value: RevocationReason) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RevocationReason:
-    return cast(RevocationReason, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: RevocationReason) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> RevocationReason:
-    return cast(RevocationReason, data)

@@ -22,22 +22,6 @@ class TextPartValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextPartValue) -> dict:
-    out: dict = {}
-    out["type"] = value["type"]
-    if "display_text" in value:
-        out["displayText"] = value["display_text"]
-    if "text_by_locale" in value:
-        import capo_notifications.types.text_by_locale
-
-        out["textByLocale"] = capo_notifications.types.text_by_locale.serialize_json(
-            value["text_by_locale"]
-        )
-    if "url" in value:
-        out["url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> TextPartValue:
     out: TextPartValue = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

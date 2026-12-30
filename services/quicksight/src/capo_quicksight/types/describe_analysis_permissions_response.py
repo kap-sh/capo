@@ -30,25 +30,6 @@ class DescribeAnalysisPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAnalysisPermissionsResponse) -> dict:
-    out: dict = {}
-    if "analysis_id" in value:
-        out["AnalysisId"] = value["analysis_id"]
-    if "analysis_arn" in value:
-        out["AnalysisArn"] = value["analysis_arn"]
-    if "permissions" in value:
-        import capo_quicksight.types.update_resource_permission_list
-
-        out["Permissions"] = (
-            capo_quicksight.types.update_resource_permission_list.serialize_json(
-                value["permissions"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAnalysisPermissionsResponse:
     out: DescribeAnalysisPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisId") is not None:

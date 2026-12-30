@@ -11,15 +11,6 @@ ManagedTargetGroups: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedTargetGroups) -> list:
-    import capo_ecs.types.managed_target_group
-
-    out: list = []
-    for item in value:
-        out.append(capo_ecs.types.managed_target_group.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ManagedTargetGroups:
     import capo_ecs.types.managed_target_group
 

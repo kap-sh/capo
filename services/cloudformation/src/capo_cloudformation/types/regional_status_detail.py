@@ -16,18 +16,6 @@ class RegionalStatusDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RegionalStatusDetail, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "stages" in value:
-        import capo_cloudformation.types.regional_stages
-
-        capo_cloudformation.types.regional_stages.serialize_query(
-            value["stages"], pairs, f"{key_prefix}Stages"
-        )
-
-
 def deserialize_query(el: Element) -> RegionalStatusDetail:
     out: RegionalStatusDetail = {}  # type: ignore[typeddict-item]
     child_stages = el.find("Stages")

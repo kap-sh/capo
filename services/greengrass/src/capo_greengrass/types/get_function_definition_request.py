@@ -17,12 +17,3 @@ class GetFunctionDefinitionRequest(TypedDict, closed=True):
 def serialize_json(value: GetFunctionDefinitionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetFunctionDefinitionRequest:
-    out: GetFunctionDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionDefinitionId") is not None:
-        out["function_definition_id"] = data["FunctionDefinitionId"]
-    else:
-        out["function_definition_id"] = ""
-    return out

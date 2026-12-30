@@ -17,23 +17,6 @@ class ReservationCoverageGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReservationCoverageGroup) -> dict:
-    out: dict = {}
-    if "attributes" in value:
-        import capo_cost_explorer.types.attributes
-
-        out["Attributes"] = capo_cost_explorer.types.attributes.serialize_aws_json_1_1(
-            value["attributes"]
-        )
-    if "coverage" in value:
-        import capo_cost_explorer.types.coverage
-
-        out["Coverage"] = capo_cost_explorer.types.coverage.serialize_aws_json_1_1(
-            value["coverage"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReservationCoverageGroup:
     out: ReservationCoverageGroup = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:

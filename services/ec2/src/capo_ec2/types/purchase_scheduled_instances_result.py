@@ -18,18 +18,6 @@ class PurchaseScheduledInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PurchaseScheduledInstancesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "scheduled_instance_set" in value:
-        import capo_ec2.types.purchased_scheduled_instance_set
-
-        capo_ec2.types.purchased_scheduled_instance_set.serialize_ec2_query(
-            value["scheduled_instance_set"], pairs, f"{key_prefix}ScheduledInstanceSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> PurchaseScheduledInstancesResult:
     out: PurchaseScheduledInstancesResult = {}  # type: ignore[typeddict-item]
     child_scheduled_instance_set = el.find("scheduledInstanceSet")

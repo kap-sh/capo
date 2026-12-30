@@ -63,49 +63,6 @@ def serialize_aws_json_1_0(value: CreateTrafficPolicyRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateTrafficPolicyRequest:
-    out: CreateTrafficPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("TrafficPolicyName") is not None:
-        out["traffic_policy_name"] = data["TrafficPolicyName"]
-    else:
-        out["traffic_policy_name"] = ""
-    if data.get("PolicyStatements") is not None:
-        import capo_mailmanager.types.policy_statement_list
-
-        out["policy_statements"] = (
-            capo_mailmanager.types.policy_statement_list.deserialize_aws_json_1_0(
-                data["PolicyStatements"]
-            )
-        )
-    else:
-        out["policy_statements"] = []
-    if data.get("DefaultAction") is not None:
-        import capo_mailmanager.types.accept_action
-
-        out["default_action"] = (
-            capo_mailmanager.types.accept_action.deserialize_aws_json_1_0(
-                data["DefaultAction"]
-            )
-        )
-    else:
-        import typing
-
-        out["default_action"] = typing.cast(
-            "capo_mailmanager.types.accept_action.AcceptAction", ""
-        )
-    if data.get("MaxMessageSizeBytes") is not None:
-        out["max_message_size_bytes"] = data["MaxMessageSizeBytes"]
-    if data.get("Tags") is not None:
-        import capo_mailmanager.types.tag_list
-
-        out["tags"] = capo_mailmanager.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateTrafficPolicyRequest) -> dict:
     out: dict = {}
@@ -130,43 +87,4 @@ def serialize_cbor(value: CreateTrafficPolicyRequest) -> dict:
         import capo_mailmanager.types.tag_list
 
         out["Tags"] = capo_mailmanager.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateTrafficPolicyRequest:
-    out: CreateTrafficPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("TrafficPolicyName") is not None:
-        out["traffic_policy_name"] = data["TrafficPolicyName"]
-    else:
-        out["traffic_policy_name"] = ""
-    if data.get("PolicyStatements") is not None:
-        import capo_mailmanager.types.policy_statement_list
-
-        out["policy_statements"] = (
-            capo_mailmanager.types.policy_statement_list.deserialize_cbor(
-                data["PolicyStatements"]
-            )
-        )
-    else:
-        out["policy_statements"] = []
-    if data.get("DefaultAction") is not None:
-        import capo_mailmanager.types.accept_action
-
-        out["default_action"] = capo_mailmanager.types.accept_action.deserialize_cbor(
-            data["DefaultAction"]
-        )
-    else:
-        import typing
-
-        out["default_action"] = typing.cast(
-            "capo_mailmanager.types.accept_action.AcceptAction", ""
-        )
-    if data.get("MaxMessageSizeBytes") is not None:
-        out["max_message_size_bytes"] = data["MaxMessageSizeBytes"]
-    if data.get("Tags") is not None:
-        import capo_mailmanager.types.tag_list
-
-        out["tags"] = capo_mailmanager.types.tag_list.deserialize_cbor(data["Tags"])
     return out

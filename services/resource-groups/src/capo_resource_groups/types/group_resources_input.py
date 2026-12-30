@@ -26,22 +26,3 @@ def serialize_json(value: GroupResourcesInput) -> dict:
         value["resource_arns"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> GroupResourcesInput:
-    out: GroupResourcesInput = {}  # type: ignore[typeddict-item]
-    if data.get("Group") is not None:
-        out["group"] = data["Group"]
-    else:
-        out["group"] = ""
-    if data.get("ResourceArns") is not None:
-        import capo_resource_groups.types.resource_arn_list
-
-        out["resource_arns"] = (
-            capo_resource_groups.types.resource_arn_list.deserialize_json(
-                data["ResourceArns"]
-            )
-        )
-    else:
-        out["resource_arns"] = []
-    return out

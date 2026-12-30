@@ -17,18 +17,6 @@ class ListRuleSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRuleSetsResponse) -> dict:
-    out: dict = {}
-    import capo_mailmanager.types.rule_sets
-
-    out["RuleSets"] = capo_mailmanager.types.rule_sets.serialize_aws_json_1_0(
-        value["rule_sets"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListRuleSetsResponse:
     out: ListRuleSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleSets") is not None:
@@ -45,18 +33,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListRuleSetsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRuleSetsResponse) -> dict:
-    out: dict = {}
-    import capo_mailmanager.types.rule_sets
-
-    out["RuleSets"] = capo_mailmanager.types.rule_sets.serialize_cbor(
-        value["rule_sets"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListRuleSetsResponse:
     out: ListRuleSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleSets") is not None:

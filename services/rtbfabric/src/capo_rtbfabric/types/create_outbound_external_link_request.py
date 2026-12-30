@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rtbfabric.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rtbfabric.types.gateway_id
     import capo_rtbfabric.types.link_attributes
@@ -49,41 +47,4 @@ def serialize_json(value: CreateOutboundExternalLinkRequest) -> dict:
         import capo_rtbfabric.types.tags_map
 
         out["tags"] = capo_rtbfabric.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateOutboundExternalLinkRequest:
-    out: CreateOutboundExternalLinkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("gatewayId") is not None:
-        out["gateway_id"] = data["gatewayId"]
-    else:
-        out["gateway_id"] = ""
-    if data.get("attributes") is not None:
-        import capo_rtbfabric.types.link_attributes
-
-        out["attributes"] = capo_rtbfabric.types.link_attributes.deserialize_json(
-            data["attributes"]
-        )
-    if data.get("publicEndpoint") is not None:
-        out["public_endpoint"] = data["publicEndpoint"]
-    else:
-        out["public_endpoint"] = ""
-    if data.get("logSettings") is not None:
-        import capo_rtbfabric.types.link_log_settings
-
-        out["log_settings"] = capo_rtbfabric.types.link_log_settings.deserialize_json(
-            data["logSettings"]
-        )
-    else:
-        raise DeserializationError(
-            "CreateOutboundExternalLinkRequest.log_settings required"
-        )
-    if data.get("tags") is not None:
-        import capo_rtbfabric.types.tags_map
-
-        out["tags"] = capo_rtbfabric.types.tags_map.deserialize_json(data["tags"])
     return out

@@ -10,9 +10,5 @@ SessionExecutionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionExecutionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SessionExecutionStatus:
     return cast(SessionExecutionStatus, data)

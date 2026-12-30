@@ -37,34 +37,3 @@ def serialize_aws_json_1_0(value: AddPermissionRequest) -> dict:
         value["actions"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AddPermissionRequest:
-    out: AddPermissionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueueUrl") is not None:
-        out["queue_url"] = data["QueueUrl"]
-    else:
-        out["queue_url"] = ""
-    if data.get("Label") is not None:
-        out["label"] = data["Label"]
-    else:
-        out["label"] = ""
-    if data.get("AWSAccountIds") is not None:
-        import capo_sqs.types.aws_account_id_list
-
-        out["aws_account_ids"] = (
-            capo_sqs.types.aws_account_id_list.deserialize_aws_json_1_0(
-                data["AWSAccountIds"]
-            )
-        )
-    else:
-        out["aws_account_ids"] = []
-    if data.get("Actions") is not None:
-        import capo_sqs.types.action_name_list
-
-        out["actions"] = capo_sqs.types.action_name_list.deserialize_aws_json_1_0(
-            data["Actions"]
-        )
-    else:
-        out["actions"] = []
-    return out

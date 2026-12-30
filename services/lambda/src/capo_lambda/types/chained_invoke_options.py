@@ -33,18 +33,3 @@ def serialize_json(value: ChainedInvokeOptions) -> dict:
     if "x_amzn_trace_id" in value:
         out["XAmznTraceId"] = value["x_amzn_trace_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ChainedInvokeOptions:
-    out: ChainedInvokeOptions = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("TenantId") is not None:
-        out["tenant_id"] = data["TenantId"]
-    if data.get("ClientContext") is not None:
-        out["client_context"] = data["ClientContext"]
-    if data.get("XAmznTraceId") is not None:
-        out["x_amzn_trace_id"] = data["XAmznTraceId"]
-    return out

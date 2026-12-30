@@ -40,41 +40,6 @@ class ListCalculatedAttributeDefinitionItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCalculatedAttributeDefinitionItem) -> dict:
-    out: dict = {}
-    if "calculated_attribute_name" in value:
-        out["CalculatedAttributeName"] = value["calculated_attribute_name"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "use_historical_data" in value:
-        out["UseHistoricalData"] = value["use_historical_data"]
-    if "status" in value:
-        import capo_customer_profiles.types.readiness_status
-
-        out["Status"] = capo_customer_profiles.types.readiness_status.serialize_json(
-            value["status"]
-        )
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListCalculatedAttributeDefinitionItem:
     out: ListCalculatedAttributeDefinitionItem = {}  # type: ignore[typeddict-item]
     if data.get("CalculatedAttributeName") is not None:

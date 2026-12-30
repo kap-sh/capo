@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_dynamodb.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_dynamodb.types.index_name
     import capo_dynamodb.types.key_schema
@@ -35,29 +33,4 @@ def serialize_aws_json_1_0(value: LocalSecondaryIndex) -> dict:
     out["Projection"] = capo_dynamodb.types.projection.serialize_aws_json_1_0(
         value["projection"]
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> LocalSecondaryIndex:
-    out: LocalSecondaryIndex = {}  # type: ignore[typeddict-item]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("KeySchema") is not None:
-        import capo_dynamodb.types.key_schema
-
-        out["key_schema"] = capo_dynamodb.types.key_schema.deserialize_aws_json_1_0(
-            data["KeySchema"]
-        )
-    else:
-        out["key_schema"] = []
-    if data.get("Projection") is not None:
-        import capo_dynamodb.types.projection
-
-        out["projection"] = capo_dynamodb.types.projection.deserialize_aws_json_1_0(
-            data["Projection"]
-        )
-    else:
-        raise DeserializationError("LocalSecondaryIndex.projection required")
     return out

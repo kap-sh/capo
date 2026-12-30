@@ -41,24 +41,3 @@ def serialize_json(value: ListMemoryExtractionJobsInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListMemoryExtractionJobsInput:
-    out: ListMemoryExtractionJobsInput = {}  # type: ignore[typeddict-item]
-    if data.get("memoryId") is not None:
-        out["memory_id"] = data["memoryId"]
-    else:
-        out["memory_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filter") is not None:
-        import capo_bedrock_agentcore.types.extraction_job_filter_input
-
-        out["filter"] = (
-            capo_bedrock_agentcore.types.extraction_job_filter_input.deserialize_json(
-                data["filter"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -24,18 +24,3 @@ class ListAssessmentsRequest(TypedDict, closed=True):
 def serialize_json(value: ListAssessmentsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListAssessmentsRequest:
-    out: ListAssessmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssessmentType") is not None:
-        out["assessment_type"] = data["AssessmentType"]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

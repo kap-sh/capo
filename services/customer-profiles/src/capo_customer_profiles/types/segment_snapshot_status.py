@@ -10,9 +10,5 @@ SegmentSnapshotStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentSnapshotStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SegmentSnapshotStatus:
     return cast(SegmentSnapshotStatus, data)

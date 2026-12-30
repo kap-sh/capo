@@ -69,62 +69,6 @@ class SpaceData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpaceData) -> dict:
-    out: dict = {}
-    out["spaceId"] = value["space_id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["status"] = value["status"]
-    import capo_repostspace.types.configuration_status
-
-    out["configurationStatus"] = (
-        capo_repostspace.types.configuration_status.serialize_json(
-            value["configuration_status"]
-        )
-    )
-    import capo_repostspace.types.vanity_domain_status
-
-    out["vanityDomainStatus"] = (
-        capo_repostspace.types.vanity_domain_status.serialize_json(
-            value["vanity_domain_status"]
-        )
-    )
-    out["vanityDomain"] = value["vanity_domain"]
-    out["randomDomain"] = value["random_domain"]
-    import capo_repostspace.types.tier_level
-
-    out["tier"] = capo_repostspace.types.tier_level.serialize_json(value["tier"])
-    out["storageLimit"] = value["storage_limit"]
-    import capo_repostspace._protocol.serialize
-
-    out["createDateTime"] = capo_repostspace._protocol.serialize.fmt_date_time(
-        value["create_date_time"]
-    )
-    if "delete_date_time" in value:
-        import capo_repostspace._protocol.serialize
-
-        out["deleteDateTime"] = capo_repostspace._protocol.serialize.fmt_date_time(
-            value["delete_date_time"]
-        )
-    if "user_kms_key" in value:
-        out["userKMSKey"] = value["user_kms_key"]
-    if "user_count" in value:
-        out["userCount"] = value["user_count"]
-    if "content_size" in value:
-        out["contentSize"] = value["content_size"]
-    if "supported_email_domains" in value:
-        import capo_repostspace.types.supported_email_domains_status
-
-        out["supportedEmailDomains"] = (
-            capo_repostspace.types.supported_email_domains_status.serialize_json(
-                value["supported_email_domains"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SpaceData:
     out: SpaceData = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:

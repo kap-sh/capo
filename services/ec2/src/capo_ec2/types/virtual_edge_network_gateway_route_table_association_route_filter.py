@@ -16,16 +16,6 @@ class VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter(TypedDict, close
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "max_prefix_length" in value:
-        pairs.append((f"{key_prefix}MaxPrefixLength", str(value["max_prefix_length"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter:

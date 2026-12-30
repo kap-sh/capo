@@ -14,12 +14,6 @@ class CreatePipelineOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePipelineOutput) -> dict:
-    out: dict = {}
-    out["pipelineId"] = value["pipeline_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreatePipelineOutput:
     out: CreatePipelineOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineId") is not None:

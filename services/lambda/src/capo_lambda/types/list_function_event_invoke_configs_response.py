@@ -19,21 +19,6 @@ class ListFunctionEventInvokeConfigsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFunctionEventInvokeConfigsResponse) -> dict:
-    out: dict = {}
-    if "function_event_invoke_configs" in value:
-        import capo_lambda.types.function_event_invoke_config_list
-
-        out["FunctionEventInvokeConfigs"] = (
-            capo_lambda.types.function_event_invoke_config_list.serialize_json(
-                value["function_event_invoke_configs"]
-            )
-        )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFunctionEventInvokeConfigsResponse:
     out: ListFunctionEventInvokeConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FunctionEventInvokeConfigs") is not None:

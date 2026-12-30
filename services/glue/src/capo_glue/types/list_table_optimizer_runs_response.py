@@ -29,27 +29,6 @@ class ListTableOptimizerRunsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTableOptimizerRunsResponse) -> dict:
-    out: dict = {}
-    if "catalog_id" in value:
-        out["CatalogId"] = value["catalog_id"]
-    if "database_name" in value:
-        out["DatabaseName"] = value["database_name"]
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "table_optimizer_runs" in value:
-        import capo_glue.types.table_optimizer_runs
-
-        out["TableOptimizerRuns"] = (
-            capo_glue.types.table_optimizer_runs.serialize_aws_json_1_1(
-                value["table_optimizer_runs"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTableOptimizerRunsResponse:
     out: ListTableOptimizerRunsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:

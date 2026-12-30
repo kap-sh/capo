@@ -17,14 +17,3 @@ def serialize_json(value: ExecuteOpenCypherQueryInput) -> dict:
     if "parameters" in value:
         out["parameters"] = value["parameters"]
     return out
-
-
-def deserialize_json(data: dict) -> ExecuteOpenCypherQueryInput:
-    out: ExecuteOpenCypherQueryInput = {}  # type: ignore[typeddict-item]
-    if data.get("query") is not None:
-        out["open_cypher_query"] = data["query"]
-    else:
-        out["open_cypher_query"] = ""
-    if data.get("parameters") is not None:
-        out["parameters"] = data["parameters"]
-    return out

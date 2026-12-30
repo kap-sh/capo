@@ -11,20 +11,6 @@ Activities: TypeAlias = list["capo_auto_scaling.types.activity.Activity"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: Activities, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_auto_scaling.types.activity
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.activity.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> Activities:
     import capo_auto_scaling.types.activity
 
@@ -32,18 +18,6 @@ def deserialize_query(el: Element) -> Activities:
     for child in el.findall("member"):
         out.append(capo_auto_scaling.types.activity.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: Activities, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_auto_scaling.types.activity
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.activity.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> Activities:

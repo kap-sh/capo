@@ -18,19 +18,6 @@ class ServiceQuotaExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServiceQuotaExceededException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    import capo_partnercentral_account.types.service_quota_exceeded_exception_reason
-
-    out["Reason"] = (
-        capo_partnercentral_account.types.service_quota_exceeded_exception_reason.serialize_aws_json_1_0(
-            value["reason"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ServiceQuotaExceededException_:
     out: ServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

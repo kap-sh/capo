@@ -11,8 +11,3 @@ class DeleteMediaMessageSpendLimitOverrideRequest(TypedDict, closed=True):
 def serialize_aws_json_1_0(value: DeleteMediaMessageSpendLimitOverrideRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteMediaMessageSpendLimitOverrideRequest:
-    out: DeleteMediaMessageSpendLimitOverrideRequest = {}  # type: ignore[typeddict-item]
-    return out

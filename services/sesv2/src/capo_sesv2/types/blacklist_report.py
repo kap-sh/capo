@@ -13,15 +13,6 @@ BlacklistReport: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: BlacklistReport) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_sesv2.types.blacklist_entries
-
-        out[key] = capo_sesv2.types.blacklist_entries.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> BlacklistReport:
     out: BlacklistReport = {}
     for key, value in data.items():

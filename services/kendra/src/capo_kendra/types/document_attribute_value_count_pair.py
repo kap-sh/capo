@@ -22,29 +22,6 @@ class DocumentAttributeValueCountPair(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentAttributeValueCountPair) -> dict:
-    out: dict = {}
-    if "document_attribute_value" in value:
-        import capo_kendra.types.document_attribute_value
-
-        out["DocumentAttributeValue"] = (
-            capo_kendra.types.document_attribute_value.serialize_aws_json_1_1(
-                value["document_attribute_value"]
-            )
-        )
-    if "count" in value:
-        out["Count"] = value["count"]
-    if "facet_results" in value:
-        import capo_kendra.types.facet_result_list
-
-        out["FacetResults"] = (
-            capo_kendra.types.facet_result_list.serialize_aws_json_1_1(
-                value["facet_results"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DocumentAttributeValueCountPair:
     out: DocumentAttributeValueCountPair = {}  # type: ignore[typeddict-item]
     if data.get("DocumentAttributeValue") is not None:

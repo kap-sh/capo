@@ -23,14 +23,3 @@ def serialize_json(value: ContactFilter) -> dict:
             value["contact_states"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ContactFilter:
-    out: ContactFilter = {}  # type: ignore[typeddict-item]
-    if data.get("ContactStates") is not None:
-        import capo_connect.types.contact_states
-
-        out["contact_states"] = capo_connect.types.contact_states.deserialize_json(
-            data["ContactStates"]
-        )
-    return out

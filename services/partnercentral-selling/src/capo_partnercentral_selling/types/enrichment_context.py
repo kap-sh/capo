@@ -21,27 +21,6 @@ class EnrichmentContext(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EnrichmentContext) -> dict:
-    out: dict = {}
-    if "prospecting_result_aws" in value:
-        import capo_partnercentral_selling.types.invitation_prospecting_result_aws
-
-        out["ProspectingResultAws"] = (
-            capo_partnercentral_selling.types.invitation_prospecting_result_aws.serialize_aws_json_1_0(
-                value["prospecting_result_aws"]
-            )
-        )
-    if "lead_insights" in value:
-        import capo_partnercentral_selling.types.lead_insights
-
-        out["LeadInsights"] = (
-            capo_partnercentral_selling.types.lead_insights.serialize_aws_json_1_0(
-                value["lead_insights"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EnrichmentContext:
     out: EnrichmentContext = {}  # type: ignore[typeddict-item]
     if data.get("ProspectingResultAws") is not None:

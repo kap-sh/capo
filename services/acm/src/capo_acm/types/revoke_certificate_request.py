@@ -26,26 +26,3 @@ def serialize_aws_json_1_1(value: RevokeCertificateRequest) -> dict:
         value["revocation_reason"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RevokeCertificateRequest:
-    out: RevokeCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateArn") is not None:
-        out["certificate_arn"] = data["CertificateArn"]
-    else:
-        out["certificate_arn"] = ""
-    if data.get("RevocationReason") is not None:
-        import capo_acm.types.revocation_reason
-
-        out["revocation_reason"] = (
-            capo_acm.types.revocation_reason.deserialize_aws_json_1_1(
-                data["RevocationReason"]
-            )
-        )
-    else:
-        import typing
-
-        out["revocation_reason"] = typing.cast(
-            "capo_acm.types.revocation_reason.RevocationReason", ""
-        )
-    return out

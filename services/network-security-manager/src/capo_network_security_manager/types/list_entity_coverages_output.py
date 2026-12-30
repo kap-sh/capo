@@ -17,20 +17,6 @@ class ListEntityCoveragesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEntityCoveragesOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_network_security_manager.types.resource_coverage_summary_list
-
-    out["resourceCoverages"] = (
-        capo_network_security_manager.types.resource_coverage_summary_list.serialize_json(
-            value["resource_coverages"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListEntityCoveragesOutput:
     out: ListEntityCoveragesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

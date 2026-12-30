@@ -26,20 +26,3 @@ def serialize_json(value: AddTagsToVaultInput) -> dict:
 
         out["Tags"] = capo_glacier.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> AddTagsToVaultInput:
-    out: AddTagsToVaultInput = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("vaultName") is not None:
-        out["vault_name"] = data["vaultName"]
-    else:
-        out["vault_name"] = ""
-    if data.get("Tags") is not None:
-        import capo_glacier.types.tag_map
-
-        out["tags"] = capo_glacier.types.tag_map.deserialize_json(data["Tags"])
-    return out

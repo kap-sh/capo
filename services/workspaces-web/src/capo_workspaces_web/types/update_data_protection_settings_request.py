@@ -51,29 +51,6 @@ def serialize_json(value: UpdateDataProtectionSettingsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateDataProtectionSettingsRequest:
-    out: UpdateDataProtectionSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("dataProtectionSettingsArn") is not None:
-        out["data_protection_settings_arn"] = data["dataProtectionSettingsArn"]
-    else:
-        out["data_protection_settings_arn"] = ""
-    if data.get("inlineRedactionConfiguration") is not None:
-        import capo_workspaces_web.types.inline_redaction_configuration
-
-        out["inline_redaction_configuration"] = (
-            capo_workspaces_web.types.inline_redaction_configuration.deserialize_json(
-                data["inlineRedactionConfiguration"]
-            )
-        )
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: UpdateDataProtectionSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_redaction_configuration" in value:

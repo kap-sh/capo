@@ -24,18 +24,6 @@ class DeleteBatchEvaluationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBatchEvaluationResponse) -> dict:
-    out: dict = {}
-    out["batchEvaluationId"] = value["batch_evaluation_id"]
-    out["batchEvaluationArn"] = value["batch_evaluation_arn"]
-    import capo_bedrock_agentcore.types.batch_evaluation_status
-
-    out["status"] = capo_bedrock_agentcore.types.batch_evaluation_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteBatchEvaluationResponse:
     out: DeleteBatchEvaluationResponse = {}  # type: ignore[typeddict-item]
     if data.get("batchEvaluationId") is not None:

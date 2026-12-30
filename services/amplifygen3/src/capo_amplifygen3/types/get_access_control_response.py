@@ -37,50 +37,6 @@ class GetAccessControlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccessControlResponse) -> dict:
-    out: dict = {}
-    out["AppName"] = value["app_name"]
-    out["EnvironmentName"] = value["environment_name"]
-    if "provider_type" in value:
-        import capo_amplifygen3.types.provider_type
-
-        out["ProviderType"] = capo_amplifygen3.types.provider_type.serialize_json(
-            value["provider_type"]
-        )
-    if "scope" in value:
-        import capo_amplifygen3.types.access_control_scope
-
-        out["Scope"] = capo_amplifygen3.types.access_control_scope.serialize_json(
-            value["scope"]
-        )
-    if "rule" in value:
-        import capo_amplifygen3.types.access_control_rule
-
-        out["Rule"] = capo_amplifygen3.types.access_control_rule.serialize_json(
-            value["rule"]
-        )
-    import capo_amplifygen3.types.access_control_status
-
-    out["Status"] = capo_amplifygen3.types.access_control_status.serialize_json(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "enabled_at" in value:
-        import capo_amplifygen3.types._prelude.timestamp
-
-        out["EnabledAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-            value["enabled_at"]
-        )
-    if "updated_at" in value:
-        import capo_amplifygen3.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAccessControlResponse:
     out: GetAccessControlResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:

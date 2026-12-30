@@ -14,17 +14,6 @@ class GetContentSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetContentSummaryResponse) -> dict:
-    out: dict = {}
-    if "content_summary" in value:
-        import capo_wisdom.types.content_summary
-
-        out["contentSummary"] = capo_wisdom.types.content_summary.serialize_json(
-            value["content_summary"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetContentSummaryResponse:
     out: GetContentSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("contentSummary") is not None:

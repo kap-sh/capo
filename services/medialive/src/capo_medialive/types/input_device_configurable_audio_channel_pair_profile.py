@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.medialive#InputDeviceConfigurableAudioChannelPairProfile``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """Property of InputDeviceConfigurableAudioChannelPairConfig, which configures one audio channel that the device produces."""
 InputDeviceConfigurableAudioChannelPairProfile: TypeAlias = Literal[
@@ -18,7 +18,3 @@ InputDeviceConfigurableAudioChannelPairProfile: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: InputDeviceConfigurableAudioChannelPairProfile) -> str:
     return value
-
-
-def deserialize_json(data: str) -> InputDeviceConfigurableAudioChannelPairProfile:
-    return cast(InputDeviceConfigurableAudioChannelPairProfile, data)

@@ -17,19 +17,6 @@ class ListNodegroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNodegroupsResponse) -> dict:
-    out: dict = {}
-    if "nodegroups" in value:
-        import capo_eks.types.string_list
-
-        out["nodegroups"] = capo_eks.types.string_list.serialize_json(
-            value["nodegroups"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListNodegroupsResponse:
     out: ListNodegroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nodegroups") is not None:

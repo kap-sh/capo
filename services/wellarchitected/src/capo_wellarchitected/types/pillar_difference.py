@@ -25,31 +25,6 @@ class PillarDifference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PillarDifference) -> dict:
-    out: dict = {}
-    if "pillar_id" in value:
-        out["PillarId"] = value["pillar_id"]
-    if "pillar_name" in value:
-        out["PillarName"] = value["pillar_name"]
-    if "difference_status" in value:
-        import capo_wellarchitected.types.difference_status
-
-        out["DifferenceStatus"] = (
-            capo_wellarchitected.types.difference_status.serialize_json(
-                value["difference_status"]
-            )
-        )
-    if "question_differences" in value:
-        import capo_wellarchitected.types.question_differences
-
-        out["QuestionDifferences"] = (
-            capo_wellarchitected.types.question_differences.serialize_json(
-                value["question_differences"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PillarDifference:
     out: PillarDifference = {}  # type: ignore[typeddict-item]
     if data.get("PillarId") is not None:

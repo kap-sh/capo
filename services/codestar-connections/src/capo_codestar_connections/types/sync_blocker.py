@@ -38,48 +38,6 @@ class SyncBlocker(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SyncBlocker) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    import capo_codestar_connections.types.blocker_type
-
-    out["Type"] = capo_codestar_connections.types.blocker_type.serialize_aws_json_1_0(
-        value["type"]
-    )
-    import capo_codestar_connections.types.blocker_status
-
-    out["Status"] = (
-        capo_codestar_connections.types.blocker_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    out["CreatedReason"] = value["created_reason"]
-    import capo_codestar_connections.types.timestamp
-
-    out["CreatedAt"] = capo_codestar_connections.types.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    if "contexts" in value:
-        import capo_codestar_connections.types.sync_blocker_context_list
-
-        out["Contexts"] = (
-            capo_codestar_connections.types.sync_blocker_context_list.serialize_aws_json_1_0(
-                value["contexts"]
-            )
-        )
-    if "resolved_reason" in value:
-        out["ResolvedReason"] = value["resolved_reason"]
-    if "resolved_at" in value:
-        import capo_codestar_connections.types.timestamp
-
-        out["ResolvedAt"] = (
-            capo_codestar_connections.types.timestamp.serialize_aws_json_1_0(
-                value["resolved_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
     out: SyncBlocker = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

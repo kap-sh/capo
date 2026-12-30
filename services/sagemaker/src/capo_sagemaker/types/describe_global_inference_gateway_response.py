@@ -59,47 +59,6 @@ class DescribeGlobalInferenceGatewayResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeGlobalInferenceGatewayResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "execution_role_arn" in value:
-        out["ExecutionRoleArn"] = value["execution_role_arn"]
-    if "status" in value:
-        import capo_sagemaker.types.global_inference_gateway_status
-
-        out["Status"] = (
-            capo_sagemaker.types.global_inference_gateway_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "endpoint_url" in value:
-        out["EndpointUrl"] = value["endpoint_url"]
-    if "vpc_endpoint_service_name" in value:
-        out["VpcEndpointServiceName"] = value["vpc_endpoint_service_name"]
-    if "routing" in value:
-        import capo_sagemaker.types.global_inference_gateway_routing
-
-        out["Routing"] = (
-            capo_sagemaker.types.global_inference_gateway_routing.serialize_aws_json_1_1(
-                value["routing"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeGlobalInferenceGatewayResponse:
     out: DescribeGlobalInferenceGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

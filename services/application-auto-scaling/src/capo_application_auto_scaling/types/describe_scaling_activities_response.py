@@ -19,21 +19,6 @@ class DescribeScalingActivitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeScalingActivitiesResponse) -> dict:
-    out: dict = {}
-    if "scaling_activities" in value:
-        import capo_application_auto_scaling.types.scaling_activities
-
-        out["ScalingActivities"] = (
-            capo_application_auto_scaling.types.scaling_activities.serialize_aws_json_1_1(
-                value["scaling_activities"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeScalingActivitiesResponse:
     out: DescribeScalingActivitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScalingActivities") is not None:

@@ -35,36 +35,6 @@ class AgenticConnectorSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgenticConnectorSummary) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_workspaces.types.agentic_connector_server_type
-
-    out["ServerType"] = (
-        capo_workspaces.types.agentic_connector_server_type.serialize_aws_json_1_1(
-            value["server_type"]
-        )
-    )
-    import capo_workspaces.types.agentic_connector_auth_type
-
-    out["AuthType"] = (
-        capo_workspaces.types.agentic_connector_auth_type.serialize_aws_json_1_1(
-            value["auth_type"]
-        )
-    )
-    import capo_workspaces.types.agentic_connector_activation_status
-
-    out["ActivationStatus"] = (
-        capo_workspaces.types.agentic_connector_activation_status.serialize_aws_json_1_1(
-            value["activation_status"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgenticConnectorSummary:
     out: AgenticConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -126,34 +96,6 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticConnectorSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticConnectorSummary) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_workspaces.types.agentic_connector_server_type
-
-    out["ServerType"] = (
-        capo_workspaces.types.agentic_connector_server_type.serialize_cbor(
-            value["server_type"]
-        )
-    )
-    import capo_workspaces.types.agentic_connector_auth_type
-
-    out["AuthType"] = capo_workspaces.types.agentic_connector_auth_type.serialize_cbor(
-        value["auth_type"]
-    )
-    import capo_workspaces.types.agentic_connector_activation_status
-
-    out["ActivationStatus"] = (
-        capo_workspaces.types.agentic_connector_activation_status.serialize_cbor(
-            value["activation_status"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgenticConnectorSummary:
     out: AgenticConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

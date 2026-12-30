@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_marketplace_agreement.errors import DeserializationError, SerializationError
+from capo_marketplace_agreement.errors import DeserializationError
 from capo_marketplace_agreement.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -21,23 +21,6 @@ AgreementApprovalPlan: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AgreementApprovalPlan) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AgreementApprovalPlan: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "buyerAgreementApprovalPlan" in value:
-        import capo_marketplace_agreement.types.buyer_agreement_approval_plan
-
-        return {
-            "buyerAgreementApprovalPlan": capo_marketplace_agreement.types.buyer_agreement_approval_plan.serialize_aws_json_1_0(
-                value["buyerAgreementApprovalPlan"]
-            )
-        }
-    else:
-        raise SerializationError("AgreementApprovalPlan: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalPlan:
     if data.get("buyerAgreementApprovalPlan") is not None:
         import capo_marketplace_agreement.types.buyer_agreement_approval_plan
@@ -57,23 +40,6 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalPlan:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgreementApprovalPlan) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AgreementApprovalPlan: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "buyerAgreementApprovalPlan" in value:
-        import capo_marketplace_agreement.types.buyer_agreement_approval_plan
-
-        return {
-            "buyerAgreementApprovalPlan": capo_marketplace_agreement.types.buyer_agreement_approval_plan.serialize_cbor(
-                value["buyerAgreementApprovalPlan"]
-            )
-        }
-    else:
-        raise SerializationError("AgreementApprovalPlan: no variant present")
-
-
 def deserialize_cbor(data: dict) -> AgreementApprovalPlan:
     if data.get("buyerAgreementApprovalPlan") is not None:
         import capo_marketplace_agreement.types.buyer_agreement_approval_plan

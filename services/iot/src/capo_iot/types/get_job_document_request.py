@@ -22,14 +22,3 @@ class GetJobDocumentRequest(TypedDict, closed=True):
 def serialize_json(value: GetJobDocumentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetJobDocumentRequest:
-    out: GetJobDocumentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    if data.get("beforeSubstitution") is not None:
-        out["before_substitution"] = data["beforeSubstitution"]
-    return out

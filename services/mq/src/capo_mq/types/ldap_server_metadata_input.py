@@ -63,32 +63,3 @@ def serialize_json(value: LdapServerMetadataInput) -> dict:
     if "user_search_subtree" in value:
         out["userSearchSubtree"] = value["user_search_subtree"]
     return out
-
-
-def deserialize_json(data: dict) -> LdapServerMetadataInput:
-    out: LdapServerMetadataInput = {}  # type: ignore[typeddict-item]
-    if data.get("hosts") is not None:
-        import capo_mq.types.__list_of__string
-
-        out["hosts"] = capo_mq.types.__list_of__string.deserialize_json(data["hosts"])
-    if data.get("roleBase") is not None:
-        out["role_base"] = data["roleBase"]
-    if data.get("roleName") is not None:
-        out["role_name"] = data["roleName"]
-    if data.get("roleSearchMatching") is not None:
-        out["role_search_matching"] = data["roleSearchMatching"]
-    if data.get("roleSearchSubtree") is not None:
-        out["role_search_subtree"] = data["roleSearchSubtree"]
-    if data.get("serviceAccountPassword") is not None:
-        out["service_account_password"] = data["serviceAccountPassword"]
-    if data.get("serviceAccountUsername") is not None:
-        out["service_account_username"] = data["serviceAccountUsername"]
-    if data.get("userBase") is not None:
-        out["user_base"] = data["userBase"]
-    if data.get("userRoleName") is not None:
-        out["user_role_name"] = data["userRoleName"]
-    if data.get("userSearchMatching") is not None:
-        out["user_search_matching"] = data["userSearchMatching"]
-    if data.get("userSearchSubtree") is not None:
-        out["user_search_subtree"] = data["userSearchSubtree"]
-    return out

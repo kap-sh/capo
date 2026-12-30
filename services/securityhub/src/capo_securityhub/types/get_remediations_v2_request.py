@@ -64,32 +64,3 @@ def serialize_json(value: GetRemediationsV2Request) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> GetRemediationsV2Request:
-    out: GetRemediationsV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("TargetUid") is not None:
-        out["target_uid"] = data["TargetUid"]
-    if data.get("MetadataUid") is not None:
-        out["metadata_uid"] = data["MetadataUid"]
-    if data.get("Filters") is not None:
-        import capo_securityhub.types.remediation_filters
-
-        out["filters"] = capo_securityhub.types.remediation_filters.deserialize_json(
-            data["Filters"]
-        )
-    if data.get("ShowGuidance") is not None:
-        out["show_guidance"] = data["ShowGuidance"]
-    if data.get("GuidanceFormat") is not None:
-        import capo_securityhub.types.guidance_format
-
-        out["guidance_format"] = (
-            capo_securityhub.types.guidance_format.deserialize_json(
-                data["GuidanceFormat"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

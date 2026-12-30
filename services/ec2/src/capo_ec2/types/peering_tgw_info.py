@@ -22,22 +22,6 @@ class PeeringTgwInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PeeringTgwInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_id" in value:
-        pairs.append(
-            (f"{key_prefix}TransitGatewayId", str(value["transit_gateway_id"]))
-        )
-    if "core_network_id" in value:
-        pairs.append((f"{key_prefix}CoreNetworkId", str(value["core_network_id"])))
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-    if "region" in value:
-        pairs.append((f"{key_prefix}Region", str(value["region"])))
-
-
 def deserialize_ec2_query(el: Element) -> PeeringTgwInfo:
     out: PeeringTgwInfo = {}  # type: ignore[typeddict-item]
     child_transit_gateway_id = el.find("transitGatewayId")

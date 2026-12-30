@@ -25,14 +25,3 @@ def serialize_cbor(value: OntologyReference) -> dict:
     if "ontology_version" in value:
         out["ontologyVersion"] = value["ontology_version"]
     return out
-
-
-def deserialize_cbor(data: dict) -> OntologyReference:
-    out: OntologyReference = {}  # type: ignore[typeddict-item]
-    if data.get("ontologyId") is not None:
-        out["ontology_id"] = data["ontologyId"]
-    else:
-        out["ontology_id"] = ""
-    if data.get("ontologyVersion") is not None:
-        out["ontology_version"] = data["ontologyVersion"]
-    return out

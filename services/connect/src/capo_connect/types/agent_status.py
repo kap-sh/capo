@@ -45,43 +45,6 @@ class AgentStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentStatus) -> dict:
-    out: dict = {}
-    if "agent_status_arn" in value:
-        out["AgentStatusARN"] = value["agent_status_arn"]
-    if "agent_status_id" in value:
-        out["AgentStatusId"] = value["agent_status_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "type" in value:
-        import capo_connect.types.agent_status_type
-
-        out["Type"] = capo_connect.types.agent_status_type.serialize_json(value["type"])
-    if "display_order" in value:
-        out["DisplayOrder"] = value["display_order"]
-    if "state" in value:
-        import capo_connect.types.agent_status_state
-
-        out["State"] = capo_connect.types.agent_status_state.serialize_json(
-            value["state"]
-        )
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> AgentStatus:
     out: AgentStatus = {}  # type: ignore[typeddict-item]
     if data.get("AgentStatusARN") is not None:

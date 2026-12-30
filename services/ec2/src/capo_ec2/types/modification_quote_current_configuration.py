@@ -26,30 +26,6 @@ class ModificationQuoteCurrentConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModificationQuoteCurrentConfiguration,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_count" in value:
-        pairs.append((f"{key_prefix}InstanceCount", str(value["instance_count"])))
-    if "reservation_state" in value:
-        pairs.append((f"{key_prefix}ReservationState", str(value["reservation_state"])))
-    if "start_date" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["start_date"], pairs, f"{key_prefix}StartDate"
-        )
-    if "original_start_date" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["original_start_date"], pairs, f"{key_prefix}OriginalStartDate"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModificationQuoteCurrentConfiguration:
     out: ModificationQuoteCurrentConfiguration = {}  # type: ignore[typeddict-item]
     child_instance_count = el.find("instanceCount")

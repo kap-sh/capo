@@ -38,28 +38,3 @@ def serialize_aws_json_1_1(value: UpdateColumnStatisticsForTableRequest) -> dict
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateColumnStatisticsForTableRequest:
-    out: UpdateColumnStatisticsForTableRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("ColumnStatisticsList") is not None:
-        import capo_glue.types.update_column_statistics_list
-
-        out["column_statistics_list"] = (
-            capo_glue.types.update_column_statistics_list.deserialize_aws_json_1_1(
-                data["ColumnStatisticsList"]
-            )
-        )
-    else:
-        out["column_statistics_list"] = []
-    return out

@@ -11,21 +11,6 @@ MaintenanceWindowExecutionTaskInvocationIdentityList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: MaintenanceWindowExecutionTaskInvocationIdentityList,
-) -> list:
-    import capo_ssm.types.maintenance_window_execution_task_invocation_identity
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_ssm.types.maintenance_window_execution_task_invocation_identity.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: list,
 ) -> MaintenanceWindowExecutionTaskInvocationIdentityList:

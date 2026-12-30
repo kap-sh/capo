@@ -14,17 +14,6 @@ class GetModelInvocationLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetModelInvocationLoggingConfigurationResponse) -> dict:
-    out: dict = {}
-    if "logging_config" in value:
-        import capo_bedrock.types.logging_config
-
-        out["loggingConfig"] = capo_bedrock.types.logging_config.serialize_json(
-            value["logging_config"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetModelInvocationLoggingConfigurationResponse:
     out: GetModelInvocationLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("loggingConfig") is not None:

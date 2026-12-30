@@ -22,27 +22,6 @@ class GetResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResourcePolicyResponse) -> dict:
-    out: dict = {}
-    if "policy_in_json" in value:
-        out["PolicyInJson"] = value["policy_in_json"]
-    if "policy_hash" in value:
-        out["PolicyHash"] = value["policy_hash"]
-    if "create_time" in value:
-        import capo_glue.types.timestamp
-
-        out["CreateTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["create_time"]
-        )
-    if "update_time" in value:
-        import capo_glue.types.timestamp
-
-        out["UpdateTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["update_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetResourcePolicyResponse:
     out: GetResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyInJson") is not None:

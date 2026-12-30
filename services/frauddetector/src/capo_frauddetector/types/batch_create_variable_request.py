@@ -33,24 +33,3 @@ def serialize_aws_json_1_1(value: BatchCreateVariableRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchCreateVariableRequest:
-    out: BatchCreateVariableRequest = {}  # type: ignore[typeddict-item]
-    if data.get("variableEntries") is not None:
-        import capo_frauddetector.types.variable_entry_list
-
-        out["variable_entries"] = (
-            capo_frauddetector.types.variable_entry_list.deserialize_aws_json_1_1(
-                data["variableEntries"]
-            )
-        )
-    else:
-        out["variable_entries"] = []
-    if data.get("tags") is not None:
-        import capo_frauddetector.types.tag_list
-
-        out["tags"] = capo_frauddetector.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out

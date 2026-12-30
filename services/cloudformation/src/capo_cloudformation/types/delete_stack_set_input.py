@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.call_as
     import capo_cloudformation.types.stack_set_name
@@ -31,18 +29,3 @@ def serialize_query(
         capo_cloudformation.types.call_as.serialize_query(
             value["call_as"], pairs, f"{key_prefix}CallAs"
         )
-
-
-def deserialize_query(el: Element) -> DeleteStackSetInput:
-    out: DeleteStackSetInput = {}  # type: ignore[typeddict-item]
-    child_stack_set_name = el.find("StackSetName")
-    if child_stack_set_name is not None:
-        out["stack_set_name"] = str(child_stack_set_name.text or "")
-    child_call_as = el.find("CallAs")
-    if child_call_as is not None:
-        import capo_cloudformation.types.call_as
-
-        out["call_as"] = capo_cloudformation.types.call_as.deserialize_query(
-            child_call_as
-        )
-    return out

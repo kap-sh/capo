@@ -16,21 +16,6 @@ class DescribeDeliveriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDeliveriesResponse) -> dict:
-    out: dict = {}
-    if "deliveries" in value:
-        import capo_cloudwatch_logs.types.deliveries
-
-        out["deliveries"] = (
-            capo_cloudwatch_logs.types.deliveries.serialize_aws_json_1_1(
-                value["deliveries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDeliveriesResponse:
     out: DescribeDeliveriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("deliveries") is not None:

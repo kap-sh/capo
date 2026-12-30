@@ -22,29 +22,6 @@ class DeviceStatusReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceStatusReason) -> dict:
-    out: dict = {}
-    out["reason"] = value["reason"]
-    if "started_at" in value:
-        import capo_braket._protocol.serialize
-
-        out["startedAt"] = capo_braket._protocol.serialize.fmt_date_time(
-            value["started_at"]
-        )
-    if "estimated_end_at" in value:
-        import capo_braket._protocol.serialize
-
-        out["estimatedEndAt"] = capo_braket._protocol.serialize.fmt_date_time(
-            value["estimated_end_at"]
-        )
-    import capo_braket._protocol.serialize
-
-    out["updatedAt"] = capo_braket._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeviceStatusReason:
     out: DeviceStatusReason = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:

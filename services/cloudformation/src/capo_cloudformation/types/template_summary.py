@@ -46,47 +46,6 @@ class TemplateSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TemplateSummary, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "generated_template_id" in value:
-        pairs.append(
-            (f"{key_prefix}GeneratedTemplateId", str(value["generated_template_id"]))
-        )
-    if "generated_template_name" in value:
-        pairs.append(
-            (
-                f"{key_prefix}GeneratedTemplateName",
-                str(value["generated_template_name"]),
-            )
-        )
-    if "status" in value:
-        import capo_cloudformation.types.generated_template_status
-
-        capo_cloudformation.types.generated_template_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "status_reason" in value:
-        pairs.append((f"{key_prefix}StatusReason", str(value["status_reason"])))
-    if "creation_time" in value:
-        import capo_cloudformation.types.creation_time
-
-        capo_cloudformation.types.creation_time.serialize_query(
-            value["creation_time"], pairs, f"{key_prefix}CreationTime"
-        )
-    if "last_updated_time" in value:
-        import capo_cloudformation.types.last_updated_time
-
-        capo_cloudformation.types.last_updated_time.serialize_query(
-            value["last_updated_time"], pairs, f"{key_prefix}LastUpdatedTime"
-        )
-    if "number_of_resources" in value:
-        pairs.append(
-            (f"{key_prefix}NumberOfResources", str(value["number_of_resources"]))
-        )
-
-
 def deserialize_query(el: Element) -> TemplateSummary:
     out: TemplateSummary = {}  # type: ignore[typeddict-item]
     child_generated_template_id = el.find("GeneratedTemplateId")

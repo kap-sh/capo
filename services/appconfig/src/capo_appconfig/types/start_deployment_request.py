@@ -72,49 +72,6 @@ def serialize_json(value: StartDeploymentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartDeploymentRequest:
-    out: StartDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("EnvironmentId") is not None:
-        out["environment_id"] = data["EnvironmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("DeploymentStrategyId") is not None:
-        out["deployment_strategy_id"] = data["DeploymentStrategyId"]
-    else:
-        out["deployment_strategy_id"] = ""
-    if data.get("ConfigurationProfileId") is not None:
-        out["configuration_profile_id"] = data["ConfigurationProfileId"]
-    else:
-        out["configuration_profile_id"] = ""
-    if data.get("ConfigurationVersion") is not None:
-        out["configuration_version"] = data["ConfigurationVersion"]
-    else:
-        out["configuration_version"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_appconfig.types.tag_map
-
-        out["tags"] = capo_appconfig.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("KmsKeyIdentifier") is not None:
-        out["kms_key_identifier"] = data["KmsKeyIdentifier"]
-    if data.get("DynamicExtensionParameters") is not None:
-        import capo_appconfig.types.dynamic_parameter_map
-
-        out["dynamic_extension_parameters"] = (
-            capo_appconfig.types.dynamic_parameter_map.deserialize_json(
-                data["DynamicExtensionParameters"]
-            )
-        )
-    if data.get("LatestDeploymentNumber") is not None:
-        out["latest_deployment_number"] = data["LatestDeploymentNumber"]
-    return out
-
-
 def redact_sensitive(value: StartDeploymentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dynamic_extension_parameters" in value:

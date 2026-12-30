@@ -17,12 +17,3 @@ class GetVpcLinkRequest(TypedDict, closed=True):
 def serialize_json(value: GetVpcLinkRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetVpcLinkRequest:
-    out: GetVpcLinkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("vpcLinkId") is not None:
-        out["vpc_link_id"] = data["vpcLinkId"]
-    else:
-        out["vpc_link_id"] = ""
-    return out

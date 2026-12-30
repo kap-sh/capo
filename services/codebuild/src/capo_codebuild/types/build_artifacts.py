@@ -33,31 +33,6 @@ class BuildArtifacts(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BuildArtifacts) -> dict:
-    out: dict = {}
-    if "location" in value:
-        out["location"] = value["location"]
-    if "sha256sum" in value:
-        out["sha256sum"] = value["sha256sum"]
-    if "md5sum" in value:
-        out["md5sum"] = value["md5sum"]
-    if "override_artifact_name" in value:
-        out["overrideArtifactName"] = value["override_artifact_name"]
-    if "encryption_disabled" in value:
-        out["encryptionDisabled"] = value["encryption_disabled"]
-    if "artifact_identifier" in value:
-        out["artifactIdentifier"] = value["artifact_identifier"]
-    if "bucket_owner_access" in value:
-        import capo_codebuild.types.bucket_owner_access
-
-        out["bucketOwnerAccess"] = (
-            capo_codebuild.types.bucket_owner_access.serialize_aws_json_1_1(
-                value["bucket_owner_access"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BuildArtifacts:
     out: BuildArtifacts = {}  # type: ignore[typeddict-item]
     if data.get("location") is not None:
@@ -84,31 +59,6 @@ def deserialize_aws_json_1_1(data: dict) -> BuildArtifacts:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BuildArtifacts) -> dict:
-    out: dict = {}
-    if "location" in value:
-        out["location"] = value["location"]
-    if "sha256sum" in value:
-        out["sha256sum"] = value["sha256sum"]
-    if "md5sum" in value:
-        out["md5sum"] = value["md5sum"]
-    if "override_artifact_name" in value:
-        out["overrideArtifactName"] = value["override_artifact_name"]
-    if "encryption_disabled" in value:
-        out["encryptionDisabled"] = value["encryption_disabled"]
-    if "artifact_identifier" in value:
-        out["artifactIdentifier"] = value["artifact_identifier"]
-    if "bucket_owner_access" in value:
-        import capo_codebuild.types.bucket_owner_access
-
-        out["bucketOwnerAccess"] = (
-            capo_codebuild.types.bucket_owner_access.serialize_cbor(
-                value["bucket_owner_access"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BuildArtifacts:
     out: BuildArtifacts = {}  # type: ignore[typeddict-item]
     if data.get("location") is not None:

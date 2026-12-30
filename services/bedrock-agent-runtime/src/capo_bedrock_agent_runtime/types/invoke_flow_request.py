@@ -56,39 +56,6 @@ def serialize_json(value: InvokeFlowRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InvokeFlowRequest:
-    out: InvokeFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("flowIdentifier") is not None:
-        out["flow_identifier"] = data["flowIdentifier"]
-    else:
-        out["flow_identifier"] = ""
-    if data.get("flowAliasIdentifier") is not None:
-        out["flow_alias_identifier"] = data["flowAliasIdentifier"]
-    else:
-        out["flow_alias_identifier"] = ""
-    if data.get("inputs") is not None:
-        import capo_bedrock_agent_runtime.types.flow_inputs
-
-        out["inputs"] = capo_bedrock_agent_runtime.types.flow_inputs.deserialize_json(
-            data["inputs"]
-        )
-    else:
-        out["inputs"] = []
-    if data.get("enableTrace") is not None:
-        out["enable_trace"] = data["enableTrace"]
-    if data.get("modelPerformanceConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.model_performance_configuration
-
-        out["model_performance_configuration"] = (
-            capo_bedrock_agent_runtime.types.model_performance_configuration.deserialize_json(
-                data["modelPerformanceConfiguration"]
-            )
-        )
-    if data.get("executionId") is not None:
-        out["execution_id"] = data["executionId"]
-    return out
-
-
 def redact_sensitive(value: InvokeFlowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inputs" in value:

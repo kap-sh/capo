@@ -25,23 +25,6 @@ class AggregateComplianceByConfigRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregateComplianceByConfigRule) -> dict:
-    out: dict = {}
-    if "config_rule_name" in value:
-        out["ConfigRuleName"] = value["config_rule_name"]
-    if "compliance" in value:
-        import capo_config_service.types.compliance
-
-        out["Compliance"] = capo_config_service.types.compliance.serialize_aws_json_1_1(
-            value["compliance"]
-        )
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "aws_region" in value:
-        out["AwsRegion"] = value["aws_region"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AggregateComplianceByConfigRule:
     out: AggregateComplianceByConfigRule = {}  # type: ignore[typeddict-item]
     if data.get("ConfigRuleName") is not None:

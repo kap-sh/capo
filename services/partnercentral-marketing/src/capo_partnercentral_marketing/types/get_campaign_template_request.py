@@ -28,24 +28,3 @@ def serialize_cbor(value: GetCampaignTemplateRequest) -> dict:
     )
     out["Identifier"] = value["identifier"]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetCampaignTemplateRequest:
-    out: GetCampaignTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        import capo_partnercentral_marketing.types.catalog
-
-        out["catalog"] = capo_partnercentral_marketing.types.catalog.deserialize_cbor(
-            data["Catalog"]
-        )
-    else:
-        import typing
-
-        out["catalog"] = typing.cast(
-            "capo_partnercentral_marketing.types.catalog.Catalog", ""
-        )
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    return out

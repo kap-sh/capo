@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sagemaker_geospatial.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sagemaker_geospatial.types.execution_role_arn
     import capo_sagemaker_geospatial.types.export_vector_enrichment_job_output_config
@@ -39,31 +37,4 @@ def serialize_json(value: ExportVectorEnrichmentJobInput) -> dict:
             value["output_config"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> ExportVectorEnrichmentJobInput:
-    out: ExportVectorEnrichmentJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ExecutionRoleArn") is not None:
-        out["execution_role_arn"] = data["ExecutionRoleArn"]
-    else:
-        out["execution_role_arn"] = ""
-    if data.get("OutputConfig") is not None:
-        import capo_sagemaker_geospatial.types.export_vector_enrichment_job_output_config
-
-        out["output_config"] = (
-            capo_sagemaker_geospatial.types.export_vector_enrichment_job_output_config.deserialize_json(
-                data["OutputConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ExportVectorEnrichmentJobInput.output_config required"
-        )
     return out

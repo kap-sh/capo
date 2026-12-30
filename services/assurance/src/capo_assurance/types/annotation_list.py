@@ -11,15 +11,6 @@ AnnotationList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AnnotationList) -> list:
-    import capo_assurance.types.annotation_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.annotation_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> AnnotationList:
     import capo_assurance.types.annotation_summary
 

@@ -71,50 +71,6 @@ def serialize_aws_json_1_0(value: ImportTr34KeyBlock) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ImportTr34KeyBlock:
-    out: ImportTr34KeyBlock = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityPublicKeyIdentifier") is not None:
-        out["certificate_authority_public_key_identifier"] = data[
-            "CertificateAuthorityPublicKeyIdentifier"
-        ]
-    else:
-        out["certificate_authority_public_key_identifier"] = ""
-    if data.get("SigningKeyCertificate") is not None:
-        out["signing_key_certificate"] = data["SigningKeyCertificate"]
-    else:
-        out["signing_key_certificate"] = ""
-    if data.get("ImportToken") is not None:
-        out["import_token"] = data["ImportToken"]
-    else:
-        out["import_token"] = ""
-    if data.get("WrappingKeyIdentifier") is not None:
-        out["wrapping_key_identifier"] = data["WrappingKeyIdentifier"]
-    if data.get("WrappingKeyCertificate") is not None:
-        out["wrapping_key_certificate"] = data["WrappingKeyCertificate"]
-    if data.get("WrappedKeyBlock") is not None:
-        out["wrapped_key_block"] = data["WrappedKeyBlock"]
-    else:
-        out["wrapped_key_block"] = ""
-    if data.get("KeyBlockFormat") is not None:
-        import capo_payment_cryptography.types.tr34_key_block_format
-
-        out["key_block_format"] = (
-            capo_payment_cryptography.types.tr34_key_block_format.deserialize_aws_json_1_0(
-                data["KeyBlockFormat"]
-            )
-        )
-    else:
-        import typing
-
-        out["key_block_format"] = typing.cast(
-            "capo_payment_cryptography.types.tr34_key_block_format.Tr34KeyBlockFormat",
-            "",
-        )
-    if data.get("RandomNonce") is not None:
-        out["random_nonce"] = data["RandomNonce"]
-    return out
-
-
 def redact_sensitive(value: ImportTr34KeyBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "wrapped_key_block" in value:

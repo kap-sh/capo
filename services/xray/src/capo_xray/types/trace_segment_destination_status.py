@@ -9,9 +9,5 @@ TraceSegmentDestinationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TraceSegmentDestinationStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TraceSegmentDestinationStatus:
     return cast(TraceSegmentDestinationStatus, data)

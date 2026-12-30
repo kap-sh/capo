@@ -19,25 +19,6 @@ class UpdateProductOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateProductOutput) -> dict:
-    out: dict = {}
-    if "product_view_detail" in value:
-        import capo_service_catalog.types.product_view_detail
-
-        out["ProductViewDetail"] = (
-            capo_service_catalog.types.product_view_detail.serialize_aws_json_1_1(
-                value["product_view_detail"]
-            )
-        )
-    if "tags" in value:
-        import capo_service_catalog.types.tags
-
-        out["Tags"] = capo_service_catalog.types.tags.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateProductOutput:
     out: UpdateProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewDetail") is not None:
@@ -58,23 +39,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateProductOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProductOutput) -> dict:
-    out: dict = {}
-    if "product_view_detail" in value:
-        import capo_service_catalog.types.product_view_detail
-
-        out["ProductViewDetail"] = (
-            capo_service_catalog.types.product_view_detail.serialize_cbor(
-                value["product_view_detail"]
-            )
-        )
-    if "tags" in value:
-        import capo_service_catalog.types.tags
-
-        out["Tags"] = capo_service_catalog.types.tags.serialize_cbor(value["tags"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateProductOutput:
     out: UpdateProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewDetail") is not None:

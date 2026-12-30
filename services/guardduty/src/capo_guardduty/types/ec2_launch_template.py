@@ -21,19 +21,6 @@ class Ec2LaunchTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ec2LaunchTemplate) -> dict:
-    out: dict = {}
-    if "ec2_instance_uids" in value:
-        import capo_guardduty.types.ec2_instance_uids
-
-        out["ec2InstanceUids"] = capo_guardduty.types.ec2_instance_uids.serialize_json(
-            value["ec2_instance_uids"]
-        )
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> Ec2LaunchTemplate:
     out: Ec2LaunchTemplate = {}  # type: ignore[typeddict-item]
     if data.get("ec2InstanceUids") is not None:

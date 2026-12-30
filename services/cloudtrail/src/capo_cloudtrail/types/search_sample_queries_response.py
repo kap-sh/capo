@@ -19,21 +19,6 @@ class SearchSampleQueriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchSampleQueriesResponse) -> dict:
-    out: dict = {}
-    if "search_results" in value:
-        import capo_cloudtrail.types.search_sample_queries_search_results
-
-        out["SearchResults"] = (
-            capo_cloudtrail.types.search_sample_queries_search_results.serialize_aws_json_1_1(
-                value["search_results"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SearchSampleQueriesResponse:
     out: SearchSampleQueriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("SearchResults") is not None:

@@ -18,17 +18,6 @@ class CreateSoftwareUpdateJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSoftwareUpdateJobResponse) -> dict:
-    out: dict = {}
-    if "iot_job_arn" in value:
-        out["IotJobArn"] = value["iot_job_arn"]
-    if "iot_job_id" in value:
-        out["IotJobId"] = value["iot_job_id"]
-    if "platform_software_version" in value:
-        out["PlatformSoftwareVersion"] = value["platform_software_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSoftwareUpdateJobResponse:
     out: CreateSoftwareUpdateJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("IotJobArn") is not None:

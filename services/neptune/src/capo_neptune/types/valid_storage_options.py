@@ -26,32 +26,6 @@ class ValidStorageOptions(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ValidStorageOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "storage_type" in value:
-        pairs.append((f"{key_prefix}StorageType", str(value["storage_type"])))
-    if "storage_size" in value:
-        import capo_neptune.types.range_list
-
-        capo_neptune.types.range_list.serialize_query(
-            value["storage_size"], pairs, f"{key_prefix}StorageSize"
-        )
-    if "provisioned_iops" in value:
-        import capo_neptune.types.range_list
-
-        capo_neptune.types.range_list.serialize_query(
-            value["provisioned_iops"], pairs, f"{key_prefix}ProvisionedIops"
-        )
-    if "iops_to_storage_ratio" in value:
-        import capo_neptune.types.double_range_list
-
-        capo_neptune.types.double_range_list.serialize_query(
-            value["iops_to_storage_ratio"], pairs, f"{key_prefix}IopsToStorageRatio"
-        )
-
-
 def deserialize_query(el: Element) -> ValidStorageOptions:
     out: ValidStorageOptions = {}  # type: ignore[typeddict-item]
     child_storage_type = el.find("StorageType")

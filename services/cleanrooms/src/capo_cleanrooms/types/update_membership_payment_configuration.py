@@ -50,32 +50,3 @@ def serialize_json(value: UpdateMembershipPaymentConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMembershipPaymentConfiguration:
-    out: UpdateMembershipPaymentConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("queryCompute") is not None:
-        import capo_cleanrooms.types.membership_query_compute_payment_config
-
-        out["query_compute"] = (
-            capo_cleanrooms.types.membership_query_compute_payment_config.deserialize_json(
-                data["queryCompute"]
-            )
-        )
-    if data.get("machineLearning") is not None:
-        import capo_cleanrooms.types.membership_ml_payment_config
-
-        out["machine_learning"] = (
-            capo_cleanrooms.types.membership_ml_payment_config.deserialize_json(
-                data["machineLearning"]
-            )
-        )
-    if data.get("jobCompute") is not None:
-        import capo_cleanrooms.types.membership_job_compute_payment_config
-
-        out["job_compute"] = (
-            capo_cleanrooms.types.membership_job_compute_payment_config.deserialize_json(
-                data["jobCompute"]
-            )
-        )
-    return out

@@ -20,19 +20,6 @@ class ImportBatch(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportBatch) -> dict:
-    out: dict = {}
-    out["batchId"] = value["batch_id"]
-    import capo_cloudwatch_logs.types.import_status
-
-    out["status"] = capo_cloudwatch_logs.types.import_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImportBatch:
     out: ImportBatch = {}  # type: ignore[typeddict-item]
     if data.get("batchId") is not None:

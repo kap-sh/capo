@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_mediatailor.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_mediatailor.types.clip_range
     import capo_mediatailor.types.transition
@@ -31,24 +29,5 @@ def serialize_json(value: ScheduleConfiguration) -> dict:
 
         out["ClipRange"] = capo_mediatailor.types.clip_range.serialize_json(
             value["clip_range"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> ScheduleConfiguration:
-    out: ScheduleConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Transition") is not None:
-        import capo_mediatailor.types.transition
-
-        out["transition"] = capo_mediatailor.types.transition.deserialize_json(
-            data["Transition"]
-        )
-    else:
-        raise DeserializationError("ScheduleConfiguration.transition required")
-    if data.get("ClipRange") is not None:
-        import capo_mediatailor.types.clip_range
-
-        out["clip_range"] = capo_mediatailor.types.clip_range.deserialize_json(
-            data["ClipRange"]
         )
     return out

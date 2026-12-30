@@ -18,18 +18,6 @@ class DescribeWorkspaceAuthenticationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeWorkspaceAuthenticationResponse) -> dict:
-    out: dict = {}
-    import capo_grafana.types.authentication_description
-
-    out["authentication"] = (
-        capo_grafana.types.authentication_description.serialize_json(
-            value["authentication"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeWorkspaceAuthenticationResponse:
     out: DescribeWorkspaceAuthenticationResponse = {}  # type: ignore[typeddict-item]
     if data.get("authentication") is not None:

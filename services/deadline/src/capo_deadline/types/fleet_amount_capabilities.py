@@ -11,15 +11,6 @@ FleetAmountCapabilities: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FleetAmountCapabilities) -> list:
-    import capo_deadline.types.fleet_amount_capability
-
-    out: list = []
-    for item in value:
-        out.append(capo_deadline.types.fleet_amount_capability.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FleetAmountCapabilities:
     import capo_deadline.types.fleet_amount_capability
 

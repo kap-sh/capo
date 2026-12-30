@@ -9,13 +9,6 @@ class NdiSourceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NdiSourceInfo) -> dict:
-    out: dict = {}
-    if "source_name" in value:
-        out["sourceName"] = value["source_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> NdiSourceInfo:
     out: NdiSourceInfo = {}  # type: ignore[typeddict-item]
     if data.get("sourceName") is not None:

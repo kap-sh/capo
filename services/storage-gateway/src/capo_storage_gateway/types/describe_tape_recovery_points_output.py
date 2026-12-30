@@ -21,23 +21,6 @@ class DescribeTapeRecoveryPointsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTapeRecoveryPointsOutput) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    if "tape_recovery_point_infos" in value:
-        import capo_storage_gateway.types.tape_recovery_point_infos
-
-        out["TapeRecoveryPointInfos"] = (
-            capo_storage_gateway.types.tape_recovery_point_infos.serialize_aws_json_1_1(
-                value["tape_recovery_point_infos"]
-            )
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeTapeRecoveryPointsOutput:
     out: DescribeTapeRecoveryPointsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:

@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: OrderByList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> OrderByList:
-    import capo_application_discovery_service.types.order_by_element
-
-    out: OrderByList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_application_discovery_service.types.order_by_element.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

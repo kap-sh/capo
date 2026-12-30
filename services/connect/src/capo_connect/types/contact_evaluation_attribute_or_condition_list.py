@@ -22,18 +22,3 @@ def serialize_json(value: ContactEvaluationAttributeOrConditionList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> ContactEvaluationAttributeOrConditionList:
-    import capo_connect.types.contact_evaluation_attribute_and_condition
-
-    out: ContactEvaluationAttributeOrConditionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.contact_evaluation_attribute_and_condition.deserialize_json(
-                item
-            )
-        )
-    return out

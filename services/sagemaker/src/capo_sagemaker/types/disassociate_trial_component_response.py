@@ -19,15 +19,6 @@ class DisassociateTrialComponentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateTrialComponentResponse) -> dict:
-    out: dict = {}
-    if "trial_component_arn" in value:
-        out["TrialComponentArn"] = value["trial_component_arn"]
-    if "trial_arn" in value:
-        out["TrialArn"] = value["trial_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DisassociateTrialComponentResponse:
     out: DisassociateTrialComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrialComponentArn") is not None:

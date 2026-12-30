@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DescribeStudioLifecycleConfigRequest) -> dict:
     if "studio_lifecycle_config_name" in value:
         out["StudioLifecycleConfigName"] = value["studio_lifecycle_config_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeStudioLifecycleConfigRequest:
-    out: DescribeStudioLifecycleConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StudioLifecycleConfigName") is not None:
-        out["studio_lifecycle_config_name"] = data["StudioLifecycleConfigName"]
-    return out

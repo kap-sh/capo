@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_database_migration_service.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_database_migration_service.types.recommendation_settings
     import capo_database_migration_service.types.string
@@ -29,23 +27,4 @@ def serialize_aws_json_1_1(value: StartRecommendationsRequest) -> dict:
             value["settings"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartRecommendationsRequest:
-    out: StartRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatabaseId") is not None:
-        out["database_id"] = data["DatabaseId"]
-    else:
-        out["database_id"] = ""
-    if data.get("Settings") is not None:
-        import capo_database_migration_service.types.recommendation_settings
-
-        out["settings"] = (
-            capo_database_migration_service.types.recommendation_settings.deserialize_aws_json_1_1(
-                data["Settings"]
-            )
-        )
-    else:
-        raise DeserializationError("StartRecommendationsRequest.settings required")
     return out

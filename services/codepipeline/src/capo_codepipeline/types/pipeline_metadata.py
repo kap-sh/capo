@@ -21,33 +21,6 @@ class PipelineMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineMetadata) -> dict:
-    out: dict = {}
-    if "pipeline_arn" in value:
-        out["pipelineArn"] = value["pipeline_arn"]
-    if "created" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["created"] = capo_codepipeline.types.timestamp.serialize_aws_json_1_1(
-            value["created"]
-        )
-    if "updated" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["updated"] = capo_codepipeline.types.timestamp.serialize_aws_json_1_1(
-            value["updated"]
-        )
-    if "polling_disabled_at" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["pollingDisabledAt"] = (
-            capo_codepipeline.types.timestamp.serialize_aws_json_1_1(
-                value["polling_disabled_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PipelineMetadata:
     out: PipelineMetadata = {}  # type: ignore[typeddict-item]
     if data.get("pipelineArn") is not None:
@@ -76,31 +49,6 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PipelineMetadata) -> dict:
-    out: dict = {}
-    if "pipeline_arn" in value:
-        out["pipelineArn"] = value["pipeline_arn"]
-    if "created" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["created"] = capo_codepipeline.types.timestamp.serialize_cbor(
-            value["created"]
-        )
-    if "updated" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["updated"] = capo_codepipeline.types.timestamp.serialize_cbor(
-            value["updated"]
-        )
-    if "polling_disabled_at" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["pollingDisabledAt"] = capo_codepipeline.types.timestamp.serialize_cbor(
-            value["polling_disabled_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PipelineMetadata:
     out: PipelineMetadata = {}  # type: ignore[typeddict-item]
     if data.get("pipelineArn") is not None:

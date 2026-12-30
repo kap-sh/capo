@@ -39,22 +39,3 @@ def serialize_aws_json_1_0(value: ScheduleLambdaFunctionDecisionAttributes) -> d
     if "start_to_close_timeout" in value:
         out["startToCloseTimeout"] = value["start_to_close_timeout"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ScheduleLambdaFunctionDecisionAttributes:
-    out: ScheduleLambdaFunctionDecisionAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("control") is not None:
-        out["control"] = data["control"]
-    if data.get("input") is not None:
-        out["input"] = data["input"]
-    if data.get("startToCloseTimeout") is not None:
-        out["start_to_close_timeout"] = data["startToCloseTimeout"]
-    return out

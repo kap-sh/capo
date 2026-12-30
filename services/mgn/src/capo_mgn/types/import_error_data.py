@@ -32,24 +32,6 @@ class ImportErrorData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportErrorData) -> dict:
-    out: dict = {}
-    if "source_server_id" in value:
-        out["sourceServerID"] = value["source_server_id"]
-    if "application_id" in value:
-        out["applicationID"] = value["application_id"]
-    if "wave_id" in value:
-        out["waveID"] = value["wave_id"]
-    if "ec2_launch_template_id" in value:
-        out["ec2LaunchTemplateID"] = value["ec2_launch_template_id"]
-    out["rowNumber"] = value.get("row_number", 0)
-    if "raw_error" in value:
-        out["rawError"] = value["raw_error"]
-    if "account_id" in value:
-        out["accountID"] = value["account_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImportErrorData:
     out: ImportErrorData = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:

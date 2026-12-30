@@ -45,30 +45,3 @@ def serialize_json(value: StartParticipantReplicationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartParticipantReplicationRequest:
-    out: StartParticipantReplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceStageArn") is not None:
-        out["source_stage_arn"] = data["sourceStageArn"]
-    else:
-        out["source_stage_arn"] = ""
-    if data.get("destinationStageArn") is not None:
-        out["destination_stage_arn"] = data["destinationStageArn"]
-    else:
-        out["destination_stage_arn"] = ""
-    if data.get("participantId") is not None:
-        out["participant_id"] = data["participantId"]
-    else:
-        out["participant_id"] = ""
-    if data.get("reconnectWindowSeconds") is not None:
-        out["reconnect_window_seconds"] = data["reconnectWindowSeconds"]
-    if data.get("attributes") is not None:
-        import capo_ivs_realtime.types.participant_attributes
-
-        out["attributes"] = (
-            capo_ivs_realtime.types.participant_attributes.deserialize_json(
-                data["attributes"]
-            )
-        )
-    return out

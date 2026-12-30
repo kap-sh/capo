@@ -16,13 +16,6 @@ class CryptoX402PaymentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CryptoX402PaymentOutput) -> dict:
-    out: dict = {}
-    out["version"] = value["version"]
-    out["payload"] = value["payload"]
-    return out
-
-
 def deserialize_json(data: dict) -> CryptoX402PaymentOutput:
     out: CryptoX402PaymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:

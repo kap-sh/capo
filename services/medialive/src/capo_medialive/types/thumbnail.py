@@ -24,27 +24,6 @@ class Thumbnail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Thumbnail) -> dict:
-    out: dict = {}
-    if "body" in value:
-        out["body"] = value["body"]
-    if "content_type" in value:
-        out["contentType"] = value["content_type"]
-    if "thumbnail_type" in value:
-        import capo_medialive.types.thumbnail_type
-
-        out["thumbnailType"] = capo_medialive.types.thumbnail_type.serialize_json(
-            value["thumbnail_type"]
-        )
-    if "time_stamp" in value:
-        import capo_medialive.types.__timestamp_iso8601
-
-        out["timeStamp"] = capo_medialive.types.__timestamp_iso8601.serialize_json(
-            value["time_stamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Thumbnail:
     out: Thumbnail = {}  # type: ignore[typeddict-item]
     if data.get("body") is not None:

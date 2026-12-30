@@ -17,12 +17,3 @@ class DeleteMapRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteMapRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteMapRequest:
-    out: DeleteMapRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MapName") is not None:
-        out["map_name"] = data["MapName"]
-    else:
-        out["map_name"] = ""
-    return out

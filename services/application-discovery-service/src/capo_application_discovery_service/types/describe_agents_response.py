@@ -21,21 +21,6 @@ class DescribeAgentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAgentsResponse) -> dict:
-    out: dict = {}
-    if "agents_info" in value:
-        import capo_application_discovery_service.types.agents_info
-
-        out["agentsInfo"] = (
-            capo_application_discovery_service.types.agents_info.serialize_aws_json_1_1(
-                value["agents_info"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAgentsResponse:
     out: DescribeAgentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentsInfo") is not None:

@@ -20,20 +20,6 @@ class UpdateStateMachineOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateStateMachineOutput) -> dict:
-    out: dict = {}
-    import capo_sfn.types.timestamp
-
-    out["updateDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-        value["update_date"]
-    )
-    if "revision_id" in value:
-        out["revisionId"] = value["revision_id"]
-    if "state_machine_version_arn" in value:
-        out["stateMachineVersionArn"] = value["state_machine_version_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateStateMachineOutput:
     out: UpdateStateMachineOutput = {}  # type: ignore[typeddict-item]
     if data.get("updateDate") is not None:

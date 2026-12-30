@@ -25,27 +25,6 @@ class VpcConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcConfigurationDescription) -> dict:
-    out: dict = {}
-    out["VpcConfigurationId"] = value["vpc_configuration_id"]
-    out["VpcId"] = value["vpc_id"]
-    import capo_kinesis_analytics_v2.types.subnet_ids
-
-    out["SubnetIds"] = (
-        capo_kinesis_analytics_v2.types.subnet_ids.serialize_aws_json_1_1(
-            value["subnet_ids"]
-        )
-    )
-    import capo_kinesis_analytics_v2.types.security_group_ids
-
-    out["SecurityGroupIds"] = (
-        capo_kinesis_analytics_v2.types.security_group_ids.serialize_aws_json_1_1(
-            value["security_group_ids"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VpcConfigurationDescription:
     out: VpcConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("VpcConfigurationId") is not None:

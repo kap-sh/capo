@@ -44,44 +44,6 @@ class DICOMImportJobProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DICOMImportJobProperties) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    out["jobName"] = value["job_name"]
-    import capo_medical_imaging.types.job_status
-
-    out["jobStatus"] = capo_medical_imaging.types.job_status.serialize_json(
-        value["job_status"]
-    )
-    out["datastoreId"] = value["datastore_id"]
-    out["dataAccessRoleArn"] = value["data_access_role_arn"]
-    if "ended_at" in value:
-        import capo_medical_imaging.types.date
-
-        out["endedAt"] = capo_medical_imaging.types.date.serialize_json(
-            value["ended_at"]
-        )
-    if "submitted_at" in value:
-        import capo_medical_imaging.types.date
-
-        out["submittedAt"] = capo_medical_imaging.types.date.serialize_json(
-            value["submitted_at"]
-        )
-    out["inputS3Uri"] = value["input_s3_uri"]
-    out["outputS3Uri"] = value["output_s3_uri"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "import_configuration" in value:
-        import capo_medical_imaging.types.import_configuration
-
-        out["importConfiguration"] = (
-            capo_medical_imaging.types.import_configuration.serialize_json(
-                value["import_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DICOMImportJobProperties:
     out: DICOMImportJobProperties = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

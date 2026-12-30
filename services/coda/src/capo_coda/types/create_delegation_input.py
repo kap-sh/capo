@@ -84,61 +84,6 @@ def serialize_aws_json_1_0(value: CreateDelegationInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateDelegationInput:
-    out: CreateDelegationInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("PackageArn") is not None:
-        out["package_arn"] = data["PackageArn"]
-    else:
-        out["package_arn"] = ""
-    if data.get("DefaultAccessGroupArn") is not None:
-        out["default_access_group_arn"] = data["DefaultAccessGroupArn"]
-    else:
-        out["default_access_group_arn"] = ""
-    if data.get("Target") is not None:
-        import capo_coda.types.delegation_target
-
-        out["target"] = capo_coda.types.delegation_target.deserialize_aws_json_1_0(
-            data["Target"]
-        )
-    else:
-        out["target"] = {"$unknown": {"name": ""}}
-    if data.get("TargetName") is not None:
-        out["target_name"] = data["TargetName"]
-    if data.get("ExpiresAt") is not None:
-        import capo_coda.types.timestamp
-
-        out["expires_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
-            data["ExpiresAt"]
-        )
-    else:
-        import datetime
-
-        out["expires_at"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("CapabilityParameters") is not None:
-        import capo_coda.types.delegation_capability_parameter_list
-
-        out["capability_parameters"] = (
-            capo_coda.types.delegation_capability_parameter_list.deserialize_aws_json_1_0(
-                data["CapabilityParameters"]
-            )
-        )
-    if data.get("RoleTags") is not None:
-        import capo_coda.types.role_tag_map
-
-        out["role_tags"] = capo_coda.types.role_tag_map.deserialize_aws_json_1_0(
-            data["RoleTags"]
-        )
-    if data.get("Tags") is not None:
-        import capo_coda.types.tag_map
-
-        out["tags"] = capo_coda.types.tag_map.deserialize_aws_json_1_0(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: CreateDelegationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_name" in value:

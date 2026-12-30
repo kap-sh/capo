@@ -14,13 +14,6 @@ class LineageNodeReference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LineageNodeReference) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LineageNodeReference:
     out: LineageNodeReference = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

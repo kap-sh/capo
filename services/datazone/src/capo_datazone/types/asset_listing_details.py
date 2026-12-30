@@ -17,17 +17,6 @@ class AssetListingDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetListingDetails) -> dict:
-    out: dict = {}
-    out["listingId"] = value["listing_id"]
-    import capo_datazone.types.listing_status
-
-    out["listingStatus"] = capo_datazone.types.listing_status.serialize_json(
-        value["listing_status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AssetListingDetails:
     out: AssetListingDetails = {}  # type: ignore[typeddict-item]
     if data.get("listingId") is not None:

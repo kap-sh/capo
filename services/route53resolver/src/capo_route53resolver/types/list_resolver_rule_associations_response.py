@@ -22,23 +22,6 @@ class ListResolverRuleAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResolverRuleAssociationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "max_results" in value:
-        out["MaxResults"] = value["max_results"]
-    if "resolver_rule_associations" in value:
-        import capo_route53resolver.types.resolver_rule_associations
-
-        out["ResolverRuleAssociations"] = (
-            capo_route53resolver.types.resolver_rule_associations.serialize_aws_json_1_1(
-                value["resolver_rule_associations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListResolverRuleAssociationsResponse:
     out: ListResolverRuleAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

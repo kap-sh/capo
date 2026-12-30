@@ -30,18 +30,3 @@ def serialize_json(value: CreateMemberRequest) -> dict:
 
         out["tags"] = capo_macie2.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateMemberRequest:
-    out: CreateMemberRequest = {}  # type: ignore[typeddict-item]
-    if data.get("account") is not None:
-        import capo_macie2.types.account_detail
-
-        out["account"] = capo_macie2.types.account_detail.deserialize_json(
-            data["account"]
-        )
-    if data.get("tags") is not None:
-        import capo_macie2.types.tag_map
-
-        out["tags"] = capo_macie2.types.tag_map.deserialize_json(data["tags"])
-    return out

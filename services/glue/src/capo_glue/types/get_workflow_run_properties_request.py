@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: GetWorkflowRunPropertiesRequest) -> dict:
     out["Name"] = value["name"]
     out["RunId"] = value["run_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetWorkflowRunPropertiesRequest:
-    out: GetWorkflowRunPropertiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("RunId") is not None:
-        out["run_id"] = data["RunId"]
-    else:
-        out["run_id"] = ""
-    return out

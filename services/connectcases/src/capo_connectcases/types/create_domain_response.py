@@ -20,14 +20,6 @@ class CreateDomainResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainResponse) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["domainArn"] = value["domain_arn"]
-    out["domainStatus"] = value["domain_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDomainResponse:
     out: CreateDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

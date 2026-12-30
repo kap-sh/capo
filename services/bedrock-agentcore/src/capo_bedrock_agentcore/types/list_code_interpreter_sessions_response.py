@@ -17,20 +17,6 @@ class ListCodeInterpreterSessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCodeInterpreterSessionsResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.code_interpreter_session_summaries
-
-    out["items"] = (
-        capo_bedrock_agentcore.types.code_interpreter_session_summaries.serialize_json(
-            value["items"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCodeInterpreterSessionsResponse:
     out: ListCodeInterpreterSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

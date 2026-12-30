@@ -46,63 +46,6 @@ class Evidence(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Evidence) -> dict:
-    out: dict = {}
-    if "started_at" in value:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["startedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-            value["started_at"]
-        )
-    if "ended_at" in value:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["endedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-            value["ended_at"]
-        )
-    if "measurement" in value:
-        import capo_cloudwatchomni.types.evidence_measurement
-
-        out["measurement"] = (
-            capo_cloudwatchomni.types.evidence_measurement.serialize_cbor(
-                value["measurement"]
-            )
-        )
-    if "detector" in value:
-        out["detector"] = value["detector"]
-    if "source" in value:
-        out["source"] = value["source"]
-    if "sampled_fraction" in value:
-        out["sampledFraction"] = value["sampled_fraction"]
-    if "top_contributors" in value:
-        import capo_cloudwatchomni.types.top_contributor_list
-
-        out["topContributors"] = (
-            capo_cloudwatchomni.types.top_contributor_list.serialize_cbor(
-                value["top_contributors"]
-            )
-        )
-    if "omitted_contributors" in value:
-        out["omittedContributors"] = value["omitted_contributors"]
-    if "telemetry_samples" in value:
-        import capo_cloudwatchomni.types.telemetry_sample_list
-
-        out["telemetrySamples"] = (
-            capo_cloudwatchomni.types.telemetry_sample_list.serialize_cbor(
-                value["telemetry_samples"]
-            )
-        )
-    if "signal_details" in value:
-        import capo_cloudwatchomni.types.evidence_details
-
-        out["signalDetails"] = (
-            capo_cloudwatchomni.types.evidence_details.serialize_cbor(
-                value["signal_details"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Evidence:
     out: Evidence = {}  # type: ignore[typeddict-item]
     if data.get("startedAt") is not None:

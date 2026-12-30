@@ -45,64 +45,6 @@ class AbbreviatedExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AbbreviatedExecution) -> dict:
-    out: dict = {}
-    out["planArn"] = value["plan_arn"]
-    out["executionId"] = value["execution_id"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "updated_at" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["updatedAt"] = (
-            capo_arc_region_switch.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["updated_at"]
-            )
-        )
-    if "comment" in value:
-        out["comment"] = value["comment"]
-    import capo_arc_region_switch.types._prelude.timestamp
-
-    out["startTime"] = (
-        capo_arc_region_switch.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["start_time"]
-        )
-    )
-    if "end_time" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["endTime"] = (
-            capo_arc_region_switch.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["end_time"]
-            )
-        )
-    import capo_arc_region_switch.types.execution_mode
-
-    out["mode"] = capo_arc_region_switch.types.execution_mode.serialize_aws_json_1_0(
-        value["mode"]
-    )
-    import capo_arc_region_switch.types.execution_state
-
-    out["executionState"] = (
-        capo_arc_region_switch.types.execution_state.serialize_aws_json_1_0(
-            value["execution_state"]
-        )
-    )
-    import capo_arc_region_switch.types.execution_action
-
-    out["executionAction"] = (
-        capo_arc_region_switch.types.execution_action.serialize_aws_json_1_0(
-            value["execution_action"]
-        )
-    )
-    out["executionRegion"] = value["execution_region"]
-    if "recovery_execution_id" in value:
-        out["recoveryExecutionId"] = value["recovery_execution_id"]
-    if "actual_recovery_time" in value:
-        out["actualRecoveryTime"] = value["actual_recovery_time"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AbbreviatedExecution:
     out: AbbreviatedExecution = {}  # type: ignore[typeddict-item]
     if data.get("planArn") is not None:
@@ -199,58 +141,6 @@ def deserialize_aws_json_1_0(data: dict) -> AbbreviatedExecution:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AbbreviatedExecution) -> dict:
-    out: dict = {}
-    out["planArn"] = value["plan_arn"]
-    out["executionId"] = value["execution_id"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "updated_at" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["updatedAt"] = (
-            capo_arc_region_switch.types._prelude.timestamp.serialize_cbor(
-                value["updated_at"]
-            )
-        )
-    if "comment" in value:
-        out["comment"] = value["comment"]
-    import capo_arc_region_switch.types._prelude.timestamp
-
-    out["startTime"] = capo_arc_region_switch.types._prelude.timestamp.serialize_cbor(
-        value["start_time"]
-    )
-    if "end_time" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["endTime"] = capo_arc_region_switch.types._prelude.timestamp.serialize_cbor(
-            value["end_time"]
-        )
-    import capo_arc_region_switch.types.execution_mode
-
-    out["mode"] = capo_arc_region_switch.types.execution_mode.serialize_cbor(
-        value["mode"]
-    )
-    import capo_arc_region_switch.types.execution_state
-
-    out["executionState"] = capo_arc_region_switch.types.execution_state.serialize_cbor(
-        value["execution_state"]
-    )
-    import capo_arc_region_switch.types.execution_action
-
-    out["executionAction"] = (
-        capo_arc_region_switch.types.execution_action.serialize_cbor(
-            value["execution_action"]
-        )
-    )
-    out["executionRegion"] = value["execution_region"]
-    if "recovery_execution_id" in value:
-        out["recoveryExecutionId"] = value["recovery_execution_id"]
-    if "actual_recovery_time" in value:
-        out["actualRecoveryTime"] = value["actual_recovery_time"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AbbreviatedExecution:
     out: AbbreviatedExecution = {}  # type: ignore[typeddict-item]
     if data.get("planArn") is not None:

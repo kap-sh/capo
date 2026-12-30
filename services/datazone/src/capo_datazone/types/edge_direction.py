@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datazone#EdgeDirection``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 EdgeDirection: TypeAlias = Literal[
     "UPSTREAM",
@@ -11,7 +11,3 @@ EdgeDirection: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: EdgeDirection) -> str:
     return value
-
-
-def deserialize_json(data: str) -> EdgeDirection:
-    return cast(EdgeDirection, data)

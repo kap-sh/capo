@@ -31,22 +31,6 @@ class OriginIdentity(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: OriginIdentity, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "subject" in value:
-        pairs.append((f"{key_prefix}Subject", str(value["subject"])))
-    if "subject_type" in value:
-        pairs.append((f"{key_prefix}SubjectType", str(value["subject_type"])))
-    if "issuer" in value:
-        pairs.append((f"{key_prefix}Issuer", str(value["issuer"])))
-    if "federated_provider_arn" in value:
-        pairs.append(
-            (f"{key_prefix}FederatedProviderArn", str(value["federated_provider_arn"]))
-        )
-
-
 def deserialize_query(el: Element) -> OriginIdentity:
     out: OriginIdentity = {}  # type: ignore[typeddict-item]
     child_subject = el.find("Subject")

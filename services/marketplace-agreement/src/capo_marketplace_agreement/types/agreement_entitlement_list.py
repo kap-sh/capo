@@ -11,19 +11,6 @@ AgreementEntitlementList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AgreementEntitlementList) -> list:
-    import capo_marketplace_agreement.types.agreement_entitlement
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_agreement.types.agreement_entitlement.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> AgreementEntitlementList:
     import capo_marketplace_agreement.types.agreement_entitlement
 
@@ -40,17 +27,6 @@ def deserialize_aws_json_1_0(data: list) -> AgreementEntitlementList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgreementEntitlementList) -> list:
-    import capo_marketplace_agreement.types.agreement_entitlement
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_agreement.types.agreement_entitlement.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> AgreementEntitlementList:
     import capo_marketplace_agreement.types.agreement_entitlement
 

@@ -14,17 +14,6 @@ class CreateDomainResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainResult) -> dict:
-    out: dict = {}
-    if "domain" in value:
-        import capo_codeartifact.types.domain_description
-
-        out["domain"] = capo_codeartifact.types.domain_description.serialize_json(
-            value["domain"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDomainResult:
     out: CreateDomainResult = {}  # type: ignore[typeddict-item]
     if data.get("domain") is not None:

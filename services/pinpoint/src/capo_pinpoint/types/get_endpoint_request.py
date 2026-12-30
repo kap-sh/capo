@@ -19,16 +19,3 @@ class GetEndpointRequest(TypedDict, closed=True):
 def serialize_json(value: GetEndpointRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetEndpointRequest:
-    out: GetEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("EndpointId") is not None:
-        out["endpoint_id"] = data["EndpointId"]
-    else:
-        out["endpoint_id"] = ""
-    return out

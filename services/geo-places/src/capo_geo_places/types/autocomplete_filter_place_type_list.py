@@ -20,16 +20,3 @@ def serialize_json(value: AutocompleteFilterPlaceTypeList) -> list:
             capo_geo_places.types.autocomplete_filter_place_type.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> AutocompleteFilterPlaceTypeList:
-    import capo_geo_places.types.autocomplete_filter_place_type
-
-    out: AutocompleteFilterPlaceTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_places.types.autocomplete_filter_place_type.deserialize_json(item)
-        )
-    return out

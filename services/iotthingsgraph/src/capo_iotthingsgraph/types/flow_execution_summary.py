@@ -31,37 +31,6 @@ class FlowExecutionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlowExecutionSummary) -> dict:
-    out: dict = {}
-    if "flow_execution_id" in value:
-        out["flowExecutionId"] = value["flow_execution_id"]
-    if "status" in value:
-        import capo_iotthingsgraph.types.flow_execution_status
-
-        out["status"] = (
-            capo_iotthingsgraph.types.flow_execution_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "system_instance_id" in value:
-        out["systemInstanceId"] = value["system_instance_id"]
-    if "flow_template_id" in value:
-        out["flowTemplateId"] = value["flow_template_id"]
-    if "created_at" in value:
-        import capo_iotthingsgraph.types.timestamp
-
-        out["createdAt"] = capo_iotthingsgraph.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_iotthingsgraph.types.timestamp
-
-        out["updatedAt"] = capo_iotthingsgraph.types.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FlowExecutionSummary:
     out: FlowExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("flowExecutionId") is not None:

@@ -13,14 +13,6 @@ class GetBotsCountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBotsCountResponse) -> dict:
-    out: dict = {}
-    out["pending"] = value["pending"]
-    out["active"] = value["active"]
-    out["total"] = value["total"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBotsCountResponse:
     out: GetBotsCountResponse = {}  # type: ignore[typeddict-item]
     if data.get("pending") is not None:

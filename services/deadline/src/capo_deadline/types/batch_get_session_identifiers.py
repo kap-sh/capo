@@ -20,16 +20,3 @@ def serialize_json(value: BatchGetSessionIdentifiers) -> list:
             capo_deadline.types.batch_get_session_identifier.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> BatchGetSessionIdentifiers:
-    import capo_deadline.types.batch_get_session_identifier
-
-    out: BatchGetSessionIdentifiers = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_deadline.types.batch_get_session_identifier.deserialize_json(item)
-        )
-    return out

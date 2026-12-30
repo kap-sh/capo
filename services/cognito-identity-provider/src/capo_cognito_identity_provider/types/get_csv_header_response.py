@@ -21,21 +21,6 @@ class GetCSVHeaderResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCSVHeaderResponse) -> dict:
-    out: dict = {}
-    if "user_pool_id" in value:
-        out["UserPoolId"] = value["user_pool_id"]
-    if "csv_header" in value:
-        import capo_cognito_identity_provider.types.list_of_string_types
-
-        out["CSVHeader"] = (
-            capo_cognito_identity_provider.types.list_of_string_types.serialize_aws_json_1_1(
-                value["csv_header"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCSVHeaderResponse:
     out: GetCSVHeaderResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:

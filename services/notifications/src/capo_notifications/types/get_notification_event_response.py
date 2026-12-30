@@ -27,23 +27,6 @@ class GetNotificationEventResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNotificationEventResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["notificationConfigurationArn"] = value["notification_configuration_arn"]
-    import capo_notifications.types.creation_time
-
-    out["creationTime"] = capo_notifications.types.creation_time.serialize_json(
-        value["creation_time"]
-    )
-    import capo_notifications.types.notification_event_schema
-
-    out["content"] = capo_notifications.types.notification_event_schema.serialize_json(
-        value["content"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetNotificationEventResponse:
     out: GetNotificationEventResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

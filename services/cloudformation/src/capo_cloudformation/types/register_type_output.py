@@ -18,16 +18,6 @@ class RegisterTypeOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RegisterTypeOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "registration_token" in value:
-        pairs.append(
-            (f"{key_prefix}RegistrationToken", str(value["registration_token"]))
-        )
-
-
 def deserialize_query(el: Element) -> RegisterTypeOutput:
     out: RegisterTypeOutput = {}  # type: ignore[typeddict-item]
     child_registration_token = el.find("RegistrationToken")

@@ -21,29 +21,6 @@ class GuardrailAutomatedReasoningTranslationAmbiguousFinding(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: GuardrailAutomatedReasoningTranslationAmbiguousFinding,
-) -> dict:
-    out: dict = {}
-    if "options" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_translation_option_list
-
-        out["options"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_translation_option_list.serialize_json(
-                value["options"]
-            )
-        )
-    if "difference_scenarios" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_difference_scenario_list
-
-        out["differenceScenarios"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_difference_scenario_list.serialize_json(
-                value["difference_scenarios"]
-            )
-        )
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> GuardrailAutomatedReasoningTranslationAmbiguousFinding:

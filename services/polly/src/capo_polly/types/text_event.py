@@ -43,27 +43,6 @@ def serialize_json(value: TextEvent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TextEvent:
-    out: TextEvent = {}  # type: ignore[typeddict-item]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    else:
-        out["text"] = ""
-    if data.get("TextType") is not None:
-        import capo_polly.types.text_type
-
-        out["text_type"] = capo_polly.types.text_type.deserialize_json(data["TextType"])
-    if data.get("FlushStreamConfiguration") is not None:
-        import capo_polly.types.flush_stream_configuration
-
-        out["flush_stream_configuration"] = (
-            capo_polly.types.flush_stream_configuration.deserialize_json(
-                data["FlushStreamConfiguration"]
-            )
-        )
-    return out
-
-
 def serialize_event_json(value: TextEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
@@ -73,12 +52,3 @@ def serialize_event_json(value: TextEvent) -> bytes:
     payload = b""
     payload = json.dumps(serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()
-
-
-def deserialize_event_json(message: Message) -> TextEvent:
-    headers = message.headers  # noqa: F841
-    payload = message.payload  # noqa: F841
-    out: TextEvent = {}  # type: ignore[typeddict-item]
-    if payload:
-        out = deserialize_json(json.loads(payload))
-    return out

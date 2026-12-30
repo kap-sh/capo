@@ -18,20 +18,6 @@ class CreateReplaceRootVolumeTaskResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateReplaceRootVolumeTaskResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "replace_root_volume_task" in value:
-        import capo_ec2.types.replace_root_volume_task
-
-        capo_ec2.types.replace_root_volume_task.serialize_ec2_query(
-            value["replace_root_volume_task"],
-            pairs,
-            f"{key_prefix}ReplaceRootVolumeTask",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateReplaceRootVolumeTaskResult:
     out: CreateReplaceRootVolumeTaskResult = {}  # type: ignore[typeddict-item]
     child_replace_root_volume_task = el.find("replaceRootVolumeTask")

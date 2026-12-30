@@ -48,52 +48,6 @@ class GetEnterpriseSupportChargeSummaryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEnterpriseSupportChargeSummaryResponse) -> dict:
-    out: dict = {}
-    out["payerAccountId"] = value["payer_account_id"]
-    out["billingMonth"] = value["billing_month"]
-    import capo_billing.types._prelude.timestamp
-
-    out["billingPeriodStartDate"] = (
-        capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["billing_period_start_date"]
-        )
-    )
-    import capo_billing.types._prelude.timestamp
-
-    out["billingPeriodEndDate"] = (
-        capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["billing_period_end_date"]
-        )
-    )
-    out["isEstimated"] = value["is_estimated"]
-    import capo_billing.types._prelude.timestamp
-
-    out["billDate"] = capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["bill_date"]
-    )
-    out["supportCharge"] = value["support_charge"]
-    out["totalSupportCharge"] = value["total_support_charge"]
-    out["supportDiscount"] = value["support_discount"]
-    out["totalSupportEligibleSpend"] = value["total_support_eligible_spend"]
-    out["totalSupportEligibleUsageSpend"] = value["total_support_eligible_usage_spend"]
-    out["totalSupportEligibleReservedInstanceSpend"] = value[
-        "total_support_eligible_reserved_instance_spend"
-    ]
-    out["totalSupportEligibleSavingsPlanSpend"] = value[
-        "total_support_eligible_savings_plan_spend"
-    ]
-    out["supportChargePercentage"] = value["support_charge_percentage"]
-    import capo_billing.types.pricing_plan
-
-    out["supportEffectivePricingPlan"] = (
-        capo_billing.types.pricing_plan.serialize_aws_json_1_0(
-            value["support_effective_pricing_plan"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetEnterpriseSupportChargeSummaryResponse:
     out: GetEnterpriseSupportChargeSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("payerAccountId") is not None:

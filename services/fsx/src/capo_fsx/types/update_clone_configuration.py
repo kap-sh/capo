@@ -23,16 +23,3 @@ def serialize_aws_json_1_1(value: UpdateCloneConfiguration) -> dict:
             value["split_action"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateCloneConfiguration:
-    out: UpdateCloneConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("SplitAction") is not None:
-        import capo_fsx.types.clone_split_action
-
-        out["split_action"] = (
-            capo_fsx.types.clone_split_action.deserialize_aws_json_1_1(
-                data["SplitAction"]
-            )
-        )
-    return out

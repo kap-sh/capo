@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.launch_template_id
@@ -75,41 +73,6 @@ def serialize_ec2_query(
         pairs.append(
             (f"{key_prefix}ResolveAlias", "true" if value["resolve_alias"] else "false")
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreateLaunchTemplateVersionRequest:
-    out: CreateLaunchTemplateVersionRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_launch_template_id = el.find("LaunchTemplateId")
-    if child_launch_template_id is not None:
-        out["launch_template_id"] = str(child_launch_template_id.text or "")
-    child_launch_template_name = el.find("LaunchTemplateName")
-    if child_launch_template_name is not None:
-        out["launch_template_name"] = str(child_launch_template_name.text or "")
-    child_source_version = el.find("SourceVersion")
-    if child_source_version is not None:
-        out["source_version"] = str(child_source_version.text or "")
-    child_version_description = el.find("VersionDescription")
-    if child_version_description is not None:
-        out["version_description"] = str(child_version_description.text or "")
-    child_launch_template_data = el.find("LaunchTemplateData")
-    if child_launch_template_data is not None:
-        import capo_ec2.types.request_launch_template_data
-
-        out["launch_template_data"] = (
-            capo_ec2.types.request_launch_template_data.deserialize_ec2_query(
-                child_launch_template_data
-            )
-        )
-    child_resolve_alias = el.find("ResolveAlias")
-    if child_resolve_alias is not None:
-        out["resolve_alias"] = (child_resolve_alias.text or "").lower() == "true"
-    return out
 
 
 def redact_sensitive(value: CreateLaunchTemplateVersionRequest) -> dict[str, Any]:

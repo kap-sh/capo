@@ -17,10 +17,3 @@ class DescribeEndpointRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeEndpointRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeEndpointRequest:
-    out: DescribeEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("endpointType") is not None:
-        out["endpoint_type"] = data["endpointType"]
-    return out

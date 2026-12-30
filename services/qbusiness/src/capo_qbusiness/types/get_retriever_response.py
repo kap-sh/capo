@@ -41,51 +41,6 @@ class GetRetrieverResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRetrieverResponse) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    if "retriever_id" in value:
-        out["retrieverId"] = value["retriever_id"]
-    if "retriever_arn" in value:
-        out["retrieverArn"] = value["retriever_arn"]
-    if "type" in value:
-        import capo_qbusiness.types.retriever_type
-
-        out["type"] = capo_qbusiness.types.retriever_type.serialize_json(value["type"])
-    if "status" in value:
-        import capo_qbusiness.types.retriever_status
-
-        out["status"] = capo_qbusiness.types.retriever_status.serialize_json(
-            value["status"]
-        )
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "configuration" in value:
-        import capo_qbusiness.types.retriever_configuration
-
-        out["configuration"] = (
-            capo_qbusiness.types.retriever_configuration.serialize_json(
-                value["configuration"]
-            )
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "created_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["createdAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["updatedAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRetrieverResponse:
     out: GetRetrieverResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

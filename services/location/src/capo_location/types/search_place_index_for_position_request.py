@@ -40,29 +40,6 @@ def serialize_json(value: SearchPlaceIndexForPositionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SearchPlaceIndexForPositionRequest:
-    out: SearchPlaceIndexForPositionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("Position") is not None:
-        import capo_location.types.position
-
-        out["position"] = capo_location.types.position.deserialize_json(
-            data["Position"]
-        )
-    else:
-        out["position"] = []
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Language") is not None:
-        out["language"] = data["Language"]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    return out
-
-
 def redact_sensitive(value: SearchPlaceIndexForPositionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "position" in value:

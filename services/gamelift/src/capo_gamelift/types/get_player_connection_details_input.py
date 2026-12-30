@@ -30,19 +30,6 @@ def serialize_aws_json_1_1(value: GetPlayerConnectionDetailsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetPlayerConnectionDetailsInput:
-    out: GetPlayerConnectionDetailsInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameSessionId") is not None:
-        out["game_session_id"] = data["GameSessionId"]
-    if data.get("PlayerIds") is not None:
-        import capo_gamelift.types.player_id_list
-
-        out["player_ids"] = capo_gamelift.types.player_id_list.deserialize_aws_json_1_1(
-            data["PlayerIds"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetPlayerConnectionDetailsInput) -> dict:
     out: dict = {}
@@ -53,19 +40,6 @@ def serialize_cbor(value: GetPlayerConnectionDetailsInput) -> dict:
 
         out["PlayerIds"] = capo_gamelift.types.player_id_list.serialize_cbor(
             value["player_ids"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetPlayerConnectionDetailsInput:
-    out: GetPlayerConnectionDetailsInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameSessionId") is not None:
-        out["game_session_id"] = data["GameSessionId"]
-    if data.get("PlayerIds") is not None:
-        import capo_gamelift.types.player_id_list
-
-        out["player_ids"] = capo_gamelift.types.player_id_list.deserialize_cbor(
-            data["PlayerIds"]
         )
     return out
 

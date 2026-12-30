@@ -26,27 +26,3 @@ def serialize_json(value: InsightFeedbackEntity) -> dict:
     )
     out["Value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> InsightFeedbackEntity:
-    out: InsightFeedbackEntity = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_opensearch.types.insight_feedback_entity_type
-
-        out["type"] = (
-            capo_opensearch.types.insight_feedback_entity_type.deserialize_json(
-                data["Type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_opensearch.types.insight_feedback_entity_type.InsightFeedbackEntityType",
-            "",
-        )
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    return out

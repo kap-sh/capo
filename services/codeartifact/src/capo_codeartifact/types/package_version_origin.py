@@ -21,27 +21,6 @@ class PackageVersionOrigin(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageVersionOrigin) -> dict:
-    out: dict = {}
-    if "domain_entry_point" in value:
-        import capo_codeartifact.types.domain_entry_point
-
-        out["domainEntryPoint"] = (
-            capo_codeartifact.types.domain_entry_point.serialize_json(
-                value["domain_entry_point"]
-            )
-        )
-    if "origin_type" in value:
-        import capo_codeartifact.types.package_version_origin_type
-
-        out["originType"] = (
-            capo_codeartifact.types.package_version_origin_type.serialize_json(
-                value["origin_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PackageVersionOrigin:
     out: PackageVersionOrigin = {}  # type: ignore[typeddict-item]
     if data.get("domainEntryPoint") is not None:

@@ -19,20 +19,6 @@ class GetResourcePoliciesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourcePoliciesOutput) -> dict:
-    out: dict = {}
-    import capo_ssm_incidents.types.resource_policy_list
-
-    out["resourcePolicies"] = (
-        capo_ssm_incidents.types.resource_policy_list.serialize_json(
-            value["resource_policies"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetResourcePoliciesOutput:
     out: GetResourcePoliciesOutput = {}  # type: ignore[typeddict-item]
     if data.get("resourcePolicies") is not None:

@@ -45,26 +45,3 @@ def serialize_json(value: AzureProviderConfiguration) -> dict:
             value["azure_regions"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> AzureProviderConfiguration:
-    out: AzureProviderConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("AWSConfigConnectorArn") is not None:
-        out["aws_config_connector_arn"] = data["AWSConfigConnectorArn"]
-    if data.get("ScopeConfiguration") is not None:
-        import capo_securityhub.types.azure_scope_configuration
-
-        out["scope_configuration"] = (
-            capo_securityhub.types.azure_scope_configuration.deserialize_json(
-                data["ScopeConfiguration"]
-            )
-        )
-    if data.get("AzureRegions") is not None:
-        import capo_securityhub.types.azure_region_list
-
-        out["azure_regions"] = (
-            capo_securityhub.types.azure_region_list.deserialize_json(
-                data["AzureRegions"]
-            )
-        )
-    return out

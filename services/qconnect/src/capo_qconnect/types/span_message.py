@@ -24,23 +24,6 @@ class SpanMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpanMessage) -> dict:
-    out: dict = {}
-    out["messageId"] = value["message_id"]
-    out["participant"] = value["participant"]
-    import capo_qconnect.types._prelude.timestamp
-
-    out["timestamp"] = capo_qconnect.types._prelude.timestamp.serialize_json(
-        value["timestamp"]
-    )
-    import capo_qconnect.types.span_message_value_list
-
-    out["values"] = capo_qconnect.types.span_message_value_list.serialize_json(
-        value["values"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SpanMessage:
     out: SpanMessage = {}  # type: ignore[typeddict-item]
     if data.get("messageId") is not None:

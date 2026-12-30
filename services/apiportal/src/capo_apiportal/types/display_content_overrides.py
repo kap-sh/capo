@@ -29,14 +29,3 @@ def serialize_json(value: DisplayContentOverrides) -> dict:
     if "body" in value:
         out["body"] = value["body"]
     return out
-
-
-def deserialize_json(data: dict) -> DisplayContentOverrides:
-    out: DisplayContentOverrides = {}  # type: ignore[typeddict-item]
-    if data.get("operationName") is not None:
-        out["operation_name"] = data["operationName"]
-    if data.get("apiUrl") is not None:
-        out["api_url"] = data["apiUrl"]
-    if data.get("body") is not None:
-        out["body"] = data["body"]
-    return out

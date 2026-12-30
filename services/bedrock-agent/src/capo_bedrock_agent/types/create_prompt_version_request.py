@@ -36,20 +36,3 @@ def serialize_json(value: CreatePromptVersionRequest) -> dict:
 
         out["tags"] = capo_bedrock_agent.types.tags_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreatePromptVersionRequest:
-    out: CreatePromptVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("promptIdentifier") is not None:
-        out["prompt_identifier"] = data["promptIdentifier"]
-    else:
-        out["prompt_identifier"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_bedrock_agent.types.tags_map
-
-        out["tags"] = capo_bedrock_agent.types.tags_map.deserialize_json(data["tags"])
-    return out

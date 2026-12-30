@@ -26,24 +26,3 @@ def serialize_aws_json_1_1(value: DisableAddOnRequest) -> dict:
     )
     out["resourceName"] = value["resource_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DisableAddOnRequest:
-    out: DisableAddOnRequest = {}  # type: ignore[typeddict-item]
-    if data.get("addOnType") is not None:
-        import capo_lightsail.types.add_on_type
-
-        out["add_on_type"] = capo_lightsail.types.add_on_type.deserialize_aws_json_1_1(
-            data["addOnType"]
-        )
-    else:
-        import typing
-
-        out["add_on_type"] = typing.cast(
-            "capo_lightsail.types.add_on_type.AddOnType", ""
-        )
-    if data.get("resourceName") is not None:
-        out["resource_name"] = data["resourceName"]
-    else:
-        out["resource_name"] = ""
-    return out

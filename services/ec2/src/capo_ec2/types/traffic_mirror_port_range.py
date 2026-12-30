@@ -18,16 +18,6 @@ class TrafficMirrorPortRange(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TrafficMirrorPortRange, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "from_port" in value:
-        pairs.append((f"{key_prefix}FromPort", str(value["from_port"])))
-    if "to_port" in value:
-        pairs.append((f"{key_prefix}ToPort", str(value["to_port"])))
-
-
 def deserialize_ec2_query(el: Element) -> TrafficMirrorPortRange:
     out: TrafficMirrorPortRange = {}  # type: ignore[typeddict-item]
     child_from_port = el.find("fromPort")

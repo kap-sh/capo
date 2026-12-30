@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: ClearQuerySuggestionsRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ClearQuerySuggestionsRequest:
-    out: ClearQuerySuggestionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    return out

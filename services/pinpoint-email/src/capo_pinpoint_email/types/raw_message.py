@@ -22,16 +22,3 @@ def serialize_json(value: RawMessage) -> dict:
         value["data"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> RawMessage:
-    out: RawMessage = {}  # type: ignore[typeddict-item]
-    if data.get("Data") is not None:
-        import capo_pinpoint_email.types.raw_message_data
-
-        out["data"] = capo_pinpoint_email.types.raw_message_data.deserialize_json(
-            data["Data"]
-        )
-    else:
-        out["data"] = b""
-    return out

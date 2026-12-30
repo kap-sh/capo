@@ -25,26 +25,6 @@ class SearchSampleQueriesSearchResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchSampleQueriesSearchResult) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "sql" in value:
-        out["SQL"] = value["sql"]
-    out["Relevance"] = (
-        "NaN"
-        if value.get("relevance", 0) != value.get("relevance", 0)
-        else "Infinity"
-        if value.get("relevance", 0) == float("inf")
-        else "-Infinity"
-        if value.get("relevance", 0) == float("-inf")
-        else value.get("relevance", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SearchSampleQueriesSearchResult:
     out: SearchSampleQueriesSearchResult = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

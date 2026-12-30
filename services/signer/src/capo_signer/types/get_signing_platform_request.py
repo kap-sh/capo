@@ -17,12 +17,3 @@ class GetSigningPlatformRequest(TypedDict, closed=True):
 def serialize_json(value: GetSigningPlatformRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSigningPlatformRequest:
-    out: GetSigningPlatformRequest = {}  # type: ignore[typeddict-item]
-    if data.get("platformId") is not None:
-        out["platform_id"] = data["platformId"]
-    else:
-        out["platform_id"] = ""
-    return out

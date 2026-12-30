@@ -35,39 +35,6 @@ class ImprovementSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImprovementSummary) -> dict:
-    out: dict = {}
-    if "question_id" in value:
-        out["QuestionId"] = value["question_id"]
-    if "pillar_id" in value:
-        out["PillarId"] = value["pillar_id"]
-    if "question_title" in value:
-        out["QuestionTitle"] = value["question_title"]
-    if "risk" in value:
-        import capo_wellarchitected.types.risk
-
-        out["Risk"] = capo_wellarchitected.types.risk.serialize_json(value["risk"])
-    if "improvement_plan_url" in value:
-        out["ImprovementPlanUrl"] = value["improvement_plan_url"]
-    if "improvement_plans" in value:
-        import capo_wellarchitected.types.choice_improvement_plans
-
-        out["ImprovementPlans"] = (
-            capo_wellarchitected.types.choice_improvement_plans.serialize_json(
-                value["improvement_plans"]
-            )
-        )
-    if "jira_configuration" in value:
-        import capo_wellarchitected.types.jira_configuration
-
-        out["JiraConfiguration"] = (
-            capo_wellarchitected.types.jira_configuration.serialize_json(
-                value["jira_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImprovementSummary:
     out: ImprovementSummary = {}  # type: ignore[typeddict-item]
     if data.get("QuestionId") is not None:

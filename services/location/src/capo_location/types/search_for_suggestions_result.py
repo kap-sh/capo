@@ -25,28 +25,6 @@ class SearchForSuggestionsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchForSuggestionsResult) -> dict:
-    out: dict = {}
-    out["Text"] = value["text"]
-    if "place_id" in value:
-        out["PlaceId"] = value["place_id"]
-    if "categories" in value:
-        import capo_location.types.place_category_list
-
-        out["Categories"] = capo_location.types.place_category_list.serialize_json(
-            value["categories"]
-        )
-    if "supplemental_categories" in value:
-        import capo_location.types.place_supplemental_category_list
-
-        out["SupplementalCategories"] = (
-            capo_location.types.place_supplemental_category_list.serialize_json(
-                value["supplemental_categories"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SearchForSuggestionsResult:
     out: SearchForSuggestionsResult = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:

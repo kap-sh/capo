@@ -16,14 +16,3 @@ def serialize_json(value: ExportReadSetList) -> list:
     for item in value:
         out.append(capo_omics.types.export_read_set.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ExportReadSetList:
-    import capo_omics.types.export_read_set
-
-    out: ExportReadSetList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_omics.types.export_read_set.deserialize_json(item))
-    return out

@@ -26,22 +26,3 @@ def serialize_json(value: RevokePipelineEndpointConnectionsRequest) -> dict:
         value["endpoint_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> RevokePipelineEndpointConnectionsRequest:
-    out: RevokePipelineEndpointConnectionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PipelineArn") is not None:
-        out["pipeline_arn"] = data["PipelineArn"]
-    else:
-        out["pipeline_arn"] = ""
-    if data.get("EndpointIds") is not None:
-        import capo_osis.types.pipeline_endpoint_ids_list
-
-        out["endpoint_ids"] = (
-            capo_osis.types.pipeline_endpoint_ids_list.deserialize_json(
-                data["EndpointIds"]
-            )
-        )
-    else:
-        out["endpoint_ids"] = []
-    return out

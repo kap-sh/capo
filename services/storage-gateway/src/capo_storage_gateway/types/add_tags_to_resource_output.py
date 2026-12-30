@@ -14,13 +14,6 @@ class AddTagsToResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddTagsToResourceOutput) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AddTagsToResourceOutput:
     out: AddTagsToResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:

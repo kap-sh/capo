@@ -16,13 +16,6 @@ class CreateAIWorkloadConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAIWorkloadConfigResponse) -> dict:
-    out: dict = {}
-    if "ai_workload_config_arn" in value:
-        out["AIWorkloadConfigArn"] = value["ai_workload_config_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateAIWorkloadConfigResponse:
     out: CreateAIWorkloadConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("AIWorkloadConfigArn") is not None:

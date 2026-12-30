@@ -21,29 +21,6 @@ class GetOfferingStatusResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetOfferingStatusResult) -> dict:
-    out: dict = {}
-    if "current" in value:
-        import capo_device_farm.types.offering_status_map
-
-        out["current"] = (
-            capo_device_farm.types.offering_status_map.serialize_aws_json_1_1(
-                value["current"]
-            )
-        )
-    if "next_period" in value:
-        import capo_device_farm.types.offering_status_map
-
-        out["nextPeriod"] = (
-            capo_device_farm.types.offering_status_map.serialize_aws_json_1_1(
-                value["next_period"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetOfferingStatusResult:
     out: GetOfferingStatusResult = {}  # type: ignore[typeddict-item]
     if data.get("current") is not None:

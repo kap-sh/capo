@@ -63,35 +63,6 @@ def serialize_json(value: UpdatePipeSourceSelfManagedKafkaParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatePipeSourceSelfManagedKafkaParameters:
-    out: UpdatePipeSourceSelfManagedKafkaParameters = {}  # type: ignore[typeddict-item]
-    if data.get("BatchSize") is not None:
-        out["batch_size"] = data["BatchSize"]
-    if data.get("MaximumBatchingWindowInSeconds") is not None:
-        out["maximum_batching_window_in_seconds"] = data[
-            "MaximumBatchingWindowInSeconds"
-        ]
-    if data.get("Credentials") is not None:
-        import capo_pipes.types.self_managed_kafka_access_configuration_credentials
-
-        out["credentials"] = (
-            capo_pipes.types.self_managed_kafka_access_configuration_credentials.deserialize_json(
-                data["Credentials"]
-            )
-        )
-    if data.get("ServerRootCaCertificate") is not None:
-        out["server_root_ca_certificate"] = data["ServerRootCaCertificate"]
-    if data.get("Vpc") is not None:
-        import capo_pipes.types.self_managed_kafka_access_configuration_vpc
-
-        out["vpc"] = (
-            capo_pipes.types.self_managed_kafka_access_configuration_vpc.deserialize_json(
-                data["Vpc"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(
     value: UpdatePipeSourceSelfManagedKafkaParameters,
 ) -> dict[str, Any]:

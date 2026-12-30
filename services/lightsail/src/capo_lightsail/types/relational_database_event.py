@@ -23,29 +23,6 @@ class RelationalDatabaseEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RelationalDatabaseEvent) -> dict:
-    out: dict = {}
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    if "event_categories" in value:
-        import capo_lightsail.types.string_list
-
-        out["eventCategories"] = (
-            capo_lightsail.types.string_list.serialize_aws_json_1_1(
-                value["event_categories"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RelationalDatabaseEvent:
     out: RelationalDatabaseEvent = {}  # type: ignore[typeddict-item]
     if data.get("resource") is not None:

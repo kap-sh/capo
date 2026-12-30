@@ -25,21 +25,6 @@ class CreateRegistryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRegistryResponse) -> dict:
-    out: dict = {}
-    if "registry_arn" in value:
-        out["RegistryArn"] = value["registry_arn"]
-    if "registry_name" in value:
-        out["RegistryName"] = value["registry_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "tags" in value:
-        import capo_glue.types.tags_map
-
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateRegistryResponse:
     out: CreateRegistryResponse = {}  # type: ignore[typeddict-item]
     if data.get("RegistryArn") is not None:

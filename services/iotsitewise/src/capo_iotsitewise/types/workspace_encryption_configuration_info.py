@@ -17,18 +17,6 @@ class WorkspaceEncryptionConfigurationInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceEncryptionConfigurationInfo) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.encryption_type
-
-    out["encryptionType"] = capo_iotsitewise.types.encryption_type.serialize_json(
-        value["encryption_type"]
-    )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkspaceEncryptionConfigurationInfo:
     out: WorkspaceEncryptionConfigurationInfo = {}  # type: ignore[typeddict-item]
     if data.get("encryptionType") is not None:

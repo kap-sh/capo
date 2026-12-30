@@ -26,38 +26,6 @@ class ServiceRevisionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceRevisionSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    out["requestedTaskCount"] = value.get("requested_task_count", 0)
-    out["runningTaskCount"] = value.get("running_task_count", 0)
-    out["pendingTaskCount"] = value.get("pending_task_count", 0)
-    if "requested_test_traffic_weight" in value:
-        out["requestedTestTrafficWeight"] = (
-            "NaN"
-            if value["requested_test_traffic_weight"]
-            != value["requested_test_traffic_weight"]
-            else "Infinity"
-            if value["requested_test_traffic_weight"] == float("inf")
-            else "-Infinity"
-            if value["requested_test_traffic_weight"] == float("-inf")
-            else value["requested_test_traffic_weight"]
-        )
-    if "requested_production_traffic_weight" in value:
-        out["requestedProductionTrafficWeight"] = (
-            "NaN"
-            if value["requested_production_traffic_weight"]
-            != value["requested_production_traffic_weight"]
-            else "Infinity"
-            if value["requested_production_traffic_weight"] == float("inf")
-            else "-Infinity"
-            if value["requested_production_traffic_weight"] == float("-inf")
-            else value["requested_production_traffic_weight"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceRevisionSummary:
     out: ServiceRevisionSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

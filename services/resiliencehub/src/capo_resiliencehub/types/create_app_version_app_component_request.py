@@ -47,32 +47,3 @@ def serialize_json(value: CreateAppVersionAppComponentRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateAppVersionAppComponentRequest:
-    out: CreateAppVersionAppComponentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    else:
-        out["app_arn"] = ""
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("additionalInfo") is not None:
-        import capo_resiliencehub.types.additional_info_map
-
-        out["additional_info"] = (
-            capo_resiliencehub.types.additional_info_map.deserialize_json(
-                data["additionalInfo"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

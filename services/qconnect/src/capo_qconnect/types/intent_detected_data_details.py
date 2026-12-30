@@ -20,15 +20,6 @@ class IntentDetectedDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentDetectedDataDetails) -> dict:
-    out: dict = {}
-    out["intent"] = value["intent"]
-    out["intentId"] = value["intent_id"]
-    if "relevance_level" in value:
-        out["relevanceLevel"] = value["relevance_level"]
-    return out
-
-
 def deserialize_json(data: dict) -> IntentDetectedDataDetails:
     out: IntentDetectedDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("intent") is not None:

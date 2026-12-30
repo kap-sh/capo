@@ -25,22 +25,6 @@ class UpdateSchemaMappingOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSchemaMappingOutput) -> dict:
-    out: dict = {}
-    out["schemaName"] = value["schema_name"]
-    out["schemaArn"] = value["schema_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_entityresolution.types.schema_input_attributes
-
-    out["mappedInputFields"] = (
-        capo_entityresolution.types.schema_input_attributes.serialize_json(
-            value["mapped_input_fields"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSchemaMappingOutput:
     out: UpdateSchemaMappingOutput = {}  # type: ignore[typeddict-item]
     if data.get("schemaName") is not None:

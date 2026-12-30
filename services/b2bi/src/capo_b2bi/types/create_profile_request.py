@@ -50,41 +50,6 @@ def serialize_aws_json_1_0(value: CreateProfileRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateProfileRequest:
-    out: CreateProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("email") is not None:
-        out["email"] = data["email"]
-    if data.get("phone") is not None:
-        out["phone"] = data["phone"]
-    else:
-        out["phone"] = ""
-    if data.get("businessName") is not None:
-        out["business_name"] = data["businessName"]
-    else:
-        out["business_name"] = ""
-    if data.get("logging") is not None:
-        import capo_b2bi.types.logging
-
-        out["logging"] = capo_b2bi.types.logging.deserialize_aws_json_1_0(
-            data["logging"]
-        )
-    else:
-        import typing
-
-        out["logging"] = typing.cast("capo_b2bi.types.logging.Logging", "")
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_b2bi.types.tag_list
-
-        out["tags"] = capo_b2bi.types.tag_list.deserialize_aws_json_1_0(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:

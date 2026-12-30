@@ -18,14 +18,6 @@ class CoinbaseCdpTokenResponseOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoinbaseCdpTokenResponseOutput) -> dict:
-    out: dict = {}
-    out["bearerToken"] = value["bearer_token"]
-    if "wallet_auth_token" in value:
-        out["walletAuthToken"] = value["wallet_auth_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> CoinbaseCdpTokenResponseOutput:
     out: CoinbaseCdpTokenResponseOutput = {}  # type: ignore[typeddict-item]
     if data.get("bearerToken") is not None:

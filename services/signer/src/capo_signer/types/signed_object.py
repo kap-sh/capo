@@ -14,15 +14,6 @@ class SignedObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignedObject) -> dict:
-    out: dict = {}
-    if "s3" in value:
-        import capo_signer.types.s3_signed_object
-
-        out["s3"] = capo_signer.types.s3_signed_object.serialize_json(value["s3"])
-    return out
-
-
 def deserialize_json(data: dict) -> SignedObject:
     out: SignedObject = {}  # type: ignore[typeddict-item]
     if data.get("s3") is not None:

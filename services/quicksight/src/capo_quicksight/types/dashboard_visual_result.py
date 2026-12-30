@@ -39,27 +39,6 @@ class DashboardVisualResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardVisualResult) -> dict:
-    out: dict = {}
-    if "dashboard_id" in value:
-        out["DashboardId"] = value["dashboard_id"]
-    if "dashboard_name" in value:
-        out["DashboardName"] = value["dashboard_name"]
-    if "sheet_id" in value:
-        out["SheetId"] = value["sheet_id"]
-    if "sheet_name" in value:
-        out["SheetName"] = value["sheet_name"]
-    if "visual_id" in value:
-        out["VisualId"] = value["visual_id"]
-    if "visual_title" in value:
-        out["VisualTitle"] = value["visual_title"]
-    if "visual_subtitle" in value:
-        out["VisualSubtitle"] = value["visual_subtitle"]
-    if "dashboard_url" in value:
-        out["DashboardUrl"] = value["dashboard_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> DashboardVisualResult:
     out: DashboardVisualResult = {}  # type: ignore[typeddict-item]
     if data.get("DashboardId") is not None:

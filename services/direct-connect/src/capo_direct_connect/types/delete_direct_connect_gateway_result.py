@@ -16,19 +16,6 @@ class DeleteDirectConnectGatewayResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDirectConnectGatewayResult) -> dict:
-    out: dict = {}
-    if "direct_connect_gateway" in value:
-        import capo_direct_connect.types.direct_connect_gateway
-
-        out["directConnectGateway"] = (
-            capo_direct_connect.types.direct_connect_gateway.serialize_aws_json_1_1(
-                value["direct_connect_gateway"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteDirectConnectGatewayResult:
     out: DeleteDirectConnectGatewayResult = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGateway") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteDirectConnectGatewayResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteDirectConnectGatewayResult) -> dict:
-    out: dict = {}
-    if "direct_connect_gateway" in value:
-        import capo_direct_connect.types.direct_connect_gateway
-
-        out["directConnectGateway"] = (
-            capo_direct_connect.types.direct_connect_gateway.serialize_cbor(
-                value["direct_connect_gateway"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteDirectConnectGatewayResult:
     out: DeleteDirectConnectGatewayResult = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGateway") is not None:

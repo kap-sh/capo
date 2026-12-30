@@ -27,16 +27,3 @@ def serialize_json(value: UpdatedDiscoveryConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatedDiscoveryConfiguration:
-    out: UpdatedDiscoveryConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("authorizerConfiguration") is not None:
-        import capo_agent_registry_control.types.updated_authorizer_configuration
-
-        out["authorizer_configuration"] = (
-            capo_agent_registry_control.types.updated_authorizer_configuration.deserialize_json(
-                data["authorizerConfiguration"]
-            )
-        )
-    return out

@@ -18,14 +18,3 @@ def serialize_json(value: __listOfSuppressDataIdentifier) -> list:
     for item in value:
         out.append(capo_macie2.types.suppress_data_identifier.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfSuppressDataIdentifier:
-    import capo_macie2.types.suppress_data_identifier
-
-    out: __listOfSuppressDataIdentifier = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_macie2.types.suppress_data_identifier.deserialize_json(item))
-    return out

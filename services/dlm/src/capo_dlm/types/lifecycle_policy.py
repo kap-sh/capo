@@ -50,57 +50,6 @@ class LifecyclePolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicy) -> dict:
-    out: dict = {}
-    if "policy_id" in value:
-        out["PolicyId"] = value["policy_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "state" in value:
-        import capo_dlm.types.gettable_policy_state_values
-
-        out["State"] = capo_dlm.types.gettable_policy_state_values.serialize_json(
-            value["state"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "execution_role_arn" in value:
-        out["ExecutionRoleArn"] = value["execution_role_arn"]
-    if "date_created" in value:
-        import capo_dlm.types.timestamp
-
-        out["DateCreated"] = capo_dlm.types.timestamp.serialize_json(
-            value["date_created"]
-        )
-    if "date_modified" in value:
-        import capo_dlm.types.timestamp
-
-        out["DateModified"] = capo_dlm.types.timestamp.serialize_json(
-            value["date_modified"]
-        )
-    if "policy_details" in value:
-        import capo_dlm.types.policy_details
-
-        out["PolicyDetails"] = capo_dlm.types.policy_details.serialize_json(
-            value["policy_details"]
-        )
-    if "tags" in value:
-        import capo_dlm.types.tag_map
-
-        out["Tags"] = capo_dlm.types.tag_map.serialize_json(value["tags"])
-    if "policy_arn" in value:
-        out["PolicyArn"] = value["policy_arn"]
-    if "default_policy" in value:
-        out["DefaultPolicy"] = value["default_policy"]
-    if "policy_class" in value:
-        import capo_dlm.types.policy_class_values
-
-        out["PolicyClass"] = capo_dlm.types.policy_class_values.serialize_json(
-            value["policy_class"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LifecyclePolicy:
     out: LifecyclePolicy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:

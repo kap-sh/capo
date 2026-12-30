@@ -48,28 +48,3 @@ def serialize_aws_json_1_1(value: UpdateNotebookInstanceLifecycleConfigInput) ->
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateNotebookInstanceLifecycleConfigInput:
-    out: UpdateNotebookInstanceLifecycleConfigInput = {}  # type: ignore[typeddict-item]
-    if data.get("NotebookInstanceLifecycleConfigName") is not None:
-        out["notebook_instance_lifecycle_config_name"] = data[
-            "NotebookInstanceLifecycleConfigName"
-        ]
-    if data.get("OnCreate") is not None:
-        import capo_sagemaker.types.notebook_instance_lifecycle_config_list
-
-        out["on_create"] = (
-            capo_sagemaker.types.notebook_instance_lifecycle_config_list.deserialize_aws_json_1_1(
-                data["OnCreate"]
-            )
-        )
-    if data.get("OnStart") is not None:
-        import capo_sagemaker.types.notebook_instance_lifecycle_config_list
-
-        out["on_start"] = (
-            capo_sagemaker.types.notebook_instance_lifecycle_config_list.deserialize_aws_json_1_1(
-                data["OnStart"]
-            )
-        )
-    return out

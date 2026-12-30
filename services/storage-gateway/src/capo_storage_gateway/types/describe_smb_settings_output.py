@@ -41,51 +41,6 @@ class DescribeSMBSettingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSMBSettingsOutput) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "active_directory_status" in value:
-        import capo_storage_gateway.types.active_directory_status
-
-        out["ActiveDirectoryStatus"] = (
-            capo_storage_gateway.types.active_directory_status.serialize_aws_json_1_1(
-                value["active_directory_status"]
-            )
-        )
-    if "smb_guest_password_set" in value:
-        out["SMBGuestPasswordSet"] = value["smb_guest_password_set"]
-    if "smb_security_strategy" in value:
-        import capo_storage_gateway.types.smb_security_strategy
-
-        out["SMBSecurityStrategy"] = (
-            capo_storage_gateway.types.smb_security_strategy.serialize_aws_json_1_1(
-                value["smb_security_strategy"]
-            )
-        )
-    if "file_shares_visible" in value:
-        out["FileSharesVisible"] = value["file_shares_visible"]
-    if "smb_local_groups" in value:
-        import capo_storage_gateway.types.smb_local_groups
-
-        out["SMBLocalGroups"] = (
-            capo_storage_gateway.types.smb_local_groups.serialize_aws_json_1_1(
-                value["smb_local_groups"]
-            )
-        )
-    if "smb_ldaps_settings" in value:
-        import capo_storage_gateway.types.smb_ldaps_settings
-
-        out["SMBLdapsSettings"] = (
-            capo_storage_gateway.types.smb_ldaps_settings.serialize_aws_json_1_1(
-                value["smb_ldaps_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeSMBSettingsOutput:
     out: DescribeSMBSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:

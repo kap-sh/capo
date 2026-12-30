@@ -16,13 +16,6 @@ class PermissionsErrorContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionsErrorContext) -> dict:
-    out: dict = {}
-    if "missing_permission" in value:
-        out["MissingPermission"] = value["missing_permission"]
-    return out
-
-
 def deserialize_json(data: dict) -> PermissionsErrorContext:
     out: PermissionsErrorContext = {}  # type: ignore[typeddict-item]
     if data.get("MissingPermission") is not None:

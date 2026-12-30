@@ -15,19 +15,6 @@ class DimensionalPriceRate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DimensionalPriceRate) -> dict:
-    out: dict = {}
-    if "dimension" in value:
-        out["dimension"] = value["dimension"]
-    if "price" in value:
-        out["price"] = value["price"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "unit" in value:
-        out["unit"] = value["unit"]
-    return out
-
-
 def deserialize_json(data: dict) -> DimensionalPriceRate:
     out: DimensionalPriceRate = {}  # type: ignore[typeddict-item]
     if data.get("dimension") is not None:

@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: BatchGetFinancialRecordRequest) -> dict:
         value["keys"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> BatchGetFinancialRecordRequest:
-    out: BatchGetFinancialRecordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("keys") is not None:
-        import capo_payments.types.financial_record_key_list
-
-        out["keys"] = (
-            capo_payments.types.financial_record_key_list.deserialize_aws_json_1_0(
-                data["keys"]
-            )
-        )
-    else:
-        out["keys"] = []
-    return out

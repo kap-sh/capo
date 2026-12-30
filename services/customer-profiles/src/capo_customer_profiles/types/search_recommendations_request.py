@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_customer_profiles.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_customer_profiles.types.candidate_id_list
     import capo_customer_profiles.types.key_values_list
@@ -96,71 +94,6 @@ def serialize_json(value: SearchRecommendationsRequest) -> dict:
         )
     if "max_recommendations" in value:
         out["MaxRecommendations"] = value["max_recommendations"]
-    return out
-
-
-def deserialize_json(data: dict) -> SearchRecommendationsRequest:
-    out: SearchRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("KeyName") is not None:
-        out["key_name"] = data["KeyName"]
-    else:
-        out["key_name"] = ""
-    if data.get("KeyValues") is not None:
-        import capo_customer_profiles.types.key_values_list
-
-        out["key_values"] = (
-            capo_customer_profiles.types.key_values_list.deserialize_json(
-                data["KeyValues"]
-            )
-        )
-    else:
-        out["key_values"] = []
-    if data.get("Recommender") is not None:
-        import capo_customer_profiles.types.recommender
-
-        out["recommender"] = capo_customer_profiles.types.recommender.deserialize_json(
-            data["Recommender"]
-        )
-    else:
-        raise DeserializationError("SearchRecommendationsRequest.recommender required")
-    if data.get("CandidateIds") is not None:
-        import capo_customer_profiles.types.candidate_id_list
-
-        out["candidate_ids"] = (
-            capo_customer_profiles.types.candidate_id_list.deserialize_json(
-                data["CandidateIds"]
-            )
-        )
-    if data.get("Context") is not None:
-        import capo_customer_profiles.types.recommender_context
-
-        out["context"] = (
-            capo_customer_profiles.types.recommender_context.deserialize_json(
-                data["Context"]
-            )
-        )
-    if data.get("Diversity") is not None:
-        import capo_customer_profiles.types.recommendation_diversity_config
-
-        out["diversity"] = (
-            capo_customer_profiles.types.recommendation_diversity_config.deserialize_json(
-                data["Diversity"]
-            )
-        )
-    if data.get("Metadata") is not None:
-        import capo_customer_profiles.types.recommendation_metadata
-
-        out["metadata"] = (
-            capo_customer_profiles.types.recommendation_metadata.deserialize_json(
-                data["Metadata"]
-            )
-        )
-    if data.get("MaxRecommendations") is not None:
-        out["max_recommendations"] = data["MaxRecommendations"]
     return out
 
 

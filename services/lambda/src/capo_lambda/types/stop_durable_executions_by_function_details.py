@@ -37,34 +37,6 @@ class StopDurableExecutionsByFunctionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopDurableExecutionsByFunctionDetails) -> dict:
-    out: dict = {}
-    if "qualifier" in value:
-        out["Qualifier"] = value["qualifier"]
-    if "execution_statuses" in value:
-        import capo_lambda.types.stop_durable_executions_by_function_status_filter_list
-
-        out["ExecutionStatuses"] = (
-            capo_lambda.types.stop_durable_executions_by_function_status_filter_list.serialize_json(
-                value["execution_statuses"]
-            )
-        )
-    if "started_before" in value:
-        import capo_lambda.types.execution_timestamp
-
-        out["StartedBefore"] = capo_lambda.types.execution_timestamp.serialize_json(
-            value["started_before"]
-        )
-    out["DryRun"] = value.get("dry_run", False)
-    out["ApproximateExecutionsToStopCount"] = value.get(
-        "approximate_executions_to_stop_count", 0
-    )
-    out["StoppedExecutionCount"] = value.get("stopped_execution_count", 0)
-    if "stop_reason" in value:
-        out["StopReason"] = value["stop_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> StopDurableExecutionsByFunctionDetails:
     out: StopDurableExecutionsByFunctionDetails = {}  # type: ignore[typeddict-item]
     if data.get("Qualifier") is not None:

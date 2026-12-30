@@ -26,20 +26,3 @@ def serialize_json(value: AcceptedAssetScope) -> dict:
         value["filter_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> AcceptedAssetScope:
-    out: AcceptedAssetScope = {}  # type: ignore[typeddict-item]
-    if data.get("assetId") is not None:
-        out["asset_id"] = data["assetId"]
-    else:
-        out["asset_id"] = ""
-    if data.get("filterIds") is not None:
-        import capo_datazone.types.filter_ids
-
-        out["filter_ids"] = capo_datazone.types.filter_ids.deserialize_json(
-            data["filterIds"]
-        )
-    else:
-        out["filter_ids"] = []
-    return out

@@ -47,45 +47,6 @@ class FleetDeployment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FleetDeployment) -> dict:
-    out: dict = {}
-    if "deployment_id" in value:
-        out["DeploymentId"] = value["deployment_id"]
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "game_server_binary_arn" in value:
-        out["GameServerBinaryArn"] = value["game_server_binary_arn"]
-    if "rollback_game_server_binary_arn" in value:
-        out["RollbackGameServerBinaryArn"] = value["rollback_game_server_binary_arn"]
-    if "per_instance_binary_arn" in value:
-        out["PerInstanceBinaryArn"] = value["per_instance_binary_arn"]
-    if "rollback_per_instance_binary_arn" in value:
-        out["RollbackPerInstanceBinaryArn"] = value["rollback_per_instance_binary_arn"]
-    if "deployment_status" in value:
-        import capo_gamelift.types.deployment_status
-
-        out["DeploymentStatus"] = (
-            capo_gamelift.types.deployment_status.serialize_aws_json_1_1(
-                value["deployment_status"]
-            )
-        )
-    if "deployment_configuration" in value:
-        import capo_gamelift.types.deployment_configuration
-
-        out["DeploymentConfiguration"] = (
-            capo_gamelift.types.deployment_configuration.serialize_aws_json_1_1(
-                value["deployment_configuration"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FleetDeployment:
     out: FleetDeployment = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentId") is not None:
@@ -126,43 +87,6 @@ def deserialize_aws_json_1_1(data: dict) -> FleetDeployment:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FleetDeployment) -> dict:
-    out: dict = {}
-    if "deployment_id" in value:
-        out["DeploymentId"] = value["deployment_id"]
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "game_server_binary_arn" in value:
-        out["GameServerBinaryArn"] = value["game_server_binary_arn"]
-    if "rollback_game_server_binary_arn" in value:
-        out["RollbackGameServerBinaryArn"] = value["rollback_game_server_binary_arn"]
-    if "per_instance_binary_arn" in value:
-        out["PerInstanceBinaryArn"] = value["per_instance_binary_arn"]
-    if "rollback_per_instance_binary_arn" in value:
-        out["RollbackPerInstanceBinaryArn"] = value["rollback_per_instance_binary_arn"]
-    if "deployment_status" in value:
-        import capo_gamelift.types.deployment_status
-
-        out["DeploymentStatus"] = capo_gamelift.types.deployment_status.serialize_cbor(
-            value["deployment_status"]
-        )
-    if "deployment_configuration" in value:
-        import capo_gamelift.types.deployment_configuration
-
-        out["DeploymentConfiguration"] = (
-            capo_gamelift.types.deployment_configuration.serialize_cbor(
-                value["deployment_configuration"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> FleetDeployment:
     out: FleetDeployment = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentId") is not None:

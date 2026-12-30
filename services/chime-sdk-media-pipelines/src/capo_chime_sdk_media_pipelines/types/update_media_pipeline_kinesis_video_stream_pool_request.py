@@ -30,20 +30,3 @@ def serialize_json(value: UpdateMediaPipelineKinesisVideoStreamPoolRequest) -> d
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMediaPipelineKinesisVideoStreamPoolRequest:
-    out: UpdateMediaPipelineKinesisVideoStreamPoolRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("StreamConfiguration") is not None:
-        import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration_update
-
-        out["stream_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration_update.deserialize_json(
-                data["StreamConfiguration"]
-            )
-        )
-    return out

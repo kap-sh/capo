@@ -8,11 +8,6 @@ class PutPortfolioPreferencesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutPortfolioPreferencesResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PutPortfolioPreferencesResponse:
     out: PutPortfolioPreferencesResponse = {}  # type: ignore[typeddict-item]
     return out

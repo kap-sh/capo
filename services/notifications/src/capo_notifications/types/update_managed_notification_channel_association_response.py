@@ -8,11 +8,6 @@ class UpdateManagedNotificationChannelAssociationResponse(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateManagedNotificationChannelAssociationResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateManagedNotificationChannelAssociationResponse:
     out: UpdateManagedNotificationChannelAssociationResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_forecast.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_forecast.types.arn
     import capo_forecast.types.boolean
@@ -72,53 +70,6 @@ def serialize_aws_json_1_1(value: CreateExplainabilityRequest) -> dict:
         import capo_forecast.types.tags
 
         out["Tags"] = capo_forecast.types.tags.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateExplainabilityRequest:
-    out: CreateExplainabilityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ExplainabilityName") is not None:
-        out["explainability_name"] = data["ExplainabilityName"]
-    else:
-        out["explainability_name"] = ""
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("ExplainabilityConfig") is not None:
-        import capo_forecast.types.explainability_config
-
-        out["explainability_config"] = (
-            capo_forecast.types.explainability_config.deserialize_aws_json_1_1(
-                data["ExplainabilityConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateExplainabilityRequest.explainability_config required"
-        )
-    if data.get("DataSource") is not None:
-        import capo_forecast.types.data_source
-
-        out["data_source"] = capo_forecast.types.data_source.deserialize_aws_json_1_1(
-            data["DataSource"]
-        )
-    if data.get("Schema") is not None:
-        import capo_forecast.types.schema
-
-        out["schema"] = capo_forecast.types.schema.deserialize_aws_json_1_1(
-            data["Schema"]
-        )
-    if data.get("EnableVisualization") is not None:
-        out["enable_visualization"] = data["EnableVisualization"]
-    if data.get("StartDateTime") is not None:
-        out["start_date_time"] = data["StartDateTime"]
-    if data.get("EndDateTime") is not None:
-        out["end_date_time"] = data["EndDateTime"]
-    if data.get("Tags") is not None:
-        import capo_forecast.types.tags
-
-        out["tags"] = capo_forecast.types.tags.deserialize_aws_json_1_1(data["Tags"])
     return out
 
 

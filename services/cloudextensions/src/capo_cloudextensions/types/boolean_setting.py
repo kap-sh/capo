@@ -9,13 +9,6 @@ class BooleanSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BooleanSetting) -> dict:
-    out: dict = {}
-    if "default" in value:
-        out["default"] = value["default"]
-    return out
-
-
 def deserialize_json(data: dict) -> BooleanSetting:
     out: BooleanSetting = {}  # type: ignore[typeddict-item]
     if data.get("default") is not None:

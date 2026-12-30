@@ -12,12 +12,3 @@ class AcceptShareRequest(TypedDict, closed=True):
 def serialize_json(value: AcceptShareRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> AcceptShareRequest:
-    out: AcceptShareRequest = {}  # type: ignore[typeddict-item]
-    if data.get("shareId") is not None:
-        out["share_id"] = data["shareId"]
-    else:
-        out["share_id"] = ""
-    return out

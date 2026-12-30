@@ -30,18 +30,3 @@ class ListThingGroupsRequest(TypedDict, closed=True):
 def serialize_json(value: ListThingGroupsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListThingGroupsRequest:
-    out: ListThingGroupsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("parentGroup") is not None:
-        out["parent_group"] = data["parentGroup"]
-    if data.get("namePrefixFilter") is not None:
-        out["name_prefix_filter"] = data["namePrefixFilter"]
-    if data.get("recursive") is not None:
-        out["recursive"] = data["recursive"]
-    return out

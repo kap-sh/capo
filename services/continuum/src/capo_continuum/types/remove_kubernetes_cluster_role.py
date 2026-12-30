@@ -11,8 +11,3 @@ class RemoveKubernetesClusterRole(TypedDict, closed=True):
 def serialize_json(value: RemoveKubernetesClusterRole) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> RemoveKubernetesClusterRole:
-    out: RemoveKubernetesClusterRole = {}  # type: ignore[typeddict-item]
-    return out

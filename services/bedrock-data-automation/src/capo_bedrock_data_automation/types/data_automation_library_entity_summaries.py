@@ -11,19 +11,6 @@ DataAutomationLibraryEntitySummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAutomationLibraryEntitySummaries) -> list:
-    import capo_bedrock_data_automation.types.data_automation_library_entity_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_data_automation.types.data_automation_library_entity_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DataAutomationLibraryEntitySummaries:
     import capo_bedrock_data_automation.types.data_automation_library_entity_summary
 

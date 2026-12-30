@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.resource_type
     import capo_ec2.types.tag_list
@@ -37,20 +35,3 @@ def serialize_ec2_query(
         capo_ec2.types.tag_list.serialize_ec2_query(
             value["tags"], pairs, f"{key_prefix}Tag"
         )
-
-
-def deserialize_ec2_query(el: Element) -> LaunchTemplateTagSpecificationRequest:
-    out: LaunchTemplateTagSpecificationRequest = {}  # type: ignore[typeddict-item]
-    child_resource_type = el.find("ResourceType")
-    if child_resource_type is not None:
-        import capo_ec2.types.resource_type
-
-        out["resource_type"] = capo_ec2.types.resource_type.deserialize_ec2_query(
-            child_resource_type
-        )
-    child_tags = el.find("Tag")
-    if child_tags is not None:
-        import capo_ec2.types.tag_list
-
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
-    return out

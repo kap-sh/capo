@@ -18,12 +18,3 @@ def serialize_json(value: DeleteSinkInput) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSinkInput:
-    out: DeleteSinkInput = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    return out

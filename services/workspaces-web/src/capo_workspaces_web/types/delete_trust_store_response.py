@@ -8,11 +8,6 @@ class DeleteTrustStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTrustStoreResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteTrustStoreResponse:
     out: DeleteTrustStoreResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -8,11 +8,6 @@ class StartViewerSessionRevocationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartViewerSessionRevocationResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> StartViewerSessionRevocationResponse:
     out: StartViewerSessionRevocationResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -21,20 +21,6 @@ class ListOriginationNumbersResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListOriginationNumbersResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "phone_numbers" in value:
-        import capo_sns.types.phone_number_information_list
-
-        capo_sns.types.phone_number_information_list.serialize_query(
-            value["phone_numbers"], pairs, f"{key_prefix}PhoneNumbers"
-        )
-
-
 def deserialize_query(el: Element) -> ListOriginationNumbersResult:
     out: ListOriginationNumbersResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("NextToken")

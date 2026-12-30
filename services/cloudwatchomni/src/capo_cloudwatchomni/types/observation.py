@@ -53,59 +53,6 @@ class Observation(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Observation) -> dict:
-    out: dict = {}
-    out["observationId"] = value["observation_id"]
-    out["accountId"] = value["account_id"]
-    out["title"] = value["title"]
-    out["summary"] = value["summary"]
-    import capo_cloudwatchomni.types.observation_severity
-
-    out["severity"] = capo_cloudwatchomni.types.observation_severity.serialize_cbor(
-        value["severity"]
-    )
-    import capo_cloudwatchomni.types.observation_status
-
-    out["status"] = capo_cloudwatchomni.types.observation_status.serialize_cbor(
-        value["status"]
-    )
-    out["reasoning"] = value["reasoning"]
-    import capo_cloudwatchomni.types.observation_anomaly_list
-
-    out["anomalies"] = (
-        capo_cloudwatchomni.types.observation_anomaly_list.serialize_cbor(
-            value["anomalies"]
-        )
-    )
-    if "affected_nodes" in value:
-        import capo_cloudwatchomni.types.observation_node_list
-
-        out["affectedNodes"] = (
-            capo_cloudwatchomni.types.observation_node_list.serialize_cbor(
-                value["affected_nodes"]
-            )
-        )
-    if "related_changes" in value:
-        import capo_cloudwatchomni.types.related_change_list
-
-        out["relatedChanges"] = (
-            capo_cloudwatchomni.types.related_change_list.serialize_cbor(
-                value["related_changes"]
-            )
-        )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Observation:
     out: Observation = {}  # type: ignore[typeddict-item]
     if data.get("observationId") is not None:

@@ -26,22 +26,3 @@ def serialize_aws_json_1_1(value: TestAlarmRequest) -> dict:
         value["state"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TestAlarmRequest:
-    out: TestAlarmRequest = {}  # type: ignore[typeddict-item]
-    if data.get("alarmName") is not None:
-        out["alarm_name"] = data["alarmName"]
-    else:
-        out["alarm_name"] = ""
-    if data.get("state") is not None:
-        import capo_lightsail.types.alarm_state
-
-        out["state"] = capo_lightsail.types.alarm_state.deserialize_aws_json_1_1(
-            data["state"]
-        )
-    else:
-        import typing
-
-        out["state"] = typing.cast("capo_lightsail.types.alarm_state.AlarmState", "")
-    return out

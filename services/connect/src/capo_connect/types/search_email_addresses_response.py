@@ -24,21 +24,6 @@ class SearchEmailAddressesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchEmailAddressesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "email_addresses" in value:
-        import capo_connect.types.email_address_list
-
-        out["EmailAddresses"] = capo_connect.types.email_address_list.serialize_json(
-            value["email_addresses"]
-        )
-    if "approximate_total_count" in value:
-        out["ApproximateTotalCount"] = value["approximate_total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchEmailAddressesResponse:
     out: SearchEmailAddressesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

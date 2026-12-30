@@ -20,22 +20,6 @@ class ApplicationSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationSettingsResponse) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.application_settings_status_enum
-
-    out["Status"] = (
-        capo_workspaces.types.application_settings_status_enum.serialize_aws_json_1_1(
-            value["status"]
-        )
-    )
-    if "settings_group" in value:
-        out["SettingsGroup"] = value["settings_group"]
-    if "s3_bucket_name" in value:
-        out["S3BucketName"] = value["s3_bucket_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ApplicationSettingsResponse:
     out: ApplicationSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
@@ -61,22 +45,6 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationSettingsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ApplicationSettingsResponse) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.application_settings_status_enum
-
-    out["Status"] = (
-        capo_workspaces.types.application_settings_status_enum.serialize_cbor(
-            value["status"]
-        )
-    )
-    if "settings_group" in value:
-        out["SettingsGroup"] = value["settings_group"]
-    if "s3_bucket_name" in value:
-        out["S3BucketName"] = value["s3_bucket_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ApplicationSettingsResponse:
     out: ApplicationSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

@@ -16,17 +16,6 @@ class StartScanJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartScanJobOutput) -> dict:
-    out: dict = {}
-    import capo_backup.types._prelude.timestamp
-
-    out["CreationDate"] = capo_backup.types._prelude.timestamp.serialize_json(
-        value["creation_date"]
-    )
-    out["ScanJobId"] = value["scan_job_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartScanJobOutput:
     out: StartScanJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("CreationDate") is not None:

@@ -9,13 +9,6 @@ class PolicyDeletedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyDeletedMetadata) -> dict:
-    out: dict = {}
-    if "affected_service_count" in value:
-        out["affectedServiceCount"] = value["affected_service_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyDeletedMetadata:
     out: PolicyDeletedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("affectedServiceCount") is not None:

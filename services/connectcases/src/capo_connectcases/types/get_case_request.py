@@ -38,28 +38,3 @@ def serialize_json(value: GetCaseRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> GetCaseRequest:
-    out: GetCaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    else:
-        out["case_id"] = ""
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("fields") is not None:
-        import capo_connectcases.types.field_identifier_list
-
-        out["fields"] = capo_connectcases.types.field_identifier_list.deserialize_json(
-            data["fields"]
-        )
-    else:
-        out["fields"] = []
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("identifierType") is not None:
-        out["identifier_type"] = data["identifierType"]
-    return out

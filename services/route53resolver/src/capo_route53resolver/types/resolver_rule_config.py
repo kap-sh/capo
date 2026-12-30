@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: ResolverRuleConfig) -> dict:
     if "resolver_endpoint_id" in value:
         out["ResolverEndpointId"] = value["resolver_endpoint_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ResolverRuleConfig:
-    out: ResolverRuleConfig = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("TargetIps") is not None:
-        import capo_route53resolver.types.target_list
-
-        out["target_ips"] = (
-            capo_route53resolver.types.target_list.deserialize_aws_json_1_1(
-                data["TargetIps"]
-            )
-        )
-    if data.get("ResolverEndpointId") is not None:
-        out["resolver_endpoint_id"] = data["ResolverEndpointId"]
-    return out

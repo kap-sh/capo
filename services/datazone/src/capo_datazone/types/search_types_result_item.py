@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_datazone.errors import DeserializationError, SerializationError
+from capo_datazone.errors import DeserializationError
 from capo_datazone.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -36,39 +36,6 @@ SearchTypesResultItem: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchTypesResultItem) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"SearchTypesResultItem: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "assetTypeItem" in value:
-        import capo_datazone.types.asset_type_item
-
-        return {
-            "assetTypeItem": capo_datazone.types.asset_type_item.serialize_json(
-                value["assetTypeItem"]
-            )
-        }
-    elif "formTypeItem" in value:
-        import capo_datazone.types.form_type_data
-
-        return {
-            "formTypeItem": capo_datazone.types.form_type_data.serialize_json(
-                value["formTypeItem"]
-            )
-        }
-    elif "lineageNodeTypeItem" in value:
-        import capo_datazone.types.lineage_node_type_item
-
-        return {
-            "lineageNodeTypeItem": capo_datazone.types.lineage_node_type_item.serialize_json(
-                value["lineageNodeTypeItem"]
-            )
-        }
-    else:
-        raise SerializationError("SearchTypesResultItem: no variant present")
-
-
 def deserialize_json(data: dict) -> SearchTypesResultItem:
     if data.get("assetTypeItem") is not None:
         import capo_datazone.types.asset_type_item

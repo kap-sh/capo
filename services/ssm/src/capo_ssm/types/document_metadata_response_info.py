@@ -16,19 +16,6 @@ class DocumentMetadataResponseInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentMetadataResponseInfo) -> dict:
-    out: dict = {}
-    if "reviewer_response" in value:
-        import capo_ssm.types.document_reviewer_response_list
-
-        out["ReviewerResponse"] = (
-            capo_ssm.types.document_reviewer_response_list.serialize_aws_json_1_1(
-                value["reviewer_response"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DocumentMetadataResponseInfo:
     out: DocumentMetadataResponseInfo = {}  # type: ignore[typeddict-item]
     if data.get("ReviewerResponse") is not None:

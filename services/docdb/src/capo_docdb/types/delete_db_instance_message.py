@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_docdb._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_docdb.types.string
 
@@ -24,11 +22,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}DBInstanceIdentifier", str(value["db_instance_identifier"]))
         )
-
-
-def deserialize_query(el: Element) -> DeleteDBInstanceMessage:
-    out: DeleteDBInstanceMessage = {}  # type: ignore[typeddict-item]
-    child_db_instance_identifier = el.find("DBInstanceIdentifier")
-    if child_db_instance_identifier is not None:
-        out["db_instance_identifier"] = str(child_db_instance_identifier.text or "")
-    return out

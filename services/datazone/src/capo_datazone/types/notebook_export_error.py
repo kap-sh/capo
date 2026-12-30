@@ -9,12 +9,6 @@ class NotebookExportError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotebookExportError) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> NotebookExportError:
     out: NotebookExportError = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

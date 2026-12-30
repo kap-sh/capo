@@ -29,37 +29,6 @@ class DeploymentStageStatusSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentStageStatusSummary) -> dict:
-    out: dict = {}
-    if "stage_name" in value:
-        out["StageName"] = value["stage_name"]
-    if "device_selection_config" in value:
-        import capo_sagemaker.types.device_selection_config
-
-        out["DeviceSelectionConfig"] = (
-            capo_sagemaker.types.device_selection_config.serialize_aws_json_1_1(
-                value["device_selection_config"]
-            )
-        )
-    if "deployment_config" in value:
-        import capo_sagemaker.types.edge_deployment_config
-
-        out["DeploymentConfig"] = (
-            capo_sagemaker.types.edge_deployment_config.serialize_aws_json_1_1(
-                value["deployment_config"]
-            )
-        )
-    if "deployment_status" in value:
-        import capo_sagemaker.types.edge_deployment_status
-
-        out["DeploymentStatus"] = (
-            capo_sagemaker.types.edge_deployment_status.serialize_aws_json_1_1(
-                value["deployment_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeploymentStageStatusSummary:
     out: DeploymentStageStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("StageName") is not None:

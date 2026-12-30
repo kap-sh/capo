@@ -17,13 +17,6 @@ class AnnotationImportItemDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnnotationImportItemDetail) -> dict:
-    out: dict = {}
-    out["source"] = value["source"]
-    out["jobStatus"] = value["job_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> AnnotationImportItemDetail:
     out: AnnotationImportItemDetail = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:

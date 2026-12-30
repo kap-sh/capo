@@ -31,20 +31,3 @@ def serialize_json(value: ReadSetUploadPartListFilter) -> dict:
             value["created_before"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ReadSetUploadPartListFilter:
-    out: ReadSetUploadPartListFilter = {}  # type: ignore[typeddict-item]
-    if data.get("createdAfter") is not None:
-        import datetime
-
-        out["created_after"] = datetime.datetime.fromisoformat(
-            data["createdAfter"].replace("Z", "+00:00")
-        )
-    if data.get("createdBefore") is not None:
-        import datetime
-
-        out["created_before"] = datetime.datetime.fromisoformat(
-            data["createdBefore"].replace("Z", "+00:00")
-        )
-    return out

@@ -11,15 +11,6 @@ VirtualServiceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualServiceList) -> list:
-    import capo_app_mesh.types.virtual_service_ref
-
-    out: list = []
-    for item in value:
-        out.append(capo_app_mesh.types.virtual_service_ref.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> VirtualServiceList:
     import capo_app_mesh.types.virtual_service_ref
 

@@ -23,26 +23,6 @@ class QuerySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuerySummary) -> dict:
-    out: dict = {}
-    out["queryId"] = value["query_id"]
-    import capo_iotsitewise.types.query_status
-
-    out["status"] = capo_iotsitewise.types.query_status.serialize_json(value["status"])
-    import capo_iotsitewise.types._prelude.timestamp
-
-    out["submittedAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-        value["submitted_at"]
-    )
-    if "completed_at" in value:
-        import capo_iotsitewise.types._prelude.timestamp
-
-        out["completedAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-            value["completed_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QuerySummary:
     out: QuerySummary = {}  # type: ignore[typeddict-item]
     if data.get("queryId") is not None:

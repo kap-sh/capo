@@ -21,27 +21,6 @@ class BatchGetConfigurationPolicyAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetConfigurationPolicyAssociationsResponse) -> dict:
-    out: dict = {}
-    if "configuration_policy_associations" in value:
-        import capo_securityhub.types.configuration_policy_association_list
-
-        out["ConfigurationPolicyAssociations"] = (
-            capo_securityhub.types.configuration_policy_association_list.serialize_json(
-                value["configuration_policy_associations"]
-            )
-        )
-    if "unprocessed_configuration_policy_associations" in value:
-        import capo_securityhub.types.unprocessed_configuration_policy_association_list
-
-        out["UnprocessedConfigurationPolicyAssociations"] = (
-            capo_securityhub.types.unprocessed_configuration_policy_association_list.serialize_json(
-                value["unprocessed_configuration_policy_associations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetConfigurationPolicyAssociationsResponse:
     out: BatchGetConfigurationPolicyAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationPolicyAssociations") is not None:

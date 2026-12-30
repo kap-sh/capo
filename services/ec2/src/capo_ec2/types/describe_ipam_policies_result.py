@@ -19,20 +19,6 @@ class DescribeIpamPoliciesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeIpamPoliciesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "ipam_policies" in value:
-        import capo_ec2.types.ipam_policy_set
-
-        capo_ec2.types.ipam_policy_set.serialize_ec2_query(
-            value["ipam_policies"], pairs, f"{key_prefix}IpamPolicySet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeIpamPoliciesResult:
     out: DescribeIpamPoliciesResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")

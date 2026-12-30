@@ -32,30 +32,3 @@ def serialize_aws_json_1_0(value: PutProfileVisibilityRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PutProfileVisibilityRequest:
-    out: PutProfileVisibilityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("Visibility") is not None:
-        import capo_partnercentral_account.types.profile_visibility
-
-        out["visibility"] = (
-            capo_partnercentral_account.types.profile_visibility.deserialize_aws_json_1_0(
-                data["Visibility"]
-            )
-        )
-    else:
-        import typing
-
-        out["visibility"] = typing.cast(
-            "capo_partnercentral_account.types.profile_visibility.ProfileVisibility", ""
-        )
-    return out

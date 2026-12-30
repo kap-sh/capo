@@ -19,19 +19,6 @@ class ListActorMessagesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListActorMessagesOutput) -> dict:
-    out: dict = {}
-    if "messages" in value:
-        import capo_securityagent.types.actor_message_list
-
-        out["messages"] = capo_securityagent.types.actor_message_list.serialize_json(
-            value["messages"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListActorMessagesOutput:
     out: ListActorMessagesOutput = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:

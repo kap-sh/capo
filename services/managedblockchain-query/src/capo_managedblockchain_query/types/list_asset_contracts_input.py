@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_managedblockchain_query.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_managedblockchain_query.types.contract_filter
     import capo_managedblockchain_query.types.next_token
@@ -34,23 +32,4 @@ def serialize_json(value: ListAssetContractsInput) -> dict:
         out["nextToken"] = value["next_token"]
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_json(data: dict) -> ListAssetContractsInput:
-    out: ListAssetContractsInput = {}  # type: ignore[typeddict-item]
-    if data.get("contractFilter") is not None:
-        import capo_managedblockchain_query.types.contract_filter
-
-        out["contract_filter"] = (
-            capo_managedblockchain_query.types.contract_filter.deserialize_json(
-                data["contractFilter"]
-            )
-        )
-    else:
-        raise DeserializationError("ListAssetContractsInput.contract_filter required")
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
     return out

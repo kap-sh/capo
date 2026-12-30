@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.string
     import capo_ec2.types.value_string_list
@@ -31,18 +29,3 @@ def serialize_ec2_query(
         capo_ec2.types.value_string_list.serialize_ec2_query(
             value["values"], pairs, f"{key_prefix}Value"
         )
-
-
-def deserialize_ec2_query(el: Element) -> NewDhcpConfiguration:
-    out: NewDhcpConfiguration = {}  # type: ignore[typeddict-item]
-    child_key = el.find("key")
-    if child_key is not None:
-        out["key"] = str(child_key.text or "")
-    child_values = el.find("Value")
-    if child_values is not None:
-        import capo_ec2.types.value_string_list
-
-        out["values"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
-            child_values
-        )
-    return out

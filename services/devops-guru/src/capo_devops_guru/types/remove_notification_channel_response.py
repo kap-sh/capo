@@ -8,11 +8,6 @@ class RemoveNotificationChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveNotificationChannelResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> RemoveNotificationChannelResponse:
     out: RemoveNotificationChannelResponse = {}  # type: ignore[typeddict-item]
     return out

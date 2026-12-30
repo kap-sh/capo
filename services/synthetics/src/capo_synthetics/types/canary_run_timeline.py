@@ -20,31 +20,6 @@ class CanaryRunTimeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CanaryRunTimeline) -> dict:
-    out: dict = {}
-    if "started" in value:
-        import capo_synthetics.types.timestamp
-
-        out["Started"] = capo_synthetics.types.timestamp.serialize_json(
-            value["started"]
-        )
-    if "completed" in value:
-        import capo_synthetics.types.timestamp
-
-        out["Completed"] = capo_synthetics.types.timestamp.serialize_json(
-            value["completed"]
-        )
-    if "metric_timestamp_for_run_and_retries" in value:
-        import capo_synthetics.types.timestamp
-
-        out["MetricTimestampForRunAndRetries"] = (
-            capo_synthetics.types.timestamp.serialize_json(
-                value["metric_timestamp_for_run_and_retries"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CanaryRunTimeline:
     out: CanaryRunTimeline = {}  # type: ignore[typeddict-item]
     if data.get("Started") is not None:

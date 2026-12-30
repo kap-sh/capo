@@ -23,19 +23,6 @@ class RollbackInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RollbackInfo) -> dict:
-    out: dict = {}
-    if "rollback_deployment_id" in value:
-        out["rollbackDeploymentId"] = value["rollback_deployment_id"]
-    if "rollback_triggering_deployment_id" in value:
-        out["rollbackTriggeringDeploymentId"] = value[
-            "rollback_triggering_deployment_id"
-        ]
-    if "rollback_message" in value:
-        out["rollbackMessage"] = value["rollback_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RollbackInfo:
     out: RollbackInfo = {}  # type: ignore[typeddict-item]
     if data.get("rollbackDeploymentId") is not None:
@@ -50,19 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> RollbackInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RollbackInfo) -> dict:
-    out: dict = {}
-    if "rollback_deployment_id" in value:
-        out["rollbackDeploymentId"] = value["rollback_deployment_id"]
-    if "rollback_triggering_deployment_id" in value:
-        out["rollbackTriggeringDeploymentId"] = value[
-            "rollback_triggering_deployment_id"
-        ]
-    if "rollback_message" in value:
-        out["rollbackMessage"] = value["rollback_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RollbackInfo:
     out: RollbackInfo = {}  # type: ignore[typeddict-item]
     if data.get("rollbackDeploymentId") is not None:

@@ -31,31 +31,6 @@ class GetCostCategoriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCostCategoriesResponse) -> dict:
-    out: dict = {}
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    if "cost_category_names" in value:
-        import capo_cost_explorer.types.cost_category_names_list
-
-        out["CostCategoryNames"] = (
-            capo_cost_explorer.types.cost_category_names_list.serialize_aws_json_1_1(
-                value["cost_category_names"]
-            )
-        )
-    if "cost_category_values" in value:
-        import capo_cost_explorer.types.cost_category_values_list
-
-        out["CostCategoryValues"] = (
-            capo_cost_explorer.types.cost_category_values_list.serialize_aws_json_1_1(
-                value["cost_category_values"]
-            )
-        )
-    out["ReturnSize"] = value["return_size"]
-    out["TotalSize"] = value["total_size"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCostCategoriesResponse:
     out: GetCostCategoriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextPageToken") is not None:

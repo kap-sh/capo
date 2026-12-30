@@ -9,12 +9,6 @@ class PutRowsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRowsResponse) -> dict:
-    out: dict = {}
-    out["acceptedRows"] = value["accepted_rows"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutRowsResponse:
     out: PutRowsResponse = {}  # type: ignore[typeddict-item]
     if data.get("acceptedRows") is not None:

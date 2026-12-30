@@ -39,38 +39,3 @@ def serialize_aws_json_1_0(value: CancelConnectionRequest) -> dict:
     out["Reason"] = value["reason"]
     out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CancelConnectionRequest:
-    out: CancelConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("ConnectionType") is not None:
-        import capo_partnercentral_account.types.connection_type
-
-        out["connection_type"] = (
-            capo_partnercentral_account.types.connection_type.deserialize_aws_json_1_0(
-                data["ConnectionType"]
-            )
-        )
-    else:
-        import typing
-
-        out["connection_type"] = typing.cast(
-            "capo_partnercentral_account.types.connection_type.ConnectionType", ""
-        )
-    if data.get("Reason") is not None:
-        out["reason"] = data["Reason"]
-    else:
-        out["reason"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    return out

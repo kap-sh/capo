@@ -49,35 +49,6 @@ def serialize_cbor(value: UpdateChangeSetRequest) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> UpdateChangeSetRequest:
-    out: UpdateChangeSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("changeSetId") is not None:
-        out["change_set_id"] = data["changeSetId"]
-    else:
-        out["change_set_id"] = ""
-    if data.get("agentContextId") is not None:
-        out["agent_context_id"] = data["agentContextId"]
-    else:
-        out["agent_context_id"] = ""
-    if data.get("changeSetVersion") is not None:
-        out["change_set_version"] = data["changeSetVersion"]
-    else:
-        out["change_set_version"] = 0
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("operationsToRemove") is not None:
-        import capo_context.types.change_set_operation_list
-
-        out["operations_to_remove"] = (
-            capo_context.types.change_set_operation_list.deserialize_cbor(
-                data["operationsToRemove"]
-            )
-        )
-    else:
-        out["operations_to_remove"] = []
-    return out
-
-
 def redact_sensitive(value: UpdateChangeSetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "operations_to_remove" in value:

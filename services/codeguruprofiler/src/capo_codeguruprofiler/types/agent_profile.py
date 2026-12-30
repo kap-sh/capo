@@ -9,7 +9,3 @@ AgentProfile: TypeAlias = bytes
 # --- restJson1 ser/de ---
 def serialize_json(value: AgentProfile) -> str:
     return base64.b64encode(value).decode("ascii")
-
-
-def deserialize_json(data: str) -> AgentProfile:
-    return base64.b64decode(data)

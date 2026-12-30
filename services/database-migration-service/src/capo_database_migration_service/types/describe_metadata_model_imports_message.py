@@ -41,24 +41,3 @@ def serialize_aws_json_1_1(value: DescribeMetadataModelImportsMessage) -> dict:
     if "max_records" in value:
         out["MaxRecords"] = value["max_records"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeMetadataModelImportsMessage:
-    out: DescribeMetadataModelImportsMessage = {}  # type: ignore[typeddict-item]
-    if data.get("MigrationProjectIdentifier") is not None:
-        out["migration_project_identifier"] = data["MigrationProjectIdentifier"]
-    else:
-        out["migration_project_identifier"] = ""
-    if data.get("Filters") is not None:
-        import capo_database_migration_service.types.filter_list
-
-        out["filters"] = (
-            capo_database_migration_service.types.filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("MaxRecords") is not None:
-        out["max_records"] = data["MaxRecords"]
-    return out

@@ -16,16 +16,6 @@ class GetDataLakeDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataLakeDatasetResponse) -> dict:
-    out: dict = {}
-    import capo_supplychain.types.data_lake_dataset
-
-    out["dataset"] = capo_supplychain.types.data_lake_dataset.serialize_json(
-        value["dataset"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataLakeDatasetResponse:
     out: GetDataLakeDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataset") is not None:

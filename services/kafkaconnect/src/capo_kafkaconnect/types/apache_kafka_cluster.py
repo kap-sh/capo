@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_kafkaconnect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kafkaconnect.types.__string
     import capo_kafkaconnect.types.vpc
@@ -25,19 +23,4 @@ def serialize_json(value: ApacheKafkaCluster) -> dict:
     import capo_kafkaconnect.types.vpc
 
     out["vpc"] = capo_kafkaconnect.types.vpc.serialize_json(value["vpc"])
-    return out
-
-
-def deserialize_json(data: dict) -> ApacheKafkaCluster:
-    out: ApacheKafkaCluster = {}  # type: ignore[typeddict-item]
-    if data.get("bootstrapServers") is not None:
-        out["bootstrap_servers"] = data["bootstrapServers"]
-    else:
-        out["bootstrap_servers"] = ""
-    if data.get("vpc") is not None:
-        import capo_kafkaconnect.types.vpc
-
-        out["vpc"] = capo_kafkaconnect.types.vpc.deserialize_json(data["vpc"])
-    else:
-        raise DeserializationError("ApacheKafkaCluster.vpc required")
     return out

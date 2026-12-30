@@ -43,64 +43,6 @@ class ScanResults(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ScanResults, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "highest_finding_severity_label" in value:
-        import capo_ec2.types.severity_label
-
-        capo_ec2.types.severity_label.serialize_ec2_query(
-            value["highest_finding_severity_label"],
-            pairs,
-            f"{key_prefix}HighestFindingSeverityLabel",
-        )
-    if "finding_scan_date" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["finding_scan_date"], pairs, f"{key_prefix}FindingScanDate"
-        )
-    if "informational_fix_available_since" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["informational_fix_available_since"],
-            pairs,
-            f"{key_prefix}InformationalFixAvailableSince",
-        )
-    if "low_fix_available_since" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["low_fix_available_since"], pairs, f"{key_prefix}LowFixAvailableSince"
-        )
-    if "medium_fix_available_since" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["medium_fix_available_since"],
-            pairs,
-            f"{key_prefix}MediumFixAvailableSince",
-        )
-    if "high_fix_available_since" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["high_fix_available_since"],
-            pairs,
-            f"{key_prefix}HighFixAvailableSince",
-        )
-    if "critical_fix_available_since" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["critical_fix_available_since"],
-            pairs,
-            f"{key_prefix}CriticalFixAvailableSince",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ScanResults:
     out: ScanResults = {}  # type: ignore[typeddict-item]
     child_highest_finding_severity_label = el.find("highestFindingSeverityLabel")

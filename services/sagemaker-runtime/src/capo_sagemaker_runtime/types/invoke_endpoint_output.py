@@ -36,17 +36,6 @@ class InvokeEndpointOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeEndpointOutput) -> dict:
-    out: dict = {}
-    if "body" in value:
-        import capo_sagemaker_runtime.types.body_blob
-
-        out["Body"] = capo_sagemaker_runtime.types.body_blob.serialize_json(
-            value["body"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvokeEndpointOutput:
     out: InvokeEndpointOutput = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:

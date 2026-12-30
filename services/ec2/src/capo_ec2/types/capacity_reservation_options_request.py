@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.fleet_capacity_reservation_usage_strategy
 
@@ -28,17 +26,3 @@ def serialize_ec2_query(
         capo_ec2.types.fleet_capacity_reservation_usage_strategy.serialize_ec2_query(
             value["usage_strategy"], pairs, f"{key_prefix}UsageStrategy"
         )
-
-
-def deserialize_ec2_query(el: Element) -> CapacityReservationOptionsRequest:
-    out: CapacityReservationOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_usage_strategy = el.find("UsageStrategy")
-    if child_usage_strategy is not None:
-        import capo_ec2.types.fleet_capacity_reservation_usage_strategy
-
-        out["usage_strategy"] = (
-            capo_ec2.types.fleet_capacity_reservation_usage_strategy.deserialize_ec2_query(
-                child_usage_strategy
-            )
-        )
-    return out

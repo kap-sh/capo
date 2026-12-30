@@ -33,24 +33,6 @@ class TransactionOutputItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransactionOutputItem) -> dict:
-    out: dict = {}
-    out["transactionHash"] = value["transaction_hash"]
-    if "transaction_id" in value:
-        out["transactionId"] = value["transaction_id"]
-    out["network"] = value["network"]
-    import capo_managedblockchain_query.types._prelude.timestamp
-
-    out["transactionTimestamp"] = (
-        capo_managedblockchain_query.types._prelude.timestamp.serialize_json(
-            value["transaction_timestamp"]
-        )
-    )
-    if "confirmation_status" in value:
-        out["confirmationStatus"] = value["confirmation_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> TransactionOutputItem:
     out: TransactionOutputItem = {}  # type: ignore[typeddict-item]
     if data.get("transactionHash") is not None:

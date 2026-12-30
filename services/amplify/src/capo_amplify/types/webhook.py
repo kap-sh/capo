@@ -35,28 +35,6 @@ class Webhook(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Webhook) -> dict:
-    out: dict = {}
-    out["webhookArn"] = value["webhook_arn"]
-    out["webhookId"] = value["webhook_id"]
-    out["webhookUrl"] = value["webhook_url"]
-    if "app_id" in value:
-        out["appId"] = value["app_id"]
-    out["branchName"] = value["branch_name"]
-    out["description"] = value["description"]
-    import capo_amplify.types.create_time
-
-    out["createTime"] = capo_amplify.types.create_time.serialize_json(
-        value["create_time"]
-    )
-    import capo_amplify.types.update_time
-
-    out["updateTime"] = capo_amplify.types.update_time.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Webhook:
     out: Webhook = {}  # type: ignore[typeddict-item]
     if data.get("webhookArn") is not None:

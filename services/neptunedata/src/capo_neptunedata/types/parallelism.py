@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.neptunedata#Parallelism``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Parallelism: TypeAlias = Literal[
     "LOW",
@@ -13,7 +13,3 @@ Parallelism: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Parallelism) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Parallelism:
-    return cast(Parallelism, data)

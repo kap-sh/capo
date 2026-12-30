@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_sagemaker.errors import DeserializationError, SerializationError
+from capo_sagemaker.errors import DeserializationError
 from capo_sagemaker.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ MetricSpecification: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricSpecification) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"MetricSpecification: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "Predefined" in value:
-        import capo_sagemaker.types.predefined_metric_specification
-
-        return {
-            "Predefined": capo_sagemaker.types.predefined_metric_specification.serialize_aws_json_1_1(
-                value["Predefined"]
-            )
-        }
-    elif "Customized" in value:
-        import capo_sagemaker.types.customized_metric_specification
-
-        return {
-            "Customized": capo_sagemaker.types.customized_metric_specification.serialize_aws_json_1_1(
-                value["Customized"]
-            )
-        }
-    else:
-        raise SerializationError("MetricSpecification: no variant present")
-
-
 def deserialize_aws_json_1_1(data: dict) -> MetricSpecification:
     if data.get("Predefined") is not None:
         import capo_sagemaker.types.predefined_metric_specification

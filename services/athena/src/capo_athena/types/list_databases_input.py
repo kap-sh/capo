@@ -31,26 +31,3 @@ class ListDatabasesInput(TypedDict, closed=True):
 def serialize_json(value: ListDatabasesInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListDatabasesInput:
-    out: ListDatabasesInput = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogName") is not None:
-        out["catalog_name"] = data["CatalogName"]
-    else:
-        out["catalog_name"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    if data.get("AttributesToGet") is not None:
-        import capo_athena.types.database_attributes_list
-
-        out["attributes_to_get"] = (
-            capo_athena.types.database_attributes_list.deserialize_json(
-                data["AttributesToGet"]
-            )
-        )
-    return out

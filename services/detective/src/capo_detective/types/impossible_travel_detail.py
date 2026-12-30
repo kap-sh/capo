@@ -26,21 +26,6 @@ class ImpossibleTravelDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImpossibleTravelDetail) -> dict:
-    out: dict = {}
-    if "starting_ip_address" in value:
-        out["StartingIpAddress"] = value["starting_ip_address"]
-    if "ending_ip_address" in value:
-        out["EndingIpAddress"] = value["ending_ip_address"]
-    if "starting_location" in value:
-        out["StartingLocation"] = value["starting_location"]
-    if "ending_location" in value:
-        out["EndingLocation"] = value["ending_location"]
-    if "hourly_time_delta" in value:
-        out["HourlyTimeDelta"] = value["hourly_time_delta"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImpossibleTravelDetail:
     out: ImpossibleTravelDetail = {}  # type: ignore[typeddict-item]
     if data.get("StartingIpAddress") is not None:

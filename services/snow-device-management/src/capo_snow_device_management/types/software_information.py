@@ -13,17 +13,6 @@ class SoftwareInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwareInformation) -> dict:
-    out: dict = {}
-    if "installed_version" in value:
-        out["installedVersion"] = value["installed_version"]
-    if "installing_version" in value:
-        out["installingVersion"] = value["installing_version"]
-    if "install_state" in value:
-        out["installState"] = value["install_state"]
-    return out
-
-
 def deserialize_json(data: dict) -> SoftwareInformation:
     out: SoftwareInformation = {}  # type: ignore[typeddict-item]
     if data.get("installedVersion") is not None:

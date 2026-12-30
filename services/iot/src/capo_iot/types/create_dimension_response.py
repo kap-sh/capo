@@ -17,15 +17,6 @@ class CreateDimensionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDimensionResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDimensionResponse:
     out: CreateDimensionResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

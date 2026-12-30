@@ -28,24 +28,6 @@ class LiveResourceDrift(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: LiveResourceDrift, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "previous_value" in value:
-        pairs.append((f"{key_prefix}PreviousValue", str(value["previous_value"])))
-    if "actual_value" in value:
-        pairs.append((f"{key_prefix}ActualValue", str(value["actual_value"])))
-    if "drift_detection_timestamp" in value:
-        import capo_cloudformation.types.timestamp
-
-        capo_cloudformation.types.timestamp.serialize_query(
-            value["drift_detection_timestamp"],
-            pairs,
-            f"{key_prefix}DriftDetectionTimestamp",
-        )
-
-
 def deserialize_query(el: Element) -> LiveResourceDrift:
     out: LiveResourceDrift = {}  # type: ignore[typeddict-item]
     child_previous_value = el.find("PreviousValue")

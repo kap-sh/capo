@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sqs#MessageSystemAttributeNameForSends``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 MessageSystemAttributeNameForSends: TypeAlias = Literal["AWSTraceHeader",]
 
@@ -8,7 +8,3 @@ MessageSystemAttributeNameForSends: TypeAlias = Literal["AWSTraceHeader",]
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: MessageSystemAttributeNameForSends) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> MessageSystemAttributeNameForSends:
-    return cast(MessageSystemAttributeNameForSends, data)

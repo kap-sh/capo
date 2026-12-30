@@ -29,14 +29,3 @@ def serialize_aws_json_1_1(value: ListActivatedRulesInRuleGroupRequest) -> dict:
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListActivatedRulesInRuleGroupRequest:
-    out: ListActivatedRulesInRuleGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuleGroupId") is not None:
-        out["rule_group_id"] = data["RuleGroupId"]
-    if data.get("NextMarker") is not None:
-        out["next_marker"] = data["NextMarker"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

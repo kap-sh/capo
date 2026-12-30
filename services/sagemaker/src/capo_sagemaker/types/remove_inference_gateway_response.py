@@ -36,33 +36,6 @@ class RemoveInferenceGatewayResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveInferenceGatewayResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "gateway" in value:
-        import capo_sagemaker.types.global_inference_gateway_member
-
-        out["Gateway"] = (
-            capo_sagemaker.types.global_inference_gateway_member.serialize_aws_json_1_1(
-                value["gateway"]
-            )
-        )
-    if "status" in value:
-        import capo_sagemaker.types.global_inference_gateway_member_status
-
-        out["Status"] = (
-            capo_sagemaker.types.global_inference_gateway_member_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RemoveInferenceGatewayResponse:
     out: RemoveInferenceGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

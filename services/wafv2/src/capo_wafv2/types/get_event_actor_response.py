@@ -14,17 +14,6 @@ class GetEventActorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEventActorResponse) -> dict:
-    out: dict = {}
-    if "event_actor" in value:
-        import capo_wafv2.types.event_actor_detail
-
-        out["EventActor"] = capo_wafv2.types.event_actor_detail.serialize_aws_json_1_1(
-            value["event_actor"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetEventActorResponse:
     out: GetEventActorResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventActor") is not None:

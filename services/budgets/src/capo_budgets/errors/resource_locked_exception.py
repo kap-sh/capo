@@ -16,13 +16,6 @@ class ResourceLockedException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceLockedException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceLockedException_:
     out: ResourceLockedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

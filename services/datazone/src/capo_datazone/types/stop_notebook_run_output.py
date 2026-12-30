@@ -23,19 +23,6 @@ class StopNotebookRunOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopNotebookRunOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["domainId"] = value["domain_id"]
-    out["owningProjectId"] = value["owning_project_id"]
-    import capo_datazone.types.notebook_run_status
-
-    out["status"] = capo_datazone.types.notebook_run_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StopNotebookRunOutput:
     out: StopNotebookRunOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

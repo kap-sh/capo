@@ -32,16 +32,3 @@ def serialize_aws_json_1_1(value: DeleteSecretRequest) -> dict:
     if "force_delete_without_recovery" in value:
         out["ForceDeleteWithoutRecovery"] = value["force_delete_without_recovery"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteSecretRequest:
-    out: DeleteSecretRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SecretId") is not None:
-        out["secret_id"] = data["SecretId"]
-    else:
-        out["secret_id"] = ""
-    if data.get("RecoveryWindowInDays") is not None:
-        out["recovery_window_in_days"] = data["RecoveryWindowInDays"]
-    if data.get("ForceDeleteWithoutRecovery") is not None:
-        out["force_delete_without_recovery"] = data["ForceDeleteWithoutRecovery"]
-    return out

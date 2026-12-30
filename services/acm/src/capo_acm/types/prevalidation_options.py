@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_acm.errors import DeserializationError, SerializationError
+from capo_acm.errors import SerializationError
 from capo_acm.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -36,21 +36,3 @@ def serialize_aws_json_1_1(value: PrevalidationOptions) -> dict:
         }
     else:
         raise SerializationError("PrevalidationOptions: no variant present")
-
-
-def deserialize_aws_json_1_1(data: dict) -> PrevalidationOptions:
-    if data.get("DnsPrevalidation") is not None:
-        import capo_acm.types.dns_prevalidation_options
-
-        return {
-            "DnsPrevalidation": capo_acm.types.dns_prevalidation_options.deserialize_aws_json_1_1(
-                data["DnsPrevalidation"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("PrevalidationOptions: no recognized variant key")

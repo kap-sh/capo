@@ -24,30 +24,6 @@ class DeleteLaunchTemplateVersionsResponseErrorItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteLaunchTemplateVersionsResponseErrorItem,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "launch_template_id" in value:
-        pairs.append(
-            (f"{key_prefix}LaunchTemplateId", str(value["launch_template_id"]))
-        )
-    if "launch_template_name" in value:
-        pairs.append(
-            (f"{key_prefix}LaunchTemplateName", str(value["launch_template_name"]))
-        )
-    if "version_number" in value:
-        pairs.append((f"{key_prefix}VersionNumber", str(value["version_number"])))
-    if "response_error" in value:
-        import capo_ec2.types.response_error
-
-        capo_ec2.types.response_error.serialize_ec2_query(
-            value["response_error"], pairs, f"{key_prefix}ResponseError"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteLaunchTemplateVersionsResponseErrorItem:
     out: DeleteLaunchTemplateVersionsResponseErrorItem = {}  # type: ignore[typeddict-item]
     child_launch_template_id = el.find("launchTemplateId")

@@ -14,9 +14,5 @@ AccessPointType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessPointType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AccessPointType:
     return cast(AccessPointType, data)

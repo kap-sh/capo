@@ -68,65 +68,6 @@ class GetScheduleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetScheduleOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "group_name" in value:
-        out["GroupName"] = value["group_name"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "schedule_expression" in value:
-        out["ScheduleExpression"] = value["schedule_expression"]
-    if "start_date" in value:
-        import capo_scheduler.types.start_date
-
-        out["StartDate"] = capo_scheduler.types.start_date.serialize_json(
-            value["start_date"]
-        )
-    if "end_date" in value:
-        import capo_scheduler.types.end_date
-
-        out["EndDate"] = capo_scheduler.types.end_date.serialize_json(value["end_date"])
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "schedule_expression_timezone" in value:
-        out["ScheduleExpressionTimezone"] = value["schedule_expression_timezone"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "creation_date" in value:
-        import capo_scheduler.types.creation_date
-
-        out["CreationDate"] = capo_scheduler.types.creation_date.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modification_date" in value:
-        import capo_scheduler.types.last_modification_date
-
-        out["LastModificationDate"] = (
-            capo_scheduler.types.last_modification_date.serialize_json(
-                value["last_modification_date"]
-            )
-        )
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    if "target" in value:
-        import capo_scheduler.types.target
-
-        out["Target"] = capo_scheduler.types.target.serialize_json(value["target"])
-    if "flexible_time_window" in value:
-        import capo_scheduler.types.flexible_time_window
-
-        out["FlexibleTimeWindow"] = (
-            capo_scheduler.types.flexible_time_window.serialize_json(
-                value["flexible_time_window"]
-            )
-        )
-    if "action_after_completion" in value:
-        out["ActionAfterCompletion"] = value["action_after_completion"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetScheduleOutput:
     out: GetScheduleOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

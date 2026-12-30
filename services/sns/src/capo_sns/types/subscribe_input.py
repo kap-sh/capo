@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.boolean
     import capo_sns.types.endpoint2
@@ -51,35 +49,3 @@ def serialize_query(
                 "true" if value["return_subscription_arn"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> SubscribeInput:
-    out: SubscribeInput = {}  # type: ignore[typeddict-item]
-    child_topic_arn = el.find("TopicArn")
-    if child_topic_arn is not None:
-        out["topic_arn"] = str(child_topic_arn.text or "")
-    else:
-        out["topic_arn"] = ""
-    child_protocol = el.find("Protocol")
-    if child_protocol is not None:
-        out["protocol"] = str(child_protocol.text or "")
-    else:
-        out["protocol"] = ""
-    child_endpoint = el.find("Endpoint")
-    if child_endpoint is not None:
-        out["endpoint"] = str(child_endpoint.text or "")
-    child_attributes = el.find("Attributes")
-    if child_attributes is not None:
-        import capo_sns.types.subscription_attributes_map
-
-        out["attributes"] = (
-            capo_sns.types.subscription_attributes_map.deserialize_query(
-                child_attributes
-            )
-        )
-    child_return_subscription_arn = el.find("ReturnSubscriptionArn")
-    if child_return_subscription_arn is not None:
-        out["return_subscription_arn"] = (
-            child_return_subscription_arn.text or ""
-        ).lower() == "true"
-    return out

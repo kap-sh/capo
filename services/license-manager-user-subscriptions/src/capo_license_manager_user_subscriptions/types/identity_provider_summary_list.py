@@ -11,19 +11,6 @@ IdentityProviderSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityProviderSummaryList) -> list:
-    import capo_license_manager_user_subscriptions.types.identity_provider_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_license_manager_user_subscriptions.types.identity_provider_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> IdentityProviderSummaryList:
     import capo_license_manager_user_subscriptions.types.identity_provider_summary
 

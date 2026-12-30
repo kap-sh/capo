@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DetectLabelsImagePropertiesSettings) -> dict:
     out: dict = {}
     out["MaxDominantColors"] = value.get("max_dominant_colors", 0)
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DetectLabelsImagePropertiesSettings:
-    out: DetectLabelsImagePropertiesSettings = {}  # type: ignore[typeddict-item]
-    if data.get("MaxDominantColors") is not None:
-        out["max_dominant_colors"] = data["MaxDominantColors"]
-    else:
-        out["max_dominant_colors"] = 0
-    return out

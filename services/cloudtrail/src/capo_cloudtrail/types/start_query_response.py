@@ -19,15 +19,6 @@ class StartQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartQueryResponse) -> dict:
-    out: dict = {}
-    if "query_id" in value:
-        out["QueryId"] = value["query_id"]
-    if "event_data_store_owner_account_id" in value:
-        out["EventDataStoreOwnerAccountId"] = value["event_data_store_owner_account_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartQueryResponse:
     out: StartQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:

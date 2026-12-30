@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: DescribeTaskDefinitionRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeTaskDefinitionRequest:
-    out: DescribeTaskDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("taskDefinition") is not None:
-        out["task_definition"] = data["taskDefinition"]
-    else:
-        out["task_definition"] = ""
-    if data.get("include") is not None:
-        import capo_ecs.types.task_definition_field_list
-
-        out["include"] = (
-            capo_ecs.types.task_definition_field_list.deserialize_aws_json_1_1(
-                data["include"]
-            )
-        )
-    return out

@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: GetJobRunRequest) -> dict:
     if "predecessors_included" in value:
         out["PredecessorsIncluded"] = value["predecessors_included"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetJobRunRequest:
-    out: GetJobRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    else:
-        out["job_name"] = ""
-    if data.get("RunId") is not None:
-        out["run_id"] = data["RunId"]
-    else:
-        out["run_id"] = ""
-    if data.get("PredecessorsIncluded") is not None:
-        out["predecessors_included"] = data["PredecessorsIncluded"]
-    return out

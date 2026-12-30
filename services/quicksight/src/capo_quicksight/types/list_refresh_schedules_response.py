@@ -22,21 +22,6 @@ class ListRefreshSchedulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRefreshSchedulesResponse) -> dict:
-    out: dict = {}
-    if "refresh_schedules" in value:
-        import capo_quicksight.types.refresh_schedules
-
-        out["RefreshSchedules"] = (
-            capo_quicksight.types.refresh_schedules.serialize_json(
-                value["refresh_schedules"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRefreshSchedulesResponse:
     out: ListRefreshSchedulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("RefreshSchedules") is not None:

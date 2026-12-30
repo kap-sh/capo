@@ -14,17 +14,6 @@ class GetJobTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetJobTemplateResponse) -> dict:
-    out: dict = {}
-    if "job_template" in value:
-        import capo_mediaconvert.types.job_template
-
-        out["jobTemplate"] = capo_mediaconvert.types.job_template.serialize_json(
-            value["job_template"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetJobTemplateResponse:
     out: GetJobTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobTemplate") is not None:

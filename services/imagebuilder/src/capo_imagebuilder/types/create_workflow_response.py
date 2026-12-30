@@ -24,23 +24,6 @@ class CreateWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkflowResponse) -> dict:
-    out: dict = {}
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    if "workflow_build_version_arn" in value:
-        out["workflowBuildVersionArn"] = value["workflow_build_version_arn"]
-    if "latest_version_references" in value:
-        import capo_imagebuilder.types.latest_version_references
-
-        out["latestVersionReferences"] = (
-            capo_imagebuilder.types.latest_version_references.serialize_json(
-                value["latest_version_references"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateWorkflowResponse:
     out: CreateWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:

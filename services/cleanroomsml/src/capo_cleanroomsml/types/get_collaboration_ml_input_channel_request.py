@@ -22,16 +22,3 @@ class GetCollaborationMLInputChannelRequest(TypedDict, closed=True):
 def serialize_json(value: GetCollaborationMLInputChannelRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCollaborationMLInputChannelRequest:
-    out: GetCollaborationMLInputChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("mlInputChannelArn") is not None:
-        out["ml_input_channel_arn"] = data["mlInputChannelArn"]
-    else:
-        out["ml_input_channel_arn"] = ""
-    if data.get("collaborationIdentifier") is not None:
-        out["collaboration_identifier"] = data["collaborationIdentifier"]
-    else:
-        out["collaboration_identifier"] = ""
-    return out

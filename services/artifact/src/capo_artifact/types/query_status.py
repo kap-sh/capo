@@ -10,9 +10,5 @@ QueryStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> QueryStatus:
     return cast(QueryStatus, data)

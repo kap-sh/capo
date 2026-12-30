@@ -23,15 +23,6 @@ class UpdateKnowledgeBaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateKnowledgeBaseResponse) -> dict:
-    out: dict = {}
-    out["KnowledgeBaseArn"] = value["knowledge_base_arn"]
-    out["KnowledgeBaseId"] = value["knowledge_base_id"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateKnowledgeBaseResponse:
     out: UpdateKnowledgeBaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("KnowledgeBaseArn") is not None:

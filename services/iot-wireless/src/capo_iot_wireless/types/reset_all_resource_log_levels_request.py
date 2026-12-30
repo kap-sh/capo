@@ -11,8 +11,3 @@ class ResetAllResourceLogLevelsRequest(TypedDict, closed=True):
 def serialize_json(value: ResetAllResourceLogLevelsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ResetAllResourceLogLevelsRequest:
-    out: ResetAllResourceLogLevelsRequest = {}  # type: ignore[typeddict-item]
-    return out

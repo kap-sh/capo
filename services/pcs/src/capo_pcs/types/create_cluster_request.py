@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_pcs.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_pcs.types.cluster_name
     import capo_pcs.types.cluster_slurm_configuration_request
@@ -67,54 +65,5 @@ def serialize_aws_json_1_0(value: CreateClusterRequest) -> dict:
 
         out["tags"] = capo_pcs.types.request_tag_map.serialize_aws_json_1_0(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateClusterRequest:
-    out: CreateClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("scheduler") is not None:
-        import capo_pcs.types.scheduler_request
-
-        out["scheduler"] = capo_pcs.types.scheduler_request.deserialize_aws_json_1_0(
-            data["scheduler"]
-        )
-    else:
-        raise DeserializationError("CreateClusterRequest.scheduler required")
-    if data.get("size") is not None:
-        import capo_pcs.types.size
-
-        out["size"] = capo_pcs.types.size.deserialize_aws_json_1_0(data["size"])
-    else:
-        import typing
-
-        out["size"] = typing.cast("capo_pcs.types.size.Size", "")
-    if data.get("networking") is not None:
-        import capo_pcs.types.networking_request
-
-        out["networking"] = capo_pcs.types.networking_request.deserialize_aws_json_1_0(
-            data["networking"]
-        )
-    else:
-        raise DeserializationError("CreateClusterRequest.networking required")
-    if data.get("slurmConfiguration") is not None:
-        import capo_pcs.types.cluster_slurm_configuration_request
-
-        out["slurm_configuration"] = (
-            capo_pcs.types.cluster_slurm_configuration_request.deserialize_aws_json_1_0(
-                data["slurmConfiguration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_pcs.types.request_tag_map
-
-        out["tags"] = capo_pcs.types.request_tag_map.deserialize_aws_json_1_0(
-            data["tags"]
         )
     return out

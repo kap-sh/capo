@@ -47,30 +47,3 @@ def serialize_json(value: ListFindingsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListFindingsRequest:
-    out: ListFindingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("findingCriteria") is not None:
-        import capo_guardduty.types.finding_criteria
-
-        out["finding_criteria"] = (
-            capo_guardduty.types.finding_criteria.deserialize_json(
-                data["findingCriteria"]
-            )
-        )
-    if data.get("sortCriteria") is not None:
-        import capo_guardduty.types.sort_criteria
-
-        out["sort_criteria"] = capo_guardduty.types.sort_criteria.deserialize_json(
-            data["sortCriteria"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -34,39 +34,6 @@ class EnabledFrameworkSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnabledFrameworkSummary) -> dict:
-    out: dict = {}
-    if "framework" in value:
-        out["framework"] = value["framework"]
-    if "framework_version" in value:
-        out["frameworkVersion"] = value["framework_version"]
-    if "assessment_mode" in value:
-        import capo_assurance.types.assessment_mode
-
-        out["assessmentMode"] = capo_assurance.types.assessment_mode.serialize_cbor(
-            value["assessment_mode"]
-        )
-    if "project" in value:
-        out["project"] = value["project"]
-    if "type" in value:
-        import capo_assurance.types.framework_type
-
-        out["type"] = capo_assurance.types.framework_type.serialize_cbor(value["type"])
-    if "created_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["updatedAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EnabledFrameworkSummary:
     out: EnabledFrameworkSummary = {}  # type: ignore[typeddict-item]
     if data.get("framework") is not None:

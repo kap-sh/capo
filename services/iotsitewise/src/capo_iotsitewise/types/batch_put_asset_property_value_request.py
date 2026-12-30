@@ -31,20 +31,3 @@ def serialize_json(value: BatchPutAssetPropertyValueRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchPutAssetPropertyValueRequest:
-    out: BatchPutAssetPropertyValueRequest = {}  # type: ignore[typeddict-item]
-    if data.get("enablePartialEntryProcessing") is not None:
-        out["enable_partial_entry_processing"] = data["enablePartialEntryProcessing"]
-    if data.get("entries") is not None:
-        import capo_iotsitewise.types.put_asset_property_value_entries
-
-        out["entries"] = (
-            capo_iotsitewise.types.put_asset_property_value_entries.deserialize_json(
-                data["entries"]
-            )
-        )
-    else:
-        out["entries"] = []
-    return out

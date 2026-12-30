@@ -28,18 +28,3 @@ def serialize_json(value: CreateNotebookInput) -> dict:
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateNotebookInput:
-    out: CreateNotebookInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

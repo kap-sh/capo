@@ -16,13 +16,6 @@ class StartAutomationExecutionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartAutomationExecutionResult) -> dict:
-    out: dict = {}
-    if "automation_execution_id" in value:
-        out["AutomationExecutionId"] = value["automation_execution_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartAutomationExecutionResult:
     out: StartAutomationExecutionResult = {}  # type: ignore[typeddict-item]
     if data.get("AutomationExecutionId") is not None:

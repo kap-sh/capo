@@ -21,27 +21,6 @@ class ChannelMembershipForAppInstanceUserSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelMembershipForAppInstanceUserSummary) -> dict:
-    out: dict = {}
-    if "channel_summary" in value:
-        import capo_chime_sdk_messaging.types.channel_summary
-
-        out["ChannelSummary"] = (
-            capo_chime_sdk_messaging.types.channel_summary.serialize_json(
-                value["channel_summary"]
-            )
-        )
-    if "app_instance_user_membership_summary" in value:
-        import capo_chime_sdk_messaging.types.app_instance_user_membership_summary
-
-        out["AppInstanceUserMembershipSummary"] = (
-            capo_chime_sdk_messaging.types.app_instance_user_membership_summary.serialize_json(
-                value["app_instance_user_membership_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelMembershipForAppInstanceUserSummary:
     out: ChannelMembershipForAppInstanceUserSummary = {}  # type: ignore[typeddict-item]
     if data.get("ChannelSummary") is not None:

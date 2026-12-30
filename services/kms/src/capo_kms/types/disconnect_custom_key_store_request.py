@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DisconnectCustomKeyStoreRequest) -> dict:
     out: dict = {}
     out["CustomKeyStoreId"] = value["custom_key_store_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DisconnectCustomKeyStoreRequest:
-    out: DisconnectCustomKeyStoreRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CustomKeyStoreId") is not None:
-        out["custom_key_store_id"] = data["CustomKeyStoreId"]
-    else:
-        out["custom_key_store_id"] = ""
-    return out

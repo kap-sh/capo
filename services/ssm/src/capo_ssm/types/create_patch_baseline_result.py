@@ -14,13 +14,6 @@ class CreatePatchBaselineResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePatchBaselineResult) -> dict:
-    out: dict = {}
-    if "baseline_id" in value:
-        out["BaselineId"] = value["baseline_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreatePatchBaselineResult:
     out: CreatePatchBaselineResult = {}  # type: ignore[typeddict-item]
     if data.get("BaselineId") is not None:

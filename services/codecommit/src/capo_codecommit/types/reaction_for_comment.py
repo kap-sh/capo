@@ -24,31 +24,6 @@ class ReactionForComment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReactionForComment) -> dict:
-    out: dict = {}
-    if "reaction" in value:
-        import capo_codecommit.types.reaction_value_formats
-
-        out["reaction"] = (
-            capo_codecommit.types.reaction_value_formats.serialize_aws_json_1_1(
-                value["reaction"]
-            )
-        )
-    if "reaction_users" in value:
-        import capo_codecommit.types.reaction_users_list
-
-        out["reactionUsers"] = (
-            capo_codecommit.types.reaction_users_list.serialize_aws_json_1_1(
-                value["reaction_users"]
-            )
-        )
-    if "reactions_from_deleted_users_count" in value:
-        out["reactionsFromDeletedUsersCount"] = value[
-            "reactions_from_deleted_users_count"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReactionForComment:
     out: ReactionForComment = {}  # type: ignore[typeddict-item]
     if data.get("reaction") is not None:

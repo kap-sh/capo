@@ -39,45 +39,6 @@ class MigrationWorkflowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationWorkflowSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "template_id" in value:
-        out["templateId"] = value["template_id"]
-    if "ads_application_configuration_name" in value:
-        out["adsApplicationConfigurationName"] = value[
-            "ads_application_configuration_name"
-        ]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "creation_time" in value:
-        import capo_migrationhuborchestrator.types._prelude.timestamp
-
-        out["creationTime"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.serialize_json(
-                value["creation_time"]
-            )
-        )
-    if "end_time" in value:
-        import capo_migrationhuborchestrator.types._prelude.timestamp
-
-        out["endTime"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.serialize_json(
-                value["end_time"]
-            )
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "completed_steps" in value:
-        out["completedSteps"] = value["completed_steps"]
-    if "total_steps" in value:
-        out["totalSteps"] = value["total_steps"]
-    return out
-
-
 def deserialize_json(data: dict) -> MigrationWorkflowSummary:
     out: MigrationWorkflowSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

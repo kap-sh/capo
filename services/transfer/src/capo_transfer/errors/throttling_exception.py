@@ -18,13 +18,6 @@ class ThrottlingException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ThrottlingException_) -> dict:
-    out: dict = {}
-    if "retry_after_seconds" in value:
-        out["RetryAfterSeconds"] = value["retry_after_seconds"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ThrottlingException_:
     out: ThrottlingException_ = {}  # type: ignore[typeddict-item]
     if data.get("RetryAfterSeconds") is not None:

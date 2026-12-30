@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_devops_agent.errors import DeserializationError, SerializationError
+from capo_devops_agent.errors import SerializationError
 from capo_devops_agent.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -246,136 +246,6 @@ def serialize_json(value: ServiceDetails) -> dict:
         }
     else:
         raise SerializationError("ServiceDetails: no variant present")
-
-
-def deserialize_json(data: dict) -> ServiceDetails:
-    if data.get("dynatrace") is not None:
-        import capo_devops_agent.types.dynatrace_service_details
-
-        return {
-            "dynatrace": capo_devops_agent.types.dynatrace_service_details.deserialize_json(
-                data["dynatrace"]
-            )
-        }
-    elif data.get("servicenow") is not None:
-        import capo_devops_agent.types.service_now_service_details
-
-        return {
-            "servicenow": capo_devops_agent.types.service_now_service_details.deserialize_json(
-                data["servicenow"]
-            )
-        }
-    elif data.get("mcpserverdatadog") is not None:
-        import capo_devops_agent.types.datadog_service_details
-
-        return {
-            "mcpserverdatadog": capo_devops_agent.types.datadog_service_details.deserialize_json(
-                data["mcpserverdatadog"]
-            )
-        }
-    elif data.get("mcpserver") is not None:
-        import capo_devops_agent.types.mcp_server_details
-
-        return {
-            "mcpserver": capo_devops_agent.types.mcp_server_details.deserialize_json(
-                data["mcpserver"]
-            )
-        }
-    elif data.get("gitlab") is not None:
-        import capo_devops_agent.types.git_lab_details
-
-        return {
-            "gitlab": capo_devops_agent.types.git_lab_details.deserialize_json(
-                data["gitlab"]
-            )
-        }
-    elif data.get("mcpserversplunk") is not None:
-        import capo_devops_agent.types.mcp_server_details
-
-        return {
-            "mcpserversplunk": capo_devops_agent.types.mcp_server_details.deserialize_json(
-                data["mcpserversplunk"]
-            )
-        }
-    elif data.get("mcpservernewrelic") is not None:
-        import capo_devops_agent.types.new_relic_service_details
-
-        return {
-            "mcpservernewrelic": capo_devops_agent.types.new_relic_service_details.deserialize_json(
-                data["mcpservernewrelic"]
-            )
-        }
-    elif data.get("eventChannel") is not None:
-        import capo_devops_agent.types.event_channel_details
-
-        return {
-            "eventChannel": capo_devops_agent.types.event_channel_details.deserialize_json(
-                data["eventChannel"]
-            )
-        }
-    elif data.get("mcpservergrafana") is not None:
-        import capo_devops_agent.types.grafana_service_details
-
-        return {
-            "mcpservergrafana": capo_devops_agent.types.grafana_service_details.deserialize_json(
-                data["mcpservergrafana"]
-            )
-        }
-    elif data.get("pagerduty") is not None:
-        import capo_devops_agent.types.pager_duty_details
-
-        return {
-            "pagerduty": capo_devops_agent.types.pager_duty_details.deserialize_json(
-                data["pagerduty"]
-            )
-        }
-    elif data.get("azureidentity") is not None:
-        import capo_devops_agent.types.registered_azure_identity_details
-
-        return {
-            "azureidentity": capo_devops_agent.types.registered_azure_identity_details.deserialize_json(
-                data["azureidentity"]
-            )
-        }
-    elif data.get("mcpserversigv4") is not None:
-        import capo_devops_agent.types.mcp_server_sig_v4_service_details
-
-        return {
-            "mcpserversigv4": capo_devops_agent.types.mcp_server_sig_v4_service_details.deserialize_json(
-                data["mcpserversigv4"]
-            )
-        }
-    elif data.get("remoteagent") is not None:
-        import capo_devops_agent.types.remote_agent_service_details
-
-        return {
-            "remoteagent": capo_devops_agent.types.remote_agent_service_details.deserialize_json(
-                data["remoteagent"]
-            )
-        }
-    elif data.get("remoteagentsigv4") is not None:
-        import capo_devops_agent.types.remote_agent_sig_v4_service_details
-
-        return {
-            "remoteagentsigv4": capo_devops_agent.types.remote_agent_sig_v4_service_details.deserialize_json(
-                data["remoteagentsigv4"]
-            )
-        }
-    elif data.get("agentspace") is not None:
-        import capo_devops_agent.types.agent_space_service_details
-
-        return {
-            "agentspace": capo_devops_agent.types.agent_space_service_details.deserialize_json(
-                data["agentspace"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ServiceDetails: no recognized variant key")
 
 
 def redact_sensitive(value: ServiceDetails) -> dict[str, Any]:

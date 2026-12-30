@@ -18,16 +18,5 @@ def serialize_json(value: WaypointPositionList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> WaypointPositionList:
-    import capo_location.types.position
-
-    out: WaypointPositionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_location.types.position.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: WaypointPositionList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

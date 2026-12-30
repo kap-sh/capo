@@ -8,11 +8,6 @@ class PutWhatsAppBusinessAccountEventDestinationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutWhatsAppBusinessAccountEventDestinationsOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PutWhatsAppBusinessAccountEventDestinationsOutput:
     out: PutWhatsAppBusinessAccountEventDestinationsOutput = {}  # type: ignore[typeddict-item]
     return out

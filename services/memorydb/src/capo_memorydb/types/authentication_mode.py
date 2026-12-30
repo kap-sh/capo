@@ -40,27 +40,6 @@ def serialize_aws_json_1_1(value: AuthenticationMode) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AuthenticationMode:
-    out: AuthenticationMode = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_memorydb.types.input_authentication_type
-
-        out["type"] = (
-            capo_memorydb.types.input_authentication_type.deserialize_aws_json_1_1(
-                data["Type"]
-            )
-        )
-    if data.get("Passwords") is not None:
-        import capo_memorydb.types.password_list_input
-
-        out["passwords"] = (
-            capo_memorydb.types.password_list_input.deserialize_aws_json_1_1(
-                data["Passwords"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AuthenticationMode) -> dict:
     out: dict = {}
@@ -75,22 +54,5 @@ def serialize_cbor(value: AuthenticationMode) -> dict:
 
         out["Passwords"] = capo_memorydb.types.password_list_input.serialize_cbor(
             value["passwords"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> AuthenticationMode:
-    out: AuthenticationMode = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_memorydb.types.input_authentication_type
-
-        out["type"] = capo_memorydb.types.input_authentication_type.deserialize_cbor(
-            data["Type"]
-        )
-    if data.get("Passwords") is not None:
-        import capo_memorydb.types.password_list_input
-
-        out["passwords"] = capo_memorydb.types.password_list_input.deserialize_cbor(
-            data["Passwords"]
         )
     return out

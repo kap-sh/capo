@@ -48,32 +48,3 @@ def serialize_aws_json_1_1(value: DecreaseReplicationFactorRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DecreaseReplicationFactorRequest:
-    out: DecreaseReplicationFactorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterName") is not None:
-        out["cluster_name"] = data["ClusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("NewReplicationFactor") is not None:
-        out["new_replication_factor"] = data["NewReplicationFactor"]
-    else:
-        out["new_replication_factor"] = 0
-    if data.get("AvailabilityZones") is not None:
-        import capo_dax.types.availability_zone_list
-
-        out["availability_zones"] = (
-            capo_dax.types.availability_zone_list.deserialize_aws_json_1_1(
-                data["AvailabilityZones"]
-            )
-        )
-    if data.get("NodeIdsToRemove") is not None:
-        import capo_dax.types.node_identifier_list
-
-        out["node_ids_to_remove"] = (
-            capo_dax.types.node_identifier_list.deserialize_aws_json_1_1(
-                data["NodeIdsToRemove"]
-            )
-        )
-    return out

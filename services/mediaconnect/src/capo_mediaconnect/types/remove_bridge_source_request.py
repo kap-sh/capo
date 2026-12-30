@@ -19,16 +19,3 @@ class RemoveBridgeSourceRequest(TypedDict, closed=True):
 def serialize_json(value: RemoveBridgeSourceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> RemoveBridgeSourceRequest:
-    out: RemoveBridgeSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BridgeArn") is not None:
-        out["bridge_arn"] = data["BridgeArn"]
-    else:
-        out["bridge_arn"] = ""
-    if data.get("SourceName") is not None:
-        out["source_name"] = data["SourceName"]
-    else:
-        out["source_name"] = ""
-    return out

@@ -73,49 +73,6 @@ def serialize_cbor(value: UpdateEvidenceInput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> UpdateEvidenceInput:
-    out: UpdateEvidenceInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("project") is not None:
-        out["project"] = data["project"]
-    else:
-        out["project"] = ""
-    if data.get("evidenceId") is not None:
-        out["evidence_id"] = data["evidenceId"]
-    else:
-        out["evidence_id"] = ""
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("addControlReferenceLinks") is not None:
-        import capo_assurance.types.control_reference_list
-
-        out["add_control_reference_links"] = (
-            capo_assurance.types.control_reference_list.deserialize_cbor(
-                data["addControlReferenceLinks"]
-            )
-        )
-    if data.get("removeControlReferenceLinks") is not None:
-        import capo_assurance.types.control_reference_list
-
-        out["remove_control_reference_links"] = (
-            capo_assurance.types.control_reference_list.deserialize_cbor(
-                data["removeControlReferenceLinks"]
-            )
-        )
-    if data.get("linkMode") is not None:
-        import capo_assurance.types.link_mode
-
-        out["link_mode"] = capo_assurance.types.link_mode.deserialize_cbor(
-            data["linkMode"]
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateEvidenceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:

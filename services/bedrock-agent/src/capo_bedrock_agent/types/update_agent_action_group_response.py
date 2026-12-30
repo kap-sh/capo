@@ -16,18 +16,6 @@ class UpdateAgentActionGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentActionGroupResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent.types.agent_action_group
-
-    out["agentActionGroup"] = (
-        capo_bedrock_agent.types.agent_action_group.serialize_json(
-            value["agent_action_group"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAgentActionGroupResponse:
     out: UpdateAgentActionGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentActionGroup") is not None:

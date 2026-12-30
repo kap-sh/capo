@@ -28,16 +28,3 @@ def serialize_aws_json_1_0(value: UpdateLinkedAccountInput) -> dict:
     if "display_name" in value:
         out["DisplayName"] = value["display_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateLinkedAccountInput:
-    out: UpdateLinkedAccountInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("LinkedAccountArn") is not None:
-        out["linked_account_arn"] = data["LinkedAccountArn"]
-    else:
-        out["linked_account_arn"] = ""
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    return out

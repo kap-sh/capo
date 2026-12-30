@@ -11,15 +11,6 @@ TableBucketSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableBucketSummaryList) -> list:
-    import capo_s3tables.types.table_bucket_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_s3tables.types.table_bucket_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TableBucketSummaryList:
     import capo_s3tables.types.table_bucket_summary
 

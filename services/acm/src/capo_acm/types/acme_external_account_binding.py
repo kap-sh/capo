@@ -34,49 +34,6 @@ class AcmeExternalAccountBinding(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcmeExternalAccountBinding) -> dict:
-    out: dict = {}
-    if "acme_external_account_binding_arn" in value:
-        out["AcmeExternalAccountBindingArn"] = value[
-            "acme_external_account_binding_arn"
-        ]
-    if "acme_endpoint_arn" in value:
-        out["AcmeEndpointArn"] = value["acme_endpoint_arn"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "expires_at" in value:
-        import capo_acm.types._prelude.timestamp
-
-        out["ExpiresAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-            value["expires_at"]
-        )
-    if "revoked_at" in value:
-        import capo_acm.types._prelude.timestamp
-
-        out["RevokedAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-            value["revoked_at"]
-        )
-    if "last_used_at" in value:
-        import capo_acm.types._prelude.timestamp
-
-        out["LastUsedAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-            value["last_used_at"]
-        )
-    if "created_at" in value:
-        import capo_acm.types._prelude.timestamp
-
-        out["CreatedAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_acm.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AcmeExternalAccountBinding:
     out: AcmeExternalAccountBinding = {}  # type: ignore[typeddict-item]
     if data.get("AcmeExternalAccountBindingArn") is not None:

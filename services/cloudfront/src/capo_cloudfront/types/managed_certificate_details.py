@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.managed_certificate_status
@@ -31,30 +31,6 @@ class ManagedCertificateDetails(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ManagedCertificateDetails, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "certificate_arn" in value:
-        SubElement(el, "CertificateArn").text = str(value["certificate_arn"])
-    if "certificate_status" in value:
-        import capo_cloudfront.types.managed_certificate_status
-
-        capo_cloudfront.types.managed_certificate_status.serialize_xml(
-            value["certificate_status"], el, "CertificateStatus"
-        )
-    if "validation_token_host" in value:
-        import capo_cloudfront.types.validation_token_host
-
-        capo_cloudfront.types.validation_token_host.serialize_xml(
-            value["validation_token_host"], el, "ValidationTokenHost"
-        )
-    if "validation_token_details" in value:
-        import capo_cloudfront.types.validation_token_detail_list
-
-        capo_cloudfront.types.validation_token_detail_list.serialize_xml(
-            value["validation_token_details"], el, "ValidationTokenDetails"
-        )
-
-
 def deserialize_xml(el: Element) -> ManagedCertificateDetails:
     out: ManagedCertificateDetails = {}  # type: ignore[typeddict-item]
     child_certificate_arn = el.find("CertificateArn")

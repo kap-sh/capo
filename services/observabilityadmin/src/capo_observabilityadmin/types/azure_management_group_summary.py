@@ -18,16 +18,6 @@ class AzureManagementGroupSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureManagementGroupSummary) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> AzureManagementGroupSummary:
     out: AzureManagementGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

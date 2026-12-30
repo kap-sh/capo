@@ -23,23 +23,6 @@ class ExportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportSummary) -> dict:
-    out: dict = {}
-    out["exportArn"] = value["export_arn"]
-    import capo_simpledbv2.types.export_status
-
-    out["exportStatus"] = capo_simpledbv2.types.export_status.serialize_json(
-        value["export_status"]
-    )
-    import capo_simpledbv2.types.requested_at
-
-    out["requestedAt"] = capo_simpledbv2.types.requested_at.serialize_json(
-        value["requested_at"]
-    )
-    out["domainName"] = value["domain_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExportSummary:
     out: ExportSummary = {}  # type: ignore[typeddict-item]
     if data.get("exportArn") is not None:

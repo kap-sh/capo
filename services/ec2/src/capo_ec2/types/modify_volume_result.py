@@ -18,18 +18,6 @@ class ModifyVolumeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyVolumeResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "volume_modification" in value:
-        import capo_ec2.types.volume_modification
-
-        capo_ec2.types.volume_modification.serialize_ec2_query(
-            value["volume_modification"], pairs, f"{key_prefix}VolumeModification"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyVolumeResult:
     out: ModifyVolumeResult = {}  # type: ignore[typeddict-item]
     child_volume_modification = el.find("volumeModification")

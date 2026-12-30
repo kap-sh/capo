@@ -26,31 +26,6 @@ class GetSavingsPlansPurchaseRecommendationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: GetSavingsPlansPurchaseRecommendationResponse,
-) -> dict:
-    out: dict = {}
-    if "metadata" in value:
-        import capo_cost_explorer.types.savings_plans_purchase_recommendation_metadata
-
-        out["Metadata"] = (
-            capo_cost_explorer.types.savings_plans_purchase_recommendation_metadata.serialize_aws_json_1_1(
-                value["metadata"]
-            )
-        )
-    if "savings_plans_purchase_recommendation" in value:
-        import capo_cost_explorer.types.savings_plans_purchase_recommendation
-
-        out["SavingsPlansPurchaseRecommendation"] = (
-            capo_cost_explorer.types.savings_plans_purchase_recommendation.serialize_aws_json_1_1(
-                value["savings_plans_purchase_recommendation"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> GetSavingsPlansPurchaseRecommendationResponse:

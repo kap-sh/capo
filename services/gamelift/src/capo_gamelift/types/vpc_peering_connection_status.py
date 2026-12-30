@@ -18,15 +18,6 @@ class VpcPeeringConnectionStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcPeeringConnectionStatus) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VpcPeeringConnectionStatus:
     out: VpcPeeringConnectionStatus = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
@@ -37,15 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> VpcPeeringConnectionStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VpcPeeringConnectionStatus) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> VpcPeeringConnectionStatus:
     out: VpcPeeringConnectionStatus = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_partnercentral_account.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_partnercentral_account.types.alliance_lead_contact
     import capo_partnercentral_account.types.catalog
@@ -66,60 +64,6 @@ def serialize_aws_json_1_0(value: CreatePartnerRequest) -> dict:
 
         out["Tags"] = capo_partnercentral_account.types.tag_list.serialize_aws_json_1_0(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreatePartnerRequest:
-    out: CreatePartnerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("LegalName") is not None:
-        out["legal_name"] = data["LegalName"]
-    else:
-        out["legal_name"] = ""
-    if data.get("PrimarySolutionType") is not None:
-        import capo_partnercentral_account.types.primary_solution_type
-
-        out["primary_solution_type"] = (
-            capo_partnercentral_account.types.primary_solution_type.deserialize_aws_json_1_0(
-                data["PrimarySolutionType"]
-            )
-        )
-    else:
-        import typing
-
-        out["primary_solution_type"] = typing.cast(
-            "capo_partnercentral_account.types.primary_solution_type.PrimarySolutionType",
-            "",
-        )
-    if data.get("AllianceLeadContact") is not None:
-        import capo_partnercentral_account.types.alliance_lead_contact
-
-        out["alliance_lead_contact"] = (
-            capo_partnercentral_account.types.alliance_lead_contact.deserialize_aws_json_1_0(
-                data["AllianceLeadContact"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreatePartnerRequest.alliance_lead_contact required"
-        )
-    if data.get("EmailVerificationCode") is not None:
-        out["email_verification_code"] = data["EmailVerificationCode"]
-    else:
-        out["email_verification_code"] = ""
-    if data.get("Tags") is not None:
-        import capo_partnercentral_account.types.tag_list
-
-        out["tags"] = (
-            capo_partnercentral_account.types.tag_list.deserialize_aws_json_1_0(
-                data["Tags"]
-            )
         )
     return out
 

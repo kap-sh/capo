@@ -17,23 +17,6 @@ class JobCapacityUsageSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobCapacityUsageSummary) -> dict:
-    out: dict = {}
-    if "capacity_unit" in value:
-        out["capacityUnit"] = value["capacity_unit"]
-    if "quantity" in value:
-        out["quantity"] = (
-            "NaN"
-            if value["quantity"] != value["quantity"]
-            else "Infinity"
-            if value["quantity"] == float("inf")
-            else "-Infinity"
-            if value["quantity"] == float("-inf")
-            else value["quantity"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> JobCapacityUsageSummary:
     out: JobCapacityUsageSummary = {}  # type: ignore[typeddict-item]
     if data.get("capacityUnit") is not None:

@@ -11,15 +11,6 @@ PrevalidationSignals: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrevalidationSignals) -> list:
-    import capo_continuum.types.prevalidation_signal
-
-    out: list = []
-    for item in value:
-        out.append(capo_continuum.types.prevalidation_signal.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PrevalidationSignals:
     import capo_continuum.types.prevalidation_signal
 

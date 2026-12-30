@@ -34,18 +34,3 @@ def serialize_json(value: RollbackConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> RollbackConfiguration:
-    out: RollbackConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("monitoringTimeInMinutes") is not None:
-        out["monitoring_time_in_minutes"] = data["monitoringTimeInMinutes"]
-    if data.get("rollbackTriggers") is not None:
-        import capo_serverlessapplicationrepository.types.__list_of_rollback_trigger
-
-        out["rollback_triggers"] = (
-            capo_serverlessapplicationrepository.types.__list_of_rollback_trigger.deserialize_json(
-                data["rollbackTriggers"]
-            )
-        )
-    return out

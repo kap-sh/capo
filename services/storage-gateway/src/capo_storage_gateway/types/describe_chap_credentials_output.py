@@ -16,19 +16,6 @@ class DescribeChapCredentialsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeChapCredentialsOutput) -> dict:
-    out: dict = {}
-    if "chap_credentials" in value:
-        import capo_storage_gateway.types.chap_credentials
-
-        out["ChapCredentials"] = (
-            capo_storage_gateway.types.chap_credentials.serialize_aws_json_1_1(
-                value["chap_credentials"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeChapCredentialsOutput:
     out: DescribeChapCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ChapCredentials") is not None:

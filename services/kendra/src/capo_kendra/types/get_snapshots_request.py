@@ -44,36 +44,3 @@ def serialize_aws_json_1_1(value: GetSnapshotsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetSnapshotsRequest:
-    out: GetSnapshotsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("Interval") is not None:
-        import capo_kendra.types.interval
-
-        out["interval"] = capo_kendra.types.interval.deserialize_aws_json_1_1(
-            data["Interval"]
-        )
-    else:
-        import typing
-
-        out["interval"] = typing.cast("capo_kendra.types.interval.Interval", "")
-    if data.get("MetricType") is not None:
-        import capo_kendra.types.metric_type
-
-        out["metric_type"] = capo_kendra.types.metric_type.deserialize_aws_json_1_1(
-            data["MetricType"]
-        )
-    else:
-        import typing
-
-        out["metric_type"] = typing.cast("capo_kendra.types.metric_type.MetricType", "")
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

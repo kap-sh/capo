@@ -57,31 +57,6 @@ def serialize_aws_json_1_1(value: UpdatePortfolioShareInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdatePortfolioShareInput:
-    out: UpdatePortfolioShareInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("PortfolioId") is not None:
-        out["portfolio_id"] = data["PortfolioId"]
-    else:
-        out["portfolio_id"] = ""
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("OrganizationNode") is not None:
-        import capo_service_catalog.types.organization_node
-
-        out["organization_node"] = (
-            capo_service_catalog.types.organization_node.deserialize_aws_json_1_1(
-                data["OrganizationNode"]
-            )
-        )
-    if data.get("ShareTagOptions") is not None:
-        out["share_tag_options"] = data["ShareTagOptions"]
-    if data.get("SharePrincipals") is not None:
-        out["share_principals"] = data["SharePrincipals"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdatePortfolioShareInput) -> dict:
     out: dict = {}
@@ -102,29 +77,4 @@ def serialize_cbor(value: UpdatePortfolioShareInput) -> dict:
         out["ShareTagOptions"] = value["share_tag_options"]
     if "share_principals" in value:
         out["SharePrincipals"] = value["share_principals"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdatePortfolioShareInput:
-    out: UpdatePortfolioShareInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("PortfolioId") is not None:
-        out["portfolio_id"] = data["PortfolioId"]
-    else:
-        out["portfolio_id"] = ""
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("OrganizationNode") is not None:
-        import capo_service_catalog.types.organization_node
-
-        out["organization_node"] = (
-            capo_service_catalog.types.organization_node.deserialize_cbor(
-                data["OrganizationNode"]
-            )
-        )
-    if data.get("ShareTagOptions") is not None:
-        out["share_tag_options"] = data["ShareTagOptions"]
-    if data.get("SharePrincipals") is not None:
-        out["share_principals"] = data["SharePrincipals"]
     return out

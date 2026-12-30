@@ -11,17 +11,6 @@ RouteTransitIntermediateStopList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTransitIntermediateStopList) -> list:
-    import capo_geo_routes.types.route_transit_intermediate_stop
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_geo_routes.types.route_transit_intermediate_stop.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> RouteTransitIntermediateStopList:
     import capo_geo_routes.types.route_transit_intermediate_stop
 

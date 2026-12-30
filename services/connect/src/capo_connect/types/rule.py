@@ -56,61 +56,6 @@ class Rule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Rule) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["RuleId"] = value["rule_id"]
-    out["RuleArn"] = value["rule_arn"]
-    import capo_connect.types.rule_trigger_event_source
-
-    out["TriggerEventSource"] = (
-        capo_connect.types.rule_trigger_event_source.serialize_json(
-            value["trigger_event_source"]
-        )
-    )
-    if "rule_capability_tiers" in value:
-        import capo_connect.types.rule_capability_tiers
-
-        out["RuleCapabilityTiers"] = (
-            capo_connect.types.rule_capability_tiers.serialize_json(
-                value["rule_capability_tiers"]
-            )
-        )
-    out["Function"] = value["function"]
-    import capo_connect.types.rule_actions
-
-    out["Actions"] = capo_connect.types.rule_actions.serialize_json(value["actions"])
-    import capo_connect.types.rule_publish_status
-
-    out["PublishStatus"] = capo_connect.types.rule_publish_status.serialize_json(
-        value["publish_status"]
-    )
-    if "pre_evaluation_filters" in value:
-        import capo_connect.types.pre_evaluation_filters
-
-        out["PreEvaluationFilters"] = (
-            capo_connect.types.pre_evaluation_filters.serialize_json(
-                value["pre_evaluation_filters"]
-            )
-        )
-    import capo_connect.types.timestamp
-
-    out["CreatedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["created_time"]
-    )
-    import capo_connect.types.timestamp
-
-    out["LastUpdatedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["last_updated_time"]
-    )
-    out["LastUpdatedBy"] = value["last_updated_by"]
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -22,17 +22,6 @@ class ListProfileObjectsItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProfileObjectsItem) -> dict:
-    out: dict = {}
-    if "object_type_name" in value:
-        out["ObjectTypeName"] = value["object_type_name"]
-    if "profile_object_unique_key" in value:
-        out["ProfileObjectUniqueKey"] = value["profile_object_unique_key"]
-    if "object" in value:
-        out["Object"] = value["object"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListProfileObjectsItem:
     out: ListProfileObjectsItem = {}  # type: ignore[typeddict-item]
     if data.get("ObjectTypeName") is not None:

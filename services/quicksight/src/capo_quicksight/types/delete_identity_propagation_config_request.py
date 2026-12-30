@@ -20,24 +20,3 @@ class DeleteIdentityPropagationConfigRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteIdentityPropagationConfigRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteIdentityPropagationConfigRequest:
-    out: DeleteIdentityPropagationConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("Service") is not None:
-        import capo_quicksight.types.service_type
-
-        out["service"] = capo_quicksight.types.service_type.deserialize_json(
-            data["Service"]
-        )
-    else:
-        import typing
-
-        out["service"] = typing.cast(
-            "capo_quicksight.types.service_type.ServiceType", ""
-        )
-    return out

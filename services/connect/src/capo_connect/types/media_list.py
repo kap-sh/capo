@@ -9,15 +9,6 @@ MediaList: TypeAlias = list["capo_connect.types.media_item.MediaItem"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaList) -> list:
-    import capo_connect.types.media_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.media_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> MediaList:
     import capo_connect.types.media_item
 

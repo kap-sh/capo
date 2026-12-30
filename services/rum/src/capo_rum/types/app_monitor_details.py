@@ -22,14 +22,3 @@ def serialize_json(value: AppMonitorDetails) -> dict:
     if "version" in value:
         out["version"] = value["version"]
     return out
-
-
-def deserialize_json(data: dict) -> AppMonitorDetails:
-    out: AppMonitorDetails = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    return out

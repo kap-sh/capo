@@ -38,29 +38,6 @@ class WorkloadInsightsTopContributorsRow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadInsightsTopContributorsRow) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "local_subnet_id" in value:
-        out["localSubnetId"] = value["local_subnet_id"]
-    if "local_az" in value:
-        out["localAz"] = value["local_az"]
-    if "local_vpc_id" in value:
-        out["localVpcId"] = value["local_vpc_id"]
-    if "local_region" in value:
-        out["localRegion"] = value["local_region"]
-    if "remote_identifier" in value:
-        out["remoteIdentifier"] = value["remote_identifier"]
-    if "value" in value:
-        out["value"] = value["value"]
-    if "local_subnet_arn" in value:
-        out["localSubnetArn"] = value["local_subnet_arn"]
-    if "local_vpc_arn" in value:
-        out["localVpcArn"] = value["local_vpc_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkloadInsightsTopContributorsRow:
     out: WorkloadInsightsTopContributorsRow = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

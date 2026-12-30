@@ -13,15 +13,6 @@ AnomalyUnusualBehaviorFeature: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: AnomalyUnusualBehaviorFeature) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_guardduty.types.anomaly_object
-
-        out[key] = capo_guardduty.types.anomaly_object.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> AnomalyUnusualBehaviorFeature:
     out: AnomalyUnusualBehaviorFeature = {}
     for key, value in data.items():

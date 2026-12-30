@@ -22,21 +22,6 @@ class GetBillingTransferPreferenceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBillingTransferPreferenceOutput) -> dict:
-    out: dict = {}
-    out["ResponsibilityTransferArn"] = value["responsibility_transfer_arn"]
-    import capo_billingconductor.types.auto_transfer_billing_group_creation_preference
-
-    out["AutoBillingTransferBillingGroupCreation"] = (
-        capo_billingconductor.types.auto_transfer_billing_group_creation_preference.serialize_json(
-            value["auto_billing_transfer_billing_group_creation"]
-        )
-    )
-    if "last_modified_time" in value:
-        out["LastModifiedTime"] = value["last_modified_time"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBillingTransferPreferenceOutput:
     out: GetBillingTransferPreferenceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResponsibilityTransferArn") is not None:

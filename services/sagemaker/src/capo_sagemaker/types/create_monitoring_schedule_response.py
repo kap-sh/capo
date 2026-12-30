@@ -16,13 +16,6 @@ class CreateMonitoringScheduleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMonitoringScheduleResponse) -> dict:
-    out: dict = {}
-    if "monitoring_schedule_arn" in value:
-        out["MonitoringScheduleArn"] = value["monitoring_schedule_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateMonitoringScheduleResponse:
     out: CreateMonitoringScheduleResponse = {}  # type: ignore[typeddict-item]
     if data.get("MonitoringScheduleArn") is not None:

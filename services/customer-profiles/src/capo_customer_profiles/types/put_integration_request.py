@@ -87,57 +87,6 @@ def serialize_json(value: PutIntegrationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutIntegrationRequest:
-    out: PutIntegrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("Uri") is not None:
-        out["uri"] = data["Uri"]
-    if data.get("ObjectTypeName") is not None:
-        out["object_type_name"] = data["ObjectTypeName"]
-    if data.get("ObjectTypeNames") is not None:
-        import capo_customer_profiles.types.object_type_names
-
-        out["object_type_names"] = (
-            capo_customer_profiles.types.object_type_names.deserialize_json(
-                data["ObjectTypeNames"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_customer_profiles.types.tag_map
-
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
-    if data.get("FlowDefinition") is not None:
-        import capo_customer_profiles.types.flow_definition
-
-        out["flow_definition"] = (
-            capo_customer_profiles.types.flow_definition.deserialize_json(
-                data["FlowDefinition"]
-            )
-        )
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("EventTriggerNames") is not None:
-        import capo_customer_profiles.types.event_trigger_names
-
-        out["event_trigger_names"] = (
-            capo_customer_profiles.types.event_trigger_names.deserialize_json(
-                data["EventTriggerNames"]
-            )
-        )
-    if data.get("Scope") is not None:
-        import capo_customer_profiles.types.scope
-
-        out["scope"] = capo_customer_profiles.types.scope.deserialize_json(
-            data["Scope"]
-        )
-    return out
-
-
 def redact_sensitive(value: PutIntegrationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "flow_definition" in value:

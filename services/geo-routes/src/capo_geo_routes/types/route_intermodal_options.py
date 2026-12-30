@@ -98,61 +98,6 @@ def serialize_json(value: RouteIntermodalOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RouteIntermodalOptions:
-    out: RouteIntermodalOptions = {}  # type: ignore[typeddict-item]
-    if data.get("AccessibilityAttributes") is not None:
-        import capo_geo_routes.types.route_accessibility_attribute_list
-
-        out["accessibility_attributes"] = (
-            capo_geo_routes.types.route_accessibility_attribute_list.deserialize_json(
-                data["AccessibilityAttributes"]
-            )
-        )
-    if data.get("MaxTransfers") is not None:
-        out["max_transfers"] = data["MaxTransfers"]
-    if data.get("Pedestrian") is not None:
-        import capo_geo_routes.types.route_intermodal_pedestrian_options
-
-        out["pedestrian"] = (
-            capo_geo_routes.types.route_intermodal_pedestrian_options.deserialize_json(
-                data["Pedestrian"]
-            )
-        )
-    if data.get("Rental") is not None:
-        import capo_geo_routes.types.route_intermodal_rental_options
-
-        out["rental"] = (
-            capo_geo_routes.types.route_intermodal_rental_options.deserialize_json(
-                data["Rental"]
-            )
-        )
-    if data.get("Taxi") is not None:
-        import capo_geo_routes.types.route_intermodal_taxi_options
-
-        out["taxi"] = (
-            capo_geo_routes.types.route_intermodal_taxi_options.deserialize_json(
-                data["Taxi"]
-            )
-        )
-    if data.get("Transit") is not None:
-        import capo_geo_routes.types.route_intermodal_transit_options
-
-        out["transit"] = (
-            capo_geo_routes.types.route_intermodal_transit_options.deserialize_json(
-                data["Transit"]
-            )
-        )
-    if data.get("Vehicle") is not None:
-        import capo_geo_routes.types.route_intermodal_vehicle_options
-
-        out["vehicle"] = (
-            capo_geo_routes.types.route_intermodal_vehicle_options.deserialize_json(
-                data["Vehicle"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: RouteIntermodalOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "accessibility_attributes" in value:

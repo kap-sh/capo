@@ -53,26 +53,3 @@ def serialize_aws_json_1_1(value: ListFirewallRuleGroupAssociationsRequest) -> d
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListFirewallRuleGroupAssociationsRequest:
-    out: ListFirewallRuleGroupAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FirewallRuleGroupId") is not None:
-        out["firewall_rule_group_id"] = data["FirewallRuleGroupId"]
-    if data.get("VpcId") is not None:
-        out["vpc_id"] = data["VpcId"]
-    if data.get("Priority") is not None:
-        out["priority"] = data["Priority"]
-    if data.get("Status") is not None:
-        import capo_route53resolver.types.firewall_rule_group_association_status
-
-        out["status"] = (
-            capo_route53resolver.types.firewall_rule_group_association_status.deserialize_aws_json_1_1(
-                data["Status"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

@@ -17,19 +17,6 @@ class ListCommandsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCommandsResult) -> dict:
-    out: dict = {}
-    if "commands" in value:
-        import capo_ssm.types.command_list
-
-        out["Commands"] = capo_ssm.types.command_list.serialize_aws_json_1_1(
-            value["commands"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCommandsResult:
     out: ListCommandsResult = {}  # type: ignore[typeddict-item]
     if data.get("Commands") is not None:

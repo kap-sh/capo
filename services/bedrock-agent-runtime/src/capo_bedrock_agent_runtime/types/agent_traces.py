@@ -9,15 +9,6 @@ AgentTraces: TypeAlias = list["capo_bedrock_agent_runtime.types.trace_part.Trace
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentTraces) -> list:
-    import capo_bedrock_agent_runtime.types.trace_part
-
-    out: list = []
-    for item in value:
-        out.append(capo_bedrock_agent_runtime.types.trace_part.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AgentTraces:
     import capo_bedrock_agent_runtime.types.trace_part
 

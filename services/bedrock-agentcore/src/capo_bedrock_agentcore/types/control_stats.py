@@ -13,22 +13,6 @@ class ControlStats(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlStats) -> dict:
-    out: dict = {}
-    out["variantName"] = value["variant_name"]
-    out["sampleSize"] = value["sample_size"]
-    out["mean"] = (
-        "NaN"
-        if value["mean"] != value["mean"]
-        else "Infinity"
-        if value["mean"] == float("inf")
-        else "-Infinity"
-        if value["mean"] == float("-inf")
-        else value["mean"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ControlStats:
     out: ControlStats = {}  # type: ignore[typeddict-item]
     if data.get("variantName") is not None:

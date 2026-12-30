@@ -22,18 +22,3 @@ def serialize_json(value: ListEventTypesFilters) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> ListEventTypesFilters:
-    import capo_codestar_notifications.types.list_event_types_filter
-
-    out: ListEventTypesFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_codestar_notifications.types.list_event_types_filter.deserialize_json(
-                item
-            )
-        )
-    return out

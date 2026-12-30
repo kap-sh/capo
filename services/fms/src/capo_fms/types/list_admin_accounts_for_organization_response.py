@@ -19,21 +19,6 @@ class ListAdminAccountsForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAdminAccountsForOrganizationResponse) -> dict:
-    out: dict = {}
-    if "admin_accounts" in value:
-        import capo_fms.types.admin_account_summary_list
-
-        out["AdminAccounts"] = (
-            capo_fms.types.admin_account_summary_list.serialize_aws_json_1_1(
-                value["admin_accounts"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAdminAccountsForOrganizationResponse:
     out: ListAdminAccountsForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccounts") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListAdminAccountsForOrganizationResp
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAdminAccountsForOrganizationResponse) -> dict:
-    out: dict = {}
-    if "admin_accounts" in value:
-        import capo_fms.types.admin_account_summary_list
-
-        out["AdminAccounts"] = capo_fms.types.admin_account_summary_list.serialize_cbor(
-            value["admin_accounts"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAdminAccountsForOrganizationResponse:
     out: ListAdminAccountsForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccounts") is not None:

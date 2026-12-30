@@ -20,16 +20,3 @@ def serialize_cbor(value: LanguageFilterList) -> list:
             capo_partnercentral_marketing.types.asset_language.serialize_cbor(item)
         )
     return out
-
-
-def deserialize_cbor(data: list) -> LanguageFilterList:
-    import capo_partnercentral_marketing.types.asset_language
-
-    out: LanguageFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_marketing.types.asset_language.deserialize_cbor(item)
-        )
-    return out

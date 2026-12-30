@@ -30,25 +30,6 @@ class LaunchedInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchedInstance) -> dict:
-    out: dict = {}
-    if "ec2_instance_id" in value:
-        out["ec2InstanceID"] = value["ec2_instance_id"]
-    if "job_id" in value:
-        out["jobID"] = value["job_id"]
-    if "first_boot" in value:
-        out["firstBoot"] = value["first_boot"]
-    if "last_known_checks" in value:
-        import capo_mgn.types.last_known_checks_list
-
-        out["lastKnownChecks"] = capo_mgn.types.last_known_checks_list.serialize_json(
-            value["last_known_checks"]
-        )
-    if "last_known_fsx_checks_status" in value:
-        out["lastKnownFsxChecksStatus"] = value["last_known_fsx_checks_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> LaunchedInstance:
     out: LaunchedInstance = {}  # type: ignore[typeddict-item]
     if data.get("ec2InstanceID") is not None:

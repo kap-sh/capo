@@ -21,16 +21,3 @@ def serialize_json(value: MemberAccountEc2DeepInspectionStatus) -> dict:
     out["accountId"] = value["account_id"]
     out["activateDeepInspection"] = value["activate_deep_inspection"]
     return out
-
-
-def deserialize_json(data: dict) -> MemberAccountEc2DeepInspectionStatus:
-    out: MemberAccountEc2DeepInspectionStatus = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("activateDeepInspection") is not None:
-        out["activate_deep_inspection"] = data["activateDeepInspection"]
-    else:
-        out["activate_deep_inspection"] = False
-    return out

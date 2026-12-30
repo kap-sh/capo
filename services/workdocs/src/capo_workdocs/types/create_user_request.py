@@ -62,39 +62,6 @@ def serialize_json(value: CreateUserRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateUserRequest:
-    out: CreateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("EmailAddress") is not None:
-        out["email_address"] = data["EmailAddress"]
-    if data.get("GivenName") is not None:
-        out["given_name"] = data["GivenName"]
-    else:
-        out["given_name"] = ""
-    if data.get("Surname") is not None:
-        out["surname"] = data["Surname"]
-    else:
-        out["surname"] = ""
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    else:
-        out["password"] = ""
-    if data.get("TimeZoneId") is not None:
-        out["time_zone_id"] = data["TimeZoneId"]
-    if data.get("StorageRule") is not None:
-        import capo_workdocs.types.storage_rule_type
-
-        out["storage_rule"] = capo_workdocs.types.storage_rule_type.deserialize_json(
-            data["StorageRule"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.chimesdkmeetings#TranscribeLanguageCode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TranscribeLanguageCode: TypeAlias = Literal[
     "en-US",
@@ -23,7 +23,3 @@ TranscribeLanguageCode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TranscribeLanguageCode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TranscribeLanguageCode:
-    return cast(TranscribeLanguageCode, data)

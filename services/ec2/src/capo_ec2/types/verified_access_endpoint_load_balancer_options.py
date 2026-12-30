@@ -36,36 +36,6 @@ class VerifiedAccessEndpointLoadBalancerOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VerifiedAccessEndpointLoadBalancerOptions,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "protocol" in value:
-        import capo_ec2.types.verified_access_endpoint_protocol
-
-        capo_ec2.types.verified_access_endpoint_protocol.serialize_ec2_query(
-            value["protocol"], pairs, f"{key_prefix}Protocol"
-        )
-    if "port" in value:
-        pairs.append((f"{key_prefix}Port", str(value["port"])))
-    if "load_balancer_arn" in value:
-        pairs.append((f"{key_prefix}LoadBalancerArn", str(value["load_balancer_arn"])))
-    if "subnet_ids" in value:
-        import capo_ec2.types.verified_access_endpoint_subnet_id_list
-
-        capo_ec2.types.verified_access_endpoint_subnet_id_list.serialize_ec2_query(
-            value["subnet_ids"], pairs, f"{key_prefix}SubnetIdSet"
-        )
-    if "port_ranges" in value:
-        import capo_ec2.types.verified_access_endpoint_port_range_list
-
-        capo_ec2.types.verified_access_endpoint_port_range_list.serialize_ec2_query(
-            value["port_ranges"], pairs, f"{key_prefix}PortRangeSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointLoadBalancerOptions:
     out: VerifiedAccessEndpointLoadBalancerOptions = {}  # type: ignore[typeddict-item]
     child_protocol = el.find("protocol")

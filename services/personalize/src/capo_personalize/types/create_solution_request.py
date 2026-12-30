@@ -77,43 +77,6 @@ def serialize_aws_json_1_1(value: CreateSolutionRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateSolutionRequest:
-    out: CreateSolutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("performHPO") is not None:
-        out["perform_hpo"] = data["performHPO"]
-    if data.get("performAutoML") is not None:
-        out["perform_auto_ml"] = data["performAutoML"]
-    if data.get("performAutoTraining") is not None:
-        out["perform_auto_training"] = data["performAutoTraining"]
-    if data.get("performIncrementalUpdate") is not None:
-        out["perform_incremental_update"] = data["performIncrementalUpdate"]
-    if data.get("recipeArn") is not None:
-        out["recipe_arn"] = data["recipeArn"]
-    if data.get("datasetGroupArn") is not None:
-        out["dataset_group_arn"] = data["datasetGroupArn"]
-    else:
-        out["dataset_group_arn"] = ""
-    if data.get("eventType") is not None:
-        out["event_type"] = data["eventType"]
-    if data.get("solutionConfig") is not None:
-        import capo_personalize.types.solution_config
-
-        out["solution_config"] = (
-            capo_personalize.types.solution_config.deserialize_aws_json_1_1(
-                data["solutionConfig"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_personalize.types.tags
-
-        out["tags"] = capo_personalize.types.tags.deserialize_aws_json_1_1(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateSolutionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

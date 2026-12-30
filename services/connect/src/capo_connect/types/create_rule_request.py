@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.client_token
     import capo_connect.types.instance_id
@@ -77,65 +75,4 @@ def serialize_json(value: CreateRuleRequest) -> dict:
         import capo_connect.types.tag_map
 
         out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateRuleRequest:
-    out: CreateRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("TriggerEventSource") is not None:
-        import capo_connect.types.rule_trigger_event_source
-
-        out["trigger_event_source"] = (
-            capo_connect.types.rule_trigger_event_source.deserialize_json(
-                data["TriggerEventSource"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateRuleRequest.trigger_event_source required")
-    if data.get("Function") is not None:
-        out["function"] = data["Function"]
-    else:
-        out["function"] = ""
-    if data.get("Actions") is not None:
-        import capo_connect.types.rule_actions
-
-        out["actions"] = capo_connect.types.rule_actions.deserialize_json(
-            data["Actions"]
-        )
-    else:
-        out["actions"] = []
-    if data.get("PublishStatus") is not None:
-        import capo_connect.types.rule_publish_status
-
-        out["publish_status"] = capo_connect.types.rule_publish_status.deserialize_json(
-            data["PublishStatus"]
-        )
-    else:
-        import typing
-
-        out["publish_status"] = typing.cast(
-            "capo_connect.types.rule_publish_status.RulePublishStatus", ""
-        )
-    if data.get("PreEvaluationFilters") is not None:
-        import capo_connect.types.pre_evaluation_filters
-
-        out["pre_evaluation_filters"] = (
-            capo_connect.types.pre_evaluation_filters.deserialize_json(
-                data["PreEvaluationFilters"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_connect.types.tag_map
-
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
     return out

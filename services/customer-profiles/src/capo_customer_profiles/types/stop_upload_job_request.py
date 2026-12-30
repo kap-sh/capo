@@ -19,16 +19,3 @@ class StopUploadJobRequest(TypedDict, closed=True):
 def serialize_json(value: StopUploadJobRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> StopUploadJobRequest:
-    out: StopUploadJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("JobId") is not None:
-        out["job_id"] = data["JobId"]
-    else:
-        out["job_id"] = ""
-    return out

@@ -16,13 +16,6 @@ class VerifyPhoneNumberResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerifyPhoneNumberResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["Status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> VerifyPhoneNumberResponse:
     out: VerifyPhoneNumberResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

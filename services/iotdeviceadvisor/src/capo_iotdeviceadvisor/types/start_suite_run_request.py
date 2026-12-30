@@ -44,26 +44,3 @@ def serialize_json(value: StartSuiteRunRequest) -> dict:
 
         out["tags"] = capo_iotdeviceadvisor.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> StartSuiteRunRequest:
-    out: StartSuiteRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("suiteDefinitionId") is not None:
-        out["suite_definition_id"] = data["suiteDefinitionId"]
-    else:
-        out["suite_definition_id"] = ""
-    if data.get("suiteDefinitionVersion") is not None:
-        out["suite_definition_version"] = data["suiteDefinitionVersion"]
-    if data.get("suiteRunConfiguration") is not None:
-        import capo_iotdeviceadvisor.types.suite_run_configuration
-
-        out["suite_run_configuration"] = (
-            capo_iotdeviceadvisor.types.suite_run_configuration.deserialize_json(
-                data["suiteRunConfiguration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_iotdeviceadvisor.types.tag_map
-
-        out["tags"] = capo_iotdeviceadvisor.types.tag_map.deserialize_json(data["tags"])
-    return out

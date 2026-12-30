@@ -19,21 +19,6 @@ class ListCampaignsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListCampaignsResponse) -> dict:
-    out: dict = {}
-    if "campaign_summaries" in value:
-        import capo_iotfleetwise.types.campaign_summaries
-
-        out["campaignSummaries"] = (
-            capo_iotfleetwise.types.campaign_summaries.serialize_aws_json_1_0(
-                value["campaign_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListCampaignsResponse:
     out: ListCampaignsResponse = {}  # type: ignore[typeddict-item]
     if data.get("campaignSummaries") is not None:

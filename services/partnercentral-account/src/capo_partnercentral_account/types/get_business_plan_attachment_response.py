@@ -28,22 +28,6 @@ class GetBusinessPlanAttachmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetBusinessPlanAttachmentResponse) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    out["Catalog"] = value["catalog"]
-    import capo_partnercentral_account.types.attachment_detail
-
-    out["Attachment"] = (
-        capo_partnercentral_account.types.attachment_detail.serialize_aws_json_1_0(
-            value["attachment"]
-        )
-    )
-    out["DownloadUrl"] = value["download_url"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanAttachmentResponse:
     out: GetBusinessPlanAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

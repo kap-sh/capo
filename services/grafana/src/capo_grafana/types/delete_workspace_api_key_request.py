@@ -20,16 +20,3 @@ class DeleteWorkspaceApiKeyRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteWorkspaceApiKeyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteWorkspaceApiKeyRequest:
-    out: DeleteWorkspaceApiKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("keyName") is not None:
-        out["key_name"] = data["keyName"]
-    else:
-        out["key_name"] = ""
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    return out

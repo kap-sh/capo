@@ -17,15 +17,6 @@ class GetOpenIdTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetOpenIdTokenResponse) -> dict:
-    out: dict = {}
-    if "identity_id" in value:
-        out["IdentityId"] = value["identity_id"]
-    if "token" in value:
-        out["Token"] = value["token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetOpenIdTokenResponse:
     out: GetOpenIdTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityId") is not None:

@@ -17,9 +17,5 @@ AddonIssueCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddonIssueCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AddonIssueCode:
     return cast(AddonIssueCode, data)

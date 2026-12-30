@@ -20,16 +20,3 @@ class CancelIngestionJobRequest(TypedDict, closed=True):
 def serialize_json(value: CancelIngestionJobRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CancelIngestionJobRequest:
-    out: CancelIngestionJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("IngestionJobId") is not None:
-        out["ingestion_job_id"] = data["IngestionJobId"]
-    else:
-        out["ingestion_job_id"] = ""
-    return out

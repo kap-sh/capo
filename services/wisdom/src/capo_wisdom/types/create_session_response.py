@@ -14,15 +14,6 @@ class CreateSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSessionResponse) -> dict:
-    out: dict = {}
-    if "session" in value:
-        import capo_wisdom.types.session_data
-
-        out["session"] = capo_wisdom.types.session_data.serialize_json(value["session"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSessionResponse:
     out: CreateSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("session") is not None:

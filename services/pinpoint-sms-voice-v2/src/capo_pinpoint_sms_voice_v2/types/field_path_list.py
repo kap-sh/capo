@@ -11,7 +11,3 @@ FieldPathList: TypeAlias = list["capo_pinpoint_sms_voice_v2.types.field_path.Fie
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: FieldPathList) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_0(data: list) -> FieldPathList:
-    return [item for item in data if item is not None]

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: StopProjectVersionRequest) -> dict:
     out: dict = {}
     out["ProjectVersionArn"] = value["project_version_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopProjectVersionRequest:
-    out: StopProjectVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProjectVersionArn") is not None:
-        out["project_version_arn"] = data["ProjectVersionArn"]
-    else:
-        out["project_version_arn"] = ""
-    return out

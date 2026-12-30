@@ -36,22 +36,3 @@ def serialize_json(value: SearchableAgentCriteriaStep) -> dict:
             value["match_type"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SearchableAgentCriteriaStep:
-    out: SearchableAgentCriteriaStep = {}  # type: ignore[typeddict-item]
-    if data.get("AgentIds") is not None:
-        import capo_connect.types.agent_resource_id_list
-
-        out["agent_ids"] = capo_connect.types.agent_resource_id_list.deserialize_json(
-            data["AgentIds"]
-        )
-    if data.get("MatchType") is not None:
-        import capo_connect.types.search_contacts_match_type
-
-        out["match_type"] = (
-            capo_connect.types.search_contacts_match_type.deserialize_json(
-                data["MatchType"]
-            )
-        )
-    return out

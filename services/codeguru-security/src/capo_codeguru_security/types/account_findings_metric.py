@@ -32,49 +32,6 @@ class AccountFindingsMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountFindingsMetric) -> dict:
-    out: dict = {}
-    if "date" in value:
-        import capo_codeguru_security.types._prelude.timestamp
-
-        out["date"] = capo_codeguru_security.types._prelude.timestamp.serialize_json(
-            value["date"]
-        )
-    if "new_findings" in value:
-        import capo_codeguru_security.types.finding_metrics_value_per_severity
-
-        out["newFindings"] = (
-            capo_codeguru_security.types.finding_metrics_value_per_severity.serialize_json(
-                value["new_findings"]
-            )
-        )
-    if "closed_findings" in value:
-        import capo_codeguru_security.types.finding_metrics_value_per_severity
-
-        out["closedFindings"] = (
-            capo_codeguru_security.types.finding_metrics_value_per_severity.serialize_json(
-                value["closed_findings"]
-            )
-        )
-    if "open_findings" in value:
-        import capo_codeguru_security.types.finding_metrics_value_per_severity
-
-        out["openFindings"] = (
-            capo_codeguru_security.types.finding_metrics_value_per_severity.serialize_json(
-                value["open_findings"]
-            )
-        )
-    if "mean_time_to_close" in value:
-        import capo_codeguru_security.types.finding_metrics_value_per_severity
-
-        out["meanTimeToClose"] = (
-            capo_codeguru_security.types.finding_metrics_value_per_severity.serialize_json(
-                value["mean_time_to_close"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccountFindingsMetric:
     out: AccountFindingsMetric = {}  # type: ignore[typeddict-item]
     if data.get("date") is not None:

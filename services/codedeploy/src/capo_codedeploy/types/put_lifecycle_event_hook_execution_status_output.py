@@ -16,15 +16,6 @@ class PutLifecycleEventHookExecutionStatusOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutLifecycleEventHookExecutionStatusOutput) -> dict:
-    out: dict = {}
-    if "lifecycle_event_hook_execution_id" in value:
-        out["lifecycleEventHookExecutionId"] = value[
-            "lifecycle_event_hook_execution_id"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutLifecycleEventHookExecutionStatusOutput:
     out: PutLifecycleEventHookExecutionStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("lifecycleEventHookExecutionId") is not None:
@@ -33,15 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> PutLifecycleEventHookExecutionStatus
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutLifecycleEventHookExecutionStatusOutput) -> dict:
-    out: dict = {}
-    if "lifecycle_event_hook_execution_id" in value:
-        out["lifecycleEventHookExecutionId"] = value[
-            "lifecycle_event_hook_execution_id"
-        ]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PutLifecycleEventHookExecutionStatusOutput:
     out: PutLifecycleEventHookExecutionStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("lifecycleEventHookExecutionId") is not None:

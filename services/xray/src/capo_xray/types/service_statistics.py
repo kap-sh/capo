@@ -25,37 +25,6 @@ class ServiceStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceStatistics) -> dict:
-    out: dict = {}
-    if "ok_count" in value:
-        out["OkCount"] = value["ok_count"]
-    if "error_statistics" in value:
-        import capo_xray.types.error_statistics
-
-        out["ErrorStatistics"] = capo_xray.types.error_statistics.serialize_json(
-            value["error_statistics"]
-        )
-    if "fault_statistics" in value:
-        import capo_xray.types.fault_statistics
-
-        out["FaultStatistics"] = capo_xray.types.fault_statistics.serialize_json(
-            value["fault_statistics"]
-        )
-    if "total_count" in value:
-        out["TotalCount"] = value["total_count"]
-    if "total_response_time" in value:
-        out["TotalResponseTime"] = (
-            "NaN"
-            if value["total_response_time"] != value["total_response_time"]
-            else "Infinity"
-            if value["total_response_time"] == float("inf")
-            else "-Infinity"
-            if value["total_response_time"] == float("-inf")
-            else value["total_response_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceStatistics:
     out: ServiceStatistics = {}  # type: ignore[typeddict-item]
     if data.get("OkCount") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_data_automation.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_data_automation.types.custom_output_configuration
     import capo_bedrock_data_automation.types.data_automation_library_configuration
@@ -91,69 +89,6 @@ def serialize_json(value: UpdateDataAutomationProjectRequest) -> dict:
         out["encryptionConfiguration"] = (
             capo_bedrock_data_automation.types.encryption_configuration.serialize_json(
                 value["encryption_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateDataAutomationProjectRequest:
-    out: UpdateDataAutomationProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("projectArn") is not None:
-        out["project_arn"] = data["projectArn"]
-    else:
-        out["project_arn"] = ""
-    if data.get("projectStage") is not None:
-        import capo_bedrock_data_automation.types.data_automation_project_stage
-
-        out["project_stage"] = (
-            capo_bedrock_data_automation.types.data_automation_project_stage.deserialize_json(
-                data["projectStage"]
-            )
-        )
-    if data.get("projectDescription") is not None:
-        out["project_description"] = data["projectDescription"]
-    if data.get("standardOutputConfiguration") is not None:
-        import capo_bedrock_data_automation.types.standard_output_configuration
-
-        out["standard_output_configuration"] = (
-            capo_bedrock_data_automation.types.standard_output_configuration.deserialize_json(
-                data["standardOutputConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateDataAutomationProjectRequest.standard_output_configuration required"
-        )
-    if data.get("customOutputConfiguration") is not None:
-        import capo_bedrock_data_automation.types.custom_output_configuration
-
-        out["custom_output_configuration"] = (
-            capo_bedrock_data_automation.types.custom_output_configuration.deserialize_json(
-                data["customOutputConfiguration"]
-            )
-        )
-    if data.get("overrideConfiguration") is not None:
-        import capo_bedrock_data_automation.types.override_configuration
-
-        out["override_configuration"] = (
-            capo_bedrock_data_automation.types.override_configuration.deserialize_json(
-                data["overrideConfiguration"]
-            )
-        )
-    if data.get("dataAutomationLibraryConfiguration") is not None:
-        import capo_bedrock_data_automation.types.data_automation_library_configuration
-
-        out["data_automation_library_configuration"] = (
-            capo_bedrock_data_automation.types.data_automation_library_configuration.deserialize_json(
-                data["dataAutomationLibraryConfiguration"]
-            )
-        )
-    if data.get("encryptionConfiguration") is not None:
-        import capo_bedrock_data_automation.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_bedrock_data_automation.types.encryption_configuration.deserialize_json(
-                data["encryptionConfiguration"]
             )
         )
     return out

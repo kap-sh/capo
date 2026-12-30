@@ -11,15 +11,6 @@ CorrelatedFindings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CorrelatedFindings) -> list:
-    import capo_guardduty.types.correlated_finding
-
-    out: list = []
-    for item in value:
-        out.append(capo_guardduty.types.correlated_finding.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CorrelatedFindings:
     import capo_guardduty.types.correlated_finding
 

@@ -19,15 +19,6 @@ class UsageGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageGroup) -> dict:
-    out: dict = {}
-    out["key"] = value["key"]
-    if "metric_name" in value:
-        out["metricName"] = value["metric_name"]
-    out["usage"] = value["usage"]
-    return out
-
-
 def deserialize_json(data: dict) -> UsageGroup:
     out: UsageGroup = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

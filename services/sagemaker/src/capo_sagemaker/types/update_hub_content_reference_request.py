@@ -46,22 +46,3 @@ def serialize_aws_json_1_1(value: UpdateHubContentReferenceRequest) -> dict:
     if "min_version" in value:
         out["MinVersion"] = value["min_version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateHubContentReferenceRequest:
-    out: UpdateHubContentReferenceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HubName") is not None:
-        out["hub_name"] = data["HubName"]
-    if data.get("HubContentName") is not None:
-        out["hub_content_name"] = data["HubContentName"]
-    if data.get("HubContentType") is not None:
-        import capo_sagemaker.types.hub_content_type
-
-        out["hub_content_type"] = (
-            capo_sagemaker.types.hub_content_type.deserialize_aws_json_1_1(
-                data["HubContentType"]
-            )
-        )
-    if data.get("MinVersion") is not None:
-        out["min_version"] = data["MinVersion"]
-    return out

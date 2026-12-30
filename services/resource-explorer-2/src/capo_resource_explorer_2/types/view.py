@@ -32,41 +32,6 @@ class View(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: View) -> dict:
-    out: dict = {}
-    if "view_arn" in value:
-        out["ViewArn"] = value["view_arn"]
-    if "view_name" in value:
-        out["ViewName"] = value["view_name"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "last_updated_at" in value:
-        import capo_resource_explorer_2._protocol.serialize
-
-        out["LastUpdatedAt"] = (
-            capo_resource_explorer_2._protocol.serialize.fmt_date_time(
-                value["last_updated_at"]
-            )
-        )
-    if "scope" in value:
-        out["Scope"] = value["scope"]
-    if "included_properties" in value:
-        import capo_resource_explorer_2.types.included_property_list
-
-        out["IncludedProperties"] = (
-            capo_resource_explorer_2.types.included_property_list.serialize_json(
-                value["included_properties"]
-            )
-        )
-    if "filters" in value:
-        import capo_resource_explorer_2.types.search_filter
-
-        out["Filters"] = capo_resource_explorer_2.types.search_filter.serialize_json(
-            value["filters"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> View:
     out: View = {}  # type: ignore[typeddict-item]
     if data.get("ViewArn") is not None:

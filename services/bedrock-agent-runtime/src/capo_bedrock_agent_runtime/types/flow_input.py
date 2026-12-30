@@ -42,29 +42,6 @@ def serialize_json(value: FlowInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FlowInput:
-    out: FlowInput = {}  # type: ignore[typeddict-item]
-    if data.get("nodeName") is not None:
-        out["node_name"] = data["nodeName"]
-    else:
-        out["node_name"] = ""
-    if data.get("nodeOutputName") is not None:
-        out["node_output_name"] = data["nodeOutputName"]
-    if data.get("content") is not None:
-        import capo_bedrock_agent_runtime.types.flow_input_content
-
-        out["content"] = (
-            capo_bedrock_agent_runtime.types.flow_input_content.deserialize_json(
-                data["content"]
-            )
-        )
-    else:
-        out["content"] = {"$unknown": {"name": ""}}
-    if data.get("nodeInputName") is not None:
-        out["node_input_name"] = data["nodeInputName"]
-    return out
-
-
 def redact_sensitive(value: FlowInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

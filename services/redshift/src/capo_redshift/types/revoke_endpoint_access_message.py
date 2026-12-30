@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.boolean
     import capo_redshift.types.string
@@ -42,24 +40,3 @@ def serialize_query(
         )
     if "force" in value:
         pairs.append((f"{key_prefix}Force", "true" if value["force"] else "false"))
-
-
-def deserialize_query(el: Element) -> RevokeEndpointAccessMessage:
-    out: RevokeEndpointAccessMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_account = el.find("Account")
-    if child_account is not None:
-        out["account"] = str(child_account.text or "")
-    child_vpc_ids = el.find("VpcIds")
-    if child_vpc_ids is not None:
-        import capo_redshift.types.vpc_identifier_list
-
-        out["vpc_ids"] = capo_redshift.types.vpc_identifier_list.deserialize_query(
-            child_vpc_ids
-        )
-    child_force = el.find("Force")
-    if child_force is not None:
-        out["force"] = (child_force.text or "").lower() == "true"
-    return out

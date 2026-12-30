@@ -16,19 +16,6 @@ class UpdateDeviceInstanceResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDeviceInstanceResult) -> dict:
-    out: dict = {}
-    if "device_instance" in value:
-        import capo_device_farm.types.device_instance
-
-        out["deviceInstance"] = (
-            capo_device_farm.types.device_instance.serialize_aws_json_1_1(
-                value["device_instance"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateDeviceInstanceResult:
     out: UpdateDeviceInstanceResult = {}  # type: ignore[typeddict-item]
     if data.get("deviceInstance") is not None:

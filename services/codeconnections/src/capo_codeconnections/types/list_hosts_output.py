@@ -17,19 +17,6 @@ class ListHostsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListHostsOutput) -> dict:
-    out: dict = {}
-    if "hosts" in value:
-        import capo_codeconnections.types.host_list
-
-        out["Hosts"] = capo_codeconnections.types.host_list.serialize_aws_json_1_0(
-            value["hosts"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListHostsOutput:
     out: ListHostsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Hosts") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListHostsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListHostsOutput) -> dict:
-    out: dict = {}
-    if "hosts" in value:
-        import capo_codeconnections.types.host_list
-
-        out["Hosts"] = capo_codeconnections.types.host_list.serialize_cbor(
-            value["hosts"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListHostsOutput:
     out: ListHostsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Hosts") is not None:

@@ -14,9 +14,5 @@ VpcEndpointStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcEndpointStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> VpcEndpointStatus:
     return cast(VpcEndpointStatus, data)

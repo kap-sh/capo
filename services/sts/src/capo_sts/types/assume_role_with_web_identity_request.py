@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sts._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sts.types.arn_type
     import capo_sts.types.client_token_type
@@ -73,47 +71,6 @@ def serialize_query(
                 str(value["minimum_session_token_size"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> AssumeRoleWithWebIdentityRequest:
-    out: AssumeRoleWithWebIdentityRequest = {}  # type: ignore[typeddict-item]
-    child_role_arn = el.find("RoleArn")
-    if child_role_arn is not None:
-        out["role_arn"] = str(child_role_arn.text or "")
-    else:
-        out["role_arn"] = ""
-    child_role_session_name = el.find("RoleSessionName")
-    if child_role_session_name is not None:
-        out["role_session_name"] = str(child_role_session_name.text or "")
-    child_web_identity_token = el.find("WebIdentityToken")
-    if child_web_identity_token is not None:
-        out["web_identity_token"] = str(child_web_identity_token.text or "")
-    else:
-        out["web_identity_token"] = ""
-    child_provider_id = el.find("ProviderId")
-    if child_provider_id is not None:
-        out["provider_id"] = str(child_provider_id.text or "")
-    child_policy_arns = el.find("PolicyArns")
-    if child_policy_arns is not None:
-        import capo_sts.types.policy_descriptor_list_type
-
-        out["policy_arns"] = (
-            capo_sts.types.policy_descriptor_list_type.deserialize_query(
-                child_policy_arns
-            )
-        )
-    child_policy = el.find("Policy")
-    if child_policy is not None:
-        out["policy"] = str(child_policy.text or "")
-    child_duration_seconds = el.find("DurationSeconds")
-    if child_duration_seconds is not None:
-        out["duration_seconds"] = int(child_duration_seconds.text or "")
-    child_minimum_session_token_size = el.find("MinimumSessionTokenSize")
-    if child_minimum_session_token_size is not None:
-        out["minimum_session_token_size"] = int(
-            child_minimum_session_token_size.text or ""
-        )
-    return out
 
 
 def redact_sensitive(value: AssumeRoleWithWebIdentityRequest) -> dict[str, Any]:

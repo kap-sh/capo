@@ -21,24 +21,6 @@ class ModifyVpcEndpointServicePermissionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyVpcEndpointServicePermissionsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "added_principals" in value:
-        import capo_ec2.types.added_principal_set
-
-        capo_ec2.types.added_principal_set.serialize_ec2_query(
-            value["added_principals"], pairs, f"{key_prefix}AddedPrincipalSet"
-        )
-    if "return_value" in value:
-        pairs.append(
-            (f"{key_prefix}Return", "true" if value["return_value"] else "false")
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyVpcEndpointServicePermissionsResult:
     out: ModifyVpcEndpointServicePermissionsResult = {}  # type: ignore[typeddict-item]
     child_added_principals = el.find("addedPrincipalSet")

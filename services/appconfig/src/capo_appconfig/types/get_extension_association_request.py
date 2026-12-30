@@ -17,12 +17,3 @@ class GetExtensionAssociationRequest(TypedDict, closed=True):
 def serialize_json(value: GetExtensionAssociationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetExtensionAssociationRequest:
-    out: GetExtensionAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ExtensionAssociationId") is not None:
-        out["extension_association_id"] = data["ExtensionAssociationId"]
-    else:
-        out["extension_association_id"] = ""
-    return out

@@ -57,38 +57,3 @@ def serialize_json(value: GetTimeSeriesServiceStatisticsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> GetTimeSeriesServiceStatisticsRequest:
-    out: GetTimeSeriesServiceStatisticsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StartTime") is not None:
-        import capo_xray.types.timestamp
-
-        out["start_time"] = capo_xray.types.timestamp.deserialize_json(
-            data["StartTime"]
-        )
-    else:
-        import datetime
-
-        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("EndTime") is not None:
-        import capo_xray.types.timestamp
-
-        out["end_time"] = capo_xray.types.timestamp.deserialize_json(data["EndTime"])
-    else:
-        import datetime
-
-        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("GroupName") is not None:
-        out["group_name"] = data["GroupName"]
-    if data.get("GroupARN") is not None:
-        out["group_arn"] = data["GroupARN"]
-    if data.get("EntitySelectorExpression") is not None:
-        out["entity_selector_expression"] = data["EntitySelectorExpression"]
-    if data.get("Period") is not None:
-        out["period"] = data["Period"]
-    if data.get("ForecastStatistics") is not None:
-        out["forecast_statistics"] = data["ForecastStatistics"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

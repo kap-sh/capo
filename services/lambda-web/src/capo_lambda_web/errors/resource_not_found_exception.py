@@ -16,16 +16,6 @@ class ResourceNotFoundException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceNotFoundException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

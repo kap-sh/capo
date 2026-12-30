@@ -28,24 +28,6 @@ class GetArtifactOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetArtifactOutput) -> dict:
-    out: dict = {}
-    out["agentSpaceId"] = value["agent_space_id"]
-    out["artifactId"] = value["artifact_id"]
-    import capo_securityagent.types.artifact
-
-    out["artifact"] = capo_securityagent.types.artifact.serialize_json(
-        value["artifact"]
-    )
-    out["fileName"] = value["file_name"]
-    import capo_securityagent._protocol.serialize
-
-    out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetArtifactOutput:
     out: GetArtifactOutput = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:

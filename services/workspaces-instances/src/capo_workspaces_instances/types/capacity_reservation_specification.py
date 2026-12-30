@@ -42,27 +42,6 @@ def serialize_aws_json_1_0(value: CapacityReservationSpecification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CapacityReservationSpecification:
-    out: CapacityReservationSpecification = {}  # type: ignore[typeddict-item]
-    if data.get("CapacityReservationPreference") is not None:
-        import capo_workspaces_instances.types.capacity_reservation_preference_enum
-
-        out["capacity_reservation_preference"] = (
-            capo_workspaces_instances.types.capacity_reservation_preference_enum.deserialize_aws_json_1_0(
-                data["CapacityReservationPreference"]
-            )
-        )
-    if data.get("CapacityReservationTarget") is not None:
-        import capo_workspaces_instances.types.capacity_reservation_target
-
-        out["capacity_reservation_target"] = (
-            capo_workspaces_instances.types.capacity_reservation_target.deserialize_aws_json_1_0(
-                data["CapacityReservationTarget"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CapacityReservationSpecification) -> dict:
     out: dict = {}
@@ -80,27 +59,6 @@ def serialize_cbor(value: CapacityReservationSpecification) -> dict:
         out["CapacityReservationTarget"] = (
             capo_workspaces_instances.types.capacity_reservation_target.serialize_cbor(
                 value["capacity_reservation_target"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CapacityReservationSpecification:
-    out: CapacityReservationSpecification = {}  # type: ignore[typeddict-item]
-    if data.get("CapacityReservationPreference") is not None:
-        import capo_workspaces_instances.types.capacity_reservation_preference_enum
-
-        out["capacity_reservation_preference"] = (
-            capo_workspaces_instances.types.capacity_reservation_preference_enum.deserialize_cbor(
-                data["CapacityReservationPreference"]
-            )
-        )
-    if data.get("CapacityReservationTarget") is not None:
-        import capo_workspaces_instances.types.capacity_reservation_target
-
-        out["capacity_reservation_target"] = (
-            capo_workspaces_instances.types.capacity_reservation_target.deserialize_cbor(
-                data["CapacityReservationTarget"]
             )
         )
     return out

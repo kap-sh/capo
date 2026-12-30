@@ -26,19 +26,6 @@ class ChapInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChapInfo) -> dict:
-    out: dict = {}
-    if "target_arn" in value:
-        out["TargetARN"] = value["target_arn"]
-    if "secret_to_authenticate_initiator" in value:
-        out["SecretToAuthenticateInitiator"] = value["secret_to_authenticate_initiator"]
-    if "initiator_name" in value:
-        out["InitiatorName"] = value["initiator_name"]
-    if "secret_to_authenticate_target" in value:
-        out["SecretToAuthenticateTarget"] = value["secret_to_authenticate_target"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ChapInfo:
     out: ChapInfo = {}  # type: ignore[typeddict-item]
     if data.get("TargetARN") is not None:

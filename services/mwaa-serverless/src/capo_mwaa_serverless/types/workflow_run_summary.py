@@ -28,31 +28,6 @@ class WorkflowRunSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkflowRunSummary) -> dict:
-    out: dict = {}
-    if "run_id" in value:
-        out["RunId"] = value["run_id"]
-    if "workflow_arn" in value:
-        out["WorkflowArn"] = value["workflow_arn"]
-    if "workflow_version" in value:
-        out["WorkflowVersion"] = value["workflow_version"]
-    if "run_type" in value:
-        import capo_mwaa_serverless.types.run_type
-
-        out["RunType"] = capo_mwaa_serverless.types.run_type.serialize_aws_json_1_0(
-            value["run_type"]
-        )
-    if "run_detail_summary" in value:
-        import capo_mwaa_serverless.types.run_detail_summary
-
-        out["RunDetailSummary"] = (
-            capo_mwaa_serverless.types.run_detail_summary.serialize_aws_json_1_0(
-                value["run_detail_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WorkflowRunSummary:
     out: WorkflowRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("RunId") is not None:

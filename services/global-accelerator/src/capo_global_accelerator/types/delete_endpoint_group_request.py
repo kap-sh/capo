@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteEndpointGroupRequest) -> dict:
     out: dict = {}
     out["EndpointGroupArn"] = value["endpoint_group_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteEndpointGroupRequest:
-    out: DeleteEndpointGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointGroupArn") is not None:
-        out["endpoint_group_arn"] = data["EndpointGroupArn"]
-    else:
-        out["endpoint_group_arn"] = ""
-    return out

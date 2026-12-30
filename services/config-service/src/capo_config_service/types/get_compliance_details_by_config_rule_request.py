@@ -43,24 +43,3 @@ def serialize_aws_json_1_1(value: GetComplianceDetailsByConfigRuleRequest) -> di
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetComplianceDetailsByConfigRuleRequest:
-    out: GetComplianceDetailsByConfigRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigRuleName") is not None:
-        out["config_rule_name"] = data["ConfigRuleName"]
-    else:
-        out["config_rule_name"] = ""
-    if data.get("ComplianceTypes") is not None:
-        import capo_config_service.types.compliance_types
-
-        out["compliance_types"] = (
-            capo_config_service.types.compliance_types.deserialize_aws_json_1_1(
-                data["ComplianceTypes"]
-            )
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

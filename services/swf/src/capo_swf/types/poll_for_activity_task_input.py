@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_swf.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_swf.types.domain_name
     import capo_swf.types.identity
@@ -32,23 +30,4 @@ def serialize_aws_json_1_0(value: PollForActivityTaskInput) -> dict:
     )
     if "identity" in value:
         out["identity"] = value["identity"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PollForActivityTaskInput:
-    out: PollForActivityTaskInput = {}  # type: ignore[typeddict-item]
-    if data.get("domain") is not None:
-        out["domain"] = data["domain"]
-    else:
-        out["domain"] = ""
-    if data.get("taskList") is not None:
-        import capo_swf.types.task_list
-
-        out["task_list"] = capo_swf.types.task_list.deserialize_aws_json_1_0(
-            data["taskList"]
-        )
-    else:
-        raise DeserializationError("PollForActivityTaskInput.task_list required")
-    if data.get("identity") is not None:
-        out["identity"] = data["identity"]
     return out

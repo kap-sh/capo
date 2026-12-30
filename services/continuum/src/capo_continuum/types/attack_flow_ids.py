@@ -9,9 +9,5 @@ AttackFlowIds: TypeAlias = list["capo_continuum.types.attack_flow_id.AttackFlowI
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttackFlowIds) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> AttackFlowIds:
     return [item for item in data if item is not None]

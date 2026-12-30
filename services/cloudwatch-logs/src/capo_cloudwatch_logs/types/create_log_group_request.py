@@ -52,30 +52,3 @@ def serialize_aws_json_1_1(value: CreateLogGroupRequest) -> dict:
     if "deletion_protection_enabled" in value:
         out["deletionProtectionEnabled"] = value["deletion_protection_enabled"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateLogGroupRequest:
-    out: CreateLogGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupName") is not None:
-        out["log_group_name"] = data["logGroupName"]
-    else:
-        out["log_group_name"] = ""
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("tags") is not None:
-        import capo_cloudwatch_logs.types.tags
-
-        out["tags"] = capo_cloudwatch_logs.types.tags.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    if data.get("logGroupClass") is not None:
-        import capo_cloudwatch_logs.types.log_group_class
-
-        out["log_group_class"] = (
-            capo_cloudwatch_logs.types.log_group_class.deserialize_aws_json_1_1(
-                data["logGroupClass"]
-            )
-        )
-    if data.get("deletionProtectionEnabled") is not None:
-        out["deletion_protection_enabled"] = data["deletionProtectionEnabled"]
-    return out

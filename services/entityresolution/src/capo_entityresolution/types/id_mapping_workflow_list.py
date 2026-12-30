@@ -11,17 +11,6 @@ IdMappingWorkflowList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingWorkflowList) -> list:
-    import capo_entityresolution.types.id_mapping_workflow_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_entityresolution.types.id_mapping_workflow_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> IdMappingWorkflowList:
     import capo_entityresolution.types.id_mapping_workflow_summary
 

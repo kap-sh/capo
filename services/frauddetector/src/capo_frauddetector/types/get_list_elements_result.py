@@ -17,19 +17,6 @@ class GetListElementsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetListElementsResult) -> dict:
-    out: dict = {}
-    if "elements" in value:
-        import capo_frauddetector.types.elements_list
-
-        out["elements"] = capo_frauddetector.types.elements_list.serialize_aws_json_1_1(
-            value["elements"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetListElementsResult:
     out: GetListElementsResult = {}  # type: ignore[typeddict-item]
     if data.get("elements") is not None:

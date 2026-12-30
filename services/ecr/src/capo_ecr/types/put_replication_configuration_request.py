@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_ecr.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ecr.types.replication_configuration
 
@@ -27,21 +25,4 @@ def serialize_aws_json_1_1(value: PutReplicationConfigurationRequest) -> dict:
             value["replication_configuration"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutReplicationConfigurationRequest:
-    out: PutReplicationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("replicationConfiguration") is not None:
-        import capo_ecr.types.replication_configuration
-
-        out["replication_configuration"] = (
-            capo_ecr.types.replication_configuration.deserialize_aws_json_1_1(
-                data["replicationConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutReplicationConfigurationRequest.replication_configuration required"
-        )
     return out

@@ -19,17 +19,6 @@ class ChildBlock(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChildBlock) -> dict:
-    out: dict = {}
-    if "child_block_id" in value:
-        out["ChildBlockId"] = value["child_block_id"]
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ChildBlock:
     out: ChildBlock = {}  # type: ignore[typeddict-item]
     if data.get("ChildBlockId") is not None:
@@ -42,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ChildBlock:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ChildBlock) -> dict:
-    out: dict = {}
-    if "child_block_id" in value:
-        out["ChildBlockId"] = value["child_block_id"]
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ChildBlock:
     out: ChildBlock = {}  # type: ignore[typeddict-item]
     if data.get("ChildBlockId") is not None:

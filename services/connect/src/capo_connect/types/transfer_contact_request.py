@@ -41,26 +41,3 @@ def serialize_json(value: TransferContactRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> TransferContactRequest:
-    out: TransferContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("QueueId") is not None:
-        out["queue_id"] = data["QueueId"]
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    if data.get("ContactFlowId") is not None:
-        out["contact_flow_id"] = data["ContactFlowId"]
-    else:
-        out["contact_flow_id"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

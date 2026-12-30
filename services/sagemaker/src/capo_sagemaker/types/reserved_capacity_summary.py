@@ -71,63 +71,6 @@ class ReservedCapacitySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReservedCapacitySummary) -> dict:
-    out: dict = {}
-    if "reserved_capacity_arn" in value:
-        out["ReservedCapacityArn"] = value["reserved_capacity_arn"]
-    if "reserved_capacity_type" in value:
-        import capo_sagemaker.types.reserved_capacity_type
-
-        out["ReservedCapacityType"] = (
-            capo_sagemaker.types.reserved_capacity_type.serialize_aws_json_1_1(
-                value["reserved_capacity_type"]
-            )
-        )
-    if "ultra_server_type" in value:
-        out["UltraServerType"] = value["ultra_server_type"]
-    if "ultra_server_count" in value:
-        out["UltraServerCount"] = value["ultra_server_count"]
-    if "instance_type" in value:
-        import capo_sagemaker.types.reserved_capacity_instance_type
-
-        out["InstanceType"] = (
-            capo_sagemaker.types.reserved_capacity_instance_type.serialize_aws_json_1_1(
-                value["instance_type"]
-            )
-        )
-    if "total_instance_count" in value:
-        out["TotalInstanceCount"] = value["total_instance_count"]
-    if "status" in value:
-        import capo_sagemaker.types.reserved_capacity_status
-
-        out["Status"] = (
-            capo_sagemaker.types.reserved_capacity_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "availability_zone_id" in value:
-        out["AvailabilityZoneId"] = value["availability_zone_id"]
-    if "duration_hours" in value:
-        out["DurationHours"] = value["duration_hours"]
-    if "duration_minutes" in value:
-        out["DurationMinutes"] = value["duration_minutes"]
-    if "start_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["StartTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["EndTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReservedCapacitySummary:
     out: ReservedCapacitySummary = {}  # type: ignore[typeddict-item]
     if data.get("ReservedCapacityArn") is not None:

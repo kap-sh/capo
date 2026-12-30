@@ -19,21 +19,6 @@ class ListCoreNetworkPrefixListAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCoreNetworkPrefixListAssociationsResponse) -> dict:
-    out: dict = {}
-    if "prefix_list_associations" in value:
-        import capo_networkmanager.types.prefix_list_association_list
-
-        out["PrefixListAssociations"] = (
-            capo_networkmanager.types.prefix_list_association_list.serialize_json(
-                value["prefix_list_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCoreNetworkPrefixListAssociationsResponse:
     out: ListCoreNetworkPrefixListAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PrefixListAssociations") is not None:

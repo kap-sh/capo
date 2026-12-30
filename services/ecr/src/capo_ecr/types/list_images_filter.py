@@ -32,22 +32,3 @@ def serialize_aws_json_1_1(value: ListImagesFilter) -> dict:
             value["image_status"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListImagesFilter:
-    out: ListImagesFilter = {}  # type: ignore[typeddict-item]
-    if data.get("tagStatus") is not None:
-        import capo_ecr.types.tag_status
-
-        out["tag_status"] = capo_ecr.types.tag_status.deserialize_aws_json_1_1(
-            data["tagStatus"]
-        )
-    if data.get("imageStatus") is not None:
-        import capo_ecr.types.image_status_filter
-
-        out["image_status"] = (
-            capo_ecr.types.image_status_filter.deserialize_aws_json_1_1(
-                data["imageStatus"]
-            )
-        )
-    return out

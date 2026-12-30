@@ -19,21 +19,6 @@ class GetDistributionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDistributionsResult) -> dict:
-    out: dict = {}
-    if "distributions" in value:
-        import capo_lightsail.types.distribution_list
-
-        out["distributions"] = (
-            capo_lightsail.types.distribution_list.serialize_aws_json_1_1(
-                value["distributions"]
-            )
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDistributionsResult:
     out: GetDistributionsResult = {}  # type: ignore[typeddict-item]
     if data.get("distributions") is not None:

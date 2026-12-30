@@ -13,14 +13,6 @@ class QueryStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryStatistics) -> dict:
-    out: dict = {}
-    out["rowCount"] = value["row_count"]
-    out["bytesScanned"] = value["bytes_scanned"]
-    out["executionTimeInMillis"] = value["execution_time_in_millis"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueryStatistics:
     out: QueryStatistics = {}  # type: ignore[typeddict-item]
     if data.get("rowCount") is not None:

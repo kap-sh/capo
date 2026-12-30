@@ -29,14 +29,3 @@ def serialize_aws_json_1_1(value: ListWorkgroupsRequest) -> dict:
     if "owner_account" in value:
         out["ownerAccount"] = value["owner_account"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListWorkgroupsRequest:
-    out: ListWorkgroupsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("ownerAccount") is not None:
-        out["owner_account"] = data["ownerAccount"]
-    return out

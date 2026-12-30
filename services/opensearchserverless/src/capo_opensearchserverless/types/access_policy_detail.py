@@ -35,25 +35,6 @@ class AccessPolicyDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccessPolicyDetail) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "policy_version" in value:
-        out["policyVersion"] = value["policy_version"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "policy" in value:
-        out["policy"] = value["policy"]
-    if "created_date" in value:
-        out["createdDate"] = value["created_date"]
-    if "last_modified_date" in value:
-        out["lastModifiedDate"] = value["last_modified_date"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AccessPolicyDetail:
     out: AccessPolicyDetail = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

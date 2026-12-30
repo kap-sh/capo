@@ -16,17 +16,6 @@ class UsageTopAccountResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageTopAccountResult) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "total" in value:
-        import capo_guardduty.types.total
-
-        out["total"] = capo_guardduty.types.total.serialize_json(value["total"])
-    return out
-
-
 def deserialize_json(data: dict) -> UsageTopAccountResult:
     out: UsageTopAccountResult = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

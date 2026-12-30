@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datazone#TargetEntityType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TargetEntityType: TypeAlias = Literal[
     "DOMAIN_UNIT",
@@ -13,7 +13,3 @@ TargetEntityType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TargetEntityType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TargetEntityType:
-    return cast(TargetEntityType, data)

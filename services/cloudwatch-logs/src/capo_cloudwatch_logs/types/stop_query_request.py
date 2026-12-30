@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: StopQueryRequest) -> dict:
     out: dict = {}
     out["queryId"] = value["query_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopQueryRequest:
-    out: StopQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("queryId") is not None:
-        out["query_id"] = data["queryId"]
-    else:
-        out["query_id"] = ""
-    return out

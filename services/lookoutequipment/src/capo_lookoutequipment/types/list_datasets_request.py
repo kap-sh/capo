@@ -31,14 +31,3 @@ def serialize_aws_json_1_0(value: ListDatasetsRequest) -> dict:
     if "dataset_name_begins_with" in value:
         out["DatasetNameBeginsWith"] = value["dataset_name_begins_with"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListDatasetsRequest:
-    out: ListDatasetsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("DatasetNameBeginsWith") is not None:
-        out["dataset_name_begins_with"] = data["DatasetNameBeginsWith"]
-    return out

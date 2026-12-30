@@ -9,15 +9,6 @@ BucketList: TypeAlias = list["capo_cloudsearch_domain.types.bucket.Bucket"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BucketList) -> list:
-    import capo_cloudsearch_domain.types.bucket
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudsearch_domain.types.bucket.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> BucketList:
     import capo_cloudsearch_domain.types.bucket
 

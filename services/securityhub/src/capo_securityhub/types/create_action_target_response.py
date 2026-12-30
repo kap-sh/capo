@@ -16,13 +16,6 @@ class CreateActionTargetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateActionTargetResponse) -> dict:
-    out: dict = {}
-    if "action_target_arn" in value:
-        out["ActionTargetArn"] = value["action_target_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateActionTargetResponse:
     out: CreateActionTargetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ActionTargetArn") is not None:

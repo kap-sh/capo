@@ -24,17 +24,6 @@ class StartAppOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAppOutput) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "domain" in value:
-        out["Domain"] = value["domain"]
-    if "simulation" in value:
-        out["Simulation"] = value["simulation"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartAppOutput:
     out: StartAppOutput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

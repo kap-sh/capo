@@ -55,24 +55,3 @@ def serialize_json(value: ListFragmentsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListFragmentsInput:
-    out: ListFragmentsInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("FragmentSelector") is not None:
-        import capo_kinesis_video_archived_media.types.fragment_selector
-
-        out["fragment_selector"] = (
-            capo_kinesis_video_archived_media.types.fragment_selector.deserialize_json(
-                data["FragmentSelector"]
-            )
-        )
-    return out

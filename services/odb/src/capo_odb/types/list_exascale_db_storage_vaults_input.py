@@ -42,22 +42,3 @@ def serialize_aws_json_1_0(value: ListExascaleDbStorageVaultsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListExascaleDbStorageVaultsInput:
-    out: ListExascaleDbStorageVaultsInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("cloudExadataInfrastructureId") is not None:
-        out["cloud_exadata_infrastructure_id"] = data["cloudExadataInfrastructureId"]
-    if data.get("vaultType") is not None:
-        import capo_odb.types.exascale_db_storage_vault_type
-
-        out["vault_type"] = (
-            capo_odb.types.exascale_db_storage_vault_type.deserialize_aws_json_1_0(
-                data["vaultType"]
-            )
-        )
-    return out

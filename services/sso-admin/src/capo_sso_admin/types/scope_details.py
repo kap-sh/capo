@@ -17,20 +17,6 @@ class ScopeDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScopeDetails) -> dict:
-    out: dict = {}
-    out["Scope"] = value["scope"]
-    if "authorized_targets" in value:
-        import capo_sso_admin.types.scope_targets
-
-        out["AuthorizedTargets"] = (
-            capo_sso_admin.types.scope_targets.serialize_aws_json_1_1(
-                value["authorized_targets"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScopeDetails:
     out: ScopeDetails = {}  # type: ignore[typeddict-item]
     if data.get("Scope") is not None:

@@ -9,15 +9,6 @@ TapeArchives: TypeAlias = list["capo_storage_gateway.types.tape_archive.TapeArch
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TapeArchives) -> list:
-    import capo_storage_gateway.types.tape_archive
-
-    out: list = []
-    for item in value:
-        out.append(capo_storage_gateway.types.tape_archive.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> TapeArchives:
     import capo_storage_gateway.types.tape_archive
 

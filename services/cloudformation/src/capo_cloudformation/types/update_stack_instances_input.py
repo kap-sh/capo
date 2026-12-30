@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.account_list
     import capo_cloudformation.types.call_as
@@ -89,62 +87,3 @@ def serialize_query(
         capo_cloudformation.types.call_as.serialize_query(
             value["call_as"], pairs, f"{key_prefix}CallAs"
         )
-
-
-def deserialize_query(el: Element) -> UpdateStackInstancesInput:
-    out: UpdateStackInstancesInput = {}  # type: ignore[typeddict-item]
-    child_stack_set_name = el.find("StackSetName")
-    if child_stack_set_name is not None:
-        out["stack_set_name"] = str(child_stack_set_name.text or "")
-    child_accounts = el.find("Accounts")
-    if child_accounts is not None:
-        import capo_cloudformation.types.account_list
-
-        out["accounts"] = capo_cloudformation.types.account_list.deserialize_query(
-            child_accounts
-        )
-    child_deployment_targets = el.find("DeploymentTargets")
-    if child_deployment_targets is not None:
-        import capo_cloudformation.types.deployment_targets
-
-        out["deployment_targets"] = (
-            capo_cloudformation.types.deployment_targets.deserialize_query(
-                child_deployment_targets
-            )
-        )
-    child_regions = el.find("Regions")
-    if child_regions is not None:
-        import capo_cloudformation.types.region_list
-
-        out["regions"] = capo_cloudformation.types.region_list.deserialize_query(
-            child_regions
-        )
-    child_parameter_overrides = el.find("ParameterOverrides")
-    if child_parameter_overrides is not None:
-        import capo_cloudformation.types.parameters
-
-        out["parameter_overrides"] = (
-            capo_cloudformation.types.parameters.deserialize_query(
-                child_parameter_overrides
-            )
-        )
-    child_operation_preferences = el.find("OperationPreferences")
-    if child_operation_preferences is not None:
-        import capo_cloudformation.types.stack_set_operation_preferences
-
-        out["operation_preferences"] = (
-            capo_cloudformation.types.stack_set_operation_preferences.deserialize_query(
-                child_operation_preferences
-            )
-        )
-    child_operation_id = el.find("OperationId")
-    if child_operation_id is not None:
-        out["operation_id"] = str(child_operation_id.text or "")
-    child_call_as = el.find("CallAs")
-    if child_call_as is not None:
-        import capo_cloudformation.types.call_as
-
-        out["call_as"] = capo_cloudformation.types.call_as.deserialize_query(
-            child_call_as
-        )
-    return out

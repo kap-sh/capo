@@ -30,16 +30,3 @@ def serialize_cbor(value: PutRawEventsSystemMetadata) -> dict:
     if "event_group_id" in value:
         out["EventGroupId"] = value["event_group_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> PutRawEventsSystemMetadata:
-    out: PutRawEventsSystemMetadata = {}  # type: ignore[typeddict-item]
-    if data.get("ContentType") is not None:
-        out["content_type"] = data["ContentType"]
-    else:
-        out["content_type"] = ""
-    if data.get("DeduplicationId") is not None:
-        out["deduplication_id"] = data["DeduplicationId"]
-    if data.get("EventGroupId") is not None:
-        out["event_group_id"] = data["EventGroupId"]
-    return out

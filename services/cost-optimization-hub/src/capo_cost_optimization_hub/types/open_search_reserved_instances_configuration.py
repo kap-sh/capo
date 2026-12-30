@@ -31,35 +31,6 @@ class OpenSearchReservedInstancesConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpenSearchReservedInstancesConfiguration) -> dict:
-    out: dict = {}
-    if "account_scope" in value:
-        out["accountScope"] = value["account_scope"]
-    if "service" in value:
-        out["service"] = value["service"]
-    if "term" in value:
-        out["term"] = value["term"]
-    if "payment_option" in value:
-        out["paymentOption"] = value["payment_option"]
-    if "reserved_instances_region" in value:
-        out["reservedInstancesRegion"] = value["reserved_instances_region"]
-    if "upfront_cost" in value:
-        out["upfrontCost"] = value["upfront_cost"]
-    if "monthly_recurring_cost" in value:
-        out["monthlyRecurringCost"] = value["monthly_recurring_cost"]
-    if "normalized_units_to_purchase" in value:
-        out["normalizedUnitsToPurchase"] = value["normalized_units_to_purchase"]
-    if "number_of_instances_to_purchase" in value:
-        out["numberOfInstancesToPurchase"] = value["number_of_instances_to_purchase"]
-    if "instance_type" in value:
-        out["instanceType"] = value["instance_type"]
-    if "current_generation" in value:
-        out["currentGeneration"] = value["current_generation"]
-    if "size_flex_eligible" in value:
-        out["sizeFlexEligible"] = value["size_flex_eligible"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpenSearchReservedInstancesConfiguration:
     out: OpenSearchReservedInstancesConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accountScope") is not None:

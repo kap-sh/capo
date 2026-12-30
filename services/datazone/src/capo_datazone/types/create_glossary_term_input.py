@@ -64,41 +64,6 @@ def serialize_json(value: CreateGlossaryTermInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateGlossaryTermInput:
-    out: CreateGlossaryTermInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("glossaryIdentifier") is not None:
-        out["glossary_identifier"] = data["glossaryIdentifier"]
-    else:
-        out["glossary_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("status") is not None:
-        import capo_datazone.types.glossary_term_status
-
-        out["status"] = capo_datazone.types.glossary_term_status.deserialize_json(
-            data["status"]
-        )
-    if data.get("shortDescription") is not None:
-        out["short_description"] = data["shortDescription"]
-    if data.get("longDescription") is not None:
-        out["long_description"] = data["longDescription"]
-    if data.get("termRelations") is not None:
-        import capo_datazone.types.term_relations
-
-        out["term_relations"] = capo_datazone.types.term_relations.deserialize_json(
-            data["termRelations"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateGlossaryTermInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

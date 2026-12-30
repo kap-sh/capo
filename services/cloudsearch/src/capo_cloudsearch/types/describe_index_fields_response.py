@@ -16,17 +16,6 @@ class DescribeIndexFieldsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeIndexFieldsResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_cloudsearch.types.index_field_status_list
-
-    capo_cloudsearch.types.index_field_status_list.serialize_query(
-        value["index_fields"], pairs, f"{key_prefix}IndexFields"
-    )
-
-
 def deserialize_query(el: Element) -> DescribeIndexFieldsResponse:
     out: DescribeIndexFieldsResponse = {}  # type: ignore[typeddict-item]
     child_index_fields = el.find("IndexFields")

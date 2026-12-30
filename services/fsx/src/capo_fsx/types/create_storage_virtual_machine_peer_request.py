@@ -61,30 +61,3 @@ def serialize_aws_json_1_1(value: CreateStorageVirtualMachinePeerRequest) -> dic
 
         out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateStorageVirtualMachinePeerRequest:
-    out: CreateStorageVirtualMachinePeerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("StorageVirtualMachineId") is not None:
-        out["storage_virtual_machine_id"] = data["StorageVirtualMachineId"]
-    if data.get("PeerSvmName") is not None:
-        out["peer_svm_name"] = data["PeerSvmName"]
-    if data.get("PeerClusterName") is not None:
-        out["peer_cluster_name"] = data["PeerClusterName"]
-    if data.get("Applications") is not None:
-        import capo_fsx.types.storage_virtual_machine_peer_applications
-
-        out["applications"] = (
-            capo_fsx.types.storage_virtual_machine_peer_applications.deserialize_aws_json_1_1(
-                data["Applications"]
-            )
-        )
-    if data.get("PeerSvmAlias") is not None:
-        out["peer_svm_alias"] = data["PeerSvmAlias"]
-    if data.get("Tags") is not None:
-        import capo_fsx.types.tags
-
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    return out

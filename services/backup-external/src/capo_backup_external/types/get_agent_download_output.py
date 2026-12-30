@@ -24,19 +24,6 @@ class GetAgentDownloadOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAgentDownloadOutput) -> dict:
-    out: dict = {}
-    out["AgentDownloadUrl"] = value["agent_download_url"]
-    out["AgentVersion"] = value["agent_version"]
-    if "signing_certificate_download_url" in value:
-        out["SigningCertificateDownloadUrl"] = value["signing_certificate_download_url"]
-    if "agent_certificate_bundle_download_url" in value:
-        out["AgentCertificateBundleDownloadUrl"] = value[
-            "agent_certificate_bundle_download_url"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> GetAgentDownloadOutput:
     out: GetAgentDownloadOutput = {}  # type: ignore[typeddict-item]
     if data.get("AgentDownloadUrl") is not None:

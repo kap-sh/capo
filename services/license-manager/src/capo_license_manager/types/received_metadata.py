@@ -29,35 +29,6 @@ class ReceivedMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReceivedMetadata) -> dict:
-    out: dict = {}
-    if "received_status" in value:
-        import capo_license_manager.types.received_status
-
-        out["ReceivedStatus"] = (
-            capo_license_manager.types.received_status.serialize_aws_json_1_1(
-                value["received_status"]
-            )
-        )
-    if "received_status_reason" in value:
-        out["ReceivedStatusReason"] = value["received_status_reason"]
-    if "allowed_operations" in value:
-        import capo_license_manager.types.allowed_operation_list
-
-        out["AllowedOperations"] = (
-            capo_license_manager.types.allowed_operation_list.serialize_aws_json_1_1(
-                value["allowed_operations"]
-            )
-        )
-    if "grant_type" in value:
-        import capo_license_manager.types.grant_type
-
-        out["GrantType"] = capo_license_manager.types.grant_type.serialize_aws_json_1_1(
-            value["grant_type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReceivedMetadata:
     out: ReceivedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ReceivedStatus") is not None:

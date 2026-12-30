@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.kms_key_id
     import capo_rekognition.types.regions_of_interest
@@ -101,81 +99,6 @@ def serialize_aws_json_1_1(value: CreateStreamProcessorRequest) -> dict:
         out["DataSharingPreference"] = (
             capo_rekognition.types.stream_processor_data_sharing_preference.serialize_aws_json_1_1(
                 value["data_sharing_preference"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateStreamProcessorRequest:
-    out: CreateStreamProcessorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Input") is not None:
-        import capo_rekognition.types.stream_processor_input
-
-        out["input"] = (
-            capo_rekognition.types.stream_processor_input.deserialize_aws_json_1_1(
-                data["Input"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateStreamProcessorRequest.input required")
-    if data.get("Output") is not None:
-        import capo_rekognition.types.stream_processor_output
-
-        out["output"] = (
-            capo_rekognition.types.stream_processor_output.deserialize_aws_json_1_1(
-                data["Output"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateStreamProcessorRequest.output required")
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Settings") is not None:
-        import capo_rekognition.types.stream_processor_settings
-
-        out["settings"] = (
-            capo_rekognition.types.stream_processor_settings.deserialize_aws_json_1_1(
-                data["Settings"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateStreamProcessorRequest.settings required")
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_rekognition.types.tag_map
-
-        out["tags"] = capo_rekognition.types.tag_map.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("NotificationChannel") is not None:
-        import capo_rekognition.types.stream_processor_notification_channel
-
-        out["notification_channel"] = (
-            capo_rekognition.types.stream_processor_notification_channel.deserialize_aws_json_1_1(
-                data["NotificationChannel"]
-            )
-        )
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    if data.get("RegionsOfInterest") is not None:
-        import capo_rekognition.types.regions_of_interest
-
-        out["regions_of_interest"] = (
-            capo_rekognition.types.regions_of_interest.deserialize_aws_json_1_1(
-                data["RegionsOfInterest"]
-            )
-        )
-    if data.get("DataSharingPreference") is not None:
-        import capo_rekognition.types.stream_processor_data_sharing_preference
-
-        out["data_sharing_preference"] = (
-            capo_rekognition.types.stream_processor_data_sharing_preference.deserialize_aws_json_1_1(
-                data["DataSharingPreference"]
             )
         )
     return out

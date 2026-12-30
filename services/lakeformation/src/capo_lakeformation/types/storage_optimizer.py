@@ -30,33 +30,6 @@ class StorageOptimizer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageOptimizer) -> dict:
-    out: dict = {}
-    if "storage_optimizer_type" in value:
-        import capo_lakeformation.types.optimizer_type
-
-        out["StorageOptimizerType"] = (
-            capo_lakeformation.types.optimizer_type.serialize_json(
-                value["storage_optimizer_type"]
-            )
-        )
-    if "config" in value:
-        import capo_lakeformation.types.storage_optimizer_config
-
-        out["Config"] = (
-            capo_lakeformation.types.storage_optimizer_config.serialize_json(
-                value["config"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "warnings" in value:
-        out["Warnings"] = value["warnings"]
-    if "last_run_details" in value:
-        out["LastRunDetails"] = value["last_run_details"]
-    return out
-
-
 def deserialize_json(data: dict) -> StorageOptimizer:
     out: StorageOptimizer = {}  # type: ignore[typeddict-item]
     if data.get("StorageOptimizerType") is not None:

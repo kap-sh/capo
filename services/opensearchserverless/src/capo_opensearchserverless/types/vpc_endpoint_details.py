@@ -11,19 +11,6 @@ VpcEndpointDetails: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VpcEndpointDetails) -> list:
-    import capo_opensearchserverless.types.vpc_endpoint_detail
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_opensearchserverless.types.vpc_endpoint_detail.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> VpcEndpointDetails:
     import capo_opensearchserverless.types.vpc_endpoint_detail
 

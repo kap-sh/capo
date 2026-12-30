@@ -27,16 +27,3 @@ def serialize_json(value: UpdatedAgentSkillsRepositoryProvider) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatedAgentSkillsRepositoryProvider:
-    out: UpdatedAgentSkillsRepositoryProvider = {}  # type: ignore[typeddict-item]
-    if data.get("optionalValue") is not None:
-        import capo_agent_registry_control.types.agent_skills_repository_provider
-
-        out["optional_value"] = (
-            capo_agent_registry_control.types.agent_skills_repository_provider.deserialize_json(
-                data["optionalValue"]
-            )
-        )
-    return out

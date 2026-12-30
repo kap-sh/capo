@@ -39,42 +39,6 @@ class GetScanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetScanResponse) -> dict:
-    out: dict = {}
-    out["scanName"] = value["scan_name"]
-    out["runId"] = value["run_id"]
-    import capo_codeguru_security.types.scan_state
-
-    out["scanState"] = capo_codeguru_security.types.scan_state.serialize_json(
-        value["scan_state"]
-    )
-    import capo_codeguru_security.types._prelude.timestamp
-
-    out["createdAt"] = capo_codeguru_security.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_codeguru_security.types.analysis_type
-
-    out["analysisType"] = capo_codeguru_security.types.analysis_type.serialize_json(
-        value["analysis_type"]
-    )
-    if "updated_at" in value:
-        import capo_codeguru_security.types._prelude.timestamp
-
-        out["updatedAt"] = (
-            capo_codeguru_security.types._prelude.timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    if "number_of_revisions" in value:
-        out["numberOfRevisions"] = value["number_of_revisions"]
-    if "scan_name_arn" in value:
-        out["scanNameArn"] = value["scan_name_arn"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetScanResponse:
     out: GetScanResponse = {}  # type: ignore[typeddict-item]
     if data.get("scanName") is not None:

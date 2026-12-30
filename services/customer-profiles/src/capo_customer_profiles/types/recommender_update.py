@@ -33,41 +33,6 @@ class RecommenderUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommenderUpdate) -> dict:
-    out: dict = {}
-    if "recommender_config" in value:
-        import capo_customer_profiles.types.recommender_config
-
-        out["RecommenderConfig"] = (
-            capo_customer_profiles.types.recommender_config.serialize_json(
-                value["recommender_config"]
-            )
-        )
-    if "status" in value:
-        import capo_customer_profiles.types.recommender_status
-
-        out["Status"] = capo_customer_profiles.types.recommender_status.serialize_json(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "recommender_version_name" in value:
-        out["RecommenderVersionName"] = value["recommender_version_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecommenderUpdate:
     out: RecommenderUpdate = {}  # type: ignore[typeddict-item]
     if data.get("RecommenderConfig") is not None:

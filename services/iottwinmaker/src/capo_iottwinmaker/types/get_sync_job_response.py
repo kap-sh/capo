@@ -33,30 +33,6 @@ class GetSyncJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSyncJobResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["workspaceId"] = value["workspace_id"]
-    out["syncSource"] = value["sync_source"]
-    out["syncRole"] = value["sync_role"]
-    import capo_iottwinmaker.types.sync_job_status
-
-    out["status"] = capo_iottwinmaker.types.sync_job_status.serialize_json(
-        value["status"]
-    )
-    import capo_iottwinmaker.types.timestamp
-
-    out["creationDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["creation_date_time"]
-    )
-    import capo_iottwinmaker.types.timestamp
-
-    out["updateDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["update_date_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSyncJobResponse:
     out: GetSyncJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

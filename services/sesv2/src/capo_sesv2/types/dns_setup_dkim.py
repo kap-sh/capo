@@ -11,8 +11,3 @@ class DnsSetupDkim(TypedDict, closed=True):
 def serialize_json(value: DnsSetupDkim) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DnsSetupDkim:
-    out: DnsSetupDkim = {}  # type: ignore[typeddict-item]
-    return out

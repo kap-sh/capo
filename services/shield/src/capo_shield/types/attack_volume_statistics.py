@@ -14,20 +14,6 @@ class AttackVolumeStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttackVolumeStatistics) -> dict:
-    out: dict = {}
-    out["Max"] = (
-        "NaN"
-        if value.get("max", 0) != value.get("max", 0)
-        else "Infinity"
-        if value.get("max", 0) == float("inf")
-        else "-Infinity"
-        if value.get("max", 0) == float("-inf")
-        else value.get("max", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AttackVolumeStatistics:
     out: AttackVolumeStatistics = {}  # type: ignore[typeddict-item]
     if data.get("Max") is not None:
@@ -38,12 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> AttackVolumeStatistics:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AttackVolumeStatistics) -> dict:
-    out: dict = {}
-    out["Max"] = value.get("max", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> AttackVolumeStatistics:
     out: AttackVolumeStatistics = {}  # type: ignore[typeddict-item]
     if data.get("Max") is not None:

@@ -11,15 +11,6 @@ class CpuOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CpuOptions) -> dict:
-    out: dict = {}
-    if "core_count" in value:
-        out["coreCount"] = value["core_count"]
-    if "threads_per_core" in value:
-        out["threadsPerCore"] = value["threads_per_core"]
-    return out
-
-
 def deserialize_json(data: dict) -> CpuOptions:
     out: CpuOptions = {}  # type: ignore[typeddict-item]
     if data.get("coreCount") is not None:

@@ -43,27 +43,6 @@ def serialize_aws_json_1_1(value: ViewBillingRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ViewBillingRequest:
-    out: ViewBillingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Start") is not None:
-        import capo_route_53_domains.types.timestamp
-
-        out["start"] = capo_route_53_domains.types.timestamp.deserialize_aws_json_1_1(
-            data["Start"]
-        )
-    if data.get("End") is not None:
-        import capo_route_53_domains.types.timestamp
-
-        out["end"] = capo_route_53_domains.types.timestamp.deserialize_aws_json_1_1(
-            data["End"]
-        )
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ViewBillingRequest) -> dict:
     out: dict = {}
@@ -81,23 +60,4 @@ def serialize_cbor(value: ViewBillingRequest) -> dict:
         out["Marker"] = value["marker"]
     if "max_items" in value:
         out["MaxItems"] = value["max_items"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ViewBillingRequest:
-    out: ViewBillingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Start") is not None:
-        import capo_route_53_domains.types.timestamp
-
-        out["start"] = capo_route_53_domains.types.timestamp.deserialize_cbor(
-            data["Start"]
-        )
-    if data.get("End") is not None:
-        import capo_route_53_domains.types.timestamp
-
-        out["end"] = capo_route_53_domains.types.timestamp.deserialize_cbor(data["End"])
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
     return out

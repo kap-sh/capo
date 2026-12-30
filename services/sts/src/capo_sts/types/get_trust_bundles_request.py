@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_sts._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sts.types.arn_type
 
@@ -21,13 +19,3 @@ def serialize_query(
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}ProviderArn", str(value["provider_arn"])))
-
-
-def deserialize_query(el: Element) -> GetTrustBundlesRequest:
-    out: GetTrustBundlesRequest = {}  # type: ignore[typeddict-item]
-    child_provider_arn = el.find("ProviderArn")
-    if child_provider_arn is not None:
-        out["provider_arn"] = str(child_provider_arn.text or "")
-    else:
-        out["provider_arn"] = ""
-    return out

@@ -46,43 +46,6 @@ class ParticipantToken(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantToken) -> dict:
-    out: dict = {}
-    if "participant_id" in value:
-        out["participantId"] = value["participant_id"]
-    if "token" in value:
-        out["token"] = value["token"]
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    if "attributes" in value:
-        import capo_ivs_realtime.types.participant_token_attributes
-
-        out["attributes"] = (
-            capo_ivs_realtime.types.participant_token_attributes.serialize_json(
-                value["attributes"]
-            )
-        )
-    if "duration" in value:
-        out["duration"] = value["duration"]
-    if "capabilities" in value:
-        import capo_ivs_realtime.types.participant_token_capabilities
-
-        out["capabilities"] = (
-            capo_ivs_realtime.types.participant_token_capabilities.serialize_json(
-                value["capabilities"]
-            )
-        )
-    if "expiration_time" in value:
-        import capo_ivs_realtime.types.participant_token_expiration_time
-
-        out["expirationTime"] = (
-            capo_ivs_realtime.types.participant_token_expiration_time.serialize_json(
-                value["expiration_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ParticipantToken:
     out: ParticipantToken = {}  # type: ignore[typeddict-item]
     if data.get("participantId") is not None:

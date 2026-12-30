@@ -55,48 +55,6 @@ _MedicalScribeOutputStream: TypeAlias = (
 MedicalScribeOutputStream: TypeAlias = AnyIterator[_MedicalScribeOutputStream]
 
 
-def serialize_event_json(value: _MedicalScribeOutputStream) -> bytes:
-    match value:
-        case {"$unknown": {"name": name}}:
-            raise ValueError(
-                f"MedicalScribeOutputStream: cannot serialize unknown event {name!r}"
-            )
-        case {"transcriptEvent": payload}:
-            import capo_connecthealth.types.medical_scribe_transcript_event
-
-            return capo_connecthealth.types.medical_scribe_transcript_event.serialize_event_json(
-                payload
-            )
-        case {"internalFailureException": payload}:
-            import capo_connecthealth.errors.internal_server_exception
-
-            return capo_connecthealth.errors.internal_server_exception.serialize_event_json(
-                payload
-            )
-        case {"validationException": payload}:
-            import capo_connecthealth.errors.validation_exception
-
-            return capo_connecthealth.errors.validation_exception.serialize_event_json(
-                payload
-            )
-        case {"periodontalChartEvent": payload}:
-            import capo_connecthealth.types.medical_scribe_periodontal_chart_event
-
-            return capo_connecthealth.types.medical_scribe_periodontal_chart_event.serialize_event_json(
-                payload
-            )
-        case {"checklistEvent": payload}:
-            import capo_connecthealth.types.medical_scribe_checklist_event
-
-            return capo_connecthealth.types.medical_scribe_checklist_event.serialize_event_json(
-                payload
-            )
-        case _:
-            raise ValueError(
-                f"MedicalScribeOutputStream: unrecognized variant {value!r}"
-            )
-
-
 def deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _MedicalScribeOutputStream:

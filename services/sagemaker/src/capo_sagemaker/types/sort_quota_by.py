@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sagemaker#SortQuotaBy``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SortQuotaBy: TypeAlias = Literal[
     "Name",
@@ -13,7 +13,3 @@ SortQuotaBy: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: SortQuotaBy) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> SortQuotaBy:
-    return cast(SortQuotaBy, data)

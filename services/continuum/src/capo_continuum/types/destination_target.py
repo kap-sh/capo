@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_continuum.errors import DeserializationError, SerializationError
+from capo_continuum.errors import DeserializationError
 from capo_continuum.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,35 +34,6 @@ DestinationTarget: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationTarget) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"DestinationTarget: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "s3" in value:
-        import capo_continuum.types.s3_target
-
-        return {"s3": capo_continuum.types.s3_target.serialize_json(value["s3"])}
-    elif "github" in value:
-        import capo_continuum.types.git_hub_target
-
-        return {
-            "github": capo_continuum.types.git_hub_target.serialize_json(
-                value["github"]
-            )
-        }
-    elif "gitlab" in value:
-        import capo_continuum.types.git_lab_target
-
-        return {
-            "gitlab": capo_continuum.types.git_lab_target.serialize_json(
-                value["gitlab"]
-            )
-        }
-    else:
-        raise SerializationError("DestinationTarget: no variant present")
-
-
 def deserialize_json(data: dict) -> DestinationTarget:
     if data.get("s3") is not None:
         import capo_continuum.types.s3_target

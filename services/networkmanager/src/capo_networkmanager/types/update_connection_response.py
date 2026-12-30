@@ -14,17 +14,6 @@ class UpdateConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConnectionResponse) -> dict:
-    out: dict = {}
-    if "connection" in value:
-        import capo_networkmanager.types.connection
-
-        out["Connection"] = capo_networkmanager.types.connection.serialize_json(
-            value["connection"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateConnectionResponse:
     out: UpdateConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connection") is not None:

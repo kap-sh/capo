@@ -26,28 +26,6 @@ class GuardrailWord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailWord) -> dict:
-    out: dict = {}
-    out["text"] = value["text"]
-    if "input_action" in value:
-        import capo_bedrock.types.guardrail_word_action
-
-        out["inputAction"] = capo_bedrock.types.guardrail_word_action.serialize_json(
-            value["input_action"]
-        )
-    if "output_action" in value:
-        import capo_bedrock.types.guardrail_word_action
-
-        out["outputAction"] = capo_bedrock.types.guardrail_word_action.serialize_json(
-            value["output_action"]
-        )
-    if "input_enabled" in value:
-        out["inputEnabled"] = value["input_enabled"]
-    if "output_enabled" in value:
-        out["outputEnabled"] = value["output_enabled"]
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailWord:
     out: GuardrailWord = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:

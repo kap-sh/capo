@@ -17,19 +17,6 @@ class BatchGetSchemaOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetSchemaOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.schema_list
-
-    out["schemas"] = capo_cleanrooms.types.schema_list.serialize_json(value["schemas"])
-    import capo_cleanrooms.types.batch_get_schema_error_list
-
-    out["errors"] = capo_cleanrooms.types.batch_get_schema_error_list.serialize_json(
-        value["errors"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetSchemaOutput:
     out: BatchGetSchemaOutput = {}  # type: ignore[typeddict-item]
     if data.get("schemas") is not None:

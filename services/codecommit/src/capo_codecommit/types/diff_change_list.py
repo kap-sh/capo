@@ -9,15 +9,6 @@ DiffChangeList: TypeAlias = list["capo_codecommit.types.diff_change.DiffChange"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiffChangeList) -> list:
-    import capo_codecommit.types.diff_change
-
-    out: list = []
-    for item in value:
-        out.append(capo_codecommit.types.diff_change.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DiffChangeList:
     import capo_codecommit.types.diff_change
 

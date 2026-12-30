@@ -17,23 +17,6 @@ class DependencyGraph(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DependencyGraph) -> dict:
-    out: dict = {}
-    if "nodes" in value:
-        import capo_application_signals.types.nodes
-
-        out["Nodes"] = capo_application_signals.types.nodes.serialize_json(
-            value["nodes"]
-        )
-    if "edges" in value:
-        import capo_application_signals.types.edges
-
-        out["Edges"] = capo_application_signals.types.edges.serialize_json(
-            value["edges"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DependencyGraph:
     out: DependencyGraph = {}  # type: ignore[typeddict-item]
     if data.get("Nodes") is not None:

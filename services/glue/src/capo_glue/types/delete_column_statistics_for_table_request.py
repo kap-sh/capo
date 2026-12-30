@@ -29,22 +29,3 @@ def serialize_aws_json_1_1(value: DeleteColumnStatisticsForTableRequest) -> dict
     out["TableName"] = value["table_name"]
     out["ColumnName"] = value["column_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteColumnStatisticsForTableRequest:
-    out: DeleteColumnStatisticsForTableRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("ColumnName") is not None:
-        out["column_name"] = data["ColumnName"]
-    else:
-        out["column_name"] = ""
-    return out

@@ -25,25 +25,6 @@ class AssociateAvailabilityZonesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociateAvailabilityZonesResponse) -> dict:
-    out: dict = {}
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "firewall_name" in value:
-        out["FirewallName"] = value["firewall_name"]
-    if "availability_zone_mappings" in value:
-        import capo_network_firewall.types.availability_zone_mappings
-
-        out["AvailabilityZoneMappings"] = (
-            capo_network_firewall.types.availability_zone_mappings.serialize_aws_json_1_0(
-                value["availability_zone_mappings"]
-            )
-        )
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AssociateAvailabilityZonesResponse:
     out: AssociateAvailabilityZonesResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
@@ -64,25 +45,6 @@ def deserialize_aws_json_1_0(data: dict) -> AssociateAvailabilityZonesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateAvailabilityZonesResponse) -> dict:
-    out: dict = {}
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "firewall_name" in value:
-        out["FirewallName"] = value["firewall_name"]
-    if "availability_zone_mappings" in value:
-        import capo_network_firewall.types.availability_zone_mappings
-
-        out["AvailabilityZoneMappings"] = (
-            capo_network_firewall.types.availability_zone_mappings.serialize_cbor(
-                value["availability_zone_mappings"]
-            )
-        )
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AssociateAvailabilityZonesResponse:
     out: AssociateAvailabilityZonesResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:

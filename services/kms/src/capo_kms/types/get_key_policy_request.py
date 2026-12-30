@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: GetKeyPolicyRequest) -> dict:
     if "policy_name" in value:
         out["PolicyName"] = value["policy_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetKeyPolicyRequest:
-    out: GetKeyPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    else:
-        out["key_id"] = ""
-    if data.get("PolicyName") is not None:
-        out["policy_name"] = data["PolicyName"]
-    return out

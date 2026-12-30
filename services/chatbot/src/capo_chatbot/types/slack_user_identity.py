@@ -30,17 +30,6 @@ class SlackUserIdentity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlackUserIdentity) -> dict:
-    out: dict = {}
-    out["IamRoleArn"] = value["iam_role_arn"]
-    out["ChatConfigurationArn"] = value["chat_configuration_arn"]
-    out["SlackTeamId"] = value["slack_team_id"]
-    out["SlackUserId"] = value["slack_user_id"]
-    if "aws_user_identity" in value:
-        out["AwsUserIdentity"] = value["aws_user_identity"]
-    return out
-
-
 def deserialize_json(data: dict) -> SlackUserIdentity:
     out: SlackUserIdentity = {}  # type: ignore[typeddict-item]
     if data.get("IamRoleArn") is not None:

@@ -35,21 +35,6 @@ def serialize_aws_json_1_0(value: StartExecutionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StartExecutionInput:
-    out: StartExecutionInput = {}  # type: ignore[typeddict-item]
-    if data.get("stateMachineArn") is not None:
-        out["state_machine_arn"] = data["stateMachineArn"]
-    else:
-        out["state_machine_arn"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("input") is not None:
-        out["input"] = data["input"]
-    if data.get("traceHeader") is not None:
-        out["trace_header"] = data["traceHeader"]
-    return out
-
-
 def redact_sensitive(value: StartExecutionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:

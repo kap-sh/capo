@@ -17,12 +17,3 @@ class GetSseConnectAttachmentRequest(TypedDict, closed=True):
 def serialize_json(value: GetSseConnectAttachmentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSseConnectAttachmentRequest:
-    out: GetSseConnectAttachmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AttachmentId") is not None:
-        out["attachment_id"] = data["AttachmentId"]
-    else:
-        out["attachment_id"] = ""
-    return out

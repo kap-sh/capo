@@ -22,17 +22,6 @@ class NtpStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NtpStatus) -> dict:
-    out: dict = {}
-    if "connection_status" in value:
-        out["ConnectionStatus"] = value["connection_status"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "ntp_server_name" in value:
-        out["NtpServerName"] = value["ntp_server_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> NtpStatus:
     out: NtpStatus = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionStatus") is not None:

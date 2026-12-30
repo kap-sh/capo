@@ -23,28 +23,6 @@ class GetSessionsStatisticsAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSessionsStatisticsAggregationResponse) -> dict:
-    out: dict = {}
-    if "statistics" in value:
-        import capo_deadline.types.statistics_list
-
-        out["statistics"] = capo_deadline.types.statistics_list.serialize_json(
-            value["statistics"]
-        )
-    import capo_deadline.types.sessions_statistics_aggregation_status
-
-    out["status"] = (
-        capo_deadline.types.sessions_statistics_aggregation_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetSessionsStatisticsAggregationResponse:
     out: GetSessionsStatisticsAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("statistics") is not None:

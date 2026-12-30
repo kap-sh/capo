@@ -20,25 +20,6 @@ class AuthorizedPrincipal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizedPrincipal) -> dict:
-    out: dict = {}
-    if "principal_type" in value:
-        import capo_opensearch.types.principal_type
-
-        out["PrincipalType"] = capo_opensearch.types.principal_type.serialize_json(
-            value["principal_type"]
-        )
-    if "principal" in value:
-        out["Principal"] = value["principal"]
-    if "service_options" in value:
-        import capo_opensearch.types.service_options
-
-        out["ServiceOptions"] = capo_opensearch.types.service_options.serialize_json(
-            value["service_options"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AuthorizedPrincipal:
     out: AuthorizedPrincipal = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalType") is not None:

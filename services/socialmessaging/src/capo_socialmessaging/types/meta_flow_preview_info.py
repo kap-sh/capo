@@ -17,13 +17,6 @@ class MetaFlowPreviewInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetaFlowPreviewInfo) -> dict:
-    out: dict = {}
-    out["previewUrl"] = value["preview_url"]
-    out["expiresAt"] = value["expires_at"]
-    return out
-
-
 def deserialize_json(data: dict) -> MetaFlowPreviewInfo:
     out: MetaFlowPreviewInfo = {}  # type: ignore[typeddict-item]
     if data.get("previewUrl") is not None:

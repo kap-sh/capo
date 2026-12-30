@@ -17,14 +17,6 @@ class InvalidClusterStateFault_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: InvalidClusterStateFault_, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "message" in value:
-        pairs.append((f"{key_prefix}message", str(value["message"])))
-
-
 def deserialize_query(el: Element) -> InvalidClusterStateFault_:
     out: InvalidClusterStateFault_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")

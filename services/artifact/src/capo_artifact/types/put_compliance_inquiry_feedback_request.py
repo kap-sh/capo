@@ -61,43 +61,6 @@ def serialize_json(value: PutComplianceInquiryFeedbackRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutComplianceInquiryFeedbackRequest:
-    out: PutComplianceInquiryFeedbackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("complianceInquiryId") is not None:
-        out["compliance_inquiry_id"] = data["complianceInquiryId"]
-    else:
-        out["compliance_inquiry_id"] = ""
-    if data.get("queryIdentifier") is not None:
-        out["query_identifier"] = data["queryIdentifier"]
-    if data.get("rating") is not None:
-        import capo_artifact.types.feedback_rating
-
-        out["rating"] = capo_artifact.types.feedback_rating.deserialize_json(
-            data["rating"]
-        )
-    else:
-        import typing
-
-        out["rating"] = typing.cast(
-            "capo_artifact.types.feedback_rating.FeedbackRating", ""
-        )
-    if data.get("responseRevisionId") is not None:
-        out["response_revision_id"] = data["responseRevisionId"]
-    if data.get("reasonCodes") is not None:
-        import capo_artifact.types.feedback_reason_code_list
-
-        out["reason_codes"] = (
-            capo_artifact.types.feedback_reason_code_list.deserialize_json(
-                data["reasonCodes"]
-            )
-        )
-    if data.get("comment") is not None:
-        out["comment"] = data["comment"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: PutComplianceInquiryFeedbackRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comment" in value:

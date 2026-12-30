@@ -16,19 +16,6 @@ class WhenSentTo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhenSentTo) -> dict:
-    out: dict = {}
-    if "when_sent_to_segments_list" in value:
-        import capo_networkmanager.types.when_sent_to_segments_list
-
-        out["WhenSentToSegmentsList"] = (
-            capo_networkmanager.types.when_sent_to_segments_list.serialize_json(
-                value["when_sent_to_segments_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WhenSentTo:
     out: WhenSentTo = {}  # type: ignore[typeddict-item]
     if data.get("WhenSentToSegmentsList") is not None:

@@ -41,36 +41,6 @@ class RecommendationResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationResourceSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["awsResourceId"] = value["aws_resource_id"]
-    out["regionCode"] = value["region_code"]
-    import capo_trustedadvisor.types.resource_status
-
-    out["status"] = capo_trustedadvisor.types.resource_status.serialize_json(
-        value["status"]
-    )
-    import capo_trustedadvisor.types.string_map
-
-    out["metadata"] = capo_trustedadvisor.types.string_map.serialize_json(
-        value["metadata"]
-    )
-    import capo_trustedadvisor._protocol.serialize
-
-    out["lastUpdatedAt"] = capo_trustedadvisor._protocol.serialize.fmt_date_time(
-        value["last_updated_at"]
-    )
-    import capo_trustedadvisor.types.exclusion_status
-
-    out["exclusionStatus"] = capo_trustedadvisor.types.exclusion_status.serialize_json(
-        value.get("exclusion_status", "included")
-    )
-    out["recommendationArn"] = value["recommendation_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationResourceSummary:
     out: RecommendationResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

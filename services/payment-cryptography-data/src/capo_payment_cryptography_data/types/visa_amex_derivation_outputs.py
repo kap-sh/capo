@@ -27,19 +27,6 @@ class VisaAmexDerivationOutputs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisaAmexDerivationOutputs) -> dict:
-    out: dict = {}
-    out["AuthorizationRequestKeyArn"] = value["authorization_request_key_arn"]
-    out["AuthorizationRequestKeyCheckValue"] = value[
-        "authorization_request_key_check_value"
-    ]
-    if "current_pin_pek_arn" in value:
-        out["CurrentPinPekArn"] = value["current_pin_pek_arn"]
-    if "current_pin_pek_key_check_value" in value:
-        out["CurrentPinPekKeyCheckValue"] = value["current_pin_pek_key_check_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> VisaAmexDerivationOutputs:
     out: VisaAmexDerivationOutputs = {}  # type: ignore[typeddict-item]
     if data.get("AuthorizationRequestKeyArn") is not None:

@@ -23,20 +23,3 @@ class ListTestTemplatesRequest(TypedDict, closed=True):
 def serialize_json(value: ListTestTemplatesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListTestTemplatesRequest:
-    out: ListTestTemplatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("source") is not None:
-        import capo_resiliencehubv2.types.test_template_source
-
-        out["source"] = (
-            capo_resiliencehubv2.types.test_template_source.deserialize_json(
-                data["source"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

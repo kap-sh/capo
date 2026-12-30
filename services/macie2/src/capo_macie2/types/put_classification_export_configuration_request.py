@@ -27,16 +27,3 @@ def serialize_json(value: PutClassificationExportConfigurationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutClassificationExportConfigurationRequest:
-    out: PutClassificationExportConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configuration") is not None:
-        import capo_macie2.types.classification_export_configuration
-
-        out["configuration"] = (
-            capo_macie2.types.classification_export_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    return out

@@ -25,24 +25,3 @@ def serialize_json(value: UpdateAssessmentStatusRequest) -> dict:
         value["status"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAssessmentStatusRequest:
-    out: UpdateAssessmentStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentId") is not None:
-        out["assessment_id"] = data["assessmentId"]
-    else:
-        out["assessment_id"] = ""
-    if data.get("status") is not None:
-        import capo_auditmanager.types.assessment_status
-
-        out["status"] = capo_auditmanager.types.assessment_status.deserialize_json(
-            data["status"]
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_auditmanager.types.assessment_status.AssessmentStatus", ""
-        )
-    return out

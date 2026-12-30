@@ -20,26 +20,8 @@ def serialize_aws_json_1_0(value: GetRuleSetRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetRuleSetRequest:
-    out: GetRuleSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuleSetId") is not None:
-        out["rule_set_id"] = data["RuleSetId"]
-    else:
-        out["rule_set_id"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetRuleSetRequest) -> dict:
     out: dict = {}
     out["RuleSetId"] = value["rule_set_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetRuleSetRequest:
-    out: GetRuleSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuleSetId") is not None:
-        out["rule_set_id"] = data["RuleSetId"]
-    else:
-        out["rule_set_id"] = ""
     return out

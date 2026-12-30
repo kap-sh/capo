@@ -29,36 +29,6 @@ class PendingLogDeliveryConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PendingLogDeliveryConfiguration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "log_type" in value:
-        import capo_elasticache.types.log_type
-
-        capo_elasticache.types.log_type.serialize_query(
-            value["log_type"], pairs, f"{key_prefix}LogType"
-        )
-    if "destination_type" in value:
-        import capo_elasticache.types.destination_type
-
-        capo_elasticache.types.destination_type.serialize_query(
-            value["destination_type"], pairs, f"{key_prefix}DestinationType"
-        )
-    if "destination_details" in value:
-        import capo_elasticache.types.destination_details
-
-        capo_elasticache.types.destination_details.serialize_query(
-            value["destination_details"], pairs, f"{key_prefix}DestinationDetails"
-        )
-    if "log_format" in value:
-        import capo_elasticache.types.log_format
-
-        capo_elasticache.types.log_format.serialize_query(
-            value["log_format"], pairs, f"{key_prefix}LogFormat"
-        )
-
-
 def deserialize_query(el: Element) -> PendingLogDeliveryConfiguration:
     out: PendingLogDeliveryConfiguration = {}  # type: ignore[typeddict-item]
     child_log_type = el.find("LogType")

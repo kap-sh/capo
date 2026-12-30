@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: CancelImportTaskRequest) -> dict:
     out: dict = {}
     out["importId"] = value["import_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CancelImportTaskRequest:
-    out: CancelImportTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("importId") is not None:
-        out["import_id"] = data["importId"]
-    else:
-        out["import_id"] = ""
-    return out

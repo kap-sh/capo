@@ -29,28 +29,6 @@ class GetS3AccessPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetS3AccessPolicyResponse) -> dict:
-    out: dict = {}
-    if "s3_access_point_arn" in value:
-        out["s3AccessPointArn"] = value["s3_access_point_arn"]
-    if "store_id" in value:
-        out["storeId"] = value["store_id"]
-    if "store_type" in value:
-        import capo_omics.types.store_type
-
-        out["storeType"] = capo_omics.types.store_type.serialize_json(
-            value["store_type"]
-        )
-    if "update_time" in value:
-        import capo_omics._protocol.serialize
-
-        out["updateTime"] = capo_omics._protocol.serialize.fmt_date_time(
-            value["update_time"]
-        )
-    out["s3AccessPolicy"] = value["s3_access_policy"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetS3AccessPolicyResponse:
     out: GetS3AccessPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("s3AccessPointArn") is not None:

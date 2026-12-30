@@ -17,19 +17,6 @@ class ContactSearchSummaryAgentInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactSearchSummaryAgentInfo) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "connected_to_agent_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["ConnectedToAgentTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["connected_to_agent_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ContactSearchSummaryAgentInfo:
     out: ContactSearchSummaryAgentInfo = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

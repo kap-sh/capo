@@ -31,29 +31,6 @@ class GetComputeAuthTokenOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetComputeAuthTokenOutput) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "compute_name" in value:
-        out["ComputeName"] = value["compute_name"]
-    if "compute_arn" in value:
-        out["ComputeArn"] = value["compute_arn"]
-    if "auth_token" in value:
-        out["AuthToken"] = value["auth_token"]
-    if "expiration_timestamp" in value:
-        import capo_gamelift.types.timestamp
-
-        out["ExpirationTimestamp"] = (
-            capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-                value["expiration_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetComputeAuthTokenOutput:
     out: GetComputeAuthTokenOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
@@ -78,27 +55,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetComputeAuthTokenOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetComputeAuthTokenOutput) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "compute_name" in value:
-        out["ComputeName"] = value["compute_name"]
-    if "compute_arn" in value:
-        out["ComputeArn"] = value["compute_arn"]
-    if "auth_token" in value:
-        out["AuthToken"] = value["auth_token"]
-    if "expiration_timestamp" in value:
-        import capo_gamelift.types.timestamp
-
-        out["ExpirationTimestamp"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["expiration_timestamp"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetComputeAuthTokenOutput:
     out: GetComputeAuthTokenOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:

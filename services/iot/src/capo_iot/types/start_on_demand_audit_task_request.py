@@ -22,18 +22,3 @@ def serialize_json(value: StartOnDemandAuditTaskRequest) -> dict:
         value["target_check_names"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> StartOnDemandAuditTaskRequest:
-    out: StartOnDemandAuditTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("targetCheckNames") is not None:
-        import capo_iot.types.target_audit_check_names
-
-        out["target_check_names"] = (
-            capo_iot.types.target_audit_check_names.deserialize_json(
-                data["targetCheckNames"]
-            )
-        )
-    else:
-        out["target_check_names"] = []
-    return out

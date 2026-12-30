@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: InputLogEvent) -> dict:
     out["timestamp"] = value["timestamp"]
     out["message"] = value["message"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InputLogEvent:
-    out: InputLogEvent = {}  # type: ignore[typeddict-item]
-    if data.get("timestamp") is not None:
-        out["timestamp"] = data["timestamp"]
-    else:
-        out["timestamp"] = 0
-    if data.get("message") is not None:
-        out["message"] = data["message"]
-    else:
-        out["message"] = ""
-    return out

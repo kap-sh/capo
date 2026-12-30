@@ -14,12 +14,6 @@ class Route(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Route) -> dict:
-    out: dict = {}
-    out["Region"] = value["region"]
-    return out
-
-
 def deserialize_json(data: dict) -> Route:
     out: Route = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:

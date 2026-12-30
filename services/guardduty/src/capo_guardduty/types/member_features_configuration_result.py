@@ -28,41 +28,6 @@ class MemberFeaturesConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberFeaturesConfigurationResult) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_guardduty.types.org_feature
-
-        out["name"] = capo_guardduty.types.org_feature.serialize_json(value["name"])
-    if "status" in value:
-        import capo_guardduty.types.feature_status
-
-        out["status"] = capo_guardduty.types.feature_status.serialize_json(
-            value["status"]
-        )
-    if "updated_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["updatedAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "additional_configuration" in value:
-        import capo_guardduty.types.member_additional_configuration_results
-
-        out["additionalConfiguration"] = (
-            capo_guardduty.types.member_additional_configuration_results.serialize_json(
-                value["additional_configuration"]
-            )
-        )
-    if "managed_by" in value:
-        import capo_guardduty.types.managed_by
-
-        out["managedBy"] = capo_guardduty.types.managed_by.serialize_json(
-            value["managed_by"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MemberFeaturesConfigurationResult:
     out: MemberFeaturesConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

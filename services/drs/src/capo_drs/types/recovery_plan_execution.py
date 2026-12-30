@@ -35,28 +35,6 @@ class RecoveryPlanExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPlanExecution) -> dict:
-    out: dict = {}
-    out["recoveryPlanExecutionArn"] = value["recovery_plan_execution_arn"]
-    out["recoveryPlanArn"] = value["recovery_plan_arn"]
-    out["mode"] = value["mode"]
-    out["status"] = value["status"]
-    out["startedAt"] = value["started_at"]
-    if "completed_at" in value:
-        out["completedAt"] = value["completed_at"]
-    if "error_detail" in value:
-        import capo_drs.types.error_detail
-
-        out["errorDetail"] = capo_drs.types.error_detail.serialize_json(
-            value["error_detail"]
-        )
-    if "tags" in value:
-        import capo_drs.types.tags_map
-
-        out["tags"] = capo_drs.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> RecoveryPlanExecution:
     out: RecoveryPlanExecution = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPlanExecutionArn") is not None:

@@ -21,18 +21,3 @@ class DeleteRoutingRuleRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRoutingRuleRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRoutingRuleRequest:
-    out: DeleteRoutingRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("DomainNameId") is not None:
-        out["domain_name_id"] = data["DomainNameId"]
-    if data.get("RoutingRuleId") is not None:
-        out["routing_rule_id"] = data["RoutingRuleId"]
-    else:
-        out["routing_rule_id"] = ""
-    return out

@@ -28,24 +28,3 @@ def serialize_aws_json_1_1(value: PredictInput) -> dict:
     )
     out["PredictEndpoint"] = value["predict_endpoint"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PredictInput:
-    out: PredictInput = {}  # type: ignore[typeddict-item]
-    if data.get("MLModelId") is not None:
-        out["ml_model_id"] = data["MLModelId"]
-    else:
-        out["ml_model_id"] = ""
-    if data.get("Record") is not None:
-        import capo_machine_learning.types.record
-
-        out["record"] = capo_machine_learning.types.record.deserialize_aws_json_1_1(
-            data["Record"]
-        )
-    else:
-        out["record"] = {}
-    if data.get("PredictEndpoint") is not None:
-        out["predict_endpoint"] = data["PredictEndpoint"]
-    else:
-        out["predict_endpoint"] = ""
-    return out

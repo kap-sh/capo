@@ -47,26 +47,3 @@ def serialize_aws_json_1_1(value: InputSchemaUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InputSchemaUpdate:
-    out: InputSchemaUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("RecordFormatUpdate") is not None:
-        import capo_kinesis_analytics_v2.types.record_format
-
-        out["record_format_update"] = (
-            capo_kinesis_analytics_v2.types.record_format.deserialize_aws_json_1_1(
-                data["RecordFormatUpdate"]
-            )
-        )
-    if data.get("RecordEncodingUpdate") is not None:
-        out["record_encoding_update"] = data["RecordEncodingUpdate"]
-    if data.get("RecordColumnUpdates") is not None:
-        import capo_kinesis_analytics_v2.types.record_columns
-
-        out["record_column_updates"] = (
-            capo_kinesis_analytics_v2.types.record_columns.deserialize_aws_json_1_1(
-                data["RecordColumnUpdates"]
-            )
-        )
-    return out

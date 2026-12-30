@@ -17,12 +17,3 @@ class CloseCaseRequest(TypedDict, closed=True):
 def serialize_json(value: CloseCaseRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CloseCaseRequest:
-    out: CloseCaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    else:
-        out["case_id"] = ""
-    return out

@@ -16,19 +16,6 @@ class StopDataCollectionByAgentIdsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopDataCollectionByAgentIdsResponse) -> dict:
-    out: dict = {}
-    if "agents_configuration_status" in value:
-        import capo_application_discovery_service.types.agent_configuration_status_list
-
-        out["agentsConfigurationStatus"] = (
-            capo_application_discovery_service.types.agent_configuration_status_list.serialize_aws_json_1_1(
-                value["agents_configuration_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StopDataCollectionByAgentIdsResponse:
     out: StopDataCollectionByAgentIdsResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentsConfigurationStatus") is not None:

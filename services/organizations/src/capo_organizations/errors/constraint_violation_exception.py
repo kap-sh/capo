@@ -20,21 +20,6 @@ class ConstraintViolationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConstraintViolationException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "reason" in value:
-        import capo_organizations.types.constraint_violation_exception_reason
-
-        out["Reason"] = (
-            capo_organizations.types.constraint_violation_exception_reason.serialize_aws_json_1_1(
-                value["reason"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConstraintViolationException_:
     out: ConstraintViolationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -8,11 +8,6 @@ class StopEarthObservationJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopEarthObservationJobOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> StopEarthObservationJobOutput:
     out: StopEarthObservationJobOutput = {}  # type: ignore[typeddict-item]
     return out

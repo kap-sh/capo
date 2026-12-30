@@ -24,18 +24,3 @@ def serialize_json(value: IdpClientSecretInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> IdpClientSecretInput:
-    out: IdpClientSecretInput = {}  # type: ignore[typeddict-item]
-    if data.get("RegionalSecretManagerArns") is not None:
-        import capo_quicksight.types.regional_secret_manager_arn_map
-
-        out["regional_secret_manager_arns"] = (
-            capo_quicksight.types.regional_secret_manager_arn_map.deserialize_json(
-                data["RegionalSecretManagerArns"]
-            )
-        )
-    else:
-        out["regional_secret_manager_arns"] = {}
-    return out

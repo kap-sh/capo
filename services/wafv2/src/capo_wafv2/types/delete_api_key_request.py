@@ -24,20 +24,3 @@ def serialize_aws_json_1_1(value: DeleteAPIKeyRequest) -> dict:
     out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
     out["APIKey"] = value["api_key"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAPIKeyRequest:
-    out: DeleteAPIKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_wafv2.types.scope.Scope", "")
-    if data.get("APIKey") is not None:
-        out["api_key"] = data["APIKey"]
-    else:
-        out["api_key"] = ""
-    return out

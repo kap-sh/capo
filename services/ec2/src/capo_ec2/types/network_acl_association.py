@@ -20,23 +20,6 @@ class NetworkAclAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: NetworkAclAssociation, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "network_acl_association_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}NetworkAclAssociationId",
-                str(value["network_acl_association_id"]),
-            )
-        )
-    if "network_acl_id" in value:
-        pairs.append((f"{key_prefix}NetworkAclId", str(value["network_acl_id"])))
-    if "subnet_id" in value:
-        pairs.append((f"{key_prefix}SubnetId", str(value["subnet_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> NetworkAclAssociation:
     out: NetworkAclAssociation = {}  # type: ignore[typeddict-item]
     child_network_acl_association_id = el.find("networkAclAssociationId")

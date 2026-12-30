@@ -22,17 +22,6 @@ class CompatibilityContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompatibilityContext) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "source_query_execution_id" in value:
-        out["SourceQueryExecutionId"] = value["source_query_execution_id"]
-    if "source_work_group" in value:
-        out["SourceWorkGroup"] = value["source_work_group"]
-    return out
-
-
 def deserialize_json(data: dict) -> CompatibilityContext:
     out: CompatibilityContext = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

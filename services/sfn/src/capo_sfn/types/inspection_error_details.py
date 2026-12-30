@@ -25,17 +25,6 @@ class InspectionErrorDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InspectionErrorDetails) -> dict:
-    out: dict = {}
-    if "catch_index" in value:
-        out["catchIndex"] = value["catch_index"]
-    if "retry_index" in value:
-        out["retryIndex"] = value["retry_index"]
-    if "retry_backoff_interval_seconds" in value:
-        out["retryBackoffIntervalSeconds"] = value["retry_backoff_interval_seconds"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InspectionErrorDetails:
     out: InspectionErrorDetails = {}  # type: ignore[typeddict-item]
     if data.get("catchIndex") is not None:

@@ -48,34 +48,3 @@ def serialize_aws_json_1_0(value: ListActivityTypesInput) -> dict:
     if "reverse_order" in value:
         out["reverseOrder"] = value["reverse_order"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListActivityTypesInput:
-    out: ListActivityTypesInput = {}  # type: ignore[typeddict-item]
-    if data.get("domain") is not None:
-        out["domain"] = data["domain"]
-    else:
-        out["domain"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("registrationStatus") is not None:
-        import capo_swf.types.registration_status
-
-        out["registration_status"] = (
-            capo_swf.types.registration_status.deserialize_aws_json_1_0(
-                data["registrationStatus"]
-            )
-        )
-    else:
-        import typing
-
-        out["registration_status"] = typing.cast(
-            "capo_swf.types.registration_status.RegistrationStatus", ""
-        )
-    if data.get("nextPageToken") is not None:
-        out["next_page_token"] = data["nextPageToken"]
-    if data.get("maximumPageSize") is not None:
-        out["maximum_page_size"] = data["maximumPageSize"]
-    if data.get("reverseOrder") is not None:
-        out["reverse_order"] = data["reverseOrder"]
-    return out

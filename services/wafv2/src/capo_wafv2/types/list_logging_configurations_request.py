@@ -39,26 +39,3 @@ def serialize_aws_json_1_1(value: ListLoggingConfigurationsRequest) -> dict:
             value["log_scope"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListLoggingConfigurationsRequest:
-    out: ListLoggingConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_wafv2.types.scope.Scope", "")
-    if data.get("NextMarker") is not None:
-        out["next_marker"] = data["NextMarker"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("LogScope") is not None:
-        import capo_wafv2.types.log_scope
-
-        out["log_scope"] = capo_wafv2.types.log_scope.deserialize_aws_json_1_1(
-            data["LogScope"]
-        )
-    return out

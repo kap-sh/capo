@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.partnercentralchannel#ParticipantType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ParticipantType: TypeAlias = Literal[
     "SENDER",
@@ -11,7 +11,3 @@ ParticipantType: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: ParticipantType) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> ParticipantType:
-    return cast(ParticipantType, data)

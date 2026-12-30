@@ -23,26 +23,6 @@ class TerminateClientVpnConnectionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TerminateClientVpnConnectionsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "client_vpn_endpoint_id" in value:
-        pairs.append(
-            (f"{key_prefix}ClientVpnEndpointId", str(value["client_vpn_endpoint_id"]))
-        )
-    if "username" in value:
-        pairs.append((f"{key_prefix}Username", str(value["username"])))
-    if "connection_statuses" in value:
-        import capo_ec2.types.terminate_connection_status_set
-
-        capo_ec2.types.terminate_connection_status_set.serialize_ec2_query(
-            value["connection_statuses"], pairs, f"{key_prefix}ConnectionStatuses"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TerminateClientVpnConnectionsResult:
     out: TerminateClientVpnConnectionsResult = {}  # type: ignore[typeddict-item]
     child_client_vpn_endpoint_id = el.find("clientVpnEndpointId")

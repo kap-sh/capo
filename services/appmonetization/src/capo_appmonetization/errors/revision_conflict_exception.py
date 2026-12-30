@@ -20,13 +20,6 @@ class RevisionConflictException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevisionConflictException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    out["currentRevision"] = value["current_revision"]
-    return out
-
-
 def deserialize_json(data: dict) -> RevisionConflictException_:
     out: RevisionConflictException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

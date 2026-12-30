@@ -21,27 +21,6 @@ class Citation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Citation) -> dict:
-    out: dict = {}
-    if "generated_response_part" in value:
-        import capo_bedrock_agent_runtime.types.generated_response_part
-
-        out["generatedResponsePart"] = (
-            capo_bedrock_agent_runtime.types.generated_response_part.serialize_json(
-                value["generated_response_part"]
-            )
-        )
-    if "retrieved_references" in value:
-        import capo_bedrock_agent_runtime.types.retrieved_references
-
-        out["retrievedReferences"] = (
-            capo_bedrock_agent_runtime.types.retrieved_references.serialize_json(
-                value["retrieved_references"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Citation:
     out: Citation = {}  # type: ignore[typeddict-item]
     if data.get("generatedResponsePart") is not None:

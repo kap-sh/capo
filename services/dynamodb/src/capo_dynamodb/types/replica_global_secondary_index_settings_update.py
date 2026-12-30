@@ -38,22 +38,3 @@ def serialize_aws_json_1_0(value: ReplicaGlobalSecondaryIndexSettingsUpdate) -> 
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ReplicaGlobalSecondaryIndexSettingsUpdate:
-    out: ReplicaGlobalSecondaryIndexSettingsUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("ProvisionedReadCapacityUnits") is not None:
-        out["provisioned_read_capacity_units"] = data["ProvisionedReadCapacityUnits"]
-    if data.get("ProvisionedReadCapacityAutoScalingSettingsUpdate") is not None:
-        import capo_dynamodb.types.auto_scaling_settings_update
-
-        out["provisioned_read_capacity_auto_scaling_settings_update"] = (
-            capo_dynamodb.types.auto_scaling_settings_update.deserialize_aws_json_1_0(
-                data["ProvisionedReadCapacityAutoScalingSettingsUpdate"]
-            )
-        )
-    return out

@@ -18,16 +18,6 @@ class CreateGeneratedTemplateOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateGeneratedTemplateOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "generated_template_id" in value:
-        pairs.append(
-            (f"{key_prefix}GeneratedTemplateId", str(value["generated_template_id"]))
-        )
-
-
 def deserialize_query(el: Element) -> CreateGeneratedTemplateOutput:
     out: CreateGeneratedTemplateOutput = {}  # type: ignore[typeddict-item]
     child_generated_template_id = el.find("GeneratedTemplateId")

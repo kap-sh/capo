@@ -43,49 +43,6 @@ class GetInsightRuleReportOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetInsightRuleReportOutput) -> dict:
-    out: dict = {}
-    if "key_labels" in value:
-        import capo_cloudwatch.types.insight_rule_contributor_key_labels
-
-        out["KeyLabels"] = (
-            capo_cloudwatch.types.insight_rule_contributor_key_labels.serialize_aws_json_1_0(
-                value["key_labels"]
-            )
-        )
-    if "aggregation_statistic" in value:
-        out["AggregationStatistic"] = value["aggregation_statistic"]
-    if "aggregate_value" in value:
-        out["AggregateValue"] = (
-            "NaN"
-            if value["aggregate_value"] != value["aggregate_value"]
-            else "Infinity"
-            if value["aggregate_value"] == float("inf")
-            else "-Infinity"
-            if value["aggregate_value"] == float("-inf")
-            else value["aggregate_value"]
-        )
-    if "approximate_unique_count" in value:
-        out["ApproximateUniqueCount"] = value["approximate_unique_count"]
-    if "contributors" in value:
-        import capo_cloudwatch.types.insight_rule_contributors
-
-        out["Contributors"] = (
-            capo_cloudwatch.types.insight_rule_contributors.serialize_aws_json_1_0(
-                value["contributors"]
-            )
-        )
-    if "metric_datapoints" in value:
-        import capo_cloudwatch.types.insight_rule_metric_datapoints
-
-        out["MetricDatapoints"] = (
-            capo_cloudwatch.types.insight_rule_metric_datapoints.serialize_aws_json_1_0(
-                value["metric_datapoints"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetInsightRuleReportOutput:
     out: GetInsightRuleReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyLabels") is not None:
@@ -122,56 +79,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetInsightRuleReportOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetInsightRuleReportOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "key_labels" in value:
-        import capo_cloudwatch.types.insight_rule_contributor_key_labels
-
-        capo_cloudwatch.types.insight_rule_contributor_key_labels.serialize_query(
-            value["key_labels"], pairs, f"{key_prefix}KeyLabels"
-        )
-    if "aggregation_statistic" in value:
-        pairs.append(
-            (f"{key_prefix}AggregationStatistic", str(value["aggregation_statistic"]))
-        )
-    if "aggregate_value" in value:
-        pairs.append(
-            (
-                f"{key_prefix}AggregateValue",
-                (
-                    "NaN"
-                    if value["aggregate_value"] != value["aggregate_value"]
-                    else "Infinity"
-                    if value["aggregate_value"] == float("inf")
-                    else "-Infinity"
-                    if value["aggregate_value"] == float("-inf")
-                    else str(value["aggregate_value"])
-                ),
-            )
-        )
-    if "approximate_unique_count" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ApproximateUniqueCount",
-                str(value["approximate_unique_count"]),
-            )
-        )
-    if "contributors" in value:
-        import capo_cloudwatch.types.insight_rule_contributors
-
-        capo_cloudwatch.types.insight_rule_contributors.serialize_query(
-            value["contributors"], pairs, f"{key_prefix}Contributors"
-        )
-    if "metric_datapoints" in value:
-        import capo_cloudwatch.types.insight_rule_metric_datapoints
-
-        capo_cloudwatch.types.insight_rule_metric_datapoints.serialize_query(
-            value["metric_datapoints"], pairs, f"{key_prefix}MetricDatapoints"
-        )
-
-
 def deserialize_query(el: Element) -> GetInsightRuleReportOutput:
     out: GetInsightRuleReportOutput = {}  # type: ignore[typeddict-item]
     child_key_labels = el.find("KeyLabels")
@@ -214,41 +121,6 @@ def deserialize_query(el: Element) -> GetInsightRuleReportOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetInsightRuleReportOutput) -> dict:
-    out: dict = {}
-    if "key_labels" in value:
-        import capo_cloudwatch.types.insight_rule_contributor_key_labels
-
-        out["KeyLabels"] = (
-            capo_cloudwatch.types.insight_rule_contributor_key_labels.serialize_cbor(
-                value["key_labels"]
-            )
-        )
-    if "aggregation_statistic" in value:
-        out["AggregationStatistic"] = value["aggregation_statistic"]
-    if "aggregate_value" in value:
-        out["AggregateValue"] = value["aggregate_value"]
-    if "approximate_unique_count" in value:
-        out["ApproximateUniqueCount"] = value["approximate_unique_count"]
-    if "contributors" in value:
-        import capo_cloudwatch.types.insight_rule_contributors
-
-        out["Contributors"] = (
-            capo_cloudwatch.types.insight_rule_contributors.serialize_cbor(
-                value["contributors"]
-            )
-        )
-    if "metric_datapoints" in value:
-        import capo_cloudwatch.types.insight_rule_metric_datapoints
-
-        out["MetricDatapoints"] = (
-            capo_cloudwatch.types.insight_rule_metric_datapoints.serialize_cbor(
-                value["metric_datapoints"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetInsightRuleReportOutput:
     out: GetInsightRuleReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyLabels") is not None:

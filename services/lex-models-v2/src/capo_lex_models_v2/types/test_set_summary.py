@@ -42,53 +42,6 @@ class TestSetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSetSummary) -> dict:
-    out: dict = {}
-    if "test_set_id" in value:
-        out["testSetId"] = value["test_set_id"]
-    if "test_set_name" in value:
-        out["testSetName"] = value["test_set_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "modality" in value:
-        import capo_lex_models_v2.types.test_set_modality
-
-        out["modality"] = capo_lex_models_v2.types.test_set_modality.serialize_json(
-            value["modality"]
-        )
-    if "status" in value:
-        import capo_lex_models_v2.types.test_set_status
-
-        out["status"] = capo_lex_models_v2.types.test_set_status.serialize_json(
-            value["status"]
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "num_turns" in value:
-        out["numTurns"] = value["num_turns"]
-    if "storage_location" in value:
-        import capo_lex_models_v2.types.test_set_storage_location
-
-        out["storageLocation"] = (
-            capo_lex_models_v2.types.test_set_storage_location.serialize_json(
-                value["storage_location"]
-            )
-        )
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastUpdatedDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["last_updated_date_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TestSetSummary:
     out: TestSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("testSetId") is not None:

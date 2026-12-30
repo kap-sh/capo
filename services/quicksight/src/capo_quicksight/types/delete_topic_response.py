@@ -23,17 +23,6 @@ class DeleteTopicResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTopicResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "topic_id" in value:
-        out["TopicId"] = value["topic_id"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteTopicResponse:
     out: DeleteTopicResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

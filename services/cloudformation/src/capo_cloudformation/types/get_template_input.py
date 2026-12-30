@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.change_set_name_or_id
     import capo_cloudformation.types.stack_name
@@ -40,23 +38,3 @@ def serialize_query(
         capo_cloudformation.types.template_stage.serialize_query(
             value["template_stage"], pairs, f"{key_prefix}TemplateStage"
         )
-
-
-def deserialize_query(el: Element) -> GetTemplateInput:
-    out: GetTemplateInput = {}  # type: ignore[typeddict-item]
-    child_stack_name = el.find("StackName")
-    if child_stack_name is not None:
-        out["stack_name"] = str(child_stack_name.text or "")
-    child_change_set_name = el.find("ChangeSetName")
-    if child_change_set_name is not None:
-        out["change_set_name"] = str(child_change_set_name.text or "")
-    child_template_stage = el.find("TemplateStage")
-    if child_template_stage is not None:
-        import capo_cloudformation.types.template_stage
-
-        out["template_stage"] = (
-            capo_cloudformation.types.template_stage.deserialize_query(
-                child_template_stage
-            )
-        )
-    return out

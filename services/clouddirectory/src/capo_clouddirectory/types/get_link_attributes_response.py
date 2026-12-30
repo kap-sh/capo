@@ -16,19 +16,6 @@ class GetLinkAttributesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLinkAttributesResponse) -> dict:
-    out: dict = {}
-    if "attributes" in value:
-        import capo_clouddirectory.types.attribute_key_and_value_list
-
-        out["Attributes"] = (
-            capo_clouddirectory.types.attribute_key_and_value_list.serialize_json(
-                value["attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetLinkAttributesResponse:
     out: GetLinkAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:

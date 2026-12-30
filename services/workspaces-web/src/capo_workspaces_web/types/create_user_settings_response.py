@@ -14,12 +14,6 @@ class CreateUserSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUserSettingsResponse) -> dict:
-    out: dict = {}
-    out["userSettingsArn"] = value["user_settings_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateUserSettingsResponse:
     out: CreateUserSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("userSettingsArn") is not None:

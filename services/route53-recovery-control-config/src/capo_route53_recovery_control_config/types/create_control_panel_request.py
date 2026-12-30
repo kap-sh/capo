@@ -47,22 +47,3 @@ def serialize_json(value: CreateControlPanelRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateControlPanelRequest:
-    out: CreateControlPanelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    if data.get("ControlPanelName") is not None:
-        out["control_panel_name"] = data["ControlPanelName"]
-    if data.get("Tags") is not None:
-        import capo_route53_recovery_control_config.types.__map_of__string_min0_max256_pattern_s
-
-        out["tags"] = (
-            capo_route53_recovery_control_config.types.__map_of__string_min0_max256_pattern_s.deserialize_json(
-                data["Tags"]
-            )
-        )
-    return out

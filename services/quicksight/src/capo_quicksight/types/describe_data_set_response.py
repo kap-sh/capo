@@ -20,19 +20,6 @@ class DescribeDataSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDataSetResponse) -> dict:
-    out: dict = {}
-    if "data_set" in value:
-        import capo_quicksight.types.data_set
-
-        out["DataSet"] = capo_quicksight.types.data_set.serialize_json(
-            value["data_set"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDataSetResponse:
     out: DescribeDataSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataSet") is not None:

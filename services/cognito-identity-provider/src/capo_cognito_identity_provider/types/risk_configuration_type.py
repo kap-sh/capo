@@ -41,47 +41,6 @@ class RiskConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RiskConfigurationType) -> dict:
-    out: dict = {}
-    if "user_pool_id" in value:
-        out["UserPoolId"] = value["user_pool_id"]
-    if "client_id" in value:
-        out["ClientId"] = value["client_id"]
-    if "compromised_credentials_risk_configuration" in value:
-        import capo_cognito_identity_provider.types.compromised_credentials_risk_configuration_type
-
-        out["CompromisedCredentialsRiskConfiguration"] = (
-            capo_cognito_identity_provider.types.compromised_credentials_risk_configuration_type.serialize_aws_json_1_1(
-                value["compromised_credentials_risk_configuration"]
-            )
-        )
-    if "account_takeover_risk_configuration" in value:
-        import capo_cognito_identity_provider.types.account_takeover_risk_configuration_type
-
-        out["AccountTakeoverRiskConfiguration"] = (
-            capo_cognito_identity_provider.types.account_takeover_risk_configuration_type.serialize_aws_json_1_1(
-                value["account_takeover_risk_configuration"]
-            )
-        )
-    if "risk_exception_configuration" in value:
-        import capo_cognito_identity_provider.types.risk_exception_configuration_type
-
-        out["RiskExceptionConfiguration"] = (
-            capo_cognito_identity_provider.types.risk_exception_configuration_type.serialize_aws_json_1_1(
-                value["risk_exception_configuration"]
-            )
-        )
-    if "last_modified_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["LastModifiedDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["last_modified_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RiskConfigurationType:
     out: RiskConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:

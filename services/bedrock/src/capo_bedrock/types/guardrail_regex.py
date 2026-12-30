@@ -32,42 +32,6 @@ class GuardrailRegex(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailRegex) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["pattern"] = value["pattern"]
-    import capo_bedrock.types.guardrail_sensitive_information_action
-
-    out["action"] = (
-        capo_bedrock.types.guardrail_sensitive_information_action.serialize_json(
-            value["action"]
-        )
-    )
-    if "input_action" in value:
-        import capo_bedrock.types.guardrail_sensitive_information_action
-
-        out["inputAction"] = (
-            capo_bedrock.types.guardrail_sensitive_information_action.serialize_json(
-                value["input_action"]
-            )
-        )
-    if "output_action" in value:
-        import capo_bedrock.types.guardrail_sensitive_information_action
-
-        out["outputAction"] = (
-            capo_bedrock.types.guardrail_sensitive_information_action.serialize_json(
-                value["output_action"]
-            )
-        )
-    if "input_enabled" in value:
-        out["inputEnabled"] = value["input_enabled"]
-    if "output_enabled" in value:
-        out["outputEnabled"] = value["output_enabled"]
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailRegex:
     out: GuardrailRegex = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

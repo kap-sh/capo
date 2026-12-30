@@ -20,20 +20,6 @@ class EntityAggregate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityAggregate) -> dict:
-    out: dict = {}
-    if "event_arn" in value:
-        out["eventArn"] = value["event_arn"]
-    out["count"] = value.get("count", 0)
-    if "statuses" in value:
-        import capo_health.types.entity_statuses
-
-        out["statuses"] = capo_health.types.entity_statuses.serialize_aws_json_1_1(
-            value["statuses"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EntityAggregate:
     out: EntityAggregate = {}  # type: ignore[typeddict-item]
     if data.get("eventArn") is not None:
@@ -52,20 +38,6 @@ def deserialize_aws_json_1_1(data: dict) -> EntityAggregate:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityAggregate) -> dict:
-    out: dict = {}
-    if "event_arn" in value:
-        out["eventArn"] = value["event_arn"]
-    out["count"] = value.get("count", 0)
-    if "statuses" in value:
-        import capo_health.types.entity_statuses
-
-        out["statuses"] = capo_health.types.entity_statuses.serialize_cbor(
-            value["statuses"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EntityAggregate:
     out: EntityAggregate = {}  # type: ignore[typeddict-item]
     if data.get("eventArn") is not None:

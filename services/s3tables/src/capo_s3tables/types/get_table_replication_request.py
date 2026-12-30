@@ -17,12 +17,3 @@ class GetTableReplicationRequest(TypedDict, closed=True):
 def serialize_json(value: GetTableReplicationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTableReplicationRequest:
-    out: GetTableReplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tableArn") is not None:
-        out["table_arn"] = data["tableArn"]
-    else:
-        out["table_arn"] = ""
-    return out

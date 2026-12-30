@@ -17,12 +17,3 @@ class DescribeOfferingRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeOfferingRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeOfferingRequest:
-    out: DescribeOfferingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OfferingArn") is not None:
-        out["offering_arn"] = data["OfferingArn"]
-    else:
-        out["offering_arn"] = ""
-    return out

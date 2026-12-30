@@ -37,18 +37,3 @@ def serialize_aws_json_1_1(value: ListEndpointAccessRequest) -> dict:
     if "owner_account" in value:
         out["ownerAccount"] = value["owner_account"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListEndpointAccessRequest:
-    out: ListEndpointAccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("workgroupName") is not None:
-        out["workgroup_name"] = data["workgroupName"]
-    if data.get("vpcId") is not None:
-        out["vpc_id"] = data["vpcId"]
-    if data.get("ownerAccount") is not None:
-        out["owner_account"] = data["ownerAccount"]
-    return out

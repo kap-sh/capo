@@ -22,23 +22,6 @@ class GetEntitlementResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEntitlementResponse) -> dict:
-    out: dict = {}
-    out["applicationArn"] = value["application_arn"]
-    out["entitlementId"] = value["entitlement_id"]
-    import capo_account_access.types.entitlement_details
-
-    out["entitlement"] = capo_account_access.types.entitlement_details.serialize_json(
-        value["entitlement"]
-    )
-    import capo_account_access.types.date_time
-
-    out["createdAt"] = capo_account_access.types.date_time.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEntitlementResponse:
     out: GetEntitlementResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationArn") is not None:

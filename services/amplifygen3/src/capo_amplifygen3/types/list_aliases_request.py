@@ -26,20 +26,3 @@ class ListAliasesRequest(TypedDict, closed=True):
 def serialize_json(value: ListAliasesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListAliasesRequest:
-    out: ListAliasesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppName") is not None:
-        out["app_name"] = data["AppName"]
-    else:
-        out["app_name"] = ""
-    if data.get("EnvironmentName") is not None:
-        out["environment_name"] = data["EnvironmentName"]
-    else:
-        out["environment_name"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

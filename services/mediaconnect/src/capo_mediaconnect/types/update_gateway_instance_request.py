@@ -32,20 +32,3 @@ def serialize_json(value: UpdateGatewayInstanceRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateGatewayInstanceRequest:
-    out: UpdateGatewayInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("bridgePlacement") is not None:
-        import capo_mediaconnect.types.bridge_placement
-
-        out["bridge_placement"] = (
-            capo_mediaconnect.types.bridge_placement.deserialize_json(
-                data["bridgePlacement"]
-            )
-        )
-    if data.get("GatewayInstanceArn") is not None:
-        out["gateway_instance_arn"] = data["GatewayInstanceArn"]
-    else:
-        out["gateway_instance_arn"] = ""
-    return out

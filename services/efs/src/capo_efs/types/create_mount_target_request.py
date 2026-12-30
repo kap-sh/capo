@@ -50,32 +50,3 @@ def serialize_json(value: CreateMountTargetRequest) -> dict:
             value["security_groups"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateMountTargetRequest:
-    out: CreateMountTargetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FileSystemId") is not None:
-        out["file_system_id"] = data["FileSystemId"]
-    else:
-        out["file_system_id"] = ""
-    if data.get("SubnetId") is not None:
-        out["subnet_id"] = data["SubnetId"]
-    else:
-        out["subnet_id"] = ""
-    if data.get("IpAddress") is not None:
-        out["ip_address"] = data["IpAddress"]
-    if data.get("Ipv6Address") is not None:
-        out["ipv6_address"] = data["Ipv6Address"]
-    if data.get("IpAddressType") is not None:
-        import capo_efs.types.ip_address_type
-
-        out["ip_address_type"] = capo_efs.types.ip_address_type.deserialize_json(
-            data["IpAddressType"]
-        )
-    if data.get("SecurityGroups") is not None:
-        import capo_efs.types.security_groups
-
-        out["security_groups"] = capo_efs.types.security_groups.deserialize_json(
-            data["SecurityGroups"]
-        )
-    return out

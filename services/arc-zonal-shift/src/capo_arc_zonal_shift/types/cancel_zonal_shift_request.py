@@ -17,12 +17,3 @@ class CancelZonalShiftRequest(TypedDict, closed=True):
 def serialize_json(value: CancelZonalShiftRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CancelZonalShiftRequest:
-    out: CancelZonalShiftRequest = {}  # type: ignore[typeddict-item]
-    if data.get("zonalShiftId") is not None:
-        out["zonal_shift_id"] = data["zonalShiftId"]
-    else:
-        out["zonal_shift_id"] = ""
-    return out

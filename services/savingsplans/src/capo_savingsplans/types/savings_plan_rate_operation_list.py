@@ -13,7 +13,3 @@ SavingsPlanRateOperationList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: SavingsPlanRateOperationList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> SavingsPlanRateOperationList:
-    return [item for item in data if item is not None]

@@ -46,37 +46,6 @@ def serialize_json(value: CreateNotificationConfigurationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateNotificationConfigurationRequest:
-    out: CreateNotificationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventType") is not None:
-        import capo_iot_managed_integrations.types.event_type
-
-        out["event_type"] = (
-            capo_iot_managed_integrations.types.event_type.deserialize_json(
-                data["EventType"]
-            )
-        )
-    else:
-        import typing
-
-        out["event_type"] = typing.cast(
-            "capo_iot_managed_integrations.types.event_type.EventType", ""
-        )
-    if data.get("DestinationName") is not None:
-        out["destination_name"] = data["DestinationName"]
-    else:
-        out["destination_name"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_iot_managed_integrations.types.tags_map
-
-        out["tags"] = capo_iot_managed_integrations.types.tags_map.deserialize_json(
-            data["Tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateNotificationConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

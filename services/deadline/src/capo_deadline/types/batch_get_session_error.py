@@ -29,21 +29,6 @@ class BatchGetSessionError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetSessionError) -> dict:
-    out: dict = {}
-    out["farmId"] = value["farm_id"]
-    out["queueId"] = value["queue_id"]
-    out["jobId"] = value["job_id"]
-    out["sessionId"] = value["session_id"]
-    import capo_deadline.types.batch_get_session_error_code
-
-    out["code"] = capo_deadline.types.batch_get_session_error_code.serialize_json(
-        value["code"]
-    )
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetSessionError:
     out: BatchGetSessionError = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:

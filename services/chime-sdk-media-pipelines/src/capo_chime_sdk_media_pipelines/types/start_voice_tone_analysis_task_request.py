@@ -49,40 +49,6 @@ def serialize_json(value: StartVoiceToneAnalysisTaskRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartVoiceToneAnalysisTaskRequest:
-    out: StartVoiceToneAnalysisTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("LanguageCode") is not None:
-        import capo_chime_sdk_media_pipelines.types.voice_analytics_language_code
-
-        out["language_code"] = (
-            capo_chime_sdk_media_pipelines.types.voice_analytics_language_code.deserialize_json(
-                data["LanguageCode"]
-            )
-        )
-    else:
-        import typing
-
-        out["language_code"] = typing.cast(
-            "capo_chime_sdk_media_pipelines.types.voice_analytics_language_code.VoiceAnalyticsLanguageCode",
-            "",
-        )
-    if data.get("KinesisVideoStreamSourceTaskConfiguration") is not None:
-        import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_task_configuration
-
-        out["kinesis_video_stream_source_task_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_task_configuration.deserialize_json(
-                data["KinesisVideoStreamSourceTaskConfiguration"]
-            )
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out
-
-
 def redact_sensitive(value: StartVoiceToneAnalysisTaskRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_request_token" in value:

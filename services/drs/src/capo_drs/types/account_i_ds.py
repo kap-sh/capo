@@ -11,7 +11,3 @@ AccountIDs: TypeAlias = list["capo_drs.types.account_id.AccountID"]
 # --- restJson1 ser/de ---
 def serialize_json(value: AccountIDs) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> AccountIDs:
-    return [item for item in data if item is not None]

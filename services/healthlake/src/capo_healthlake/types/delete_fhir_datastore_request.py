@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteFHIRDatastoreRequest) -> dict:
     out: dict = {}
     out["DatastoreId"] = value["datastore_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteFHIRDatastoreRequest:
-    out: DeleteFHIRDatastoreRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatastoreId") is not None:
-        out["datastore_id"] = data["DatastoreId"]
-    else:
-        out["datastore_id"] = ""
-    return out

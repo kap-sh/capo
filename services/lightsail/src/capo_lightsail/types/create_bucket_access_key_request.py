@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: CreateBucketAccessKeyRequest) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateBucketAccessKeyRequest:
-    out: CreateBucketAccessKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("bucketName") is not None:
-        out["bucket_name"] = data["bucketName"]
-    else:
-        out["bucket_name"] = ""
-    return out

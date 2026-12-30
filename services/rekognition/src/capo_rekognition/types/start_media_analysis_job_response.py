@@ -14,12 +14,6 @@ class StartMediaAnalysisJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartMediaAnalysisJobResponse) -> dict:
-    out: dict = {}
-    out["JobId"] = value["job_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartMediaAnalysisJobResponse:
     out: StartMediaAnalysisJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

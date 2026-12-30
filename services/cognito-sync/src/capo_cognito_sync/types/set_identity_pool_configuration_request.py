@@ -37,26 +37,3 @@ def serialize_json(value: SetIdentityPoolConfigurationRequest) -> dict:
             value["cognito_streams"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SetIdentityPoolConfigurationRequest:
-    out: SetIdentityPoolConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityPoolId") is not None:
-        out["identity_pool_id"] = data["IdentityPoolId"]
-    else:
-        out["identity_pool_id"] = ""
-    if data.get("PushSync") is not None:
-        import capo_cognito_sync.types.push_sync
-
-        out["push_sync"] = capo_cognito_sync.types.push_sync.deserialize_json(
-            data["PushSync"]
-        )
-    if data.get("CognitoStreams") is not None:
-        import capo_cognito_sync.types.cognito_streams
-
-        out["cognito_streams"] = (
-            capo_cognito_sync.types.cognito_streams.deserialize_json(
-                data["CognitoStreams"]
-            )
-        )
-    return out

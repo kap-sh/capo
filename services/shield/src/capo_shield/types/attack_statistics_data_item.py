@@ -17,18 +17,6 @@ class AttackStatisticsDataItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttackStatisticsDataItem) -> dict:
-    out: dict = {}
-    if "attack_volume" in value:
-        import capo_shield.types.attack_volume
-
-        out["AttackVolume"] = capo_shield.types.attack_volume.serialize_aws_json_1_1(
-            value["attack_volume"]
-        )
-    out["AttackCount"] = value.get("attack_count", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AttackStatisticsDataItem:
     out: AttackStatisticsDataItem = {}  # type: ignore[typeddict-item]
     if data.get("AttackVolume") is not None:
@@ -45,18 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> AttackStatisticsDataItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AttackStatisticsDataItem) -> dict:
-    out: dict = {}
-    if "attack_volume" in value:
-        import capo_shield.types.attack_volume
-
-        out["AttackVolume"] = capo_shield.types.attack_volume.serialize_cbor(
-            value["attack_volume"]
-        )
-    out["AttackCount"] = value.get("attack_count", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> AttackStatisticsDataItem:
     out: AttackStatisticsDataItem = {}  # type: ignore[typeddict-item]
     if data.get("AttackVolume") is not None:

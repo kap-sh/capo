@@ -9,15 +9,6 @@ SavingsPlanList: TypeAlias = list["capo_savingsplans.types.savings_plan.SavingsP
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SavingsPlanList) -> list:
-    import capo_savingsplans.types.savings_plan
-
-    out: list = []
-    for item in value:
-        out.append(capo_savingsplans.types.savings_plan.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SavingsPlanList:
     import capo_savingsplans.types.savings_plan
 

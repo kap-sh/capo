@@ -26,25 +26,6 @@ class CreateOTAUpdateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOTAUpdateResponse) -> dict:
-    out: dict = {}
-    if "ota_update_id" in value:
-        out["otaUpdateId"] = value["ota_update_id"]
-    if "aws_iot_job_id" in value:
-        out["awsIotJobId"] = value["aws_iot_job_id"]
-    if "ota_update_arn" in value:
-        out["otaUpdateArn"] = value["ota_update_arn"]
-    if "aws_iot_job_arn" in value:
-        out["awsIotJobArn"] = value["aws_iot_job_arn"]
-    if "ota_update_status" in value:
-        import capo_iot.types.ota_update_status
-
-        out["otaUpdateStatus"] = capo_iot.types.ota_update_status.serialize_json(
-            value["ota_update_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateOTAUpdateResponse:
     out: CreateOTAUpdateResponse = {}  # type: ignore[typeddict-item]
     if data.get("otaUpdateId") is not None:

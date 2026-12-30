@@ -37,27 +37,6 @@ def serialize_json(value: CreateCustomMetadataRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateCustomMetadataRequest:
-    out: CreateCustomMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("VersionId") is not None:
-        out["version_id"] = data["VersionId"]
-    if data.get("CustomMetadata") is not None:
-        import capo_workdocs.types.custom_metadata_map
-
-        out["custom_metadata"] = (
-            capo_workdocs.types.custom_metadata_map.deserialize_json(
-                data["CustomMetadata"]
-            )
-        )
-    else:
-        out["custom_metadata"] = {}
-    return out
-
-
 def redact_sensitive(value: CreateCustomMetadataRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

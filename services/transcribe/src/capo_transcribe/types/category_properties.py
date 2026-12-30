@@ -28,43 +28,6 @@ class CategoryProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CategoryProperties) -> dict:
-    out: dict = {}
-    if "category_name" in value:
-        out["CategoryName"] = value["category_name"]
-    if "rules" in value:
-        import capo_transcribe.types.rule_list
-
-        out["Rules"] = capo_transcribe.types.rule_list.serialize_aws_json_1_1(
-            value["rules"]
-        )
-    if "create_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["CreateTime"] = capo_transcribe.types.date_time.serialize_aws_json_1_1(
-            value["create_time"]
-        )
-    if "last_update_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["LastUpdateTime"] = capo_transcribe.types.date_time.serialize_aws_json_1_1(
-            value["last_update_time"]
-        )
-    if "tags" in value:
-        import capo_transcribe.types.tag_list
-
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "input_type" in value:
-        import capo_transcribe.types.input_type
-
-        out["InputType"] = capo_transcribe.types.input_type.serialize_aws_json_1_1(
-            value["input_type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CategoryProperties:
     out: CategoryProperties = {}  # type: ignore[typeddict-item]
     if data.get("CategoryName") is not None:
@@ -105,39 +68,6 @@ def deserialize_aws_json_1_1(data: dict) -> CategoryProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CategoryProperties) -> dict:
-    out: dict = {}
-    if "category_name" in value:
-        out["CategoryName"] = value["category_name"]
-    if "rules" in value:
-        import capo_transcribe.types.rule_list
-
-        out["Rules"] = capo_transcribe.types.rule_list.serialize_cbor(value["rules"])
-    if "create_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["CreateTime"] = capo_transcribe.types.date_time.serialize_cbor(
-            value["create_time"]
-        )
-    if "last_update_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["LastUpdateTime"] = capo_transcribe.types.date_time.serialize_cbor(
-            value["last_update_time"]
-        )
-    if "tags" in value:
-        import capo_transcribe.types.tag_list
-
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_cbor(value["tags"])
-    if "input_type" in value:
-        import capo_transcribe.types.input_type
-
-        out["InputType"] = capo_transcribe.types.input_type.serialize_cbor(
-            value["input_type"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CategoryProperties:
     out: CategoryProperties = {}  # type: ignore[typeddict-item]
     if data.get("CategoryName") is not None:

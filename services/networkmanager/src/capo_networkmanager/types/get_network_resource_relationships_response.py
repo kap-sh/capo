@@ -19,21 +19,6 @@ class GetNetworkResourceRelationshipsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNetworkResourceRelationshipsResponse) -> dict:
-    out: dict = {}
-    if "relationships" in value:
-        import capo_networkmanager.types.relationship_list
-
-        out["Relationships"] = (
-            capo_networkmanager.types.relationship_list.serialize_json(
-                value["relationships"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetNetworkResourceRelationshipsResponse:
     out: GetNetworkResourceRelationshipsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Relationships") is not None:

@@ -51,47 +51,6 @@ class CaseDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CaseDetails) -> dict:
-    out: dict = {}
-    if "case_id" in value:
-        out["caseId"] = value["case_id"]
-    if "display_id" in value:
-        out["displayId"] = value["display_id"]
-    if "subject" in value:
-        out["subject"] = value["subject"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "service_code" in value:
-        out["serviceCode"] = value["service_code"]
-    if "category_code" in value:
-        out["categoryCode"] = value["category_code"]
-    if "severity_code" in value:
-        out["severityCode"] = value["severity_code"]
-    if "submitted_by" in value:
-        out["submittedBy"] = value["submitted_by"]
-    if "time_created" in value:
-        out["timeCreated"] = value["time_created"]
-    if "recent_communications" in value:
-        import capo_support.types.recent_case_communications
-
-        out["recentCommunications"] = (
-            capo_support.types.recent_case_communications.serialize_aws_json_1_1(
-                value["recent_communications"]
-            )
-        )
-    if "cc_email_addresses" in value:
-        import capo_support.types.cc_email_address_list
-
-        out["ccEmailAddresses"] = (
-            capo_support.types.cc_email_address_list.serialize_aws_json_1_1(
-                value["cc_email_addresses"]
-            )
-        )
-    if "language" in value:
-        out["language"] = value["language"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CaseDetails:
     out: CaseDetails = {}  # type: ignore[typeddict-item]
     if data.get("caseId") is not None:

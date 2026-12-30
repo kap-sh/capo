@@ -19,21 +19,6 @@ class ListClustersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListClustersResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "cluster_summaries" in value:
-        import capo_sagemaker.types.cluster_summaries
-
-        out["ClusterSummaries"] = (
-            capo_sagemaker.types.cluster_summaries.serialize_aws_json_1_1(
-                value["cluster_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListClustersResponse:
     out: ListClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

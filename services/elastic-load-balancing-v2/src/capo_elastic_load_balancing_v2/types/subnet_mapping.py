@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing_v2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.allocation_id
     import capo_elastic_load_balancing_v2.types.i_pv6_address
@@ -54,23 +52,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}SourceNatIpv6Prefix", str(value["source_nat_ipv6_prefix"]))
         )
-
-
-def deserialize_query(el: Element) -> SubnetMapping:
-    out: SubnetMapping = {}  # type: ignore[typeddict-item]
-    child_subnet_id = el.find("SubnetId")
-    if child_subnet_id is not None:
-        out["subnet_id"] = str(child_subnet_id.text or "")
-    child_allocation_id = el.find("AllocationId")
-    if child_allocation_id is not None:
-        out["allocation_id"] = str(child_allocation_id.text or "")
-    child_private_i_pv4_address = el.find("PrivateIPv4Address")
-    if child_private_i_pv4_address is not None:
-        out["private_i_pv4_address"] = str(child_private_i_pv4_address.text or "")
-    child_i_pv6_address = el.find("IPv6Address")
-    if child_i_pv6_address is not None:
-        out["i_pv6_address"] = str(child_i_pv6_address.text or "")
-    child_source_nat_ipv6_prefix = el.find("SourceNatIpv6Prefix")
-    if child_source_nat_ipv6_prefix is not None:
-        out["source_nat_ipv6_prefix"] = str(child_source_nat_ipv6_prefix.text or "")
-    return out

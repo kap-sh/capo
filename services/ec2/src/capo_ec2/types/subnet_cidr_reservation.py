@@ -36,39 +36,6 @@ class SubnetCidrReservation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SubnetCidrReservation, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "subnet_cidr_reservation_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SubnetCidrReservationId",
-                str(value["subnet_cidr_reservation_id"]),
-            )
-        )
-    if "subnet_id" in value:
-        pairs.append((f"{key_prefix}SubnetId", str(value["subnet_id"])))
-    if "cidr" in value:
-        pairs.append((f"{key_prefix}Cidr", str(value["cidr"])))
-    if "reservation_type" in value:
-        import capo_ec2.types.subnet_cidr_reservation_type
-
-        capo_ec2.types.subnet_cidr_reservation_type.serialize_ec2_query(
-            value["reservation_type"], pairs, f"{key_prefix}ReservationType"
-        )
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> SubnetCidrReservation:
     out: SubnetCidrReservation = {}  # type: ignore[typeddict-item]
     child_subnet_cidr_reservation_id = el.find("subnetCidrReservationId")

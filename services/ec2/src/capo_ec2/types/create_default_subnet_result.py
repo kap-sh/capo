@@ -16,18 +16,6 @@ class CreateDefaultSubnetResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateDefaultSubnetResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "subnet" in value:
-        import capo_ec2.types.subnet
-
-        capo_ec2.types.subnet.serialize_ec2_query(
-            value["subnet"], pairs, f"{key_prefix}Subnet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateDefaultSubnetResult:
     out: CreateDefaultSubnetResult = {}  # type: ignore[typeddict-item]
     child_subnet = el.find("subnet")

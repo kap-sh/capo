@@ -29,30 +29,6 @@ class InstanceTopology(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InstanceTopology, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-    if "instance_type" in value:
-        pairs.append((f"{key_prefix}InstanceType", str(value["instance_type"])))
-    if "group_name" in value:
-        pairs.append((f"{key_prefix}GroupName", str(value["group_name"])))
-    if "network_nodes" in value:
-        import capo_ec2.types.network_nodes_list
-
-        capo_ec2.types.network_nodes_list.serialize_ec2_query(
-            value["network_nodes"], pairs, f"{key_prefix}NetworkNodeSet"
-        )
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "zone_id" in value:
-        pairs.append((f"{key_prefix}ZoneId", str(value["zone_id"])))
-    if "capacity_block_id" in value:
-        pairs.append((f"{key_prefix}CapacityBlockId", str(value["capacity_block_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> InstanceTopology:
     out: InstanceTopology = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")

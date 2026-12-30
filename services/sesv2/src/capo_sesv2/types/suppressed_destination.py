@@ -28,32 +28,6 @@ class SuppressedDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuppressedDestination) -> dict:
-    out: dict = {}
-    out["EmailAddress"] = value["email_address"]
-    import capo_sesv2.types.suppression_list_reason
-
-    out["Reason"] = capo_sesv2.types.suppression_list_reason.serialize_json(
-        value["reason"]
-    )
-    import capo_sesv2.types.timestamp
-
-    out["LastUpdateTime"] = capo_sesv2.types.timestamp.serialize_json(
-        value["last_update_time"]
-    )
-    if "attributes" in value:
-        import capo_sesv2.types.suppressed_destination_attributes
-
-        out["Attributes"] = (
-            capo_sesv2.types.suppressed_destination_attributes.serialize_json(
-                value["attributes"]
-            )
-        )
-    if "tenant_name" in value:
-        out["TenantName"] = value["tenant_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> SuppressedDestination:
     out: SuppressedDestination = {}  # type: ignore[typeddict-item]
     if data.get("EmailAddress") is not None:

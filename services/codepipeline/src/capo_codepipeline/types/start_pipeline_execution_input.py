@@ -53,33 +53,6 @@ def serialize_aws_json_1_1(value: StartPipelineExecutionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StartPipelineExecutionInput:
-    out: StartPipelineExecutionInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("variables") is not None:
-        import capo_codepipeline.types.pipeline_variable_list
-
-        out["variables"] = (
-            capo_codepipeline.types.pipeline_variable_list.deserialize_aws_json_1_1(
-                data["variables"]
-            )
-        )
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("sourceRevisions") is not None:
-        import capo_codepipeline.types.source_revision_override_list
-
-        out["source_revisions"] = (
-            capo_codepipeline.types.source_revision_override_list.deserialize_aws_json_1_1(
-                data["sourceRevisions"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StartPipelineExecutionInput) -> dict:
     out: dict = {}
@@ -100,33 +73,6 @@ def serialize_cbor(value: StartPipelineExecutionInput) -> dict:
         out["sourceRevisions"] = (
             capo_codepipeline.types.source_revision_override_list.serialize_cbor(
                 value["source_revisions"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> StartPipelineExecutionInput:
-    out: StartPipelineExecutionInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("variables") is not None:
-        import capo_codepipeline.types.pipeline_variable_list
-
-        out["variables"] = (
-            capo_codepipeline.types.pipeline_variable_list.deserialize_cbor(
-                data["variables"]
-            )
-        )
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("sourceRevisions") is not None:
-        import capo_codepipeline.types.source_revision_override_list
-
-        out["source_revisions"] = (
-            capo_codepipeline.types.source_revision_override_list.deserialize_cbor(
-                data["sourceRevisions"]
             )
         )
     return out

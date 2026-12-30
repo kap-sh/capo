@@ -26,16 +26,3 @@ def serialize_aws_json_1_0(value: ListAutonomousVirtualMachinesInput) -> dict:
         out["nextToken"] = value["next_token"]
     out["cloudAutonomousVmClusterId"] = value["cloud_autonomous_vm_cluster_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListAutonomousVirtualMachinesInput:
-    out: ListAutonomousVirtualMachinesInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("cloudAutonomousVmClusterId") is not None:
-        out["cloud_autonomous_vm_cluster_id"] = data["cloudAutonomousVmClusterId"]
-    else:
-        out["cloud_autonomous_vm_cluster_id"] = ""
-    return out

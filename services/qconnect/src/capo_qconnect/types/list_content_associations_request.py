@@ -25,20 +25,3 @@ class ListContentAssociationsRequest(TypedDict, closed=True):
 def serialize_json(value: ListContentAssociationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListContentAssociationsRequest:
-    out: ListContentAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("contentId") is not None:
-        out["content_id"] = data["contentId"]
-    else:
-        out["content_id"] = ""
-    return out

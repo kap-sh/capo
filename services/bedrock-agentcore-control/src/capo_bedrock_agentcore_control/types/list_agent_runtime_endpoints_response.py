@@ -17,20 +17,6 @@ class ListAgentRuntimeEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAgentRuntimeEndpointsResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.agent_runtime_endpoints
-
-    out["runtimeEndpoints"] = (
-        capo_bedrock_agentcore_control.types.agent_runtime_endpoints.serialize_json(
-            value["runtime_endpoints"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAgentRuntimeEndpointsResponse:
     out: ListAgentRuntimeEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("runtimeEndpoints") is not None:

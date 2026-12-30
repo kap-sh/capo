@@ -17,12 +17,3 @@ class GetReviewTemplateInput(TypedDict, closed=True):
 def serialize_json(value: GetReviewTemplateInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetReviewTemplateInput:
-    out: GetReviewTemplateInput = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateArn") is not None:
-        out["template_arn"] = data["TemplateArn"]
-    else:
-        out["template_arn"] = ""
-    return out

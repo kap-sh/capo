@@ -22,22 +22,6 @@ class CancelDurableExecutionJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelDurableExecutionJobResponse) -> dict:
-    out: dict = {}
-    out["JobId"] = value["job_id"]
-    import capo_lambda.types.durable_execution_job_status
-
-    out["JobStatus"] = capo_lambda.types.durable_execution_job_status.serialize_json(
-        value["job_status"]
-    )
-    import capo_lambda.types.durable_execution_job_type
-
-    out["JobType"] = capo_lambda.types.durable_execution_job_type.serialize_json(
-        value["job_type"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CancelDurableExecutionJobResponse:
     out: CancelDurableExecutionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

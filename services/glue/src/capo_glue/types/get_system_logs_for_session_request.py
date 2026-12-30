@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetSystemLogsForSessionRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetSystemLogsForSessionRequest:
-    out: GetSystemLogsForSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    return out

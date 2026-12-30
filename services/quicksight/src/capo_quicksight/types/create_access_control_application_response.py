@@ -36,37 +36,6 @@ class CreateAccessControlApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccessControlApplicationResponse) -> dict:
-    out: dict = {}
-    out["RequestId"] = value["request_id"]
-    out["ApplicationId"] = value["application_id"]
-    out["Arn"] = value["arn"]
-    import capo_quicksight.types.access_control_application_status
-
-    out["AccessControlApplicationStatus"] = (
-        capo_quicksight.types.access_control_application_status.serialize_json(
-            value["access_control_application_status"]
-        )
-    )
-    import capo_quicksight.types._prelude.timestamp
-
-    out["CreatedTime"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-        value["created_time"]
-    )
-    out["TenantUrl"] = value["tenant_url"]
-    if "idc_application_arn" in value:
-        out["IdcApplicationArn"] = value["idc_application_arn"]
-    if "quick_authentication_configuration" in value:
-        import capo_quicksight.types.quick_authentication_config_create_output
-
-        out["QuickAuthenticationConfiguration"] = (
-            capo_quicksight.types.quick_authentication_config_create_output.serialize_json(
-                value["quick_authentication_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAccessControlApplicationResponse:
     out: CreateAccessControlApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

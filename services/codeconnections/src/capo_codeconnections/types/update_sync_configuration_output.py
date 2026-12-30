@@ -18,18 +18,6 @@ class UpdateSyncConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateSyncConfigurationOutput) -> dict:
-    out: dict = {}
-    import capo_codeconnections.types.sync_configuration
-
-    out["SyncConfiguration"] = (
-        capo_codeconnections.types.sync_configuration.serialize_aws_json_1_0(
-            value["sync_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateSyncConfigurationOutput:
     out: UpdateSyncConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("SyncConfiguration") is not None:
@@ -48,18 +36,6 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateSyncConfigurationOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateSyncConfigurationOutput) -> dict:
-    out: dict = {}
-    import capo_codeconnections.types.sync_configuration
-
-    out["SyncConfiguration"] = (
-        capo_codeconnections.types.sync_configuration.serialize_cbor(
-            value["sync_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateSyncConfigurationOutput:
     out: UpdateSyncConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("SyncConfiguration") is not None:

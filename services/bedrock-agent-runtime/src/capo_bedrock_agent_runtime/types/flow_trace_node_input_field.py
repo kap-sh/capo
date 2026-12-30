@@ -37,51 +37,6 @@ class FlowTraceNodeInputField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowTraceNodeInputField) -> dict:
-    out: dict = {}
-    out["nodeInputName"] = value["node_input_name"]
-    import capo_bedrock_agent_runtime.types.flow_trace_node_input_content
-
-    out["content"] = (
-        capo_bedrock_agent_runtime.types.flow_trace_node_input_content.serialize_json(
-            value["content"]
-        )
-    )
-    if "source" in value:
-        import capo_bedrock_agent_runtime.types.flow_trace_node_input_source
-
-        out["source"] = (
-            capo_bedrock_agent_runtime.types.flow_trace_node_input_source.serialize_json(
-                value["source"]
-            )
-        )
-    if "type" in value:
-        import capo_bedrock_agent_runtime.types.flow_node_io_data_type
-
-        out["type"] = (
-            capo_bedrock_agent_runtime.types.flow_node_io_data_type.serialize_json(
-                value["type"]
-            )
-        )
-    if "category" in value:
-        import capo_bedrock_agent_runtime.types.flow_node_input_category
-
-        out["category"] = (
-            capo_bedrock_agent_runtime.types.flow_node_input_category.serialize_json(
-                value["category"]
-            )
-        )
-    if "execution_chain" in value:
-        import capo_bedrock_agent_runtime.types.flow_trace_node_input_execution_chain
-
-        out["executionChain"] = (
-            capo_bedrock_agent_runtime.types.flow_trace_node_input_execution_chain.serialize_json(
-                value["execution_chain"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FlowTraceNodeInputField:
     out: FlowTraceNodeInputField = {}  # type: ignore[typeddict-item]
     if data.get("nodeInputName") is not None:

@@ -17,8 +17,3 @@ class GetDirectoryRequest(TypedDict, closed=True):
 def serialize_json(value: GetDirectoryRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDirectoryRequest:
-    out: GetDirectoryRequest = {}  # type: ignore[typeddict-item]
-    return out

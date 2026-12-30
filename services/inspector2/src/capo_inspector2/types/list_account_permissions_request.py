@@ -31,14 +31,3 @@ def serialize_json(value: ListAccountPermissionsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListAccountPermissionsRequest:
-    out: ListAccountPermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("service") is not None:
-        out["service"] = data["service"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

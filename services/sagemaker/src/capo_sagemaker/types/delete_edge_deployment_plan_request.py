@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DeleteEdgeDeploymentPlanRequest) -> dict:
     if "edge_deployment_plan_name" in value:
         out["EdgeDeploymentPlanName"] = value["edge_deployment_plan_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteEdgeDeploymentPlanRequest:
-    out: DeleteEdgeDeploymentPlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EdgeDeploymentPlanName") is not None:
-        out["edge_deployment_plan_name"] = data["EdgeDeploymentPlanName"]
-    return out

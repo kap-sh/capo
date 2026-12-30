@@ -19,23 +19,6 @@ class ListFailuresForLicenseConfigurationOperationsResponse(TypedDict, closed=Tr
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListFailuresForLicenseConfigurationOperationsResponse,
-) -> dict:
-    out: dict = {}
-    if "license_operation_failure_list" in value:
-        import capo_license_manager.types.license_operation_failure_list
-
-        out["LicenseOperationFailureList"] = (
-            capo_license_manager.types.license_operation_failure_list.serialize_aws_json_1_1(
-                value["license_operation_failure_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListFailuresForLicenseConfigurationOperationsResponse:

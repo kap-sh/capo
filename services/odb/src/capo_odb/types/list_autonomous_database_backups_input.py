@@ -52,32 +52,3 @@ def serialize_aws_json_1_0(value: ListAutonomousDatabaseBackupsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListAutonomousDatabaseBackupsInput:
-    out: ListAutonomousDatabaseBackupsInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("autonomousDatabaseId") is not None:
-        out["autonomous_database_id"] = data["autonomousDatabaseId"]
-    else:
-        out["autonomous_database_id"] = ""
-    if data.get("status") is not None:
-        import capo_odb.types.autonomous_database_backup_status
-
-        out["status"] = (
-            capo_odb.types.autonomous_database_backup_status.deserialize_aws_json_1_0(
-                data["status"]
-            )
-        )
-    if data.get("type") is not None:
-        import capo_odb.types.autonomous_database_backup_type
-
-        out["type"] = (
-            capo_odb.types.autonomous_database_backup_type.deserialize_aws_json_1_0(
-                data["type"]
-            )
-        )
-    return out

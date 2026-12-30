@@ -19,21 +19,6 @@ class MedicalCodeGenerationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalCodeGenerationResult) -> dict:
-    out: dict = {}
-    if "medical_codes_result" in value:
-        import capo_connecthealth.types.artifact_details
-
-        out["medicalCodesResult"] = (
-            capo_connecthealth.types.artifact_details.serialize_json(
-                value["medical_codes_result"]
-            )
-        )
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> MedicalCodeGenerationResult:
     out: MedicalCodeGenerationResult = {}  # type: ignore[typeddict-item]
     if data.get("medicalCodesResult") is not None:

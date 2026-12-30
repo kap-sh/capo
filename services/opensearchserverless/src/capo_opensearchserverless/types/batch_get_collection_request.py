@@ -38,24 +38,3 @@ def serialize_aws_json_1_0(value: BatchGetCollectionRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> BatchGetCollectionRequest:
-    out: BatchGetCollectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ids") is not None:
-        import capo_opensearchserverless.types.collection_ids
-
-        out["ids"] = (
-            capo_opensearchserverless.types.collection_ids.deserialize_aws_json_1_0(
-                data["ids"]
-            )
-        )
-    if data.get("names") is not None:
-        import capo_opensearchserverless.types.collection_names
-
-        out["names"] = (
-            capo_opensearchserverless.types.collection_names.deserialize_aws_json_1_0(
-                data["names"]
-            )
-        )
-    return out

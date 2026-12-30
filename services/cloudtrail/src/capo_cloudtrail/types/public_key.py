@@ -22,31 +22,6 @@ class PublicKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PublicKey) -> dict:
-    out: dict = {}
-    if "value" in value:
-        import capo_cloudtrail.types.byte_buffer
-
-        out["Value"] = capo_cloudtrail.types.byte_buffer.serialize_aws_json_1_1(
-            value["value"]
-        )
-    if "validity_start_time" in value:
-        import capo_cloudtrail.types.date
-
-        out["ValidityStartTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
-            value["validity_start_time"]
-        )
-    if "validity_end_time" in value:
-        import capo_cloudtrail.types.date
-
-        out["ValidityEndTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
-            value["validity_end_time"]
-        )
-    if "fingerprint" in value:
-        out["Fingerprint"] = value["fingerprint"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PublicKey:
     out: PublicKey = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

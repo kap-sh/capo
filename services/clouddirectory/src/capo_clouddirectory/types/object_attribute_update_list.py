@@ -20,16 +20,3 @@ def serialize_json(value: ObjectAttributeUpdateList) -> list:
             capo_clouddirectory.types.object_attribute_update.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ObjectAttributeUpdateList:
-    import capo_clouddirectory.types.object_attribute_update
-
-    out: ObjectAttributeUpdateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_clouddirectory.types.object_attribute_update.deserialize_json(item)
-        )
-    return out

@@ -40,26 +40,3 @@ def serialize_aws_json_1_1(value: CreateRepositoryRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateRepositoryRequest:
-    out: CreateRepositoryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("catalogData") is not None:
-        import capo_ecr_public.types.repository_catalog_data_input
-
-        out["catalog_data"] = (
-            capo_ecr_public.types.repository_catalog_data_input.deserialize_aws_json_1_1(
-                data["catalogData"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_ecr_public.types.tag_list
-
-        out["tags"] = capo_ecr_public.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out

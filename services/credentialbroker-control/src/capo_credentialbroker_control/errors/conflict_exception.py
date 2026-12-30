@@ -21,23 +21,6 @@ class ConflictException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConflictException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    import capo_credentialbroker_control.types.conflict_exception_reason
-
-    out["reason"] = (
-        capo_credentialbroker_control.types.conflict_exception_reason.serialize_json(
-            value["reason"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ConflictException_:
     out: ConflictException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

@@ -21,17 +21,6 @@ class CostCategoryResourceAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CostCategoryResourceAssociation) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "cost_category_name" in value:
-        out["CostCategoryName"] = value["cost_category_name"]
-    if "cost_category_arn" in value:
-        out["CostCategoryArn"] = value["cost_category_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CostCategoryResourceAssociation:
     out: CostCategoryResourceAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

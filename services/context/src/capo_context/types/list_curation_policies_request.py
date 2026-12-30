@@ -42,22 +42,3 @@ def serialize_cbor(value: ListCurationPoliciesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_cbor(data: dict) -> ListCurationPoliciesRequest:
-    out: ListCurationPoliciesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentContextId") is not None:
-        out["agent_context_id"] = data["agentContextId"]
-    if data.get("status") is not None:
-        import capo_context.types.curation_policy_status_filter
-
-        out["status"] = (
-            capo_context.types.curation_policy_status_filter.deserialize_cbor(
-                data["status"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

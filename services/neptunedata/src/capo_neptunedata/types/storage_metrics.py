@@ -11,13 +11,6 @@ class StorageMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageMetrics) -> dict:
-    out: dict = {}
-    out["sizeInBytes"] = value["size_in_bytes"]
-    out["count"] = value["count"]
-    return out
-
-
 def deserialize_json(data: dict) -> StorageMetrics:
     out: StorageMetrics = {}  # type: ignore[typeddict-item]
     if data.get("sizeInBytes") is not None:

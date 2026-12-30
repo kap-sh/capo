@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.string
@@ -27,21 +27,6 @@ class KeyValueStore(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: KeyValueStore, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Name").text = str(value["name"])
-    SubElement(el, "Id").text = str(value["id"])
-    SubElement(el, "Comment").text = str(value["comment"])
-    SubElement(el, "ARN").text = str(value["arn"])
-    if "status" in value:
-        SubElement(el, "Status").text = str(value["status"])
-    import capo_cloudfront.types.timestamp
-
-    capo_cloudfront.types.timestamp.serialize_xml(
-        value["last_modified_time"], el, "LastModifiedTime"
-    )
-
-
 def deserialize_xml(el: Element) -> KeyValueStore:
     out: KeyValueStore = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")

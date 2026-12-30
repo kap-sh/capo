@@ -19,25 +19,6 @@ class RegionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegionStatus) -> dict:
-    out: dict = {}
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "index" in value:
-        import capo_resource_explorer_2.types.index_status
-
-        out["Index"] = capo_resource_explorer_2.types.index_status.serialize_json(
-            value["index"]
-        )
-    if "view" in value:
-        import capo_resource_explorer_2.types.view_status
-
-        out["View"] = capo_resource_explorer_2.types.view_status.serialize_json(
-            value["view"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RegionStatus:
     out: RegionStatus = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:

@@ -9,15 +9,6 @@ ClusterList: TypeAlias = list["capo_docdb_elastic.types.cluster_in_list.ClusterI
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterList) -> list:
-    import capo_docdb_elastic.types.cluster_in_list
-
-    out: list = []
-    for item in value:
-        out.append(capo_docdb_elastic.types.cluster_in_list.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ClusterList:
     import capo_docdb_elastic.types.cluster_in_list
 

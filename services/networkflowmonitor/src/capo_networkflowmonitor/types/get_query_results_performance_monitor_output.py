@@ -19,21 +19,6 @@ class GetQueryResultsPerformanceMonitorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQueryResultsPerformanceMonitorOutput) -> dict:
-    out: dict = {}
-    import capo_networkflowmonitor.types.query_fields
-
-    out["fields"] = capo_networkflowmonitor.types.query_fields.serialize_json(
-        value["fields"]
-    )
-    import capo_networkflowmonitor.types.query_data
-
-    out["data"] = capo_networkflowmonitor.types.query_data.serialize_json(value["data"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetQueryResultsPerformanceMonitorOutput:
     out: GetQueryResultsPerformanceMonitorOutput = {}  # type: ignore[typeddict-item]
     if data.get("fields") is not None:

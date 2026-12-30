@@ -20,12 +20,3 @@ def serialize_aws_json_1_0(value: ReleasePhoneNumberRequest) -> dict:
     out: dict = {}
     out["PhoneNumberId"] = value["phone_number_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ReleasePhoneNumberRequest:
-    out: ReleasePhoneNumberRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PhoneNumberId") is not None:
-        out["phone_number_id"] = data["PhoneNumberId"]
-    else:
-        out["phone_number_id"] = ""
-    return out

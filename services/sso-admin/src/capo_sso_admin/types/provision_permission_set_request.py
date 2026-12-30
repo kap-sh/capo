@@ -37,32 +37,3 @@ def serialize_aws_json_1_1(value: ProvisionPermissionSetRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ProvisionPermissionSetRequest:
-    out: ProvisionPermissionSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceArn") is not None:
-        out["instance_arn"] = data["InstanceArn"]
-    else:
-        out["instance_arn"] = ""
-    if data.get("PermissionSetArn") is not None:
-        out["permission_set_arn"] = data["PermissionSetArn"]
-    else:
-        out["permission_set_arn"] = ""
-    if data.get("TargetId") is not None:
-        out["target_id"] = data["TargetId"]
-    if data.get("TargetType") is not None:
-        import capo_sso_admin.types.provision_target_type
-
-        out["target_type"] = (
-            capo_sso_admin.types.provision_target_type.deserialize_aws_json_1_1(
-                data["TargetType"]
-            )
-        )
-    else:
-        import typing
-
-        out["target_type"] = typing.cast(
-            "capo_sso_admin.types.provision_target_type.ProvisionTargetType", ""
-        )
-    return out

@@ -11,8 +11,3 @@ class DescribeLoggingOptionsRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeLoggingOptionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeLoggingOptionsRequest:
-    out: DescribeLoggingOptionsRequest = {}  # type: ignore[typeddict-item]
-    return out

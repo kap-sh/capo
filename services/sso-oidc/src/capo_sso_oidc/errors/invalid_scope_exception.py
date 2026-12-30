@@ -22,15 +22,6 @@ class InvalidScopeException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidScopeException_) -> dict:
-    out: dict = {}
-    if "error" in value:
-        out["error"] = value["error"]
-    if "error_description" in value:
-        out["error_description"] = value["error_description"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidScopeException_:
     out: InvalidScopeException_ = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:

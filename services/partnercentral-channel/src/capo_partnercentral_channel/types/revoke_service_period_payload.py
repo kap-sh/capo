@@ -25,16 +25,3 @@ def serialize_aws_json_1_0(value: RevokeServicePeriodPayload) -> dict:
     if "note" in value:
         out["note"] = value["note"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RevokeServicePeriodPayload:
-    out: RevokeServicePeriodPayload = {}  # type: ignore[typeddict-item]
-    if data.get("programManagementAccountIdentifier") is not None:
-        out["program_management_account_identifier"] = data[
-            "programManagementAccountIdentifier"
-        ]
-    else:
-        out["program_management_account_identifier"] = ""
-    if data.get("note") is not None:
-        out["note"] = data["note"]
-    return out

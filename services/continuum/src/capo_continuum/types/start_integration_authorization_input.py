@@ -29,25 +29,3 @@ def serialize_json(value: StartIntegrationAuthorizationInput) -> dict:
     if "name" in value:
         out["name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> StartIntegrationAuthorizationInput:
-    out: StartIntegrationAuthorizationInput = {}  # type: ignore[typeddict-item]
-    if data.get("providerType") is not None:
-        import capo_continuum.types.integration_authorization_provider_type
-
-        out["provider_type"] = (
-            capo_continuum.types.integration_authorization_provider_type.deserialize_json(
-                data["providerType"]
-            )
-        )
-    else:
-        import typing
-
-        out["provider_type"] = typing.cast(
-            "capo_continuum.types.integration_authorization_provider_type.IntegrationAuthorizationProviderType",
-            "",
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    return out

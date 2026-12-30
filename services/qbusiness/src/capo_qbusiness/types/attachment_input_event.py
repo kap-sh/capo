@@ -27,17 +27,6 @@ def serialize_json(value: AttachmentInputEvent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AttachmentInputEvent:
-    out: AttachmentInputEvent = {}  # type: ignore[typeddict-item]
-    if data.get("attachment") is not None:
-        import capo_qbusiness.types.attachment_input
-
-        out["attachment"] = capo_qbusiness.types.attachment_input.deserialize_json(
-            data["attachment"]
-        )
-    return out
-
-
 def serialize_event_json(value: AttachmentInputEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
@@ -47,12 +36,3 @@ def serialize_event_json(value: AttachmentInputEvent) -> bytes:
     payload = b""
     payload = json.dumps(serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()
-
-
-def deserialize_event_json(message: Message) -> AttachmentInputEvent:
-    headers = message.headers  # noqa: F841
-    payload = message.payload  # noqa: F841
-    out: AttachmentInputEvent = {}  # type: ignore[typeddict-item]
-    if payload:
-        out = deserialize_json(json.loads(payload))
-    return out

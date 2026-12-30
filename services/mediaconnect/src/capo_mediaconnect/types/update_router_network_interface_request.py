@@ -36,22 +36,3 @@ def serialize_json(value: UpdateRouterNetworkInterfaceRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRouterNetworkInterfaceRequest:
-    out: UpdateRouterNetworkInterfaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("configuration") is not None:
-        import capo_mediaconnect.types.router_network_interface_configuration
-
-        out["configuration"] = (
-            capo_mediaconnect.types.router_network_interface_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    return out

@@ -36,61 +36,6 @@ class GetAccountUsageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccountUsageOutput) -> dict:
-    out: dict = {}
-    if "monthly_account_investigation_hours" in value:
-        import capo_devops_agent.types.usage_metric
-
-        out["monthlyAccountInvestigationHours"] = (
-            capo_devops_agent.types.usage_metric.serialize_json(
-                value["monthly_account_investigation_hours"]
-            )
-        )
-    if "monthly_account_evaluation_hours" in value:
-        import capo_devops_agent.types.usage_metric
-
-        out["monthlyAccountEvaluationHours"] = (
-            capo_devops_agent.types.usage_metric.serialize_json(
-                value["monthly_account_evaluation_hours"]
-            )
-        )
-    if "monthly_account_system_learning_hours" in value:
-        import capo_devops_agent.types.usage_metric
-
-        out["monthlyAccountSystemLearningHours"] = (
-            capo_devops_agent.types.usage_metric.serialize_json(
-                value["monthly_account_system_learning_hours"]
-            )
-        )
-    if "monthly_account_on_demand_hours" in value:
-        import capo_devops_agent.types.usage_metric
-
-        out["monthlyAccountOnDemandHours"] = (
-            capo_devops_agent.types.usage_metric.serialize_json(
-                value["monthly_account_on_demand_hours"]
-            )
-        )
-    if "monthly_account_grader_hours" in value:
-        import capo_devops_agent.types.usage_metric
-
-        out["monthlyAccountGraderHours"] = (
-            capo_devops_agent.types.usage_metric.serialize_json(
-                value["monthly_account_grader_hours"]
-            )
-        )
-    import capo_devops_agent.types.date_time
-
-    out["usagePeriodStartTime"] = capo_devops_agent.types.date_time.serialize_json(
-        value["usage_period_start_time"]
-    )
-    import capo_devops_agent.types.date_time
-
-    out["usagePeriodEndTime"] = capo_devops_agent.types.date_time.serialize_json(
-        value["usage_period_end_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAccountUsageOutput:
     out: GetAccountUsageOutput = {}  # type: ignore[typeddict-item]
     if data.get("monthlyAccountInvestigationHours") is not None:

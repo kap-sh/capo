@@ -11,15 +11,6 @@ FormFactorConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormFactorConfigList) -> list:
-    import capo_outposts.types.form_factor_config
-
-    out: list = []
-    for item in value:
-        out.append(capo_outposts.types.form_factor_config.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FormFactorConfigList:
     import capo_outposts.types.form_factor_config
 

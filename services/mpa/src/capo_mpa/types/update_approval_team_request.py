@@ -55,37 +55,6 @@ def serialize_json(value: UpdateApprovalTeamRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateApprovalTeamRequest:
-    out: UpdateApprovalTeamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApprovalStrategy") is not None:
-        import capo_mpa.types.approval_strategy
-
-        out["approval_strategy"] = capo_mpa.types.approval_strategy.deserialize_json(
-            data["ApprovalStrategy"]
-        )
-    if data.get("Approvers") is not None:
-        import capo_mpa.types.approval_team_request_approvers
-
-        out["approvers"] = (
-            capo_mpa.types.approval_team_request_approvers.deserialize_json(
-                data["Approvers"]
-            )
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("UpdateActions") is not None:
-        import capo_mpa.types.update_actions
-
-        out["update_actions"] = capo_mpa.types.update_actions.deserialize_json(
-            data["UpdateActions"]
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateApprovalTeamRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

@@ -65,43 +65,6 @@ def serialize_json(value: UpdatePluginRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatePluginRequest:
-    out: UpdatePluginRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("pluginId") is not None:
-        out["plugin_id"] = data["pluginId"]
-    else:
-        out["plugin_id"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("state") is not None:
-        import capo_qbusiness.types.plugin_state
-
-        out["state"] = capo_qbusiness.types.plugin_state.deserialize_json(data["state"])
-    if data.get("serverUrl") is not None:
-        out["server_url"] = data["serverUrl"]
-    if data.get("customPluginConfiguration") is not None:
-        import capo_qbusiness.types.custom_plugin_configuration
-
-        out["custom_plugin_configuration"] = (
-            capo_qbusiness.types.custom_plugin_configuration.deserialize_json(
-                data["customPluginConfiguration"]
-            )
-        )
-    if data.get("authConfiguration") is not None:
-        import capo_qbusiness.types.plugin_auth_configuration
-
-        out["auth_configuration"] = (
-            capo_qbusiness.types.plugin_auth_configuration.deserialize_json(
-                data["authConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatePluginRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_plugin_configuration" in value:

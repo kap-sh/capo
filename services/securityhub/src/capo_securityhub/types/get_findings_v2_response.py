@@ -17,19 +17,6 @@ class GetFindingsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingsV2Response) -> dict:
-    out: dict = {}
-    if "findings" in value:
-        import capo_securityhub.types.ocsf_findings_list
-
-        out["Findings"] = capo_securityhub.types.ocsf_findings_list.serialize_json(
-            value["findings"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetFindingsV2Response:
     out: GetFindingsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Findings") is not None:

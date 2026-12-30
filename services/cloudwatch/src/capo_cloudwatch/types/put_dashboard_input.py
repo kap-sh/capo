@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.dashboard_body
     import capo_cloudwatch.types.dashboard_name
@@ -37,21 +35,6 @@ def serialize_aws_json_1_0(value: PutDashboardInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PutDashboardInput:
-    out: PutDashboardInput = {}  # type: ignore[typeddict-item]
-    if data.get("DashboardName") is not None:
-        out["dashboard_name"] = data["DashboardName"]
-    if data.get("DashboardBody") is not None:
-        out["dashboard_body"] = data["DashboardBody"]
-    if data.get("Tags") is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: PutDashboardInput, pairs: list[tuple[str, str]], prefix: str
@@ -69,22 +52,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> PutDashboardInput:
-    out: PutDashboardInput = {}  # type: ignore[typeddict-item]
-    child_dashboard_name = el.find("DashboardName")
-    if child_dashboard_name is not None:
-        out["dashboard_name"] = str(child_dashboard_name.text or "")
-    child_dashboard_body = el.find("DashboardBody")
-    if child_dashboard_body is not None:
-        out["dashboard_body"] = str(child_dashboard_body.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_query(child_tags)
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PutDashboardInput) -> dict:
     out: dict = {}
@@ -96,17 +63,4 @@ def serialize_cbor(value: PutDashboardInput) -> dict:
         import capo_cloudwatch.types.tag_list
 
         out["Tags"] = capo_cloudwatch.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> PutDashboardInput:
-    out: PutDashboardInput = {}  # type: ignore[typeddict-item]
-    if data.get("DashboardName") is not None:
-        out["dashboard_name"] = data["DashboardName"]
-    if data.get("DashboardBody") is not None:
-        out["dashboard_body"] = data["DashboardBody"]
-    if data.get("Tags") is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_cbor(data["Tags"])
     return out

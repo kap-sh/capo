@@ -8,11 +8,6 @@ class UpdateResourceProviderOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceProviderOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateResourceProviderOutput:
     out: UpdateResourceProviderOutput = {}  # type: ignore[typeddict-item]
     return out

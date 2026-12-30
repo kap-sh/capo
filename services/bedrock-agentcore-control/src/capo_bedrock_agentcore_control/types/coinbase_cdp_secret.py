@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentcorecontrol#CoinbaseCdpSecret``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 CoinbaseCdpSecret: TypeAlias = Literal[
     "API_KEY",
@@ -11,7 +11,3 @@ CoinbaseCdpSecret: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: CoinbaseCdpSecret) -> str:
     return value
-
-
-def deserialize_json(data: str) -> CoinbaseCdpSecret:
-    return cast(CoinbaseCdpSecret, data)

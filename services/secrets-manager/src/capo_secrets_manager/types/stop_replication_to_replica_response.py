@@ -14,13 +14,6 @@ class StopReplicationToReplicaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopReplicationToReplicaResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StopReplicationToReplicaResponse:
     out: StopReplicationToReplicaResponse = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:

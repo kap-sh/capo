@@ -31,18 +31,3 @@ def serialize_aws_json_1_1(value: DescribeFileCachesRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeFileCachesRequest:
-    out: DescribeFileCachesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FileCacheIds") is not None:
-        import capo_fsx.types.file_cache_ids
-
-        out["file_cache_ids"] = capo_fsx.types.file_cache_ids.deserialize_aws_json_1_1(
-            data["FileCacheIds"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

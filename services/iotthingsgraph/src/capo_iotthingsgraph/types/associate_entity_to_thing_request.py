@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: AssociateEntityToThingRequest) -> dict:
     if "namespace_version" in value:
         out["namespaceVersion"] = value["namespace_version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssociateEntityToThingRequest:
-    out: AssociateEntityToThingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("thingName") is not None:
-        out["thing_name"] = data["thingName"]
-    else:
-        out["thing_name"] = ""
-    if data.get("entityId") is not None:
-        out["entity_id"] = data["entityId"]
-    else:
-        out["entity_id"] = ""
-    if data.get("namespaceVersion") is not None:
-        out["namespace_version"] = data["namespaceVersion"]
-    return out

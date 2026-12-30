@@ -47,32 +47,3 @@ def serialize_json(value: CreateFrameworkInput) -> dict:
             value["framework_tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateFrameworkInput:
-    out: CreateFrameworkInput = {}  # type: ignore[typeddict-item]
-    if data.get("FrameworkName") is not None:
-        out["framework_name"] = data["FrameworkName"]
-    else:
-        out["framework_name"] = ""
-    if data.get("FrameworkDescription") is not None:
-        out["framework_description"] = data["FrameworkDescription"]
-    if data.get("FrameworkControls") is not None:
-        import capo_backup.types.framework_controls
-
-        out["framework_controls"] = (
-            capo_backup.types.framework_controls.deserialize_json(
-                data["FrameworkControls"]
-            )
-        )
-    else:
-        out["framework_controls"] = []
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    if data.get("FrameworkTags") is not None:
-        import capo_backup.types.string_map
-
-        out["framework_tags"] = capo_backup.types.string_map.deserialize_json(
-            data["FrameworkTags"]
-        )
-    return out

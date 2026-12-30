@@ -10,9 +10,5 @@ OriginType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OriginType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> OriginType:
     return cast(OriginType, data)

@@ -27,23 +27,6 @@ class DomainAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainAssociationSummary) -> dict:
-    out: dict = {}
-    out["DomainAssociationArn"] = value["domain_association_arn"]
-    out["DomainName"] = value["domain_name"]
-    import capo_amplifygen3.types.domain_association_status
-
-    out["DomainStatus"] = (
-        capo_amplifygen3.types.domain_association_status.serialize_json(
-            value["domain_status"]
-        )
-    )
-    import capo_amplifygen3.types.routing
-
-    out["Routing"] = capo_amplifygen3.types.routing.serialize_json(value["routing"])
-    return out
-
-
 def deserialize_json(data: dict) -> DomainAssociationSummary:
     out: DomainAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainAssociationArn") is not None:

@@ -14,12 +14,6 @@ class StartSessionsStatisticsAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSessionsStatisticsAggregationResponse) -> dict:
-    out: dict = {}
-    out["aggregationId"] = value["aggregation_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartSessionsStatisticsAggregationResponse:
     out: StartSessionsStatisticsAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("aggregationId") is not None:

@@ -21,21 +21,6 @@ class OtaTaskExecutionSummaries(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OtaTaskExecutionSummaries) -> dict:
-    out: dict = {}
-    if "task_execution_summary" in value:
-        import capo_iot_managed_integrations.types.ota_task_execution_summary
-
-        out["TaskExecutionSummary"] = (
-            capo_iot_managed_integrations.types.ota_task_execution_summary.serialize_json(
-                value["task_execution_summary"]
-            )
-        )
-    if "managed_thing_id" in value:
-        out["ManagedThingId"] = value["managed_thing_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> OtaTaskExecutionSummaries:
     out: OtaTaskExecutionSummaries = {}  # type: ignore[typeddict-item]
     if data.get("TaskExecutionSummary") is not None:

@@ -18,18 +18,6 @@ class Warnings(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Warnings, pairs: list[tuple[str, str]], prefix: str) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "unrecognized_resource_types" in value:
-        import capo_cloudformation.types.resource_types
-
-        capo_cloudformation.types.resource_types.serialize_query(
-            value["unrecognized_resource_types"],
-            pairs,
-            f"{key_prefix}UnrecognizedResourceTypes",
-        )
-
-
 def deserialize_query(el: Element) -> Warnings:
     out: Warnings = {}  # type: ignore[typeddict-item]
     child_unrecognized_resource_types = el.find("UnrecognizedResourceTypes")

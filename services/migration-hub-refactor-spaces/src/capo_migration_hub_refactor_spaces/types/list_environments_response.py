@@ -21,21 +21,6 @@ class ListEnvironmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEnvironmentsResponse) -> dict:
-    out: dict = {}
-    if "environment_summary_list" in value:
-        import capo_migration_hub_refactor_spaces.types.environment_summaries
-
-        out["EnvironmentSummaryList"] = (
-            capo_migration_hub_refactor_spaces.types.environment_summaries.serialize_json(
-                value["environment_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEnvironmentsResponse:
     out: ListEnvironmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EnvironmentSummaryList") is not None:

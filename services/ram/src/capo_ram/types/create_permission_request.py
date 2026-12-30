@@ -50,34 +50,3 @@ def serialize_json(value: CreatePermissionRequest) -> dict:
 
         out["tags"] = capo_ram.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreatePermissionRequest:
-    out: CreatePermissionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("resourceType") is not None:
-        out["resource_type"] = data["resourceType"]
-    else:
-        out["resource_type"] = ""
-    if data.get("policyTemplate") is not None:
-        out["policy_template"] = data["policyTemplate"]
-    else:
-        out["policy_template"] = ""
-    if data.get("permissionTemplateParameters") is not None:
-        import capo_ram.types.permission_template_parameter_declaration_list
-
-        out["permission_template_parameters"] = (
-            capo_ram.types.permission_template_parameter_declaration_list.deserialize_json(
-                data["permissionTemplateParameters"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_ram.types.tag_list
-
-        out["tags"] = capo_ram.types.tag_list.deserialize_json(data["tags"])
-    return out

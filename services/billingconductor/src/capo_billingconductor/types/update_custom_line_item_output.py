@@ -44,29 +44,6 @@ class UpdateCustomLineItemOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCustomLineItemOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "billing_group_arn" in value:
-        out["BillingGroupArn"] = value["billing_group_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "charge_details" in value:
-        import capo_billingconductor.types.list_custom_line_item_charge_details
-
-        out["ChargeDetails"] = (
-            capo_billingconductor.types.list_custom_line_item_charge_details.serialize_json(
-                value["charge_details"]
-            )
-        )
-    out["LastModifiedTime"] = value.get("last_modified_time", 0)
-    out["AssociationSize"] = value.get("association_size", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateCustomLineItemOutput:
     out: UpdateCustomLineItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

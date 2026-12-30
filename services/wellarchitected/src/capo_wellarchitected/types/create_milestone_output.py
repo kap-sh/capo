@@ -17,15 +17,6 @@ class CreateMilestoneOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMilestoneOutput) -> dict:
-    out: dict = {}
-    if "workload_id" in value:
-        out["WorkloadId"] = value["workload_id"]
-    if "milestone_number" in value:
-        out["MilestoneNumber"] = value["milestone_number"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMilestoneOutput:
     out: CreateMilestoneOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:

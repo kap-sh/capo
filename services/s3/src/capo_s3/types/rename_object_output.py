@@ -2,7 +2,7 @@
 
 from typing_extensions import TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 
 class RenameObjectOutput(TypedDict, closed=True):
@@ -10,10 +10,6 @@ class RenameObjectOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: RenameObjectOutput, parent: Element, tag: str) -> None:
-    SubElement(parent, tag)
-
-
 def deserialize_xml(el: Element) -> RenameObjectOutput:
     out: RenameObjectOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -10,9 +10,5 @@ CodegenJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodegenJobStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CodegenJobStatus:
     return cast(CodegenJobStatus, data)

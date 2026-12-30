@@ -20,14 +20,3 @@ def serialize_json(value: BatchGetStreamKeyRequest) -> dict:
 
     out["arns"] = capo_ivs.types.stream_key_arn_list.serialize_json(value["arns"])
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetStreamKeyRequest:
-    out: BatchGetStreamKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arns") is not None:
-        import capo_ivs.types.stream_key_arn_list
-
-        out["arns"] = capo_ivs.types.stream_key_arn_list.deserialize_json(data["arns"])
-    else:
-        out["arns"] = []
-    return out

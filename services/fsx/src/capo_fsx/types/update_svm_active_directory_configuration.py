@@ -33,21 +33,6 @@ def serialize_aws_json_1_1(value: UpdateSvmActiveDirectoryConfiguration) -> dict
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateSvmActiveDirectoryConfiguration:
-    out: UpdateSvmActiveDirectoryConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("SelfManagedActiveDirectoryConfiguration") is not None:
-        import capo_fsx.types.self_managed_active_directory_configuration_updates
-
-        out["self_managed_active_directory_configuration"] = (
-            capo_fsx.types.self_managed_active_directory_configuration_updates.deserialize_aws_json_1_1(
-                data["SelfManagedActiveDirectoryConfiguration"]
-            )
-        )
-    if data.get("NetBiosName") is not None:
-        out["net_bios_name"] = data["NetBiosName"]
-    return out
-
-
 def redact_sensitive(value: UpdateSvmActiveDirectoryConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "self_managed_active_directory_configuration" in value:

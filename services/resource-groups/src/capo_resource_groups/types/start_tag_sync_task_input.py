@@ -43,28 +43,3 @@ def serialize_json(value: StartTagSyncTaskInput) -> dict:
         )
     out["RoleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> StartTagSyncTaskInput:
-    out: StartTagSyncTaskInput = {}  # type: ignore[typeddict-item]
-    if data.get("Group") is not None:
-        out["group"] = data["Group"]
-    else:
-        out["group"] = ""
-    if data.get("TagKey") is not None:
-        out["tag_key"] = data["TagKey"]
-    if data.get("TagValue") is not None:
-        out["tag_value"] = data["TagValue"]
-    if data.get("ResourceQuery") is not None:
-        import capo_resource_groups.types.resource_query
-
-        out["resource_query"] = (
-            capo_resource_groups.types.resource_query.deserialize_json(
-                data["ResourceQuery"]
-            )
-        )
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    return out

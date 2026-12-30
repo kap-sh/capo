@@ -39,38 +39,3 @@ def serialize_xml(
         capo_route_53.types.tag_key_list.serialize_xml(
             value["remove_tag_keys"], el, "RemoveTagKeys"
         )
-
-
-def deserialize_xml(el: Element) -> ChangeTagsForResourceRequest:
-    out: ChangeTagsForResourceRequest = {}  # type: ignore[typeddict-item]
-    child_resource_type = el.find("ResourceType")
-    if child_resource_type is not None:
-        import capo_route_53.types.tag_resource_type
-
-        out["resource_type"] = capo_route_53.types.tag_resource_type.deserialize_xml(
-            child_resource_type
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_route_53.types.tag_resource_type.TagResourceType", ""
-        )
-    child_resource_id = el.find("ResourceId")
-    if child_resource_id is not None:
-        out["resource_id"] = str(child_resource_id.text or "")
-    else:
-        out["resource_id"] = ""
-    child_add_tags = el.find("AddTags")
-    if child_add_tags is not None:
-        import capo_route_53.types.tag_list
-
-        out["add_tags"] = capo_route_53.types.tag_list.deserialize_xml(child_add_tags)
-    child_remove_tag_keys = el.find("RemoveTagKeys")
-    if child_remove_tag_keys is not None:
-        import capo_route_53.types.tag_key_list
-
-        out["remove_tag_keys"] = capo_route_53.types.tag_key_list.deserialize_xml(
-            child_remove_tag_keys
-        )
-    return out

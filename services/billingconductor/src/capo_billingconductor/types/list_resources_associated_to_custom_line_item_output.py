@@ -24,23 +24,6 @@ class ListResourcesAssociatedToCustomLineItemOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourcesAssociatedToCustomLineItemOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "associated_resources" in value:
-        import capo_billingconductor.types.list_resources_associated_to_custom_line_item_response_list
-
-        out["AssociatedResources"] = (
-            capo_billingconductor.types.list_resources_associated_to_custom_line_item_response_list.serialize_json(
-                value["associated_resources"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListResourcesAssociatedToCustomLineItemOutput:
     out: ListResourcesAssociatedToCustomLineItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

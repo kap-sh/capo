@@ -30,16 +30,3 @@ def serialize_aws_json_1_1(value: SupportedDialect) -> dict:
     if "dialect_version" in value:
         out["DialectVersion"] = value["dialect_version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SupportedDialect:
-    out: SupportedDialect = {}  # type: ignore[typeddict-item]
-    if data.get("Dialect") is not None:
-        import capo_glue.types.view_dialect
-
-        out["dialect"] = capo_glue.types.view_dialect.deserialize_aws_json_1_1(
-            data["Dialect"]
-        )
-    if data.get("DialectVersion") is not None:
-        out["dialect_version"] = data["DialectVersion"]
-    return out

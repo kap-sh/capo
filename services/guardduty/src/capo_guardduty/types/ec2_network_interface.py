@@ -29,37 +29,6 @@ class Ec2NetworkInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ec2NetworkInterface) -> dict:
-    out: dict = {}
-    if "ipv6_addresses" in value:
-        import capo_guardduty.types.ipv6_addresses
-
-        out["ipv6Addresses"] = capo_guardduty.types.ipv6_addresses.serialize_json(
-            value["ipv6_addresses"]
-        )
-    if "private_ip_addresses" in value:
-        import capo_guardduty.types.private_ip_addresses
-
-        out["privateIpAddresses"] = (
-            capo_guardduty.types.private_ip_addresses.serialize_json(
-                value["private_ip_addresses"]
-            )
-        )
-    if "public_ip" in value:
-        out["publicIp"] = value["public_ip"]
-    if "security_groups" in value:
-        import capo_guardduty.types.security_groups
-
-        out["securityGroups"] = capo_guardduty.types.security_groups.serialize_json(
-            value["security_groups"]
-        )
-    if "sub_net_id" in value:
-        out["subNetId"] = value["sub_net_id"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> Ec2NetworkInterface:
     out: Ec2NetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("ipv6Addresses") is not None:

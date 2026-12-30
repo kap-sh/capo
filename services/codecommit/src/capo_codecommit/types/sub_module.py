@@ -19,17 +19,6 @@ class SubModule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubModule) -> dict:
-    out: dict = {}
-    if "commit_id" in value:
-        out["commitId"] = value["commit_id"]
-    if "absolute_path" in value:
-        out["absolutePath"] = value["absolute_path"]
-    if "relative_path" in value:
-        out["relativePath"] = value["relative_path"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SubModule:
     out: SubModule = {}  # type: ignore[typeddict-item]
     if data.get("commitId") is not None:

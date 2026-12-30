@@ -16,17 +16,6 @@ class LoggingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingConfiguration) -> dict:
-    out: dict = {}
-    if "destinations" in value:
-        import capo_simspaceweaver.types.log_destinations
-
-        out["Destinations"] = capo_simspaceweaver.types.log_destinations.serialize_json(
-            value["destinations"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LoggingConfiguration:
     out: LoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Destinations") is not None:

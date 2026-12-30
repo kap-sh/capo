@@ -9,15 +9,6 @@ Parameters: TypeAlias = list["capo_bedrock_agent_runtime.types.parameter.Paramet
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Parameters) -> list:
-    import capo_bedrock_agent_runtime.types.parameter
-
-    out: list = []
-    for item in value:
-        out.append(capo_bedrock_agent_runtime.types.parameter.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Parameters:
     import capo_bedrock_agent_runtime.types.parameter
 

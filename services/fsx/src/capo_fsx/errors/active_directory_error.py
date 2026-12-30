@@ -24,21 +24,6 @@ class ActiveDirectoryError_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActiveDirectoryError_) -> dict:
-    out: dict = {}
-    if "active_directory_id" in value:
-        out["ActiveDirectoryId"] = value["active_directory_id"]
-    if "type" in value:
-        import capo_fsx.types.active_directory_error_type
-
-        out["Type"] = capo_fsx.types.active_directory_error_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ActiveDirectoryError_:
     out: ActiveDirectoryError_ = {}  # type: ignore[typeddict-item]
     if data.get("ActiveDirectoryId") is not None:

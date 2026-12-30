@@ -18,17 +18,6 @@ class UpdateScalingParametersResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: UpdateScalingParametersResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_cloudsearch.types.scaling_parameters_status
-
-    capo_cloudsearch.types.scaling_parameters_status.serialize_query(
-        value["scaling_parameters"], pairs, f"{key_prefix}ScalingParameters"
-    )
-
-
 def deserialize_query(el: Element) -> UpdateScalingParametersResponse:
     out: UpdateScalingParametersResponse = {}  # type: ignore[typeddict-item]
     child_scaling_parameters = el.find("ScalingParameters")

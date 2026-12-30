@@ -16,16 +16,3 @@ def serialize_aws_json_1_0(value: ScalingConfigurationRequest) -> dict:
     out["minInstanceCount"] = value.get("min_instance_count", 0)
     out["maxInstanceCount"] = value.get("max_instance_count", 0)
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ScalingConfigurationRequest:
-    out: ScalingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("minInstanceCount") is not None:
-        out["min_instance_count"] = data["minInstanceCount"]
-    else:
-        out["min_instance_count"] = 0
-    if data.get("maxInstanceCount") is not None:
-        out["max_instance_count"] = data["maxInstanceCount"]
-    else:
-        out["max_instance_count"] = 0
-    return out

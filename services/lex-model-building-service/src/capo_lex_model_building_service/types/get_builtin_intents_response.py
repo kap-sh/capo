@@ -21,21 +21,6 @@ class GetBuiltinIntentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBuiltinIntentsResponse) -> dict:
-    out: dict = {}
-    if "intents" in value:
-        import capo_lex_model_building_service.types.builtin_intent_metadata_list
-
-        out["intents"] = (
-            capo_lex_model_building_service.types.builtin_intent_metadata_list.serialize_json(
-                value["intents"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBuiltinIntentsResponse:
     out: GetBuiltinIntentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("intents") is not None:

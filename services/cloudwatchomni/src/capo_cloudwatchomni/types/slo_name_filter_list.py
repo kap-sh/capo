@@ -11,7 +11,3 @@ SloNameFilterList: TypeAlias = list["capo_cloudwatchomni.types.slo_name.SloName"
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: SloNameFilterList) -> list:
     return list(value)
-
-
-def deserialize_cbor(data: list) -> SloNameFilterList:
-    return [item for item in data if item is not None]

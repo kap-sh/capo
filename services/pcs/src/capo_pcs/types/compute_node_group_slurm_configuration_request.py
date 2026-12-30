@@ -44,26 +44,3 @@ def serialize_aws_json_1_0(value: ComputeNodeGroupSlurmConfigurationRequest) -> 
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroupSlurmConfigurationRequest:
-    out: ComputeNodeGroupSlurmConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scaleDownIdleTimeInSeconds") is not None:
-        out["scale_down_idle_time_in_seconds"] = data["scaleDownIdleTimeInSeconds"]
-    if data.get("slurmCustomSettings") is not None:
-        import capo_pcs.types.slurm_custom_settings
-
-        out["slurm_custom_settings"] = (
-            capo_pcs.types.slurm_custom_settings.deserialize_aws_json_1_0(
-                data["slurmCustomSettings"]
-            )
-        )
-    if data.get("gresCustomSettings") is not None:
-        import capo_pcs.types.gres_custom_settings
-
-        out["gres_custom_settings"] = (
-            capo_pcs.types.gres_custom_settings.deserialize_aws_json_1_0(
-                data["gresCustomSettings"]
-            )
-        )
-    return out

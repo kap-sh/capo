@@ -32,37 +32,3 @@ def serialize_json(value: UpdateConfiguredTableAnalysisRuleInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateConfiguredTableAnalysisRuleInput:
-    out: UpdateConfiguredTableAnalysisRuleInput = {}  # type: ignore[typeddict-item]
-    if data.get("configuredTableIdentifier") is not None:
-        out["configured_table_identifier"] = data["configuredTableIdentifier"]
-    else:
-        out["configured_table_identifier"] = ""
-    if data.get("analysisRuleType") is not None:
-        import capo_cleanrooms.types.configured_table_analysis_rule_type
-
-        out["analysis_rule_type"] = (
-            capo_cleanrooms.types.configured_table_analysis_rule_type.deserialize_json(
-                data["analysisRuleType"]
-            )
-        )
-    else:
-        import typing
-
-        out["analysis_rule_type"] = typing.cast(
-            "capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType",
-            "",
-        )
-    if data.get("analysisRulePolicy") is not None:
-        import capo_cleanrooms.types.configured_table_analysis_rule_policy
-
-        out["analysis_rule_policy"] = (
-            capo_cleanrooms.types.configured_table_analysis_rule_policy.deserialize_json(
-                data["analysisRulePolicy"]
-            )
-        )
-    else:
-        out["analysis_rule_policy"] = {"$unknown": {"name": ""}}
-    return out

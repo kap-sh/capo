@@ -26,21 +26,6 @@ def serialize_json(value: NewRelicServiceDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NewRelicServiceDetails:
-    out: NewRelicServiceDetails = {}  # type: ignore[typeddict-item]
-    if data.get("authorizationConfig") is not None:
-        import capo_devops_agent.types.new_relic_service_authorization_config
-
-        out["authorization_config"] = (
-            capo_devops_agent.types.new_relic_service_authorization_config.deserialize_json(
-                data["authorizationConfig"]
-            )
-        )
-    else:
-        out["authorization_config"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: NewRelicServiceDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_config" in value:

@@ -22,16 +22,3 @@ def serialize_json(value: CustomInputContent) -> dict:
         value["fields"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> CustomInputContent:
-    out: CustomInputContent = {}  # type: ignore[typeddict-item]
-    if data.get("fields") is not None:
-        import capo_connectcases.types.field_value_list
-
-        out["fields"] = capo_connectcases.types.field_value_list.deserialize_json(
-            data["fields"]
-        )
-    else:
-        out["fields"] = []
-    return out

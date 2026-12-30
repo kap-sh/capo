@@ -21,27 +21,6 @@ class EvaluationModelConfigSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationModelConfigSummary) -> dict:
-    out: dict = {}
-    if "bedrock_model_identifiers" in value:
-        import capo_bedrock.types.evaluation_bedrock_model_identifiers
-
-        out["bedrockModelIdentifiers"] = (
-            capo_bedrock.types.evaluation_bedrock_model_identifiers.serialize_json(
-                value["bedrock_model_identifiers"]
-            )
-        )
-    if "precomputed_inference_source_identifiers" in value:
-        import capo_bedrock.types.evaluation_precomputed_inference_source_identifiers
-
-        out["precomputedInferenceSourceIdentifiers"] = (
-            capo_bedrock.types.evaluation_precomputed_inference_source_identifiers.serialize_json(
-                value["precomputed_inference_source_identifiers"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationModelConfigSummary:
     out: EvaluationModelConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("bedrockModelIdentifiers") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.string
@@ -51,28 +49,3 @@ def serialize_query(
                 else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> BacktrackDBClusterMessage:
-    out: BacktrackDBClusterMessage = {}  # type: ignore[typeddict-item]
-    child_db_cluster_identifier = el.find("DBClusterIdentifier")
-    if child_db_cluster_identifier is not None:
-        out["db_cluster_identifier"] = str(child_db_cluster_identifier.text or "")
-    child_backtrack_to = el.find("BacktrackTo")
-    if child_backtrack_to is not None:
-        import capo_rds.types.t_stamp
-
-        out["backtrack_to"] = capo_rds.types.t_stamp.deserialize_query(
-            child_backtrack_to
-        )
-    child_force = el.find("Force")
-    if child_force is not None:
-        out["force"] = (child_force.text or "").lower() == "true"
-    child_use_earliest_time_on_point_in_time_unavailable = el.find(
-        "UseEarliestTimeOnPointInTimeUnavailable"
-    )
-    if child_use_earliest_time_on_point_in_time_unavailable is not None:
-        out["use_earliest_time_on_point_in_time_unavailable"] = (
-            child_use_earliest_time_on_point_in_time_unavailable.text or ""
-        ).lower() == "true"
-    return out

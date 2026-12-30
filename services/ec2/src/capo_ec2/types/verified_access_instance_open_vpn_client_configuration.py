@@ -21,22 +21,6 @@ class VerifiedAccessInstanceOpenVpnClientConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VerifiedAccessInstanceOpenVpnClientConfiguration,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "config" in value:
-        pairs.append((f"{key_prefix}Config", str(value["config"])))
-    if "routes" in value:
-        import capo_ec2.types.verified_access_instance_open_vpn_client_configuration_route_list
-
-        capo_ec2.types.verified_access_instance_open_vpn_client_configuration_route_list.serialize_ec2_query(
-            value["routes"], pairs, f"{key_prefix}RouteSet"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> VerifiedAccessInstanceOpenVpnClientConfiguration:

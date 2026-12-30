@@ -63,49 +63,6 @@ class FirewallRuleGroupAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FirewallRuleGroupAssociation) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "firewall_rule_group_id" in value:
-        out["FirewallRuleGroupId"] = value["firewall_rule_group_id"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "priority" in value:
-        out["Priority"] = value["priority"]
-    if "mutation_protection" in value:
-        import capo_route53resolver.types.mutation_protection_status
-
-        out["MutationProtection"] = (
-            capo_route53resolver.types.mutation_protection_status.serialize_aws_json_1_1(
-                value["mutation_protection"]
-            )
-        )
-    if "managed_owner_name" in value:
-        out["ManagedOwnerName"] = value["managed_owner_name"]
-    if "status" in value:
-        import capo_route53resolver.types.firewall_rule_group_association_status
-
-        out["Status"] = (
-            capo_route53resolver.types.firewall_rule_group_association_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    if "creation_time" in value:
-        out["CreationTime"] = value["creation_time"]
-    if "modification_time" in value:
-        out["ModificationTime"] = value["modification_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FirewallRuleGroupAssociation:
     out: FirewallRuleGroupAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

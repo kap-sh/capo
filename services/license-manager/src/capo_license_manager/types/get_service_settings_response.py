@@ -44,49 +44,6 @@ class GetServiceSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetServiceSettingsResponse) -> dict:
-    out: dict = {}
-    if "s3_bucket_arn" in value:
-        out["S3BucketArn"] = value["s3_bucket_arn"]
-    if "sns_topic_arn" in value:
-        out["SnsTopicArn"] = value["sns_topic_arn"]
-    if "organization_configuration" in value:
-        import capo_license_manager.types.organization_configuration
-
-        out["OrganizationConfiguration"] = (
-            capo_license_manager.types.organization_configuration.serialize_aws_json_1_1(
-                value["organization_configuration"]
-            )
-        )
-    if "enable_cross_accounts_discovery" in value:
-        out["EnableCrossAccountsDiscovery"] = value["enable_cross_accounts_discovery"]
-    if "license_manager_resource_share_arn" in value:
-        out["LicenseManagerResourceShareArn"] = value[
-            "license_manager_resource_share_arn"
-        ]
-    if "cross_region_discovery_home_region" in value:
-        out["CrossRegionDiscoveryHomeRegion"] = value[
-            "cross_region_discovery_home_region"
-        ]
-    if "cross_region_discovery_source_regions" in value:
-        import capo_license_manager.types.string_list
-
-        out["CrossRegionDiscoverySourceRegions"] = (
-            capo_license_manager.types.string_list.serialize_aws_json_1_1(
-                value["cross_region_discovery_source_regions"]
-            )
-        )
-    if "service_status" in value:
-        import capo_license_manager.types.service_status
-
-        out["ServiceStatus"] = (
-            capo_license_manager.types.service_status.serialize_aws_json_1_1(
-                value["service_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetServiceSettingsResponse:
     out: GetServiceSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketArn") is not None:

@@ -16,19 +16,6 @@ class Bucket(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Bucket) -> dict:
-    out: dict = {}
-    import capo_partnercentral_selling.types.bucket_value_list
-
-    out["Values"] = (
-        capo_partnercentral_selling.types.bucket_value_list.serialize_aws_json_1_0(
-            value["values"]
-        )
-    )
-    out["Count"] = value["count"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Bucket:
     out: Bucket = {}  # type: ignore[typeddict-item]
     if data.get("Values") is not None:

@@ -14,13 +14,6 @@ class GetPriceListFileUrlResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPriceListFileUrlResponse) -> dict:
-    out: dict = {}
-    if "url" in value:
-        out["Url"] = value["url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetPriceListFileUrlResponse:
     out: GetPriceListFileUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:

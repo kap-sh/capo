@@ -21,24 +21,6 @@ class DescribeImageUsageReportEntriesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeImageUsageReportEntriesResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "image_usage_report_entries" in value:
-        import capo_ec2.types.image_usage_report_entry_list
-
-        capo_ec2.types.image_usage_report_entry_list.serialize_ec2_query(
-            value["image_usage_report_entries"],
-            pairs,
-            f"{key_prefix}ImageUsageReportEntrySet",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeImageUsageReportEntriesResult:
     out: DescribeImageUsageReportEntriesResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")

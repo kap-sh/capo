@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import DeserializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -46,49 +46,6 @@ HarnessContentBlockDelta: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessContentBlockDelta) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"HarnessContentBlockDelta: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "text" in value:
-        return {"text": value["text"]}
-    elif "toolUse" in value:
-        import capo_bedrock_agentcore.types.harness_tool_use_block_delta
-
-        return {
-            "toolUse": capo_bedrock_agentcore.types.harness_tool_use_block_delta.serialize_json(
-                value["toolUse"]
-            )
-        }
-    elif "toolResult" in value:
-        import capo_bedrock_agentcore.types.harness_tool_result_blocks_delta
-
-        return {
-            "toolResult": capo_bedrock_agentcore.types.harness_tool_result_blocks_delta.serialize_json(
-                value["toolResult"]
-            )
-        }
-    elif "reasoningContent" in value:
-        import capo_bedrock_agentcore.types.harness_reasoning_content_block_delta
-
-        return {
-            "reasoningContent": capo_bedrock_agentcore.types.harness_reasoning_content_block_delta.serialize_json(
-                value["reasoningContent"]
-            )
-        }
-    elif "toolResultMetadata" in value:
-        import capo_bedrock_agentcore.types.harness_tool_result_metadata_block_delta
-
-        return {
-            "toolResultMetadata": capo_bedrock_agentcore.types.harness_tool_result_metadata_block_delta.serialize_json(
-                value["toolResultMetadata"]
-            )
-        }
-    else:
-        raise SerializationError("HarnessContentBlockDelta: no variant present")
-
-
 def deserialize_json(data: dict) -> HarnessContentBlockDelta:
     if data.get("text") is not None:
         return {"text": data["text"]}

@@ -34,37 +34,6 @@ class SpeakerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SpeakerSummary) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["DomainId"] = value["domain_id"]
-    if "customer_speaker_id" in value:
-        out["CustomerSpeakerId"] = value["customer_speaker_id"]
-    if "generated_speaker_id" in value:
-        out["GeneratedSpeakerId"] = value["generated_speaker_id"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "created_at" in value:
-        import capo_voice_id.types.timestamp
-
-        out["CreatedAt"] = capo_voice_id.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_voice_id.types.timestamp
-
-        out["UpdatedAt"] = capo_voice_id.types.timestamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    if "last_accessed_at" in value:
-        import capo_voice_id.types.timestamp
-
-        out["LastAccessedAt"] = capo_voice_id.types.timestamp.serialize_aws_json_1_0(
-            value["last_accessed_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SpeakerSummary:
     out: SpeakerSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:

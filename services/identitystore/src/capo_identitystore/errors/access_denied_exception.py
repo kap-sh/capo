@@ -24,23 +24,6 @@ class AccessDeniedException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessDeniedException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "reason" in value:
-        import capo_identitystore.types.access_denied_exception_reason
-
-        out["Reason"] = (
-            capo_identitystore.types.access_denied_exception_reason.serialize_aws_json_1_1(
-                value["reason"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AccessDeniedException_:
     out: AccessDeniedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

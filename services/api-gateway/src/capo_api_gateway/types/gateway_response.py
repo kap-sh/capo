@@ -31,38 +31,6 @@ class GatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayResponse) -> dict:
-    out: dict = {}
-    if "response_type" in value:
-        import capo_api_gateway.types.gateway_response_type
-
-        out["responseType"] = (
-            capo_api_gateway.types.gateway_response_type.serialize_json(
-                value["response_type"]
-            )
-        )
-    if "status_code" in value:
-        out["statusCode"] = value["status_code"]
-    if "response_parameters" in value:
-        import capo_api_gateway.types.map_of_string_to_string
-
-        out["responseParameters"] = (
-            capo_api_gateway.types.map_of_string_to_string.serialize_json(
-                value["response_parameters"]
-            )
-        )
-    if "response_templates" in value:
-        import capo_api_gateway.types.map_of_string_to_string
-
-        out["responseTemplates"] = (
-            capo_api_gateway.types.map_of_string_to_string.serialize_json(
-                value["response_templates"]
-            )
-        )
-    out["defaultResponse"] = value.get("default_response", False)
-    return out
-
-
 def deserialize_json(data: dict) -> GatewayResponse:
     out: GatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("responseType") is not None:

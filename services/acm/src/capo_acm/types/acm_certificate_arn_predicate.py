@@ -26,26 +26,3 @@ def serialize_aws_json_1_1(value: AcmCertificateArnPredicate) -> dict:
         value["match"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AcmCertificateArnPredicate:
-    out: AcmCertificateArnPredicate = {}  # type: ignore[typeddict-item]
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    if data.get("Match") is not None:
-        import capo_acm.types.acm_certificate_arn_match
-
-        out["match"] = (
-            capo_acm.types.acm_certificate_arn_match.deserialize_aws_json_1_1(
-                data["Match"]
-            )
-        )
-    else:
-        import typing
-
-        out["match"] = typing.cast(
-            "capo_acm.types.acm_certificate_arn_match.AcmCertificateArnMatch", ""
-        )
-    return out

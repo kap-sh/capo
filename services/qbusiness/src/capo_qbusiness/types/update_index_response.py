@@ -8,11 +8,6 @@ class UpdateIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIndexResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateIndexResponse:
     out: UpdateIndexResponse = {}  # type: ignore[typeddict-item]
     return out

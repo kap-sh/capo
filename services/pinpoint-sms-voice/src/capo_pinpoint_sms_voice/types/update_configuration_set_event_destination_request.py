@@ -31,24 +31,3 @@ def serialize_json(value: UpdateConfigurationSetEventDestinationRequest) -> dict
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateConfigurationSetEventDestinationRequest:
-    out: UpdateConfigurationSetEventDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    if data.get("EventDestination") is not None:
-        import capo_pinpoint_sms_voice.types.event_destination_definition
-
-        out["event_destination"] = (
-            capo_pinpoint_sms_voice.types.event_destination_definition.deserialize_json(
-                data["EventDestination"]
-            )
-        )
-    if data.get("EventDestinationName") is not None:
-        out["event_destination_name"] = data["EventDestinationName"]
-    else:
-        out["event_destination_name"] = ""
-    return out

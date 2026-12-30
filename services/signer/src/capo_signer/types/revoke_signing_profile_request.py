@@ -33,32 +33,3 @@ def serialize_json(value: RevokeSigningProfileRequest) -> dict:
         value["effective_time"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> RevokeSigningProfileRequest:
-    out: RevokeSigningProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileName") is not None:
-        out["profile_name"] = data["profileName"]
-    else:
-        out["profile_name"] = ""
-    if data.get("profileVersion") is not None:
-        out["profile_version"] = data["profileVersion"]
-    else:
-        out["profile_version"] = ""
-    if data.get("reason") is not None:
-        out["reason"] = data["reason"]
-    else:
-        out["reason"] = ""
-    if data.get("effectiveTime") is not None:
-        import capo_signer.types.timestamp
-
-        out["effective_time"] = capo_signer.types.timestamp.deserialize_json(
-            data["effectiveTime"]
-        )
-    else:
-        import datetime
-
-        out["effective_time"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    return out

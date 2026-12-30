@@ -20,18 +20,6 @@ class AvailableProcessorFeature(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AvailableProcessorFeature, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "name" in value:
-        pairs.append((f"{key_prefix}Name", str(value["name"])))
-    if "default_value" in value:
-        pairs.append((f"{key_prefix}DefaultValue", str(value["default_value"])))
-    if "allowed_values" in value:
-        pairs.append((f"{key_prefix}AllowedValues", str(value["allowed_values"])))
-
-
 def deserialize_query(el: Element) -> AvailableProcessorFeature:
     out: AvailableProcessorFeature = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")

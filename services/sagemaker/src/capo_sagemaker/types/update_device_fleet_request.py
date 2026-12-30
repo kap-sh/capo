@@ -51,24 +51,3 @@ def serialize_aws_json_1_1(value: UpdateDeviceFleetRequest) -> dict:
     if "enable_iot_role_alias" in value:
         out["EnableIotRoleAlias"] = value["enable_iot_role_alias"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateDeviceFleetRequest:
-    out: UpdateDeviceFleetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeviceFleetName") is not None:
-        out["device_fleet_name"] = data["DeviceFleetName"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("OutputConfig") is not None:
-        import capo_sagemaker.types.edge_output_config
-
-        out["output_config"] = (
-            capo_sagemaker.types.edge_output_config.deserialize_aws_json_1_1(
-                data["OutputConfig"]
-            )
-        )
-    if data.get("EnableIotRoleAlias") is not None:
-        out["enable_iot_role_alias"] = data["EnableIotRoleAlias"]
-    return out

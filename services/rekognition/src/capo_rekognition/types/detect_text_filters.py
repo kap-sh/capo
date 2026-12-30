@@ -37,24 +37,3 @@ def serialize_aws_json_1_1(value: DetectTextFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DetectTextFilters:
-    out: DetectTextFilters = {}  # type: ignore[typeddict-item]
-    if data.get("WordFilter") is not None:
-        import capo_rekognition.types.detection_filter
-
-        out["word_filter"] = (
-            capo_rekognition.types.detection_filter.deserialize_aws_json_1_1(
-                data["WordFilter"]
-            )
-        )
-    if data.get("RegionsOfInterest") is not None:
-        import capo_rekognition.types.regions_of_interest
-
-        out["regions_of_interest"] = (
-            capo_rekognition.types.regions_of_interest.deserialize_aws_json_1_1(
-                data["RegionsOfInterest"]
-            )
-        )
-    return out

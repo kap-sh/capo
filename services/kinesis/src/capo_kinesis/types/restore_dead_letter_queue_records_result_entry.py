@@ -14,12 +14,6 @@ class RestoreDeadLetterQueueRecordsResultEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RestoreDeadLetterQueueRecordsResultEntry) -> dict:
-    out: dict = {}
-    out["ReceiptHandle"] = value["receipt_handle"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RestoreDeadLetterQueueRecordsResultEntry:
     out: RestoreDeadLetterQueueRecordsResultEntry = {}  # type: ignore[typeddict-item]
     if data.get("ReceiptHandle") is not None:

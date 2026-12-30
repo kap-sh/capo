@@ -11,13 +11,6 @@ class PsDetailAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PsDetailAttributes) -> dict:
-    out: dict = {}
-    out["format"] = value["format"]
-    out["encoding"] = value["encoding"]
-    return out
-
-
 def deserialize_json(data: dict) -> PsDetailAttributes:
     out: PsDetailAttributes = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:

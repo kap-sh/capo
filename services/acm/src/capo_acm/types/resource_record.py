@@ -19,16 +19,6 @@ class ResourceRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceRecord) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    import capo_acm.types.record_type
-
-    out["Type"] = capo_acm.types.record_type.serialize_aws_json_1_1(value["type"])
-    out["Value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceRecord:
     out: ResourceRecord = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

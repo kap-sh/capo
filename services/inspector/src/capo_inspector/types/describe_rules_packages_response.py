@@ -17,23 +17,6 @@ class DescribeRulesPackagesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRulesPackagesResponse) -> dict:
-    out: dict = {}
-    import capo_inspector.types.rules_package_list
-
-    out["rulesPackages"] = (
-        capo_inspector.types.rules_package_list.serialize_aws_json_1_1(
-            value["rules_packages"]
-        )
-    )
-    import capo_inspector.types.failed_items
-
-    out["failedItems"] = capo_inspector.types.failed_items.serialize_aws_json_1_1(
-        value["failed_items"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeRulesPackagesResponse:
     out: DescribeRulesPackagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("rulesPackages") is not None:

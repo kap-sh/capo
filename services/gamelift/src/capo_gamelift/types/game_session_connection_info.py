@@ -33,35 +33,6 @@ class GameSessionConnectionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GameSessionConnectionInfo) -> dict:
-    out: dict = {}
-    if "game_session_arn" in value:
-        out["GameSessionArn"] = value["game_session_arn"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "dns_name" in value:
-        out["DnsName"] = value["dns_name"]
-    if "port" in value:
-        out["Port"] = value["port"]
-    if "matched_player_sessions" in value:
-        import capo_gamelift.types.matched_player_session_list
-
-        out["MatchedPlayerSessions"] = (
-            capo_gamelift.types.matched_player_session_list.serialize_aws_json_1_1(
-                value["matched_player_sessions"]
-            )
-        )
-    if "player_gateway_status" in value:
-        import capo_gamelift.types.player_gateway_status
-
-        out["PlayerGatewayStatus"] = (
-            capo_gamelift.types.player_gateway_status.serialize_aws_json_1_1(
-                value["player_gateway_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GameSessionConnectionInfo:
     out: GameSessionConnectionInfo = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionArn") is not None:
@@ -92,35 +63,6 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionConnectionInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GameSessionConnectionInfo) -> dict:
-    out: dict = {}
-    if "game_session_arn" in value:
-        out["GameSessionArn"] = value["game_session_arn"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "dns_name" in value:
-        out["DnsName"] = value["dns_name"]
-    if "port" in value:
-        out["Port"] = value["port"]
-    if "matched_player_sessions" in value:
-        import capo_gamelift.types.matched_player_session_list
-
-        out["MatchedPlayerSessions"] = (
-            capo_gamelift.types.matched_player_session_list.serialize_cbor(
-                value["matched_player_sessions"]
-            )
-        )
-    if "player_gateway_status" in value:
-        import capo_gamelift.types.player_gateway_status
-
-        out["PlayerGatewayStatus"] = (
-            capo_gamelift.types.player_gateway_status.serialize_cbor(
-                value["player_gateway_status"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GameSessionConnectionInfo:
     out: GameSessionConnectionInfo = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionArn") is not None:

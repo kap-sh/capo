@@ -13,20 +13,6 @@ LoadBalancerList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: LoadBalancerList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_beanstalk.types.load_balancer
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.load_balancer.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> LoadBalancerList:
     import capo_elastic_beanstalk.types.load_balancer
 
@@ -34,20 +20,6 @@ def deserialize_query(el: Element) -> LoadBalancerList:
     for child in el.findall("member"):
         out.append(capo_elastic_beanstalk.types.load_balancer.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: LoadBalancerList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_beanstalk.types.load_balancer
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.load_balancer.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> LoadBalancerList:

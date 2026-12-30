@@ -10,9 +10,5 @@ ScheduleEntryType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleEntryType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ScheduleEntryType:
     return cast(ScheduleEntryType, data)

@@ -24,9 +24,5 @@ AdministrativeActionType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdministrativeActionType) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> AdministrativeActionType:
     return cast(AdministrativeActionType, data)

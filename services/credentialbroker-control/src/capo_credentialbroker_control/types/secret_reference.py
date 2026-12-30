@@ -22,16 +22,3 @@ def serialize_json(value: SecretReference) -> dict:
     out["secretId"] = value["secret_id"]
     out["jsonKey"] = value["json_key"]
     return out
-
-
-def deserialize_json(data: dict) -> SecretReference:
-    out: SecretReference = {}  # type: ignore[typeddict-item]
-    if data.get("secretId") is not None:
-        out["secret_id"] = data["secretId"]
-    else:
-        out["secret_id"] = ""
-    if data.get("jsonKey") is not None:
-        out["json_key"] = data["jsonKey"]
-    else:
-        out["json_key"] = ""
-    return out

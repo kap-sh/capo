@@ -35,36 +35,6 @@ class DurableExecutionJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DurableExecutionJob) -> dict:
-    out: dict = {}
-    out["JobId"] = value["job_id"]
-    import capo_lambda.types.durable_execution_job_status
-
-    out["JobStatus"] = capo_lambda.types.durable_execution_job_status.serialize_json(
-        value["job_status"]
-    )
-    import capo_lambda.types.durable_execution_job_type
-
-    out["JobType"] = capo_lambda.types.durable_execution_job_type.serialize_json(
-        value["job_type"]
-    )
-    import capo_lambda.types.job_timestamp
-
-    out["StartTimestamp"] = capo_lambda.types.job_timestamp.serialize_json(
-        value["start_timestamp"]
-    )
-    if "end_timestamp" in value:
-        import capo_lambda.types.job_timestamp
-
-        out["EndTimestamp"] = capo_lambda.types.job_timestamp.serialize_json(
-            value["end_timestamp"]
-        )
-    if "qualifier" in value:
-        out["Qualifier"] = value["qualifier"]
-    out["DryRun"] = value.get("dry_run", False)
-    return out
-
-
 def deserialize_json(data: dict) -> DurableExecutionJob:
     out: DurableExecutionJob = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

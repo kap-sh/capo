@@ -11,9 +11,5 @@ CoreNetworkState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreNetworkState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CoreNetworkState:
     return cast(CoreNetworkState, data)

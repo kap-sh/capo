@@ -34,31 +34,6 @@ class GlobalInferenceGatewaySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GlobalInferenceGatewaySummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_sagemaker.types.global_inference_gateway_status
-
-        out["Status"] = (
-            capo_sagemaker.types.global_inference_gateway_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GlobalInferenceGatewaySummary:
     out: GlobalInferenceGatewaySummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

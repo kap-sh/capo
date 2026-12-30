@@ -43,55 +43,6 @@ class Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Settings) -> dict:
-    out: dict = {}
-    if "is_aws_org_enabled" in value:
-        out["isAwsOrgEnabled"] = value["is_aws_org_enabled"]
-    if "sns_topic" in value:
-        out["snsTopic"] = value["sns_topic"]
-    if "default_assessment_reports_destination" in value:
-        import capo_auditmanager.types.assessment_reports_destination
-
-        out["defaultAssessmentReportsDestination"] = (
-            capo_auditmanager.types.assessment_reports_destination.serialize_json(
-                value["default_assessment_reports_destination"]
-            )
-        )
-    if "default_process_owners" in value:
-        import capo_auditmanager.types.roles
-
-        out["defaultProcessOwners"] = capo_auditmanager.types.roles.serialize_json(
-            value["default_process_owners"]
-        )
-    if "kms_key" in value:
-        out["kmsKey"] = value["kms_key"]
-    if "evidence_finder_enablement" in value:
-        import capo_auditmanager.types.evidence_finder_enablement
-
-        out["evidenceFinderEnablement"] = (
-            capo_auditmanager.types.evidence_finder_enablement.serialize_json(
-                value["evidence_finder_enablement"]
-            )
-        )
-    if "deregistration_policy" in value:
-        import capo_auditmanager.types.deregistration_policy
-
-        out["deregistrationPolicy"] = (
-            capo_auditmanager.types.deregistration_policy.serialize_json(
-                value["deregistration_policy"]
-            )
-        )
-    if "default_export_destination" in value:
-        import capo_auditmanager.types.default_export_destination
-
-        out["defaultExportDestination"] = (
-            capo_auditmanager.types.default_export_destination.serialize_json(
-                value["default_export_destination"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Settings:
     out: Settings = {}  # type: ignore[typeddict-item]
     if data.get("isAwsOrgEnabled") is not None:

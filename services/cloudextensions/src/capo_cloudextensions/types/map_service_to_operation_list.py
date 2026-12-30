@@ -13,15 +13,6 @@ MapServiceToOperationList: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MapServiceToOperationList) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_cloudextensions.types.operation_list
-
-        out[key] = capo_cloudextensions.types.operation_list.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> MapServiceToOperationList:
     out: MapServiceToOperationList = {}
     for key, value in data.items():

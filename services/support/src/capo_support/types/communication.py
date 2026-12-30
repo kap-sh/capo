@@ -30,31 +30,6 @@ class Communication(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Communication) -> dict:
-    out: dict = {}
-    if "case_id" in value:
-        out["caseId"] = value["case_id"]
-    if "body" in value:
-        out["body"] = value["body"]
-    if "submitted_by" in value:
-        out["submittedBy"] = value["submitted_by"]
-    if "time_created" in value:
-        out["timeCreated"] = value["time_created"]
-    if "attachments" in value:
-        import capo_support.types.attachment_set
-
-        out["attachments"] = capo_support.types.attachment_set.serialize_aws_json_1_1(
-            value["attachments"]
-        )
-    if "attachment_set" in value:
-        import capo_support.types.attachment_set
-
-        out["attachmentSet"] = capo_support.types.attachment_set.serialize_aws_json_1_1(
-            value["attachment_set"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Communication:
     out: Communication = {}  # type: ignore[typeddict-item]
     if data.get("caseId") is not None:

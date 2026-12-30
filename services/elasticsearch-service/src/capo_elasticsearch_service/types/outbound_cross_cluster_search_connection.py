@@ -35,41 +35,6 @@ class OutboundCrossClusterSearchConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutboundCrossClusterSearchConnection) -> dict:
-    out: dict = {}
-    if "source_domain_info" in value:
-        import capo_elasticsearch_service.types.domain_information
-
-        out["SourceDomainInfo"] = (
-            capo_elasticsearch_service.types.domain_information.serialize_json(
-                value["source_domain_info"]
-            )
-        )
-    if "destination_domain_info" in value:
-        import capo_elasticsearch_service.types.domain_information
-
-        out["DestinationDomainInfo"] = (
-            capo_elasticsearch_service.types.domain_information.serialize_json(
-                value["destination_domain_info"]
-            )
-        )
-    if "cross_cluster_search_connection_id" in value:
-        out["CrossClusterSearchConnectionId"] = value[
-            "cross_cluster_search_connection_id"
-        ]
-    if "connection_alias" in value:
-        out["ConnectionAlias"] = value["connection_alias"]
-    if "connection_status" in value:
-        import capo_elasticsearch_service.types.outbound_cross_cluster_search_connection_status
-
-        out["ConnectionStatus"] = (
-            capo_elasticsearch_service.types.outbound_cross_cluster_search_connection_status.serialize_json(
-                value["connection_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OutboundCrossClusterSearchConnection:
     out: OutboundCrossClusterSearchConnection = {}  # type: ignore[typeddict-item]
     if data.get("SourceDomainInfo") is not None:

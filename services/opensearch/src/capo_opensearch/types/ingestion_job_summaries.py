@@ -11,15 +11,6 @@ IngestionJobSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionJobSummaries) -> list:
-    import capo_opensearch.types.ingestion_job_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_opensearch.types.ingestion_job_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> IngestionJobSummaries:
     import capo_opensearch.types.ingestion_job_summary
 

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.cache_usage_limits
     import capo_elasticache.types.connection_type
@@ -148,96 +146,3 @@ def serialize_query(
         capo_elasticache.types.integration_request_list.serialize_query(
             value["integrations"], pairs, f"{key_prefix}Integrations"
         )
-
-
-def deserialize_query(el: Element) -> CreateServerlessCacheRequest:
-    out: CreateServerlessCacheRequest = {}  # type: ignore[typeddict-item]
-    child_serverless_cache_name = el.find("ServerlessCacheName")
-    if child_serverless_cache_name is not None:
-        out["serverless_cache_name"] = str(child_serverless_cache_name.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_engine = el.find("Engine")
-    if child_engine is not None:
-        out["engine"] = str(child_engine.text or "")
-    child_major_engine_version = el.find("MajorEngineVersion")
-    if child_major_engine_version is not None:
-        out["major_engine_version"] = str(child_major_engine_version.text or "")
-    child_cache_usage_limits = el.find("CacheUsageLimits")
-    if child_cache_usage_limits is not None:
-        import capo_elasticache.types.cache_usage_limits
-
-        out["cache_usage_limits"] = (
-            capo_elasticache.types.cache_usage_limits.deserialize_query(
-                child_cache_usage_limits
-            )
-        )
-    child_kms_key_id = el.find("KmsKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_security_group_ids = el.find("SecurityGroupIds")
-    if child_security_group_ids is not None:
-        import capo_elasticache.types.security_group_ids_list
-
-        out["security_group_ids"] = (
-            capo_elasticache.types.security_group_ids_list.deserialize_query(
-                child_security_group_ids
-            )
-        )
-    child_snapshot_arns_to_restore = el.find("SnapshotArnsToRestore")
-    if child_snapshot_arns_to_restore is not None:
-        import capo_elasticache.types.snapshot_arns_list
-
-        out["snapshot_arns_to_restore"] = (
-            capo_elasticache.types.snapshot_arns_list.deserialize_query(
-                child_snapshot_arns_to_restore
-            )
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_elasticache.types.tag_list
-
-        out["tags"] = capo_elasticache.types.tag_list.deserialize_query(child_tags)
-    child_user_group_id = el.find("UserGroupId")
-    if child_user_group_id is not None:
-        out["user_group_id"] = str(child_user_group_id.text or "")
-    child_subnet_ids = el.find("SubnetIds")
-    if child_subnet_ids is not None:
-        import capo_elasticache.types.subnet_ids_list
-
-        out["subnet_ids"] = capo_elasticache.types.subnet_ids_list.deserialize_query(
-            child_subnet_ids
-        )
-    child_snapshot_retention_limit = el.find("SnapshotRetentionLimit")
-    if child_snapshot_retention_limit is not None:
-        out["snapshot_retention_limit"] = int(child_snapshot_retention_limit.text or "")
-    child_daily_snapshot_time = el.find("DailySnapshotTime")
-    if child_daily_snapshot_time is not None:
-        out["daily_snapshot_time"] = str(child_daily_snapshot_time.text or "")
-    child_network_type = el.find("NetworkType")
-    if child_network_type is not None:
-        import capo_elasticache.types.network_type
-
-        out["network_type"] = capo_elasticache.types.network_type.deserialize_query(
-            child_network_type
-        )
-    child_connection_type = el.find("ConnectionType")
-    if child_connection_type is not None:
-        import capo_elasticache.types.connection_type
-
-        out["connection_type"] = (
-            capo_elasticache.types.connection_type.deserialize_query(
-                child_connection_type
-            )
-        )
-    child_integrations = el.find("Integrations")
-    if child_integrations is not None:
-        import capo_elasticache.types.integration_request_list
-
-        out["integrations"] = (
-            capo_elasticache.types.integration_request_list.deserialize_query(
-                child_integrations
-            )
-        )
-    return out

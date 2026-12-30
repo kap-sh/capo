@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.dimensions
     import capo_cloudwatch.types.extended_statistics
@@ -90,55 +88,6 @@ def serialize_aws_json_1_0(value: GetMetricStatisticsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetMetricStatisticsInput:
-    out: GetMetricStatisticsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    if data.get("Dimensions") is not None:
-        import capo_cloudwatch.types.dimensions
-
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_aws_json_1_0(
-            data["Dimensions"]
-        )
-    if data.get("StartTime") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["start_time"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["end_time"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
-            data["EndTime"]
-        )
-    if data.get("Period") is not None:
-        out["period"] = data["Period"]
-    if data.get("Statistics") is not None:
-        import capo_cloudwatch.types.statistics
-
-        out["statistics"] = capo_cloudwatch.types.statistics.deserialize_aws_json_1_0(
-            data["Statistics"]
-        )
-    if data.get("ExtendedStatistics") is not None:
-        import capo_cloudwatch.types.extended_statistics
-
-        out["extended_statistics"] = (
-            capo_cloudwatch.types.extended_statistics.deserialize_aws_json_1_0(
-                data["ExtendedStatistics"]
-            )
-        )
-    if data.get("Unit") is not None:
-        import capo_cloudwatch.types.standard_unit
-
-        out["unit"] = capo_cloudwatch.types.standard_unit.deserialize_aws_json_1_0(
-            data["Unit"]
-        )
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: GetMetricStatisticsInput, pairs: list[tuple[str, str]], prefix: str
@@ -188,62 +137,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> GetMetricStatisticsInput:
-    out: GetMetricStatisticsInput = {}  # type: ignore[typeddict-item]
-    child_namespace = el.find("Namespace")
-    if child_namespace is not None:
-        out["namespace"] = str(child_namespace.text or "")
-    child_metric_name = el.find("MetricName")
-    if child_metric_name is not None:
-        out["metric_name"] = str(child_metric_name.text or "")
-    child_dimensions = el.find("Dimensions")
-    if child_dimensions is not None:
-        import capo_cloudwatch.types.dimensions
-
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_query(
-            child_dimensions
-        )
-    child_start_time = el.find("StartTime")
-    if child_start_time is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["start_time"] = capo_cloudwatch.types.timestamp.deserialize_query(
-            child_start_time
-        )
-    child_end_time = el.find("EndTime")
-    if child_end_time is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["end_time"] = capo_cloudwatch.types.timestamp.deserialize_query(
-            child_end_time
-        )
-    child_period = el.find("Period")
-    if child_period is not None:
-        out["period"] = int(child_period.text or "")
-    child_statistics = el.find("Statistics")
-    if child_statistics is not None:
-        import capo_cloudwatch.types.statistics
-
-        out["statistics"] = capo_cloudwatch.types.statistics.deserialize_query(
-            child_statistics
-        )
-    child_extended_statistics = el.find("ExtendedStatistics")
-    if child_extended_statistics is not None:
-        import capo_cloudwatch.types.extended_statistics
-
-        out["extended_statistics"] = (
-            capo_cloudwatch.types.extended_statistics.deserialize_query(
-                child_extended_statistics
-            )
-        )
-    child_unit = el.find("Unit")
-    if child_unit is not None:
-        import capo_cloudwatch.types.standard_unit
-
-        out["unit"] = capo_cloudwatch.types.standard_unit.deserialize_query(child_unit)
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetMetricStatisticsInput) -> dict:
     out: dict = {}
@@ -289,51 +182,4 @@ def serialize_cbor(value: GetMetricStatisticsInput) -> dict:
         import capo_cloudwatch.types.standard_unit
 
         out["Unit"] = capo_cloudwatch.types.standard_unit.serialize_cbor(value["unit"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetMetricStatisticsInput:
-    out: GetMetricStatisticsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    if data.get("Dimensions") is not None:
-        import capo_cloudwatch.types.dimensions
-
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_cbor(
-            data["Dimensions"]
-        )
-    if data.get("StartTime") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["start_time"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["end_time"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
-            data["EndTime"]
-        )
-    if data.get("Period") is not None:
-        out["period"] = data["Period"]
-    if data.get("Statistics") is not None:
-        import capo_cloudwatch.types.statistics
-
-        out["statistics"] = capo_cloudwatch.types.statistics.deserialize_cbor(
-            data["Statistics"]
-        )
-    if data.get("ExtendedStatistics") is not None:
-        import capo_cloudwatch.types.extended_statistics
-
-        out["extended_statistics"] = (
-            capo_cloudwatch.types.extended_statistics.deserialize_cbor(
-                data["ExtendedStatistics"]
-            )
-        )
-    if data.get("Unit") is not None:
-        import capo_cloudwatch.types.standard_unit
-
-        out["unit"] = capo_cloudwatch.types.standard_unit.deserialize_cbor(data["Unit"])
     return out

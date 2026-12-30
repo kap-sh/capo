@@ -43,20 +43,6 @@ class WhatsAppPhoneNumberSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppPhoneNumberSummary) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["phoneNumber"] = value["phone_number"]
-    out["phoneNumberId"] = value["phone_number_id"]
-    out["metaPhoneNumberId"] = value["meta_phone_number_id"]
-    out["displayPhoneNumberName"] = value["display_phone_number_name"]
-    out["displayPhoneNumber"] = value["display_phone_number"]
-    out["qualityRating"] = value["quality_rating"]
-    if "data_localization_region" in value:
-        out["dataLocalizationRegion"] = value["data_localization_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> WhatsAppPhoneNumberSummary:
     out: WhatsAppPhoneNumberSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

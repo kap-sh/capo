@@ -17,19 +17,6 @@ class ListFacetNamesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFacetNamesResponse) -> dict:
-    out: dict = {}
-    if "facet_names" in value:
-        import capo_clouddirectory.types.facet_name_list
-
-        out["FacetNames"] = capo_clouddirectory.types.facet_name_list.serialize_json(
-            value["facet_names"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFacetNamesResponse:
     out: ListFacetNamesResponse = {}  # type: ignore[typeddict-item]
     if data.get("FacetNames") is not None:

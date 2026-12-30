@@ -37,49 +37,6 @@ class GatewayInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayInstance) -> dict:
-    out: dict = {}
-    if "bridge_placement" in value:
-        import capo_mediaconnect.types.bridge_placement
-
-        out["bridgePlacement"] = (
-            capo_mediaconnect.types.bridge_placement.serialize_json(
-                value["bridge_placement"]
-            )
-        )
-    if "connection_status" in value:
-        import capo_mediaconnect.types.connection_status
-
-        out["connectionStatus"] = (
-            capo_mediaconnect.types.connection_status.serialize_json(
-                value["connection_status"]
-            )
-        )
-    if "gateway_arn" in value:
-        out["gatewayArn"] = value["gateway_arn"]
-    if "gateway_instance_arn" in value:
-        out["gatewayInstanceArn"] = value["gateway_instance_arn"]
-    if "instance_id" in value:
-        out["instanceId"] = value["instance_id"]
-    if "instance_messages" in value:
-        import capo_mediaconnect.types.__list_of_message_detail
-
-        out["instanceMessages"] = (
-            capo_mediaconnect.types.__list_of_message_detail.serialize_json(
-                value["instance_messages"]
-            )
-        )
-    if "instance_state" in value:
-        import capo_mediaconnect.types.instance_state
-
-        out["instanceState"] = capo_mediaconnect.types.instance_state.serialize_json(
-            value["instance_state"]
-        )
-    if "running_bridge_count" in value:
-        out["runningBridgeCount"] = value["running_bridge_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> GatewayInstance:
     out: GatewayInstance = {}  # type: ignore[typeddict-item]
     if data.get("bridgePlacement") is not None:

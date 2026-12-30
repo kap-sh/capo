@@ -48,32 +48,3 @@ def serialize_aws_json_1_1(value: CreateIntegrationTablePropertiesRequest) -> di
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateIntegrationTablePropertiesRequest:
-    out: CreateIntegrationTablePropertiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("SourceTableConfig") is not None:
-        import capo_glue.types.source_table_config
-
-        out["source_table_config"] = (
-            capo_glue.types.source_table_config.deserialize_aws_json_1_1(
-                data["SourceTableConfig"]
-            )
-        )
-    if data.get("TargetTableConfig") is not None:
-        import capo_glue.types.target_table_config
-
-        out["target_table_config"] = (
-            capo_glue.types.target_table_config.deserialize_aws_json_1_1(
-                data["TargetTableConfig"]
-            )
-        )
-    return out

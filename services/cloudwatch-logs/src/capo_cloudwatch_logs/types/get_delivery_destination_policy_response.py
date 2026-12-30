@@ -14,17 +14,6 @@ class GetDeliveryDestinationPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDeliveryDestinationPolicyResponse) -> dict:
-    out: dict = {}
-    if "policy" in value:
-        import capo_cloudwatch_logs.types.policy
-
-        out["policy"] = capo_cloudwatch_logs.types.policy.serialize_aws_json_1_1(
-            value["policy"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDeliveryDestinationPolicyResponse:
     out: GetDeliveryDestinationPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policy") is not None:

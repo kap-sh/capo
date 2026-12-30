@@ -42,27 +42,6 @@ class TaskStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskStatistics) -> dict:
-    out: dict = {}
-    if "total_checks" in value:
-        out["totalChecks"] = value["total_checks"]
-    if "in_progress_checks" in value:
-        out["inProgressChecks"] = value["in_progress_checks"]
-    if "waiting_for_data_collection_checks" in value:
-        out["waitingForDataCollectionChecks"] = value[
-            "waiting_for_data_collection_checks"
-        ]
-    if "compliant_checks" in value:
-        out["compliantChecks"] = value["compliant_checks"]
-    if "non_compliant_checks" in value:
-        out["nonCompliantChecks"] = value["non_compliant_checks"]
-    if "failed_checks" in value:
-        out["failedChecks"] = value["failed_checks"]
-    if "canceled_checks" in value:
-        out["canceledChecks"] = value["canceled_checks"]
-    return out
-
-
 def deserialize_json(data: dict) -> TaskStatistics:
     out: TaskStatistics = {}  # type: ignore[typeddict-item]
     if data.get("totalChecks") is not None:

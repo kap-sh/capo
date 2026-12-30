@@ -19,22 +19,6 @@ class GetOutboundWebIdentityFederationInfoResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetOutboundWebIdentityFederationInfoResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "issuer_identifier" in value:
-        pairs.append((f"{key_prefix}IssuerIdentifier", str(value["issuer_identifier"])))
-    pairs.append(
-        (
-            f"{key_prefix}JwtVendingEnabled",
-            "true" if value.get("jwt_vending_enabled", False) else "false",
-        )
-    )
-
-
 def deserialize_query(el: Element) -> GetOutboundWebIdentityFederationInfoResponse:
     out: GetOutboundWebIdentityFederationInfoResponse = {}  # type: ignore[typeddict-item]
     child_issuer_identifier = el.find("IssuerIdentifier")

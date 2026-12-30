@@ -26,35 +26,6 @@ class ControlPlaneConfigInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlPlaneConfigInfo) -> dict:
-    out: dict = {}
-    if "kube_api_server_config" in value:
-        import capo_eks.types.kube_api_server_version_config
-
-        out["kubeApiServerConfig"] = (
-            capo_eks.types.kube_api_server_version_config.serialize_json(
-                value["kube_api_server_config"]
-            )
-        )
-    if "kube_scheduler_config" in value:
-        import capo_eks.types.kube_scheduler_version_config
-
-        out["kubeSchedulerConfig"] = (
-            capo_eks.types.kube_scheduler_version_config.serialize_json(
-                value["kube_scheduler_config"]
-            )
-        )
-    if "kube_controller_manager_config" in value:
-        import capo_eks.types.kube_controller_manager_version_config
-
-        out["kubeControllerManagerConfig"] = (
-            capo_eks.types.kube_controller_manager_version_config.serialize_json(
-                value["kube_controller_manager_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ControlPlaneConfigInfo:
     out: ControlPlaneConfigInfo = {}  # type: ignore[typeddict-item]
     if data.get("kubeApiServerConfig") is not None:

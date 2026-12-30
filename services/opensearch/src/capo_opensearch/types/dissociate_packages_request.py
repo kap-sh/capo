@@ -25,20 +25,3 @@ def serialize_json(value: DissociatePackagesRequest) -> dict:
     )
     out["DomainName"] = value["domain_name"]
     return out
-
-
-def deserialize_json(data: dict) -> DissociatePackagesRequest:
-    out: DissociatePackagesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PackageList") is not None:
-        import capo_opensearch.types.package_id_list
-
-        out["package_list"] = capo_opensearch.types.package_id_list.deserialize_json(
-            data["PackageList"]
-        )
-    else:
-        out["package_list"] = []
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    return out

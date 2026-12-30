@@ -20,14 +20,3 @@ def serialize_aws_json_1_1(input_to_serialize: AttachedDiskMap) -> dict:
 
         out[key] = capo_lightsail.types.disk_map_list.serialize_aws_json_1_1(value)
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AttachedDiskMap:
-    out: AttachedDiskMap = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_lightsail.types.disk_map_list
-
-        out[key] = capo_lightsail.types.disk_map_list.deserialize_aws_json_1_1(value)
-    return out

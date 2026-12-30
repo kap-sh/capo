@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_license_manager_user_subscriptions.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_license_manager_user_subscriptions.types.arn
     import capo_license_manager_user_subscriptions.types.license_server_settings
@@ -37,35 +35,6 @@ def serialize_json(value: CreateLicenseServerEndpointRequest) -> dict:
 
         out["Tags"] = capo_license_manager_user_subscriptions.types.tags.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateLicenseServerEndpointRequest:
-    out: CreateLicenseServerEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityProviderArn") is not None:
-        out["identity_provider_arn"] = data["IdentityProviderArn"]
-    else:
-        out["identity_provider_arn"] = ""
-    if data.get("LicenseServerSettings") is not None:
-        import capo_license_manager_user_subscriptions.types.license_server_settings
-
-        out["license_server_settings"] = (
-            capo_license_manager_user_subscriptions.types.license_server_settings.deserialize_json(
-                data["LicenseServerSettings"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateLicenseServerEndpointRequest.license_server_settings required"
-        )
-    if data.get("Tags") is not None:
-        import capo_license_manager_user_subscriptions.types.tags
-
-        out["tags"] = (
-            capo_license_manager_user_subscriptions.types.tags.deserialize_json(
-                data["Tags"]
-            )
         )
     return out
 

@@ -22,16 +22,3 @@ def serialize_cbor(value: GetEnvironmentInput) -> dict:
         value["lookup"]
     )
     return out
-
-
-def deserialize_cbor(data: dict) -> GetEnvironmentInput:
-    out: GetEnvironmentInput = {}  # type: ignore[typeddict-item]
-    if data.get("lookup") is not None:
-        import capo_assurance.types.environment_lookup
-
-        out["lookup"] = capo_assurance.types.environment_lookup.deserialize_cbor(
-            data["lookup"]
-        )
-    else:
-        out["lookup"] = {"$unknown": {"name": ""}}
-    return out

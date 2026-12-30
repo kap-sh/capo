@@ -49,28 +49,3 @@ def serialize_aws_json_1_1(value: RestoreFromSnapshotRequest) -> dict:
     if "maintain_integration" in value:
         out["maintainIntegration"] = value["maintain_integration"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RestoreFromSnapshotRequest:
-    out: RestoreFromSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("namespaceName") is not None:
-        out["namespace_name"] = data["namespaceName"]
-    else:
-        out["namespace_name"] = ""
-    if data.get("workgroupName") is not None:
-        out["workgroup_name"] = data["workgroupName"]
-    else:
-        out["workgroup_name"] = ""
-    if data.get("snapshotName") is not None:
-        out["snapshot_name"] = data["snapshotName"]
-    if data.get("snapshotArn") is not None:
-        out["snapshot_arn"] = data["snapshotArn"]
-    if data.get("ownerAccount") is not None:
-        out["owner_account"] = data["ownerAccount"]
-    if data.get("manageAdminPassword") is not None:
-        out["manage_admin_password"] = data["manageAdminPassword"]
-    if data.get("adminPasswordSecretKmsKeyId") is not None:
-        out["admin_password_secret_kms_key_id"] = data["adminPasswordSecretKmsKeyId"]
-    if data.get("maintainIntegration") is not None:
-        out["maintain_integration"] = data["maintainIntegration"]
-    return out

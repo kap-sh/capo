@@ -54,56 +54,6 @@ class CreateProbeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProbeOutput) -> dict:
-    out: dict = {}
-    if "probe_id" in value:
-        out["probeId"] = value["probe_id"]
-    if "probe_arn" in value:
-        out["probeArn"] = value["probe_arn"]
-    out["sourceArn"] = value["source_arn"]
-    out["destination"] = value["destination"]
-    if "destination_port" in value:
-        out["destinationPort"] = value["destination_port"]
-    import capo_networkmonitor.types.protocol
-
-    out["protocol"] = capo_networkmonitor.types.protocol.serialize_json(
-        value["protocol"]
-    )
-    if "packet_size" in value:
-        out["packetSize"] = value["packet_size"]
-    if "address_family" in value:
-        import capo_networkmonitor.types.address_family
-
-        out["addressFamily"] = capo_networkmonitor.types.address_family.serialize_json(
-            value["address_family"]
-        )
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "state" in value:
-        import capo_networkmonitor.types.probe_state
-
-        out["state"] = capo_networkmonitor.types.probe_state.serialize_json(
-            value["state"]
-        )
-    if "created_at" in value:
-        import capo_networkmonitor.types.iso8601_timestamp
-
-        out["createdAt"] = capo_networkmonitor.types.iso8601_timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "modified_at" in value:
-        import capo_networkmonitor.types.iso8601_timestamp
-
-        out["modifiedAt"] = capo_networkmonitor.types.iso8601_timestamp.serialize_json(
-            value["modified_at"]
-        )
-    if "tags" in value:
-        import capo_networkmonitor.types.tag_map
-
-        out["tags"] = capo_networkmonitor.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateProbeOutput:
     out: CreateProbeOutput = {}  # type: ignore[typeddict-item]
     if data.get("probeId") is not None:

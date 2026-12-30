@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: ListResourcesFilters) -> dict:
             value["state"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListResourcesFilters:
-    out: ListResourcesFilters = {}  # type: ignore[typeddict-item]
-    if data.get("NamePrefix") is not None:
-        out["name_prefix"] = data["NamePrefix"]
-    if data.get("PrimaryEmailPrefix") is not None:
-        out["primary_email_prefix"] = data["PrimaryEmailPrefix"]
-    if data.get("State") is not None:
-        import capo_workmail.types.entity_state
-
-        out["state"] = capo_workmail.types.entity_state.deserialize_aws_json_1_1(
-            data["State"]
-        )
-    return out

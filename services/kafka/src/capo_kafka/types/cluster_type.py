@@ -10,9 +10,5 @@ ClusterType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ClusterType:
     return cast(ClusterType, data)

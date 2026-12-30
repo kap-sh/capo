@@ -19,10 +19,3 @@ def serialize_json(value: ChannelEngineVersionRequest) -> dict:
     if "version" in value:
         out["version"] = value["version"]
     return out
-
-
-def deserialize_json(data: dict) -> ChannelEngineVersionRequest:
-    out: ChannelEngineVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    return out

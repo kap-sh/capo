@@ -16,21 +16,6 @@ class GetIdentityCenterAuthTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetIdentityCenterAuthTokenResponse) -> dict:
-    out: dict = {}
-    if "token" in value:
-        out["token"] = value["token"]
-    if "expiration_time" in value:
-        import capo_redshift_serverless._protocol.serialize
-
-        out["expirationTime"] = (
-            capo_redshift_serverless._protocol.serialize.fmt_date_time(
-                value["expiration_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetIdentityCenterAuthTokenResponse:
     out: GetIdentityCenterAuthTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("token") is not None:

@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeregisterFromWorkMailRequest) -> dict:
     out["OrganizationId"] = value["organization_id"]
     out["EntityId"] = value["entity_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeregisterFromWorkMailRequest:
-    out: DeregisterFromWorkMailRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("EntityId") is not None:
-        out["entity_id"] = data["EntityId"]
-    else:
-        out["entity_id"] = ""
-    return out

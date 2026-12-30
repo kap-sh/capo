@@ -44,28 +44,3 @@ def serialize_aws_json_1_0(value: GetBillingPreferencesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetBillingPreferencesRequest:
-    out: GetBillingPreferencesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("features") is not None:
-        import capo_billing.types.billing_features
-
-        out["features"] = capo_billing.types.billing_features.deserialize_aws_json_1_0(
-            data["features"]
-        )
-    else:
-        out["features"] = []
-    if data.get("filters") is not None:
-        import capo_billing.types.billing_feature_filters
-
-        out["filters"] = (
-            capo_billing.types.billing_feature_filters.deserialize_aws_json_1_0(
-                data["filters"]
-            )
-        )
-    return out

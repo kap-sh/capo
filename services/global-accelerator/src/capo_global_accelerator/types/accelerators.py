@@ -9,17 +9,6 @@ Accelerators: TypeAlias = list["capo_global_accelerator.types.accelerator.Accele
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Accelerators) -> list:
-    import capo_global_accelerator.types.accelerator
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_global_accelerator.types.accelerator.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> Accelerators:
     import capo_global_accelerator.types.accelerator
 

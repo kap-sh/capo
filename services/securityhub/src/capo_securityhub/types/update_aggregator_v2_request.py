@@ -32,20 +32,3 @@ def serialize_json(value: UpdateAggregatorV2Request) -> dict:
             value["linked_regions"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAggregatorV2Request:
-    out: UpdateAggregatorV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("AggregatorV2Arn") is not None:
-        out["aggregator_v2_arn"] = data["AggregatorV2Arn"]
-    else:
-        out["aggregator_v2_arn"] = ""
-    if data.get("RegionLinkingMode") is not None:
-        out["region_linking_mode"] = data["RegionLinkingMode"]
-    if data.get("LinkedRegions") is not None:
-        import capo_securityhub.types.string_list
-
-        out["linked_regions"] = capo_securityhub.types.string_list.deserialize_json(
-            data["LinkedRegions"]
-        )
-    return out

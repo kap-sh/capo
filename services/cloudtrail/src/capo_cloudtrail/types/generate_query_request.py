@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: GenerateQueryRequest) -> dict:
     )
     out["Prompt"] = value["prompt"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GenerateQueryRequest:
-    out: GenerateQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventDataStores") is not None:
-        import capo_cloudtrail.types.event_data_store_list
-
-        out["event_data_stores"] = (
-            capo_cloudtrail.types.event_data_store_list.deserialize_aws_json_1_1(
-                data["EventDataStores"]
-            )
-        )
-    else:
-        out["event_data_stores"] = []
-    if data.get("Prompt") is not None:
-        out["prompt"] = data["Prompt"]
-    else:
-        out["prompt"] = ""
-    return out

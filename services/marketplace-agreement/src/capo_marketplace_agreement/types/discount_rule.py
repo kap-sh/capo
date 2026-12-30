@@ -26,32 +26,6 @@ class DiscountRule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DiscountRule) -> dict:
-    out: dict = {}
-    import capo_marketplace_agreement.types.discount_applies_to
-
-    out["appliesTo"] = (
-        capo_marketplace_agreement.types.discount_applies_to.serialize_aws_json_1_0(
-            value["applies_to"]
-        )
-    )
-    import capo_marketplace_agreement.types.dimension_discount_list
-
-    out["dimensionDiscounts"] = (
-        capo_marketplace_agreement.types.dimension_discount_list.serialize_aws_json_1_0(
-            value["dimension_discounts"]
-        )
-    )
-    import capo_marketplace_agreement.types.price_protection
-
-    out["priceProtection"] = (
-        capo_marketplace_agreement.types.price_protection.serialize_aws_json_1_0(
-            value["price_protection"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DiscountRule:
     out: DiscountRule = {}  # type: ignore[typeddict-item]
     if data.get("appliesTo") is not None:
@@ -92,32 +66,6 @@ def deserialize_aws_json_1_0(data: dict) -> DiscountRule:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DiscountRule) -> dict:
-    out: dict = {}
-    import capo_marketplace_agreement.types.discount_applies_to
-
-    out["appliesTo"] = (
-        capo_marketplace_agreement.types.discount_applies_to.serialize_cbor(
-            value["applies_to"]
-        )
-    )
-    import capo_marketplace_agreement.types.dimension_discount_list
-
-    out["dimensionDiscounts"] = (
-        capo_marketplace_agreement.types.dimension_discount_list.serialize_cbor(
-            value["dimension_discounts"]
-        )
-    )
-    import capo_marketplace_agreement.types.price_protection
-
-    out["priceProtection"] = (
-        capo_marketplace_agreement.types.price_protection.serialize_cbor(
-            value["price_protection"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DiscountRule:
     out: DiscountRule = {}  # type: ignore[typeddict-item]
     if data.get("appliesTo") is not None:

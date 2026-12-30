@@ -22,16 +22,3 @@ class DetachSecurityProfileRequest(TypedDict, closed=True):
 def serialize_json(value: DetachSecurityProfileRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DetachSecurityProfileRequest:
-    out: DetachSecurityProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("securityProfileName") is not None:
-        out["security_profile_name"] = data["securityProfileName"]
-    else:
-        out["security_profile_name"] = ""
-    if data.get("securityProfileTargetArn") is not None:
-        out["security_profile_target_arn"] = data["securityProfileTargetArn"]
-    else:
-        out["security_profile_target_arn"] = ""
-    return out

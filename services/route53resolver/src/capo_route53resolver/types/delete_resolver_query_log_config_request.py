@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteResolverQueryLogConfigRequest) -> dict:
     out: dict = {}
     out["ResolverQueryLogConfigId"] = value["resolver_query_log_config_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteResolverQueryLogConfigRequest:
-    out: DeleteResolverQueryLogConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResolverQueryLogConfigId") is not None:
-        out["resolver_query_log_config_id"] = data["ResolverQueryLogConfigId"]
-    else:
-        out["resolver_query_log_config_id"] = ""
-    return out

@@ -36,24 +36,3 @@ def serialize_aws_json_1_0(value: CreateFleetRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateFleetRequest:
-    out: CreateFleetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("fleetId") is not None:
-        out["fleet_id"] = data["fleetId"]
-    else:
-        out["fleet_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("signalCatalogArn") is not None:
-        out["signal_catalog_arn"] = data["signalCatalogArn"]
-    else:
-        out["signal_catalog_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_iotfleetwise.types.tag_list
-
-        out["tags"] = capo_iotfleetwise.types.tag_list.deserialize_aws_json_1_0(
-            data["tags"]
-        )
-    return out

@@ -28,29 +28,6 @@ class InputDeviceNetworkSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDeviceNetworkSettings) -> dict:
-    out: dict = {}
-    if "dns_addresses" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["dnsAddresses"] = capo_medialive.types.__list_of__string.serialize_json(
-            value["dns_addresses"]
-        )
-    if "gateway" in value:
-        out["gateway"] = value["gateway"]
-    if "ip_address" in value:
-        out["ipAddress"] = value["ip_address"]
-    if "ip_scheme" in value:
-        import capo_medialive.types.input_device_ip_scheme
-
-        out["ipScheme"] = capo_medialive.types.input_device_ip_scheme.serialize_json(
-            value["ip_scheme"]
-        )
-    if "subnet_mask" in value:
-        out["subnetMask"] = value["subnet_mask"]
-    return out
-
-
 def deserialize_json(data: dict) -> InputDeviceNetworkSettings:
     out: InputDeviceNetworkSettings = {}  # type: ignore[typeddict-item]
     if data.get("dnsAddresses") is not None:

@@ -24,9 +24,5 @@ ColorPrimaries: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColorPrimaries) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ColorPrimaries:
     return cast(ColorPrimaries, data)

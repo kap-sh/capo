@@ -39,27 +39,6 @@ def serialize_aws_json_1_1(value: AdminConfirmSignUpRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdminConfirmSignUpRequest:
-    out: AdminConfirmSignUpRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("ClientMetadata") is not None:
-        import capo_cognito_identity_provider.types.client_metadata_type
-
-        out["client_metadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.deserialize_aws_json_1_1(
-                data["ClientMetadata"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AdminConfirmSignUpRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:

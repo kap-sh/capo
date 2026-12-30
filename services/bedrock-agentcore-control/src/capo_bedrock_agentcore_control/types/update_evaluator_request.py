@@ -66,37 +66,6 @@ def serialize_json(value: UpdateEvaluatorRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateEvaluatorRequest:
-    out: UpdateEvaluatorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("evaluatorId") is not None:
-        out["evaluator_id"] = data["evaluatorId"]
-    else:
-        out["evaluator_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("evaluatorConfig") is not None:
-        import capo_bedrock_agentcore_control.types.evaluator_config
-
-        out["evaluator_config"] = (
-            capo_bedrock_agentcore_control.types.evaluator_config.deserialize_json(
-                data["evaluatorConfig"]
-            )
-        )
-    if data.get("level") is not None:
-        import capo_bedrock_agentcore_control.types.evaluator_level
-
-        out["level"] = (
-            capo_bedrock_agentcore_control.types.evaluator_level.deserialize_json(
-                data["level"]
-            )
-        )
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    return out
-
-
 def redact_sensitive(value: UpdateEvaluatorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

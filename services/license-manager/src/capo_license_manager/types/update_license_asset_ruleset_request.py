@@ -46,30 +46,3 @@ def serialize_aws_json_1_1(value: UpdateLicenseAssetRulesetRequest) -> dict:
     out["LicenseAssetRulesetArn"] = value["license_asset_ruleset_arn"]
     out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateLicenseAssetRulesetRequest:
-    out: UpdateLicenseAssetRulesetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Rules") is not None:
-        import capo_license_manager.types.license_asset_rule_list
-
-        out["rules"] = (
-            capo_license_manager.types.license_asset_rule_list.deserialize_aws_json_1_1(
-                data["Rules"]
-            )
-        )
-    else:
-        out["rules"] = []
-    if data.get("LicenseAssetRulesetArn") is not None:
-        out["license_asset_ruleset_arn"] = data["LicenseAssetRulesetArn"]
-    else:
-        out["license_asset_ruleset_arn"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    return out

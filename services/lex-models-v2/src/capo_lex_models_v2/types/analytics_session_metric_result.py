@@ -26,37 +26,6 @@ class AnalyticsSessionMetricResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsSessionMetricResult) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_lex_models_v2.types.analytics_session_metric_name
-
-        out["name"] = (
-            capo_lex_models_v2.types.analytics_session_metric_name.serialize_json(
-                value["name"]
-            )
-        )
-    if "statistic" in value:
-        import capo_lex_models_v2.types.analytics_metric_statistic
-
-        out["statistic"] = (
-            capo_lex_models_v2.types.analytics_metric_statistic.serialize_json(
-                value["statistic"]
-            )
-        )
-    if "value" in value:
-        out["value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AnalyticsSessionMetricResult:
     out: AnalyticsSessionMetricResult = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

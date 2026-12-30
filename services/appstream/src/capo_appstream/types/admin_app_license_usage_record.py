@@ -32,37 +32,6 @@ class AdminAppLicenseUsageRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminAppLicenseUsageRecord) -> dict:
-    out: dict = {}
-    if "user_arn" in value:
-        out["UserArn"] = value["user_arn"]
-    if "billing_period" in value:
-        out["BillingPeriod"] = value["billing_period"]
-    if "owner_aws_account_id" in value:
-        out["OwnerAWSAccountId"] = value["owner_aws_account_id"]
-    if "subscription_first_used_date" in value:
-        import capo_appstream.types.timestamp
-
-        out["SubscriptionFirstUsedDate"] = (
-            capo_appstream.types.timestamp.serialize_aws_json_1_1(
-                value["subscription_first_used_date"]
-            )
-        )
-    if "subscription_last_used_date" in value:
-        import capo_appstream.types.timestamp
-
-        out["SubscriptionLastUsedDate"] = (
-            capo_appstream.types.timestamp.serialize_aws_json_1_1(
-                value["subscription_last_used_date"]
-            )
-        )
-    if "license_type" in value:
-        out["LicenseType"] = value["license_type"]
-    if "user_id" in value:
-        out["UserId"] = value["user_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AdminAppLicenseUsageRecord:
     out: AdminAppLicenseUsageRecord = {}  # type: ignore[typeddict-item]
     if data.get("UserArn") is not None:
@@ -95,35 +64,6 @@ def deserialize_aws_json_1_1(data: dict) -> AdminAppLicenseUsageRecord:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AdminAppLicenseUsageRecord) -> dict:
-    out: dict = {}
-    if "user_arn" in value:
-        out["UserArn"] = value["user_arn"]
-    if "billing_period" in value:
-        out["BillingPeriod"] = value["billing_period"]
-    if "owner_aws_account_id" in value:
-        out["OwnerAWSAccountId"] = value["owner_aws_account_id"]
-    if "subscription_first_used_date" in value:
-        import capo_appstream.types.timestamp
-
-        out["SubscriptionFirstUsedDate"] = (
-            capo_appstream.types.timestamp.serialize_cbor(
-                value["subscription_first_used_date"]
-            )
-        )
-    if "subscription_last_used_date" in value:
-        import capo_appstream.types.timestamp
-
-        out["SubscriptionLastUsedDate"] = capo_appstream.types.timestamp.serialize_cbor(
-            value["subscription_last_used_date"]
-        )
-    if "license_type" in value:
-        out["LicenseType"] = value["license_type"]
-    if "user_id" in value:
-        out["UserId"] = value["user_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AdminAppLicenseUsageRecord:
     out: AdminAppLicenseUsageRecord = {}  # type: ignore[typeddict-item]
     if data.get("UserArn") is not None:

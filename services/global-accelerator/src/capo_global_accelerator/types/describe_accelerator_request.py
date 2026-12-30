@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeAcceleratorRequest) -> dict:
     out: dict = {}
     out["AcceleratorArn"] = value["accelerator_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeAcceleratorRequest:
-    out: DescribeAcceleratorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AcceleratorArn") is not None:
-        out["accelerator_arn"] = data["AcceleratorArn"]
-    else:
-        out["accelerator_arn"] = ""
-    return out

@@ -34,31 +34,6 @@ class AccountPoolSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountPoolSummary) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["domainId"] = value["domain_id"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "resolution_strategy" in value:
-        import capo_datazone.types.resolution_strategy
-
-        out["resolutionStrategy"] = (
-            capo_datazone.types.resolution_strategy.serialize_json(
-                value["resolution_strategy"]
-            )
-        )
-    if "domain_unit_id" in value:
-        out["domainUnitId"] = value["domain_unit_id"]
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccountPoolSummary:
     out: AccountPoolSummary = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

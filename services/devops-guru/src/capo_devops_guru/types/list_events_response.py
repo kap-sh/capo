@@ -17,16 +17,6 @@ class ListEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEventsResponse) -> dict:
-    out: dict = {}
-    import capo_devops_guru.types.events
-
-    out["Events"] = capo_devops_guru.types.events.serialize_json(value["events"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEventsResponse:
     out: ListEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:

@@ -49,51 +49,6 @@ class DescribeFeaturedResultsSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFeaturedResultsSetResponse) -> dict:
-    out: dict = {}
-    if "featured_results_set_id" in value:
-        out["FeaturedResultsSetId"] = value["featured_results_set_id"]
-    if "featured_results_set_name" in value:
-        out["FeaturedResultsSetName"] = value["featured_results_set_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_kendra.types.featured_results_set_status
-
-        out["Status"] = (
-            capo_kendra.types.featured_results_set_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "query_texts" in value:
-        import capo_kendra.types.query_text_list
-
-        out["QueryTexts"] = capo_kendra.types.query_text_list.serialize_aws_json_1_1(
-            value["query_texts"]
-        )
-    if "featured_documents_with_metadata" in value:
-        import capo_kendra.types.featured_document_with_metadata_list
-
-        out["FeaturedDocumentsWithMetadata"] = (
-            capo_kendra.types.featured_document_with_metadata_list.serialize_aws_json_1_1(
-                value["featured_documents_with_metadata"]
-            )
-        )
-    if "featured_documents_missing" in value:
-        import capo_kendra.types.featured_document_missing_list
-
-        out["FeaturedDocumentsMissing"] = (
-            capo_kendra.types.featured_document_missing_list.serialize_aws_json_1_1(
-                value["featured_documents_missing"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        out["LastUpdatedTimestamp"] = value["last_updated_timestamp"]
-    if "creation_timestamp" in value:
-        out["CreationTimestamp"] = value["creation_timestamp"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeFeaturedResultsSetResponse:
     out: DescribeFeaturedResultsSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("FeaturedResultsSetId") is not None:

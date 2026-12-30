@@ -20,14 +20,6 @@ class CloudHsmInternalException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudHsmInternalException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    out["retryable"] = value.get("retryable", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CloudHsmInternalException_:
     out: CloudHsmInternalException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

@@ -43,37 +43,6 @@ class UICustomizationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UICustomizationType) -> dict:
-    out: dict = {}
-    if "user_pool_id" in value:
-        out["UserPoolId"] = value["user_pool_id"]
-    if "client_id" in value:
-        out["ClientId"] = value["client_id"]
-    if "image_url" in value:
-        out["ImageUrl"] = value["image_url"]
-    if "css" in value:
-        out["CSS"] = value["css"]
-    if "css_version" in value:
-        out["CSSVersion"] = value["css_version"]
-    if "last_modified_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["LastModifiedDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["last_modified_date"]
-            )
-        )
-    if "creation_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["CreationDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["creation_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UICustomizationType:
     out: UICustomizationType = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:

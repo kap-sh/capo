@@ -58,57 +58,6 @@ class TestCase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestCase) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "entry_point" in value:
-        import capo_connect.types.test_case_entry_point
-
-        out["EntryPoint"] = capo_connect.types.test_case_entry_point.serialize_json(
-            value["entry_point"]
-        )
-    if "initialization_data" in value:
-        out["InitializationData"] = value["initialization_data"]
-    if "synthetic_customer_configuration" in value:
-        import capo_connect.types.synthetic_customer_configuration
-
-        out["SyntheticCustomerConfiguration"] = (
-            capo_connect.types.synthetic_customer_configuration.serialize_json(
-                value["synthetic_customer_configuration"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_connect.types.test_case_status
-
-        out["Status"] = capo_connect.types.test_case_status.serialize_json(
-            value["status"]
-        )
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    if "test_case_sha256" in value:
-        out["TestCaseSha256"] = value["test_case_sha256"]
-    return out
-
-
 def deserialize_json(data: dict) -> TestCase:
     out: TestCase = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

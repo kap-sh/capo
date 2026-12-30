@@ -18,17 +18,6 @@ def serialize_cbor(value: MessageList) -> list:
     return out
 
 
-def deserialize_cbor(data: list) -> MessageList:
-    import capo_context.types.message
-
-    out: MessageList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_context.types.message.deserialize_cbor(item))
-    return out
-
-
 def redact_sensitive(value: MessageList) -> list[Any]:
     import capo_context.types.message
 

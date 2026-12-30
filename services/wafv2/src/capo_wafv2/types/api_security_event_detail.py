@@ -33,43 +33,6 @@ class ApiSecurityEventDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApiSecurityEventDetail) -> dict:
-    out: dict = {}
-    if "label" in value:
-        out["Label"] = value["label"]
-    if "category" in value:
-        out["Category"] = value["category"]
-    if "confidence" in value:
-        import capo_wafv2.types.confidence
-
-        out["Confidence"] = capo_wafv2.types.confidence.serialize_aws_json_1_1(
-            value["confidence"]
-        )
-    if "api_patterns" in value:
-        import capo_wafv2.types.api_pattern_list
-
-        out["ApiPatterns"] = capo_wafv2.types.api_pattern_list.serialize_aws_json_1_1(
-            value["api_patterns"]
-        )
-    if "event_actors" in value:
-        import capo_wafv2.types.event_actor_reference_list
-
-        out["EventActors"] = (
-            capo_wafv2.types.event_actor_reference_list.serialize_aws_json_1_1(
-                value["event_actors"]
-            )
-        )
-    if "timeline" in value:
-        import capo_wafv2.types.event_timeline_entry_list
-
-        out["Timeline"] = (
-            capo_wafv2.types.event_timeline_entry_list.serialize_aws_json_1_1(
-                value["timeline"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ApiSecurityEventDetail:
     out: ApiSecurityEventDetail = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:

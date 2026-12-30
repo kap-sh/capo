@@ -36,47 +36,6 @@ class CloudFormationTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudFormationTarget) -> dict:
-    out: dict = {}
-    if "deployment_id" in value:
-        out["deploymentId"] = value["deployment_id"]
-    if "target_id" in value:
-        out["targetId"] = value["target_id"]
-    if "last_updated_at" in value:
-        import capo_codedeploy.types.time
-
-        out["lastUpdatedAt"] = capo_codedeploy.types.time.serialize_aws_json_1_1(
-            value["last_updated_at"]
-        )
-    if "lifecycle_events" in value:
-        import capo_codedeploy.types.lifecycle_event_list
-
-        out["lifecycleEvents"] = (
-            capo_codedeploy.types.lifecycle_event_list.serialize_aws_json_1_1(
-                value["lifecycle_events"]
-            )
-        )
-    if "status" in value:
-        import capo_codedeploy.types.target_status
-
-        out["status"] = capo_codedeploy.types.target_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    out["targetVersionWeight"] = (
-        "NaN"
-        if value.get("target_version_weight", 0)
-        != value.get("target_version_weight", 0)
-        else "Infinity"
-        if value.get("target_version_weight", 0) == float("inf")
-        else "-Infinity"
-        if value.get("target_version_weight", 0) == float("-inf")
-        else value.get("target_version_weight", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CloudFormationTarget:
     out: CloudFormationTarget = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
@@ -113,38 +72,6 @@ def deserialize_aws_json_1_1(data: dict) -> CloudFormationTarget:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CloudFormationTarget) -> dict:
-    out: dict = {}
-    if "deployment_id" in value:
-        out["deploymentId"] = value["deployment_id"]
-    if "target_id" in value:
-        out["targetId"] = value["target_id"]
-    if "last_updated_at" in value:
-        import capo_codedeploy.types.time
-
-        out["lastUpdatedAt"] = capo_codedeploy.types.time.serialize_cbor(
-            value["last_updated_at"]
-        )
-    if "lifecycle_events" in value:
-        import capo_codedeploy.types.lifecycle_event_list
-
-        out["lifecycleEvents"] = (
-            capo_codedeploy.types.lifecycle_event_list.serialize_cbor(
-                value["lifecycle_events"]
-            )
-        )
-    if "status" in value:
-        import capo_codedeploy.types.target_status
-
-        out["status"] = capo_codedeploy.types.target_status.serialize_cbor(
-            value["status"]
-        )
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    out["targetVersionWeight"] = value.get("target_version_weight", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> CloudFormationTarget:
     out: CloudFormationTarget = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:

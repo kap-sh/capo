@@ -43,50 +43,6 @@ class JobDetailsEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobDetailsEntity) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    if "job_attachment_settings" in value:
-        import capo_deadline.types.job_details_job_attachment_settings
-
-        out["jobAttachmentSettings"] = (
-            capo_deadline.types.job_details_job_attachment_settings.serialize_json(
-                value["job_attachment_settings"]
-            )
-        )
-    if "job_run_as_user" in value:
-        import capo_deadline.types.job_run_as_user
-
-        out["jobRunAsUser"] = capo_deadline.types.job_run_as_user.serialize_json(
-            value["job_run_as_user"]
-        )
-    out["logGroupName"] = value["log_group_name"]
-    if "queue_role_arn" in value:
-        out["queueRoleArn"] = value["queue_role_arn"]
-    if "parameters" in value:
-        import capo_deadline.types.job_parameters
-
-        out["parameters"] = capo_deadline.types.job_parameters.serialize_json(
-            value["parameters"]
-        )
-    out["schemaVersion"] = value["schema_version"]
-    if "extensions" in value:
-        import capo_deadline.types.openjd_extension_name_list
-
-        out["extensions"] = (
-            capo_deadline.types.openjd_extension_name_list.serialize_json(
-                value["extensions"]
-            )
-        )
-    if "path_mapping_rules" in value:
-        import capo_deadline.types.path_mapping_rules
-
-        out["pathMappingRules"] = capo_deadline.types.path_mapping_rules.serialize_json(
-            value["path_mapping_rules"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> JobDetailsEntity:
     out: JobDetailsEntity = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

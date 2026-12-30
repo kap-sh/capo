@@ -15,19 +15,6 @@ class FailureModeFindingResolutionRateDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailureModeFindingResolutionRateDetails) -> dict:
-    out: dict = {}
-    if "resolved_finding_count" in value:
-        out["resolvedFindingCount"] = value["resolved_finding_count"]
-    if "total_resolution_days" in value:
-        out["totalResolutionDays"] = value["total_resolution_days"]
-    if "open_finding_count" in value:
-        out["openFindingCount"] = value["open_finding_count"]
-    if "total_open_days" in value:
-        out["totalOpenDays"] = value["total_open_days"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailureModeFindingResolutionRateDetails:
     out: FailureModeFindingResolutionRateDetails = {}  # type: ignore[typeddict-item]
     if data.get("resolvedFindingCount") is not None:

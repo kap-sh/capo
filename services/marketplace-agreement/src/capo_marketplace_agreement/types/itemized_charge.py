@@ -29,21 +29,6 @@ class ItemizedCharge(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ItemizedCharge) -> dict:
-    out: dict = {}
-    if "dimension_key" in value:
-        out["dimensionKey"] = value["dimension_key"]
-    if "new_quantity" in value:
-        out["newQuantity"] = value["new_quantity"]
-    if "old_quantity" in value:
-        out["oldQuantity"] = value["old_quantity"]
-    if "charge_reference" in value:
-        out["chargeReference"] = value["charge_reference"]
-    if "incremental_charge_amount" in value:
-        out["incrementalChargeAmount"] = value["incremental_charge_amount"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ItemizedCharge:
     out: ItemizedCharge = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:
@@ -60,21 +45,6 @@ def deserialize_aws_json_1_0(data: dict) -> ItemizedCharge:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ItemizedCharge) -> dict:
-    out: dict = {}
-    if "dimension_key" in value:
-        out["dimensionKey"] = value["dimension_key"]
-    if "new_quantity" in value:
-        out["newQuantity"] = value["new_quantity"]
-    if "old_quantity" in value:
-        out["oldQuantity"] = value["old_quantity"]
-    if "charge_reference" in value:
-        out["chargeReference"] = value["charge_reference"]
-    if "incremental_charge_amount" in value:
-        out["incrementalChargeAmount"] = value["incremental_charge_amount"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ItemizedCharge:
     out: ItemizedCharge = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:

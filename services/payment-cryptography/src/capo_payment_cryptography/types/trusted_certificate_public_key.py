@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_payment_cryptography.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_payment_cryptography.types.certificate_type
     import capo_payment_cryptography.types.key_arn_or_key_alias_type
@@ -39,31 +37,4 @@ def serialize_aws_json_1_0(value: TrustedCertificatePublicKey) -> dict:
     out["CertificateAuthorityPublicKeyIdentifier"] = value[
         "certificate_authority_public_key_identifier"
     ]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TrustedCertificatePublicKey:
-    out: TrustedCertificatePublicKey = {}  # type: ignore[typeddict-item]
-    if data.get("KeyAttributes") is not None:
-        import capo_payment_cryptography.types.key_attributes
-
-        out["key_attributes"] = (
-            capo_payment_cryptography.types.key_attributes.deserialize_aws_json_1_0(
-                data["KeyAttributes"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "TrustedCertificatePublicKey.key_attributes required"
-        )
-    if data.get("PublicKeyCertificate") is not None:
-        out["public_key_certificate"] = data["PublicKeyCertificate"]
-    else:
-        out["public_key_certificate"] = ""
-    if data.get("CertificateAuthorityPublicKeyIdentifier") is not None:
-        out["certificate_authority_public_key_identifier"] = data[
-            "CertificateAuthorityPublicKeyIdentifier"
-        ]
-    else:
-        out["certificate_authority_public_key_identifier"] = ""
     return out

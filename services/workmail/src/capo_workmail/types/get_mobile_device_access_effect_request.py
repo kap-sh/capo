@@ -42,20 +42,3 @@ def serialize_aws_json_1_1(value: GetMobileDeviceAccessEffectRequest) -> dict:
     if "device_user_agent" in value:
         out["DeviceUserAgent"] = value["device_user_agent"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetMobileDeviceAccessEffectRequest:
-    out: GetMobileDeviceAccessEffectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("DeviceType") is not None:
-        out["device_type"] = data["DeviceType"]
-    if data.get("DeviceModel") is not None:
-        out["device_model"] = data["DeviceModel"]
-    if data.get("DeviceOperatingSystem") is not None:
-        out["device_operating_system"] = data["DeviceOperatingSystem"]
-    if data.get("DeviceUserAgent") is not None:
-        out["device_user_agent"] = data["DeviceUserAgent"]
-    return out

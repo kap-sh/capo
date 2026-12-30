@@ -22,16 +22,3 @@ class DescribeExecutionInput(TypedDict, closed=True):
 def serialize_json(value: DescribeExecutionInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeExecutionInput:
-    out: DescribeExecutionInput = {}  # type: ignore[typeddict-item]
-    if data.get("taskId") is not None:
-        out["task_id"] = data["taskId"]
-    else:
-        out["task_id"] = ""
-    if data.get("managedDeviceId") is not None:
-        out["managed_device_id"] = data["managedDeviceId"]
-    else:
-        out["managed_device_id"] = ""
-    return out

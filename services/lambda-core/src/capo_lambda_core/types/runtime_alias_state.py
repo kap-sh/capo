@@ -13,9 +13,5 @@ RuntimeAliasState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeAliasState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RuntimeAliasState:
     return cast(RuntimeAliasState, data)

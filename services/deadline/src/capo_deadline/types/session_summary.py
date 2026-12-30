@@ -42,46 +42,6 @@ class SessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionSummary) -> dict:
-    out: dict = {}
-    out["sessionId"] = value["session_id"]
-    out["fleetId"] = value["fleet_id"]
-    out["workerId"] = value["worker_id"]
-    import capo_deadline.types.started_at
-
-    out["startedAt"] = capo_deadline.types.started_at.serialize_json(
-        value["started_at"]
-    )
-    import capo_deadline.types.session_lifecycle_status
-
-    out["lifecycleStatus"] = (
-        capo_deadline.types.session_lifecycle_status.serialize_json(
-            value["lifecycle_status"]
-        )
-    )
-    if "ended_at" in value:
-        import capo_deadline.types.ended_at
-
-        out["endedAt"] = capo_deadline.types.ended_at.serialize_json(value["ended_at"])
-    if "target_lifecycle_status" in value:
-        import capo_deadline.types.session_lifecycle_target_status
-
-        out["targetLifecycleStatus"] = (
-            capo_deadline.types.session_lifecycle_target_status.serialize_json(
-                value["target_lifecycle_status"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_deadline.types.updated_at
-
-        out["updatedAt"] = capo_deadline.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> SessionSummary:
     out: SessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

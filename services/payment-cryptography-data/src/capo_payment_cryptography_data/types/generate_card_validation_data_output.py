@@ -24,14 +24,6 @@ class GenerateCardValidationDataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateCardValidationDataOutput) -> dict:
-    out: dict = {}
-    out["KeyArn"] = value["key_arn"]
-    out["KeyCheckValue"] = value["key_check_value"]
-    out["ValidationData"] = value["validation_data"]
-    return out
-
-
 def deserialize_json(data: dict) -> GenerateCardValidationDataOutput:
     out: GenerateCardValidationDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:

@@ -86,53 +86,6 @@ def serialize_json(value: SearchNearbyRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SearchNearbyRequest:
-    out: SearchNearbyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueryPosition") is not None:
-        import capo_geo_places.types.position
-
-        out["query_position"] = capo_geo_places.types.position.deserialize_json(
-            data["QueryPosition"]
-        )
-    else:
-        out["query_position"] = []
-    if data.get("QueryRadius") is not None:
-        out["query_radius"] = data["QueryRadius"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Filter") is not None:
-        import capo_geo_places.types.search_nearby_filter
-
-        out["filter"] = capo_geo_places.types.search_nearby_filter.deserialize_json(
-            data["Filter"]
-        )
-    if data.get("AdditionalFeatures") is not None:
-        import capo_geo_places.types.search_nearby_additional_feature_list
-
-        out["additional_features"] = (
-            capo_geo_places.types.search_nearby_additional_feature_list.deserialize_json(
-                data["AdditionalFeatures"]
-            )
-        )
-    if data.get("Language") is not None:
-        out["language"] = data["Language"]
-    if data.get("PoliticalView") is not None:
-        out["political_view"] = data["PoliticalView"]
-    if data.get("IntendedUse") is not None:
-        import capo_geo_places.types.search_nearby_intended_use
-
-        out["intended_use"] = (
-            capo_geo_places.types.search_nearby_intended_use.deserialize_json(
-                data["IntendedUse"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    return out
-
-
 def redact_sensitive(value: SearchNearbyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_position" in value:

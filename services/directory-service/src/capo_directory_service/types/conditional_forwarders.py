@@ -11,19 +11,6 @@ ConditionalForwarders: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConditionalForwarders) -> list:
-    import capo_directory_service.types.conditional_forwarder
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_directory_service.types.conditional_forwarder.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ConditionalForwarders:
     import capo_directory_service.types.conditional_forwarder
 
@@ -40,17 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> ConditionalForwarders:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConditionalForwarders) -> list:
-    import capo_directory_service.types.conditional_forwarder
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_directory_service.types.conditional_forwarder.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> ConditionalForwarders:
     import capo_directory_service.types.conditional_forwarder
 

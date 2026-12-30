@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.capacity_block_instance_type_preference_set
@@ -105,64 +103,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}InstanceTypePreference",
         )
-
-
-def deserialize_ec2_query(el: Element) -> DescribeCapacityBlockOfferingsRequest:
-    out: DescribeCapacityBlockOfferingsRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_instance_type = el.find("InstanceType")
-    if child_instance_type is not None:
-        out["instance_type"] = str(child_instance_type.text or "")
-    child_instance_count = el.find("InstanceCount")
-    if child_instance_count is not None:
-        out["instance_count"] = int(child_instance_count.text or "")
-    child_start_date_range = el.find("StartDateRange")
-    if child_start_date_range is not None:
-        import capo_ec2.types.millisecond_date_time
-
-        out["start_date_range"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-                child_start_date_range
-            )
-        )
-    child_end_date_range = el.find("EndDateRange")
-    if child_end_date_range is not None:
-        import capo_ec2.types.millisecond_date_time
-
-        out["end_date_range"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-                child_end_date_range
-            )
-        )
-    child_capacity_duration_hours = el.find("CapacityDurationHours")
-    if child_capacity_duration_hours is not None:
-        out["capacity_duration_hours"] = int(child_capacity_duration_hours.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_ultraserver_type = el.find("UltraserverType")
-    if child_ultraserver_type is not None:
-        out["ultraserver_type"] = str(child_ultraserver_type.text or "")
-    child_ultraserver_count = el.find("UltraserverCount")
-    if child_ultraserver_count is not None:
-        out["ultraserver_count"] = int(child_ultraserver_count.text or "")
-    child_all_availability_zones = el.find("AllAvailabilityZones")
-    if child_all_availability_zones is not None:
-        out["all_availability_zones"] = (
-            child_all_availability_zones.text or ""
-        ).lower() == "true"
-    child_instance_type_preferences = el.find("InstanceTypePreference")
-    if child_instance_type_preferences is not None:
-        import capo_ec2.types.capacity_block_instance_type_preference_set
-
-        out["instance_type_preferences"] = (
-            capo_ec2.types.capacity_block_instance_type_preference_set.deserialize_ec2_query(
-                child_instance_type_preferences
-            )
-        )
-    return out

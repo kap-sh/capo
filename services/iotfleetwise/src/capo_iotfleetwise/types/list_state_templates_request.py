@@ -37,20 +37,3 @@ def serialize_aws_json_1_0(value: ListStateTemplatesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListStateTemplatesRequest:
-    out: ListStateTemplatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("listResponseScope") is not None:
-        import capo_iotfleetwise.types.list_response_scope
-
-        out["list_response_scope"] = (
-            capo_iotfleetwise.types.list_response_scope.deserialize_aws_json_1_0(
-                data["listResponseScope"]
-            )
-        )
-    return out

@@ -41,34 +41,6 @@ class Hsm(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Hsm) -> dict:
-    out: dict = {}
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "cluster_id" in value:
-        out["ClusterId"] = value["cluster_id"]
-    if "subnet_id" in value:
-        out["SubnetId"] = value["subnet_id"]
-    if "eni_id" in value:
-        out["EniId"] = value["eni_id"]
-    if "eni_ip" in value:
-        out["EniIp"] = value["eni_ip"]
-    if "eni_ip_v6" in value:
-        out["EniIpV6"] = value["eni_ip_v6"]
-    out["HsmId"] = value["hsm_id"]
-    if "hsm_type" in value:
-        out["HsmType"] = value["hsm_type"]
-    if "state" in value:
-        import capo_cloudhsm_v2.types.hsm_state
-
-        out["State"] = capo_cloudhsm_v2.types.hsm_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "state_message" in value:
-        out["StateMessage"] = value["state_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Hsm:
     out: Hsm = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZone") is not None:
@@ -101,32 +73,6 @@ def deserialize_aws_json_1_1(data: dict) -> Hsm:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Hsm) -> dict:
-    out: dict = {}
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "cluster_id" in value:
-        out["ClusterId"] = value["cluster_id"]
-    if "subnet_id" in value:
-        out["SubnetId"] = value["subnet_id"]
-    if "eni_id" in value:
-        out["EniId"] = value["eni_id"]
-    if "eni_ip" in value:
-        out["EniIp"] = value["eni_ip"]
-    if "eni_ip_v6" in value:
-        out["EniIpV6"] = value["eni_ip_v6"]
-    out["HsmId"] = value["hsm_id"]
-    if "hsm_type" in value:
-        out["HsmType"] = value["hsm_type"]
-    if "state" in value:
-        import capo_cloudhsm_v2.types.hsm_state
-
-        out["State"] = capo_cloudhsm_v2.types.hsm_state.serialize_cbor(value["state"])
-    if "state_message" in value:
-        out["StateMessage"] = value["state_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Hsm:
     out: Hsm = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZone") is not None:

@@ -30,14 +30,3 @@ def serialize_aws_json_1_1(value: ListVolumesInput) -> dict:
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListVolumesInput:
-    out: ListVolumesInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

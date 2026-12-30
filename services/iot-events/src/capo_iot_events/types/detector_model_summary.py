@@ -24,21 +24,6 @@ class DetectorModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectorModelSummary) -> dict:
-    out: dict = {}
-    if "detector_model_name" in value:
-        out["detectorModelName"] = value["detector_model_name"]
-    if "detector_model_description" in value:
-        out["detectorModelDescription"] = value["detector_model_description"]
-    if "creation_time" in value:
-        import capo_iot_events.types.timestamp
-
-        out["creationTime"] = capo_iot_events.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DetectorModelSummary:
     out: DetectorModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("detectorModelName") is not None:

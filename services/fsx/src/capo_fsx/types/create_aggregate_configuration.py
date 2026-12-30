@@ -30,16 +30,3 @@ def serialize_aws_json_1_1(value: CreateAggregateConfiguration) -> dict:
     if "constituents_per_aggregate" in value:
         out["ConstituentsPerAggregate"] = value["constituents_per_aggregate"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateAggregateConfiguration:
-    out: CreateAggregateConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Aggregates") is not None:
-        import capo_fsx.types.aggregates
-
-        out["aggregates"] = capo_fsx.types.aggregates.deserialize_aws_json_1_1(
-            data["Aggregates"]
-        )
-    if data.get("ConstituentsPerAggregate") is not None:
-        out["constituents_per_aggregate"] = data["ConstituentsPerAggregate"]
-    return out

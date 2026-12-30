@@ -16,19 +16,6 @@ class UpdateApplicationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateApplicationResponse) -> dict:
-    out: dict = {}
-    if "application_info" in value:
-        import capo_application_insights.types.application_info
-
-        out["ApplicationInfo"] = (
-            capo_application_insights.types.application_info.serialize_aws_json_1_1(
-                value["application_info"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateApplicationResponse:
     out: UpdateApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationInfo") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateApplicationResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateApplicationResponse) -> dict:
-    out: dict = {}
-    if "application_info" in value:
-        import capo_application_insights.types.application_info
-
-        out["ApplicationInfo"] = (
-            capo_application_insights.types.application_info.serialize_cbor(
-                value["application_info"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateApplicationResponse:
     out: UpdateApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationInfo") is not None:

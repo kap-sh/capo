@@ -16,15 +16,6 @@ class TaskRunManifestPropertiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskRunManifestPropertiesResponse) -> dict:
-    out: dict = {}
-    if "output_manifest_path" in value:
-        out["outputManifestPath"] = value["output_manifest_path"]
-    if "output_manifest_hash" in value:
-        out["outputManifestHash"] = value["output_manifest_hash"]
-    return out
-
-
 def deserialize_json(data: dict) -> TaskRunManifestPropertiesResponse:
     out: TaskRunManifestPropertiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("outputManifestPath") is not None:

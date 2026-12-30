@@ -23,26 +23,6 @@ class SampleSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleSession) -> dict:
-    out: dict = {}
-    out["sessionId"] = value["session_id"]
-    if "last_seen_at" in value:
-        import capo_bedrock_agentcore._protocol.serialize
-
-        out["lastSeenAt"] = capo_bedrock_agentcore._protocol.serialize.fmt_date_time(
-            value["last_seen_at"]
-        )
-    if "findings" in value:
-        import capo_bedrock_agentcore.types.session_finding_list
-
-        out["findings"] = (
-            capo_bedrock_agentcore.types.session_finding_list.serialize_json(
-                value["findings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SampleSession:
     out: SampleSession = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

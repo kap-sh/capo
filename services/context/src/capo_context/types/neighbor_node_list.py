@@ -9,15 +9,6 @@ NeighborNodeList: TypeAlias = list["capo_context.types.neighbor_node.NeighborNod
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NeighborNodeList) -> list:
-    import capo_context.types.neighbor_node
-
-    out: list = []
-    for item in value:
-        out.append(capo_context.types.neighbor_node.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> NeighborNodeList:
     import capo_context.types.neighbor_node
 

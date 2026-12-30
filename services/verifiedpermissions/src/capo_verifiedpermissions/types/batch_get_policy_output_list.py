@@ -11,19 +11,6 @@ BatchGetPolicyOutputList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetPolicyOutputList) -> list:
-    import capo_verifiedpermissions.types.batch_get_policy_output_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_verifiedpermissions.types.batch_get_policy_output_item.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> BatchGetPolicyOutputList:
     import capo_verifiedpermissions.types.batch_get_policy_output_item
 

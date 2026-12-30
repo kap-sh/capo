@@ -20,12 +20,3 @@ class ListCertificateProvidersRequest(TypedDict, closed=True):
 def serialize_json(value: ListCertificateProvidersRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListCertificateProvidersRequest:
-    out: ListCertificateProvidersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("ascendingOrder") is not None:
-        out["ascending_order"] = data["ascendingOrder"]
-    return out

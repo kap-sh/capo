@@ -9,15 +9,6 @@ ActivatedRules: TypeAlias = list["capo_waf_regional.types.activated_rule.Activat
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActivatedRules) -> list:
-    import capo_waf_regional.types.activated_rule
-
-    out: list = []
-    for item in value:
-        out.append(capo_waf_regional.types.activated_rule.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ActivatedRules:
     import capo_waf_regional.types.activated_rule
 

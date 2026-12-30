@@ -27,24 +27,6 @@ class DescribeEntitledImagesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEntitledImagesResponse) -> dict:
-    out: dict = {}
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "registry_alias" in value:
-        out["registryAlias"] = value["registry_alias"]
-    import capo_ecr_public.types.entitled_image_detail_list
-
-    out["imageDetails"] = (
-        capo_ecr_public.types.entitled_image_detail_list.serialize_aws_json_1_1(
-            value["image_details"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEntitledImagesResponse:
     out: DescribeEntitledImagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:

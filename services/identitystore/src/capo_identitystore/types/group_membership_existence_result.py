@@ -20,20 +20,6 @@ class GroupMembershipExistenceResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GroupMembershipExistenceResult) -> dict:
-    out: dict = {}
-    if "group_id" in value:
-        out["GroupId"] = value["group_id"]
-    if "member_id" in value:
-        import capo_identitystore.types.member_id
-
-        out["MemberId"] = capo_identitystore.types.member_id.serialize_aws_json_1_1(
-            value["member_id"]
-        )
-    out["MembershipExists"] = value.get("membership_exists", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GroupMembershipExistenceResult:
     out: GroupMembershipExistenceResult = {}  # type: ignore[typeddict-item]
     if data.get("GroupId") is not None:

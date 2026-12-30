@@ -19,21 +19,6 @@ class ListAccountAssignmentDeletionStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAccountAssignmentDeletionStatusResponse) -> dict:
-    out: dict = {}
-    if "account_assignments_deletion_status" in value:
-        import capo_sso_admin.types.account_assignment_operation_status_list
-
-        out["AccountAssignmentsDeletionStatus"] = (
-            capo_sso_admin.types.account_assignment_operation_status_list.serialize_aws_json_1_1(
-                value["account_assignments_deletion_status"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAccountAssignmentDeletionStatusResponse:
     out: ListAccountAssignmentDeletionStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountAssignmentsDeletionStatus") is not None:

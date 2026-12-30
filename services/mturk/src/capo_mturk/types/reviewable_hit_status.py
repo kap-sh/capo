@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.mturk#ReviewableHITStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ReviewableHITStatus: TypeAlias = Literal[
     "Reviewable",
@@ -11,7 +11,3 @@ ReviewableHITStatus: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ReviewableHITStatus) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ReviewableHITStatus:
-    return cast(ReviewableHITStatus, data)

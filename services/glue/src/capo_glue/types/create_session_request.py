@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.connections_list
     import capo_glue.types.description_string
@@ -125,72 +123,5 @@ def serialize_aws_json_1_1(value: CreateSessionRequest) -> dict:
 
         out["SessionType"] = capo_glue.types.session_type.serialize_aws_json_1_1(
             value["session_type"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateSessionRequest:
-    out: CreateSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Role") is not None:
-        out["role"] = data["Role"]
-    else:
-        out["role"] = ""
-    if data.get("Command") is not None:
-        import capo_glue.types.session_command
-
-        out["command"] = capo_glue.types.session_command.deserialize_aws_json_1_1(
-            data["Command"]
-        )
-    else:
-        raise DeserializationError("CreateSessionRequest.command required")
-    if data.get("Timeout") is not None:
-        out["timeout"] = data["Timeout"]
-    if data.get("IdleTimeout") is not None:
-        out["idle_timeout"] = data["IdleTimeout"]
-    if data.get("DefaultArguments") is not None:
-        import capo_glue.types.orchestration_arguments_map
-
-        out["default_arguments"] = (
-            capo_glue.types.orchestration_arguments_map.deserialize_aws_json_1_1(
-                data["DefaultArguments"]
-            )
-        )
-    if data.get("Connections") is not None:
-        import capo_glue.types.connections_list
-
-        out["connections"] = capo_glue.types.connections_list.deserialize_aws_json_1_1(
-            data["Connections"]
-        )
-    if data.get("MaxCapacity") is not None:
-        out["max_capacity"] = float(data["MaxCapacity"])
-    if data.get("NumberOfWorkers") is not None:
-        out["number_of_workers"] = data["NumberOfWorkers"]
-    if data.get("WorkerType") is not None:
-        import capo_glue.types.worker_type
-
-        out["worker_type"] = capo_glue.types.worker_type.deserialize_aws_json_1_1(
-            data["WorkerType"]
-        )
-    if data.get("SecurityConfiguration") is not None:
-        out["security_configuration"] = data["SecurityConfiguration"]
-    if data.get("GlueVersion") is not None:
-        out["glue_version"] = data["GlueVersion"]
-    if data.get("Tags") is not None:
-        import capo_glue.types.tags_map
-
-        out["tags"] = capo_glue.types.tags_map.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("RequestOrigin") is not None:
-        out["request_origin"] = data["RequestOrigin"]
-    if data.get("SessionType") is not None:
-        import capo_glue.types.session_type
-
-        out["session_type"] = capo_glue.types.session_type.deserialize_aws_json_1_1(
-            data["SessionType"]
         )
     return out

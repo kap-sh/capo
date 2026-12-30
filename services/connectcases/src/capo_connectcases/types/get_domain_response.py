@@ -29,24 +29,6 @@ class GetDomainResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDomainResponse) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["domainArn"] = value["domain_arn"]
-    out["name"] = value["name"]
-    import capo_connectcases.types.created_time
-
-    out["createdTime"] = capo_connectcases.types.created_time.serialize_json(
-        value["created_time"]
-    )
-    out["domainStatus"] = value["domain_status"]
-    if "tags" in value:
-        import capo_connectcases.types.tags
-
-        out["tags"] = capo_connectcases.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetDomainResponse:
     out: GetDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

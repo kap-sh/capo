@@ -18,18 +18,6 @@ class GetEnvironmentTemplateVersionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEnvironmentTemplateVersionOutput) -> dict:
-    out: dict = {}
-    import capo_proton.types.environment_template_version
-
-    out["environmentTemplateVersion"] = (
-        capo_proton.types.environment_template_version.serialize_aws_json_1_0(
-            value["environment_template_version"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetEnvironmentTemplateVersionOutput:
     out: GetEnvironmentTemplateVersionOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentTemplateVersion") is not None:

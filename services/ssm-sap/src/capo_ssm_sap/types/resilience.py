@@ -26,33 +26,6 @@ class Resilience(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resilience) -> dict:
-    out: dict = {}
-    if "hsr_tier" in value:
-        out["HsrTier"] = value["hsr_tier"]
-    if "hsr_replication_mode" in value:
-        import capo_ssm_sap.types.replication_mode
-
-        out["HsrReplicationMode"] = capo_ssm_sap.types.replication_mode.serialize_json(
-            value["hsr_replication_mode"]
-        )
-    if "hsr_operation_mode" in value:
-        import capo_ssm_sap.types.operation_mode
-
-        out["HsrOperationMode"] = capo_ssm_sap.types.operation_mode.serialize_json(
-            value["hsr_operation_mode"]
-        )
-    if "cluster_status" in value:
-        import capo_ssm_sap.types.cluster_status
-
-        out["ClusterStatus"] = capo_ssm_sap.types.cluster_status.serialize_json(
-            value["cluster_status"]
-        )
-    if "enqueue_replication" in value:
-        out["EnqueueReplication"] = value["enqueue_replication"]
-    return out
-
-
 def deserialize_json(data: dict) -> Resilience:
     out: Resilience = {}  # type: ignore[typeddict-item]
     if data.get("HsrTier") is not None:

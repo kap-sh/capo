@@ -55,38 +55,3 @@ def serialize_aws_json_1_1(
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> GetAggregateComplianceDetailsByConfigRuleRequest:
-    out: GetAggregateComplianceDetailsByConfigRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationAggregatorName") is not None:
-        out["configuration_aggregator_name"] = data["ConfigurationAggregatorName"]
-    else:
-        out["configuration_aggregator_name"] = ""
-    if data.get("ConfigRuleName") is not None:
-        out["config_rule_name"] = data["ConfigRuleName"]
-    else:
-        out["config_rule_name"] = ""
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("AwsRegion") is not None:
-        out["aws_region"] = data["AwsRegion"]
-    else:
-        out["aws_region"] = ""
-    if data.get("ComplianceType") is not None:
-        import capo_config_service.types.compliance_type
-
-        out["compliance_type"] = (
-            capo_config_service.types.compliance_type.deserialize_aws_json_1_1(
-                data["ComplianceType"]
-            )
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

@@ -36,24 +36,3 @@ def serialize_json(value: PutVectorBucketDefaultIndexModeInput) -> dict:
         value["default_index_mode"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutVectorBucketDefaultIndexModeInput:
-    out: PutVectorBucketDefaultIndexModeInput = {}  # type: ignore[typeddict-item]
-    if data.get("vectorBucketName") is not None:
-        out["vector_bucket_name"] = data["vectorBucketName"]
-    if data.get("vectorBucketArn") is not None:
-        out["vector_bucket_arn"] = data["vectorBucketArn"]
-    if data.get("defaultIndexMode") is not None:
-        import capo_s3vectors.types.index_mode
-
-        out["default_index_mode"] = capo_s3vectors.types.index_mode.deserialize_json(
-            data["defaultIndexMode"]
-        )
-    else:
-        import typing
-
-        out["default_index_mode"] = typing.cast(
-            "capo_s3vectors.types.index_mode.IndexMode", ""
-        )
-    return out

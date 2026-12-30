@@ -21,22 +21,6 @@ class SpotInstanceStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SpotInstanceStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "code" in value:
-        pairs.append((f"{key_prefix}Code", str(value["code"])))
-    if "message" in value:
-        pairs.append((f"{key_prefix}Message", str(value["message"])))
-    if "update_time" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["update_time"], pairs, f"{key_prefix}UpdateTime"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> SpotInstanceStatus:
     out: SpotInstanceStatus = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")

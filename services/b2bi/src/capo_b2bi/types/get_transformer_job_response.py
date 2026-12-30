@@ -19,24 +19,6 @@ class GetTransformerJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetTransformerJobResponse) -> dict:
-    out: dict = {}
-    import capo_b2bi.types.transformer_job_status
-
-    out["status"] = capo_b2bi.types.transformer_job_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    if "output_files" in value:
-        import capo_b2bi.types.s3_location_list
-
-        out["outputFiles"] = capo_b2bi.types.s3_location_list.serialize_aws_json_1_0(
-            value["output_files"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetTransformerJobResponse:
     out: GetTransformerJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

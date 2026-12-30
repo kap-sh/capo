@@ -17,19 +17,6 @@ class ListPriceListsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPriceListsResponse) -> dict:
-    out: dict = {}
-    if "price_lists" in value:
-        import capo_pricing.types.price_lists
-
-        out["PriceLists"] = capo_pricing.types.price_lists.serialize_aws_json_1_1(
-            value["price_lists"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPriceListsResponse:
     out: ListPriceListsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PriceLists") is not None:

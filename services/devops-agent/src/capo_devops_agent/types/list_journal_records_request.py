@@ -43,28 +43,3 @@ def serialize_json(value: ListJournalRecordsRequest) -> dict:
 
         out["order"] = capo_devops_agent.types.order_type.serialize_json(value["order"])
     return out
-
-
-def deserialize_json(data: dict) -> ListJournalRecordsRequest:
-    out: ListJournalRecordsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("executionId") is not None:
-        out["execution_id"] = data["executionId"]
-    else:
-        out["execution_id"] = ""
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("recordType") is not None:
-        out["record_type"] = data["recordType"]
-    if data.get("order") is not None:
-        import capo_devops_agent.types.order_type
-
-        out["order"] = capo_devops_agent.types.order_type.deserialize_json(
-            data["order"]
-        )
-    return out

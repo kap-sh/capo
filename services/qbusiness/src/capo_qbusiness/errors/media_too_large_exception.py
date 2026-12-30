@@ -16,12 +16,6 @@ class MediaTooLargeException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaTooLargeException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> MediaTooLargeException_:
     out: MediaTooLargeException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

@@ -17,25 +17,6 @@ class BatchCreateCertificateAuthorityReplicaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: BatchCreateCertificateAuthorityReplicaResponse,
-) -> dict:
-    out: dict = {}
-    if "successful" in value:
-        import capo_acm_pca.types.replicas
-
-        out["Successful"] = capo_acm_pca.types.replicas.serialize_aws_json_1_1(
-            value["successful"]
-        )
-    if "failed" in value:
-        import capo_acm_pca.types.failed_replicas
-
-        out["Failed"] = capo_acm_pca.types.failed_replicas.serialize_aws_json_1_1(
-            value["failed"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> BatchCreateCertificateAuthorityReplicaResponse:
@@ -56,23 +37,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchCreateCertificateAuthorityReplicaResponse) -> dict:
-    out: dict = {}
-    if "successful" in value:
-        import capo_acm_pca.types.replicas
-
-        out["Successful"] = capo_acm_pca.types.replicas.serialize_cbor(
-            value["successful"]
-        )
-    if "failed" in value:
-        import capo_acm_pca.types.failed_replicas
-
-        out["Failed"] = capo_acm_pca.types.failed_replicas.serialize_cbor(
-            value["failed"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchCreateCertificateAuthorityReplicaResponse:
     out: BatchCreateCertificateAuthorityReplicaResponse = {}  # type: ignore[typeddict-item]
     if data.get("Successful") is not None:

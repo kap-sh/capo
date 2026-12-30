@@ -40,51 +40,6 @@ class InAppTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InAppTemplateResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "content" in value:
-        import capo_pinpoint.types.list_of_in_app_message_content
-
-        out["Content"] = (
-            capo_pinpoint.types.list_of_in_app_message_content.serialize_json(
-                value["content"]
-            )
-        )
-    if "creation_date" in value:
-        out["CreationDate"] = value["creation_date"]
-    if "custom_config" in value:
-        import capo_pinpoint.types.map_of__string
-
-        out["CustomConfig"] = capo_pinpoint.types.map_of__string.serialize_json(
-            value["custom_config"]
-        )
-    if "last_modified_date" in value:
-        out["LastModifiedDate"] = value["last_modified_date"]
-    if "layout" in value:
-        import capo_pinpoint.types.layout
-
-        out["Layout"] = capo_pinpoint.types.layout.serialize_json(value["layout"])
-    if "tags" in value:
-        import capo_pinpoint.types.map_of__string
-
-        out["tags"] = capo_pinpoint.types.map_of__string.serialize_json(value["tags"])
-    if "template_description" in value:
-        out["TemplateDescription"] = value["template_description"]
-    if "template_name" in value:
-        out["TemplateName"] = value["template_name"]
-    if "template_type" in value:
-        import capo_pinpoint.types.template_type
-
-        out["TemplateType"] = capo_pinpoint.types.template_type.serialize_json(
-            value["template_type"]
-        )
-    if "version" in value:
-        out["Version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> InAppTemplateResponse:
     out: InAppTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

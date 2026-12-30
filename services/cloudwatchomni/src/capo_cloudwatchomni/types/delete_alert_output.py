@@ -8,11 +8,6 @@ class DeleteAlertOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteAlertOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteAlertOutput:
     out: DeleteAlertOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: StopApplicationRequest) -> dict:
     if "force" in value:
         out["Force"] = value["force"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopApplicationRequest:
-    out: StopApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationName") is not None:
-        out["application_name"] = data["ApplicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("Force") is not None:
-        out["force"] = data["Force"]
-    return out

@@ -36,37 +36,6 @@ class SlaConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlaConfiguration) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["type"] = value["type"]
-    out["status"] = value["status"]
-    if "field_id" in value:
-        out["fieldId"] = value["field_id"]
-    if "target_field_values" in value:
-        import capo_connectcases.types.sla_field_value_union_list
-
-        out["targetFieldValues"] = (
-            capo_connectcases.types.sla_field_value_union_list.serialize_json(
-                value["target_field_values"]
-            )
-        )
-    import capo_connectcases.types.sla_target_time
-
-    out["targetTime"] = capo_connectcases.types.sla_target_time.serialize_json(
-        value["target_time"]
-    )
-    if "completion_time" in value:
-        import capo_connectcases.types.sla_completion_time
-
-        out["completionTime"] = (
-            capo_connectcases.types.sla_completion_time.serialize_json(
-                value["completion_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SlaConfiguration:
     out: SlaConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

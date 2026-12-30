@@ -17,12 +17,3 @@ class DeleteDataAutomationLibraryRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteDataAutomationLibraryRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDataAutomationLibraryRequest:
-    out: DeleteDataAutomationLibraryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("libraryArn") is not None:
-        out["library_arn"] = data["libraryArn"]
-    else:
-        out["library_arn"] = ""
-    return out

@@ -18,15 +18,6 @@ class ParameterMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ParameterMapping) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    import capo_timestream_query.types.type
-
-    out["Type"] = capo_timestream_query.types.type.serialize_aws_json_1_0(value["type"])
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ParameterMapping:
     out: ParameterMapping = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

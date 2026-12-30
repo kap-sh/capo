@@ -50,54 +50,6 @@ class DocumentVersionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentVersionInfo) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "document_version" in value:
-        out["DocumentVersion"] = value["document_version"]
-    if "version_name" in value:
-        out["VersionName"] = value["version_name"]
-    if "created_date" in value:
-        import capo_ssm.types.date_time
-
-        out["CreatedDate"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["created_date"]
-        )
-    out["IsDefaultVersion"] = value.get("is_default_version", False)
-    if "document_format" in value:
-        import capo_ssm.types.document_format
-
-        out["DocumentFormat"] = capo_ssm.types.document_format.serialize_aws_json_1_1(
-            value["document_format"]
-        )
-    if "status" in value:
-        import capo_ssm.types.document_status
-
-        out["Status"] = capo_ssm.types.document_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_information" in value:
-        out["StatusInformation"] = value["status_information"]
-    if "review_status" in value:
-        import capo_ssm.types.review_status
-
-        out["ReviewStatus"] = capo_ssm.types.review_status.serialize_aws_json_1_1(
-            value["review_status"]
-        )
-    if "cloud_providers" in value:
-        import capo_ssm.types.cloud_provider_list
-
-        out["CloudProviders"] = (
-            capo_ssm.types.cloud_provider_list.serialize_aws_json_1_1(
-                value["cloud_providers"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DocumentVersionInfo:
     out: DocumentVersionInfo = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -21,18 +21,3 @@ class GetFunctionDefinitionVersionRequest(TypedDict, closed=True):
 def serialize_json(value: GetFunctionDefinitionVersionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetFunctionDefinitionVersionRequest:
-    out: GetFunctionDefinitionVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionDefinitionId") is not None:
-        out["function_definition_id"] = data["FunctionDefinitionId"]
-    else:
-        out["function_definition_id"] = ""
-    if data.get("FunctionDefinitionVersionId") is not None:
-        out["function_definition_version_id"] = data["FunctionDefinitionVersionId"]
-    else:
-        out["function_definition_version_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

@@ -17,19 +17,6 @@ class ListLegalHoldsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLegalHoldsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "legal_holds" in value:
-        import capo_backup.types.legal_holds_list
-
-        out["LegalHolds"] = capo_backup.types.legal_holds_list.serialize_json(
-            value["legal_holds"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListLegalHoldsOutput:
     out: ListLegalHoldsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

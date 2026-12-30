@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.route53resolver#AutodefinedReverseFlag``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AutodefinedReverseFlag: TypeAlias = Literal[
     "ENABLE",
@@ -12,7 +12,3 @@ AutodefinedReverseFlag: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: AutodefinedReverseFlag) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> AutodefinedReverseFlag:
-    return cast(AutodefinedReverseFlag, data)

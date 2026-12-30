@@ -24,35 +24,6 @@ class LocationAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LocationAttributes) -> dict:
-    out: dict = {}
-    if "location_state" in value:
-        import capo_gamelift.types.location_state
-
-        out["LocationState"] = (
-            capo_gamelift.types.location_state.serialize_aws_json_1_1(
-                value["location_state"]
-            )
-        )
-    if "stopped_actions" in value:
-        import capo_gamelift.types.fleet_action_list
-
-        out["StoppedActions"] = (
-            capo_gamelift.types.fleet_action_list.serialize_aws_json_1_1(
-                value["stopped_actions"]
-            )
-        )
-    if "update_status" in value:
-        import capo_gamelift.types.location_update_status
-
-        out["UpdateStatus"] = (
-            capo_gamelift.types.location_update_status.serialize_aws_json_1_1(
-                value["update_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LocationAttributes:
     out: LocationAttributes = {}  # type: ignore[typeddict-item]
     if data.get("LocationState") is not None:
@@ -83,29 +54,6 @@ def deserialize_aws_json_1_1(data: dict) -> LocationAttributes:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LocationAttributes) -> dict:
-    out: dict = {}
-    if "location_state" in value:
-        import capo_gamelift.types.location_state
-
-        out["LocationState"] = capo_gamelift.types.location_state.serialize_cbor(
-            value["location_state"]
-        )
-    if "stopped_actions" in value:
-        import capo_gamelift.types.fleet_action_list
-
-        out["StoppedActions"] = capo_gamelift.types.fleet_action_list.serialize_cbor(
-            value["stopped_actions"]
-        )
-    if "update_status" in value:
-        import capo_gamelift.types.location_update_status
-
-        out["UpdateStatus"] = capo_gamelift.types.location_update_status.serialize_cbor(
-            value["update_status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> LocationAttributes:
     out: LocationAttributes = {}  # type: ignore[typeddict-item]
     if data.get("LocationState") is not None:

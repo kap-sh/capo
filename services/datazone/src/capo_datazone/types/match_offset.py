@@ -11,15 +11,6 @@ class MatchOffset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchOffset) -> dict:
-    out: dict = {}
-    if "start_offset" in value:
-        out["startOffset"] = value["start_offset"]
-    if "end_offset" in value:
-        out["endOffset"] = value["end_offset"]
-    return out
-
-
 def deserialize_json(data: dict) -> MatchOffset:
     out: MatchOffset = {}  # type: ignore[typeddict-item]
     if data.get("startOffset") is not None:

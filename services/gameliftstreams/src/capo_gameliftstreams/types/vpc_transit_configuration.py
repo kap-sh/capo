@@ -30,22 +30,3 @@ def serialize_json(value: VpcTransitConfiguration) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> VpcTransitConfiguration:
-    out: VpcTransitConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("VpcId") is not None:
-        out["vpc_id"] = data["VpcId"]
-    else:
-        out["vpc_id"] = ""
-    if data.get("Ipv4CidrBlocks") is not None:
-        import capo_gameliftstreams.types.ipv4_cidr_block_list
-
-        out["ipv4_cidr_blocks"] = (
-            capo_gameliftstreams.types.ipv4_cidr_block_list.deserialize_json(
-                data["Ipv4CidrBlocks"]
-            )
-        )
-    else:
-        out["ipv4_cidr_blocks"] = []
-    return out

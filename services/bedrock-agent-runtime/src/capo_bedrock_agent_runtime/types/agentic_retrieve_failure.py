@@ -9,12 +9,6 @@ class AgenticRetrieveFailure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveFailure) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> AgenticRetrieveFailure:
     out: AgenticRetrieveFailure = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

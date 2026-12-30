@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.client_request_token
     import capo_cloudformation.types.scan_filters
@@ -35,18 +33,3 @@ def serialize_query(
         capo_cloudformation.types.scan_filters.serialize_query(
             value["scan_filters"], pairs, f"{key_prefix}ScanFilters"
         )
-
-
-def deserialize_query(el: Element) -> StartResourceScanInput:
-    out: StartResourceScanInput = {}  # type: ignore[typeddict-item]
-    child_client_request_token = el.find("ClientRequestToken")
-    if child_client_request_token is not None:
-        out["client_request_token"] = str(child_client_request_token.text or "")
-    child_scan_filters = el.find("ScanFilters")
-    if child_scan_filters is not None:
-        import capo_cloudformation.types.scan_filters
-
-        out["scan_filters"] = capo_cloudformation.types.scan_filters.deserialize_query(
-            child_scan_filters
-        )
-    return out

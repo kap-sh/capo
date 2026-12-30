@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_workmail.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_workmail.types.identity_center_configuration
     import capo_workmail.types.identity_provider_authentication_mode
@@ -51,52 +49,4 @@ def serialize_aws_json_1_1(value: PutIdentityProviderConfigurationRequest) -> di
             value["personal_access_token_configuration"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutIdentityProviderConfigurationRequest:
-    out: PutIdentityProviderConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("AuthenticationMode") is not None:
-        import capo_workmail.types.identity_provider_authentication_mode
-
-        out["authentication_mode"] = (
-            capo_workmail.types.identity_provider_authentication_mode.deserialize_aws_json_1_1(
-                data["AuthenticationMode"]
-            )
-        )
-    else:
-        import typing
-
-        out["authentication_mode"] = typing.cast(
-            "capo_workmail.types.identity_provider_authentication_mode.IdentityProviderAuthenticationMode",
-            "",
-        )
-    if data.get("IdentityCenterConfiguration") is not None:
-        import capo_workmail.types.identity_center_configuration
-
-        out["identity_center_configuration"] = (
-            capo_workmail.types.identity_center_configuration.deserialize_aws_json_1_1(
-                data["IdentityCenterConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutIdentityProviderConfigurationRequest.identity_center_configuration required"
-        )
-    if data.get("PersonalAccessTokenConfiguration") is not None:
-        import capo_workmail.types.personal_access_token_configuration
-
-        out["personal_access_token_configuration"] = (
-            capo_workmail.types.personal_access_token_configuration.deserialize_aws_json_1_1(
-                data["PersonalAccessTokenConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutIdentityProviderConfigurationRequest.personal_access_token_configuration required"
-        )
     return out

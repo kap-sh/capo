@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.content_type_profile_config
@@ -31,32 +31,6 @@ class FieldLevelEncryptionSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: FieldLevelEncryptionSummary, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Id").text = str(value["id"])
-    import capo_cloudfront.types.timestamp
-
-    capo_cloudfront.types.timestamp.serialize_xml(
-        value["last_modified_time"], el, "LastModifiedTime"
-    )
-    if "comment" in value:
-        SubElement(el, "Comment").text = str(value["comment"])
-    if "query_arg_profile_config" in value:
-        import capo_cloudfront.types.query_arg_profile_config
-
-        capo_cloudfront.types.query_arg_profile_config.serialize_xml(
-            value["query_arg_profile_config"], el, "QueryArgProfileConfig"
-        )
-    if "content_type_profile_config" in value:
-        import capo_cloudfront.types.content_type_profile_config
-
-        capo_cloudfront.types.content_type_profile_config.serialize_xml(
-            value["content_type_profile_config"], el, "ContentTypeProfileConfig"
-        )
-
-
 def deserialize_xml(el: Element) -> FieldLevelEncryptionSummary:
     out: FieldLevelEncryptionSummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

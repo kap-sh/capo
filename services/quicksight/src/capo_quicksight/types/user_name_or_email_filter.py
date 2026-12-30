@@ -18,12 +18,3 @@ def serialize_json(value: UserNameOrEmailFilter) -> dict:
     out: dict = {}
     out["prefix"] = value["prefix"]
     return out
-
-
-def deserialize_json(data: dict) -> UserNameOrEmailFilter:
-    out: UserNameOrEmailFilter = {}  # type: ignore[typeddict-item]
-    if data.get("prefix") is not None:
-        out["prefix"] = data["prefix"]
-    else:
-        out["prefix"] = ""
-    return out

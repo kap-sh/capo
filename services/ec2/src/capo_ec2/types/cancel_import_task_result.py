@@ -20,18 +20,6 @@ class CancelImportTaskResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CancelImportTaskResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "import_task_id" in value:
-        pairs.append((f"{key_prefix}ImportTaskId", str(value["import_task_id"])))
-    if "previous_state" in value:
-        pairs.append((f"{key_prefix}PreviousState", str(value["previous_state"])))
-    if "state" in value:
-        pairs.append((f"{key_prefix}State", str(value["state"])))
-
-
 def deserialize_ec2_query(el: Element) -> CancelImportTaskResult:
     out: CancelImportTaskResult = {}  # type: ignore[typeddict-item]
     child_import_task_id = el.find("importTaskId")

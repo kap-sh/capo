@@ -26,43 +26,6 @@ class ConfigExportDeliveryInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigExportDeliveryInfo) -> dict:
-    out: dict = {}
-    if "last_status" in value:
-        import capo_config_service.types.delivery_status
-
-        out["lastStatus"] = (
-            capo_config_service.types.delivery_status.serialize_aws_json_1_1(
-                value["last_status"]
-            )
-        )
-    if "last_error_code" in value:
-        out["lastErrorCode"] = value["last_error_code"]
-    if "last_error_message" in value:
-        out["lastErrorMessage"] = value["last_error_message"]
-    if "last_attempt_time" in value:
-        import capo_config_service.types.date
-
-        out["lastAttemptTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-            value["last_attempt_time"]
-        )
-    if "last_successful_time" in value:
-        import capo_config_service.types.date
-
-        out["lastSuccessfulTime"] = (
-            capo_config_service.types.date.serialize_aws_json_1_1(
-                value["last_successful_time"]
-            )
-        )
-    if "next_delivery_time" in value:
-        import capo_config_service.types.date
-
-        out["nextDeliveryTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-            value["next_delivery_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConfigExportDeliveryInfo:
     out: ConfigExportDeliveryInfo = {}  # type: ignore[typeddict-item]
     if data.get("lastStatus") is not None:

@@ -25,41 +25,6 @@ class RouteChargeStepDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteChargeStepDetails) -> dict:
-    out: dict = {}
-    if "arrival_charge" in value:
-        out["ArrivalCharge"] = (
-            "NaN"
-            if value["arrival_charge"] != value["arrival_charge"]
-            else "Infinity"
-            if value["arrival_charge"] == float("inf")
-            else "-Infinity"
-            if value["arrival_charge"] == float("-inf")
-            else value["arrival_charge"]
-        )
-    if "consumable_power" in value:
-        out["ConsumablePower"] = (
-            "NaN"
-            if value["consumable_power"] != value["consumable_power"]
-            else "Infinity"
-            if value["consumable_power"] == float("inf")
-            else "-Infinity"
-            if value["consumable_power"] == float("-inf")
-            else value["consumable_power"]
-        )
-    if "desired_charge" in value:
-        out["DesiredCharge"] = (
-            "NaN"
-            if value["desired_charge"] != value["desired_charge"]
-            else "Infinity"
-            if value["desired_charge"] == float("inf")
-            else "-Infinity"
-            if value["desired_charge"] == float("-inf")
-            else value["desired_charge"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteChargeStepDetails:
     out: RouteChargeStepDetails = {}  # type: ignore[typeddict-item]
     if data.get("ArrivalCharge") is not None:

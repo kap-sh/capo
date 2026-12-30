@@ -22,30 +22,6 @@ class InstanceStatusDetails(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InstanceStatusDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "impaired_since" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["impaired_since"], pairs, f"{key_prefix}ImpairedSince"
-        )
-    if "name" in value:
-        import capo_ec2.types.status_name
-
-        capo_ec2.types.status_name.serialize_ec2_query(
-            value["name"], pairs, f"{key_prefix}Name"
-        )
-    if "status" in value:
-        import capo_ec2.types.status_type
-
-        capo_ec2.types.status_type.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> InstanceStatusDetails:
     out: InstanceStatusDetails = {}  # type: ignore[typeddict-item]
     child_impaired_since = el.find("impairedSince")

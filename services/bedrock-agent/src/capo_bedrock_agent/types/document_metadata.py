@@ -61,47 +61,6 @@ def serialize_json(value: DocumentMetadata) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DocumentMetadata:
-    out: DocumentMetadata = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_bedrock_agent.types.metadata_source_type
-
-        out["type"] = capo_bedrock_agent.types.metadata_source_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock_agent.types.metadata_source_type.MetadataSourceType", ""
-        )
-    if data.get("inlineAttributes") is not None:
-        import capo_bedrock_agent.types.metadata_attributes
-
-        out["inline_attributes"] = (
-            capo_bedrock_agent.types.metadata_attributes.deserialize_json(
-                data["inlineAttributes"]
-            )
-        )
-    if data.get("s3Location") is not None:
-        import capo_bedrock_agent.types.custom_s3_location
-
-        out["s3_location"] = (
-            capo_bedrock_agent.types.custom_s3_location.deserialize_json(
-                data["s3Location"]
-            )
-        )
-    if data.get("accessControlList") is not None:
-        import capo_bedrock_agent.types.document_access_control_list
-
-        out["access_control_list"] = (
-            capo_bedrock_agent.types.document_access_control_list.deserialize_json(
-                data["accessControlList"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: DocumentMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_attributes" in value:

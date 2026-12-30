@@ -18,15 +18,6 @@ class InvalidRequestException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidRequestException_) -> dict:
-    out: dict = {}
-    if "athena_error_code" in value:
-        out["AthenaErrorCode"] = value["athena_error_code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidRequestException_:
     out: InvalidRequestException_ = {}  # type: ignore[typeddict-item]
     if data.get("AthenaErrorCode") is not None:

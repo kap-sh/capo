@@ -29,19 +29,6 @@ class AzureEventHubSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureEventHubSummary) -> dict:
-    out: dict = {}
-    out["ResourceId"] = value["resource_id"]
-    out["EventHubName"] = value["event_hub_name"]
-    out["NamespaceName"] = value["namespace_name"]
-    out["FullyQualifiedNamespace"] = value["fully_qualified_namespace"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "subscription_id" in value:
-        out["SubscriptionId"] = value["subscription_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> AzureEventHubSummary:
     out: AzureEventHubSummary = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:

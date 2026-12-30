@@ -17,12 +17,3 @@ class DeleteComponentRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteComponentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteComponentRequest:
-    out: DeleteComponentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    return out

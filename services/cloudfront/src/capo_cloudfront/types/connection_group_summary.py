@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.boolean
@@ -41,39 +41,6 @@ class ConnectionGroupSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ConnectionGroupSummary, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Id").text = str(value["id"])
-    SubElement(el, "Name").text = str(value["name"])
-    SubElement(el, "Arn").text = str(value["arn"])
-    SubElement(el, "RoutingEndpoint").text = str(value["routing_endpoint"])
-    import capo_cloudfront.types.timestamp
-
-    capo_cloudfront.types.timestamp.serialize_xml(
-        value["created_time"], el, "CreatedTime"
-    )
-    import capo_cloudfront.types.timestamp
-
-    capo_cloudfront.types.timestamp.serialize_xml(
-        value["last_modified_time"], el, "LastModifiedTime"
-    )
-    SubElement(el, "ETag").text = str(value["e_tag"])
-    if "anycast_ip_list_id" in value:
-        SubElement(el, "AnycastIpListId").text = str(value["anycast_ip_list_id"])
-    if "enabled" in value:
-        SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"
-    if "status" in value:
-        SubElement(el, "Status").text = str(value["status"])
-    if "is_default" in value:
-        SubElement(el, "IsDefault").text = "true" if value["is_default"] else "false"
-    if "viewer_fallback" in value:
-        import capo_cloudfront.types.viewer_fallback
-
-        capo_cloudfront.types.viewer_fallback.serialize_xml(
-            value["viewer_fallback"], el, "ViewerFallback"
-        )
-
-
 def deserialize_xml(el: Element) -> ConnectionGroupSummary:
     out: ConnectionGroupSummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

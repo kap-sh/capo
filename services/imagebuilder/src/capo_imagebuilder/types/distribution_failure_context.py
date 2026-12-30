@@ -21,21 +21,6 @@ class DistributionFailureContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DistributionFailureContext) -> dict:
-    out: dict = {}
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "region_failures" in value:
-        import capo_imagebuilder.types.region_failure_list
-
-        out["regionFailures"] = (
-            capo_imagebuilder.types.region_failure_list.serialize_json(
-                value["region_failures"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DistributionFailureContext:
     out: DistributionFailureContext = {}  # type: ignore[typeddict-item]
     if data.get("errorMessage") is not None:

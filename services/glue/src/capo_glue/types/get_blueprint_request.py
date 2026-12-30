@@ -29,16 +29,3 @@ def serialize_aws_json_1_1(value: GetBlueprintRequest) -> dict:
     if "include_parameter_spec" in value:
         out["IncludeParameterSpec"] = value["include_parameter_spec"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetBlueprintRequest:
-    out: GetBlueprintRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("IncludeBlueprint") is not None:
-        out["include_blueprint"] = data["IncludeBlueprint"]
-    if data.get("IncludeParameterSpec") is not None:
-        out["include_parameter_spec"] = data["IncludeParameterSpec"]
-    return out

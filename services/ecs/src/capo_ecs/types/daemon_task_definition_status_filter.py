@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ecs#DaemonTaskDefinitionStatusFilter``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DaemonTaskDefinitionStatusFilter: TypeAlias = Literal[
     "ACTIVE",
@@ -12,7 +12,3 @@ DaemonTaskDefinitionStatusFilter: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: DaemonTaskDefinitionStatusFilter) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> DaemonTaskDefinitionStatusFilter:
-    return cast(DaemonTaskDefinitionStatusFilter, data)

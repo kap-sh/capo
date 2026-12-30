@@ -17,12 +17,3 @@ class GetNetworkSettingsRequest(TypedDict, closed=True):
 def serialize_json(value: GetNetworkSettingsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetNetworkSettingsRequest:
-    out: GetNetworkSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkSettingsArn") is not None:
-        out["network_settings_arn"] = data["networkSettingsArn"]
-    else:
-        out["network_settings_arn"] = ""
-    return out

@@ -97,68 +97,6 @@ def serialize_aws_json_1_1(value: AdminRespondToAuthChallengeRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdminRespondToAuthChallengeRequest:
-    out: AdminRespondToAuthChallengeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("ChallengeName") is not None:
-        import capo_cognito_identity_provider.types.challenge_name_type
-
-        out["challenge_name"] = (
-            capo_cognito_identity_provider.types.challenge_name_type.deserialize_aws_json_1_1(
-                data["ChallengeName"]
-            )
-        )
-    else:
-        import typing
-
-        out["challenge_name"] = typing.cast(
-            "capo_cognito_identity_provider.types.challenge_name_type.ChallengeNameType",
-            "",
-        )
-    if data.get("ChallengeResponses") is not None:
-        import capo_cognito_identity_provider.types.challenge_responses_type
-
-        out["challenge_responses"] = (
-            capo_cognito_identity_provider.types.challenge_responses_type.deserialize_aws_json_1_1(
-                data["ChallengeResponses"]
-            )
-        )
-    if data.get("Session") is not None:
-        out["session"] = data["Session"]
-    if data.get("AnalyticsMetadata") is not None:
-        import capo_cognito_identity_provider.types.analytics_metadata_type
-
-        out["analytics_metadata"] = (
-            capo_cognito_identity_provider.types.analytics_metadata_type.deserialize_aws_json_1_1(
-                data["AnalyticsMetadata"]
-            )
-        )
-    if data.get("ContextData") is not None:
-        import capo_cognito_identity_provider.types.context_data_type
-
-        out["context_data"] = (
-            capo_cognito_identity_provider.types.context_data_type.deserialize_aws_json_1_1(
-                data["ContextData"]
-            )
-        )
-    if data.get("ClientMetadata") is not None:
-        import capo_cognito_identity_provider.types.client_metadata_type
-
-        out["client_metadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.deserialize_aws_json_1_1(
-                data["ClientMetadata"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AdminRespondToAuthChallengeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:

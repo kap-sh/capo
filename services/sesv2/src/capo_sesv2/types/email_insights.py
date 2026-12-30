@@ -22,19 +22,6 @@ class EmailInsights(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailInsights) -> dict:
-    out: dict = {}
-    if "destination" in value:
-        out["Destination"] = value["destination"]
-    if "isp" in value:
-        out["Isp"] = value["isp"]
-    if "events" in value:
-        import capo_sesv2.types.insights_events
-
-        out["Events"] = capo_sesv2.types.insights_events.serialize_json(value["events"])
-    return out
-
-
 def deserialize_json(data: dict) -> EmailInsights:
     out: EmailInsights = {}  # type: ignore[typeddict-item]
     if data.get("Destination") is not None:

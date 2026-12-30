@@ -16,21 +16,6 @@ class GetCloudExadataInfrastructureUnallocatedResourcesOutput(TypedDict, closed=
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: GetCloudExadataInfrastructureUnallocatedResourcesOutput,
-) -> dict:
-    out: dict = {}
-    if "cloud_exadata_infrastructure_unallocated_resources" in value:
-        import capo_odb.types.cloud_exadata_infrastructure_unallocated_resources
-
-        out["cloudExadataInfrastructureUnallocatedResources"] = (
-            capo_odb.types.cloud_exadata_infrastructure_unallocated_resources.serialize_aws_json_1_0(
-                value["cloud_exadata_infrastructure_unallocated_resources"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> GetCloudExadataInfrastructureUnallocatedResourcesOutput:

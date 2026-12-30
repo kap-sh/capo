@@ -11,19 +11,6 @@ TestSetIntentDiscrepancyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSetIntentDiscrepancyList) -> list:
-    import capo_lex_models_v2.types.test_set_intent_discrepancy_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_lex_models_v2.types.test_set_intent_discrepancy_item.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> TestSetIntentDiscrepancyList:
     import capo_lex_models_v2.types.test_set_intent_discrepancy_item
 

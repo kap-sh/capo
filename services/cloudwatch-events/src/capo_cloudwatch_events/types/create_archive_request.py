@@ -43,22 +43,3 @@ def serialize_aws_json_1_1(value: CreateArchiveRequest) -> dict:
     if "retention_days" in value:
         out["RetentionDays"] = value["retention_days"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateArchiveRequest:
-    out: CreateArchiveRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ArchiveName") is not None:
-        out["archive_name"] = data["ArchiveName"]
-    else:
-        out["archive_name"] = ""
-    if data.get("EventSourceArn") is not None:
-        out["event_source_arn"] = data["EventSourceArn"]
-    else:
-        out["event_source_arn"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("EventPattern") is not None:
-        out["event_pattern"] = data["EventPattern"]
-    if data.get("RetentionDays") is not None:
-        out["retention_days"] = data["RetentionDays"]
-    return out

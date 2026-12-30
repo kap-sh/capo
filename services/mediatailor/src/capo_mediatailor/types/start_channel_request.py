@@ -17,12 +17,3 @@ class StartChannelRequest(TypedDict, closed=True):
 def serialize_json(value: StartChannelRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> StartChannelRequest:
-    out: StartChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelName") is not None:
-        out["channel_name"] = data["ChannelName"]
-    else:
-        out["channel_name"] = ""
-    return out

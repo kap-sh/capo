@@ -28,24 +28,3 @@ def serialize_json(value: ImportRestApiRequest) -> dict:
 
     out["body"] = capo_api_gateway.types.blob.serialize_json(value["body"])
     return out
-
-
-def deserialize_json(data: dict) -> ImportRestApiRequest:
-    out: ImportRestApiRequest = {}  # type: ignore[typeddict-item]
-    if data.get("failOnWarnings") is not None:
-        out["fail_on_warnings"] = data["failOnWarnings"]
-    if data.get("parameters") is not None:
-        import capo_api_gateway.types.map_of_string_to_string
-
-        out["parameters"] = (
-            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
-                data["parameters"]
-            )
-        )
-    if data.get("body") is not None:
-        import capo_api_gateway.types.blob
-
-        out["body"] = capo_api_gateway.types.blob.deserialize_json(data["body"])
-    else:
-        out["body"] = b""
-    return out

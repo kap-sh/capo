@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.integer
@@ -77,45 +75,3 @@ def serialize_ec2_query(
         pairs.append(
             (f"{key_prefix}PeerBgpAsnExtended", str(value["peer_bgp_asn_extended"]))
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreateLocalGatewayVirtualInterfaceRequest:
-    out: CreateLocalGatewayVirtualInterfaceRequest = {}  # type: ignore[typeddict-item]
-    child_local_gateway_virtual_interface_group_id = el.find(
-        "LocalGatewayVirtualInterfaceGroupId"
-    )
-    if child_local_gateway_virtual_interface_group_id is not None:
-        out["local_gateway_virtual_interface_group_id"] = str(
-            child_local_gateway_virtual_interface_group_id.text or ""
-        )
-    child_outpost_lag_id = el.find("OutpostLagId")
-    if child_outpost_lag_id is not None:
-        out["outpost_lag_id"] = str(child_outpost_lag_id.text or "")
-    child_vlan = el.find("Vlan")
-    if child_vlan is not None:
-        out["vlan"] = int(child_vlan.text or "")
-    child_local_address = el.find("LocalAddress")
-    if child_local_address is not None:
-        out["local_address"] = str(child_local_address.text or "")
-    child_peer_address = el.find("PeerAddress")
-    if child_peer_address is not None:
-        out["peer_address"] = str(child_peer_address.text or "")
-    child_peer_bgp_asn = el.find("PeerBgpAsn")
-    if child_peer_bgp_asn is not None:
-        out["peer_bgp_asn"] = int(child_peer_bgp_asn.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_peer_bgp_asn_extended = el.find("PeerBgpAsnExtended")
-    if child_peer_bgp_asn_extended is not None:
-        out["peer_bgp_asn_extended"] = int(child_peer_bgp_asn_extended.text or "")
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#InstanceStorageResourceType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 InstanceStorageResourceType: TypeAlias = Literal[
     "CHAT_TRANSCRIPTS",
@@ -22,7 +22,3 @@ InstanceStorageResourceType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: InstanceStorageResourceType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> InstanceStorageResourceType:
-    return cast(InstanceStorageResourceType, data)

@@ -55,44 +55,6 @@ class GetAccountAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccountAssociationResponse) -> dict:
-    out: dict = {}
-    out["AccountAssociationId"] = value["account_association_id"]
-    import capo_iot_managed_integrations.types.association_state
-
-    out["AssociationState"] = (
-        capo_iot_managed_integrations.types.association_state.serialize_json(
-            value["association_state"]
-        )
-    )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "connector_destination_id" in value:
-        out["ConnectorDestinationId"] = value["connector_destination_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    out["OAuthAuthorizationUrl"] = value.get("o_auth_authorization_url", "")
-    if "tags" in value:
-        import capo_iot_managed_integrations.types.tags_map
-
-        out["Tags"] = capo_iot_managed_integrations.types.tags_map.serialize_json(
-            value["tags"]
-        )
-    if "general_authorization" in value:
-        import capo_iot_managed_integrations.types.general_authorization_name
-
-        out["GeneralAuthorization"] = (
-            capo_iot_managed_integrations.types.general_authorization_name.serialize_json(
-                value["general_authorization"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAccountAssociationResponse:
     out: GetAccountAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountAssociationId") is not None:

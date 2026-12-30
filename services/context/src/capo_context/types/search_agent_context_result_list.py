@@ -11,17 +11,6 @@ SearchAgentContextResultList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchAgentContextResultList) -> list:
-    import capo_context.types.search_agent_context_result_entity
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_context.types.search_agent_context_result_entity.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> SearchAgentContextResultList:
     import capo_context.types.search_agent_context_result_entity
 

@@ -19,21 +19,6 @@ class ListDataCatalogsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataCatalogsOutput) -> dict:
-    out: dict = {}
-    if "data_catalogs_summary" in value:
-        import capo_athena.types.data_catalog_summary_list
-
-        out["DataCatalogsSummary"] = (
-            capo_athena.types.data_catalog_summary_list.serialize_json(
-                value["data_catalogs_summary"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDataCatalogsOutput:
     out: ListDataCatalogsOutput = {}  # type: ignore[typeddict-item]
     if data.get("DataCatalogsSummary") is not None:

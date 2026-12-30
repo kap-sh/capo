@@ -25,25 +25,6 @@ class SrtCallerSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SrtCallerSource) -> dict:
-    out: dict = {}
-    if "decryption" in value:
-        import capo_medialive.types.srt_caller_decryption
-
-        out["decryption"] = capo_medialive.types.srt_caller_decryption.serialize_json(
-            value["decryption"]
-        )
-    if "minimum_latency" in value:
-        out["minimumLatency"] = value["minimum_latency"]
-    if "srt_listener_address" in value:
-        out["srtListenerAddress"] = value["srt_listener_address"]
-    if "srt_listener_port" in value:
-        out["srtListenerPort"] = value["srt_listener_port"]
-    if "stream_id" in value:
-        out["streamId"] = value["stream_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SrtCallerSource:
     out: SrtCallerSource = {}  # type: ignore[typeddict-item]
     if data.get("decryption") is not None:

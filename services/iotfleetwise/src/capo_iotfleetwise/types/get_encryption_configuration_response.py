@@ -27,43 +27,6 @@ class GetEncryptionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEncryptionConfigurationResponse) -> dict:
-    out: dict = {}
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    import capo_iotfleetwise.types.encryption_status
-
-    out["encryptionStatus"] = (
-        capo_iotfleetwise.types.encryption_status.serialize_aws_json_1_0(
-            value["encryption_status"]
-        )
-    )
-    import capo_iotfleetwise.types.encryption_type
-
-    out["encryptionType"] = (
-        capo_iotfleetwise.types.encryption_type.serialize_aws_json_1_0(
-            value["encryption_type"]
-        )
-    )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "creation_time" in value:
-        import capo_iotfleetwise.types.timestamp
-
-        out["creationTime"] = capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_iotfleetwise.types.timestamp
-
-        out["lastModificationTime"] = (
-            capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-                value["last_modification_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetEncryptionConfigurationResponse:
     out: GetEncryptionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyId") is not None:

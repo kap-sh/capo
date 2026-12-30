@@ -30,24 +30,3 @@ class ListExecutorsRequest(TypedDict, closed=True):
 def serialize_json(value: ListExecutorsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListExecutorsRequest:
-    out: ListExecutorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SessionId") is not None:
-        out["session_id"] = data["SessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("ExecutorStateFilter") is not None:
-        import capo_athena.types.executor_state
-
-        out["executor_state_filter"] = (
-            capo_athena.types.executor_state.deserialize_json(
-                data["ExecutorStateFilter"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

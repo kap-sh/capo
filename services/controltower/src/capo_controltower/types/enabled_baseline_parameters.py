@@ -20,16 +20,3 @@ def serialize_json(value: EnabledBaselineParameters) -> list:
             capo_controltower.types.enabled_baseline_parameter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> EnabledBaselineParameters:
-    import capo_controltower.types.enabled_baseline_parameter
-
-    out: EnabledBaselineParameters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_controltower.types.enabled_baseline_parameter.deserialize_json(item)
-        )
-    return out

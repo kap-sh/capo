@@ -21,15 +21,6 @@ class SessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionSummary) -> dict:
-    out: dict = {}
-    out["sessionId"] = value["session_id"]
-    out["sessionArn"] = value["session_arn"]
-    out["assistantId"] = value["assistant_id"]
-    out["assistantArn"] = value["assistant_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> SessionSummary:
     out: SessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

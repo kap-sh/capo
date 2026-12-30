@@ -17,13 +17,6 @@ class StartContactEvaluationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartContactEvaluationResponse) -> dict:
-    out: dict = {}
-    out["EvaluationId"] = value["evaluation_id"]
-    out["EvaluationArn"] = value["evaluation_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartContactEvaluationResponse:
     out: StartContactEvaluationResponse = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationId") is not None:

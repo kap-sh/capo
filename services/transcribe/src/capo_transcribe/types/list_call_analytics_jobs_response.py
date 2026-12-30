@@ -24,29 +24,6 @@ class ListCallAnalyticsJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCallAnalyticsJobsResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_transcribe.types.call_analytics_job_status
-
-        out["Status"] = (
-            capo_transcribe.types.call_analytics_job_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "call_analytics_job_summaries" in value:
-        import capo_transcribe.types.call_analytics_job_summaries
-
-        out["CallAnalyticsJobSummaries"] = (
-            capo_transcribe.types.call_analytics_job_summaries.serialize_aws_json_1_1(
-                value["call_analytics_job_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCallAnalyticsJobsResponse:
     out: ListCallAnalyticsJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
@@ -71,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListCallAnalyticsJobsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListCallAnalyticsJobsResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_transcribe.types.call_analytics_job_status
-
-        out["Status"] = capo_transcribe.types.call_analytics_job_status.serialize_cbor(
-            value["status"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "call_analytics_job_summaries" in value:
-        import capo_transcribe.types.call_analytics_job_summaries
-
-        out["CallAnalyticsJobSummaries"] = (
-            capo_transcribe.types.call_analytics_job_summaries.serialize_cbor(
-                value["call_analytics_job_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListCallAnalyticsJobsResponse:
     out: ListCallAnalyticsJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

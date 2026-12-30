@@ -15,18 +15,8 @@ ChangeSource: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: ChangeSource) -> str:
-    return value
-
-
 def from_query_text(text: str) -> ChangeSource:
     return cast(ChangeSource, text)
-
-
-def serialize_query(
-    value: ChangeSource, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pairs.append((prefix, to_query_text(value)))
 
 
 def deserialize_query(el: Element) -> ChangeSource:

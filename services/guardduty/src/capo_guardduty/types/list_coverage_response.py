@@ -17,19 +17,6 @@ class ListCoverageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCoverageResponse) -> dict:
-    out: dict = {}
-    if "resources" in value:
-        import capo_guardduty.types.coverage_resources
-
-        out["resources"] = capo_guardduty.types.coverage_resources.serialize_json(
-            value["resources"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCoverageResponse:
     out: ListCoverageResponse = {}  # type: ignore[typeddict-item]
     if data.get("resources") is not None:

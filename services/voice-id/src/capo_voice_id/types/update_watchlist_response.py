@@ -14,17 +14,6 @@ class UpdateWatchlistResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateWatchlistResponse) -> dict:
-    out: dict = {}
-    if "watchlist" in value:
-        import capo_voice_id.types.watchlist
-
-        out["Watchlist"] = capo_voice_id.types.watchlist.serialize_aws_json_1_0(
-            value["watchlist"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateWatchlistResponse:
     out: UpdateWatchlistResponse = {}  # type: ignore[typeddict-item]
     if data.get("Watchlist") is not None:

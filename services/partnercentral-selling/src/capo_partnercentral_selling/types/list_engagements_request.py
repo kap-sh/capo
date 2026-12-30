@@ -107,67 +107,6 @@ def serialize_aws_json_1_0(value: ListEngagementsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListEngagementsRequest:
-    out: ListEngagementsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("CreatedBy") is not None:
-        import capo_partnercentral_selling.types.aws_account_list
-
-        out["created_by"] = (
-            capo_partnercentral_selling.types.aws_account_list.deserialize_aws_json_1_0(
-                data["CreatedBy"]
-            )
-        )
-    if data.get("ExcludeCreatedBy") is not None:
-        import capo_partnercentral_selling.types.aws_account_list
-
-        out["exclude_created_by"] = (
-            capo_partnercentral_selling.types.aws_account_list.deserialize_aws_json_1_0(
-                data["ExcludeCreatedBy"]
-            )
-        )
-    if data.get("ContextTypes") is not None:
-        import capo_partnercentral_selling.types.engagement_context_type_list
-
-        out["context_types"] = (
-            capo_partnercentral_selling.types.engagement_context_type_list.deserialize_aws_json_1_0(
-                data["ContextTypes"]
-            )
-        )
-    if data.get("ExcludeContextTypes") is not None:
-        import capo_partnercentral_selling.types.engagement_context_type_list
-
-        out["exclude_context_types"] = (
-            capo_partnercentral_selling.types.engagement_context_type_list.deserialize_aws_json_1_0(
-                data["ExcludeContextTypes"]
-            )
-        )
-    if data.get("Sort") is not None:
-        import capo_partnercentral_selling.types.engagement_sort
-
-        out["sort"] = (
-            capo_partnercentral_selling.types.engagement_sort.deserialize_aws_json_1_0(
-                data["Sort"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("EngagementIdentifier") is not None:
-        import capo_partnercentral_selling.types.engagement_identifiers
-
-        out["engagement_identifier"] = (
-            capo_partnercentral_selling.types.engagement_identifiers.deserialize_aws_json_1_0(
-                data["EngagementIdentifier"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ListEngagementsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "created_by" in value:

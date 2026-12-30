@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.max_results
     import capo_cloudwatch.types.metric_data_query_definition_next_token
@@ -30,15 +28,6 @@ def serialize_aws_json_1_0(value: ListMetricDataQueryDefinitionsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListMetricDataQueryDefinitionsInput:
-    out: ListMetricDataQueryDefinitionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: ListMetricDataQueryDefinitionsInput,
@@ -52,17 +41,6 @@ def serialize_query(
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
 
 
-def deserialize_query(el: Element) -> ListMetricDataQueryDefinitionsInput:
-    out: ListMetricDataQueryDefinitionsInput = {}  # type: ignore[typeddict-item]
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListMetricDataQueryDefinitionsInput) -> dict:
     out: dict = {}
@@ -70,13 +48,4 @@ def serialize_cbor(value: ListMetricDataQueryDefinitionsInput) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListMetricDataQueryDefinitionsInput:
-    out: ListMetricDataQueryDefinitionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

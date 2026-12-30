@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_mailmanager.errors import DeserializationError, SerializationError
+from capo_mailmanager.errors import SerializationError
 from capo_mailmanager.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -57,30 +57,6 @@ def serialize_aws_json_1_0(value: IngressPointConfiguration) -> dict:
         raise SerializationError("IngressPointConfiguration: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> IngressPointConfiguration:
-    if data.get("SmtpPassword") is not None:
-        return {"SmtpPassword": data["SmtpPassword"]}
-    elif data.get("SecretArn") is not None:
-        return {"SecretArn": data["SecretArn"]}
-    elif data.get("TlsAuthConfiguration") is not None:
-        import capo_mailmanager.types.tls_auth_configuration
-
-        return {
-            "TlsAuthConfiguration": capo_mailmanager.types.tls_auth_configuration.deserialize_aws_json_1_0(
-                data["TlsAuthConfiguration"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "IngressPointConfiguration: no recognized variant key"
-        )
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: IngressPointConfiguration) -> dict:
     if "$unknown" in value:
@@ -101,30 +77,6 @@ def serialize_cbor(value: IngressPointConfiguration) -> dict:
         }
     else:
         raise SerializationError("IngressPointConfiguration: no variant present")
-
-
-def deserialize_cbor(data: dict) -> IngressPointConfiguration:
-    if data.get("SmtpPassword") is not None:
-        return {"SmtpPassword": data["SmtpPassword"]}
-    elif data.get("SecretArn") is not None:
-        return {"SecretArn": data["SecretArn"]}
-    elif data.get("TlsAuthConfiguration") is not None:
-        import capo_mailmanager.types.tls_auth_configuration
-
-        return {
-            "TlsAuthConfiguration": capo_mailmanager.types.tls_auth_configuration.deserialize_cbor(
-                data["TlsAuthConfiguration"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "IngressPointConfiguration: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: IngressPointConfiguration) -> dict[str, Any]:

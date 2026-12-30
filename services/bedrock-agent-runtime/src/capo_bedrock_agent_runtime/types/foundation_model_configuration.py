@@ -50,39 +50,3 @@ def serialize_json(value: FoundationModelConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> FoundationModelConfiguration:
-    out: FoundationModelConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_bedrock_agent_runtime.types.foundation_model_configuration_type
-
-        out["type"] = (
-            capo_bedrock_agent_runtime.types.foundation_model_configuration_type.deserialize_json(
-                data["type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock_agent_runtime.types.foundation_model_configuration_type.FoundationModelConfigurationType",
-            "",
-        )
-    if data.get("bedrockFoundationModelConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.bedrock_foundation_model_configuration
-
-        out["bedrock_foundation_model_configuration"] = (
-            capo_bedrock_agent_runtime.types.bedrock_foundation_model_configuration.deserialize_json(
-                data["bedrockFoundationModelConfiguration"]
-            )
-        )
-    if data.get("mantleFoundationModelConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.mantle_foundation_model_configuration
-
-        out["mantle_foundation_model_configuration"] = (
-            capo_bedrock_agent_runtime.types.mantle_foundation_model_configuration.deserialize_json(
-                data["mantleFoundationModelConfiguration"]
-            )
-        )
-    return out

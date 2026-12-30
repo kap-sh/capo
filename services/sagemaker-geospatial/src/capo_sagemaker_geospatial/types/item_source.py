@@ -28,34 +28,6 @@ class ItemSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ItemSource) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    import capo_sagemaker_geospatial.types.geometry
-
-    out["Geometry"] = capo_sagemaker_geospatial.types.geometry.serialize_json(
-        value["geometry"]
-    )
-    if "assets" in value:
-        import capo_sagemaker_geospatial.types.assets_map
-
-        out["Assets"] = capo_sagemaker_geospatial.types.assets_map.serialize_json(
-            value["assets"]
-        )
-    import capo_sagemaker_geospatial.types._prelude.timestamp
-
-    out["DateTime"] = capo_sagemaker_geospatial.types._prelude.timestamp.serialize_json(
-        value["date_time"]
-    )
-    if "properties" in value:
-        import capo_sagemaker_geospatial.types.properties
-
-        out["Properties"] = capo_sagemaker_geospatial.types.properties.serialize_json(
-            value["properties"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ItemSource:
     out: ItemSource = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

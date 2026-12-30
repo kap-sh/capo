@@ -26,27 +26,6 @@ class RegistrationTypeDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegistrationTypeDefinition) -> dict:
-    out: dict = {}
-    out["RegistrationType"] = value["registration_type"]
-    if "supported_associations" in value:
-        import capo_pinpoint_sms_voice_v2.types.supported_association_list
-
-        out["SupportedAssociations"] = (
-            capo_pinpoint_sms_voice_v2.types.supported_association_list.serialize_aws_json_1_0(
-                value["supported_associations"]
-            )
-        )
-    import capo_pinpoint_sms_voice_v2.types.registration_type_display_hints
-
-    out["DisplayHints"] = (
-        capo_pinpoint_sms_voice_v2.types.registration_type_display_hints.serialize_aws_json_1_0(
-            value["display_hints"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RegistrationTypeDefinition:
     out: RegistrationTypeDefinition = {}  # type: ignore[typeddict-item]
     if data.get("RegistrationType") is not None:

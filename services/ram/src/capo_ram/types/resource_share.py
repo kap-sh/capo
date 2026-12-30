@@ -44,57 +44,6 @@ class ResourceShare(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceShare) -> dict:
-    out: dict = {}
-    if "resource_share_arn" in value:
-        out["resourceShareArn"] = value["resource_share_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "owning_account_id" in value:
-        out["owningAccountId"] = value["owning_account_id"]
-    if "allow_external_principals" in value:
-        out["allowExternalPrincipals"] = value["allow_external_principals"]
-    if "status" in value:
-        import capo_ram.types.resource_share_status
-
-        out["status"] = capo_ram.types.resource_share_status.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "tags" in value:
-        import capo_ram.types.tag_list
-
-        out["tags"] = capo_ram.types.tag_list.serialize_json(value["tags"])
-    if "creation_time" in value:
-        import capo_ram.types.date_time
-
-        out["creationTime"] = capo_ram.types.date_time.serialize_json(
-            value["creation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_ram.types.date_time
-
-        out["lastUpdatedTime"] = capo_ram.types.date_time.serialize_json(
-            value["last_updated_time"]
-        )
-    if "feature_set" in value:
-        import capo_ram.types.resource_share_feature_set
-
-        out["featureSet"] = capo_ram.types.resource_share_feature_set.serialize_json(
-            value["feature_set"]
-        )
-    if "resource_share_configuration" in value:
-        import capo_ram.types.resource_share_configuration
-
-        out["resourceShareConfiguration"] = (
-            capo_ram.types.resource_share_configuration.serialize_json(
-                value["resource_share_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceShare:
     out: ResourceShare = {}  # type: ignore[typeddict-item]
     if data.get("resourceShareArn") is not None:

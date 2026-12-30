@@ -34,24 +34,3 @@ def serialize_aws_json_1_0(value: RcsOpenUrlAction) -> dict:
     if "webview_view_mode" in value:
         out["WebviewViewMode"] = value["webview_view_mode"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RcsOpenUrlAction:
-    out: RcsOpenUrlAction = {}  # type: ignore[typeddict-item]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    else:
-        out["text"] = ""
-    if data.get("PostbackData") is not None:
-        out["postback_data"] = data["PostbackData"]
-    else:
-        out["postback_data"] = ""
-    if data.get("Url") is not None:
-        out["url"] = data["Url"]
-    else:
-        out["url"] = ""
-    if data.get("Application") is not None:
-        out["application"] = data["Application"]
-    if data.get("WebviewViewMode") is not None:
-        out["webview_view_mode"] = data["WebviewViewMode"]
-    return out

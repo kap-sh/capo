@@ -11,18 +11,6 @@ BranchList: TypeAlias = list["capo_rds.types.branch.Branch"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: BranchList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.branch
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.branch.serialize_query(item, pairs, f"{prefix}.Branch.{n}")
-
-
 def deserialize_query(el: Element) -> BranchList:
     import capo_rds.types.branch
 
@@ -30,18 +18,6 @@ def deserialize_query(el: Element) -> BranchList:
     for child in el.findall("Branch"):
         out.append(capo_rds.types.branch.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: BranchList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.branch
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.branch.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> BranchList:

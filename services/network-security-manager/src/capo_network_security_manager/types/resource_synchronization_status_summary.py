@@ -47,61 +47,6 @@ class ResourceSynchronizationStatusSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceSynchronizationStatusSummary) -> dict:
-    out: dict = {}
-    import capo_network_security_manager.types.synchronization_status
-
-    out["synchronizationStatus"] = (
-        capo_network_security_manager.types.synchronization_status.serialize_json(
-            value["synchronization_status"]
-        )
-    )
-    out["accountId"] = value["account_id"]
-    out["resourceArn"] = value["resource_arn"]
-    if "deployment_arn" in value:
-        out["deploymentArn"] = value["deployment_arn"]
-    if "resource_type" in value:
-        import capo_network_security_manager.types.resource_type
-
-        out["resourceType"] = (
-            capo_network_security_manager.types.resource_type.serialize_json(
-                value["resource_type"]
-            )
-        )
-    import capo_network_security_manager.types.date_timestamp
-
-    out["updatedAt"] = (
-        capo_network_security_manager.types.date_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    if "out_of_sync_reasons" in value:
-        import capo_network_security_manager.types.out_of_sync_reasons_view
-
-        out["outOfSyncReasons"] = (
-            capo_network_security_manager.types.out_of_sync_reasons_view.serialize_json(
-                value["out_of_sync_reasons"]
-            )
-        )
-    if "remediation_issues" in value:
-        import capo_network_security_manager.types.remediation_issues_view
-
-        out["remediationIssues"] = (
-            capo_network_security_manager.types.remediation_issues_view.serialize_json(
-                value["remediation_issues"]
-            )
-        )
-    if "evaluated_at" in value:
-        import capo_network_security_manager.types.date_timestamp
-
-        out["evaluatedAt"] = (
-            capo_network_security_manager.types.date_timestamp.serialize_json(
-                value["evaluated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceSynchronizationStatusSummary:
     out: ResourceSynchronizationStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("synchronizationStatus") is not None:

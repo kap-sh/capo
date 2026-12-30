@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: OperationStatusFilter) -> dict:
             value["status"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> OperationStatusFilter:
-    out: OperationStatusFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Status") is not None:
-        import capo_sso_admin.types.status_values
-
-        out["status"] = capo_sso_admin.types.status_values.deserialize_aws_json_1_1(
-            data["Status"]
-        )
-    return out

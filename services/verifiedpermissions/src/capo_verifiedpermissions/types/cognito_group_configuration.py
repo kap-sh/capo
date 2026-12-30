@@ -22,15 +22,6 @@ def serialize_aws_json_1_0(value: CognitoGroupConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CognitoGroupConfiguration:
-    out: CognitoGroupConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("groupEntityType") is not None:
-        out["group_entity_type"] = data["groupEntityType"]
-    else:
-        out["group_entity_type"] = ""
-    return out
-
-
 def redact_sensitive(value: CognitoGroupConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "group_entity_type" in value:

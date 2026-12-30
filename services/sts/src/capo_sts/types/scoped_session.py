@@ -19,14 +19,6 @@ class ScopedSession(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ScopedSession, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}ScopedSessionId", str(value["scoped_session_id"])))
-    pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-
-
 def deserialize_query(el: Element) -> ScopedSession:
     out: ScopedSession = {}  # type: ignore[typeddict-item]
     child_scoped_session_id = el.find("ScopedSessionId")

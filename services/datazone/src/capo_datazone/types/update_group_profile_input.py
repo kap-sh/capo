@@ -28,28 +28,3 @@ def serialize_json(value: UpdateGroupProfileInput) -> dict:
         value["status"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateGroupProfileInput:
-    out: UpdateGroupProfileInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("groupIdentifier") is not None:
-        out["group_identifier"] = data["groupIdentifier"]
-    else:
-        out["group_identifier"] = ""
-    if data.get("status") is not None:
-        import capo_datazone.types.group_profile_status
-
-        out["status"] = capo_datazone.types.group_profile_status.deserialize_json(
-            data["status"]
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_datazone.types.group_profile_status.GroupProfileStatus", ""
-        )
-    return out

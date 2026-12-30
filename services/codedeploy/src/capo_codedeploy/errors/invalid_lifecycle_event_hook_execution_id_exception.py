@@ -17,15 +17,6 @@ class InvalidLifecycleEventHookExecutionIdException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: InvalidLifecycleEventHookExecutionIdException_,
-) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> InvalidLifecycleEventHookExecutionIdException_:
@@ -36,13 +27,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvalidLifecycleEventHookExecutionIdException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InvalidLifecycleEventHookExecutionIdException_:
     out: InvalidLifecycleEventHookExecutionIdException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

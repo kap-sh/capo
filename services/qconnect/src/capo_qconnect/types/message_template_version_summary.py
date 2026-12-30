@@ -36,21 +36,6 @@ class MessageTemplateVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTemplateVersionSummary) -> dict:
-    out: dict = {}
-    out["messageTemplateArn"] = value["message_template_arn"]
-    out["messageTemplateId"] = value["message_template_id"]
-    out["knowledgeBaseArn"] = value["knowledge_base_arn"]
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    out["name"] = value["name"]
-    if "channel" in value:
-        out["channel"] = value["channel"]
-    out["channelSubtype"] = value["channel_subtype"]
-    out["isActive"] = value["is_active"]
-    out["versionNumber"] = value["version_number"]
-    return out
-
-
 def deserialize_json(data: dict) -> MessageTemplateVersionSummary:
     out: MessageTemplateVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("messageTemplateArn") is not None:

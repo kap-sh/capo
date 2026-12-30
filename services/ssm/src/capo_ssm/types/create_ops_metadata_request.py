@@ -34,22 +34,3 @@ def serialize_aws_json_1_1(value: CreateOpsMetadataRequest) -> dict:
 
         out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateOpsMetadataRequest:
-    out: CreateOpsMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("Metadata") is not None:
-        import capo_ssm.types.metadata_map
-
-        out["metadata"] = capo_ssm.types.metadata_map.deserialize_aws_json_1_1(
-            data["Metadata"]
-        )
-    if data.get("Tags") is not None:
-        import capo_ssm.types.tag_list
-
-        out["tags"] = capo_ssm.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    return out

@@ -24,16 +24,3 @@ def serialize_json(value: DifferentialPrivacyTemplateParametersInput) -> dict:
     out["epsilon"] = value["epsilon"]
     out["usersNoisePerQuery"] = value["users_noise_per_query"]
     return out
-
-
-def deserialize_json(data: dict) -> DifferentialPrivacyTemplateParametersInput:
-    out: DifferentialPrivacyTemplateParametersInput = {}  # type: ignore[typeddict-item]
-    if data.get("epsilon") is not None:
-        out["epsilon"] = data["epsilon"]
-    else:
-        out["epsilon"] = 0
-    if data.get("usersNoisePerQuery") is not None:
-        out["users_noise_per_query"] = data["usersNoisePerQuery"]
-    else:
-        out["users_noise_per_query"] = 0
-    return out

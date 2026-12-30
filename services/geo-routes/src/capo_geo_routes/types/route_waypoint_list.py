@@ -20,17 +20,6 @@ def serialize_json(value: RouteWaypointList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> RouteWaypointList:
-    import capo_geo_routes.types.route_waypoint
-
-    out: RouteWaypointList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_geo_routes.types.route_waypoint.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: RouteWaypointList) -> list[Any]:
     import capo_geo_routes.types.route_waypoint
 

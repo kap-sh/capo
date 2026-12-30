@@ -17,19 +17,6 @@ class ListUploadsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUploadsResult) -> dict:
-    out: dict = {}
-    if "uploads" in value:
-        import capo_device_farm.types.uploads
-
-        out["uploads"] = capo_device_farm.types.uploads.serialize_aws_json_1_1(
-            value["uploads"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListUploadsResult:
     out: ListUploadsResult = {}  # type: ignore[typeddict-item]
     if data.get("uploads") is not None:

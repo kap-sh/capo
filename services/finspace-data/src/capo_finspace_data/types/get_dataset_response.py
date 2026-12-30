@@ -42,41 +42,6 @@ class GetDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDatasetResponse) -> dict:
-    out: dict = {}
-    if "dataset_id" in value:
-        out["datasetId"] = value["dataset_id"]
-    if "dataset_arn" in value:
-        out["datasetArn"] = value["dataset_arn"]
-    if "dataset_title" in value:
-        out["datasetTitle"] = value["dataset_title"]
-    if "kind" in value:
-        import capo_finspace_data.types.dataset_kind
-
-        out["kind"] = capo_finspace_data.types.dataset_kind.serialize_json(
-            value["kind"]
-        )
-    if "dataset_description" in value:
-        out["datasetDescription"] = value["dataset_description"]
-    out["createTime"] = value.get("create_time", 0)
-    out["lastModifiedTime"] = value.get("last_modified_time", 0)
-    if "schema_definition" in value:
-        import capo_finspace_data.types.schema_union
-
-        out["schemaDefinition"] = capo_finspace_data.types.schema_union.serialize_json(
-            value["schema_definition"]
-        )
-    if "alias" in value:
-        out["alias"] = value["alias"]
-    if "status" in value:
-        import capo_finspace_data.types.dataset_status
-
-        out["status"] = capo_finspace_data.types.dataset_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDatasetResponse:
     out: GetDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:

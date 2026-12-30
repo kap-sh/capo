@@ -16,17 +16,6 @@ class GetFindingStatisticsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingStatisticsResponse) -> dict:
-    out: dict = {}
-    if "counts_by_group" in value:
-        import capo_macie2.types.__list_of_group_count
-
-        out["countsByGroup"] = capo_macie2.types.__list_of_group_count.serialize_json(
-            value["counts_by_group"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFindingStatisticsResponse:
     out: GetFindingStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("countsByGroup") is not None:

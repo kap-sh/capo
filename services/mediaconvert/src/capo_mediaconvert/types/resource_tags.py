@@ -17,19 +17,6 @@ class ResourceTags(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTags) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "tags" in value:
-        import capo_mediaconvert.types.__map_of__string
-
-        out["tags"] = capo_mediaconvert.types.__map_of__string.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceTags:
     out: ResourceTags = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

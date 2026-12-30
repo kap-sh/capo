@@ -19,24 +19,6 @@ class EvaluationMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvaluationMetrics) -> dict:
-    out: dict = {}
-    import capo_glue.types.transform_type
-
-    out["TransformType"] = capo_glue.types.transform_type.serialize_aws_json_1_1(
-        value["transform_type"]
-    )
-    if "find_matches_metrics" in value:
-        import capo_glue.types.find_matches_metrics
-
-        out["FindMatchesMetrics"] = (
-            capo_glue.types.find_matches_metrics.serialize_aws_json_1_1(
-                value["find_matches_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EvaluationMetrics:
     out: EvaluationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("TransformType") is not None:

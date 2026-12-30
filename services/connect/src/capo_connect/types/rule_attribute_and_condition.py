@@ -25,16 +25,3 @@ def serialize_json(value: RuleAttributeAndCondition) -> dict:
             value["tag_conditions"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RuleAttributeAndCondition:
-    out: RuleAttributeAndCondition = {}  # type: ignore[typeddict-item]
-    if data.get("TagConditions") is not None:
-        import capo_connect.types.tag_and_condition_list
-
-        out["tag_conditions"] = (
-            capo_connect.types.tag_and_condition_list.deserialize_json(
-                data["TagConditions"]
-            )
-        )
-    return out

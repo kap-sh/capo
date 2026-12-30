@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_compute_optimizer_automation.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_compute_optimizer_automation.types._unknown import UnknownUnionMember
@@ -44,20 +43,6 @@ def serialize_aws_json_1_0(value: OrganizationTarget) -> dict:
         raise SerializationError("OrganizationTarget: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> OrganizationTarget:
-    if data.get("accountId") is not None:
-        return {"accountId": data["accountId"]}
-    elif data.get("organizationalUnitId") is not None:
-        return {"organizationalUnitId": data["organizationalUnitId"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("OrganizationTarget: no recognized variant key")
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: OrganizationTarget) -> dict:
     if "$unknown" in value:
@@ -70,17 +55,3 @@ def serialize_cbor(value: OrganizationTarget) -> dict:
         return {"organizationalUnitId": value["organizationalUnitId"]}
     else:
         raise SerializationError("OrganizationTarget: no variant present")
-
-
-def deserialize_cbor(data: dict) -> OrganizationTarget:
-    if data.get("accountId") is not None:
-        return {"accountId": data["accountId"]}
-    elif data.get("organizationalUnitId") is not None:
-        return {"organizationalUnitId": data["organizationalUnitId"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("OrganizationTarget: no recognized variant key")

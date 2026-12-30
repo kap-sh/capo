@@ -27,26 +27,6 @@ class IpamRouteOriginAuthorization(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamRouteOriginAuthorization, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "asn" in value:
-        pairs.append((f"{key_prefix}Asn", str(value["asn"])))
-    if "prefix" in value:
-        pairs.append((f"{key_prefix}Prefix", str(value["prefix"])))
-    if "max_length" in value:
-        pairs.append((f"{key_prefix}MaxLength", str(value["max_length"])))
-    if "match" in value:
-        pairs.append((f"{key_prefix}Match", "true" if value["match"] else "false"))
-    if "expiration" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["expiration"], pairs, f"{key_prefix}Expiration"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> IpamRouteOriginAuthorization:
     out: IpamRouteOriginAuthorization = {}  # type: ignore[typeddict-item]
     child_asn = el.find("asn")

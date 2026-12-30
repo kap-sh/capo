@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteWorkflowRequest) -> dict:
     out: dict = {}
     out["WorkflowId"] = value["workflow_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteWorkflowRequest:
-    out: DeleteWorkflowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkflowId") is not None:
-        out["workflow_id"] = data["WorkflowId"]
-    else:
-        out["workflow_id"] = ""
-    return out

@@ -26,17 +26,6 @@ class EndpointDisplayContentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointDisplayContentResponse) -> dict:
-    out: dict = {}
-    if "body" in value:
-        out["body"] = value["body"]
-    if "endpoint" in value:
-        out["endpoint"] = value["endpoint"]
-    if "operation_name" in value:
-        out["operationName"] = value["operation_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> EndpointDisplayContentResponse:
     out: EndpointDisplayContentResponse = {}  # type: ignore[typeddict-item]
     if data.get("body") is not None:

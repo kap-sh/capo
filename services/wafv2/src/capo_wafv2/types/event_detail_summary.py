@@ -37,54 +37,6 @@ class EventDetailSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventDetailSummary) -> dict:
-    out: dict = {}
-    out["EventId"] = value["event_id"]
-    if "event_status" in value:
-        import capo_wafv2.types.event_status
-
-        out["EventStatus"] = capo_wafv2.types.event_status.serialize_aws_json_1_1(
-            value["event_status"]
-        )
-    if "event_category" in value:
-        import capo_wafv2.types.event_category
-
-        out["EventCategory"] = capo_wafv2.types.event_category.serialize_aws_json_1_1(
-            value["event_category"]
-        )
-    if "start_time" in value:
-        import capo_wafv2.types.timestamp
-
-        out["StartTime"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_wafv2.types.timestamp
-
-        out["LastUpdatedTime"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["last_updated_time"]
-        )
-    if "end_time" in value:
-        import capo_wafv2.types.timestamp
-
-        out["EndTime"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "web_acl_arn" in value:
-        out["WebAclArn"] = value["web_acl_arn"]
-    if "api_security_event_detail" in value:
-        import capo_wafv2.types.api_security_event_detail
-
-        out["ApiSecurityEventDetail"] = (
-            capo_wafv2.types.api_security_event_detail.serialize_aws_json_1_1(
-                value["api_security_event_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventDetailSummary:
     out: EventDetailSummary = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:

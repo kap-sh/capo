@@ -22,21 +22,6 @@ class ListConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "configurations" in value:
-        import capo_mq.types.__list_of_configuration
-
-        out["configurations"] = capo_mq.types.__list_of_configuration.serialize_json(
-            value["configurations"]
-        )
-    if "max_results" in value:
-        out["maxResults"] = value["max_results"]
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListConfigurationsResponse:
     out: ListConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("configurations") is not None:

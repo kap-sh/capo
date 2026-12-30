@@ -58,30 +58,3 @@ def serialize_aws_json_1_1(value: ListDatasetEntriesRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListDatasetEntriesRequest:
-    out: ListDatasetEntriesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatasetArn") is not None:
-        out["dataset_arn"] = data["DatasetArn"]
-    else:
-        out["dataset_arn"] = ""
-    if data.get("ContainsLabels") is not None:
-        import capo_rekognition.types.dataset_labels
-
-        out["contains_labels"] = (
-            capo_rekognition.types.dataset_labels.deserialize_aws_json_1_1(
-                data["ContainsLabels"]
-            )
-        )
-    if data.get("Labeled") is not None:
-        out["labeled"] = data["Labeled"]
-    if data.get("SourceRefContains") is not None:
-        out["source_ref_contains"] = data["SourceRefContains"]
-    if data.get("HasErrors") is not None:
-        out["has_errors"] = data["HasErrors"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

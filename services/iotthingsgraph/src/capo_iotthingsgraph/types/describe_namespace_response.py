@@ -28,21 +28,6 @@ class DescribeNamespaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeNamespaceResponse) -> dict:
-    out: dict = {}
-    if "namespace_arn" in value:
-        out["namespaceArn"] = value["namespace_arn"]
-    if "namespace_name" in value:
-        out["namespaceName"] = value["namespace_name"]
-    if "tracking_namespace_name" in value:
-        out["trackingNamespaceName"] = value["tracking_namespace_name"]
-    if "tracking_namespace_version" in value:
-        out["trackingNamespaceVersion"] = value["tracking_namespace_version"]
-    if "namespace_version" in value:
-        out["namespaceVersion"] = value["namespace_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeNamespaceResponse:
     out: DescribeNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("namespaceArn") is not None:

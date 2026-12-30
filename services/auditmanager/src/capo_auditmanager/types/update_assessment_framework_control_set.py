@@ -32,24 +32,3 @@ def serialize_json(value: UpdateAssessmentFrameworkControlSet) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAssessmentFrameworkControlSet:
-    out: UpdateAssessmentFrameworkControlSet = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("controls") is not None:
-        import capo_auditmanager.types.create_assessment_framework_controls
-
-        out["controls"] = (
-            capo_auditmanager.types.create_assessment_framework_controls.deserialize_json(
-                data["controls"]
-            )
-        )
-    else:
-        out["controls"] = []
-    return out

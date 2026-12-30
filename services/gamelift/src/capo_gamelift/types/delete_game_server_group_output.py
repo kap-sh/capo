@@ -16,19 +16,6 @@ class DeleteGameServerGroupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteGameServerGroupOutput) -> dict:
-    out: dict = {}
-    if "game_server_group" in value:
-        import capo_gamelift.types.game_server_group
-
-        out["GameServerGroup"] = (
-            capo_gamelift.types.game_server_group.serialize_aws_json_1_1(
-                value["game_server_group"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteGameServerGroupOutput:
     out: DeleteGameServerGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameServerGroup") is not None:
@@ -43,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteGameServerGroupOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteGameServerGroupOutput) -> dict:
-    out: dict = {}
-    if "game_server_group" in value:
-        import capo_gamelift.types.game_server_group
-
-        out["GameServerGroup"] = capo_gamelift.types.game_server_group.serialize_cbor(
-            value["game_server_group"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteGameServerGroupOutput:
     out: DeleteGameServerGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameServerGroup") is not None:

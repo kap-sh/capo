@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.rdsdata#TypeHint``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TypeHint: TypeAlias = Literal[
     "JSON",
@@ -15,7 +15,3 @@ TypeHint: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TypeHint) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TypeHint:
-    return cast(TypeHint, data)

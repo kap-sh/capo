@@ -26,35 +26,6 @@ class BatchGetItemOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetItemOutput) -> dict:
-    out: dict = {}
-    if "responses" in value:
-        import capo_dynamodb.types.batch_get_response_map
-
-        out["Responses"] = (
-            capo_dynamodb.types.batch_get_response_map.serialize_aws_json_1_0(
-                value["responses"]
-            )
-        )
-    if "unprocessed_keys" in value:
-        import capo_dynamodb.types.batch_get_request_map
-
-        out["UnprocessedKeys"] = (
-            capo_dynamodb.types.batch_get_request_map.serialize_aws_json_1_0(
-                value["unprocessed_keys"]
-            )
-        )
-    if "consumed_capacity" in value:
-        import capo_dynamodb.types.consumed_capacity_multiple
-
-        out["ConsumedCapacity"] = (
-            capo_dynamodb.types.consumed_capacity_multiple.serialize_aws_json_1_0(
-                value["consumed_capacity"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchGetItemOutput:
     out: BatchGetItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("Responses") is not None:

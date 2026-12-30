@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ssm_guiconnect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ssm_guiconnect.types.client_token
     import capo_ssm_guiconnect.types.connection_recording_preferences
@@ -30,23 +28,4 @@ def serialize_json(value: UpdateConnectionRecordingPreferencesRequest) -> dict:
     )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateConnectionRecordingPreferencesRequest:
-    out: UpdateConnectionRecordingPreferencesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectionRecordingPreferences") is not None:
-        import capo_ssm_guiconnect.types.connection_recording_preferences
-
-        out["connection_recording_preferences"] = (
-            capo_ssm_guiconnect.types.connection_recording_preferences.deserialize_json(
-                data["ConnectionRecordingPreferences"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateConnectionRecordingPreferencesRequest.connection_recording_preferences required"
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out

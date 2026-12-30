@@ -42,22 +42,3 @@ def serialize_json(value: StartContactMediaProcessingRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartContactMediaProcessingRequest:
-    out: StartContactMediaProcessingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    if data.get("ProcessorArn") is not None:
-        out["processor_arn"] = data["ProcessorArn"]
-    if data.get("FailureMode") is not None:
-        import capo_connect.types.contact_media_processing_failure_mode
-
-        out["failure_mode"] = (
-            capo_connect.types.contact_media_processing_failure_mode.deserialize_json(
-                data["FailureMode"]
-            )
-        )
-    return out

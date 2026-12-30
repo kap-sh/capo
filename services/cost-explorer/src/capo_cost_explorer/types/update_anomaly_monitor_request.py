@@ -22,14 +22,3 @@ def serialize_aws_json_1_1(value: UpdateAnomalyMonitorRequest) -> dict:
     if "monitor_name" in value:
         out["MonitorName"] = value["monitor_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateAnomalyMonitorRequest:
-    out: UpdateAnomalyMonitorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MonitorArn") is not None:
-        out["monitor_arn"] = data["MonitorArn"]
-    else:
-        out["monitor_arn"] = ""
-    if data.get("MonitorName") is not None:
-        out["monitor_name"] = data["MonitorName"]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connecthealth.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connecthealth.types.domain_id
     import capo_connecthealth.types.input_data_config
@@ -79,87 +77,6 @@ def serialize_json(value: StartPatientInsightsJobRequest) -> dict:
     )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartPatientInsightsJobRequest:
-    out: StartPatientInsightsJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("patientContext") is not None:
-        import capo_connecthealth.types.patient_insights_patient_context
-
-        out["patient_context"] = (
-            capo_connecthealth.types.patient_insights_patient_context.deserialize_json(
-                data["patientContext"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartPatientInsightsJobRequest.patient_context required"
-        )
-    if data.get("insightsContext") is not None:
-        import capo_connecthealth.types.insights_context
-
-        out["insights_context"] = (
-            capo_connecthealth.types.insights_context.deserialize_json(
-                data["insightsContext"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartPatientInsightsJobRequest.insights_context required"
-        )
-    if data.get("encounterContext") is not None:
-        import capo_connecthealth.types.patient_insights_encounter_context
-
-        out["encounter_context"] = (
-            capo_connecthealth.types.patient_insights_encounter_context.deserialize_json(
-                data["encounterContext"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartPatientInsightsJobRequest.encounter_context required"
-        )
-    if data.get("userContext") is not None:
-        import capo_connecthealth.types.user_context
-
-        out["user_context"] = capo_connecthealth.types.user_context.deserialize_json(
-            data["userContext"]
-        )
-    else:
-        raise DeserializationError(
-            "StartPatientInsightsJobRequest.user_context required"
-        )
-    if data.get("inputDataConfig") is not None:
-        import capo_connecthealth.types.input_data_config
-
-        out["input_data_config"] = (
-            capo_connecthealth.types.input_data_config.deserialize_json(
-                data["inputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartPatientInsightsJobRequest.input_data_config required"
-        )
-    if data.get("outputDataConfig") is not None:
-        import capo_connecthealth.types.output_data_config
-
-        out["output_data_config"] = (
-            capo_connecthealth.types.output_data_config.deserialize_json(
-                data["outputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartPatientInsightsJobRequest.output_data_config required"
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out
 
 

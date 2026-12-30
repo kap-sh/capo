@@ -47,59 +47,6 @@ class LongTermPricingListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LongTermPricingListEntry) -> dict:
-    out: dict = {}
-    if "long_term_pricing_id" in value:
-        out["LongTermPricingId"] = value["long_term_pricing_id"]
-    if "long_term_pricing_end_date" in value:
-        import capo_snowball.types.timestamp
-
-        out["LongTermPricingEndDate"] = (
-            capo_snowball.types.timestamp.serialize_aws_json_1_1(
-                value["long_term_pricing_end_date"]
-            )
-        )
-    if "long_term_pricing_start_date" in value:
-        import capo_snowball.types.timestamp
-
-        out["LongTermPricingStartDate"] = (
-            capo_snowball.types.timestamp.serialize_aws_json_1_1(
-                value["long_term_pricing_start_date"]
-            )
-        )
-    if "long_term_pricing_type" in value:
-        import capo_snowball.types.long_term_pricing_type
-
-        out["LongTermPricingType"] = (
-            capo_snowball.types.long_term_pricing_type.serialize_aws_json_1_1(
-                value["long_term_pricing_type"]
-            )
-        )
-    if "current_active_job" in value:
-        out["CurrentActiveJob"] = value["current_active_job"]
-    if "replacement_job" in value:
-        out["ReplacementJob"] = value["replacement_job"]
-    if "is_long_term_pricing_auto_renew" in value:
-        out["IsLongTermPricingAutoRenew"] = value["is_long_term_pricing_auto_renew"]
-    if "long_term_pricing_status" in value:
-        out["LongTermPricingStatus"] = value["long_term_pricing_status"]
-    if "snowball_type" in value:
-        import capo_snowball.types.snowball_type
-
-        out["SnowballType"] = capo_snowball.types.snowball_type.serialize_aws_json_1_1(
-            value["snowball_type"]
-        )
-    if "job_ids" in value:
-        import capo_snowball.types.long_term_pricing_associated_job_id_list
-
-        out["JobIds"] = (
-            capo_snowball.types.long_term_pricing_associated_job_id_list.serialize_aws_json_1_1(
-                value["job_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LongTermPricingListEntry:
     out: LongTermPricingListEntry = {}  # type: ignore[typeddict-item]
     if data.get("LongTermPricingId") is not None:
@@ -156,55 +103,6 @@ def deserialize_aws_json_1_1(data: dict) -> LongTermPricingListEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LongTermPricingListEntry) -> dict:
-    out: dict = {}
-    if "long_term_pricing_id" in value:
-        out["LongTermPricingId"] = value["long_term_pricing_id"]
-    if "long_term_pricing_end_date" in value:
-        import capo_snowball.types.timestamp
-
-        out["LongTermPricingEndDate"] = capo_snowball.types.timestamp.serialize_cbor(
-            value["long_term_pricing_end_date"]
-        )
-    if "long_term_pricing_start_date" in value:
-        import capo_snowball.types.timestamp
-
-        out["LongTermPricingStartDate"] = capo_snowball.types.timestamp.serialize_cbor(
-            value["long_term_pricing_start_date"]
-        )
-    if "long_term_pricing_type" in value:
-        import capo_snowball.types.long_term_pricing_type
-
-        out["LongTermPricingType"] = (
-            capo_snowball.types.long_term_pricing_type.serialize_cbor(
-                value["long_term_pricing_type"]
-            )
-        )
-    if "current_active_job" in value:
-        out["CurrentActiveJob"] = value["current_active_job"]
-    if "replacement_job" in value:
-        out["ReplacementJob"] = value["replacement_job"]
-    if "is_long_term_pricing_auto_renew" in value:
-        out["IsLongTermPricingAutoRenew"] = value["is_long_term_pricing_auto_renew"]
-    if "long_term_pricing_status" in value:
-        out["LongTermPricingStatus"] = value["long_term_pricing_status"]
-    if "snowball_type" in value:
-        import capo_snowball.types.snowball_type
-
-        out["SnowballType"] = capo_snowball.types.snowball_type.serialize_cbor(
-            value["snowball_type"]
-        )
-    if "job_ids" in value:
-        import capo_snowball.types.long_term_pricing_associated_job_id_list
-
-        out["JobIds"] = (
-            capo_snowball.types.long_term_pricing_associated_job_id_list.serialize_cbor(
-                value["job_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> LongTermPricingListEntry:
     out: LongTermPricingListEntry = {}  # type: ignore[typeddict-item]
     if data.get("LongTermPricingId") is not None:

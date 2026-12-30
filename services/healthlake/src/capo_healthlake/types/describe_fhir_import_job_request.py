@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: DescribeFHIRImportJobRequest) -> dict:
     out["DatastoreId"] = value["datastore_id"]
     out["JobId"] = value["job_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeFHIRImportJobRequest:
-    out: DescribeFHIRImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatastoreId") is not None:
-        out["datastore_id"] = data["DatastoreId"]
-    else:
-        out["datastore_id"] = ""
-    if data.get("JobId") is not None:
-        out["job_id"] = data["JobId"]
-    else:
-        out["job_id"] = ""
-    return out

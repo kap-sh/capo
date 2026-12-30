@@ -39,43 +39,6 @@ class AgentContextSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentContextSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        import capo_context.types.agent_context_status
-
-        out["status"] = capo_context.types.agent_context_status.serialize_cbor(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_context.types._prelude.timestamp
-
-        out["createdAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    import capo_context.types._prelude.timestamp
-
-    out["updatedAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    if "workforce_sign_in_config" in value:
-        import capo_context.types.workforce_sign_in_config
-
-        out["workforceSignInConfig"] = (
-            capo_context.types.workforce_sign_in_config.serialize_cbor(
-                value["workforce_sign_in_config"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgentContextSummary:
     out: AgentContextSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -38,26 +38,3 @@ def serialize_json(value: GsmNmrObj) -> dict:
             value["global_identity"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> GsmNmrObj:
-    out: GsmNmrObj = {}  # type: ignore[typeddict-item]
-    if data.get("Bsic") is not None:
-        out["bsic"] = data["Bsic"]
-    else:
-        out["bsic"] = 0
-    if data.get("Bcch") is not None:
-        out["bcch"] = data["Bcch"]
-    else:
-        out["bcch"] = 0
-    if data.get("RxLevel") is not None:
-        out["rx_level"] = data["RxLevel"]
-    if data.get("GlobalIdentity") is not None:
-        import capo_iot_wireless.types.global_identity
-
-        out["global_identity"] = (
-            capo_iot_wireless.types.global_identity.deserialize_json(
-                data["GlobalIdentity"]
-            )
-        )
-    return out

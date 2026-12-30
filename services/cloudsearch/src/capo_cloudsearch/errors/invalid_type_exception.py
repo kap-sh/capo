@@ -19,16 +19,6 @@ class InvalidTypeException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: InvalidTypeException_, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "code" in value:
-        pairs.append((f"{key_prefix}Code", str(value["code"])))
-    if "message" in value:
-        pairs.append((f"{key_prefix}Message", str(value["message"])))
-
-
 def deserialize_query(el: Element) -> InvalidTypeException_:
     out: InvalidTypeException_ = {}  # type: ignore[typeddict-item]
     child_code = el.find("Code")

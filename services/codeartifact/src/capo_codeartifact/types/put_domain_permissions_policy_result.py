@@ -14,17 +14,6 @@ class PutDomainPermissionsPolicyResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDomainPermissionsPolicyResult) -> dict:
-    out: dict = {}
-    if "policy" in value:
-        import capo_codeartifact.types.resource_policy
-
-        out["policy"] = capo_codeartifact.types.resource_policy.serialize_json(
-            value["policy"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PutDomainPermissionsPolicyResult:
     out: PutDomainPermissionsPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("policy") is not None:

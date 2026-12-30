@@ -26,20 +26,3 @@ class ListKxDataviewsRequest(TypedDict, closed=True):
 def serialize_json(value: ListKxDataviewsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListKxDataviewsRequest:
-    out: ListKxDataviewsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("databaseName") is not None:
-        out["database_name"] = data["databaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

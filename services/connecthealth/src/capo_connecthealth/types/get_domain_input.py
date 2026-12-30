@@ -17,12 +17,3 @@ class GetDomainInput(TypedDict, closed=True):
 def serialize_json(value: GetDomainInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDomainInput:
-    out: GetDomainInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    return out

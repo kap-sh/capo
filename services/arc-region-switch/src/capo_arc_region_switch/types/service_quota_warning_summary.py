@@ -41,49 +41,6 @@ class ServiceQuotaWarningSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServiceQuotaWarningSummary) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    out["quotaRegion"] = value["quota_region"]
-    if "service_code" in value:
-        out["serviceCode"] = value["service_code"]
-    if "quota_code" in value:
-        out["quotaCode"] = value["quota_code"]
-    if "quota_name" in value:
-        out["quotaName"] = value["quota_name"]
-    import capo_arc_region_switch.types.service_quota_warning_status
-
-    out["status"] = (
-        capo_arc_region_switch.types.service_quota_warning_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    out["planArn"] = value["plan_arn"]
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "case_id" in value:
-        out["caseId"] = value["case_id"]
-    if "warning_message" in value:
-        out["warningMessage"] = value["warning_message"]
-    if "last_checked_at" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["lastCheckedAt"] = (
-            capo_arc_region_switch.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["last_checked_at"]
-            )
-        )
-    if "warning_created_at" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["warningCreatedAt"] = (
-            capo_arc_region_switch.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["warning_created_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ServiceQuotaWarningSummary:
     out: ServiceQuotaWarningSummary = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
@@ -145,49 +102,6 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceQuotaWarningSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceQuotaWarningSummary) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    out["quotaRegion"] = value["quota_region"]
-    if "service_code" in value:
-        out["serviceCode"] = value["service_code"]
-    if "quota_code" in value:
-        out["quotaCode"] = value["quota_code"]
-    if "quota_name" in value:
-        out["quotaName"] = value["quota_name"]
-    import capo_arc_region_switch.types.service_quota_warning_status
-
-    out["status"] = (
-        capo_arc_region_switch.types.service_quota_warning_status.serialize_cbor(
-            value["status"]
-        )
-    )
-    out["planArn"] = value["plan_arn"]
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "case_id" in value:
-        out["caseId"] = value["case_id"]
-    if "warning_message" in value:
-        out["warningMessage"] = value["warning_message"]
-    if "last_checked_at" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["lastCheckedAt"] = (
-            capo_arc_region_switch.types._prelude.timestamp.serialize_cbor(
-                value["last_checked_at"]
-            )
-        )
-    if "warning_created_at" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["warningCreatedAt"] = (
-            capo_arc_region_switch.types._prelude.timestamp.serialize_cbor(
-                value["warning_created_at"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ServiceQuotaWarningSummary:
     out: ServiceQuotaWarningSummary = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

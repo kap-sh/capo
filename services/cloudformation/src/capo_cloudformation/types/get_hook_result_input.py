@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.hook_invocation_id
 
@@ -24,11 +22,3 @@ def serialize_query(
     key_prefix = f"{prefix}." if prefix else ""
     if "hook_result_id" in value:
         pairs.append((f"{key_prefix}HookResultId", str(value["hook_result_id"])))
-
-
-def deserialize_query(el: Element) -> GetHookResultInput:
-    out: GetHookResultInput = {}  # type: ignore[typeddict-item]
-    child_hook_result_id = el.find("HookResultId")
-    if child_hook_result_id is not None:
-        out["hook_result_id"] = str(child_hook_result_id.text or "")
-    return out

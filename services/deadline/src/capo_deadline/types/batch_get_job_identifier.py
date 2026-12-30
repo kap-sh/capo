@@ -26,20 +26,3 @@ def serialize_json(value: BatchGetJobIdentifier) -> dict:
     out["queueId"] = value["queue_id"]
     out["jobId"] = value["job_id"]
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetJobIdentifier:
-    out: BatchGetJobIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("queueId") is not None:
-        out["queue_id"] = data["queueId"]
-    else:
-        out["queue_id"] = ""
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    return out

@@ -17,19 +17,6 @@ class DeploymentGitSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentGitSource) -> dict:
-    out: dict = {}
-    out["GitRef"] = value["git_ref"]
-    out["RepositoryUrl"] = value["repository_url"]
-    if "commit_id" in value:
-        out["CommitId"] = value["commit_id"]
-    if "commit_message" in value:
-        out["CommitMessage"] = value["commit_message"]
-    if "author" in value:
-        out["Author"] = value["author"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentGitSource:
     out: DeploymentGitSource = {}  # type: ignore[typeddict-item]
     if data.get("GitRef") is not None:

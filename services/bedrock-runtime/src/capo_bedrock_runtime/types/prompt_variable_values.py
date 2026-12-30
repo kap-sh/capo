@@ -4,7 +4,7 @@ from typing import TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_runtime.errors import SerializationError
 from capo_bedrock_runtime.types._unknown import UnknownUnionMember
 
 
@@ -25,15 +25,3 @@ def serialize_json(value: PromptVariableValues) -> dict:
         return {"text": value["text"]}
     else:
         raise SerializationError("PromptVariableValues: no variant present")
-
-
-def deserialize_json(data: dict) -> PromptVariableValues:
-    if data.get("text") is not None:
-        return {"text": data["text"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("PromptVariableValues: no recognized variant key")

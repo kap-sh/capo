@@ -93,55 +93,6 @@ def serialize_json(value: UpdateConfigurationBundleRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateConfigurationBundleRequest:
-    out: UpdateConfigurationBundleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("bundleId") is not None:
-        out["bundle_id"] = data["bundleId"]
-    else:
-        out["bundle_id"] = ""
-    if data.get("bundleName") is not None:
-        out["bundle_name"] = data["bundleName"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("components") is not None:
-        import capo_bedrock_agentcore_control.types.component_configuration_map
-
-        out["components"] = (
-            capo_bedrock_agentcore_control.types.component_configuration_map.deserialize_json(
-                data["components"]
-            )
-        )
-    if data.get("parentVersionIds") is not None:
-        import capo_bedrock_agentcore_control.types.configuration_bundle_version_list
-
-        out["parent_version_ids"] = (
-            capo_bedrock_agentcore_control.types.configuration_bundle_version_list.deserialize_json(
-                data["parentVersionIds"]
-            )
-        )
-    else:
-        out["parent_version_ids"] = []
-    if data.get("branchName") is not None:
-        out["branch_name"] = data["branchName"]
-    if data.get("commitMessage") is not None:
-        out["commit_message"] = data["commitMessage"]
-    else:
-        out["commit_message"] = ""
-    if data.get("createdBy") is not None:
-        import capo_bedrock_agentcore_control.types.version_created_by_source
-
-        out["created_by"] = (
-            capo_bedrock_agentcore_control.types.version_created_by_source.deserialize_json(
-                data["createdBy"]
-            )
-        )
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    return out
-
-
 def redact_sensitive(value: UpdateConfigurationBundleRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

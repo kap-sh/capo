@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.add_prefix_list_entries
     import capo_ec2.types.boolean
@@ -78,48 +76,3 @@ def serialize_ec2_query(
                 "true" if value["ipam_prefix_list_resolver_sync_enabled"] else "false",
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> ModifyManagedPrefixListRequest:
-    out: ModifyManagedPrefixListRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_prefix_list_id = el.find("PrefixListId")
-    if child_prefix_list_id is not None:
-        out["prefix_list_id"] = str(child_prefix_list_id.text or "")
-    child_current_version = el.find("CurrentVersion")
-    if child_current_version is not None:
-        out["current_version"] = int(child_current_version.text or "")
-    child_prefix_list_name = el.find("PrefixListName")
-    if child_prefix_list_name is not None:
-        out["prefix_list_name"] = str(child_prefix_list_name.text or "")
-    child_add_entries = el.find("AddEntry")
-    if child_add_entries is not None:
-        import capo_ec2.types.add_prefix_list_entries
-
-        out["add_entries"] = (
-            capo_ec2.types.add_prefix_list_entries.deserialize_ec2_query(
-                child_add_entries
-            )
-        )
-    child_remove_entries = el.find("RemoveEntry")
-    if child_remove_entries is not None:
-        import capo_ec2.types.remove_prefix_list_entries
-
-        out["remove_entries"] = (
-            capo_ec2.types.remove_prefix_list_entries.deserialize_ec2_query(
-                child_remove_entries
-            )
-        )
-    child_max_entries = el.find("MaxEntries")
-    if child_max_entries is not None:
-        out["max_entries"] = int(child_max_entries.text or "")
-    child_ipam_prefix_list_resolver_sync_enabled = el.find(
-        "IpamPrefixListResolverSyncEnabled"
-    )
-    if child_ipam_prefix_list_resolver_sync_enabled is not None:
-        out["ipam_prefix_list_resolver_sync_enabled"] = (
-            child_ipam_prefix_list_resolver_sync_enabled.text or ""
-        ).lower() == "true"
-    return out

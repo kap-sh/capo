@@ -16,15 +16,6 @@ class DataReplicationCounterpart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataReplicationCounterpart) -> dict:
-    out: dict = {}
-    if "broker_id" in value:
-        out["brokerId"] = value["broker_id"]
-    if "region" in value:
-        out["region"] = value["region"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataReplicationCounterpart:
     out: DataReplicationCounterpart = {}  # type: ignore[typeddict-item]
     if data.get("brokerId") is not None:

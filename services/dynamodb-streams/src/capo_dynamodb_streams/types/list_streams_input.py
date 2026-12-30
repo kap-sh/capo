@@ -33,14 +33,3 @@ def serialize_aws_json_1_0(value: ListStreamsInput) -> dict:
     if "exclusive_start_stream_arn" in value:
         out["ExclusiveStartStreamArn"] = value["exclusive_start_stream_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListStreamsInput:
-    out: ListStreamsInput = {}  # type: ignore[typeddict-item]
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("ExclusiveStartStreamArn") is not None:
-        out["exclusive_start_stream_arn"] = data["ExclusiveStartStreamArn"]
-    return out

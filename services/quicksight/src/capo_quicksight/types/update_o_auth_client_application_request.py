@@ -86,49 +86,6 @@ def serialize_json(value: UpdateOAuthClientApplicationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateOAuthClientApplicationRequest:
-    out: UpdateOAuthClientApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("OAuthClientApplicationId") is not None:
-        out["o_auth_client_application_id"] = data["OAuthClientApplicationId"]
-    else:
-        out["o_auth_client_application_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    if data.get("ClientSecret") is not None:
-        out["client_secret"] = data["ClientSecret"]
-    if data.get("OAuthTokenEndpointUrl") is not None:
-        out["o_auth_token_endpoint_url"] = data["OAuthTokenEndpointUrl"]
-    if data.get("OAuthAuthorizationEndpointUrl") is not None:
-        out["o_auth_authorization_endpoint_url"] = data["OAuthAuthorizationEndpointUrl"]
-    if data.get("OAuthScopes") is not None:
-        out["o_auth_scopes"] = data["OAuthScopes"]
-    if data.get("DataSourceType") is not None:
-        import capo_quicksight.types.data_source_type
-
-        out["data_source_type"] = (
-            capo_quicksight.types.data_source_type.deserialize_json(
-                data["DataSourceType"]
-            )
-        )
-    if data.get("IdentityProviderVpcConnectionProperties") is not None:
-        import capo_quicksight.types.vpc_connection_properties
-
-        out["identity_provider_vpc_connection_properties"] = (
-            capo_quicksight.types.vpc_connection_properties.deserialize_json(
-                data["IdentityProviderVpcConnectionProperties"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateOAuthClientApplicationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:

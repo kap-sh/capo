@@ -49,48 +49,6 @@ class GetCodeSecurityIntegrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCodeSecurityIntegrationResponse) -> dict:
-    out: dict = {}
-    out["integrationArn"] = value["integration_arn"]
-    out["name"] = value["name"]
-    import capo_inspector2.types.integration_type
-
-    out["type"] = capo_inspector2.types.integration_type.serialize_json(value["type"])
-    import capo_inspector2.types.integration_status
-
-    out["status"] = capo_inspector2.types.integration_status.serialize_json(
-        value["status"]
-    )
-    out["statusReason"] = value["status_reason"]
-    import capo_inspector2.types._prelude.timestamp
-
-    out["createdOn"] = capo_inspector2.types._prelude.timestamp.serialize_json(
-        value["created_on"]
-    )
-    import capo_inspector2.types._prelude.timestamp
-
-    out["lastUpdateOn"] = capo_inspector2.types._prelude.timestamp.serialize_json(
-        value["last_update_on"]
-    )
-    if "authorization_url" in value:
-        out["authorizationUrl"] = value["authorization_url"]
-    if "vpc_configuration" in value:
-        import capo_inspector2.types.code_security_integration_vpc_configuration
-
-        out["vpcConfiguration"] = (
-            capo_inspector2.types.code_security_integration_vpc_configuration.serialize_json(
-                value["vpc_configuration"]
-            )
-        )
-    if "instance_url" in value:
-        out["instanceUrl"] = value["instance_url"]
-    if "tags" in value:
-        import capo_inspector2.types.tag_map
-
-        out["tags"] = capo_inspector2.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetCodeSecurityIntegrationResponse:
     out: GetCodeSecurityIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("integrationArn") is not None:

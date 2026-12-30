@@ -34,37 +34,6 @@ class QuerySuggestionsBlockListSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QuerySuggestionsBlockListSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_kendra.types.query_suggestions_block_list_status
-
-        out["Status"] = (
-            capo_kendra.types.query_suggestions_block_list_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "created_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["CreatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["UpdatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    if "item_count" in value:
-        out["ItemCount"] = value["item_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QuerySuggestionsBlockListSummary:
     out: QuerySuggestionsBlockListSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

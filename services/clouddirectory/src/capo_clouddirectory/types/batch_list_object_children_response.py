@@ -19,21 +19,6 @@ class BatchListObjectChildrenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchListObjectChildrenResponse) -> dict:
-    out: dict = {}
-    if "children" in value:
-        import capo_clouddirectory.types.link_name_to_object_identifier_map
-
-        out["Children"] = (
-            capo_clouddirectory.types.link_name_to_object_identifier_map.serialize_json(
-                value["children"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchListObjectChildrenResponse:
     out: BatchListObjectChildrenResponse = {}  # type: ignore[typeddict-item]
     if data.get("Children") is not None:

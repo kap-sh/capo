@@ -21,10 +21,3 @@ def serialize_json(value: DevOpsAgentConfiguration) -> dict:
     if "agent_space_arn" in value:
         out["agentSpaceArn"] = value["agent_space_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DevOpsAgentConfiguration:
-    out: DevOpsAgentConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceArn") is not None:
-        out["agent_space_arn"] = data["agentSpaceArn"]
-    return out

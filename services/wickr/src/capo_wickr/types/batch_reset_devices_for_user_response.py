@@ -24,29 +24,6 @@ class BatchResetDevicesForUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchResetDevicesForUserResponse) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "successful" in value:
-        import capo_wickr.types.batch_device_success_response_items
-
-        out["successful"] = (
-            capo_wickr.types.batch_device_success_response_items.serialize_json(
-                value["successful"]
-            )
-        )
-    if "failed" in value:
-        import capo_wickr.types.batch_device_error_response_items
-
-        out["failed"] = (
-            capo_wickr.types.batch_device_error_response_items.serialize_json(
-                value["failed"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchResetDevicesForUserResponse:
     out: BatchResetDevicesForUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

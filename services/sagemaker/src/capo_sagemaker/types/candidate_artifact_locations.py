@@ -26,17 +26,6 @@ class CandidateArtifactLocations(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CandidateArtifactLocations) -> dict:
-    out: dict = {}
-    if "explainability" in value:
-        out["Explainability"] = value["explainability"]
-    if "model_insights" in value:
-        out["ModelInsights"] = value["model_insights"]
-    if "backtest_results" in value:
-        out["BacktestResults"] = value["backtest_results"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CandidateArtifactLocations:
     out: CandidateArtifactLocations = {}  # type: ignore[typeddict-item]
     if data.get("Explainability") is not None:

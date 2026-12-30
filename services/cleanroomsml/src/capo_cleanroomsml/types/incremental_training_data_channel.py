@@ -27,18 +27,3 @@ def serialize_json(value: IncrementalTrainingDataChannel) -> dict:
         out["versionIdentifier"] = value["version_identifier"]
     out["channelName"] = value["channel_name"]
     return out
-
-
-def deserialize_json(data: dict) -> IncrementalTrainingDataChannel:
-    out: IncrementalTrainingDataChannel = {}  # type: ignore[typeddict-item]
-    if data.get("trainedModelArn") is not None:
-        out["trained_model_arn"] = data["trainedModelArn"]
-    else:
-        out["trained_model_arn"] = ""
-    if data.get("versionIdentifier") is not None:
-        out["version_identifier"] = data["versionIdentifier"]
-    if data.get("channelName") is not None:
-        out["channel_name"] = data["channelName"]
-    else:
-        out["channel_name"] = ""
-    return out

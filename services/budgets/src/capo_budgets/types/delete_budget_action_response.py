@@ -19,16 +19,6 @@ class DeleteBudgetActionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteBudgetActionResponse) -> dict:
-    out: dict = {}
-    out["AccountId"] = value["account_id"]
-    out["BudgetName"] = value["budget_name"]
-    import capo_budgets.types.action
-
-    out["Action"] = capo_budgets.types.action.serialize_aws_json_1_1(value["action"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteBudgetActionResponse:
     out: DeleteBudgetActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

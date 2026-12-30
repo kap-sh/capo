@@ -35,24 +35,3 @@ def serialize_json(value: PutAdminAccountRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutAdminAccountRequest:
-    out: PutAdminAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("priority") is not None:
-        out["priority"] = data["priority"]
-    else:
-        out["priority"] = 0
-    if data.get("adminScope") is not None:
-        import capo_network_security_manager.types.admin_scope_input
-
-        out["admin_scope"] = (
-            capo_network_security_manager.types.admin_scope_input.deserialize_json(
-                data["adminScope"]
-            )
-        )
-    return out

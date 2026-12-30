@@ -38,29 +38,6 @@ def serialize_aws_json_1_1(value: AdminSetUserSettingsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdminSetUserSettingsRequest:
-    out: AdminSetUserSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("MFAOptions") is not None:
-        import capo_cognito_identity_provider.types.mfa_option_list_type
-
-        out["mfa_options"] = (
-            capo_cognito_identity_provider.types.mfa_option_list_type.deserialize_aws_json_1_1(
-                data["MFAOptions"]
-            )
-        )
-    else:
-        out["mfa_options"] = []
-    return out
-
-
 def redact_sensitive(value: AdminSetUserSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:

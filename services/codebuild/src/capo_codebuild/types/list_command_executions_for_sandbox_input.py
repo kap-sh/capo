@@ -39,27 +39,6 @@ def serialize_aws_json_1_1(value: ListCommandExecutionsForSandboxInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListCommandExecutionsForSandboxInput:
-    out: ListCommandExecutionsForSandboxInput = {}  # type: ignore[typeddict-item]
-    if data.get("sandboxId") is not None:
-        out["sandbox_id"] = data["sandboxId"]
-    else:
-        out["sandbox_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("sortOrder") is not None:
-        import capo_codebuild.types.sort_order_type
-
-        out["sort_order"] = (
-            capo_codebuild.types.sort_order_type.deserialize_aws_json_1_1(
-                data["sortOrder"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListCommandExecutionsForSandboxInput) -> dict:
     out: dict = {}
@@ -74,25 +53,6 @@ def serialize_cbor(value: ListCommandExecutionsForSandboxInput) -> dict:
         )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListCommandExecutionsForSandboxInput:
-    out: ListCommandExecutionsForSandboxInput = {}  # type: ignore[typeddict-item]
-    if data.get("sandboxId") is not None:
-        out["sandbox_id"] = data["sandboxId"]
-    else:
-        out["sandbox_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("sortOrder") is not None:
-        import capo_codebuild.types.sort_order_type
-
-        out["sort_order"] = capo_codebuild.types.sort_order_type.deserialize_cbor(
-            data["sortOrder"]
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out
 
 

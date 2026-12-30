@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: RemoveTagsFromResourceInput) -> dict:
         value["tag_keys"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemoveTagsFromResourceInput:
-    out: RemoveTagsFromResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("TagKeys") is not None:
-        import capo_storage_gateway.types.tag_keys
-
-        out["tag_keys"] = capo_storage_gateway.types.tag_keys.deserialize_aws_json_1_1(
-            data["TagKeys"]
-        )
-    else:
-        out["tag_keys"] = []
-    return out

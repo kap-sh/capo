@@ -14,12 +14,6 @@ class UpdateAgentStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentStatusResponse) -> dict:
-    out: dict = {}
-    out["agentId"] = value["agent_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAgentStatusResponse:
     out: UpdateAgentStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:

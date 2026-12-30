@@ -11,7 +11,3 @@ IdList: TypeAlias = list["capo_omics.types.resource_identifier.ResourceIdentifie
 # --- restJson1 ser/de ---
 def serialize_json(value: IdList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> IdList:
-    return [item for item in data if item is not None]

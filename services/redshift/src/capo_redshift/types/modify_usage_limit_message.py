@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.long_optional
     import capo_redshift.types.string
@@ -38,23 +36,3 @@ def serialize_query(
         capo_redshift.types.usage_limit_breach_action.serialize_query(
             value["breach_action"], pairs, f"{key_prefix}BreachAction"
         )
-
-
-def deserialize_query(el: Element) -> ModifyUsageLimitMessage:
-    out: ModifyUsageLimitMessage = {}  # type: ignore[typeddict-item]
-    child_usage_limit_id = el.find("UsageLimitId")
-    if child_usage_limit_id is not None:
-        out["usage_limit_id"] = str(child_usage_limit_id.text or "")
-    child_amount = el.find("Amount")
-    if child_amount is not None:
-        out["amount"] = int(child_amount.text or "")
-    child_breach_action = el.find("BreachAction")
-    if child_breach_action is not None:
-        import capo_redshift.types.usage_limit_breach_action
-
-        out["breach_action"] = (
-            capo_redshift.types.usage_limit_breach_action.deserialize_query(
-                child_breach_action
-            )
-        )
-    return out

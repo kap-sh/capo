@@ -36,21 +36,6 @@ class CreateRegistrationAssociationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateRegistrationAssociationResult) -> dict:
-    out: dict = {}
-    out["RegistrationArn"] = value["registration_arn"]
-    out["RegistrationId"] = value["registration_id"]
-    out["RegistrationType"] = value["registration_type"]
-    out["ResourceArn"] = value["resource_arn"]
-    out["ResourceId"] = value["resource_id"]
-    out["ResourceType"] = value["resource_type"]
-    if "iso_country_code" in value:
-        out["IsoCountryCode"] = value["iso_country_code"]
-    if "phone_number" in value:
-        out["PhoneNumber"] = value["phone_number"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateRegistrationAssociationResult:
     out: CreateRegistrationAssociationResult = {}  # type: ignore[typeddict-item]
     if data.get("RegistrationArn") is not None:

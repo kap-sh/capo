@@ -32,47 +32,6 @@ class DescribeProductAsAdminOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeProductAsAdminOutput) -> dict:
-    out: dict = {}
-    if "product_view_detail" in value:
-        import capo_service_catalog.types.product_view_detail
-
-        out["ProductViewDetail"] = (
-            capo_service_catalog.types.product_view_detail.serialize_aws_json_1_1(
-                value["product_view_detail"]
-            )
-        )
-    if "provisioning_artifact_summaries" in value:
-        import capo_service_catalog.types.provisioning_artifact_summaries
-
-        out["ProvisioningArtifactSummaries"] = (
-            capo_service_catalog.types.provisioning_artifact_summaries.serialize_aws_json_1_1(
-                value["provisioning_artifact_summaries"]
-            )
-        )
-    if "tags" in value:
-        import capo_service_catalog.types.tags
-
-        out["Tags"] = capo_service_catalog.types.tags.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "tag_options" in value:
-        import capo_service_catalog.types.tag_option_details
-
-        out["TagOptions"] = (
-            capo_service_catalog.types.tag_option_details.serialize_aws_json_1_1(
-                value["tag_options"]
-            )
-        )
-    if "budgets" in value:
-        import capo_service_catalog.types.budgets
-
-        out["Budgets"] = capo_service_catalog.types.budgets.serialize_aws_json_1_1(
-            value["budgets"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeProductAsAdminOutput:
     out: DescribeProductAsAdminOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewDetail") is not None:
@@ -115,45 +74,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProductAsAdminOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeProductAsAdminOutput) -> dict:
-    out: dict = {}
-    if "product_view_detail" in value:
-        import capo_service_catalog.types.product_view_detail
-
-        out["ProductViewDetail"] = (
-            capo_service_catalog.types.product_view_detail.serialize_cbor(
-                value["product_view_detail"]
-            )
-        )
-    if "provisioning_artifact_summaries" in value:
-        import capo_service_catalog.types.provisioning_artifact_summaries
-
-        out["ProvisioningArtifactSummaries"] = (
-            capo_service_catalog.types.provisioning_artifact_summaries.serialize_cbor(
-                value["provisioning_artifact_summaries"]
-            )
-        )
-    if "tags" in value:
-        import capo_service_catalog.types.tags
-
-        out["Tags"] = capo_service_catalog.types.tags.serialize_cbor(value["tags"])
-    if "tag_options" in value:
-        import capo_service_catalog.types.tag_option_details
-
-        out["TagOptions"] = (
-            capo_service_catalog.types.tag_option_details.serialize_cbor(
-                value["tag_options"]
-            )
-        )
-    if "budgets" in value:
-        import capo_service_catalog.types.budgets
-
-        out["Budgets"] = capo_service_catalog.types.budgets.serialize_cbor(
-            value["budgets"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeProductAsAdminOutput:
     out: DescribeProductAsAdminOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewDetail") is not None:

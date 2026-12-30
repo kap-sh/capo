@@ -22,14 +22,3 @@ def serialize_aws_json_1_1(value: ListTagsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTagsRequest:
-    out: ListTagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceName") is not None:
-        out["resource_name"] = data["ResourceName"]
-    else:
-        out["resource_name"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

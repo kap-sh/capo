@@ -19,18 +19,6 @@ class StopBrowserSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopBrowserSessionResponse) -> dict:
-    out: dict = {}
-    out["browserIdentifier"] = value["browser_identifier"]
-    out["sessionId"] = value["session_id"]
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["lastUpdatedAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["last_updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StopBrowserSessionResponse:
     out: StopBrowserSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("browserIdentifier") is not None:

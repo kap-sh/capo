@@ -19,18 +19,6 @@ class OptionVersion(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: OptionVersion, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "version" in value:
-        pairs.append((f"{key_prefix}Version", str(value["version"])))
-    if "is_default" in value:
-        pairs.append(
-            (f"{key_prefix}IsDefault", "true" if value["is_default"] else "false")
-        )
-
-
 def deserialize_query(el: Element) -> OptionVersion:
     out: OptionVersion = {}  # type: ignore[typeddict-item]
     child_version = el.find("Version")

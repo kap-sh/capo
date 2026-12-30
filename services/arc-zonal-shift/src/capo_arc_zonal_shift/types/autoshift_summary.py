@@ -25,30 +25,6 @@ class AutoshiftSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoshiftSummary) -> dict:
-    out: dict = {}
-    out["awayFrom"] = value["away_from"]
-    if "end_time" in value:
-        import capo_arc_zonal_shift.types.expiry_time
-
-        out["endTime"] = capo_arc_zonal_shift.types.expiry_time.serialize_json(
-            value["end_time"]
-        )
-    import capo_arc_zonal_shift.types.start_time
-
-    out["startTime"] = capo_arc_zonal_shift.types.start_time.serialize_json(
-        value["start_time"]
-    )
-    import capo_arc_zonal_shift.types.autoshift_execution_status
-
-    out["status"] = (
-        capo_arc_zonal_shift.types.autoshift_execution_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutoshiftSummary:
     out: AutoshiftSummary = {}  # type: ignore[typeddict-item]
     if data.get("awayFrom") is not None:

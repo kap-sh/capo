@@ -16,23 +16,6 @@ class QueryTimeWindow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryTimeWindow) -> dict:
-    out: dict = {}
-    if "start_time" in value:
-        import capo_guardduty.types.timestamp
-
-        out["startTime"] = capo_guardduty.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_guardduty.types.timestamp
-
-        out["endTime"] = capo_guardduty.types.timestamp.serialize_json(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QueryTimeWindow:
     out: QueryTimeWindow = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:

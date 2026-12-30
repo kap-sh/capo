@@ -45,55 +45,6 @@ class MediaLiveConnectorPipeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaLiveConnectorPipeline) -> dict:
-    out: dict = {}
-    if "sources" in value:
-        import capo_chime_sdk_media_pipelines.types.live_connector_source_list
-
-        out["Sources"] = (
-            capo_chime_sdk_media_pipelines.types.live_connector_source_list.serialize_json(
-                value["sources"]
-            )
-        )
-    if "sinks" in value:
-        import capo_chime_sdk_media_pipelines.types.live_connector_sink_list
-
-        out["Sinks"] = (
-            capo_chime_sdk_media_pipelines.types.live_connector_sink_list.serialize_json(
-                value["sinks"]
-            )
-        )
-    if "media_pipeline_id" in value:
-        out["MediaPipelineId"] = value["media_pipeline_id"]
-    if "media_pipeline_arn" in value:
-        out["MediaPipelineArn"] = value["media_pipeline_arn"]
-    if "status" in value:
-        import capo_chime_sdk_media_pipelines.types.media_pipeline_status
-
-        out["Status"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "updated_timestamp" in value:
-        import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
-
-        out["UpdatedTimestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.serialize_json(
-                value["updated_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MediaLiveConnectorPipeline:
     out: MediaLiveConnectorPipeline = {}  # type: ignore[typeddict-item]
     if data.get("Sources") is not None:

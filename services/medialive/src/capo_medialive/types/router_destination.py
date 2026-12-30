@@ -16,15 +16,6 @@ class RouterDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterDestination) -> dict:
-    out: dict = {}
-    if "availability_zone_name" in value:
-        out["availabilityZoneName"] = value["availability_zone_name"]
-    if "router_output_arn" in value:
-        out["routerOutputArn"] = value["router_output_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouterDestination:
     out: RouterDestination = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZoneName") is not None:

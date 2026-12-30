@@ -19,9 +19,5 @@ BadGatewayReason: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BadGatewayReason) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> BadGatewayReason:
     return cast(BadGatewayReason, data)

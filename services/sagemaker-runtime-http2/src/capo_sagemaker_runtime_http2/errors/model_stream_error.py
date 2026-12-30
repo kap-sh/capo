@@ -5,7 +5,7 @@ import json
 import zapros
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sagemaker_runtime_http2._protocol.eventstream import HeaderValue, Message
+from capo_sagemaker_runtime_http2._protocol.eventstream import Message
 from capo_sagemaker_runtime_http2.errors import ServiceError
 
 
@@ -17,15 +17,6 @@ class ModelStreamError_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelStreamError_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> ModelStreamError_:
     out: ModelStreamError_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -62,17 +53,6 @@ class ModelStreamError(ServiceError):
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ModelStreamError":
         return cls(deserialize_json(data), message, response=response)
-
-
-def serialize_event_json(value: ModelStreamError_) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "ModelStreamError",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> ModelStreamError_:

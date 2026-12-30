@@ -43,26 +43,3 @@ def serialize_json(value: OrganizationFeatureConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> OrganizationFeatureConfiguration:
-    out: OrganizationFeatureConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_guardduty.types.org_feature
-
-        out["name"] = capo_guardduty.types.org_feature.deserialize_json(data["name"])
-    if data.get("autoEnable") is not None:
-        import capo_guardduty.types.org_feature_status
-
-        out["auto_enable"] = capo_guardduty.types.org_feature_status.deserialize_json(
-            data["autoEnable"]
-        )
-    if data.get("additionalConfiguration") is not None:
-        import capo_guardduty.types.organization_additional_configurations
-
-        out["additional_configuration"] = (
-            capo_guardduty.types.organization_additional_configurations.deserialize_json(
-                data["additionalConfiguration"]
-            )
-        )
-    return out

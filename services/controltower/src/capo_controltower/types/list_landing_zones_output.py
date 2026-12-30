@@ -16,18 +16,6 @@ class ListLandingZonesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLandingZonesOutput) -> dict:
-    out: dict = {}
-    import capo_controltower.types.landing_zone_summaries
-
-    out["landingZones"] = capo_controltower.types.landing_zone_summaries.serialize_json(
-        value["landing_zones"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListLandingZonesOutput:
     out: ListLandingZonesOutput = {}  # type: ignore[typeddict-item]
     if data.get("landingZones") is not None:

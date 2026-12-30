@@ -17,12 +17,3 @@ class GetAgentOrganizationalReportRequest(TypedDict, closed=True):
 def serialize_json(value: GetAgentOrganizationalReportRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAgentOrganizationalReportRequest:
-    out: GetAgentOrganizationalReportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("reportId") is not None:
-        out["report_id"] = data["reportId"]
-    else:
-        out["report_id"] = ""
-    return out

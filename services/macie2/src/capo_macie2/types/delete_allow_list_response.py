@@ -8,11 +8,6 @@ class DeleteAllowListResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAllowListResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAllowListResponse:
     out: DeleteAllowListResponse = {}  # type: ignore[typeddict-item]
     return out

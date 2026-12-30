@@ -52,36 +52,3 @@ def serialize_json(value: PutRecordRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutRecordRequest:
-    out: PutRecordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FeatureGroupName") is not None:
-        out["feature_group_name"] = data["FeatureGroupName"]
-    else:
-        out["feature_group_name"] = ""
-    if data.get("Record") is not None:
-        import capo_sagemaker_featurestore_runtime.types.record
-
-        out["record"] = (
-            capo_sagemaker_featurestore_runtime.types.record.deserialize_json(
-                data["Record"]
-            )
-        )
-    if data.get("TargetStores") is not None:
-        import capo_sagemaker_featurestore_runtime.types.target_stores
-
-        out["target_stores"] = (
-            capo_sagemaker_featurestore_runtime.types.target_stores.deserialize_json(
-                data["TargetStores"]
-            )
-        )
-    if data.get("TtlDuration") is not None:
-        import capo_sagemaker_featurestore_runtime.types.ttl_duration
-
-        out["ttl_duration"] = (
-            capo_sagemaker_featurestore_runtime.types.ttl_duration.deserialize_json(
-                data["TtlDuration"]
-            )
-        )
-    return out

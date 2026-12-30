@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_quicksight.errors import DeserializationError, SerializationError
+from capo_quicksight.errors import SerializationError
 from capo_quicksight.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -117,64 +117,6 @@ def serialize_json(value: AuthenticationMetadata) -> dict:
         }
     else:
         raise SerializationError("AuthenticationMetadata: no variant present")
-
-
-def deserialize_json(data: dict) -> AuthenticationMetadata:
-    if data.get("AuthorizationCodeGrantMetadata") is not None:
-        import capo_quicksight.types.authorization_code_grant_metadata
-
-        return {
-            "AuthorizationCodeGrantMetadata": capo_quicksight.types.authorization_code_grant_metadata.deserialize_json(
-                data["AuthorizationCodeGrantMetadata"]
-            )
-        }
-    elif data.get("ClientCredentialsGrantMetadata") is not None:
-        import capo_quicksight.types.client_credentials_grant_metadata
-
-        return {
-            "ClientCredentialsGrantMetadata": capo_quicksight.types.client_credentials_grant_metadata.deserialize_json(
-                data["ClientCredentialsGrantMetadata"]
-            )
-        }
-    elif data.get("BasicAuthConnectionMetadata") is not None:
-        import capo_quicksight.types.basic_auth_connection_metadata
-
-        return {
-            "BasicAuthConnectionMetadata": capo_quicksight.types.basic_auth_connection_metadata.deserialize_json(
-                data["BasicAuthConnectionMetadata"]
-            )
-        }
-    elif data.get("ApiKeyConnectionMetadata") is not None:
-        import capo_quicksight.types.api_key_connection_metadata
-
-        return {
-            "ApiKeyConnectionMetadata": capo_quicksight.types.api_key_connection_metadata.deserialize_json(
-                data["ApiKeyConnectionMetadata"]
-            )
-        }
-    elif data.get("NoneConnectionMetadata") is not None:
-        import capo_quicksight.types.none_connection_metadata
-
-        return {
-            "NoneConnectionMetadata": capo_quicksight.types.none_connection_metadata.deserialize_json(
-                data["NoneConnectionMetadata"]
-            )
-        }
-    elif data.get("IamConnectionMetadata") is not None:
-        import capo_quicksight.types.iam_connection_metadata
-
-        return {
-            "IamConnectionMetadata": capo_quicksight.types.iam_connection_metadata.deserialize_json(
-                data["IamConnectionMetadata"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("AuthenticationMetadata: no recognized variant key")
 
 
 def redact_sensitive(value: AuthenticationMetadata) -> dict[str, Any]:

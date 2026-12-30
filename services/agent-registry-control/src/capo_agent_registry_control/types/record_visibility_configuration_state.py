@@ -21,27 +21,6 @@ class RecordVisibilityConfigurationState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordVisibilityConfigurationState) -> dict:
-    out: dict = {}
-    if "current" in value:
-        import capo_agent_registry_control.types.current_record_visibility_configuration
-
-        out["current"] = (
-            capo_agent_registry_control.types.current_record_visibility_configuration.serialize_json(
-                value["current"]
-            )
-        )
-    if "pending" in value:
-        import capo_agent_registry_control.types.pending_record_visibility_configuration
-
-        out["pending"] = (
-            capo_agent_registry_control.types.pending_record_visibility_configuration.serialize_json(
-                value["pending"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecordVisibilityConfigurationState:
     out: RecordVisibilityConfigurationState = {}  # type: ignore[typeddict-item]
     if data.get("current") is not None:

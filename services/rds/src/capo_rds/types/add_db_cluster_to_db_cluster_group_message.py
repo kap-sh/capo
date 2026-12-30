@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.db_cluster_group_identifier
     import capo_rds.types.integer_optional
@@ -48,25 +46,3 @@ def serialize_query(
                 str(value["db_cluster_group_upgrade_wave"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> AddDBClusterToDBClusterGroupMessage:
-    out: AddDBClusterToDBClusterGroupMessage = {}  # type: ignore[typeddict-item]
-    child_db_cluster_group_identifier = el.find("DBClusterGroupIdentifier")
-    if child_db_cluster_group_identifier is not None:
-        out["db_cluster_group_identifier"] = str(
-            child_db_cluster_group_identifier.text or ""
-        )
-    else:
-        out["db_cluster_group_identifier"] = ""
-    child_db_cluster_identifier = el.find("DBClusterIdentifier")
-    if child_db_cluster_identifier is not None:
-        out["db_cluster_identifier"] = str(child_db_cluster_identifier.text or "")
-    else:
-        out["db_cluster_identifier"] = ""
-    child_db_cluster_group_upgrade_wave = el.find("DBClusterGroupUpgradeWave")
-    if child_db_cluster_group_upgrade_wave is not None:
-        out["db_cluster_group_upgrade_wave"] = int(
-            child_db_cluster_group_upgrade_wave.text or ""
-        )
-    return out

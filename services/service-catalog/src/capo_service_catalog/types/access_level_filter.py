@@ -36,21 +36,6 @@ def serialize_aws_json_1_1(value: AccessLevelFilter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccessLevelFilter:
-    out: AccessLevelFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        import capo_service_catalog.types.access_level_filter_key
-
-        out["key"] = (
-            capo_service_catalog.types.access_level_filter_key.deserialize_aws_json_1_1(
-                data["Key"]
-            )
-        )
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AccessLevelFilter) -> dict:
     out: dict = {}
@@ -62,19 +47,4 @@ def serialize_cbor(value: AccessLevelFilter) -> dict:
         )
     if "value" in value:
         out["Value"] = value["value"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> AccessLevelFilter:
-    out: AccessLevelFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        import capo_service_catalog.types.access_level_filter_key
-
-        out["key"] = (
-            capo_service_catalog.types.access_level_filter_key.deserialize_cbor(
-                data["Key"]
-            )
-        )
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
     return out

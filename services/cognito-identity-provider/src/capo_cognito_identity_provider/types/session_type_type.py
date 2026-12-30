@@ -10,9 +10,5 @@ SessionTypeType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionTypeType) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> SessionTypeType:
     return cast(SessionTypeType, data)

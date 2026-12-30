@@ -41,20 +41,3 @@ def serialize_json(value: ContextAttribute) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ContextAttribute:
-    out: ContextAttribute = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    if data.get("ProviderType") is not None:
-        import capo_lakeformation.types.context_attribute_provider_type
-
-        out["provider_type"] = (
-            capo_lakeformation.types.context_attribute_provider_type.deserialize_json(
-                data["ProviderType"]
-            )
-        )
-    return out

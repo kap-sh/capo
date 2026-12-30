@@ -19,20 +19,6 @@ class DescribeDataGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeDataGroupsResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "data_groups" in value:
-        import capo_rds.types.data_group_list
-
-        capo_rds.types.data_group_list.serialize_query(
-            value["data_groups"], pairs, f"{key_prefix}DataGroups"
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> DescribeDataGroupsResponse:
     out: DescribeDataGroupsResponse = {}  # type: ignore[typeddict-item]
     child_data_groups = el.find("DataGroups")

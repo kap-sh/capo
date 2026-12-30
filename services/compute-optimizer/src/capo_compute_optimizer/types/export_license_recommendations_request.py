@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_compute_optimizer.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_compute_optimizer.types.account_ids
     import capo_compute_optimizer.types.exportable_license_fields
@@ -84,57 +82,6 @@ def serialize_aws_json_1_0(value: ExportLicenseRecommendationsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ExportLicenseRecommendationsRequest:
-    out: ExportLicenseRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountIds") is not None:
-        import capo_compute_optimizer.types.account_ids
-
-        out["account_ids"] = (
-            capo_compute_optimizer.types.account_ids.deserialize_aws_json_1_0(
-                data["accountIds"]
-            )
-        )
-    if data.get("filters") is not None:
-        import capo_compute_optimizer.types.license_recommendation_filters
-
-        out["filters"] = (
-            capo_compute_optimizer.types.license_recommendation_filters.deserialize_aws_json_1_0(
-                data["filters"]
-            )
-        )
-    if data.get("fieldsToExport") is not None:
-        import capo_compute_optimizer.types.exportable_license_fields
-
-        out["fields_to_export"] = (
-            capo_compute_optimizer.types.exportable_license_fields.deserialize_aws_json_1_0(
-                data["fieldsToExport"]
-            )
-        )
-    if data.get("s3DestinationConfig") is not None:
-        import capo_compute_optimizer.types.s3_destination_config
-
-        out["s3_destination_config"] = (
-            capo_compute_optimizer.types.s3_destination_config.deserialize_aws_json_1_0(
-                data["s3DestinationConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ExportLicenseRecommendationsRequest.s3_destination_config required"
-        )
-    if data.get("fileFormat") is not None:
-        import capo_compute_optimizer.types.file_format
-
-        out["file_format"] = (
-            capo_compute_optimizer.types.file_format.deserialize_aws_json_1_0(
-                data["fileFormat"]
-            )
-        )
-    if data.get("includeMemberAccounts") is not None:
-        out["include_member_accounts"] = data["includeMemberAccounts"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ExportLicenseRecommendationsRequest) -> dict:
     out: dict = {}
@@ -175,51 +122,4 @@ def serialize_cbor(value: ExportLicenseRecommendationsRequest) -> dict:
         )
     if "include_member_accounts" in value:
         out["includeMemberAccounts"] = value["include_member_accounts"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ExportLicenseRecommendationsRequest:
-    out: ExportLicenseRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountIds") is not None:
-        import capo_compute_optimizer.types.account_ids
-
-        out["account_ids"] = capo_compute_optimizer.types.account_ids.deserialize_cbor(
-            data["accountIds"]
-        )
-    if data.get("filters") is not None:
-        import capo_compute_optimizer.types.license_recommendation_filters
-
-        out["filters"] = (
-            capo_compute_optimizer.types.license_recommendation_filters.deserialize_cbor(
-                data["filters"]
-            )
-        )
-    if data.get("fieldsToExport") is not None:
-        import capo_compute_optimizer.types.exportable_license_fields
-
-        out["fields_to_export"] = (
-            capo_compute_optimizer.types.exportable_license_fields.deserialize_cbor(
-                data["fieldsToExport"]
-            )
-        )
-    if data.get("s3DestinationConfig") is not None:
-        import capo_compute_optimizer.types.s3_destination_config
-
-        out["s3_destination_config"] = (
-            capo_compute_optimizer.types.s3_destination_config.deserialize_cbor(
-                data["s3DestinationConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ExportLicenseRecommendationsRequest.s3_destination_config required"
-        )
-    if data.get("fileFormat") is not None:
-        import capo_compute_optimizer.types.file_format
-
-        out["file_format"] = capo_compute_optimizer.types.file_format.deserialize_cbor(
-            data["fileFormat"]
-        )
-    if data.get("includeMemberAccounts") is not None:
-        out["include_member_accounts"] = data["includeMemberAccounts"]
     return out

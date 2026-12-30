@@ -23,14 +23,3 @@ def serialize_json(value: PublishAppVersionRequest) -> dict:
     if "version_name" in value:
         out["versionName"] = value["version_name"]
     return out
-
-
-def deserialize_json(data: dict) -> PublishAppVersionRequest:
-    out: PublishAppVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    else:
-        out["app_arn"] = ""
-    if data.get("versionName") is not None:
-        out["version_name"] = data["versionName"]
-    return out

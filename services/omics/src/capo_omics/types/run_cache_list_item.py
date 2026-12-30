@@ -34,29 +34,6 @@ class RunCacheListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RunCacheListItem) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "cache_behavior" in value:
-        out["cacheBehavior"] = value["cache_behavior"]
-    if "cache_s3_uri" in value:
-        out["cacheS3Uri"] = value["cache_s3_uri"]
-    if "creation_time" in value:
-        import capo_omics.types.run_cache_timestamp
-
-        out["creationTime"] = capo_omics.types.run_cache_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> RunCacheListItem:
     out: RunCacheListItem = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

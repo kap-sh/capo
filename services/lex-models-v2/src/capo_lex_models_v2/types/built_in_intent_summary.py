@@ -19,15 +19,6 @@ class BuiltInIntentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BuiltInIntentSummary) -> dict:
-    out: dict = {}
-    if "intent_signature" in value:
-        out["intentSignature"] = value["intent_signature"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> BuiltInIntentSummary:
     out: BuiltInIntentSummary = {}  # type: ignore[typeddict-item]
     if data.get("intentSignature") is not None:

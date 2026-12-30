@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: UndeprecateDomainInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UndeprecateDomainInput:
-    out: UndeprecateDomainInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.string
 
@@ -24,11 +22,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}ExportTaskIdentifier", str(value["export_task_identifier"]))
         )
-
-
-def deserialize_query(el: Element) -> CancelExportTaskMessage:
-    out: CancelExportTaskMessage = {}  # type: ignore[typeddict-item]
-    child_export_task_identifier = el.find("ExportTaskIdentifier")
-    if child_export_task_identifier is not None:
-        out["export_task_identifier"] = str(child_export_task_identifier.text or "")
-    return out

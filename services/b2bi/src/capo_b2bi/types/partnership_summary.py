@@ -40,44 +40,6 @@ class PartnershipSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PartnershipSummary) -> dict:
-    out: dict = {}
-    out["profileId"] = value["profile_id"]
-    out["partnershipId"] = value["partnership_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "capabilities" in value:
-        import capo_b2bi.types.partnership_capabilities
-
-        out["capabilities"] = (
-            capo_b2bi.types.partnership_capabilities.serialize_aws_json_1_0(
-                value["capabilities"]
-            )
-        )
-    if "capability_options" in value:
-        import capo_b2bi.types.capability_options
-
-        out["capabilityOptions"] = (
-            capo_b2bi.types.capability_options.serialize_aws_json_1_0(
-                value["capability_options"]
-            )
-        )
-    if "trading_partner_id" in value:
-        out["tradingPartnerId"] = value["trading_partner_id"]
-    import capo_b2bi.types.created_date
-
-    out["createdAt"] = capo_b2bi.types.created_date.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    if "modified_at" in value:
-        import capo_b2bi.types.modified_date
-
-        out["modifiedAt"] = capo_b2bi.types.modified_date.serialize_aws_json_1_0(
-            value["modified_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PartnershipSummary:
     out: PartnershipSummary = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:

@@ -19,15 +19,6 @@ class CompositeComponentTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompositeComponentTypeResponse) -> dict:
-    out: dict = {}
-    if "component_type_id" in value:
-        out["componentTypeId"] = value["component_type_id"]
-    if "is_inherited" in value:
-        out["isInherited"] = value["is_inherited"]
-    return out
-
-
 def deserialize_json(data: dict) -> CompositeComponentTypeResponse:
     out: CompositeComponentTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("componentTypeId") is not None:

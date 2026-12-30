@@ -17,17 +17,6 @@ class CreateMultiRegionEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMultiRegionEndpointResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_sesv2.types.status
-
-        out["Status"] = capo_sesv2.types.status.serialize_json(value["status"])
-    if "endpoint_id" in value:
-        out["EndpointId"] = value["endpoint_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMultiRegionEndpointResponse:
     out: CreateMultiRegionEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

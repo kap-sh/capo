@@ -27,16 +27,3 @@ def serialize_json(value: ProbeRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ProbeRequest:
-    out: ProbeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("inputFiles") is not None:
-        import capo_mediaconvert.types.__list_of_probe_input_file
-
-        out["input_files"] = (
-            capo_mediaconvert.types.__list_of_probe_input_file.deserialize_json(
-                data["inputFiles"]
-            )
-        )
-    return out

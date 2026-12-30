@@ -27,27 +27,6 @@ class BillEstimateInputCommitmentModificationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: BillEstimateInputCommitmentModificationSummary,
-) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "group" in value:
-        out["group"] = value["group"]
-    if "usage_account_id" in value:
-        out["usageAccountId"] = value["usage_account_id"]
-    if "commitment_action" in value:
-        import capo_bcm_pricing_calculator.types.bill_scenario_commitment_modification_action
-
-        out["commitmentAction"] = (
-            capo_bcm_pricing_calculator.types.bill_scenario_commitment_modification_action.serialize_aws_json_1_0(
-                value["commitment_action"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> BillEstimateInputCommitmentModificationSummary:

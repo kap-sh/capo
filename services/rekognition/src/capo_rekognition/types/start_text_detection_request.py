@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.client_request_token
     import capo_rekognition.types.job_tag
@@ -55,39 +53,6 @@ def serialize_aws_json_1_1(value: StartTextDetectionRequest) -> dict:
         out["Filters"] = (
             capo_rekognition.types.start_text_detection_filters.serialize_aws_json_1_1(
                 value["filters"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartTextDetectionRequest:
-    out: StartTextDetectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Video") is not None:
-        import capo_rekognition.types.video
-
-        out["video"] = capo_rekognition.types.video.deserialize_aws_json_1_1(
-            data["Video"]
-        )
-    else:
-        raise DeserializationError("StartTextDetectionRequest.video required")
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("NotificationChannel") is not None:
-        import capo_rekognition.types.notification_channel
-
-        out["notification_channel"] = (
-            capo_rekognition.types.notification_channel.deserialize_aws_json_1_1(
-                data["NotificationChannel"]
-            )
-        )
-    if data.get("JobTag") is not None:
-        out["job_tag"] = data["JobTag"]
-    if data.get("Filters") is not None:
-        import capo_rekognition.types.start_text_detection_filters
-
-        out["filters"] = (
-            capo_rekognition.types.start_text_detection_filters.deserialize_aws_json_1_1(
-                data["Filters"]
             )
         )
     return out

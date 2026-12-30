@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
@@ -107,58 +106,6 @@ def serialize_json(value: PaymentProviderConfigurationInput) -> dict:
     else:
         raise SerializationError(
             "PaymentProviderConfigurationInput: no variant present"
-        )
-
-
-def deserialize_json(data: dict) -> PaymentProviderConfigurationInput:
-    if data.get("coinbaseCdpConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.coinbase_cdp_configuration_input
-
-        return {
-            "coinbaseCdpConfiguration": capo_bedrock_agentcore_control.types.coinbase_cdp_configuration_input.deserialize_json(
-                data["coinbaseCdpConfiguration"]
-            )
-        }
-    elif data.get("stripePrivyConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.stripe_privy_configuration_input
-
-        return {
-            "stripePrivyConfiguration": capo_bedrock_agentcore_control.types.stripe_privy_configuration_input.deserialize_json(
-                data["stripePrivyConfiguration"]
-            )
-        }
-    elif data.get("stripeConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.stripe_configuration_input
-
-        return {
-            "stripeConfiguration": capo_bedrock_agentcore_control.types.stripe_configuration_input.deserialize_json(
-                data["stripeConfiguration"]
-            )
-        }
-    elif data.get("payPalConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.pay_pal_configuration_input
-
-        return {
-            "payPalConfiguration": capo_bedrock_agentcore_control.types.pay_pal_configuration_input.deserialize_json(
-                data["payPalConfiguration"]
-            )
-        }
-    elif data.get("amazonPayConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.amazon_pay_configuration_input
-
-        return {
-            "amazonPayConfiguration": capo_bedrock_agentcore_control.types.amazon_pay_configuration_input.deserialize_json(
-                data["amazonPayConfiguration"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "PaymentProviderConfigurationInput: no recognized variant key"
         )
 
 

@@ -17,12 +17,3 @@ class DeleteMeetingRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteMeetingRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteMeetingRequest:
-    out: DeleteMeetingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MeetingId") is not None:
-        out["meeting_id"] = data["MeetingId"]
-    else:
-        out["meeting_id"] = ""
-    return out

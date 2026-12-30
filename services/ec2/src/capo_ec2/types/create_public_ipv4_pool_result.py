@@ -16,14 +16,6 @@ class CreatePublicIpv4PoolResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreatePublicIpv4PoolResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "pool_id" in value:
-        pairs.append((f"{key_prefix}PoolId", str(value["pool_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> CreatePublicIpv4PoolResult:
     out: CreatePublicIpv4PoolResult = {}  # type: ignore[typeddict-item]
     child_pool_id = el.find("poolId")

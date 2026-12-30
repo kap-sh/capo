@@ -37,39 +37,6 @@ class GetVpnTunnelReplacementStatusResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetVpnTunnelReplacementStatusResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpn_connection_id" in value:
-        pairs.append((f"{key_prefix}VpnConnectionId", str(value["vpn_connection_id"])))
-    if "transit_gateway_id" in value:
-        pairs.append(
-            (f"{key_prefix}TransitGatewayId", str(value["transit_gateway_id"]))
-        )
-    if "customer_gateway_id" in value:
-        pairs.append(
-            (f"{key_prefix}CustomerGatewayId", str(value["customer_gateway_id"]))
-        )
-    if "vpn_gateway_id" in value:
-        pairs.append((f"{key_prefix}VpnGatewayId", str(value["vpn_gateway_id"])))
-    if "vpn_tunnel_outside_ip_address" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VpnTunnelOutsideIpAddress",
-                str(value["vpn_tunnel_outside_ip_address"]),
-            )
-        )
-    if "maintenance_details" in value:
-        import capo_ec2.types.maintenance_details
-
-        capo_ec2.types.maintenance_details.serialize_ec2_query(
-            value["maintenance_details"], pairs, f"{key_prefix}MaintenanceDetails"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> GetVpnTunnelReplacementStatusResult:
     out: GetVpnTunnelReplacementStatusResult = {}  # type: ignore[typeddict-item]
     child_vpn_connection_id = el.find("vpnConnectionId")

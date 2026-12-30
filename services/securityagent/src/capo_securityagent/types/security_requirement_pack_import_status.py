@@ -11,9 +11,5 @@ SecurityRequirementPackImportStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityRequirementPackImportStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SecurityRequirementPackImportStatus:
     return cast(SecurityRequirementPackImportStatus, data)

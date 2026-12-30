@@ -33,30 +33,6 @@ class IntegrationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationSummary) -> dict:
-    out: dict = {}
-    out["integrationId"] = value["integration_id"]
-    out["installationId"] = value["installation_id"]
-    import capo_securityagent.types.provider
-
-    out["provider"] = capo_securityagent.types.provider.serialize_json(
-        value["provider"]
-    )
-    import capo_securityagent.types.provider_type
-
-    out["providerType"] = capo_securityagent.types.provider_type.serialize_json(
-        value["provider_type"]
-    )
-    out["displayName"] = value["display_name"]
-    if "target_url" in value:
-        out["targetUrl"] = value["target_url"]
-    if "webhook_url" in value:
-        out["webhookUrl"] = value["webhook_url"]
-    if "private_connection_name" in value:
-        out["privateConnectionName"] = value["private_connection_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> IntegrationSummary:
     out: IntegrationSummary = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:

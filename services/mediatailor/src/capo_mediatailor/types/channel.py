@@ -48,60 +48,6 @@ class Channel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Channel) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["ChannelName"] = value["channel_name"]
-    out["ChannelState"] = value["channel_state"]
-    if "creation_time" in value:
-        import capo_mediatailor.types.__timestamp_unix
-
-        out["CreationTime"] = capo_mediatailor.types.__timestamp_unix.serialize_json(
-            value["creation_time"]
-        )
-    if "filler_slate" in value:
-        import capo_mediatailor.types.slate_source
-
-        out["FillerSlate"] = capo_mediatailor.types.slate_source.serialize_json(
-            value["filler_slate"]
-        )
-    if "last_modified_time" in value:
-        import capo_mediatailor.types.__timestamp_unix
-
-        out["LastModifiedTime"] = (
-            capo_mediatailor.types.__timestamp_unix.serialize_json(
-                value["last_modified_time"]
-            )
-        )
-    import capo_mediatailor.types.response_outputs
-
-    out["Outputs"] = capo_mediatailor.types.response_outputs.serialize_json(
-        value["outputs"]
-    )
-    out["PlaybackMode"] = value["playback_mode"]
-    if "tags" in value:
-        import capo_mediatailor.types.__map_of__string
-
-        out["tags"] = capo_mediatailor.types.__map_of__string.serialize_json(
-            value["tags"]
-        )
-    out["Tier"] = value["tier"]
-    import capo_mediatailor.types.log_configuration_for_channel
-
-    out["LogConfiguration"] = (
-        capo_mediatailor.types.log_configuration_for_channel.serialize_json(
-            value["log_configuration"]
-        )
-    )
-    if "audiences" in value:
-        import capo_mediatailor.types.audiences
-
-        out["Audiences"] = capo_mediatailor.types.audiences.serialize_json(
-            value["audiences"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Channel:
     out: Channel = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

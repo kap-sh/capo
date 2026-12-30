@@ -18,12 +18,3 @@ def serialize_json(value: DeleteVcenterClientRequest) -> dict:
     out: dict = {}
     out["vcenterClientID"] = value["vcenter_client_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteVcenterClientRequest:
-    out: DeleteVcenterClientRequest = {}  # type: ignore[typeddict-item]
-    if data.get("vcenterClientID") is not None:
-        out["vcenter_client_id"] = data["vcenterClientID"]
-    else:
-        out["vcenter_client_id"] = ""
-    return out

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_mediaconnect.errors import DeserializationError, SerializationError
+from capo_mediaconnect.errors import SerializationError
 from capo_mediaconnect.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -106,61 +106,3 @@ def serialize_json(value: RouterOutputFilter) -> dict:
         }
     else:
         raise SerializationError("RouterOutputFilter: no variant present")
-
-
-def deserialize_json(data: dict) -> RouterOutputFilter:
-    if data.get("regionNames") is not None:
-        import capo_mediaconnect.types.string_list
-
-        return {
-            "RegionNames": capo_mediaconnect.types.string_list.deserialize_json(
-                data["regionNames"]
-            )
-        }
-    elif data.get("networkInterfaceArns") is not None:
-        import capo_mediaconnect.types.router_network_interface_arn_list
-
-        return {
-            "NetworkInterfaceArns": capo_mediaconnect.types.router_network_interface_arn_list.deserialize_json(
-                data["networkInterfaceArns"]
-            )
-        }
-    elif data.get("routingScopes") is not None:
-        import capo_mediaconnect.types.routing_scope_list
-
-        return {
-            "RoutingScopes": capo_mediaconnect.types.routing_scope_list.deserialize_json(
-                data["routingScopes"]
-            )
-        }
-    elif data.get("outputTypes") is not None:
-        import capo_mediaconnect.types.router_output_type_list
-
-        return {
-            "OutputTypes": capo_mediaconnect.types.router_output_type_list.deserialize_json(
-                data["outputTypes"]
-            )
-        }
-    elif data.get("routedInputArns") is not None:
-        import capo_mediaconnect.types.router_input_arn_list
-
-        return {
-            "RoutedInputArns": capo_mediaconnect.types.router_input_arn_list.deserialize_json(
-                data["routedInputArns"]
-            )
-        }
-    elif data.get("nameContains") is not None:
-        import capo_mediaconnect.types.string_list
-
-        return {
-            "NameContains": capo_mediaconnect.types.string_list.deserialize_json(
-                data["nameContains"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("RouterOutputFilter: no recognized variant key")

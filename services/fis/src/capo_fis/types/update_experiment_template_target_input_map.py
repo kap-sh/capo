@@ -22,18 +22,3 @@ def serialize_json(input_to_serialize: UpdateExperimentTemplateTargetInputMap) -
             capo_fis.types.update_experiment_template_target_input.serialize_json(value)
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateExperimentTemplateTargetInputMap:
-    out: UpdateExperimentTemplateTargetInputMap = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_fis.types.update_experiment_template_target_input
-
-        out[key] = (
-            capo_fis.types.update_experiment_template_target_input.deserialize_json(
-                value
-            )
-        )
-    return out

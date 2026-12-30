@@ -14,12 +14,6 @@ class ReportTaskProgressOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReportTaskProgressOutput) -> dict:
-    out: dict = {}
-    out["canceled"] = value.get("canceled", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReportTaskProgressOutput:
     out: ReportTaskProgressOutput = {}  # type: ignore[typeddict-item]
     if data.get("canceled") is not None:

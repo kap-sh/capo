@@ -24,21 +24,6 @@ def serialize_json(value: SearchableSegmentAttributesCriteriaList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> SearchableSegmentAttributesCriteriaList:
-    import capo_connect.types.searchable_segment_attributes_criteria
-
-    out: SearchableSegmentAttributesCriteriaList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.searchable_segment_attributes_criteria.deserialize_json(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: SearchableSegmentAttributesCriteriaList) -> list[Any]:
     import capo_connect.types.searchable_segment_attributes_criteria
 

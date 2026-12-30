@@ -35,20 +35,3 @@ def serialize_aws_json_1_1(value: DescribeModelCardRequest) -> dict:
             value["included_data"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeModelCardRequest:
-    out: DescribeModelCardRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelCardName") is not None:
-        out["model_card_name"] = data["ModelCardName"]
-    if data.get("ModelCardVersion") is not None:
-        out["model_card_version"] = data["ModelCardVersion"]
-    if data.get("IncludedData") is not None:
-        import capo_sagemaker.types.included_data
-
-        out["included_data"] = (
-            capo_sagemaker.types.included_data.deserialize_aws_json_1_1(
-                data["IncludedData"]
-            )
-        )
-    return out

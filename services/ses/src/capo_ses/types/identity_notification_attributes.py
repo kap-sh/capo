@@ -29,45 +29,6 @@ class IdentityNotificationAttributes(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: IdentityNotificationAttributes, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}BounceTopic", str(value["bounce_topic"])))
-    pairs.append((f"{key_prefix}ComplaintTopic", str(value["complaint_topic"])))
-    pairs.append((f"{key_prefix}DeliveryTopic", str(value["delivery_topic"])))
-    pairs.append(
-        (
-            f"{key_prefix}ForwardingEnabled",
-            "true" if value.get("forwarding_enabled", False) else "false",
-        )
-    )
-    pairs.append(
-        (
-            f"{key_prefix}HeadersInBounceNotificationsEnabled",
-            "true"
-            if value.get("headers_in_bounce_notifications_enabled", False)
-            else "false",
-        )
-    )
-    pairs.append(
-        (
-            f"{key_prefix}HeadersInComplaintNotificationsEnabled",
-            "true"
-            if value.get("headers_in_complaint_notifications_enabled", False)
-            else "false",
-        )
-    )
-    pairs.append(
-        (
-            f"{key_prefix}HeadersInDeliveryNotificationsEnabled",
-            "true"
-            if value.get("headers_in_delivery_notifications_enabled", False)
-            else "false",
-        )
-    )
-
-
 def deserialize_query(el: Element) -> IdentityNotificationAttributes:
     out: IdentityNotificationAttributes = {}  # type: ignore[typeddict-item]
     child_bounce_topic = el.find("BounceTopic")

@@ -16,17 +16,6 @@ class ResourceStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceStatus) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_resource_groups.types.resource_status_value
-
-        out["Name"] = capo_resource_groups.types.resource_status_value.serialize_json(
-            value["name"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceStatus:
     out: ResourceStatus = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

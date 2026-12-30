@@ -16,16 +16,6 @@ class GetAliasOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAliasOutput) -> dict:
-    out: dict = {}
-    import capo_payment_cryptography.types.alias
-
-    out["Alias"] = capo_payment_cryptography.types.alias.serialize_aws_json_1_0(
-        value["alias"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetAliasOutput:
     out: GetAliasOutput = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:

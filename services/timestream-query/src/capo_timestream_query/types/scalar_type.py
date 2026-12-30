@@ -18,9 +18,5 @@ ScalarType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScalarType) -> str:
-    return value
-
-
 def deserialize_aws_json_1_0(data: str) -> ScalarType:
     return cast(ScalarType, data)

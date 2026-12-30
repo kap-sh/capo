@@ -42,43 +42,6 @@ class QueryDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryDefinition) -> dict:
-    out: dict = {}
-    if "query_language" in value:
-        import capo_cloudwatch_logs.types.query_language
-
-        out["queryLanguage"] = (
-            capo_cloudwatch_logs.types.query_language.serialize_aws_json_1_1(
-                value["query_language"]
-            )
-        )
-    if "query_definition_id" in value:
-        out["queryDefinitionId"] = value["query_definition_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "query_string" in value:
-        out["queryString"] = value["query_string"]
-    if "last_modified" in value:
-        out["lastModified"] = value["last_modified"]
-    if "log_group_names" in value:
-        import capo_cloudwatch_logs.types.log_group_names
-
-        out["logGroupNames"] = (
-            capo_cloudwatch_logs.types.log_group_names.serialize_aws_json_1_1(
-                value["log_group_names"]
-            )
-        )
-    if "parameters" in value:
-        import capo_cloudwatch_logs.types.query_parameter_list
-
-        out["parameters"] = (
-            capo_cloudwatch_logs.types.query_parameter_list.serialize_aws_json_1_1(
-                value["parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QueryDefinition:
     out: QueryDefinition = {}  # type: ignore[typeddict-item]
     if data.get("queryLanguage") is not None:

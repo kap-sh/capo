@@ -23,37 +23,6 @@ class SearchUsersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchUsersResponse) -> dict:
-    out: dict = {}
-    if "user_matches" in value:
-        import capo_rekognition.types.user_match_list
-
-        out["UserMatches"] = (
-            capo_rekognition.types.user_match_list.serialize_aws_json_1_1(
-                value["user_matches"]
-            )
-        )
-    if "face_model_version" in value:
-        out["FaceModelVersion"] = value["face_model_version"]
-    if "searched_face" in value:
-        import capo_rekognition.types.searched_face
-
-        out["SearchedFace"] = (
-            capo_rekognition.types.searched_face.serialize_aws_json_1_1(
-                value["searched_face"]
-            )
-        )
-    if "searched_user" in value:
-        import capo_rekognition.types.searched_user
-
-        out["SearchedUser"] = (
-            capo_rekognition.types.searched_user.serialize_aws_json_1_1(
-                value["searched_user"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SearchUsersResponse:
     out: SearchUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserMatches") is not None:

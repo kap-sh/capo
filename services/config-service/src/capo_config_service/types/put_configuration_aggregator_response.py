@@ -16,19 +16,6 @@ class PutConfigurationAggregatorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutConfigurationAggregatorResponse) -> dict:
-    out: dict = {}
-    if "configuration_aggregator" in value:
-        import capo_config_service.types.configuration_aggregator
-
-        out["ConfigurationAggregator"] = (
-            capo_config_service.types.configuration_aggregator.serialize_aws_json_1_1(
-                value["configuration_aggregator"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutConfigurationAggregatorResponse:
     out: PutConfigurationAggregatorResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationAggregator") is not None:

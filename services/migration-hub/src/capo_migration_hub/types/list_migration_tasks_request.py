@@ -29,14 +29,3 @@ def serialize_aws_json_1_1(value: ListMigrationTasksRequest) -> dict:
     if "resource_name" in value:
         out["ResourceName"] = value["resource_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListMigrationTasksRequest:
-    out: ListMigrationTasksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("ResourceName") is not None:
-        out["resource_name"] = data["ResourceName"]
-    return out

@@ -13,17 +13,6 @@ class StartMLDataProcessingJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMLDataProcessingJobOutput) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "creation_time_in_millis" in value:
-        out["creationTimeInMillis"] = value["creation_time_in_millis"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartMLDataProcessingJobOutput:
     out: StartMLDataProcessingJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

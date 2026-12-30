@@ -19,21 +19,6 @@ class ListMultiRegionEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMultiRegionEndpointsResponse) -> dict:
-    out: dict = {}
-    if "multi_region_endpoints" in value:
-        import capo_sesv2.types.multi_region_endpoints
-
-        out["MultiRegionEndpoints"] = (
-            capo_sesv2.types.multi_region_endpoints.serialize_json(
-                value["multi_region_endpoints"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListMultiRegionEndpointsResponse:
     out: ListMultiRegionEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MultiRegionEndpoints") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.confirmation_required
@@ -88,89 +88,6 @@ class JobDescriptor(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: JobDescriptor, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "job_id" in value:
-        SubElement(el, "JobId").text = str(value["job_id"])
-    if "confirmation_required" in value:
-        SubElement(el, "ConfirmationRequired").text = (
-            "true" if value["confirmation_required"] else "false"
-        )
-    if "description" in value:
-        SubElement(el, "Description").text = str(value["description"])
-    if "job_arn" in value:
-        SubElement(el, "JobArn").text = str(value["job_arn"])
-    if "status" in value:
-        import capo_s3_control.types.job_status
-
-        capo_s3_control.types.job_status.serialize_xml(value["status"], el, "Status")
-    if "manifest" in value:
-        import capo_s3_control.types.job_manifest
-
-        capo_s3_control.types.job_manifest.serialize_xml(
-            value["manifest"], el, "Manifest"
-        )
-    if "operation" in value:
-        import capo_s3_control.types.job_operation
-
-        capo_s3_control.types.job_operation.serialize_xml(
-            value["operation"], el, "Operation"
-        )
-    SubElement(el, "Priority").text = str(value.get("priority", 0))
-    if "progress_summary" in value:
-        import capo_s3_control.types.job_progress_summary
-
-        capo_s3_control.types.job_progress_summary.serialize_xml(
-            value["progress_summary"], el, "ProgressSummary"
-        )
-    if "status_update_reason" in value:
-        SubElement(el, "StatusUpdateReason").text = str(value["status_update_reason"])
-    if "failure_reasons" in value:
-        import capo_s3_control.types.job_failure_list
-
-        capo_s3_control.types.job_failure_list.serialize_xml(
-            value["failure_reasons"], el, "FailureReasons"
-        )
-    if "report" in value:
-        import capo_s3_control.types.job_report
-
-        capo_s3_control.types.job_report.serialize_xml(value["report"], el, "Report")
-    if "creation_time" in value:
-        import capo_s3_control.types.job_creation_time
-
-        capo_s3_control.types.job_creation_time.serialize_xml(
-            value["creation_time"], el, "CreationTime"
-        )
-    if "termination_date" in value:
-        import capo_s3_control.types.job_termination_date
-
-        capo_s3_control.types.job_termination_date.serialize_xml(
-            value["termination_date"], el, "TerminationDate"
-        )
-    if "role_arn" in value:
-        SubElement(el, "RoleArn").text = str(value["role_arn"])
-    if "suspended_date" in value:
-        import capo_s3_control.types.suspended_date
-
-        capo_s3_control.types.suspended_date.serialize_xml(
-            value["suspended_date"], el, "SuspendedDate"
-        )
-    if "suspended_cause" in value:
-        SubElement(el, "SuspendedCause").text = str(value["suspended_cause"])
-    if "manifest_generator" in value:
-        import capo_s3_control.types.job_manifest_generator
-
-        capo_s3_control.types.job_manifest_generator.serialize_xml(
-            value["manifest_generator"], el, "ManifestGenerator"
-        )
-    if "generated_manifest_descriptor" in value:
-        import capo_s3_control.types.s3_generated_manifest_descriptor
-
-        capo_s3_control.types.s3_generated_manifest_descriptor.serialize_xml(
-            value["generated_manifest_descriptor"], el, "GeneratedManifestDescriptor"
-        )
-
-
 def deserialize_xml(el: Element) -> JobDescriptor:
     out: JobDescriptor = {}  # type: ignore[typeddict-item]
     child_job_id = el.find("JobId")

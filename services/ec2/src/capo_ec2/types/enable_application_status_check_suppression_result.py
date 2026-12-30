@@ -23,26 +23,6 @@ class EnableApplicationStatusCheckSuppressionResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: EnableApplicationStatusCheckSuppressionResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "successful_results" in value:
-        import capo_ec2.types.successful_suppression_response_set
-
-        capo_ec2.types.successful_suppression_response_set.serialize_ec2_query(
-            value["successful_results"], pairs, f"{key_prefix}SuccessfulResultSet"
-        )
-    if "unsuccessful_results" in value:
-        import capo_ec2.types.unsuccessful_suppression_response_set
-
-        capo_ec2.types.unsuccessful_suppression_response_set.serialize_ec2_query(
-            value["unsuccessful_results"], pairs, f"{key_prefix}UnsuccessfulResultSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> EnableApplicationStatusCheckSuppressionResult:
     out: EnableApplicationStatusCheckSuppressionResult = {}  # type: ignore[typeddict-item]
     child_successful_results = el.find("successfulResultSet")

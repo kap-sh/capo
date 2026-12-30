@@ -27,25 +27,6 @@ class AddressSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AddressSummary) -> dict:
-    out: dict = {}
-    if "city" in value:
-        out["City"] = value["city"]
-    if "postal_code" in value:
-        out["PostalCode"] = value["postal_code"]
-    if "state_or_region" in value:
-        out["StateOrRegion"] = value["state_or_region"]
-    if "country_code" in value:
-        import capo_partnercentral_selling.types.country_code
-
-        out["CountryCode"] = (
-            capo_partnercentral_selling.types.country_code.serialize_aws_json_1_0(
-                value["country_code"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AddressSummary:
     out: AddressSummary = {}  # type: ignore[typeddict-item]
     if data.get("City") is not None:

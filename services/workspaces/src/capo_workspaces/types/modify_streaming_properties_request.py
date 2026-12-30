@@ -33,23 +33,6 @@ def serialize_aws_json_1_1(value: ModifyStreamingPropertiesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModifyStreamingPropertiesRequest:
-    out: ModifyStreamingPropertiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("StreamingProperties") is not None:
-        import capo_workspaces.types.streaming_properties
-
-        out["streaming_properties"] = (
-            capo_workspaces.types.streaming_properties.deserialize_aws_json_1_1(
-                data["StreamingProperties"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ModifyStreamingPropertiesRequest) -> dict:
     out: dict = {}
@@ -60,23 +43,6 @@ def serialize_cbor(value: ModifyStreamingPropertiesRequest) -> dict:
         out["StreamingProperties"] = (
             capo_workspaces.types.streaming_properties.serialize_cbor(
                 value["streaming_properties"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ModifyStreamingPropertiesRequest:
-    out: ModifyStreamingPropertiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("StreamingProperties") is not None:
-        import capo_workspaces.types.streaming_properties
-
-        out["streaming_properties"] = (
-            capo_workspaces.types.streaming_properties.deserialize_cbor(
-                data["StreamingProperties"]
             )
         )
     return out

@@ -16,15 +16,6 @@ class OriginDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OriginDetails) -> dict:
-    out: dict = {}
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "data_grant_id" in value:
-        out["DataGrantId"] = value["data_grant_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> OriginDetails:
     out: OriginDetails = {}  # type: ignore[typeddict-item]
     if data.get("ProductId") is not None:

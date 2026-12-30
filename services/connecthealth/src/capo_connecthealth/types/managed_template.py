@@ -22,22 +22,3 @@ def serialize_json(value: ManagedTemplate) -> dict:
         value["template_type"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> ManagedTemplate:
-    out: ManagedTemplate = {}  # type: ignore[typeddict-item]
-    if data.get("templateType") is not None:
-        import capo_connecthealth.types.managed_note_template
-
-        out["template_type"] = (
-            capo_connecthealth.types.managed_note_template.deserialize_json(
-                data["templateType"]
-            )
-        )
-    else:
-        import typing
-
-        out["template_type"] = typing.cast(
-            "capo_connecthealth.types.managed_note_template.ManagedNoteTemplate", ""
-        )
-    return out

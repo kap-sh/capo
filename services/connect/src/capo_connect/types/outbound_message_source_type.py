@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#OutboundMessageSourceType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 OutboundMessageSourceType: TypeAlias = Literal[
     "TEMPLATE",
@@ -11,7 +11,3 @@ OutboundMessageSourceType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: OutboundMessageSourceType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> OutboundMessageSourceType:
-    return cast(OutboundMessageSourceType, data)

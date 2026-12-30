@@ -17,19 +17,6 @@ class StartCodeSecurityScanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCodeSecurityScanResponse) -> dict:
-    out: dict = {}
-    if "scan_id" in value:
-        out["scanId"] = value["scan_id"]
-    if "status" in value:
-        import capo_inspector2.types.code_scan_status
-
-        out["status"] = capo_inspector2.types.code_scan_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartCodeSecurityScanResponse:
     out: StartCodeSecurityScanResponse = {}  # type: ignore[typeddict-item]
     if data.get("scanId") is not None:

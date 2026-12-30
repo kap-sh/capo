@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_runtime._protocol.eventstream import HeaderValue, Message
+from capo_bedrock_runtime._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_bedrock_runtime.types.content_block_delta
@@ -22,17 +22,6 @@ class ContentBlockDeltaEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentBlockDeltaEvent) -> dict:
-    out: dict = {}
-    import capo_bedrock_runtime.types.content_block_delta
-
-    out["delta"] = capo_bedrock_runtime.types.content_block_delta.serialize_json(
-        value["delta"]
-    )
-    out["contentBlockIndex"] = value["content_block_index"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContentBlockDeltaEvent:
     out: ContentBlockDeltaEvent = {}  # type: ignore[typeddict-item]
     if data.get("delta") is not None:
@@ -48,17 +37,6 @@ def deserialize_json(data: dict) -> ContentBlockDeltaEvent:
     else:
         out["content_block_index"] = 0
     return out
-
-
-def serialize_event_json(value: ContentBlockDeltaEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "contentBlockDelta",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> ContentBlockDeltaEvent:

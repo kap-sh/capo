@@ -13,19 +13,6 @@ FleetLaunchTemplateConfigList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: FleetLaunchTemplateConfigList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.fleet_launch_template_config
-
-        capo_ec2.types.fleet_launch_template_config.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> FleetLaunchTemplateConfigList:
     import capo_ec2.types.fleet_launch_template_config
 

@@ -19,20 +19,6 @@ class GetResilienceScoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResilienceScoreResponse) -> dict:
-    out: dict = {}
-    out["serviceArn"] = value["service_arn"]
-    if "resilience_score" in value:
-        import capo_resiliencehubv2.types.resilience_score
-
-        out["resilienceScore"] = (
-            capo_resiliencehubv2.types.resilience_score.serialize_json(
-                value["resilience_score"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetResilienceScoreResponse:
     out: GetResilienceScoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:

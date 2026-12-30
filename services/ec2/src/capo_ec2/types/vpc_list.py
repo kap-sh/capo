@@ -11,17 +11,6 @@ VpcList: TypeAlias = list["capo_ec2.types.vpc.Vpc"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VpcList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.vpc
-
-        capo_ec2.types.vpc.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> VpcList:
     import capo_ec2.types.vpc
 

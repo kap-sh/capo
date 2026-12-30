@@ -28,31 +28,6 @@ class ResourceSetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceSetSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "last_update_time" in value:
-        import capo_fms.types.time_stamp
-
-        out["LastUpdateTime"] = capo_fms.types.time_stamp.serialize_aws_json_1_1(
-            value["last_update_time"]
-        )
-    if "resource_set_status" in value:
-        import capo_fms.types.resource_set_status
-
-        out["ResourceSetStatus"] = (
-            capo_fms.types.resource_set_status.serialize_aws_json_1_1(
-                value["resource_set_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceSetSummary:
     out: ResourceSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -79,29 +54,6 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceSetSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceSetSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "last_update_time" in value:
-        import capo_fms.types.time_stamp
-
-        out["LastUpdateTime"] = capo_fms.types.time_stamp.serialize_cbor(
-            value["last_update_time"]
-        )
-    if "resource_set_status" in value:
-        import capo_fms.types.resource_set_status
-
-        out["ResourceSetStatus"] = capo_fms.types.resource_set_status.serialize_cbor(
-            value["resource_set_status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResourceSetSummary:
     out: ResourceSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

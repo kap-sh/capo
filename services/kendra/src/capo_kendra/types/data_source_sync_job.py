@@ -37,51 +37,6 @@ class DataSourceSyncJob(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataSourceSyncJob) -> dict:
-    out: dict = {}
-    if "execution_id" in value:
-        out["ExecutionId"] = value["execution_id"]
-    if "start_time" in value:
-        import capo_kendra.types.timestamp
-
-        out["StartTime"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_kendra.types.timestamp
-
-        out["EndTime"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "status" in value:
-        import capo_kendra.types.data_source_sync_job_status
-
-        out["Status"] = (
-            capo_kendra.types.data_source_sync_job_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "error_code" in value:
-        import capo_kendra.types.error_code
-
-        out["ErrorCode"] = capo_kendra.types.error_code.serialize_aws_json_1_1(
-            value["error_code"]
-        )
-    if "data_source_error_code" in value:
-        out["DataSourceErrorCode"] = value["data_source_error_code"]
-    if "metrics" in value:
-        import capo_kendra.types.data_source_sync_job_metrics
-
-        out["Metrics"] = (
-            capo_kendra.types.data_source_sync_job_metrics.serialize_aws_json_1_1(
-                value["metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataSourceSyncJob:
     out: DataSourceSyncJob = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionId") is not None:

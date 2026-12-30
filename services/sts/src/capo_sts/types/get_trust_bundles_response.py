@@ -18,18 +18,6 @@ class GetTrustBundlesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetTrustBundlesResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "trust_bundles" in value:
-        import capo_sts.types.trust_bundle_list_type
-
-        capo_sts.types.trust_bundle_list_type.serialize_query(
-            value["trust_bundles"], pairs, f"{key_prefix}TrustBundles"
-        )
-
-
 def deserialize_query(el: Element) -> GetTrustBundlesResponse:
     out: GetTrustBundlesResponse = {}  # type: ignore[typeddict-item]
     child_trust_bundles = el.find("TrustBundles")

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.odb#CloneType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 CloneType: TypeAlias = Literal[
     "FULL",
@@ -12,7 +12,3 @@ CloneType: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: CloneType) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> CloneType:
-    return cast(CloneType, data)

@@ -21,27 +21,6 @@ class InvitationProspectingResultAws(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvitationProspectingResultAws) -> dict:
-    out: dict = {}
-    if "customer" in value:
-        import capo_partnercentral_selling.types.prospecting_result_customer
-
-        out["Customer"] = (
-            capo_partnercentral_selling.types.prospecting_result_customer.serialize_aws_json_1_0(
-                value["customer"]
-            )
-        )
-    if "insights" in value:
-        import capo_partnercentral_selling.types.prospecting_insights
-
-        out["Insights"] = (
-            capo_partnercentral_selling.types.prospecting_insights.serialize_aws_json_1_0(
-                value["insights"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InvitationProspectingResultAws:
     out: InvitationProspectingResultAws = {}  # type: ignore[typeddict-item]
     if data.get("Customer") is not None:

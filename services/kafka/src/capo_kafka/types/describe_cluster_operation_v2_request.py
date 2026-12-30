@@ -17,12 +17,3 @@ class DescribeClusterOperationV2Request(TypedDict, closed=True):
 def serialize_json(value: DescribeClusterOperationV2Request) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeClusterOperationV2Request:
-    out: DescribeClusterOperationV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterOperationArn") is not None:
-        out["cluster_operation_arn"] = data["ClusterOperationArn"]
-    else:
-        out["cluster_operation_arn"] = ""
-    return out

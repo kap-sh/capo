@@ -43,57 +43,6 @@ class FeaturedResultsItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FeaturedResultsItem) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "type" in value:
-        import capo_kendra.types.query_result_type
-
-        out["Type"] = capo_kendra.types.query_result_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "additional_attributes" in value:
-        import capo_kendra.types.additional_result_attribute_list
-
-        out["AdditionalAttributes"] = (
-            capo_kendra.types.additional_result_attribute_list.serialize_aws_json_1_1(
-                value["additional_attributes"]
-            )
-        )
-    if "document_id" in value:
-        out["DocumentId"] = value["document_id"]
-    if "document_title" in value:
-        import capo_kendra.types.text_with_highlights
-
-        out["DocumentTitle"] = (
-            capo_kendra.types.text_with_highlights.serialize_aws_json_1_1(
-                value["document_title"]
-            )
-        )
-    if "document_excerpt" in value:
-        import capo_kendra.types.text_with_highlights
-
-        out["DocumentExcerpt"] = (
-            capo_kendra.types.text_with_highlights.serialize_aws_json_1_1(
-                value["document_excerpt"]
-            )
-        )
-    if "document_uri" in value:
-        out["DocumentURI"] = value["document_uri"]
-    if "document_attributes" in value:
-        import capo_kendra.types.document_attribute_list
-
-        out["DocumentAttributes"] = (
-            capo_kendra.types.document_attribute_list.serialize_aws_json_1_1(
-                value["document_attributes"]
-            )
-        )
-    if "feedback_token" in value:
-        out["FeedbackToken"] = value["feedback_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FeaturedResultsItem:
     out: FeaturedResultsItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

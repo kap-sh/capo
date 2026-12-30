@@ -19,14 +19,6 @@ class UserAccessLoggingSettingsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserAccessLoggingSettingsSummary) -> dict:
-    out: dict = {}
-    out["userAccessLoggingSettingsArn"] = value["user_access_logging_settings_arn"]
-    if "kinesis_stream_arn" in value:
-        out["kinesisStreamArn"] = value["kinesis_stream_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> UserAccessLoggingSettingsSummary:
     out: UserAccessLoggingSettingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("userAccessLoggingSettingsArn") is not None:

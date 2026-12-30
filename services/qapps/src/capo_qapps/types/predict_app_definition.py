@@ -22,19 +22,6 @@ class PredictAppDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredictAppDefinition) -> dict:
-    out: dict = {}
-    out["title"] = value["title"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_qapps.types.app_definition_input
-
-    out["appDefinition"] = capo_qapps.types.app_definition_input.serialize_json(
-        value["app_definition"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PredictAppDefinition:
     out: PredictAppDefinition = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:

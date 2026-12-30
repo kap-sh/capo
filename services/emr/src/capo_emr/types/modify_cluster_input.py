@@ -29,14 +29,3 @@ def serialize_aws_json_1_1(value: ModifyClusterInput) -> dict:
     if "extended_support" in value:
         out["ExtendedSupport"] = value["extended_support"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ModifyClusterInput:
-    out: ModifyClusterInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    if data.get("StepConcurrencyLevel") is not None:
-        out["step_concurrency_level"] = data["StepConcurrencyLevel"]
-    if data.get("ExtendedSupport") is not None:
-        out["extended_support"] = data["ExtendedSupport"]
-    return out

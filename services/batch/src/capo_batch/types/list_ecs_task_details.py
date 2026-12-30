@@ -9,15 +9,6 @@ ListEcsTaskDetails: TypeAlias = list["capo_batch.types.ecs_task_details.EcsTaskD
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEcsTaskDetails) -> list:
-    import capo_batch.types.ecs_task_details
-
-    out: list = []
-    for item in value:
-        out.append(capo_batch.types.ecs_task_details.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListEcsTaskDetails:
     import capo_batch.types.ecs_task_details
 

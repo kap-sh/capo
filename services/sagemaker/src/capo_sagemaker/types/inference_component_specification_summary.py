@@ -49,63 +49,6 @@ class InferenceComponentSpecificationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceComponentSpecificationSummary) -> dict:
-    out: dict = {}
-    if "instance_type" in value:
-        import capo_sagemaker.types.production_variant_instance_type
-
-        out["InstanceType"] = (
-            capo_sagemaker.types.production_variant_instance_type.serialize_aws_json_1_1(
-                value["instance_type"]
-            )
-        )
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "container" in value:
-        import capo_sagemaker.types.inference_component_container_specification_summary
-
-        out["Container"] = (
-            capo_sagemaker.types.inference_component_container_specification_summary.serialize_aws_json_1_1(
-                value["container"]
-            )
-        )
-    if "startup_parameters" in value:
-        import capo_sagemaker.types.inference_component_startup_parameters
-
-        out["StartupParameters"] = (
-            capo_sagemaker.types.inference_component_startup_parameters.serialize_aws_json_1_1(
-                value["startup_parameters"]
-            )
-        )
-    if "compute_resource_requirements" in value:
-        import capo_sagemaker.types.inference_component_compute_resource_requirements
-
-        out["ComputeResourceRequirements"] = (
-            capo_sagemaker.types.inference_component_compute_resource_requirements.serialize_aws_json_1_1(
-                value["compute_resource_requirements"]
-            )
-        )
-    if "base_inference_component_name" in value:
-        out["BaseInferenceComponentName"] = value["base_inference_component_name"]
-    if "data_cache_config" in value:
-        import capo_sagemaker.types.inference_component_data_cache_config_summary
-
-        out["DataCacheConfig"] = (
-            capo_sagemaker.types.inference_component_data_cache_config_summary.serialize_aws_json_1_1(
-                value["data_cache_config"]
-            )
-        )
-    if "scheduling_config" in value:
-        import capo_sagemaker.types.inference_component_scheduling_config
-
-        out["SchedulingConfig"] = (
-            capo_sagemaker.types.inference_component_scheduling_config.serialize_aws_json_1_1(
-                value["scheduling_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InferenceComponentSpecificationSummary:
     out: InferenceComponentSpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:

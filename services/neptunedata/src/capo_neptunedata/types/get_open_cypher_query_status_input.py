@@ -12,12 +12,3 @@ class GetOpenCypherQueryStatusInput(TypedDict, closed=True):
 def serialize_json(value: GetOpenCypherQueryStatusInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetOpenCypherQueryStatusInput:
-    out: GetOpenCypherQueryStatusInput = {}  # type: ignore[typeddict-item]
-    if data.get("queryId") is not None:
-        out["query_id"] = data["queryId"]
-    else:
-        out["query_id"] = ""
-    return out

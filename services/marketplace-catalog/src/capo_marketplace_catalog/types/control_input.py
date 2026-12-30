@@ -25,14 +25,3 @@ def serialize_json(value: ControlInput) -> dict:
     if "input" in value:
         out["Input"] = value["input"]
     return out
-
-
-def deserialize_json(data: dict) -> ControlInput:
-    out: ControlInput = {}  # type: ignore[typeddict-item]
-    if data.get("ControlId") is not None:
-        out["control_id"] = data["ControlId"]
-    else:
-        out["control_id"] = ""
-    if data.get("Input") is not None:
-        out["input"] = data["Input"]
-    return out

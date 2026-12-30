@@ -21,21 +21,6 @@ class AggregateConformancePackComplianceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregateConformancePackComplianceSummary) -> dict:
-    out: dict = {}
-    if "compliance_summary" in value:
-        import capo_config_service.types.aggregate_conformance_pack_compliance_count
-
-        out["ComplianceSummary"] = (
-            capo_config_service.types.aggregate_conformance_pack_compliance_count.serialize_aws_json_1_1(
-                value["compliance_summary"]
-            )
-        )
-    if "group_name" in value:
-        out["GroupName"] = value["group_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AggregateConformancePackComplianceSummary:
     out: AggregateConformancePackComplianceSummary = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceSummary") is not None:

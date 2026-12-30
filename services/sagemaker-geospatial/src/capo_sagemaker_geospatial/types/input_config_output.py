@@ -21,23 +21,6 @@ class InputConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputConfigOutput) -> dict:
-    out: dict = {}
-    if "previous_earth_observation_job_arn" in value:
-        out["PreviousEarthObservationJobArn"] = value[
-            "previous_earth_observation_job_arn"
-        ]
-    if "raster_data_collection_query" in value:
-        import capo_sagemaker_geospatial.types.raster_data_collection_query_output
-
-        out["RasterDataCollectionQuery"] = (
-            capo_sagemaker_geospatial.types.raster_data_collection_query_output.serialize_json(
-                value["raster_data_collection_query"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InputConfigOutput:
     out: InputConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("PreviousEarthObservationJobArn") is not None:

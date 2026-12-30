@@ -71,47 +71,6 @@ def serialize_aws_json_1_0(value: ImportKeyInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ImportKeyInput:
-    out: ImportKeyInput = {}  # type: ignore[typeddict-item]
-    if data.get("KeyMaterial") is not None:
-        import capo_payment_cryptography.types.import_key_material
-
-        out["key_material"] = (
-            capo_payment_cryptography.types.import_key_material.deserialize_aws_json_1_0(
-                data["KeyMaterial"]
-            )
-        )
-    else:
-        out["key_material"] = {"$unknown": {"name": ""}}
-    if data.get("KeyCheckValueAlgorithm") is not None:
-        import capo_payment_cryptography.types.key_check_value_algorithm
-
-        out["key_check_value_algorithm"] = (
-            capo_payment_cryptography.types.key_check_value_algorithm.deserialize_aws_json_1_0(
-                data["KeyCheckValueAlgorithm"]
-            )
-        )
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    if data.get("Tags") is not None:
-        import capo_payment_cryptography.types.tags
-
-        out["tags"] = capo_payment_cryptography.types.tags.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    if data.get("ReplicationRegions") is not None:
-        import capo_payment_cryptography.types.regions
-
-        out["replication_regions"] = (
-            capo_payment_cryptography.types.regions.deserialize_aws_json_1_0(
-                data["ReplicationRegions"]
-            )
-        )
-    if data.get("RequesterComment") is not None:
-        out["requester_comment"] = data["RequesterComment"]
-    return out
-
-
 def redact_sensitive(value: ImportKeyInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_material" in value:

@@ -18,16 +18,3 @@ def serialize_json(value: AnnotationImportItemSources) -> list:
     for item in value:
         out.append(capo_omics.types.annotation_import_item_source.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> AnnotationImportItemSources:
-    import capo_omics.types.annotation_import_item_source
-
-    out: AnnotationImportItemSources = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_omics.types.annotation_import_item_source.deserialize_json(item)
-        )
-    return out

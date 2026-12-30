@@ -20,18 +20,6 @@ class ApplicationAssignment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationAssignment) -> dict:
-    out: dict = {}
-    out["ApplicationArn"] = value["application_arn"]
-    out["PrincipalId"] = value["principal_id"]
-    import capo_sso_admin.types.principal_type
-
-    out["PrincipalType"] = capo_sso_admin.types.principal_type.serialize_aws_json_1_1(
-        value["principal_type"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ApplicationAssignment:
     out: ApplicationAssignment = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationArn") is not None:

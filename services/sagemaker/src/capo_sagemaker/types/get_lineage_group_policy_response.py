@@ -21,15 +21,6 @@ class GetLineageGroupPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLineageGroupPolicyResponse) -> dict:
-    out: dict = {}
-    if "lineage_group_arn" in value:
-        out["LineageGroupArn"] = value["lineage_group_arn"]
-    if "resource_policy" in value:
-        out["ResourcePolicy"] = value["resource_policy"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetLineageGroupPolicyResponse:
     out: GetLineageGroupPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("LineageGroupArn") is not None:

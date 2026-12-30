@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DescribeCapacityReservationRequest) -> dict:
     if "sm_capacity_reservation_arn" in value:
         out["SMCapacityReservationArn"] = value["sm_capacity_reservation_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeCapacityReservationRequest:
-    out: DescribeCapacityReservationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SMCapacityReservationArn") is not None:
-        out["sm_capacity_reservation_arn"] = data["SMCapacityReservationArn"]
-    return out

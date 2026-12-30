@@ -22,19 +22,6 @@ class OrganizationAffectedEntitiesErrorItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationAffectedEntitiesErrorItem) -> dict:
-    out: dict = {}
-    if "aws_account_id" in value:
-        out["awsAccountId"] = value["aws_account_id"]
-    if "event_arn" in value:
-        out["eventArn"] = value["event_arn"]
-    if "error_name" in value:
-        out["errorName"] = value["error_name"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OrganizationAffectedEntitiesErrorItem:
     out: OrganizationAffectedEntitiesErrorItem = {}  # type: ignore[typeddict-item]
     if data.get("awsAccountId") is not None:
@@ -49,19 +36,6 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationAffectedEntitiesErrorIte
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationAffectedEntitiesErrorItem) -> dict:
-    out: dict = {}
-    if "aws_account_id" in value:
-        out["awsAccountId"] = value["aws_account_id"]
-    if "event_arn" in value:
-        out["eventArn"] = value["event_arn"]
-    if "error_name" in value:
-        out["errorName"] = value["error_name"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> OrganizationAffectedEntitiesErrorItem:
     out: OrganizationAffectedEntitiesErrorItem = {}  # type: ignore[typeddict-item]
     if data.get("awsAccountId") is not None:

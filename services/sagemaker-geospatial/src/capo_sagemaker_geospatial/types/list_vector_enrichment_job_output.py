@@ -17,20 +17,6 @@ class ListVectorEnrichmentJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVectorEnrichmentJobOutput) -> dict:
-    out: dict = {}
-    import capo_sagemaker_geospatial.types.vector_enrichment_job_list
-
-    out["VectorEnrichmentJobSummaries"] = (
-        capo_sagemaker_geospatial.types.vector_enrichment_job_list.serialize_json(
-            value["vector_enrichment_job_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListVectorEnrichmentJobOutput:
     out: ListVectorEnrichmentJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("VectorEnrichmentJobSummaries") is not None:

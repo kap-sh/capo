@@ -20,18 +20,3 @@ class GetRunRequest(TypedDict, closed=True):
 def serialize_json(value: GetRunRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetRunRequest:
-    out: GetRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("export") is not None:
-        import capo_omics.types.run_export_list
-
-        out["export"] = capo_omics.types.run_export_list.deserialize_json(
-            data["export"]
-        )
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.lexmodelsv2#IntentFilterOperator``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 IntentFilterOperator: TypeAlias = Literal[
     "CO",
@@ -11,7 +11,3 @@ IntentFilterOperator: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: IntentFilterOperator) -> str:
     return value
-
-
-def deserialize_json(data: str) -> IntentFilterOperator:
-    return cast(IntentFilterOperator, data)

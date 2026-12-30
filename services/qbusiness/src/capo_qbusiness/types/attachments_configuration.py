@@ -26,22 +26,3 @@ def serialize_json(value: AttachmentsConfiguration) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> AttachmentsConfiguration:
-    out: AttachmentsConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("attachmentsControlMode") is not None:
-        import capo_qbusiness.types.attachments_control_mode
-
-        out["attachments_control_mode"] = (
-            capo_qbusiness.types.attachments_control_mode.deserialize_json(
-                data["attachmentsControlMode"]
-            )
-        )
-    else:
-        import typing
-
-        out["attachments_control_mode"] = typing.cast(
-            "capo_qbusiness.types.attachments_control_mode.AttachmentsControlMode", ""
-        )
-    return out

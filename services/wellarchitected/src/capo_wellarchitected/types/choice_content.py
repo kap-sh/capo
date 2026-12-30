@@ -19,15 +19,6 @@ class ChoiceContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChoiceContent) -> dict:
-    out: dict = {}
-    if "display_text" in value:
-        out["DisplayText"] = value["display_text"]
-    if "url" in value:
-        out["Url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> ChoiceContent:
     out: ChoiceContent = {}  # type: ignore[typeddict-item]
     if data.get("DisplayText") is not None:

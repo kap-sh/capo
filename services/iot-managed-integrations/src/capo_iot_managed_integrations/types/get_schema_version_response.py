@@ -44,37 +44,6 @@ class GetSchemaVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSchemaVersionResponse) -> dict:
-    out: dict = {}
-    if "schema_id" in value:
-        out["SchemaId"] = value["schema_id"]
-    if "type" in value:
-        import capo_iot_managed_integrations.types.schema_version_type
-
-        out["Type"] = (
-            capo_iot_managed_integrations.types.schema_version_type.serialize_json(
-                value["type"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "namespace" in value:
-        out["Namespace"] = value["namespace"]
-    if "semantic_version" in value:
-        out["SemanticVersion"] = value["semantic_version"]
-    if "visibility" in value:
-        import capo_iot_managed_integrations.types.schema_version_visibility
-
-        out["Visibility"] = (
-            capo_iot_managed_integrations.types.schema_version_visibility.serialize_json(
-                value["visibility"]
-            )
-        )
-    if "schema" in value:
-        out["Schema"] = value["schema"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetSchemaVersionResponse:
     out: GetSchemaVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("SchemaId") is not None:

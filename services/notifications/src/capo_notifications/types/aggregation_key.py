@@ -11,13 +11,6 @@ class AggregationKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationKey) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> AggregationKey:
     out: AggregationKey = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

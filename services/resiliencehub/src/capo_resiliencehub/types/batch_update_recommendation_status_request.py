@@ -28,22 +28,3 @@ def serialize_json(value: BatchUpdateRecommendationStatusRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchUpdateRecommendationStatusRequest:
-    out: BatchUpdateRecommendationStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    else:
-        out["app_arn"] = ""
-    if data.get("requestEntries") is not None:
-        import capo_resiliencehub.types.update_recommendation_status_request_entries
-
-        out["request_entries"] = (
-            capo_resiliencehub.types.update_recommendation_status_request_entries.deserialize_json(
-                data["requestEntries"]
-            )
-        )
-    else:
-        out["request_entries"] = []
-    return out

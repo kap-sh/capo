@@ -35,35 +35,6 @@ class ProvisionData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisionData) -> dict:
-    out: dict = {}
-    if "provision_state" in value:
-        out["ProvisionState"] = value["provision_state"]
-    out["ProvisionedCapacityUnits"] = value.get("provisioned_capacity_units", 0)
-    if "date_provisioned" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["DateProvisioned"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["date_provisioned"]
-            )
-        )
-    out["IsNewProvisioningAvailable"] = value.get(
-        "is_new_provisioning_available", False
-    )
-    if "date_new_provisioning_data_available" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["DateNewProvisioningDataAvailable"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["date_new_provisioning_data_available"]
-            )
-        )
-    if "reason_for_new_provisioning_data" in value:
-        out["ReasonForNewProvisioningData"] = value["reason_for_new_provisioning_data"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProvisionData:
     out: ProvisionData = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionState") is not None:

@@ -17,19 +17,6 @@ class DatasourcePackageUsageInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasourcePackageUsageInfo) -> dict:
-    out: dict = {}
-    if "volume_usage_in_bytes" in value:
-        out["VolumeUsageInBytes"] = value["volume_usage_in_bytes"]
-    if "volume_usage_update_time" in value:
-        import capo_detective.types.timestamp
-
-        out["VolumeUsageUpdateTime"] = capo_detective.types.timestamp.serialize_json(
-            value["volume_usage_update_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DatasourcePackageUsageInfo:
     out: DatasourcePackageUsageInfo = {}  # type: ignore[typeddict-item]
     if data.get("VolumeUsageInBytes") is not None:

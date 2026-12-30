@@ -28,20 +28,3 @@ def serialize_aws_json_1_1(value: CreateWebACLMigrationStackRequest) -> dict:
     out["S3BucketName"] = value["s3_bucket_name"]
     out["IgnoreUnsupportedType"] = value["ignore_unsupported_type"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateWebACLMigrationStackRequest:
-    out: CreateWebACLMigrationStackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WebACLId") is not None:
-        out["web_acl_id"] = data["WebACLId"]
-    else:
-        out["web_acl_id"] = ""
-    if data.get("S3BucketName") is not None:
-        out["s3_bucket_name"] = data["S3BucketName"]
-    else:
-        out["s3_bucket_name"] = ""
-    if data.get("IgnoreUnsupportedType") is not None:
-        out["ignore_unsupported_type"] = data["IgnoreUnsupportedType"]
-    else:
-        out["ignore_unsupported_type"] = False
-    return out

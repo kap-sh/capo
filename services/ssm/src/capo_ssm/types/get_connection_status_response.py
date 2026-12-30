@@ -17,19 +17,6 @@ class GetConnectionStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetConnectionStatusResponse) -> dict:
-    out: dict = {}
-    if "target" in value:
-        out["Target"] = value["target"]
-    if "status" in value:
-        import capo_ssm.types.connection_status
-
-        out["Status"] = capo_ssm.types.connection_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetConnectionStatusResponse:
     out: GetConnectionStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Target") is not None:

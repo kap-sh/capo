@@ -49,28 +49,3 @@ def serialize_aws_json_1_1(value: ListScheduledQueriesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListScheduledQueriesRequest:
-    out: ListScheduledQueriesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("state") is not None:
-        import capo_cloudwatch_logs.types.scheduled_query_state
-
-        out["state"] = (
-            capo_cloudwatch_logs.types.scheduled_query_state.deserialize_aws_json_1_1(
-                data["state"]
-            )
-        )
-    if data.get("scheduleType") is not None:
-        import capo_cloudwatch_logs.types.schedule_type
-
-        out["schedule_type"] = (
-            capo_cloudwatch_logs.types.schedule_type.deserialize_aws_json_1_1(
-                data["scheduleType"]
-            )
-        )
-    return out

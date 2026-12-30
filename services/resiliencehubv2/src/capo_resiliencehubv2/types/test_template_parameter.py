@@ -24,24 +24,6 @@ class TestTemplateParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestTemplateParameter) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_resiliencehubv2.types.parameter_type
-
-    out["type"] = capo_resiliencehubv2.types.parameter_type.serialize_json(
-        value["type"]
-    )
-    out["required"] = value["required"]
-    if "default_value" in value:
-        out["defaultValue"] = value["default_value"]
-    if "max_values" in value:
-        out["maxValues"] = value["max_values"]
-    return out
-
-
 def deserialize_json(data: dict) -> TestTemplateParameter:
     out: TestTemplateParameter = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -17,12 +17,3 @@ class DeletePipelineRequest(TypedDict, closed=True):
 def serialize_json(value: DeletePipelineRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeletePipelineRequest:
-    out: DeletePipelineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PipelineName") is not None:
-        out["pipeline_name"] = data["PipelineName"]
-    else:
-        out["pipeline_name"] = ""
-    return out

@@ -20,21 +20,6 @@ class UsageTotal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageTotal) -> dict:
-    out: dict = {}
-    if "currency" in value:
-        import capo_macie2.types.currency
-
-        out["currency"] = capo_macie2.types.currency.serialize_json(value["currency"])
-    if "estimated_cost" in value:
-        out["estimatedCost"] = value["estimated_cost"]
-    if "type" in value:
-        import capo_macie2.types.usage_type
-
-        out["type"] = capo_macie2.types.usage_type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> UsageTotal:
     out: UsageTotal = {}  # type: ignore[typeddict-item]
     if data.get("currency") is not None:

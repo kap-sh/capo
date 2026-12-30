@@ -21,16 +21,3 @@ def serialize_json(value: UpdatePrivateConnectionCertificateInput) -> dict:
     out: dict = {}
     out["certificate"] = value["certificate"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePrivateConnectionCertificateInput:
-    out: UpdatePrivateConnectionCertificateInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("certificate") is not None:
-        out["certificate"] = data["certificate"]
-    else:
-        out["certificate"] = ""
-    return out

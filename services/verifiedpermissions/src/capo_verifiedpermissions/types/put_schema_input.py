@@ -30,25 +30,6 @@ def serialize_aws_json_1_0(value: PutSchemaInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PutSchemaInput:
-    out: PutSchemaInput = {}  # type: ignore[typeddict-item]
-    if data.get("policyStoreId") is not None:
-        out["policy_store_id"] = data["policyStoreId"]
-    else:
-        out["policy_store_id"] = ""
-    if data.get("definition") is not None:
-        import capo_verifiedpermissions.types.schema_definition
-
-        out["definition"] = (
-            capo_verifiedpermissions.types.schema_definition.deserialize_aws_json_1_0(
-                data["definition"]
-            )
-        )
-    else:
-        out["definition"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: PutSchemaInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:

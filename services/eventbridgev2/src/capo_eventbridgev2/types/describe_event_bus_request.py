@@ -18,12 +18,3 @@ def serialize_cbor(value: DescribeEventBusRequest) -> dict:
     out: dict = {}
     out["EventBusArn"] = value["event_bus_arn"]
     return out
-
-
-def deserialize_cbor(data: dict) -> DescribeEventBusRequest:
-    out: DescribeEventBusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventBusArn") is not None:
-        out["event_bus_arn"] = data["EventBusArn"]
-    else:
-        out["event_bus_arn"] = ""
-    return out

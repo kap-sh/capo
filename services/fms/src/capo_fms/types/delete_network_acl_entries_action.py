@@ -25,28 +25,6 @@ class DeleteNetworkAclEntriesAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteNetworkAclEntriesAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "network_acl_id" in value:
-        import capo_fms.types.action_target
-
-        out["NetworkAclId"] = capo_fms.types.action_target.serialize_aws_json_1_1(
-            value["network_acl_id"]
-        )
-    if "network_acl_entries_to_be_deleted" in value:
-        import capo_fms.types.entries_description
-
-        out["NetworkAclEntriesToBeDeleted"] = (
-            capo_fms.types.entries_description.serialize_aws_json_1_1(
-                value["network_acl_entries_to_be_deleted"]
-            )
-        )
-    out["FMSCanRemediate"] = value.get("fms_can_remediate", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteNetworkAclEntriesAction:
     out: DeleteNetworkAclEntriesAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
@@ -73,28 +51,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteNetworkAclEntriesAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteNetworkAclEntriesAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "network_acl_id" in value:
-        import capo_fms.types.action_target
-
-        out["NetworkAclId"] = capo_fms.types.action_target.serialize_cbor(
-            value["network_acl_id"]
-        )
-    if "network_acl_entries_to_be_deleted" in value:
-        import capo_fms.types.entries_description
-
-        out["NetworkAclEntriesToBeDeleted"] = (
-            capo_fms.types.entries_description.serialize_cbor(
-                value["network_acl_entries_to_be_deleted"]
-            )
-        )
-    out["FMSCanRemediate"] = value.get("fms_can_remediate", False)
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteNetworkAclEntriesAction:
     out: DeleteNetworkAclEntriesAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

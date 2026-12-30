@@ -11,19 +11,6 @@ AutomatedReasoningPolicyAnnotatedContentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyAnnotatedContentList) -> list:
-    import capo_bedrock.types.automated_reasoning_policy_annotated_content
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock.types.automated_reasoning_policy_annotated_content.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AutomatedReasoningPolicyAnnotatedContentList:
     import capo_bedrock.types.automated_reasoning_policy_annotated_content
 

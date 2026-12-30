@@ -26,23 +26,6 @@ class StorageType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageType) -> dict:
-    out: dict = {}
-    if "storage_type_name" in value:
-        out["StorageTypeName"] = value["storage_type_name"]
-    if "storage_sub_type_name" in value:
-        out["StorageSubTypeName"] = value["storage_sub_type_name"]
-    if "storage_type_limits" in value:
-        import capo_opensearch.types.storage_type_limit_list
-
-        out["StorageTypeLimits"] = (
-            capo_opensearch.types.storage_type_limit_list.serialize_json(
-                value["storage_type_limits"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StorageType:
     out: StorageType = {}  # type: ignore[typeddict-item]
     if data.get("StorageTypeName") is not None:

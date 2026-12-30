@@ -16,18 +16,6 @@ class ListDNSViewsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDNSViewsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_route53globalresolver.types.dns_views
-
-    out["dnsViews"] = capo_route53globalresolver.types.dns_views.serialize_json(
-        value["dns_views"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListDNSViewsOutput:
     out: ListDNSViewsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

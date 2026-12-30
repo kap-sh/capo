@@ -17,19 +17,6 @@ class GetAppsListResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAppsListResponse) -> dict:
-    out: dict = {}
-    if "apps_list" in value:
-        import capo_fms.types.apps_list_data
-
-        out["AppsList"] = capo_fms.types.apps_list_data.serialize_aws_json_1_1(
-            value["apps_list"]
-        )
-    if "apps_list_arn" in value:
-        out["AppsListArn"] = value["apps_list_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAppsListResponse:
     out: GetAppsListResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppsList") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetAppsListResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAppsListResponse) -> dict:
-    out: dict = {}
-    if "apps_list" in value:
-        import capo_fms.types.apps_list_data
-
-        out["AppsList"] = capo_fms.types.apps_list_data.serialize_cbor(
-            value["apps_list"]
-        )
-    if "apps_list_arn" in value:
-        out["AppsListArn"] = value["apps_list_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAppsListResponse:
     out: GetAppsListResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppsList") is not None:

@@ -21,19 +21,6 @@ class ContactSearchSummarySegmentAttributeValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactSearchSummarySegmentAttributeValue) -> dict:
-    out: dict = {}
-    if "value_string" in value:
-        out["ValueString"] = value["value_string"]
-    if "value_map" in value:
-        import capo_connect.types.segment_attribute_value_map
-
-        out["ValueMap"] = capo_connect.types.segment_attribute_value_map.serialize_json(
-            value["value_map"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ContactSearchSummarySegmentAttributeValue:
     out: ContactSearchSummarySegmentAttributeValue = {}  # type: ignore[typeddict-item]
     if data.get("ValueString") is not None:

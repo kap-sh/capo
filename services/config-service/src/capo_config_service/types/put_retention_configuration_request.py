@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: PutRetentionConfigurationRequest) -> dict:
     out: dict = {}
     out["RetentionPeriodInDays"] = value["retention_period_in_days"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutRetentionConfigurationRequest:
-    out: PutRetentionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RetentionPeriodInDays") is not None:
-        out["retention_period_in_days"] = data["RetentionPeriodInDays"]
-    else:
-        out["retention_period_in_days"] = 0
-    return out

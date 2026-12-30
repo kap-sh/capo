@@ -16,21 +16,6 @@ class ApiKeyIds(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiKeyIds) -> dict:
-    out: dict = {}
-    if "ids" in value:
-        import capo_api_gateway.types.list_of_string
-
-        out["ids"] = capo_api_gateway.types.list_of_string.serialize_json(value["ids"])
-    if "warnings" in value:
-        import capo_api_gateway.types.list_of_string
-
-        out["warnings"] = capo_api_gateway.types.list_of_string.serialize_json(
-            value["warnings"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ApiKeyIds:
     out: ApiKeyIds = {}  # type: ignore[typeddict-item]
     if data.get("ids") is not None:

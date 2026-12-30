@@ -41,46 +41,6 @@ class NetworkScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkScope) -> dict:
-    out: dict = {}
-    out["NetworkScopeId"] = value["network_scope_id"]
-    out["NetworkScopeArn"] = value["network_scope_arn"]
-    out["Name"] = value["name"]
-    import capo_networkmanager.types.network_scope_access_mode
-
-    out["AccessMode"] = (
-        capo_networkmanager.types.network_scope_access_mode.serialize_json(
-            value["access_mode"]
-        )
-    )
-    import capo_networkmanager.types.network_scope_region_list
-
-    out["NetworkScopeRegions"] = (
-        capo_networkmanager.types.network_scope_region_list.serialize_json(
-            value["network_scope_regions"]
-        )
-    )
-    import capo_networkmanager.types.network_scope_state
-
-    out["State"] = capo_networkmanager.types.network_scope_state.serialize_json(
-        value["state"]
-    )
-    if "state_reason" in value:
-        import capo_networkmanager.types.network_scope_state_reason
-
-        out["StateReason"] = (
-            capo_networkmanager.types.network_scope_state_reason.serialize_json(
-                value["state_reason"]
-            )
-        )
-    import capo_networkmanager.types.date_time
-
-    out["CreatedAt"] = capo_networkmanager.types.date_time.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkScope:
     out: NetworkScope = {}  # type: ignore[typeddict-item]
     if data.get("NetworkScopeId") is not None:

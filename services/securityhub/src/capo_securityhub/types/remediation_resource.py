@@ -41,37 +41,6 @@ class RemediationResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationResource) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "resource_owner_account_id" in value:
-        out["ResourceOwnerAccountId"] = value["resource_owner_account_id"]
-    if "resource_owner_org_id" in value:
-        out["ResourceOwnerOrgId"] = value["resource_owner_org_id"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "resource_guid" in value:
-        out["ResourceGuid"] = value["resource_guid"]
-    if "resource_region" in value:
-        out["ResourceRegion"] = value["resource_region"]
-    if "cloud_provider" in value:
-        import capo_securityhub.types.cloud_provider_name
-
-        out["CloudProvider"] = (
-            capo_securityhub.types.cloud_provider_name.serialize_json(
-                value["cloud_provider"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RemediationResource:
     out: RemediationResource = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

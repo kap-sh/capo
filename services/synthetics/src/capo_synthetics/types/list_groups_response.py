@@ -17,19 +17,6 @@ class ListGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroupsResponse) -> dict:
-    out: dict = {}
-    if "groups" in value:
-        import capo_synthetics.types.group_summary_list
-
-        out["Groups"] = capo_synthetics.types.group_summary_list.serialize_json(
-            value["groups"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListGroupsResponse:
     out: ListGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Groups") is not None:

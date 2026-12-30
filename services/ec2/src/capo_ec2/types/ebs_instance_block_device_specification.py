@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.volume_id
@@ -34,16 +32,3 @@ def serialize_ec2_query(
                 "true" if value["delete_on_termination"] else "false",
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> EbsInstanceBlockDeviceSpecification:
-    out: EbsInstanceBlockDeviceSpecification = {}  # type: ignore[typeddict-item]
-    child_volume_id = el.find("volumeId")
-    if child_volume_id is not None:
-        out["volume_id"] = str(child_volume_id.text or "")
-    child_delete_on_termination = el.find("deleteOnTermination")
-    if child_delete_on_termination is not None:
-        out["delete_on_termination"] = (
-            child_delete_on_termination.text or ""
-        ).lower() == "true"
-    return out

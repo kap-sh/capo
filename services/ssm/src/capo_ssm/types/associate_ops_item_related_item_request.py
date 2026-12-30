@@ -30,24 +30,3 @@ def serialize_aws_json_1_1(value: AssociateOpsItemRelatedItemRequest) -> dict:
     out["ResourceType"] = value["resource_type"]
     out["ResourceUri"] = value["resource_uri"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssociateOpsItemRelatedItemRequest:
-    out: AssociateOpsItemRelatedItemRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OpsItemId") is not None:
-        out["ops_item_id"] = data["OpsItemId"]
-    else:
-        out["ops_item_id"] = ""
-    if data.get("AssociationType") is not None:
-        out["association_type"] = data["AssociationType"]
-    else:
-        out["association_type"] = ""
-    if data.get("ResourceType") is not None:
-        out["resource_type"] = data["ResourceType"]
-    else:
-        out["resource_type"] = ""
-    if data.get("ResourceUri") is not None:
-        out["resource_uri"] = data["ResourceUri"]
-    else:
-        out["resource_uri"] = ""
-    return out

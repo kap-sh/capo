@@ -26,18 +26,3 @@ def serialize_json(value: CoinbaseCdpRotationTargets) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> CoinbaseCdpRotationTargets:
-    out: CoinbaseCdpRotationTargets = {}  # type: ignore[typeddict-item]
-    if data.get("secrets") is not None:
-        import capo_bedrock_agentcore_control.types.coinbase_cdp_secrets
-
-        out["secrets"] = (
-            capo_bedrock_agentcore_control.types.coinbase_cdp_secrets.deserialize_json(
-                data["secrets"]
-            )
-        )
-    else:
-        out["secrets"] = []
-    return out

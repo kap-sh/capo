@@ -23,22 +23,6 @@ class ListPoliciesGrantingServiceAccessEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListPoliciesGrantingServiceAccessEntry,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "service_namespace" in value:
-        pairs.append((f"{key_prefix}ServiceNamespace", str(value["service_namespace"])))
-    if "policies" in value:
-        import capo_iam.types.policy_granting_service_access_list_type
-
-        capo_iam.types.policy_granting_service_access_list_type.serialize_query(
-            value["policies"], pairs, f"{key_prefix}Policies"
-        )
-
-
 def deserialize_query(el: Element) -> ListPoliciesGrantingServiceAccessEntry:
     out: ListPoliciesGrantingServiceAccessEntry = {}  # type: ignore[typeddict-item]
     child_service_namespace = el.find("ServiceNamespace")

@@ -21,21 +21,6 @@ class RequestThrottledException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestThrottledException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "reason" in value:
-        import capo_ebs.types.request_throttled_exception_reason
-
-        out["Reason"] = (
-            capo_ebs.types.request_throttled_exception_reason.serialize_json(
-                value["reason"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RequestThrottledException_:
     out: RequestThrottledException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

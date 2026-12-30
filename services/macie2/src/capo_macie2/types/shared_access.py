@@ -11,9 +11,5 @@ SharedAccess: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharedAccess) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SharedAccess:
     return cast(SharedAccess, data)

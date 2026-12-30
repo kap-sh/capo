@@ -37,31 +37,3 @@ def serialize_json(value: KekValidationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> KekValidationRequest:
-    out: KekValidationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeriveKeyAlgorithm") is not None:
-        import capo_payment_cryptography_data.types.symmetric_key_algorithm
-
-        out["derive_key_algorithm"] = (
-            capo_payment_cryptography_data.types.symmetric_key_algorithm.deserialize_json(
-                data["DeriveKeyAlgorithm"]
-            )
-        )
-    else:
-        import typing
-
-        out["derive_key_algorithm"] = typing.cast(
-            "capo_payment_cryptography_data.types.symmetric_key_algorithm.SymmetricKeyAlgorithm",
-            "",
-        )
-    if data.get("RandomKeyMaxLength") is not None:
-        import capo_payment_cryptography_data.types.random_key_max_length
-
-        out["random_key_max_length"] = (
-            capo_payment_cryptography_data.types.random_key_max_length.deserialize_json(
-                data["RandomKeyMaxLength"]
-            )
-        )
-    return out

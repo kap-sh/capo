@@ -16,16 +16,6 @@ class DescribeDataTableAttributeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDataTableAttributeResponse) -> dict:
-    out: dict = {}
-    import capo_connect.types.data_table_attribute
-
-    out["Attribute"] = capo_connect.types.data_table_attribute.serialize_json(
-        value["attribute"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDataTableAttributeResponse:
     out: DescribeDataTableAttributeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attribute") is not None:

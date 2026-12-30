@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_network_security_manager.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_network_security_manager.types._unknown import UnknownUnionMember
@@ -44,17 +43,3 @@ def serialize_json(value: TemplateOrRuleReference) -> dict:
         return {"ruleIdentifier": value["ruleIdentifier"]}
     else:
         raise SerializationError("TemplateOrRuleReference: no variant present")
-
-
-def deserialize_json(data: dict) -> TemplateOrRuleReference:
-    if data.get("templateIdentifier") is not None:
-        return {"templateIdentifier": data["templateIdentifier"]}
-    elif data.get("ruleIdentifier") is not None:
-        return {"ruleIdentifier": data["ruleIdentifier"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("TemplateOrRuleReference: no recognized variant key")

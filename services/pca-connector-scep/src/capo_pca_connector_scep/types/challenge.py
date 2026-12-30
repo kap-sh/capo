@@ -30,33 +30,6 @@ class Challenge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Challenge) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "connector_arn" in value:
-        out["ConnectorArn"] = value["connector_arn"]
-    if "created_at" in value:
-        import capo_pca_connector_scep.types._prelude.timestamp
-
-        out["CreatedAt"] = (
-            capo_pca_connector_scep.types._prelude.timestamp.serialize_json(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_pca_connector_scep.types._prelude.timestamp
-
-        out["UpdatedAt"] = (
-            capo_pca_connector_scep.types._prelude.timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    if "password" in value:
-        out["Password"] = value["password"]
-    return out
-
-
 def deserialize_json(data: dict) -> Challenge:
     out: Challenge = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -9,15 +9,6 @@ DeploymentList: TypeAlias = list["capo_greengrassv2.types.deployment.Deployment"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentList) -> list:
-    import capo_greengrassv2.types.deployment
-
-    out: list = []
-    for item in value:
-        out.append(capo_greengrassv2.types.deployment.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DeploymentList:
     import capo_greengrassv2.types.deployment
 

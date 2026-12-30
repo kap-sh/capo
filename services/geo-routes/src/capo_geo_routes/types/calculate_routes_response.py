@@ -22,24 +22,6 @@ class CalculateRoutesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculateRoutesResponse) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.geometry_format
-
-    out["LegGeometryFormat"] = capo_geo_routes.types.geometry_format.serialize_json(
-        value["leg_geometry_format"]
-    )
-    import capo_geo_routes.types.route_response_notice_list
-
-    out["Notices"] = capo_geo_routes.types.route_response_notice_list.serialize_json(
-        value["notices"]
-    )
-    import capo_geo_routes.types.route_list
-
-    out["Routes"] = capo_geo_routes.types.route_list.serialize_json(value["routes"])
-    return out
-
-
 def deserialize_json(data: dict) -> CalculateRoutesResponse:
     out: CalculateRoutesResponse = {}  # type: ignore[typeddict-item]
     if data.get("LegGeometryFormat") is not None:

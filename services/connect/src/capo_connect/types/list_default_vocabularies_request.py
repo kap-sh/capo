@@ -42,24 +42,3 @@ def serialize_json(value: ListDefaultVocabulariesRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListDefaultVocabulariesRequest:
-    out: ListDefaultVocabulariesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("LanguageCode") is not None:
-        import capo_connect.types.vocabulary_language_code
-
-        out["language_code"] = (
-            capo_connect.types.vocabulary_language_code.deserialize_json(
-                data["LanguageCode"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

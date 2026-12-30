@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: DeleteVolumeOpenZFSConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteVolumeOpenZFSConfiguration:
-    out: DeleteVolumeOpenZFSConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Options") is not None:
-        import capo_fsx.types.delete_open_zfs_volume_options
-
-        out["options"] = (
-            capo_fsx.types.delete_open_zfs_volume_options.deserialize_aws_json_1_1(
-                data["Options"]
-            )
-        )
-    return out

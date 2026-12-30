@@ -44,41 +44,6 @@ class JobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobSummary) -> dict:
-    out: dict = {}
-    out["jobArn"] = value["job_arn"]
-    out["jobId"] = value["job_id"]
-    out["commitId"] = value["commit_id"]
-    out["commitMessage"] = value["commit_message"]
-    import capo_amplify.types.commit_time
-
-    out["commitTime"] = capo_amplify.types.commit_time.serialize_json(
-        value["commit_time"]
-    )
-    import capo_amplify.types.start_time
-
-    out["startTime"] = capo_amplify.types.start_time.serialize_json(value["start_time"])
-    import capo_amplify.types.job_status
-
-    out["status"] = capo_amplify.types.job_status.serialize_json(value["status"])
-    if "end_time" in value:
-        import capo_amplify.types.end_time
-
-        out["endTime"] = capo_amplify.types.end_time.serialize_json(value["end_time"])
-    import capo_amplify.types.job_type
-
-    out["jobType"] = capo_amplify.types.job_type.serialize_json(value["job_type"])
-    if "source_url" in value:
-        out["sourceUrl"] = value["source_url"]
-    if "source_url_type" in value:
-        import capo_amplify.types.source_url_type
-
-        out["sourceUrlType"] = capo_amplify.types.source_url_type.serialize_json(
-            value["source_url_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> JobSummary:
     out: JobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:

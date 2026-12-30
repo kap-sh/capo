@@ -23,19 +23,6 @@ class CalculationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculationResult) -> dict:
-    out: dict = {}
-    if "std_out_s3_uri" in value:
-        out["StdOutS3Uri"] = value["std_out_s3_uri"]
-    if "std_error_s3_uri" in value:
-        out["StdErrorS3Uri"] = value["std_error_s3_uri"]
-    if "result_s3_uri" in value:
-        out["ResultS3Uri"] = value["result_s3_uri"]
-    if "result_type" in value:
-        out["ResultType"] = value["result_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> CalculationResult:
     out: CalculationResult = {}  # type: ignore[typeddict-item]
     if data.get("StdOutS3Uri") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_acm.errors import DeserializationError, SerializationError
+from capo_acm.errors import DeserializationError
 from capo_acm.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,31 +30,6 @@ InventoryRelatedResourceMetadata: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryRelatedResourceMetadata) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"InventoryRelatedResourceMetadata: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "AcmCertificate" in value:
-        import capo_acm.types.acm_metadata_certificate
-
-        return {
-            "AcmCertificate": capo_acm.types.acm_metadata_certificate.serialize_aws_json_1_1(
-                value["AcmCertificate"]
-            )
-        }
-    elif "PcaCertificateAuthority" in value:
-        import capo_acm.types.private_ca_metadata_certificate_authority
-
-        return {
-            "PcaCertificateAuthority": capo_acm.types.private_ca_metadata_certificate_authority.serialize_aws_json_1_1(
-                value["PcaCertificateAuthority"]
-            )
-        }
-    else:
-        raise SerializationError("InventoryRelatedResourceMetadata: no variant present")
-
-
 def deserialize_aws_json_1_1(data: dict) -> InventoryRelatedResourceMetadata:
     if data.get("AcmCertificate") is not None:
         import capo_acm.types.acm_metadata_certificate

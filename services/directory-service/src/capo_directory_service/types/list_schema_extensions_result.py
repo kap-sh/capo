@@ -19,21 +19,6 @@ class ListSchemaExtensionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSchemaExtensionsResult) -> dict:
-    out: dict = {}
-    if "schema_extensions_info" in value:
-        import capo_directory_service.types.schema_extensions_info
-
-        out["SchemaExtensionsInfo"] = (
-            capo_directory_service.types.schema_extensions_info.serialize_aws_json_1_1(
-                value["schema_extensions_info"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSchemaExtensionsResult:
     out: ListSchemaExtensionsResult = {}  # type: ignore[typeddict-item]
     if data.get("SchemaExtensionsInfo") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListSchemaExtensionsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSchemaExtensionsResult) -> dict:
-    out: dict = {}
-    if "schema_extensions_info" in value:
-        import capo_directory_service.types.schema_extensions_info
-
-        out["SchemaExtensionsInfo"] = (
-            capo_directory_service.types.schema_extensions_info.serialize_cbor(
-                value["schema_extensions_info"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListSchemaExtensionsResult:
     out: ListSchemaExtensionsResult = {}  # type: ignore[typeddict-item]
     if data.get("SchemaExtensionsInfo") is not None:

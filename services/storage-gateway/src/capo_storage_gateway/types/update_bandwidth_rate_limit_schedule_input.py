@@ -27,22 +27,3 @@ def serialize_aws_json_1_1(value: UpdateBandwidthRateLimitScheduleInput) -> dict
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateBandwidthRateLimitScheduleInput:
-    out: UpdateBandwidthRateLimitScheduleInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("BandwidthRateLimitIntervals") is not None:
-        import capo_storage_gateway.types.bandwidth_rate_limit_intervals
-
-        out["bandwidth_rate_limit_intervals"] = (
-            capo_storage_gateway.types.bandwidth_rate_limit_intervals.deserialize_aws_json_1_1(
-                data["BandwidthRateLimitIntervals"]
-            )
-        )
-    else:
-        out["bandwidth_rate_limit_intervals"] = []
-    return out

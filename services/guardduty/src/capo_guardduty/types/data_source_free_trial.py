@@ -14,13 +14,6 @@ class DataSourceFreeTrial(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceFreeTrial) -> dict:
-    out: dict = {}
-    if "free_trial_days_remaining" in value:
-        out["freeTrialDaysRemaining"] = value["free_trial_days_remaining"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataSourceFreeTrial:
     out: DataSourceFreeTrial = {}  # type: ignore[typeddict-item]
     if data.get("freeTrialDaysRemaining") is not None:

@@ -18,14 +18,3 @@ def serialize_json(value: EmailAttachments) -> list:
     for item in value:
         out.append(capo_connect.types.email_attachment.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> EmailAttachments:
-    import capo_connect.types.email_attachment
-
-    out: EmailAttachments = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.email_attachment.deserialize_json(item))
-    return out

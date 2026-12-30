@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentruntime#FileUseCase``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FileUseCase: TypeAlias = Literal[
     "CODE_INTERPRETER",
@@ -11,7 +11,3 @@ FileUseCase: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: FileUseCase) -> str:
     return value
-
-
-def deserialize_json(data: str) -> FileUseCase:
-    return cast(FileUseCase, data)

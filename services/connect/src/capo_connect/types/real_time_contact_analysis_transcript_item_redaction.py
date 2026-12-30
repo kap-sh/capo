@@ -16,19 +16,6 @@ class RealTimeContactAnalysisTranscriptItemRedaction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeContactAnalysisTranscriptItemRedaction) -> dict:
-    out: dict = {}
-    if "character_offsets" in value:
-        import capo_connect.types.real_time_contact_analysis_character_intervals
-
-        out["CharacterOffsets"] = (
-            capo_connect.types.real_time_contact_analysis_character_intervals.serialize_json(
-                value["character_offsets"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RealTimeContactAnalysisTranscriptItemRedaction:
     out: RealTimeContactAnalysisTranscriptItemRedaction = {}  # type: ignore[typeddict-item]
     if data.get("CharacterOffsets") is not None:

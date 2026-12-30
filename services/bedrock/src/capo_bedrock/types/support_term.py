@@ -9,13 +9,6 @@ class SupportTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportTerm) -> dict:
-    out: dict = {}
-    if "refund_policy_description" in value:
-        out["refundPolicyDescription"] = value["refund_policy_description"]
-    return out
-
-
 def deserialize_json(data: dict) -> SupportTerm:
     out: SupportTerm = {}  # type: ignore[typeddict-item]
     if data.get("refundPolicyDescription") is not None:

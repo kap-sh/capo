@@ -11,19 +11,6 @@ __listOfResourceSetOutput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfResourceSetOutput) -> list:
-    import capo_route53_recovery_readiness.types.resource_set_output
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_route53_recovery_readiness.types.resource_set_output.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> __listOfResourceSetOutput:
     import capo_route53_recovery_readiness.types.resource_set_output
 

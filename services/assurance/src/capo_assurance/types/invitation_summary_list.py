@@ -11,15 +11,6 @@ InvitationSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvitationSummaryList) -> list:
-    import capo_assurance.types.invitation_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.invitation_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> InvitationSummaryList:
     import capo_assurance.types.invitation_summary
 

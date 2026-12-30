@@ -38,39 +38,6 @@ class SlotSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotSummary) -> dict:
-    out: dict = {}
-    if "slot_id" in value:
-        out["slotId"] = value["slot_id"]
-    if "slot_name" in value:
-        out["slotName"] = value["slot_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "slot_constraint" in value:
-        import capo_lex_models_v2.types.slot_constraint
-
-        out["slotConstraint"] = capo_lex_models_v2.types.slot_constraint.serialize_json(
-            value["slot_constraint"]
-        )
-    if "slot_type_id" in value:
-        out["slotTypeId"] = value["slot_type_id"]
-    if "value_elicitation_prompt_specification" in value:
-        import capo_lex_models_v2.types.prompt_specification
-
-        out["valueElicitationPromptSpecification"] = (
-            capo_lex_models_v2.types.prompt_specification.serialize_json(
-                value["value_elicitation_prompt_specification"]
-            )
-        )
-    if "last_updated_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastUpdatedDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["last_updated_date_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SlotSummary:
     out: SlotSummary = {}  # type: ignore[typeddict-item]
     if data.get("slotId") is not None:

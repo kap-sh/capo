@@ -19,15 +19,6 @@ class MatchedPlayerSession(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MatchedPlayerSession) -> dict:
-    out: dict = {}
-    if "player_id" in value:
-        out["PlayerId"] = value["player_id"]
-    if "player_session_id" in value:
-        out["PlayerSessionId"] = value["player_session_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MatchedPlayerSession:
     out: MatchedPlayerSession = {}  # type: ignore[typeddict-item]
     if data.get("PlayerId") is not None:
@@ -38,15 +29,6 @@ def deserialize_aws_json_1_1(data: dict) -> MatchedPlayerSession:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MatchedPlayerSession) -> dict:
-    out: dict = {}
-    if "player_id" in value:
-        out["PlayerId"] = value["player_id"]
-    if "player_session_id" in value:
-        out["PlayerSessionId"] = value["player_session_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MatchedPlayerSession:
     out: MatchedPlayerSession = {}  # type: ignore[typeddict-item]
     if data.get("PlayerId") is not None:

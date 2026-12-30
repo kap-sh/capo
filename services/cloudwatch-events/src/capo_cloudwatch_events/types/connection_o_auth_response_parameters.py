@@ -31,37 +31,6 @@ class ConnectionOAuthResponseParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionOAuthResponseParameters) -> dict:
-    out: dict = {}
-    if "client_parameters" in value:
-        import capo_cloudwatch_events.types.connection_o_auth_client_response_parameters
-
-        out["ClientParameters"] = (
-            capo_cloudwatch_events.types.connection_o_auth_client_response_parameters.serialize_aws_json_1_1(
-                value["client_parameters"]
-            )
-        )
-    if "authorization_endpoint" in value:
-        out["AuthorizationEndpoint"] = value["authorization_endpoint"]
-    if "http_method" in value:
-        import capo_cloudwatch_events.types.connection_o_auth_http_method
-
-        out["HttpMethod"] = (
-            capo_cloudwatch_events.types.connection_o_auth_http_method.serialize_aws_json_1_1(
-                value["http_method"]
-            )
-        )
-    if "o_auth_http_parameters" in value:
-        import capo_cloudwatch_events.types.connection_http_parameters
-
-        out["OAuthHttpParameters"] = (
-            capo_cloudwatch_events.types.connection_http_parameters.serialize_aws_json_1_1(
-                value["o_auth_http_parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConnectionOAuthResponseParameters:
     out: ConnectionOAuthResponseParameters = {}  # type: ignore[typeddict-item]
     if data.get("ClientParameters") is not None:

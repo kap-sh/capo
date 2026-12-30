@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.client_token_string
     import capo_glue.types.data_quality_evaluation_config_additional_run_options
@@ -143,102 +141,4 @@ def serialize_aws_json_1_1(value: CreateDataQualityEvaluationConfigRequest) -> d
         out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateDataQualityEvaluationConfigRequest:
-    out: CreateDataQualityEvaluationConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Level") is not None:
-        import capo_glue.types.data_quality_evaluation_config_level
-
-        out["level"] = (
-            capo_glue.types.data_quality_evaluation_config_level.deserialize_aws_json_1_1(
-                data["Level"]
-            )
-        )
-    else:
-        import typing
-
-        out["level"] = typing.cast(
-            "capo_glue.types.data_quality_evaluation_config_level.DataQualityEvaluationConfigLevel",
-            "",
-        )
-    if data.get("DataSource") is not None:
-        import capo_glue.types.data_quality_evaluation_config_data_source
-
-        out["data_source"] = (
-            capo_glue.types.data_quality_evaluation_config_data_source.deserialize_aws_json_1_1(
-                data["DataSource"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateDataQualityEvaluationConfigRequest.data_source required"
-        )
-    if data.get("RulesetName") is not None:
-        out["ruleset_name"] = data["RulesetName"]
-    if data.get("ManagedRulesetName") is not None:
-        import capo_glue.types.data_quality_evaluation_config_managed_ruleset
-
-        out["managed_ruleset_name"] = (
-            capo_glue.types.data_quality_evaluation_config_managed_ruleset.deserialize_aws_json_1_1(
-                data["ManagedRulesetName"]
-            )
-        )
-    if data.get("Triggers") is not None:
-        import capo_glue.types.data_quality_evaluation_config_triggers
-
-        out["triggers"] = (
-            capo_glue.types.data_quality_evaluation_config_triggers.deserialize_aws_json_1_1(
-                data["Triggers"]
-            )
-        )
-    if data.get("ScheduleExpression") is not None:
-        out["schedule_expression"] = data["ScheduleExpression"]
-    if data.get("StartAt") is not None:
-        import capo_glue.types.timestamp
-
-        out["start_at"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
-            data["StartAt"]
-        )
-    if data.get("EndAt") is not None:
-        import capo_glue.types.timestamp
-
-        out["end_at"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
-            data["EndAt"]
-        )
-    if data.get("Role") is not None:
-        out["role"] = data["Role"]
-    else:
-        out["role"] = ""
-    if data.get("NumberOfWorkers") is not None:
-        out["number_of_workers"] = data["NumberOfWorkers"]
-    if data.get("Timeout") is not None:
-        out["timeout"] = data["Timeout"]
-    if data.get("AdditionalRunOptions") is not None:
-        import capo_glue.types.data_quality_evaluation_config_additional_run_options
-
-        out["additional_run_options"] = (
-            capo_glue.types.data_quality_evaluation_config_additional_run_options.deserialize_aws_json_1_1(
-                data["AdditionalRunOptions"]
-            )
-        )
-    if data.get("AdditionalDataSources") is not None:
-        import capo_glue.types.data_source_map
-
-        out["additional_data_sources"] = (
-            capo_glue.types.data_source_map.deserialize_aws_json_1_1(
-                data["AdditionalDataSources"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_glue.types.tags_map
-
-        out["tags"] = capo_glue.types.tags_map.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out

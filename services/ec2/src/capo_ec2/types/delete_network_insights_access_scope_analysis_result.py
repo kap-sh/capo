@@ -18,21 +18,6 @@ class DeleteNetworkInsightsAccessScopeAnalysisResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteNetworkInsightsAccessScopeAnalysisResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "network_insights_access_scope_analysis_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}NetworkInsightsAccessScopeAnalysisId",
-                str(value["network_insights_access_scope_analysis_id"]),
-            )
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DeleteNetworkInsightsAccessScopeAnalysisResult:

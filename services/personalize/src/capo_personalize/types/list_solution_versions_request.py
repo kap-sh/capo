@@ -29,14 +29,3 @@ def serialize_aws_json_1_1(value: ListSolutionVersionsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListSolutionVersionsRequest:
-    out: ListSolutionVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("solutionArn") is not None:
-        out["solution_arn"] = data["solutionArn"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

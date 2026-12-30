@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lightsail.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lightsail.types.boolean
     import capo_lightsail.types.cache_behavior
@@ -143,99 +141,4 @@ def serialize_aws_json_1_1(value: CreateDistributionRequest) -> dict:
         )
     if "subdomain_name" in value:
         out["subdomainName"] = value["subdomain_name"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateDistributionRequest:
-    out: CreateDistributionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("distributionName") is not None:
-        out["distribution_name"] = data["distributionName"]
-    else:
-        out["distribution_name"] = ""
-    if data.get("origin") is not None:
-        import capo_lightsail.types.input_origin
-
-        out["origin"] = capo_lightsail.types.input_origin.deserialize_aws_json_1_1(
-            data["origin"]
-        )
-    else:
-        raise DeserializationError("CreateDistributionRequest.origin required")
-    if data.get("defaultCacheBehavior") is not None:
-        import capo_lightsail.types.cache_behavior
-
-        out["default_cache_behavior"] = (
-            capo_lightsail.types.cache_behavior.deserialize_aws_json_1_1(
-                data["defaultCacheBehavior"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateDistributionRequest.default_cache_behavior required"
-        )
-    if data.get("cacheBehaviorSettings") is not None:
-        import capo_lightsail.types.cache_settings
-
-        out["cache_behavior_settings"] = (
-            capo_lightsail.types.cache_settings.deserialize_aws_json_1_1(
-                data["cacheBehaviorSettings"]
-            )
-        )
-    if data.get("cacheBehaviors") is not None:
-        import capo_lightsail.types.cache_behavior_list
-
-        out["cache_behaviors"] = (
-            capo_lightsail.types.cache_behavior_list.deserialize_aws_json_1_1(
-                data["cacheBehaviors"]
-            )
-        )
-    if data.get("bundleId") is not None:
-        out["bundle_id"] = data["bundleId"]
-    else:
-        out["bundle_id"] = ""
-    if data.get("ipAddressType") is not None:
-        import capo_lightsail.types.ip_address_type
-
-        out["ip_address_type"] = (
-            capo_lightsail.types.ip_address_type.deserialize_aws_json_1_1(
-                data["ipAddressType"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    if data.get("certificateName") is not None:
-        out["certificate_name"] = data["certificateName"]
-    if data.get("viewerMinimumTlsProtocolVersion") is not None:
-        import capo_lightsail.types.viewer_minimum_tls_protocol_version_enum
-
-        out["viewer_minimum_tls_protocol_version"] = (
-            capo_lightsail.types.viewer_minimum_tls_protocol_version_enum.deserialize_aws_json_1_1(
-                data["viewerMinimumTlsProtocolVersion"]
-            )
-        )
-    if data.get("enablePrivateOriginAccess") is not None:
-        out["enable_private_origin_access"] = data["enablePrivateOriginAccess"]
-    if data.get("defaultRootObject") is not None:
-        out["default_root_object"] = data["defaultRootObject"]
-    if data.get("customErrorResponses") is not None:
-        import capo_lightsail.types.distribution_custom_error_response_list
-
-        out["custom_error_responses"] = (
-            capo_lightsail.types.distribution_custom_error_response_list.deserialize_aws_json_1_1(
-                data["customErrorResponses"]
-            )
-        )
-    if data.get("enableWaf") is not None:
-        out["enable_waf"] = data["enableWaf"]
-    if data.get("wafRules") is not None:
-        import capo_lightsail.types.waf_rule_list
-
-        out["waf_rules"] = capo_lightsail.types.waf_rule_list.deserialize_aws_json_1_1(
-            data["wafRules"]
-        )
-    if data.get("subdomainName") is not None:
-        out["subdomain_name"] = data["subdomainName"]
     return out

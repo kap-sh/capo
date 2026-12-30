@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: ListAssociationsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListAssociationsRequest:
-    out: ListAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssociationFilterList") is not None:
-        import capo_ssm.types.association_filter_list
-
-        out["association_filter_list"] = (
-            capo_ssm.types.association_filter_list.deserialize_aws_json_1_1(
-                data["AssociationFilterList"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

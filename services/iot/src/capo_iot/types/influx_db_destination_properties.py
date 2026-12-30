@@ -26,29 +26,6 @@ class InfluxDBDestinationProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InfluxDBDestinationProperties) -> dict:
-    out: dict = {}
-    if "endpoint" in value:
-        out["endpoint"] = value["endpoint"]
-    if "influx_db_version" in value:
-        import capo_iot.types.influx_db_version
-
-        out["influxDBVersion"] = capo_iot.types.influx_db_version.serialize_json(
-            value["influx_db_version"]
-        )
-    if "secret_id" in value:
-        out["secretId"] = value["secret_id"]
-    if "secret_type" in value:
-        import capo_iot.types.influx_db_secret_type
-
-        out["secretType"] = capo_iot.types.influx_db_secret_type.serialize_json(
-            value["secret_type"]
-        )
-    if "secret_key" in value:
-        out["secretKey"] = value["secret_key"]
-    return out
-
-
 def deserialize_json(data: dict) -> InfluxDBDestinationProperties:
     out: InfluxDBDestinationProperties = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:

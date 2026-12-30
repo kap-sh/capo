@@ -14,13 +14,6 @@ class CreateBatchPredictionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBatchPredictionOutput) -> dict:
-    out: dict = {}
-    if "batch_prediction_id" in value:
-        out["BatchPredictionId"] = value["batch_prediction_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateBatchPredictionOutput:
     out: CreateBatchPredictionOutput = {}  # type: ignore[typeddict-item]
     if data.get("BatchPredictionId") is not None:

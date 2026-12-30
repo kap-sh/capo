@@ -50,53 +50,6 @@ class ClusterEventDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterEventDetail) -> dict:
-    out: dict = {}
-    if "event_id" in value:
-        out["EventId"] = value["event_id"]
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    if "cluster_name" in value:
-        out["ClusterName"] = value["cluster_name"]
-    if "instance_group_name" in value:
-        out["InstanceGroupName"] = value["instance_group_name"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "resource_type" in value:
-        import capo_sagemaker.types.cluster_event_resource_type
-
-        out["ResourceType"] = (
-            capo_sagemaker.types.cluster_event_resource_type.serialize_aws_json_1_1(
-                value["resource_type"]
-            )
-        )
-    if "event_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["EventTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["event_time"]
-        )
-    if "event_details" in value:
-        import capo_sagemaker.types.event_details
-
-        out["EventDetails"] = capo_sagemaker.types.event_details.serialize_aws_json_1_1(
-            value["event_details"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "event_level" in value:
-        import capo_sagemaker.types.cluster_event_level
-
-        out["EventLevel"] = (
-            capo_sagemaker.types.cluster_event_level.serialize_aws_json_1_1(
-                value["event_level"]
-            )
-        )
-    if "operation_id" in value:
-        out["OperationId"] = value["operation_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterEventDetail:
     out: ClusterEventDetail = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:

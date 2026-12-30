@@ -13,13 +13,6 @@ class CreateLensShareOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLensShareOutput) -> dict:
-    out: dict = {}
-    if "share_id" in value:
-        out["ShareId"] = value["share_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateLensShareOutput:
     out: CreateLensShareOutput = {}  # type: ignore[typeddict-item]
     if data.get("ShareId") is not None:

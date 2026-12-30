@@ -32,28 +32,6 @@ class ValidateSolNetworkPackageContentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidateSolNetworkPackageContentOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["nsdId"] = value["nsd_id"]
-    out["nsdName"] = value["nsd_name"]
-    out["nsdVersion"] = value["nsd_version"]
-    import capo_tnb.types.vnf_pkg_id_list
-
-    out["vnfPkgIds"] = capo_tnb.types.vnf_pkg_id_list.serialize_json(
-        value["vnf_pkg_ids"]
-    )
-    import capo_tnb.types.validate_sol_network_package_content_metadata
-
-    out["metadata"] = (
-        capo_tnb.types.validate_sol_network_package_content_metadata.serialize_json(
-            value["metadata"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ValidateSolNetworkPackageContentOutput:
     out: ValidateSolNetworkPackageContentOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

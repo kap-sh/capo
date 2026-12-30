@@ -32,18 +32,3 @@ def serialize_json(value: UpdateMonitorRequest) -> dict:
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMonitorRequest:
-    out: UpdateMonitorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("monitorId") is not None:
-        out["monitor_id"] = data["monitorId"]
-    else:
-        out["monitor_id"] = ""
-    if data.get("subdomain") is not None:
-        out["subdomain"] = data["subdomain"]
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    return out

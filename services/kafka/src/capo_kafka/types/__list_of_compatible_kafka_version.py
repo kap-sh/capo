@@ -11,15 +11,6 @@ __listOfCompatibleKafkaVersion: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfCompatibleKafkaVersion) -> list:
-    import capo_kafka.types.compatible_kafka_version
-
-    out: list = []
-    for item in value:
-        out.append(capo_kafka.types.compatible_kafka_version.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfCompatibleKafkaVersion:
     import capo_kafka.types.compatible_kafka_version
 

@@ -42,33 +42,6 @@ def serialize_aws_json_1_1(value: VocabularySettingsEntry) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VocabularySettingsEntry:
-    out: VocabularySettingsEntry = {}  # type: ignore[typeddict-item]
-    if data.get("Language") is not None:
-        import capo_transcribe.types.sync_language
-
-        out["language"] = capo_transcribe.types.sync_language.deserialize_aws_json_1_1(
-            data["Language"]
-        )
-    else:
-        import typing
-
-        out["language"] = typing.cast(
-            "capo_transcribe.types.sync_language.SyncLanguage", ""
-        )
-    if data.get("VocabularyName") is not None:
-        out["vocabulary_name"] = data["VocabularyName"]
-    if data.get("Phrases") is not None:
-        import capo_transcribe.types.vocabulary_phrase_list
-
-        out["phrases"] = (
-            capo_transcribe.types.vocabulary_phrase_list.deserialize_aws_json_1_1(
-                data["Phrases"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: VocabularySettingsEntry) -> dict:
     out: dict = {}
@@ -84,30 +57,5 @@ def serialize_cbor(value: VocabularySettingsEntry) -> dict:
 
         out["Phrases"] = capo_transcribe.types.vocabulary_phrase_list.serialize_cbor(
             value["phrases"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> VocabularySettingsEntry:
-    out: VocabularySettingsEntry = {}  # type: ignore[typeddict-item]
-    if data.get("Language") is not None:
-        import capo_transcribe.types.sync_language
-
-        out["language"] = capo_transcribe.types.sync_language.deserialize_cbor(
-            data["Language"]
-        )
-    else:
-        import typing
-
-        out["language"] = typing.cast(
-            "capo_transcribe.types.sync_language.SyncLanguage", ""
-        )
-    if data.get("VocabularyName") is not None:
-        out["vocabulary_name"] = data["VocabularyName"]
-    if data.get("Phrases") is not None:
-        import capo_transcribe.types.vocabulary_phrase_list
-
-        out["phrases"] = capo_transcribe.types.vocabulary_phrase_list.deserialize_cbor(
-            data["Phrases"]
         )
     return out

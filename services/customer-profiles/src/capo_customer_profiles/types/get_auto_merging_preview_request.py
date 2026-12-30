@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_customer_profiles.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_customer_profiles.types.conflict_resolution
     import capo_customer_profiles.types.consolidation
@@ -53,42 +51,5 @@ def serialize_json(value: GetAutoMergingPreviewRequest) -> dict:
             else "-Infinity"
             if value["min_allowed_confidence_score_for_merging"] == float("-inf")
             else value["min_allowed_confidence_score_for_merging"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> GetAutoMergingPreviewRequest:
-    out: GetAutoMergingPreviewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("Consolidation") is not None:
-        import capo_customer_profiles.types.consolidation
-
-        out["consolidation"] = (
-            capo_customer_profiles.types.consolidation.deserialize_json(
-                data["Consolidation"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GetAutoMergingPreviewRequest.consolidation required"
-        )
-    if data.get("ConflictResolution") is not None:
-        import capo_customer_profiles.types.conflict_resolution
-
-        out["conflict_resolution"] = (
-            capo_customer_profiles.types.conflict_resolution.deserialize_json(
-                data["ConflictResolution"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GetAutoMergingPreviewRequest.conflict_resolution required"
-        )
-    if data.get("MinAllowedConfidenceScoreForMerging") is not None:
-        out["min_allowed_confidence_score_for_merging"] = float(
-            data["MinAllowedConfidenceScoreForMerging"]
         )
     return out

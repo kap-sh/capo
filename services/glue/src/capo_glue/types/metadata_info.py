@@ -24,23 +24,6 @@ class MetadataInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetadataInfo) -> dict:
-    out: dict = {}
-    if "metadata_value" in value:
-        out["MetadataValue"] = value["metadata_value"]
-    if "created_time" in value:
-        out["CreatedTime"] = value["created_time"]
-    if "other_metadata_value_list" in value:
-        import capo_glue.types.other_metadata_value_list
-
-        out["OtherMetadataValueList"] = (
-            capo_glue.types.other_metadata_value_list.serialize_aws_json_1_1(
-                value["other_metadata_value_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MetadataInfo:
     out: MetadataInfo = {}  # type: ignore[typeddict-item]
     if data.get("MetadataValue") is not None:

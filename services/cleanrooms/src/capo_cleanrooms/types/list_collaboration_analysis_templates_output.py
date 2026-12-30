@@ -17,20 +17,6 @@ class ListCollaborationAnalysisTemplatesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCollaborationAnalysisTemplatesOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_cleanrooms.types.collaboration_analysis_template_summary_list
-
-    out["collaborationAnalysisTemplateSummaries"] = (
-        capo_cleanrooms.types.collaboration_analysis_template_summary_list.serialize_json(
-            value["collaboration_analysis_template_summaries"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListCollaborationAnalysisTemplatesOutput:
     out: ListCollaborationAnalysisTemplatesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

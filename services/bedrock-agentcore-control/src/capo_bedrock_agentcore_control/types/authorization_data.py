@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
 
@@ -22,23 +21,6 @@ AuthorizationData: TypeAlias = AuthorizationDataOauth2Member | UnknownUnionMembe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizationData) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AuthorizationData: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "oauth2" in value:
-        import capo_bedrock_agentcore_control.types.o_auth2_authorization_data
-
-        return {
-            "oauth2": capo_bedrock_agentcore_control.types.o_auth2_authorization_data.serialize_json(
-                value["oauth2"]
-            )
-        }
-    else:
-        raise SerializationError("AuthorizationData: no variant present")
-
-
 def deserialize_json(data: dict) -> AuthorizationData:
     if data.get("oauth2") is not None:
         import capo_bedrock_agentcore_control.types.o_auth2_authorization_data

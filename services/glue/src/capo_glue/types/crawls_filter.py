@@ -37,24 +37,3 @@ def serialize_aws_json_1_1(value: CrawlsFilter) -> dict:
     if "field_value" in value:
         out["FieldValue"] = value["field_value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CrawlsFilter:
-    out: CrawlsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("FieldName") is not None:
-        import capo_glue.types.field_name
-
-        out["field_name"] = capo_glue.types.field_name.deserialize_aws_json_1_1(
-            data["FieldName"]
-        )
-    if data.get("FilterOperator") is not None:
-        import capo_glue.types.filter_operator
-
-        out["filter_operator"] = (
-            capo_glue.types.filter_operator.deserialize_aws_json_1_1(
-                data["FilterOperator"]
-            )
-        )
-    if data.get("FieldValue") is not None:
-        out["field_value"] = data["FieldValue"]
-    return out

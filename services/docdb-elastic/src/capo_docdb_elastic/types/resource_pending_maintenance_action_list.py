@@ -11,19 +11,6 @@ ResourcePendingMaintenanceActionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcePendingMaintenanceActionList) -> list:
-    import capo_docdb_elastic.types.resource_pending_maintenance_action
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_docdb_elastic.types.resource_pending_maintenance_action.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ResourcePendingMaintenanceActionList:
     import capo_docdb_elastic.types.resource_pending_maintenance_action
 

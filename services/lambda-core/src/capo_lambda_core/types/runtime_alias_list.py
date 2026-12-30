@@ -11,15 +11,6 @@ RuntimeAliasList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeAliasList) -> list:
-    import capo_lambda_core.types.runtime_alias_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_lambda_core.types.runtime_alias_info.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RuntimeAliasList:
     import capo_lambda_core.types.runtime_alias_info
 

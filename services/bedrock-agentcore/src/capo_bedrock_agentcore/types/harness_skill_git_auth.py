@@ -22,14 +22,3 @@ def serialize_json(value: HarnessSkillGitAuth) -> dict:
     if "username" in value:
         out["username"] = value["username"]
     return out
-
-
-def deserialize_json(data: dict) -> HarnessSkillGitAuth:
-    out: HarnessSkillGitAuth = {}  # type: ignore[typeddict-item]
-    if data.get("credentialArn") is not None:
-        out["credential_arn"] = data["credentialArn"]
-    else:
-        out["credential_arn"] = ""
-    if data.get("username") is not None:
-        out["username"] = data["username"]
-    return out

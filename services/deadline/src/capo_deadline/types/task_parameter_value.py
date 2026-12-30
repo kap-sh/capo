@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_deadline.errors import DeserializationError, SerializationError
+from capo_deadline.errors import DeserializationError
 from capo_deadline.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -46,25 +46,6 @@ TaskParameterValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskParameterValue) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"TaskParameterValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "int" in value:
-        return {"int": value["int"]}
-    elif "float" in value:
-        return {"float": value["float"]}
-    elif "string" in value:
-        return {"string": value["string"]}
-    elif "path" in value:
-        return {"path": value["path"]}
-    elif "chunkInt" in value:
-        return {"chunkInt": value["chunkInt"]}
-    else:
-        raise SerializationError("TaskParameterValue: no variant present")
-
-
 def deserialize_json(data: dict) -> TaskParameterValue:
     if data.get("int") is not None:
         return {"int": data["int"]}

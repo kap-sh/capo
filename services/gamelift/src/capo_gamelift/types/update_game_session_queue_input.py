@@ -119,67 +119,6 @@ def serialize_aws_json_1_1(value: UpdateGameSessionQueueInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateGameSessionQueueInput:
-    out: UpdateGameSessionQueueInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("TimeoutInSeconds") is not None:
-        out["timeout_in_seconds"] = data["TimeoutInSeconds"]
-    if data.get("PlayerLatencyPolicies") is not None:
-        import capo_gamelift.types.player_latency_policy_list
-
-        out["player_latency_policies"] = (
-            capo_gamelift.types.player_latency_policy_list.deserialize_aws_json_1_1(
-                data["PlayerLatencyPolicies"]
-            )
-        )
-    if data.get("Destinations") is not None:
-        import capo_gamelift.types.game_session_queue_destination_list
-
-        out["destinations"] = (
-            capo_gamelift.types.game_session_queue_destination_list.deserialize_aws_json_1_1(
-                data["Destinations"]
-            )
-        )
-    if data.get("FilterConfiguration") is not None:
-        import capo_gamelift.types.filter_configuration
-
-        out["filter_configuration"] = (
-            capo_gamelift.types.filter_configuration.deserialize_aws_json_1_1(
-                data["FilterConfiguration"]
-            )
-        )
-    if data.get("PriorityConfiguration") is not None:
-        import capo_gamelift.types.priority_configuration
-
-        out["priority_configuration"] = (
-            capo_gamelift.types.priority_configuration.deserialize_aws_json_1_1(
-                data["PriorityConfiguration"]
-            )
-        )
-    if data.get("CustomEventData") is not None:
-        out["custom_event_data"] = data["CustomEventData"]
-    if data.get("NotificationTarget") is not None:
-        out["notification_target"] = data["NotificationTarget"]
-    if data.get("AddLogDeliveryDestinations") is not None:
-        import capo_gamelift.types.log_delivery_destination_list
-
-        out["add_log_delivery_destinations"] = (
-            capo_gamelift.types.log_delivery_destination_list.deserialize_aws_json_1_1(
-                data["AddLogDeliveryDestinations"]
-            )
-        )
-    if data.get("RemoveLogDeliveryDestinations") is not None:
-        import capo_gamelift.types.log_delivery_destination_list
-
-        out["remove_log_delivery_destinations"] = (
-            capo_gamelift.types.log_delivery_destination_list.deserialize_aws_json_1_1(
-                data["RemoveLogDeliveryDestinations"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateGameSessionQueueInput) -> dict:
     out: dict = {}
@@ -237,67 +176,6 @@ def serialize_cbor(value: UpdateGameSessionQueueInput) -> dict:
         out["RemoveLogDeliveryDestinations"] = (
             capo_gamelift.types.log_delivery_destination_list.serialize_cbor(
                 value["remove_log_delivery_destinations"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateGameSessionQueueInput:
-    out: UpdateGameSessionQueueInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("TimeoutInSeconds") is not None:
-        out["timeout_in_seconds"] = data["TimeoutInSeconds"]
-    if data.get("PlayerLatencyPolicies") is not None:
-        import capo_gamelift.types.player_latency_policy_list
-
-        out["player_latency_policies"] = (
-            capo_gamelift.types.player_latency_policy_list.deserialize_cbor(
-                data["PlayerLatencyPolicies"]
-            )
-        )
-    if data.get("Destinations") is not None:
-        import capo_gamelift.types.game_session_queue_destination_list
-
-        out["destinations"] = (
-            capo_gamelift.types.game_session_queue_destination_list.deserialize_cbor(
-                data["Destinations"]
-            )
-        )
-    if data.get("FilterConfiguration") is not None:
-        import capo_gamelift.types.filter_configuration
-
-        out["filter_configuration"] = (
-            capo_gamelift.types.filter_configuration.deserialize_cbor(
-                data["FilterConfiguration"]
-            )
-        )
-    if data.get("PriorityConfiguration") is not None:
-        import capo_gamelift.types.priority_configuration
-
-        out["priority_configuration"] = (
-            capo_gamelift.types.priority_configuration.deserialize_cbor(
-                data["PriorityConfiguration"]
-            )
-        )
-    if data.get("CustomEventData") is not None:
-        out["custom_event_data"] = data["CustomEventData"]
-    if data.get("NotificationTarget") is not None:
-        out["notification_target"] = data["NotificationTarget"]
-    if data.get("AddLogDeliveryDestinations") is not None:
-        import capo_gamelift.types.log_delivery_destination_list
-
-        out["add_log_delivery_destinations"] = (
-            capo_gamelift.types.log_delivery_destination_list.deserialize_cbor(
-                data["AddLogDeliveryDestinations"]
-            )
-        )
-    if data.get("RemoveLogDeliveryDestinations") is not None:
-        import capo_gamelift.types.log_delivery_destination_list
-
-        out["remove_log_delivery_destinations"] = (
-            capo_gamelift.types.log_delivery_destination_list.deserialize_cbor(
-                data["RemoveLogDeliveryDestinations"]
             )
         )
     return out

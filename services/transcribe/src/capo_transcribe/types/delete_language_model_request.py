@@ -20,26 +20,8 @@ def serialize_aws_json_1_1(value: DeleteLanguageModelRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteLanguageModelRequest:
-    out: DeleteLanguageModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelName") is not None:
-        out["model_name"] = data["ModelName"]
-    else:
-        out["model_name"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeleteLanguageModelRequest) -> dict:
     out: dict = {}
     out["ModelName"] = value["model_name"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeleteLanguageModelRequest:
-    out: DeleteLanguageModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelName") is not None:
-        out["model_name"] = data["ModelName"]
-    else:
-        out["model_name"] = ""
     return out

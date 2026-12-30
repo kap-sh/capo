@@ -16,13 +16,6 @@ class UnsupportedRegionException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnsupportedRegionException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UnsupportedRegionException_:
     out: UnsupportedRegionException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> UnsupportedRegionException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UnsupportedRegionException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> UnsupportedRegionException_:
     out: UnsupportedRegionException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

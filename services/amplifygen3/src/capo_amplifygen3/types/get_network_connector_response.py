@@ -45,44 +45,6 @@ class GetNetworkConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNetworkConnectorResponse) -> dict:
-    out: dict = {}
-    out["NetworkConnectorName"] = value["network_connector_name"]
-    out["NetworkConnectorArn"] = value["network_connector_arn"]
-    import capo_amplifygen3.types.subnet_id_list
-
-    out["SubnetIds"] = capo_amplifygen3.types.subnet_id_list.serialize_json(
-        value["subnet_ids"]
-    )
-    import capo_amplifygen3.types.security_group_id_list
-
-    out["SecurityGroupIds"] = (
-        capo_amplifygen3.types.security_group_id_list.serialize_json(
-            value["security_group_ids"]
-        )
-    )
-    out["NetworkConnectorRoleArn"] = value["network_connector_role_arn"]
-    import capo_amplifygen3.types.network_connector_status
-
-    out["Status"] = capo_amplifygen3.types.network_connector_status.serialize_json(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_amplifygen3.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetNetworkConnectorResponse:
     out: GetNetworkConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("NetworkConnectorName") is not None:

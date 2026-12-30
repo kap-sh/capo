@@ -21,15 +21,6 @@ class ConnectionCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectionCredentials) -> dict:
-    out: dict = {}
-    if "connection_token" in value:
-        out["ConnectionToken"] = value["connection_token"]
-    if "expiry" in value:
-        out["Expiry"] = value["expiry"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectionCredentials:
     out: ConnectionCredentials = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionToken") is not None:

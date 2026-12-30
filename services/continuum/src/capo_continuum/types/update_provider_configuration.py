@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_continuum.errors import DeserializationError, SerializationError
+from capo_continuum.errors import SerializationError
 from capo_continuum.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -36,26 +36,6 @@ def serialize_json(value: UpdateProviderConfiguration) -> dict:
         }
     else:
         raise SerializationError("UpdateProviderConfiguration: no variant present")
-
-
-def deserialize_json(data: dict) -> UpdateProviderConfiguration:
-    if data.get("s3") is not None:
-        import capo_continuum.types.update_s3_configuration
-
-        return {
-            "s3": capo_continuum.types.update_s3_configuration.deserialize_json(
-                data["s3"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "UpdateProviderConfiguration: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: UpdateProviderConfiguration) -> dict[str, Any]:

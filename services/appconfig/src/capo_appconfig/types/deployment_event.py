@@ -30,39 +30,6 @@ class DeploymentEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentEvent) -> dict:
-    out: dict = {}
-    if "event_type" in value:
-        import capo_appconfig.types.deployment_event_type
-
-        out["EventType"] = capo_appconfig.types.deployment_event_type.serialize_json(
-            value["event_type"]
-        )
-    if "triggered_by" in value:
-        import capo_appconfig.types.triggered_by
-
-        out["TriggeredBy"] = capo_appconfig.types.triggered_by.serialize_json(
-            value["triggered_by"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "action_invocations" in value:
-        import capo_appconfig.types.action_invocations
-
-        out["ActionInvocations"] = (
-            capo_appconfig.types.action_invocations.serialize_json(
-                value["action_invocations"]
-            )
-        )
-    if "occurred_at" in value:
-        import capo_appconfig.types.iso8601_date_time
-
-        out["OccurredAt"] = capo_appconfig.types.iso8601_date_time.serialize_json(
-            value["occurred_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentEvent:
     out: DeploymentEvent = {}  # type: ignore[typeddict-item]
     if data.get("EventType") is not None:

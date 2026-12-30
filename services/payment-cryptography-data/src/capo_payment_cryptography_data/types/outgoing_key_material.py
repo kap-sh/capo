@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_payment_cryptography_data.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_payment_cryptography_data.types._unknown import UnknownUnionMember
@@ -39,21 +38,3 @@ def serialize_json(value: OutgoingKeyMaterial) -> dict:
         }
     else:
         raise SerializationError("OutgoingKeyMaterial: no variant present")
-
-
-def deserialize_json(data: dict) -> OutgoingKeyMaterial:
-    if data.get("Tr31KeyBlock") is not None:
-        import capo_payment_cryptography_data.types.outgoing_tr31_key_block
-
-        return {
-            "Tr31KeyBlock": capo_payment_cryptography_data.types.outgoing_tr31_key_block.deserialize_json(
-                data["Tr31KeyBlock"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("OutgoingKeyMaterial: no recognized variant key")

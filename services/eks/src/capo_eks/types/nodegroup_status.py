@@ -14,9 +14,5 @@ NodegroupStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodegroupStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> NodegroupStatus:
     return cast(NodegroupStatus, data)

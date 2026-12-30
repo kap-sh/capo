@@ -19,19 +19,6 @@ class ListBulkDeploymentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBulkDeploymentsResponse) -> dict:
-    out: dict = {}
-    if "bulk_deployments" in value:
-        import capo_greengrass.types.bulk_deployments
-
-        out["BulkDeployments"] = capo_greengrass.types.bulk_deployments.serialize_json(
-            value["bulk_deployments"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBulkDeploymentsResponse:
     out: ListBulkDeploymentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("BulkDeployments") is not None:

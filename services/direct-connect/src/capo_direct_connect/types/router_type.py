@@ -35,23 +35,6 @@ class RouterType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RouterType) -> dict:
-    out: dict = {}
-    if "vendor" in value:
-        out["vendor"] = value["vendor"]
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    if "software" in value:
-        out["software"] = value["software"]
-    if "xslt_template_name" in value:
-        out["xsltTemplateName"] = value["xslt_template_name"]
-    if "xslt_template_name_for_mac_sec" in value:
-        out["xsltTemplateNameForMacSec"] = value["xslt_template_name_for_mac_sec"]
-    if "router_type_identifier" in value:
-        out["routerTypeIdentifier"] = value["router_type_identifier"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RouterType:
     out: RouterType = {}  # type: ignore[typeddict-item]
     if data.get("vendor") is not None:
@@ -70,23 +53,6 @@ def deserialize_aws_json_1_1(data: dict) -> RouterType:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RouterType) -> dict:
-    out: dict = {}
-    if "vendor" in value:
-        out["vendor"] = value["vendor"]
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    if "software" in value:
-        out["software"] = value["software"]
-    if "xslt_template_name" in value:
-        out["xsltTemplateName"] = value["xslt_template_name"]
-    if "xslt_template_name_for_mac_sec" in value:
-        out["xsltTemplateNameForMacSec"] = value["xslt_template_name_for_mac_sec"]
-    if "router_type_identifier" in value:
-        out["routerTypeIdentifier"] = value["router_type_identifier"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RouterType:
     out: RouterType = {}  # type: ignore[typeddict-item]
     if data.get("vendor") is not None:

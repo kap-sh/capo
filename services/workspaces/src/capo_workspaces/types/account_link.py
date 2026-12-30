@@ -24,25 +24,6 @@ class AccountLink(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountLink) -> dict:
-    out: dict = {}
-    if "account_link_id" in value:
-        out["AccountLinkId"] = value["account_link_id"]
-    if "account_link_status" in value:
-        import capo_workspaces.types.account_link_status_enum
-
-        out["AccountLinkStatus"] = (
-            capo_workspaces.types.account_link_status_enum.serialize_aws_json_1_1(
-                value["account_link_status"]
-            )
-        )
-    if "source_account_id" in value:
-        out["SourceAccountId"] = value["source_account_id"]
-    if "target_account_id" in value:
-        out["TargetAccountId"] = value["target_account_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AccountLink:
     out: AccountLink = {}  # type: ignore[typeddict-item]
     if data.get("AccountLinkId") is not None:
@@ -63,25 +44,6 @@ def deserialize_aws_json_1_1(data: dict) -> AccountLink:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccountLink) -> dict:
-    out: dict = {}
-    if "account_link_id" in value:
-        out["AccountLinkId"] = value["account_link_id"]
-    if "account_link_status" in value:
-        import capo_workspaces.types.account_link_status_enum
-
-        out["AccountLinkStatus"] = (
-            capo_workspaces.types.account_link_status_enum.serialize_cbor(
-                value["account_link_status"]
-            )
-        )
-    if "source_account_id" in value:
-        out["SourceAccountId"] = value["source_account_id"]
-    if "target_account_id" in value:
-        out["TargetAccountId"] = value["target_account_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AccountLink:
     out: AccountLink = {}  # type: ignore[typeddict-item]
     if data.get("AccountLinkId") is not None:

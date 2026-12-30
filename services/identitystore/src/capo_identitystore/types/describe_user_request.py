@@ -33,24 +33,3 @@ def serialize_aws_json_1_1(value: DescribeUserRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeUserRequest:
-    out: DescribeUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityStoreId") is not None:
-        out["identity_store_id"] = data["IdentityStoreId"]
-    else:
-        out["identity_store_id"] = ""
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    if data.get("Extensions") is not None:
-        import capo_identitystore.types.extension_names
-
-        out["extensions"] = (
-            capo_identitystore.types.extension_names.deserialize_aws_json_1_1(
-                data["Extensions"]
-            )
-        )
-    return out

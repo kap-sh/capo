@@ -26,18 +26,3 @@ def serialize_aws_json_1_1(value: DescribeResourceGroupsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeResourceGroupsRequest:
-    out: DescribeResourceGroupsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceGroupArns") is not None:
-        import capo_inspector.types.batch_describe_arn_list
-
-        out["resource_group_arns"] = (
-            capo_inspector.types.batch_describe_arn_list.deserialize_aws_json_1_1(
-                data["resourceGroupArns"]
-            )
-        )
-    else:
-        out["resource_group_arns"] = []
-    return out

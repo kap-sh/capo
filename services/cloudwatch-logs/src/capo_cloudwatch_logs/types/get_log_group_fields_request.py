@@ -33,14 +33,3 @@ def serialize_aws_json_1_1(value: GetLogGroupFieldsRequest) -> dict:
     if "log_group_identifier" in value:
         out["logGroupIdentifier"] = value["log_group_identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetLogGroupFieldsRequest:
-    out: GetLogGroupFieldsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupName") is not None:
-        out["log_group_name"] = data["logGroupName"]
-    if data.get("time") is not None:
-        out["time"] = data["time"]
-    if data.get("logGroupIdentifier") is not None:
-        out["log_group_identifier"] = data["logGroupIdentifier"]
-    return out

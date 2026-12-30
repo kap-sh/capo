@@ -24,29 +24,6 @@ class GetServerDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServerDetailsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "server_detail" in value:
-        import capo_migrationhubstrategy.types.server_detail
-
-        out["serverDetail"] = (
-            capo_migrationhubstrategy.types.server_detail.serialize_json(
-                value["server_detail"]
-            )
-        )
-    if "associated_applications" in value:
-        import capo_migrationhubstrategy.types.associated_applications
-
-        out["associatedApplications"] = (
-            capo_migrationhubstrategy.types.associated_applications.serialize_json(
-                value["associated_applications"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetServerDetailsResponse:
     out: GetServerDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

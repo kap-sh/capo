@@ -11,15 +11,6 @@ MatchedStatementList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchedStatementList) -> list:
-    import capo_iam_toolbox.types.matched_statement
-
-    out: list = []
-    for item in value:
-        out.append(capo_iam_toolbox.types.matched_statement.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> MatchedStatementList:
     import capo_iam_toolbox.types.matched_statement
 

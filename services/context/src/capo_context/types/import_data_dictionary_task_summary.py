@@ -14,16 +14,6 @@ class ImportDataDictionaryTaskSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportDataDictionaryTaskSummary) -> dict:
-    out: dict = {}
-    import capo_context.types.task_document_list
-
-    out["documents"] = capo_context.types.task_document_list.serialize_cbor(
-        value["documents"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ImportDataDictionaryTaskSummary:
     out: ImportDataDictionaryTaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("documents") is not None:

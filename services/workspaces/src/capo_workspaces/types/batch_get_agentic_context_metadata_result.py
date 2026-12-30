@@ -19,25 +19,6 @@ class BatchGetAgenticContextMetadataResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetAgenticContextMetadataResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_context_metadata_list
-
-    out["AgenticContextMetadata"] = (
-        capo_workspaces.types.agentic_context_metadata_list.serialize_aws_json_1_1(
-            value["agentic_context_metadata"]
-        )
-    )
-    import capo_workspaces.types.agentic_context_error_list
-
-    out["Errors"] = (
-        capo_workspaces.types.agentic_context_error_list.serialize_aws_json_1_1(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticContextMetadataResult:
     out: BatchGetAgenticContextMetadataResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticContextMetadata") is not None:
@@ -64,23 +45,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticContextMetadataResult
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetAgenticContextMetadataResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_context_metadata_list
-
-    out["AgenticContextMetadata"] = (
-        capo_workspaces.types.agentic_context_metadata_list.serialize_cbor(
-            value["agentic_context_metadata"]
-        )
-    )
-    import capo_workspaces.types.agentic_context_error_list
-
-    out["Errors"] = capo_workspaces.types.agentic_context_error_list.serialize_cbor(
-        value["errors"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetAgenticContextMetadataResult:
     out: BatchGetAgenticContextMetadataResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticContextMetadata") is not None:

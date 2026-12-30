@@ -9,15 +9,6 @@ CountsList: TypeAlias = list["capo_inspector2.types.counts.Counts"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CountsList) -> list:
-    import capo_inspector2.types.counts
-
-    out: list = []
-    for item in value:
-        out.append(capo_inspector2.types.counts.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CountsList:
     import capo_inspector2.types.counts
 

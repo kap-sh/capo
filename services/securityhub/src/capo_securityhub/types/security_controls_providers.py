@@ -20,16 +20,3 @@ def serialize_json(value: SecurityControlsProviders) -> list:
             capo_securityhub.types.security_controls_provider.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> SecurityControlsProviders:
-    import capo_securityhub.types.security_controls_provider
-
-    out: SecurityControlsProviders = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_securityhub.types.security_controls_provider.deserialize_json(item)
-        )
-    return out

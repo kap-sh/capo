@@ -18,13 +18,6 @@ class InvalidMediaFrameException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidMediaFrameException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidMediaFrameException_:
     out: InvalidMediaFrameException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

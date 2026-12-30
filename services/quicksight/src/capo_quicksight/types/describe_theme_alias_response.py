@@ -20,19 +20,6 @@ class DescribeThemeAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeThemeAliasResponse) -> dict:
-    out: dict = {}
-    if "theme_alias" in value:
-        import capo_quicksight.types.theme_alias
-
-        out["ThemeAlias"] = capo_quicksight.types.theme_alias.serialize_json(
-            value["theme_alias"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeThemeAliasResponse:
     out: DescribeThemeAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("ThemeAlias") is not None:

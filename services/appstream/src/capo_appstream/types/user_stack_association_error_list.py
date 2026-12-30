@@ -11,19 +11,6 @@ UserStackAssociationErrorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserStackAssociationErrorList) -> list:
-    import capo_appstream.types.user_stack_association_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_appstream.types.user_stack_association_error.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> UserStackAssociationErrorList:
     import capo_appstream.types.user_stack_association_error
 
@@ -40,17 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> UserStackAssociationErrorList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UserStackAssociationErrorList) -> list:
-    import capo_appstream.types.user_stack_association_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_appstream.types.user_stack_association_error.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> UserStackAssociationErrorList:
     import capo_appstream.types.user_stack_association_error
 

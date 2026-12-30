@@ -25,33 +25,6 @@ class TrialComponentSourceDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrialComponentSourceDetail) -> dict:
-    out: dict = {}
-    if "source_arn" in value:
-        out["SourceArn"] = value["source_arn"]
-    if "training_job" in value:
-        import capo_sagemaker.types.training_job
-
-        out["TrainingJob"] = capo_sagemaker.types.training_job.serialize_aws_json_1_1(
-            value["training_job"]
-        )
-    if "processing_job" in value:
-        import capo_sagemaker.types.processing_job
-
-        out["ProcessingJob"] = (
-            capo_sagemaker.types.processing_job.serialize_aws_json_1_1(
-                value["processing_job"]
-            )
-        )
-    if "transform_job" in value:
-        import capo_sagemaker.types.transform_job
-
-        out["TransformJob"] = capo_sagemaker.types.transform_job.serialize_aws_json_1_1(
-            value["transform_job"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrialComponentSourceDetail:
     out: TrialComponentSourceDetail = {}  # type: ignore[typeddict-item]
     if data.get("SourceArn") is not None:

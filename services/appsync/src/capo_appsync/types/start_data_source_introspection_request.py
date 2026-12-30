@@ -25,16 +25,3 @@ def serialize_json(value: StartDataSourceIntrospectionRequest) -> dict:
             value["rds_data_api_config"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartDataSourceIntrospectionRequest:
-    out: StartDataSourceIntrospectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("rdsDataApiConfig") is not None:
-        import capo_appsync.types.rds_data_api_config
-
-        out["rds_data_api_config"] = (
-            capo_appsync.types.rds_data_api_config.deserialize_json(
-                data["rdsDataApiConfig"]
-            )
-        )
-    return out

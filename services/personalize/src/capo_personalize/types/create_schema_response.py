@@ -14,13 +14,6 @@ class CreateSchemaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSchemaResponse) -> dict:
-    out: dict = {}
-    if "schema_arn" in value:
-        out["schemaArn"] = value["schema_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateSchemaResponse:
     out: CreateSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("schemaArn") is not None:

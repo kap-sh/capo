@@ -14,13 +14,6 @@ class CreateDeploymentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeploymentOutput) -> dict:
-    out: dict = {}
-    if "deployment_id" in value:
-        out["deploymentId"] = value["deployment_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDeploymentOutput:
     out: CreateDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:

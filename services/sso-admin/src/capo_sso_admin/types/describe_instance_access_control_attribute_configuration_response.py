@@ -28,31 +28,6 @@ class DescribeInstanceAccessControlAttributeConfigurationResponse(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeInstanceAccessControlAttributeConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_sso_admin.types.instance_access_control_attribute_configuration_status
-
-        out["Status"] = (
-            capo_sso_admin.types.instance_access_control_attribute_configuration_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "instance_access_control_attribute_configuration" in value:
-        import capo_sso_admin.types.instance_access_control_attribute_configuration
-
-        out["InstanceAccessControlAttributeConfiguration"] = (
-            capo_sso_admin.types.instance_access_control_attribute_configuration.serialize_aws_json_1_1(
-                value["instance_access_control_attribute_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeInstanceAccessControlAttributeConfigurationResponse:

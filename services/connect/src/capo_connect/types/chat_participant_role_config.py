@@ -26,18 +26,3 @@ def serialize_json(value: ChatParticipantRoleConfig) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> ChatParticipantRoleConfig:
-    out: ChatParticipantRoleConfig = {}  # type: ignore[typeddict-item]
-    if data.get("ParticipantTimerConfigList") is not None:
-        import capo_connect.types.participant_timer_config_list
-
-        out["participant_timer_config_list"] = (
-            capo_connect.types.participant_timer_config_list.deserialize_json(
-                data["ParticipantTimerConfigList"]
-            )
-        )
-    else:
-        out["participant_timer_config_list"] = []
-    return out

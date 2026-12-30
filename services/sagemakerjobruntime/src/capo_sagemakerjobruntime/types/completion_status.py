@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sagemakerjobruntime#CompletionStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """Allowed target statuses for the CompleteTrajectory operation."""
 CompletionStatus: TypeAlias = Literal[
@@ -12,7 +12,3 @@ CompletionStatus: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: CompletionStatus) -> str:
     return value
-
-
-def deserialize_json(data: str) -> CompletionStatus:
-    return cast(CompletionStatus, data)

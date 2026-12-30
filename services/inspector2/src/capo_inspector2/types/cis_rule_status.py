@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.inspector2#CisRuleStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 CisRuleStatus: TypeAlias = Literal[
     "FAILED",
@@ -16,7 +16,3 @@ CisRuleStatus: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: CisRuleStatus) -> str:
     return value
-
-
-def deserialize_json(data: str) -> CisRuleStatus:
-    return cast(CisRuleStatus, data)

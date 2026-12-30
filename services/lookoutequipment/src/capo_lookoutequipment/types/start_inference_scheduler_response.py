@@ -32,27 +32,6 @@ class StartInferenceSchedulerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartInferenceSchedulerResponse) -> dict:
-    out: dict = {}
-    if "model_arn" in value:
-        out["ModelArn"] = value["model_arn"]
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "inference_scheduler_name" in value:
-        out["InferenceSchedulerName"] = value["inference_scheduler_name"]
-    if "inference_scheduler_arn" in value:
-        out["InferenceSchedulerArn"] = value["inference_scheduler_arn"]
-    if "status" in value:
-        import capo_lookoutequipment.types.inference_scheduler_status
-
-        out["Status"] = (
-            capo_lookoutequipment.types.inference_scheduler_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartInferenceSchedulerResponse:
     out: StartInferenceSchedulerResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelArn") is not None:

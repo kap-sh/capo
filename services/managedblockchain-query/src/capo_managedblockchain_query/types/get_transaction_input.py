@@ -32,16 +32,3 @@ def serialize_json(value: GetTransactionInput) -> dict:
         out["transactionId"] = value["transaction_id"]
     out["network"] = value["network"]
     return out
-
-
-def deserialize_json(data: dict) -> GetTransactionInput:
-    out: GetTransactionInput = {}  # type: ignore[typeddict-item]
-    if data.get("transactionHash") is not None:
-        out["transaction_hash"] = data["transactionHash"]
-    if data.get("transactionId") is not None:
-        out["transaction_id"] = data["transactionId"]
-    if data.get("network") is not None:
-        out["network"] = data["network"]
-    else:
-        out["network"] = ""
-    return out

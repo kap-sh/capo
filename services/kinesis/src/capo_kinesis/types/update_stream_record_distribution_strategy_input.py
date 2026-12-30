@@ -35,29 +35,3 @@ def serialize_aws_json_1_1(value: UpdateStreamRecordDistributionStrategyInput) -
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateStreamRecordDistributionStrategyInput:
-    out: UpdateStreamRecordDistributionStrategyInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    else:
-        out["stream_arn"] = ""
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    if data.get("RecordDistributionStrategy") is not None:
-        import capo_kinesis.types.record_distribution_strategy
-
-        out["record_distribution_strategy"] = (
-            capo_kinesis.types.record_distribution_strategy.deserialize_aws_json_1_1(
-                data["RecordDistributionStrategy"]
-            )
-        )
-    else:
-        import typing
-
-        out["record_distribution_strategy"] = typing.cast(
-            "capo_kinesis.types.record_distribution_strategy.RecordDistributionStrategy",
-            "",
-        )
-    return out

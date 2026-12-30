@@ -39,49 +39,6 @@ class Sequence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Sequence) -> dict:
-    out: dict = {}
-    if "uid" in value:
-        out["uid"] = value["uid"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "actors" in value:
-        import capo_guardduty.types.actors
-
-        out["actors"] = capo_guardduty.types.actors.serialize_json(value["actors"])
-    if "resources" in value:
-        import capo_guardduty.types.resources
-
-        out["resources"] = capo_guardduty.types.resources.serialize_json(
-            value["resources"]
-        )
-    if "endpoints" in value:
-        import capo_guardduty.types.network_endpoints
-
-        out["endpoints"] = capo_guardduty.types.network_endpoints.serialize_json(
-            value["endpoints"]
-        )
-    if "signals" in value:
-        import capo_guardduty.types.signals
-
-        out["signals"] = capo_guardduty.types.signals.serialize_json(value["signals"])
-    if "sequence_indicators" in value:
-        import capo_guardduty.types.indicators
-
-        out["sequenceIndicators"] = capo_guardduty.types.indicators.serialize_json(
-            value["sequence_indicators"]
-        )
-    if "additional_sequence_types" in value:
-        import capo_guardduty.types.additional_sequence_types
-
-        out["additionalSequenceTypes"] = (
-            capo_guardduty.types.additional_sequence_types.serialize_json(
-                value["additional_sequence_types"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Sequence:
     out: Sequence = {}  # type: ignore[typeddict-item]
     if data.get("uid") is not None:

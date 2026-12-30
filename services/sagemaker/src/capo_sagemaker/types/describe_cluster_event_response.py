@@ -16,19 +16,6 @@ class DescribeClusterEventResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeClusterEventResponse) -> dict:
-    out: dict = {}
-    if "event_details" in value:
-        import capo_sagemaker.types.cluster_event_detail
-
-        out["EventDetails"] = (
-            capo_sagemaker.types.cluster_event_detail.serialize_aws_json_1_1(
-                value["event_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeClusterEventResponse:
     out: DescribeClusterEventResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventDetails") is not None:

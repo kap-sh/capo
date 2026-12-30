@@ -49,26 +49,3 @@ def serialize_json(value: StartNetworkMigrationMappingUpdateConstruct) -> dict:
             value["operation"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartNetworkMigrationMappingUpdateConstruct:
-    out: StartNetworkMigrationMappingUpdateConstruct = {}  # type: ignore[typeddict-item]
-    if data.get("segmentID") is not None:
-        out["segment_id"] = data["segmentID"]
-    if data.get("segmentLogicalID") is not None:
-        out["segment_logical_id"] = data["segmentLogicalID"]
-    if data.get("constructID") is not None:
-        out["construct_id"] = data["constructID"]
-    if data.get("constructType") is not None:
-        out["construct_type"] = data["constructType"]
-    else:
-        out["construct_type"] = ""
-    if data.get("constructLogicalID") is not None:
-        out["construct_logical_id"] = data["constructLogicalID"]
-    if data.get("operation") is not None:
-        import capo_mgn.types.operation_union
-
-        out["operation"] = capo_mgn.types.operation_union.deserialize_json(
-            data["operation"]
-        )
-    return out

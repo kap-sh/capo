@@ -16,19 +16,6 @@ class UpdateAssociationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAssociationResult) -> dict:
-    out: dict = {}
-    if "association_description" in value:
-        import capo_ssm.types.association_description
-
-        out["AssociationDescription"] = (
-            capo_ssm.types.association_description.serialize_aws_json_1_1(
-                value["association_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateAssociationResult:
     out: UpdateAssociationResult = {}  # type: ignore[typeddict-item]
     if data.get("AssociationDescription") is not None:

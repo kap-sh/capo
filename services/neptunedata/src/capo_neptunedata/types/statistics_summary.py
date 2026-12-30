@@ -13,17 +13,6 @@ class StatisticsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatisticsSummary) -> dict:
-    out: dict = {}
-    if "signature_count" in value:
-        out["signatureCount"] = value["signature_count"]
-    if "instance_count" in value:
-        out["instanceCount"] = value["instance_count"]
-    if "predicate_count" in value:
-        out["predicateCount"] = value["predicate_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> StatisticsSummary:
     out: StatisticsSummary = {}  # type: ignore[typeddict-item]
     if data.get("signatureCount") is not None:

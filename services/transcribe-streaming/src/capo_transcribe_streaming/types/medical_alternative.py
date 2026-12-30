@@ -24,27 +24,6 @@ class MedicalAlternative(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalAlternative) -> dict:
-    out: dict = {}
-    if "transcript" in value:
-        out["Transcript"] = value["transcript"]
-    if "items" in value:
-        import capo_transcribe_streaming.types.medical_item_list
-
-        out["Items"] = capo_transcribe_streaming.types.medical_item_list.serialize_json(
-            value["items"]
-        )
-    if "entities" in value:
-        import capo_transcribe_streaming.types.medical_entity_list
-
-        out["Entities"] = (
-            capo_transcribe_streaming.types.medical_entity_list.serialize_json(
-                value["entities"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MedicalAlternative:
     out: MedicalAlternative = {}  # type: ignore[typeddict-item]
     if data.get("Transcript") is not None:

@@ -16,16 +16,6 @@ class AuditEventPerformedBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditEventPerformedBy) -> dict:
-    out: dict = {}
-    if "user" in value:
-        import capo_connectcases.types.user_union
-
-        out["user"] = capo_connectcases.types.user_union.serialize_json(value["user"])
-    out["iamPrincipalArn"] = value["iam_principal_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AuditEventPerformedBy:
     out: AuditEventPerformedBy = {}  # type: ignore[typeddict-item]
     if data.get("user") is not None:

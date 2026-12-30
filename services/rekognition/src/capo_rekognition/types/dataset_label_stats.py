@@ -16,15 +16,6 @@ class DatasetLabelStats(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetLabelStats) -> dict:
-    out: dict = {}
-    if "entry_count" in value:
-        out["EntryCount"] = value["entry_count"]
-    if "bounding_box_count" in value:
-        out["BoundingBoxCount"] = value["bounding_box_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatasetLabelStats:
     out: DatasetLabelStats = {}  # type: ignore[typeddict-item]
     if data.get("EntryCount") is not None:

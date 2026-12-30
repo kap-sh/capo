@@ -30,35 +30,6 @@ class Template(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Template) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "version" in value:
-        import capo_quicksight.types.template_version
-
-        out["Version"] = capo_quicksight.types.template_version.serialize_json(
-            value["version"]
-        )
-    if "template_id" in value:
-        out["TemplateId"] = value["template_id"]
-    if "last_updated_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["LastUpdatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "created_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Template:
     out: Template = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

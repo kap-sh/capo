@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.string
@@ -36,16 +34,3 @@ def serialize_query(
                 "true" if value["remove_customer_override"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> ModifyCertificatesMessage:
-    out: ModifyCertificatesMessage = {}  # type: ignore[typeddict-item]
-    child_certificate_identifier = el.find("CertificateIdentifier")
-    if child_certificate_identifier is not None:
-        out["certificate_identifier"] = str(child_certificate_identifier.text or "")
-    child_remove_customer_override = el.find("RemoveCustomerOverride")
-    if child_remove_customer_override is not None:
-        out["remove_customer_override"] = (
-            child_remove_customer_override.text or ""
-        ).lower() == "true"
-    return out

@@ -7,9 +7,5 @@ CaseStudyResourceType: TypeAlias = Literal["CASE_STUDY_WEBSITE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseStudyResourceType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CaseStudyResourceType:
     return cast(CaseStudyResourceType, data)

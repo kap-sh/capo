@@ -22,19 +22,6 @@ def serialize_json(value: ActivateEmailContactRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ActivateEmailContactRequest:
-    out: ActivateEmailContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("code") is not None:
-        out["code"] = data["code"]
-    else:
-        out["code"] = ""
-    return out
-
-
 def redact_sensitive(value: ActivateEmailContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code" in value:

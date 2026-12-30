@@ -22,18 +22,3 @@ def serialize_json(value: CategoriesAttributeOrConditionList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> CategoriesAttributeOrConditionList:
-    import capo_connect_contact_lens.types.categories_attribute_and_condition
-
-    out: CategoriesAttributeOrConditionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect_contact_lens.types.categories_attribute_and_condition.deserialize_json(
-                item
-            )
-        )
-    return out

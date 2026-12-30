@@ -24,23 +24,3 @@ def serialize_aws_json_1_0(value: ScheduledQueryInsights) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryInsights:
-    out: ScheduledQueryInsights = {}  # type: ignore[typeddict-item]
-    if data.get("Mode") is not None:
-        import capo_timestream_query.types.scheduled_query_insights_mode
-
-        out["mode"] = (
-            capo_timestream_query.types.scheduled_query_insights_mode.deserialize_aws_json_1_0(
-                data["Mode"]
-            )
-        )
-    else:
-        import typing
-
-        out["mode"] = typing.cast(
-            "capo_timestream_query.types.scheduled_query_insights_mode.ScheduledQueryInsightsMode",
-            "",
-        )
-    return out

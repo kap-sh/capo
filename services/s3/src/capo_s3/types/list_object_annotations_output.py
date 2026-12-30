@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.annotation_count
@@ -44,36 +44,6 @@ class ListObjectAnnotationsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListObjectAnnotationsOutput, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "annotations" in value:
-        import capo_s3.types.annotation_list
-
-        capo_s3.types.annotation_list.serialize_xml(
-            value["annotations"], el, "Annotations"
-        )
-    if "bucket" in value:
-        SubElement(el, "Bucket").text = str(value["bucket"])
-    if "key" in value:
-        SubElement(el, "Key").text = str(value["key"])
-    if "annotation_prefix" in value:
-        SubElement(el, "AnnotationPrefix").text = str(value["annotation_prefix"])
-    if "max_annotation_results" in value:
-        SubElement(el, "MaxAnnotationResults").text = str(
-            value["max_annotation_results"]
-        )
-    if "annotation_count" in value:
-        SubElement(el, "AnnotationCount").text = str(value["annotation_count"])
-    if "continuation_token" in value:
-        SubElement(el, "ContinuationToken").text = str(value["continuation_token"])
-    if "next_continuation_token" in value:
-        SubElement(el, "NextContinuationToken").text = str(
-            value["next_continuation_token"]
-        )
-
-
 def deserialize_xml(el: Element) -> ListObjectAnnotationsOutput:
     out: ListObjectAnnotationsOutput = {}  # type: ignore[typeddict-item]
     child_annotations = el.find("Annotations")

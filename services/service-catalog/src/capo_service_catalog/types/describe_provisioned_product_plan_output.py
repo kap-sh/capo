@@ -24,29 +24,6 @@ class DescribeProvisionedProductPlanOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeProvisionedProductPlanOutput) -> dict:
-    out: dict = {}
-    if "provisioned_product_plan_details" in value:
-        import capo_service_catalog.types.provisioned_product_plan_details
-
-        out["ProvisionedProductPlanDetails"] = (
-            capo_service_catalog.types.provisioned_product_plan_details.serialize_aws_json_1_1(
-                value["provisioned_product_plan_details"]
-            )
-        )
-    if "resource_changes" in value:
-        import capo_service_catalog.types.resource_changes
-
-        out["ResourceChanges"] = (
-            capo_service_catalog.types.resource_changes.serialize_aws_json_1_1(
-                value["resource_changes"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeProvisionedProductPlanOutput:
     out: DescribeProvisionedProductPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProductPlanDetails") is not None:
@@ -71,29 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProvisionedProductPlanOutput
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeProvisionedProductPlanOutput) -> dict:
-    out: dict = {}
-    if "provisioned_product_plan_details" in value:
-        import capo_service_catalog.types.provisioned_product_plan_details
-
-        out["ProvisionedProductPlanDetails"] = (
-            capo_service_catalog.types.provisioned_product_plan_details.serialize_cbor(
-                value["provisioned_product_plan_details"]
-            )
-        )
-    if "resource_changes" in value:
-        import capo_service_catalog.types.resource_changes
-
-        out["ResourceChanges"] = (
-            capo_service_catalog.types.resource_changes.serialize_cbor(
-                value["resource_changes"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeProvisionedProductPlanOutput:
     out: DescribeProvisionedProductPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProductPlanDetails") is not None:

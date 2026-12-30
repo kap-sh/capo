@@ -31,31 +31,6 @@ class DistributionConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DistributionConfigurationSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "date_created" in value:
-        out["dateCreated"] = value["date_created"]
-    if "date_updated" in value:
-        out["dateUpdated"] = value["date_updated"]
-    if "tags" in value:
-        import capo_imagebuilder.types.tag_map
-
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
-    if "regions" in value:
-        import capo_imagebuilder.types.region_list
-
-        out["regions"] = capo_imagebuilder.types.region_list.serialize_json(
-            value["regions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DistributionConfigurationSummary:
     out: DistributionConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

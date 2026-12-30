@@ -45,64 +45,6 @@ class FindingValidation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingValidation) -> dict:
-    out: dict = {}
-    import capo_continuum.types.finding_verdict
-
-    out["verdict"] = capo_continuum.types.finding_verdict.serialize_json(
-        value["verdict"]
-    )
-    if "blocking_reason" in value:
-        import capo_continuum.types.finding_blocking_reason
-
-        out["blockingReason"] = (
-            capo_continuum.types.finding_blocking_reason.serialize_json(
-                value["blocking_reason"]
-            )
-        )
-    if "confidence" in value:
-        out["confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    if "rationale" in value:
-        out["rationale"] = value["rationale"]
-    if "severity_adjustment" in value:
-        import capo_continuum.types.finding_severity_adjustment
-
-        out["severityAdjustment"] = (
-            capo_continuum.types.finding_severity_adjustment.serialize_json(
-                value["severity_adjustment"]
-            )
-        )
-    if "mitigating_controls" in value:
-        import capo_continuum.types.finding_string_list
-
-        out["mitigatingControls"] = (
-            capo_continuum.types.finding_string_list.serialize_json(
-                value["mitigating_controls"]
-            )
-        )
-    if "preconditions" in value:
-        import capo_continuum.types.finding_string_list
-
-        out["preconditions"] = capo_continuum.types.finding_string_list.serialize_json(
-            value["preconditions"]
-        )
-    if "evidence" in value:
-        import capo_continuum.types.finding_evidence_list
-
-        out["evidence"] = capo_continuum.types.finding_evidence_list.serialize_json(
-            value["evidence"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FindingValidation:
     out: FindingValidation = {}  # type: ignore[typeddict-item]
     if data.get("verdict") is not None:

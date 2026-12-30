@@ -37,49 +37,6 @@ class OrderSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrderSummary) -> dict:
-    out: dict = {}
-    if "outpost_id" in value:
-        out["OutpostId"] = value["outpost_id"]
-    if "order_id" in value:
-        out["OrderId"] = value["order_id"]
-    if "order_type" in value:
-        import capo_outposts.types.order_type
-
-        out["OrderType"] = capo_outposts.types.order_type.serialize_json(
-            value["order_type"]
-        )
-    if "status" in value:
-        import capo_outposts.types.order_status
-
-        out["Status"] = capo_outposts.types.order_status.serialize_json(value["status"])
-    if "line_item_counts_by_status" in value:
-        import capo_outposts.types.line_item_status_counts
-
-        out["LineItemCountsByStatus"] = (
-            capo_outposts.types.line_item_status_counts.serialize_json(
-                value["line_item_counts_by_status"]
-            )
-        )
-    if "order_submission_date" in value:
-        import capo_outposts.types.iso8601_timestamp
-
-        out["OrderSubmissionDate"] = (
-            capo_outposts.types.iso8601_timestamp.serialize_json(
-                value["order_submission_date"]
-            )
-        )
-    if "order_fulfilled_date" in value:
-        import capo_outposts.types.iso8601_timestamp
-
-        out["OrderFulfilledDate"] = (
-            capo_outposts.types.iso8601_timestamp.serialize_json(
-                value["order_fulfilled_date"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OrderSummary:
     out: OrderSummary = {}  # type: ignore[typeddict-item]
     if data.get("OutpostId") is not None:

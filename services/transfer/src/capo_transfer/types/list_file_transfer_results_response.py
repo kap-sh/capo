@@ -17,20 +17,6 @@ class ListFileTransferResultsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFileTransferResultsResponse) -> dict:
-    out: dict = {}
-    import capo_transfer.types.connector_file_transfer_results
-
-    out["FileTransferResults"] = (
-        capo_transfer.types.connector_file_transfer_results.serialize_aws_json_1_1(
-            value["file_transfer_results"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListFileTransferResultsResponse:
     out: ListFileTransferResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileTransferResults") is not None:

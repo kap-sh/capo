@@ -11,8 +11,3 @@ class DeleteOperation(TypedDict, closed=True):
 def serialize_json(value: DeleteOperation) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteOperation:
-    out: DeleteOperation = {}  # type: ignore[typeddict-item]
-    return out

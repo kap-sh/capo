@@ -26,30 +26,6 @@ class PurchaseCapacityBlockResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PurchaseCapacityBlockResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "capacity_reservation" in value:
-        import capo_ec2.types.capacity_reservation
-
-        capo_ec2.types.capacity_reservation.serialize_ec2_query(
-            value["capacity_reservation"], pairs, f"{key_prefix}CapacityReservation"
-        )
-    if "capacity_blocks" in value:
-        import capo_ec2.types.capacity_block_set
-
-        capo_ec2.types.capacity_block_set.serialize_ec2_query(
-            value["capacity_blocks"], pairs, f"{key_prefix}CapacityBlockSet"
-        )
-    if "capacity_reservations" in value:
-        import capo_ec2.types.capacity_reservation_set
-
-        capo_ec2.types.capacity_reservation_set.serialize_ec2_query(
-            value["capacity_reservations"], pairs, f"{key_prefix}CapacityReservationSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> PurchaseCapacityBlockResult:
     out: PurchaseCapacityBlockResult = {}  # type: ignore[typeddict-item]
     child_capacity_reservation = el.find("capacityReservation")

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteWhatIfForecastExportRequest) -> dict:
     out: dict = {}
     out["WhatIfForecastExportArn"] = value["what_if_forecast_export_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteWhatIfForecastExportRequest:
-    out: DeleteWhatIfForecastExportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WhatIfForecastExportArn") is not None:
-        out["what_if_forecast_export_arn"] = data["WhatIfForecastExportArn"]
-    else:
-        out["what_if_forecast_export_arn"] = ""
-    return out

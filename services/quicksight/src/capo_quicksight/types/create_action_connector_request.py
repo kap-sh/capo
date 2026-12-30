@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_quicksight.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_quicksight.types.action_connector_description
     import capo_quicksight.types.action_connector_name
@@ -76,63 +74,6 @@ def serialize_json(value: CreateActionConnectorRequest) -> dict:
         import capo_quicksight.types.tag_list
 
         out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateActionConnectorRequest:
-    out: CreateActionConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("ActionConnectorId") is not None:
-        out["action_connector_id"] = data["ActionConnectorId"]
-    else:
-        out["action_connector_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Type") is not None:
-        import capo_quicksight.types.action_connector_type
-
-        out["type"] = capo_quicksight.types.action_connector_type.deserialize_json(
-            data["Type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_quicksight.types.action_connector_type.ActionConnectorType", ""
-        )
-    if data.get("AuthenticationConfig") is not None:
-        import capo_quicksight.types.auth_config
-
-        out["authentication_config"] = (
-            capo_quicksight.types.auth_config.deserialize_json(
-                data["AuthenticationConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateActionConnectorRequest.authentication_config required"
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Permissions") is not None:
-        import capo_quicksight.types.resource_permission_list
-
-        out["permissions"] = (
-            capo_quicksight.types.resource_permission_list.deserialize_json(
-                data["Permissions"]
-            )
-        )
-    if data.get("VpcConnectionArn") is not None:
-        out["vpc_connection_arn"] = data["VpcConnectionArn"]
-    if data.get("Tags") is not None:
-        import capo_quicksight.types.tag_list
-
-        out["tags"] = capo_quicksight.types.tag_list.deserialize_json(data["Tags"])
     return out
 
 

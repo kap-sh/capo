@@ -17,22 +17,6 @@ class DescribeValidDBInstanceModificationsResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeValidDBInstanceModificationsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "valid_db_instance_modifications_message" in value:
-        import capo_neptune.types.valid_db_instance_modifications_message
-
-        capo_neptune.types.valid_db_instance_modifications_message.serialize_query(
-            value["valid_db_instance_modifications_message"],
-            pairs,
-            f"{key_prefix}ValidDBInstanceModificationsMessage",
-        )
-
-
 def deserialize_query(el: Element) -> DescribeValidDBInstanceModificationsResult:
     out: DescribeValidDBInstanceModificationsResult = {}  # type: ignore[typeddict-item]
     child_valid_db_instance_modifications_message = el.find(

@@ -19,15 +19,6 @@ class NetworkResourceCount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkResourceCount) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "count" in value:
-        out["Count"] = value["count"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkResourceCount:
     out: NetworkResourceCount = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:

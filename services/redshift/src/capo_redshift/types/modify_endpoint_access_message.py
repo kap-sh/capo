@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.string
     import capo_redshift.types.vpc_security_group_id_list
@@ -33,20 +31,3 @@ def serialize_query(
         capo_redshift.types.vpc_security_group_id_list.serialize_query(
             value["vpc_security_group_ids"], pairs, f"{key_prefix}VpcSecurityGroupIds"
         )
-
-
-def deserialize_query(el: Element) -> ModifyEndpointAccessMessage:
-    out: ModifyEndpointAccessMessage = {}  # type: ignore[typeddict-item]
-    child_endpoint_name = el.find("EndpointName")
-    if child_endpoint_name is not None:
-        out["endpoint_name"] = str(child_endpoint_name.text or "")
-    child_vpc_security_group_ids = el.find("VpcSecurityGroupIds")
-    if child_vpc_security_group_ids is not None:
-        import capo_redshift.types.vpc_security_group_id_list
-
-        out["vpc_security_group_ids"] = (
-            capo_redshift.types.vpc_security_group_id_list.deserialize_query(
-                child_vpc_security_group_ids
-            )
-        )
-    return out

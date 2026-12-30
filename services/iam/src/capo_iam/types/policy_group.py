@@ -19,16 +19,6 @@ class PolicyGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PolicyGroup, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "group_name" in value:
-        pairs.append((f"{key_prefix}GroupName", str(value["group_name"])))
-    if "group_id" in value:
-        pairs.append((f"{key_prefix}GroupId", str(value["group_id"])))
-
-
 def deserialize_query(el: Element) -> PolicyGroup:
     out: PolicyGroup = {}  # type: ignore[typeddict-item]
     child_group_name = el.find("GroupName")

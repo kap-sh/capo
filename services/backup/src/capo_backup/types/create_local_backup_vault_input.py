@@ -40,31 +40,6 @@ def serialize_json(value: CreateLocalBackupVaultInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateLocalBackupVaultInput:
-    out: CreateLocalBackupVaultInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplianceArn") is not None:
-        out["appliance_arn"] = data["ApplianceArn"]
-    else:
-        out["appliance_arn"] = ""
-    if data.get("BackupVaultName") is not None:
-        out["backup_vault_name"] = data["BackupVaultName"]
-    else:
-        out["backup_vault_name"] = ""
-    if data.get("BackupVaultTags") is not None:
-        import capo_backup.types.tags
-
-        out["backup_vault_tags"] = capo_backup.types.tags.deserialize_json(
-            data["BackupVaultTags"]
-        )
-    if data.get("EncryptionKeyArn") is not None:
-        out["encryption_key_arn"] = data["EncryptionKeyArn"]
-    else:
-        out["encryption_key_arn"] = ""
-    if data.get("CreatorRequestId") is not None:
-        out["creator_request_id"] = data["CreatorRequestId"]
-    return out
-
-
 def redact_sensitive(value: CreateLocalBackupVaultInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "backup_vault_tags" in value:

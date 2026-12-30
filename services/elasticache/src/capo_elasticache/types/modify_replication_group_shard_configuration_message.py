@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.boolean
     import capo_elasticache.types.integer
@@ -76,46 +74,3 @@ def serialize_query(
         capo_elasticache.types.node_groups_to_retain_list.serialize_query(
             value["node_groups_to_retain"], pairs, f"{key_prefix}NodeGroupsToRetain"
         )
-
-
-def deserialize_query(el: Element) -> ModifyReplicationGroupShardConfigurationMessage:
-    out: ModifyReplicationGroupShardConfigurationMessage = {}  # type: ignore[typeddict-item]
-    child_replication_group_id = el.find("ReplicationGroupId")
-    if child_replication_group_id is not None:
-        out["replication_group_id"] = str(child_replication_group_id.text or "")
-    child_node_group_count = el.find("NodeGroupCount")
-    if child_node_group_count is not None:
-        out["node_group_count"] = int(child_node_group_count.text or "")
-    child_apply_immediately = el.find("ApplyImmediately")
-    if child_apply_immediately is not None:
-        out["apply_immediately"] = (
-            child_apply_immediately.text or ""
-        ).lower() == "true"
-    child_resharding_configuration = el.find("ReshardingConfiguration")
-    if child_resharding_configuration is not None:
-        import capo_elasticache.types.resharding_configuration_list
-
-        out["resharding_configuration"] = (
-            capo_elasticache.types.resharding_configuration_list.deserialize_query(
-                child_resharding_configuration
-            )
-        )
-    child_node_groups_to_remove = el.find("NodeGroupsToRemove")
-    if child_node_groups_to_remove is not None:
-        import capo_elasticache.types.node_groups_to_remove_list
-
-        out["node_groups_to_remove"] = (
-            capo_elasticache.types.node_groups_to_remove_list.deserialize_query(
-                child_node_groups_to_remove
-            )
-        )
-    child_node_groups_to_retain = el.find("NodeGroupsToRetain")
-    if child_node_groups_to_retain is not None:
-        import capo_elasticache.types.node_groups_to_retain_list
-
-        out["node_groups_to_retain"] = (
-            capo_elasticache.types.node_groups_to_retain_list.deserialize_query(
-                child_node_groups_to_retain
-            )
-        )
-    return out

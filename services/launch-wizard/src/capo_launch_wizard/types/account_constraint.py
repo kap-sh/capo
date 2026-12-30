@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_launch_wizard.errors import DeserializationError, SerializationError
+from capo_launch_wizard.errors import DeserializationError
 from capo_launch_wizard.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,31 +30,6 @@ AccountConstraint: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountConstraint) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AccountConstraint: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "managementAccount" in value:
-        import capo_launch_wizard.types.management_account_constraint
-
-        return {
-            "managementAccount": capo_launch_wizard.types.management_account_constraint.serialize_json(
-                value["managementAccount"]
-            )
-        }
-    elif "delegatedAdmin" in value:
-        import capo_launch_wizard.types.delegated_admin_constraint
-
-        return {
-            "delegatedAdmin": capo_launch_wizard.types.delegated_admin_constraint.serialize_json(
-                value["delegatedAdmin"]
-            )
-        }
-    else:
-        raise SerializationError("AccountConstraint: no variant present")
-
-
 def deserialize_json(data: dict) -> AccountConstraint:
     if data.get("managementAccount") is not None:
         import capo_launch_wizard.types.management_account_constraint

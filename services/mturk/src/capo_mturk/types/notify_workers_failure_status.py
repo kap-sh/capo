@@ -22,23 +22,6 @@ class NotifyWorkersFailureStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotifyWorkersFailureStatus) -> dict:
-    out: dict = {}
-    if "notify_workers_failure_code" in value:
-        import capo_mturk.types.notify_workers_failure_code
-
-        out["NotifyWorkersFailureCode"] = (
-            capo_mturk.types.notify_workers_failure_code.serialize_aws_json_1_1(
-                value["notify_workers_failure_code"]
-            )
-        )
-    if "notify_workers_failure_message" in value:
-        out["NotifyWorkersFailureMessage"] = value["notify_workers_failure_message"]
-    if "worker_id" in value:
-        out["WorkerId"] = value["worker_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NotifyWorkersFailureStatus:
     out: NotifyWorkersFailureStatus = {}  # type: ignore[typeddict-item]
     if data.get("NotifyWorkersFailureCode") is not None:

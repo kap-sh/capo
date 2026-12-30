@@ -34,42 +34,6 @@ class GetPlanEvaluationStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetPlanEvaluationStatusResponse) -> dict:
-    out: dict = {}
-    out["planArn"] = value["plan_arn"]
-    if "last_evaluation_time" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["lastEvaluationTime"] = (
-            capo_arc_region_switch.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["last_evaluation_time"]
-            )
-        )
-    if "last_evaluated_version" in value:
-        out["lastEvaluatedVersion"] = value["last_evaluated_version"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "evaluation_state" in value:
-        import capo_arc_region_switch.types.evaluation_status
-
-        out["evaluationState"] = (
-            capo_arc_region_switch.types.evaluation_status.serialize_aws_json_1_0(
-                value["evaluation_state"]
-            )
-        )
-    if "warnings" in value:
-        import capo_arc_region_switch.types.plan_warnings
-
-        out["warnings"] = (
-            capo_arc_region_switch.types.plan_warnings.serialize_aws_json_1_0(
-                value["warnings"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetPlanEvaluationStatusResponse:
     out: GetPlanEvaluationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("planArn") is not None:
@@ -110,40 +74,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetPlanEvaluationStatusResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPlanEvaluationStatusResponse) -> dict:
-    out: dict = {}
-    out["planArn"] = value["plan_arn"]
-    if "last_evaluation_time" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["lastEvaluationTime"] = (
-            capo_arc_region_switch.types._prelude.timestamp.serialize_cbor(
-                value["last_evaluation_time"]
-            )
-        )
-    if "last_evaluated_version" in value:
-        out["lastEvaluatedVersion"] = value["last_evaluated_version"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "evaluation_state" in value:
-        import capo_arc_region_switch.types.evaluation_status
-
-        out["evaluationState"] = (
-            capo_arc_region_switch.types.evaluation_status.serialize_cbor(
-                value["evaluation_state"]
-            )
-        )
-    if "warnings" in value:
-        import capo_arc_region_switch.types.plan_warnings
-
-        out["warnings"] = capo_arc_region_switch.types.plan_warnings.serialize_cbor(
-            value["warnings"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetPlanEvaluationStatusResponse:
     out: GetPlanEvaluationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("planArn") is not None:

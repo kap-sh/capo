@@ -30,20 +30,3 @@ def serialize_aws_json_1_1(value: UpdateContactRequest) -> dict:
 
         out["Plan"] = capo_ssm_contacts.types.plan.serialize_aws_json_1_1(value["plan"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateContactRequest:
-    out: UpdateContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("Plan") is not None:
-        import capo_ssm_contacts.types.plan
-
-        out["plan"] = capo_ssm_contacts.types.plan.deserialize_aws_json_1_1(
-            data["Plan"]
-        )
-    return out

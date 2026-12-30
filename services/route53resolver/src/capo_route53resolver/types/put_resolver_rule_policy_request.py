@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: PutResolverRulePolicyRequest) -> dict:
     out["Arn"] = value["arn"]
     out["ResolverRulePolicy"] = value["resolver_rule_policy"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutResolverRulePolicyRequest:
-    out: PutResolverRulePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("ResolverRulePolicy") is not None:
-        out["resolver_rule_policy"] = data["ResolverRulePolicy"]
-    else:
-        out["resolver_rule_policy"] = ""
-    return out

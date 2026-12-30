@@ -37,20 +37,3 @@ def serialize_json(value: DescribePackagesRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribePackagesRequest:
-    out: DescribePackagesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_opensearch.types.describe_packages_filter_list
-
-        out["filters"] = (
-            capo_opensearch.types.describe_packages_filter_list.deserialize_json(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

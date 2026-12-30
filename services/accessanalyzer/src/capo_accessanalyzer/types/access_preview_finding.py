@@ -62,59 +62,6 @@ class AccessPreviewFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessPreviewFinding) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    if "existing_finding_id" in value:
-        out["existingFindingId"] = value["existing_finding_id"]
-    if "existing_finding_status" in value:
-        out["existingFindingStatus"] = value["existing_finding_status"]
-    if "principal" in value:
-        import capo_accessanalyzer.types.principal_map
-
-        out["principal"] = capo_accessanalyzer.types.principal_map.serialize_json(
-            value["principal"]
-        )
-    if "action" in value:
-        import capo_accessanalyzer.types.action_list
-
-        out["action"] = capo_accessanalyzer.types.action_list.serialize_json(
-            value["action"]
-        )
-    if "condition" in value:
-        import capo_accessanalyzer.types.condition_key_map
-
-        out["condition"] = capo_accessanalyzer.types.condition_key_map.serialize_json(
-            value["condition"]
-        )
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    if "is_public" in value:
-        out["isPublic"] = value["is_public"]
-    out["resourceType"] = value["resource_type"]
-    import capo_accessanalyzer.types.timestamp
-
-    out["createdAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    out["changeType"] = value["change_type"]
-    out["status"] = value["status"]
-    out["resourceOwnerAccount"] = value["resource_owner_account"]
-    if "error" in value:
-        out["error"] = value["error"]
-    if "sources" in value:
-        import capo_accessanalyzer.types.finding_source_list
-
-        out["sources"] = capo_accessanalyzer.types.finding_source_list.serialize_json(
-            value["sources"]
-        )
-    if "resource_control_policy_restriction" in value:
-        out["resourceControlPolicyRestriction"] = value[
-            "resource_control_policy_restriction"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> AccessPreviewFinding:
     out: AccessPreviewFinding = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

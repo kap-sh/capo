@@ -39,42 +39,6 @@ class UpdateFlowAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFlowAliasResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agent.types.flow_alias_routing_configuration
-
-    out["routingConfiguration"] = (
-        capo_bedrock_agent.types.flow_alias_routing_configuration.serialize_json(
-            value["routing_configuration"]
-        )
-    )
-    if "concurrency_configuration" in value:
-        import capo_bedrock_agent.types.flow_alias_concurrency_configuration
-
-        out["concurrencyConfiguration"] = (
-            capo_bedrock_agent.types.flow_alias_concurrency_configuration.serialize_json(
-                value["concurrency_configuration"]
-            )
-        )
-    out["flowId"] = value["flow_id"]
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateFlowAliasResponse:
     out: UpdateFlowAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -26,19 +26,6 @@ class StartJobRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartJobRunResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "virtual_cluster_id" in value:
-        out["virtualClusterId"] = value["virtual_cluster_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartJobRunResponse:
     out: StartJobRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

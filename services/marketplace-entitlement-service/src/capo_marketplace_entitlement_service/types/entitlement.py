@@ -42,37 +42,6 @@ class Entitlement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Entitlement) -> dict:
-    out: dict = {}
-    if "product_code" in value:
-        out["ProductCode"] = value["product_code"]
-    if "dimension" in value:
-        out["Dimension"] = value["dimension"]
-    if "customer_identifier" in value:
-        out["CustomerIdentifier"] = value["customer_identifier"]
-    if "customer_aws_account_id" in value:
-        out["CustomerAWSAccountId"] = value["customer_aws_account_id"]
-    if "value" in value:
-        import capo_marketplace_entitlement_service.types.entitlement_value
-
-        out["Value"] = (
-            capo_marketplace_entitlement_service.types.entitlement_value.serialize_aws_json_1_1(
-                value["value"]
-            )
-        )
-    if "expiration_date" in value:
-        import capo_marketplace_entitlement_service.types.timestamp
-
-        out["ExpirationDate"] = (
-            capo_marketplace_entitlement_service.types.timestamp.serialize_aws_json_1_1(
-                value["expiration_date"]
-            )
-        )
-    if "license_arn" in value:
-        out["LicenseArn"] = value["license_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Entitlement:
     out: Entitlement = {}  # type: ignore[typeddict-item]
     if data.get("ProductCode") is not None:
@@ -105,37 +74,6 @@ def deserialize_aws_json_1_1(data: dict) -> Entitlement:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Entitlement) -> dict:
-    out: dict = {}
-    if "product_code" in value:
-        out["ProductCode"] = value["product_code"]
-    if "dimension" in value:
-        out["Dimension"] = value["dimension"]
-    if "customer_identifier" in value:
-        out["CustomerIdentifier"] = value["customer_identifier"]
-    if "customer_aws_account_id" in value:
-        out["CustomerAWSAccountId"] = value["customer_aws_account_id"]
-    if "value" in value:
-        import capo_marketplace_entitlement_service.types.entitlement_value
-
-        out["Value"] = (
-            capo_marketplace_entitlement_service.types.entitlement_value.serialize_cbor(
-                value["value"]
-            )
-        )
-    if "expiration_date" in value:
-        import capo_marketplace_entitlement_service.types.timestamp
-
-        out["ExpirationDate"] = (
-            capo_marketplace_entitlement_service.types.timestamp.serialize_cbor(
-                value["expiration_date"]
-            )
-        )
-    if "license_arn" in value:
-        out["LicenseArn"] = value["license_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Entitlement:
     out: Entitlement = {}  # type: ignore[typeddict-item]
     if data.get("ProductCode") is not None:

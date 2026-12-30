@@ -43,26 +43,3 @@ def serialize_aws_json_1_1(value: UpdateAutoManagementRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateAutoManagementRequest:
-    out: UpdateAutoManagementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OptInType") is not None:
-        import capo_service_quotas.types.opt_in_type
-
-        out["opt_in_type"] = (
-            capo_service_quotas.types.opt_in_type.deserialize_aws_json_1_1(
-                data["OptInType"]
-            )
-        )
-    if data.get("NotificationArn") is not None:
-        out["notification_arn"] = data["NotificationArn"]
-    if data.get("ExclusionList") is not None:
-        import capo_service_quotas.types.exclusion_list
-
-        out["exclusion_list"] = (
-            capo_service_quotas.types.exclusion_list.deserialize_aws_json_1_1(
-                data["ExclusionList"]
-            )
-        )
-    return out

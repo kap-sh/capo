@@ -31,43 +31,6 @@ class DescribeAuditTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAuditTaskResponse) -> dict:
-    out: dict = {}
-    if "task_status" in value:
-        import capo_iot.types.audit_task_status
-
-        out["taskStatus"] = capo_iot.types.audit_task_status.serialize_json(
-            value["task_status"]
-        )
-    if "task_type" in value:
-        import capo_iot.types.audit_task_type
-
-        out["taskType"] = capo_iot.types.audit_task_type.serialize_json(
-            value["task_type"]
-        )
-    if "task_start_time" in value:
-        import capo_iot.types.timestamp
-
-        out["taskStartTime"] = capo_iot.types.timestamp.serialize_json(
-            value["task_start_time"]
-        )
-    if "task_statistics" in value:
-        import capo_iot.types.task_statistics
-
-        out["taskStatistics"] = capo_iot.types.task_statistics.serialize_json(
-            value["task_statistics"]
-        )
-    if "scheduled_audit_name" in value:
-        out["scheduledAuditName"] = value["scheduled_audit_name"]
-    if "audit_details" in value:
-        import capo_iot.types.audit_details
-
-        out["auditDetails"] = capo_iot.types.audit_details.serialize_json(
-            value["audit_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAuditTaskResponse:
     out: DescribeAuditTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskStatus") is not None:

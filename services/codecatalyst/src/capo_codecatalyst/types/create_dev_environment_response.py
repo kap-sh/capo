@@ -21,16 +21,6 @@ class CreateDevEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDevEnvironmentResponse) -> dict:
-    out: dict = {}
-    out["spaceName"] = value["space_name"]
-    out["projectName"] = value["project_name"]
-    out["id"] = value["id"]
-    if "vpc_connection_name" in value:
-        out["vpcConnectionName"] = value["vpc_connection_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDevEnvironmentResponse:
     out: CreateDevEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceName") is not None:

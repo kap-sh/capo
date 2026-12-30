@@ -17,12 +17,3 @@ class GetReportDefinitionRequest(TypedDict, closed=True):
 def serialize_json(value: GetReportDefinitionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetReportDefinitionRequest:
-    out: GetReportDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("reportId") is not None:
-        out["report_id"] = data["reportId"]
-    else:
-        out["report_id"] = ""
-    return out

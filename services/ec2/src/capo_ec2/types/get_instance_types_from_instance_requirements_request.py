@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.architecture_type_set
     import capo_ec2.types.boolean
@@ -71,49 +69,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
     if "context" in value:
         pairs.append((f"{key_prefix}Context", str(value["context"])))
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> GetInstanceTypesFromInstanceRequirementsRequest:
-    out: GetInstanceTypesFromInstanceRequirementsRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_architecture_types = el.find("ArchitectureType")
-    if child_architecture_types is not None:
-        import capo_ec2.types.architecture_type_set
-
-        out["architecture_types"] = (
-            capo_ec2.types.architecture_type_set.deserialize_ec2_query(
-                child_architecture_types
-            )
-        )
-    child_virtualization_types = el.find("VirtualizationType")
-    if child_virtualization_types is not None:
-        import capo_ec2.types.virtualization_type_set
-
-        out["virtualization_types"] = (
-            capo_ec2.types.virtualization_type_set.deserialize_ec2_query(
-                child_virtualization_types
-            )
-        )
-    child_instance_requirements = el.find("InstanceRequirements")
-    if child_instance_requirements is not None:
-        import capo_ec2.types.instance_requirements_request
-
-        out["instance_requirements"] = (
-            capo_ec2.types.instance_requirements_request.deserialize_ec2_query(
-                child_instance_requirements
-            )
-        )
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_context = el.find("Context")
-    if child_context is not None:
-        out["context"] = str(child_context.text or "")
-    return out

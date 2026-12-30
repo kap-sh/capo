@@ -16,17 +16,6 @@ class CreateSamplingRuleResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSamplingRuleResult) -> dict:
-    out: dict = {}
-    if "sampling_rule_record" in value:
-        import capo_xray.types.sampling_rule_record
-
-        out["SamplingRuleRecord"] = capo_xray.types.sampling_rule_record.serialize_json(
-            value["sampling_rule_record"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSamplingRuleResult:
     out: CreateSamplingRuleResult = {}  # type: ignore[typeddict-item]
     if data.get("SamplingRuleRecord") is not None:

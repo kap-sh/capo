@@ -19,20 +19,6 @@ class ListManagedLoginBrandingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListManagedLoginBrandingsResponse) -> dict:
-    out: dict = {}
-    import capo_cognito_identity_provider.types.managed_login_brandings_description_list_type
-
-    out["ManagedLoginBrandings"] = (
-        capo_cognito_identity_provider.types.managed_login_brandings_description_list_type.serialize_aws_json_1_1(
-            value["managed_login_brandings"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListManagedLoginBrandingsResponse:
     out: ListManagedLoginBrandingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedLoginBrandings") is not None:

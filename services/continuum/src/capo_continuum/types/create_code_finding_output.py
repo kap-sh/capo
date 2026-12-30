@@ -27,22 +27,6 @@ class CreateCodeFindingOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCodeFindingOutput) -> dict:
-    out: dict = {}
-    out["findingId"] = value["finding_id"]
-    out["findingArn"] = value["finding_arn"]
-    out["title"] = value["title"]
-    import capo_continuum.types.finding_status
-
-    out["status"] = capo_continuum.types.finding_status.serialize_json(value["status"])
-    import capo_continuum._protocol.serialize
-
-    out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCodeFindingOutput:
     out: CreateCodeFindingOutput = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:

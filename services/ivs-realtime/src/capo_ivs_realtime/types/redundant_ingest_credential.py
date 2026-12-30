@@ -17,15 +17,6 @@ class RedundantIngestCredential(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedundantIngestCredential) -> dict:
-    out: dict = {}
-    if "participant_id" in value:
-        out["participantId"] = value["participant_id"]
-    if "stream_key" in value:
-        out["streamKey"] = value["stream_key"]
-    return out
-
-
 def deserialize_json(data: dict) -> RedundantIngestCredential:
     out: RedundantIngestCredential = {}  # type: ignore[typeddict-item]
     if data.get("participantId") is not None:

@@ -58,69 +58,6 @@ class DescribeSpaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSpaceResponse) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["DomainId"] = value["domain_id"]
-    if "space_arn" in value:
-        out["SpaceArn"] = value["space_arn"]
-    if "space_name" in value:
-        out["SpaceName"] = value["space_name"]
-    if "home_efs_file_system_uid" in value:
-        out["HomeEfsFileSystemUid"] = value["home_efs_file_system_uid"]
-    if "status" in value:
-        import capo_sagemaker.types.space_status
-
-        out["Status"] = capo_sagemaker.types.space_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.last_modified_time
-
-        out["LastModifiedTime"] = (
-            capo_sagemaker.types.last_modified_time.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.creation_time
-
-        out["CreationTime"] = capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "space_settings" in value:
-        import capo_sagemaker.types.space_settings
-
-        out["SpaceSettings"] = (
-            capo_sagemaker.types.space_settings.serialize_aws_json_1_1(
-                value["space_settings"]
-            )
-        )
-    if "ownership_settings" in value:
-        import capo_sagemaker.types.ownership_settings
-
-        out["OwnershipSettings"] = (
-            capo_sagemaker.types.ownership_settings.serialize_aws_json_1_1(
-                value["ownership_settings"]
-            )
-        )
-    if "space_sharing_settings" in value:
-        import capo_sagemaker.types.space_sharing_settings
-
-        out["SpaceSharingSettings"] = (
-            capo_sagemaker.types.space_sharing_settings.serialize_aws_json_1_1(
-                value["space_sharing_settings"]
-            )
-        )
-    if "space_display_name" in value:
-        out["SpaceDisplayName"] = value["space_display_name"]
-    if "url" in value:
-        out["Url"] = value["url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeSpaceResponse:
     out: DescribeSpaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:

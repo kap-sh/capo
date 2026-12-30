@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteEventSubscriptionMessage) -> dict:
     out: dict = {}
     out["SubscriptionName"] = value["subscription_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteEventSubscriptionMessage:
-    out: DeleteEventSubscriptionMessage = {}  # type: ignore[typeddict-item]
-    if data.get("SubscriptionName") is not None:
-        out["subscription_name"] = data["SubscriptionName"]
-    else:
-        out["subscription_name"] = ""
-    return out

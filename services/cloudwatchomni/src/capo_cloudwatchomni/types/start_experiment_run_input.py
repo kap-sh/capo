@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatchomni.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cloudwatchomni.types.client_token
     import capo_cloudwatchomni.types.control_source
@@ -84,65 +82,6 @@ def serialize_cbor(value: StartExperimentRunInput) -> dict:
         )
     if "description" in value:
         out["description"] = value["description"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> StartExperimentRunInput:
-    out: StartExperimentRunInput = {}  # type: ignore[typeddict-item]
-    if data.get("experimentId") is not None:
-        out["experiment_id"] = data["experimentId"]
-    else:
-        out["experiment_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("rule") is not None:
-        import capo_cloudwatchomni.types.experiment_rule
-
-        out["rule"] = capo_cloudwatchomni.types.experiment_rule.deserialize_cbor(
-            data["rule"]
-        )
-    if data.get("evaluators") is not None:
-        import capo_cloudwatchomni.types.experiment_evaluator_list
-
-        out["evaluators"] = (
-            capo_cloudwatchomni.types.experiment_evaluator_list.deserialize_cbor(
-                data["evaluators"]
-            )
-        )
-    else:
-        out["evaluators"] = []
-    if data.get("target") is not None:
-        import capo_cloudwatchomni.types.target_config
-
-        out["target"] = capo_cloudwatchomni.types.target_config.deserialize_cbor(
-            data["target"]
-        )
-    else:
-        out["target"] = {"$unknown": {"name": ""}}
-    if data.get("dataset") is not None:
-        import capo_cloudwatchomni.types.experiment_run_dataset
-
-        out["dataset"] = (
-            capo_cloudwatchomni.types.experiment_run_dataset.deserialize_cbor(
-                data["dataset"]
-            )
-        )
-    else:
-        raise DeserializationError("StartExperimentRunInput.dataset required")
-    if data.get("control") is not None:
-        import capo_cloudwatchomni.types.control_source
-
-        out["control"] = capo_cloudwatchomni.types.control_source.deserialize_cbor(
-            data["control"]
-        )
-    if data.get("metadata") is not None:
-        import capo_cloudwatchomni.types.run_metadata_map
-
-        out["metadata"] = capo_cloudwatchomni.types.run_metadata_map.deserialize_cbor(
-            data["metadata"]
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
     return out
 
 

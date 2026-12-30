@@ -11,15 +11,6 @@ SecurityProfileTargetMappings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityProfileTargetMappings) -> list:
-    import capo_iot.types.security_profile_target_mapping
-
-    out: list = []
-    for item in value:
-        out.append(capo_iot.types.security_profile_target_mapping.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SecurityProfileTargetMappings:
     import capo_iot.types.security_profile_target_mapping
 

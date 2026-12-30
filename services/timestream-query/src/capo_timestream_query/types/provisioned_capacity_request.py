@@ -31,20 +31,3 @@ def serialize_aws_json_1_0(value: ProvisionedCapacityRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ProvisionedCapacityRequest:
-    out: ProvisionedCapacityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TargetQueryTCU") is not None:
-        out["target_query_tcu"] = data["TargetQueryTCU"]
-    else:
-        out["target_query_tcu"] = 0
-    if data.get("NotificationConfiguration") is not None:
-        import capo_timestream_query.types.account_settings_notification_configuration
-
-        out["notification_configuration"] = (
-            capo_timestream_query.types.account_settings_notification_configuration.deserialize_aws_json_1_0(
-                data["NotificationConfiguration"]
-            )
-        )
-    return out

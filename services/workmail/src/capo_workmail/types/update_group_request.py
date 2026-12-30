@@ -29,18 +29,3 @@ def serialize_aws_json_1_1(value: UpdateGroupRequest) -> dict:
     if "hidden_from_global_address_list" in value:
         out["HiddenFromGlobalAddressList"] = value["hidden_from_global_address_list"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateGroupRequest:
-    out: UpdateGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("GroupId") is not None:
-        out["group_id"] = data["GroupId"]
-    else:
-        out["group_id"] = ""
-    if data.get("HiddenFromGlobalAddressList") is not None:
-        out["hidden_from_global_address_list"] = data["HiddenFromGlobalAddressList"]
-    return out

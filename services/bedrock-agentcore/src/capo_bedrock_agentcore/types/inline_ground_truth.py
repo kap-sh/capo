@@ -53,32 +53,3 @@ def serialize_json(value: InlineGroundTruth) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> InlineGroundTruth:
-    out: InlineGroundTruth = {}  # type: ignore[typeddict-item]
-    if data.get("assertions") is not None:
-        import capo_bedrock_agentcore.types.evaluation_content_list
-
-        out["assertions"] = (
-            capo_bedrock_agentcore.types.evaluation_content_list.deserialize_json(
-                data["assertions"]
-            )
-        )
-    if data.get("expectedTrajectory") is not None:
-        import capo_bedrock_agentcore.types.evaluation_expected_trajectory
-
-        out["expected_trajectory"] = (
-            capo_bedrock_agentcore.types.evaluation_expected_trajectory.deserialize_json(
-                data["expectedTrajectory"]
-            )
-        )
-    if data.get("turns") is not None:
-        import capo_bedrock_agentcore.types.ground_truth_turn_list
-
-        out["turns"] = (
-            capo_bedrock_agentcore.types.ground_truth_turn_list.deserialize_json(
-                data["turns"]
-            )
-        )
-    return out

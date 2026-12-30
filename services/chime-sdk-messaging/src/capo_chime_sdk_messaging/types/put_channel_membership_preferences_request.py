@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_chime_sdk_messaging.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_chime_sdk_messaging.types.channel_membership_preferences
     import capo_chime_sdk_messaging.types.chime_arn
@@ -32,31 +30,6 @@ def serialize_json(value: PutChannelMembershipPreferencesRequest) -> dict:
             value["preferences"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> PutChannelMembershipPreferencesRequest:
-    out: PutChannelMembershipPreferencesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelArn") is not None:
-        out["channel_arn"] = data["ChannelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("MemberArn") is not None:
-        out["member_arn"] = data["MemberArn"]
-    else:
-        out["member_arn"] = ""
-    if data.get("Preferences") is not None:
-        import capo_chime_sdk_messaging.types.channel_membership_preferences
-
-        out["preferences"] = (
-            capo_chime_sdk_messaging.types.channel_membership_preferences.deserialize_json(
-                data["Preferences"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutChannelMembershipPreferencesRequest.preferences required"
-        )
     return out
 
 

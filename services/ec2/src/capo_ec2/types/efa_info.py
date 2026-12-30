@@ -18,16 +18,6 @@ class EfaInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: EfaInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "maximum_efa_interfaces" in value:
-        pairs.append(
-            (f"{key_prefix}MaximumEfaInterfaces", str(value["maximum_efa_interfaces"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> EfaInfo:
     out: EfaInfo = {}  # type: ignore[typeddict-item]
     child_maximum_efa_interfaces = el.find("maximumEfaInterfaces")

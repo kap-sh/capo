@@ -25,35 +25,6 @@ class Occurrences(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Occurrences) -> dict:
-    out: dict = {}
-    if "cells" in value:
-        import capo_macie2.types.cells
-
-        out["cells"] = capo_macie2.types.cells.serialize_json(value["cells"])
-    if "line_ranges" in value:
-        import capo_macie2.types.ranges
-
-        out["lineRanges"] = capo_macie2.types.ranges.serialize_json(
-            value["line_ranges"]
-        )
-    if "offset_ranges" in value:
-        import capo_macie2.types.ranges
-
-        out["offsetRanges"] = capo_macie2.types.ranges.serialize_json(
-            value["offset_ranges"]
-        )
-    if "pages" in value:
-        import capo_macie2.types.pages
-
-        out["pages"] = capo_macie2.types.pages.serialize_json(value["pages"])
-    if "records" in value:
-        import capo_macie2.types.records
-
-        out["records"] = capo_macie2.types.records.serialize_json(value["records"])
-    return out
-
-
 def deserialize_json(data: dict) -> Occurrences:
     out: Occurrences = {}  # type: ignore[typeddict-item]
     if data.get("cells") is not None:

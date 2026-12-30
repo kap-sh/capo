@@ -19,21 +19,6 @@ class GetCommentsForPullRequestOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCommentsForPullRequestOutput) -> dict:
-    out: dict = {}
-    if "comments_for_pull_request_data" in value:
-        import capo_codecommit.types.comments_for_pull_request_data
-
-        out["commentsForPullRequestData"] = (
-            capo_codecommit.types.comments_for_pull_request_data.serialize_aws_json_1_1(
-                value["comments_for_pull_request_data"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCommentsForPullRequestOutput:
     out: GetCommentsForPullRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("commentsForPullRequestData") is not None:

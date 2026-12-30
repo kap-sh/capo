@@ -42,36 +42,3 @@ def serialize_json(value: CreateDimensionRequest) -> dict:
         out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
     out["clientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateDimensionRequest:
-    out: CreateDimensionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("type") is not None:
-        import capo_iot.types.dimension_type
-
-        out["type"] = capo_iot.types.dimension_type.deserialize_json(data["type"])
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_iot.types.dimension_type.DimensionType", "")
-    if data.get("stringValues") is not None:
-        import capo_iot.types.dimension_string_values
-
-        out["string_values"] = capo_iot.types.dimension_string_values.deserialize_json(
-            data["stringValues"]
-        )
-    else:
-        out["string_values"] = []
-    if data.get("tags") is not None:
-        import capo_iot.types.tag_list
-
-        out["tags"] = capo_iot.types.tag_list.deserialize_json(data["tags"])
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    else:
-        out["client_request_token"] = ""
-    return out

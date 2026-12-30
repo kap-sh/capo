@@ -33,30 +33,3 @@ def serialize_json(value: BatchGetServiceLevelObjectiveBudgetReportInput) -> dic
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetServiceLevelObjectiveBudgetReportInput:
-    out: BatchGetServiceLevelObjectiveBudgetReportInput = {}  # type: ignore[typeddict-item]
-    if data.get("Timestamp") is not None:
-        import capo_application_signals.types._prelude.timestamp
-
-        out["timestamp"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
-                data["Timestamp"]
-            )
-        )
-    else:
-        import datetime
-
-        out["timestamp"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("SloIds") is not None:
-        import capo_application_signals.types.service_level_objective_ids
-
-        out["slo_ids"] = (
-            capo_application_signals.types.service_level_objective_ids.deserialize_json(
-                data["SloIds"]
-            )
-        )
-    else:
-        out["slo_ids"] = []
-    return out

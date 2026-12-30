@@ -16,14 +16,3 @@ def serialize_json(value: Messages) -> list:
     for item in value:
         out.append(capo_iot_events_data.types.message.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> Messages:
-    import capo_iot_events_data.types.message
-
-    out: Messages = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_iot_events_data.types.message.deserialize_json(item))
-    return out

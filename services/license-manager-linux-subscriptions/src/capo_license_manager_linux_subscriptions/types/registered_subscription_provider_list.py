@@ -11,19 +11,6 @@ RegisteredSubscriptionProviderList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredSubscriptionProviderList) -> list:
-    import capo_license_manager_linux_subscriptions.types.registered_subscription_provider
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_license_manager_linux_subscriptions.types.registered_subscription_provider.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> RegisteredSubscriptionProviderList:
     import capo_license_manager_linux_subscriptions.types.registered_subscription_provider
 

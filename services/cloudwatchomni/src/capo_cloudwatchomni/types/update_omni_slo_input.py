@@ -61,38 +61,3 @@ def serialize_cbor(value: UpdateOmniSloInput) -> dict:
             value["objective"]
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> UpdateOmniSloInput:
-    out: UpdateOmniSloInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("sloId") is not None:
-        out["slo_id"] = data["sloId"]
-    else:
-        out["slo_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("serviceAttributes") is not None:
-        import capo_cloudwatchomni.types.slo_service_attributes
-
-        out["service_attributes"] = (
-            capo_cloudwatchomni.types.slo_service_attributes.deserialize_cbor(
-                data["serviceAttributes"]
-            )
-        )
-    if data.get("sli") is not None:
-        import capo_cloudwatchomni.types.sli
-
-        out["sli"] = capo_cloudwatchomni.types.sli.deserialize_cbor(data["sli"])
-    if data.get("objective") is not None:
-        import capo_cloudwatchomni.types.slo_objective
-
-        out["objective"] = capo_cloudwatchomni.types.slo_objective.deserialize_cbor(
-            data["objective"]
-        )
-    return out

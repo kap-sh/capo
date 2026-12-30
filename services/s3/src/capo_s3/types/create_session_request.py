@@ -39,16 +39,6 @@ def serialize_xml(value: CreateSessionRequest, parent: Element, tag: str) -> Non
     SubElement(parent, tag)
 
 
-def deserialize_xml(el: Element) -> CreateSessionRequest:
-    out: CreateSessionRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    return out
-
-
 def redact_sensitive(value: CreateSessionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ssekms_key_id" in value:

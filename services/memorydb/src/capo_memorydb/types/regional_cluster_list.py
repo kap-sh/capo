@@ -11,15 +11,6 @@ RegionalClusterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegionalClusterList) -> list:
-    import capo_memorydb.types.regional_cluster
-
-    out: list = []
-    for item in value:
-        out.append(capo_memorydb.types.regional_cluster.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> RegionalClusterList:
     import capo_memorydb.types.regional_cluster
 
@@ -32,15 +23,6 @@ def deserialize_aws_json_1_1(data: list) -> RegionalClusterList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegionalClusterList) -> list:
-    import capo_memorydb.types.regional_cluster
-
-    out: list = []
-    for item in value:
-        out.append(capo_memorydb.types.regional_cluster.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> RegionalClusterList:
     import capo_memorydb.types.regional_cluster
 

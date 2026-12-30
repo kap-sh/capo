@@ -19,14 +19,6 @@ class S3ConnectionDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: S3ConnectionDetails) -> dict:
-    out: dict = {}
-    out["sourceUri"] = value["source_uri"]
-    if "expected_bucket_owner" in value:
-        out["expectedBucketOwner"] = value["expected_bucket_owner"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> S3ConnectionDetails:
     out: S3ConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("sourceUri") is not None:

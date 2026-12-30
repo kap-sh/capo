@@ -27,39 +27,6 @@ class DescribeAffectedAccountsForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeAffectedAccountsForOrganizationResponse,
-) -> dict:
-    out: dict = {}
-    if "affected_accounts" in value:
-        import capo_health.types.affected_accounts_list
-
-        out["affectedAccounts"] = (
-            capo_health.types.affected_accounts_list.serialize_aws_json_1_1(
-                value["affected_accounts"]
-            )
-        )
-    if "affected_account_entities" in value:
-        import capo_health.types.affected_account_entity_list
-
-        out["affectedAccountEntities"] = (
-            capo_health.types.affected_account_entity_list.serialize_aws_json_1_1(
-                value["affected_account_entities"]
-            )
-        )
-    if "event_scope_code" in value:
-        import capo_health.types.event_scope_code
-
-        out["eventScopeCode"] = (
-            capo_health.types.event_scope_code.serialize_aws_json_1_1(
-                value["event_scope_code"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeAffectedAccountsForOrganizationResponse:
@@ -94,35 +61,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAffectedAccountsForOrganizationResponse) -> dict:
-    out: dict = {}
-    if "affected_accounts" in value:
-        import capo_health.types.affected_accounts_list
-
-        out["affectedAccounts"] = (
-            capo_health.types.affected_accounts_list.serialize_cbor(
-                value["affected_accounts"]
-            )
-        )
-    if "affected_account_entities" in value:
-        import capo_health.types.affected_account_entity_list
-
-        out["affectedAccountEntities"] = (
-            capo_health.types.affected_account_entity_list.serialize_cbor(
-                value["affected_account_entities"]
-            )
-        )
-    if "event_scope_code" in value:
-        import capo_health.types.event_scope_code
-
-        out["eventScopeCode"] = capo_health.types.event_scope_code.serialize_cbor(
-            value["event_scope_code"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeAffectedAccountsForOrganizationResponse:
     out: DescribeAffectedAccountsForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("affectedAccounts") is not None:

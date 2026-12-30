@@ -32,34 +32,6 @@ class IpamPrefixListResolverRule(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamPrefixListResolverRule, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "rule_type" in value:
-        import capo_ec2.types.ipam_prefix_list_resolver_rule_type
-
-        capo_ec2.types.ipam_prefix_list_resolver_rule_type.serialize_ec2_query(
-            value["rule_type"], pairs, f"{key_prefix}RuleType"
-        )
-    if "static_cidr" in value:
-        pairs.append((f"{key_prefix}StaticCidr", str(value["static_cidr"])))
-    if "ipam_scope_id" in value:
-        pairs.append((f"{key_prefix}IpamScopeId", str(value["ipam_scope_id"])))
-    if "resource_type" in value:
-        import capo_ec2.types.ipam_resource_type
-
-        capo_ec2.types.ipam_resource_type.serialize_ec2_query(
-            value["resource_type"], pairs, f"{key_prefix}ResourceType"
-        )
-    if "conditions" in value:
-        import capo_ec2.types.ipam_prefix_list_resolver_rule_condition_set
-
-        capo_ec2.types.ipam_prefix_list_resolver_rule_condition_set.serialize_ec2_query(
-            value["conditions"], pairs, f"{key_prefix}ConditionSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> IpamPrefixListResolverRule:
     out: IpamPrefixListResolverRule = {}  # type: ignore[typeddict-item]
     child_rule_type = el.find("ruleType")

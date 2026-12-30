@@ -17,23 +17,6 @@ class DeleteMessageBatchResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteMessageBatchResult) -> dict:
-    out: dict = {}
-    import capo_sqs.types.delete_message_batch_result_entry_list
-
-    out["Successful"] = (
-        capo_sqs.types.delete_message_batch_result_entry_list.serialize_aws_json_1_0(
-            value["successful"]
-        )
-    )
-    import capo_sqs.types.batch_result_error_entry_list
-
-    out["Failed"] = capo_sqs.types.batch_result_error_entry_list.serialize_aws_json_1_0(
-        value["failed"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteMessageBatchResult:
     out: DeleteMessageBatchResult = {}  # type: ignore[typeddict-item]
     if data.get("Successful") is not None:

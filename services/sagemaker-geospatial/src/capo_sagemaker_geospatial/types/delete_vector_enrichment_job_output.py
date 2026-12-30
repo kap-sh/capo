@@ -8,11 +8,6 @@ class DeleteVectorEnrichmentJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVectorEnrichmentJobOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteVectorEnrichmentJobOutput:
     out: DeleteVectorEnrichmentJobOutput = {}  # type: ignore[typeddict-item]
     return out

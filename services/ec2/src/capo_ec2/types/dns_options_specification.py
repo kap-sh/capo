@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.dns_record_ip_type
@@ -60,36 +58,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}PrivateDnsSpecifiedDomain",
         )
-
-
-def deserialize_ec2_query(el: Element) -> DnsOptionsSpecification:
-    out: DnsOptionsSpecification = {}  # type: ignore[typeddict-item]
-    child_dns_record_ip_type = el.find("DnsRecordIpType")
-    if child_dns_record_ip_type is not None:
-        import capo_ec2.types.dns_record_ip_type
-
-        out["dns_record_ip_type"] = (
-            capo_ec2.types.dns_record_ip_type.deserialize_ec2_query(
-                child_dns_record_ip_type
-            )
-        )
-    child_private_dns_only_for_inbound_resolver_endpoint = el.find(
-        "PrivateDnsOnlyForInboundResolverEndpoint"
-    )
-    if child_private_dns_only_for_inbound_resolver_endpoint is not None:
-        out["private_dns_only_for_inbound_resolver_endpoint"] = (
-            child_private_dns_only_for_inbound_resolver_endpoint.text or ""
-        ).lower() == "true"
-    child_private_dns_preference = el.find("PrivateDnsPreference")
-    if child_private_dns_preference is not None:
-        out["private_dns_preference"] = str(child_private_dns_preference.text or "")
-    child_private_dns_specified_domains = el.find("PrivateDnsSpecifiedDomain")
-    if child_private_dns_specified_domains is not None:
-        import capo_ec2.types.private_dns_specified_domain_set
-
-        out["private_dns_specified_domains"] = (
-            capo_ec2.types.private_dns_specified_domain_set.deserialize_ec2_query(
-                child_private_dns_specified_domains
-            )
-        )
-    return out

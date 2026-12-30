@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.flex_cost_allocation_policy_id
@@ -42,25 +40,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> GetNetworkingFlexCostAllocationPolicyVersionsRequest:
-    out: GetNetworkingFlexCostAllocationPolicyVersionsRequest = {}  # type: ignore[typeddict-item]
-    child_fca_policy_id = el.find("FcaPolicyId")
-    if child_fca_policy_id is not None:
-        out["fca_policy_id"] = str(child_fca_policy_id.text or "")
-    child_versions_to_include = el.find("VersionsToInclude")
-    if child_versions_to_include is not None:
-        import capo_ec2.types.flex_cost_allocation_versions_to_include_list
-
-        out["versions_to_include"] = (
-            capo_ec2.types.flex_cost_allocation_versions_to_include_list.deserialize_ec2_query(
-                child_versions_to_include
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

@@ -16,19 +16,6 @@ class StartUserImportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartUserImportJobResponse) -> dict:
-    out: dict = {}
-    if "user_import_job" in value:
-        import capo_cognito_identity_provider.types.user_import_job_type
-
-        out["UserImportJob"] = (
-            capo_cognito_identity_provider.types.user_import_job_type.serialize_aws_json_1_1(
-                value["user_import_job"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartUserImportJobResponse:
     out: StartUserImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserImportJob") is not None:

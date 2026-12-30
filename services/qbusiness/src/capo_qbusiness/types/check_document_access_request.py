@@ -29,26 +29,3 @@ class CheckDocumentAccessRequest(TypedDict, closed=True):
 def serialize_json(value: CheckDocumentAccessRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CheckDocumentAccessRequest:
-    out: CheckDocumentAccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("indexId") is not None:
-        out["index_id"] = data["indexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    else:
-        out["user_id"] = ""
-    if data.get("documentId") is not None:
-        out["document_id"] = data["documentId"]
-    else:
-        out["document_id"] = ""
-    if data.get("dataSourceId") is not None:
-        out["data_source_id"] = data["dataSourceId"]
-    return out

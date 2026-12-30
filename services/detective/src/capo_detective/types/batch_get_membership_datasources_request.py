@@ -22,16 +22,3 @@ def serialize_json(value: BatchGetMembershipDatasourcesRequest) -> dict:
         value["graph_arns"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetMembershipDatasourcesRequest:
-    out: BatchGetMembershipDatasourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GraphArns") is not None:
-        import capo_detective.types.graph_arn_list
-
-        out["graph_arns"] = capo_detective.types.graph_arn_list.deserialize_json(
-            data["GraphArns"]
-        )
-    else:
-        out["graph_arns"] = []
-    return out

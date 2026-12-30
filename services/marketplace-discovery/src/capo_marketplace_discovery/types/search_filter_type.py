@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.marketplacediscovery#SearchFilterType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SearchFilterType: TypeAlias = Literal[
     "MIN_AVERAGE_CUSTOMER_RATING",
@@ -25,7 +25,3 @@ SearchFilterType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SearchFilterType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SearchFilterType:
-    return cast(SearchFilterType, data)

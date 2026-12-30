@@ -17,12 +17,3 @@ class GetAsyncInvokeRequest(TypedDict, closed=True):
 def serialize_json(value: GetAsyncInvokeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAsyncInvokeRequest:
-    out: GetAsyncInvokeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("invocationArn") is not None:
-        out["invocation_arn"] = data["invocationArn"]
-    else:
-        out["invocation_arn"] = ""
-    return out

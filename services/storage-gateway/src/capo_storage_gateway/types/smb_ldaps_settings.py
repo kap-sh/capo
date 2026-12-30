@@ -19,27 +19,6 @@ class SMBLdapsSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SMBLdapsSettings) -> dict:
-    out: dict = {}
-    if "transport" in value:
-        import capo_storage_gateway.types.ldap_transport
-
-        out["Transport"] = (
-            capo_storage_gateway.types.ldap_transport.serialize_aws_json_1_1(
-                value["transport"]
-            )
-        )
-    if "certificates" in value:
-        import capo_storage_gateway.types.smb_ldaps_certificate_info_list
-
-        out["Certificates"] = (
-            capo_storage_gateway.types.smb_ldaps_certificate_info_list.serialize_aws_json_1_1(
-                value["certificates"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SMBLdapsSettings:
     out: SMBLdapsSettings = {}  # type: ignore[typeddict-item]
     if data.get("Transport") is not None:

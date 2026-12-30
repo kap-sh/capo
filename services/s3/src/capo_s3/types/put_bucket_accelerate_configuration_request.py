@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 from capo_s3._protocol.xml import Element, SubElement
-from capo_s3.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3.types.accelerate_configuration
@@ -39,26 +38,3 @@ def serialize_xml(
     capo_s3.types.accelerate_configuration.serialize_xml(
         value["accelerate_configuration"], el, "AccelerateConfiguration"
     )
-
-
-def deserialize_xml(el: Element) -> PutBucketAccelerateConfigurationRequest:
-    out: PutBucketAccelerateConfigurationRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_accelerate_configuration = el.find("AccelerateConfiguration")
-    if child_accelerate_configuration is not None:
-        import capo_s3.types.accelerate_configuration
-
-        out["accelerate_configuration"] = (
-            capo_s3.types.accelerate_configuration.deserialize_xml(
-                child_accelerate_configuration
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutBucketAccelerateConfigurationRequest.accelerate_configuration required"
-        )
-    return out

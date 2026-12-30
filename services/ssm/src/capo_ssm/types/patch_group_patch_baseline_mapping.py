@@ -19,21 +19,6 @@ class PatchGroupPatchBaselineMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PatchGroupPatchBaselineMapping) -> dict:
-    out: dict = {}
-    if "patch_group" in value:
-        out["PatchGroup"] = value["patch_group"]
-    if "baseline_identity" in value:
-        import capo_ssm.types.patch_baseline_identity
-
-        out["BaselineIdentity"] = (
-            capo_ssm.types.patch_baseline_identity.serialize_aws_json_1_1(
-                value["baseline_identity"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PatchGroupPatchBaselineMapping:
     out: PatchGroupPatchBaselineMapping = {}  # type: ignore[typeddict-item]
     if data.get("PatchGroup") is not None:

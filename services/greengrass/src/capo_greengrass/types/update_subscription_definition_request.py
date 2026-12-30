@@ -21,14 +21,3 @@ def serialize_json(value: UpdateSubscriptionDefinitionRequest) -> dict:
     if "name" in value:
         out["Name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSubscriptionDefinitionRequest:
-    out: UpdateSubscriptionDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("SubscriptionDefinitionId") is not None:
-        out["subscription_definition_id"] = data["SubscriptionDefinitionId"]
-    else:
-        out["subscription_definition_id"] = ""
-    return out

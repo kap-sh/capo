@@ -63,36 +63,3 @@ def serialize_json(value: RestoreGraphFromSnapshotInput) -> dict:
     if "public_connectivity" in value:
         out["publicConnectivity"] = value["public_connectivity"]
     return out
-
-
-def deserialize_json(data: dict) -> RestoreGraphFromSnapshotInput:
-    out: RestoreGraphFromSnapshotInput = {}  # type: ignore[typeddict-item]
-    if data.get("snapshotIdentifier") is not None:
-        out["snapshot_identifier"] = data["snapshotIdentifier"]
-    else:
-        out["snapshot_identifier"] = ""
-    if data.get("graphName") is not None:
-        out["graph_name"] = data["graphName"]
-    else:
-        out["graph_name"] = ""
-    if data.get("provisionedMemory") is not None:
-        out["provisioned_memory"] = data["provisionedMemory"]
-    if data.get("computeConfiguration") is not None:
-        import capo_neptune_graph.types.compute_configuration
-
-        out["compute_configuration"] = (
-            capo_neptune_graph.types.compute_configuration.deserialize_json(
-                data["computeConfiguration"]
-            )
-        )
-    if data.get("deletionProtection") is not None:
-        out["deletion_protection"] = data["deletionProtection"]
-    if data.get("tags") is not None:
-        import capo_neptune_graph.types.tag_map
-
-        out["tags"] = capo_neptune_graph.types.tag_map.deserialize_json(data["tags"])
-    if data.get("replicaCount") is not None:
-        out["replica_count"] = data["replicaCount"]
-    if data.get("publicConnectivity") is not None:
-        out["public_connectivity"] = data["publicConnectivity"]
-    return out

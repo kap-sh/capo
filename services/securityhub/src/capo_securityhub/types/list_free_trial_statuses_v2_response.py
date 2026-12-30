@@ -19,21 +19,6 @@ class ListFreeTrialStatusesV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFreeTrialStatusesV2Response) -> dict:
-    out: dict = {}
-    if "account_free_trial_statuses" in value:
-        import capo_securityhub.types.account_free_trial_status_list
-
-        out["AccountFreeTrialStatuses"] = (
-            capo_securityhub.types.account_free_trial_status_list.serialize_json(
-                value["account_free_trial_statuses"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFreeTrialStatusesV2Response:
     out: ListFreeTrialStatusesV2Response = {}  # type: ignore[typeddict-item]
     if data.get("AccountFreeTrialStatuses") is not None:

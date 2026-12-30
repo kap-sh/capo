@@ -49,55 +49,6 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Recommendation) -> dict:
-    out: dict = {}
-    out["agentSpaceArn"] = value["agent_space_arn"]
-    out["recommendationId"] = value["recommendation_id"]
-    out["taskId"] = value["task_id"]
-    if "goal_id" in value:
-        out["goalId"] = value["goal_id"]
-    out["title"] = value["title"]
-    import capo_devops_agent.types.recommendation_content
-
-    out["content"] = capo_devops_agent.types.recommendation_content.serialize_json(
-        value["content"]
-    )
-    import capo_devops_agent.types.recommendation_status
-
-    out["status"] = capo_devops_agent.types.recommendation_status.serialize_json(
-        value["status"]
-    )
-    import capo_devops_agent.types.recommendation_priority
-
-    out["priority"] = capo_devops_agent.types.recommendation_priority.serialize_json(
-        value["priority"]
-    )
-    if "goal_version" in value:
-        out["goalVersion"] = value["goal_version"]
-    if "additional_context" in value:
-        out["additionalContext"] = value["additional_context"]
-    if "rank_position" in value:
-        out["rankPosition"] = value["rank_position"]
-    if "ranked_at" in value:
-        import capo_devops_agent.types.back_log_timestamp
-
-        out["rankedAt"] = capo_devops_agent.types.back_log_timestamp.serialize_json(
-            value["ranked_at"]
-        )
-    import capo_devops_agent.types.back_log_timestamp
-
-    out["createdAt"] = capo_devops_agent.types.back_log_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_devops_agent.types.back_log_timestamp
-
-    out["updatedAt"] = capo_devops_agent.types.back_log_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    out["version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceArn") is not None:

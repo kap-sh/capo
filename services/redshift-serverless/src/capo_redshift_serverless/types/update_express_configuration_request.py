@@ -44,26 +44,3 @@ def serialize_aws_json_1_1(value: UpdateExpressConfigurationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateExpressConfigurationRequest:
-    out: UpdateExpressConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configParameters") is not None:
-        import capo_redshift_serverless.types.config_parameter_list
-
-        out["config_parameters"] = (
-            capo_redshift_serverless.types.config_parameter_list.deserialize_aws_json_1_1(
-                data["configParameters"]
-            )
-        )
-    if data.get("maxCapacity") is not None:
-        out["max_capacity"] = data["maxCapacity"]
-    if data.get("loggingConfiguration") is not None:
-        import capo_redshift_serverless.types.logging_configuration
-
-        out["logging_configuration"] = (
-            capo_redshift_serverless.types.logging_configuration.deserialize_aws_json_1_1(
-                data["loggingConfiguration"]
-            )
-        )
-    return out

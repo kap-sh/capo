@@ -11,15 +11,6 @@ MountTargetDescriptions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MountTargetDescriptions) -> list:
-    import capo_efs.types.mount_target_description
-
-    out: list = []
-    for item in value:
-        out.append(capo_efs.types.mount_target_description.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> MountTargetDescriptions:
     import capo_efs.types.mount_target_description
 

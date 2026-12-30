@@ -47,30 +47,3 @@ def serialize_json(value: CreateConnectionRequest) -> dict:
 
         out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateConnectionRequest:
-    out: CreateConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GlobalNetworkId") is not None:
-        out["global_network_id"] = data["GlobalNetworkId"]
-    else:
-        out["global_network_id"] = ""
-    if data.get("DeviceId") is not None:
-        out["device_id"] = data["DeviceId"]
-    else:
-        out["device_id"] = ""
-    if data.get("ConnectedDeviceId") is not None:
-        out["connected_device_id"] = data["ConnectedDeviceId"]
-    else:
-        out["connected_device_id"] = ""
-    if data.get("LinkId") is not None:
-        out["link_id"] = data["LinkId"]
-    if data.get("ConnectedLinkId") is not None:
-        out["connected_link_id"] = data["ConnectedLinkId"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_networkmanager.types.tag_list
-
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
-    return out

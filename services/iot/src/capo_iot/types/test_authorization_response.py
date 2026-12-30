@@ -14,17 +14,6 @@ class TestAuthorizationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestAuthorizationResponse) -> dict:
-    out: dict = {}
-    if "auth_results" in value:
-        import capo_iot.types.auth_results
-
-        out["authResults"] = capo_iot.types.auth_results.serialize_json(
-            value["auth_results"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TestAuthorizationResponse:
     out: TestAuthorizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("authResults") is not None:

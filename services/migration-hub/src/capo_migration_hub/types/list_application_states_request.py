@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: ListApplicationStatesRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListApplicationStatesRequest:
-    out: ListApplicationStatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationIds") is not None:
-        import capo_migration_hub.types.application_ids
-
-        out["application_ids"] = (
-            capo_migration_hub.types.application_ids.deserialize_aws_json_1_1(
-                data["ApplicationIds"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

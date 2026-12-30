@@ -58,47 +58,6 @@ class ServiceNetworkVpcAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNetworkVpcAssociationSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "created_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "service_network_id" in value:
-        out["serviceNetworkId"] = value["service_network_id"]
-    if "service_network_name" in value:
-        out["serviceNetworkName"] = value["service_network_name"]
-    if "service_network_arn" in value:
-        out["serviceNetworkArn"] = value["service_network_arn"]
-    if "private_dns_enabled" in value:
-        out["privateDnsEnabled"] = value["private_dns_enabled"]
-    if "dns_options" in value:
-        import capo_vpc_lattice.types.dns_options
-
-        out["dnsOptions"] = capo_vpc_lattice.types.dns_options.serialize_json(
-            value["dns_options"]
-        )
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "last_updated_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["lastUpdatedAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceNetworkVpcAssociationSummary:
     out: ServiceNetworkVpcAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

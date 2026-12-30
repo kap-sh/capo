@@ -24,21 +24,6 @@ class HumanTaskUiSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HumanTaskUiSummary) -> dict:
-    out: dict = {}
-    if "human_task_ui_name" in value:
-        out["HumanTaskUiName"] = value["human_task_ui_name"]
-    if "human_task_ui_arn" in value:
-        out["HumanTaskUiArn"] = value["human_task_ui_arn"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> HumanTaskUiSummary:
     out: HumanTaskUiSummary = {}  # type: ignore[typeddict-item]
     if data.get("HumanTaskUiName") is not None:

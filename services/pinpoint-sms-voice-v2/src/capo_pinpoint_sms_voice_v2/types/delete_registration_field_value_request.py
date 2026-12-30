@@ -24,16 +24,3 @@ def serialize_aws_json_1_0(value: DeleteRegistrationFieldValueRequest) -> dict:
     out["RegistrationId"] = value["registration_id"]
     out["FieldPath"] = value["field_path"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteRegistrationFieldValueRequest:
-    out: DeleteRegistrationFieldValueRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RegistrationId") is not None:
-        out["registration_id"] = data["RegistrationId"]
-    else:
-        out["registration_id"] = ""
-    if data.get("FieldPath") is not None:
-        out["field_path"] = data["FieldPath"]
-    else:
-        out["field_path"] = ""
-    return out

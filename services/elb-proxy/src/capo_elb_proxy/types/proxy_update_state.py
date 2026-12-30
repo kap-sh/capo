@@ -22,33 +22,6 @@ class ProxyUpdateState(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxyUpdateState) -> dict:
-    out: dict = {}
-    import capo_elb_proxy.types.proxy_update_validation_status
-
-    out["validationStatus"] = (
-        capo_elb_proxy.types.proxy_update_validation_status.serialize_cbor(
-            value["validation_status"]
-        )
-    )
-    import capo_elb_proxy.types.proxy_update_propagation_status
-
-    out["propagationStatus"] = (
-        capo_elb_proxy.types.proxy_update_propagation_status.serialize_cbor(
-            value["propagation_status"]
-        )
-    )
-    if "reasons" in value:
-        import capo_elb_proxy.types.proxy_update_state_reason_list
-
-        out["reasons"] = (
-            capo_elb_proxy.types.proxy_update_state_reason_list.serialize_cbor(
-                value["reasons"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProxyUpdateState:
     out: ProxyUpdateState = {}  # type: ignore[typeddict-item]
     if data.get("validationStatus") is not None:

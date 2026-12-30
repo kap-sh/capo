@@ -25,29 +25,6 @@ class RouteVehicleAfterTravelStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteVehicleAfterTravelStep) -> dict:
-    out: dict = {}
-    if "charge_step_details" in value:
-        import capo_geo_routes.types.route_charge_step_details
-
-        out["ChargeStepDetails"] = (
-            capo_geo_routes.types.route_charge_step_details.serialize_json(
-                value["charge_step_details"]
-            )
-        )
-    out["Duration"] = value["duration"]
-    if "instruction" in value:
-        out["Instruction"] = value["instruction"]
-    import capo_geo_routes.types.route_vehicle_after_travel_step_type
-
-    out["Type"] = (
-        capo_geo_routes.types.route_vehicle_after_travel_step_type.serialize_json(
-            value["type"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteVehicleAfterTravelStep:
     out: RouteVehicleAfterTravelStep = {}  # type: ignore[typeddict-item]
     if data.get("ChargeStepDetails") is not None:

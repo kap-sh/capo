@@ -17,12 +17,3 @@ class GetSolNetworkInstanceInput(TypedDict, closed=True):
 def serialize_json(value: GetSolNetworkInstanceInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSolNetworkInstanceInput:
-    out: GetSolNetworkInstanceInput = {}  # type: ignore[typeddict-item]
-    if data.get("nsInstanceId") is not None:
-        out["ns_instance_id"] = data["nsInstanceId"]
-    else:
-        out["ns_instance_id"] = ""
-    return out

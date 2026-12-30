@@ -44,24 +44,3 @@ def serialize_json(value: LteNetworkMeasurements) -> dict:
             else value["rsrq"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> LteNetworkMeasurements:
-    out: LteNetworkMeasurements = {}  # type: ignore[typeddict-item]
-    if data.get("Earfcn") is not None:
-        out["earfcn"] = data["Earfcn"]
-    else:
-        out["earfcn"] = 0
-    if data.get("CellId") is not None:
-        out["cell_id"] = data["CellId"]
-    else:
-        out["cell_id"] = 0
-    if data.get("Pci") is not None:
-        out["pci"] = data["Pci"]
-    else:
-        out["pci"] = 0
-    if data.get("Rsrp") is not None:
-        out["rsrp"] = data["Rsrp"]
-    if data.get("Rsrq") is not None:
-        out["rsrq"] = float(data["Rsrq"])
-    return out

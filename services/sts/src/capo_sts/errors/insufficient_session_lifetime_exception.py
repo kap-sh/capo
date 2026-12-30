@@ -19,16 +19,6 @@ class InsufficientSessionLifetimeException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: InsufficientSessionLifetimeException_,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "message" in value:
-        pairs.append((f"{key_prefix}message", str(value["message"])))
-
-
 def deserialize_query(el: Element) -> InsufficientSessionLifetimeException_:
     out: InsufficientSessionLifetimeException_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")

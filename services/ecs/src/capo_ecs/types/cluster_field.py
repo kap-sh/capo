@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ecs#ClusterField``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ClusterField: TypeAlias = Literal[
     "ATTACHMENTS",
@@ -14,7 +14,3 @@ ClusterField: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ClusterField) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ClusterField:
-    return cast(ClusterField, data)

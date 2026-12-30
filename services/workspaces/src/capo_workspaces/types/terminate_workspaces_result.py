@@ -16,19 +16,6 @@ class TerminateWorkspacesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TerminateWorkspacesResult) -> dict:
-    out: dict = {}
-    if "failed_requests" in value:
-        import capo_workspaces.types.failed_terminate_workspace_requests
-
-        out["FailedRequests"] = (
-            capo_workspaces.types.failed_terminate_workspace_requests.serialize_aws_json_1_1(
-                value["failed_requests"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TerminateWorkspacesResult:
     out: TerminateWorkspacesResult = {}  # type: ignore[typeddict-item]
     if data.get("FailedRequests") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> TerminateWorkspacesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TerminateWorkspacesResult) -> dict:
-    out: dict = {}
-    if "failed_requests" in value:
-        import capo_workspaces.types.failed_terminate_workspace_requests
-
-        out["FailedRequests"] = (
-            capo_workspaces.types.failed_terminate_workspace_requests.serialize_cbor(
-                value["failed_requests"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TerminateWorkspacesResult:
     out: TerminateWorkspacesResult = {}  # type: ignore[typeddict-item]
     if data.get("FailedRequests") is not None:

@@ -34,37 +34,6 @@ class CreateCapabilityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateCapabilityResponse) -> dict:
-    out: dict = {}
-    out["capabilityId"] = value["capability_id"]
-    out["capabilityArn"] = value["capability_arn"]
-    out["name"] = value["name"]
-    import capo_b2bi.types.capability_type
-
-    out["type"] = capo_b2bi.types.capability_type.serialize_aws_json_1_0(value["type"])
-    import capo_b2bi.types.capability_configuration
-
-    out["configuration"] = (
-        capo_b2bi.types.capability_configuration.serialize_aws_json_1_0(
-            value["configuration"]
-        )
-    )
-    if "instructions_documents" in value:
-        import capo_b2bi.types.instructions_documents
-
-        out["instructionsDocuments"] = (
-            capo_b2bi.types.instructions_documents.serialize_aws_json_1_0(
-                value["instructions_documents"]
-            )
-        )
-    import capo_b2bi.types.created_date
-
-    out["createdAt"] = capo_b2bi.types.created_date.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateCapabilityResponse:
     out: CreateCapabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("capabilityId") is not None:

@@ -20,15 +20,6 @@ class CreateNetworkOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNetworkOutput) -> dict:
-    out: dict = {}
-    if "network_id" in value:
-        out["NetworkId"] = value["network_id"]
-    if "member_id" in value:
-        out["MemberId"] = value["member_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateNetworkOutput:
     out: CreateNetworkOutput = {}  # type: ignore[typeddict-item]
     if data.get("NetworkId") is not None:

@@ -19,20 +19,6 @@ class BuyerAgreementApprovalPlanLevel(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BuyerAgreementApprovalPlanLevel) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    import capo_marketplace_agreement.types.buyer_agreement_approval_plan_groups
-
-    out["groups"] = (
-        capo_marketplace_agreement.types.buyer_agreement_approval_plan_groups.serialize_aws_json_1_0(
-            value["groups"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPlanLevel:
     out: BuyerAgreementApprovalPlanLevel = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
@@ -51,20 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPlanLevel:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BuyerAgreementApprovalPlanLevel) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    import capo_marketplace_agreement.types.buyer_agreement_approval_plan_groups
-
-    out["groups"] = (
-        capo_marketplace_agreement.types.buyer_agreement_approval_plan_groups.serialize_cbor(
-            value["groups"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BuyerAgreementApprovalPlanLevel:
     out: BuyerAgreementApprovalPlanLevel = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -27,16 +27,3 @@ def serialize_json(value: MetadataConfigurationAdd) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> MetadataConfigurationAdd:
-    out: MetadataConfigurationAdd = {}  # type: ignore[typeddict-item]
-    if data.get("textSearchConfigurations") is not None:
-        import capo_s3vectors.types.text_search_configurations
-
-        out["text_search_configurations"] = (
-            capo_s3vectors.types.text_search_configurations.deserialize_json(
-                data["textSearchConfigurations"]
-            )
-        )
-    return out

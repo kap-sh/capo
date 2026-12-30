@@ -32,26 +32,6 @@ class RegisteredMCPServerSigV4Details(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredMCPServerSigV4Details) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["endpoint"] = value["endpoint"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["region"] = value["region"]
-    out["service"] = value["service"]
-    out["roleArn"] = value.get("role_arn", "")
-    if "mcp_role_arn" in value:
-        out["mcpRoleArn"] = value["mcp_role_arn"]
-    if "custom_headers" in value:
-        import capo_devops_agent.types.custom_headers
-
-        out["customHeaders"] = capo_devops_agent.types.custom_headers.serialize_json(
-            value["custom_headers"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RegisteredMCPServerSigV4Details:
     out: RegisteredMCPServerSigV4Details = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

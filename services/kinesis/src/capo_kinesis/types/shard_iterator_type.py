@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kinesis#ShardIteratorType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ShardIteratorType: TypeAlias = Literal[
     "AT_SEQUENCE_NUMBER",
@@ -14,7 +14,3 @@ ShardIteratorType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ShardIteratorType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ShardIteratorType:
-    return cast(ShardIteratorType, data)

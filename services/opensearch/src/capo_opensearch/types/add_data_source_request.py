@@ -36,28 +36,3 @@ def serialize_json(value: AddDataSourceRequest) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> AddDataSourceRequest:
-    out: AddDataSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("DataSourceType") is not None:
-        import capo_opensearch.types.data_source_type
-
-        out["data_source_type"] = (
-            capo_opensearch.types.data_source_type.deserialize_json(
-                data["DataSourceType"]
-            )
-        )
-    else:
-        out["data_source_type"] = {"$unknown": {"name": ""}}
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

@@ -14,12 +14,6 @@ class BatchDeletePolicyAssignmentSuccess(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeletePolicyAssignmentSuccess) -> dict:
-    out: dict = {}
-    out["PrincipalArn"] = value["principal_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDeletePolicyAssignmentSuccess:
     out: BatchDeletePolicyAssignmentSuccess = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalArn") is not None:

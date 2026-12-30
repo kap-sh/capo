@@ -20,16 +20,3 @@ def serialize_aws_json_1_0(value: StrategySelectorList) -> list:
             capo_opensearchmemory.types.strategy_selector.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> StrategySelectorList:
-    import capo_opensearchmemory.types.strategy_selector
-
-    out: StrategySelectorList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_opensearchmemory.types.strategy_selector.deserialize_aws_json_1_0(item)
-        )
-    return out

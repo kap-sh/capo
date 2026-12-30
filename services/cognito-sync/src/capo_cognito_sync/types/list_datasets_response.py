@@ -20,20 +20,6 @@ class ListDatasetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDatasetsResponse) -> dict:
-    out: dict = {}
-    if "datasets" in value:
-        import capo_cognito_sync.types.dataset_list
-
-        out["Datasets"] = capo_cognito_sync.types.dataset_list.serialize_json(
-            value["datasets"]
-        )
-    out["Count"] = value.get("count", 0)
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDatasetsResponse:
     out: ListDatasetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Datasets") is not None:

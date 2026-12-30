@@ -35,29 +35,6 @@ class EmailAddressMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailAddressMetadata) -> dict:
-    out: dict = {}
-    if "email_address_id" in value:
-        out["EmailAddressId"] = value["email_address_id"]
-    if "email_address_arn" in value:
-        out["EmailAddressArn"] = value["email_address_arn"]
-    if "email_address" in value:
-        out["EmailAddress"] = value["email_address"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "alias_configurations" in value:
-        import capo_connect.types.alias_configuration_list
-
-        out["AliasConfigurations"] = (
-            capo_connect.types.alias_configuration_list.serialize_json(
-                value["alias_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EmailAddressMetadata:
     out: EmailAddressMetadata = {}  # type: ignore[typeddict-item]
     if data.get("EmailAddressId") is not None:

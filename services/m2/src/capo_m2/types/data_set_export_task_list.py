@@ -11,15 +11,6 @@ DataSetExportTaskList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetExportTaskList) -> list:
-    import capo_m2.types.data_set_export_task
-
-    out: list = []
-    for item in value:
-        out.append(capo_m2.types.data_set_export_task.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DataSetExportTaskList:
     import capo_m2.types.data_set_export_task
 

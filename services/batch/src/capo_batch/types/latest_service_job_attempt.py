@@ -16,17 +16,6 @@ class LatestServiceJobAttempt(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LatestServiceJobAttempt) -> dict:
-    out: dict = {}
-    if "service_resource_id" in value:
-        import capo_batch.types.service_resource_id
-
-        out["serviceResourceId"] = capo_batch.types.service_resource_id.serialize_json(
-            value["service_resource_id"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LatestServiceJobAttempt:
     out: LatestServiceJobAttempt = {}  # type: ignore[typeddict-item]
     if data.get("serviceResourceId") is not None:

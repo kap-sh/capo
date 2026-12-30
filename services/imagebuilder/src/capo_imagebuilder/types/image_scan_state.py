@@ -17,19 +17,6 @@ class ImageScanState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageScanState) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_imagebuilder.types.image_scan_status
-
-        out["status"] = capo_imagebuilder.types.image_scan_status.serialize_json(
-            value["status"]
-        )
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImageScanState:
     out: ImageScanState = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -19,24 +19,6 @@ class ConfigurationStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationStatus) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.configuration_state
-
-    out["state"] = capo_iotsitewise.types.configuration_state.serialize_json(
-        value["state"]
-    )
-    if "error" in value:
-        import capo_iotsitewise.types.configuration_error_details
-
-        out["error"] = (
-            capo_iotsitewise.types.configuration_error_details.serialize_json(
-                value["error"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationStatus:
     out: ConfigurationStatus = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:

@@ -23,13 +23,6 @@ def serialize_json(value: SidewalkUpdateAccount) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SidewalkUpdateAccount:
-    out: SidewalkUpdateAccount = {}  # type: ignore[typeddict-item]
-    if data.get("AppServerPrivateKey") is not None:
-        out["app_server_private_key"] = data["AppServerPrivateKey"]
-    return out
-
-
 def redact_sensitive(value: SidewalkUpdateAccount) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_server_private_key" in value:

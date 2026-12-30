@@ -37,44 +37,6 @@ class ExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionSummary) -> dict:
-    out: dict = {}
-    out["executionId"] = value["execution_id"]
-    if "action_type" in value:
-        out["actionType"] = value["action_type"]
-    import capo_iotsitewise.types.target_resource
-
-    out["targetResource"] = capo_iotsitewise.types.target_resource.serialize_json(
-        value["target_resource"]
-    )
-    out["targetResourceVersion"] = value["target_resource_version"]
-    if "resolve_to" in value:
-        import capo_iotsitewise.types.resolve_to
-
-        out["resolveTo"] = capo_iotsitewise.types.resolve_to.serialize_json(
-            value["resolve_to"]
-        )
-    import capo_iotsitewise.types.timestamp
-
-    out["executionStartTime"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["execution_start_time"]
-    )
-    if "execution_end_time" in value:
-        import capo_iotsitewise.types.timestamp
-
-        out["executionEndTime"] = capo_iotsitewise.types.timestamp.serialize_json(
-            value["execution_end_time"]
-        )
-    import capo_iotsitewise.types.execution_status
-
-    out["executionStatus"] = capo_iotsitewise.types.execution_status.serialize_json(
-        value["execution_status"]
-    )
-    if "execution_entity_version" in value:
-        out["executionEntityVersion"] = value["execution_entity_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionSummary:
     out: ExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:

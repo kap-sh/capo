@@ -11,15 +11,6 @@ EvaluationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationSummaries) -> list:
-    import capo_bedrock.types.evaluation_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_bedrock.types.evaluation_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> EvaluationSummaries:
     import capo_bedrock.types.evaluation_summary
 

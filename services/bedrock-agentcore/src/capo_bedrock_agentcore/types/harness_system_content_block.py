@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import SerializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,20 +30,6 @@ def serialize_json(value: HarnessSystemContentBlock) -> dict:
         return {"text": value["text"]}
     else:
         raise SerializationError("HarnessSystemContentBlock: no variant present")
-
-
-def deserialize_json(data: dict) -> HarnessSystemContentBlock:
-    if data.get("text") is not None:
-        return {"text": data["text"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "HarnessSystemContentBlock: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: HarnessSystemContentBlock) -> dict[str, Any]:

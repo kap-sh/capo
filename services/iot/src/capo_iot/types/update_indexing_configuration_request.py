@@ -40,24 +40,3 @@ def serialize_json(value: UpdateIndexingConfigurationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateIndexingConfigurationRequest:
-    out: UpdateIndexingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("thingIndexingConfiguration") is not None:
-        import capo_iot.types.thing_indexing_configuration
-
-        out["thing_indexing_configuration"] = (
-            capo_iot.types.thing_indexing_configuration.deserialize_json(
-                data["thingIndexingConfiguration"]
-            )
-        )
-    if data.get("thingGroupIndexingConfiguration") is not None:
-        import capo_iot.types.thing_group_indexing_configuration
-
-        out["thing_group_indexing_configuration"] = (
-            capo_iot.types.thing_group_indexing_configuration.deserialize_json(
-                data["thingGroupIndexingConfiguration"]
-            )
-        )
-    return out

@@ -9,20 +9,6 @@ class ConsumedUsages(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsumedUsages) -> dict:
-    out: dict = {}
-    out["approximateDollarUsage"] = (
-        "NaN"
-        if value["approximate_dollar_usage"] != value["approximate_dollar_usage"]
-        else "Infinity"
-        if value["approximate_dollar_usage"] == float("inf")
-        else "-Infinity"
-        if value["approximate_dollar_usage"] == float("-inf")
-        else value["approximate_dollar_usage"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ConsumedUsages:
     out: ConsumedUsages = {}  # type: ignore[typeddict-item]
     if data.get("approximateDollarUsage") is not None:

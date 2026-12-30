@@ -24,17 +24,6 @@ class ExperimentError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentError) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "code" in value:
-        out["code"] = value["code"]
-    if "location" in value:
-        out["location"] = value["location"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentError:
     out: ExperimentError = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

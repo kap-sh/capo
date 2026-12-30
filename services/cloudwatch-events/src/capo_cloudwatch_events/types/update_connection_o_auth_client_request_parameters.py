@@ -30,17 +30,6 @@ def serialize_aws_json_1_1(value: UpdateConnectionOAuthClientRequestParameters) 
     return out
 
 
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> UpdateConnectionOAuthClientRequestParameters:
-    out: UpdateConnectionOAuthClientRequestParameters = {}  # type: ignore[typeddict-item]
-    if data.get("ClientID") is not None:
-        out["client_id"] = data["ClientID"]
-    if data.get("ClientSecret") is not None:
-        out["client_secret"] = data["ClientSecret"]
-    return out
-
-
 def redact_sensitive(
     value: UpdateConnectionOAuthClientRequestParameters,
 ) -> dict[str, Any]:

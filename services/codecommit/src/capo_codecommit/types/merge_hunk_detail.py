@@ -19,17 +19,6 @@ class MergeHunkDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MergeHunkDetail) -> dict:
-    out: dict = {}
-    if "start_line" in value:
-        out["startLine"] = value["start_line"]
-    if "end_line" in value:
-        out["endLine"] = value["end_line"]
-    if "hunk_content" in value:
-        out["hunkContent"] = value["hunk_content"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MergeHunkDetail:
     out: MergeHunkDetail = {}  # type: ignore[typeddict-item]
     if data.get("startLine") is not None:

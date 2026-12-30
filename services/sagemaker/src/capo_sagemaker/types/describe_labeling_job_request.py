@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DescribeLabelingJobRequest) -> dict:
     if "labeling_job_name" in value:
         out["LabelingJobName"] = value["labeling_job_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeLabelingJobRequest:
-    out: DescribeLabelingJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LabelingJobName") is not None:
-        out["labeling_job_name"] = data["LabelingJobName"]
-    return out

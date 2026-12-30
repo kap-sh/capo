@@ -10,9 +10,5 @@ CreateModeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateModeType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CreateModeType:
     return cast(CreateModeType, data)

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotmanagedintegrations#ProtocolType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ProtocolType: TypeAlias = Literal[
     "ZWAVE",
@@ -12,7 +12,3 @@ ProtocolType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ProtocolType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ProtocolType:
-    return cast(ProtocolType, data)

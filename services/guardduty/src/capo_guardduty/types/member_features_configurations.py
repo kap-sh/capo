@@ -20,16 +20,3 @@ def serialize_json(value: MemberFeaturesConfigurations) -> list:
             capo_guardduty.types.member_features_configuration.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> MemberFeaturesConfigurations:
-    import capo_guardduty.types.member_features_configuration
-
-    out: MemberFeaturesConfigurations = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_guardduty.types.member_features_configuration.deserialize_json(item)
-        )
-    return out

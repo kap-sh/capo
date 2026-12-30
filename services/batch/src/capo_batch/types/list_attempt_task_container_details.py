@@ -11,15 +11,6 @@ ListAttemptTaskContainerDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAttemptTaskContainerDetails) -> list:
-    import capo_batch.types.attempt_task_container_details
-
-    out: list = []
-    for item in value:
-        out.append(capo_batch.types.attempt_task_container_details.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListAttemptTaskContainerDetails:
     import capo_batch.types.attempt_task_container_details
 

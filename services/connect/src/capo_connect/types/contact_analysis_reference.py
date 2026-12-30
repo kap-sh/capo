@@ -29,31 +29,6 @@ class ContactAnalysisReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAnalysisReference) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "status" in value:
-        import capo_connect.types.reference_status
-
-        out["Status"] = capo_connect.types.reference_status.serialize_json(
-            value["status"]
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "analytics_mode" in value:
-        import capo_connect.types.analytics_mode
-
-        out["AnalyticsMode"] = capo_connect.types.analytics_mode.serialize_json(
-            value["analytics_mode"]
-        )
-    if "is_redacted" in value:
-        out["IsRedacted"] = value["is_redacted"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContactAnalysisReference:
     out: ContactAnalysisReference = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

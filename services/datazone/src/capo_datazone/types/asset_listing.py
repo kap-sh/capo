@@ -43,51 +43,6 @@ class AssetListing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetListing) -> dict:
-    out: dict = {}
-    if "asset_id" in value:
-        out["assetId"] = value["asset_id"]
-    if "asset_revision" in value:
-        out["assetRevision"] = value["asset_revision"]
-    if "asset_type" in value:
-        out["assetType"] = value["asset_type"]
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "forms" in value:
-        out["forms"] = value["forms"]
-    if "latest_time_series_data_point_forms" in value:
-        import capo_datazone.types.time_series_data_point_summary_form_output_list
-
-        out["latestTimeSeriesDataPointForms"] = (
-            capo_datazone.types.time_series_data_point_summary_form_output_list.serialize_json(
-                value["latest_time_series_data_point_forms"]
-            )
-        )
-    if "glossary_terms" in value:
-        import capo_datazone.types.detailed_glossary_terms
-
-        out["glossaryTerms"] = (
-            capo_datazone.types.detailed_glossary_terms.serialize_json(
-                value["glossary_terms"]
-            )
-        )
-    if "governed_glossary_terms" in value:
-        import capo_datazone.types.detailed_glossary_terms
-
-        out["governedGlossaryTerms"] = (
-            capo_datazone.types.detailed_glossary_terms.serialize_json(
-                value["governed_glossary_terms"]
-            )
-        )
-    if "owning_project_id" in value:
-        out["owningProjectId"] = value["owning_project_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssetListing:
     out: AssetListing = {}  # type: ignore[typeddict-item]
     if data.get("assetId") is not None:

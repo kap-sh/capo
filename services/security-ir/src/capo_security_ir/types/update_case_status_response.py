@@ -16,19 +16,6 @@ class UpdateCaseStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCaseStatusResponse) -> dict:
-    out: dict = {}
-    if "case_status" in value:
-        import capo_security_ir.types.self_managed_case_status
-
-        out["caseStatus"] = (
-            capo_security_ir.types.self_managed_case_status.serialize_json(
-                value["case_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateCaseStatusResponse:
     out: UpdateCaseStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("caseStatus") is not None:

@@ -53,53 +53,6 @@ class ConnectPeer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectPeer) -> dict:
-    out: dict = {}
-    if "core_network_id" in value:
-        out["CoreNetworkId"] = value["core_network_id"]
-    if "connect_attachment_id" in value:
-        out["ConnectAttachmentId"] = value["connect_attachment_id"]
-    if "connect_peer_id" in value:
-        out["ConnectPeerId"] = value["connect_peer_id"]
-    if "edge_location" in value:
-        out["EdgeLocation"] = value["edge_location"]
-    if "state" in value:
-        import capo_networkmanager.types.connect_peer_state
-
-        out["State"] = capo_networkmanager.types.connect_peer_state.serialize_json(
-            value["state"]
-        )
-    if "created_at" in value:
-        import capo_networkmanager.types.date_time
-
-        out["CreatedAt"] = capo_networkmanager.types.date_time.serialize_json(
-            value["created_at"]
-        )
-    if "configuration" in value:
-        import capo_networkmanager.types.connect_peer_configuration
-
-        out["Configuration"] = (
-            capo_networkmanager.types.connect_peer_configuration.serialize_json(
-                value["configuration"]
-            )
-        )
-    if "tags" in value:
-        import capo_networkmanager.types.tag_list
-
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
-    if "subnet_arn" in value:
-        out["SubnetArn"] = value["subnet_arn"]
-    if "last_modification_errors" in value:
-        import capo_networkmanager.types.connect_peer_error_list
-
-        out["LastModificationErrors"] = (
-            capo_networkmanager.types.connect_peer_error_list.serialize_json(
-                value["last_modification_errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectPeer:
     out: ConnectPeer = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:

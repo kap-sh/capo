@@ -18,14 +18,6 @@ class MetricCollectionType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: MetricCollectionType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "metric" in value:
-        pairs.append((f"{key_prefix}Metric", str(value["metric"])))
-
-
 def deserialize_query(el: Element) -> MetricCollectionType:
     out: MetricCollectionType = {}  # type: ignore[typeddict-item]
     child_metric = el.find("Metric")

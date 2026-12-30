@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: TestEventPatternRequest) -> dict:
     out["EventPattern"] = value["event_pattern"]
     out["Event"] = value["event"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TestEventPatternRequest:
-    out: TestEventPatternRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventPattern") is not None:
-        out["event_pattern"] = data["EventPattern"]
-    else:
-        out["event_pattern"] = ""
-    if data.get("Event") is not None:
-        out["event"] = data["Event"]
-    else:
-        out["event"] = ""
-    return out

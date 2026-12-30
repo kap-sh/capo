@@ -23,14 +23,3 @@ class ListRecipesRequest(TypedDict, closed=True):
 def serialize_json(value: ListRecipesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListRecipesRequest:
-    out: ListRecipesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("RecipeVersion") is not None:
-        out["recipe_version"] = data["RecipeVersion"]
-    return out

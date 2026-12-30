@@ -16,16 +16,6 @@ class DeleteConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteConnectionResponse) -> dict:
-    out: dict = {}
-    import capo_interconnect.types.connection
-
-    out["connection"] = capo_interconnect.types.connection.serialize_aws_json_1_0(
-        value["connection"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteConnectionResponse:
     out: DeleteConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("connection") is not None:
@@ -40,16 +30,6 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteConnectionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteConnectionResponse) -> dict:
-    out: dict = {}
-    import capo_interconnect.types.connection
-
-    out["connection"] = capo_interconnect.types.connection.serialize_cbor(
-        value["connection"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteConnectionResponse:
     out: DeleteConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("connection") is not None:

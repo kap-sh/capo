@@ -40,26 +40,3 @@ def serialize_json(value: CreateWorkloadIdentityRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateWorkloadIdentityRequest:
-    out: CreateWorkloadIdentityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("allowedResourceOauth2ReturnUrls") is not None:
-        import capo_bedrock_agentcore_control.types.resource_oauth2_return_url_list_type
-
-        out["allowed_resource_oauth2_return_urls"] = (
-            capo_bedrock_agentcore_control.types.resource_oauth2_return_url_list_type.deserialize_json(
-                data["allowedResourceOauth2ReturnUrls"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_bedrock_agentcore_control.types.tags_map
-
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
-            data["tags"]
-        )
-    return out

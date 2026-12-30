@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: GetApplicationAccessScopeRequest) -> dict:
     out["ApplicationArn"] = value["application_arn"]
     out["Scope"] = value["scope"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetApplicationAccessScopeRequest:
-    out: GetApplicationAccessScopeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationArn") is not None:
-        out["application_arn"] = data["ApplicationArn"]
-    else:
-        out["application_arn"] = ""
-    if data.get("Scope") is not None:
-        out["scope"] = data["Scope"]
-    else:
-        out["scope"] = ""
-    return out

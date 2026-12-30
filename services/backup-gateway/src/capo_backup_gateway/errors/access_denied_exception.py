@@ -18,14 +18,6 @@ class AccessDeniedException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccessDeniedException_) -> dict:
-    out: dict = {}
-    out["ErrorCode"] = value["error_code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AccessDeniedException_:
     out: AccessDeniedException_ = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
@@ -38,14 +30,6 @@ def deserialize_aws_json_1_0(data: dict) -> AccessDeniedException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessDeniedException_) -> dict:
-    out: dict = {}
-    out["ErrorCode"] = value["error_code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AccessDeniedException_:
     out: AccessDeniedException_ = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

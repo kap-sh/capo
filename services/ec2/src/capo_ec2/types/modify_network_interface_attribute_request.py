@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.attribute_boolean_value
     import capo_ec2.types.attribute_value
@@ -126,85 +124,3 @@ def serialize_ec2_query(
         capo_ec2.types.network_interface_attachment_changes.serialize_ec2_query(
             value["attachment"], pairs, f"{key_prefix}Attachment"
         )
-
-
-def deserialize_ec2_query(el: Element) -> ModifyNetworkInterfaceAttributeRequest:
-    out: ModifyNetworkInterfaceAttributeRequest = {}  # type: ignore[typeddict-item]
-    child_ena_srd_specification = el.find("EnaSrdSpecification")
-    if child_ena_srd_specification is not None:
-        import capo_ec2.types.ena_srd_specification
-
-        out["ena_srd_specification"] = (
-            capo_ec2.types.ena_srd_specification.deserialize_ec2_query(
-                child_ena_srd_specification
-            )
-        )
-    child_enable_primary_ipv6 = el.find("EnablePrimaryIpv6")
-    if child_enable_primary_ipv6 is not None:
-        out["enable_primary_ipv6"] = (
-            child_enable_primary_ipv6.text or ""
-        ).lower() == "true"
-    child_connection_tracking_specification = el.find("ConnectionTrackingSpecification")
-    if child_connection_tracking_specification is not None:
-        import capo_ec2.types.connection_tracking_specification_request
-
-        out["connection_tracking_specification"] = (
-            capo_ec2.types.connection_tracking_specification_request.deserialize_ec2_query(
-                child_connection_tracking_specification
-            )
-        )
-    child_associate_public_ip_address = el.find("AssociatePublicIpAddress")
-    if child_associate_public_ip_address is not None:
-        out["associate_public_ip_address"] = (
-            child_associate_public_ip_address.text or ""
-        ).lower() == "true"
-    child_associated_subnet_ids = el.find("AssociatedSubnetId")
-    if child_associated_subnet_ids is not None:
-        import capo_ec2.types.subnet_id_list
-
-        out["associated_subnet_ids"] = (
-            capo_ec2.types.subnet_id_list.deserialize_ec2_query(
-                child_associated_subnet_ids
-            )
-        )
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_network_interface_id = el.find("networkInterfaceId")
-    if child_network_interface_id is not None:
-        out["network_interface_id"] = str(child_network_interface_id.text or "")
-    child_description = el.find("description")
-    if child_description is not None:
-        import capo_ec2.types.attribute_value
-
-        out["description"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
-            child_description
-        )
-    child_source_dest_check = el.find("sourceDestCheck")
-    if child_source_dest_check is not None:
-        import capo_ec2.types.attribute_boolean_value
-
-        out["source_dest_check"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
-                child_source_dest_check
-            )
-        )
-    child_groups = el.find("SecurityGroupId")
-    if child_groups is not None:
-        import capo_ec2.types.security_group_id_string_list
-
-        out["groups"] = (
-            capo_ec2.types.security_group_id_string_list.deserialize_ec2_query(
-                child_groups
-            )
-        )
-    child_attachment = el.find("attachment")
-    if child_attachment is not None:
-        import capo_ec2.types.network_interface_attachment_changes
-
-        out["attachment"] = (
-            capo_ec2.types.network_interface_attachment_changes.deserialize_ec2_query(
-                child_attachment
-            )
-        )
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.paymentcryptography#KeyDerivationFunction``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 KeyDerivationFunction: TypeAlias = Literal[
     "NIST_SP800",
@@ -11,7 +11,3 @@ KeyDerivationFunction: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: KeyDerivationFunction) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> KeyDerivationFunction:
-    return cast(KeyDerivationFunction, data)

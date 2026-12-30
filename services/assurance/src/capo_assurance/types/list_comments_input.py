@@ -53,38 +53,3 @@ def serialize_cbor(value: ListCommentsInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_cbor(data: dict) -> ListCommentsInput:
-    out: ListCommentsInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("project") is not None:
-        out["project"] = data["project"]
-    else:
-        out["project"] = ""
-    if data.get("framework") is not None:
-        out["framework"] = data["framework"]
-    else:
-        out["framework"] = ""
-    if data.get("frameworkVersion") is not None:
-        out["framework_version"] = data["frameworkVersion"]
-    else:
-        out["framework_version"] = ""
-    if data.get("controlId") is not None:
-        out["control_id"] = data["controlId"]
-    else:
-        out["control_id"] = ""
-    if data.get("filters") is not None:
-        import capo_assurance.types.comment_filter_list
-
-        out["filters"] = capo_assurance.types.comment_filter_list.deserialize_cbor(
-            data["filters"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

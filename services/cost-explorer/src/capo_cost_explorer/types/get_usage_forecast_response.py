@@ -19,25 +19,6 @@ class GetUsageForecastResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetUsageForecastResponse) -> dict:
-    out: dict = {}
-    if "total" in value:
-        import capo_cost_explorer.types.metric_value
-
-        out["Total"] = capo_cost_explorer.types.metric_value.serialize_aws_json_1_1(
-            value["total"]
-        )
-    if "forecast_results_by_time" in value:
-        import capo_cost_explorer.types.forecast_results_by_time
-
-        out["ForecastResultsByTime"] = (
-            capo_cost_explorer.types.forecast_results_by_time.serialize_aws_json_1_1(
-                value["forecast_results_by_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetUsageForecastResponse:
     out: GetUsageForecastResponse = {}  # type: ignore[typeddict-item]
     if data.get("Total") is not None:

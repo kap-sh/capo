@@ -17,19 +17,6 @@ class ReleaseSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReleaseSummary) -> dict:
-    out: dict = {}
-    if "release_version" in value:
-        out["ReleaseVersion"] = value["release_version"]
-    if "timestamp" in value:
-        import capo_wafv2.types.timestamp
-
-        out["Timestamp"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["timestamp"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReleaseSummary:
     out: ReleaseSummary = {}  # type: ignore[typeddict-item]
     if data.get("ReleaseVersion") is not None:

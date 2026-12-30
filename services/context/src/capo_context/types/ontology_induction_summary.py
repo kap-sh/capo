@@ -42,36 +42,6 @@ class OntologyInductionSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyInductionSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    if "ontology_name" in value:
-        out["ontologyName"] = value["ontology_name"]
-    if "ontology_description" in value:
-        out["ontologyDescription"] = value["ontology_description"]
-    if "ontology_id" in value:
-        out["ontologyId"] = value["ontology_id"]
-    if "ontology_arn" in value:
-        out["ontologyArn"] = value["ontology_arn"]
-    import capo_context.types.ontology_induction_status
-
-    out["status"] = capo_context.types.ontology_induction_status.serialize_cbor(
-        value["status"]
-    )
-    import capo_context.types._prelude.timestamp
-
-    out["createdAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_context.types._prelude.timestamp
-
-    out["updatedAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> OntologyInductionSummary:
     out: OntologyInductionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

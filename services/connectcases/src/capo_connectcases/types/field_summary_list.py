@@ -9,15 +9,6 @@ FieldSummaryList: TypeAlias = list["capo_connectcases.types.field_summary.FieldS
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldSummaryList) -> list:
-    import capo_connectcases.types.field_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_connectcases.types.field_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FieldSummaryList:
     import capo_connectcases.types.field_summary
 

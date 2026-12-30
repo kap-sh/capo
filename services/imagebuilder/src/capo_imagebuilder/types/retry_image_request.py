@@ -24,16 +24,3 @@ def serialize_json(value: RetryImageRequest) -> dict:
     out["imageBuildVersionArn"] = value["image_build_version_arn"]
     out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> RetryImageRequest:
-    out: RetryImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("imageBuildVersionArn") is not None:
-        out["image_build_version_arn"] = data["imageBuildVersionArn"]
-    else:
-        out["image_build_version_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    return out

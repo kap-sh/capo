@@ -43,26 +43,3 @@ def serialize_json(value: CreateDomainInput) -> dict:
 
         out["tags"] = capo_connecthealth.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateDomainInput:
-    out: CreateDomainInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("webAppSetupConfiguration") is not None:
-        import capo_connecthealth.types.create_web_app_configuration
-
-        out["web_app_setup_configuration"] = (
-            capo_connecthealth.types.create_web_app_configuration.deserialize_json(
-                data["webAppSetupConfiguration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_connecthealth.types.tag_map
-
-        out["tags"] = capo_connecthealth.types.tag_map.deserialize_json(data["tags"])
-    return out

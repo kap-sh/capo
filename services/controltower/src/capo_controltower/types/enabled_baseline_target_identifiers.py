@@ -11,7 +11,3 @@ EnabledBaselineTargetIdentifiers: TypeAlias = list["capo_controltower.types.arn.
 # --- restJson1 ser/de ---
 def serialize_json(value: EnabledBaselineTargetIdentifiers) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> EnabledBaselineTargetIdentifiers:
-    return [item for item in data if item is not None]

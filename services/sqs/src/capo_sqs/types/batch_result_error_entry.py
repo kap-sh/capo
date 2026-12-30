@@ -21,16 +21,6 @@ class BatchResultErrorEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchResultErrorEntry) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["SenderFault"] = value.get("sender_fault", False)
-    out["Code"] = value["code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchResultErrorEntry:
     out: BatchResultErrorEntry = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

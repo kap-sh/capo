@@ -11,19 +11,6 @@ RevenueAttributionAllocationErrorDetailList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevenueAttributionAllocationErrorDetailList) -> list:
-    import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_error_detail
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_error_detail.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> RevenueAttributionAllocationErrorDetailList:
     import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_error_detail
 

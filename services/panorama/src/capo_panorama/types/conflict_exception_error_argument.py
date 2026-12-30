@@ -16,13 +16,6 @@ class ConflictExceptionErrorArgument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConflictExceptionErrorArgument) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConflictExceptionErrorArgument:
     out: ConflictExceptionErrorArgument = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

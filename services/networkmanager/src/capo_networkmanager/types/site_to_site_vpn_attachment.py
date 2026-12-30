@@ -19,19 +19,6 @@ class SiteToSiteVpnAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SiteToSiteVpnAttachment) -> dict:
-    out: dict = {}
-    if "attachment" in value:
-        import capo_networkmanager.types.attachment
-
-        out["Attachment"] = capo_networkmanager.types.attachment.serialize_json(
-            value["attachment"]
-        )
-    if "vpn_connection_arn" in value:
-        out["VpnConnectionArn"] = value["vpn_connection_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> SiteToSiteVpnAttachment:
     out: SiteToSiteVpnAttachment = {}  # type: ignore[typeddict-item]
     if data.get("Attachment") is not None:

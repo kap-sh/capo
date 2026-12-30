@@ -23,20 +23,6 @@ class InstanceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceConfig) -> dict:
-    out: dict = {}
-    out["connectInstanceId"] = value["connect_instance_id"]
-    out["serviceLinkedRoleArn"] = value["service_linked_role_arn"]
-    import capo_connectcampaignsv2.types.encryption_config
-
-    out["encryptionConfig"] = (
-        capo_connectcampaignsv2.types.encryption_config.serialize_json(
-            value["encryption_config"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> InstanceConfig:
     out: InstanceConfig = {}  # type: ignore[typeddict-item]
     if data.get("connectInstanceId") is not None:

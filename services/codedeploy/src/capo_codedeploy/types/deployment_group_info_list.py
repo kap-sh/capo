@@ -11,17 +11,6 @@ DeploymentGroupInfoList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentGroupInfoList) -> list:
-    import capo_codedeploy.types.deployment_group_info
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_codedeploy.types.deployment_group_info.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DeploymentGroupInfoList:
     import capo_codedeploy.types.deployment_group_info
 
@@ -36,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> DeploymentGroupInfoList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeploymentGroupInfoList) -> list:
-    import capo_codedeploy.types.deployment_group_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_codedeploy.types.deployment_group_info.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> DeploymentGroupInfoList:
     import capo_codedeploy.types.deployment_group_info
 

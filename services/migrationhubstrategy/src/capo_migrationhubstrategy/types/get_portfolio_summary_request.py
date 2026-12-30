@@ -11,8 +11,3 @@ class GetPortfolioSummaryRequest(TypedDict, closed=True):
 def serialize_json(value: GetPortfolioSummaryRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetPortfolioSummaryRequest:
-    out: GetPortfolioSummaryRequest = {}  # type: ignore[typeddict-item]
-    return out

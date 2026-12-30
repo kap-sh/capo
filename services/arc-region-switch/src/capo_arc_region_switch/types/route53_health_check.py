@@ -32,24 +32,6 @@ class Route53HealthCheck(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Route53HealthCheck) -> dict:
-    out: dict = {}
-    out["hostedZoneId"] = value["hosted_zone_id"]
-    out["recordName"] = value["record_name"]
-    if "health_check_id" in value:
-        out["healthCheckId"] = value["health_check_id"]
-    if "status" in value:
-        import capo_arc_region_switch.types.route53_health_check_status
-
-        out["status"] = (
-            capo_arc_region_switch.types.route53_health_check_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    out["region"] = value["region"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Route53HealthCheck:
     out: Route53HealthCheck = {}  # type: ignore[typeddict-item]
     if data.get("hostedZoneId") is not None:
@@ -78,24 +60,6 @@ def deserialize_aws_json_1_0(data: dict) -> Route53HealthCheck:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Route53HealthCheck) -> dict:
-    out: dict = {}
-    out["hostedZoneId"] = value["hosted_zone_id"]
-    out["recordName"] = value["record_name"]
-    if "health_check_id" in value:
-        out["healthCheckId"] = value["health_check_id"]
-    if "status" in value:
-        import capo_arc_region_switch.types.route53_health_check_status
-
-        out["status"] = (
-            capo_arc_region_switch.types.route53_health_check_status.serialize_cbor(
-                value["status"]
-            )
-        )
-    out["region"] = value["region"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Route53HealthCheck:
     out: Route53HealthCheck = {}  # type: ignore[typeddict-item]
     if data.get("hostedZoneId") is not None:

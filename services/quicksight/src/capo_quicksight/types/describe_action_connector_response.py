@@ -21,19 +21,6 @@ class DescribeActionConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeActionConnectorResponse) -> dict:
-    out: dict = {}
-    if "action_connector" in value:
-        import capo_quicksight.types.action_connector
-
-        out["ActionConnector"] = capo_quicksight.types.action_connector.serialize_json(
-            value["action_connector"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeActionConnectorResponse:
     out: DescribeActionConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("ActionConnector") is not None:

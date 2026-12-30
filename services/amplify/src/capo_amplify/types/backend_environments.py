@@ -11,15 +11,6 @@ BackendEnvironments: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackendEnvironments) -> list:
-    import capo_amplify.types.backend_environment
-
-    out: list = []
-    for item in value:
-        out.append(capo_amplify.types.backend_environment.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> BackendEnvironments:
     import capo_amplify.types.backend_environment
 

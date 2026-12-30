@@ -44,32 +44,3 @@ def serialize_aws_json_1_1(value: PutResourceConfigRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutResourceConfigRequest:
-    out: PutResourceConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceType") is not None:
-        out["resource_type"] = data["ResourceType"]
-    else:
-        out["resource_type"] = ""
-    if data.get("SchemaVersionId") is not None:
-        out["schema_version_id"] = data["SchemaVersionId"]
-    else:
-        out["schema_version_id"] = ""
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("ResourceName") is not None:
-        out["resource_name"] = data["ResourceName"]
-    if data.get("Configuration") is not None:
-        out["configuration"] = data["Configuration"]
-    else:
-        out["configuration"] = ""
-    if data.get("Tags") is not None:
-        import capo_config_service.types.tags
-
-        out["tags"] = capo_config_service.types.tags.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

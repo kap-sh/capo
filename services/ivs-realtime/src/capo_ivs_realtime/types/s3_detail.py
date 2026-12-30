@@ -14,12 +14,6 @@ class S3Detail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Detail) -> dict:
-    out: dict = {}
-    out["recordingPrefix"] = value["recording_prefix"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3Detail:
     out: S3Detail = {}  # type: ignore[typeddict-item]
     if data.get("recordingPrefix") is not None:

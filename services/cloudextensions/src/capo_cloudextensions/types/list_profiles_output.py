@@ -17,18 +17,6 @@ class ListProfilesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProfilesOutput) -> dict:
-    out: dict = {}
-    import capo_cloudextensions.types.profile_summaries
-
-    out["items"] = capo_cloudextensions.types.profile_summaries.serialize_json(
-        value["items"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListProfilesOutput:
     out: ListProfilesOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

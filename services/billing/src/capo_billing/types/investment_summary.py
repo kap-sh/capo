@@ -24,26 +24,6 @@ class InvestmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvestmentSummary) -> dict:
-    out: dict = {}
-    out["investmentSummaryId"] = value["investment_summary_id"]
-    out["investmentName"] = value["investment_name"]
-    import capo_billing.types.investment_type
-
-    out["investmentType"] = capo_billing.types.investment_type.serialize_aws_json_1_0(
-        value["investment_type"]
-    )
-    if "max_allowed_investment_disbursement_value" in value:
-        import capo_billing.types.amount
-
-        out["maxAllowedInvestmentDisbursementValue"] = (
-            capo_billing.types.amount.serialize_aws_json_1_0(
-                value["max_allowed_investment_disbursement_value"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InvestmentSummary:
     out: InvestmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("investmentSummaryId") is not None:

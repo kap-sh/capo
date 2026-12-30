@@ -9,9 +9,5 @@ Ipv4AddressList: TypeAlias = list["capo_inspector.types.ipv4_address.Ipv4Address
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Ipv4AddressList) -> list:
-    return list(value)
-
-
 def deserialize_aws_json_1_1(data: list) -> Ipv4AddressList:
     return [item for item in data if item is not None]

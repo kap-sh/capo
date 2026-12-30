@@ -13,20 +13,6 @@ TableBucketMaintenanceConfiguration: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: TableBucketMaintenanceConfiguration) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_s3tables.types.table_bucket_maintenance_configuration_value
-        import capo_s3tables.types.table_bucket_maintenance_type
-
-        out[capo_s3tables.types.table_bucket_maintenance_type.serialize_json(key)] = (
-            capo_s3tables.types.table_bucket_maintenance_configuration_value.serialize_json(
-                value
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TableBucketMaintenanceConfiguration:
     out: TableBucketMaintenanceConfiguration = {}
     for key, value in data.items():

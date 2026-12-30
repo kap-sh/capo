@@ -46,26 +46,3 @@ def serialize_aws_json_1_1(value: ListStreamConsumersInput) -> dict:
     if "stream_id" in value:
         out["StreamId"] = value["stream_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListStreamConsumersInput:
-    out: ListStreamConsumersInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    else:
-        out["stream_arn"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("StreamCreationTimestamp") is not None:
-        import capo_kinesis.types.timestamp
-
-        out["stream_creation_timestamp"] = (
-            capo_kinesis.types.timestamp.deserialize_aws_json_1_1(
-                data["StreamCreationTimestamp"]
-            )
-        )
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    return out

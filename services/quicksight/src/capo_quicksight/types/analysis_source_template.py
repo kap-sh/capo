@@ -43,30 +43,3 @@ def serialize_json(value: AnalysisSourceTemplate) -> dict:
         )
     out["Arn"] = value["arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AnalysisSourceTemplate:
-    out: AnalysisSourceTemplate = {}  # type: ignore[typeddict-item]
-    if data.get("DataSetReferences") is not None:
-        import capo_quicksight.types.data_set_reference_list
-
-        out["data_set_references"] = (
-            capo_quicksight.types.data_set_reference_list.deserialize_json(
-                data["DataSetReferences"]
-            )
-        )
-    else:
-        out["data_set_references"] = []
-    if data.get("TopicReferences") is not None:
-        import capo_quicksight.types.topic_reference_list
-
-        out["topic_references"] = (
-            capo_quicksight.types.topic_reference_list.deserialize_json(
-                data["TopicReferences"]
-            )
-        )
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    return out

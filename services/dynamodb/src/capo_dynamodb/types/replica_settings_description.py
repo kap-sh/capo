@@ -49,68 +49,6 @@ class ReplicaSettingsDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicaSettingsDescription) -> dict:
-    out: dict = {}
-    out["RegionName"] = value["region_name"]
-    if "replica_status" in value:
-        import capo_dynamodb.types.replica_status
-
-        out["ReplicaStatus"] = (
-            capo_dynamodb.types.replica_status.serialize_aws_json_1_0(
-                value["replica_status"]
-            )
-        )
-    if "replica_billing_mode_summary" in value:
-        import capo_dynamodb.types.billing_mode_summary
-
-        out["ReplicaBillingModeSummary"] = (
-            capo_dynamodb.types.billing_mode_summary.serialize_aws_json_1_0(
-                value["replica_billing_mode_summary"]
-            )
-        )
-    if "replica_provisioned_read_capacity_units" in value:
-        out["ReplicaProvisionedReadCapacityUnits"] = value[
-            "replica_provisioned_read_capacity_units"
-        ]
-    if "replica_provisioned_read_capacity_auto_scaling_settings" in value:
-        import capo_dynamodb.types.auto_scaling_settings_description
-
-        out["ReplicaProvisionedReadCapacityAutoScalingSettings"] = (
-            capo_dynamodb.types.auto_scaling_settings_description.serialize_aws_json_1_0(
-                value["replica_provisioned_read_capacity_auto_scaling_settings"]
-            )
-        )
-    if "replica_provisioned_write_capacity_units" in value:
-        out["ReplicaProvisionedWriteCapacityUnits"] = value[
-            "replica_provisioned_write_capacity_units"
-        ]
-    if "replica_provisioned_write_capacity_auto_scaling_settings" in value:
-        import capo_dynamodb.types.auto_scaling_settings_description
-
-        out["ReplicaProvisionedWriteCapacityAutoScalingSettings"] = (
-            capo_dynamodb.types.auto_scaling_settings_description.serialize_aws_json_1_0(
-                value["replica_provisioned_write_capacity_auto_scaling_settings"]
-            )
-        )
-    if "replica_global_secondary_index_settings" in value:
-        import capo_dynamodb.types.replica_global_secondary_index_settings_description_list
-
-        out["ReplicaGlobalSecondaryIndexSettings"] = (
-            capo_dynamodb.types.replica_global_secondary_index_settings_description_list.serialize_aws_json_1_0(
-                value["replica_global_secondary_index_settings"]
-            )
-        )
-    if "replica_table_class_summary" in value:
-        import capo_dynamodb.types.table_class_summary
-
-        out["ReplicaTableClassSummary"] = (
-            capo_dynamodb.types.table_class_summary.serialize_aws_json_1_0(
-                value["replica_table_class_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ReplicaSettingsDescription:
     out: ReplicaSettingsDescription = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:

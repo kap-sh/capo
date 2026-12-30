@@ -14,12 +14,6 @@ class CreateQueueEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQueueEnvironmentResponse) -> dict:
-    out: dict = {}
-    out["queueEnvironmentId"] = value["queue_environment_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateQueueEnvironmentResponse:
     out: CreateQueueEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("queueEnvironmentId") is not None:

@@ -14,19 +14,6 @@ class Locations(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Locations) -> dict:
-    out: dict = {}
-    if "locations" in value:
-        import capo_direct_connect.types.location_list
-
-        out["locations"] = (
-            capo_direct_connect.types.location_list.serialize_aws_json_1_1(
-                value["locations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Locations:
     out: Locations = {}  # type: ignore[typeddict-item]
     if data.get("locations") is not None:
@@ -41,17 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> Locations:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Locations) -> dict:
-    out: dict = {}
-    if "locations" in value:
-        import capo_direct_connect.types.location_list
-
-        out["locations"] = capo_direct_connect.types.location_list.serialize_cbor(
-            value["locations"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Locations:
     out: Locations = {}  # type: ignore[typeddict-item]
     if data.get("locations") is not None:

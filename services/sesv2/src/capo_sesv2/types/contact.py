@@ -39,50 +39,6 @@ class Contact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Contact) -> dict:
-    out: dict = {}
-    if "email_address" in value:
-        out["EmailAddress"] = value["email_address"]
-    if "topic_preferences" in value:
-        import capo_sesv2.types.topic_preference_list
-
-        out["TopicPreferences"] = capo_sesv2.types.topic_preference_list.serialize_json(
-            value["topic_preferences"]
-        )
-    if "topic_default_preferences" in value:
-        import capo_sesv2.types.topic_preference_list
-
-        out["TopicDefaultPreferences"] = (
-            capo_sesv2.types.topic_preference_list.serialize_json(
-                value["topic_default_preferences"]
-            )
-        )
-    out["UnsubscribeAll"] = value.get("unsubscribe_all", False)
-    if "attributes_data" in value:
-        out["AttributesData"] = value["attributes_data"]
-    if "last_updated_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["LastUpdatedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["last_updated_timestamp"]
-        )
-    if "contact_expiry_time" in value:
-        import capo_sesv2.types.timestamp
-
-        out["ContactExpiryTime"] = capo_sesv2.types.timestamp.serialize_json(
-            value["contact_expiry_time"]
-        )
-    if "default_subscription_status" in value:
-        import capo_sesv2.types.default_contact_subscription_status
-
-        out["DefaultSubscriptionStatus"] = (
-            capo_sesv2.types.default_contact_subscription_status.serialize_json(
-                value["default_subscription_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Contact:
     out: Contact = {}  # type: ignore[typeddict-item]
     if data.get("EmailAddress") is not None:

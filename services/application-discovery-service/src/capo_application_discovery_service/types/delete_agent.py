@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteAgent) -> dict:
     out["agentId"] = value["agent_id"]
     out["force"] = value.get("force", False)
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAgent:
-    out: DeleteAgent = {}  # type: ignore[typeddict-item]
-    if data.get("agentId") is not None:
-        out["agent_id"] = data["agentId"]
-    else:
-        out["agent_id"] = ""
-    if data.get("force") is not None:
-        out["force"] = data["force"]
-    else:
-        out["force"] = False
-    return out

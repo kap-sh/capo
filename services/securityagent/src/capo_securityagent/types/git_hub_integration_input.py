@@ -35,22 +35,3 @@ def serialize_json(value: GitHubIntegrationInput) -> dict:
     if "installation_id" in value:
         out["installationId"] = value["installation_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GitHubIntegrationInput:
-    out: GitHubIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("code") is not None:
-        out["code"] = data["code"]
-    else:
-        out["code"] = ""
-    if data.get("state") is not None:
-        out["state"] = data["state"]
-    else:
-        out["state"] = ""
-    if data.get("organizationName") is not None:
-        out["organization_name"] = data["organizationName"]
-    if data.get("targetUrl") is not None:
-        out["target_url"] = data["targetUrl"]
-    if data.get("installationId") is not None:
-        out["installation_id"] = data["installationId"]
-    return out

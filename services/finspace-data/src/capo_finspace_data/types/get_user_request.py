@@ -17,12 +17,3 @@ class GetUserRequest(TypedDict, closed=True):
 def serialize_json(value: GetUserRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetUserRequest:
-    out: GetUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    else:
-        out["user_id"] = ""
-    return out

@@ -29,18 +29,3 @@ def serialize_json(value: CreateBearerTokenRequest) -> dict:
     if "duration_seconds" in value:
         out["duration"] = value["duration_seconds"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateBearerTokenRequest:
-    out: CreateBearerTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("grant_type") is not None:
-        out["grant_type"] = data["grant_type"]
-    else:
-        out["grant_type"] = ""
-    if data.get("resource") is not None:
-        out["resource"] = data["resource"]
-    else:
-        out["resource"] = ""
-    if data.get("duration") is not None:
-        out["duration_seconds"] = data["duration"]
-    return out

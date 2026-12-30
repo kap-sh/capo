@@ -45,47 +45,6 @@ class SuiteRunInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuiteRunInformation) -> dict:
-    out: dict = {}
-    if "suite_definition_id" in value:
-        out["suiteDefinitionId"] = value["suite_definition_id"]
-    if "suite_definition_version" in value:
-        out["suiteDefinitionVersion"] = value["suite_definition_version"]
-    if "suite_definition_name" in value:
-        out["suiteDefinitionName"] = value["suite_definition_name"]
-    if "suite_run_id" in value:
-        out["suiteRunId"] = value["suite_run_id"]
-    if "created_at" in value:
-        import capo_iotdeviceadvisor.types.timestamp
-
-        out["createdAt"] = capo_iotdeviceadvisor.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "started_at" in value:
-        import capo_iotdeviceadvisor.types.timestamp
-
-        out["startedAt"] = capo_iotdeviceadvisor.types.timestamp.serialize_json(
-            value["started_at"]
-        )
-    if "end_at" in value:
-        import capo_iotdeviceadvisor.types.timestamp
-
-        out["endAt"] = capo_iotdeviceadvisor.types.timestamp.serialize_json(
-            value["end_at"]
-        )
-    if "status" in value:
-        import capo_iotdeviceadvisor.types.suite_run_status
-
-        out["status"] = capo_iotdeviceadvisor.types.suite_run_status.serialize_json(
-            value["status"]
-        )
-    if "passed" in value:
-        out["passed"] = value["passed"]
-    if "failed" in value:
-        out["failed"] = value["failed"]
-    return out
-
-
 def deserialize_json(data: dict) -> SuiteRunInformation:
     out: SuiteRunInformation = {}  # type: ignore[typeddict-item]
     if data.get("suiteDefinitionId") is not None:

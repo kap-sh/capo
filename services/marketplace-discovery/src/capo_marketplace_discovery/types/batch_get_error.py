@@ -18,18 +18,6 @@ class BatchGetError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetError) -> dict:
-    out: dict = {}
-    out["identifier"] = value["identifier"]
-    import capo_marketplace_discovery.types.batch_get_error_code
-
-    out["code"] = capo_marketplace_discovery.types.batch_get_error_code.serialize_json(
-        value["code"]
-    )
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetError:
     out: BatchGetError = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:

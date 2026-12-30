@@ -20,19 +20,6 @@ class GetVaultLockOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVaultLockOutput) -> dict:
-    out: dict = {}
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "expiration_date" in value:
-        out["ExpirationDate"] = value["expiration_date"]
-    if "creation_date" in value:
-        out["CreationDate"] = value["creation_date"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetVaultLockOutput:
     out: GetVaultLockOutput = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:

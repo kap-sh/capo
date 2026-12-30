@@ -23,14 +23,3 @@ def serialize_json(value: EventsRequest) -> dict:
             value["batch_item"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> EventsRequest:
-    out: EventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BatchItem") is not None:
-        import capo_pinpoint.types.map_of_events_batch
-
-        out["batch_item"] = capo_pinpoint.types.map_of_events_batch.deserialize_json(
-            data["BatchItem"]
-        )
-    return out

@@ -20,16 +20,3 @@ def serialize_json(value: __listOfAddBridgeOutputRequest) -> list:
             capo_mediaconnect.types.add_bridge_output_request.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> __listOfAddBridgeOutputRequest:
-    import capo_mediaconnect.types.add_bridge_output_request
-
-    out: __listOfAddBridgeOutputRequest = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_mediaconnect.types.add_bridge_output_request.deserialize_json(item)
-        )
-    return out

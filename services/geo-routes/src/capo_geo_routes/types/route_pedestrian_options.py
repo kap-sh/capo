@@ -31,13 +31,6 @@ def serialize_json(value: RoutePedestrianOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RoutePedestrianOptions:
-    out: RoutePedestrianOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Speed") is not None:
-        out["speed"] = float(data["Speed"])
-    return out
-
-
 def redact_sensitive(value: RoutePedestrianOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "speed" in value:

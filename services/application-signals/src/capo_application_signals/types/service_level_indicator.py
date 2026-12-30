@@ -22,34 +22,6 @@ class ServiceLevelIndicator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceLevelIndicator) -> dict:
-    out: dict = {}
-    import capo_application_signals.types.service_level_indicator_metric
-
-    out["SliMetric"] = (
-        capo_application_signals.types.service_level_indicator_metric.serialize_json(
-            value["sli_metric"]
-        )
-    )
-    out["MetricThreshold"] = (
-        "NaN"
-        if value["metric_threshold"] != value["metric_threshold"]
-        else "Infinity"
-        if value["metric_threshold"] == float("inf")
-        else "-Infinity"
-        if value["metric_threshold"] == float("-inf")
-        else value["metric_threshold"]
-    )
-    import capo_application_signals.types.service_level_indicator_comparison_operator
-
-    out["ComparisonOperator"] = (
-        capo_application_signals.types.service_level_indicator_comparison_operator.serialize_json(
-            value["comparison_operator"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceLevelIndicator:
     out: ServiceLevelIndicator = {}  # type: ignore[typeddict-item]
     if data.get("SliMetric") is not None:

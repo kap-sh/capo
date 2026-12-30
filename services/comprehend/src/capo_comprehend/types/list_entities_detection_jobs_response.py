@@ -19,21 +19,6 @@ class ListEntitiesDetectionJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEntitiesDetectionJobsResponse) -> dict:
-    out: dict = {}
-    if "entities_detection_job_properties_list" in value:
-        import capo_comprehend.types.entities_detection_job_properties_list
-
-        out["EntitiesDetectionJobPropertiesList"] = (
-            capo_comprehend.types.entities_detection_job_properties_list.serialize_aws_json_1_1(
-                value["entities_detection_job_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListEntitiesDetectionJobsResponse:
     out: ListEntitiesDetectionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntitiesDetectionJobPropertiesList") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListEntitiesDetectionJobsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListEntitiesDetectionJobsResponse) -> dict:
-    out: dict = {}
-    if "entities_detection_job_properties_list" in value:
-        import capo_comprehend.types.entities_detection_job_properties_list
-
-        out["EntitiesDetectionJobPropertiesList"] = (
-            capo_comprehend.types.entities_detection_job_properties_list.serialize_cbor(
-                value["entities_detection_job_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListEntitiesDetectionJobsResponse:
     out: ListEntitiesDetectionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntitiesDetectionJobPropertiesList") is not None:

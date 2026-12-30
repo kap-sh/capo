@@ -13,19 +13,6 @@ FlagAttributes: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: FlagAttributes) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_appconfigcloudextension.types.flag_attribute_value
-
-        out[key] = (
-            capo_appconfigcloudextension.types.flag_attribute_value.serialize_aws_json_1_1(
-                value
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FlagAttributes:
     out: FlagAttributes = {}
     for key, value in data.items():

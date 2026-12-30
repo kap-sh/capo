@@ -16,13 +16,6 @@ class ServerError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerError) -> dict:
-    out: dict = {}
-    if "server_error_category" in value:
-        out["serverErrorCategory"] = value["server_error_category"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServerError:
     out: ServerError = {}  # type: ignore[typeddict-item]
     if data.get("serverErrorCategory") is not None:

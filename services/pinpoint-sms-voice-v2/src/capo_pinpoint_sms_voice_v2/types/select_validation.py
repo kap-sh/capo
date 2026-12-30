@@ -18,20 +18,6 @@ class SelectValidation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SelectValidation) -> dict:
-    out: dict = {}
-    out["MinChoices"] = value["min_choices"]
-    out["MaxChoices"] = value["max_choices"]
-    import capo_pinpoint_sms_voice_v2.types.string_list
-
-    out["Options"] = (
-        capo_pinpoint_sms_voice_v2.types.string_list.serialize_aws_json_1_0(
-            value["options"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SelectValidation:
     out: SelectValidation = {}  # type: ignore[typeddict-item]
     if data.get("MinChoices") is not None:

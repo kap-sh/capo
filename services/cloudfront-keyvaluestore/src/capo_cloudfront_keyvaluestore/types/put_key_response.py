@@ -18,13 +18,6 @@ class PutKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutKeyResponse) -> dict:
-    out: dict = {}
-    out["ItemCount"] = value["item_count"]
-    out["TotalSizeInBytes"] = value["total_size_in_bytes"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutKeyResponse:
     out: PutKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ItemCount") is not None:

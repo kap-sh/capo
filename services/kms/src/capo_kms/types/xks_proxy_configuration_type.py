@@ -39,29 +39,6 @@ class XksProxyConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: XksProxyConfigurationType) -> dict:
-    out: dict = {}
-    if "connectivity" in value:
-        import capo_kms.types.xks_proxy_connectivity_type
-
-        out["Connectivity"] = (
-            capo_kms.types.xks_proxy_connectivity_type.serialize_aws_json_1_1(
-                value["connectivity"]
-            )
-        )
-    if "access_key_id" in value:
-        out["AccessKeyId"] = value["access_key_id"]
-    if "uri_endpoint" in value:
-        out["UriEndpoint"] = value["uri_endpoint"]
-    if "uri_path" in value:
-        out["UriPath"] = value["uri_path"]
-    if "vpc_endpoint_service_name" in value:
-        out["VpcEndpointServiceName"] = value["vpc_endpoint_service_name"]
-    if "vpc_endpoint_service_owner" in value:
-        out["VpcEndpointServiceOwner"] = value["vpc_endpoint_service_owner"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> XksProxyConfigurationType:
     out: XksProxyConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("Connectivity") is not None:

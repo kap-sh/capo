@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lex_runtime_v2._protocol.eventstream import HeaderValue, Message
+from capo_lex_runtime_v2._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_lex_runtime_v2.types.event_id
@@ -24,23 +24,6 @@ class PlaybackInterruptionEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlaybackInterruptionEvent) -> dict:
-    out: dict = {}
-    if "event_reason" in value:
-        import capo_lex_runtime_v2.types.playback_interruption_reason
-
-        out["eventReason"] = (
-            capo_lex_runtime_v2.types.playback_interruption_reason.serialize_json(
-                value["event_reason"]
-            )
-        )
-    if "caused_by_event_id" in value:
-        out["causedByEventId"] = value["caused_by_event_id"]
-    if "event_id" in value:
-        out["eventId"] = value["event_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> PlaybackInterruptionEvent:
     out: PlaybackInterruptionEvent = {}  # type: ignore[typeddict-item]
     if data.get("eventReason") is not None:
@@ -56,17 +39,6 @@ def deserialize_json(data: dict) -> PlaybackInterruptionEvent:
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
     return out
-
-
-def serialize_event_json(value: PlaybackInterruptionEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "PlaybackInterruptionEvent",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> PlaybackInterruptionEvent:

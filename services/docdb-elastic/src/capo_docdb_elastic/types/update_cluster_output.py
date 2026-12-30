@@ -16,14 +16,6 @@ class UpdateClusterOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateClusterOutput) -> dict:
-    out: dict = {}
-    import capo_docdb_elastic.types.cluster
-
-    out["cluster"] = capo_docdb_elastic.types.cluster.serialize_json(value["cluster"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateClusterOutput:
     out: UpdateClusterOutput = {}  # type: ignore[typeddict-item]
     if data.get("cluster") is not None:

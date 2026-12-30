@@ -31,28 +31,6 @@ class GetParametersForExportOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetParametersForExportOutput) -> dict:
-    out: dict = {}
-    out["SigningKeyCertificate"] = value["signing_key_certificate"]
-    out["SigningKeyCertificateChain"] = value["signing_key_certificate_chain"]
-    import capo_payment_cryptography.types.key_algorithm
-
-    out["SigningKeyAlgorithm"] = (
-        capo_payment_cryptography.types.key_algorithm.serialize_aws_json_1_0(
-            value["signing_key_algorithm"]
-        )
-    )
-    out["ExportToken"] = value["export_token"]
-    import capo_payment_cryptography.types.timestamp
-
-    out["ParametersValidUntilTimestamp"] = (
-        capo_payment_cryptography.types.timestamp.serialize_aws_json_1_0(
-            value["parameters_valid_until_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetParametersForExportOutput:
     out: GetParametersForExportOutput = {}  # type: ignore[typeddict-item]
     if data.get("SigningKeyCertificate") is not None:

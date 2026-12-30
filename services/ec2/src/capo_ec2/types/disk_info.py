@@ -22,22 +22,6 @@ class DiskInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DiskInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "size_in_gb" in value:
-        pairs.append((f"{key_prefix}SizeInGB", str(value["size_in_gb"])))
-    if "count" in value:
-        pairs.append((f"{key_prefix}Count", str(value["count"])))
-    if "type" in value:
-        import capo_ec2.types.disk_type
-
-        capo_ec2.types.disk_type.serialize_ec2_query(
-            value["type"], pairs, f"{key_prefix}Type"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DiskInfo:
     out: DiskInfo = {}  # type: ignore[typeddict-item]
     child_size_in_gb = el.find("sizeInGB")

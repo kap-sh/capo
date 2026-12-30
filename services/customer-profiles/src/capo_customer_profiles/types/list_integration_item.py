@@ -51,55 +51,6 @@ class ListIntegrationItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIntegrationItem) -> dict:
-    out: dict = {}
-    out["DomainName"] = value["domain_name"]
-    out["Uri"] = value["uri"]
-    if "object_type_name" in value:
-        out["ObjectTypeName"] = value["object_type_name"]
-    import capo_customer_profiles.types.timestamp
-
-    out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_customer_profiles.types.timestamp
-
-    out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["last_updated_at"]
-    )
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    if "object_type_names" in value:
-        import capo_customer_profiles.types.object_type_names
-
-        out["ObjectTypeNames"] = (
-            capo_customer_profiles.types.object_type_names.serialize_json(
-                value["object_type_names"]
-            )
-        )
-    if "workflow_id" in value:
-        out["WorkflowId"] = value["workflow_id"]
-    if "is_unstructured" in value:
-        out["IsUnstructured"] = value["is_unstructured"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "event_trigger_names" in value:
-        import capo_customer_profiles.types.event_trigger_names
-
-        out["EventTriggerNames"] = (
-            capo_customer_profiles.types.event_trigger_names.serialize_json(
-                value["event_trigger_names"]
-            )
-        )
-    if "scope" in value:
-        import capo_customer_profiles.types.scope
-
-        out["Scope"] = capo_customer_profiles.types.scope.serialize_json(value["scope"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListIntegrationItem:
     out: ListIntegrationItem = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

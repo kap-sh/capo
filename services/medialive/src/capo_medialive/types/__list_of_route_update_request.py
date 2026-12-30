@@ -18,14 +18,3 @@ def serialize_json(value: __listOfRouteUpdateRequest) -> list:
     for item in value:
         out.append(capo_medialive.types.route_update_request.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfRouteUpdateRequest:
-    import capo_medialive.types.route_update_request
-
-    out: __listOfRouteUpdateRequest = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_medialive.types.route_update_request.deserialize_json(item))
-    return out

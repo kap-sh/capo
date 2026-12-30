@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.db_capacity_reservation_identifier
     import capo_rds.types.end_date_type
@@ -59,32 +57,3 @@ def serialize_query(
         capo_rds.types.t_stamp.serialize_query(
             value["end_date"], pairs, f"{key_prefix}EndDate"
         )
-
-
-def deserialize_query(el: Element) -> ModifyDBCapacityReservationRequest:
-    out: ModifyDBCapacityReservationRequest = {}  # type: ignore[typeddict-item]
-    child_db_capacity_reservation_identifier = el.find(
-        "DBCapacityReservationIdentifier"
-    )
-    if child_db_capacity_reservation_identifier is not None:
-        out["db_capacity_reservation_identifier"] = str(
-            child_db_capacity_reservation_identifier.text or ""
-        )
-    child_capacity_per_availability_zone = el.find("CapacityPerAvailabilityZone")
-    if child_capacity_per_availability_zone is not None:
-        out["capacity_per_availability_zone"] = int(
-            child_capacity_per_availability_zone.text or ""
-        )
-    child_end_date_type = el.find("EndDateType")
-    if child_end_date_type is not None:
-        import capo_rds.types.end_date_type
-
-        out["end_date_type"] = capo_rds.types.end_date_type.deserialize_query(
-            child_end_date_type
-        )
-    child_end_date = el.find("EndDate")
-    if child_end_date is not None:
-        import capo_rds.types.t_stamp
-
-        out["end_date"] = capo_rds.types.t_stamp.deserialize_query(child_end_date)
-    return out

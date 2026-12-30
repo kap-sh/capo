@@ -17,21 +17,6 @@ class ListHypervisorsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListHypervisorsOutput) -> dict:
-    out: dict = {}
-    if "hypervisors" in value:
-        import capo_backup_gateway.types.hypervisors
-
-        out["Hypervisors"] = (
-            capo_backup_gateway.types.hypervisors.serialize_aws_json_1_0(
-                value["hypervisors"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListHypervisorsOutput:
     out: ListHypervisorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Hypervisors") is not None:
@@ -48,19 +33,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListHypervisorsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListHypervisorsOutput) -> dict:
-    out: dict = {}
-    if "hypervisors" in value:
-        import capo_backup_gateway.types.hypervisors
-
-        out["Hypervisors"] = capo_backup_gateway.types.hypervisors.serialize_cbor(
-            value["hypervisors"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListHypervisorsOutput:
     out: ListHypervisorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Hypervisors") is not None:

@@ -15,43 +15,6 @@ class RdsDbInstanceStorageConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RdsDbInstanceStorageConfiguration) -> dict:
-    out: dict = {}
-    if "storage_type" in value:
-        out["storageType"] = value["storage_type"]
-    if "allocated_storage_in_gb" in value:
-        out["allocatedStorageInGb"] = (
-            "NaN"
-            if value["allocated_storage_in_gb"] != value["allocated_storage_in_gb"]
-            else "Infinity"
-            if value["allocated_storage_in_gb"] == float("inf")
-            else "-Infinity"
-            if value["allocated_storage_in_gb"] == float("-inf")
-            else value["allocated_storage_in_gb"]
-        )
-    if "iops" in value:
-        out["iops"] = (
-            "NaN"
-            if value["iops"] != value["iops"]
-            else "Infinity"
-            if value["iops"] == float("inf")
-            else "-Infinity"
-            if value["iops"] == float("-inf")
-            else value["iops"]
-        )
-    if "storage_throughput" in value:
-        out["storageThroughput"] = (
-            "NaN"
-            if value["storage_throughput"] != value["storage_throughput"]
-            else "Infinity"
-            if value["storage_throughput"] == float("inf")
-            else "-Infinity"
-            if value["storage_throughput"] == float("-inf")
-            else value["storage_throughput"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RdsDbInstanceStorageConfiguration:
     out: RdsDbInstanceStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storageType") is not None:

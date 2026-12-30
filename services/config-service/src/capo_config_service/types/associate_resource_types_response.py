@@ -17,18 +17,6 @@ class AssociateResourceTypesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateResourceTypesResponse) -> dict:
-    out: dict = {}
-    import capo_config_service.types.configuration_recorder
-
-    out["ConfigurationRecorder"] = (
-        capo_config_service.types.configuration_recorder.serialize_aws_json_1_1(
-            value["configuration_recorder"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociateResourceTypesResponse:
     out: AssociateResourceTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationRecorder") is not None:

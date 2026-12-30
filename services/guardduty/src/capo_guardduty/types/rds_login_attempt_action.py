@@ -20,23 +20,6 @@ class RdsLoginAttemptAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsLoginAttemptAction) -> dict:
-    out: dict = {}
-    if "remote_ip_details" in value:
-        import capo_guardduty.types.remote_ip_details
-
-        out["remoteIpDetails"] = capo_guardduty.types.remote_ip_details.serialize_json(
-            value["remote_ip_details"]
-        )
-    if "login_attributes" in value:
-        import capo_guardduty.types.login_attributes
-
-        out["LoginAttributes"] = capo_guardduty.types.login_attributes.serialize_json(
-            value["login_attributes"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RdsLoginAttemptAction:
     out: RdsLoginAttemptAction = {}  # type: ignore[typeddict-item]
     if data.get("remoteIpDetails") is not None:

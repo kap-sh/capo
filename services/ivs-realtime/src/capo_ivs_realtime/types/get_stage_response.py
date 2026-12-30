@@ -14,15 +14,6 @@ class GetStageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStageResponse) -> dict:
-    out: dict = {}
-    if "stage" in value:
-        import capo_ivs_realtime.types.stage
-
-        out["stage"] = capo_ivs_realtime.types.stage.serialize_json(value["stage"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetStageResponse:
     out: GetStageResponse = {}  # type: ignore[typeddict-item]
     if data.get("stage") is not None:

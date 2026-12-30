@@ -14,17 +14,6 @@ class StartCompositionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCompositionResponse) -> dict:
-    out: dict = {}
-    if "composition" in value:
-        import capo_ivs_realtime.types.composition
-
-        out["composition"] = capo_ivs_realtime.types.composition.serialize_json(
-            value["composition"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartCompositionResponse:
     out: StartCompositionResponse = {}  # type: ignore[typeddict-item]
     if data.get("composition") is not None:

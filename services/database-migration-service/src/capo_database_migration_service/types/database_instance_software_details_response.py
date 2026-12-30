@@ -29,25 +29,6 @@ class DatabaseInstanceSoftwareDetailsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseInstanceSoftwareDetailsResponse) -> dict:
-    out: dict = {}
-    if "engine" in value:
-        out["Engine"] = value["engine"]
-    if "engine_version" in value:
-        out["EngineVersion"] = value["engine_version"]
-    if "engine_edition" in value:
-        out["EngineEdition"] = value["engine_edition"]
-    if "service_pack" in value:
-        out["ServicePack"] = value["service_pack"]
-    if "support_level" in value:
-        out["SupportLevel"] = value["support_level"]
-    if "os_architecture" in value:
-        out["OsArchitecture"] = value["os_architecture"]
-    if "tooltip" in value:
-        out["Tooltip"] = value["tooltip"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatabaseInstanceSoftwareDetailsResponse:
     out: DatabaseInstanceSoftwareDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Engine") is not None:

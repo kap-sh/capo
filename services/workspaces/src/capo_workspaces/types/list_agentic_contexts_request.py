@@ -39,23 +39,6 @@ def serialize_aws_json_1_1(value: ListAgenticContextsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListAgenticContextsRequest:
-    out: ListAgenticContextsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContextType") is not None:
-        import capo_workspaces.types.agentic_context_type
-
-        out["context_type"] = (
-            capo_workspaces.types.agentic_context_type.deserialize_aws_json_1_1(
-                data["ContextType"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListAgenticContextsRequest) -> dict:
     out: dict = {}
@@ -69,21 +52,4 @@ def serialize_cbor(value: ListAgenticContextsRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListAgenticContextsRequest:
-    out: ListAgenticContextsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContextType") is not None:
-        import capo_workspaces.types.agentic_context_type
-
-        out["context_type"] = (
-            capo_workspaces.types.agentic_context_type.deserialize_cbor(
-                data["ContextType"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

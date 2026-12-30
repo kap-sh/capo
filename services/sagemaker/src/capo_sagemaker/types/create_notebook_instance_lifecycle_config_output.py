@@ -16,15 +16,6 @@ class CreateNotebookInstanceLifecycleConfigOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateNotebookInstanceLifecycleConfigOutput) -> dict:
-    out: dict = {}
-    if "notebook_instance_lifecycle_config_arn" in value:
-        out["NotebookInstanceLifecycleConfigArn"] = value[
-            "notebook_instance_lifecycle_config_arn"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateNotebookInstanceLifecycleConfigOutput:
     out: CreateNotebookInstanceLifecycleConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotebookInstanceLifecycleConfigArn") is not None:

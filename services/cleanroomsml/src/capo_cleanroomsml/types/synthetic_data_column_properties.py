@@ -23,20 +23,6 @@ class SyntheticDataColumnProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyntheticDataColumnProperties) -> dict:
-    out: dict = {}
-    out["columnName"] = value["column_name"]
-    import capo_cleanroomsml.types.synthetic_data_column_type
-
-    out["columnType"] = (
-        capo_cleanroomsml.types.synthetic_data_column_type.serialize_json(
-            value["column_type"]
-        )
-    )
-    out["isPredictiveValue"] = value["is_predictive_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> SyntheticDataColumnProperties:
     out: SyntheticDataColumnProperties = {}  # type: ignore[typeddict-item]
     if data.get("columnName") is not None:

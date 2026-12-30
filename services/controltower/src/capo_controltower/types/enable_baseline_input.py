@@ -45,32 +45,3 @@ def serialize_json(value: EnableBaselineInput) -> dict:
 
         out["tags"] = capo_controltower.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> EnableBaselineInput:
-    out: EnableBaselineInput = {}  # type: ignore[typeddict-item]
-    if data.get("baselineVersion") is not None:
-        out["baseline_version"] = data["baselineVersion"]
-    else:
-        out["baseline_version"] = ""
-    if data.get("parameters") is not None:
-        import capo_controltower.types.enabled_baseline_parameters
-
-        out["parameters"] = (
-            capo_controltower.types.enabled_baseline_parameters.deserialize_json(
-                data["parameters"]
-            )
-        )
-    if data.get("baselineIdentifier") is not None:
-        out["baseline_identifier"] = data["baselineIdentifier"]
-    else:
-        out["baseline_identifier"] = ""
-    if data.get("targetIdentifier") is not None:
-        out["target_identifier"] = data["targetIdentifier"]
-    else:
-        out["target_identifier"] = ""
-    if data.get("tags") is not None:
-        import capo_controltower.types.tag_map
-
-        out["tags"] = capo_controltower.types.tag_map.deserialize_json(data["tags"])
-    return out

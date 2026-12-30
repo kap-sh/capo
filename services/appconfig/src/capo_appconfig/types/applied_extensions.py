@@ -11,15 +11,6 @@ AppliedExtensions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppliedExtensions) -> list:
-    import capo_appconfig.types.applied_extension
-
-    out: list = []
-    for item in value:
-        out.append(capo_appconfig.types.applied_extension.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AppliedExtensions:
     import capo_appconfig.types.applied_extension
 

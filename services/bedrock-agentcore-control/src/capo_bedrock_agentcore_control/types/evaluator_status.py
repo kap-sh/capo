@@ -13,9 +13,5 @@ EvaluatorStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluatorStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EvaluatorStatus:
     return cast(EvaluatorStatus, data)

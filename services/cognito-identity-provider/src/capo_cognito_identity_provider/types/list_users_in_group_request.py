@@ -38,20 +38,3 @@ def serialize_aws_json_1_1(value: ListUsersInGroupRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListUsersInGroupRequest:
-    out: ListUsersInGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("GroupName") is not None:
-        out["group_name"] = data["GroupName"]
-    else:
-        out["group_name"] = ""
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

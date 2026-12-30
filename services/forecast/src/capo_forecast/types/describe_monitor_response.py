@@ -45,55 +45,6 @@ class DescribeMonitorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMonitorResponse) -> dict:
-    out: dict = {}
-    if "monitor_name" in value:
-        out["MonitorName"] = value["monitor_name"]
-    if "monitor_arn" in value:
-        out["MonitorArn"] = value["monitor_arn"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "last_evaluation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastEvaluationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_evaluation_time"]
-            )
-        )
-    if "last_evaluation_state" in value:
-        out["LastEvaluationState"] = value["last_evaluation_state"]
-    if "baseline" in value:
-        import capo_forecast.types.baseline
-
-        out["Baseline"] = capo_forecast.types.baseline.serialize_aws_json_1_1(
-            value["baseline"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    if "estimated_evaluation_time_remaining_in_minutes" in value:
-        out["EstimatedEvaluationTimeRemainingInMinutes"] = value[
-            "estimated_evaluation_time_remaining_in_minutes"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeMonitorResponse:
     out: DescribeMonitorResponse = {}  # type: ignore[typeddict-item]
     if data.get("MonitorName") is not None:

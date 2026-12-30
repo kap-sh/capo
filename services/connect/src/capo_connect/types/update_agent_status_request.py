@@ -53,30 +53,3 @@ def serialize_json(value: UpdateAgentStatusRequest) -> dict:
     if "reset_order_number" in value:
         out["ResetOrderNumber"] = value["reset_order_number"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAgentStatusRequest:
-    out: UpdateAgentStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("AgentStatusId") is not None:
-        out["agent_status_id"] = data["AgentStatusId"]
-    else:
-        out["agent_status_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("State") is not None:
-        import capo_connect.types.agent_status_state
-
-        out["state"] = capo_connect.types.agent_status_state.deserialize_json(
-            data["State"]
-        )
-    if data.get("DisplayOrder") is not None:
-        out["display_order"] = data["DisplayOrder"]
-    if data.get("ResetOrderNumber") is not None:
-        out["reset_order_number"] = data["ResetOrderNumber"]
-    return out

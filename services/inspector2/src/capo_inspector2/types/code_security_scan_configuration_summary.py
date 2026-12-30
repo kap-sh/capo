@@ -43,43 +43,6 @@ class CodeSecurityScanConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSecurityScanConfigurationSummary) -> dict:
-    out: dict = {}
-    out["scanConfigurationArn"] = value["scan_configuration_arn"]
-    out["name"] = value["name"]
-    out["ownerAccountId"] = value["owner_account_id"]
-    if "periodic_scan_frequency" in value:
-        import capo_inspector2.types.periodic_scan_frequency
-
-        out["periodicScanFrequency"] = (
-            capo_inspector2.types.periodic_scan_frequency.serialize_json(
-                value["periodic_scan_frequency"]
-            )
-        )
-    if "frequency_expression" in value:
-        out["frequencyExpression"] = value["frequency_expression"]
-    if "continuous_integration_scan_supported_events" in value:
-        import capo_inspector2.types.continuous_integration_scan_supported_events
-
-        out["continuousIntegrationScanSupportedEvents"] = (
-            capo_inspector2.types.continuous_integration_scan_supported_events.serialize_json(
-                value["continuous_integration_scan_supported_events"]
-            )
-        )
-    import capo_inspector2.types.rule_set_categories
-
-    out["ruleSetCategories"] = capo_inspector2.types.rule_set_categories.serialize_json(
-        value["rule_set_categories"]
-    )
-    if "scope_settings" in value:
-        import capo_inspector2.types.scope_settings
-
-        out["scopeSettings"] = capo_inspector2.types.scope_settings.serialize_json(
-            value["scope_settings"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CodeSecurityScanConfigurationSummary:
     out: CodeSecurityScanConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("scanConfigurationArn") is not None:

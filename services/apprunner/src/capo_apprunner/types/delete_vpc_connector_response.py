@@ -16,16 +16,6 @@ class DeleteVpcConnectorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteVpcConnectorResponse) -> dict:
-    out: dict = {}
-    import capo_apprunner.types.vpc_connector
-
-    out["VpcConnector"] = capo_apprunner.types.vpc_connector.serialize_aws_json_1_0(
-        value["vpc_connector"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteVpcConnectorResponse:
     out: DeleteVpcConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcConnector") is not None:

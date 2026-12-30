@@ -19,21 +19,6 @@ class AvailableUpgrade(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AvailableUpgrade) -> dict:
-    out: dict = {}
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "release_notes" in value:
-        import capo_sagemaker.types.release_notes_list
-
-        out["ReleaseNotes"] = (
-            capo_sagemaker.types.release_notes_list.serialize_aws_json_1_1(
-                value["release_notes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AvailableUpgrade:
     out: AvailableUpgrade = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:

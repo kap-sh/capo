@@ -11,19 +11,6 @@ CustomLineItemVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomLineItemVersionList) -> list:
-    import capo_billingconductor.types.custom_line_item_version_list_element
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_billingconductor.types.custom_line_item_version_list_element.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> CustomLineItemVersionList:
     import capo_billingconductor.types.custom_line_item_version_list_element
 

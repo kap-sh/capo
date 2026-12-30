@@ -28,33 +28,6 @@ class SubnetGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubnetGroup) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "subnets" in value:
-        import capo_memorydb.types.subnet_list
-
-        out["Subnets"] = capo_memorydb.types.subnet_list.serialize_aws_json_1_1(
-            value["subnets"]
-        )
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "supported_network_types" in value:
-        import capo_memorydb.types.network_type_list
-
-        out["SupportedNetworkTypes"] = (
-            capo_memorydb.types.network_type_list.serialize_aws_json_1_1(
-                value["supported_network_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SubnetGroup:
     out: SubnetGroup = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -83,33 +56,6 @@ def deserialize_aws_json_1_1(data: dict) -> SubnetGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SubnetGroup) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "subnets" in value:
-        import capo_memorydb.types.subnet_list
-
-        out["Subnets"] = capo_memorydb.types.subnet_list.serialize_cbor(
-            value["subnets"]
-        )
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "supported_network_types" in value:
-        import capo_memorydb.types.network_type_list
-
-        out["SupportedNetworkTypes"] = (
-            capo_memorydb.types.network_type_list.serialize_cbor(
-                value["supported_network_types"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SubnetGroup:
     out: SubnetGroup = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

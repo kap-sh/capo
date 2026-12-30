@@ -19,21 +19,6 @@ class ListHumanLoopsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListHumanLoopsResponse) -> dict:
-    out: dict = {}
-    if "human_loop_summaries" in value:
-        import capo_sagemaker_a2i_runtime.types.human_loop_summaries
-
-        out["HumanLoopSummaries"] = (
-            capo_sagemaker_a2i_runtime.types.human_loop_summaries.serialize_json(
-                value["human_loop_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListHumanLoopsResponse:
     out: ListHumanLoopsResponse = {}  # type: ignore[typeddict-item]
     if data.get("HumanLoopSummaries") is not None:

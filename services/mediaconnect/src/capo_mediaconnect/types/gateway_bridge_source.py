@@ -18,21 +18,6 @@ class GatewayBridgeSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayBridgeSource) -> dict:
-    out: dict = {}
-    if "bridge_arn" in value:
-        out["bridgeArn"] = value["bridge_arn"]
-    if "vpc_interface_attachment" in value:
-        import capo_mediaconnect.types.vpc_interface_attachment
-
-        out["vpcInterfaceAttachment"] = (
-            capo_mediaconnect.types.vpc_interface_attachment.serialize_json(
-                value["vpc_interface_attachment"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GatewayBridgeSource:
     out: GatewayBridgeSource = {}  # type: ignore[typeddict-item]
     if data.get("bridgeArn") is not None:

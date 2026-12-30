@@ -40,53 +40,6 @@ class DescribeEnrichmentJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeEnrichmentJobResponse) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    import capo_iotsitewise.types.enrichment_job_status
-
-    out["status"] = capo_iotsitewise.types.enrichment_job_status.serialize_json(
-        value["status"]
-    )
-    out["workspaceName"] = value["workspace_name"]
-    import capo_iotsitewise.types.job_type
-
-    out["jobType"] = capo_iotsitewise.types.job_type.serialize_json(value["job_type"])
-    import capo_iotsitewise.types.enrichment_job_configuration
-
-    out["jobConfiguration"] = (
-        capo_iotsitewise.types.enrichment_job_configuration.serialize_json(
-            value["job_configuration"]
-        )
-    )
-    import capo_iotsitewise.types._prelude.timestamp
-
-    out["createdAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_iotsitewise.types._prelude.timestamp
-
-        out["updatedAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "completed_at" in value:
-        import capo_iotsitewise.types._prelude.timestamp
-
-        out["completedAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-            value["completed_at"]
-        )
-    if "cancelled_at" in value:
-        import capo_iotsitewise.types._prelude.timestamp
-
-        out["cancelledAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-            value["cancelled_at"]
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeEnrichmentJobResponse:
     out: DescribeEnrichmentJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

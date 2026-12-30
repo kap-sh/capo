@@ -53,32 +53,3 @@ def serialize_json(value: ListCisScanConfigurationsFilterCriteria) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListCisScanConfigurationsFilterCriteria:
-    out: ListCisScanConfigurationsFilterCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("scanNameFilters") is not None:
-        import capo_inspector2.types.cis_scan_name_filter_list
-
-        out["scan_name_filters"] = (
-            capo_inspector2.types.cis_scan_name_filter_list.deserialize_json(
-                data["scanNameFilters"]
-            )
-        )
-    if data.get("targetResourceTagFilters") is not None:
-        import capo_inspector2.types.resource_tag_filter_list
-
-        out["target_resource_tag_filters"] = (
-            capo_inspector2.types.resource_tag_filter_list.deserialize_json(
-                data["targetResourceTagFilters"]
-            )
-        )
-    if data.get("scanConfigurationArnFilters") is not None:
-        import capo_inspector2.types.cis_scan_configuration_arn_filter_list
-
-        out["scan_configuration_arn_filters"] = (
-            capo_inspector2.types.cis_scan_configuration_arn_filter_list.deserialize_json(
-                data["scanConfigurationArnFilters"]
-            )
-        )
-    return out

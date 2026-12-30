@@ -19,25 +19,6 @@ class BackfillError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BackfillError) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_glue.types.backfill_error_code
-
-        out["Code"] = capo_glue.types.backfill_error_code.serialize_aws_json_1_1(
-            value["code"]
-        )
-    if "partitions" in value:
-        import capo_glue.types.backfill_errored_partitions_list
-
-        out["Partitions"] = (
-            capo_glue.types.backfill_errored_partitions_list.serialize_aws_json_1_1(
-                value["partitions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BackfillError:
     out: BackfillError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

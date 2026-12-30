@@ -11,15 +11,6 @@ TemplateSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateSummaryList) -> list:
-    import capo_socialmessaging.types.template_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_socialmessaging.types.template_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TemplateSummaryList:
     import capo_socialmessaging.types.template_summary
 

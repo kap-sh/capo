@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_marketplace_deployment.errors import DeserializationError
-
 if TYPE_CHECKING:
     import datetime
 
@@ -62,49 +60,6 @@ def serialize_json(value: PutDeploymentParameterRequest) -> dict:
         )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> PutDeploymentParameterRequest:
-    out: PutDeploymentParameterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("catalog") is not None:
-        out["catalog"] = data["catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("productId") is not None:
-        out["product_id"] = data["productId"]
-    else:
-        out["product_id"] = ""
-    if data.get("agreementId") is not None:
-        out["agreement_id"] = data["agreementId"]
-    else:
-        out["agreement_id"] = ""
-    if data.get("deploymentParameter") is not None:
-        import capo_marketplace_deployment.types.deployment_parameter_input
-
-        out["deployment_parameter"] = (
-            capo_marketplace_deployment.types.deployment_parameter_input.deserialize_json(
-                data["deploymentParameter"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutDeploymentParameterRequest.deployment_parameter required"
-        )
-    if data.get("tags") is not None:
-        import capo_marketplace_deployment.types.tags_map
-
-        out["tags"] = capo_marketplace_deployment.types.tags_map.deserialize_json(
-            data["tags"]
-        )
-    if data.get("expirationDate") is not None:
-        import datetime
-
-        out["expiration_date"] = datetime.datetime.fromisoformat(
-            data["expirationDate"].replace("Z", "+00:00")
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out
 
 

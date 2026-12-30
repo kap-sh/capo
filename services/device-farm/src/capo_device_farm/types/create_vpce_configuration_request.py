@@ -35,22 +35,3 @@ def serialize_aws_json_1_1(value: CreateVPCEConfigurationRequest) -> dict:
     if "vpce_configuration_description" in value:
         out["vpceConfigurationDescription"] = value["vpce_configuration_description"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateVPCEConfigurationRequest:
-    out: CreateVPCEConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("vpceConfigurationName") is not None:
-        out["vpce_configuration_name"] = data["vpceConfigurationName"]
-    else:
-        out["vpce_configuration_name"] = ""
-    if data.get("vpceServiceName") is not None:
-        out["vpce_service_name"] = data["vpceServiceName"]
-    else:
-        out["vpce_service_name"] = ""
-    if data.get("serviceDnsName") is not None:
-        out["service_dns_name"] = data["serviceDnsName"]
-    else:
-        out["service_dns_name"] = ""
-    if data.get("vpceConfigurationDescription") is not None:
-        out["vpce_configuration_description"] = data["vpceConfigurationDescription"]
-    return out

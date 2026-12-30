@@ -30,29 +30,6 @@ class LineageGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LineageGroupSummary) -> dict:
-    out: dict = {}
-    if "lineage_group_arn" in value:
-        out["LineageGroupArn"] = value["lineage_group_arn"]
-    if "lineage_group_name" in value:
-        out["LineageGroupName"] = value["lineage_group_name"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LineageGroupSummary:
     out: LineageGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("LineageGroupArn") is not None:

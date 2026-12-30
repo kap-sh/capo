@@ -32,34 +32,6 @@ class NodeAdditionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NodeAdditionResult) -> dict:
-    out: dict = {}
-    out["NodeLogicalId"] = value["node_logical_id"]
-    out["InstanceGroupName"] = value["instance_group_name"]
-    import capo_sagemaker.types.cluster_instance_status
-
-    out["Status"] = capo_sagemaker.types.cluster_instance_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    if "availability_zones" in value:
-        import capo_sagemaker.types.cluster_availability_zones
-
-        out["AvailabilityZones"] = (
-            capo_sagemaker.types.cluster_availability_zones.serialize_aws_json_1_1(
-                value["availability_zones"]
-            )
-        )
-    if "instance_types" in value:
-        import capo_sagemaker.types.cluster_instance_types
-
-        out["InstanceTypes"] = (
-            capo_sagemaker.types.cluster_instance_types.serialize_aws_json_1_1(
-                value["instance_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NodeAdditionResult:
     out: NodeAdditionResult = {}  # type: ignore[typeddict-item]
     if data.get("NodeLogicalId") is not None:

@@ -26,27 +26,6 @@ class ComponentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentSummary) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "component_id" in value:
-        out["ComponentId"] = value["component_id"]
-    if "component_type" in value:
-        import capo_ssm_sap.types.component_type
-
-        out["ComponentType"] = capo_ssm_sap.types.component_type.serialize_json(
-            value["component_type"]
-        )
-    if "tags" in value:
-        import capo_ssm_sap.types.tag_map
-
-        out["Tags"] = capo_ssm_sap.types.tag_map.serialize_json(value["tags"])
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ComponentSummary:
     out: ComponentSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

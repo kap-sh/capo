@@ -9,15 +9,6 @@ ImageReferrerList: TypeAlias = list["capo_ecr.types.image_referrer.ImageReferrer
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageReferrerList) -> list:
-    import capo_ecr.types.image_referrer
-
-    out: list = []
-    for item in value:
-        out.append(capo_ecr.types.image_referrer.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ImageReferrerList:
     import capo_ecr.types.image_referrer
 

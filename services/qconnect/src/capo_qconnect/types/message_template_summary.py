@@ -53,46 +53,6 @@ class MessageTemplateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTemplateSummary) -> dict:
-    out: dict = {}
-    out["messageTemplateArn"] = value["message_template_arn"]
-    out["messageTemplateId"] = value["message_template_id"]
-    out["knowledgeBaseArn"] = value["knowledge_base_arn"]
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    out["name"] = value["name"]
-    if "channel" in value:
-        out["channel"] = value["channel"]
-    out["channelSubtype"] = value["channel_subtype"]
-    import capo_qconnect._protocol.serialize
-
-    out["createdTime"] = capo_qconnect._protocol.serialize.fmt_date_time(
-        value["created_time"]
-    )
-    import capo_qconnect._protocol.serialize
-
-    out["lastModifiedTime"] = capo_qconnect._protocol.serialize.fmt_date_time(
-        value["last_modified_time"]
-    )
-    out["lastModifiedBy"] = value["last_modified_by"]
-    if "source_configuration" in value:
-        import capo_qconnect.types.message_template_source_configuration
-
-        out["sourceConfiguration"] = (
-            capo_qconnect.types.message_template_source_configuration.serialize_json(
-                value["source_configuration"]
-            )
-        )
-    if "active_version_number" in value:
-        out["activeVersionNumber"] = value["active_version_number"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "tags" in value:
-        import capo_qconnect.types.tags
-
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> MessageTemplateSummary:
     out: MessageTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("messageTemplateArn") is not None:

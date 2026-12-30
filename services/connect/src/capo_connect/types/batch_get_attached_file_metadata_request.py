@@ -26,24 +26,3 @@ def serialize_json(value: BatchGetAttachedFileMetadataRequest) -> dict:
 
     out["FileIds"] = capo_connect.types.file_id_list.serialize_json(value["file_ids"])
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetAttachedFileMetadataRequest:
-    out: BatchGetAttachedFileMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FileIds") is not None:
-        import capo_connect.types.file_id_list
-
-        out["file_ids"] = capo_connect.types.file_id_list.deserialize_json(
-            data["FileIds"]
-        )
-    else:
-        out["file_ids"] = []
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("AssociatedResourceArn") is not None:
-        out["associated_resource_arn"] = data["AssociatedResourceArn"]
-    else:
-        out["associated_resource_arn"] = ""
-    return out

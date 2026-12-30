@@ -26,18 +26,3 @@ def serialize_json(value: CreateLoggingConfigurationRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateLoggingConfigurationRequest:
-    out: CreateLoggingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("logGroupArn") is not None:
-        out["log_group_arn"] = data["logGroupArn"]
-    else:
-        out["log_group_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -22,22 +22,6 @@ class TitleAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TitleAggregationResponse) -> dict:
-    out: dict = {}
-    out["title"] = value["title"]
-    if "vulnerability_id" in value:
-        out["vulnerabilityId"] = value["vulnerability_id"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "severity_counts" in value:
-        import capo_inspector2.types.severity_counts
-
-        out["severityCounts"] = capo_inspector2.types.severity_counts.serialize_json(
-            value["severity_counts"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TitleAggregationResponse:
     out: TitleAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:

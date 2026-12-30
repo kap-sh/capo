@@ -18,18 +18,6 @@ class DescribeObservabilityConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeObservabilityConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_apprunner.types.observability_configuration
-
-    out["ObservabilityConfiguration"] = (
-        capo_apprunner.types.observability_configuration.serialize_aws_json_1_0(
-            value["observability_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeObservabilityConfigurationResponse:
     out: DescribeObservabilityConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ObservabilityConfiguration") is not None:

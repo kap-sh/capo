@@ -32,24 +32,3 @@ def serialize_json(value: RevokeStreamUrlInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> RevokeStreamUrlInput:
-    out: RevokeStreamUrlInput = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("StreamUrlIdentifier") is not None:
-        out["stream_url_identifier"] = data["StreamUrlIdentifier"]
-    else:
-        out["stream_url_identifier"] = ""
-    if data.get("RevocationMode") is not None:
-        import capo_gameliftstreams.types.revocation_mode
-
-        out["revocation_mode"] = (
-            capo_gameliftstreams.types.revocation_mode.deserialize_json(
-                data["RevocationMode"]
-            )
-        )
-    return out

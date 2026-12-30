@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.alarm_name
 
@@ -13,10 +11,6 @@ AlarmNames: TypeAlias = list["capo_cloudwatch.types.alarm_name.AlarmName"]
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: AlarmNames) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_0(data: list) -> AlarmNames:
-    return [item for item in data if item is not None]
 
 
 # --- awsQuery ser/de ---
@@ -30,13 +24,6 @@ def serialize_query(
         pairs.append((f"{prefix}.member.{n}", str(item)))
 
 
-def deserialize_query(el: Element) -> AlarmNames:
-    out: AlarmNames = []
-    for child in el.findall("member"):
-        out.append(str(child.text or ""))
-    return out
-
-
 def serialize_query_flat(
     value: AlarmNames, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
@@ -47,17 +34,6 @@ def serialize_query_flat(
         pairs.append((f"{prefix}.{n}", str(item)))
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AlarmNames:
-    out: AlarmNames = []
-    for child in parent.findall(tag):
-        out.append(str(child.text or ""))
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AlarmNames) -> list:
     return list(value)
-
-
-def deserialize_cbor(data: list) -> AlarmNames:
-    return [item for item in data if item is not None]

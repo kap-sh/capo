@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.image
     import capo_rekognition.types.percent
@@ -52,37 +50,6 @@ def serialize_aws_json_1_1(value: CompareFacesRequest) -> dict:
         out["QualityFilter"] = (
             capo_rekognition.types.quality_filter.serialize_aws_json_1_1(
                 value["quality_filter"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CompareFacesRequest:
-    out: CompareFacesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceImage") is not None:
-        import capo_rekognition.types.image
-
-        out["source_image"] = capo_rekognition.types.image.deserialize_aws_json_1_1(
-            data["SourceImage"]
-        )
-    else:
-        raise DeserializationError("CompareFacesRequest.source_image required")
-    if data.get("TargetImage") is not None:
-        import capo_rekognition.types.image
-
-        out["target_image"] = capo_rekognition.types.image.deserialize_aws_json_1_1(
-            data["TargetImage"]
-        )
-    else:
-        raise DeserializationError("CompareFacesRequest.target_image required")
-    if data.get("SimilarityThreshold") is not None:
-        out["similarity_threshold"] = float(data["SimilarityThreshold"])
-    if data.get("QualityFilter") is not None:
-        import capo_rekognition.types.quality_filter
-
-        out["quality_filter"] = (
-            capo_rekognition.types.quality_filter.deserialize_aws_json_1_1(
-                data["QualityFilter"]
             )
         )
     return out

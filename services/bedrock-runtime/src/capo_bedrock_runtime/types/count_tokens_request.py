@@ -27,23 +27,6 @@ def serialize_json(value: CountTokensRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CountTokensRequest:
-    out: CountTokensRequest = {}  # type: ignore[typeddict-item]
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    if data.get("input") is not None:
-        import capo_bedrock_runtime.types.count_tokens_input
-
-        out["input"] = capo_bedrock_runtime.types.count_tokens_input.deserialize_json(
-            data["input"]
-        )
-    else:
-        out["input"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: CountTokensRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:

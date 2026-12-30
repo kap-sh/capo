@@ -17,13 +17,6 @@ class FileContentRequiredException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileContentRequiredException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FileContentRequiredException_:
     out: FileContentRequiredException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

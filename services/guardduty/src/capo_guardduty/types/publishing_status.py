@@ -11,9 +11,5 @@ PublishingStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishingStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PublishingStatus:
     return cast(PublishingStatus, data)

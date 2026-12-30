@@ -20,16 +20,3 @@ def serialize_json(value: UserIndexCapacityFilters) -> list:
             capo_quicksight.types.user_index_capacity_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> UserIndexCapacityFilters:
-    import capo_quicksight.types.user_index_capacity_filter
-
-    out: UserIndexCapacityFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_quicksight.types.user_index_capacity_filter.deserialize_json(item)
-        )
-    return out

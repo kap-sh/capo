@@ -22,25 +22,6 @@ class FailedCreateAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailedCreateAssociation) -> dict:
-    out: dict = {}
-    if "entry" in value:
-        import capo_ssm.types.create_association_batch_request_entry
-
-        out["Entry"] = (
-            capo_ssm.types.create_association_batch_request_entry.serialize_aws_json_1_1(
-                value["entry"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "fault" in value:
-        import capo_ssm.types.fault
-
-        out["Fault"] = capo_ssm.types.fault.serialize_aws_json_1_1(value["fault"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FailedCreateAssociation:
     out: FailedCreateAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Entry") is not None:

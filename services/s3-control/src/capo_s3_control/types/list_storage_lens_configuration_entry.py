@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.config_id
@@ -25,18 +25,6 @@ class ListStorageLensConfigurationEntry(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListStorageLensConfigurationEntry, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Id").text = str(value["id"])
-    SubElement(el, "StorageLensArn").text = str(value["storage_lens_arn"])
-    SubElement(el, "HomeRegion").text = str(value["home_region"])
-    SubElement(el, "IsEnabled").text = (
-        "true" if value.get("is_enabled", False) else "false"
-    )
-
-
 def deserialize_xml(el: Element) -> ListStorageLensConfigurationEntry:
     out: ListStorageLensConfigurationEntry = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

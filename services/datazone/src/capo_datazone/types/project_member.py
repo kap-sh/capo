@@ -22,23 +22,6 @@ class ProjectMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectMember) -> dict:
-    out: dict = {}
-    import capo_datazone.types.member_details
-
-    out["memberDetails"] = capo_datazone.types.member_details.serialize_json(
-        value["member_details"]
-    )
-    import capo_datazone.types.user_designation
-
-    out["designation"] = capo_datazone.types.user_designation.serialize_json(
-        value["designation"]
-    )
-    if "user_created_designation_id" in value:
-        out["userCreatedDesignationId"] = value["user_created_designation_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProjectMember:
     out: ProjectMember = {}  # type: ignore[typeddict-item]
     if data.get("memberDetails") is not None:

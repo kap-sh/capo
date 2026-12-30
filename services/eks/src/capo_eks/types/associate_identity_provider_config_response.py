@@ -16,19 +16,6 @@ class AssociateIdentityProviderConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateIdentityProviderConfigResponse) -> dict:
-    out: dict = {}
-    if "update" in value:
-        import capo_eks.types.update
-
-        out["update"] = capo_eks.types.update.serialize_json(value["update"])
-    if "tags" in value:
-        import capo_eks.types.tag_map
-
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateIdentityProviderConfigResponse:
     out: AssociateIdentityProviderConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("update") is not None:

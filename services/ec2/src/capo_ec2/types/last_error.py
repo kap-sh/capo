@@ -18,16 +18,6 @@ class LastError(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: LastError, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "message" in value:
-        pairs.append((f"{key_prefix}Message", str(value["message"])))
-    if "code" in value:
-        pairs.append((f"{key_prefix}Code", str(value["code"])))
-
-
 def deserialize_ec2_query(el: Element) -> LastError:
     out: LastError = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")

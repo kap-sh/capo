@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.protocol_list
     import capo_ec2.types.value_string_list
@@ -81,67 +79,3 @@ def serialize_ec2_query(
         capo_ec2.types.protocol_list.serialize_ec2_query(
             value["protocols"], pairs, f"{key_prefix}Protocol"
         )
-
-
-def deserialize_ec2_query(el: Element) -> PacketHeaderStatementRequest:
-    out: PacketHeaderStatementRequest = {}  # type: ignore[typeddict-item]
-    child_source_addresses = el.find("SourceAddress")
-    if child_source_addresses is not None:
-        import capo_ec2.types.value_string_list
-
-        out["source_addresses"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_source_addresses
-            )
-        )
-    child_destination_addresses = el.find("DestinationAddress")
-    if child_destination_addresses is not None:
-        import capo_ec2.types.value_string_list
-
-        out["destination_addresses"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_destination_addresses
-            )
-        )
-    child_source_ports = el.find("SourcePort")
-    if child_source_ports is not None:
-        import capo_ec2.types.value_string_list
-
-        out["source_ports"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
-            child_source_ports
-        )
-    child_destination_ports = el.find("DestinationPort")
-    if child_destination_ports is not None:
-        import capo_ec2.types.value_string_list
-
-        out["destination_ports"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_destination_ports
-            )
-        )
-    child_source_prefix_lists = el.find("SourcePrefixList")
-    if child_source_prefix_lists is not None:
-        import capo_ec2.types.value_string_list
-
-        out["source_prefix_lists"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_source_prefix_lists
-            )
-        )
-    child_destination_prefix_lists = el.find("DestinationPrefixList")
-    if child_destination_prefix_lists is not None:
-        import capo_ec2.types.value_string_list
-
-        out["destination_prefix_lists"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_destination_prefix_lists
-            )
-        )
-    child_protocols = el.find("Protocol")
-    if child_protocols is not None:
-        import capo_ec2.types.protocol_list
-
-        out["protocols"] = capo_ec2.types.protocol_list.deserialize_ec2_query(
-            child_protocols
-        )
-    return out

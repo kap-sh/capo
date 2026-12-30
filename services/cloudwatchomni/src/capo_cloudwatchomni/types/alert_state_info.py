@@ -26,36 +26,6 @@ class AlertStateInfo(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlertStateInfo) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.alert_state
-
-    out["value"] = capo_cloudwatchomni.types.alert_state.serialize_cbor(value["value"])
-    if "transitioned_at" in value:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["transitionedAt"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-                value["transitioned_at"]
-            )
-        )
-    if "contributor_summary" in value:
-        import capo_cloudwatchomni.types.contributor_summary
-
-        out["contributorSummary"] = (
-            capo_cloudwatchomni.types.contributor_summary.serialize_cbor(
-                value["contributor_summary"]
-            )
-        )
-    if "data" in value:
-        import capo_cloudwatchomni.types.alert_state_data
-
-        out["data"] = capo_cloudwatchomni.types.alert_state_data.serialize_cbor(
-            value["data"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AlertStateInfo:
     out: AlertStateInfo = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:

@@ -2,8 +2,6 @@
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-
 
 class DisableOrganizationsRootCredentialsManagementRequest(TypedDict, closed=True):
     pass
@@ -16,10 +14,3 @@ def serialize_query(
     prefix: str,
 ) -> None:
     pass
-
-
-def deserialize_query(
-    el: Element,
-) -> DisableOrganizationsRootCredentialsManagementRequest:
-    out: DisableOrganizationsRootCredentialsManagementRequest = {}  # type: ignore[typeddict-item]
-    return out

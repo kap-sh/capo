@@ -13,14 +13,6 @@ class RegionLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegionLimit) -> dict:
-    out: dict = {}
-    out["Region"] = value["region"]
-    out["Current"] = value["current"]
-    out["TargetLimit"] = value["target_limit"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegionLimit:
     out: RegionLimit = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:

@@ -18,19 +18,6 @@ class DataStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataStoreResponse) -> dict:
-    out: dict = {}
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "readiness" in value:
-        import capo_customer_profiles.types.readiness
-
-        out["Readiness"] = capo_customer_profiles.types.readiness.serialize_json(
-            value["readiness"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataStoreResponse:
     out: DataStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:

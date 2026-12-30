@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.geo_location_continent_code
@@ -43,22 +43,6 @@ class GeoLocationDetails(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GeoLocationDetails, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "continent_code" in value:
-        SubElement(el, "ContinentCode").text = str(value["continent_code"])
-    if "continent_name" in value:
-        SubElement(el, "ContinentName").text = str(value["continent_name"])
-    if "country_code" in value:
-        SubElement(el, "CountryCode").text = str(value["country_code"])
-    if "country_name" in value:
-        SubElement(el, "CountryName").text = str(value["country_name"])
-    if "subdivision_code" in value:
-        SubElement(el, "SubdivisionCode").text = str(value["subdivision_code"])
-    if "subdivision_name" in value:
-        SubElement(el, "SubdivisionName").text = str(value["subdivision_name"])
-
-
 def deserialize_xml(el: Element) -> GeoLocationDetails:
     out: GeoLocationDetails = {}  # type: ignore[typeddict-item]
     child_continent_code = el.find("ContinentCode")

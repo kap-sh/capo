@@ -22,20 +22,3 @@ def serialize_json(value: DeprecationRequestDetails) -> dict:
         value["deprecation_at"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> DeprecationRequestDetails:
-    out: DeprecationRequestDetails = {}  # type: ignore[typeddict-item]
-    if data.get("DeprecationAt") is not None:
-        import capo_dataexchange.types.timestamp
-
-        out["deprecation_at"] = capo_dataexchange.types.timestamp.deserialize_json(
-            data["DeprecationAt"]
-        )
-    else:
-        import datetime
-
-        out["deprecation_at"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    return out

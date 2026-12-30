@@ -40,24 +40,3 @@ def serialize_aws_json_1_1(value: DescribeConfigRulesFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeConfigRulesFilters:
-    out: DescribeConfigRulesFilters = {}  # type: ignore[typeddict-item]
-    if data.get("EvaluationMode") is not None:
-        import capo_config_service.types.evaluation_mode
-
-        out["evaluation_mode"] = (
-            capo_config_service.types.evaluation_mode.deserialize_aws_json_1_1(
-                data["EvaluationMode"]
-            )
-        )
-    if data.get("RuleEvaluationVisibility") is not None:
-        import capo_config_service.types.rule_evaluation_visibility
-
-        out["rule_evaluation_visibility"] = (
-            capo_config_service.types.rule_evaluation_visibility.deserialize_aws_json_1_1(
-                data["RuleEvaluationVisibility"]
-            )
-        )
-    return out

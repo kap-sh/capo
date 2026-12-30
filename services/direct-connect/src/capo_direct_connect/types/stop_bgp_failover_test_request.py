@@ -22,26 +22,8 @@ def serialize_aws_json_1_1(value: StopBgpFailoverTestRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StopBgpFailoverTestRequest:
-    out: StopBgpFailoverTestRequest = {}  # type: ignore[typeddict-item]
-    if data.get("virtualInterfaceId") is not None:
-        out["virtual_interface_id"] = data["virtualInterfaceId"]
-    else:
-        out["virtual_interface_id"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StopBgpFailoverTestRequest) -> dict:
     out: dict = {}
     out["virtualInterfaceId"] = value["virtual_interface_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> StopBgpFailoverTestRequest:
-    out: StopBgpFailoverTestRequest = {}  # type: ignore[typeddict-item]
-    if data.get("virtualInterfaceId") is not None:
-        out["virtual_interface_id"] = data["virtualInterfaceId"]
-    else:
-        out["virtual_interface_id"] = ""
     return out

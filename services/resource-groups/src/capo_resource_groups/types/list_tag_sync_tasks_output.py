@@ -19,21 +19,6 @@ class ListTagSyncTasksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTagSyncTasksOutput) -> dict:
-    out: dict = {}
-    if "tag_sync_tasks" in value:
-        import capo_resource_groups.types.tag_sync_task_list
-
-        out["TagSyncTasks"] = (
-            capo_resource_groups.types.tag_sync_task_list.serialize_json(
-                value["tag_sync_tasks"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTagSyncTasksOutput:
     out: ListTagSyncTasksOutput = {}  # type: ignore[typeddict-item]
     if data.get("TagSyncTasks") is not None:

@@ -22,35 +22,6 @@ class Coverage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Coverage) -> dict:
-    out: dict = {}
-    if "coverage_hours" in value:
-        import capo_cost_explorer.types.coverage_hours
-
-        out["CoverageHours"] = (
-            capo_cost_explorer.types.coverage_hours.serialize_aws_json_1_1(
-                value["coverage_hours"]
-            )
-        )
-    if "coverage_normalized_units" in value:
-        import capo_cost_explorer.types.coverage_normalized_units
-
-        out["CoverageNormalizedUnits"] = (
-            capo_cost_explorer.types.coverage_normalized_units.serialize_aws_json_1_1(
-                value["coverage_normalized_units"]
-            )
-        )
-    if "coverage_cost" in value:
-        import capo_cost_explorer.types.coverage_cost
-
-        out["CoverageCost"] = (
-            capo_cost_explorer.types.coverage_cost.serialize_aws_json_1_1(
-                value["coverage_cost"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Coverage:
     out: Coverage = {}  # type: ignore[typeddict-item]
     if data.get("CoverageHours") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_payment_cryptography.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_payment_cryptography.types.certificate_subject_type
     import capo_payment_cryptography.types.key_arn_or_key_alias_type
@@ -43,40 +41,4 @@ def serialize_aws_json_1_0(value: GetCertificateSigningRequestInput) -> dict:
             value["certificate_subject"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetCertificateSigningRequestInput:
-    out: GetCertificateSigningRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("KeyIdentifier") is not None:
-        out["key_identifier"] = data["KeyIdentifier"]
-    else:
-        out["key_identifier"] = ""
-    if data.get("SigningAlgorithm") is not None:
-        import capo_payment_cryptography.types.signing_algorithm_type
-
-        out["signing_algorithm"] = (
-            capo_payment_cryptography.types.signing_algorithm_type.deserialize_aws_json_1_0(
-                data["SigningAlgorithm"]
-            )
-        )
-    else:
-        import typing
-
-        out["signing_algorithm"] = typing.cast(
-            "capo_payment_cryptography.types.signing_algorithm_type.SigningAlgorithmType",
-            "",
-        )
-    if data.get("CertificateSubject") is not None:
-        import capo_payment_cryptography.types.certificate_subject_type
-
-        out["certificate_subject"] = (
-            capo_payment_cryptography.types.certificate_subject_type.deserialize_aws_json_1_0(
-                data["CertificateSubject"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GetCertificateSigningRequestInput.certificate_subject required"
-        )
     return out

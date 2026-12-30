@@ -9,15 +9,6 @@ QueueSummaryList: TypeAlias = list["capo_kinesis.types.queue_summary.QueueSummar
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueueSummaryList) -> list:
-    import capo_kinesis.types.queue_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_kinesis.types.queue_summary.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> QueueSummaryList:
     import capo_kinesis.types.queue_summary
 

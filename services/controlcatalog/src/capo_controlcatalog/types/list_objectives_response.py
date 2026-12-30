@@ -19,18 +19,6 @@ class ListObjectivesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListObjectivesResponse) -> dict:
-    out: dict = {}
-    import capo_controlcatalog.types.objective_summary_list
-
-    out["Objectives"] = capo_controlcatalog.types.objective_summary_list.serialize_json(
-        value["objectives"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListObjectivesResponse:
     out: ListObjectivesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Objectives") is not None:

@@ -9,15 +9,6 @@ Aliases: TypeAlias = list["capo_fsx.types.alias.Alias"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Aliases) -> list:
-    import capo_fsx.types.alias
-
-    out: list = []
-    for item in value:
-        out.append(capo_fsx.types.alias.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> Aliases:
     import capo_fsx.types.alias
 

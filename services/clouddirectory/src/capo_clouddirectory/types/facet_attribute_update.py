@@ -32,20 +32,3 @@ def serialize_json(value: FacetAttributeUpdate) -> dict:
             value["action"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> FacetAttributeUpdate:
-    out: FacetAttributeUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Attribute") is not None:
-        import capo_clouddirectory.types.facet_attribute
-
-        out["attribute"] = capo_clouddirectory.types.facet_attribute.deserialize_json(
-            data["Attribute"]
-        )
-    if data.get("Action") is not None:
-        import capo_clouddirectory.types.update_action_type
-
-        out["action"] = capo_clouddirectory.types.update_action_type.deserialize_json(
-            data["Action"]
-        )
-    return out

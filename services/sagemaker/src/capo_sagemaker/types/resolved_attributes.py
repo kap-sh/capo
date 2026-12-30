@@ -22,33 +22,6 @@ class ResolvedAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResolvedAttributes) -> dict:
-    out: dict = {}
-    if "auto_ml_job_objective" in value:
-        import capo_sagemaker.types.auto_ml_job_objective
-
-        out["AutoMLJobObjective"] = (
-            capo_sagemaker.types.auto_ml_job_objective.serialize_aws_json_1_1(
-                value["auto_ml_job_objective"]
-            )
-        )
-    if "problem_type" in value:
-        import capo_sagemaker.types.problem_type
-
-        out["ProblemType"] = capo_sagemaker.types.problem_type.serialize_aws_json_1_1(
-            value["problem_type"]
-        )
-    if "completion_criteria" in value:
-        import capo_sagemaker.types.auto_ml_job_completion_criteria
-
-        out["CompletionCriteria"] = (
-            capo_sagemaker.types.auto_ml_job_completion_criteria.serialize_aws_json_1_1(
-                value["completion_criteria"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResolvedAttributes:
     out: ResolvedAttributes = {}  # type: ignore[typeddict-item]
     if data.get("AutoMLJobObjective") is not None:

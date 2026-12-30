@@ -9,15 +9,6 @@ CvssScoreList: TypeAlias = list["capo_ecr.types.cvss_score.CvssScore"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CvssScoreList) -> list:
-    import capo_ecr.types.cvss_score
-
-    out: list = []
-    for item in value:
-        out.append(capo_ecr.types.cvss_score.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> CvssScoreList:
     import capo_ecr.types.cvss_score
 

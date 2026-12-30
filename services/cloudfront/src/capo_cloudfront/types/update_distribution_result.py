@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.distribution
@@ -19,16 +19,6 @@ class UpdateDistributionResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: UpdateDistributionResult, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "distribution" in value:
-        import capo_cloudfront.types.distribution
-
-        capo_cloudfront.types.distribution.serialize_xml(
-            value["distribution"], el, "Distribution"
-        )
-
-
 def deserialize_xml(el: Element) -> UpdateDistributionResult:
     out: UpdateDistributionResult = {}  # type: ignore[typeddict-item]
     child_distribution = el.find("Distribution")

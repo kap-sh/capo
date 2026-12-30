@@ -11,9 +11,5 @@ FailureReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailureReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FailureReason:
     return cast(FailureReason, data)

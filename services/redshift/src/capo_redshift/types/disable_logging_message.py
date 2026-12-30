@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.log_destination_type
     import capo_redshift.types.log_type_list
@@ -44,27 +42,3 @@ def serialize_query(
         capo_redshift.types.log_type_list.serialize_query(
             value["log_exports"], pairs, f"{key_prefix}LogExports"
         )
-
-
-def deserialize_query(el: Element) -> DisableLoggingMessage:
-    out: DisableLoggingMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_log_destination_type = el.find("LogDestinationType")
-    if child_log_destination_type is not None:
-        import capo_redshift.types.log_destination_type
-
-        out["log_destination_type"] = (
-            capo_redshift.types.log_destination_type.deserialize_query(
-                child_log_destination_type
-            )
-        )
-    child_log_exports = el.find("LogExports")
-    if child_log_exports is not None:
-        import capo_redshift.types.log_type_list
-
-        out["log_exports"] = capo_redshift.types.log_type_list.deserialize_query(
-            child_log_exports
-        )
-    return out

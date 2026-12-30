@@ -52,36 +52,3 @@ def serialize_json(value: StartDatasetGenerationRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartDatasetGenerationRequest:
-    out: StartDatasetGenerationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    else:
-        out["dataset_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("scenarioType") is not None:
-        import capo_bedrock_agentcore.types.scenario_type
-
-        out["scenario_type"] = (
-            capo_bedrock_agentcore.types.scenario_type.deserialize_json(
-                data["scenarioType"]
-            )
-        )
-    if data.get("source") is not None:
-        import capo_bedrock_agentcore.types.generation_source
-
-        out["source"] = capo_bedrock_agentcore.types.generation_source.deserialize_json(
-            data["source"]
-        )
-    else:
-        out["source"] = {"$unknown": {"name": ""}}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

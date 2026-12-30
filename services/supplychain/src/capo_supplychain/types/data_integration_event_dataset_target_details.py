@@ -24,26 +24,6 @@ class DataIntegrationEventDatasetTargetDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationEventDatasetTargetDetails) -> dict:
-    out: dict = {}
-    out["datasetIdentifier"] = value["dataset_identifier"]
-    import capo_supplychain.types.data_integration_event_dataset_operation_type
-
-    out["operationType"] = (
-        capo_supplychain.types.data_integration_event_dataset_operation_type.serialize_json(
-            value["operation_type"]
-        )
-    )
-    import capo_supplychain.types.data_integration_event_dataset_load_execution_details
-
-    out["datasetLoadExecution"] = (
-        capo_supplychain.types.data_integration_event_dataset_load_execution_details.serialize_json(
-            value["dataset_load_execution"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DataIntegrationEventDatasetTargetDetails:
     out: DataIntegrationEventDatasetTargetDetails = {}  # type: ignore[typeddict-item]
     if data.get("datasetIdentifier") is not None:

@@ -20,17 +20,6 @@ class ActorProcess(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActorProcess) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "path" in value:
-        out["path"] = value["path"]
-    if "sha256" in value:
-        out["sha256"] = value["sha256"]
-    return out
-
-
 def deserialize_json(data: dict) -> ActorProcess:
     out: ActorProcess = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

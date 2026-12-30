@@ -16,16 +16,6 @@ class GetEnvironmentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEnvironmentOutput) -> dict:
-    out: dict = {}
-    import capo_proton.types.environment
-
-    out["environment"] = capo_proton.types.environment.serialize_aws_json_1_0(
-        value["environment"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetEnvironmentOutput:
     out: GetEnvironmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:

@@ -14,12 +14,6 @@ class GetComponentVersionArtifactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetComponentVersionArtifactResponse) -> dict:
-    out: dict = {}
-    out["preSignedUrl"] = value["pre_signed_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetComponentVersionArtifactResponse:
     out: GetComponentVersionArtifactResponse = {}  # type: ignore[typeddict-item]
     if data.get("preSignedUrl") is not None:

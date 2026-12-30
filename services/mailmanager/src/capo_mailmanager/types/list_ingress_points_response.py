@@ -19,21 +19,6 @@ class ListIngressPointsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListIngressPointsResponse) -> dict:
-    out: dict = {}
-    if "ingress_points" in value:
-        import capo_mailmanager.types.ingress_points_list
-
-        out["IngressPoints"] = (
-            capo_mailmanager.types.ingress_points_list.serialize_aws_json_1_0(
-                value["ingress_points"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListIngressPointsResponse:
     out: ListIngressPointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("IngressPoints") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListIngressPointsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListIngressPointsResponse) -> dict:
-    out: dict = {}
-    if "ingress_points" in value:
-        import capo_mailmanager.types.ingress_points_list
-
-        out["IngressPoints"] = (
-            capo_mailmanager.types.ingress_points_list.serialize_cbor(
-                value["ingress_points"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListIngressPointsResponse:
     out: ListIngressPointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("IngressPoints") is not None:

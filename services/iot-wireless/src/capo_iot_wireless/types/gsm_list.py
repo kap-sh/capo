@@ -16,14 +16,3 @@ def serialize_json(value: GsmList) -> list:
     for item in value:
         out.append(capo_iot_wireless.types.gsm_obj.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> GsmList:
-    import capo_iot_wireless.types.gsm_obj
-
-    out: GsmList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_iot_wireless.types.gsm_obj.deserialize_json(item))
-    return out

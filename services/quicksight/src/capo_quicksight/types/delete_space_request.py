@@ -20,16 +20,3 @@ class DeleteSpaceRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteSpaceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSpaceRequest:
-    out: DeleteSpaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("SpaceId") is not None:
-        out["space_id"] = data["SpaceId"]
-    else:
-        out["space_id"] = ""
-    return out

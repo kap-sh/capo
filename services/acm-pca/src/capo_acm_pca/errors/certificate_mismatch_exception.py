@@ -16,13 +16,6 @@ class CertificateMismatchException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CertificateMismatchException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CertificateMismatchException_:
     out: CertificateMismatchException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateMismatchException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CertificateMismatchException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CertificateMismatchException_:
     out: CertificateMismatchException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

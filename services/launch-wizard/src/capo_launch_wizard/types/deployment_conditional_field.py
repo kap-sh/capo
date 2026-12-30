@@ -13,17 +13,6 @@ class DeploymentConditionalField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentConditionalField) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "value" in value:
-        out["value"] = value["value"]
-    if "comparator" in value:
-        out["comparator"] = value["comparator"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentConditionalField:
     out: DeploymentConditionalField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

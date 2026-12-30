@@ -82,57 +82,6 @@ def serialize_json(value: UpdatePortalRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatePortalRequest:
-    out: UpdatePortalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("portalId") is not None:
-        out["portal_id"] = data["portalId"]
-    else:
-        out["portal_id"] = ""
-    if data.get("portalName") is not None:
-        out["portal_name"] = data["portalName"]
-    else:
-        out["portal_name"] = ""
-    if data.get("portalDescription") is not None:
-        out["portal_description"] = data["portalDescription"]
-    if data.get("portalContactEmail") is not None:
-        out["portal_contact_email"] = data["portalContactEmail"]
-    else:
-        out["portal_contact_email"] = ""
-    if data.get("portalLogoImage") is not None:
-        import capo_iotsitewise.types.image
-
-        out["portal_logo_image"] = capo_iotsitewise.types.image.deserialize_json(
-            data["portalLogoImage"]
-        )
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("notificationSenderEmail") is not None:
-        out["notification_sender_email"] = data["notificationSenderEmail"]
-    if data.get("alarms") is not None:
-        import capo_iotsitewise.types.alarms
-
-        out["alarms"] = capo_iotsitewise.types.alarms.deserialize_json(data["alarms"])
-    if data.get("portalType") is not None:
-        import capo_iotsitewise.types.portal_type
-
-        out["portal_type"] = capo_iotsitewise.types.portal_type.deserialize_json(
-            data["portalType"]
-        )
-    if data.get("portalTypeConfiguration") is not None:
-        import capo_iotsitewise.types.portal_type_configuration
-
-        out["portal_type_configuration"] = (
-            capo_iotsitewise.types.portal_type_configuration.deserialize_json(
-                data["portalTypeConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatePortalRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "portal_contact_email" in value:

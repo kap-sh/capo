@@ -14,13 +14,6 @@ class DeleteRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRuleResponse) -> dict:
-    out: dict = {}
-    if "change_token" in value:
-        out["ChangeToken"] = value["change_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteRuleResponse:
     out: DeleteRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeToken") is not None:

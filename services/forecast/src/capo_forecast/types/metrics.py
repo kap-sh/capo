@@ -24,46 +24,6 @@ class Metrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Metrics) -> dict:
-    out: dict = {}
-    if "rmse" in value:
-        out["RMSE"] = (
-            "NaN"
-            if value["rmse"] != value["rmse"]
-            else "Infinity"
-            if value["rmse"] == float("inf")
-            else "-Infinity"
-            if value["rmse"] == float("-inf")
-            else value["rmse"]
-        )
-    if "weighted_quantile_losses" in value:
-        import capo_forecast.types.weighted_quantile_losses
-
-        out["WeightedQuantileLosses"] = (
-            capo_forecast.types.weighted_quantile_losses.serialize_aws_json_1_1(
-                value["weighted_quantile_losses"]
-            )
-        )
-    if "error_metrics" in value:
-        import capo_forecast.types.error_metrics
-
-        out["ErrorMetrics"] = capo_forecast.types.error_metrics.serialize_aws_json_1_1(
-            value["error_metrics"]
-        )
-    if "average_weighted_quantile_loss" in value:
-        out["AverageWeightedQuantileLoss"] = (
-            "NaN"
-            if value["average_weighted_quantile_loss"]
-            != value["average_weighted_quantile_loss"]
-            else "Infinity"
-            if value["average_weighted_quantile_loss"] == float("inf")
-            else "-Infinity"
-            if value["average_weighted_quantile_loss"] == float("-inf")
-            else value["average_weighted_quantile_loss"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Metrics:
     out: Metrics = {}  # type: ignore[typeddict-item]
     if data.get("RMSE") is not None:

@@ -19,23 +19,6 @@ class DescribeFleetAdvisorSchemaObjectSummaryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeFleetAdvisorSchemaObjectSummaryResponse,
-) -> dict:
-    out: dict = {}
-    if "fleet_advisor_schema_objects" in value:
-        import capo_database_migration_service.types.fleet_advisor_schema_object_list
-
-        out["FleetAdvisorSchemaObjects"] = (
-            capo_database_migration_service.types.fleet_advisor_schema_object_list.serialize_aws_json_1_1(
-                value["fleet_advisor_schema_objects"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeFleetAdvisorSchemaObjectSummaryResponse:

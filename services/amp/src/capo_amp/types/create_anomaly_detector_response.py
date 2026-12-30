@@ -25,22 +25,6 @@ class CreateAnomalyDetectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAnomalyDetectorResponse) -> dict:
-    out: dict = {}
-    out["anomalyDetectorId"] = value["anomaly_detector_id"]
-    out["arn"] = value["arn"]
-    import capo_amp.types.anomaly_detector_status
-
-    out["status"] = capo_amp.types.anomaly_detector_status.serialize_json(
-        value["status"]
-    )
-    if "tags" in value:
-        import capo_amp.types.tag_map
-
-        out["tags"] = capo_amp.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAnomalyDetectorResponse:
     out: CreateAnomalyDetectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("anomalyDetectorId") is not None:

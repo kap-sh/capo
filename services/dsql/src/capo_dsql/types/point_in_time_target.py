@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_dsql.errors import DeserializationError, SerializationError
+from capo_dsql.errors import SerializationError
 from capo_dsql.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -48,25 +48,3 @@ def serialize_json(value: PointInTimeTarget) -> dict:
         return {"timespec": capo_dsql.types.timespec.serialize_json(value["timespec"])}
     else:
         raise SerializationError("PointInTimeTarget: no variant present")
-
-
-def deserialize_json(data: dict) -> PointInTimeTarget:
-    if data.get("timestamp") is not None:
-        import capo_dsql.types._prelude.timestamp
-
-        return {
-            "timestamp": capo_dsql.types._prelude.timestamp.deserialize_json(
-                data["timestamp"]
-            )
-        }
-    elif data.get("timespec") is not None:
-        import capo_dsql.types.timespec
-
-        return {"timespec": capo_dsql.types.timespec.deserialize_json(data["timespec"])}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("PointInTimeTarget: no recognized variant key")

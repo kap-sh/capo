@@ -38,24 +38,3 @@ def serialize_json(value: CreateEnvironmentInput) -> dict:
 
         out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateEnvironmentInput:
-    out: CreateEnvironmentInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("configuration") is not None:
-        import capo_continuum.types.create_environment_configuration
-
-        out["configuration"] = (
-            capo_continuum.types.create_environment_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_continuum.types.tag_map
-
-        out["tags"] = capo_continuum.types.tag_map.deserialize_json(data["tags"])
-    return out

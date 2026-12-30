@@ -19,16 +19,3 @@ class DeleteRoomRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRoomRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRoomRequest:
-    out: DeleteRoomRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("RoomId") is not None:
-        out["room_id"] = data["RoomId"]
-    else:
-        out["room_id"] = ""
-    return out

@@ -20,20 +20,6 @@ class Database(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Database) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "parameters" in value:
-        import capo_athena.types.parameters_map
-
-        out["Parameters"] = capo_athena.types.parameters_map.serialize_json(
-            value["parameters"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Database:
     out: Database = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

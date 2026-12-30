@@ -14,12 +14,6 @@ class CreateIntegrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIntegrationOutput) -> dict:
-    out: dict = {}
-    out["integrationId"] = value["integration_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateIntegrationOutput:
     out: CreateIntegrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:

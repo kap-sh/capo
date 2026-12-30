@@ -24,18 +24,3 @@ def serialize_aws_json_1_0(value: BatchGetLifecyclePolicyRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> BatchGetLifecyclePolicyRequest:
-    out: BatchGetLifecyclePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("identifiers") is not None:
-        import capo_opensearchserverless.types.lifecycle_policy_identifiers
-
-        out["identifiers"] = (
-            capo_opensearchserverless.types.lifecycle_policy_identifiers.deserialize_aws_json_1_0(
-                data["identifiers"]
-            )
-        )
-    else:
-        out["identifiers"] = []
-    return out

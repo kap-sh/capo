@@ -16,19 +16,6 @@ class CreateContainerServiceRegistryLoginResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateContainerServiceRegistryLoginResult) -> dict:
-    out: dict = {}
-    if "registry_login" in value:
-        import capo_lightsail.types.container_service_registry_login
-
-        out["registryLogin"] = (
-            capo_lightsail.types.container_service_registry_login.serialize_aws_json_1_1(
-                value["registry_login"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateContainerServiceRegistryLoginResult:
     out: CreateContainerServiceRegistryLoginResult = {}  # type: ignore[typeddict-item]
     if data.get("registryLogin") is not None:

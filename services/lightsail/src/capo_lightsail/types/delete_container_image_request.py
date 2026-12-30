@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteContainerImageRequest) -> dict:
     out["serviceName"] = value["service_name"]
     out["image"] = value["image"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteContainerImageRequest:
-    out: DeleteContainerImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceName") is not None:
-        out["service_name"] = data["serviceName"]
-    else:
-        out["service_name"] = ""
-    if data.get("image") is not None:
-        out["image"] = data["image"]
-    else:
-        out["image"] = ""
-    return out

@@ -17,15 +17,6 @@ class SubscribedGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscribedGroup) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> SubscribedGroup:
     out: SubscribedGroup = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

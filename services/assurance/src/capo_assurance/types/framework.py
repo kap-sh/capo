@@ -42,42 +42,6 @@ class Framework(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Framework) -> dict:
-    out: dict = {}
-    import capo_assurance.types.framework_type
-
-    out["type"] = capo_assurance.types.framework_type.serialize_cbor(value["type"])
-    if "framework_name" in value:
-        out["frameworkName"] = value["framework_name"]
-    if "environment" in value:
-        out["environment"] = value["environment"]
-    if "framework_version" in value:
-        out["frameworkVersion"] = value["framework_version"]
-    if "title" in value:
-        out["title"] = value["title"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        import capo_assurance.types.release_status
-
-        out["status"] = capo_assurance.types.release_status.serialize_cbor(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["updatedAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Framework:
     out: Framework = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

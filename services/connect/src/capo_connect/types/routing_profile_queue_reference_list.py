@@ -20,16 +20,3 @@ def serialize_json(value: RoutingProfileQueueReferenceList) -> list:
             capo_connect.types.routing_profile_queue_reference.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> RoutingProfileQueueReferenceList:
-    import capo_connect.types.routing_profile_queue_reference
-
-    out: RoutingProfileQueueReferenceList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.routing_profile_queue_reference.deserialize_json(item)
-        )
-    return out

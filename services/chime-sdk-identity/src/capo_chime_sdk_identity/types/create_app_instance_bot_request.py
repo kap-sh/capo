@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_chime_sdk_identity.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_chime_sdk_identity.types.chime_arn
     import capo_chime_sdk_identity.types.client_request_token
@@ -52,39 +50,6 @@ def serialize_json(value: CreateAppInstanceBotRequest) -> dict:
     out["Configuration"] = capo_chime_sdk_identity.types.configuration.serialize_json(
         value["configuration"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateAppInstanceBotRequest:
-    out: CreateAppInstanceBotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppInstanceArn") is not None:
-        out["app_instance_arn"] = data["AppInstanceArn"]
-    else:
-        out["app_instance_arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Metadata") is not None:
-        out["metadata"] = data["Metadata"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    else:
-        out["client_request_token"] = ""
-    if data.get("Tags") is not None:
-        import capo_chime_sdk_identity.types.tag_list
-
-        out["tags"] = capo_chime_sdk_identity.types.tag_list.deserialize_json(
-            data["Tags"]
-        )
-    if data.get("Configuration") is not None:
-        import capo_chime_sdk_identity.types.configuration
-
-        out["configuration"] = (
-            capo_chime_sdk_identity.types.configuration.deserialize_json(
-                data["Configuration"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateAppInstanceBotRequest.configuration required")
     return out
 
 

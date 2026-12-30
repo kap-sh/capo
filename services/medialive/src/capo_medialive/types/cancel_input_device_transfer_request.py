@@ -17,12 +17,3 @@ class CancelInputDeviceTransferRequest(TypedDict, closed=True):
 def serialize_json(value: CancelInputDeviceTransferRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CancelInputDeviceTransferRequest:
-    out: CancelInputDeviceTransferRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InputDeviceId") is not None:
-        out["input_device_id"] = data["InputDeviceId"]
-    else:
-        out["input_device_id"] = ""
-    return out

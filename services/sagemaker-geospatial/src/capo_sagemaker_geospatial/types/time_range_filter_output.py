@@ -16,21 +16,6 @@ class TimeRangeFilterOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeRangeFilterOutput) -> dict:
-    out: dict = {}
-    import capo_sagemaker_geospatial._protocol.serialize
-
-    out["StartTime"] = capo_sagemaker_geospatial._protocol.serialize.fmt_date_time(
-        value["start_time"]
-    )
-    import capo_sagemaker_geospatial._protocol.serialize
-
-    out["EndTime"] = capo_sagemaker_geospatial._protocol.serialize.fmt_date_time(
-        value["end_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TimeRangeFilterOutput:
     out: TimeRangeFilterOutput = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:

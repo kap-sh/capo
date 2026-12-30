@@ -22,18 +22,3 @@ def serialize_json(value: UpdateSecurityRequirementEntryList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> UpdateSecurityRequirementEntryList:
-    import capo_securityagent.types.update_security_requirement_entry
-
-    out: UpdateSecurityRequirementEntryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_securityagent.types.update_security_requirement_entry.deserialize_json(
-                item
-            )
-        )
-    return out

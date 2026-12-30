@@ -24,9 +24,5 @@ FulfillmentOptionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FulfillmentOptionType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FulfillmentOptionType:
     return cast(FulfillmentOptionType, data)

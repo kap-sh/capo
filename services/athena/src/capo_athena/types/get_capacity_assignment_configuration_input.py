@@ -19,12 +19,3 @@ class GetCapacityAssignmentConfigurationInput(TypedDict, closed=True):
 def serialize_json(value: GetCapacityAssignmentConfigurationInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCapacityAssignmentConfigurationInput:
-    out: GetCapacityAssignmentConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("CapacityReservationName") is not None:
-        out["capacity_reservation_name"] = data["CapacityReservationName"]
-    else:
-        out["capacity_reservation_name"] = ""
-    return out

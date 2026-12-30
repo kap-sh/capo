@@ -21,27 +21,6 @@ class OpportunitySearchInsights(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunitySearchInsights) -> dict:
-    out: dict = {}
-    if "engagement_score" in value:
-        import capo_partnercentral_selling.types.search_engagement_score
-
-        out["EngagementScore"] = (
-            capo_partnercentral_selling.types.search_engagement_score.serialize_aws_json_1_0(
-                value["engagement_score"]
-            )
-        )
-    if "opportunity_quality" in value:
-        import capo_partnercentral_selling.types.opportunity_search_opportunity_quality
-
-        out["OpportunityQuality"] = (
-            capo_partnercentral_selling.types.opportunity_search_opportunity_quality.serialize_aws_json_1_0(
-                value["opportunity_quality"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchInsights:
     out: OpportunitySearchInsights = {}  # type: ignore[typeddict-item]
     if data.get("EngagementScore") is not None:

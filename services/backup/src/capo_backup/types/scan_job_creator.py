@@ -15,15 +15,6 @@ class ScanJobCreator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanJobCreator) -> dict:
-    out: dict = {}
-    out["BackupPlanArn"] = value["backup_plan_arn"]
-    out["BackupPlanId"] = value["backup_plan_id"]
-    out["BackupPlanVersion"] = value["backup_plan_version"]
-    out["BackupRuleId"] = value["backup_rule_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ScanJobCreator:
     out: ScanJobCreator = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlanArn") is not None:

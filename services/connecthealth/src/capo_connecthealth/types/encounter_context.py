@@ -36,21 +36,6 @@ def serialize_json(value: EncounterContext) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EncounterContext:
-    out: EncounterContext = {}  # type: ignore[typeddict-item]
-    if data.get("unstructuredContext") is not None:
-        out["unstructured_context"] = data["unstructuredContext"]
-    if data.get("medicalCodingContext") is not None:
-        import capo_connecthealth.types.medical_coding_context
-
-        out["medical_coding_context"] = (
-            capo_connecthealth.types.medical_coding_context.deserialize_json(
-                data["medicalCodingContext"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: EncounterContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "unstructured_context" in value:

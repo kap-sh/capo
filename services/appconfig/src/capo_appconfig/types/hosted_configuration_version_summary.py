@@ -33,24 +33,6 @@ class HostedConfigurationVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HostedConfigurationVersionSummary) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "configuration_profile_id" in value:
-        out["ConfigurationProfileId"] = value["configuration_profile_id"]
-    out["VersionNumber"] = value.get("version_number", 0)
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "content_type" in value:
-        out["ContentType"] = value["content_type"]
-    if "version_label" in value:
-        out["VersionLabel"] = value["version_label"]
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> HostedConfigurationVersionSummary:
     out: HostedConfigurationVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

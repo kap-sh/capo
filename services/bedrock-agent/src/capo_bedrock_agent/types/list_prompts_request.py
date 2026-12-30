@@ -25,14 +25,3 @@ class ListPromptsRequest(TypedDict, closed=True):
 def serialize_json(value: ListPromptsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListPromptsRequest:
-    out: ListPromptsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("promptIdentifier") is not None:
-        out["prompt_identifier"] = data["promptIdentifier"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

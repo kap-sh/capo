@@ -33,18 +33,3 @@ def serialize_aws_json_1_1(value: ListProfilesRequest) -> dict:
             value["profile_type"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListProfilesRequest:
-    out: ListProfilesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("ProfileType") is not None:
-        import capo_transfer.types.profile_type
-
-        out["profile_type"] = capo_transfer.types.profile_type.deserialize_aws_json_1_1(
-            data["ProfileType"]
-        )
-    return out

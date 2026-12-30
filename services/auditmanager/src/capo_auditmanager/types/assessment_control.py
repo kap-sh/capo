@@ -41,47 +41,6 @@ class AssessmentControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentControl) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        import capo_auditmanager.types.control_status
-
-        out["status"] = capo_auditmanager.types.control_status.serialize_json(
-            value["status"]
-        )
-    if "response" in value:
-        import capo_auditmanager.types.control_response
-
-        out["response"] = capo_auditmanager.types.control_response.serialize_json(
-            value["response"]
-        )
-    if "comments" in value:
-        import capo_auditmanager.types.control_comments
-
-        out["comments"] = capo_auditmanager.types.control_comments.serialize_json(
-            value["comments"]
-        )
-    if "evidence_sources" in value:
-        import capo_auditmanager.types.evidence_sources
-
-        out["evidenceSources"] = (
-            capo_auditmanager.types.evidence_sources.serialize_json(
-                value["evidence_sources"]
-            )
-        )
-    out["evidenceCount"] = value.get("evidence_count", 0)
-    out["assessmentReportEvidenceCount"] = value.get(
-        "assessment_report_evidence_count", 0
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentControl:
     out: AssessmentControl = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

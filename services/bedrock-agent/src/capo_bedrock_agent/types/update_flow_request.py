@@ -52,33 +52,6 @@ def serialize_json(value: UpdateFlowRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateFlowRequest:
-    out: UpdateFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("executionRoleArn") is not None:
-        out["execution_role_arn"] = data["executionRoleArn"]
-    else:
-        out["execution_role_arn"] = ""
-    if data.get("customerEncryptionKeyArn") is not None:
-        out["customer_encryption_key_arn"] = data["customerEncryptionKeyArn"]
-    if data.get("definition") is not None:
-        import capo_bedrock_agent.types.flow_definition
-
-        out["definition"] = capo_bedrock_agent.types.flow_definition.deserialize_json(
-            data["definition"]
-        )
-    if data.get("flowIdentifier") is not None:
-        out["flow_identifier"] = data["flowIdentifier"]
-    else:
-        out["flow_identifier"] = ""
-    return out
-
-
 def redact_sensitive(value: UpdateFlowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:

@@ -19,22 +19,6 @@ class GetFolderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFolderResponse) -> dict:
-    out: dict = {}
-    out["FolderPath"] = value["folder_path"]
-    import capo_amplifygen3.types.folder_reference_list
-
-    out["SubFolders"] = capo_amplifygen3.types.folder_reference_list.serialize_json(
-        value["sub_folders"]
-    )
-    import capo_amplifygen3.types.file_reference_list
-
-    out["Files"] = capo_amplifygen3.types.file_reference_list.serialize_json(
-        value["files"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFolderResponse:
     out: GetFolderResponse = {}  # type: ignore[typeddict-item]
     if data.get("FolderPath") is not None:

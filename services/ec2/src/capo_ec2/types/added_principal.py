@@ -26,32 +26,6 @@ class AddedPrincipal(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AddedPrincipal, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "principal_type" in value:
-        import capo_ec2.types.principal_type
-
-        capo_ec2.types.principal_type.serialize_ec2_query(
-            value["principal_type"], pairs, f"{key_prefix}PrincipalType"
-        )
-    if "principal" in value:
-        pairs.append((f"{key_prefix}Principal", str(value["principal"])))
-    if "service_permission_id" in value:
-        pairs.append(
-            (f"{key_prefix}ServicePermissionId", str(value["service_permission_id"]))
-        )
-    if "service_id" in value:
-        pairs.append((f"{key_prefix}ServiceId", str(value["service_id"])))
-    if "permission_type" in value:
-        import capo_ec2.types.permission_type
-
-        capo_ec2.types.permission_type.serialize_ec2_query(
-            value["permission_type"], pairs, f"{key_prefix}PermissionType"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AddedPrincipal:
     out: AddedPrincipal = {}  # type: ignore[typeddict-item]
     child_principal_type = el.find("principalType")

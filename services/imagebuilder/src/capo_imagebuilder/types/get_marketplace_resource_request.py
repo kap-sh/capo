@@ -37,29 +37,3 @@ def serialize_json(value: GetMarketplaceResourceRequest) -> dict:
     if "resource_location" in value:
         out["resourceLocation"] = value["resource_location"]
     return out
-
-
-def deserialize_json(data: dict) -> GetMarketplaceResourceRequest:
-    out: GetMarketplaceResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceType") is not None:
-        import capo_imagebuilder.types.marketplace_resource_type
-
-        out["resource_type"] = (
-            capo_imagebuilder.types.marketplace_resource_type.deserialize_json(
-                data["resourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_imagebuilder.types.marketplace_resource_type.MarketplaceResourceType",
-            "",
-        )
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("resourceLocation") is not None:
-        out["resource_location"] = data["resourceLocation"]
-    return out

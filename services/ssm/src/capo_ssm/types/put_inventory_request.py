@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: PutInventoryRequest) -> dict:
         value["items"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutInventoryRequest:
-    out: PutInventoryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("Items") is not None:
-        import capo_ssm.types.inventory_item_list
-
-        out["items"] = capo_ssm.types.inventory_item_list.deserialize_aws_json_1_1(
-            data["Items"]
-        )
-    else:
-        out["items"] = []
-    return out

@@ -21,20 +21,6 @@ class ListStackSetsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListStackSetsOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "summaries" in value:
-        import capo_cloudformation.types.stack_set_summaries
-
-        capo_cloudformation.types.stack_set_summaries.serialize_query(
-            value["summaries"], pairs, f"{key_prefix}Summaries"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> ListStackSetsOutput:
     out: ListStackSetsOutput = {}  # type: ignore[typeddict-item]
     child_summaries = el.find("Summaries")

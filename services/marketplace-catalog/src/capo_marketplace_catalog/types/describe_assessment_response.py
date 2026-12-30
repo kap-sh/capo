@@ -54,55 +54,6 @@ class DescribeAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAssessmentResponse) -> dict:
-    out: dict = {}
-    if "assessment_arn" in value:
-        out["AssessmentArn"] = value["assessment_arn"]
-    if "assessment_id" in value:
-        out["AssessmentId"] = value["assessment_id"]
-    if "framework_id" in value:
-        out["FrameworkId"] = value["framework_id"]
-    if "assessment_target_summary" in value:
-        import capo_marketplace_catalog.types.assessment_target_summary
-
-        out["AssessmentTargetSummary"] = (
-            capo_marketplace_catalog.types.assessment_target_summary.serialize_json(
-                value["assessment_target_summary"]
-            )
-        )
-    if "framework_summary" in value:
-        import capo_marketplace_catalog.types.framework_summary
-
-        out["FrameworkSummary"] = (
-            capo_marketplace_catalog.types.framework_summary.serialize_json(
-                value["framework_summary"]
-            )
-        )
-    if "assessment_result" in value:
-        import capo_marketplace_catalog.types.assessment_result
-
-        out["AssessmentResult"] = (
-            capo_marketplace_catalog.types.assessment_result.serialize_json(
-                value["assessment_result"]
-            )
-        )
-    if "created_at" in value:
-        out["CreatedAt"] = value["created_at"]
-    if "expires_at" in value:
-        out["ExpiresAt"] = value["expires_at"]
-    if "control_assessments" in value:
-        import capo_marketplace_catalog.types.control_assessment_list
-
-        out["ControlAssessments"] = (
-            capo_marketplace_catalog.types.control_assessment_list.serialize_json(
-                value["control_assessments"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAssessmentResponse:
     out: DescribeAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssessmentArn") is not None:

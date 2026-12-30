@@ -16,19 +16,6 @@ class DeployWorkspaceApplicationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeployWorkspaceApplicationsResult) -> dict:
-    out: dict = {}
-    if "deployment" in value:
-        import capo_workspaces.types.work_space_application_deployment
-
-        out["Deployment"] = (
-            capo_workspaces.types.work_space_application_deployment.serialize_aws_json_1_1(
-                value["deployment"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeployWorkspaceApplicationsResult:
     out: DeployWorkspaceApplicationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Deployment") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeployWorkspaceApplicationsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeployWorkspaceApplicationsResult) -> dict:
-    out: dict = {}
-    if "deployment" in value:
-        import capo_workspaces.types.work_space_application_deployment
-
-        out["Deployment"] = (
-            capo_workspaces.types.work_space_application_deployment.serialize_cbor(
-                value["deployment"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeployWorkspaceApplicationsResult:
     out: DeployWorkspaceApplicationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Deployment") is not None:

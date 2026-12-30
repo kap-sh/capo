@@ -10,9 +10,5 @@ PricingModelCaveat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PricingModelCaveat) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PricingModelCaveat:
     return cast(PricingModelCaveat, data)

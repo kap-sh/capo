@@ -27,24 +27,3 @@ class ListTestRunSourceEventsRequest(TypedDict, closed=True):
 def serialize_json(value: ListTestRunSourceEventsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListTestRunSourceEventsRequest:
-    out: ListTestRunSourceEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("testRunId") is not None:
-        out["test_run_id"] = data["testRunId"]
-    else:
-        out["test_run_id"] = ""
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("sourceArn") is not None:
-        out["source_arn"] = data["sourceArn"]
-    else:
-        out["source_arn"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

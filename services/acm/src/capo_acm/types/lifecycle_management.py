@@ -22,22 +22,3 @@ def serialize_aws_json_1_1(value: LifecycleManagement) -> dict:
         value["status"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> LifecycleManagement:
-    out: LifecycleManagement = {}  # type: ignore[typeddict-item]
-    if data.get("Status") is not None:
-        import capo_acm.types.lifecycle_management_status
-
-        out["status"] = (
-            capo_acm.types.lifecycle_management_status.deserialize_aws_json_1_1(
-                data["Status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_acm.types.lifecycle_management_status.LifecycleManagementStatus", ""
-        )
-    return out

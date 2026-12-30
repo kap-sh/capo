@@ -23,23 +23,6 @@ class GetFederationTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFederationTokenResponse) -> dict:
-    out: dict = {}
-    if "user_id" in value:
-        out["UserId"] = value["user_id"]
-    if "user_arn" in value:
-        out["UserArn"] = value["user_arn"]
-    if "credentials" in value:
-        import capo_connect.types.credentials
-
-        out["Credentials"] = capo_connect.types.credentials.serialize_json(
-            value["credentials"]
-        )
-    if "sign_in_url" in value:
-        out["SignInUrl"] = value["sign_in_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetFederationTokenResponse:
     out: GetFederationTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserId") is not None:

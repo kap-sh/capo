@@ -27,16 +27,3 @@ def serialize_json(value: CreateMembersRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateMembersRequest:
-    out: CreateMembersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountDetails") is not None:
-        import capo_securityhub.types.account_details_list
-
-        out["account_details"] = (
-            capo_securityhub.types.account_details_list.deserialize_json(
-                data["AccountDetails"]
-            )
-        )
-    return out

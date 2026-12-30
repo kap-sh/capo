@@ -20,23 +20,6 @@ class DescribeApplicationAssignmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeApplicationAssignmentResponse) -> dict:
-    out: dict = {}
-    if "principal_type" in value:
-        import capo_sso_admin.types.principal_type
-
-        out["PrincipalType"] = (
-            capo_sso_admin.types.principal_type.serialize_aws_json_1_1(
-                value["principal_type"]
-            )
-        )
-    if "principal_id" in value:
-        out["PrincipalId"] = value["principal_id"]
-    if "application_arn" in value:
-        out["ApplicationArn"] = value["application_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationAssignmentResponse:
     out: DescribeApplicationAssignmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalType") is not None:

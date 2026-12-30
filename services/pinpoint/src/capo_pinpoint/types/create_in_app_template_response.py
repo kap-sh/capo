@@ -15,19 +15,6 @@ class CreateInAppTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInAppTemplateResponse) -> dict:
-    out: dict = {}
-    if "template_create_message_body" in value:
-        import capo_pinpoint.types.template_create_message_body
-
-        out["TemplateCreateMessageBody"] = (
-            capo_pinpoint.types.template_create_message_body.serialize_json(
-                value["template_create_message_body"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateInAppTemplateResponse:
     out: CreateInAppTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("TemplateCreateMessageBody") is not None:

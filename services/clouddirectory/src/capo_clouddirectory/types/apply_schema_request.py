@@ -20,12 +20,3 @@ def serialize_json(value: ApplySchemaRequest) -> dict:
     out: dict = {}
     out["PublishedSchemaArn"] = value["published_schema_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> ApplySchemaRequest:
-    out: ApplySchemaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PublishedSchemaArn") is not None:
-        out["published_schema_arn"] = data["PublishedSchemaArn"]
-    else:
-        out["published_schema_arn"] = ""
-    return out

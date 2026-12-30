@@ -19,20 +19,6 @@ class DescribeIpamByoasnResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeIpamByoasnResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "byoasns" in value:
-        import capo_ec2.types.byoasn_set
-
-        capo_ec2.types.byoasn_set.serialize_ec2_query(
-            value["byoasns"], pairs, f"{key_prefix}ByoasnSet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeIpamByoasnResult:
     out: DescribeIpamByoasnResult = {}  # type: ignore[typeddict-item]
     child_byoasns = el.find("byoasnSet")

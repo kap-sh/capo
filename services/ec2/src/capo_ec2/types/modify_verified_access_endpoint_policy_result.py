@@ -24,29 +24,6 @@ class ModifyVerifiedAccessEndpointPolicyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyVerifiedAccessEndpointPolicyResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "policy_enabled" in value:
-        pairs.append(
-            (
-                f"{key_prefix}PolicyEnabled",
-                "true" if value["policy_enabled"] else "false",
-            )
-        )
-    if "policy_document" in value:
-        pairs.append((f"{key_prefix}PolicyDocument", str(value["policy_document"])))
-    if "sse_specification" in value:
-        import capo_ec2.types.verified_access_sse_specification_response
-
-        capo_ec2.types.verified_access_sse_specification_response.serialize_ec2_query(
-            value["sse_specification"], pairs, f"{key_prefix}SseSpecification"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyVerifiedAccessEndpointPolicyResult:
     out: ModifyVerifiedAccessEndpointPolicyResult = {}  # type: ignore[typeddict-item]
     child_policy_enabled = el.find("policyEnabled")

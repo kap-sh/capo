@@ -19,21 +19,6 @@ class DescribeWorkspacesConnectionStatusResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkspacesConnectionStatusResult) -> dict:
-    out: dict = {}
-    if "workspaces_connection_status" in value:
-        import capo_workspaces.types.workspace_connection_status_list
-
-        out["WorkspacesConnectionStatus"] = (
-            capo_workspaces.types.workspace_connection_status_list.serialize_aws_json_1_1(
-                value["workspaces_connection_status"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspacesConnectionStatusResult:
     out: DescribeWorkspacesConnectionStatusResult = {}  # type: ignore[typeddict-item]
     if data.get("WorkspacesConnectionStatus") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspacesConnectionStatusRe
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeWorkspacesConnectionStatusResult) -> dict:
-    out: dict = {}
-    if "workspaces_connection_status" in value:
-        import capo_workspaces.types.workspace_connection_status_list
-
-        out["WorkspacesConnectionStatus"] = (
-            capo_workspaces.types.workspace_connection_status_list.serialize_cbor(
-                value["workspaces_connection_status"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeWorkspacesConnectionStatusResult:
     out: DescribeWorkspacesConnectionStatusResult = {}  # type: ignore[typeddict-item]
     if data.get("WorkspacesConnectionStatus") is not None:

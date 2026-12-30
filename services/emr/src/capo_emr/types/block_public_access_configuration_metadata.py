@@ -17,19 +17,6 @@ class BlockPublicAccessConfigurationMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BlockPublicAccessConfigurationMetadata) -> dict:
-    out: dict = {}
-    if "creation_date_time" in value:
-        import capo_emr.types.date
-
-        out["CreationDateTime"] = capo_emr.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    if "created_by_arn" in value:
-        out["CreatedByArn"] = value["created_by_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BlockPublicAccessConfigurationMetadata:
     out: BlockPublicAccessConfigurationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("CreationDateTime") is not None:

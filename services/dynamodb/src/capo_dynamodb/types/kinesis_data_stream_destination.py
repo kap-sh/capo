@@ -27,31 +27,6 @@ class KinesisDataStreamDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KinesisDataStreamDestination) -> dict:
-    out: dict = {}
-    if "stream_arn" in value:
-        out["StreamArn"] = value["stream_arn"]
-    if "destination_status" in value:
-        import capo_dynamodb.types.destination_status
-
-        out["DestinationStatus"] = (
-            capo_dynamodb.types.destination_status.serialize_aws_json_1_0(
-                value["destination_status"]
-            )
-        )
-    if "destination_status_description" in value:
-        out["DestinationStatusDescription"] = value["destination_status_description"]
-    if "approximate_creation_date_time_precision" in value:
-        import capo_dynamodb.types.approximate_creation_date_time_precision
-
-        out["ApproximateCreationDateTimePrecision"] = (
-            capo_dynamodb.types.approximate_creation_date_time_precision.serialize_aws_json_1_0(
-                value["approximate_creation_date_time_precision"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> KinesisDataStreamDestination:
     out: KinesisDataStreamDestination = {}  # type: ignore[typeddict-item]
     if data.get("StreamArn") is not None:

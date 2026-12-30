@@ -14,17 +14,6 @@ class MatchingResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchingResource) -> dict:
-    out: dict = {}
-    if "matching_bucket" in value:
-        import capo_macie2.types.matching_bucket
-
-        out["matchingBucket"] = capo_macie2.types.matching_bucket.serialize_json(
-            value["matching_bucket"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MatchingResource:
     out: MatchingResource = {}  # type: ignore[typeddict-item]
     if data.get("matchingBucket") is not None:

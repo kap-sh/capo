@@ -21,25 +21,6 @@ class ProxyVpcConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxyVpcConfiguration) -> dict:
-    out: dict = {}
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    import capo_elb_proxy.types.subnet_and_zone_list
-
-    out["availabilityZones"] = capo_elb_proxy.types.subnet_and_zone_list.serialize_cbor(
-        value["availability_zones"]
-    )
-    import capo_elb_proxy.types.security_group_details_list
-
-    out["securityGroups"] = (
-        capo_elb_proxy.types.security_group_details_list.serialize_cbor(
-            value["security_groups"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProxyVpcConfiguration:
     out: ProxyVpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vpcId") is not None:

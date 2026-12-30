@@ -63,36 +63,3 @@ def serialize_aws_json_1_0(value: DescribeVerifiedDestinationNumbersRequest) -> 
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeVerifiedDestinationNumbersRequest:
-    out: DescribeVerifiedDestinationNumbersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VerifiedDestinationNumberIds") is not None:
-        import capo_pinpoint_sms_voice_v2.types.verified_destination_number_id_list
-
-        out["verified_destination_number_ids"] = (
-            capo_pinpoint_sms_voice_v2.types.verified_destination_number_id_list.deserialize_aws_json_1_0(
-                data["VerifiedDestinationNumberIds"]
-            )
-        )
-    if data.get("DestinationPhoneNumbers") is not None:
-        import capo_pinpoint_sms_voice_v2.types.destination_phone_number_list
-
-        out["destination_phone_numbers"] = (
-            capo_pinpoint_sms_voice_v2.types.destination_phone_number_list.deserialize_aws_json_1_0(
-                data["DestinationPhoneNumbers"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_pinpoint_sms_voice_v2.types.verified_destination_number_filter_list
-
-        out["filters"] = (
-            capo_pinpoint_sms_voice_v2.types.verified_destination_number_filter_list.deserialize_aws_json_1_0(
-                data["Filters"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

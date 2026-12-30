@@ -18,14 +18,6 @@ class Queue(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Queue, pairs: list[tuple[str, str]], prefix: str) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "name" in value:
-        pairs.append((f"{key_prefix}Name", str(value["name"])))
-    if "url" in value:
-        pairs.append((f"{key_prefix}URL", str(value["url"])))
-
-
 def deserialize_query(el: Element) -> Queue:
     out: Queue = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")

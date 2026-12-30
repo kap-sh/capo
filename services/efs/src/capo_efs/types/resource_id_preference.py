@@ -17,21 +17,6 @@ class ResourceIdPreference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceIdPreference) -> dict:
-    out: dict = {}
-    if "resource_id_type" in value:
-        import capo_efs.types.resource_id_type
-
-        out["ResourceIdType"] = capo_efs.types.resource_id_type.serialize_json(
-            value["resource_id_type"]
-        )
-    if "resources" in value:
-        import capo_efs.types.resources
-
-        out["Resources"] = capo_efs.types.resources.serialize_json(value["resources"])
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceIdPreference:
     out: ResourceIdPreference = {}  # type: ignore[typeddict-item]
     if data.get("ResourceIdType") is not None:

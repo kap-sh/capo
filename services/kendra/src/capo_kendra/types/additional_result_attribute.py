@@ -22,26 +22,6 @@ class AdditionalResultAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdditionalResultAttribute) -> dict:
-    out: dict = {}
-    out["Key"] = value["key"]
-    import capo_kendra.types.additional_result_attribute_value_type
-
-    out["ValueType"] = (
-        capo_kendra.types.additional_result_attribute_value_type.serialize_aws_json_1_1(
-            value["value_type"]
-        )
-    )
-    import capo_kendra.types.additional_result_attribute_value
-
-    out["Value"] = (
-        capo_kendra.types.additional_result_attribute_value.serialize_aws_json_1_1(
-            value["value"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AdditionalResultAttribute:
     out: AdditionalResultAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

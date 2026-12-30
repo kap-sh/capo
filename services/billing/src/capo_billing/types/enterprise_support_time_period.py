@@ -16,22 +16,6 @@ class EnterpriseSupportTimePeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EnterpriseSupportTimePeriod) -> dict:
-    out: dict = {}
-    import capo_billing.types._prelude.timestamp
-
-    out["beginDate"] = capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["begin_date"]
-    )
-    if "end_date" in value:
-        import capo_billing.types._prelude.timestamp
-
-        out["endDate"] = capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["end_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EnterpriseSupportTimePeriod:
     out: EnterpriseSupportTimePeriod = {}  # type: ignore[typeddict-item]
     if data.get("beginDate") is not None:

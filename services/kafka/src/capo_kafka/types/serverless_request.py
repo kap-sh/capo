@@ -36,22 +36,3 @@ def serialize_json(value: ServerlessRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ServerlessRequest:
-    out: ServerlessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("vpcConfigs") is not None:
-        import capo_kafka.types.__list_of_vpc_config
-
-        out["vpc_configs"] = capo_kafka.types.__list_of_vpc_config.deserialize_json(
-            data["vpcConfigs"]
-        )
-    if data.get("clientAuthentication") is not None:
-        import capo_kafka.types.serverless_client_authentication
-
-        out["client_authentication"] = (
-            capo_kafka.types.serverless_client_authentication.deserialize_json(
-                data["clientAuthentication"]
-            )
-        )
-    return out

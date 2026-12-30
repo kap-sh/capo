@@ -22,17 +22,6 @@ class ModuleLoggingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModuleLoggingConfiguration) -> dict:
-    out: dict = {}
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "log_level" in value:
-        out["LogLevel"] = value["log_level"]
-    if "cloud_watch_log_group_arn" in value:
-        out["CloudWatchLogGroupArn"] = value["cloud_watch_log_group_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ModuleLoggingConfiguration:
     out: ModuleLoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:

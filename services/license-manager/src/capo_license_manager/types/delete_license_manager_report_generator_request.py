@@ -20,14 +20,3 @@ def serialize_aws_json_1_1(value: DeleteLicenseManagerReportGeneratorRequest) ->
         "license_manager_report_generator_arn"
     ]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteLicenseManagerReportGeneratorRequest:
-    out: DeleteLicenseManagerReportGeneratorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LicenseManagerReportGeneratorArn") is not None:
-        out["license_manager_report_generator_arn"] = data[
-            "LicenseManagerReportGeneratorArn"
-        ]
-    else:
-        out["license_manager_report_generator_arn"] = ""
-    return out

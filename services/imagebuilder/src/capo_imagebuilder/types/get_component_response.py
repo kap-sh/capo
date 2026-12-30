@@ -22,27 +22,6 @@ class GetComponentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetComponentResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "component" in value:
-        import capo_imagebuilder.types.component
-
-        out["component"] = capo_imagebuilder.types.component.serialize_json(
-            value["component"]
-        )
-    if "latest_version_references" in value:
-        import capo_imagebuilder.types.latest_version_references
-
-        out["latestVersionReferences"] = (
-            capo_imagebuilder.types.latest_version_references.serialize_json(
-                value["latest_version_references"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetComponentResponse:
     out: GetComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

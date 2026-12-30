@@ -21,31 +21,6 @@ class AdapterVersionEvaluationMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdapterVersionEvaluationMetric) -> dict:
-    out: dict = {}
-    if "baseline" in value:
-        import capo_textract.types.evaluation_metric
-
-        out["Baseline"] = capo_textract.types.evaluation_metric.serialize_aws_json_1_1(
-            value["baseline"]
-        )
-    if "adapter_version" in value:
-        import capo_textract.types.evaluation_metric
-
-        out["AdapterVersion"] = (
-            capo_textract.types.evaluation_metric.serialize_aws_json_1_1(
-                value["adapter_version"]
-            )
-        )
-    if "feature_type" in value:
-        import capo_textract.types.feature_type
-
-        out["FeatureType"] = capo_textract.types.feature_type.serialize_aws_json_1_1(
-            value["feature_type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AdapterVersionEvaluationMetric:
     out: AdapterVersionEvaluationMetric = {}  # type: ignore[typeddict-item]
     if data.get("Baseline") is not None:
@@ -74,29 +49,6 @@ def deserialize_aws_json_1_1(data: dict) -> AdapterVersionEvaluationMetric:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AdapterVersionEvaluationMetric) -> dict:
-    out: dict = {}
-    if "baseline" in value:
-        import capo_textract.types.evaluation_metric
-
-        out["Baseline"] = capo_textract.types.evaluation_metric.serialize_cbor(
-            value["baseline"]
-        )
-    if "adapter_version" in value:
-        import capo_textract.types.evaluation_metric
-
-        out["AdapterVersion"] = capo_textract.types.evaluation_metric.serialize_cbor(
-            value["adapter_version"]
-        )
-    if "feature_type" in value:
-        import capo_textract.types.feature_type
-
-        out["FeatureType"] = capo_textract.types.feature_type.serialize_cbor(
-            value["feature_type"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AdapterVersionEvaluationMetric:
     out: AdapterVersionEvaluationMetric = {}  # type: ignore[typeddict-item]
     if data.get("Baseline") is not None:

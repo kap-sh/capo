@@ -17,20 +17,6 @@ class OpportunitySearchExpectedCustomerSpend(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunitySearchExpectedCustomerSpend) -> dict:
-    out: dict = {}
-    if "amount" in value:
-        out["Amount"] = value["amount"]
-    import capo_partnercentral_selling.types.currency_code
-
-    out["CurrencyCode"] = (
-        capo_partnercentral_selling.types.currency_code.serialize_aws_json_1_0(
-            value["currency_code"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchExpectedCustomerSpend:
     out: OpportunitySearchExpectedCustomerSpend = {}  # type: ignore[typeddict-item]
     if data.get("Amount") is not None:

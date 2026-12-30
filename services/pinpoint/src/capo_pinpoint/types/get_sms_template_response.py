@@ -15,19 +15,6 @@ class GetSmsTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSmsTemplateResponse) -> dict:
-    out: dict = {}
-    if "sms_template_response" in value:
-        import capo_pinpoint.types.sms_template_response
-
-        out["SMSTemplateResponse"] = (
-            capo_pinpoint.types.sms_template_response.serialize_json(
-                value["sms_template_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSmsTemplateResponse:
     out: GetSmsTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("SMSTemplateResponse") is not None:

@@ -14,15 +14,6 @@ class AssignedSyncInputJobAttachmentsSessionActionDefinition(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: AssignedSyncInputJobAttachmentsSessionActionDefinition,
-) -> dict:
-    out: dict = {}
-    if "step_id" in value:
-        out["stepId"] = value["step_id"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> AssignedSyncInputJobAttachmentsSessionActionDefinition:

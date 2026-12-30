@@ -39,25 +39,6 @@ def serialize_json(value: UpdateEmailAddressMetadataRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateEmailAddressMetadataRequest:
-    out: UpdateEmailAddressMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("EmailAddressId") is not None:
-        out["email_address_id"] = data["EmailAddressId"]
-    else:
-        out["email_address_id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(value: UpdateEmailAddressMetadataRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

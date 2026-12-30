@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_devops_guru.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_devops_guru.types.client_token
     import capo_devops_guru.types.cost_estimation_resource_collection_filter
@@ -30,23 +28,4 @@ def serialize_json(value: StartCostEstimationRequest) -> dict:
     )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartCostEstimationRequest:
-    out: StartCostEstimationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceCollection") is not None:
-        import capo_devops_guru.types.cost_estimation_resource_collection_filter
-
-        out["resource_collection"] = (
-            capo_devops_guru.types.cost_estimation_resource_collection_filter.deserialize_json(
-                data["ResourceCollection"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartCostEstimationRequest.resource_collection required"
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out

@@ -50,41 +50,6 @@ def serialize_json(value: CreateRelatedItemRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateRelatedItemRequest:
-    out: CreateRelatedItemRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    else:
-        out["case_id"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("content") is not None:
-        import capo_connectcases.types.related_item_input_content
-
-        out["content"] = (
-            capo_connectcases.types.related_item_input_content.deserialize_json(
-                data["content"]
-            )
-        )
-    else:
-        out["content"] = {"$unknown": {"name": ""}}
-    if data.get("performedBy") is not None:
-        import capo_connectcases.types.user_union
-
-        out["performed_by"] = capo_connectcases.types.user_union.deserialize_json(
-            data["performedBy"]
-        )
-    if data.get("identifierType") is not None:
-        out["identifier_type"] = data["identifierType"]
-    return out
-
-
 def redact_sensitive(value: CreateRelatedItemRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

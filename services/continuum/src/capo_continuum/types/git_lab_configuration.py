@@ -36,35 +36,6 @@ def serialize_json(value: GitLabConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GitLabConfiguration:
-    out: GitLabConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("instanceUrl") is not None:
-        out["instance_url"] = data["instanceUrl"]
-    else:
-        out["instance_url"] = ""
-    if data.get("targetType") is not None:
-        import capo_continuum.types.git_lab_target_type
-
-        out["target_type"] = capo_continuum.types.git_lab_target_type.deserialize_json(
-            data["targetType"]
-        )
-    else:
-        import typing
-
-        out["target_type"] = typing.cast(
-            "capo_continuum.types.git_lab_target_type.GitLabTargetType", ""
-        )
-    if data.get("targetPath") is not None:
-        out["target_path"] = data["targetPath"]
-    else:
-        out["target_path"] = ""
-    if data.get("accessToken") is not None:
-        out["access_token"] = data["accessToken"]
-    else:
-        out["access_token"] = ""
-    return out
-
-
 def redact_sensitive(value: GitLabConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:

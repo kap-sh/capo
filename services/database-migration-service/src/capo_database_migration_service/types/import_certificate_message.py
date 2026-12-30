@@ -55,35 +55,6 @@ def serialize_aws_json_1_1(value: ImportCertificateMessage) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImportCertificateMessage:
-    out: ImportCertificateMessage = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateIdentifier") is not None:
-        out["certificate_identifier"] = data["CertificateIdentifier"]
-    else:
-        out["certificate_identifier"] = ""
-    if data.get("CertificatePem") is not None:
-        out["certificate_pem"] = data["CertificatePem"]
-    if data.get("CertificateWallet") is not None:
-        import capo_database_migration_service.types.certificate_wallet
-
-        out["certificate_wallet"] = (
-            capo_database_migration_service.types.certificate_wallet.deserialize_aws_json_1_1(
-                data["CertificateWallet"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_database_migration_service.types.tag_list
-
-        out["tags"] = (
-            capo_database_migration_service.types.tag_list.deserialize_aws_json_1_1(
-                data["Tags"]
-            )
-        )
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    return out
-
-
 def redact_sensitive(value: ImportCertificateMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "certificate_pem" in value:

@@ -18,22 +18,6 @@ class BatchPutScheduledUpdateGroupActionAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: BatchPutScheduledUpdateGroupActionAnswer,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "failed_scheduled_update_group_actions" in value:
-        import capo_auto_scaling.types.failed_scheduled_update_group_action_requests
-
-        capo_auto_scaling.types.failed_scheduled_update_group_action_requests.serialize_query(
-            value["failed_scheduled_update_group_actions"],
-            pairs,
-            f"{key_prefix}FailedScheduledUpdateGroupActions",
-        )
-
-
 def deserialize_query(el: Element) -> BatchPutScheduledUpdateGroupActionAnswer:
     out: BatchPutScheduledUpdateGroupActionAnswer = {}  # type: ignore[typeddict-item]
     child_failed_scheduled_update_group_actions = el.find(

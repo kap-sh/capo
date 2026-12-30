@@ -14,13 +14,6 @@ class StartTraceRetrievalResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTraceRetrievalResult) -> dict:
-    out: dict = {}
-    if "retrieval_token" in value:
-        out["RetrievalToken"] = value["retrieval_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartTraceRetrievalResult:
     out: StartTraceRetrievalResult = {}  # type: ignore[typeddict-item]
     if data.get("RetrievalToken") is not None:

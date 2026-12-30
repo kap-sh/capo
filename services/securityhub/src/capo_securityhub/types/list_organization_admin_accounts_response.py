@@ -22,25 +22,6 @@ class ListOrganizationAdminAccountsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOrganizationAdminAccountsResponse) -> dict:
-    out: dict = {}
-    if "admin_accounts" in value:
-        import capo_securityhub.types.admin_accounts
-
-        out["AdminAccounts"] = capo_securityhub.types.admin_accounts.serialize_json(
-            value["admin_accounts"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "feature" in value:
-        import capo_securityhub.types.security_hub_feature
-
-        out["Feature"] = capo_securityhub.types.security_hub_feature.serialize_json(
-            value["feature"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListOrganizationAdminAccountsResponse:
     out: ListOrganizationAdminAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccounts") is not None:

@@ -51,49 +51,6 @@ class TrainedModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainedModelSummary) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    out["trainedModelArn"] = value["trained_model_arn"]
-    if "version_identifier" in value:
-        out["versionIdentifier"] = value["version_identifier"]
-    if "incremental_training_data_channels" in value:
-        import capo_cleanroomsml.types.incremental_training_data_channels_output
-
-        out["incrementalTrainingDataChannels"] = (
-            capo_cleanroomsml.types.incremental_training_data_channels_output.serialize_json(
-                value["incremental_training_data_channels"]
-            )
-        )
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["membershipIdentifier"] = value["membership_identifier"]
-    out["collaborationIdentifier"] = value["collaboration_identifier"]
-    import capo_cleanroomsml.types.trained_model_status
-
-    out["status"] = capo_cleanroomsml.types.trained_model_status.serialize_json(
-        value["status"]
-    )
-    out["configuredModelAlgorithmAssociationArn"] = value[
-        "configured_model_algorithm_association_arn"
-    ]
-    if "ml_model_training_payer_account_id" in value:
-        out["mlModelTrainingPayerAccountId"] = value[
-            "ml_model_training_payer_account_id"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> TrainedModelSummary:
     out: TrainedModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:

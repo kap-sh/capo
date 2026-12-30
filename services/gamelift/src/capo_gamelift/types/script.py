@@ -36,35 +36,6 @@ class Script(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Script) -> dict:
-    out: dict = {}
-    if "script_id" in value:
-        out["ScriptId"] = value["script_id"]
-    if "script_arn" in value:
-        out["ScriptArn"] = value["script_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "size_on_disk" in value:
-        out["SizeOnDisk"] = value["size_on_disk"]
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "storage_location" in value:
-        import capo_gamelift.types.s3_location
-
-        out["StorageLocation"] = capo_gamelift.types.s3_location.serialize_aws_json_1_1(
-            value["storage_location"]
-        )
-    if "node_js_version" in value:
-        out["NodeJsVersion"] = value["node_js_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Script:
     out: Script = {}  # type: ignore[typeddict-item]
     if data.get("ScriptId") is not None:
@@ -97,35 +68,6 @@ def deserialize_aws_json_1_1(data: dict) -> Script:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Script) -> dict:
-    out: dict = {}
-    if "script_id" in value:
-        out["ScriptId"] = value["script_id"]
-    if "script_arn" in value:
-        out["ScriptArn"] = value["script_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "size_on_disk" in value:
-        out["SizeOnDisk"] = value["size_on_disk"]
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    if "storage_location" in value:
-        import capo_gamelift.types.s3_location
-
-        out["StorageLocation"] = capo_gamelift.types.s3_location.serialize_cbor(
-            value["storage_location"]
-        )
-    if "node_js_version" in value:
-        out["NodeJsVersion"] = value["node_js_version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Script:
     out: Script = {}  # type: ignore[typeddict-item]
     if data.get("ScriptId") is not None:

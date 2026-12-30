@@ -17,13 +17,6 @@ class Artifact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Artifact) -> dict:
-    out: dict = {}
-    out["artifactFileName"] = value["artifact_file_name"]
-    out["artifactId"] = value["artifact_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> Artifact:
     out: Artifact = {}  # type: ignore[typeddict-item]
     if data.get("artifactFileName") is not None:

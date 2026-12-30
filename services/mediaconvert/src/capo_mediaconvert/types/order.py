@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.mediaconvert#Order``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """Optional. When you request lists of resources, you can specify whether they are sorted in ASCENDING or DESCENDING order. Default varies by resource."""
 Order: TypeAlias = Literal[
@@ -12,7 +12,3 @@ Order: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Order) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Order:
-    return cast(Order, data)

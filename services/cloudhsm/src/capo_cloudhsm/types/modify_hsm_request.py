@@ -42,22 +42,3 @@ def serialize_aws_json_1_1(value: ModifyHsmRequest) -> dict:
     if "syslog_ip" in value:
         out["SyslogIp"] = value["syslog_ip"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ModifyHsmRequest:
-    out: ModifyHsmRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HsmArn") is not None:
-        out["hsm_arn"] = data["HsmArn"]
-    else:
-        out["hsm_arn"] = ""
-    if data.get("SubnetId") is not None:
-        out["subnet_id"] = data["SubnetId"]
-    if data.get("EniIp") is not None:
-        out["eni_ip"] = data["EniIp"]
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    if data.get("ExternalId") is not None:
-        out["external_id"] = data["ExternalId"]
-    if data.get("SyslogIp") is not None:
-        out["syslog_ip"] = data["SyslogIp"]
-    return out

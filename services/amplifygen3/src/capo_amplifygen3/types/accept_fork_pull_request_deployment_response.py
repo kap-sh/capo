@@ -14,18 +14,6 @@ class AcceptForkPullRequestDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptForkPullRequestDeploymentResponse) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.fork_pull_request_acceptance_outcome
-
-    out["Outcome"] = (
-        capo_amplifygen3.types.fork_pull_request_acceptance_outcome.serialize_json(
-            value["outcome"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AcceptForkPullRequestDeploymentResponse:
     out: AcceptForkPullRequestDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Outcome") is not None:

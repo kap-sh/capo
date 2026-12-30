@@ -25,28 +25,6 @@ class PolicyVersion(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PolicyVersion, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "document" in value:
-        pairs.append((f"{key_prefix}Document", str(value["document"])))
-    if "version_id" in value:
-        pairs.append((f"{key_prefix}VersionId", str(value["version_id"])))
-    pairs.append(
-        (
-            f"{key_prefix}IsDefaultVersion",
-            "true" if value.get("is_default_version", False) else "false",
-        )
-    )
-    if "create_date" in value:
-        import capo_iam.types.date_type
-
-        capo_iam.types.date_type.serialize_query(
-            value["create_date"], pairs, f"{key_prefix}CreateDate"
-        )
-
-
 def deserialize_query(el: Element) -> PolicyVersion:
     out: PolicyVersion = {}  # type: ignore[typeddict-item]
     child_document = el.find("Document")

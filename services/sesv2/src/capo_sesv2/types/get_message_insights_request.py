@@ -17,12 +17,3 @@ class GetMessageInsightsRequest(TypedDict, closed=True):
 def serialize_json(value: GetMessageInsightsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMessageInsightsRequest:
-    out: GetMessageInsightsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MessageId") is not None:
-        out["message_id"] = data["MessageId"]
-    else:
-        out["message_id"] = ""
-    return out

@@ -17,17 +17,6 @@ class GetServerCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetServerCertificateResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.server_certificate
-
-    capo_iam.types.server_certificate.serialize_query(
-        value["server_certificate"], pairs, f"{key_prefix}ServerCertificate"
-    )
-
-
 def deserialize_query(el: Element) -> GetServerCertificateResponse:
     out: GetServerCertificateResponse = {}  # type: ignore[typeddict-item]
     child_server_certificate = el.find("ServerCertificate")

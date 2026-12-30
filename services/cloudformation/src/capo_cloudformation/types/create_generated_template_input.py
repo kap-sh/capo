@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.generated_template_name
     import capo_cloudformation.types.resource_definitions
@@ -56,32 +54,3 @@ def serialize_query(
         capo_cloudformation.types.template_configuration.serialize_query(
             value["template_configuration"], pairs, f"{key_prefix}TemplateConfiguration"
         )
-
-
-def deserialize_query(el: Element) -> CreateGeneratedTemplateInput:
-    out: CreateGeneratedTemplateInput = {}  # type: ignore[typeddict-item]
-    child_resources = el.find("Resources")
-    if child_resources is not None:
-        import capo_cloudformation.types.resource_definitions
-
-        out["resources"] = (
-            capo_cloudformation.types.resource_definitions.deserialize_query(
-                child_resources
-            )
-        )
-    child_generated_template_name = el.find("GeneratedTemplateName")
-    if child_generated_template_name is not None:
-        out["generated_template_name"] = str(child_generated_template_name.text or "")
-    child_stack_name = el.find("StackName")
-    if child_stack_name is not None:
-        out["stack_name"] = str(child_stack_name.text or "")
-    child_template_configuration = el.find("TemplateConfiguration")
-    if child_template_configuration is not None:
-        import capo_cloudformation.types.template_configuration
-
-        out["template_configuration"] = (
-            capo_cloudformation.types.template_configuration.deserialize_query(
-                child_template_configuration
-            )
-        )
-    return out

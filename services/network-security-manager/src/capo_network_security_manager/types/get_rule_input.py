@@ -19,12 +19,3 @@ class GetRuleInput(TypedDict, closed=True):
 def serialize_json(value: GetRuleInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetRuleInput:
-    out: GetRuleInput = {}  # type: ignore[typeddict-item]
-    if data.get("ruleIdentifier") is not None:
-        out["rule_identifier"] = data["ruleIdentifier"]
-    else:
-        out["rule_identifier"] = ""
-    return out

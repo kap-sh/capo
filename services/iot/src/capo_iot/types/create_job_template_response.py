@@ -17,15 +17,6 @@ class CreateJobTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateJobTemplateResponse) -> dict:
-    out: dict = {}
-    if "job_template_arn" in value:
-        out["jobTemplateArn"] = value["job_template_arn"]
-    if "job_template_id" in value:
-        out["jobTemplateId"] = value["job_template_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateJobTemplateResponse:
     out: CreateJobTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobTemplateArn") is not None:

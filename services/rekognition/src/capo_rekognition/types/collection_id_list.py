@@ -9,9 +9,5 @@ CollectionIdList: TypeAlias = list["capo_rekognition.types.collection_id.Collect
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CollectionIdList) -> list:
-    return list(value)
-
-
 def deserialize_aws_json_1_1(data: list) -> CollectionIdList:
     return [item for item in data if item is not None]

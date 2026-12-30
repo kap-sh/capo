@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_verifiedpermissions.errors import DeserializationError, SerializationError
+from capo_verifiedpermissions.errors import SerializationError
 from capo_verifiedpermissions.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -44,26 +44,6 @@ def serialize_aws_json_1_0(value: EntityReference) -> dict:
         }
     else:
         raise SerializationError("EntityReference: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> EntityReference:
-    if data.get("unspecified") is not None:
-        return {"unspecified": data["unspecified"]}
-    elif data.get("identifier") is not None:
-        import capo_verifiedpermissions.types.entity_identifier
-
-        return {
-            "identifier": capo_verifiedpermissions.types.entity_identifier.deserialize_aws_json_1_0(
-                data["identifier"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("EntityReference: no recognized variant key")
 
 
 def redact_sensitive(value: EntityReference) -> dict[str, Any]:

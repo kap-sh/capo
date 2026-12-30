@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_appmonetization.errors import DeserializationError, SerializationError
+from capo_appmonetization.errors import DeserializationError
 from capo_appmonetization.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -38,39 +38,6 @@ CheckoutOutcome: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckoutOutcome) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"CheckoutOutcome: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "paymentRequired" in value:
-        import capo_appmonetization.types.checkout_redirect
-
-        return {
-            "paymentRequired": capo_appmonetization.types.checkout_redirect.serialize_json(
-                value["paymentRequired"]
-            )
-        }
-    elif "paymentNotRequired" in value:
-        import capo_appmonetization.types.subscription_change
-
-        return {
-            "paymentNotRequired": capo_appmonetization.types.subscription_change.serialize_json(
-                value["paymentNotRequired"]
-            )
-        }
-    elif "planSelectionRequired" in value:
-        import capo_appmonetization.types.plan_selection_redirect
-
-        return {
-            "planSelectionRequired": capo_appmonetization.types.plan_selection_redirect.serialize_json(
-                value["planSelectionRequired"]
-            )
-        }
-    else:
-        raise SerializationError("CheckoutOutcome: no variant present")
-
-
 def deserialize_json(data: dict) -> CheckoutOutcome:
     if data.get("paymentRequired") is not None:
         import capo_appmonetization.types.checkout_redirect

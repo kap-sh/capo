@@ -21,21 +21,6 @@ class StreamEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamEvent) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "event_time" in value:
-        import capo_ivs.types.time
-
-        out["eventTime"] = capo_ivs.types.time.serialize_json(value["event_time"])
-    if "code" in value:
-        out["code"] = value["code"]
-    return out
-
-
 def deserialize_json(data: dict) -> StreamEvent:
     out: StreamEvent = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

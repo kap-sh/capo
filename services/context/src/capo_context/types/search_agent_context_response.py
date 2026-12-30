@@ -21,26 +21,6 @@ class SearchAgentContextResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchAgentContextResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_context.types.search_agent_context_result_list
-
-    out["items"] = capo_context.types.search_agent_context_result_list.serialize_cbor(
-        value["items"]
-    )
-    if "authorization_required" in value:
-        import capo_context.types.authorization_required
-
-        out["authorizationRequired"] = (
-            capo_context.types.authorization_required.serialize_cbor(
-                value["authorization_required"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SearchAgentContextResponse:
     out: SearchAgentContextResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

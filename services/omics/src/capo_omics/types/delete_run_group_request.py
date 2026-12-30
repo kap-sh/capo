@@ -17,12 +17,3 @@ class DeleteRunGroupRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRunGroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRunGroupRequest:
-    out: DeleteRunGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

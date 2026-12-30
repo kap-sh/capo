@@ -27,16 +27,6 @@ class TranslatePinDataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranslatePinDataOutput) -> dict:
-    out: dict = {}
-    out["PinBlock"] = value["pin_block"]
-    out["KeyArn"] = value["key_arn"]
-    out["KeyCheckValue"] = value["key_check_value"]
-    if "random_value" in value:
-        out["RandomValue"] = value["random_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> TranslatePinDataOutput:
     out: TranslatePinDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("PinBlock") is not None:

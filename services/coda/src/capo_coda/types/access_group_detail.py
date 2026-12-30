@@ -28,29 +28,6 @@ class AccessGroupDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccessGroupDetail) -> dict:
-    out: dict = {}
-    out["AccessGroupArn"] = value["access_group_arn"]
-    out["Name"] = value["name"]
-    import capo_coda.types.timestamp
-
-    out["CreatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_coda.types.timestamp
-
-    out["UpdatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["updated_at"]
-    )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "tags" in value:
-        import capo_coda.types.tag_map
-
-        out["Tags"] = capo_coda.types.tag_map.serialize_aws_json_1_0(value["tags"])
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AccessGroupDetail:
     out: AccessGroupDetail = {}  # type: ignore[typeddict-item]
     if data.get("AccessGroupArn") is not None:

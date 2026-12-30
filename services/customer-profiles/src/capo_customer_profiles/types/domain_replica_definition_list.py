@@ -11,17 +11,6 @@ DomainReplicaDefinitionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainReplicaDefinitionList) -> list:
-    import capo_customer_profiles.types.domain_replica_definition
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_customer_profiles.types.domain_replica_definition.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DomainReplicaDefinitionList:
     import capo_customer_profiles.types.domain_replica_definition
 

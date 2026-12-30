@@ -23,25 +23,6 @@ class UpdateBackendConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBackendConfigResponse) -> dict:
-    out: dict = {}
-    if "app_id" in value:
-        out["appId"] = value["app_id"]
-    if "backend_manager_app_id" in value:
-        out["backendManagerAppId"] = value["backend_manager_app_id"]
-    if "error" in value:
-        out["error"] = value["error"]
-    if "login_auth_config" in value:
-        import capo_amplifybackend.types.login_auth_config_req_obj
-
-        out["loginAuthConfig"] = (
-            capo_amplifybackend.types.login_auth_config_req_obj.serialize_json(
-                value["login_auth_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateBackendConfigResponse:
     out: UpdateBackendConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

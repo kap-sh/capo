@@ -21,32 +21,6 @@ class HsmClientCertificate(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: HsmClientCertificate, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "hsm_client_certificate_identifier" in value:
-        pairs.append(
-            (
-                f"{key_prefix}HsmClientCertificateIdentifier",
-                str(value["hsm_client_certificate_identifier"]),
-            )
-        )
-    if "hsm_client_certificate_public_key" in value:
-        pairs.append(
-            (
-                f"{key_prefix}HsmClientCertificatePublicKey",
-                str(value["hsm_client_certificate_public_key"]),
-            )
-        )
-    if "tags" in value:
-        import capo_redshift.types.tag_list
-
-        capo_redshift.types.tag_list.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-
-
 def deserialize_query(el: Element) -> HsmClientCertificate:
     out: HsmClientCertificate = {}  # type: ignore[typeddict-item]
     child_hsm_client_certificate_identifier = el.find("HsmClientCertificateIdentifier")

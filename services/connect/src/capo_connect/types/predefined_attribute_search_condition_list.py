@@ -20,18 +20,3 @@ def serialize_json(value: PredefinedAttributeSearchConditionList) -> list:
             capo_connect.types.predefined_attribute_search_criteria.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> PredefinedAttributeSearchConditionList:
-    import capo_connect.types.predefined_attribute_search_criteria
-
-    out: PredefinedAttributeSearchConditionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.predefined_attribute_search_criteria.deserialize_json(
-                item
-            )
-        )
-    return out

@@ -50,33 +50,6 @@ def serialize_json(value: CreateFlowRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateFlowRequest:
-    out: CreateFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("FlowDefinition") is not None:
-        out["flow_definition"] = data["FlowDefinition"]
-    else:
-        out["flow_definition"] = None
-    if data.get("Permissions") is not None:
-        import capo_quicksight.types.permissions_list
-
-        out["permissions"] = capo_quicksight.types.permissions_list.deserialize_json(
-            data["Permissions"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateFlowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "flow_definition" in value:

@@ -29,19 +29,6 @@ def serialize_cbor(value: AccessControlConfig) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AccessControlConfig:
-    out: AccessControlConfig = {}  # type: ignore[typeddict-item]
-    if data.get("accessControlList") is not None:
-        import capo_context.types.access_control_list
-
-        out["access_control_list"] = (
-            capo_context.types.access_control_list.deserialize_cbor(
-                data["accessControlList"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AccessControlConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_control_list" in value:

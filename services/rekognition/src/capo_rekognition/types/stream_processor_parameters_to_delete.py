@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: StreamProcessorParametersToDelete) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> StreamProcessorParametersToDelete:
-    import capo_rekognition.types.stream_processor_parameter_to_delete
-
-    out: StreamProcessorParametersToDelete = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_rekognition.types.stream_processor_parameter_to_delete.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

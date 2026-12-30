@@ -24,23 +24,6 @@ class TargetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetSummary) -> dict:
-    out: dict = {}
-    if "target_address" in value:
-        out["TargetAddress"] = value["target_address"]
-    if "target_type" in value:
-        out["TargetType"] = value["target_type"]
-    if "target_status" in value:
-        import capo_codestar_notifications.types.target_status
-
-        out["TargetStatus"] = (
-            capo_codestar_notifications.types.target_status.serialize_json(
-                value["target_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TargetSummary:
     out: TargetSummary = {}  # type: ignore[typeddict-item]
     if data.get("TargetAddress") is not None:

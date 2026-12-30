@@ -16,16 +16,3 @@ def serialize_json(value: UserLimitsEntry) -> dict:
     out["userName"] = value["user_name"]
     out["namespace"] = value["namespace"]
     return out
-
-
-def deserialize_json(data: dict) -> UserLimitsEntry:
-    out: UserLimitsEntry = {}  # type: ignore[typeddict-item]
-    if data.get("userName") is not None:
-        out["user_name"] = data["userName"]
-    else:
-        out["user_name"] = ""
-    if data.get("namespace") is not None:
-        out["namespace"] = data["namespace"]
-    else:
-        out["namespace"] = ""
-    return out

@@ -14,18 +14,6 @@ class ReviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReviewSummary) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.review_source_summary_list
-
-    out["reviewSourceSummaries"] = (
-        capo_marketplace_discovery.types.review_source_summary_list.serialize_json(
-            value["review_source_summaries"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ReviewSummary:
     out: ReviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("reviewSourceSummaries") is not None:

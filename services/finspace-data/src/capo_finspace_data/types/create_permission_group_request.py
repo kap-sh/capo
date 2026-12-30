@@ -44,29 +44,6 @@ def serialize_json(value: CreatePermissionGroupRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreatePermissionGroupRequest:
-    out: CreatePermissionGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("applicationPermissions") is not None:
-        import capo_finspace_data.types.application_permission_list
-
-        out["application_permissions"] = (
-            capo_finspace_data.types.application_permission_list.deserialize_json(
-                data["applicationPermissions"]
-            )
-        )
-    else:
-        out["application_permissions"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreatePermissionGroupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

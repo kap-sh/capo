@@ -29,19 +29,6 @@ class InvokeInferenceRouterOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeInferenceRouterOutput) -> dict:
-    out: dict = {}
-    if "body" in value:
-        import capo_sagemaker_inference_router_runtime.types.inference_router_body_blob
-
-        out["Body"] = (
-            capo_sagemaker_inference_router_runtime.types.inference_router_body_blob.serialize_json(
-                value["body"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvokeInferenceRouterOutput:
     out: InvokeInferenceRouterOutput = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:

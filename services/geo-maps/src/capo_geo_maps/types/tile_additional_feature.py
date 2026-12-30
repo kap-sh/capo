@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.geomaps#TileAdditionalFeature``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TileAdditionalFeature: TypeAlias = Literal[
     "ContourLines",
@@ -13,7 +13,3 @@ TileAdditionalFeature: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TileAdditionalFeature) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TileAdditionalFeature:
-    return cast(TileAdditionalFeature, data)

@@ -40,24 +40,3 @@ def serialize_json(value: DASHFragmentSelector) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DASHFragmentSelector:
-    out: DASHFragmentSelector = {}  # type: ignore[typeddict-item]
-    if data.get("FragmentSelectorType") is not None:
-        import capo_kinesis_video_archived_media.types.dash_fragment_selector_type
-
-        out["fragment_selector_type"] = (
-            capo_kinesis_video_archived_media.types.dash_fragment_selector_type.deserialize_json(
-                data["FragmentSelectorType"]
-            )
-        )
-    if data.get("TimestampRange") is not None:
-        import capo_kinesis_video_archived_media.types.dash_timestamp_range
-
-        out["timestamp_range"] = (
-            capo_kinesis_video_archived_media.types.dash_timestamp_range.deserialize_json(
-                data["TimestampRange"]
-            )
-        )
-    return out

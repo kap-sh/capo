@@ -19,18 +19,6 @@ class EvaluateDataTableValuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluateDataTableValuesResponse) -> dict:
-    out: dict = {}
-    import capo_connect.types.data_table_evaluated_value_list
-
-    out["Values"] = capo_connect.types.data_table_evaluated_value_list.serialize_json(
-        value["values"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluateDataTableValuesResponse:
     out: EvaluateDataTableValuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Values") is not None:

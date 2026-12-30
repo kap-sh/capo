@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_location.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_location.types.distance_unit
     import capo_location.types.forecast_geofence_events_device_state
@@ -59,37 +57,6 @@ def serialize_json(value: ForecastGeofenceEventsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_json(data: dict) -> ForecastGeofenceEventsRequest:
-    out: ForecastGeofenceEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionName") is not None:
-        out["collection_name"] = data["CollectionName"]
-    else:
-        out["collection_name"] = ""
-    if data.get("DeviceState") is not None:
-        import capo_location.types.forecast_geofence_events_device_state
-
-        out["device_state"] = (
-            capo_location.types.forecast_geofence_events_device_state.deserialize_json(
-                data["DeviceState"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ForecastGeofenceEventsRequest.device_state required"
-        )
-    if data.get("TimeHorizonMinutes") is not None:
-        out["time_horizon_minutes"] = float(data["TimeHorizonMinutes"])
-    if data.get("DistanceUnit") is not None:
-        out["distance_unit"] = data["DistanceUnit"]
-    if data.get("SpeedUnit") is not None:
-        out["speed_unit"] = data["SpeedUnit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out
 
 

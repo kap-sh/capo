@@ -17,12 +17,3 @@ class DeleteNetworkRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteNetworkRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteNetworkRequest:
-    out: DeleteNetworkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NetworkId") is not None:
-        out["network_id"] = data["NetworkId"]
-    else:
-        out["network_id"] = ""
-    return out

@@ -17,21 +17,6 @@ class BatchGetModelResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetModelResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.model_list
-
-    out["Models"] = capo_workspaces.types.model_list.serialize_aws_json_1_1(
-        value["models"]
-    )
-    import capo_workspaces.types.model_error_list
-
-    out["Errors"] = capo_workspaces.types.model_error_list.serialize_aws_json_1_1(
-        value["errors"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetModelResult:
     out: BatchGetModelResult = {}  # type: ignore[typeddict-item]
     if data.get("Models") is not None:
@@ -54,19 +39,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetModelResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetModelResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.model_list
-
-    out["Models"] = capo_workspaces.types.model_list.serialize_cbor(value["models"])
-    import capo_workspaces.types.model_error_list
-
-    out["Errors"] = capo_workspaces.types.model_error_list.serialize_cbor(
-        value["errors"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetModelResult:
     out: BatchGetModelResult = {}  # type: ignore[typeddict-item]
     if data.get("Models") is not None:

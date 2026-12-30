@@ -101,57 +101,6 @@ def serialize_json(value: UpdateFunctionCodeRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateFunctionCodeRequest:
-    out: UpdateFunctionCodeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("ZipFile") is not None:
-        import capo_lambda.types.blob
-
-        out["zip_file"] = capo_lambda.types.blob.deserialize_json(data["ZipFile"])
-    if data.get("S3Bucket") is not None:
-        out["s3_bucket"] = data["S3Bucket"]
-    if data.get("S3Key") is not None:
-        out["s3_key"] = data["S3Key"]
-    if data.get("S3ObjectVersion") is not None:
-        out["s3_object_version"] = data["S3ObjectVersion"]
-    if data.get("S3ObjectStorageMode") is not None:
-        import capo_lambda.types.s3_object_storage_mode
-
-        out["s3_object_storage_mode"] = (
-            capo_lambda.types.s3_object_storage_mode.deserialize_json(
-                data["S3ObjectStorageMode"]
-            )
-        )
-    if data.get("ImageUri") is not None:
-        out["image_uri"] = data["ImageUri"]
-    if data.get("Architectures") is not None:
-        import capo_lambda.types.architectures_list
-
-        out["architectures"] = capo_lambda.types.architectures_list.deserialize_json(
-            data["Architectures"]
-        )
-    if data.get("Publish") is not None:
-        out["publish"] = data["Publish"]
-    if data.get("PublishTo") is not None:
-        import capo_lambda.types.function_version_latest_published
-
-        out["publish_to"] = (
-            capo_lambda.types.function_version_latest_published.deserialize_json(
-                data["PublishTo"]
-            )
-        )
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    if data.get("RevisionId") is not None:
-        out["revision_id"] = data["RevisionId"]
-    if data.get("SourceKMSKeyArn") is not None:
-        out["source_kms_key_arn"] = data["SourceKMSKeyArn"]
-    return out
-
-
 def redact_sensitive(value: UpdateFunctionCodeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "zip_file" in value:

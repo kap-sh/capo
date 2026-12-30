@@ -19,17 +19,6 @@ class CreateSocialConnectionAuthorizationUrlResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateSocialConnectionAuthorizationUrlResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_marketing.types.platform
-
-    out["Platform"] = capo_partnercentral_marketing.types.platform.serialize_cbor(
-        value["platform"]
-    )
-    out["AuthorizationUrl"] = value["authorization_url"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateSocialConnectionAuthorizationUrlResponse:
     out: CreateSocialConnectionAuthorizationUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("Platform") is not None:

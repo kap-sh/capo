@@ -33,25 +33,6 @@ def serialize_aws_json_1_1(value: FsxUpdateProtocol) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FsxUpdateProtocol:
-    out: FsxUpdateProtocol = {}  # type: ignore[typeddict-item]
-    if data.get("NFS") is not None:
-        import capo_datasync.types.fsx_protocol_nfs
-
-        out["nfs"] = capo_datasync.types.fsx_protocol_nfs.deserialize_aws_json_1_1(
-            data["NFS"]
-        )
-    if data.get("SMB") is not None:
-        import capo_datasync.types.fsx_update_protocol_smb
-
-        out["smb"] = (
-            capo_datasync.types.fsx_update_protocol_smb.deserialize_aws_json_1_1(
-                data["SMB"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: FsxUpdateProtocol) -> dict:
     out: dict = {}
@@ -64,21 +45,6 @@ def serialize_cbor(value: FsxUpdateProtocol) -> dict:
 
         out["SMB"] = capo_datasync.types.fsx_update_protocol_smb.serialize_cbor(
             value["smb"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> FsxUpdateProtocol:
-    out: FsxUpdateProtocol = {}  # type: ignore[typeddict-item]
-    if data.get("NFS") is not None:
-        import capo_datasync.types.fsx_protocol_nfs
-
-        out["nfs"] = capo_datasync.types.fsx_protocol_nfs.deserialize_cbor(data["NFS"])
-    if data.get("SMB") is not None:
-        import capo_datasync.types.fsx_update_protocol_smb
-
-        out["smb"] = capo_datasync.types.fsx_update_protocol_smb.deserialize_cbor(
-            data["SMB"]
         )
     return out
 

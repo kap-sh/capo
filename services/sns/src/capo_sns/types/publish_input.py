@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.message
     import capo_sns.types.message_attribute_map
@@ -70,46 +68,6 @@ def serialize_query(
         )
     if "message_group_id" in value:
         pairs.append((f"{key_prefix}MessageGroupId", str(value["message_group_id"])))
-
-
-def deserialize_query(el: Element) -> PublishInput:
-    out: PublishInput = {}  # type: ignore[typeddict-item]
-    child_topic_arn = el.find("TopicArn")
-    if child_topic_arn is not None:
-        out["topic_arn"] = str(child_topic_arn.text or "")
-    child_target_arn = el.find("TargetArn")
-    if child_target_arn is not None:
-        out["target_arn"] = str(child_target_arn.text or "")
-    child_phone_number = el.find("PhoneNumber")
-    if child_phone_number is not None:
-        out["phone_number"] = str(child_phone_number.text or "")
-    child_message = el.find("Message")
-    if child_message is not None:
-        out["message"] = str(child_message.text or "")
-    else:
-        out["message"] = ""
-    child_subject = el.find("Subject")
-    if child_subject is not None:
-        out["subject"] = str(child_subject.text or "")
-    child_message_structure = el.find("MessageStructure")
-    if child_message_structure is not None:
-        out["message_structure"] = str(child_message_structure.text or "")
-    child_message_attributes = el.find("MessageAttributes")
-    if child_message_attributes is not None:
-        import capo_sns.types.message_attribute_map
-
-        out["message_attributes"] = (
-            capo_sns.types.message_attribute_map.deserialize_query(
-                child_message_attributes
-            )
-        )
-    child_message_deduplication_id = el.find("MessageDeduplicationId")
-    if child_message_deduplication_id is not None:
-        out["message_deduplication_id"] = str(child_message_deduplication_id.text or "")
-    child_message_group_id = el.find("MessageGroupId")
-    if child_message_group_id is not None:
-        out["message_group_id"] = str(child_message_group_id.text or "")
-    return out
 
 
 def redact_sensitive(value: PublishInput) -> dict[str, Any]:

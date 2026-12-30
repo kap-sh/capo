@@ -20,23 +20,6 @@ class GetConsolidatedReportOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConsolidatedReportOutput) -> dict:
-    out: dict = {}
-    if "metrics" in value:
-        import capo_wellarchitected.types.consolidated_report_metrics
-
-        out["Metrics"] = (
-            capo_wellarchitected.types.consolidated_report_metrics.serialize_json(
-                value["metrics"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "base64_string" in value:
-        out["Base64String"] = value["base64_string"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetConsolidatedReportOutput:
     out: GetConsolidatedReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:

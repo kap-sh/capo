@@ -21,24 +21,6 @@ class DescribeVirtualEdgeNetworkRouteServerPeersResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeVirtualEdgeNetworkRouteServerPeersResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "virtual_edge_network_route_server_peers" in value:
-        import capo_ec2.types.virtual_edge_network_route_server_peer_list
-
-        capo_ec2.types.virtual_edge_network_route_server_peer_list.serialize_ec2_query(
-            value["virtual_edge_network_route_server_peers"],
-            pairs,
-            f"{key_prefix}VirtualEdgeNetworkRouteServerPeerSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DescribeVirtualEdgeNetworkRouteServerPeersResult:

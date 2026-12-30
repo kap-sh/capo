@@ -26,27 +26,6 @@ class ActionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "targets" in value:
-        import capo_fis.types.action_target_map
-
-        out["targets"] = capo_fis.types.action_target_map.serialize_json(
-            value["targets"]
-        )
-    if "tags" in value:
-        import capo_fis.types.tag_map
-
-        out["tags"] = capo_fis.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ActionSummary:
     out: ActionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

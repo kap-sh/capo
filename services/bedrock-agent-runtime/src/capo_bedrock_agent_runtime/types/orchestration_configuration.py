@@ -81,51 +81,6 @@ def serialize_json(value: OrchestrationConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OrchestrationConfiguration:
-    out: OrchestrationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("promptTemplate") is not None:
-        import capo_bedrock_agent_runtime.types.prompt_template
-
-        out["prompt_template"] = (
-            capo_bedrock_agent_runtime.types.prompt_template.deserialize_json(
-                data["promptTemplate"]
-            )
-        )
-    if data.get("inferenceConfig") is not None:
-        import capo_bedrock_agent_runtime.types.inference_config
-
-        out["inference_config"] = (
-            capo_bedrock_agent_runtime.types.inference_config.deserialize_json(
-                data["inferenceConfig"]
-            )
-        )
-    if data.get("additionalModelRequestFields") is not None:
-        import capo_bedrock_agent_runtime.types.additional_model_request_fields
-
-        out["additional_model_request_fields"] = (
-            capo_bedrock_agent_runtime.types.additional_model_request_fields.deserialize_json(
-                data["additionalModelRequestFields"]
-            )
-        )
-    if data.get("queryTransformationConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.query_transformation_configuration
-
-        out["query_transformation_configuration"] = (
-            capo_bedrock_agent_runtime.types.query_transformation_configuration.deserialize_json(
-                data["queryTransformationConfiguration"]
-            )
-        )
-    if data.get("performanceConfig") is not None:
-        import capo_bedrock_agent_runtime.types.performance_configuration
-
-        out["performance_config"] = (
-            capo_bedrock_agent_runtime.types.performance_configuration.deserialize_json(
-                data["performanceConfig"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: OrchestrationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "prompt_template" in value:

@@ -36,45 +36,6 @@ class SecretVersionsListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SecretVersionsListEntry) -> dict:
-    out: dict = {}
-    if "version_id" in value:
-        out["VersionId"] = value["version_id"]
-    if "version_stages" in value:
-        import capo_secrets_manager.types.secret_version_stages_type
-
-        out["VersionStages"] = (
-            capo_secrets_manager.types.secret_version_stages_type.serialize_aws_json_1_1(
-                value["version_stages"]
-            )
-        )
-    if "last_accessed_date" in value:
-        import capo_secrets_manager.types.last_accessed_date_type
-
-        out["LastAccessedDate"] = (
-            capo_secrets_manager.types.last_accessed_date_type.serialize_aws_json_1_1(
-                value["last_accessed_date"]
-            )
-        )
-    if "created_date" in value:
-        import capo_secrets_manager.types.created_date_type
-
-        out["CreatedDate"] = (
-            capo_secrets_manager.types.created_date_type.serialize_aws_json_1_1(
-                value["created_date"]
-            )
-        )
-    if "kms_key_ids" in value:
-        import capo_secrets_manager.types.kms_key_id_list_type
-
-        out["KmsKeyIds"] = (
-            capo_secrets_manager.types.kms_key_id_list_type.serialize_aws_json_1_1(
-                value["kms_key_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SecretVersionsListEntry:
     out: SecretVersionsListEntry = {}  # type: ignore[typeddict-item]
     if data.get("VersionId") is not None:

@@ -29,18 +29,3 @@ def serialize_json(value: UntagResourceRequest) -> dict:
     if "resource_arn" in value:
         out["resourceArn"] = value["resource_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> UntagResourceRequest:
-    out: UntagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceShareArn") is not None:
-        out["resource_share_arn"] = data["resourceShareArn"]
-    if data.get("tagKeys") is not None:
-        import capo_ram.types.tag_key_list
-
-        out["tag_keys"] = capo_ram.types.tag_key_list.deserialize_json(data["tagKeys"])
-    else:
-        out["tag_keys"] = []
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    return out

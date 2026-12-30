@@ -38,24 +38,3 @@ def serialize_json(value: S3ClassificationScopeExclusionUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> S3ClassificationScopeExclusionUpdate:
-    out: S3ClassificationScopeExclusionUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("bucketNames") is not None:
-        import capo_macie2.types.__list_of_s3_bucket_name
-
-        out["bucket_names"] = (
-            capo_macie2.types.__list_of_s3_bucket_name.deserialize_json(
-                data["bucketNames"]
-            )
-        )
-    if data.get("operation") is not None:
-        import capo_macie2.types.classification_scope_update_operation
-
-        out["operation"] = (
-            capo_macie2.types.classification_scope_update_operation.deserialize_json(
-                data["operation"]
-            )
-        )
-    return out

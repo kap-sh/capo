@@ -10,9 +10,5 @@ ChecklistItemStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChecklistItemStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ChecklistItemStatus:
     return cast(ChecklistItemStatus, data)

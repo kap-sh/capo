@@ -12,13 +12,6 @@ FileUploadUrls: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: FileUploadUrls) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        out[key] = value
-    return out
-
-
 def deserialize_json(data: dict) -> FileUploadUrls:
     out: FileUploadUrls = {}
     for key, value in data.items():

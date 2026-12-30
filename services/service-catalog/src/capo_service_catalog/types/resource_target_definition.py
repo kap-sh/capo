@@ -24,29 +24,6 @@ class ResourceTargetDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceTargetDefinition) -> dict:
-    out: dict = {}
-    if "attribute" in value:
-        import capo_service_catalog.types.resource_attribute
-
-        out["Attribute"] = (
-            capo_service_catalog.types.resource_attribute.serialize_aws_json_1_1(
-                value["attribute"]
-            )
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "requires_recreation" in value:
-        import capo_service_catalog.types.requires_recreation
-
-        out["RequiresRecreation"] = (
-            capo_service_catalog.types.requires_recreation.serialize_aws_json_1_1(
-                value["requires_recreation"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceTargetDefinition:
     out: ResourceTargetDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Attribute") is not None:
@@ -71,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceTargetDefinition:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceTargetDefinition) -> dict:
-    out: dict = {}
-    if "attribute" in value:
-        import capo_service_catalog.types.resource_attribute
-
-        out["Attribute"] = capo_service_catalog.types.resource_attribute.serialize_cbor(
-            value["attribute"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "requires_recreation" in value:
-        import capo_service_catalog.types.requires_recreation
-
-        out["RequiresRecreation"] = (
-            capo_service_catalog.types.requires_recreation.serialize_cbor(
-                value["requires_recreation"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResourceTargetDefinition:
     out: ResourceTargetDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Attribute") is not None:

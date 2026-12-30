@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_context.errors import DeserializationError, SerializationError
+from capo_context.errors import SerializationError
 from capo_context.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,20 +30,6 @@ def serialize_cbor(value: SqlDataQuery) -> dict:
         return {"sql": capo_context.types.sql_query.serialize_cbor(value["sql"])}
     else:
         raise SerializationError("SqlDataQuery: no variant present")
-
-
-def deserialize_cbor(data: dict) -> SqlDataQuery:
-    if data.get("sql") is not None:
-        import capo_context.types.sql_query
-
-        return {"sql": capo_context.types.sql_query.deserialize_cbor(data["sql"])}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("SqlDataQuery: no recognized variant key")
 
 
 def redact_sensitive(value: SqlDataQuery) -> dict[str, Any]:

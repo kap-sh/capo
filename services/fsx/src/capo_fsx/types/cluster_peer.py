@@ -57,69 +57,6 @@ class ClusterPeer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterPeer) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    if "cluster_peer_id" in value:
-        out["ClusterPeerId"] = value["cluster_peer_id"]
-    if "file_system_id" in value:
-        out["FileSystemId"] = value["file_system_id"]
-    if "lifecycle" in value:
-        import capo_fsx.types.cluster_peer_lifecycle
-
-        out["Lifecycle"] = capo_fsx.types.cluster_peer_lifecycle.serialize_aws_json_1_1(
-            value["lifecycle"]
-        )
-    if "lifecycle_transition_reason" in value:
-        import capo_fsx.types.lifecycle_transition_reason
-
-        out["LifecycleTransitionReason"] = (
-            capo_fsx.types.lifecycle_transition_reason.serialize_aws_json_1_1(
-                value["lifecycle_transition_reason"]
-            )
-        )
-    if "tags" in value:
-        import capo_fsx.types.tags
-
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
-    if "peer_addresses" in value:
-        import capo_fsx.types.peer_addresses
-
-        out["PeerAddresses"] = capo_fsx.types.peer_addresses.serialize_aws_json_1_1(
-            value["peer_addresses"]
-        )
-    if "peer_cluster_name" in value:
-        out["PeerClusterName"] = value["peer_cluster_name"]
-    if "passphrase_secret_arn" in value:
-        out["PassphraseSecretArn"] = value["passphrase_secret_arn"]
-    if "allowed_svm_mode" in value:
-        import capo_fsx.types.allowed_svm_mode
-
-        out["AllowedSvmMode"] = capo_fsx.types.allowed_svm_mode.serialize_aws_json_1_1(
-            value["allowed_svm_mode"]
-        )
-    if "allowed_svm_ids" in value:
-        import capo_fsx.types.allowed_svm_ids
-
-        out["AllowedSvmIds"] = capo_fsx.types.allowed_svm_ids.serialize_aws_json_1_1(
-            value["allowed_svm_ids"]
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "uuid" in value:
-        out["UUID"] = value["uuid"]
-    if "authentication_status" in value:
-        import capo_fsx.types.cluster_peer_authentication_status
-
-        out["AuthenticationStatus"] = (
-            capo_fsx.types.cluster_peer_authentication_status.serialize_aws_json_1_1(
-                value["authentication_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterPeer:
     out: ClusterPeer = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:

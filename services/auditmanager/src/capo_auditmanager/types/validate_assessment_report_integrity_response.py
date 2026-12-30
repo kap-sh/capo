@@ -26,27 +26,6 @@ class ValidateAssessmentReportIntegrityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidateAssessmentReportIntegrityResponse) -> dict:
-    out: dict = {}
-    if "signature_valid" in value:
-        out["signatureValid"] = value["signature_valid"]
-    if "signature_algorithm" in value:
-        out["signatureAlgorithm"] = value["signature_algorithm"]
-    if "signature_date_time" in value:
-        out["signatureDateTime"] = value["signature_date_time"]
-    if "signature_key_id" in value:
-        out["signatureKeyId"] = value["signature_key_id"]
-    if "validation_errors" in value:
-        import capo_auditmanager.types.validation_errors
-
-        out["validationErrors"] = (
-            capo_auditmanager.types.validation_errors.serialize_json(
-                value["validation_errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ValidateAssessmentReportIntegrityResponse:
     out: ValidateAssessmentReportIntegrityResponse = {}  # type: ignore[typeddict-item]
     if data.get("signatureValid") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_budgets.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_budgets.types.account_id
     import capo_budgets.types.budget
@@ -47,39 +45,6 @@ def serialize_aws_json_1_1(value: CreateBudgetRequest) -> dict:
         out["ResourceTags"] = (
             capo_budgets.types.resource_tag_list.serialize_aws_json_1_1(
                 value["resource_tags"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateBudgetRequest:
-    out: CreateBudgetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("Budget") is not None:
-        import capo_budgets.types.budget
-
-        out["budget"] = capo_budgets.types.budget.deserialize_aws_json_1_1(
-            data["Budget"]
-        )
-    else:
-        raise DeserializationError("CreateBudgetRequest.budget required")
-    if data.get("NotificationsWithSubscribers") is not None:
-        import capo_budgets.types.notification_with_subscribers_list
-
-        out["notifications_with_subscribers"] = (
-            capo_budgets.types.notification_with_subscribers_list.deserialize_aws_json_1_1(
-                data["NotificationsWithSubscribers"]
-            )
-        )
-    if data.get("ResourceTags") is not None:
-        import capo_budgets.types.resource_tag_list
-
-        out["resource_tags"] = (
-            capo_budgets.types.resource_tag_list.deserialize_aws_json_1_1(
-                data["ResourceTags"]
             )
         )
     return out

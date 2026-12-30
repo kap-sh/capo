@@ -15,19 +15,6 @@ class CreateVoiceTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVoiceTemplateResponse) -> dict:
-    out: dict = {}
-    if "create_template_message_body" in value:
-        import capo_pinpoint.types.create_template_message_body
-
-        out["CreateTemplateMessageBody"] = (
-            capo_pinpoint.types.create_template_message_body.serialize_json(
-                value["create_template_message_body"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateVoiceTemplateResponse:
     out: CreateVoiceTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreateTemplateMessageBody") is not None:

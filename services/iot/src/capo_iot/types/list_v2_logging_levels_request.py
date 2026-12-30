@@ -23,18 +23,3 @@ class ListV2LoggingLevelsRequest(TypedDict, closed=True):
 def serialize_json(value: ListV2LoggingLevelsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListV2LoggingLevelsRequest:
-    out: ListV2LoggingLevelsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("targetType") is not None:
-        import capo_iot.types.log_target_type
-
-        out["target_type"] = capo_iot.types.log_target_type.deserialize_json(
-            data["targetType"]
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

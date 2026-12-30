@@ -9,15 +9,6 @@ XssMatchTuples: TypeAlias = list["capo_waf.types.xss_match_tuple.XssMatchTuple"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: XssMatchTuples) -> list:
-    import capo_waf.types.xss_match_tuple
-
-    out: list = []
-    for item in value:
-        out.append(capo_waf.types.xss_match_tuple.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> XssMatchTuples:
     import capo_waf.types.xss_match_tuple
 

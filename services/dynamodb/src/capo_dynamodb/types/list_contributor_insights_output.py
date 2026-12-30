@@ -19,21 +19,6 @@ class ListContributorInsightsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListContributorInsightsOutput) -> dict:
-    out: dict = {}
-    if "contributor_insights_summaries" in value:
-        import capo_dynamodb.types.contributor_insights_summaries
-
-        out["ContributorInsightsSummaries"] = (
-            capo_dynamodb.types.contributor_insights_summaries.serialize_aws_json_1_0(
-                value["contributor_insights_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListContributorInsightsOutput:
     out: ListContributorInsightsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContributorInsightsSummaries") is not None:

@@ -21,15 +21,6 @@ def serialize_json(value: ListRasterDataCollectionsInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ListRasterDataCollectionsInput:
-    out: ListRasterDataCollectionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out
-
-
 def redact_sensitive(value: ListRasterDataCollectionsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:

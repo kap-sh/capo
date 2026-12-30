@@ -26,12 +26,3 @@ def serialize_aws_json_1_1(value: UpdateConnectorVpcLatticeEgressConfig) -> dict
     if "port_number" in value:
         out["PortNumber"] = value["port_number"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateConnectorVpcLatticeEgressConfig:
-    out: UpdateConnectorVpcLatticeEgressConfig = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceConfigurationArn") is not None:
-        out["resource_configuration_arn"] = data["ResourceConfigurationArn"]
-    if data.get("PortNumber") is not None:
-        out["port_number"] = data["PortNumber"]
-    return out

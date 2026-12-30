@@ -18,17 +18,6 @@ class ResultRowValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultRowValue) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["Key"] = value["key"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResultRowValue:
     out: ResultRowValue = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

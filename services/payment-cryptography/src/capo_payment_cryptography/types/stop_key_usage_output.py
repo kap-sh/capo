@@ -16,16 +16,6 @@ class StopKeyUsageOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StopKeyUsageOutput) -> dict:
-    out: dict = {}
-    import capo_payment_cryptography.types.key
-
-    out["Key"] = capo_payment_cryptography.types.key.serialize_aws_json_1_0(
-        value["key"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StopKeyUsageOutput:
     out: StopKeyUsageOutput = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

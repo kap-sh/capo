@@ -97,63 +97,6 @@ def serialize_json(value: CreateRegistryRecordRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateRegistryRecordRequest:
-    out: CreateRegistryRecordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    else:
-        out["registry_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("descriptorType") is not None:
-        import capo_bedrock_agentcore_control.types.descriptor_type
-
-        out["descriptor_type"] = (
-            capo_bedrock_agentcore_control.types.descriptor_type.deserialize_json(
-                data["descriptorType"]
-            )
-        )
-    else:
-        import typing
-
-        out["descriptor_type"] = typing.cast(
-            "capo_bedrock_agentcore_control.types.descriptor_type.DescriptorType", ""
-        )
-    if data.get("descriptors") is not None:
-        import capo_bedrock_agentcore_control.types.descriptors
-
-        out["descriptors"] = (
-            capo_bedrock_agentcore_control.types.descriptors.deserialize_json(
-                data["descriptors"]
-            )
-        )
-    if data.get("recordVersion") is not None:
-        out["record_version"] = data["recordVersion"]
-    if data.get("synchronizationType") is not None:
-        import capo_bedrock_agentcore_control.types.synchronization_type
-
-        out["synchronization_type"] = (
-            capo_bedrock_agentcore_control.types.synchronization_type.deserialize_json(
-                data["synchronizationType"]
-            )
-        )
-    if data.get("synchronizationConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.synchronization_configuration
-
-        out["synchronization_configuration"] = (
-            capo_bedrock_agentcore_control.types.synchronization_configuration.deserialize_json(
-                data["synchronizationConfiguration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateRegistryRecordRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

@@ -48,29 +48,6 @@ class Node(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Node) -> dict:
-    out: dict = {}
-    out["NodeId"] = value["node_id"]
-    out["Name"] = value["name"]
-    out["Category"] = value["category"]
-    if "owner_account" in value:
-        out["OwnerAccount"] = value["owner_account"]
-    out["PackageName"] = value["package_name"]
-    out["PackageId"] = value["package_id"]
-    if "package_arn" in value:
-        out["PackageArn"] = value["package_arn"]
-    out["PackageVersion"] = value["package_version"]
-    out["PatchVersion"] = value["patch_version"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_panorama.types.time_stamp
-
-    out["CreatedTime"] = capo_panorama.types.time_stamp.serialize_json(
-        value["created_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Node:
     out: Node = {}  # type: ignore[typeddict-item]
     if data.get("NodeId") is not None:

@@ -22,16 +22,6 @@ class RecoveryPlanExecutionServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPlanExecutionServer) -> dict:
-    out: dict = {}
-    out["serverArn"] = value["server_arn"]
-    if "impact_level" in value:
-        out["impactLevel"] = value["impact_level"]
-    if "job_id" in value:
-        out["jobID"] = value["job_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecoveryPlanExecutionServer:
     out: RecoveryPlanExecutionServer = {}  # type: ignore[typeddict-item]
     if data.get("serverArn") is not None:

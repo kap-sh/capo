@@ -11,9 +11,5 @@ CutoverStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CutoverStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CutoverStatus:
     return cast(CutoverStatus, data)

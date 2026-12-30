@@ -20,18 +20,3 @@ def serialize_json(value: RecommendationTemplateStatusList) -> list:
             capo_resiliencehub.types.recommendation_template_status.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> RecommendationTemplateStatusList:
-    import capo_resiliencehub.types.recommendation_template_status
-
-    out: RecommendationTemplateStatusList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_resiliencehub.types.recommendation_template_status.deserialize_json(
-                item
-            )
-        )
-    return out

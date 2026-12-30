@@ -27,14 +27,3 @@ def serialize_aws_json_1_0(value: ListOdbPeeringConnectionsInput) -> dict:
     if "odb_network_id" in value:
         out["odbNetworkId"] = value["odb_network_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListOdbPeeringConnectionsInput:
-    out: ListOdbPeeringConnectionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("odbNetworkId") is not None:
-        out["odb_network_id"] = data["odbNetworkId"]
-    return out

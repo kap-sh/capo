@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.securityhub#SoftwareGroupByField``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The software or resource field to group statistics by.</p>"""
 SoftwareGroupByField: TypeAlias = Literal[
@@ -22,7 +22,3 @@ SoftwareGroupByField: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SoftwareGroupByField) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SoftwareGroupByField:
-    return cast(SoftwareGroupByField, data)

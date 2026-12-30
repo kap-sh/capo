@@ -17,20 +17,6 @@ class ListSupportedModelsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSupportedModelsResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.model_summary_list
-
-    out["ModelSummaries"] = (
-        capo_workspaces.types.model_summary_list.serialize_aws_json_1_1(
-            value["model_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSupportedModelsResult:
     out: ListSupportedModelsResult = {}  # type: ignore[typeddict-item]
     if data.get("ModelSummaries") is not None:
@@ -49,18 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListSupportedModelsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSupportedModelsResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.model_summary_list
-
-    out["ModelSummaries"] = capo_workspaces.types.model_summary_list.serialize_cbor(
-        value["model_summaries"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListSupportedModelsResult:
     out: ListSupportedModelsResult = {}  # type: ignore[typeddict-item]
     if data.get("ModelSummaries") is not None:

@@ -16,15 +16,6 @@ class IntegerRangeConstraint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegerRangeConstraint) -> dict:
-    out: dict = {}
-    if "min" in value:
-        out["min"] = value["min"]
-    if "max" in value:
-        out["max"] = value["max"]
-    return out
-
-
 def deserialize_json(data: dict) -> IntegerRangeConstraint:
     out: IntegerRangeConstraint = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:

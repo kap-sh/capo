@@ -45,26 +45,3 @@ def serialize_json(value: ListDatasetExamplesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListDatasetExamplesRequest:
-    out: ListDatasetExamplesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    else:
-        out["dataset_id"] = ""
-    if data.get("datasetVersion") is not None:
-        out["dataset_version"] = data["datasetVersion"]
-    if data.get("filter") is not None:
-        import capo_bedrock_agentcore_control.types.list_dataset_examples_filter
-
-        out["filter"] = (
-            capo_bedrock_agentcore_control.types.list_dataset_examples_filter.deserialize_json(
-                data["filter"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

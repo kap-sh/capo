@@ -16,13 +16,6 @@ class CloudWatchDashboard(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudWatchDashboard) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CloudWatchDashboard:
     out: CloudWatchDashboard = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> CloudWatchDashboard:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CloudWatchDashboard) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CloudWatchDashboard:
     out: CloudWatchDashboard = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

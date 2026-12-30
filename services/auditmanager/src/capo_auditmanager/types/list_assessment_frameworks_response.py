@@ -19,21 +19,6 @@ class ListAssessmentFrameworksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssessmentFrameworksResponse) -> dict:
-    out: dict = {}
-    if "framework_metadata_list" in value:
-        import capo_auditmanager.types.framework_metadata_list
-
-        out["frameworkMetadataList"] = (
-            capo_auditmanager.types.framework_metadata_list.serialize_json(
-                value["framework_metadata_list"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAssessmentFrameworksResponse:
     out: ListAssessmentFrameworksResponse = {}  # type: ignore[typeddict-item]
     if data.get("frameworkMetadataList") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.costoptimizationhub#GranularityType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The time granularity for aggregating the cost efficiency metrics.</p>"""
 GranularityType: TypeAlias = Literal[
@@ -12,7 +12,3 @@ GranularityType: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: GranularityType) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> GranularityType:
-    return cast(GranularityType, data)

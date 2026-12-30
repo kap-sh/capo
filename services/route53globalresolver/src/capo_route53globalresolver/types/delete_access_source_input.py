@@ -17,12 +17,3 @@ class DeleteAccessSourceInput(TypedDict, closed=True):
 def serialize_json(value: DeleteAccessSourceInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAccessSourceInput:
-    out: DeleteAccessSourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("accessSourceId") is not None:
-        out["access_source_id"] = data["accessSourceId"]
-    else:
-        out["access_source_id"] = ""
-    return out

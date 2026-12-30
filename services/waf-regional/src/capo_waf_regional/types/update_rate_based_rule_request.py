@@ -34,28 +34,3 @@ def serialize_aws_json_1_1(value: UpdateRateBasedRuleRequest) -> dict:
     )
     out["RateLimit"] = value["rate_limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateRateBasedRuleRequest:
-    out: UpdateRateBasedRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuleId") is not None:
-        out["rule_id"] = data["RuleId"]
-    else:
-        out["rule_id"] = ""
-    if data.get("ChangeToken") is not None:
-        out["change_token"] = data["ChangeToken"]
-    else:
-        out["change_token"] = ""
-    if data.get("Updates") is not None:
-        import capo_waf_regional.types.rule_updates
-
-        out["updates"] = capo_waf_regional.types.rule_updates.deserialize_aws_json_1_1(
-            data["Updates"]
-        )
-    else:
-        out["updates"] = []
-    if data.get("RateLimit") is not None:
-        out["rate_limit"] = data["RateLimit"]
-    else:
-        out["rate_limit"] = 0
-    return out

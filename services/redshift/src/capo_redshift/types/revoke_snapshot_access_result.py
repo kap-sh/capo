@@ -15,18 +15,6 @@ class RevokeSnapshotAccessResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RevokeSnapshotAccessResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "snapshot" in value:
-        import capo_redshift.types.snapshot
-
-        capo_redshift.types.snapshot.serialize_query(
-            value["snapshot"], pairs, f"{key_prefix}Snapshot"
-        )
-
-
 def deserialize_query(el: Element) -> RevokeSnapshotAccessResult:
     out: RevokeSnapshotAccessResult = {}  # type: ignore[typeddict-item]
     child_snapshot = el.find("Snapshot")

@@ -18,19 +18,6 @@ class LineageNodeReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineageNodeReference) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "event_timestamp" in value:
-        import capo_datazone.types._prelude.timestamp
-
-        out["eventTimestamp"] = capo_datazone.types._prelude.timestamp.serialize_json(
-            value["event_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LineageNodeReference:
     out: LineageNodeReference = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

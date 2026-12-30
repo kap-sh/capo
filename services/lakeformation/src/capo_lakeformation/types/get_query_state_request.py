@@ -18,12 +18,3 @@ def serialize_json(value: GetQueryStateRequest) -> dict:
     out: dict = {}
     out["QueryId"] = value["query_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetQueryStateRequest:
-    out: GetQueryStateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueryId") is not None:
-        out["query_id"] = data["QueryId"]
-    else:
-        out["query_id"] = ""
-    return out

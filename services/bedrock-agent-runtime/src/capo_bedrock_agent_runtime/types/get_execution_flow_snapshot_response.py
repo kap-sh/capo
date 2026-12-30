@@ -34,18 +34,6 @@ class GetExecutionFlowSnapshotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetExecutionFlowSnapshotResponse) -> dict:
-    out: dict = {}
-    out["flowIdentifier"] = value["flow_identifier"]
-    out["flowAliasIdentifier"] = value["flow_alias_identifier"]
-    out["flowVersion"] = value["flow_version"]
-    out["executionRoleArn"] = value["execution_role_arn"]
-    out["definition"] = value["definition"]
-    if "customer_encryption_key_arn" in value:
-        out["customerEncryptionKeyArn"] = value["customer_encryption_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetExecutionFlowSnapshotResponse:
     out: GetExecutionFlowSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowIdentifier") is not None:

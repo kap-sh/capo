@@ -14,14 +14,6 @@ class SlurmRest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SlurmRest) -> dict:
-    out: dict = {}
-    import capo_pcs.types.slurm_rest_mode
-
-    out["mode"] = capo_pcs.types.slurm_rest_mode.serialize_aws_json_1_0(value["mode"])
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SlurmRest:
     out: SlurmRest = {}  # type: ignore[typeddict-item]
     if data.get("mode") is not None:

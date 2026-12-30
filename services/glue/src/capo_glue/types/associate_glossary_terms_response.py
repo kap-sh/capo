@@ -27,25 +27,6 @@ class AssociateGlossaryTermsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateGlossaryTermsResponse) -> dict:
-    out: dict = {}
-    if "asset_id" in value:
-        out["AssetId"] = value["asset_id"]
-    if "iterable_form_name" in value:
-        out["IterableFormName"] = value["iterable_form_name"]
-    if "item_id" in value:
-        out["ItemId"] = value["item_id"]
-    if "glossary_terms" in value:
-        import capo_glue.types.glossary_term_id_output_list
-
-        out["GlossaryTerms"] = (
-            capo_glue.types.glossary_term_id_output_list.serialize_aws_json_1_1(
-                value["glossary_terms"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociateGlossaryTermsResponse:
     out: AssociateGlossaryTermsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssetId") is not None:

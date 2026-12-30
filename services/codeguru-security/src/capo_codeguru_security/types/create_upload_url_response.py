@@ -20,20 +20,6 @@ class CreateUploadUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUploadUrlResponse) -> dict:
-    out: dict = {}
-    out["s3Url"] = value["s3_url"]
-    import capo_codeguru_security.types.request_header_map
-
-    out["requestHeaders"] = (
-        capo_codeguru_security.types.request_header_map.serialize_json(
-            value["request_headers"]
-        )
-    )
-    out["codeArtifactId"] = value["code_artifact_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateUploadUrlResponse:
     out: CreateUploadUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("s3Url") is not None:

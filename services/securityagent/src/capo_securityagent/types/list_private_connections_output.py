@@ -19,20 +19,6 @@ class ListPrivateConnectionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPrivateConnectionsOutput) -> dict:
-    out: dict = {}
-    import capo_securityagent.types.private_connection_list
-
-    out["privateConnections"] = (
-        capo_securityagent.types.private_connection_list.serialize_json(
-            value["private_connections"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPrivateConnectionsOutput:
     out: ListPrivateConnectionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("privateConnections") is not None:

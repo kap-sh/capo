@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_marketplace_catalog.errors import DeserializationError, SerializationError
+from capo_marketplace_catalog.errors import SerializationError
 from capo_marketplace_catalog.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -187,101 +187,3 @@ def serialize_json(value: EntityTypeFilters) -> dict:
         }
     else:
         raise SerializationError("EntityTypeFilters: no variant present")
-
-
-def deserialize_json(data: dict) -> EntityTypeFilters:
-    if data.get("DataProductFilters") is not None:
-        import capo_marketplace_catalog.types.data_product_filters
-
-        return {
-            "DataProductFilters": capo_marketplace_catalog.types.data_product_filters.deserialize_json(
-                data["DataProductFilters"]
-            )
-        }
-    elif data.get("SaaSProductFilters") is not None:
-        import capo_marketplace_catalog.types.saa_s_product_filters
-
-        return {
-            "SaaSProductFilters": capo_marketplace_catalog.types.saa_s_product_filters.deserialize_json(
-                data["SaaSProductFilters"]
-            )
-        }
-    elif data.get("AmiProductFilters") is not None:
-        import capo_marketplace_catalog.types.ami_product_filters
-
-        return {
-            "AmiProductFilters": capo_marketplace_catalog.types.ami_product_filters.deserialize_json(
-                data["AmiProductFilters"]
-            )
-        }
-    elif data.get("OfferFilters") is not None:
-        import capo_marketplace_catalog.types.offer_filters
-
-        return {
-            "OfferFilters": capo_marketplace_catalog.types.offer_filters.deserialize_json(
-                data["OfferFilters"]
-            )
-        }
-    elif data.get("PrincipalOfferFilters") is not None:
-        import capo_marketplace_catalog.types.principal_offer_filters
-
-        return {
-            "PrincipalOfferFilters": capo_marketplace_catalog.types.principal_offer_filters.deserialize_json(
-                data["PrincipalOfferFilters"]
-            )
-        }
-    elif data.get("ContainerProductFilters") is not None:
-        import capo_marketplace_catalog.types.container_product_filters
-
-        return {
-            "ContainerProductFilters": capo_marketplace_catalog.types.container_product_filters.deserialize_json(
-                data["ContainerProductFilters"]
-            )
-        }
-    elif data.get("ResaleAuthorizationFilters") is not None:
-        import capo_marketplace_catalog.types.resale_authorization_filters
-
-        return {
-            "ResaleAuthorizationFilters": capo_marketplace_catalog.types.resale_authorization_filters.deserialize_json(
-                data["ResaleAuthorizationFilters"]
-            )
-        }
-    elif data.get("MachineLearningProductFilters") is not None:
-        import capo_marketplace_catalog.types.machine_learning_product_filters
-
-        return {
-            "MachineLearningProductFilters": capo_marketplace_catalog.types.machine_learning_product_filters.deserialize_json(
-                data["MachineLearningProductFilters"]
-            )
-        }
-    elif data.get("OfferSetFilters") is not None:
-        import capo_marketplace_catalog.types.offer_set_filters
-
-        return {
-            "OfferSetFilters": capo_marketplace_catalog.types.offer_set_filters.deserialize_json(
-                data["OfferSetFilters"]
-            )
-        }
-    elif data.get("ExpressPrivateOfferConfigurationFilters") is not None:
-        import capo_marketplace_catalog.types.express_private_offer_configuration_filters
-
-        return {
-            "ExpressPrivateOfferConfigurationFilters": capo_marketplace_catalog.types.express_private_offer_configuration_filters.deserialize_json(
-                data["ExpressPrivateOfferConfigurationFilters"]
-            )
-        }
-    elif data.get("SubsidiaryAuthorizationFilters") is not None:
-        import capo_marketplace_catalog.types.subsidiary_authorization_filters
-
-        return {
-            "SubsidiaryAuthorizationFilters": capo_marketplace_catalog.types.subsidiary_authorization_filters.deserialize_json(
-                data["SubsidiaryAuthorizationFilters"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("EntityTypeFilters: no recognized variant key")

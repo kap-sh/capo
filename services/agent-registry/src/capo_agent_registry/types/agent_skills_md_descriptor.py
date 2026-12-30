@@ -22,21 +22,6 @@ class AgentSkillsMdDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSkillsMdDescriptor) -> dict:
-    out: dict = {}
-    if "data" in value:
-        out["data"] = value["data"]
-    if "data_schema_version" in value:
-        out["dataSchemaVersion"] = value["data_schema_version"]
-    if "source" in value:
-        import capo_agent_registry.types.descriptor_source
-
-        out["source"] = capo_agent_registry.types.descriptor_source.serialize_json(
-            value["source"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentSkillsMdDescriptor:
     out: AgentSkillsMdDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("data") is not None:

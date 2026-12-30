@@ -22,16 +22,3 @@ def serialize_json(value: SourceS3Location) -> dict:
     out["bucket"] = value["bucket"]
     out["key"] = value["key"]
     return out
-
-
-def deserialize_json(data: dict) -> SourceS3Location:
-    out: SourceS3Location = {}  # type: ignore[typeddict-item]
-    if data.get("bucket") is not None:
-        out["bucket"] = data["bucket"]
-    else:
-        out["bucket"] = ""
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    return out

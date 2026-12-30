@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.db_proxy_endpoint_name
     import capo_rds.types.db_proxy_endpoint_target_role
@@ -78,51 +76,3 @@ def serialize_query(
         capo_rds.types.endpoint_network_type.serialize_query(
             value["endpoint_network_type"], pairs, f"{key_prefix}EndpointNetworkType"
         )
-
-
-def deserialize_query(el: Element) -> CreateDBProxyEndpointRequest:
-    out: CreateDBProxyEndpointRequest = {}  # type: ignore[typeddict-item]
-    child_db_proxy_name = el.find("DBProxyName")
-    if child_db_proxy_name is not None:
-        out["db_proxy_name"] = str(child_db_proxy_name.text or "")
-    child_db_proxy_endpoint_name = el.find("DBProxyEndpointName")
-    if child_db_proxy_endpoint_name is not None:
-        out["db_proxy_endpoint_name"] = str(child_db_proxy_endpoint_name.text or "")
-    child_vpc_subnet_ids = el.find("VpcSubnetIds")
-    if child_vpc_subnet_ids is not None:
-        import capo_rds.types.string_list
-
-        out["vpc_subnet_ids"] = capo_rds.types.string_list.deserialize_query(
-            child_vpc_subnet_ids
-        )
-    child_vpc_security_group_ids = el.find("VpcSecurityGroupIds")
-    if child_vpc_security_group_ids is not None:
-        import capo_rds.types.string_list
-
-        out["vpc_security_group_ids"] = capo_rds.types.string_list.deserialize_query(
-            child_vpc_security_group_ids
-        )
-    child_target_role = el.find("TargetRole")
-    if child_target_role is not None:
-        import capo_rds.types.db_proxy_endpoint_target_role
-
-        out["target_role"] = (
-            capo_rds.types.db_proxy_endpoint_target_role.deserialize_query(
-                child_target_role
-            )
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    child_endpoint_network_type = el.find("EndpointNetworkType")
-    if child_endpoint_network_type is not None:
-        import capo_rds.types.endpoint_network_type
-
-        out["endpoint_network_type"] = (
-            capo_rds.types.endpoint_network_type.deserialize_query(
-                child_endpoint_network_type
-            )
-        )
-    return out

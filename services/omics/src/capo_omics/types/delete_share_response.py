@@ -14,13 +14,6 @@ class DeleteShareResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteShareResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteShareResponse:
     out: DeleteShareResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

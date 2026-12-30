@@ -53,32 +53,3 @@ def serialize_json(value: NotificationDetails) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> NotificationDetails:
-    out: NotificationDetails = {}  # type: ignore[typeddict-item]
-    if data.get("DataUpdate") is not None:
-        import capo_dataexchange.types.data_update_request_details
-
-        out["data_update"] = (
-            capo_dataexchange.types.data_update_request_details.deserialize_json(
-                data["DataUpdate"]
-            )
-        )
-    if data.get("Deprecation") is not None:
-        import capo_dataexchange.types.deprecation_request_details
-
-        out["deprecation"] = (
-            capo_dataexchange.types.deprecation_request_details.deserialize_json(
-                data["Deprecation"]
-            )
-        )
-    if data.get("SchemaChange") is not None:
-        import capo_dataexchange.types.schema_change_request_details
-
-        out["schema_change"] = (
-            capo_dataexchange.types.schema_change_request_details.deserialize_json(
-                data["SchemaChange"]
-            )
-        )
-    return out

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_ssm_incidents.errors import DeserializationError, SerializationError
+from capo_ssm_incidents.errors import SerializationError
 from capo_ssm_incidents.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -65,37 +65,3 @@ def serialize_json(value: Condition) -> dict:
         }
     else:
         raise SerializationError("Condition: no variant present")
-
-
-def deserialize_json(data: dict) -> Condition:
-    if data.get("before") is not None:
-        import capo_ssm_incidents.types._prelude.timestamp
-
-        return {
-            "before": capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
-                data["before"]
-            )
-        }
-    elif data.get("after") is not None:
-        import capo_ssm_incidents.types._prelude.timestamp
-
-        return {
-            "after": capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
-                data["after"]
-            )
-        }
-    elif data.get("equals") is not None:
-        import capo_ssm_incidents.types.attribute_value_list
-
-        return {
-            "equals": capo_ssm_incidents.types.attribute_value_list.deserialize_json(
-                data["equals"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("Condition: no recognized variant key")

@@ -41,37 +41,6 @@ class NetworkMigrationExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkMigrationExecution) -> dict:
-    out: dict = {}
-    if "network_migration_definition_id" in value:
-        out["networkMigrationDefinitionID"] = value["network_migration_definition_id"]
-    if "network_migration_execution_id" in value:
-        out["networkMigrationExecutionID"] = value["network_migration_execution_id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "stage" in value:
-        out["stage"] = value["stage"]
-    if "activity" in value:
-        out["activity"] = value["activity"]
-    if "created_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["createdAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["updatedAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "tags" in value:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkMigrationExecution:
     out: NetworkMigrationExecution = {}  # type: ignore[typeddict-item]
     if data.get("networkMigrationDefinitionID") is not None:

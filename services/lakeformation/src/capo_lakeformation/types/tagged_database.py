@@ -17,23 +17,6 @@ class TaggedDatabase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaggedDatabase) -> dict:
-    out: dict = {}
-    if "database" in value:
-        import capo_lakeformation.types.database_resource
-
-        out["Database"] = capo_lakeformation.types.database_resource.serialize_json(
-            value["database"]
-        )
-    if "lf_tags" in value:
-        import capo_lakeformation.types.lf_tags_list
-
-        out["LFTags"] = capo_lakeformation.types.lf_tags_list.serialize_json(
-            value["lf_tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TaggedDatabase:
     out: TaggedDatabase = {}  # type: ignore[typeddict-item]
     if data.get("Database") is not None:

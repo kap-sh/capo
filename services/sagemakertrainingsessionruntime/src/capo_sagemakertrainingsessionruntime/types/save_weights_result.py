@@ -9,13 +9,6 @@ class SaveWeightsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SaveWeightsResult) -> dict:
-    out: dict = {}
-    if "model_package_arn" in value:
-        out["modelPackageArn"] = value["model_package_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> SaveWeightsResult:
     out: SaveWeightsResult = {}  # type: ignore[typeddict-item]
     if data.get("modelPackageArn") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_acm.errors import DeserializationError, SerializationError
+from capo_acm.errors import DeserializationError
 from capo_acm.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -21,23 +21,6 @@ PrevalidationDetails: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrevalidationDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PrevalidationDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "DnsPrevalidation" in value:
-        import capo_acm.types.dns_prevalidation_details
-
-        return {
-            "DnsPrevalidation": capo_acm.types.dns_prevalidation_details.serialize_aws_json_1_1(
-                value["DnsPrevalidation"]
-            )
-        }
-    else:
-        raise SerializationError("PrevalidationDetails: no variant present")
-
-
 def deserialize_aws_json_1_1(data: dict) -> PrevalidationDetails:
     if data.get("DnsPrevalidation") is not None:
         import capo_acm.types.dns_prevalidation_details

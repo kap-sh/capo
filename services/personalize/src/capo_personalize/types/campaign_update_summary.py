@@ -34,39 +34,6 @@ class CampaignUpdateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CampaignUpdateSummary) -> dict:
-    out: dict = {}
-    if "solution_version_arn" in value:
-        out["solutionVersionArn"] = value["solution_version_arn"]
-    if "min_provisioned_tps" in value:
-        out["minProvisionedTPS"] = value["min_provisioned_tps"]
-    if "campaign_config" in value:
-        import capo_personalize.types.campaign_config
-
-        out["campaignConfig"] = (
-            capo_personalize.types.campaign_config.serialize_aws_json_1_1(
-                value["campaign_config"]
-            )
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    if "creation_date_time" in value:
-        import capo_personalize.types.date
-
-        out["creationDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_personalize.types.date
-
-        out["lastUpdatedDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["last_updated_date_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CampaignUpdateSummary:
     out: CampaignUpdateSummary = {}  # type: ignore[typeddict-item]
     if data.get("solutionVersionArn") is not None:

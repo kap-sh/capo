@@ -26,22 +26,3 @@ def serialize_aws_json_1_1(value: PutInstancePublicPortsRequest) -> dict:
     )
     out["instanceName"] = value["instance_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutInstancePublicPortsRequest:
-    out: PutInstancePublicPortsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("portInfos") is not None:
-        import capo_lightsail.types.port_info_list
-
-        out["port_infos"] = (
-            capo_lightsail.types.port_info_list.deserialize_aws_json_1_1(
-                data["portInfos"]
-            )
-        )
-    else:
-        out["port_infos"] = []
-    if data.get("instanceName") is not None:
-        out["instance_name"] = data["instanceName"]
-    else:
-        out["instance_name"] = ""
-    return out

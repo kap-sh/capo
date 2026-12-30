@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.instance_auto_recovery_state
@@ -51,32 +49,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> ModifyInstanceMaintenanceOptionsRequest:
-    out: ModifyInstanceMaintenanceOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_instance_id = el.find("InstanceId")
-    if child_instance_id is not None:
-        out["instance_id"] = str(child_instance_id.text or "")
-    child_auto_recovery = el.find("AutoRecovery")
-    if child_auto_recovery is not None:
-        import capo_ec2.types.instance_auto_recovery_state
-
-        out["auto_recovery"] = (
-            capo_ec2.types.instance_auto_recovery_state.deserialize_ec2_query(
-                child_auto_recovery
-            )
-        )
-    child_reboot_migration = el.find("RebootMigration")
-    if child_reboot_migration is not None:
-        import capo_ec2.types.instance_reboot_migration_state
-
-        out["reboot_migration"] = (
-            capo_ec2.types.instance_reboot_migration_state.deserialize_ec2_query(
-                child_reboot_migration
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

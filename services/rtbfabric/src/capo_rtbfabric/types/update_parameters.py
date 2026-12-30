@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_rtbfabric.errors import DeserializationError, SerializationError
+from capo_rtbfabric.errors import DeserializationError
 from capo_rtbfabric.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -40,47 +40,6 @@ UpdateParameters: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateParameters) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"UpdateParameters: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "responderGatewayConfig" in value:
-        import capo_rtbfabric.types.responder_gateway_config_parameters
-
-        return {
-            "responderGatewayConfig": capo_rtbfabric.types.responder_gateway_config_parameters.serialize_json(
-                value["responderGatewayConfig"]
-            )
-        }
-    elif "linkConfig" in value:
-        import capo_rtbfabric.types.link_config_parameters
-
-        return {
-            "linkConfig": capo_rtbfabric.types.link_config_parameters.serialize_json(
-                value["linkConfig"]
-            )
-        }
-    elif "linkFlow" in value:
-        import capo_rtbfabric.types.link_flow_parameters
-
-        return {
-            "linkFlow": capo_rtbfabric.types.link_flow_parameters.serialize_json(
-                value["linkFlow"]
-            )
-        }
-    elif "routingRule" in value:
-        import capo_rtbfabric.types.routing_rule_parameters
-
-        return {
-            "routingRule": capo_rtbfabric.types.routing_rule_parameters.serialize_json(
-                value["routingRule"]
-            )
-        }
-    else:
-        raise SerializationError("UpdateParameters: no variant present")
-
-
 def deserialize_json(data: dict) -> UpdateParameters:
     if data.get("responderGatewayConfig") is not None:
         import capo_rtbfabric.types.responder_gateway_config_parameters

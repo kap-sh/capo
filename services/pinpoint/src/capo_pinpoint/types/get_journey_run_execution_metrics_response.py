@@ -15,19 +15,6 @@ class GetJourneyRunExecutionMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetJourneyRunExecutionMetricsResponse) -> dict:
-    out: dict = {}
-    if "journey_run_execution_metrics_response" in value:
-        import capo_pinpoint.types.journey_run_execution_metrics_response
-
-        out["JourneyRunExecutionMetricsResponse"] = (
-            capo_pinpoint.types.journey_run_execution_metrics_response.serialize_json(
-                value["journey_run_execution_metrics_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetJourneyRunExecutionMetricsResponse:
     out: GetJourneyRunExecutionMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("JourneyRunExecutionMetricsResponse") is not None:

@@ -16,19 +16,6 @@ class ExtendTrainingPlanResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtendTrainingPlanResponse) -> dict:
-    out: dict = {}
-    if "training_plan_extensions" in value:
-        import capo_sagemaker.types.training_plan_extensions
-
-        out["TrainingPlanExtensions"] = (
-            capo_sagemaker.types.training_plan_extensions.serialize_aws_json_1_1(
-                value["training_plan_extensions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExtendTrainingPlanResponse:
     out: ExtendTrainingPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrainingPlanExtensions") is not None:

@@ -19,21 +19,6 @@ class ListIdMappingWorkflowsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIdMappingWorkflowsOutput) -> dict:
-    out: dict = {}
-    if "workflow_summaries" in value:
-        import capo_entityresolution.types.id_mapping_workflow_list
-
-        out["workflowSummaries"] = (
-            capo_entityresolution.types.id_mapping_workflow_list.serialize_json(
-                value["workflow_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListIdMappingWorkflowsOutput:
     out: ListIdMappingWorkflowsOutput = {}  # type: ignore[typeddict-item]
     if data.get("workflowSummaries") is not None:

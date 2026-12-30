@@ -53,57 +53,6 @@ class CreateDataProductRevisionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataProductRevisionOutput) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["id"] = value["id"]
-    out["revision"] = value["revision"]
-    out["owningProjectId"] = value["owning_project_id"]
-    out["name"] = value["name"]
-    import capo_datazone.types.data_product_status
-
-    out["status"] = capo_datazone.types.data_product_status.serialize_json(
-        value.get("status", "CREATED")
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "glossary_terms" in value:
-        import capo_datazone.types.glossary_terms
-
-        out["glossaryTerms"] = capo_datazone.types.glossary_terms.serialize_json(
-            value["glossary_terms"]
-        )
-    if "items" in value:
-        import capo_datazone.types.data_product_items
-
-        out["items"] = capo_datazone.types.data_product_items.serialize_json(
-            value["items"]
-        )
-    if "forms_output" in value:
-        import capo_datazone.types.form_output_list
-
-        out["formsOutput"] = capo_datazone.types.form_output_list.serialize_json(
-            value["forms_output"]
-        )
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "first_revision_created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["firstRevisionCreatedAt"] = capo_datazone.types.created_at.serialize_json(
-            value["first_revision_created_at"]
-        )
-    if "first_revision_created_by" in value:
-        out["firstRevisionCreatedBy"] = value["first_revision_created_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDataProductRevisionOutput:
     out: CreateDataProductRevisionOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

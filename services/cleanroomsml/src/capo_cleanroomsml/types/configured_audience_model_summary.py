@@ -39,40 +39,6 @@ class ConfiguredAudienceModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfiguredAudienceModelSummary) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    out["name"] = value["name"]
-    out["audienceModelArn"] = value["audience_model_arn"]
-    import capo_cleanroomsml.types.configured_audience_model_output_config
-
-    out["outputConfig"] = (
-        capo_cleanroomsml.types.configured_audience_model_output_config.serialize_json(
-            value["output_config"]
-        )
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    out["configuredAudienceModelArn"] = value["configured_audience_model_arn"]
-    import capo_cleanroomsml.types.configured_audience_model_status
-
-    out["status"] = (
-        capo_cleanroomsml.types.configured_audience_model_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfiguredAudienceModelSummary:
     out: ConfiguredAudienceModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:

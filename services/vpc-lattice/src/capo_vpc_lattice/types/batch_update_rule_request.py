@@ -28,24 +28,3 @@ def serialize_json(value: BatchUpdateRuleRequest) -> dict:
         value["rules"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchUpdateRuleRequest:
-    out: BatchUpdateRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceIdentifier") is not None:
-        out["service_identifier"] = data["serviceIdentifier"]
-    else:
-        out["service_identifier"] = ""
-    if data.get("listenerIdentifier") is not None:
-        out["listener_identifier"] = data["listenerIdentifier"]
-    else:
-        out["listener_identifier"] = ""
-    if data.get("rules") is not None:
-        import capo_vpc_lattice.types.rule_update_list
-
-        out["rules"] = capo_vpc_lattice.types.rule_update_list.deserialize_json(
-            data["rules"]
-        )
-    else:
-        out["rules"] = []
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.client_token
     import capo_connect.types.email_address_info
@@ -78,77 +76,6 @@ def serialize_json(value: SendOutboundEmailRequest) -> dict:
         )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> SendOutboundEmailRequest:
-    out: SendOutboundEmailRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("FromEmailAddress") is not None:
-        import capo_connect.types.email_address_info
-
-        out["from_email_address"] = (
-            capo_connect.types.email_address_info.deserialize_json(
-                data["FromEmailAddress"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "SendOutboundEmailRequest.from_email_address required"
-        )
-    if data.get("DestinationEmailAddress") is not None:
-        import capo_connect.types.email_address_info
-
-        out["destination_email_address"] = (
-            capo_connect.types.email_address_info.deserialize_json(
-                data["DestinationEmailAddress"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "SendOutboundEmailRequest.destination_email_address required"
-        )
-    if data.get("AdditionalRecipients") is not None:
-        import capo_connect.types.outbound_additional_recipients
-
-        out["additional_recipients"] = (
-            capo_connect.types.outbound_additional_recipients.deserialize_json(
-                data["AdditionalRecipients"]
-            )
-        )
-    if data.get("EmailMessage") is not None:
-        import capo_connect.types.outbound_email_content
-
-        out["email_message"] = (
-            capo_connect.types.outbound_email_content.deserialize_json(
-                data["EmailMessage"]
-            )
-        )
-    else:
-        raise DeserializationError("SendOutboundEmailRequest.email_message required")
-    if data.get("TrafficType") is not None:
-        import capo_connect.types.traffic_type
-
-        out["traffic_type"] = capo_connect.types.traffic_type.deserialize_json(
-            data["TrafficType"]
-        )
-    else:
-        import typing
-
-        out["traffic_type"] = typing.cast(
-            "capo_connect.types.traffic_type.TrafficType", ""
-        )
-    if data.get("SourceCampaign") is not None:
-        import capo_connect.types.source_campaign
-
-        out["source_campaign"] = capo_connect.types.source_campaign.deserialize_json(
-            data["SourceCampaign"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out
 
 

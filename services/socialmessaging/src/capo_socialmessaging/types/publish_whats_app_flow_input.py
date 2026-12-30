@@ -22,16 +22,3 @@ def serialize_json(value: PublishWhatsAppFlowInput) -> dict:
     out["id"] = value["id"]
     out["flowId"] = value["flow_id"]
     return out
-
-
-def deserialize_json(data: dict) -> PublishWhatsAppFlowInput:
-    out: PublishWhatsAppFlowInput = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("flowId") is not None:
-        out["flow_id"] = data["flowId"]
-    else:
-        out["flow_id"] = ""
-    return out

@@ -14,18 +14,10 @@ BadRequestExceptionReason: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BadRequestExceptionReason) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> BadRequestExceptionReason:
     return cast(BadRequestExceptionReason, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BadRequestExceptionReason) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> BadRequestExceptionReason:
     return cast(BadRequestExceptionReason, data)

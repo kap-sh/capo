@@ -17,14 +17,6 @@ class Bucket(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Bucket) -> dict:
-    out: dict = {}
-    if "key_value" in value:
-        out["keyValue"] = value["key_value"]
-    out["count"] = value.get("count", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> Bucket:
     out: Bucket = {}  # type: ignore[typeddict-item]
     if data.get("keyValue") is not None:

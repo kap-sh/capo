@@ -37,39 +37,6 @@ class DescribeLocationFsxOntapResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeLocationFsxOntapResponse) -> dict:
-    out: dict = {}
-    if "creation_time" in value:
-        import capo_datasync.types.time
-
-        out["CreationTime"] = capo_datasync.types.time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "location_arn" in value:
-        out["LocationArn"] = value["location_arn"]
-    if "location_uri" in value:
-        out["LocationUri"] = value["location_uri"]
-    if "protocol" in value:
-        import capo_datasync.types.fsx_protocol
-
-        out["Protocol"] = capo_datasync.types.fsx_protocol.serialize_aws_json_1_1(
-            value["protocol"]
-        )
-    if "security_group_arns" in value:
-        import capo_datasync.types.ec2_security_group_arn_list
-
-        out["SecurityGroupArns"] = (
-            capo_datasync.types.ec2_security_group_arn_list.serialize_aws_json_1_1(
-                value["security_group_arns"]
-            )
-        )
-    if "storage_virtual_machine_arn" in value:
-        out["StorageVirtualMachineArn"] = value["storage_virtual_machine_arn"]
-    if "fsx_filesystem_arn" in value:
-        out["FsxFilesystemArn"] = value["fsx_filesystem_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeLocationFsxOntapResponse:
     out: DescribeLocationFsxOntapResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:
@@ -104,39 +71,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationFsxOntapResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeLocationFsxOntapResponse) -> dict:
-    out: dict = {}
-    if "creation_time" in value:
-        import capo_datasync.types.time
-
-        out["CreationTime"] = capo_datasync.types.time.serialize_cbor(
-            value["creation_time"]
-        )
-    if "location_arn" in value:
-        out["LocationArn"] = value["location_arn"]
-    if "location_uri" in value:
-        out["LocationUri"] = value["location_uri"]
-    if "protocol" in value:
-        import capo_datasync.types.fsx_protocol
-
-        out["Protocol"] = capo_datasync.types.fsx_protocol.serialize_cbor(
-            value["protocol"]
-        )
-    if "security_group_arns" in value:
-        import capo_datasync.types.ec2_security_group_arn_list
-
-        out["SecurityGroupArns"] = (
-            capo_datasync.types.ec2_security_group_arn_list.serialize_cbor(
-                value["security_group_arns"]
-            )
-        )
-    if "storage_virtual_machine_arn" in value:
-        out["StorageVirtualMachineArn"] = value["storage_virtual_machine_arn"]
-    if "fsx_filesystem_arn" in value:
-        out["FsxFilesystemArn"] = value["fsx_filesystem_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeLocationFsxOntapResponse:
     out: DescribeLocationFsxOntapResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:

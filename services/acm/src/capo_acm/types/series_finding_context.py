@@ -20,14 +20,6 @@ class SeriesFindingContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SeriesFindingContext) -> dict:
-    out: dict = {}
-    out["CertificateArn"] = value["certificate_arn"]
-    out["AccountId"] = value["account_id"]
-    out["Region"] = value["region"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SeriesFindingContext:
     out: SeriesFindingContext = {}  # type: ignore[typeddict-item]
     if data.get("CertificateArn") is not None:

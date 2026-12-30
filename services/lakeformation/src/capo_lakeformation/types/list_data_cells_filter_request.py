@@ -33,18 +33,3 @@ def serialize_json(value: ListDataCellsFilterRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListDataCellsFilterRequest:
-    out: ListDataCellsFilterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Table") is not None:
-        import capo_lakeformation.types.table_resource
-
-        out["table"] = capo_lakeformation.types.table_resource.deserialize_json(
-            data["Table"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

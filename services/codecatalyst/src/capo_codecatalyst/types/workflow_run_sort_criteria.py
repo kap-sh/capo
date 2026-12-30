@@ -11,8 +11,3 @@ class WorkflowRunSortCriteria(TypedDict, closed=True):
 def serialize_json(value: WorkflowRunSortCriteria) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> WorkflowRunSortCriteria:
-    out: WorkflowRunSortCriteria = {}  # type: ignore[typeddict-item]
-    return out

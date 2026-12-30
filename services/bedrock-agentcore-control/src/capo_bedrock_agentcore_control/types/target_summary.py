@@ -53,68 +53,6 @@ class TargetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetSummary) -> dict:
-    out: dict = {}
-    out["targetId"] = value["target_id"]
-    out["name"] = value["name"]
-    import capo_bedrock_agentcore_control.types.target_status
-
-    out["status"] = capo_bedrock_agentcore_control.types.target_status.serialize_json(
-        value["status"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    if "resource_priority" in value:
-        out["resourcePriority"] = value["resource_priority"]
-    if "last_synchronized_at" in value:
-        import capo_bedrock_agentcore_control.types.date_timestamp
-
-        out["lastSynchronizedAt"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-                value["last_synchronized_at"]
-            )
-        )
-    if "authorization_data" in value:
-        import capo_bedrock_agentcore_control.types.authorization_data
-
-        out["authorizationData"] = (
-            capo_bedrock_agentcore_control.types.authorization_data.serialize_json(
-                value["authorization_data"]
-            )
-        )
-    if "target_type" in value:
-        import capo_bedrock_agentcore_control.types.target_type
-
-        out["targetType"] = (
-            capo_bedrock_agentcore_control.types.target_type.serialize_json(
-                value["target_type"]
-            )
-        )
-    if "listing_mode" in value:
-        import capo_bedrock_agentcore_control.types.listing_mode
-
-        out["listingMode"] = (
-            capo_bedrock_agentcore_control.types.listing_mode.serialize_json(
-                value["listing_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TargetSummary:
     out: TargetSummary = {}  # type: ignore[typeddict-item]
     if data.get("targetId") is not None:

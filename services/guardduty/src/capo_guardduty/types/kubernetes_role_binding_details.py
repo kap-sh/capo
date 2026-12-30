@@ -22,21 +22,6 @@ class KubernetesRoleBindingDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubernetesRoleBindingDetails) -> dict:
-    out: dict = {}
-    if "kind" in value:
-        out["kind"] = value["kind"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "uid" in value:
-        out["uid"] = value["uid"]
-    if "role_ref_name" in value:
-        out["roleRefName"] = value["role_ref_name"]
-    if "role_ref_kind" in value:
-        out["roleRefKind"] = value["role_ref_kind"]
-    return out
-
-
 def deserialize_json(data: dict) -> KubernetesRoleBindingDetails:
     out: KubernetesRoleBindingDetails = {}  # type: ignore[typeddict-item]
     if data.get("kind") is not None:

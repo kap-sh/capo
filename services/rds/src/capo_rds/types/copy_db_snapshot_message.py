@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.sensitive_string
@@ -106,65 +104,6 @@ def serialize_query(
         capo_rds.types.tag_specification_list.serialize_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecifications"
         )
-
-
-def deserialize_query(el: Element) -> CopyDBSnapshotMessage:
-    out: CopyDBSnapshotMessage = {}  # type: ignore[typeddict-item]
-    child_source_db_snapshot_identifier = el.find("SourceDBSnapshotIdentifier")
-    if child_source_db_snapshot_identifier is not None:
-        out["source_db_snapshot_identifier"] = str(
-            child_source_db_snapshot_identifier.text or ""
-        )
-    child_target_db_snapshot_identifier = el.find("TargetDBSnapshotIdentifier")
-    if child_target_db_snapshot_identifier is not None:
-        out["target_db_snapshot_identifier"] = str(
-            child_target_db_snapshot_identifier.text or ""
-        )
-    child_kms_key_id = el.find("KmsKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    child_copy_tags = el.find("CopyTags")
-    if child_copy_tags is not None:
-        out["copy_tags"] = (child_copy_tags.text or "").lower() == "true"
-    child_pre_signed_url = el.find("PreSignedUrl")
-    if child_pre_signed_url is not None:
-        out["pre_signed_url"] = str(child_pre_signed_url.text or "")
-    child_option_group_name = el.find("OptionGroupName")
-    if child_option_group_name is not None:
-        out["option_group_name"] = str(child_option_group_name.text or "")
-    child_target_custom_availability_zone = el.find("TargetCustomAvailabilityZone")
-    if child_target_custom_availability_zone is not None:
-        out["target_custom_availability_zone"] = str(
-            child_target_custom_availability_zone.text or ""
-        )
-    child_snapshot_target = el.find("SnapshotTarget")
-    if child_snapshot_target is not None:
-        out["snapshot_target"] = str(child_snapshot_target.text or "")
-    child_copy_option_group = el.find("CopyOptionGroup")
-    if child_copy_option_group is not None:
-        out["copy_option_group"] = (
-            child_copy_option_group.text or ""
-        ).lower() == "true"
-    child_snapshot_availability_zone = el.find("SnapshotAvailabilityZone")
-    if child_snapshot_availability_zone is not None:
-        out["snapshot_availability_zone"] = str(
-            child_snapshot_availability_zone.text or ""
-        )
-    child_tag_specifications = el.find("TagSpecifications")
-    if child_tag_specifications is not None:
-        import capo_rds.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_rds.types.tag_specification_list.deserialize_query(
-                child_tag_specifications
-            )
-        )
-    return out
 
 
 def redact_sensitive(value: CopyDBSnapshotMessage) -> dict[str, Any]:

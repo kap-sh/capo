@@ -18,18 +18,6 @@ class AssociateAgentKnowledgeBaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateAgentKnowledgeBaseResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent.types.agent_knowledge_base
-
-    out["agentKnowledgeBase"] = (
-        capo_bedrock_agent.types.agent_knowledge_base.serialize_json(
-            value["agent_knowledge_base"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateAgentKnowledgeBaseResponse:
     out: AssociateAgentKnowledgeBaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentKnowledgeBase") is not None:

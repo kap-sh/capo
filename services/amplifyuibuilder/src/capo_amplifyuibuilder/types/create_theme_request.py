@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_amplifyuibuilder.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_amplifyuibuilder.types.create_theme_data
 
@@ -29,29 +27,4 @@ def serialize_json(value: CreateThemeRequest) -> dict:
     out["themeToCreate"] = capo_amplifyuibuilder.types.create_theme_data.serialize_json(
         value["theme_to_create"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateThemeRequest:
-    out: CreateThemeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("environmentName") is not None:
-        out["environment_name"] = data["environmentName"]
-    else:
-        out["environment_name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("themeToCreate") is not None:
-        import capo_amplifyuibuilder.types.create_theme_data
-
-        out["theme_to_create"] = (
-            capo_amplifyuibuilder.types.create_theme_data.deserialize_json(
-                data["themeToCreate"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateThemeRequest.theme_to_create required")
     return out

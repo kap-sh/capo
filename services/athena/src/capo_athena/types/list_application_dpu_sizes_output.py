@@ -19,21 +19,6 @@ class ListApplicationDPUSizesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApplicationDPUSizesOutput) -> dict:
-    out: dict = {}
-    if "application_dpu_sizes" in value:
-        import capo_athena.types.application_dpu_sizes_list
-
-        out["ApplicationDPUSizes"] = (
-            capo_athena.types.application_dpu_sizes_list.serialize_json(
-                value["application_dpu_sizes"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListApplicationDPUSizesOutput:
     out: ListApplicationDPUSizesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationDPUSizes") is not None:

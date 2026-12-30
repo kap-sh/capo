@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.integer_optional
     import capo_elasticache.types.string
@@ -53,24 +51,3 @@ def serialize_query(
         capo_elasticache.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> PurchaseReservedCacheNodesOfferingMessage:
-    out: PurchaseReservedCacheNodesOfferingMessage = {}  # type: ignore[typeddict-item]
-    child_reserved_cache_nodes_offering_id = el.find("ReservedCacheNodesOfferingId")
-    if child_reserved_cache_nodes_offering_id is not None:
-        out["reserved_cache_nodes_offering_id"] = str(
-            child_reserved_cache_nodes_offering_id.text or ""
-        )
-    child_reserved_cache_node_id = el.find("ReservedCacheNodeId")
-    if child_reserved_cache_node_id is not None:
-        out["reserved_cache_node_id"] = str(child_reserved_cache_node_id.text or "")
-    child_cache_node_count = el.find("CacheNodeCount")
-    if child_cache_node_count is not None:
-        out["cache_node_count"] = int(child_cache_node_count.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_elasticache.types.tag_list
-
-        out["tags"] = capo_elasticache.types.tag_list.deserialize_query(child_tags)
-    return out

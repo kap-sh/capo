@@ -14,17 +14,6 @@ class StartNextPendingJobExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartNextPendingJobExecutionResponse) -> dict:
-    out: dict = {}
-    if "execution" in value:
-        import capo_iot_jobs_data_plane.types.job_execution
-
-        out["execution"] = capo_iot_jobs_data_plane.types.job_execution.serialize_json(
-            value["execution"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartNextPendingJobExecutionResponse:
     out: StartNextPendingJobExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("execution") is not None:

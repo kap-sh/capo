@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_continuum.errors import DeserializationError, SerializationError
+from capo_continuum.errors import DeserializationError
 from capo_continuum.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -40,39 +40,6 @@ DecisionEvidence: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DecisionEvidence) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"DecisionEvidence: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "mandatoryBaseline" in value:
-        import capo_continuum.types.mandatory_baseline_evidence
-
-        return {
-            "mandatoryBaseline": capo_continuum.types.mandatory_baseline_evidence.serialize_json(
-                value["mandatoryBaseline"]
-            )
-        }
-    elif "policyRuleMatch" in value:
-        import capo_continuum.types.policy_rule_match_evidence
-
-        return {
-            "policyRuleMatch": capo_continuum.types.policy_rule_match_evidence.serialize_json(
-                value["policyRuleMatch"]
-            )
-        }
-    elif "policyException" in value:
-        import capo_continuum.types.policy_exception_evidence
-
-        return {
-            "policyException": capo_continuum.types.policy_exception_evidence.serialize_json(
-                value["policyException"]
-            )
-        }
-    else:
-        raise SerializationError("DecisionEvidence: no variant present")
-
-
 def deserialize_json(data: dict) -> DecisionEvidence:
     if data.get("mandatoryBaseline") is not None:
         import capo_continuum.types.mandatory_baseline_evidence

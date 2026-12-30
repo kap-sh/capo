@@ -25,30 +25,6 @@ class JobDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobDetails) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    out["status"] = value["status"]
-    import capo_accessanalyzer.types.timestamp
-
-    out["startedOn"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["started_on"]
-    )
-    if "completed_on" in value:
-        import capo_accessanalyzer.types.timestamp
-
-        out["completedOn"] = capo_accessanalyzer.types.timestamp.serialize_json(
-            value["completed_on"]
-        )
-    if "job_error" in value:
-        import capo_accessanalyzer.types.job_error
-
-        out["jobError"] = capo_accessanalyzer.types.job_error.serialize_json(
-            value["job_error"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> JobDetails:
     out: JobDetails = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

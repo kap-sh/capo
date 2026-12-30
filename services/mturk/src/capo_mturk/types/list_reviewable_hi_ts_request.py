@@ -38,20 +38,3 @@ def serialize_aws_json_1_1(value: ListReviewableHITsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListReviewableHITsRequest:
-    out: ListReviewableHITsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HITTypeId") is not None:
-        out["hit_type_id"] = data["HITTypeId"]
-    if data.get("Status") is not None:
-        import capo_mturk.types.reviewable_hit_status
-
-        out["status"] = capo_mturk.types.reviewable_hit_status.deserialize_aws_json_1_1(
-            data["Status"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

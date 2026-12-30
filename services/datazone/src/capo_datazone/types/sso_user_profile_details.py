@@ -20,17 +20,6 @@ class SsoUserProfileDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SsoUserProfileDetails) -> dict:
-    out: dict = {}
-    if "username" in value:
-        out["username"] = value["username"]
-    if "first_name" in value:
-        out["firstName"] = value["first_name"]
-    if "last_name" in value:
-        out["lastName"] = value["last_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> SsoUserProfileDetails:
     out: SsoUserProfileDetails = {}  # type: ignore[typeddict-item]
     if data.get("username") is not None:

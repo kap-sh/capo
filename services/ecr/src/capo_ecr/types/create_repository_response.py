@@ -14,17 +14,6 @@ class CreateRepositoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRepositoryResponse) -> dict:
-    out: dict = {}
-    if "repository" in value:
-        import capo_ecr.types.repository
-
-        out["repository"] = capo_ecr.types.repository.serialize_aws_json_1_1(
-            value["repository"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateRepositoryResponse:
     out: CreateRepositoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("repository") is not None:

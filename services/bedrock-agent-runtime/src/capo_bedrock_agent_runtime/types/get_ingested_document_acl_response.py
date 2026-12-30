@@ -16,16 +16,6 @@ class GetIngestedDocumentAclResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIngestedDocumentAclResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent_runtime.types.document_acl
-
-    out["documentAcl"] = capo_bedrock_agent_runtime.types.document_acl.serialize_json(
-        value["document_acl"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetIngestedDocumentAclResponse:
     out: GetIngestedDocumentAclResponse = {}  # type: ignore[typeddict-item]
     if data.get("documentAcl") is not None:

@@ -36,38 +36,6 @@ class CisScanConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisScanConfiguration) -> dict:
-    out: dict = {}
-    out["scanConfigurationArn"] = value["scan_configuration_arn"]
-    if "owner_id" in value:
-        out["ownerId"] = value["owner_id"]
-    if "scan_name" in value:
-        out["scanName"] = value["scan_name"]
-    if "security_level" in value:
-        import capo_inspector2.types.cis_security_level
-
-        out["securityLevel"] = capo_inspector2.types.cis_security_level.serialize_json(
-            value["security_level"]
-        )
-    if "schedule" in value:
-        import capo_inspector2.types.schedule
-
-        out["schedule"] = capo_inspector2.types.schedule.serialize_json(
-            value["schedule"]
-        )
-    if "targets" in value:
-        import capo_inspector2.types.cis_targets
-
-        out["targets"] = capo_inspector2.types.cis_targets.serialize_json(
-            value["targets"]
-        )
-    if "tags" in value:
-        import capo_inspector2.types.cis_tag_map
-
-        out["tags"] = capo_inspector2.types.cis_tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CisScanConfiguration:
     out: CisScanConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scanConfigurationArn") is not None:

@@ -9,15 +9,6 @@ Edges: TypeAlias = list["capo_application_signals.types.edge.Edge"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Edges) -> list:
-    import capo_application_signals.types.edge
-
-    out: list = []
-    for item in value:
-        out.append(capo_application_signals.types.edge.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Edges:
     import capo_application_signals.types.edge
 

@@ -14,13 +14,6 @@ class UpdateChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChannelResponse) -> dict:
-    out: dict = {}
-    if "channel_arn" in value:
-        out["ChannelArn"] = value["channel_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateChannelResponse:
     out: UpdateChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:

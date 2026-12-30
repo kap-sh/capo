@@ -29,17 +29,6 @@ def serialize_json(value: NotificationsConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NotificationsConfiguration:
-    out: NotificationsConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("LambdaFunctionArn") is not None:
-        out["lambda_function_arn"] = data["LambdaFunctionArn"]
-    if data.get("SnsTopicArn") is not None:
-        out["sns_topic_arn"] = data["SnsTopicArn"]
-    if data.get("SqsQueueArn") is not None:
-        out["sqs_queue_arn"] = data["SqsQueueArn"]
-    return out
-
-
 def redact_sensitive(value: NotificationsConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "lambda_function_arn" in value:

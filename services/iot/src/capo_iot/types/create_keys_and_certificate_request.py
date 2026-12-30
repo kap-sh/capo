@@ -17,10 +17,3 @@ class CreateKeysAndCertificateRequest(TypedDict, closed=True):
 def serialize_json(value: CreateKeysAndCertificateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CreateKeysAndCertificateRequest:
-    out: CreateKeysAndCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("setAsActive") is not None:
-        out["set_as_active"] = data["setAsActive"]
-    return out

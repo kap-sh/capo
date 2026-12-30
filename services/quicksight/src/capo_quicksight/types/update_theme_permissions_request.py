@@ -47,32 +47,3 @@ def serialize_json(value: UpdateThemePermissionsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateThemePermissionsRequest:
-    out: UpdateThemePermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("ThemeId") is not None:
-        out["theme_id"] = data["ThemeId"]
-    else:
-        out["theme_id"] = ""
-    if data.get("GrantPermissions") is not None:
-        import capo_quicksight.types.update_resource_permission_list
-
-        out["grant_permissions"] = (
-            capo_quicksight.types.update_resource_permission_list.deserialize_json(
-                data["GrantPermissions"]
-            )
-        )
-    if data.get("RevokePermissions") is not None:
-        import capo_quicksight.types.update_resource_permission_list
-
-        out["revoke_permissions"] = (
-            capo_quicksight.types.update_resource_permission_list.deserialize_json(
-                data["RevokePermissions"]
-            )
-        )
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.account_id
     import capo_cloudwatch.types.dimension_filters
@@ -67,37 +65,6 @@ def serialize_aws_json_1_0(value: ListMetricsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListMetricsInput:
-    out: ListMetricsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    if data.get("Dimensions") is not None:
-        import capo_cloudwatch.types.dimension_filters
-
-        out["dimensions"] = (
-            capo_cloudwatch.types.dimension_filters.deserialize_aws_json_1_0(
-                data["Dimensions"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("RecentlyActive") is not None:
-        import capo_cloudwatch.types.recently_active
-
-        out["recently_active"] = (
-            capo_cloudwatch.types.recently_active.deserialize_aws_json_1_0(
-                data["RecentlyActive"]
-            )
-        )
-    if data.get("IncludeLinkedAccounts") is not None:
-        out["include_linked_accounts"] = data["IncludeLinkedAccounts"]
-    if data.get("OwningAccount") is not None:
-        out["owning_account"] = data["OwningAccount"]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: ListMetricsInput, pairs: list[tuple[str, str]], prefix: str
@@ -132,44 +99,6 @@ def serialize_query(
         pairs.append((f"{key_prefix}OwningAccount", str(value["owning_account"])))
 
 
-def deserialize_query(el: Element) -> ListMetricsInput:
-    out: ListMetricsInput = {}  # type: ignore[typeddict-item]
-    child_namespace = el.find("Namespace")
-    if child_namespace is not None:
-        out["namespace"] = str(child_namespace.text or "")
-    child_metric_name = el.find("MetricName")
-    if child_metric_name is not None:
-        out["metric_name"] = str(child_metric_name.text or "")
-    child_dimensions = el.find("Dimensions")
-    if child_dimensions is not None:
-        import capo_cloudwatch.types.dimension_filters
-
-        out["dimensions"] = capo_cloudwatch.types.dimension_filters.deserialize_query(
-            child_dimensions
-        )
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_recently_active = el.find("RecentlyActive")
-    if child_recently_active is not None:
-        import capo_cloudwatch.types.recently_active
-
-        out["recently_active"] = (
-            capo_cloudwatch.types.recently_active.deserialize_query(
-                child_recently_active
-            )
-        )
-    child_include_linked_accounts = el.find("IncludeLinkedAccounts")
-    if child_include_linked_accounts is not None:
-        out["include_linked_accounts"] = (
-            child_include_linked_accounts.text or ""
-        ).lower() == "true"
-    child_owning_account = el.find("OwningAccount")
-    if child_owning_account is not None:
-        out["owning_account"] = str(child_owning_account.text or "")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListMetricsInput) -> dict:
     out: dict = {}
@@ -195,31 +124,4 @@ def serialize_cbor(value: ListMetricsInput) -> dict:
         out["IncludeLinkedAccounts"] = value["include_linked_accounts"]
     if "owning_account" in value:
         out["OwningAccount"] = value["owning_account"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListMetricsInput:
-    out: ListMetricsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    if data.get("Dimensions") is not None:
-        import capo_cloudwatch.types.dimension_filters
-
-        out["dimensions"] = capo_cloudwatch.types.dimension_filters.deserialize_cbor(
-            data["Dimensions"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("RecentlyActive") is not None:
-        import capo_cloudwatch.types.recently_active
-
-        out["recently_active"] = capo_cloudwatch.types.recently_active.deserialize_cbor(
-            data["RecentlyActive"]
-        )
-    if data.get("IncludeLinkedAccounts") is not None:
-        out["include_linked_accounts"] = data["IncludeLinkedAccounts"]
-    if data.get("OwningAccount") is not None:
-        out["owning_account"] = data["OwningAccount"]
     return out

@@ -16,19 +16,6 @@ class Summary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Summary) -> dict:
-    out: dict = {}
-    if "rule_summaries" in value:
-        import capo_network_firewall.types.rule_summaries
-
-        out["RuleSummaries"] = (
-            capo_network_firewall.types.rule_summaries.serialize_aws_json_1_0(
-                value["rule_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Summary:
     out: Summary = {}  # type: ignore[typeddict-item]
     if data.get("RuleSummaries") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_0(data: dict) -> Summary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Summary) -> dict:
-    out: dict = {}
-    if "rule_summaries" in value:
-        import capo_network_firewall.types.rule_summaries
-
-        out["RuleSummaries"] = (
-            capo_network_firewall.types.rule_summaries.serialize_cbor(
-                value["rule_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Summary:
     out: Summary = {}  # type: ignore[typeddict-item]
     if data.get("RuleSummaries") is not None:

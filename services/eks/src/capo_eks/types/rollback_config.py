@@ -19,10 +19,3 @@ def serialize_json(value: RollbackConfig) -> dict:
     if "timeout_minutes" in value:
         out["timeoutMinutes"] = value["timeout_minutes"]
     return out
-
-
-def deserialize_json(data: dict) -> RollbackConfig:
-    out: RollbackConfig = {}  # type: ignore[typeddict-item]
-    if data.get("timeoutMinutes") is not None:
-        out["timeout_minutes"] = data["timeoutMinutes"]
-    return out

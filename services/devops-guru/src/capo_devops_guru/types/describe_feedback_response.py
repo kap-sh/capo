@@ -15,17 +15,6 @@ class DescribeFeedbackResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeFeedbackResponse) -> dict:
-    out: dict = {}
-    if "insight_feedback" in value:
-        import capo_devops_guru.types.insight_feedback
-
-        out["InsightFeedback"] = capo_devops_guru.types.insight_feedback.serialize_json(
-            value["insight_feedback"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeFeedbackResponse:
     out: DescribeFeedbackResponse = {}  # type: ignore[typeddict-item]
     if data.get("InsightFeedback") is not None:

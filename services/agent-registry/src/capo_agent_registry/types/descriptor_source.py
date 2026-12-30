@@ -16,19 +16,6 @@ class DescriptorSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescriptorSource) -> dict:
-    out: dict = {}
-    if "from_url" in value:
-        import capo_agent_registry.types.descriptor_source_from_url
-
-        out["fromUrl"] = (
-            capo_agent_registry.types.descriptor_source_from_url.serialize_json(
-                value["from_url"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescriptorSource:
     out: DescriptorSource = {}  # type: ignore[typeddict-item]
     if data.get("fromUrl") is not None:

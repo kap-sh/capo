@@ -25,29 +25,6 @@ class AssociatedPackage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedPackage) -> dict:
-    out: dict = {}
-    if "format" in value:
-        import capo_codeartifact.types.package_format
-
-        out["format"] = capo_codeartifact.types.package_format.serialize_json(
-            value["format"]
-        )
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    if "package" in value:
-        out["package"] = value["package"]
-    if "association_type" in value:
-        import capo_codeartifact.types.package_group_association_type
-
-        out["associationType"] = (
-            capo_codeartifact.types.package_group_association_type.serialize_json(
-                value["association_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociatedPackage:
     out: AssociatedPackage = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:

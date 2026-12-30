@@ -38,33 +38,6 @@ def serialize_json(value: UpdateAutomatedReasoningPolicyAnnotationsRequest) -> d
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAutomatedReasoningPolicyAnnotationsRequest:
-    out: UpdateAutomatedReasoningPolicyAnnotationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyArn") is not None:
-        out["policy_arn"] = data["policyArn"]
-    else:
-        out["policy_arn"] = ""
-    if data.get("buildWorkflowId") is not None:
-        out["build_workflow_id"] = data["buildWorkflowId"]
-    else:
-        out["build_workflow_id"] = ""
-    if data.get("annotations") is not None:
-        import capo_bedrock.types.automated_reasoning_policy_annotation_list
-
-        out["annotations"] = (
-            capo_bedrock.types.automated_reasoning_policy_annotation_list.deserialize_json(
-                data["annotations"]
-            )
-        )
-    else:
-        out["annotations"] = []
-    if data.get("lastUpdatedAnnotationSetHash") is not None:
-        out["last_updated_annotation_set_hash"] = data["lastUpdatedAnnotationSetHash"]
-    else:
-        out["last_updated_annotation_set_hash"] = ""
-    return out
-
-
 def redact_sensitive(
     value: UpdateAutomatedReasoningPolicyAnnotationsRequest,
 ) -> dict[str, Any]:

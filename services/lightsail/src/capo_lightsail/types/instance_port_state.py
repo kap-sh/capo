@@ -29,45 +29,6 @@ class InstancePortState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstancePortState) -> dict:
-    out: dict = {}
-    out["fromPort"] = value.get("from_port", 0)
-    out["toPort"] = value.get("to_port", 0)
-    if "protocol" in value:
-        import capo_lightsail.types.network_protocol
-
-        out["protocol"] = capo_lightsail.types.network_protocol.serialize_aws_json_1_1(
-            value["protocol"]
-        )
-    if "state" in value:
-        import capo_lightsail.types.port_state
-
-        out["state"] = capo_lightsail.types.port_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "cidrs" in value:
-        import capo_lightsail.types.string_list
-
-        out["cidrs"] = capo_lightsail.types.string_list.serialize_aws_json_1_1(
-            value["cidrs"]
-        )
-    if "ipv6_cidrs" in value:
-        import capo_lightsail.types.string_list
-
-        out["ipv6Cidrs"] = capo_lightsail.types.string_list.serialize_aws_json_1_1(
-            value["ipv6_cidrs"]
-        )
-    if "cidr_list_aliases" in value:
-        import capo_lightsail.types.string_list
-
-        out["cidrListAliases"] = (
-            capo_lightsail.types.string_list.serialize_aws_json_1_1(
-                value["cidr_list_aliases"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstancePortState:
     out: InstancePortState = {}  # type: ignore[typeddict-item]
     if data.get("fromPort") is not None:

@@ -22,17 +22,6 @@ class CreateOtaTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOtaTaskResponse) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["TaskId"] = value["task_id"]
-    if "task_arn" in value:
-        out["TaskArn"] = value["task_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateOtaTaskResponse:
     out: CreateOtaTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:

@@ -9,15 +9,6 @@ JobListEntryList: TypeAlias = list["capo_snowball.types.job_list_entry.JobListEn
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobListEntryList) -> list:
-    import capo_snowball.types.job_list_entry
-
-    out: list = []
-    for item in value:
-        out.append(capo_snowball.types.job_list_entry.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> JobListEntryList:
     import capo_snowball.types.job_list_entry
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> JobListEntryList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: JobListEntryList) -> list:
-    import capo_snowball.types.job_list_entry
-
-    out: list = []
-    for item in value:
-        out.append(capo_snowball.types.job_list_entry.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> JobListEntryList:
     import capo_snowball.types.job_list_entry
 

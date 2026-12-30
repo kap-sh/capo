@@ -40,41 +40,6 @@ class InferenceComponentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceComponentSummary) -> dict:
-    out: dict = {}
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "inference_component_arn" in value:
-        out["InferenceComponentArn"] = value["inference_component_arn"]
-    if "inference_component_name" in value:
-        out["InferenceComponentName"] = value["inference_component_name"]
-    if "endpoint_arn" in value:
-        out["EndpointArn"] = value["endpoint_arn"]
-    if "endpoint_name" in value:
-        out["EndpointName"] = value["endpoint_name"]
-    if "variant_name" in value:
-        out["VariantName"] = value["variant_name"]
-    if "inference_component_status" in value:
-        import capo_sagemaker.types.inference_component_status
-
-        out["InferenceComponentStatus"] = (
-            capo_sagemaker.types.inference_component_status.serialize_aws_json_1_1(
-                value["inference_component_status"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InferenceComponentSummary:
     out: InferenceComponentSummary = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:

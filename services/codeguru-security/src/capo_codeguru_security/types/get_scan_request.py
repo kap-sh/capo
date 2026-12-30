@@ -20,14 +20,3 @@ class GetScanRequest(TypedDict, closed=True):
 def serialize_json(value: GetScanRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetScanRequest:
-    out: GetScanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scanName") is not None:
-        out["scan_name"] = data["scanName"]
-    else:
-        out["scan_name"] = ""
-    if data.get("runId") is not None:
-        out["run_id"] = data["runId"]
-    return out

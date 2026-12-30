@@ -20,20 +20,6 @@ class AssetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "size" in value:
-        out["size"] = value["size"]
-    if "hashes" in value:
-        import capo_codeartifact.types.asset_hashes
-
-        out["hashes"] = capo_codeartifact.types.asset_hashes.serialize_json(
-            value["hashes"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssetSummary:
     out: AssetSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -35,28 +35,3 @@ def serialize_json(value: PutLinkFlowsRequest) -> dict:
 
     out["flows"] = capo_rtbfabric.types.flow_list.serialize_json(value["flows"])
     return out
-
-
-def deserialize_json(data: dict) -> PutLinkFlowsRequest:
-    out: PutLinkFlowsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayId") is not None:
-        out["gateway_id"] = data["gatewayId"]
-    else:
-        out["gateway_id"] = ""
-    if data.get("linkId") is not None:
-        out["link_id"] = data["linkId"]
-    else:
-        out["link_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("lockToken") is not None:
-        out["lock_token"] = data["lockToken"]
-    else:
-        out["lock_token"] = ""
-    if data.get("flows") is not None:
-        import capo_rtbfabric.types.flow_list
-
-        out["flows"] = capo_rtbfabric.types.flow_list.deserialize_json(data["flows"])
-    else:
-        out["flows"] = []
-    return out

@@ -35,30 +35,3 @@ def serialize_aws_json_1_1(value: StartMetadataModelCreationMessage) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartMetadataModelCreationMessage:
-    out: StartMetadataModelCreationMessage = {}  # type: ignore[typeddict-item]
-    if data.get("MigrationProjectIdentifier") is not None:
-        out["migration_project_identifier"] = data["MigrationProjectIdentifier"]
-    else:
-        out["migration_project_identifier"] = ""
-    if data.get("SelectionRules") is not None:
-        out["selection_rules"] = data["SelectionRules"]
-    else:
-        out["selection_rules"] = ""
-    if data.get("MetadataModelName") is not None:
-        out["metadata_model_name"] = data["MetadataModelName"]
-    else:
-        out["metadata_model_name"] = ""
-    if data.get("Properties") is not None:
-        import capo_database_migration_service.types.metadata_model_properties
-
-        out["properties"] = (
-            capo_database_migration_service.types.metadata_model_properties.deserialize_aws_json_1_1(
-                data["Properties"]
-            )
-        )
-    else:
-        out["properties"] = {"$unknown": {"name": ""}}
-    return out

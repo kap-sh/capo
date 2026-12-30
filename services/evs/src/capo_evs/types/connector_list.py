@@ -9,15 +9,6 @@ ConnectorList: TypeAlias = list["capo_evs.types.connector.Connector"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConnectorList) -> list:
-    import capo_evs.types.connector
-
-    out: list = []
-    for item in value:
-        out.append(capo_evs.types.connector.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> ConnectorList:
     import capo_evs.types.connector
 

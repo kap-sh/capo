@@ -18,22 +18,6 @@ class WindowMaintenanceSchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WindowMaintenanceSchedule) -> dict:
-    out: dict = {}
-    import capo_mediaconnect._protocol.serialize
-
-    out["start"] = capo_mediaconnect._protocol.serialize.fmt_date_time(value["start"])
-    import capo_mediaconnect._protocol.serialize
-
-    out["end"] = capo_mediaconnect._protocol.serialize.fmt_date_time(value["end"])
-    import capo_mediaconnect._protocol.serialize
-
-    out["scheduledTime"] = capo_mediaconnect._protocol.serialize.fmt_date_time(
-        value["scheduled_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> WindowMaintenanceSchedule:
     out: WindowMaintenanceSchedule = {}  # type: ignore[typeddict-item]
     if data.get("start") is not None:

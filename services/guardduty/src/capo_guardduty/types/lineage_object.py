@@ -32,33 +32,6 @@ class LineageObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineageObject) -> dict:
-    out: dict = {}
-    if "start_time" in value:
-        import capo_guardduty.types.timestamp
-
-        out["startTime"] = capo_guardduty.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "namespace_pid" in value:
-        out["namespacePid"] = value["namespace_pid"]
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "pid" in value:
-        out["pid"] = value["pid"]
-    if "uuid" in value:
-        out["uuid"] = value["uuid"]
-    if "executable_path" in value:
-        out["executablePath"] = value["executable_path"]
-    if "euid" in value:
-        out["euid"] = value["euid"]
-    if "parent_uuid" in value:
-        out["parentUuid"] = value["parent_uuid"]
-    return out
-
-
 def deserialize_json(data: dict) -> LineageObject:
     out: LineageObject = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:

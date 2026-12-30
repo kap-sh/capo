@@ -57,57 +57,6 @@ class SyncConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SyncConfiguration) -> dict:
-    out: dict = {}
-    out["Branch"] = value["branch"]
-    if "config_file" in value:
-        out["ConfigFile"] = value["config_file"]
-    out["OwnerId"] = value["owner_id"]
-    import capo_codeconnections.types.provider_type
-
-    out["ProviderType"] = (
-        capo_codeconnections.types.provider_type.serialize_aws_json_1_0(
-            value["provider_type"]
-        )
-    )
-    out["RepositoryLinkId"] = value["repository_link_id"]
-    out["RepositoryName"] = value["repository_name"]
-    out["ResourceName"] = value["resource_name"]
-    out["RoleArn"] = value["role_arn"]
-    import capo_codeconnections.types.sync_configuration_type
-
-    out["SyncType"] = (
-        capo_codeconnections.types.sync_configuration_type.serialize_aws_json_1_0(
-            value["sync_type"]
-        )
-    )
-    if "publish_deployment_status" in value:
-        import capo_codeconnections.types.publish_deployment_status
-
-        out["PublishDeploymentStatus"] = (
-            capo_codeconnections.types.publish_deployment_status.serialize_aws_json_1_0(
-                value["publish_deployment_status"]
-            )
-        )
-    if "trigger_resource_update_on" in value:
-        import capo_codeconnections.types.trigger_resource_update_on
-
-        out["TriggerResourceUpdateOn"] = (
-            capo_codeconnections.types.trigger_resource_update_on.serialize_aws_json_1_0(
-                value["trigger_resource_update_on"]
-            )
-        )
-    if "pull_request_comment" in value:
-        import capo_codeconnections.types.pull_request_comment
-
-        out["PullRequestComment"] = (
-            capo_codeconnections.types.pull_request_comment.serialize_aws_json_1_0(
-                value["pull_request_comment"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
     out: SyncConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Branch") is not None:
@@ -193,53 +142,6 @@ def deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SyncConfiguration) -> dict:
-    out: dict = {}
-    out["Branch"] = value["branch"]
-    if "config_file" in value:
-        out["ConfigFile"] = value["config_file"]
-    out["OwnerId"] = value["owner_id"]
-    import capo_codeconnections.types.provider_type
-
-    out["ProviderType"] = capo_codeconnections.types.provider_type.serialize_cbor(
-        value["provider_type"]
-    )
-    out["RepositoryLinkId"] = value["repository_link_id"]
-    out["RepositoryName"] = value["repository_name"]
-    out["ResourceName"] = value["resource_name"]
-    out["RoleArn"] = value["role_arn"]
-    import capo_codeconnections.types.sync_configuration_type
-
-    out["SyncType"] = capo_codeconnections.types.sync_configuration_type.serialize_cbor(
-        value["sync_type"]
-    )
-    if "publish_deployment_status" in value:
-        import capo_codeconnections.types.publish_deployment_status
-
-        out["PublishDeploymentStatus"] = (
-            capo_codeconnections.types.publish_deployment_status.serialize_cbor(
-                value["publish_deployment_status"]
-            )
-        )
-    if "trigger_resource_update_on" in value:
-        import capo_codeconnections.types.trigger_resource_update_on
-
-        out["TriggerResourceUpdateOn"] = (
-            capo_codeconnections.types.trigger_resource_update_on.serialize_cbor(
-                value["trigger_resource_update_on"]
-            )
-        )
-    if "pull_request_comment" in value:
-        import capo_codeconnections.types.pull_request_comment
-
-        out["PullRequestComment"] = (
-            capo_codeconnections.types.pull_request_comment.serialize_cbor(
-                value["pull_request_comment"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SyncConfiguration:
     out: SyncConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Branch") is not None:

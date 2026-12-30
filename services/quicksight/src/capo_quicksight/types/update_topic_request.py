@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_quicksight.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_quicksight.types.aws_account_id
     import capo_quicksight.types.custom_instructions
@@ -38,35 +36,6 @@ def serialize_json(value: UpdateTopicRequest) -> dict:
         out["CustomInstructions"] = (
             capo_quicksight.types.custom_instructions.serialize_json(
                 value["custom_instructions"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateTopicRequest:
-    out: UpdateTopicRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("TopicId") is not None:
-        out["topic_id"] = data["TopicId"]
-    else:
-        out["topic_id"] = ""
-    if data.get("Topic") is not None:
-        import capo_quicksight.types.topic_details
-
-        out["topic"] = capo_quicksight.types.topic_details.deserialize_json(
-            data["Topic"]
-        )
-    else:
-        raise DeserializationError("UpdateTopicRequest.topic required")
-    if data.get("CustomInstructions") is not None:
-        import capo_quicksight.types.custom_instructions
-
-        out["custom_instructions"] = (
-            capo_quicksight.types.custom_instructions.deserialize_json(
-                data["CustomInstructions"]
             )
         )
     return out

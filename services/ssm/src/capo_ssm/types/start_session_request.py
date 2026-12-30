@@ -41,24 +41,3 @@ def serialize_aws_json_1_1(value: StartSessionRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartSessionRequest:
-    out: StartSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Target") is not None:
-        out["target"] = data["Target"]
-    else:
-        out["target"] = ""
-    if data.get("DocumentName") is not None:
-        out["document_name"] = data["DocumentName"]
-    if data.get("Reason") is not None:
-        out["reason"] = data["Reason"]
-    if data.get("Parameters") is not None:
-        import capo_ssm.types.session_manager_parameters
-
-        out["parameters"] = (
-            capo_ssm.types.session_manager_parameters.deserialize_aws_json_1_1(
-                data["Parameters"]
-            )
-        )
-    return out

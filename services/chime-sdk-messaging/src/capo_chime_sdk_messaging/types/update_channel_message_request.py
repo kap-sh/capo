@@ -45,29 +45,6 @@ def serialize_json(value: UpdateChannelMessageRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateChannelMessageRequest:
-    out: UpdateChannelMessageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelArn") is not None:
-        out["channel_arn"] = data["ChannelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("MessageId") is not None:
-        out["message_id"] = data["MessageId"]
-    else:
-        out["message_id"] = ""
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    else:
-        out["content"] = ""
-    if data.get("Metadata") is not None:
-        out["metadata"] = data["Metadata"]
-    if data.get("SubChannelId") is not None:
-        out["sub_channel_id"] = data["SubChannelId"]
-    if data.get("ContentType") is not None:
-        out["content_type"] = data["ContentType"]
-    return out
-
-
 def redact_sensitive(value: UpdateChannelMessageRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

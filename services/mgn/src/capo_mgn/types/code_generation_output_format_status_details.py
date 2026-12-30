@@ -21,15 +21,6 @@ class CodeGenerationOutputFormatStatusDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeGenerationOutputFormatStatusDetails) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["status"] = value["status"]
-    if "status_detail_list" in value:
-        out["statusDetailList"] = value["status_detail_list"]
-    return out
-
-
 def deserialize_json(data: dict) -> CodeGenerationOutputFormatStatusDetails:
     out: CodeGenerationOutputFormatStatusDetails = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

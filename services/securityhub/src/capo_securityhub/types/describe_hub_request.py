@@ -17,10 +17,3 @@ class DescribeHubRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeHubRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeHubRequest:
-    out: DescribeHubRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HubArn") is not None:
-        out["hub_arn"] = data["HubArn"]
-    return out

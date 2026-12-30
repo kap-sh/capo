@@ -37,48 +37,6 @@ class ThreatModelJobTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreatModelJobTask) -> dict:
-    out: dict = {}
-    out["taskId"] = value["task_id"]
-    if "threat_model_id" in value:
-        out["threatModelId"] = value["threat_model_id"]
-    if "threat_model_job_id" in value:
-        out["threatModelJobId"] = value["threat_model_job_id"]
-    if "agent_space_id" in value:
-        out["agentSpaceId"] = value["agent_space_id"]
-    if "title" in value:
-        out["title"] = value["title"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "execution_status" in value:
-        import capo_securityagent.types.task_execution_status
-
-        out["executionStatus"] = (
-            capo_securityagent.types.task_execution_status.serialize_json(
-                value["execution_status"]
-            )
-        )
-    if "logs_location" in value:
-        import capo_securityagent.types.log_location
-
-        out["logsLocation"] = capo_securityagent.types.log_location.serialize_json(
-            value["logs_location"]
-        )
-    if "created_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["createdAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ThreatModelJobTask:
     out: ThreatModelJobTask = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 import zapros
 from typing_extensions import TypedDict
 
-from capo_lex_runtime_v2._protocol.eventstream import HeaderValue, Message
+from capo_lex_runtime_v2._protocol.eventstream import Message
 from capo_lex_runtime_v2.errors import ServiceError
 
 if TYPE_CHECKING:
@@ -18,12 +18,6 @@ class BadGatewayException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BadGatewayException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BadGatewayException_:
     out: BadGatewayException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -60,17 +54,6 @@ class BadGatewayException(ServiceError):
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "BadGatewayException":
         return cls(deserialize_json(data), message, response=response)
-
-
-def serialize_event_json(value: BadGatewayException_) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "BadGatewayException",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> BadGatewayException_:

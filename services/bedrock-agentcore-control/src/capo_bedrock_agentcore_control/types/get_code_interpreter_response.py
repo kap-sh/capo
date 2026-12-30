@@ -58,64 +58,6 @@ class GetCodeInterpreterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCodeInterpreterResponse) -> dict:
-    out: dict = {}
-    out["codeInterpreterId"] = value["code_interpreter_id"]
-    out["codeInterpreterArn"] = value["code_interpreter_arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "execution_role_arn" in value:
-        out["executionRoleArn"] = value["execution_role_arn"]
-    import capo_bedrock_agentcore_control.types.code_interpreter_network_configuration
-
-    out["networkConfiguration"] = (
-        capo_bedrock_agentcore_control.types.code_interpreter_network_configuration.serialize_json(
-            value["network_configuration"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.code_interpreter_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.code_interpreter_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "certificates" in value:
-        import capo_bedrock_agentcore_control.types.certificates
-
-        out["certificates"] = (
-            capo_bedrock_agentcore_control.types.certificates.serialize_json(
-                value["certificates"]
-            )
-        )
-    if "filesystem_configurations" in value:
-        import capo_bedrock_agentcore_control.types.tools_file_system_configurations
-
-        out["filesystemConfigurations"] = (
-            capo_bedrock_agentcore_control.types.tools_file_system_configurations.serialize_json(
-                value["filesystem_configurations"]
-            )
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["lastUpdatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCodeInterpreterResponse:
     out: GetCodeInterpreterResponse = {}  # type: ignore[typeddict-item]
     if data.get("codeInterpreterId") is not None:

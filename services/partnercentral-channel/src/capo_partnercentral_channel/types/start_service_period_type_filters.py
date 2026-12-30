@@ -27,16 +27,3 @@ def serialize_aws_json_1_0(value: StartServicePeriodTypeFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StartServicePeriodTypeFilters:
-    out: StartServicePeriodTypeFilters = {}  # type: ignore[typeddict-item]
-    if data.get("servicePeriodTypes") is not None:
-        import capo_partnercentral_channel.types.service_period_type_list
-
-        out["service_period_types"] = (
-            capo_partnercentral_channel.types.service_period_type_list.deserialize_aws_json_1_0(
-                data["servicePeriodTypes"]
-            )
-        )
-    return out

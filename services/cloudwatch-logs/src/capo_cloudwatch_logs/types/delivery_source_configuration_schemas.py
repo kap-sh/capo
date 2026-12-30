@@ -11,19 +11,6 @@ DeliverySourceConfigurationSchemas: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeliverySourceConfigurationSchemas) -> list:
-    import capo_cloudwatch_logs.types.delivery_source_configuration_schema
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudwatch_logs.types.delivery_source_configuration_schema.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DeliverySourceConfigurationSchemas:
     import capo_cloudwatch_logs.types.delivery_source_configuration_schema
 

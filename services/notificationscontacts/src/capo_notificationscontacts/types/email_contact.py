@@ -29,25 +29,6 @@ class EmailContact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailContact) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["address"] = value["address"]
-    out["status"] = value["status"]
-    import capo_notificationscontacts.types.creation_time
-
-    out["creationTime"] = capo_notificationscontacts.types.creation_time.serialize_json(
-        value["creation_time"]
-    )
-    import capo_notificationscontacts.types.update_time
-
-    out["updateTime"] = capo_notificationscontacts.types.update_time.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> EmailContact:
     out: EmailContact = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

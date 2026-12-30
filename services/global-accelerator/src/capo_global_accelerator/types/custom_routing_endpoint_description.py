@@ -16,13 +16,6 @@ class CustomRoutingEndpointDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomRoutingEndpointDescription) -> dict:
-    out: dict = {}
-    if "endpoint_id" in value:
-        out["EndpointId"] = value["endpoint_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CustomRoutingEndpointDescription:
     out: CustomRoutingEndpointDescription = {}  # type: ignore[typeddict-item]
     if data.get("EndpointId") is not None:

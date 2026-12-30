@@ -52,33 +52,6 @@ def serialize_aws_json_1_0(value: CreateServiceInstanceInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateServiceInstanceInput:
-    out: CreateServiceInstanceInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("serviceName") is not None:
-        out["service_name"] = data["serviceName"]
-    else:
-        out["service_name"] = ""
-    if data.get("spec") is not None:
-        out["spec"] = data["spec"]
-    else:
-        out["spec"] = ""
-    if data.get("templateMajorVersion") is not None:
-        out["template_major_version"] = data["templateMajorVersion"]
-    if data.get("templateMinorVersion") is not None:
-        out["template_minor_version"] = data["templateMinorVersion"]
-    if data.get("tags") is not None:
-        import capo_proton.types.tag_list
-
-        out["tags"] = capo_proton.types.tag_list.deserialize_aws_json_1_0(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateServiceInstanceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "spec" in value:

@@ -21,21 +21,6 @@ class SchemaVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaVersionSummary) -> dict:
-    out: dict = {}
-    if "schema_arn" in value:
-        out["SchemaArn"] = value["schema_arn"]
-    if "schema_name" in value:
-        out["SchemaName"] = value["schema_name"]
-    if "schema_version" in value:
-        out["SchemaVersion"] = value["schema_version"]
-    if "type" in value:
-        import capo_schemas.types.type
-
-        out["Type"] = capo_schemas.types.type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> SchemaVersionSummary:
     out: SchemaVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("SchemaArn") is not None:

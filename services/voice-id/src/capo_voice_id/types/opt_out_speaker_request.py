@@ -24,19 +24,6 @@ def serialize_aws_json_1_0(value: OptOutSpeakerRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> OptOutSpeakerRequest:
-    out: OptOutSpeakerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainId") is not None:
-        out["domain_id"] = data["DomainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("SpeakerId") is not None:
-        out["speaker_id"] = data["SpeakerId"]
-    else:
-        out["speaker_id"] = ""
-    return out
-
-
 def redact_sensitive(value: OptOutSpeakerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "speaker_id" in value:

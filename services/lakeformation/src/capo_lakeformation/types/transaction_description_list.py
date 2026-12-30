@@ -11,17 +11,6 @@ TransactionDescriptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransactionDescriptionList) -> list:
-    import capo_lakeformation.types.transaction_description
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_lakeformation.types.transaction_description.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> TransactionDescriptionList:
     import capo_lakeformation.types.transaction_description
 

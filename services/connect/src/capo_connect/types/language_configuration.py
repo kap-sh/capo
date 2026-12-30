@@ -19,10 +19,3 @@ def serialize_json(value: LanguageConfiguration) -> dict:
     if "language_locale" in value:
         out["LanguageLocale"] = value["language_locale"]
     return out
-
-
-def deserialize_json(data: dict) -> LanguageConfiguration:
-    out: LanguageConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("LanguageLocale") is not None:
-        out["language_locale"] = data["LanguageLocale"]
-    return out

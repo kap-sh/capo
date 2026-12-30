@@ -20,15 +20,6 @@ def serialize_json(value: WaypointOptimizationRestProfile) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WaypointOptimizationRestProfile:
-    out: WaypointOptimizationRestProfile = {}  # type: ignore[typeddict-item]
-    if data.get("Profile") is not None:
-        out["profile"] = data["Profile"]
-    else:
-        out["profile"] = ""
-    return out
-
-
 def redact_sensitive(value: WaypointOptimizationRestProfile) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "profile" in value:

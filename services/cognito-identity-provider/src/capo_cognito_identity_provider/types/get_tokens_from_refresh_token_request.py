@@ -53,31 +53,6 @@ def serialize_aws_json_1_1(value: GetTokensFromRefreshTokenRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetTokensFromRefreshTokenRequest:
-    out: GetTokensFromRefreshTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RefreshToken") is not None:
-        out["refresh_token"] = data["RefreshToken"]
-    else:
-        out["refresh_token"] = ""
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("ClientSecret") is not None:
-        out["client_secret"] = data["ClientSecret"]
-    if data.get("DeviceKey") is not None:
-        out["device_key"] = data["DeviceKey"]
-    if data.get("ClientMetadata") is not None:
-        import capo_cognito_identity_provider.types.client_metadata_type
-
-        out["client_metadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.deserialize_aws_json_1_1(
-                data["ClientMetadata"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: GetTokensFromRefreshTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "refresh_token" in value:

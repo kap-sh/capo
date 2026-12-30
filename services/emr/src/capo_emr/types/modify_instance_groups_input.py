@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: ModifyInstanceGroupsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ModifyInstanceGroupsInput:
-    out: ModifyInstanceGroupsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    if data.get("InstanceGroups") is not None:
-        import capo_emr.types.instance_group_modify_config_list
-
-        out["instance_groups"] = (
-            capo_emr.types.instance_group_modify_config_list.deserialize_aws_json_1_1(
-                data["InstanceGroups"]
-            )
-        )
-    return out

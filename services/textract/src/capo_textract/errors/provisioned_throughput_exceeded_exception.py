@@ -17,15 +17,6 @@ class ProvisionedThroughputExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisionedThroughputExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "code" in value:
-        out["Code"] = value["code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProvisionedThroughputExceededException_:
     out: ProvisionedThroughputExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionedThroughputExceededExcepti
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProvisionedThroughputExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "code" in value:
-        out["Code"] = value["code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProvisionedThroughputExceededException_:
     out: ProvisionedThroughputExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

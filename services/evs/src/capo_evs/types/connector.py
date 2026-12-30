@@ -44,57 +44,6 @@ class Connector(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Connector) -> dict:
-    out: dict = {}
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    if "connector_id" in value:
-        out["connectorId"] = value["connector_id"]
-    if "type" in value:
-        import capo_evs.types.connector_type
-
-        out["type"] = capo_evs.types.connector_type.serialize_aws_json_1_0(
-            value["type"]
-        )
-    if "appliance_fqdn" in value:
-        out["applianceFqdn"] = value["appliance_fqdn"]
-    if "secret_arn" in value:
-        out["secretArn"] = value["secret_arn"]
-    if "state" in value:
-        import capo_evs.types.connector_state
-
-        out["state"] = capo_evs.types.connector_state.serialize_aws_json_1_0(
-            value["state"]
-        )
-    if "state_details" in value:
-        out["stateDetails"] = value["state_details"]
-    if "status" in value:
-        import capo_evs.types.check_result
-
-        out["status"] = capo_evs.types.check_result.serialize_aws_json_1_0(
-            value["status"]
-        )
-    if "checks" in value:
-        import capo_evs.types.connectors_checks_list
-
-        out["checks"] = capo_evs.types.connectors_checks_list.serialize_aws_json_1_0(
-            value["checks"]
-        )
-    if "created_at" in value:
-        import capo_evs.types._prelude.timestamp
-
-        out["createdAt"] = capo_evs.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "modified_at" in value:
-        import capo_evs.types._prelude.timestamp
-
-        out["modifiedAt"] = capo_evs.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["modified_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Connector:
     out: Connector = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:

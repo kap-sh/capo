@@ -11,17 +11,6 @@ SendMessageBatchResultEntryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendMessageBatchResultEntryList) -> list:
-    import capo_sqs.types.send_message_batch_result_entry
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_sqs.types.send_message_batch_result_entry.serialize_aws_json_1_0(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> SendMessageBatchResultEntryList:
     import capo_sqs.types.send_message_batch_result_entry
 

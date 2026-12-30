@@ -50,44 +50,6 @@ class JobExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobExecution) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "thing_name" in value:
-        out["thingName"] = value["thing_name"]
-    if "status" in value:
-        import capo_iot_jobs_data_plane.types.job_execution_status
-
-        out["status"] = (
-            capo_iot_jobs_data_plane.types.job_execution_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "status_details" in value:
-        import capo_iot_jobs_data_plane.types.details_map
-
-        out["statusDetails"] = (
-            capo_iot_jobs_data_plane.types.details_map.serialize_json(
-                value["status_details"]
-            )
-        )
-    out["queuedAt"] = value.get("queued_at", 0)
-    if "started_at" in value:
-        out["startedAt"] = value["started_at"]
-    out["lastUpdatedAt"] = value.get("last_updated_at", 0)
-    if "approximate_seconds_before_timed_out" in value:
-        out["approximateSecondsBeforeTimedOut"] = value[
-            "approximate_seconds_before_timed_out"
-        ]
-    out["versionNumber"] = value.get("version_number", 0)
-    if "execution_number" in value:
-        out["executionNumber"] = value["execution_number"]
-    if "job_document" in value:
-        out["jobDocument"] = value["job_document"]
-    return out
-
-
 def deserialize_json(data: dict) -> JobExecution:
     out: JobExecution = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

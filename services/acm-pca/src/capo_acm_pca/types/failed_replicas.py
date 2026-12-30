@@ -9,15 +9,6 @@ FailedReplicas: TypeAlias = list["capo_acm_pca.types.failed_replica.FailedReplic
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailedReplicas) -> list:
-    import capo_acm_pca.types.failed_replica
-
-    out: list = []
-    for item in value:
-        out.append(capo_acm_pca.types.failed_replica.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> FailedReplicas:
     import capo_acm_pca.types.failed_replica
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> FailedReplicas:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FailedReplicas) -> list:
-    import capo_acm_pca.types.failed_replica
-
-    out: list = []
-    for item in value:
-        out.append(capo_acm_pca.types.failed_replica.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> FailedReplicas:
     import capo_acm_pca.types.failed_replica
 

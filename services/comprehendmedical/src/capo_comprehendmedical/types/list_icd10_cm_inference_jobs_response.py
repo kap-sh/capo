@@ -19,21 +19,6 @@ class ListICD10CMInferenceJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListICD10CMInferenceJobsResponse) -> dict:
-    out: dict = {}
-    if "comprehend_medical_async_job_properties_list" in value:
-        import capo_comprehendmedical.types.comprehend_medical_async_job_properties_list
-
-        out["ComprehendMedicalAsyncJobPropertiesList"] = (
-            capo_comprehendmedical.types.comprehend_medical_async_job_properties_list.serialize_aws_json_1_1(
-                value["comprehend_medical_async_job_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListICD10CMInferenceJobsResponse:
     out: ListICD10CMInferenceJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComprehendMedicalAsyncJobPropertiesList") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListICD10CMInferenceJobsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListICD10CMInferenceJobsResponse) -> dict:
-    out: dict = {}
-    if "comprehend_medical_async_job_properties_list" in value:
-        import capo_comprehendmedical.types.comprehend_medical_async_job_properties_list
-
-        out["ComprehendMedicalAsyncJobPropertiesList"] = (
-            capo_comprehendmedical.types.comprehend_medical_async_job_properties_list.serialize_cbor(
-                value["comprehend_medical_async_job_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListICD10CMInferenceJobsResponse:
     out: ListICD10CMInferenceJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComprehendMedicalAsyncJobPropertiesList") is not None:

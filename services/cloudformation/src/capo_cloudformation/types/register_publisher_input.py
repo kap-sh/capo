@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.accept_terms_and_conditions
     import capo_cloudformation.types.connection_arn
@@ -36,16 +34,3 @@ def serialize_query(
         )
     if "connection_arn" in value:
         pairs.append((f"{key_prefix}ConnectionArn", str(value["connection_arn"])))
-
-
-def deserialize_query(el: Element) -> RegisterPublisherInput:
-    out: RegisterPublisherInput = {}  # type: ignore[typeddict-item]
-    child_accept_terms_and_conditions = el.find("AcceptTermsAndConditions")
-    if child_accept_terms_and_conditions is not None:
-        out["accept_terms_and_conditions"] = (
-            child_accept_terms_and_conditions.text or ""
-        ).lower() == "true"
-    child_connection_arn = el.find("ConnectionArn")
-    if child_connection_arn is not None:
-        out["connection_arn"] = str(child_connection_arn.text or "")
-    return out

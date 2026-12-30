@@ -16,19 +16,6 @@ class RetentionMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RetentionMetrics) -> dict:
-    out: dict = {}
-    if "iceberg_metrics" in value:
-        import capo_glue.types.iceberg_retention_metrics
-
-        out["IcebergMetrics"] = (
-            capo_glue.types.iceberg_retention_metrics.serialize_aws_json_1_1(
-                value["iceberg_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RetentionMetrics:
     out: RetentionMetrics = {}  # type: ignore[typeddict-item]
     if data.get("IcebergMetrics") is not None:

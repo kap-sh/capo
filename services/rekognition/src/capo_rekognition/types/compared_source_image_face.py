@@ -17,27 +17,6 @@ class ComparedSourceImageFace(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComparedSourceImageFace) -> dict:
-    out: dict = {}
-    if "bounding_box" in value:
-        import capo_rekognition.types.bounding_box
-
-        out["BoundingBox"] = capo_rekognition.types.bounding_box.serialize_aws_json_1_1(
-            value["bounding_box"]
-        )
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ComparedSourceImageFace:
     out: ComparedSourceImageFace = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:

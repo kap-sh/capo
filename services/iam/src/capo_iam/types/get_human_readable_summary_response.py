@@ -24,22 +24,6 @@ class GetHumanReadableSummaryResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetHumanReadableSummaryResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "summary_content" in value:
-        pairs.append((f"{key_prefix}SummaryContent", str(value["summary_content"])))
-    if "locale" in value:
-        pairs.append((f"{key_prefix}Locale", str(value["locale"])))
-    if "summary_state" in value:
-        import capo_iam.types.summary_state_type
-
-        capo_iam.types.summary_state_type.serialize_query(
-            value["summary_state"], pairs, f"{key_prefix}SummaryState"
-        )
-
-
 def deserialize_query(el: Element) -> GetHumanReadableSummaryResponse:
     out: GetHumanReadableSummaryResponse = {}  # type: ignore[typeddict-item]
     child_summary_content = el.find("SummaryContent")

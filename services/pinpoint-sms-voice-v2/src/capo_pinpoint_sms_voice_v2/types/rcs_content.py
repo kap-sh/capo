@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_pinpoint_sms_voice_v2.errors import DeserializationError, SerializationError
+from capo_pinpoint_sms_voice_v2.errors import SerializationError
 from capo_pinpoint_sms_voice_v2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -79,45 +79,3 @@ def serialize_aws_json_1_0(value: RcsContent) -> dict:
         }
     else:
         raise SerializationError("RcsContent: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> RcsContent:
-    if data.get("TextMessage") is not None:
-        import capo_pinpoint_sms_voice_v2.types.rcs_text_message
-
-        return {
-            "TextMessage": capo_pinpoint_sms_voice_v2.types.rcs_text_message.deserialize_aws_json_1_0(
-                data["TextMessage"]
-            )
-        }
-    elif data.get("FileMessage") is not None:
-        import capo_pinpoint_sms_voice_v2.types.rcs_file_message
-
-        return {
-            "FileMessage": capo_pinpoint_sms_voice_v2.types.rcs_file_message.deserialize_aws_json_1_0(
-                data["FileMessage"]
-            )
-        }
-    elif data.get("RichCard") is not None:
-        import capo_pinpoint_sms_voice_v2.types.rcs_standalone_card
-
-        return {
-            "RichCard": capo_pinpoint_sms_voice_v2.types.rcs_standalone_card.deserialize_aws_json_1_0(
-                data["RichCard"]
-            )
-        }
-    elif data.get("Carousel") is not None:
-        import capo_pinpoint_sms_voice_v2.types.rcs_carousel
-
-        return {
-            "Carousel": capo_pinpoint_sms_voice_v2.types.rcs_carousel.deserialize_aws_json_1_0(
-                data["Carousel"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("RcsContent: no recognized variant key")

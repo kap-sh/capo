@@ -32,42 +32,6 @@ class ApplicationStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ApplicationStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status" in value:
-        import capo_ec2.types.application_status_enum
-
-        capo_ec2.types.application_status_enum.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "status_time_stamp" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["status_time_stamp"], pairs, f"{key_prefix}StatusTimeStamp"
-        )
-    if "status_since" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["status_since"], pairs, f"{key_prefix}StatusSince"
-        )
-    if "resume_at" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["resume_at"], pairs, f"{key_prefix}ResumeAt"
-        )
-    if "details" in value:
-        import capo_ec2.types.application_status_detail_set
-
-        capo_ec2.types.application_status_detail_set.serialize_ec2_query(
-            value["details"], pairs, f"{key_prefix}DetailSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ApplicationStatus:
     out: ApplicationStatus = {}  # type: ignore[typeddict-item]
     child_status = el.find("status")

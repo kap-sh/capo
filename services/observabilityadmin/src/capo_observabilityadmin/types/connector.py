@@ -30,29 +30,6 @@ class Connector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Connector) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    import capo_observabilityadmin.types.connector_provider
-
-    out["Provider"] = capo_observabilityadmin.types.connector_provider.serialize_json(
-        value["provider"]
-    )
-    import capo_observabilityadmin.types.connector_configuration
-
-    out["ConnectorConfiguration"] = (
-        capo_observabilityadmin.types.connector_configuration.serialize_json(
-            value["connector_configuration"]
-        )
-    )
-    out["RoleArn"] = value["role_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "created_time_stamp" in value:
-        out["CreatedTimeStamp"] = value["created_time_stamp"]
-    return out
-
-
 def deserialize_json(data: dict) -> Connector:
     out: Connector = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -11,9 +11,5 @@ EventSourceType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventSourceType) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> EventSourceType:
     return cast(EventSourceType, data)

@@ -11,19 +11,6 @@ AmazonMachineImageOperatingSystemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonMachineImageOperatingSystemList) -> list:
-    import capo_marketplace_discovery.types.amazon_machine_image_operating_system
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_discovery.types.amazon_machine_image_operating_system.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AmazonMachineImageOperatingSystemList:
     import capo_marketplace_discovery.types.amazon_machine_image_operating_system
 

@@ -37,25 +37,6 @@ def serialize_json(value: UpdateLimitRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateLimitRequest:
-    out: UpdateLimitRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("limitId") is not None:
-        out["limit_id"] = data["limitId"]
-    else:
-        out["limit_id"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("maxCount") is not None:
-        out["max_count"] = data["maxCount"]
-    return out
-
-
 def redact_sensitive(value: UpdateLimitRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

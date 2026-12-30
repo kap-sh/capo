@@ -18,12 +18,3 @@ def serialize_cbor(value: GetConnectionRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetConnectionRequest:
-    out: GetConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("connectionId") is not None:
-        out["connection_id"] = data["connectionId"]
-    else:
-        out["connection_id"] = ""
-    return out

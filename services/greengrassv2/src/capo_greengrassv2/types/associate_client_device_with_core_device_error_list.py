@@ -11,19 +11,6 @@ AssociateClientDeviceWithCoreDeviceErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateClientDeviceWithCoreDeviceErrorList) -> list:
-    import capo_greengrassv2.types.associate_client_device_with_core_device_error_entry
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_greengrassv2.types.associate_client_device_with_core_device_error_entry.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AssociateClientDeviceWithCoreDeviceErrorList:
     import capo_greengrassv2.types.associate_client_device_with_core_device_error_entry
 

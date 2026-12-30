@@ -43,26 +43,3 @@ def serialize_json(value: CreateNamedQueryInput) -> dict:
     if "work_group" in value:
         out["WorkGroup"] = value["work_group"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateNamedQueryInput:
-    out: CreateNamedQueryInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Database") is not None:
-        out["database"] = data["Database"]
-    else:
-        out["database"] = ""
-    if data.get("QueryString") is not None:
-        out["query_string"] = data["QueryString"]
-    else:
-        out["query_string"] = ""
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    return out

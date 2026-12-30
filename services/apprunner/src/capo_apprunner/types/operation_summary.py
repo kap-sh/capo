@@ -32,45 +32,6 @@ class OperationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OperationSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "type" in value:
-        import capo_apprunner.types.operation_type
-
-        out["Type"] = capo_apprunner.types.operation_type.serialize_aws_json_1_0(
-            value["type"]
-        )
-    if "status" in value:
-        import capo_apprunner.types.operation_status
-
-        out["Status"] = capo_apprunner.types.operation_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    if "target_arn" in value:
-        out["TargetArn"] = value["target_arn"]
-    if "started_at" in value:
-        import capo_apprunner.types.timestamp
-
-        out["StartedAt"] = capo_apprunner.types.timestamp.serialize_aws_json_1_0(
-            value["started_at"]
-        )
-    if "ended_at" in value:
-        import capo_apprunner.types.timestamp
-
-        out["EndedAt"] = capo_apprunner.types.timestamp.serialize_aws_json_1_0(
-            value["ended_at"]
-        )
-    if "updated_at" in value:
-        import capo_apprunner.types.timestamp
-
-        out["UpdatedAt"] = capo_apprunner.types.timestamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OperationSummary:
     out: OperationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

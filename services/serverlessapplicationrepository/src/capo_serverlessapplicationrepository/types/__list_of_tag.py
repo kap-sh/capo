@@ -16,16 +16,3 @@ def serialize_json(value: __listOfTag) -> list:
     for item in value:
         out.append(capo_serverlessapplicationrepository.types.tag.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfTag:
-    import capo_serverlessapplicationrepository.types.tag
-
-    out: __listOfTag = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_serverlessapplicationrepository.types.tag.deserialize_json(item)
-        )
-    return out

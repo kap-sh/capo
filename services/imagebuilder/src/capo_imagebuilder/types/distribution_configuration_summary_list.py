@@ -11,19 +11,6 @@ DistributionConfigurationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DistributionConfigurationSummaryList) -> list:
-    import capo_imagebuilder.types.distribution_configuration_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_imagebuilder.types.distribution_configuration_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DistributionConfigurationSummaryList:
     import capo_imagebuilder.types.distribution_configuration_summary
 

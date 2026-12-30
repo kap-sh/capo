@@ -25,31 +25,6 @@ class DataLakeSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeSource) -> dict:
-    out: dict = {}
-    if "account" in value:
-        out["account"] = value["account"]
-    if "source_name" in value:
-        out["sourceName"] = value["source_name"]
-    if "event_classes" in value:
-        import capo_securitylake.types.ocsf_event_class_list
-
-        out["eventClasses"] = (
-            capo_securitylake.types.ocsf_event_class_list.serialize_json(
-                value["event_classes"]
-            )
-        )
-    if "source_statuses" in value:
-        import capo_securitylake.types.data_lake_source_status_list
-
-        out["sourceStatuses"] = (
-            capo_securitylake.types.data_lake_source_status_list.serialize_json(
-                value["source_statuses"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataLakeSource:
     out: DataLakeSource = {}  # type: ignore[typeddict-item]
     if data.get("account") is not None:

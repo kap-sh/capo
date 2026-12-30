@@ -23,19 +23,6 @@ class RegisteredRemoteAgentSigV4Details(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredRemoteAgentSigV4Details) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["endpoint"] = value["endpoint"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["region"] = value["region"]
-    out["service"] = value["service"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisteredRemoteAgentSigV4Details:
     out: RegisteredRemoteAgentSigV4Details = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

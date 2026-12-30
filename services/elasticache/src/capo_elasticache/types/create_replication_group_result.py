@@ -17,18 +17,6 @@ class CreateReplicationGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateReplicationGroupResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "replication_group" in value:
-        import capo_elasticache.types.replication_group
-
-        capo_elasticache.types.replication_group.serialize_query(
-            value["replication_group"], pairs, f"{key_prefix}ReplicationGroup"
-        )
-
-
 def deserialize_query(el: Element) -> CreateReplicationGroupResult:
     out: CreateReplicationGroupResult = {}  # type: ignore[typeddict-item]
     child_replication_group = el.find("ReplicationGroup")

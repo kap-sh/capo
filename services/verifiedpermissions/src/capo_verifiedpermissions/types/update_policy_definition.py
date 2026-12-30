@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_verifiedpermissions.errors import DeserializationError, SerializationError
+from capo_verifiedpermissions.errors import SerializationError
 from capo_verifiedpermissions.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -36,24 +36,6 @@ def serialize_aws_json_1_0(value: UpdatePolicyDefinition) -> dict:
         }
     else:
         raise SerializationError("UpdatePolicyDefinition: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyDefinition:
-    if data.get("static") is not None:
-        import capo_verifiedpermissions.types.update_static_policy_definition
-
-        return {
-            "static": capo_verifiedpermissions.types.update_static_policy_definition.deserialize_aws_json_1_0(
-                data["static"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("UpdatePolicyDefinition: no recognized variant key")
 
 
 def redact_sensitive(value: UpdatePolicyDefinition) -> dict[str, Any]:

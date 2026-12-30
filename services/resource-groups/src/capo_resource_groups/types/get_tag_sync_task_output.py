@@ -44,43 +44,6 @@ class GetTagSyncTaskOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTagSyncTaskOutput) -> dict:
-    out: dict = {}
-    if "group_arn" in value:
-        out["GroupArn"] = value["group_arn"]
-    if "group_name" in value:
-        out["GroupName"] = value["group_name"]
-    if "task_arn" in value:
-        out["TaskArn"] = value["task_arn"]
-    if "tag_key" in value:
-        out["TagKey"] = value["tag_key"]
-    if "tag_value" in value:
-        out["TagValue"] = value["tag_value"]
-    if "resource_query" in value:
-        import capo_resource_groups.types.resource_query
-
-        out["ResourceQuery"] = capo_resource_groups.types.resource_query.serialize_json(
-            value["resource_query"]
-        )
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "status" in value:
-        import capo_resource_groups.types.tag_sync_task_status
-
-        out["Status"] = capo_resource_groups.types.tag_sync_task_status.serialize_json(
-            value["status"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "created_at" in value:
-        import capo_resource_groups.types.timestamp
-
-        out["CreatedAt"] = capo_resource_groups.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTagSyncTaskOutput:
     out: GetTagSyncTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("GroupArn") is not None:

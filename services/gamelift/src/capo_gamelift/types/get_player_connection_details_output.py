@@ -19,21 +19,6 @@ class GetPlayerConnectionDetailsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPlayerConnectionDetailsOutput) -> dict:
-    out: dict = {}
-    if "game_session_id" in value:
-        out["GameSessionId"] = value["game_session_id"]
-    if "player_connection_details" in value:
-        import capo_gamelift.types.player_connection_detail_list
-
-        out["PlayerConnectionDetails"] = (
-            capo_gamelift.types.player_connection_detail_list.serialize_aws_json_1_1(
-                value["player_connection_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetPlayerConnectionDetailsOutput:
     out: GetPlayerConnectionDetailsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionId") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetPlayerConnectionDetailsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPlayerConnectionDetailsOutput) -> dict:
-    out: dict = {}
-    if "game_session_id" in value:
-        out["GameSessionId"] = value["game_session_id"]
-    if "player_connection_details" in value:
-        import capo_gamelift.types.player_connection_detail_list
-
-        out["PlayerConnectionDetails"] = (
-            capo_gamelift.types.player_connection_detail_list.serialize_cbor(
-                value["player_connection_details"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetPlayerConnectionDetailsOutput:
     out: GetPlayerConnectionDetailsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionId") is not None:

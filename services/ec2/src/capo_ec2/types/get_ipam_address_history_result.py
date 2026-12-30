@@ -21,20 +21,6 @@ class GetIpamAddressHistoryResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetIpamAddressHistoryResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "history_records" in value:
-        import capo_ec2.types.ipam_address_history_record_set
-
-        capo_ec2.types.ipam_address_history_record_set.serialize_ec2_query(
-            value["history_records"], pairs, f"{key_prefix}HistoryRecordSet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> GetIpamAddressHistoryResult:
     out: GetIpamAddressHistoryResult = {}  # type: ignore[typeddict-item]
     child_history_records = el.find("historyRecordSet")

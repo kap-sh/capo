@@ -13,7 +13,3 @@ MaintenanceWindowFilterValues: TypeAlias = list[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: MaintenanceWindowFilterValues) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_1(data: list) -> MaintenanceWindowFilterValues:
-    return [item for item in data if item is not None]

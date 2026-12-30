@@ -19,21 +19,6 @@ class GetDeleteEventsByEventTypeStatusResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDeleteEventsByEventTypeStatusResult) -> dict:
-    out: dict = {}
-    if "event_type_name" in value:
-        out["eventTypeName"] = value["event_type_name"]
-    if "events_deletion_status" in value:
-        import capo_frauddetector.types.async_job_status
-
-        out["eventsDeletionStatus"] = (
-            capo_frauddetector.types.async_job_status.serialize_aws_json_1_1(
-                value["events_deletion_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDeleteEventsByEventTypeStatusResult:
     out: GetDeleteEventsByEventTypeStatusResult = {}  # type: ignore[typeddict-item]
     if data.get("eventTypeName") is not None:

@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_connecthealth._protocol.eventstream import HeaderValue, Message
+from capo_connecthealth._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_connecthealth.types.checklist_list
@@ -19,17 +19,6 @@ class MedicalScribeChecklistEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribeChecklistEvent) -> dict:
-    out: dict = {}
-    out["snapshotVersion"] = value["snapshot_version"]
-    import capo_connecthealth.types.checklist_list
-
-    out["checklists"] = capo_connecthealth.types.checklist_list.serialize_json(
-        value["checklists"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> MedicalScribeChecklistEvent:
     out: MedicalScribeChecklistEvent = {}  # type: ignore[typeddict-item]
     if data.get("snapshotVersion") is not None:
@@ -45,17 +34,6 @@ def deserialize_json(data: dict) -> MedicalScribeChecklistEvent:
     else:
         out["checklists"] = []
     return out
-
-
-def serialize_event_json(value: MedicalScribeChecklistEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "checklistEvent",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> MedicalScribeChecklistEvent:

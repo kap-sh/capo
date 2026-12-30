@@ -28,21 +28,6 @@ class StartDeviceAuthorizationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDeviceAuthorizationResponse) -> dict:
-    out: dict = {}
-    if "device_code" in value:
-        out["deviceCode"] = value["device_code"]
-    if "user_code" in value:
-        out["userCode"] = value["user_code"]
-    if "verification_uri" in value:
-        out["verificationUri"] = value["verification_uri"]
-    if "verification_uri_complete" in value:
-        out["verificationUriComplete"] = value["verification_uri_complete"]
-    out["expiresIn"] = value.get("expires_in", 0)
-    out["interval"] = value.get("interval", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> StartDeviceAuthorizationResponse:
     out: StartDeviceAuthorizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("deviceCode") is not None:

@@ -39,20 +39,3 @@ def serialize_xml(
         SubElement(el, "RealtimeLogConfigArn").text = str(
             value["realtime_log_config_arn"]
         )
-
-
-def deserialize_xml(el: Element) -> ListDistributionsByRealtimeLogConfigRequest:
-    out: ListDistributionsByRealtimeLogConfigRequest = {}  # type: ignore[typeddict-item]
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_max_items = el.find("MaxItems")
-    if child_max_items is not None:
-        out["max_items"] = int(child_max_items.text or "")
-    child_realtime_log_config_name = el.find("RealtimeLogConfigName")
-    if child_realtime_log_config_name is not None:
-        out["realtime_log_config_name"] = str(child_realtime_log_config_name.text or "")
-    child_realtime_log_config_arn = el.find("RealtimeLogConfigArn")
-    if child_realtime_log_config_arn is not None:
-        out["realtime_log_config_arn"] = str(child_realtime_log_config_arn.text or "")
-    return out

@@ -14,15 +14,6 @@ class Allowed(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Allowed) -> dict:
-    out: dict = {}
-    if "policies" in value:
-        import capo_iot.types.policies
-
-        out["policies"] = capo_iot.types.policies.serialize_json(value["policies"])
-    return out
-
-
 def deserialize_json(data: dict) -> Allowed:
     out: Allowed = {}  # type: ignore[typeddict-item]
     if data.get("policies") is not None:

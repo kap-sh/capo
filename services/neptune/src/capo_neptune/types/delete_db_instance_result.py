@@ -15,18 +15,6 @@ class DeleteDBInstanceResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeleteDBInstanceResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_instance" in value:
-        import capo_neptune.types.db_instance
-
-        capo_neptune.types.db_instance.serialize_query(
-            value["db_instance"], pairs, f"{key_prefix}DBInstance"
-        )
-
-
 def deserialize_query(el: Element) -> DeleteDBInstanceResult:
     out: DeleteDBInstanceResult = {}  # type: ignore[typeddict-item]
     child_db_instance = el.find("DBInstance")

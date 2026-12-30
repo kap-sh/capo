@@ -23,17 +23,6 @@ class IdentityCenterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityCenterConfiguration) -> dict:
-    out: dict = {}
-    if "identity_center_instance_arn" in value:
-        out["identityCenterInstanceArn"] = value["identity_center_instance_arn"]
-    if "identity_center_application_arn" in value:
-        out["identityCenterApplicationArn"] = value["identity_center_application_arn"]
-    if "user_background_sessions_enabled" in value:
-        out["userBackgroundSessionsEnabled"] = value["user_background_sessions_enabled"]
-    return out
-
-
 def deserialize_json(data: dict) -> IdentityCenterConfiguration:
     out: IdentityCenterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("identityCenterInstanceArn") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.databrew#AnalyticsMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AnalyticsMode: TypeAlias = Literal[
     "ENABLE",
@@ -11,7 +11,3 @@ AnalyticsMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AnalyticsMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AnalyticsMode:
-    return cast(AnalyticsMode, data)

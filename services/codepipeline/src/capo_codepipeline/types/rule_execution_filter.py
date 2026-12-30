@@ -35,21 +35,6 @@ def serialize_aws_json_1_1(value: RuleExecutionFilter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RuleExecutionFilter:
-    out: RuleExecutionFilter = {}  # type: ignore[typeddict-item]
-    if data.get("pipelineExecutionId") is not None:
-        out["pipeline_execution_id"] = data["pipelineExecutionId"]
-    if data.get("latestInPipelineExecution") is not None:
-        import capo_codepipeline.types.latest_in_pipeline_execution_filter
-
-        out["latest_in_pipeline_execution"] = (
-            capo_codepipeline.types.latest_in_pipeline_execution_filter.deserialize_aws_json_1_1(
-                data["latestInPipelineExecution"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: RuleExecutionFilter) -> dict:
     out: dict = {}
@@ -61,21 +46,6 @@ def serialize_cbor(value: RuleExecutionFilter) -> dict:
         out["latestInPipelineExecution"] = (
             capo_codepipeline.types.latest_in_pipeline_execution_filter.serialize_cbor(
                 value["latest_in_pipeline_execution"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> RuleExecutionFilter:
-    out: RuleExecutionFilter = {}  # type: ignore[typeddict-item]
-    if data.get("pipelineExecutionId") is not None:
-        out["pipeline_execution_id"] = data["pipelineExecutionId"]
-    if data.get("latestInPipelineExecution") is not None:
-        import capo_codepipeline.types.latest_in_pipeline_execution_filter
-
-        out["latest_in_pipeline_execution"] = (
-            capo_codepipeline.types.latest_in_pipeline_execution_filter.deserialize_cbor(
-                data["latestInPipelineExecution"]
             )
         )
     return out

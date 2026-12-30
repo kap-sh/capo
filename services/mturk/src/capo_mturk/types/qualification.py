@@ -28,35 +28,6 @@ class Qualification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Qualification) -> dict:
-    out: dict = {}
-    if "qualification_type_id" in value:
-        out["QualificationTypeId"] = value["qualification_type_id"]
-    if "worker_id" in value:
-        out["WorkerId"] = value["worker_id"]
-    if "grant_time" in value:
-        import capo_mturk.types.timestamp
-
-        out["GrantTime"] = capo_mturk.types.timestamp.serialize_aws_json_1_1(
-            value["grant_time"]
-        )
-    if "integer_value" in value:
-        out["IntegerValue"] = value["integer_value"]
-    if "locale_value" in value:
-        import capo_mturk.types.locale
-
-        out["LocaleValue"] = capo_mturk.types.locale.serialize_aws_json_1_1(
-            value["locale_value"]
-        )
-    if "status" in value:
-        import capo_mturk.types.qualification_status
-
-        out["Status"] = capo_mturk.types.qualification_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Qualification:
     out: Qualification = {}  # type: ignore[typeddict-item]
     if data.get("QualificationTypeId") is not None:

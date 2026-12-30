@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteClusterRequest) -> dict:
     out: dict = {}
     out["cluster"] = value["cluster"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteClusterRequest:
-    out: DeleteClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    else:
-        out["cluster"] = ""
-    return out

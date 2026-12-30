@@ -22,15 +22,6 @@ class StartAutomationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAutomationJobResponse) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["JobId"] = value["job_id"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartAutomationJobResponse:
     out: StartAutomationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

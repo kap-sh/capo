@@ -25,14 +25,3 @@ def serialize_json(value: ScreenshotArguments) -> dict:
             value["format"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ScreenshotArguments:
-    out: ScreenshotArguments = {}  # type: ignore[typeddict-item]
-    if data.get("format") is not None:
-        import capo_bedrock_agentcore.types.screenshot_format
-
-        out["format"] = capo_bedrock_agentcore.types.screenshot_format.deserialize_json(
-            data["format"]
-        )
-    return out

@@ -16,18 +16,6 @@ class DeleteDurableExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDurableExecutionResponse) -> dict:
-    out: dict = {}
-    import capo_lambda.types.execution_timestamp
-
-    out["DeletionRequestTimestamp"] = (
-        capo_lambda.types.execution_timestamp.serialize_json(
-            value["deletion_request_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteDurableExecutionResponse:
     out: DeleteDurableExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeletionRequestTimestamp") is not None:

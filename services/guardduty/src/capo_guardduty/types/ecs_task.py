@@ -23,31 +23,6 @@ class EcsTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsTask) -> dict:
-    out: dict = {}
-    if "created_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["createdAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "task_definition_arn" in value:
-        out["taskDefinitionArn"] = value["task_definition_arn"]
-    if "launch_type" in value:
-        import capo_guardduty.types.ecs_launch_type
-
-        out["launchType"] = capo_guardduty.types.ecs_launch_type.serialize_json(
-            value["launch_type"]
-        )
-    if "container_uids" in value:
-        import capo_guardduty.types.container_uids
-
-        out["containerUids"] = capo_guardduty.types.container_uids.serialize_json(
-            value["container_uids"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EcsTask:
     out: EcsTask = {}  # type: ignore[typeddict-item]
     if data.get("createdAt") is not None:

@@ -32,37 +32,6 @@ class DeviceInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceInstance) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "device_arn" in value:
-        out["deviceArn"] = value["device_arn"]
-    if "labels" in value:
-        import capo_device_farm.types.instance_labels
-
-        out["labels"] = capo_device_farm.types.instance_labels.serialize_aws_json_1_1(
-            value["labels"]
-        )
-    if "status" in value:
-        import capo_device_farm.types.instance_status
-
-        out["status"] = capo_device_farm.types.instance_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "udid" in value:
-        out["udid"] = value["udid"]
-    if "instance_profile" in value:
-        import capo_device_farm.types.instance_profile
-
-        out["instanceProfile"] = (
-            capo_device_farm.types.instance_profile.serialize_aws_json_1_1(
-                value["instance_profile"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeviceInstance:
     out: DeviceInstance = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

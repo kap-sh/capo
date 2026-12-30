@@ -27,16 +27,3 @@ def serialize_json(value: SubsidiaryAuthorizationCreatedDateFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SubsidiaryAuthorizationCreatedDateFilter:
-    out: SubsidiaryAuthorizationCreatedDateFilter = {}  # type: ignore[typeddict-item]
-    if data.get("DateRange") is not None:
-        import capo_marketplace_catalog.types.subsidiary_authorization_created_date_filter_date_range
-
-        out["date_range"] = (
-            capo_marketplace_catalog.types.subsidiary_authorization_created_date_filter_date_range.deserialize_json(
-                data["DateRange"]
-            )
-        )
-    return out

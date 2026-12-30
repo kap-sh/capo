@@ -31,46 +31,6 @@ class KnowledgeBaseRetrievalResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseRetrievalResult) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent_runtime.types.retrieval_result_content
-
-    out["content"] = (
-        capo_bedrock_agent_runtime.types.retrieval_result_content.serialize_json(
-            value["content"]
-        )
-    )
-    if "location" in value:
-        import capo_bedrock_agent_runtime.types.retrieval_result_location
-
-        out["location"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_location.serialize_json(
-                value["location"]
-            )
-        )
-    if "score" in value:
-        out["score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    if "metadata" in value:
-        import capo_bedrock_agent_runtime.types.retrieval_result_metadata
-
-        out["metadata"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_metadata.serialize_json(
-                value["metadata"]
-            )
-        )
-    if "document_id" in value:
-        out["documentId"] = value["document_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> KnowledgeBaseRetrievalResult:
     out: KnowledgeBaseRetrievalResult = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:

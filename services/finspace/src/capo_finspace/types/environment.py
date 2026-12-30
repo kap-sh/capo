@@ -49,49 +49,6 @@ class Environment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Environment) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    if "aws_account_id" in value:
-        out["awsAccountId"] = value["aws_account_id"]
-    if "status" in value:
-        import capo_finspace.types.environment_status
-
-        out["status"] = capo_finspace.types.environment_status.serialize_json(
-            value["status"]
-        )
-    if "environment_url" in value:
-        out["environmentUrl"] = value["environment_url"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "environment_arn" in value:
-        out["environmentArn"] = value["environment_arn"]
-    if "sage_maker_studio_domain_url" in value:
-        out["sageMakerStudioDomainUrl"] = value["sage_maker_studio_domain_url"]
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    if "dedicated_service_account_id" in value:
-        out["dedicatedServiceAccountId"] = value["dedicated_service_account_id"]
-    if "federation_mode" in value:
-        import capo_finspace.types.federation_mode
-
-        out["federationMode"] = capo_finspace.types.federation_mode.serialize_json(
-            value["federation_mode"]
-        )
-    if "federation_parameters" in value:
-        import capo_finspace.types.federation_parameters
-
-        out["federationParameters"] = (
-            capo_finspace.types.federation_parameters.serialize_json(
-                value["federation_parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Environment:
     out: Environment = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

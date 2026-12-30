@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: PutDataProtectionPolicyRequest) -> dict:
     out["logGroupIdentifier"] = value["log_group_identifier"]
     out["policyDocument"] = value["policy_document"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutDataProtectionPolicyRequest:
-    out: PutDataProtectionPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupIdentifier") is not None:
-        out["log_group_identifier"] = data["logGroupIdentifier"]
-    else:
-        out["log_group_identifier"] = ""
-    if data.get("policyDocument") is not None:
-        out["policy_document"] = data["policyDocument"]
-    else:
-        out["policy_document"] = ""
-    return out

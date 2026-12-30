@@ -35,45 +35,6 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resource) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "resource_share_arn" in value:
-        out["resourceShareArn"] = value["resource_share_arn"]
-    if "resource_group_arn" in value:
-        out["resourceGroupArn"] = value["resource_group_arn"]
-    if "status" in value:
-        import capo_ram.types.resource_status
-
-        out["status"] = capo_ram.types.resource_status.serialize_json(value["status"])
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "creation_time" in value:
-        import capo_ram.types.date_time
-
-        out["creationTime"] = capo_ram.types.date_time.serialize_json(
-            value["creation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_ram.types.date_time
-
-        out["lastUpdatedTime"] = capo_ram.types.date_time.serialize_json(
-            value["last_updated_time"]
-        )
-    if "resource_region_scope" in value:
-        import capo_ram.types.resource_region_scope
-
-        out["resourceRegionScope"] = (
-            capo_ram.types.resource_region_scope.serialize_json(
-                value["resource_region_scope"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -22,21 +22,6 @@ def serialize_aws_json_1_0(input_to_serialize: EntityAttributes) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EntityAttributes:
-    out: EntityAttributes = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_verifiedpermissions.types.attribute_value
-
-        out[key] = (
-            capo_verifiedpermissions.types.attribute_value.deserialize_aws_json_1_0(
-                value
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: EntityAttributes) -> dict[str, Any]:
     import capo_verifiedpermissions.types.attribute_value
 

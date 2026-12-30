@@ -18,14 +18,3 @@ def serialize_json(value: DeploymentFilterList) -> list:
     for item in value:
         out.append(capo_launch_wizard.types.deployment_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> DeploymentFilterList:
-    import capo_launch_wizard.types.deployment_filter
-
-    out: DeploymentFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_launch_wizard.types.deployment_filter.deserialize_json(item))
-    return out

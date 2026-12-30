@@ -19,21 +19,6 @@ class ListBackendJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBackendJobsResponse) -> dict:
-    out: dict = {}
-    if "jobs" in value:
-        import capo_amplifybackend.types.list_of_backend_job_resp_obj
-
-        out["jobs"] = (
-            capo_amplifybackend.types.list_of_backend_job_resp_obj.serialize_json(
-                value["jobs"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBackendJobsResponse:
     out: ListBackendJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobs") is not None:

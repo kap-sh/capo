@@ -26,35 +26,6 @@ class AgenticRetrieveTraceResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveTraceResultItem) -> dict:
-    out: dict = {}
-    if "content" in value:
-        import capo_bedrock_agent_runtime.types.retrieval_content
-
-        out["content"] = (
-            capo_bedrock_agent_runtime.types.retrieval_content.serialize_json(
-                value["content"]
-            )
-        )
-    if "metadata" in value:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_metadata
-
-        out["metadata"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_metadata.serialize_json(
-                value["metadata"]
-            )
-        )
-    if "source_retriever" in value:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_source_retriever
-
-        out["sourceRetriever"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_source_retriever.serialize_json(
-                value["source_retriever"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgenticRetrieveTraceResultItem:
     out: AgenticRetrieveTraceResultItem = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:

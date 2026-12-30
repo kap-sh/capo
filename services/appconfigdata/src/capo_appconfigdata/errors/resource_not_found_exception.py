@@ -22,21 +22,6 @@ class ResourceNotFoundException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceNotFoundException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "referenced_by" in value:
-        import capo_appconfigdata.types.string_map
-
-        out["ReferencedBy"] = capo_appconfigdata.types.string_map.serialize_json(
-            value["referenced_by"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

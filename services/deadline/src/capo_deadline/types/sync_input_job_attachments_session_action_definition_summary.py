@@ -14,15 +14,6 @@ class SyncInputJobAttachmentsSessionActionDefinitionSummary(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: SyncInputJobAttachmentsSessionActionDefinitionSummary,
-) -> dict:
-    out: dict = {}
-    if "step_id" in value:
-        out["stepId"] = value["step_id"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> SyncInputJobAttachmentsSessionActionDefinitionSummary:

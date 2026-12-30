@@ -19,17 +19,6 @@ class FindingEvidence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingEvidence) -> dict:
-    out: dict = {}
-    if "file" in value:
-        out["file"] = value["file"]
-    if "line" in value:
-        out["line"] = value["line"]
-    if "snippet" in value:
-        out["snippet"] = value["snippet"]
-    return out
-
-
 def deserialize_json(data: dict) -> FindingEvidence:
     out: FindingEvidence = {}  # type: ignore[typeddict-item]
     if data.get("file") is not None:

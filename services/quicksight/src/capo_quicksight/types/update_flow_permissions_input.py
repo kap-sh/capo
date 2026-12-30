@@ -46,32 +46,3 @@ def serialize_json(value: UpdateFlowPermissionsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFlowPermissionsInput:
-    out: UpdateFlowPermissionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("FlowId") is not None:
-        out["flow_id"] = data["FlowId"]
-    else:
-        out["flow_id"] = ""
-    if data.get("GrantPermissions") is not None:
-        import capo_quicksight.types.update_flow_permissions_input_grant_permissions_list
-
-        out["grant_permissions"] = (
-            capo_quicksight.types.update_flow_permissions_input_grant_permissions_list.deserialize_json(
-                data["GrantPermissions"]
-            )
-        )
-    if data.get("RevokePermissions") is not None:
-        import capo_quicksight.types.update_flow_permissions_input_revoke_permissions_list
-
-        out["revoke_permissions"] = (
-            capo_quicksight.types.update_flow_permissions_input_revoke_permissions_list.deserialize_json(
-                data["RevokePermissions"]
-            )
-        )
-    return out

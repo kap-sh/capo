@@ -21,17 +21,6 @@ class ApiKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiKey) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["expires"] = value.get("expires", 0)
-    out["deletes"] = value.get("deletes", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> ApiKey:
     out: ApiKey = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

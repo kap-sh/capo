@@ -11,15 +11,6 @@ EnhancedMonitoringList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnhancedMonitoringList) -> list:
-    import capo_kinesis.types.enhanced_metrics
-
-    out: list = []
-    for item in value:
-        out.append(capo_kinesis.types.enhanced_metrics.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> EnhancedMonitoringList:
     import capo_kinesis.types.enhanced_metrics
 

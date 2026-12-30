@@ -39,22 +39,3 @@ def serialize_aws_json_1_1(
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DescribeFleetAdvisorSchemaObjectSummaryRequest:
-    out: DescribeFleetAdvisorSchemaObjectSummaryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_database_migration_service.types.filter_list
-
-        out["filters"] = (
-            capo_database_migration_service.types.filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxRecords") is not None:
-        out["max_records"] = data["MaxRecords"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

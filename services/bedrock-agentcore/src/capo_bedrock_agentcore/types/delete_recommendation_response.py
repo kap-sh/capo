@@ -17,17 +17,6 @@ class DeleteRecommendationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRecommendationResponse) -> dict:
-    out: dict = {}
-    out["recommendationId"] = value["recommendation_id"]
-    import capo_bedrock_agentcore.types.recommendation_status
-
-    out["status"] = capo_bedrock_agentcore.types.recommendation_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteRecommendationResponse:
     out: DeleteRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendationId") is not None:

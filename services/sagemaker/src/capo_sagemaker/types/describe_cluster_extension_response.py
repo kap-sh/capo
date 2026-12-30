@@ -24,33 +24,6 @@ class DescribeClusterExtensionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeClusterExtensionResponse) -> dict:
-    out: dict = {}
-    if "extension_details" in value:
-        import capo_sagemaker.types.extension_details
-
-        out["ExtensionDetails"] = (
-            capo_sagemaker.types.extension_details.serialize_aws_json_1_1(
-                value["extension_details"]
-            )
-        )
-    if "node_summary" in value:
-        import capo_sagemaker.types.extension_node_summary
-
-        out["NodeSummary"] = (
-            capo_sagemaker.types.extension_node_summary.serialize_aws_json_1_1(
-                value["node_summary"]
-            )
-        )
-    if "health" in value:
-        import capo_sagemaker.types.extension_health
-
-        out["Health"] = capo_sagemaker.types.extension_health.serialize_aws_json_1_1(
-            value["health"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeClusterExtensionResponse:
     out: DescribeClusterExtensionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExtensionDetails") is not None:

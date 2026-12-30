@@ -12,12 +12,6 @@ class GatewayTimeoutException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayTimeoutException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> GatewayTimeoutException_:
     out: GatewayTimeoutException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

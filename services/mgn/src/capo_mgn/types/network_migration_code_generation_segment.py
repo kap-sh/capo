@@ -51,47 +51,6 @@ class NetworkMigrationCodeGenerationSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkMigrationCodeGenerationSegment) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobID"] = value["job_id"]
-    if "network_migration_execution_id" in value:
-        out["networkMigrationExecutionID"] = value["network_migration_execution_id"]
-    if "network_migration_definition_id" in value:
-        out["networkMigrationDefinitionID"] = value["network_migration_definition_id"]
-    if "segment_id" in value:
-        out["segmentID"] = value["segment_id"]
-    if "segment_type" in value:
-        out["segmentType"] = value["segment_type"]
-    if "logical_id" in value:
-        out["logicalID"] = value["logical_id"]
-    if "mapper_segment_id" in value:
-        out["mapperSegmentID"] = value["mapper_segment_id"]
-    if "artifacts" in value:
-        import capo_mgn.types.network_migration_code_generation_artifacts
-
-        out["artifacts"] = (
-            capo_mgn.types.network_migration_code_generation_artifacts.serialize_json(
-                value["artifacts"]
-            )
-        )
-    if "referenced_segments" in value:
-        import capo_mgn.types.referenced_segments_list
-
-        out["referencedSegments"] = (
-            capo_mgn.types.referenced_segments_list.serialize_json(
-                value["referenced_segments"]
-            )
-        )
-    if "created_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["createdAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkMigrationCodeGenerationSegment:
     out: NetworkMigrationCodeGenerationSegment = {}  # type: ignore[typeddict-item]
     if data.get("jobID") is not None:

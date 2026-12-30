@@ -19,19 +19,6 @@ class DescribeCanariesLastRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeCanariesLastRunResponse) -> dict:
-    out: dict = {}
-    if "canaries_last_run" in value:
-        import capo_synthetics.types.canaries_last_run
-
-        out["CanariesLastRun"] = capo_synthetics.types.canaries_last_run.serialize_json(
-            value["canaries_last_run"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeCanariesLastRunResponse:
     out: DescribeCanariesLastRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("CanariesLastRun") is not None:

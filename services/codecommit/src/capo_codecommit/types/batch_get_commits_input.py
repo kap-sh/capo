@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: BatchGetCommitsInput) -> dict:
     )
     out["repositoryName"] = value["repository_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchGetCommitsInput:
-    out: BatchGetCommitsInput = {}  # type: ignore[typeddict-item]
-    if data.get("commitIds") is not None:
-        import capo_codecommit.types.commit_ids_input_list
-
-        out["commit_ids"] = (
-            capo_codecommit.types.commit_ids_input_list.deserialize_aws_json_1_1(
-                data["commitIds"]
-            )
-        )
-    else:
-        out["commit_ids"] = []
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    return out

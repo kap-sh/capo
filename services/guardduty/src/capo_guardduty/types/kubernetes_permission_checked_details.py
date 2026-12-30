@@ -21,19 +21,6 @@ class KubernetesPermissionCheckedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubernetesPermissionCheckedDetails) -> dict:
-    out: dict = {}
-    if "verb" in value:
-        out["verb"] = value["verb"]
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    if "allowed" in value:
-        out["allowed"] = value["allowed"]
-    return out
-
-
 def deserialize_json(data: dict) -> KubernetesPermissionCheckedDetails:
     out: KubernetesPermissionCheckedDetails = {}  # type: ignore[typeddict-item]
     if data.get("verb") is not None:

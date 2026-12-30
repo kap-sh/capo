@@ -19,21 +19,6 @@ class ListAWSServiceAccessForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAWSServiceAccessForOrganizationResponse) -> dict:
-    out: dict = {}
-    if "enabled_service_principals" in value:
-        import capo_organizations.types.enabled_service_principals
-
-        out["EnabledServicePrincipals"] = (
-            capo_organizations.types.enabled_service_principals.serialize_aws_json_1_1(
-                value["enabled_service_principals"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAWSServiceAccessForOrganizationResponse:
     out: ListAWSServiceAccessForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("EnabledServicePrincipals") is not None:

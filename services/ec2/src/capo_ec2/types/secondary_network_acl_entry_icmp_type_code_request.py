@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boxed_integer
 
@@ -28,14 +26,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Code", str(value["code"])))
     if "type" in value:
         pairs.append((f"{key_prefix}Type", str(value["type"])))
-
-
-def deserialize_ec2_query(el: Element) -> SecondaryNetworkAclEntryIcmpTypeCodeRequest:
-    out: SecondaryNetworkAclEntryIcmpTypeCodeRequest = {}  # type: ignore[typeddict-item]
-    child_code = el.find("Code")
-    if child_code is not None:
-        out["code"] = int(child_code.text or "")
-    child_type = el.find("Type")
-    if child_type is not None:
-        out["type"] = int(child_type.text or "")
-    return out

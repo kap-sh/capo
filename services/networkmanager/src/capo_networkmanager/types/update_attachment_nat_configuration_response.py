@@ -29,29 +29,6 @@ class UpdateAttachmentNatConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAttachmentNatConfigurationResponse) -> dict:
-    out: dict = {}
-    if "attachment_id" in value:
-        out["AttachmentId"] = value["attachment_id"]
-    if "nat_gateway_support" in value:
-        import capo_networkmanager.types.nat_gateway_support_state
-
-        out["NatGatewaySupport"] = (
-            capo_networkmanager.types.nat_gateway_support_state.serialize_json(
-                value["nat_gateway_support"]
-            )
-        )
-    if "nat_system_route_support" in value:
-        out["NatSystemRouteSupport"] = value["nat_system_route_support"]
-    if "nat_gateway_rules" in value:
-        import capo_networkmanager.types.nat_rule_list
-
-        out["NatGatewayRules"] = capo_networkmanager.types.nat_rule_list.serialize_json(
-            value["nat_gateway_rules"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAttachmentNatConfigurationResponse:
     out: UpdateAttachmentNatConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttachmentId") is not None:

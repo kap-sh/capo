@@ -37,45 +37,6 @@ class ResponseItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseItem) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        import capo_workdocs.types.response_item_type
-
-        out["ResourceType"] = capo_workdocs.types.response_item_type.serialize_json(
-            value["resource_type"]
-        )
-    if "web_url" in value:
-        out["WebUrl"] = value["web_url"]
-    if "document_metadata" in value:
-        import capo_workdocs.types.document_metadata
-
-        out["DocumentMetadata"] = capo_workdocs.types.document_metadata.serialize_json(
-            value["document_metadata"]
-        )
-    if "folder_metadata" in value:
-        import capo_workdocs.types.folder_metadata
-
-        out["FolderMetadata"] = capo_workdocs.types.folder_metadata.serialize_json(
-            value["folder_metadata"]
-        )
-    if "comment_metadata" in value:
-        import capo_workdocs.types.comment_metadata
-
-        out["CommentMetadata"] = capo_workdocs.types.comment_metadata.serialize_json(
-            value["comment_metadata"]
-        )
-    if "document_version_metadata" in value:
-        import capo_workdocs.types.document_version_metadata
-
-        out["DocumentVersionMetadata"] = (
-            capo_workdocs.types.document_version_metadata.serialize_json(
-                value["document_version_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResponseItem:
     out: ResponseItem = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:

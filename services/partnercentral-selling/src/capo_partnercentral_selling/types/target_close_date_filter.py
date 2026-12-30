@@ -23,12 +23,3 @@ def serialize_aws_json_1_0(value: TargetCloseDateFilter) -> dict:
     if "before_target_close_date" in value:
         out["BeforeTargetCloseDate"] = value["before_target_close_date"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TargetCloseDateFilter:
-    out: TargetCloseDateFilter = {}  # type: ignore[typeddict-item]
-    if data.get("AfterTargetCloseDate") is not None:
-        out["after_target_close_date"] = data["AfterTargetCloseDate"]
-    if data.get("BeforeTargetCloseDate") is not None:
-        out["before_target_close_date"] = data["BeforeTargetCloseDate"]
-    return out

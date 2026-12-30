@@ -45,24 +45,3 @@ def serialize_json(value: UpdateConsentPortalRequest) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateConsentPortalRequest:
-    out: UpdateConsentPortalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("consentPortalIdentifier") is not None:
-        out["consent_portal_identifier"] = data["consentPortalIdentifier"]
-    else:
-        out["consent_portal_identifier"] = ""
-    if data.get("executionRoleArn") is not None:
-        out["execution_role_arn"] = data["executionRoleArn"]
-    if data.get("idpConfig") is not None:
-        import capo_bedrock_agentcore_control.types.consent_portal_idp_config
-
-        out["idp_config"] = (
-            capo_bedrock_agentcore_control.types.consent_portal_idp_config.deserialize_json(
-                data["idpConfig"]
-            )
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

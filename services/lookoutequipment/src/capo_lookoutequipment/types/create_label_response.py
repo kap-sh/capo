@@ -14,13 +14,6 @@ class CreateLabelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateLabelResponse) -> dict:
-    out: dict = {}
-    if "label_id" in value:
-        out["LabelId"] = value["label_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateLabelResponse:
     out: CreateLabelResponse = {}  # type: ignore[typeddict-item]
     if data.get("LabelId") is not None:

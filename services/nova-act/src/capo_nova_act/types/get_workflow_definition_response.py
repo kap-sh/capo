@@ -33,31 +33,6 @@ class GetWorkflowDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkflowDefinitionResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    import capo_nova_act.types.date_timestamp
-
-    out["createdAt"] = capo_nova_act.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "export_config" in value:
-        import capo_nova_act.types.workflow_export_config
-
-        out["exportConfig"] = capo_nova_act.types.workflow_export_config.serialize_json(
-            value["export_config"]
-        )
-    import capo_nova_act.types.workflow_definition_status
-
-    out["status"] = capo_nova_act.types.workflow_definition_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetWorkflowDefinitionResponse:
     out: GetWorkflowDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -65,55 +65,6 @@ class VpcConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConfiguration) -> dict:
-    out: dict = {}
-    out["vpcConfigurationId"] = value["vpc_configuration_id"]
-    import capo_bedrock_agent.types.vpc_configuration_status
-
-    out["status"] = capo_bedrock_agent.types.vpc_configuration_status.serialize_json(
-        value["status"]
-    )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    out["vpcId"] = value["vpc_id"]
-    import capo_bedrock_agent.types.subnet_id_list
-
-    out["subnetIds"] = capo_bedrock_agent.types.subnet_id_list.serialize_json(
-        value["subnet_ids"]
-    )
-    out["resourceTarget"] = value["resource_target"]
-    out["port"] = value["port"]
-    import capo_bedrock_agent.types.vpc_protocol
-
-    out["protocol"] = capo_bedrock_agent.types.vpc_protocol.serialize_json(
-        value["protocol"]
-    )
-    import capo_bedrock_agent.types.vpc_resolution_mode
-
-    out["resolutionMode"] = capo_bedrock_agent.types.vpc_resolution_mode.serialize_json(
-        value["resolution_mode"]
-    )
-    if "host_header" in value:
-        out["hostHeader"] = value["host_header"]
-    if "tls_server_name" in value:
-        out["tlsServerName"] = value["tls_server_name"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> VpcConfiguration:
     out: VpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vpcConfigurationId") is not None:

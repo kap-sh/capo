@@ -22,16 +22,3 @@ def serialize_json(value: ACMManaged) -> dict:
     out["domainName"] = value["domain_name"]
     out["certificateArn"] = value["certificate_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> ACMManaged:
-    out: ACMManaged = {}  # type: ignore[typeddict-item]
-    if data.get("domainName") is not None:
-        out["domain_name"] = data["domainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("certificateArn") is not None:
-        out["certificate_arn"] = data["certificateArn"]
-    else:
-        out["certificate_arn"] = ""
-    return out

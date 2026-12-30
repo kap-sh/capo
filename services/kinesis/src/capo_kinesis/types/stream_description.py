@@ -50,57 +50,6 @@ class StreamDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamDescription) -> dict:
-    out: dict = {}
-    out["StreamName"] = value["stream_name"]
-    out["StreamARN"] = value["stream_arn"]
-    import capo_kinesis.types.stream_status
-
-    out["StreamStatus"] = capo_kinesis.types.stream_status.serialize_aws_json_1_1(
-        value["stream_status"]
-    )
-    if "stream_mode_details" in value:
-        import capo_kinesis.types.stream_mode_details
-
-        out["StreamModeDetails"] = (
-            capo_kinesis.types.stream_mode_details.serialize_aws_json_1_1(
-                value["stream_mode_details"]
-            )
-        )
-    import capo_kinesis.types.shard_list
-
-    out["Shards"] = capo_kinesis.types.shard_list.serialize_aws_json_1_1(
-        value["shards"]
-    )
-    out["HasMoreShards"] = value["has_more_shards"]
-    out["RetentionPeriodHours"] = value["retention_period_hours"]
-    import capo_kinesis.types.timestamp
-
-    out["StreamCreationTimestamp"] = (
-        capo_kinesis.types.timestamp.serialize_aws_json_1_1(
-            value["stream_creation_timestamp"]
-        )
-    )
-    import capo_kinesis.types.enhanced_monitoring_list
-
-    out["EnhancedMonitoring"] = (
-        capo_kinesis.types.enhanced_monitoring_list.serialize_aws_json_1_1(
-            value["enhanced_monitoring"]
-        )
-    )
-    if "encryption_type" in value:
-        import capo_kinesis.types.encryption_type
-
-        out["EncryptionType"] = (
-            capo_kinesis.types.encryption_type.serialize_aws_json_1_1(
-                value["encryption_type"]
-            )
-        )
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StreamDescription:
     out: StreamDescription = {}  # type: ignore[typeddict-item]
     if data.get("StreamName") is not None:

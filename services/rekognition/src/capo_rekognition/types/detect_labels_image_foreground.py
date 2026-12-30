@@ -21,27 +21,6 @@ class DetectLabelsImageForeground(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectLabelsImageForeground) -> dict:
-    out: dict = {}
-    if "quality" in value:
-        import capo_rekognition.types.detect_labels_image_quality
-
-        out["Quality"] = (
-            capo_rekognition.types.detect_labels_image_quality.serialize_aws_json_1_1(
-                value["quality"]
-            )
-        )
-    if "dominant_colors" in value:
-        import capo_rekognition.types.dominant_colors
-
-        out["DominantColors"] = (
-            capo_rekognition.types.dominant_colors.serialize_aws_json_1_1(
-                value["dominant_colors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DetectLabelsImageForeground:
     out: DetectLabelsImageForeground = {}  # type: ignore[typeddict-item]
     if data.get("Quality") is not None:

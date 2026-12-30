@@ -16,13 +16,6 @@ class UpdateEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateEndpointResponse) -> dict:
-    out: dict = {}
-    if "desired_model_arn" in value:
-        out["DesiredModelArn"] = value["desired_model_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateEndpointResponse:
     out: UpdateEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("DesiredModelArn") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateEndpointResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateEndpointResponse) -> dict:
-    out: dict = {}
-    if "desired_model_arn" in value:
-        out["DesiredModelArn"] = value["desired_model_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateEndpointResponse:
     out: UpdateEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("DesiredModelArn") is not None:

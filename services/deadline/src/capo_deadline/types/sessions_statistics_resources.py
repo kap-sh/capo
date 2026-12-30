@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_deadline.errors import DeserializationError, SerializationError
+from capo_deadline.errors import SerializationError
 from capo_deadline.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -47,27 +47,3 @@ def serialize_json(value: SessionsStatisticsResources) -> dict:
         }
     else:
         raise SerializationError("SessionsStatisticsResources: no variant present")
-
-
-def deserialize_json(data: dict) -> SessionsStatisticsResources:
-    if data.get("queueIds") is not None:
-        import capo_deadline.types.queue_ids
-
-        return {
-            "queueIds": capo_deadline.types.queue_ids.deserialize_json(data["queueIds"])
-        }
-    elif data.get("fleetIds") is not None:
-        import capo_deadline.types.fleet_ids
-
-        return {
-            "fleetIds": capo_deadline.types.fleet_ids.deserialize_json(data["fleetIds"])
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "SessionsStatisticsResources: no recognized variant key"
-        )

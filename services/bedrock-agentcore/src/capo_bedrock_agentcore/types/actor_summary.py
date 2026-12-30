@@ -14,12 +14,6 @@ class ActorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActorSummary) -> dict:
-    out: dict = {}
-    out["actorId"] = value["actor_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ActorSummary:
     out: ActorSummary = {}  # type: ignore[typeddict-item]
     if data.get("actorId") is not None:

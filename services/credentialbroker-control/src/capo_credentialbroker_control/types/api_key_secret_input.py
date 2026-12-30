@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_credentialbroker_control.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_credentialbroker_control.types._unknown import UnknownUnionMember
@@ -50,26 +49,6 @@ def serialize_json(value: ApiKeySecretInput) -> dict:
         }
     else:
         raise SerializationError("ApiKeySecretInput: no variant present")
-
-
-def deserialize_json(data: dict) -> ApiKeySecretInput:
-    if data.get("apiKey") is not None:
-        return {"apiKey": data["apiKey"]}
-    elif data.get("apiKeySecretReference") is not None:
-        import capo_credentialbroker_control.types.secret_reference
-
-        return {
-            "apiKeySecretReference": capo_credentialbroker_control.types.secret_reference.deserialize_json(
-                data["apiKeySecretReference"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ApiKeySecretInput: no recognized variant key")
 
 
 def redact_sensitive(value: ApiKeySecretInput) -> dict[str, Any]:

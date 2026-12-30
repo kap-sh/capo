@@ -18,12 +18,3 @@ def serialize_json(value: VariantImportItemSource) -> dict:
     out: dict = {}
     out["source"] = value["source"]
     return out
-
-
-def deserialize_json(data: dict) -> VariantImportItemSource:
-    out: VariantImportItemSource = {}  # type: ignore[typeddict-item]
-    if data.get("source") is not None:
-        out["source"] = data["source"]
-    else:
-        out["source"] = ""
-    return out

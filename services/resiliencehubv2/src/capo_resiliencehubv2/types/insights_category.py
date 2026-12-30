@@ -12,9 +12,5 @@ InsightsCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightsCategory) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> InsightsCategory:
     return cast(InsightsCategory, data)

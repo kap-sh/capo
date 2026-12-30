@@ -23,20 +23,3 @@ def serialize_json(value: BatchPutPropertyValuesRequest) -> dict:
 
     out["entries"] = capo_iottwinmaker.types.entries.serialize_json(value["entries"])
     return out
-
-
-def deserialize_json(data: dict) -> BatchPutPropertyValuesRequest:
-    out: BatchPutPropertyValuesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("entries") is not None:
-        import capo_iottwinmaker.types.entries
-
-        out["entries"] = capo_iottwinmaker.types.entries.deserialize_json(
-            data["entries"]
-        )
-    else:
-        out["entries"] = []
-    return out

@@ -68,38 +68,3 @@ def serialize_json(value: Event) -> dict:
     if "timestamp" in value:
         out["Timestamp"] = value["timestamp"]
     return out
-
-
-def deserialize_json(data: dict) -> Event:
-    out: Event = {}  # type: ignore[typeddict-item]
-    if data.get("AppPackageName") is not None:
-        out["app_package_name"] = data["AppPackageName"]
-    if data.get("AppTitle") is not None:
-        out["app_title"] = data["AppTitle"]
-    if data.get("AppVersionCode") is not None:
-        out["app_version_code"] = data["AppVersionCode"]
-    if data.get("Attributes") is not None:
-        import capo_pinpoint.types.map_of__string
-
-        out["attributes"] = capo_pinpoint.types.map_of__string.deserialize_json(
-            data["Attributes"]
-        )
-    if data.get("ClientSdkVersion") is not None:
-        out["client_sdk_version"] = data["ClientSdkVersion"]
-    if data.get("EventType") is not None:
-        out["event_type"] = data["EventType"]
-    if data.get("Metrics") is not None:
-        import capo_pinpoint.types.map_of__double
-
-        out["metrics"] = capo_pinpoint.types.map_of__double.deserialize_json(
-            data["Metrics"]
-        )
-    if data.get("SdkName") is not None:
-        out["sdk_name"] = data["SdkName"]
-    if data.get("Session") is not None:
-        import capo_pinpoint.types.session
-
-        out["session"] = capo_pinpoint.types.session.deserialize_json(data["Session"])
-    if data.get("Timestamp") is not None:
-        out["timestamp"] = data["Timestamp"]
-    return out

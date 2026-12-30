@@ -28,36 +28,6 @@ class PartnerAvailabilitySearchMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PartnerAvailabilitySearchMetadata) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_interconnect.types.search_status
-
-    out["status"] = capo_interconnect.types.search_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    import capo_interconnect.types._prelude.timestamp
-
-    out["createdAt"] = (
-        capo_interconnect.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    )
-    import capo_interconnect.types._prelude.timestamp
-
-    out["updatedAt"] = (
-        capo_interconnect.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    )
-    import capo_interconnect.types.address
-
-    out["address"] = capo_interconnect.types.address.serialize_aws_json_1_0(
-        value["address"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchMetadata:
     out: PartnerAvailabilitySearchMetadata = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
@@ -112,30 +82,6 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PartnerAvailabilitySearchMetadata) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_interconnect.types.search_status
-
-    out["status"] = capo_interconnect.types.search_status.serialize_cbor(
-        value["status"]
-    )
-    import capo_interconnect.types._prelude.timestamp
-
-    out["createdAt"] = capo_interconnect.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_interconnect.types._prelude.timestamp
-
-    out["updatedAt"] = capo_interconnect.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    import capo_interconnect.types.address
-
-    out["address"] = capo_interconnect.types.address.serialize_cbor(value["address"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchMetadata:
     out: PartnerAvailabilitySearchMetadata = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

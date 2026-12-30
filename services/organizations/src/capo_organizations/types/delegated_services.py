@@ -11,17 +11,6 @@ DelegatedServices: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DelegatedServices) -> list:
-    import capo_organizations.types.delegated_service
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_organizations.types.delegated_service.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DelegatedServices:
     import capo_organizations.types.delegated_service
 

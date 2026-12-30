@@ -26,22 +26,3 @@ def serialize_aws_json_1_1(value: GetMobileSdkReleaseRequest) -> dict:
     )
     out["ReleaseVersion"] = value["release_version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetMobileSdkReleaseRequest:
-    out: GetMobileSdkReleaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Platform") is not None:
-        import capo_wafv2.types.platform
-
-        out["platform"] = capo_wafv2.types.platform.deserialize_aws_json_1_1(
-            data["Platform"]
-        )
-    else:
-        import typing
-
-        out["platform"] = typing.cast("capo_wafv2.types.platform.Platform", "")
-    if data.get("ReleaseVersion") is not None:
-        out["release_version"] = data["ReleaseVersion"]
-    else:
-        out["release_version"] = ""
-    return out

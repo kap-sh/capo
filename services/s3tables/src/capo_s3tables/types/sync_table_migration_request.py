@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3tables.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_s3tables.types.migration_output_configuration
     import capo_s3tables.types.role_arn
@@ -37,31 +35,4 @@ def serialize_json(value: SyncTableMigrationRequest) -> dict:
             value["migration_output"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> SyncTableMigrationRequest:
-    out: SyncTableMigrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("roleARN") is not None:
-        out["role_arn"] = data["roleARN"]
-    else:
-        out["role_arn"] = ""
-    if data.get("tableARN") is not None:
-        out["table_arn"] = data["tableARN"]
-    else:
-        out["table_arn"] = ""
-    if data.get("reviewMigrationPlan") is not None:
-        out["review_migration_plan"] = data["reviewMigrationPlan"]
-    if data.get("migrationOutput") is not None:
-        import capo_s3tables.types.migration_output_configuration
-
-        out["migration_output"] = (
-            capo_s3tables.types.migration_output_configuration.deserialize_json(
-                data["migrationOutput"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "SyncTableMigrationRequest.migration_output required"
-        )
     return out

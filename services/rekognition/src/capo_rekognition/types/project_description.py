@@ -35,51 +35,6 @@ class ProjectDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectDescription) -> dict:
-    out: dict = {}
-    if "project_arn" in value:
-        out["ProjectArn"] = value["project_arn"]
-    if "creation_timestamp" in value:
-        import capo_rekognition.types.date_time
-
-        out["CreationTimestamp"] = (
-            capo_rekognition.types.date_time.serialize_aws_json_1_1(
-                value["creation_timestamp"]
-            )
-        )
-    if "status" in value:
-        import capo_rekognition.types.project_status
-
-        out["Status"] = capo_rekognition.types.project_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "datasets" in value:
-        import capo_rekognition.types.dataset_metadata_list
-
-        out["Datasets"] = (
-            capo_rekognition.types.dataset_metadata_list.serialize_aws_json_1_1(
-                value["datasets"]
-            )
-        )
-    if "feature" in value:
-        import capo_rekognition.types.customization_feature
-
-        out["Feature"] = (
-            capo_rekognition.types.customization_feature.serialize_aws_json_1_1(
-                value["feature"]
-            )
-        )
-    if "auto_update" in value:
-        import capo_rekognition.types.project_auto_update
-
-        out["AutoUpdate"] = (
-            capo_rekognition.types.project_auto_update.serialize_aws_json_1_1(
-                value["auto_update"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProjectDescription:
     out: ProjectDescription = {}  # type: ignore[typeddict-item]
     if data.get("ProjectArn") is not None:

@@ -38,41 +38,6 @@ class RdsRequirements(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RdsRequirements) -> dict:
-    out: dict = {}
-    if "engine_edition" in value:
-        out["EngineEdition"] = value["engine_edition"]
-    if "instance_vcpu" in value:
-        out["InstanceVcpu"] = (
-            "NaN"
-            if value["instance_vcpu"] != value["instance_vcpu"]
-            else "Infinity"
-            if value["instance_vcpu"] == float("inf")
-            else "-Infinity"
-            if value["instance_vcpu"] == float("-inf")
-            else value["instance_vcpu"]
-        )
-    if "instance_memory" in value:
-        out["InstanceMemory"] = (
-            "NaN"
-            if value["instance_memory"] != value["instance_memory"]
-            else "Infinity"
-            if value["instance_memory"] == float("inf")
-            else "-Infinity"
-            if value["instance_memory"] == float("-inf")
-            else value["instance_memory"]
-        )
-    if "storage_size" in value:
-        out["StorageSize"] = value["storage_size"]
-    if "storage_iops" in value:
-        out["StorageIops"] = value["storage_iops"]
-    if "deployment_option" in value:
-        out["DeploymentOption"] = value["deployment_option"]
-    if "engine_version" in value:
-        out["EngineVersion"] = value["engine_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RdsRequirements:
     out: RdsRequirements = {}  # type: ignore[typeddict-item]
     if data.get("EngineEdition") is not None:

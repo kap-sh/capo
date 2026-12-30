@@ -11,15 +11,6 @@ RuleCapabilityTiers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleCapabilityTiers) -> list:
-    import capo_connect.types.rule_capability_tier
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.rule_capability_tier.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RuleCapabilityTiers:
     import capo_connect.types.rule_capability_tier
 

@@ -26,26 +26,3 @@ def serialize_aws_json_1_1(value: RelevanceFeedback) -> dict:
         value["relevance_value"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RelevanceFeedback:
-    out: RelevanceFeedback = {}  # type: ignore[typeddict-item]
-    if data.get("ResultId") is not None:
-        out["result_id"] = data["ResultId"]
-    else:
-        out["result_id"] = ""
-    if data.get("RelevanceValue") is not None:
-        import capo_kendra.types.relevance_type
-
-        out["relevance_value"] = (
-            capo_kendra.types.relevance_type.deserialize_aws_json_1_1(
-                data["RelevanceValue"]
-            )
-        )
-    else:
-        import typing
-
-        out["relevance_value"] = typing.cast(
-            "capo_kendra.types.relevance_type.RelevanceType", ""
-        )
-    return out

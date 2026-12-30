@@ -44,22 +44,3 @@ def serialize_aws_json_1_1(value: ListAccountSettingsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListAccountSettingsRequest:
-    out: ListAccountSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_ecs.types.setting_name
-
-        out["name"] = capo_ecs.types.setting_name.deserialize_aws_json_1_1(data["name"])
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    if data.get("principalArn") is not None:
-        out["principal_arn"] = data["principalArn"]
-    if data.get("effectiveSettings") is not None:
-        out["effective_settings"] = data["effectiveSettings"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

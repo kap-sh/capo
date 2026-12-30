@@ -46,26 +46,3 @@ def serialize_aws_json_1_1(value: GetMLTransformsRequest) -> dict:
             value["sort"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetMLTransformsRequest:
-    out: GetMLTransformsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Filter") is not None:
-        import capo_glue.types.transform_filter_criteria
-
-        out["filter"] = (
-            capo_glue.types.transform_filter_criteria.deserialize_aws_json_1_1(
-                data["Filter"]
-            )
-        )
-    if data.get("Sort") is not None:
-        import capo_glue.types.transform_sort_criteria
-
-        out["sort"] = capo_glue.types.transform_sort_criteria.deserialize_aws_json_1_1(
-            data["Sort"]
-        )
-    return out

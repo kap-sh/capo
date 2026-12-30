@@ -45,51 +45,6 @@ class DirectConnectGatewayAssociationProposal(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectConnectGatewayAssociationProposal) -> dict:
-    out: dict = {}
-    if "proposal_id" in value:
-        out["proposalId"] = value["proposal_id"]
-    if "direct_connect_gateway_id" in value:
-        out["directConnectGatewayId"] = value["direct_connect_gateway_id"]
-    if "direct_connect_gateway_owner_account" in value:
-        out["directConnectGatewayOwnerAccount"] = value[
-            "direct_connect_gateway_owner_account"
-        ]
-    if "proposal_state" in value:
-        import capo_direct_connect.types.direct_connect_gateway_association_proposal_state
-
-        out["proposalState"] = (
-            capo_direct_connect.types.direct_connect_gateway_association_proposal_state.serialize_aws_json_1_1(
-                value["proposal_state"]
-            )
-        )
-    if "associated_gateway" in value:
-        import capo_direct_connect.types.associated_gateway
-
-        out["associatedGateway"] = (
-            capo_direct_connect.types.associated_gateway.serialize_aws_json_1_1(
-                value["associated_gateway"]
-            )
-        )
-    if "existing_allowed_prefixes_to_direct_connect_gateway" in value:
-        import capo_direct_connect.types.route_filter_prefix_list
-
-        out["existingAllowedPrefixesToDirectConnectGateway"] = (
-            capo_direct_connect.types.route_filter_prefix_list.serialize_aws_json_1_1(
-                value["existing_allowed_prefixes_to_direct_connect_gateway"]
-            )
-        )
-    if "requested_allowed_prefixes_to_direct_connect_gateway" in value:
-        import capo_direct_connect.types.route_filter_prefix_list
-
-        out["requestedAllowedPrefixesToDirectConnectGateway"] = (
-            capo_direct_connect.types.route_filter_prefix_list.serialize_aws_json_1_1(
-                value["requested_allowed_prefixes_to_direct_connect_gateway"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAssociationProposal:
     out: DirectConnectGatewayAssociationProposal = {}  # type: ignore[typeddict-item]
     if data.get("proposalId") is not None:
@@ -136,51 +91,6 @@ def deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAssociationPropo
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DirectConnectGatewayAssociationProposal) -> dict:
-    out: dict = {}
-    if "proposal_id" in value:
-        out["proposalId"] = value["proposal_id"]
-    if "direct_connect_gateway_id" in value:
-        out["directConnectGatewayId"] = value["direct_connect_gateway_id"]
-    if "direct_connect_gateway_owner_account" in value:
-        out["directConnectGatewayOwnerAccount"] = value[
-            "direct_connect_gateway_owner_account"
-        ]
-    if "proposal_state" in value:
-        import capo_direct_connect.types.direct_connect_gateway_association_proposal_state
-
-        out["proposalState"] = (
-            capo_direct_connect.types.direct_connect_gateway_association_proposal_state.serialize_cbor(
-                value["proposal_state"]
-            )
-        )
-    if "associated_gateway" in value:
-        import capo_direct_connect.types.associated_gateway
-
-        out["associatedGateway"] = (
-            capo_direct_connect.types.associated_gateway.serialize_cbor(
-                value["associated_gateway"]
-            )
-        )
-    if "existing_allowed_prefixes_to_direct_connect_gateway" in value:
-        import capo_direct_connect.types.route_filter_prefix_list
-
-        out["existingAllowedPrefixesToDirectConnectGateway"] = (
-            capo_direct_connect.types.route_filter_prefix_list.serialize_cbor(
-                value["existing_allowed_prefixes_to_direct_connect_gateway"]
-            )
-        )
-    if "requested_allowed_prefixes_to_direct_connect_gateway" in value:
-        import capo_direct_connect.types.route_filter_prefix_list
-
-        out["requestedAllowedPrefixesToDirectConnectGateway"] = (
-            capo_direct_connect.types.route_filter_prefix_list.serialize_cbor(
-                value["requested_allowed_prefixes_to_direct_connect_gateway"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DirectConnectGatewayAssociationProposal:
     out: DirectConnectGatewayAssociationProposal = {}  # type: ignore[typeddict-item]
     if data.get("proposalId") is not None:

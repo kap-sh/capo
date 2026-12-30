@@ -11,15 +11,6 @@ PlaybackKeyPairList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlaybackKeyPairList) -> list:
-    import capo_ivs.types.playback_key_pair_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_ivs.types.playback_key_pair_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PlaybackKeyPairList:
     import capo_ivs.types.playback_key_pair_summary
 

@@ -24,29 +24,6 @@ class UpdateKeyRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateKeyRegistrationResponse) -> dict:
-    out: dict = {}
-    if "failed_key_registration" in value:
-        import capo_quicksight.types.failed_key_registration_entries
-
-        out["FailedKeyRegistration"] = (
-            capo_quicksight.types.failed_key_registration_entries.serialize_json(
-                value["failed_key_registration"]
-            )
-        )
-    if "successful_key_registration" in value:
-        import capo_quicksight.types.successful_key_registration_entries
-
-        out["SuccessfulKeyRegistration"] = (
-            capo_quicksight.types.successful_key_registration_entries.serialize_json(
-                value["successful_key_registration"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateKeyRegistrationResponse:
     out: UpdateKeyRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedKeyRegistration") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.client_token
     import capo_connect.types.instance_id
@@ -61,61 +59,4 @@ def serialize_json(value: SendOutboundWebNotificationRequest) -> dict:
     out["Content"] = capo_connect.types.web_notification_content.serialize_json(
         value["content"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> SendOutboundWebNotificationRequest:
-    out: SendOutboundWebNotificationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("BrowserId") is not None:
-        out["browser_id"] = data["BrowserId"]
-    else:
-        out["browser_id"] = ""
-    if data.get("SessionId") is not None:
-        out["session_id"] = data["SessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("ExpiresAt") is not None:
-        import capo_connect.types.timestamp
-
-        out["expires_at"] = capo_connect.types.timestamp.deserialize_json(
-            data["ExpiresAt"]
-        )
-    else:
-        import datetime
-
-        out["expires_at"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("Source") is not None:
-        import capo_connect.types.web_notification_source
-
-        out["source"] = capo_connect.types.web_notification_source.deserialize_json(
-            data["Source"]
-        )
-    else:
-        raise DeserializationError("SendOutboundWebNotificationRequest.source required")
-    if data.get("Destination") is not None:
-        import capo_connect.types.widget_destination
-
-        out["destination"] = capo_connect.types.widget_destination.deserialize_json(
-            data["Destination"]
-        )
-    else:
-        raise DeserializationError(
-            "SendOutboundWebNotificationRequest.destination required"
-        )
-    if data.get("Content") is not None:
-        import capo_connect.types.web_notification_content
-
-        out["content"] = capo_connect.types.web_notification_content.deserialize_json(
-            data["Content"]
-        )
-    else:
-        raise DeserializationError(
-            "SendOutboundWebNotificationRequest.content required"
-        )
     return out

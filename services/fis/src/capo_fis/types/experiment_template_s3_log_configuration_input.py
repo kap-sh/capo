@@ -23,14 +23,3 @@ def serialize_json(value: ExperimentTemplateS3LogConfigurationInput) -> dict:
     if "prefix" in value:
         out["prefix"] = value["prefix"]
     return out
-
-
-def deserialize_json(data: dict) -> ExperimentTemplateS3LogConfigurationInput:
-    out: ExperimentTemplateS3LogConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("bucketName") is not None:
-        out["bucket_name"] = data["bucketName"]
-    else:
-        out["bucket_name"] = ""
-    if data.get("prefix") is not None:
-        out["prefix"] = data["prefix"]
-    return out

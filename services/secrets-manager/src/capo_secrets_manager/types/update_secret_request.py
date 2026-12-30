@@ -64,33 +64,6 @@ def serialize_aws_json_1_1(value: UpdateSecretRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateSecretRequest:
-    out: UpdateSecretRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SecretId") is not None:
-        out["secret_id"] = data["SecretId"]
-    else:
-        out["secret_id"] = ""
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    if data.get("SecretBinary") is not None:
-        import capo_secrets_manager.types.secret_binary_type
-
-        out["secret_binary"] = (
-            capo_secrets_manager.types.secret_binary_type.deserialize_aws_json_1_1(
-                data["SecretBinary"]
-            )
-        )
-    if data.get("SecretString") is not None:
-        out["secret_string"] = data["SecretString"]
-    if data.get("Type") is not None:
-        out["type"] = data["Type"]
-    return out
-
-
 def redact_sensitive(value: UpdateSecretRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_binary" in value:

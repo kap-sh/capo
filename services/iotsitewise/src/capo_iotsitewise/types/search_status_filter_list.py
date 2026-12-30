@@ -18,14 +18,3 @@ def serialize_json(value: SearchStatusFilterList) -> list:
     for item in value:
         out.append(capo_iotsitewise.types.search_status.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SearchStatusFilterList:
-    import capo_iotsitewise.types.search_status
-
-    out: SearchStatusFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_iotsitewise.types.search_status.deserialize_json(item))
-    return out

@@ -17,17 +17,6 @@ class ListBotsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBotsResponse) -> dict:
-    out: dict = {}
-    if "bots" in value:
-        import capo_chime.types.bot_list
-
-        out["Bots"] = capo_chime.types.bot_list.serialize_json(value["bots"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBotsResponse:
     out: ListBotsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Bots") is not None:

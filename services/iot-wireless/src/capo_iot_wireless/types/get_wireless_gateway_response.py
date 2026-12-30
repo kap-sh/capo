@@ -34,29 +34,6 @@ class GetWirelessGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWirelessGatewayResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "lo_ra_wan" in value:
-        import capo_iot_wireless.types.lo_ra_wan_gateway
-
-        out["LoRaWAN"] = capo_iot_wireless.types.lo_ra_wan_gateway.serialize_json(
-            value["lo_ra_wan"]
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "thing_name" in value:
-        out["ThingName"] = value["thing_name"]
-    if "thing_arn" in value:
-        out["ThingArn"] = value["thing_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetWirelessGatewayResponse:
     out: GetWirelessGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

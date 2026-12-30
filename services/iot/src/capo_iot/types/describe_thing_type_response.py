@@ -30,31 +30,6 @@ class DescribeThingTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeThingTypeResponse) -> dict:
-    out: dict = {}
-    if "thing_type_name" in value:
-        out["thingTypeName"] = value["thing_type_name"]
-    if "thing_type_id" in value:
-        out["thingTypeId"] = value["thing_type_id"]
-    if "thing_type_arn" in value:
-        out["thingTypeArn"] = value["thing_type_arn"]
-    if "thing_type_properties" in value:
-        import capo_iot.types.thing_type_properties
-
-        out["thingTypeProperties"] = (
-            capo_iot.types.thing_type_properties.serialize_json(
-                value["thing_type_properties"]
-            )
-        )
-    if "thing_type_metadata" in value:
-        import capo_iot.types.thing_type_metadata
-
-        out["thingTypeMetadata"] = capo_iot.types.thing_type_metadata.serialize_json(
-            value["thing_type_metadata"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeThingTypeResponse:
     out: DescribeThingTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("thingTypeName") is not None:

@@ -28,29 +28,6 @@ class ShareResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShareResult) -> dict:
-    out: dict = {}
-    if "principal_id" in value:
-        out["PrincipalId"] = value["principal_id"]
-    if "invitee_principal_id" in value:
-        out["InviteePrincipalId"] = value["invitee_principal_id"]
-    if "role" in value:
-        import capo_workdocs.types.role_type
-
-        out["Role"] = capo_workdocs.types.role_type.serialize_json(value["role"])
-    if "status" in value:
-        import capo_workdocs.types.share_status_type
-
-        out["Status"] = capo_workdocs.types.share_status_type.serialize_json(
-            value["status"]
-        )
-    if "share_id" in value:
-        out["ShareId"] = value["share_id"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ShareResult:
     out: ShareResult = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalId") is not None:

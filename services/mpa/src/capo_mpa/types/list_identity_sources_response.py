@@ -17,19 +17,6 @@ class ListIdentitySourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIdentitySourcesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "identity_sources" in value:
-        import capo_mpa.types.identity_sources
-
-        out["IdentitySources"] = capo_mpa.types.identity_sources.serialize_json(
-            value["identity_sources"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListIdentitySourcesResponse:
     out: ListIdentitySourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

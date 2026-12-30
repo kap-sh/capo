@@ -14,15 +14,6 @@ class Record(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Record) -> dict:
-    out: dict = {}
-    if "values" in value:
-        import capo_rds_data.types.row
-
-        out["values"] = capo_rds_data.types.row.serialize_json(value["values"])
-    return out
-
-
 def deserialize_json(data: dict) -> Record:
     out: Record = {}  # type: ignore[typeddict-item]
     if data.get("values") is not None:

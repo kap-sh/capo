@@ -50,69 +50,6 @@ class ConnectorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "certificate_authority_arn" in value:
-        out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
-    if "type" in value:
-        import capo_pca_connector_scep.types.connector_type
-
-        out["Type"] = capo_pca_connector_scep.types.connector_type.serialize_json(
-            value["type"]
-        )
-    if "mobile_device_management" in value:
-        import capo_pca_connector_scep.types.mobile_device_management
-
-        out["MobileDeviceManagement"] = (
-            capo_pca_connector_scep.types.mobile_device_management.serialize_json(
-                value["mobile_device_management"]
-            )
-        )
-    if "open_id_configuration" in value:
-        import capo_pca_connector_scep.types.open_id_configuration
-
-        out["OpenIdConfiguration"] = (
-            capo_pca_connector_scep.types.open_id_configuration.serialize_json(
-                value["open_id_configuration"]
-            )
-        )
-    if "status" in value:
-        import capo_pca_connector_scep.types.connector_status
-
-        out["Status"] = capo_pca_connector_scep.types.connector_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        import capo_pca_connector_scep.types.connector_status_reason
-
-        out["StatusReason"] = (
-            capo_pca_connector_scep.types.connector_status_reason.serialize_json(
-                value["status_reason"]
-            )
-        )
-    if "endpoint" in value:
-        out["Endpoint"] = value["endpoint"]
-    if "created_at" in value:
-        import capo_pca_connector_scep.types._prelude.timestamp
-
-        out["CreatedAt"] = (
-            capo_pca_connector_scep.types._prelude.timestamp.serialize_json(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_pca_connector_scep.types._prelude.timestamp
-
-        out["UpdatedAt"] = (
-            capo_pca_connector_scep.types._prelude.timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectorSummary:
     out: ConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

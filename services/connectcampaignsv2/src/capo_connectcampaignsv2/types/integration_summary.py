@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_connectcampaignsv2.errors import DeserializationError, SerializationError
+from capo_connectcampaignsv2.errors import DeserializationError
 from capo_connectcampaignsv2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -38,39 +38,6 @@ IntegrationSummary: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationSummary) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"IntegrationSummary: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "customerProfiles" in value:
-        import capo_connectcampaignsv2.types.customer_profiles_integration_summary
-
-        return {
-            "customerProfiles": capo_connectcampaignsv2.types.customer_profiles_integration_summary.serialize_json(
-                value["customerProfiles"]
-            )
-        }
-    elif "qConnect" in value:
-        import capo_connectcampaignsv2.types.q_connect_integration_summary
-
-        return {
-            "qConnect": capo_connectcampaignsv2.types.q_connect_integration_summary.serialize_json(
-                value["qConnect"]
-            )
-        }
-    elif "lambda" in value:
-        import capo_connectcampaignsv2.types.lambda_integration_summary
-
-        return {
-            "lambda": capo_connectcampaignsv2.types.lambda_integration_summary.serialize_json(
-                value["lambda"]
-            )
-        }
-    else:
-        raise SerializationError("IntegrationSummary: no variant present")
-
-
 def deserialize_json(data: dict) -> IntegrationSummary:
     if data.get("customerProfiles") is not None:
         import capo_connectcampaignsv2.types.customer_profiles_integration_summary

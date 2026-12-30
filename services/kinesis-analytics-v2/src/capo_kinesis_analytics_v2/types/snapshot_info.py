@@ -38,50 +38,6 @@ class SnapshotInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotInfo) -> dict:
-    out: dict = {}
-    out["SnapshotName"] = value["snapshot_name"]
-    out["SnapshotArn"] = value["snapshot_arn"]
-    import capo_kinesis_analytics_v2.types.snapshot_status
-
-    out["SnapshotStatus"] = (
-        capo_kinesis_analytics_v2.types.snapshot_status.serialize_aws_json_1_1(
-            value["snapshot_status"]
-        )
-    )
-    import capo_kinesis_analytics_v2.types.timestamp
-
-    out["SnapshotCreationTimestamp"] = (
-        capo_kinesis_analytics_v2.types.timestamp.serialize_aws_json_1_1(
-            value["snapshot_creation_timestamp"]
-        )
-    )
-    import capo_kinesis_analytics_v2.types.snapshot_initiator
-
-    out["SnapshotInitiator"] = (
-        capo_kinesis_analytics_v2.types.snapshot_initiator.serialize_aws_json_1_1(
-            value["snapshot_initiator"]
-        )
-    )
-    import capo_kinesis_analytics_v2.types.snapshot_initiator_operation
-
-    out["SnapshotInitiatorOperation"] = (
-        capo_kinesis_analytics_v2.types.snapshot_initiator_operation.serialize_aws_json_1_1(
-            value["snapshot_initiator_operation"]
-        )
-    )
-    if "source_application_name" in value:
-        out["SourceApplicationName"] = value["source_application_name"]
-    import capo_kinesis_analytics_v2.types.snapshot_format
-
-    out["SnapshotFormat"] = (
-        capo_kinesis_analytics_v2.types.snapshot_format.serialize_aws_json_1_1(
-            value["snapshot_format"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SnapshotInfo:
     out: SnapshotInfo = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotName") is not None:

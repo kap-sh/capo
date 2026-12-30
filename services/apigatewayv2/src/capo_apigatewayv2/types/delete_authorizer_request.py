@@ -19,16 +19,3 @@ class DeleteAuthorizerRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAuthorizerRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAuthorizerRequest:
-    out: DeleteAuthorizerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApiId") is not None:
-        out["api_id"] = data["ApiId"]
-    else:
-        out["api_id"] = ""
-    if data.get("AuthorizerId") is not None:
-        out["authorizer_id"] = data["AuthorizerId"]
-    else:
-        out["authorizer_id"] = ""
-    return out

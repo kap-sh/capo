@@ -21,26 +21,6 @@ class ProtectedJobReceiverConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedJobReceiverConfiguration) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.protected_job_analysis_type
-
-    out["analysisType"] = (
-        capo_cleanrooms.types.protected_job_analysis_type.serialize_json(
-            value["analysis_type"]
-        )
-    )
-    if "configuration_details" in value:
-        import capo_cleanrooms.types.protected_job_configuration_details
-
-        out["configurationDetails"] = (
-            capo_cleanrooms.types.protected_job_configuration_details.serialize_json(
-                value["configuration_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProtectedJobReceiverConfiguration:
     out: ProtectedJobReceiverConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("analysisType") is not None:

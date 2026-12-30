@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_rds_data.errors import DeserializationError, SerializationError
+from capo_rds_data.errors import DeserializationError
 from capo_rds_data.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -75,71 +75,6 @@ Value: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Value) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"Value: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "isNull" in value:
-        return {"isNull": value["isNull"]}
-    elif "bitValue" in value:
-        return {"bitValue": value["bitValue"]}
-    elif "bigIntValue" in value:
-        return {"bigIntValue": value["bigIntValue"]}
-    elif "intValue" in value:
-        return {"intValue": value["intValue"]}
-    elif "doubleValue" in value:
-        return {
-            "doubleValue": (
-                "NaN"
-                if value["doubleValue"] != value["doubleValue"]
-                else "Infinity"
-                if value["doubleValue"] == float("inf")
-                else "-Infinity"
-                if value["doubleValue"] == float("-inf")
-                else value["doubleValue"]
-            )
-        }
-    elif "realValue" in value:
-        return {
-            "realValue": (
-                "NaN"
-                if value["realValue"] != value["realValue"]
-                else "Infinity"
-                if value["realValue"] == float("inf")
-                else "-Infinity"
-                if value["realValue"] == float("-inf")
-                else value["realValue"]
-            )
-        }
-    elif "stringValue" in value:
-        return {"stringValue": value["stringValue"]}
-    elif "blobValue" in value:
-        import capo_rds_data.types.blob
-
-        return {
-            "blobValue": capo_rds_data.types.blob.serialize_json(value["blobValue"])
-        }
-    elif "arrayValues" in value:
-        import capo_rds_data.types.array_value_list
-
-        return {
-            "arrayValues": capo_rds_data.types.array_value_list.serialize_json(
-                value["arrayValues"]
-            )
-        }
-    elif "structValue" in value:
-        import capo_rds_data.types.struct_value
-
-        return {
-            "structValue": capo_rds_data.types.struct_value.serialize_json(
-                value["structValue"]
-            )
-        }
-    else:
-        raise SerializationError("Value: no variant present")
-
-
 def deserialize_json(data: dict) -> Value:
     if data.get("isNull") is not None:
         return {"isNull": data["isNull"]}

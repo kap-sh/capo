@@ -14,16 +14,3 @@ class GetGlyphsRequest(TypedDict, closed=True):
 def serialize_json(value: GetGlyphsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetGlyphsRequest:
-    out: GetGlyphsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FontStack") is not None:
-        out["font_stack"] = data["FontStack"]
-    else:
-        out["font_stack"] = ""
-    if data.get("FontUnicodeRange") is not None:
-        out["font_unicode_range"] = data["FontUnicodeRange"]
-    else:
-        out["font_unicode_range"] = ""
-    return out

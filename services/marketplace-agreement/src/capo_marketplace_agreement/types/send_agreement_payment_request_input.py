@@ -53,33 +53,6 @@ def serialize_aws_json_1_0(value: SendAgreementPaymentRequestInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SendAgreementPaymentRequestInput:
-    out: SendAgreementPaymentRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("agreementId") is not None:
-        out["agreement_id"] = data["agreementId"]
-    else:
-        out["agreement_id"] = ""
-    if data.get("termId") is not None:
-        out["term_id"] = data["termId"]
-    else:
-        out["term_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("chargeAmount") is not None:
-        out["charge_amount"] = data["chargeAmount"]
-    else:
-        out["charge_amount"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("invoiceDescription") is not None:
-        out["invoice_description"] = data["invoiceDescription"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: SendAgreementPaymentRequestInput) -> dict:
     out: dict = {}
@@ -93,33 +66,6 @@ def serialize_cbor(value: SendAgreementPaymentRequestInput) -> dict:
         out["description"] = value["description"]
     if "invoice_description" in value:
         out["invoiceDescription"] = value["invoice_description"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> SendAgreementPaymentRequestInput:
-    out: SendAgreementPaymentRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("agreementId") is not None:
-        out["agreement_id"] = data["agreementId"]
-    else:
-        out["agreement_id"] = ""
-    if data.get("termId") is not None:
-        out["term_id"] = data["termId"]
-    else:
-        out["term_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("chargeAmount") is not None:
-        out["charge_amount"] = data["chargeAmount"]
-    else:
-        out["charge_amount"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("invoiceDescription") is not None:
-        out["invoice_description"] = data["invoiceDescription"]
     return out
 
 

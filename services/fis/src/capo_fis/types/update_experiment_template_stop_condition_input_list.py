@@ -22,18 +22,3 @@ def serialize_json(value: UpdateExperimentTemplateStopConditionInputList) -> lis
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> UpdateExperimentTemplateStopConditionInputList:
-    import capo_fis.types.update_experiment_template_stop_condition_input
-
-    out: UpdateExperimentTemplateStopConditionInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_fis.types.update_experiment_template_stop_condition_input.deserialize_json(
-                item
-            )
-        )
-    return out

@@ -42,32 +42,3 @@ def serialize_aws_json_1_1(value: UpdateWebACLRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateWebACLRequest:
-    out: UpdateWebACLRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WebACLId") is not None:
-        out["web_acl_id"] = data["WebACLId"]
-    else:
-        out["web_acl_id"] = ""
-    if data.get("ChangeToken") is not None:
-        out["change_token"] = data["ChangeToken"]
-    else:
-        out["change_token"] = ""
-    if data.get("Updates") is not None:
-        import capo_waf_regional.types.web_acl_updates
-
-        out["updates"] = (
-            capo_waf_regional.types.web_acl_updates.deserialize_aws_json_1_1(
-                data["Updates"]
-            )
-        )
-    if data.get("DefaultAction") is not None:
-        import capo_waf_regional.types.waf_action
-
-        out["default_action"] = (
-            capo_waf_regional.types.waf_action.deserialize_aws_json_1_1(
-                data["DefaultAction"]
-            )
-        )
-    return out

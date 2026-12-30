@@ -11,17 +11,6 @@ PlaybackRestrictionPolicyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlaybackRestrictionPolicyList) -> list:
-    import capo_ivs.types.playback_restriction_policy_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_ivs.types.playback_restriction_policy_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> PlaybackRestrictionPolicyList:
     import capo_ivs.types.playback_restriction_policy_summary
 

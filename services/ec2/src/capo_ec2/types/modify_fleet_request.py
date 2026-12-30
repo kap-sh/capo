@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.fleet_excess_capacity_termination_policy
@@ -69,49 +67,6 @@ def serialize_ec2_query(
         )
     if "context" in value:
         pairs.append((f"{key_prefix}Context", str(value["context"])))
-
-
-def deserialize_ec2_query(el: Element) -> ModifyFleetRequest:
-    out: ModifyFleetRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_excess_capacity_termination_policy = el.find(
-        "ExcessCapacityTerminationPolicy"
-    )
-    if child_excess_capacity_termination_policy is not None:
-        import capo_ec2.types.fleet_excess_capacity_termination_policy
-
-        out["excess_capacity_termination_policy"] = (
-            capo_ec2.types.fleet_excess_capacity_termination_policy.deserialize_ec2_query(
-                child_excess_capacity_termination_policy
-            )
-        )
-    child_launch_template_configs = el.find("LaunchTemplateConfig")
-    if child_launch_template_configs is not None:
-        import capo_ec2.types.fleet_launch_template_config_list_request
-
-        out["launch_template_configs"] = (
-            capo_ec2.types.fleet_launch_template_config_list_request.deserialize_ec2_query(
-                child_launch_template_configs
-            )
-        )
-    child_fleet_id = el.find("FleetId")
-    if child_fleet_id is not None:
-        out["fleet_id"] = str(child_fleet_id.text or "")
-    child_target_capacity_specification = el.find("TargetCapacitySpecification")
-    if child_target_capacity_specification is not None:
-        import capo_ec2.types.target_capacity_specification_request
-
-        out["target_capacity_specification"] = (
-            capo_ec2.types.target_capacity_specification_request.deserialize_ec2_query(
-                child_target_capacity_specification
-            )
-        )
-    child_context = el.find("Context")
-    if child_context is not None:
-        out["context"] = str(child_context.text or "")
-    return out
 
 
 def redact_sensitive(value: ModifyFleetRequest) -> dict[str, Any]:

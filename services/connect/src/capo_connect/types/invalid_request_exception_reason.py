@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_connect.errors import DeserializationError, SerializationError
+from capo_connect.errors import DeserializationError
 from capo_connect.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -24,23 +24,6 @@ InvalidRequestExceptionReason: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidRequestExceptionReason) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"InvalidRequestExceptionReason: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "AttachedFileInvalidRequestExceptionReason" in value:
-        import capo_connect.types.attached_file_invalid_request_exception_reason
-
-        return {
-            "AttachedFileInvalidRequestExceptionReason": capo_connect.types.attached_file_invalid_request_exception_reason.serialize_json(
-                value["AttachedFileInvalidRequestExceptionReason"]
-            )
-        }
-    else:
-        raise SerializationError("InvalidRequestExceptionReason: no variant present")
-
-
 def deserialize_json(data: dict) -> InvalidRequestExceptionReason:
     if data.get("AttachedFileInvalidRequestExceptionReason") is not None:
         import capo_connect.types.attached_file_invalid_request_exception_reason

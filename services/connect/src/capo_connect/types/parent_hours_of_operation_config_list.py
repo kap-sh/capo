@@ -20,16 +20,3 @@ def serialize_json(value: ParentHoursOfOperationConfigList) -> list:
             capo_connect.types.parent_hours_of_operation_config.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ParentHoursOfOperationConfigList:
-    import capo_connect.types.parent_hours_of_operation_config
-
-    out: ParentHoursOfOperationConfigList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.parent_hours_of_operation_config.deserialize_json(item)
-        )
-    return out

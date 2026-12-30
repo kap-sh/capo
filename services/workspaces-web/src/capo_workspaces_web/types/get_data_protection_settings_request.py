@@ -17,12 +17,3 @@ class GetDataProtectionSettingsRequest(TypedDict, closed=True):
 def serialize_json(value: GetDataProtectionSettingsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDataProtectionSettingsRequest:
-    out: GetDataProtectionSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("dataProtectionSettingsArn") is not None:
-        out["data_protection_settings_arn"] = data["dataProtectionSettingsArn"]
-    else:
-        out["data_protection_settings_arn"] = ""
-    return out

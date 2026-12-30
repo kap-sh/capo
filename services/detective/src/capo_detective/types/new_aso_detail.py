@@ -19,14 +19,6 @@ class NewAsoDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NewAsoDetail) -> dict:
-    out: dict = {}
-    if "aso" in value:
-        out["Aso"] = value["aso"]
-    out["IsNewForEntireAccount"] = value.get("is_new_for_entire_account", False)
-    return out
-
-
 def deserialize_json(data: dict) -> NewAsoDetail:
     out: NewAsoDetail = {}  # type: ignore[typeddict-item]
     if data.get("Aso") is not None:

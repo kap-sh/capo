@@ -30,30 +30,6 @@ class IpamPoolCidr(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamPoolCidr, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cidr" in value:
-        pairs.append((f"{key_prefix}Cidr", str(value["cidr"])))
-    if "state" in value:
-        import capo_ec2.types.ipam_pool_cidr_state
-
-        capo_ec2.types.ipam_pool_cidr_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "failure_reason" in value:
-        import capo_ec2.types.ipam_pool_cidr_failure_reason
-
-        capo_ec2.types.ipam_pool_cidr_failure_reason.serialize_ec2_query(
-            value["failure_reason"], pairs, f"{key_prefix}FailureReason"
-        )
-    if "ipam_pool_cidr_id" in value:
-        pairs.append((f"{key_prefix}IpamPoolCidrId", str(value["ipam_pool_cidr_id"])))
-    if "netmask_length" in value:
-        pairs.append((f"{key_prefix}NetmaskLength", str(value["netmask_length"])))
-
-
 def deserialize_ec2_query(el: Element) -> IpamPoolCidr:
     out: IpamPoolCidr = {}  # type: ignore[typeddict-item]
     child_cidr = el.find("cidr")

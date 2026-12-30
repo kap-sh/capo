@@ -19,21 +19,6 @@ class PublicAccess(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublicAccess) -> dict:
-    out: dict = {}
-    if "permission_configuration" in value:
-        import capo_guardduty.types.permission_configuration
-
-        out["permissionConfiguration"] = (
-            capo_guardduty.types.permission_configuration.serialize_json(
-                value["permission_configuration"]
-            )
-        )
-    if "effective_permission" in value:
-        out["effectivePermission"] = value["effective_permission"]
-    return out
-
-
 def deserialize_json(data: dict) -> PublicAccess:
     out: PublicAccess = {}  # type: ignore[typeddict-item]
     if data.get("permissionConfiguration") is not None:

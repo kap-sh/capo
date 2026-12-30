@@ -17,12 +17,3 @@ class DeleteEventLogConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteEventLogConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteEventLogConfigurationRequest:
-    out: DeleteEventLogConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    return out

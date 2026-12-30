@@ -17,12 +17,3 @@ class GetDatastoreRequest(TypedDict, closed=True):
 def serialize_json(value: GetDatastoreRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDatastoreRequest:
-    out: GetDatastoreRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datastoreId") is not None:
-        out["datastore_id"] = data["datastoreId"]
-    else:
-        out["datastore_id"] = ""
-    return out

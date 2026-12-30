@@ -29,20 +29,3 @@ def serialize_json(value: CreateVoiceTemplateRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateVoiceTemplateRequest:
-    out: CreateVoiceTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateName") is not None:
-        out["template_name"] = data["TemplateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("VoiceTemplateRequest") is not None:
-        import capo_pinpoint.types.voice_template_request
-
-        out["voice_template_request"] = (
-            capo_pinpoint.types.voice_template_request.deserialize_json(
-                data["VoiceTemplateRequest"]
-            )
-        )
-    return out

@@ -67,27 +67,6 @@ def serialize_json(value: HarnessLiteLlmModelConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HarnessLiteLlmModelConfig:
-    out: HarnessLiteLlmModelConfig = {}  # type: ignore[typeddict-item]
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    if data.get("apiKeyArn") is not None:
-        out["api_key_arn"] = data["apiKeyArn"]
-    if data.get("apiBase") is not None:
-        out["api_base"] = data["apiBase"]
-    if data.get("maxTokens") is not None:
-        out["max_tokens"] = data["maxTokens"]
-    if data.get("temperature") is not None:
-        out["temperature"] = float(data["temperature"])
-    if data.get("topP") is not None:
-        out["top_p"] = float(data["topP"])
-    if data.get("additionalParams") is not None:
-        out["additional_params"] = data["additionalParams"]
-    return out
-
-
 def redact_sensitive(value: HarnessLiteLlmModelConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_base" in value:

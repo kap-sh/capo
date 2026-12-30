@@ -26,25 +26,6 @@ class TemplateVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateVersionResponse) -> dict:
-    out: dict = {}
-    if "creation_date" in value:
-        out["CreationDate"] = value["creation_date"]
-    if "default_substitutions" in value:
-        out["DefaultSubstitutions"] = value["default_substitutions"]
-    if "last_modified_date" in value:
-        out["LastModifiedDate"] = value["last_modified_date"]
-    if "template_description" in value:
-        out["TemplateDescription"] = value["template_description"]
-    if "template_name" in value:
-        out["TemplateName"] = value["template_name"]
-    if "template_type" in value:
-        out["TemplateType"] = value["template_type"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> TemplateVersionResponse:
     out: TemplateVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreationDate") is not None:

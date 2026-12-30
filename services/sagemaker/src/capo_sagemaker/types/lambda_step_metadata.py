@@ -19,21 +19,6 @@ class LambdaStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LambdaStepMetadata) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "output_parameters" in value:
-        import capo_sagemaker.types.output_parameter_list
-
-        out["OutputParameters"] = (
-            capo_sagemaker.types.output_parameter_list.serialize_aws_json_1_1(
-                value["output_parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LambdaStepMetadata:
     out: LambdaStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

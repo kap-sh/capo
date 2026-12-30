@@ -16,19 +16,6 @@ class GetDeploymentConfigOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDeploymentConfigOutput) -> dict:
-    out: dict = {}
-    if "deployment_config_info" in value:
-        import capo_codedeploy.types.deployment_config_info
-
-        out["deploymentConfigInfo"] = (
-            capo_codedeploy.types.deployment_config_info.serialize_aws_json_1_1(
-                value["deployment_config_info"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDeploymentConfigOutput:
     out: GetDeploymentConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentConfigInfo") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetDeploymentConfigOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetDeploymentConfigOutput) -> dict:
-    out: dict = {}
-    if "deployment_config_info" in value:
-        import capo_codedeploy.types.deployment_config_info
-
-        out["deploymentConfigInfo"] = (
-            capo_codedeploy.types.deployment_config_info.serialize_cbor(
-                value["deployment_config_info"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetDeploymentConfigOutput:
     out: GetDeploymentConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentConfigInfo") is not None:

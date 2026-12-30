@@ -22,18 +22,6 @@ class Account(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Account) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    out["status"] = value["status"]
-    import capo_inspector2.types.resource_status
-
-    out["resourceStatus"] = capo_inspector2.types.resource_status.serialize_json(
-        value["resource_status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Account:
     out: Account = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

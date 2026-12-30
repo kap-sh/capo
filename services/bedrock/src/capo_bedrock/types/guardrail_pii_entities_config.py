@@ -18,16 +18,3 @@ def serialize_json(value: GuardrailPiiEntitiesConfig) -> list:
     for item in value:
         out.append(capo_bedrock.types.guardrail_pii_entity_config.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> GuardrailPiiEntitiesConfig:
-    import capo_bedrock.types.guardrail_pii_entity_config
-
-    out: GuardrailPiiEntitiesConfig = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock.types.guardrail_pii_entity_config.deserialize_json(item)
-        )
-    return out

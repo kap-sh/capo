@@ -40,35 +40,6 @@ class NetworkConnectorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConnectorSummary) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Name"] = value["name"]
-    out["Id"] = value["id"]
-    import capo_lambda_core.types.network_connector_type
-
-    out["Type"] = capo_lambda_core.types.network_connector_type.serialize_json(
-        value["type"]
-    )
-    if "state" in value:
-        import capo_lambda_core.types.network_connector_state
-
-        out["State"] = capo_lambda_core.types.network_connector_state.serialize_json(
-            value["state"]
-        )
-    if "last_modified" in value:
-        import capo_lambda_core.types.core_timestamp
-
-        out["LastModified"] = capo_lambda_core.types.core_timestamp.serialize_json(
-            value["last_modified"]
-        )
-    if "latest_version_arn" in value:
-        out["LatestVersionArn"] = value["latest_version_arn"]
-    if "latest_version" in value:
-        out["LatestVersion"] = value["latest_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkConnectorSummary:
     out: NetworkConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

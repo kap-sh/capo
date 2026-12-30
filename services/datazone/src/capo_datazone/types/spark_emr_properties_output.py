@@ -46,57 +46,6 @@ class SparkEmrPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SparkEmrPropertiesOutput) -> dict:
-    out: dict = {}
-    if "compute_arn" in value:
-        out["computeArn"] = value["compute_arn"]
-    if "credentials" in value:
-        import capo_datazone.types.username_password
-
-        out["credentials"] = capo_datazone.types.username_password.serialize_json(
-            value["credentials"]
-        )
-    if "credentials_expiration" in value:
-        import capo_datazone._protocol.serialize
-
-        out["credentialsExpiration"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["credentials_expiration"]
-        )
-    if "governance_type" in value:
-        import capo_datazone.types.governance_type
-
-        out["governanceType"] = capo_datazone.types.governance_type.serialize_json(
-            value["governance_type"]
-        )
-    if "instance_profile_arn" in value:
-        out["instanceProfileArn"] = value["instance_profile_arn"]
-    if "java_virtual_env" in value:
-        out["javaVirtualEnv"] = value["java_virtual_env"]
-    if "livy_endpoint" in value:
-        out["livyEndpoint"] = value["livy_endpoint"]
-    if "log_uri" in value:
-        out["logUri"] = value["log_uri"]
-    if "python_virtual_env" in value:
-        out["pythonVirtualEnv"] = value["python_virtual_env"]
-    if "runtime_role" in value:
-        out["runtimeRole"] = value["runtime_role"]
-    if "trusted_certificates_s3_uri" in value:
-        out["trustedCertificatesS3Uri"] = value["trusted_certificates_s3_uri"]
-    if "certificate_data" in value:
-        out["certificateData"] = value["certificate_data"]
-    if "managed_endpoint_arn" in value:
-        out["managedEndpointArn"] = value["managed_endpoint_arn"]
-    if "managed_endpoint_credentials" in value:
-        import capo_datazone.types.managed_endpoint_credentials
-
-        out["managedEndpointCredentials"] = (
-            capo_datazone.types.managed_endpoint_credentials.serialize_json(
-                value["managed_endpoint_credentials"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SparkEmrPropertiesOutput:
     out: SparkEmrPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("computeArn") is not None:

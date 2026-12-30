@@ -33,33 +33,6 @@ class BrandProfileAttributeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrandProfileAttributeSummary) -> dict:
-    out: dict = {}
-    out["attributeName"] = value["attribute_name"]
-    import capo_endusermessaging.types.brand_profile_attribute_type
-
-    out["attributeType"] = (
-        capo_endusermessaging.types.brand_profile_attribute_type.serialize_json(
-            value["attribute_type"]
-        )
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "category" in value:
-        out["category"] = value["category"]
-    import capo_endusermessaging.types._prelude.timestamp
-
-    out["createdAt"] = capo_endusermessaging.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_endusermessaging.types._prelude.timestamp
-
-    out["updatedAt"] = capo_endusermessaging.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BrandProfileAttributeSummary:
     out: BrandProfileAttributeSummary = {}  # type: ignore[typeddict-item]
     if data.get("attributeName") is not None:

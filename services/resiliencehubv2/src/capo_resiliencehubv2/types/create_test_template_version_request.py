@@ -56,32 +56,3 @@ def serialize_json(value: CreateTestTemplateVersionRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateTestTemplateVersionRequest:
-    out: CreateTestTemplateVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("testTemplateArn") is not None:
-        out["test_template_arn"] = data["testTemplateArn"]
-    else:
-        out["test_template_arn"] = ""
-    if data.get("evaluationCriteria") is not None:
-        import capo_resiliencehubv2.types.test_template_evaluation_criteria
-
-        out["evaluation_criteria"] = (
-            capo_resiliencehubv2.types.test_template_evaluation_criteria.deserialize_json(
-                data["evaluationCriteria"]
-            )
-        )
-    if data.get("actions") is not None:
-        import capo_resiliencehubv2.types.test_template_action_inputs_list
-
-        out["actions"] = (
-            capo_resiliencehubv2.types.test_template_action_inputs_list.deserialize_json(
-                data["actions"]
-            )
-        )
-    if data.get("versionDescription") is not None:
-        out["version_description"] = data["versionDescription"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

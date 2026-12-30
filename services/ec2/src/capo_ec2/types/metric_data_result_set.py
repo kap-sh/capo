@@ -13,19 +13,6 @@ MetricDataResultSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: MetricDataResultSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.metric_data_result
-
-        capo_ec2.types.metric_data_result.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> MetricDataResultSet:
     import capo_ec2.types.metric_data_result
 

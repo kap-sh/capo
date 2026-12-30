@@ -20,21 +20,6 @@ class VehicleStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VehicleStatus) -> dict:
-    out: dict = {}
-    if "campaign_name" in value:
-        out["campaignName"] = value["campaign_name"]
-    if "vehicle_name" in value:
-        out["vehicleName"] = value["vehicle_name"]
-    if "status" in value:
-        import capo_iotfleetwise.types.vehicle_state
-
-        out["status"] = capo_iotfleetwise.types.vehicle_state.serialize_aws_json_1_0(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VehicleStatus:
     out: VehicleStatus = {}  # type: ignore[typeddict-item]
     if data.get("campaignName") is not None:

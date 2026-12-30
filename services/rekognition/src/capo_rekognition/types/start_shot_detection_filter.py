@@ -29,10 +29,3 @@ def serialize_aws_json_1_1(value: StartShotDetectionFilter) -> dict:
             else value["min_segment_confidence"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartShotDetectionFilter:
-    out: StartShotDetectionFilter = {}  # type: ignore[typeddict-item]
-    if data.get("MinSegmentConfidence") is not None:
-        out["min_segment_confidence"] = float(data["MinSegmentConfidence"])
-    return out

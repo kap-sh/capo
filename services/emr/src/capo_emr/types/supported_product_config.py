@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: SupportedProductConfig) -> dict:
             value["args"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SupportedProductConfig:
-    out: SupportedProductConfig = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Args") is not None:
-        import capo_emr.types.xml_string_list
-
-        out["args"] = capo_emr.types.xml_string_list.deserialize_aws_json_1_1(
-            data["Args"]
-        )
-    return out

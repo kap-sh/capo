@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock.errors import DeserializationError, SerializationError
+from capo_bedrock.errors import DeserializationError
 from capo_bedrock.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -23,25 +23,6 @@ TrustedAccessProgramApplicationResult: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustedAccessProgramApplicationResult) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"TrustedAccessProgramApplicationResult: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "providerHandoff" in value:
-        import capo_bedrock.types.trusted_access_program_provider_handoff
-
-        return {
-            "providerHandoff": capo_bedrock.types.trusted_access_program_provider_handoff.serialize_json(
-                value["providerHandoff"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "TrustedAccessProgramApplicationResult: no variant present"
-        )
-
-
 def deserialize_json(data: dict) -> TrustedAccessProgramApplicationResult:
     if data.get("providerHandoff") is not None:
         import capo_bedrock.types.trusted_access_program_provider_handoff

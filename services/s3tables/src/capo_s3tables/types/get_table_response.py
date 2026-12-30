@@ -63,57 +63,6 @@ class GetTableResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_s3tables.types.table_type
-
-    out["type"] = capo_s3tables.types.table_type.serialize_json(value["type"])
-    out["tableARN"] = value["table_arn"]
-    import capo_s3tables.types.namespace_list
-
-    out["namespace"] = capo_s3tables.types.namespace_list.serialize_json(
-        value["namespace"]
-    )
-    if "namespace_id" in value:
-        out["namespaceId"] = value["namespace_id"]
-    out["versionToken"] = value["version_token"]
-    if "metadata_location" in value:
-        out["metadataLocation"] = value["metadata_location"]
-    out["warehouseLocation"] = value["warehouse_location"]
-    import capo_s3tables._protocol.serialize
-
-    out["createdAt"] = capo_s3tables._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    out["createdBy"] = value["created_by"]
-    if "managed_by_service" in value:
-        out["managedByService"] = value["managed_by_service"]
-    import capo_s3tables._protocol.serialize
-
-    out["modifiedAt"] = capo_s3tables._protocol.serialize.fmt_date_time(
-        value["modified_at"]
-    )
-    out["modifiedBy"] = value["modified_by"]
-    out["ownerAccountId"] = value["owner_account_id"]
-    import capo_s3tables.types.open_table_format
-
-    out["format"] = capo_s3tables.types.open_table_format.serialize_json(
-        value["format"]
-    )
-    if "table_bucket_id" in value:
-        out["tableBucketId"] = value["table_bucket_id"]
-    if "managed_table_information" in value:
-        import capo_s3tables.types.managed_table_information
-
-        out["managedTableInformation"] = (
-            capo_s3tables.types.managed_table_information.serialize_json(
-                value["managed_table_information"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTableResponse:
     out: GetTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

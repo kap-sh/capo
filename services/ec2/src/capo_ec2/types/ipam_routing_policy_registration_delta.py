@@ -25,24 +25,6 @@ class IpamRoutingPolicyRegistrationDelta(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamRoutingPolicyRegistrationDelta, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "delta_id" in value:
-        pairs.append((f"{key_prefix}DeltaId", str(value["delta_id"])))
-    if "delta_json" in value:
-        pairs.append((f"{key_prefix}DeltaJson", str(value["delta_json"])))
-    if "state" in value:
-        import capo_ec2.types.ipam_routing_policy_registration_delta_state
-
-        capo_ec2.types.ipam_routing_policy_registration_delta_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "state_message" in value:
-        pairs.append((f"{key_prefix}StateMessage", str(value["state_message"])))
-
-
 def deserialize_ec2_query(el: Element) -> IpamRoutingPolicyRegistrationDelta:
     out: IpamRoutingPolicyRegistrationDelta = {}  # type: ignore[typeddict-item]
     child_delta_id = el.find("deltaId")

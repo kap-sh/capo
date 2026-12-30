@@ -17,14 +17,6 @@ class MapIterationEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MapIterationEventDetails) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    out["index"] = value.get("index", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MapIterationEventDetails:
     out: MapIterationEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

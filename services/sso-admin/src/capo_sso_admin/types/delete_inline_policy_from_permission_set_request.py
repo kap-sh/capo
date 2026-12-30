@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteInlinePolicyFromPermissionSetRequest) ->
     out["InstanceArn"] = value["instance_arn"]
     out["PermissionSetArn"] = value["permission_set_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteInlinePolicyFromPermissionSetRequest:
-    out: DeleteInlinePolicyFromPermissionSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceArn") is not None:
-        out["instance_arn"] = data["InstanceArn"]
-    else:
-        out["instance_arn"] = ""
-    if data.get("PermissionSetArn") is not None:
-        out["permission_set_arn"] = data["PermissionSetArn"]
-    else:
-        out["permission_set_arn"] = ""
-    return out

@@ -22,26 +22,6 @@ class SellerEngagement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SellerEngagement) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.seller_engagement_type
-
-    out["engagementType"] = (
-        capo_marketplace_discovery.types.seller_engagement_type.serialize_json(
-            value["engagement_type"]
-        )
-    )
-    import capo_marketplace_discovery.types.seller_engagement_content_type
-
-    out["contentType"] = (
-        capo_marketplace_discovery.types.seller_engagement_content_type.serialize_json(
-            value["content_type"]
-        )
-    )
-    out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> SellerEngagement:
     out: SellerEngagement = {}  # type: ignore[typeddict-item]
     if data.get("engagementType") is not None:

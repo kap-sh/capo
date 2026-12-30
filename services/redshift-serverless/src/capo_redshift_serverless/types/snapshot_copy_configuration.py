@@ -29,23 +29,6 @@ class SnapshotCopyConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotCopyConfiguration) -> dict:
-    out: dict = {}
-    if "snapshot_copy_configuration_id" in value:
-        out["snapshotCopyConfigurationId"] = value["snapshot_copy_configuration_id"]
-    if "snapshot_copy_configuration_arn" in value:
-        out["snapshotCopyConfigurationArn"] = value["snapshot_copy_configuration_arn"]
-    if "namespace_name" in value:
-        out["namespaceName"] = value["namespace_name"]
-    if "destination_region" in value:
-        out["destinationRegion"] = value["destination_region"]
-    if "snapshot_retention_period" in value:
-        out["snapshotRetentionPeriod"] = value["snapshot_retention_period"]
-    if "destination_kms_key_id" in value:
-        out["destinationKmsKeyId"] = value["destination_kms_key_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SnapshotCopyConfiguration:
     out: SnapshotCopyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("snapshotCopyConfigurationId") is not None:

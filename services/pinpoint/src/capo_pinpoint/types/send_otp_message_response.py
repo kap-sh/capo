@@ -15,17 +15,6 @@ class SendOTPMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendOTPMessageResponse) -> dict:
-    out: dict = {}
-    if "message_response" in value:
-        import capo_pinpoint.types.message_response
-
-        out["MessageResponse"] = capo_pinpoint.types.message_response.serialize_json(
-            value["message_response"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SendOTPMessageResponse:
     out: SendOTPMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("MessageResponse") is not None:

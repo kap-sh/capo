@@ -28,18 +28,3 @@ def serialize_aws_json_1_1(value: StartProjectVersionRequest) -> dict:
     if "max_inference_units" in value:
         out["MaxInferenceUnits"] = value["max_inference_units"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartProjectVersionRequest:
-    out: StartProjectVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProjectVersionArn") is not None:
-        out["project_version_arn"] = data["ProjectVersionArn"]
-    else:
-        out["project_version_arn"] = ""
-    if data.get("MinInferenceUnits") is not None:
-        out["min_inference_units"] = data["MinInferenceUnits"]
-    else:
-        out["min_inference_units"] = 0
-    if data.get("MaxInferenceUnits") is not None:
-        out["max_inference_units"] = data["MaxInferenceUnits"]
-    return out

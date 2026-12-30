@@ -34,41 +34,6 @@ class DescribeConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeConfigurationResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "creation_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["creationTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["creation_time"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "kafka_versions" in value:
-        import capo_kafka.types.__list_of__string
-
-        out["kafkaVersions"] = capo_kafka.types.__list_of__string.serialize_json(
-            value["kafka_versions"]
-        )
-    if "latest_revision" in value:
-        import capo_kafka.types.configuration_revision
-
-        out["latestRevision"] = capo_kafka.types.configuration_revision.serialize_json(
-            value["latest_revision"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "state" in value:
-        import capo_kafka.types.configuration_state
-
-        out["state"] = capo_kafka.types.configuration_state.serialize_json(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeConfigurationResponse:
     out: DescribeConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

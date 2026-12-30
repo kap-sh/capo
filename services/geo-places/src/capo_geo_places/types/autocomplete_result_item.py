@@ -41,37 +41,6 @@ class AutocompleteResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutocompleteResultItem) -> dict:
-    out: dict = {}
-    out["PlaceId"] = value["place_id"]
-    import capo_geo_places.types.place_type
-
-    out["PlaceType"] = capo_geo_places.types.place_type.serialize_json(
-        value["place_type"]
-    )
-    out["Title"] = value["title"]
-    if "address" in value:
-        import capo_geo_places.types.address
-
-        out["Address"] = capo_geo_places.types.address.serialize_json(value["address"])
-    out["Distance"] = value.get("distance", 0)
-    if "language" in value:
-        out["Language"] = value["language"]
-    if "political_view" in value:
-        out["PoliticalView"] = value["political_view"]
-    if "highlights" in value:
-        import capo_geo_places.types.autocomplete_highlights
-
-        out["Highlights"] = (
-            capo_geo_places.types.autocomplete_highlights.serialize_json(
-                value["highlights"]
-            )
-        )
-    if "estimated_point_address" in value:
-        out["EstimatedPointAddress"] = value["estimated_point_address"]
-    return out
-
-
 def deserialize_json(data: dict) -> AutocompleteResultItem:
     out: AutocompleteResultItem = {}  # type: ignore[typeddict-item]
     if data.get("PlaceId") is not None:

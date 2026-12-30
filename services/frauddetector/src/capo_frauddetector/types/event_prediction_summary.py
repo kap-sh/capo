@@ -28,23 +28,6 @@ class EventPredictionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventPredictionSummary) -> dict:
-    out: dict = {}
-    if "event_id" in value:
-        out["eventId"] = value["event_id"]
-    if "event_type_name" in value:
-        out["eventTypeName"] = value["event_type_name"]
-    if "event_timestamp" in value:
-        out["eventTimestamp"] = value["event_timestamp"]
-    if "prediction_timestamp" in value:
-        out["predictionTimestamp"] = value["prediction_timestamp"]
-    if "detector_id" in value:
-        out["detectorId"] = value["detector_id"]
-    if "detector_version_id" in value:
-        out["detectorVersionId"] = value["detector_version_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventPredictionSummary:
     out: EventPredictionSummary = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:

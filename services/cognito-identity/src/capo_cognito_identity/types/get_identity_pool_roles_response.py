@@ -24,27 +24,6 @@ class GetIdentityPoolRolesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetIdentityPoolRolesResponse) -> dict:
-    out: dict = {}
-    if "identity_pool_id" in value:
-        out["IdentityPoolId"] = value["identity_pool_id"]
-    if "roles" in value:
-        import capo_cognito_identity.types.roles_map
-
-        out["Roles"] = capo_cognito_identity.types.roles_map.serialize_aws_json_1_1(
-            value["roles"]
-        )
-    if "role_mappings" in value:
-        import capo_cognito_identity.types.role_mapping_map
-
-        out["RoleMappings"] = (
-            capo_cognito_identity.types.role_mapping_map.serialize_aws_json_1_1(
-                value["role_mappings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetIdentityPoolRolesResponse:
     out: GetIdentityPoolRolesResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityPoolId") is not None:

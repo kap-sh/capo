@@ -29,28 +29,3 @@ def serialize_aws_json_1_1(value: SubscribeToEventRequest) -> dict:
     )
     out["topicArn"] = value["topic_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SubscribeToEventRequest:
-    out: SubscribeToEventRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("event") is not None:
-        import capo_inspector.types.inspector_event
-
-        out["event"] = capo_inspector.types.inspector_event.deserialize_aws_json_1_1(
-            data["event"]
-        )
-    else:
-        import typing
-
-        out["event"] = typing.cast(
-            "capo_inspector.types.inspector_event.InspectorEvent", ""
-        )
-    if data.get("topicArn") is not None:
-        out["topic_arn"] = data["topicArn"]
-    else:
-        out["topic_arn"] = ""
-    return out

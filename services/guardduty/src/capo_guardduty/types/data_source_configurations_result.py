@@ -41,59 +41,6 @@ class DataSourceConfigurationsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceConfigurationsResult) -> dict:
-    out: dict = {}
-    if "cloud_trail" in value:
-        import capo_guardduty.types.cloud_trail_configuration_result
-
-        out["cloudTrail"] = (
-            capo_guardduty.types.cloud_trail_configuration_result.serialize_json(
-                value["cloud_trail"]
-            )
-        )
-    if "dns_logs" in value:
-        import capo_guardduty.types.dns_logs_configuration_result
-
-        out["dnsLogs"] = (
-            capo_guardduty.types.dns_logs_configuration_result.serialize_json(
-                value["dns_logs"]
-            )
-        )
-    if "flow_logs" in value:
-        import capo_guardduty.types.flow_logs_configuration_result
-
-        out["flowLogs"] = (
-            capo_guardduty.types.flow_logs_configuration_result.serialize_json(
-                value["flow_logs"]
-            )
-        )
-    if "s3_logs" in value:
-        import capo_guardduty.types.s3_logs_configuration_result
-
-        out["s3Logs"] = (
-            capo_guardduty.types.s3_logs_configuration_result.serialize_json(
-                value["s3_logs"]
-            )
-        )
-    if "kubernetes" in value:
-        import capo_guardduty.types.kubernetes_configuration_result
-
-        out["kubernetes"] = (
-            capo_guardduty.types.kubernetes_configuration_result.serialize_json(
-                value["kubernetes"]
-            )
-        )
-    if "malware_protection" in value:
-        import capo_guardduty.types.malware_protection_configuration_result
-
-        out["malwareProtection"] = (
-            capo_guardduty.types.malware_protection_configuration_result.serialize_json(
-                value["malware_protection"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataSourceConfigurationsResult:
     out: DataSourceConfigurationsResult = {}  # type: ignore[typeddict-item]
     if data.get("cloudTrail") is not None:

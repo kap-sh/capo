@@ -25,25 +25,6 @@ class DeleteImageSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteImageSetResponse) -> dict:
-    out: dict = {}
-    out["datastoreId"] = value["datastore_id"]
-    out["imageSetId"] = value["image_set_id"]
-    import capo_medical_imaging.types.image_set_state
-
-    out["imageSetState"] = capo_medical_imaging.types.image_set_state.serialize_json(
-        value["image_set_state"]
-    )
-    import capo_medical_imaging.types.image_set_workflow_status
-
-    out["imageSetWorkflowStatus"] = (
-        capo_medical_imaging.types.image_set_workflow_status.serialize_json(
-            value["image_set_workflow_status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteImageSetResponse:
     out: DeleteImageSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datastoreId") is not None:

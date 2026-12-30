@@ -22,16 +22,3 @@ class GetAgentInsightRequest(TypedDict, closed=True):
 def serialize_json(value: GetAgentInsightRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAgentInsightRequest:
-    out: GetAgentInsightRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationName") is not None:
-        out["application_name"] = data["applicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("agentInsightId") is not None:
-        out["agent_insight_id"] = data["agentInsightId"]
-    else:
-        out["agent_insight_id"] = ""
-    return out

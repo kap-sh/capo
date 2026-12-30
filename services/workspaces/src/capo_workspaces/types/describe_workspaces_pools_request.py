@@ -50,31 +50,6 @@ def serialize_aws_json_1_1(value: DescribeWorkspacesPoolsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspacesPoolsRequest:
-    out: DescribeWorkspacesPoolsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PoolIds") is not None:
-        import capo_workspaces.types.workspaces_pool_ids
-
-        out["pool_ids"] = (
-            capo_workspaces.types.workspaces_pool_ids.deserialize_aws_json_1_1(
-                data["PoolIds"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_workspaces.types.describe_workspaces_pools_filters
-
-        out["filters"] = (
-            capo_workspaces.types.describe_workspaces_pools_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeWorkspacesPoolsRequest) -> dict:
     out: dict = {}
@@ -96,27 +71,4 @@ def serialize_cbor(value: DescribeWorkspacesPoolsRequest) -> dict:
         out["Limit"] = value["limit"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeWorkspacesPoolsRequest:
-    out: DescribeWorkspacesPoolsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PoolIds") is not None:
-        import capo_workspaces.types.workspaces_pool_ids
-
-        out["pool_ids"] = capo_workspaces.types.workspaces_pool_ids.deserialize_cbor(
-            data["PoolIds"]
-        )
-    if data.get("Filters") is not None:
-        import capo_workspaces.types.describe_workspaces_pools_filters
-
-        out["filters"] = (
-            capo_workspaces.types.describe_workspaces_pools_filters.deserialize_cbor(
-                data["Filters"]
-            )
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

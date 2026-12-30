@@ -20,12 +20,3 @@ def serialize_aws_json_1_0(value: DeleteScheduledQueryRequest) -> dict:
     out: dict = {}
     out["ScheduledQueryArn"] = value["scheduled_query_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteScheduledQueryRequest:
-    out: DeleteScheduledQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ScheduledQueryArn") is not None:
-        out["scheduled_query_arn"] = data["ScheduledQueryArn"]
-    else:
-        out["scheduled_query_arn"] = ""
-    return out

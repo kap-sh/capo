@@ -17,13 +17,6 @@ class CreateTaskTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTaskTemplateResponse) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTaskTemplateResponse:
     out: CreateTaskTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

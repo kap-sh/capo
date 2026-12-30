@@ -54,38 +54,3 @@ def serialize_aws_json_1_1(value: ValidatePipelineDefinitionInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ValidatePipelineDefinitionInput:
-    out: ValidatePipelineDefinitionInput = {}  # type: ignore[typeddict-item]
-    if data.get("pipelineId") is not None:
-        out["pipeline_id"] = data["pipelineId"]
-    else:
-        out["pipeline_id"] = ""
-    if data.get("pipelineObjects") is not None:
-        import capo_data_pipeline.types.pipeline_object_list
-
-        out["pipeline_objects"] = (
-            capo_data_pipeline.types.pipeline_object_list.deserialize_aws_json_1_1(
-                data["pipelineObjects"]
-            )
-        )
-    else:
-        out["pipeline_objects"] = []
-    if data.get("parameterObjects") is not None:
-        import capo_data_pipeline.types.parameter_object_list
-
-        out["parameter_objects"] = (
-            capo_data_pipeline.types.parameter_object_list.deserialize_aws_json_1_1(
-                data["parameterObjects"]
-            )
-        )
-    if data.get("parameterValues") is not None:
-        import capo_data_pipeline.types.parameter_value_list
-
-        out["parameter_values"] = (
-            capo_data_pipeline.types.parameter_value_list.deserialize_aws_json_1_1(
-                data["parameterValues"]
-            )
-        )
-    return out

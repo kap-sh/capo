@@ -42,47 +42,6 @@ class ProfileAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileAssociation) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "owner_id" in value:
-        out["OwnerId"] = value["owner_id"]
-    if "profile_id" in value:
-        out["ProfileId"] = value["profile_id"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "status" in value:
-        import capo_route53profiles.types.profile_status
-
-        out["Status"] = capo_route53profiles.types.profile_status.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "creation_time" in value:
-        import capo_route53profiles.types.rfc3339_timestamp
-
-        out["CreationTime"] = (
-            capo_route53profiles.types.rfc3339_timestamp.serialize_json(
-                value["creation_time"]
-            )
-        )
-    if "modification_time" in value:
-        import capo_route53profiles.types.rfc3339_timestamp
-
-        out["ModificationTime"] = (
-            capo_route53profiles.types.rfc3339_timestamp.serialize_json(
-                value["modification_time"]
-            )
-        )
-    if "priority" in value:
-        out["Priority"] = value["priority"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProfileAssociation:
     out: ProfileAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

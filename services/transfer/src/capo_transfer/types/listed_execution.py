@@ -25,35 +25,6 @@ class ListedExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListedExecution) -> dict:
-    out: dict = {}
-    if "execution_id" in value:
-        out["ExecutionId"] = value["execution_id"]
-    if "initial_file_location" in value:
-        import capo_transfer.types.file_location
-
-        out["InitialFileLocation"] = (
-            capo_transfer.types.file_location.serialize_aws_json_1_1(
-                value["initial_file_location"]
-            )
-        )
-    if "service_metadata" in value:
-        import capo_transfer.types.service_metadata
-
-        out["ServiceMetadata"] = (
-            capo_transfer.types.service_metadata.serialize_aws_json_1_1(
-                value["service_metadata"]
-            )
-        )
-    if "status" in value:
-        import capo_transfer.types.execution_status
-
-        out["Status"] = capo_transfer.types.execution_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListedExecution:
     out: ListedExecution = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionId") is not None:

@@ -14,17 +14,6 @@ class AddJobFlowStepsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddJobFlowStepsOutput) -> dict:
-    out: dict = {}
-    if "step_ids" in value:
-        import capo_emr.types.step_ids_list
-
-        out["StepIds"] = capo_emr.types.step_ids_list.serialize_aws_json_1_1(
-            value["step_ids"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AddJobFlowStepsOutput:
     out: AddJobFlowStepsOutput = {}  # type: ignore[typeddict-item]
     if data.get("StepIds") is not None:

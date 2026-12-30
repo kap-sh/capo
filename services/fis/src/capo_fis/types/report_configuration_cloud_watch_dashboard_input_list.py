@@ -22,18 +22,3 @@ def serialize_json(value: ReportConfigurationCloudWatchDashboardInputList) -> li
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> ReportConfigurationCloudWatchDashboardInputList:
-    import capo_fis.types.report_configuration_cloud_watch_dashboard_input
-
-    out: ReportConfigurationCloudWatchDashboardInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_fis.types.report_configuration_cloud_watch_dashboard_input.deserialize_json(
-                item
-            )
-        )
-    return out

@@ -19,16 +19,3 @@ class GetChannelPolicyRequest(TypedDict, closed=True):
 def serialize_json(value: GetChannelPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetChannelPolicyRequest:
-    out: GetChannelPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelGroupName") is not None:
-        out["channel_group_name"] = data["ChannelGroupName"]
-    else:
-        out["channel_group_name"] = ""
-    if data.get("ChannelName") is not None:
-        out["channel_name"] = data["ChannelName"]
-    else:
-        out["channel_name"] = ""
-    return out

@@ -59,36 +59,3 @@ def serialize_json(value: AnonymousUserDashboardEmbeddingConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AnonymousUserDashboardEmbeddingConfiguration:
-    out: AnonymousUserDashboardEmbeddingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("InitialDashboardId") is not None:
-        out["initial_dashboard_id"] = data["InitialDashboardId"]
-    else:
-        out["initial_dashboard_id"] = ""
-    if data.get("EnabledFeatures") is not None:
-        import capo_quicksight.types.anonymous_user_dashboard_embedding_configuration_enabled_features
-
-        out["enabled_features"] = (
-            capo_quicksight.types.anonymous_user_dashboard_embedding_configuration_enabled_features.deserialize_json(
-                data["EnabledFeatures"]
-            )
-        )
-    if data.get("DisabledFeatures") is not None:
-        import capo_quicksight.types.anonymous_user_dashboard_embedding_configuration_disabled_features
-
-        out["disabled_features"] = (
-            capo_quicksight.types.anonymous_user_dashboard_embedding_configuration_disabled_features.deserialize_json(
-                data["DisabledFeatures"]
-            )
-        )
-    if data.get("FeatureConfigurations") is not None:
-        import capo_quicksight.types.anonymous_user_dashboard_feature_configurations
-
-        out["feature_configurations"] = (
-            capo_quicksight.types.anonymous_user_dashboard_feature_configurations.deserialize_json(
-                data["FeatureConfigurations"]
-            )
-        )
-    return out

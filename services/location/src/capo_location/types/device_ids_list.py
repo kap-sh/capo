@@ -11,7 +11,3 @@ DeviceIdsList: TypeAlias = list["capo_location.types.id.Id"]
 # --- restJson1 ser/de ---
 def serialize_json(value: DeviceIdsList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> DeviceIdsList:
-    return [item for item in data if item is not None]

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_network_security_manager.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_network_security_manager.types.description
     import capo_network_security_manager.types.idempotency_token
@@ -73,44 +71,5 @@ def serialize_json(value: CreateScopeInput) -> dict:
 
         out["tags"] = capo_network_security_manager.types.tag_map.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateScopeInput:
-    out: CreateScopeInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("scopeName") is not None:
-        out["scope_name"] = data["scopeName"]
-    else:
-        out["scope_name"] = ""
-    if data.get("scopeDescription") is not None:
-        out["scope_description"] = data["scopeDescription"]
-    if data.get("scopeConfiguration") is not None:
-        import capo_network_security_manager.types.scope_configuration
-
-        out["scope_configuration"] = (
-            capo_network_security_manager.types.scope_configuration.deserialize_json(
-                data["scopeConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateScopeInput.scope_configuration required")
-    if data.get("specializedScopeType") is not None:
-        import capo_network_security_manager.types.specialized_scope_type
-
-        out["specialized_scope_type"] = (
-            capo_network_security_manager.types.specialized_scope_type.deserialize_json(
-                data["specializedScopeType"]
-            )
-        )
-    if data.get("isPublished") is not None:
-        out["is_published"] = data["isPublished"]
-    if data.get("tags") is not None:
-        import capo_network_security_manager.types.tag_map
-
-        out["tags"] = capo_network_security_manager.types.tag_map.deserialize_json(
-            data["tags"]
         )
     return out

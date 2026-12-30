@@ -17,19 +17,6 @@ class ListGroupMembersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGroupMembersResponse) -> dict:
-    out: dict = {}
-    if "members" in value:
-        import capo_workmail.types.members
-
-        out["Members"] = capo_workmail.types.members.serialize_aws_json_1_1(
-            value["members"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListGroupMembersResponse:
     out: ListGroupMembersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Members") is not None:

@@ -26,17 +26,6 @@ class ProvisionedResource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProvisionedResource) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "identifier" in value:
-        out["identifier"] = value["identifier"]
-    if "provisioning_engine" in value:
-        out["provisioningEngine"] = value["provisioning_engine"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ProvisionedResource:
     out: ProvisionedResource = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

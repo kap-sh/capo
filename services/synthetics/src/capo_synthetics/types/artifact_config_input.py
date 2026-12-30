@@ -25,16 +25,3 @@ def serialize_json(value: ArtifactConfigInput) -> dict:
             value["s3_encryption"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ArtifactConfigInput:
-    out: ArtifactConfigInput = {}  # type: ignore[typeddict-item]
-    if data.get("S3Encryption") is not None:
-        import capo_synthetics.types.s3_encryption_config
-
-        out["s3_encryption"] = (
-            capo_synthetics.types.s3_encryption_config.deserialize_json(
-                data["S3Encryption"]
-            )
-        )
-    return out

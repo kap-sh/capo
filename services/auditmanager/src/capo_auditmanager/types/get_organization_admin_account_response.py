@@ -19,15 +19,6 @@ class GetOrganizationAdminAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOrganizationAdminAccountResponse) -> dict:
-    out: dict = {}
-    if "admin_account_id" in value:
-        out["adminAccountId"] = value["admin_account_id"]
-    if "organization_id" in value:
-        out["organizationId"] = value["organization_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetOrganizationAdminAccountResponse:
     out: GetOrganizationAdminAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("adminAccountId") is not None:

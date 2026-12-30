@@ -16,19 +16,6 @@ class DescribeChannelModeratedByAppInstanceUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeChannelModeratedByAppInstanceUserResponse) -> dict:
-    out: dict = {}
-    if "channel" in value:
-        import capo_chime_sdk_messaging.types.channel_moderated_by_app_instance_user_summary
-
-        out["Channel"] = (
-            capo_chime_sdk_messaging.types.channel_moderated_by_app_instance_user_summary.serialize_json(
-                value["channel"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeChannelModeratedByAppInstanceUserResponse:
     out: DescribeChannelModeratedByAppInstanceUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("Channel") is not None:

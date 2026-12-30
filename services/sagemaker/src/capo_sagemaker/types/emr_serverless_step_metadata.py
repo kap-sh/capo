@@ -27,19 +27,6 @@ class EMRServerlessStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EMRServerlessStepMetadata) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "job_run_id" in value:
-        out["JobRunId"] = value["job_run_id"]
-    if "job_run_name" in value:
-        out["JobRunName"] = value["job_run_name"]
-    if "log_file_path" in value:
-        out["LogFilePath"] = value["log_file_path"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EMRServerlessStepMetadata:
     out: EMRServerlessStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

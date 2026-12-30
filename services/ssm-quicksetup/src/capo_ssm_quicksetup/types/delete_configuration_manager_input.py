@@ -12,12 +12,3 @@ class DeleteConfigurationManagerInput(TypedDict, closed=True):
 def serialize_json(value: DeleteConfigurationManagerInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteConfigurationManagerInput:
-    out: DeleteConfigurationManagerInput = {}  # type: ignore[typeddict-item]
-    if data.get("ManagerArn") is not None:
-        out["manager_arn"] = data["ManagerArn"]
-    else:
-        out["manager_arn"] = ""
-    return out

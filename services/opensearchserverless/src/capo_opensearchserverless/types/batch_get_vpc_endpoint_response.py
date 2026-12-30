@@ -21,27 +21,6 @@ class BatchGetVpcEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetVpcEndpointResponse) -> dict:
-    out: dict = {}
-    if "vpc_endpoint_details" in value:
-        import capo_opensearchserverless.types.vpc_endpoint_details
-
-        out["vpcEndpointDetails"] = (
-            capo_opensearchserverless.types.vpc_endpoint_details.serialize_aws_json_1_0(
-                value["vpc_endpoint_details"]
-            )
-        )
-    if "vpc_endpoint_error_details" in value:
-        import capo_opensearchserverless.types.vpc_endpoint_error_details
-
-        out["vpcEndpointErrorDetails"] = (
-            capo_opensearchserverless.types.vpc_endpoint_error_details.serialize_aws_json_1_0(
-                value["vpc_endpoint_error_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchGetVpcEndpointResponse:
     out: BatchGetVpcEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("vpcEndpointDetails") is not None:

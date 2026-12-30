@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.field_level_encryption_profile_list
@@ -18,20 +18,6 @@ class ListFieldLevelEncryptionProfilesResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListFieldLevelEncryptionProfilesResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "field_level_encryption_profile_list" in value:
-        import capo_cloudfront.types.field_level_encryption_profile_list
-
-        capo_cloudfront.types.field_level_encryption_profile_list.serialize_xml(
-            value["field_level_encryption_profile_list"],
-            el,
-            "FieldLevelEncryptionProfileList",
-        )
-
-
 def deserialize_xml(el: Element) -> ListFieldLevelEncryptionProfilesResult:
     out: ListFieldLevelEncryptionProfilesResult = {}  # type: ignore[typeddict-item]
     child_field_level_encryption_profile_list = el.find(

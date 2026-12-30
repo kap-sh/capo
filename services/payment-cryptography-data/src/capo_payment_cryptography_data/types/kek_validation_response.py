@@ -20,15 +20,6 @@ def serialize_json(value: KekValidationResponse) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KekValidationResponse:
-    out: KekValidationResponse = {}  # type: ignore[typeddict-item]
-    if data.get("RandomKeySend") is not None:
-        out["random_key_send"] = data["RandomKeySend"]
-    else:
-        out["random_key_send"] = ""
-    return out
-
-
 def redact_sensitive(value: KekValidationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "random_key_send" in value:

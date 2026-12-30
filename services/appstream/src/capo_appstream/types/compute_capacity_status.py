@@ -34,33 +34,6 @@ class ComputeCapacityStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComputeCapacityStatus) -> dict:
-    out: dict = {}
-    if "desired" in value:
-        out["Desired"] = value["desired"]
-    if "running" in value:
-        out["Running"] = value["running"]
-    if "in_use" in value:
-        out["InUse"] = value["in_use"]
-    if "available" in value:
-        out["Available"] = value["available"]
-    if "desired_user_sessions" in value:
-        out["DesiredUserSessions"] = value["desired_user_sessions"]
-    if "available_user_sessions" in value:
-        out["AvailableUserSessions"] = value["available_user_sessions"]
-    if "active_user_sessions" in value:
-        out["ActiveUserSessions"] = value["active_user_sessions"]
-    if "actual_user_sessions" in value:
-        out["ActualUserSessions"] = value["actual_user_sessions"]
-    if "draining" in value:
-        out["Draining"] = value["draining"]
-    if "drain_mode_active_user_sessions" in value:
-        out["DrainModeActiveUserSessions"] = value["drain_mode_active_user_sessions"]
-    if "drain_mode_unused_user_sessions" in value:
-        out["DrainModeUnusedUserSessions"] = value["drain_mode_unused_user_sessions"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ComputeCapacityStatus:
     out: ComputeCapacityStatus = {}  # type: ignore[typeddict-item]
     if data.get("Desired") is not None:
@@ -89,33 +62,6 @@ def deserialize_aws_json_1_1(data: dict) -> ComputeCapacityStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ComputeCapacityStatus) -> dict:
-    out: dict = {}
-    if "desired" in value:
-        out["Desired"] = value["desired"]
-    if "running" in value:
-        out["Running"] = value["running"]
-    if "in_use" in value:
-        out["InUse"] = value["in_use"]
-    if "available" in value:
-        out["Available"] = value["available"]
-    if "desired_user_sessions" in value:
-        out["DesiredUserSessions"] = value["desired_user_sessions"]
-    if "available_user_sessions" in value:
-        out["AvailableUserSessions"] = value["available_user_sessions"]
-    if "active_user_sessions" in value:
-        out["ActiveUserSessions"] = value["active_user_sessions"]
-    if "actual_user_sessions" in value:
-        out["ActualUserSessions"] = value["actual_user_sessions"]
-    if "draining" in value:
-        out["Draining"] = value["draining"]
-    if "drain_mode_active_user_sessions" in value:
-        out["DrainModeActiveUserSessions"] = value["drain_mode_active_user_sessions"]
-    if "drain_mode_unused_user_sessions" in value:
-        out["DrainModeUnusedUserSessions"] = value["drain_mode_unused_user_sessions"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ComputeCapacityStatus:
     out: ComputeCapacityStatus = {}  # type: ignore[typeddict-item]
     if data.get("Desired") is not None:

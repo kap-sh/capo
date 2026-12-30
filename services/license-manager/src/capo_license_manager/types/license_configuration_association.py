@@ -24,33 +24,6 @@ class LicenseConfigurationAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LicenseConfigurationAssociation) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "resource_type" in value:
-        import capo_license_manager.types.resource_type
-
-        out["ResourceType"] = (
-            capo_license_manager.types.resource_type.serialize_aws_json_1_1(
-                value["resource_type"]
-            )
-        )
-    if "resource_owner_id" in value:
-        out["ResourceOwnerId"] = value["resource_owner_id"]
-    if "association_time" in value:
-        import capo_license_manager.types.date_time
-
-        out["AssociationTime"] = (
-            capo_license_manager.types.date_time.serialize_aws_json_1_1(
-                value["association_time"]
-            )
-        )
-    if "ami_association_scope" in value:
-        out["AmiAssociationScope"] = value["ami_association_scope"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LicenseConfigurationAssociation:
     out: LicenseConfigurationAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

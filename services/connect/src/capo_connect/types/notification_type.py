@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#NotificationType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 NotificationType: TypeAlias = Literal[
     "WIDGET_VIEW",
@@ -11,7 +11,3 @@ NotificationType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: NotificationType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> NotificationType:
-    return cast(NotificationType, data)

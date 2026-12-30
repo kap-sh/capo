@@ -37,42 +37,6 @@ class CoinbaseCdpConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoinbaseCdpConfigurationOutput) -> dict:
-    out: dict = {}
-    out["apiKeyId"] = value["api_key_id"]
-    import capo_bedrock_agentcore_control.types.secret
-
-    out["apiKeySecretArn"] = capo_bedrock_agentcore_control.types.secret.serialize_json(
-        value["api_key_secret_arn"]
-    )
-    if "api_key_secret_json_key" in value:
-        out["apiKeySecretJsonKey"] = value["api_key_secret_json_key"]
-    if "api_key_secret_source" in value:
-        import capo_bedrock_agentcore_control.types.secret_source_type
-
-        out["apiKeySecretSource"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.serialize_json(
-                value["api_key_secret_source"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types.secret
-
-    out["walletSecretArn"] = capo_bedrock_agentcore_control.types.secret.serialize_json(
-        value["wallet_secret_arn"]
-    )
-    if "wallet_secret_json_key" in value:
-        out["walletSecretJsonKey"] = value["wallet_secret_json_key"]
-    if "wallet_secret_source" in value:
-        import capo_bedrock_agentcore_control.types.secret_source_type
-
-        out["walletSecretSource"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.serialize_json(
-                value["wallet_secret_source"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CoinbaseCdpConfigurationOutput:
     out: CoinbaseCdpConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("apiKeyId") is not None:

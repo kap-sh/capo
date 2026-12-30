@@ -40,49 +40,6 @@ class FargateProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FargateProfile) -> dict:
-    out: dict = {}
-    if "fargate_profile_name" in value:
-        out["fargateProfileName"] = value["fargate_profile_name"]
-    if "fargate_profile_arn" in value:
-        out["fargateProfileArn"] = value["fargate_profile_arn"]
-    if "cluster_name" in value:
-        out["clusterName"] = value["cluster_name"]
-    if "created_at" in value:
-        import capo_eks.types.timestamp
-
-        out["createdAt"] = capo_eks.types.timestamp.serialize_json(value["created_at"])
-    if "pod_execution_role_arn" in value:
-        out["podExecutionRoleArn"] = value["pod_execution_role_arn"]
-    if "subnets" in value:
-        import capo_eks.types.string_list
-
-        out["subnets"] = capo_eks.types.string_list.serialize_json(value["subnets"])
-    if "selectors" in value:
-        import capo_eks.types.fargate_profile_selectors
-
-        out["selectors"] = capo_eks.types.fargate_profile_selectors.serialize_json(
-            value["selectors"]
-        )
-    if "status" in value:
-        import capo_eks.types.fargate_profile_status
-
-        out["status"] = capo_eks.types.fargate_profile_status.serialize_json(
-            value["status"]
-        )
-    if "tags" in value:
-        import capo_eks.types.tag_map
-
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
-    if "health" in value:
-        import capo_eks.types.fargate_profile_health
-
-        out["health"] = capo_eks.types.fargate_profile_health.serialize_json(
-            value["health"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FargateProfile:
     out: FargateProfile = {}  # type: ignore[typeddict-item]
     if data.get("fargateProfileName") is not None:

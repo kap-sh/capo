@@ -21,21 +21,6 @@ class CrossPillarBenefit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossPillarBenefit) -> dict:
-    out: dict = {}
-    import capo_wellarchitected.types.pillar
-
-    out["pillar"] = capo_wellarchitected.types.pillar.serialize_json(value["pillar"])
-    out["title"] = value["title"]
-    out["description"] = value["description"]
-    import capo_wellarchitected.types.impact_category
-
-    out["impact"] = capo_wellarchitected.types.impact_category.serialize_json(
-        value["impact"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CrossPillarBenefit:
     out: CrossPillarBenefit = {}  # type: ignore[typeddict-item]
     if data.get("pillar") is not None:

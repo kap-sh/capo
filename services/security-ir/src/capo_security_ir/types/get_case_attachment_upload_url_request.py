@@ -31,25 +31,6 @@ def serialize_json(value: GetCaseAttachmentUploadUrlRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetCaseAttachmentUploadUrlRequest:
-    out: GetCaseAttachmentUploadUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    else:
-        out["case_id"] = ""
-    if data.get("fileName") is not None:
-        out["file_name"] = data["fileName"]
-    else:
-        out["file_name"] = ""
-    if data.get("contentLength") is not None:
-        out["content_length"] = data["contentLength"]
-    else:
-        out["content_length"] = 0
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: GetCaseAttachmentUploadUrlRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_name" in value:

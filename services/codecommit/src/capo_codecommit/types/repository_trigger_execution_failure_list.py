@@ -11,19 +11,6 @@ RepositoryTriggerExecutionFailureList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryTriggerExecutionFailureList) -> list:
-    import capo_codecommit.types.repository_trigger_execution_failure
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_codecommit.types.repository_trigger_execution_failure.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> RepositoryTriggerExecutionFailureList:
     import capo_codecommit.types.repository_trigger_execution_failure
 

@@ -28,59 +28,6 @@ class DescribeCacheOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCacheOutput) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    if "disk_ids" in value:
-        import capo_storage_gateway.types.disk_ids
-
-        out["DiskIds"] = capo_storage_gateway.types.disk_ids.serialize_aws_json_1_1(
-            value["disk_ids"]
-        )
-    out["CacheAllocatedInBytes"] = value.get("cache_allocated_in_bytes", 0)
-    out["CacheUsedPercentage"] = (
-        "NaN"
-        if value.get("cache_used_percentage", 0)
-        != value.get("cache_used_percentage", 0)
-        else "Infinity"
-        if value.get("cache_used_percentage", 0) == float("inf")
-        else "-Infinity"
-        if value.get("cache_used_percentage", 0) == float("-inf")
-        else value.get("cache_used_percentage", 0)
-    )
-    out["CacheDirtyPercentage"] = (
-        "NaN"
-        if value.get("cache_dirty_percentage", 0)
-        != value.get("cache_dirty_percentage", 0)
-        else "Infinity"
-        if value.get("cache_dirty_percentage", 0) == float("inf")
-        else "-Infinity"
-        if value.get("cache_dirty_percentage", 0) == float("-inf")
-        else value.get("cache_dirty_percentage", 0)
-    )
-    out["CacheHitPercentage"] = (
-        "NaN"
-        if value.get("cache_hit_percentage", 0) != value.get("cache_hit_percentage", 0)
-        else "Infinity"
-        if value.get("cache_hit_percentage", 0) == float("inf")
-        else "-Infinity"
-        if value.get("cache_hit_percentage", 0) == float("-inf")
-        else value.get("cache_hit_percentage", 0)
-    )
-    out["CacheMissPercentage"] = (
-        "NaN"
-        if value.get("cache_miss_percentage", 0)
-        != value.get("cache_miss_percentage", 0)
-        else "Infinity"
-        if value.get("cache_miss_percentage", 0) == float("inf")
-        else "-Infinity"
-        if value.get("cache_miss_percentage", 0) == float("-inf")
-        else value.get("cache_miss_percentage", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeCacheOutput:
     out: DescribeCacheOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:

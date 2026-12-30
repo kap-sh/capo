@@ -10,9 +10,5 @@ ResourceAccessType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceAccessType) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> ResourceAccessType:
     return cast(ResourceAccessType, data)

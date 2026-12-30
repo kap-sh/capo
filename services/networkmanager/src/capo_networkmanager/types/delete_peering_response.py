@@ -14,17 +14,6 @@ class DeletePeeringResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePeeringResponse) -> dict:
-    out: dict = {}
-    if "peering" in value:
-        import capo_networkmanager.types.peering
-
-        out["Peering"] = capo_networkmanager.types.peering.serialize_json(
-            value["peering"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeletePeeringResponse:
     out: DeletePeeringResponse = {}  # type: ignore[typeddict-item]
     if data.get("Peering") is not None:

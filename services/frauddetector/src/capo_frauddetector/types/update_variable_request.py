@@ -30,18 +30,3 @@ def serialize_aws_json_1_1(value: UpdateVariableRequest) -> dict:
     if "variable_type" in value:
         out["variableType"] = value["variable_type"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateVariableRequest:
-    out: UpdateVariableRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("defaultValue") is not None:
-        out["default_value"] = data["defaultValue"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("variableType") is not None:
-        out["variable_type"] = data["variableType"]
-    return out

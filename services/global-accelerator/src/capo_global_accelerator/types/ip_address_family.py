@@ -9,9 +9,5 @@ IpAddressFamily: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IpAddressFamily) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> IpAddressFamily:
     return cast(IpAddressFamily, data)

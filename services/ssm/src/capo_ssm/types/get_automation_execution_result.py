@@ -16,19 +16,6 @@ class GetAutomationExecutionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAutomationExecutionResult) -> dict:
-    out: dict = {}
-    if "automation_execution" in value:
-        import capo_ssm.types.automation_execution
-
-        out["AutomationExecution"] = (
-            capo_ssm.types.automation_execution.serialize_aws_json_1_1(
-                value["automation_execution"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAutomationExecutionResult:
     out: GetAutomationExecutionResult = {}  # type: ignore[typeddict-item]
     if data.get("AutomationExecution") is not None:

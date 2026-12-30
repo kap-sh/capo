@@ -42,35 +42,6 @@ class IdentityCenterOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityCenterOptions) -> dict:
-    out: dict = {}
-    if "enabled_api_access" in value:
-        out["EnabledAPIAccess"] = value["enabled_api_access"]
-    if "identity_center_instance_arn" in value:
-        out["IdentityCenterInstanceARN"] = value["identity_center_instance_arn"]
-    if "identity_center_instance_region" in value:
-        out["IdentityCenterInstanceRegion"] = value["identity_center_instance_region"]
-    if "subject_key" in value:
-        import capo_opensearch.types.subject_key_id_c_option
-
-        out["SubjectKey"] = (
-            capo_opensearch.types.subject_key_id_c_option.serialize_json(
-                value["subject_key"]
-            )
-        )
-    if "roles_key" in value:
-        import capo_opensearch.types.roles_key_id_c_option
-
-        out["RolesKey"] = capo_opensearch.types.roles_key_id_c_option.serialize_json(
-            value["roles_key"]
-        )
-    if "identity_center_application_arn" in value:
-        out["IdentityCenterApplicationARN"] = value["identity_center_application_arn"]
-    if "identity_store_id" in value:
-        out["IdentityStoreId"] = value["identity_store_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> IdentityCenterOptions:
     out: IdentityCenterOptions = {}  # type: ignore[typeddict-item]
     if data.get("EnabledAPIAccess") is not None:

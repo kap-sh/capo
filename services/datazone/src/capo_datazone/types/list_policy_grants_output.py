@@ -17,18 +17,6 @@ class ListPolicyGrantsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPolicyGrantsOutput) -> dict:
-    out: dict = {}
-    import capo_datazone.types.policy_grant_list
-
-    out["grantList"] = capo_datazone.types.policy_grant_list.serialize_json(
-        value["grant_list"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPolicyGrantsOutput:
     out: ListPolicyGrantsOutput = {}  # type: ignore[typeddict-item]
     if data.get("grantList") is not None:

@@ -25,30 +25,6 @@ class ListServicesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServicesOutput) -> dict:
-    out: dict = {}
-    import capo_application_signals.types._prelude.timestamp
-
-    out["StartTime"] = capo_application_signals.types._prelude.timestamp.serialize_json(
-        value["start_time"]
-    )
-    import capo_application_signals.types._prelude.timestamp
-
-    out["EndTime"] = capo_application_signals.types._prelude.timestamp.serialize_json(
-        value["end_time"]
-    )
-    import capo_application_signals.types.service_summaries
-
-    out["ServiceSummaries"] = (
-        capo_application_signals.types.service_summaries.serialize_json(
-            value["service_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListServicesOutput:
     out: ListServicesOutput = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:

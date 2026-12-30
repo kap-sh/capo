@@ -37,49 +37,6 @@ class NetworkInterface(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkInterface) -> dict:
-    out: dict = {}
-    if "network_interface_id" in value:
-        out["networkInterfaceId"] = value["network_interface_id"]
-    if "subnet_id" in value:
-        out["subnetId"] = value["subnet_id"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "private_dns_name" in value:
-        out["privateDnsName"] = value["private_dns_name"]
-    if "private_ip_address" in value:
-        out["privateIpAddress"] = value["private_ip_address"]
-    if "private_ip_addresses" in value:
-        import capo_inspector.types.private_ip_addresses
-
-        out["privateIpAddresses"] = (
-            capo_inspector.types.private_ip_addresses.serialize_aws_json_1_1(
-                value["private_ip_addresses"]
-            )
-        )
-    if "public_dns_name" in value:
-        out["publicDnsName"] = value["public_dns_name"]
-    if "public_ip" in value:
-        out["publicIp"] = value["public_ip"]
-    if "ipv6_addresses" in value:
-        import capo_inspector.types.ipv6_addresses
-
-        out["ipv6Addresses"] = (
-            capo_inspector.types.ipv6_addresses.serialize_aws_json_1_1(
-                value["ipv6_addresses"]
-            )
-        )
-    if "security_groups" in value:
-        import capo_inspector.types.security_groups
-
-        out["securityGroups"] = (
-            capo_inspector.types.security_groups.serialize_aws_json_1_1(
-                value["security_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("networkInterfaceId") is not None:

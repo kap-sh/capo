@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_accessanalyzer.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_accessanalyzer.types.cloud_trail_details
     import capo_accessanalyzer.types.policy_generation_details
@@ -44,31 +42,4 @@ def serialize_json(value: StartPolicyGenerationRequest) -> dict:
         )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartPolicyGenerationRequest:
-    out: StartPolicyGenerationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyGenerationDetails") is not None:
-        import capo_accessanalyzer.types.policy_generation_details
-
-        out["policy_generation_details"] = (
-            capo_accessanalyzer.types.policy_generation_details.deserialize_json(
-                data["policyGenerationDetails"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartPolicyGenerationRequest.policy_generation_details required"
-        )
-    if data.get("cloudTrailDetails") is not None:
-        import capo_accessanalyzer.types.cloud_trail_details
-
-        out["cloud_trail_details"] = (
-            capo_accessanalyzer.types.cloud_trail_details.deserialize_json(
-                data["cloudTrailDetails"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

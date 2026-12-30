@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#InitiateAs``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 InitiateAs: TypeAlias = Literal[
     "CONNECTED_TO_USER",
@@ -11,7 +11,3 @@ InitiateAs: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: InitiateAs) -> str:
     return value
-
-
-def deserialize_json(data: str) -> InitiateAs:
-    return cast(InitiateAs, data)

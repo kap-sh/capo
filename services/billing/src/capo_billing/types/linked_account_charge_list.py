@@ -11,17 +11,6 @@ LinkedAccountChargeList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LinkedAccountChargeList) -> list:
-    import capo_billing.types.linked_account_charge
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_billing.types.linked_account_charge.serialize_aws_json_1_0(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> LinkedAccountChargeList:
     import capo_billing.types.linked_account_charge
 

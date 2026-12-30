@@ -47,43 +47,6 @@ class DetectMitigationActionExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectMitigationActionExecution) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "violation_id" in value:
-        out["violationId"] = value["violation_id"]
-    if "action_name" in value:
-        out["actionName"] = value["action_name"]
-    if "thing_name" in value:
-        out["thingName"] = value["thing_name"]
-    if "execution_start_date" in value:
-        import capo_iot.types.timestamp
-
-        out["executionStartDate"] = capo_iot.types.timestamp.serialize_json(
-            value["execution_start_date"]
-        )
-    if "execution_end_date" in value:
-        import capo_iot.types.timestamp
-
-        out["executionEndDate"] = capo_iot.types.timestamp.serialize_json(
-            value["execution_end_date"]
-        )
-    if "status" in value:
-        import capo_iot.types.detect_mitigation_action_execution_status
-
-        out["status"] = (
-            capo_iot.types.detect_mitigation_action_execution_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> DetectMitigationActionExecution:
     out: DetectMitigationActionExecution = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

@@ -16,15 +16,6 @@ class RunFleetAdvisorLsaAnalysisResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunFleetAdvisorLsaAnalysisResponse) -> dict:
-    out: dict = {}
-    if "lsa_analysis_id" in value:
-        out["LsaAnalysisId"] = value["lsa_analysis_id"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RunFleetAdvisorLsaAnalysisResponse:
     out: RunFleetAdvisorLsaAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("LsaAnalysisId") is not None:

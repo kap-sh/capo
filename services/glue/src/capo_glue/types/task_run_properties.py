@@ -34,49 +34,6 @@ class TaskRunProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskRunProperties) -> dict:
-    out: dict = {}
-    if "task_type" in value:
-        import capo_glue.types.task_type
-
-        out["TaskType"] = capo_glue.types.task_type.serialize_aws_json_1_1(
-            value["task_type"]
-        )
-    if "import_labels_task_run_properties" in value:
-        import capo_glue.types.import_labels_task_run_properties
-
-        out["ImportLabelsTaskRunProperties"] = (
-            capo_glue.types.import_labels_task_run_properties.serialize_aws_json_1_1(
-                value["import_labels_task_run_properties"]
-            )
-        )
-    if "export_labels_task_run_properties" in value:
-        import capo_glue.types.export_labels_task_run_properties
-
-        out["ExportLabelsTaskRunProperties"] = (
-            capo_glue.types.export_labels_task_run_properties.serialize_aws_json_1_1(
-                value["export_labels_task_run_properties"]
-            )
-        )
-    if "labeling_set_generation_task_run_properties" in value:
-        import capo_glue.types.labeling_set_generation_task_run_properties
-
-        out["LabelingSetGenerationTaskRunProperties"] = (
-            capo_glue.types.labeling_set_generation_task_run_properties.serialize_aws_json_1_1(
-                value["labeling_set_generation_task_run_properties"]
-            )
-        )
-    if "find_matches_task_run_properties" in value:
-        import capo_glue.types.find_matches_task_run_properties
-
-        out["FindMatchesTaskRunProperties"] = (
-            capo_glue.types.find_matches_task_run_properties.serialize_aws_json_1_1(
-                value["find_matches_task_run_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TaskRunProperties:
     out: TaskRunProperties = {}  # type: ignore[typeddict-item]
     if data.get("TaskType") is not None:

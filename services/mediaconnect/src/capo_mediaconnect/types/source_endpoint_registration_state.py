@@ -11,9 +11,5 @@ SourceEndpointRegistrationState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceEndpointRegistrationState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SourceEndpointRegistrationState:
     return cast(SourceEndpointRegistrationState, data)

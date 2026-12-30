@@ -48,34 +48,3 @@ def serialize_json(value: CreateLinkInput) -> dict:
             value["link_configuration"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateLinkInput:
-    out: CreateLinkInput = {}  # type: ignore[typeddict-item]
-    if data.get("LabelTemplate") is not None:
-        out["label_template"] = data["LabelTemplate"]
-    else:
-        out["label_template"] = ""
-    if data.get("ResourceTypes") is not None:
-        import capo_oam.types.resource_types_input
-
-        out["resource_types"] = capo_oam.types.resource_types_input.deserialize_json(
-            data["ResourceTypes"]
-        )
-    else:
-        out["resource_types"] = []
-    if data.get("SinkIdentifier") is not None:
-        out["sink_identifier"] = data["SinkIdentifier"]
-    else:
-        out["sink_identifier"] = ""
-    if data.get("Tags") is not None:
-        import capo_oam.types.tag_map_input
-
-        out["tags"] = capo_oam.types.tag_map_input.deserialize_json(data["Tags"])
-    if data.get("LinkConfiguration") is not None:
-        import capo_oam.types.link_configuration
-
-        out["link_configuration"] = capo_oam.types.link_configuration.deserialize_json(
-            data["LinkConfiguration"]
-        )
-    return out

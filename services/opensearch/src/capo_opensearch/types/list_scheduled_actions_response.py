@@ -19,21 +19,6 @@ class ListScheduledActionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListScheduledActionsResponse) -> dict:
-    out: dict = {}
-    if "scheduled_actions" in value:
-        import capo_opensearch.types.scheduled_actions_list
-
-        out["ScheduledActions"] = (
-            capo_opensearch.types.scheduled_actions_list.serialize_json(
-                value["scheduled_actions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListScheduledActionsResponse:
     out: ListScheduledActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScheduledActions") is not None:

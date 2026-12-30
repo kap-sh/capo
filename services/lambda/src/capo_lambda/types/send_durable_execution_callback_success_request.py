@@ -30,21 +30,6 @@ def serialize_json(value: SendDurableExecutionCallbackSuccessRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SendDurableExecutionCallbackSuccessRequest:
-    out: SendDurableExecutionCallbackSuccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CallbackId") is not None:
-        out["callback_id"] = data["CallbackId"]
-    else:
-        out["callback_id"] = ""
-    if data.get("Result") is not None:
-        import capo_lambda.types.binary_operation_payload
-
-        out["result"] = capo_lambda.types.binary_operation_payload.deserialize_json(
-            data["Result"]
-        )
-    return out
-
-
 def redact_sensitive(
     value: SendDurableExecutionCallbackSuccessRequest,
 ) -> dict[str, Any]:

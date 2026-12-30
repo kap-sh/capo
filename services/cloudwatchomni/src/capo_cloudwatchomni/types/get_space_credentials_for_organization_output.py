@@ -16,16 +16,6 @@ class GetSpaceCredentialsForOrganizationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetSpaceCredentialsForOrganizationOutput) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.aws_credentials
-
-    out["credentials"] = capo_cloudwatchomni.types.aws_credentials.serialize_cbor(
-        value["credentials"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetSpaceCredentialsForOrganizationOutput:
     out: GetSpaceCredentialsForOrganizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("credentials") is not None:

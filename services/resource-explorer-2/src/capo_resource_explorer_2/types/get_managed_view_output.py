@@ -14,17 +14,6 @@ class GetManagedViewOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetManagedViewOutput) -> dict:
-    out: dict = {}
-    if "managed_view" in value:
-        import capo_resource_explorer_2.types.managed_view
-
-        out["ManagedView"] = capo_resource_explorer_2.types.managed_view.serialize_json(
-            value["managed_view"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetManagedViewOutput:
     out: GetManagedViewOutput = {}  # type: ignore[typeddict-item]
     if data.get("ManagedView") is not None:

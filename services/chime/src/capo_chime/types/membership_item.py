@@ -28,16 +28,3 @@ def serialize_json(value: MembershipItem) -> dict:
             value["role"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> MembershipItem:
-    out: MembershipItem = {}  # type: ignore[typeddict-item]
-    if data.get("MemberId") is not None:
-        out["member_id"] = data["MemberId"]
-    if data.get("Role") is not None:
-        import capo_chime.types.room_membership_role
-
-        out["role"] = capo_chime.types.room_membership_role.deserialize_json(
-            data["Role"]
-        )
-    return out

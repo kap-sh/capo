@@ -19,19 +19,6 @@ class ListStreamsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListStreamsOutput) -> dict:
-    out: dict = {}
-    if "streams" in value:
-        import capo_keyspacesstreams.types.stream_list
-
-        out["streams"] = capo_keyspacesstreams.types.stream_list.serialize_aws_json_1_0(
-            value["streams"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListStreamsOutput:
     out: ListStreamsOutput = {}  # type: ignore[typeddict-item]
     if data.get("streams") is not None:

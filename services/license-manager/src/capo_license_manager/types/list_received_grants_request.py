@@ -42,28 +42,3 @@ def serialize_aws_json_1_1(value: ListReceivedGrantsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListReceivedGrantsRequest:
-    out: ListReceivedGrantsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GrantArns") is not None:
-        import capo_license_manager.types.arn_list
-
-        out["grant_arns"] = (
-            capo_license_manager.types.arn_list.deserialize_aws_json_1_1(
-                data["GrantArns"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_license_manager.types.filter_list
-
-        out["filters"] = (
-            capo_license_manager.types.filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

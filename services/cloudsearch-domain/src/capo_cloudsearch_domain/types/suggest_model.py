@@ -20,20 +20,6 @@ class SuggestModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuggestModel) -> dict:
-    out: dict = {}
-    if "query" in value:
-        out["query"] = value["query"]
-    out["found"] = value.get("found", 0)
-    if "suggestions" in value:
-        import capo_cloudsearch_domain.types.suggestions
-
-        out["suggestions"] = capo_cloudsearch_domain.types.suggestions.serialize_json(
-            value["suggestions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SuggestModel:
     out: SuggestModel = {}  # type: ignore[typeddict-item]
     if data.get("query") is not None:

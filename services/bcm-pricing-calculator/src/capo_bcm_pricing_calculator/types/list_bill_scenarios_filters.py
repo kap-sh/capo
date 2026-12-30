@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: ListBillScenariosFilters) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> ListBillScenariosFilters:
-    import capo_bcm_pricing_calculator.types.list_bill_scenarios_filter
-
-    out: ListBillScenariosFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bcm_pricing_calculator.types.list_bill_scenarios_filter.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

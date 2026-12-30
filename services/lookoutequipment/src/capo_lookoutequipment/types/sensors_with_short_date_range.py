@@ -14,12 +14,6 @@ class SensorsWithShortDateRange(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SensorsWithShortDateRange) -> dict:
-    out: dict = {}
-    out["AffectedSensorCount"] = value["affected_sensor_count"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SensorsWithShortDateRange:
     out: SensorsWithShortDateRange = {}  # type: ignore[typeddict-item]
     if data.get("AffectedSensorCount") is not None:

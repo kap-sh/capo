@@ -64,55 +64,6 @@ def serialize_aws_json_1_0(value: TestEnvPreferenceInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TestEnvPreferenceInput:
-    out: TestEnvPreferenceInput = {}  # type: ignore[typeddict-item]
-    if data.get("BuyerDomain") is not None:
-        import capo_invoicing.types.buyer_domain
-
-        out["buyer_domain"] = (
-            capo_invoicing.types.buyer_domain.deserialize_aws_json_1_0(
-                data["BuyerDomain"]
-            )
-        )
-    else:
-        import typing
-
-        out["buyer_domain"] = typing.cast(
-            "capo_invoicing.types.buyer_domain.BuyerDomain", ""
-        )
-    if data.get("BuyerIdentifier") is not None:
-        out["buyer_identifier"] = data["BuyerIdentifier"]
-    else:
-        out["buyer_identifier"] = ""
-    if data.get("SupplierDomain") is not None:
-        import capo_invoicing.types.supplier_domain
-
-        out["supplier_domain"] = (
-            capo_invoicing.types.supplier_domain.deserialize_aws_json_1_0(
-                data["SupplierDomain"]
-            )
-        )
-    else:
-        import typing
-
-        out["supplier_domain"] = typing.cast(
-            "capo_invoicing.types.supplier_domain.SupplierDomain", ""
-        )
-    if data.get("SupplierIdentifier") is not None:
-        out["supplier_identifier"] = data["SupplierIdentifier"]
-    else:
-        out["supplier_identifier"] = ""
-    if data.get("ProcurementPortalSharedSecret") is not None:
-        out["procurement_portal_shared_secret"] = data["ProcurementPortalSharedSecret"]
-    if data.get("ProcurementPortalInstanceEndpoint") is not None:
-        out["procurement_portal_instance_endpoint"] = data[
-            "ProcurementPortalInstanceEndpoint"
-        ]
-    if data.get("EinvoiceDeliveryEmail") is not None:
-        out["einvoice_delivery_email"] = data["EinvoiceDeliveryEmail"]
-    return out
-
-
 def redact_sensitive(value: TestEnvPreferenceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "einvoice_delivery_email" in value:

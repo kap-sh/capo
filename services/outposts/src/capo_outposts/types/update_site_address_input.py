@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_outposts.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_outposts.types.address
     import capo_outposts.types.address_type
@@ -32,33 +30,6 @@ def serialize_json(value: UpdateSiteAddressInput) -> dict:
     import capo_outposts.types.address
 
     out["Address"] = capo_outposts.types.address.serialize_json(value["address"])
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateSiteAddressInput:
-    out: UpdateSiteAddressInput = {}  # type: ignore[typeddict-item]
-    if data.get("SiteId") is not None:
-        out["site_id"] = data["SiteId"]
-    else:
-        out["site_id"] = ""
-    if data.get("AddressType") is not None:
-        import capo_outposts.types.address_type
-
-        out["address_type"] = capo_outposts.types.address_type.deserialize_json(
-            data["AddressType"]
-        )
-    else:
-        import typing
-
-        out["address_type"] = typing.cast(
-            "capo_outposts.types.address_type.AddressType", ""
-        )
-    if data.get("Address") is not None:
-        import capo_outposts.types.address
-
-        out["address"] = capo_outposts.types.address.deserialize_json(data["Address"])
-    else:
-        raise DeserializationError("UpdateSiteAddressInput.address required")
     return out
 
 

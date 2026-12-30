@@ -21,27 +21,6 @@ class CertificateMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CertificateMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "default_certificate_for_new_launches" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DefaultCertificateForNewLaunches",
-                str(value["default_certificate_for_new_launches"]),
-            )
-        )
-    if "certificates" in value:
-        import capo_rds.types.certificate_list
-
-        capo_rds.types.certificate_list.serialize_query(
-            value["certificates"], pairs, f"{key_prefix}Certificates"
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> CertificateMessage:
     out: CertificateMessage = {}  # type: ignore[typeddict-item]
     child_default_certificate_for_new_launches = el.find(

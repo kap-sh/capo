@@ -16,15 +16,6 @@ class CreateLicenseConversionTaskForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: CreateLicenseConversionTaskForResourceResponse,
-) -> dict:
-    out: dict = {}
-    if "license_conversion_task_id" in value:
-        out["LicenseConversionTaskId"] = value["license_conversion_task_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> CreateLicenseConversionTaskForResourceResponse:

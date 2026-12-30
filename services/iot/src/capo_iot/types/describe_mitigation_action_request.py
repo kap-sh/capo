@@ -17,12 +17,3 @@ class DescribeMitigationActionRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeMitigationActionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeMitigationActionRequest:
-    out: DescribeMitigationActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("actionName") is not None:
-        out["action_name"] = data["actionName"]
-    else:
-        out["action_name"] = ""
-    return out

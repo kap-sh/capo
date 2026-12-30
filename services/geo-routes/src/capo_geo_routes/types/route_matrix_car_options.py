@@ -49,23 +49,6 @@ def serialize_json(value: RouteMatrixCarOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RouteMatrixCarOptions:
-    out: RouteMatrixCarOptions = {}  # type: ignore[typeddict-item]
-    if data.get("LicensePlate") is not None:
-        import capo_geo_routes.types.route_matrix_vehicle_license_plate
-
-        out["license_plate"] = (
-            capo_geo_routes.types.route_matrix_vehicle_license_plate.deserialize_json(
-                data["LicensePlate"]
-            )
-        )
-    if data.get("MaxSpeed") is not None:
-        out["max_speed"] = float(data["MaxSpeed"])
-    if data.get("Occupancy") is not None:
-        out["occupancy"] = data["Occupancy"]
-    return out
-
-
 def redact_sensitive(value: RouteMatrixCarOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "license_plate" in value:

@@ -23,21 +23,6 @@ class UpgradeRequiredException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpgradeRequiredException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    import capo_appconfigcloudextension.types.upgrade_required_reason
-
-    out["reason"] = (
-        capo_appconfigcloudextension.types.upgrade_required_reason.serialize_aws_json_1_1(
-            value["reason"]
-        )
-    )
-    out["extension"] = value["extension"]
-    out["version"] = value["version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpgradeRequiredException_:
     out: UpgradeRequiredException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

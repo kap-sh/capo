@@ -42,35 +42,6 @@ def serialize_aws_json_1_1(value: CreateDatasetGroupRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateDatasetGroupRequest:
-    out: CreateDatasetGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatasetGroupName") is not None:
-        out["dataset_group_name"] = data["DatasetGroupName"]
-    else:
-        out["dataset_group_name"] = ""
-    if data.get("Domain") is not None:
-        import capo_forecast.types.domain
-
-        out["domain"] = capo_forecast.types.domain.deserialize_aws_json_1_1(
-            data["Domain"]
-        )
-    else:
-        import typing
-
-        out["domain"] = typing.cast("capo_forecast.types.domain.Domain", "")
-    if data.get("DatasetArns") is not None:
-        import capo_forecast.types.arn_list
-
-        out["dataset_arns"] = capo_forecast.types.arn_list.deserialize_aws_json_1_1(
-            data["DatasetArns"]
-        )
-    if data.get("Tags") is not None:
-        import capo_forecast.types.tags
-
-        out["tags"] = capo_forecast.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: CreateDatasetGroupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

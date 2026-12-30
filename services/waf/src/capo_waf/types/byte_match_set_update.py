@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_waf.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_waf.types.byte_match_tuple
     import capo_waf.types.change_action
@@ -29,29 +27,4 @@ def serialize_aws_json_1_1(value: ByteMatchSetUpdate) -> dict:
     out["ByteMatchTuple"] = capo_waf.types.byte_match_tuple.serialize_aws_json_1_1(
         value["byte_match_tuple"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ByteMatchSetUpdate:
-    out: ByteMatchSetUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Action") is not None:
-        import capo_waf.types.change_action
-
-        out["action"] = capo_waf.types.change_action.deserialize_aws_json_1_1(
-            data["Action"]
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast("capo_waf.types.change_action.ChangeAction", "")
-    if data.get("ByteMatchTuple") is not None:
-        import capo_waf.types.byte_match_tuple
-
-        out["byte_match_tuple"] = (
-            capo_waf.types.byte_match_tuple.deserialize_aws_json_1_1(
-                data["ByteMatchTuple"]
-            )
-        )
-    else:
-        raise DeserializationError("ByteMatchSetUpdate.byte_match_tuple required")
     return out

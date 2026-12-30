@@ -18,16 +18,6 @@ class SecurityGroupMembership(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SecurityGroupMembership, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "security_group_id" in value:
-        pairs.append((f"{key_prefix}SecurityGroupId", str(value["security_group_id"])))
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-
-
 def deserialize_query(el: Element) -> SecurityGroupMembership:
     out: SecurityGroupMembership = {}  # type: ignore[typeddict-item]
     child_security_group_id = el.find("SecurityGroupId")

@@ -26,24 +26,6 @@ class Instance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Instance) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    if "attributes" in value:
-        import capo_servicediscovery.types.attributes
-
-        out["Attributes"] = (
-            capo_servicediscovery.types.attributes.serialize_aws_json_1_1(
-                value["attributes"]
-            )
-        )
-    if "created_by_account" in value:
-        out["CreatedByAccount"] = value["created_by_account"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -66,22 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Instance) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    if "attributes" in value:
-        import capo_servicediscovery.types.attributes
-
-        out["Attributes"] = capo_servicediscovery.types.attributes.serialize_cbor(
-            value["attributes"]
-        )
-    if "created_by_account" in value:
-        out["CreatedByAccount"] = value["created_by_account"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

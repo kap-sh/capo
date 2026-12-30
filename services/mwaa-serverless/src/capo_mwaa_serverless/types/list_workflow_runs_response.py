@@ -18,21 +18,6 @@ class ListWorkflowRunsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListWorkflowRunsResponse) -> dict:
-    out: dict = {}
-    if "workflow_runs" in value:
-        import capo_mwaa_serverless.types.workflow_run_summaries
-
-        out["WorkflowRuns"] = (
-            capo_mwaa_serverless.types.workflow_run_summaries.serialize_aws_json_1_0(
-                value["workflow_runs"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListWorkflowRunsResponse:
     out: ListWorkflowRunsResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowRuns") is not None:

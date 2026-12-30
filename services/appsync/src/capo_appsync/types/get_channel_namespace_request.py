@@ -20,16 +20,3 @@ class GetChannelNamespaceRequest(TypedDict, closed=True):
 def serialize_json(value: GetChannelNamespaceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetChannelNamespaceRequest:
-    out: GetChannelNamespaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("apiId") is not None:
-        out["api_id"] = data["apiId"]
-    else:
-        out["api_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    return out

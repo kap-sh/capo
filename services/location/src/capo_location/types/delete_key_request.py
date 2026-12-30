@@ -19,14 +19,3 @@ class DeleteKeyRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteKeyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteKeyRequest:
-    out: DeleteKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyName") is not None:
-        out["key_name"] = data["KeyName"]
-    else:
-        out["key_name"] = ""
-    if data.get("ForceDelete") is not None:
-        out["force_delete"] = data["ForceDelete"]
-    return out

@@ -18,22 +18,6 @@ class ModifyDBCapacityReservationResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ModifyDBCapacityReservationResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_capacity_reservation" in value:
-        import capo_rds.types.db_capacity_reservation
-
-        capo_rds.types.db_capacity_reservation.serialize_query(
-            value["db_capacity_reservation"],
-            pairs,
-            f"{key_prefix}DBCapacityReservation",
-        )
-
-
 def deserialize_query(el: Element) -> ModifyDBCapacityReservationResponse:
     out: ModifyDBCapacityReservationResponse = {}  # type: ignore[typeddict-item]
     child_db_capacity_reservation = el.find("DBCapacityReservation")

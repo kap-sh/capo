@@ -44,35 +44,6 @@ def serialize_json(value: SymmetricEncryptionAttributes) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SymmetricEncryptionAttributes:
-    out: SymmetricEncryptionAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("Mode") is not None:
-        import capo_payment_cryptography_data.types.encryption_mode
-
-        out["mode"] = (
-            capo_payment_cryptography_data.types.encryption_mode.deserialize_json(
-                data["Mode"]
-            )
-        )
-    else:
-        import typing
-
-        out["mode"] = typing.cast(
-            "capo_payment_cryptography_data.types.encryption_mode.EncryptionMode", ""
-        )
-    if data.get("InitializationVector") is not None:
-        out["initialization_vector"] = data["InitializationVector"]
-    if data.get("PaddingType") is not None:
-        import capo_payment_cryptography_data.types.padding_type
-
-        out["padding_type"] = (
-            capo_payment_cryptography_data.types.padding_type.deserialize_json(
-                data["PaddingType"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: SymmetricEncryptionAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "initialization_vector" in value:

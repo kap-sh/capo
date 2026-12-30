@@ -11,15 +11,6 @@ IpRanges: TypeAlias = list["capo_ec2.types.string.String"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpRanges, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        pairs.append((f"{prefix}.{n}", str(item)))
-
-
 def deserialize_ec2_query(el: Element) -> IpRanges:
     out: IpRanges = []
     for child in el.findall("item"):

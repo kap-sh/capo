@@ -22,23 +22,6 @@ class ArtifactDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArtifactDetails) -> dict:
-    out: dict = {}
-    if "output_location" in value:
-        out["outputLocation"] = value["output_location"]
-    if "status" in value:
-        import capo_connecthealth.types.post_stream_artifact_generation_status
-
-        out["status"] = (
-            capo_connecthealth.types.post_stream_artifact_generation_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> ArtifactDetails:
     out: ArtifactDetails = {}  # type: ignore[typeddict-item]
     if data.get("outputLocation") is not None:

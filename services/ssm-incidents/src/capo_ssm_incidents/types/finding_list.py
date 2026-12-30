@@ -9,15 +9,6 @@ FindingList: TypeAlias = list["capo_ssm_incidents.types.finding.Finding"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingList) -> list:
-    import capo_ssm_incidents.types.finding
-
-    out: list = []
-    for item in value:
-        out.append(capo_ssm_incidents.types.finding.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FindingList:
     import capo_ssm_incidents.types.finding
 

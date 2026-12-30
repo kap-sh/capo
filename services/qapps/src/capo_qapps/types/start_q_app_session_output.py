@@ -11,13 +11,6 @@ class StartQAppSessionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartQAppSessionOutput) -> dict:
-    out: dict = {}
-    out["sessionId"] = value["session_id"]
-    out["sessionArn"] = value["session_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartQAppSessionOutput:
     out: StartQAppSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

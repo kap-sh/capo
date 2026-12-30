@@ -31,14 +31,3 @@ class DeleteAssetModelRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAssetModelRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAssetModelRequest:
-    out: DeleteAssetModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assetModelId") is not None:
-        out["asset_model_id"] = data["assetModelId"]
-    else:
-        out["asset_model_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

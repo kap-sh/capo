@@ -17,12 +17,3 @@ class DeleteResponderGatewayRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteResponderGatewayRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteResponderGatewayRequest:
-    out: DeleteResponderGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayId") is not None:
-        out["gateway_id"] = data["gatewayId"]
-    else:
-        out["gateway_id"] = ""
-    return out

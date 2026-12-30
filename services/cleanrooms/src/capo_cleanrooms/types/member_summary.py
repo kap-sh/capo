@@ -47,46 +47,6 @@ class MemberSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberSummary) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    out["status"] = value["status"]
-    out["displayName"] = value["display_name"]
-    import capo_cleanrooms.types.member_abilities
-
-    out["abilities"] = capo_cleanrooms.types.member_abilities.serialize_json(
-        value["abilities"]
-    )
-    if "ml_abilities" in value:
-        import capo_cleanrooms.types.ml_member_abilities
-
-        out["mlAbilities"] = capo_cleanrooms.types.ml_member_abilities.serialize_json(
-            value["ml_abilities"]
-        )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    if "membership_id" in value:
-        out["membershipId"] = value["membership_id"]
-    if "membership_arn" in value:
-        out["membershipArn"] = value["membership_arn"]
-    import capo_cleanrooms.types.payment_configuration
-
-    out["paymentConfiguration"] = (
-        capo_cleanrooms.types.payment_configuration.serialize_json(
-            value["payment_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> MemberSummary:
     out: MemberSummary = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

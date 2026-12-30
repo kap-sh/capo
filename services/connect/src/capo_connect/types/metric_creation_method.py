@@ -10,9 +10,5 @@ MetricCreationMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricCreationMethod) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MetricCreationMethod:
     return cast(MetricCreationMethod, data)

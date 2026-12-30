@@ -32,30 +32,6 @@ class MemberAccountStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MemberAccountStatus) -> dict:
-    out: dict = {}
-    out["AccountId"] = value["account_id"]
-    out["ConfigRuleName"] = value["config_rule_name"]
-    import capo_config_service.types.member_account_rule_status
-
-    out["MemberAccountRuleStatus"] = (
-        capo_config_service.types.member_account_rule_status.serialize_aws_json_1_1(
-            value["member_account_rule_status"]
-        )
-    )
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "last_update_time" in value:
-        import capo_config_service.types.date
-
-        out["LastUpdateTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-            value["last_update_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MemberAccountStatus:
     out: MemberAccountStatus = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

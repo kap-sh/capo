@@ -19,10 +19,3 @@ def serialize_json(value: ApiKeyFilter) -> dict:
     if "key_status" in value:
         out["KeyStatus"] = value["key_status"]
     return out
-
-
-def deserialize_json(data: dict) -> ApiKeyFilter:
-    out: ApiKeyFilter = {}  # type: ignore[typeddict-item]
-    if data.get("KeyStatus") is not None:
-        out["key_status"] = data["KeyStatus"]
-    return out

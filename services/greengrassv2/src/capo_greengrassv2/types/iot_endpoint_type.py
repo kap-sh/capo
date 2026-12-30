@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.greengrassv2#IotEndpointType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 IotEndpointType: TypeAlias = Literal[
     "fips",
@@ -11,7 +11,3 @@ IotEndpointType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: IotEndpointType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> IotEndpointType:
-    return cast(IotEndpointType, data)

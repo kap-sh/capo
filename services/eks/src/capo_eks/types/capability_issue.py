@@ -17,17 +17,6 @@ class CapabilityIssue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityIssue) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_eks.types.capability_issue_code
-
-        out["code"] = capo_eks.types.capability_issue_code.serialize_json(value["code"])
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> CapabilityIssue:
     out: CapabilityIssue = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

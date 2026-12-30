@@ -55,32 +55,3 @@ def serialize_aws_json_1_1(value: PutImageRequest) -> dict:
     if "image_digest" in value:
         out["imageDigest"] = value["image_digest"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutImageRequest:
-    out: PutImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("repositoryType") is not None:
-        import capo_ecr_public.types.repository_type
-
-        out["repository_type"] = (
-            capo_ecr_public.types.repository_type.deserialize_aws_json_1_1(
-                data["repositoryType"]
-            )
-        )
-    if data.get("imageManifest") is not None:
-        out["image_manifest"] = data["imageManifest"]
-    else:
-        out["image_manifest"] = ""
-    if data.get("imageManifestMediaType") is not None:
-        out["image_manifest_media_type"] = data["imageManifestMediaType"]
-    if data.get("imageTag") is not None:
-        out["image_tag"] = data["imageTag"]
-    if data.get("imageDigest") is not None:
-        out["image_digest"] = data["imageDigest"]
-    return out

@@ -24,25 +24,6 @@ class AssessmentTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssessmentTarget) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    if "resource_group_arn" in value:
-        out["resourceGroupArn"] = value["resource_group_arn"]
-    import capo_inspector.types.timestamp
-
-    out["createdAt"] = capo_inspector.types.timestamp.serialize_aws_json_1_1(
-        value["created_at"]
-    )
-    import capo_inspector.types.timestamp
-
-    out["updatedAt"] = capo_inspector.types.timestamp.serialize_aws_json_1_1(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssessmentTarget:
     out: AssessmentTarget = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

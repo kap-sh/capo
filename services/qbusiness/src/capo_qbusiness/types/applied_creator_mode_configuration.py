@@ -14,18 +14,6 @@ class AppliedCreatorModeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppliedCreatorModeConfiguration) -> dict:
-    out: dict = {}
-    import capo_qbusiness.types.creator_mode_control
-
-    out["creatorModeControl"] = (
-        capo_qbusiness.types.creator_mode_control.serialize_json(
-            value["creator_mode_control"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AppliedCreatorModeConfiguration:
     out: AppliedCreatorModeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("creatorModeControl") is not None:

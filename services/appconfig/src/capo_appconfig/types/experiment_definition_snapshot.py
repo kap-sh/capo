@@ -42,41 +42,6 @@ class ExperimentDefinitionSnapshot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentDefinitionSnapshot) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "hypothesis" in value:
-        out["Hypothesis"] = value["hypothesis"]
-    if "configuration_profile_id" in value:
-        out["ConfigurationProfileId"] = value["configuration_profile_id"]
-    if "environment_id" in value:
-        out["EnvironmentId"] = value["environment_id"]
-    if "flag_key" in value:
-        out["FlagKey"] = value["flag_key"]
-    if "audience_rule" in value:
-        out["AudienceRule"] = value["audience_rule"]
-    if "audience_description" in value:
-        out["AudienceDescription"] = value["audience_description"]
-    if "launch_criteria" in value:
-        out["LaunchCriteria"] = value["launch_criteria"]
-    if "treatments" in value:
-        import capo_appconfig.types.treatment_list
-
-        out["Treatments"] = capo_appconfig.types.treatment_list.serialize_json(
-            value["treatments"]
-        )
-    if "control" in value:
-        import capo_appconfig.types.treatment
-
-        out["Control"] = capo_appconfig.types.treatment.serialize_json(value["control"])
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentDefinitionSnapshot:
     out: ExperimentDefinitionSnapshot = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

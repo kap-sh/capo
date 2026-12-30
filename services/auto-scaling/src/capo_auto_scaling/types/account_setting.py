@@ -39,28 +39,6 @@ class AccountSetting(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AccountSetting, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "name" in value:
-        pairs.append((f"{key_prefix}Name", str(value["name"])))
-    if "value" in value:
-        pairs.append((f"{key_prefix}Value", str(value["value"])))
-    if "enforcement_type" in value:
-        pairs.append((f"{key_prefix}EnforcementType", str(value["enforcement_type"])))
-    if "enforcement_date" in value:
-        import capo_auto_scaling.types.timestamp_type
-
-        capo_auto_scaling.types.timestamp_type.serialize_query(
-            value["enforcement_date"], pairs, f"{key_prefix}EnforcementDate"
-        )
-    if "default_value" in value:
-        pairs.append((f"{key_prefix}DefaultValue", str(value["default_value"])))
-    if "enforced_value" in value:
-        pairs.append((f"{key_prefix}EnforcedValue", str(value["enforced_value"])))
-
-
 def deserialize_query(el: Element) -> AccountSetting:
     out: AccountSetting = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")

@@ -16,12 +16,6 @@ class UnmatchedPolicyPermissionException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnmatchedPolicyPermissionException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnmatchedPolicyPermissionException_:
     out: UnmatchedPolicyPermissionException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

@@ -26,23 +26,6 @@ class MutualTlsAuthentication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MutualTlsAuthentication) -> dict:
-    out: dict = {}
-    if "truststore_uri" in value:
-        out["truststoreUri"] = value["truststore_uri"]
-    if "truststore_version" in value:
-        out["truststoreVersion"] = value["truststore_version"]
-    if "truststore_warnings" in value:
-        import capo_apigatewayv2.types.__list_of__string
-
-        out["truststoreWarnings"] = (
-            capo_apigatewayv2.types.__list_of__string.serialize_json(
-                value["truststore_warnings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MutualTlsAuthentication:
     out: MutualTlsAuthentication = {}  # type: ignore[typeddict-item]
     if data.get("truststoreUri") is not None:

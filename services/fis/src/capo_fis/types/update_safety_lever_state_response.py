@@ -14,17 +14,6 @@ class UpdateSafetyLeverStateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSafetyLeverStateResponse) -> dict:
-    out: dict = {}
-    if "safety_lever" in value:
-        import capo_fis.types.safety_lever
-
-        out["safetyLever"] = capo_fis.types.safety_lever.serialize_json(
-            value["safety_lever"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSafetyLeverStateResponse:
     out: UpdateSafetyLeverStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("safetyLever") is not None:

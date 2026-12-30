@@ -19,16 +19,6 @@ class ResourceNotFoundException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ResourceNotFoundException_, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "code" in value:
-        pairs.append((f"{key_prefix}Code", str(value["code"])))
-    if "message" in value:
-        pairs.append((f"{key_prefix}Message", str(value["message"])))
-
-
 def deserialize_query(el: Element) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     child_code = el.find("Code")

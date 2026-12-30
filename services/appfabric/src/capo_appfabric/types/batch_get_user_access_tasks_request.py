@@ -26,20 +26,3 @@ def serialize_json(value: BatchGetUserAccessTasksRequest) -> dict:
         value["task_id_list"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetUserAccessTasksRequest:
-    out: BatchGetUserAccessTasksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appBundleIdentifier") is not None:
-        out["app_bundle_identifier"] = data["appBundleIdentifier"]
-    else:
-        out["app_bundle_identifier"] = ""
-    if data.get("taskIdList") is not None:
-        import capo_appfabric.types.task_id_list
-
-        out["task_id_list"] = capo_appfabric.types.task_id_list.deserialize_json(
-            data["taskIdList"]
-        )
-    else:
-        out["task_id_list"] = []
-    return out

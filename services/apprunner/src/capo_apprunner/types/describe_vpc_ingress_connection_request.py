@@ -20,12 +20,3 @@ def serialize_aws_json_1_0(value: DescribeVpcIngressConnectionRequest) -> dict:
     out: dict = {}
     out["VpcIngressConnectionArn"] = value["vpc_ingress_connection_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeVpcIngressConnectionRequest:
-    out: DescribeVpcIngressConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VpcIngressConnectionArn") is not None:
-        out["vpc_ingress_connection_arn"] = data["VpcIngressConnectionArn"]
-    else:
-        out["vpc_ingress_connection_arn"] = ""
-    return out

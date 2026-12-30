@@ -45,29 +45,6 @@ def serialize_aws_json_1_0(value: UpdateResourceInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateResourceInput:
-    out: UpdateResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("TypeName") is not None:
-        out["type_name"] = data["TypeName"]
-    else:
-        out["type_name"] = ""
-    if data.get("TypeVersionId") is not None:
-        out["type_version_id"] = data["TypeVersionId"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("PatchDocument") is not None:
-        out["patch_document"] = data["PatchDocument"]
-    else:
-        out["patch_document"] = ""
-    return out
-
-
 def redact_sensitive(value: UpdateResourceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "patch_document" in value:

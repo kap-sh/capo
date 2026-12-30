@@ -14,17 +14,6 @@ class ChannelModeratorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelModeratorSummary) -> dict:
-    out: dict = {}
-    if "moderator" in value:
-        import capo_chime_sdk_messaging.types.identity
-
-        out["Moderator"] = capo_chime_sdk_messaging.types.identity.serialize_json(
-            value["moderator"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelModeratorSummary:
     out: ChannelModeratorSummary = {}  # type: ignore[typeddict-item]
     if data.get("Moderator") is not None:

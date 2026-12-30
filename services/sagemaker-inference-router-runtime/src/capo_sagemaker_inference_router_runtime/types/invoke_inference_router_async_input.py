@@ -41,15 +41,6 @@ def serialize_json(value: InvokeInferenceRouterAsyncInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InvokeInferenceRouterAsyncInput:
-    out: InvokeInferenceRouterAsyncInput = {}  # type: ignore[typeddict-item]
-    if data.get("InferenceRouterName") is not None:
-        out["inference_router_name"] = data["InferenceRouterName"]
-    else:
-        out["inference_router_name"] = ""
-    return out
-
-
 def redact_sensitive(value: InvokeInferenceRouterAsyncInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_attributes" in value:

@@ -44,45 +44,6 @@ class GetDatasetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDatasetOutput) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["datasetId"] = value["dataset_id"]
-    out["name"] = value["name"]
-    import capo_connecthealth.types.dataset_type
-
-    out["type"] = capo_connecthealth.types.dataset_type.serialize_json(value["type"])
-    import capo_connecthealth.types.dataset_config
-
-    out["config"] = capo_connecthealth.types.dataset_config.serialize_json(
-        value["config"]
-    )
-    import capo_connecthealth.types.dataset_status
-
-    out["status"] = capo_connecthealth.types.dataset_status.serialize_json(
-        value["status"]
-    )
-    if "status_details" in value:
-        out["statusDetails"] = value["status_details"]
-    if "artifacts" in value:
-        import capo_connecthealth.types.dataset_artifacts
-
-        out["artifacts"] = capo_connecthealth.types.dataset_artifacts.serialize_json(
-            value["artifacts"]
-        )
-    import capo_connecthealth.types._prelude.timestamp
-
-    out["createdAt"] = capo_connecthealth.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_connecthealth.types._prelude.timestamp
-
-    out["updatedAt"] = capo_connecthealth.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDatasetOutput:
     out: GetDatasetOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

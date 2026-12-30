@@ -19,21 +19,6 @@ class DescribeScalableTargetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeScalableTargetsResponse) -> dict:
-    out: dict = {}
-    if "scalable_targets" in value:
-        import capo_application_auto_scaling.types.scalable_targets
-
-        out["ScalableTargets"] = (
-            capo_application_auto_scaling.types.scalable_targets.serialize_aws_json_1_1(
-                value["scalable_targets"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeScalableTargetsResponse:
     out: DescribeScalableTargetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScalableTargets") is not None:

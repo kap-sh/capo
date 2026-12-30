@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.failed_events_filter
 
@@ -26,11 +24,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}FailedEvents", "true" if value["failed_events"] else "false")
         )
-
-
-def deserialize_query(el: Element) -> EventFilter:
-    out: EventFilter = {}  # type: ignore[typeddict-item]
-    child_failed_events = el.find("FailedEvents")
-    if child_failed_events is not None:
-        out["failed_events"] = (child_failed_events.text or "").lower() == "true"
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_account_access.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_account_access.types.application_arn
     import capo_account_access.types.entitlement_filter
@@ -35,25 +33,4 @@ def serialize_json(value: ListEntitlementsRequest) -> dict:
         out["nextToken"] = value["next_token"]
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_json(data: dict) -> ListEntitlementsRequest:
-    out: ListEntitlementsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationArn") is not None:
-        out["application_arn"] = data["applicationArn"]
-    else:
-        out["application_arn"] = ""
-    if data.get("filter") is not None:
-        import capo_account_access.types.entitlement_filter
-
-        out["filter"] = capo_account_access.types.entitlement_filter.deserialize_json(
-            data["filter"]
-        )
-    else:
-        raise DeserializationError("ListEntitlementsRequest.filter required")
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
     return out

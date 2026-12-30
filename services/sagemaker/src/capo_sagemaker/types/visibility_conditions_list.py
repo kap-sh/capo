@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: VisibilityConditionsList) -> list:
             capo_sagemaker.types.visibility_conditions.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> VisibilityConditionsList:
-    import capo_sagemaker.types.visibility_conditions
-
-    out: VisibilityConditionsList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_sagemaker.types.visibility_conditions.deserialize_aws_json_1_1(item)
-        )
-    return out

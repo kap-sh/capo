@@ -21,10 +21,3 @@ def serialize_json(value: HarnessAgentCoreBrowserConfig) -> dict:
     if "browser_arn" in value:
         out["browserArn"] = value["browser_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> HarnessAgentCoreBrowserConfig:
-    out: HarnessAgentCoreBrowserConfig = {}  # type: ignore[typeddict-item]
-    if data.get("browserArn") is not None:
-        out["browser_arn"] = data["browserArn"]
-    return out

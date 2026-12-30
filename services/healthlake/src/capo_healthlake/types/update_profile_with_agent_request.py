@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_healthlake.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_healthlake.types.agent_input_message
     import capo_healthlake.types.conversation_id_string
@@ -36,29 +34,6 @@ def serialize_aws_json_1_0(value: UpdateProfileWithAgentRequest) -> dict:
     )
     if "conversation_id" in value:
         out["ConversationId"] = value["conversation_id"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateProfileWithAgentRequest:
-    out: UpdateProfileWithAgentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("InputMessage") is not None:
-        import capo_healthlake.types.agent_input_message
-
-        out["input_message"] = (
-            capo_healthlake.types.agent_input_message.deserialize_aws_json_1_0(
-                data["InputMessage"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateProfileWithAgentRequest.input_message required"
-        )
-    if data.get("ConversationId") is not None:
-        out["conversation_id"] = data["ConversationId"]
     return out
 
 

@@ -29,31 +29,6 @@ class ScheduledInstanceRecurrence(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ScheduledInstanceRecurrence, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "frequency" in value:
-        pairs.append((f"{key_prefix}Frequency", str(value["frequency"])))
-    if "interval" in value:
-        pairs.append((f"{key_prefix}Interval", str(value["interval"])))
-    if "occurrence_day_set" in value:
-        import capo_ec2.types.occurrence_day_set
-
-        capo_ec2.types.occurrence_day_set.serialize_ec2_query(
-            value["occurrence_day_set"], pairs, f"{key_prefix}OccurrenceDaySet"
-        )
-    if "occurrence_relative_to_end" in value:
-        pairs.append(
-            (
-                f"{key_prefix}OccurrenceRelativeToEnd",
-                "true" if value["occurrence_relative_to_end"] else "false",
-            )
-        )
-    if "occurrence_unit" in value:
-        pairs.append((f"{key_prefix}OccurrenceUnit", str(value["occurrence_unit"])))
-
-
 def deserialize_ec2_query(el: Element) -> ScheduledInstanceRecurrence:
     out: ScheduledInstanceRecurrence = {}  # type: ignore[typeddict-item]
     child_frequency = el.find("frequency")

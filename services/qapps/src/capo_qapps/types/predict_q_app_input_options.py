@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_qapps.errors import DeserializationError, SerializationError
+from capo_qapps.errors import SerializationError
 from capo_qapps.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -44,23 +44,3 @@ def serialize_json(value: PredictQAppInputOptions) -> dict:
         return {"problemStatement": value["problemStatement"]}
     else:
         raise SerializationError("PredictQAppInputOptions: no variant present")
-
-
-def deserialize_json(data: dict) -> PredictQAppInputOptions:
-    if data.get("conversation") is not None:
-        import capo_qapps.types.message_list
-
-        return {
-            "conversation": capo_qapps.types.message_list.deserialize_json(
-                data["conversation"]
-            )
-        }
-    elif data.get("problemStatement") is not None:
-        return {"problemStatement": data["problemStatement"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("PredictQAppInputOptions: no recognized variant key")

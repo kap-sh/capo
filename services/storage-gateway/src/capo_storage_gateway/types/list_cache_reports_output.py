@@ -19,21 +19,6 @@ class ListCacheReportsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCacheReportsOutput) -> dict:
-    out: dict = {}
-    if "cache_report_list" in value:
-        import capo_storage_gateway.types.cache_report_list
-
-        out["CacheReportList"] = (
-            capo_storage_gateway.types.cache_report_list.serialize_aws_json_1_1(
-                value["cache_report_list"]
-            )
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCacheReportsOutput:
     out: ListCacheReportsOutput = {}  # type: ignore[typeddict-item]
     if data.get("CacheReportList") is not None:

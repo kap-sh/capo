@@ -14,16 +14,6 @@ class MetricGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricGroupResponse) -> dict:
-    out: dict = {}
-    import capo_dsql.types.metric_group
-
-    out["metricGroup"] = capo_dsql.types.metric_group.serialize_json(
-        value["metric_group"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> MetricGroupResponse:
     out: MetricGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricGroup") is not None:

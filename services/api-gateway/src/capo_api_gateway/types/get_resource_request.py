@@ -22,22 +22,3 @@ class GetResourceRequest(TypedDict, closed=True):
 def serialize_json(value: GetResourceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetResourceRequest:
-    out: GetResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("restApiId") is not None:
-        out["rest_api_id"] = data["restApiId"]
-    else:
-        out["rest_api_id"] = ""
-    if data.get("resourceId") is not None:
-        out["resource_id"] = data["resourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("embed") is not None:
-        import capo_api_gateway.types.list_of_string
-
-        out["embed"] = capo_api_gateway.types.list_of_string.deserialize_json(
-            data["embed"]
-        )
-    return out

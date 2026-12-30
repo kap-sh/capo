@@ -18,20 +18,6 @@ class StartDbNodeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartDbNodeOutput) -> dict:
-    out: dict = {}
-    out["dbNodeId"] = value["db_node_id"]
-    if "status" in value:
-        import capo_odb.types.db_node_resource_status
-
-        out["status"] = capo_odb.types.db_node_resource_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartDbNodeOutput:
     out: StartDbNodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("dbNodeId") is not None:

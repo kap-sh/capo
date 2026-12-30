@@ -22,25 +22,6 @@ class AgentSpaceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSpaceSummary) -> dict:
-    out: dict = {}
-    out["agentSpaceId"] = value["agent_space_id"]
-    out["name"] = value["name"]
-    if "created_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["createdAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentSpaceSummary:
     out: AgentSpaceSummary = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:

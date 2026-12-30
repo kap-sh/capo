@@ -17,19 +17,6 @@ class ListBuildsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListBuildsOutput) -> dict:
-    out: dict = {}
-    if "builds" in value:
-        import capo_gamelift.types.build_list
-
-        out["Builds"] = capo_gamelift.types.build_list.serialize_aws_json_1_1(
-            value["builds"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListBuildsOutput:
     out: ListBuildsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Builds") is not None:
@@ -44,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListBuildsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListBuildsOutput) -> dict:
-    out: dict = {}
-    if "builds" in value:
-        import capo_gamelift.types.build_list
-
-        out["Builds"] = capo_gamelift.types.build_list.serialize_cbor(value["builds"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListBuildsOutput:
     out: ListBuildsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Builds") is not None:

@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: RecommendationJobOutputConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RecommendationJobOutputConfig:
-    out: RecommendationJobOutputConfig = {}  # type: ignore[typeddict-item]
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    if data.get("CompiledOutputConfig") is not None:
-        import capo_sagemaker.types.recommendation_job_compiled_output_config
-
-        out["compiled_output_config"] = (
-            capo_sagemaker.types.recommendation_job_compiled_output_config.deserialize_aws_json_1_1(
-                data["CompiledOutputConfig"]
-            )
-        )
-    return out

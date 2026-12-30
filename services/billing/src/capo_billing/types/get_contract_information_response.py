@@ -14,16 +14,6 @@ class GetContractInformationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetContractInformationResponse) -> dict:
-    out: dict = {}
-    import capo_billing.types.contract_details
-
-    out["contract"] = capo_billing.types.contract_details.serialize_aws_json_1_0(
-        value["contract"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetContractInformationResponse:
     out: GetContractInformationResponse = {}  # type: ignore[typeddict-item]
     if data.get("contract") is not None:

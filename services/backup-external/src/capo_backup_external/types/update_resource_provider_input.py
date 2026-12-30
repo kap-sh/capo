@@ -89,55 +89,6 @@ def serialize_json(value: UpdateResourceProviderInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateResourceProviderInput:
-    out: UpdateResourceProviderInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("ProviderConfiguration") is not None:
-        import capo_backup_external.types.resource_provider_configuration
-
-        out["provider_configuration"] = (
-            capo_backup_external.types.resource_provider_configuration.deserialize_json(
-                data["ProviderConfiguration"]
-            )
-        )
-    if data.get("SecretConfigurationArn") is not None:
-        out["secret_configuration_arn"] = data["SecretConfigurationArn"]
-    if data.get("TargetConfiguration") is not None:
-        import capo_backup_external.types.resource_target_configurations
-
-        out["target_configuration"] = (
-            capo_backup_external.types.resource_target_configurations.deserialize_json(
-                data["TargetConfiguration"]
-            )
-        )
-    if data.get("TargetTagsOnCreate") is not None:
-        import capo_backup_external.types.resource_target_tags_on_create
-
-        out["target_tags_on_create"] = (
-            capo_backup_external.types.resource_target_tags_on_create.deserialize_json(
-                data["TargetTagsOnCreate"]
-            )
-        )
-    if data.get("TargetTagKeysToSync") is not None:
-        import capo_backup_external.types.resource_target_tag_key_to_sync_list
-
-        out["target_tag_keys_to_sync"] = (
-            capo_backup_external.types.resource_target_tag_key_to_sync_list.deserialize_json(
-                data["TargetTagKeysToSync"]
-            )
-        )
-    if data.get("AutoDeleteNotFoundTargetsAfterDays") is not None:
-        out["auto_delete_not_found_targets_after_days"] = data[
-            "AutoDeleteNotFoundTargetsAfterDays"
-        ]
-    return out
-
-
 def redact_sensitive(value: UpdateResourceProviderInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_configuration" in value:

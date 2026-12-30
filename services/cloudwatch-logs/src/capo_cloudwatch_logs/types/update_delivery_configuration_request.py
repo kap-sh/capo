@@ -49,30 +49,3 @@ def serialize_aws_json_1_1(value: UpdateDeliveryConfigurationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateDeliveryConfigurationRequest:
-    out: UpdateDeliveryConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("recordFields") is not None:
-        import capo_cloudwatch_logs.types.record_fields
-
-        out["record_fields"] = (
-            capo_cloudwatch_logs.types.record_fields.deserialize_aws_json_1_1(
-                data["recordFields"]
-            )
-        )
-    if data.get("fieldDelimiter") is not None:
-        out["field_delimiter"] = data["fieldDelimiter"]
-    if data.get("s3DeliveryConfiguration") is not None:
-        import capo_cloudwatch_logs.types.s3_delivery_configuration
-
-        out["s3_delivery_configuration"] = (
-            capo_cloudwatch_logs.types.s3_delivery_configuration.deserialize_aws_json_1_1(
-                data["s3DeliveryConfiguration"]
-            )
-        )
-    return out

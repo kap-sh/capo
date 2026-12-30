@@ -20,21 +20,6 @@ class SizeConstraintSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SizeConstraintSet) -> dict:
-    out: dict = {}
-    out["SizeConstraintSetId"] = value["size_constraint_set_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    import capo_waf_regional.types.size_constraints
-
-    out["SizeConstraints"] = (
-        capo_waf_regional.types.size_constraints.serialize_aws_json_1_1(
-            value["size_constraints"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SizeConstraintSet:
     out: SizeConstraintSet = {}  # type: ignore[typeddict-item]
     if data.get("SizeConstraintSetId") is not None:

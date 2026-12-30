@@ -49,46 +49,6 @@ def serialize_json(value: CreateOauth2CredentialProviderRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateOauth2CredentialProviderRequest:
-    out: CreateOauth2CredentialProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("credentialProviderVendor") is not None:
-        import capo_bedrock_agentcore_control.types.credential_provider_vendor_type
-
-        out["credential_provider_vendor"] = (
-            capo_bedrock_agentcore_control.types.credential_provider_vendor_type.deserialize_json(
-                data["credentialProviderVendor"]
-            )
-        )
-    else:
-        import typing
-
-        out["credential_provider_vendor"] = typing.cast(
-            "capo_bedrock_agentcore_control.types.credential_provider_vendor_type.CredentialProviderVendorType",
-            "",
-        )
-    if data.get("oauth2ProviderConfigInput") is not None:
-        import capo_bedrock_agentcore_control.types.oauth2_provider_config_input
-
-        out["oauth2_provider_config_input"] = (
-            capo_bedrock_agentcore_control.types.oauth2_provider_config_input.deserialize_json(
-                data["oauth2ProviderConfigInput"]
-            )
-        )
-    else:
-        out["oauth2_provider_config_input"] = {"$unknown": {"name": ""}}
-    if data.get("tags") is not None:
-        import capo_bedrock_agentcore_control.types.tags_map
-
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateOauth2CredentialProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oauth2_provider_config_input" in value:

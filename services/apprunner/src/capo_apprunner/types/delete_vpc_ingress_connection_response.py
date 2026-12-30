@@ -18,18 +18,6 @@ class DeleteVpcIngressConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteVpcIngressConnectionResponse) -> dict:
-    out: dict = {}
-    import capo_apprunner.types.vpc_ingress_connection
-
-    out["VpcIngressConnection"] = (
-        capo_apprunner.types.vpc_ingress_connection.serialize_aws_json_1_0(
-            value["vpc_ingress_connection"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteVpcIngressConnectionResponse:
     out: DeleteVpcIngressConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcIngressConnection") is not None:

@@ -24,20 +24,3 @@ def serialize_aws_json_1_1(value: UpdateServicePrimaryTaskSetRequest) -> dict:
     out["service"] = value["service"]
     out["primaryTaskSet"] = value["primary_task_set"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateServicePrimaryTaskSetRequest:
-    out: UpdateServicePrimaryTaskSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    else:
-        out["cluster"] = ""
-    if data.get("service") is not None:
-        out["service"] = data["service"]
-    else:
-        out["service"] = ""
-    if data.get("primaryTaskSet") is not None:
-        out["primary_task_set"] = data["primaryTaskSet"]
-    else:
-        out["primary_task_set"] = ""
-    return out

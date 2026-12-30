@@ -20,16 +20,3 @@ def serialize_json(value: AnalyticsIntentMetrics) -> list:
             capo_lex_models_v2.types.analytics_intent_metric.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> AnalyticsIntentMetrics:
-    import capo_lex_models_v2.types.analytics_intent_metric
-
-    out: AnalyticsIntentMetrics = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_lex_models_v2.types.analytics_intent_metric.deserialize_json(item)
-        )
-    return out

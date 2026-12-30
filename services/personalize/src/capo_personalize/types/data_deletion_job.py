@@ -38,43 +38,6 @@ class DataDeletionJob(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataDeletionJob) -> dict:
-    out: dict = {}
-    if "job_name" in value:
-        out["jobName"] = value["job_name"]
-    if "data_deletion_job_arn" in value:
-        out["dataDeletionJobArn"] = value["data_deletion_job_arn"]
-    if "dataset_group_arn" in value:
-        out["datasetGroupArn"] = value["dataset_group_arn"]
-    if "data_source" in value:
-        import capo_personalize.types.data_source
-
-        out["dataSource"] = capo_personalize.types.data_source.serialize_aws_json_1_1(
-            value["data_source"]
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "num_deleted" in value:
-        out["numDeleted"] = value["num_deleted"]
-    if "creation_date_time" in value:
-        import capo_personalize.types.date
-
-        out["creationDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_personalize.types.date
-
-        out["lastUpdatedDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["last_updated_date_time"]
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataDeletionJob:
     out: DataDeletionJob = {}  # type: ignore[typeddict-item]
     if data.get("jobName") is not None:

@@ -11,17 +11,6 @@ VerificationScriptEnvVarList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerificationScriptEnvVarList) -> list:
-    import capo_securityagent.types.verification_script_env_var
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_securityagent.types.verification_script_env_var.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> VerificationScriptEnvVarList:
     import capo_securityagent.types.verification_script_env_var
 

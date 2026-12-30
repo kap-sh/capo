@@ -17,15 +17,6 @@ class DeregisterPatchBaselineForPatchGroupResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeregisterPatchBaselineForPatchGroupResult) -> dict:
-    out: dict = {}
-    if "baseline_id" in value:
-        out["BaselineId"] = value["baseline_id"]
-    if "patch_group" in value:
-        out["PatchGroup"] = value["patch_group"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeregisterPatchBaselineForPatchGroupResult:
     out: DeregisterPatchBaselineForPatchGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("BaselineId") is not None:

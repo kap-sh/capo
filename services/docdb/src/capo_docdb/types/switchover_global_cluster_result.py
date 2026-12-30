@@ -15,18 +15,6 @@ class SwitchoverGlobalClusterResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SwitchoverGlobalClusterResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "global_cluster" in value:
-        import capo_docdb.types.global_cluster
-
-        capo_docdb.types.global_cluster.serialize_query(
-            value["global_cluster"], pairs, f"{key_prefix}GlobalCluster"
-        )
-
-
 def deserialize_query(el: Element) -> SwitchoverGlobalClusterResult:
     out: SwitchoverGlobalClusterResult = {}  # type: ignore[typeddict-item]
     child_global_cluster = el.find("GlobalCluster")

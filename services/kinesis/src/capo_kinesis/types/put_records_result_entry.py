@@ -23,19 +23,6 @@ class PutRecordsResultEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRecordsResultEntry) -> dict:
-    out: dict = {}
-    if "sequence_number" in value:
-        out["SequenceNumber"] = value["sequence_number"]
-    if "shard_id" in value:
-        out["ShardId"] = value["shard_id"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutRecordsResultEntry:
     out: PutRecordsResultEntry = {}  # type: ignore[typeddict-item]
     if data.get("SequenceNumber") is not None:

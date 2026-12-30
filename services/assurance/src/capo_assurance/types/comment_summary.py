@@ -32,19 +32,6 @@ class CommentSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CommentSummary) -> dict:
-    out: dict = {}
-    out["environment"] = value["environment"]
-    out["project"] = value["project"]
-    out["framework"] = value["framework"]
-    out["frameworkVersion"] = value["framework_version"]
-    out["controlId"] = value["control_id"]
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    out["commentId"] = value["comment_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CommentSummary:
     out: CommentSummary = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:

@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: Domains) -> list:
     for item in value:
         out.append(capo_workmail.types.domain.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> Domains:
-    import capo_workmail.types.domain
-
-    out: Domains = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_workmail.types.domain.deserialize_aws_json_1_1(item))
-    return out

@@ -18,18 +18,6 @@ class DeleteVpcEndpointsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteVpcEndpointsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "unsuccessful" in value:
-        import capo_ec2.types.unsuccessful_item_set
-
-        capo_ec2.types.unsuccessful_item_set.serialize_ec2_query(
-            value["unsuccessful"], pairs, f"{key_prefix}Unsuccessful"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteVpcEndpointsResult:
     out: DeleteVpcEndpointsResult = {}  # type: ignore[typeddict-item]
     child_unsuccessful = el.find("unsuccessful")

@@ -28,22 +28,6 @@ class MetricReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricReference) -> dict:
-    out: dict = {}
-    out["Namespace"] = value["namespace"]
-    out["MetricType"] = value["metric_type"]
-    if "dimensions" in value:
-        import capo_application_signals.types.dimensions
-
-        out["Dimensions"] = capo_application_signals.types.dimensions.serialize_json(
-            value["dimensions"]
-        )
-    out["MetricName"] = value["metric_name"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> MetricReference:
     out: MetricReference = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:

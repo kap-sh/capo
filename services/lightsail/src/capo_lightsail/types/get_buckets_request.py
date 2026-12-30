@@ -33,16 +33,3 @@ def serialize_aws_json_1_1(value: GetBucketsRequest) -> dict:
     if "include_cors" in value:
         out["includeCors"] = value["include_cors"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetBucketsRequest:
-    out: GetBucketsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("bucketName") is not None:
-        out["bucket_name"] = data["bucketName"]
-    if data.get("pageToken") is not None:
-        out["page_token"] = data["pageToken"]
-    if data.get("includeConnectedResources") is not None:
-        out["include_connected_resources"] = data["includeConnectedResources"]
-    if data.get("includeCors") is not None:
-        out["include_cors"] = data["includeCors"]
-    return out

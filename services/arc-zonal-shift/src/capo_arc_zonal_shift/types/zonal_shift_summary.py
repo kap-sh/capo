@@ -42,44 +42,6 @@ class ZonalShiftSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ZonalShiftSummary) -> dict:
-    out: dict = {}
-    out["zonalShiftId"] = value["zonal_shift_id"]
-    out["resourceIdentifier"] = value["resource_identifier"]
-    out["awayFrom"] = value["away_from"]
-    import capo_arc_zonal_shift.types.expiry_time
-
-    out["expiryTime"] = capo_arc_zonal_shift.types.expiry_time.serialize_json(
-        value["expiry_time"]
-    )
-    import capo_arc_zonal_shift.types.start_time
-
-    out["startTime"] = capo_arc_zonal_shift.types.start_time.serialize_json(
-        value["start_time"]
-    )
-    import capo_arc_zonal_shift.types.zonal_shift_status
-
-    out["status"] = capo_arc_zonal_shift.types.zonal_shift_status.serialize_json(
-        value["status"]
-    )
-    out["comment"] = value["comment"]
-    if "shift_type" in value:
-        import capo_arc_zonal_shift.types.shift_type
-
-        out["shiftType"] = capo_arc_zonal_shift.types.shift_type.serialize_json(
-            value["shift_type"]
-        )
-    if "practice_run_outcome" in value:
-        import capo_arc_zonal_shift.types.practice_run_outcome
-
-        out["practiceRunOutcome"] = (
-            capo_arc_zonal_shift.types.practice_run_outcome.serialize_json(
-                value["practice_run_outcome"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ZonalShiftSummary:
     out: ZonalShiftSummary = {}  # type: ignore[typeddict-item]
     if data.get("zonalShiftId") is not None:

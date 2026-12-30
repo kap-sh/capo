@@ -61,43 +61,6 @@ def serialize_json(value: UpdateDataIntegrationFlowRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateDataIntegrationFlowRequest:
-    out: UpdateDataIntegrationFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instanceId") is not None:
-        out["instance_id"] = data["instanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("sources") is not None:
-        import capo_supplychain.types.data_integration_flow_source_list
-
-        out["sources"] = (
-            capo_supplychain.types.data_integration_flow_source_list.deserialize_json(
-                data["sources"]
-            )
-        )
-    if data.get("transformation") is not None:
-        import capo_supplychain.types.data_integration_flow_transformation
-
-        out["transformation"] = (
-            capo_supplychain.types.data_integration_flow_transformation.deserialize_json(
-                data["transformation"]
-            )
-        )
-    if data.get("target") is not None:
-        import capo_supplychain.types.data_integration_flow_target
-
-        out["target"] = (
-            capo_supplychain.types.data_integration_flow_target.deserialize_json(
-                data["target"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateDataIntegrationFlowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "transformation" in value:

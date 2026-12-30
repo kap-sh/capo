@@ -20,13 +20,3 @@ def serialize_xml(
     value: DeleteCidrCollectionRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> DeleteCidrCollectionRequest:
-    out: DeleteCidrCollectionRequest = {}  # type: ignore[typeddict-item]
-    child_id = el.find("Id")
-    if child_id is not None:
-        out["id"] = str(child_id.text or "")
-    else:
-        out["id"] = ""
-    return out

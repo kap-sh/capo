@@ -39,27 +39,6 @@ def serialize_aws_json_1_1(value: ListUsersRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListUsersRequest:
-    out: ListUsersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Filters") is not None:
-        import capo_workmail.types.list_users_filters
-
-        out["filters"] = (
-            capo_workmail.types.list_users_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ListUsersRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:

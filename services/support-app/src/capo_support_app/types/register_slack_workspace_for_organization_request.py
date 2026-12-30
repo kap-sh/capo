@@ -18,12 +18,3 @@ def serialize_json(value: RegisterSlackWorkspaceForOrganizationRequest) -> dict:
     out: dict = {}
     out["teamId"] = value["team_id"]
     return out
-
-
-def deserialize_json(data: dict) -> RegisterSlackWorkspaceForOrganizationRequest:
-    out: RegisterSlackWorkspaceForOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("teamId") is not None:
-        out["team_id"] = data["teamId"]
-    else:
-        out["team_id"] = ""
-    return out

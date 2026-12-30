@@ -32,18 +32,3 @@ def serialize_json(value: ListAnalyzedResourcesRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListAnalyzedResourcesRequest:
-    out: ListAnalyzedResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("analyzerArn") is not None:
-        out["analyzer_arn"] = data["analyzerArn"]
-    else:
-        out["analyzer_arn"] = ""
-    if data.get("resourceType") is not None:
-        out["resource_type"] = data["resourceType"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

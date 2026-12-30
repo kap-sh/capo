@@ -18,12 +18,3 @@ def serialize_cbor(value: SubnetDetails) -> dict:
     out: dict = {}
     out["subnetId"] = value["subnet_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> SubnetDetails:
-    out: SubnetDetails = {}  # type: ignore[typeddict-item]
-    if data.get("subnetId") is not None:
-        out["subnet_id"] = data["subnetId"]
-    else:
-        out["subnet_id"] = ""
-    return out

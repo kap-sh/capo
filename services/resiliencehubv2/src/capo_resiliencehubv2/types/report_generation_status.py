@@ -11,9 +11,5 @@ ReportGenerationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportGenerationStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ReportGenerationStatus:
     return cast(ReportGenerationStatus, data)

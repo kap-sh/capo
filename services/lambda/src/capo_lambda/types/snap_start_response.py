@@ -19,25 +19,6 @@ class SnapStartResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapStartResponse) -> dict:
-    out: dict = {}
-    if "apply_on" in value:
-        import capo_lambda.types.snap_start_apply_on
-
-        out["ApplyOn"] = capo_lambda.types.snap_start_apply_on.serialize_json(
-            value["apply_on"]
-        )
-    if "optimization_status" in value:
-        import capo_lambda.types.snap_start_optimization_status
-
-        out["OptimizationStatus"] = (
-            capo_lambda.types.snap_start_optimization_status.serialize_json(
-                value["optimization_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SnapStartResponse:
     out: SnapStartResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplyOn") is not None:

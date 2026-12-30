@@ -19,21 +19,6 @@ class ListInferenceSchedulersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListInferenceSchedulersResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "inference_scheduler_summaries" in value:
-        import capo_lookoutequipment.types.inference_scheduler_summaries
-
-        out["InferenceSchedulerSummaries"] = (
-            capo_lookoutequipment.types.inference_scheduler_summaries.serialize_aws_json_1_0(
-                value["inference_scheduler_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListInferenceSchedulersResponse:
     out: ListInferenceSchedulersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

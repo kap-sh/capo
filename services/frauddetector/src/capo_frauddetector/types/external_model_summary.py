@@ -17,21 +17,6 @@ class ExternalModelSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExternalModelSummary) -> dict:
-    out: dict = {}
-    if "model_endpoint" in value:
-        out["modelEndpoint"] = value["model_endpoint"]
-    if "model_source" in value:
-        import capo_frauddetector.types.model_source
-
-        out["modelSource"] = (
-            capo_frauddetector.types.model_source.serialize_aws_json_1_1(
-                value["model_source"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExternalModelSummary:
     out: ExternalModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("modelEndpoint") is not None:

@@ -26,30 +26,6 @@ class Archive(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Archive) -> dict:
-    out: dict = {}
-    out["ArchiveId"] = value["archive_id"]
-    if "archive_name" in value:
-        out["ArchiveName"] = value["archive_name"]
-    if "archive_state" in value:
-        import capo_mailmanager.types.archive_state
-
-        out["ArchiveState"] = (
-            capo_mailmanager.types.archive_state.serialize_aws_json_1_0(
-                value["archive_state"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["LastUpdatedTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["last_updated_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Archive:
     out: Archive = {}  # type: ignore[typeddict-item]
     if data.get("ArchiveId") is not None:
@@ -78,28 +54,6 @@ def deserialize_aws_json_1_0(data: dict) -> Archive:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Archive) -> dict:
-    out: dict = {}
-    out["ArchiveId"] = value["archive_id"]
-    if "archive_name" in value:
-        out["ArchiveName"] = value["archive_name"]
-    if "archive_state" in value:
-        import capo_mailmanager.types.archive_state
-
-        out["ArchiveState"] = capo_mailmanager.types.archive_state.serialize_cbor(
-            value["archive_state"]
-        )
-    if "last_updated_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["LastUpdatedTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-                value["last_updated_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Archive:
     out: Archive = {}  # type: ignore[typeddict-item]
     if data.get("ArchiveId") is not None:

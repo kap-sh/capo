@@ -26,12 +26,3 @@ def serialize_aws_json_1_1(value: DeletePipelineRequest) -> dict:
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeletePipelineRequest:
-    out: DeletePipelineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PipelineName") is not None:
-        out["pipeline_name"] = data["PipelineName"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

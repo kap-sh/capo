@@ -24,23 +24,6 @@ class ContainerConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ContainerConfiguration) -> dict:
-    out: dict = {}
-    if "container_name" in value:
-        out["containerName"] = value["container_name"]
-    if "memory_size_configuration" in value:
-        import capo_compute_optimizer.types.memory_size_configuration
-
-        out["memorySizeConfiguration"] = (
-            capo_compute_optimizer.types.memory_size_configuration.serialize_aws_json_1_0(
-                value["memory_size_configuration"]
-            )
-        )
-    if "cpu" in value:
-        out["cpu"] = value["cpu"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ContainerConfiguration:
     out: ContainerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("containerName") is not None:
@@ -59,23 +42,6 @@ def deserialize_aws_json_1_0(data: dict) -> ContainerConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerConfiguration) -> dict:
-    out: dict = {}
-    if "container_name" in value:
-        out["containerName"] = value["container_name"]
-    if "memory_size_configuration" in value:
-        import capo_compute_optimizer.types.memory_size_configuration
-
-        out["memorySizeConfiguration"] = (
-            capo_compute_optimizer.types.memory_size_configuration.serialize_cbor(
-                value["memory_size_configuration"]
-            )
-        )
-    if "cpu" in value:
-        out["cpu"] = value["cpu"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ContainerConfiguration:
     out: ContainerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("containerName") is not None:

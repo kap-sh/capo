@@ -28,19 +28,6 @@ def serialize_aws_json_1_0(value: ImportTr31KeyBlock) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ImportTr31KeyBlock:
-    out: ImportTr31KeyBlock = {}  # type: ignore[typeddict-item]
-    if data.get("WrappingKeyIdentifier") is not None:
-        out["wrapping_key_identifier"] = data["WrappingKeyIdentifier"]
-    else:
-        out["wrapping_key_identifier"] = ""
-    if data.get("WrappedKeyBlock") is not None:
-        out["wrapped_key_block"] = data["WrappedKeyBlock"]
-    else:
-        out["wrapped_key_block"] = ""
-    return out
-
-
 def redact_sensitive(value: ImportTr31KeyBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "wrapped_key_block" in value:

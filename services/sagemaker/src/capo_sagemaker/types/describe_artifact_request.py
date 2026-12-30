@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: DescribeArtifactRequest) -> dict:
     if "artifact_arn" in value:
         out["ArtifactArn"] = value["artifact_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeArtifactRequest:
-    out: DescribeArtifactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ArtifactArn") is not None:
-        out["artifact_arn"] = data["ArtifactArn"]
-    return out

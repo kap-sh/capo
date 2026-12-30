@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_assurance.errors import DeserializationError, SerializationError
+from capo_assurance.errors import SerializationError
 from capo_assurance.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -39,17 +39,3 @@ def serialize_cbor(value: EnvironmentLookup) -> dict:
         return {"domain": value["domain"]}
     else:
         raise SerializationError("EnvironmentLookup: no variant present")
-
-
-def deserialize_cbor(data: dict) -> EnvironmentLookup:
-    if data.get("environmentArn") is not None:
-        return {"environmentArn": data["environmentArn"]}
-    elif data.get("domain") is not None:
-        return {"domain": data["domain"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("EnvironmentLookup: no recognized variant key")

@@ -41,24 +41,3 @@ def serialize_aws_json_1_1(value: ListKeyRotationsRequest) -> dict:
     if "marker" in value:
         out["Marker"] = value["marker"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListKeyRotationsRequest:
-    out: ListKeyRotationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    else:
-        out["key_id"] = ""
-    if data.get("IncludeKeyMaterial") is not None:
-        import capo_kms.types.include_key_material
-
-        out["include_key_material"] = (
-            capo_kms.types.include_key_material.deserialize_aws_json_1_1(
-                data["IncludeKeyMaterial"]
-            )
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out

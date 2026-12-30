@@ -17,14 +17,6 @@ class UpdateCaseCommentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCaseCommentResponse) -> dict:
-    out: dict = {}
-    out["commentId"] = value["comment_id"]
-    if "body" in value:
-        out["body"] = value["body"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateCaseCommentResponse:
     out: UpdateCaseCommentResponse = {}  # type: ignore[typeddict-item]
     if data.get("commentId") is not None:

@@ -18,18 +18,6 @@ class DescribeDlpSettingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDlpSettingResponse) -> dict:
-    out: dict = {}
-    import capo_quicksight.types.dlp_setting_details
-
-    out["DlpSetting"] = capo_quicksight.types.dlp_setting_details.serialize_json(
-        value["dlp_setting"]
-    )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDlpSettingResponse:
     out: DescribeDlpSettingResponse = {}  # type: ignore[typeddict-item]
     if data.get("DlpSetting") is not None:

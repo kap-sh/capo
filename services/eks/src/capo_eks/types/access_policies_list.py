@@ -9,15 +9,6 @@ AccessPoliciesList: TypeAlias = list["capo_eks.types.access_policy.AccessPolicy"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessPoliciesList) -> list:
-    import capo_eks.types.access_policy
-
-    out: list = []
-    for item in value:
-        out.append(capo_eks.types.access_policy.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AccessPoliciesList:
     import capo_eks.types.access_policy
 

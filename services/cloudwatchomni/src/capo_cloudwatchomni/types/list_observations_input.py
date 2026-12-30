@@ -49,26 +49,3 @@ def serialize_cbor(value: ListObservationsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> ListObservationsInput:
-    out: ListObservationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("filters") is not None:
-        import capo_cloudwatchomni.types.observation_filters
-
-        out["filters"] = capo_cloudwatchomni.types.observation_filters.deserialize_cbor(
-            data["filters"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("observationIds") is not None:
-        import capo_cloudwatchomni.types.observation_id_list
-
-        out["observation_ids"] = (
-            capo_cloudwatchomni.types.observation_id_list.deserialize_cbor(
-                data["observationIds"]
-            )
-        )
-    return out

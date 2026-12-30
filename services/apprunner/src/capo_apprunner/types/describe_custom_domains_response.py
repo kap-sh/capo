@@ -25,29 +25,6 @@ class DescribeCustomDomainsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeCustomDomainsResponse) -> dict:
-    out: dict = {}
-    out["DNSTarget"] = value["dns_target"]
-    out["ServiceArn"] = value["service_arn"]
-    import capo_apprunner.types.custom_domain_list
-
-    out["CustomDomains"] = (
-        capo_apprunner.types.custom_domain_list.serialize_aws_json_1_0(
-            value["custom_domains"]
-        )
-    )
-    import capo_apprunner.types.vpc_dns_target_list
-
-    out["VpcDNSTargets"] = (
-        capo_apprunner.types.vpc_dns_target_list.serialize_aws_json_1_0(
-            value["vpc_dns_targets"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeCustomDomainsResponse:
     out: DescribeCustomDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DNSTarget") is not None:

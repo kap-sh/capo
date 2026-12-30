@@ -16,19 +16,6 @@ class GetWirelessGatewayFirmwareInformationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWirelessGatewayFirmwareInformationResponse) -> dict:
-    out: dict = {}
-    if "lo_ra_wan" in value:
-        import capo_iot_wireless.types.lo_ra_wan_gateway_current_version
-
-        out["LoRaWAN"] = (
-            capo_iot_wireless.types.lo_ra_wan_gateway_current_version.serialize_json(
-                value["lo_ra_wan"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetWirelessGatewayFirmwareInformationResponse:
     out: GetWirelessGatewayFirmwareInformationResponse = {}  # type: ignore[typeddict-item]
     if data.get("LoRaWAN") is not None:

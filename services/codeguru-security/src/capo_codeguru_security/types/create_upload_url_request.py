@@ -18,12 +18,3 @@ def serialize_json(value: CreateUploadUrlRequest) -> dict:
     out: dict = {}
     out["scanName"] = value["scan_name"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateUploadUrlRequest:
-    out: CreateUploadUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scanName") is not None:
-        out["scan_name"] = data["scanName"]
-    else:
-        out["scan_name"] = ""
-    return out

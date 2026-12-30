@@ -39,22 +39,3 @@ def serialize_aws_json_1_1(value: CreateRepositoryInput) -> dict:
     if "kms_key_id" in value:
         out["kmsKeyId"] = value["kms_key_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateRepositoryInput:
-    out: CreateRepositoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("repositoryDescription") is not None:
-        out["repository_description"] = data["repositoryDescription"]
-    if data.get("tags") is not None:
-        import capo_codecommit.types.tags_map
-
-        out["tags"] = capo_codecommit.types.tags_map.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    return out

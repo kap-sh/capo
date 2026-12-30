@@ -22,26 +22,6 @@ class Change(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Change) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.change_specification_type
-
-    out["specificationType"] = (
-        capo_cleanrooms.types.change_specification_type.serialize_json(
-            value["specification_type"]
-        )
-    )
-    import capo_cleanrooms.types.change_specification
-
-    out["specification"] = capo_cleanrooms.types.change_specification.serialize_json(
-        value["specification"]
-    )
-    import capo_cleanrooms.types.change_type_list
-
-    out["types"] = capo_cleanrooms.types.change_type_list.serialize_json(value["types"])
-    return out
-
-
 def deserialize_json(data: dict) -> Change:
     out: Change = {}  # type: ignore[typeddict-item]
     if data.get("specificationType") is not None:

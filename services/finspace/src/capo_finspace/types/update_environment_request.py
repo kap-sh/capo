@@ -48,30 +48,3 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateEnvironmentRequest:
-    out: UpdateEnvironmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("federationMode") is not None:
-        import capo_finspace.types.federation_mode
-
-        out["federation_mode"] = capo_finspace.types.federation_mode.deserialize_json(
-            data["federationMode"]
-        )
-    if data.get("federationParameters") is not None:
-        import capo_finspace.types.federation_parameters
-
-        out["federation_parameters"] = (
-            capo_finspace.types.federation_parameters.deserialize_json(
-                data["federationParameters"]
-            )
-        )
-    return out

@@ -36,39 +36,6 @@ class ArgoCdConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArgoCdConfigResponse) -> dict:
-    out: dict = {}
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    if "aws_idc" in value:
-        import capo_eks.types.argo_cd_aws_idc_config_response
-
-        out["awsIdc"] = capo_eks.types.argo_cd_aws_idc_config_response.serialize_json(
-            value["aws_idc"]
-        )
-    if "rbac_role_mappings" in value:
-        import capo_eks.types.argo_cd_role_mapping_list
-
-        out["rbacRoleMappings"] = (
-            capo_eks.types.argo_cd_role_mapping_list.serialize_json(
-                value["rbac_role_mappings"]
-            )
-        )
-    if "network_access" in value:
-        import capo_eks.types.argo_cd_network_access_config_response
-
-        out["networkAccess"] = (
-            capo_eks.types.argo_cd_network_access_config_response.serialize_json(
-                value["network_access"]
-            )
-        )
-    if "server_url" in value:
-        out["serverUrl"] = value["server_url"]
-    if "endpoint_prefix" in value:
-        out["endpointPrefix"] = value["endpoint_prefix"]
-    return out
-
-
 def deserialize_json(data: dict) -> ArgoCdConfigResponse:
     out: ArgoCdConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:

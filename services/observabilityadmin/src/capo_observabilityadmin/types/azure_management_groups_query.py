@@ -21,10 +21,3 @@ def serialize_json(value: AzureManagementGroupsQuery) -> dict:
     if "parent_management_group_id" in value:
         out["ParentManagementGroupId"] = value["parent_management_group_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AzureManagementGroupsQuery:
-    out: AzureManagementGroupsQuery = {}  # type: ignore[typeddict-item]
-    if data.get("ParentManagementGroupId") is not None:
-        out["parent_management_group_id"] = data["ParentManagementGroupId"]
-    return out

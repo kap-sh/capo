@@ -25,22 +25,3 @@ def serialize_json(value: TestRequestAuthorizationPoliciesInput) -> dict:
         value["policy_overrides"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> TestRequestAuthorizationPoliciesInput:
-    out: TestRequestAuthorizationPoliciesInput = {}  # type: ignore[typeddict-item]
-    if data.get("authorizationId") is not None:
-        out["authorization_id"] = data["authorizationId"]
-    else:
-        out["authorization_id"] = ""
-    if data.get("policyOverrides") is not None:
-        import capo_iam_toolbox.types.policy_override_list
-
-        out["policy_overrides"] = (
-            capo_iam_toolbox.types.policy_override_list.deserialize_json(
-                data["policyOverrides"]
-            )
-        )
-    else:
-        out["policy_overrides"] = []
-    return out

@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import TypedDict
 
 from capo_cloudfront._protocol.xml import Element, SubElement
-from capo_cloudfront.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.field_level_encryption_profile_config
@@ -28,23 +27,3 @@ def serialize_xml(
         el,
         "FieldLevelEncryptionProfileConfig",
     )
-
-
-def deserialize_xml(el: Element) -> CreateFieldLevelEncryptionProfileRequest:
-    out: CreateFieldLevelEncryptionProfileRequest = {}  # type: ignore[typeddict-item]
-    child_field_level_encryption_profile_config = el.find(
-        "FieldLevelEncryptionProfileConfig"
-    )
-    if child_field_level_encryption_profile_config is not None:
-        import capo_cloudfront.types.field_level_encryption_profile_config
-
-        out["field_level_encryption_profile_config"] = (
-            capo_cloudfront.types.field_level_encryption_profile_config.deserialize_xml(
-                child_field_level_encryption_profile_config
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateFieldLevelEncryptionProfileRequest.field_level_encryption_profile_config required"
-        )
-    return out

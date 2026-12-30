@@ -18,16 +18,3 @@ def serialize_aws_json_1_1(value: ExtendedKeyUsageFilterList) -> list:
     for item in value:
         out.append(capo_acm.types.extended_key_usage_name.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> ExtendedKeyUsageFilterList:
-    import capo_acm.types.extended_key_usage_name
-
-    out: ExtendedKeyUsageFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_acm.types.extended_key_usage_name.deserialize_aws_json_1_1(item)
-        )
-    return out

@@ -27,33 +27,6 @@ class RetrieveAndGenerateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrieveAndGenerateResponse) -> dict:
-    out: dict = {}
-    out["sessionId"] = value["session_id"]
-    import capo_bedrock_agent_runtime.types.retrieve_and_generate_output
-
-    out["output"] = (
-        capo_bedrock_agent_runtime.types.retrieve_and_generate_output.serialize_json(
-            value["output"]
-        )
-    )
-    if "citations" in value:
-        import capo_bedrock_agent_runtime.types.citations
-
-        out["citations"] = capo_bedrock_agent_runtime.types.citations.serialize_json(
-            value["citations"]
-        )
-    if "guardrail_action" in value:
-        import capo_bedrock_agent_runtime.types.guadrail_action
-
-        out["guardrailAction"] = (
-            capo_bedrock_agent_runtime.types.guadrail_action.serialize_json(
-                value["guardrail_action"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RetrieveAndGenerateResponse:
     out: RetrieveAndGenerateResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

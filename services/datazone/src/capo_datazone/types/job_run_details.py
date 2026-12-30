@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_datazone.errors import DeserializationError, SerializationError
+from capo_datazone.errors import DeserializationError
 from capo_datazone.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -19,23 +19,6 @@ JobRunDetails: TypeAlias = JobRunDetailsLineageRunDetailsMember | UnknownUnionMe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobRunDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"JobRunDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "lineageRunDetails" in value:
-        import capo_datazone.types.lineage_run_details
-
-        return {
-            "lineageRunDetails": capo_datazone.types.lineage_run_details.serialize_json(
-                value["lineageRunDetails"]
-            )
-        }
-    else:
-        raise SerializationError("JobRunDetails: no variant present")
-
-
 def deserialize_json(data: dict) -> JobRunDetails:
     if data.get("lineageRunDetails") is not None:
         import capo_datazone.types.lineage_run_details

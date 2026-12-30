@@ -19,20 +19,6 @@ class GetSavingsPlansCoverageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSavingsPlansCoverageResponse) -> dict:
-    out: dict = {}
-    import capo_cost_explorer.types.savings_plans_coverages
-
-    out["SavingsPlansCoverages"] = (
-        capo_cost_explorer.types.savings_plans_coverages.serialize_aws_json_1_1(
-            value["savings_plans_coverages"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSavingsPlansCoverageResponse:
     out: GetSavingsPlansCoverageResponse = {}  # type: ignore[typeddict-item]
     if data.get("SavingsPlansCoverages") is not None:

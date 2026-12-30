@@ -16,17 +16,6 @@ class InspectorScoreDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InspectorScoreDetails) -> dict:
-    out: dict = {}
-    if "adjusted_cvss" in value:
-        import capo_imagebuilder.types.cvss_score_details
-
-        out["adjustedCvss"] = capo_imagebuilder.types.cvss_score_details.serialize_json(
-            value["adjusted_cvss"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InspectorScoreDetails:
     out: InspectorScoreDetails = {}  # type: ignore[typeddict-item]
     if data.get("adjustedCvss") is not None:

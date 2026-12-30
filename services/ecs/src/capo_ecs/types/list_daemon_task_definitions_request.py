@@ -65,36 +65,3 @@ def serialize_aws_json_1_1(value: ListDaemonTaskDefinitionsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListDaemonTaskDefinitionsRequest:
-    out: ListDaemonTaskDefinitionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("familyPrefix") is not None:
-        out["family_prefix"] = data["familyPrefix"]
-    if data.get("family") is not None:
-        out["family"] = data["family"]
-    if data.get("revision") is not None:
-        import capo_ecs.types.daemon_task_definition_revision_filter
-
-        out["revision"] = (
-            capo_ecs.types.daemon_task_definition_revision_filter.deserialize_aws_json_1_1(
-                data["revision"]
-            )
-        )
-    if data.get("status") is not None:
-        import capo_ecs.types.daemon_task_definition_status_filter
-
-        out["status"] = (
-            capo_ecs.types.daemon_task_definition_status_filter.deserialize_aws_json_1_1(
-                data["status"]
-            )
-        )
-    if data.get("sort") is not None:
-        import capo_ecs.types.sort_order
-
-        out["sort"] = capo_ecs.types.sort_order.deserialize_aws_json_1_1(data["sort"])
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

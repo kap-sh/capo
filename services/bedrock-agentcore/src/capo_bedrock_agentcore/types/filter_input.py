@@ -36,22 +36,3 @@ def serialize_json(value: FilterInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> FilterInput:
-    out: FilterInput = {}  # type: ignore[typeddict-item]
-    if data.get("branch") is not None:
-        import capo_bedrock_agentcore.types.branch_filter
-
-        out["branch"] = capo_bedrock_agentcore.types.branch_filter.deserialize_json(
-            data["branch"]
-        )
-    if data.get("eventMetadata") is not None:
-        import capo_bedrock_agentcore.types.event_metadata_filter_list
-
-        out["event_metadata"] = (
-            capo_bedrock_agentcore.types.event_metadata_filter_list.deserialize_json(
-                data["eventMetadata"]
-            )
-        )
-    return out

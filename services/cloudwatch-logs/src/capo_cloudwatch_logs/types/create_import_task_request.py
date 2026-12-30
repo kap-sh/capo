@@ -33,24 +33,3 @@ def serialize_aws_json_1_1(value: CreateImportTaskRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateImportTaskRequest:
-    out: CreateImportTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("importSourceArn") is not None:
-        out["import_source_arn"] = data["importSourceArn"]
-    else:
-        out["import_source_arn"] = ""
-    if data.get("importRoleArn") is not None:
-        out["import_role_arn"] = data["importRoleArn"]
-    else:
-        out["import_role_arn"] = ""
-    if data.get("importFilter") is not None:
-        import capo_cloudwatch_logs.types.import_filter
-
-        out["import_filter"] = (
-            capo_cloudwatch_logs.types.import_filter.deserialize_aws_json_1_1(
-                data["importFilter"]
-            )
-        )
-    return out

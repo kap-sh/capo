@@ -108,59 +108,6 @@ def serialize_json(value: UpdateNetworkMigrationDefinitionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateNetworkMigrationDefinitionRequest:
-    out: UpdateNetworkMigrationDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkMigrationDefinitionID") is not None:
-        out["network_migration_definition_id"] = data["networkMigrationDefinitionID"]
-    else:
-        out["network_migration_definition_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("sourceConfigurations") is not None:
-        import capo_mgn.types.source_configuration_list
-
-        out["source_configurations"] = (
-            capo_mgn.types.source_configuration_list.deserialize_json(
-                data["sourceConfigurations"]
-            )
-        )
-    if data.get("targetS3Configuration") is not None:
-        import capo_mgn.types.target_s3_configuration_update
-
-        out["target_s3_configuration"] = (
-            capo_mgn.types.target_s3_configuration_update.deserialize_json(
-                data["targetS3Configuration"]
-            )
-        )
-    if data.get("targetNetwork") is not None:
-        import capo_mgn.types.target_network_update
-
-        out["target_network"] = capo_mgn.types.target_network_update.deserialize_json(
-            data["targetNetwork"]
-        )
-    if data.get("targetDeployment") is not None:
-        out["target_deployment"] = data["targetDeployment"]
-    if data.get("vpcProvisioningStrategy") is not None:
-        out["vpc_provisioning_strategy"] = data["vpcProvisioningStrategy"]
-    if data.get("cidrMappings") is not None:
-        import capo_mgn.types.cidr_mappings_list
-
-        out["cidr_mappings"] = capo_mgn.types.cidr_mappings_list.deserialize_json(
-            data["cidrMappings"]
-        )
-    if data.get("scopeTags") is not None:
-        import capo_mgn.types.scope_tags_map
-
-        out["scope_tags"] = capo_mgn.types.scope_tags_map.deserialize_json(
-            data["scopeTags"]
-        )
-    if data.get("definitionType") is not None:
-        out["definition_type"] = data["definitionType"]
-    return out
-
-
 def redact_sensitive(value: UpdateNetworkMigrationDefinitionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "scope_tags" in value:

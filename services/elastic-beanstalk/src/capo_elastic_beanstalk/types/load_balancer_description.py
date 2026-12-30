@@ -23,24 +23,6 @@ class LoadBalancerDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: LoadBalancerDescription, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "load_balancer_name" in value:
-        pairs.append(
-            (f"{key_prefix}LoadBalancerName", str(value["load_balancer_name"]))
-        )
-    if "domain" in value:
-        pairs.append((f"{key_prefix}Domain", str(value["domain"])))
-    if "listeners" in value:
-        import capo_elastic_beanstalk.types.load_balancer_listeners_description
-
-        capo_elastic_beanstalk.types.load_balancer_listeners_description.serialize_query(
-            value["listeners"], pairs, f"{key_prefix}Listeners"
-        )
-
-
 def deserialize_query(el: Element) -> LoadBalancerDescription:
     out: LoadBalancerDescription = {}  # type: ignore[typeddict-item]
     child_load_balancer_name = el.find("LoadBalancerName")

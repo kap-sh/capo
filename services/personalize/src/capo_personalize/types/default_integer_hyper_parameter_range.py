@@ -23,16 +23,6 @@ class DefaultIntegerHyperParameterRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DefaultIntegerHyperParameterRange) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    out["minValue"] = value.get("min_value", 0)
-    out["maxValue"] = value.get("max_value", 0)
-    out["isTunable"] = value.get("is_tunable", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DefaultIntegerHyperParameterRange:
     out: DefaultIntegerHyperParameterRange = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

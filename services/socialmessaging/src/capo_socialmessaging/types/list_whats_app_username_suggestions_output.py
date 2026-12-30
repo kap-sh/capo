@@ -14,18 +14,6 @@ class ListWhatsAppUsernameSuggestionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWhatsAppUsernameSuggestionsOutput) -> dict:
-    out: dict = {}
-    import capo_socialmessaging.types.meta_whats_app_username_suggestion_list
-
-    out["metaUsernameSuggestions"] = (
-        capo_socialmessaging.types.meta_whats_app_username_suggestion_list.serialize_json(
-            value["meta_username_suggestions"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListWhatsAppUsernameSuggestionsOutput:
     out: ListWhatsAppUsernameSuggestionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("metaUsernameSuggestions") is not None:

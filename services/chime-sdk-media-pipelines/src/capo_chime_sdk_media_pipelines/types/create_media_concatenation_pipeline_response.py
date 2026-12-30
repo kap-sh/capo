@@ -16,19 +16,6 @@ class CreateMediaConcatenationPipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMediaConcatenationPipelineResponse) -> dict:
-    out: dict = {}
-    if "media_concatenation_pipeline" in value:
-        import capo_chime_sdk_media_pipelines.types.media_concatenation_pipeline
-
-        out["MediaConcatenationPipeline"] = (
-            capo_chime_sdk_media_pipelines.types.media_concatenation_pipeline.serialize_json(
-                value["media_concatenation_pipeline"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMediaConcatenationPipelineResponse:
     out: CreateMediaConcatenationPipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("MediaConcatenationPipeline") is not None:

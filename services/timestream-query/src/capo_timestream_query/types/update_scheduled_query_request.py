@@ -30,26 +30,3 @@ def serialize_aws_json_1_0(value: UpdateScheduledQueryRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateScheduledQueryRequest:
-    out: UpdateScheduledQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ScheduledQueryArn") is not None:
-        out["scheduled_query_arn"] = data["ScheduledQueryArn"]
-    else:
-        out["scheduled_query_arn"] = ""
-    if data.get("State") is not None:
-        import capo_timestream_query.types.scheduled_query_state
-
-        out["state"] = (
-            capo_timestream_query.types.scheduled_query_state.deserialize_aws_json_1_0(
-                data["State"]
-            )
-        )
-    else:
-        import typing
-
-        out["state"] = typing.cast(
-            "capo_timestream_query.types.scheduled_query_state.ScheduledQueryState", ""
-        )
-    return out

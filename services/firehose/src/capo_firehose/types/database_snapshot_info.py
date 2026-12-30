@@ -30,38 +30,6 @@ class DatabaseSnapshotInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseSnapshotInfo) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Table"] = value["table"]
-    import capo_firehose.types.timestamp
-
-    out["RequestTimestamp"] = capo_firehose.types.timestamp.serialize_aws_json_1_1(
-        value["request_timestamp"]
-    )
-    import capo_firehose.types.snapshot_requested_by
-
-    out["RequestedBy"] = (
-        capo_firehose.types.snapshot_requested_by.serialize_aws_json_1_1(
-            value["requested_by"]
-        )
-    )
-    import capo_firehose.types.snapshot_status
-
-    out["Status"] = capo_firehose.types.snapshot_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    if "failure_description" in value:
-        import capo_firehose.types.failure_description
-
-        out["FailureDescription"] = (
-            capo_firehose.types.failure_description.serialize_aws_json_1_1(
-                value["failure_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatabaseSnapshotInfo:
     out: DatabaseSnapshotInfo = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

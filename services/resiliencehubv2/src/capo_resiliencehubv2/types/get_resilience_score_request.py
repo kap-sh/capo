@@ -40,26 +40,3 @@ def serialize_json(value: GetResilienceScoreRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> GetResilienceScoreRequest:
-    out: GetResilienceScoreRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("signals") is not None:
-        import capo_resiliencehubv2.types.scoring_signals
-
-        out["signals"] = capo_resiliencehubv2.types.scoring_signals.deserialize_json(
-            data["signals"]
-        )
-    if data.get("scoreThresholds") is not None:
-        import capo_resiliencehubv2.types.score_thresholds
-
-        out["score_thresholds"] = (
-            capo_resiliencehubv2.types.score_thresholds.deserialize_json(
-                data["scoreThresholds"]
-            )
-        )
-    return out

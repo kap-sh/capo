@@ -21,20 +21,6 @@ class ReservedNodesMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ReservedNodesMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "reserved_nodes" in value:
-        import capo_redshift.types.reserved_node_list
-
-        capo_redshift.types.reserved_node_list.serialize_query(
-            value["reserved_nodes"], pairs, f"{key_prefix}ReservedNodes"
-        )
-
-
 def deserialize_query(el: Element) -> ReservedNodesMessage:
     out: ReservedNodesMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

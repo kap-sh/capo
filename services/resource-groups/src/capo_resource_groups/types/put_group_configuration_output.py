@@ -8,11 +8,6 @@ class PutGroupConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutGroupConfigurationOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PutGroupConfigurationOutput:
     out: PutGroupConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

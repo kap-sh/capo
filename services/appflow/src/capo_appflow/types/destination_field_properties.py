@@ -27,24 +27,6 @@ class DestinationFieldProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationFieldProperties) -> dict:
-    out: dict = {}
-    out["isCreatable"] = value.get("is_creatable", False)
-    out["isNullable"] = value.get("is_nullable", False)
-    out["isUpsertable"] = value.get("is_upsertable", False)
-    out["isUpdatable"] = value.get("is_updatable", False)
-    out["isDefaultedOnCreate"] = value.get("is_defaulted_on_create", False)
-    if "supported_write_operations" in value:
-        import capo_appflow.types.supported_write_operation_list
-
-        out["supportedWriteOperations"] = (
-            capo_appflow.types.supported_write_operation_list.serialize_json(
-                value["supported_write_operations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DestinationFieldProperties:
     out: DestinationFieldProperties = {}  # type: ignore[typeddict-item]
     if data.get("isCreatable") is not None:

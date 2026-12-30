@@ -25,17 +25,6 @@ class UnsupportedLanguagePairException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnsupportedLanguagePairException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "source_language_code" in value:
-        out["SourceLanguageCode"] = value["source_language_code"]
-    if "target_language_code" in value:
-        out["TargetLanguageCode"] = value["target_language_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UnsupportedLanguagePairException_:
     out: UnsupportedLanguagePairException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -48,17 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> UnsupportedLanguagePairException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UnsupportedLanguagePairException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "source_language_code" in value:
-        out["SourceLanguageCode"] = value["source_language_code"]
-    if "target_language_code" in value:
-        out["TargetLanguageCode"] = value["target_language_code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> UnsupportedLanguagePairException_:
     out: UnsupportedLanguagePairException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -17,23 +17,6 @@ class BaselineMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BaselineMetric) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "value" in value:
-        out["Value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BaselineMetric:
     out: BaselineMetric = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

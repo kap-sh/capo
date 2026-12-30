@@ -22,23 +22,6 @@ class ListUsersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListUsersResponse) -> dict:
-    out: dict = {}
-    if "broker_id" in value:
-        out["brokerId"] = value["broker_id"]
-    if "max_results" in value:
-        out["maxResults"] = value["max_results"]
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "users" in value:
-        import capo_mq.types.__list_of_user_summary
-
-        out["users"] = capo_mq.types.__list_of_user_summary.serialize_json(
-            value["users"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListUsersResponse:
     out: ListUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("brokerId") is not None:

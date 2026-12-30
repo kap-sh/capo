@@ -9,15 +9,6 @@ Failures: TypeAlias = list["capo_ecs.types.failure.Failure"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Failures) -> list:
-    import capo_ecs.types.failure
-
-    out: list = []
-    for item in value:
-        out.append(capo_ecs.types.failure.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> Failures:
     import capo_ecs.types.failure
 

@@ -20,16 +20,3 @@ def serialize_json(value: TaxRegistrationDocuments) -> list:
             capo_taxsettings.types.tax_registration_document.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> TaxRegistrationDocuments:
-    import capo_taxsettings.types.tax_registration_document
-
-    out: TaxRegistrationDocuments = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_taxsettings.types.tax_registration_document.deserialize_json(item)
-        )
-    return out

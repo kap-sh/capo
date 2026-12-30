@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.workdocs#SearchCollectionType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SearchCollectionType: TypeAlias = Literal[
     "OWNED",
@@ -11,7 +11,3 @@ SearchCollectionType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SearchCollectionType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SearchCollectionType:
-    return cast(SearchCollectionType, data)

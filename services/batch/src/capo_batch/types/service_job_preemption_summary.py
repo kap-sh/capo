@@ -19,21 +19,6 @@ class ServiceJobPreemptionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceJobPreemptionSummary) -> dict:
-    out: dict = {}
-    if "preempted_attempt_count" in value:
-        out["preemptedAttemptCount"] = value["preempted_attempt_count"]
-    if "recent_preempted_attempts" in value:
-        import capo_batch.types.service_job_recent_preempted_attempt_list
-
-        out["recentPreemptedAttempts"] = (
-            capo_batch.types.service_job_recent_preempted_attempt_list.serialize_json(
-                value["recent_preempted_attempts"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceJobPreemptionSummary:
     out: ServiceJobPreemptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("preemptedAttemptCount") is not None:

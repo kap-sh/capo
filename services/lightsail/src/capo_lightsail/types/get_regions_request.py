@@ -27,14 +27,3 @@ def serialize_aws_json_1_1(value: GetRegionsRequest) -> dict:
             "include_relational_database_availability_zones"
         ]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRegionsRequest:
-    out: GetRegionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("includeAvailabilityZones") is not None:
-        out["include_availability_zones"] = data["includeAvailabilityZones"]
-    if data.get("includeRelationalDatabaseAvailabilityZones") is not None:
-        out["include_relational_database_availability_zones"] = data[
-            "includeRelationalDatabaseAvailabilityZones"
-        ]
-    return out

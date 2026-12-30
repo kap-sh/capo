@@ -35,37 +35,6 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Recommendation) -> dict:
-    out: dict = {}
-    if "database_id" in value:
-        out["DatabaseId"] = value["database_id"]
-    if "engine_name" in value:
-        out["EngineName"] = value["engine_name"]
-    if "created_date" in value:
-        out["CreatedDate"] = value["created_date"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "preferred" in value:
-        out["Preferred"] = value["preferred"]
-    if "settings" in value:
-        import capo_database_migration_service.types.recommendation_settings
-
-        out["Settings"] = (
-            capo_database_migration_service.types.recommendation_settings.serialize_aws_json_1_1(
-                value["settings"]
-            )
-        )
-    if "data" in value:
-        import capo_database_migration_service.types.recommendation_data
-
-        out["Data"] = (
-            capo_database_migration_service.types.recommendation_data.serialize_aws_json_1_1(
-                value["data"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseId") is not None:

@@ -17,19 +17,6 @@ class TableError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableError) -> dict:
-    out: dict = {}
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "error_detail" in value:
-        import capo_glue.types.error_detail
-
-        out["ErrorDetail"] = capo_glue.types.error_detail.serialize_aws_json_1_1(
-            value["error_detail"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TableError:
     out: TableError = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:

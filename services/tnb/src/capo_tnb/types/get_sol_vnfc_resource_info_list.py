@@ -11,15 +11,6 @@ GetSolVnfcResourceInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSolVnfcResourceInfoList) -> list:
-    import capo_tnb.types.get_sol_vnfc_resource_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_tnb.types.get_sol_vnfc_resource_info.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> GetSolVnfcResourceInfoList:
     import capo_tnb.types.get_sol_vnfc_resource_info
 

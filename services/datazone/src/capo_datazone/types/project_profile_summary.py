@@ -38,35 +38,6 @@ class ProjectProfileSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectProfileSummary) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        import capo_datazone.types.status
-
-        out["status"] = capo_datazone.types.status.serialize_json(value["status"])
-    out["createdBy"] = value["created_by"]
-    if "created_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["createdAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["lastUpdatedAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["last_updated_at"]
-        )
-    if "domain_unit_id" in value:
-        out["domainUnitId"] = value["domain_unit_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProjectProfileSummary:
     out: ProjectProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

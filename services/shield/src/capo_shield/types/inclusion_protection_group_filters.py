@@ -68,43 +68,6 @@ def serialize_aws_json_1_1(value: InclusionProtectionGroupFilters) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InclusionProtectionGroupFilters:
-    out: InclusionProtectionGroupFilters = {}  # type: ignore[typeddict-item]
-    if data.get("ProtectionGroupIds") is not None:
-        import capo_shield.types.protection_group_id_filters
-
-        out["protection_group_ids"] = (
-            capo_shield.types.protection_group_id_filters.deserialize_aws_json_1_1(
-                data["ProtectionGroupIds"]
-            )
-        )
-    if data.get("Patterns") is not None:
-        import capo_shield.types.protection_group_pattern_filters
-
-        out["patterns"] = (
-            capo_shield.types.protection_group_pattern_filters.deserialize_aws_json_1_1(
-                data["Patterns"]
-            )
-        )
-    if data.get("ResourceTypes") is not None:
-        import capo_shield.types.protected_resource_type_filters
-
-        out["resource_types"] = (
-            capo_shield.types.protected_resource_type_filters.deserialize_aws_json_1_1(
-                data["ResourceTypes"]
-            )
-        )
-    if data.get("Aggregations") is not None:
-        import capo_shield.types.protection_group_aggregation_filters
-
-        out["aggregations"] = (
-            capo_shield.types.protection_group_aggregation_filters.deserialize_aws_json_1_1(
-                data["Aggregations"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: InclusionProtectionGroupFilters) -> dict:
     out: dict = {}
@@ -138,43 +101,6 @@ def serialize_cbor(value: InclusionProtectionGroupFilters) -> dict:
         out["Aggregations"] = (
             capo_shield.types.protection_group_aggregation_filters.serialize_cbor(
                 value["aggregations"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> InclusionProtectionGroupFilters:
-    out: InclusionProtectionGroupFilters = {}  # type: ignore[typeddict-item]
-    if data.get("ProtectionGroupIds") is not None:
-        import capo_shield.types.protection_group_id_filters
-
-        out["protection_group_ids"] = (
-            capo_shield.types.protection_group_id_filters.deserialize_cbor(
-                data["ProtectionGroupIds"]
-            )
-        )
-    if data.get("Patterns") is not None:
-        import capo_shield.types.protection_group_pattern_filters
-
-        out["patterns"] = (
-            capo_shield.types.protection_group_pattern_filters.deserialize_cbor(
-                data["Patterns"]
-            )
-        )
-    if data.get("ResourceTypes") is not None:
-        import capo_shield.types.protected_resource_type_filters
-
-        out["resource_types"] = (
-            capo_shield.types.protected_resource_type_filters.deserialize_cbor(
-                data["ResourceTypes"]
-            )
-        )
-    if data.get("Aggregations") is not None:
-        import capo_shield.types.protection_group_aggregation_filters
-
-        out["aggregations"] = (
-            capo_shield.types.protection_group_aggregation_filters.deserialize_cbor(
-                data["Aggregations"]
             )
         )
     return out

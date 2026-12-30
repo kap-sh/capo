@@ -18,20 +18,6 @@ class AgenticRetrieveCitation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveCitation) -> dict:
-    out: dict = {}
-    out["startIndex"] = value["start_index"]
-    out["endIndex"] = value["end_index"]
-    import capo_bedrock_agent_runtime.types.agentic_retrieve_citation_reference_list
-
-    out["references"] = (
-        capo_bedrock_agent_runtime.types.agentic_retrieve_citation_reference_list.serialize_json(
-            value["references"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AgenticRetrieveCitation:
     out: AgenticRetrieveCitation = {}  # type: ignore[typeddict-item]
     if data.get("startIndex") is not None:

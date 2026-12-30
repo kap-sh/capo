@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.integer_optional
     import capo_elasticache.types.string
@@ -62,34 +60,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
     if "marker" in value:
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
-def deserialize_query(el: Element) -> DescribeReservedCacheNodesMessage:
-    out: DescribeReservedCacheNodesMessage = {}  # type: ignore[typeddict-item]
-    child_reserved_cache_node_id = el.find("ReservedCacheNodeId")
-    if child_reserved_cache_node_id is not None:
-        out["reserved_cache_node_id"] = str(child_reserved_cache_node_id.text or "")
-    child_reserved_cache_nodes_offering_id = el.find("ReservedCacheNodesOfferingId")
-    if child_reserved_cache_nodes_offering_id is not None:
-        out["reserved_cache_nodes_offering_id"] = str(
-            child_reserved_cache_nodes_offering_id.text or ""
-        )
-    child_cache_node_type = el.find("CacheNodeType")
-    if child_cache_node_type is not None:
-        out["cache_node_type"] = str(child_cache_node_type.text or "")
-    child_duration = el.find("Duration")
-    if child_duration is not None:
-        out["duration"] = str(child_duration.text or "")
-    child_product_description = el.find("ProductDescription")
-    if child_product_description is not None:
-        out["product_description"] = str(child_product_description.text or "")
-    child_offering_type = el.find("OfferingType")
-    if child_offering_type is not None:
-        out["offering_type"] = str(child_offering_type.text or "")
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

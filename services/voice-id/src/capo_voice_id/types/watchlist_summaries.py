@@ -11,15 +11,6 @@ WatchlistSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WatchlistSummaries) -> list:
-    import capo_voice_id.types.watchlist_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_voice_id.types.watchlist_summary.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> WatchlistSummaries:
     import capo_voice_id.types.watchlist_summary
 

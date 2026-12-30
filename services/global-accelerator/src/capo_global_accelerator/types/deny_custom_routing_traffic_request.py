@@ -54,34 +54,3 @@ def serialize_aws_json_1_1(value: DenyCustomRoutingTrafficRequest) -> dict:
     if "deny_all_traffic_to_endpoint" in value:
         out["DenyAllTrafficToEndpoint"] = value["deny_all_traffic_to_endpoint"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DenyCustomRoutingTrafficRequest:
-    out: DenyCustomRoutingTrafficRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointGroupArn") is not None:
-        out["endpoint_group_arn"] = data["EndpointGroupArn"]
-    else:
-        out["endpoint_group_arn"] = ""
-    if data.get("EndpointId") is not None:
-        out["endpoint_id"] = data["EndpointId"]
-    else:
-        out["endpoint_id"] = ""
-    if data.get("DestinationAddresses") is not None:
-        import capo_global_accelerator.types.destination_addresses
-
-        out["destination_addresses"] = (
-            capo_global_accelerator.types.destination_addresses.deserialize_aws_json_1_1(
-                data["DestinationAddresses"]
-            )
-        )
-    if data.get("DestinationPorts") is not None:
-        import capo_global_accelerator.types.destination_ports
-
-        out["destination_ports"] = (
-            capo_global_accelerator.types.destination_ports.deserialize_aws_json_1_1(
-                data["DestinationPorts"]
-            )
-        )
-    if data.get("DenyAllTrafficToEndpoint") is not None:
-        out["deny_all_traffic_to_endpoint"] = data["DenyAllTrafficToEndpoint"]
-    return out

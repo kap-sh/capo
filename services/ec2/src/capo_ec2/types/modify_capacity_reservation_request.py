@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.capacity_reservation_id
@@ -104,59 +102,3 @@ def serialize_ec2_query(
         )
     if "quote_id" in value:
         pairs.append((f"{key_prefix}QuoteId", str(value["quote_id"])))
-
-
-def deserialize_ec2_query(el: Element) -> ModifyCapacityReservationRequest:
-    out: ModifyCapacityReservationRequest = {}  # type: ignore[typeddict-item]
-    child_capacity_reservation_id = el.find("CapacityReservationId")
-    if child_capacity_reservation_id is not None:
-        out["capacity_reservation_id"] = str(child_capacity_reservation_id.text or "")
-    child_instance_count = el.find("InstanceCount")
-    if child_instance_count is not None:
-        out["instance_count"] = int(child_instance_count.text or "")
-    child_end_date = el.find("EndDate")
-    if child_end_date is not None:
-        import capo_ec2.types.date_time
-
-        out["end_date"] = capo_ec2.types.date_time.deserialize_ec2_query(child_end_date)
-    child_end_date_type = el.find("EndDateType")
-    if child_end_date_type is not None:
-        import capo_ec2.types.end_date_type
-
-        out["end_date_type"] = capo_ec2.types.end_date_type.deserialize_ec2_query(
-            child_end_date_type
-        )
-    child_accept = el.find("Accept")
-    if child_accept is not None:
-        out["accept"] = (child_accept.text or "").lower() == "true"
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_additional_info = el.find("AdditionalInfo")
-    if child_additional_info is not None:
-        out["additional_info"] = str(child_additional_info.text or "")
-    child_instance_match_criteria = el.find("InstanceMatchCriteria")
-    if child_instance_match_criteria is not None:
-        import capo_ec2.types.instance_match_criteria
-
-        out["instance_match_criteria"] = (
-            capo_ec2.types.instance_match_criteria.deserialize_ec2_query(
-                child_instance_match_criteria
-            )
-        )
-    child_accept_modification_terms = el.find("AcceptModificationTerms")
-    if child_accept_modification_terms is not None:
-        out["accept_modification_terms"] = (
-            child_accept_modification_terms.text or ""
-        ).lower() == "true"
-    child_start_date = el.find("StartDate")
-    if child_start_date is not None:
-        import capo_ec2.types.millisecond_date_time
-
-        out["start_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_start_date
-        )
-    child_quote_id = el.find("QuoteId")
-    if child_quote_id is not None:
-        out["quote_id"] = str(child_quote_id.text or "")
-    return out

@@ -34,39 +34,6 @@ class Intersection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Intersection) -> dict:
-    out: dict = {}
-    out["PlaceId"] = value["place_id"]
-    out["Title"] = value["title"]
-    if "address" in value:
-        import capo_geo_places.types.address
-
-        out["Address"] = capo_geo_places.types.address.serialize_json(value["address"])
-    if "position" in value:
-        import capo_geo_places.types.position
-
-        out["Position"] = capo_geo_places.types.position.serialize_json(
-            value["position"]
-        )
-    if "distance" in value:
-        out["Distance"] = value["distance"]
-    if "route_distance" in value:
-        out["RouteDistance"] = value["route_distance"]
-    if "map_view" in value:
-        import capo_geo_places.types.bounding_box
-
-        out["MapView"] = capo_geo_places.types.bounding_box.serialize_json(
-            value["map_view"]
-        )
-    if "access_points" in value:
-        import capo_geo_places.types.access_point_list
-
-        out["AccessPoints"] = capo_geo_places.types.access_point_list.serialize_json(
-            value["access_points"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Intersection:
     out: Intersection = {}  # type: ignore[typeddict-item]
     if data.get("PlaceId") is not None:

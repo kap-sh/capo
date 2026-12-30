@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_billing.errors import DeserializationError, SerializationError
+from capo_billing.errors import SerializationError
 from capo_billing.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -53,29 +53,3 @@ def serialize_aws_json_1_0(value: AttestationValue) -> dict:
         }
     else:
         raise SerializationError("AttestationValue: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> AttestationValue:
-    if data.get("attestationAmount") is not None:
-        import capo_billing.types.amount
-
-        return {
-            "attestationAmount": capo_billing.types.amount.deserialize_aws_json_1_0(
-                data["attestationAmount"]
-            )
-        }
-    elif data.get("attestationQuantities") is not None:
-        import capo_billing.types.attestation_quantities
-
-        return {
-            "attestationQuantities": capo_billing.types.attestation_quantities.deserialize_aws_json_1_0(
-                data["attestationQuantities"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("AttestationValue: no recognized variant key")

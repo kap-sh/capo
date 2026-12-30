@@ -46,31 +46,6 @@ def serialize_json(value: ClientAuthenticationConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ClientAuthenticationConfigurationInput:
-    out: ClientAuthenticationConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientAuthenticationMethod") is not None:
-        import capo_credentialbroker_control.types.client_authentication_method
-
-        out["client_authentication_method"] = (
-            capo_credentialbroker_control.types.client_authentication_method.deserialize_json(
-                data["clientAuthenticationMethod"]
-            )
-        )
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("clientSecret") is not None:
-        import capo_credentialbroker_control.types.client_secret_input
-
-        out["client_secret"] = (
-            capo_credentialbroker_control.types.client_secret_input.deserialize_json(
-                data["clientSecret"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ClientAuthenticationConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:

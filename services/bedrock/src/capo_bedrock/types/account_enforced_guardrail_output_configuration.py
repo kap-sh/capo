@@ -52,57 +52,6 @@ class AccountEnforcedGuardrailOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountEnforcedGuardrailOutputConfiguration) -> dict:
-    out: dict = {}
-    if "config_id" in value:
-        out["configId"] = value["config_id"]
-    if "guardrail_arn" in value:
-        out["guardrailArn"] = value["guardrail_arn"]
-    if "guardrail_id" in value:
-        out["guardrailId"] = value["guardrail_id"]
-    if "input_tags" in value:
-        import capo_bedrock.types.input_tags
-
-        out["inputTags"] = capo_bedrock.types.input_tags.serialize_json(
-            value["input_tags"]
-        )
-    if "selective_content_guarding" in value:
-        import capo_bedrock.types.selective_content_guarding
-
-        out["selectiveContentGuarding"] = (
-            capo_bedrock.types.selective_content_guarding.serialize_json(
-                value["selective_content_guarding"]
-            )
-        )
-    if "guardrail_version" in value:
-        out["guardrailVersion"] = value["guardrail_version"]
-    if "created_at" in value:
-        import capo_bedrock.types.timestamp
-
-        out["createdAt"] = capo_bedrock.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_bedrock.types.timestamp
-
-        out["updatedAt"] = capo_bedrock.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    if "owner" in value:
-        out["owner"] = value["owner"]
-    if "model_enforcement" in value:
-        import capo_bedrock.types.model_enforcement
-
-        out["modelEnforcement"] = capo_bedrock.types.model_enforcement.serialize_json(
-            value["model_enforcement"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccountEnforcedGuardrailOutputConfiguration:
     out: AccountEnforcedGuardrailOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("configId") is not None:

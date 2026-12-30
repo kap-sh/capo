@@ -18,21 +18,6 @@ class ListAggregateLogGroupSummariesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAggregateLogGroupSummariesResponse) -> dict:
-    out: dict = {}
-    if "aggregate_log_group_summaries" in value:
-        import capo_cloudwatch_logs.types.aggregate_log_group_summaries
-
-        out["aggregateLogGroupSummaries"] = (
-            capo_cloudwatch_logs.types.aggregate_log_group_summaries.serialize_aws_json_1_1(
-                value["aggregate_log_group_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAggregateLogGroupSummariesResponse:
     out: ListAggregateLogGroupSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("aggregateLogGroupSummaries") is not None:

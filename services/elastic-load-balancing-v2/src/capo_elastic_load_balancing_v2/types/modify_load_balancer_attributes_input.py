@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing_v2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.load_balancer_arn
     import capo_elastic_load_balancing_v2.types.load_balancer_attributes
@@ -35,20 +33,3 @@ def serialize_query(
         capo_elastic_load_balancing_v2.types.load_balancer_attributes.serialize_query(
             value["attributes"], pairs, f"{key_prefix}Attributes"
         )
-
-
-def deserialize_query(el: Element) -> ModifyLoadBalancerAttributesInput:
-    out: ModifyLoadBalancerAttributesInput = {}  # type: ignore[typeddict-item]
-    child_load_balancer_arn = el.find("LoadBalancerArn")
-    if child_load_balancer_arn is not None:
-        out["load_balancer_arn"] = str(child_load_balancer_arn.text or "")
-    child_attributes = el.find("Attributes")
-    if child_attributes is not None:
-        import capo_elastic_load_balancing_v2.types.load_balancer_attributes
-
-        out["attributes"] = (
-            capo_elastic_load_balancing_v2.types.load_balancer_attributes.deserialize_query(
-                child_attributes
-            )
-        )
-    return out

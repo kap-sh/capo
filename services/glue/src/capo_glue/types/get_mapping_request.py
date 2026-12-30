@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.catalog_entries
     import capo_glue.types.catalog_entry
@@ -40,30 +38,5 @@ def serialize_aws_json_1_1(value: GetMappingRequest) -> dict:
 
         out["Location"] = capo_glue.types.location.serialize_aws_json_1_1(
             value["location"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetMappingRequest:
-    out: GetMappingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Source") is not None:
-        import capo_glue.types.catalog_entry
-
-        out["source"] = capo_glue.types.catalog_entry.deserialize_aws_json_1_1(
-            data["Source"]
-        )
-    else:
-        raise DeserializationError("GetMappingRequest.source required")
-    if data.get("Sinks") is not None:
-        import capo_glue.types.catalog_entries
-
-        out["sinks"] = capo_glue.types.catalog_entries.deserialize_aws_json_1_1(
-            data["Sinks"]
-        )
-    if data.get("Location") is not None:
-        import capo_glue.types.location
-
-        out["location"] = capo_glue.types.location.deserialize_aws_json_1_1(
-            data["Location"]
         )
     return out

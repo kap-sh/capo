@@ -17,13 +17,6 @@ class DataIntegrationFlowS3Source(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowS3Source) -> dict:
-    out: dict = {}
-    out["bucketName"] = value["bucket_name"]
-    out["key"] = value["key"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataIntegrationFlowS3Source:
     out: DataIntegrationFlowS3Source = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:

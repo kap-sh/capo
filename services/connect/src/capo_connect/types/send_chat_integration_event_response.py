@@ -17,15 +17,6 @@ class SendChatIntegrationEventResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendChatIntegrationEventResponse) -> dict:
-    out: dict = {}
-    if "initial_contact_id" in value:
-        out["InitialContactId"] = value["initial_contact_id"]
-    if "new_chat_created" in value:
-        out["NewChatCreated"] = value["new_chat_created"]
-    return out
-
-
 def deserialize_json(data: dict) -> SendChatIntegrationEventResponse:
     out: SendChatIntegrationEventResponse = {}  # type: ignore[typeddict-item]
     if data.get("InitialContactId") is not None:

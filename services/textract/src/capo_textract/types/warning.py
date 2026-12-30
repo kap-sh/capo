@@ -17,17 +17,6 @@ class Warning(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Warning) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "pages" in value:
-        import capo_textract.types.pages
-
-        out["Pages"] = capo_textract.types.pages.serialize_aws_json_1_1(value["pages"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Warning:
     out: Warning = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
@@ -40,17 +29,6 @@ def deserialize_aws_json_1_1(data: dict) -> Warning:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Warning) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "pages" in value:
-        import capo_textract.types.pages
-
-        out["Pages"] = capo_textract.types.pages.serialize_cbor(value["pages"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> Warning:
     out: Warning = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

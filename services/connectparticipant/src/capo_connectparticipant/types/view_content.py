@@ -22,21 +22,6 @@ class ViewContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ViewContent) -> dict:
-    out: dict = {}
-    if "input_schema" in value:
-        out["InputSchema"] = value["input_schema"]
-    if "template" in value:
-        out["Template"] = value["template"]
-    if "actions" in value:
-        import capo_connectparticipant.types.view_actions
-
-        out["Actions"] = capo_connectparticipant.types.view_actions.serialize_json(
-            value["actions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ViewContent:
     out: ViewContent = {}  # type: ignore[typeddict-item]
     if data.get("InputSchema") is not None:

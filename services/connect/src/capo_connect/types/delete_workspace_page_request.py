@@ -23,20 +23,3 @@ class DeleteWorkspacePageRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteWorkspacePageRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteWorkspacePageRequest:
-    out: DeleteWorkspacePageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("WorkspaceId") is not None:
-        out["workspace_id"] = data["WorkspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("Page") is not None:
-        out["page"] = data["Page"]
-    else:
-        out["page"] = ""
-    return out

@@ -25,15 +25,3 @@ def serialize_xml(
     value: DeleteAccessGrantsLocationRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> DeleteAccessGrantsLocationRequest:
-    out: DeleteAccessGrantsLocationRequest = {}  # type: ignore[typeddict-item]
-    child_access_grants_location_id = el.find("AccessGrantsLocationId")
-    if child_access_grants_location_id is not None:
-        out["access_grants_location_id"] = str(
-            child_access_grants_location_id.text or ""
-        )
-    else:
-        out["access_grants_location_id"] = ""
-    return out

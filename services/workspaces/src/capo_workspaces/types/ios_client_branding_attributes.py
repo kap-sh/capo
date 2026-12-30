@@ -28,31 +28,6 @@ class IosClientBrandingAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IosClientBrandingAttributes) -> dict:
-    out: dict = {}
-    if "logo_url" in value:
-        out["LogoUrl"] = value["logo_url"]
-    if "logo2x_url" in value:
-        out["Logo2xUrl"] = value["logo2x_url"]
-    if "logo3x_url" in value:
-        out["Logo3xUrl"] = value["logo3x_url"]
-    if "support_email" in value:
-        out["SupportEmail"] = value["support_email"]
-    if "support_link" in value:
-        out["SupportLink"] = value["support_link"]
-    if "forgot_password_link" in value:
-        out["ForgotPasswordLink"] = value["forgot_password_link"]
-    if "login_message" in value:
-        import capo_workspaces.types.login_message
-
-        out["LoginMessage"] = (
-            capo_workspaces.types.login_message.serialize_aws_json_1_1(
-                value["login_message"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IosClientBrandingAttributes:
     out: IosClientBrandingAttributes = {}  # type: ignore[typeddict-item]
     if data.get("LogoUrl") is not None:
@@ -79,29 +54,6 @@ def deserialize_aws_json_1_1(data: dict) -> IosClientBrandingAttributes:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IosClientBrandingAttributes) -> dict:
-    out: dict = {}
-    if "logo_url" in value:
-        out["LogoUrl"] = value["logo_url"]
-    if "logo2x_url" in value:
-        out["Logo2xUrl"] = value["logo2x_url"]
-    if "logo3x_url" in value:
-        out["Logo3xUrl"] = value["logo3x_url"]
-    if "support_email" in value:
-        out["SupportEmail"] = value["support_email"]
-    if "support_link" in value:
-        out["SupportLink"] = value["support_link"]
-    if "forgot_password_link" in value:
-        out["ForgotPasswordLink"] = value["forgot_password_link"]
-    if "login_message" in value:
-        import capo_workspaces.types.login_message
-
-        out["LoginMessage"] = capo_workspaces.types.login_message.serialize_cbor(
-            value["login_message"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> IosClientBrandingAttributes:
     out: IosClientBrandingAttributes = {}  # type: ignore[typeddict-item]
     if data.get("LogoUrl") is not None:

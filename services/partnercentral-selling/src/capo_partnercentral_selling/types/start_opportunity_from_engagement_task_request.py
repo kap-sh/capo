@@ -41,32 +41,3 @@ def serialize_aws_json_1_0(value: StartOpportunityFromEngagementTaskRequest) -> 
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StartOpportunityFromEngagementTaskRequest:
-    out: StartOpportunityFromEngagementTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("ContextIdentifier") is not None:
-        out["context_identifier"] = data["ContextIdentifier"]
-    else:
-        out["context_identifier"] = ""
-    if data.get("Tags") is not None:
-        import capo_partnercentral_selling.types.tag_list
-
-        out["tags"] = (
-            capo_partnercentral_selling.types.tag_list.deserialize_aws_json_1_0(
-                data["Tags"]
-            )
-        )
-    return out

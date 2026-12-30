@@ -29,27 +29,6 @@ class StopMigrationWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopMigrationWorkflowResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "last_stop_time" in value:
-        import capo_migrationhuborchestrator.types._prelude.timestamp
-
-        out["lastStopTime"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.serialize_json(
-                value["last_stop_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StopMigrationWorkflowResponse:
     out: StopMigrationWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

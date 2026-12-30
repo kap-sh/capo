@@ -23,15 +23,6 @@ def serialize_json(value: ListInvestigationGroupsInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ListInvestigationGroupsInput:
-    out: ListInvestigationGroupsInput = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out
-
-
 def redact_sensitive(value: ListInvestigationGroupsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.instance_id
     import capo_connect.types.max_result100
@@ -36,25 +34,4 @@ def serialize_json(value: GetCurrentUserDataRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_json(data: dict) -> GetCurrentUserDataRequest:
-    out: GetCurrentUserDataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("Filters") is not None:
-        import capo_connect.types.user_data_filters
-
-        out["filters"] = capo_connect.types.user_data_filters.deserialize_json(
-            data["Filters"]
-        )
-    else:
-        raise DeserializationError("GetCurrentUserDataRequest.filters required")
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

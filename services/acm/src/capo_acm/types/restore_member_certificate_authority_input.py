@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: RestoreMemberCertificateAuthorityInput) -> dic
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RestoreMemberCertificateAuthorityInput:
-    out: RestoreMemberCertificateAuthorityInput = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
-    return out

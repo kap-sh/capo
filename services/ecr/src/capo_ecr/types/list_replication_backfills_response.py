@@ -22,23 +22,6 @@ class ListReplicationBackfillsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListReplicationBackfillsResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "backfills" in value:
-        import capo_ecr.types.replication_backfill_summary_list
-
-        out["backfills"] = (
-            capo_ecr.types.replication_backfill_summary_list.serialize_aws_json_1_1(
-                value["backfills"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListReplicationBackfillsResponse:
     out: ListReplicationBackfillsResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

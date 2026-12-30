@@ -27,25 +27,6 @@ class ConnectionAliasAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionAliasAssociation) -> dict:
-    out: dict = {}
-    if "association_status" in value:
-        import capo_workspaces.types.association_status
-
-        out["AssociationStatus"] = (
-            capo_workspaces.types.association_status.serialize_aws_json_1_1(
-                value["association_status"]
-            )
-        )
-    if "associated_account_id" in value:
-        out["AssociatedAccountId"] = value["associated_account_id"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "connection_identifier" in value:
-        out["ConnectionIdentifier"] = value["connection_identifier"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConnectionAliasAssociation:
     out: ConnectionAliasAssociation = {}  # type: ignore[typeddict-item]
     if data.get("AssociationStatus") is not None:
@@ -66,25 +47,6 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionAliasAssociation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionAliasAssociation) -> dict:
-    out: dict = {}
-    if "association_status" in value:
-        import capo_workspaces.types.association_status
-
-        out["AssociationStatus"] = (
-            capo_workspaces.types.association_status.serialize_cbor(
-                value["association_status"]
-            )
-        )
-    if "associated_account_id" in value:
-        out["AssociatedAccountId"] = value["associated_account_id"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "connection_identifier" in value:
-        out["ConnectionIdentifier"] = value["connection_identifier"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConnectionAliasAssociation:
     out: ConnectionAliasAssociation = {}  # type: ignore[typeddict-item]
     if data.get("AssociationStatus") is not None:

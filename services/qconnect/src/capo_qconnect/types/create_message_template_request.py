@@ -101,63 +101,6 @@ def serialize_json(value: CreateMessageTemplateRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateMessageTemplateRequest:
-    out: CreateMessageTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("content") is not None:
-        import capo_qconnect.types.message_template_content_provider
-
-        out["content"] = (
-            capo_qconnect.types.message_template_content_provider.deserialize_json(
-                data["content"]
-            )
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("channelSubtype") is not None:
-        out["channel_subtype"] = data["channelSubtype"]
-    else:
-        out["channel_subtype"] = ""
-    if data.get("language") is not None:
-        out["language"] = data["language"]
-    if data.get("sourceConfiguration") is not None:
-        import capo_qconnect.types.message_template_source_configuration
-
-        out["source_configuration"] = (
-            capo_qconnect.types.message_template_source_configuration.deserialize_json(
-                data["sourceConfiguration"]
-            )
-        )
-    if data.get("defaultAttributes") is not None:
-        import capo_qconnect.types.message_template_attributes
-
-        out["default_attributes"] = (
-            capo_qconnect.types.message_template_attributes.deserialize_json(
-                data["defaultAttributes"]
-            )
-        )
-    if data.get("groupingConfiguration") is not None:
-        import capo_qconnect.types.grouping_configuration
-
-        out["grouping_configuration"] = (
-            capo_qconnect.types.grouping_configuration.deserialize_json(
-                data["groupingConfiguration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_qconnect.types.tags
-
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateMessageTemplateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

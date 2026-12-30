@@ -21,23 +21,6 @@ class AttemptEcsTaskDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttemptEcsTaskDetails) -> dict:
-    out: dict = {}
-    if "container_instance_arn" in value:
-        out["containerInstanceArn"] = value["container_instance_arn"]
-    if "task_arn" in value:
-        out["taskArn"] = value["task_arn"]
-    if "containers" in value:
-        import capo_batch.types.list_attempt_task_container_details
-
-        out["containers"] = (
-            capo_batch.types.list_attempt_task_container_details.serialize_json(
-                value["containers"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AttemptEcsTaskDetails:
     out: AttemptEcsTaskDetails = {}  # type: ignore[typeddict-item]
     if data.get("containerInstanceArn") is not None:

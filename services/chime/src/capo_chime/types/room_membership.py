@@ -27,31 +27,6 @@ class RoomMembership(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoomMembership) -> dict:
-    out: dict = {}
-    if "room_id" in value:
-        out["RoomId"] = value["room_id"]
-    if "member" in value:
-        import capo_chime.types.member
-
-        out["Member"] = capo_chime.types.member.serialize_json(value["member"])
-    if "role" in value:
-        import capo_chime.types.room_membership_role
-
-        out["Role"] = capo_chime.types.room_membership_role.serialize_json(
-            value["role"]
-        )
-    if "invited_by" in value:
-        out["InvitedBy"] = value["invited_by"]
-    if "updated_timestamp" in value:
-        import capo_chime.types.iso8601_timestamp
-
-        out["UpdatedTimestamp"] = capo_chime.types.iso8601_timestamp.serialize_json(
-            value["updated_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RoomMembership:
     out: RoomMembership = {}  # type: ignore[typeddict-item]
     if data.get("RoomId") is not None:

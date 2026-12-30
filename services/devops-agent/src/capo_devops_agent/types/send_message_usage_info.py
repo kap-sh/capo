@@ -13,17 +13,6 @@ class SendMessageUsageInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendMessageUsageInfo) -> dict:
-    out: dict = {}
-    if "input_tokens" in value:
-        out["inputTokens"] = value["input_tokens"]
-    if "output_tokens" in value:
-        out["outputTokens"] = value["output_tokens"]
-    if "total_tokens" in value:
-        out["totalTokens"] = value["total_tokens"]
-    return out
-
-
 def deserialize_json(data: dict) -> SendMessageUsageInfo:
     out: SendMessageUsageInfo = {}  # type: ignore[typeddict-item]
     if data.get("inputTokens") is not None:

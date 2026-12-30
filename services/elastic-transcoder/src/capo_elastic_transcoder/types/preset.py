@@ -40,41 +40,6 @@ class Preset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Preset) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "container" in value:
-        out["Container"] = value["container"]
-    if "audio" in value:
-        import capo_elastic_transcoder.types.audio_parameters
-
-        out["Audio"] = capo_elastic_transcoder.types.audio_parameters.serialize_json(
-            value["audio"]
-        )
-    if "video" in value:
-        import capo_elastic_transcoder.types.video_parameters
-
-        out["Video"] = capo_elastic_transcoder.types.video_parameters.serialize_json(
-            value["video"]
-        )
-    if "thumbnails" in value:
-        import capo_elastic_transcoder.types.thumbnails
-
-        out["Thumbnails"] = capo_elastic_transcoder.types.thumbnails.serialize_json(
-            value["thumbnails"]
-        )
-    if "type" in value:
-        out["Type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> Preset:
     out: Preset = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

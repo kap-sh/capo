@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.contact_id
     import capo_connect.types.instance_id
@@ -33,31 +31,6 @@ def serialize_json(value: UpdateOutboundEmailContactMessageRequest) -> dict:
             value["email_message"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateOutboundEmailContactMessageRequest:
-    out: UpdateOutboundEmailContactMessageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("EmailMessage") is not None:
-        import capo_connect.types.update_outbound_email_content
-
-        out["email_message"] = (
-            capo_connect.types.update_outbound_email_content.deserialize_json(
-                data["EmailMessage"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateOutboundEmailContactMessageRequest.email_message required"
-        )
     return out
 
 

@@ -24,36 +24,6 @@ class CalculateRouteSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculateRouteSummary) -> dict:
-    out: dict = {}
-    import capo_location.types.bounding_box
-
-    out["RouteBBox"] = capo_location.types.bounding_box.serialize_json(
-        value["route_b_box"]
-    )
-    out["DataSource"] = value["data_source"]
-    out["Distance"] = (
-        "NaN"
-        if value["distance"] != value["distance"]
-        else "Infinity"
-        if value["distance"] == float("inf")
-        else "-Infinity"
-        if value["distance"] == float("-inf")
-        else value["distance"]
-    )
-    out["DurationSeconds"] = (
-        "NaN"
-        if value["duration_seconds"] != value["duration_seconds"]
-        else "Infinity"
-        if value["duration_seconds"] == float("inf")
-        else "-Infinity"
-        if value["duration_seconds"] == float("-inf")
-        else value["duration_seconds"]
-    )
-    out["DistanceUnit"] = value["distance_unit"]
-    return out
-
-
 def deserialize_json(data: dict) -> CalculateRouteSummary:
     out: CalculateRouteSummary = {}  # type: ignore[typeddict-item]
     if data.get("RouteBBox") is not None:

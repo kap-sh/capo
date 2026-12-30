@@ -18,22 +18,6 @@ class ModifyDefaultCreditSpecificationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyDefaultCreditSpecificationResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_family_credit_specification" in value:
-        import capo_ec2.types.instance_family_credit_specification
-
-        capo_ec2.types.instance_family_credit_specification.serialize_ec2_query(
-            value["instance_family_credit_specification"],
-            pairs,
-            f"{key_prefix}InstanceFamilyCreditSpecification",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyDefaultCreditSpecificationResult:
     out: ModifyDefaultCreditSpecificationResult = {}  # type: ignore[typeddict-item]
     child_instance_family_credit_specification = el.find(

@@ -14,12 +14,3 @@ class ListRequest(TypedDict, closed=True):
 def serialize_json(value: ListRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListRequest:
-    out: ListRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("pageSize") is not None:
-        out["page_size"] = data["pageSize"]
-    return out

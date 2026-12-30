@@ -39,37 +39,6 @@ class EnrichmentJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnrichmentJobSummary) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    import capo_iotsitewise.types.enrichment_job_status
-
-    out["status"] = capo_iotsitewise.types.enrichment_job_status.serialize_json(
-        value["status"]
-    )
-    out["workspaceName"] = value["workspace_name"]
-    import capo_iotsitewise.types.job_type
-
-    out["jobType"] = capo_iotsitewise.types.job_type.serialize_json(value["job_type"])
-    out["datasetId"] = value["dataset_id"]
-    if "property_alias" in value:
-        out["propertyAlias"] = value["property_alias"]
-    if "time_series_id" in value:
-        out["timeSeriesId"] = value["time_series_id"]
-    import capo_iotsitewise.types._prelude.timestamp
-
-    out["createdAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_iotsitewise.types._prelude.timestamp
-
-        out["updatedAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnrichmentJobSummary:
     out: EnrichmentJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

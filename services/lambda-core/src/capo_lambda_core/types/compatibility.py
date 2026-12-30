@@ -26,35 +26,6 @@ class Compatibility(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Compatibility) -> dict:
-    out: dict = {}
-    if "integration_models" in value:
-        import capo_lambda_core.types.integration_model_list
-
-        out["IntegrationModels"] = (
-            capo_lambda_core.types.integration_model_list.serialize_json(
-                value["integration_models"]
-            )
-        )
-    if "architectures" in value:
-        import capo_lambda_core.types.runtime_architecture_list
-
-        out["Architectures"] = (
-            capo_lambda_core.types.runtime_architecture_list.serialize_json(
-                value["architectures"]
-            )
-        )
-    if "managed_instances" in value:
-        import capo_lambda_core.types.compatibility_policy
-
-        out["ManagedInstances"] = (
-            capo_lambda_core.types.compatibility_policy.serialize_json(
-                value["managed_instances"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Compatibility:
     out: Compatibility = {}  # type: ignore[typeddict-item]
     if data.get("IntegrationModels") is not None:

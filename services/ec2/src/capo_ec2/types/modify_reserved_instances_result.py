@@ -16,19 +16,6 @@ class ModifyReservedInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyReservedInstancesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "reserved_instances_modification_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ReservedInstancesModificationId",
-                str(value["reserved_instances_modification_id"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyReservedInstancesResult:
     out: ModifyReservedInstancesResult = {}  # type: ignore[typeddict-item]
     child_reserved_instances_modification_id = el.find(

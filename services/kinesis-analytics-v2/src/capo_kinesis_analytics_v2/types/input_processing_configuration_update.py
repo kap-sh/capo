@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_kinesis_analytics_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_analytics_v2.types.input_lambda_processor_update
 
@@ -25,21 +23,4 @@ def serialize_aws_json_1_1(value: InputProcessingConfigurationUpdate) -> dict:
             value["input_lambda_processor_update"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InputProcessingConfigurationUpdate:
-    out: InputProcessingConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("InputLambdaProcessorUpdate") is not None:
-        import capo_kinesis_analytics_v2.types.input_lambda_processor_update
-
-        out["input_lambda_processor_update"] = (
-            capo_kinesis_analytics_v2.types.input_lambda_processor_update.deserialize_aws_json_1_1(
-                data["InputLambdaProcessorUpdate"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "InputProcessingConfigurationUpdate.input_lambda_processor_update required"
-        )
     return out

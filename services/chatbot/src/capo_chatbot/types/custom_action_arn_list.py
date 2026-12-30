@@ -11,9 +11,5 @@ CustomActionArnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomActionArnList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> CustomActionArnList:
     return [item for item in data if item is not None]

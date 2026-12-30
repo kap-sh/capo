@@ -33,38 +33,6 @@ class DescribeAccessPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAccessPolicyResponse) -> dict:
-    out: dict = {}
-    out["accessPolicyId"] = value["access_policy_id"]
-    out["accessPolicyArn"] = value["access_policy_arn"]
-    import capo_iotsitewise.types.identity
-
-    out["accessPolicyIdentity"] = capo_iotsitewise.types.identity.serialize_json(
-        value["access_policy_identity"]
-    )
-    import capo_iotsitewise.types.resource
-
-    out["accessPolicyResource"] = capo_iotsitewise.types.resource.serialize_json(
-        value["access_policy_resource"]
-    )
-    import capo_iotsitewise.types.permission
-
-    out["accessPolicyPermission"] = capo_iotsitewise.types.permission.serialize_json(
-        value["access_policy_permission"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["accessPolicyCreationDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["access_policy_creation_date"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["accessPolicyLastUpdateDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["access_policy_last_update_date"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAccessPolicyResponse:
     out: DescribeAccessPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessPolicyId") is not None:

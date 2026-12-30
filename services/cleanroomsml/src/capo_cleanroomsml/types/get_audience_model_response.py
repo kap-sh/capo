@@ -49,59 +49,6 @@ class GetAudienceModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAudienceModelResponse) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    if "training_data_start_time" in value:
-        import capo_cleanroomsml._protocol.serialize
-
-        out["trainingDataStartTime"] = (
-            capo_cleanroomsml._protocol.serialize.fmt_date_time(
-                value["training_data_start_time"]
-            )
-        )
-    if "training_data_end_time" in value:
-        import capo_cleanroomsml._protocol.serialize
-
-        out["trainingDataEndTime"] = (
-            capo_cleanroomsml._protocol.serialize.fmt_date_time(
-                value["training_data_end_time"]
-            )
-        )
-    out["audienceModelArn"] = value["audience_model_arn"]
-    out["name"] = value["name"]
-    out["trainingDatasetArn"] = value["training_dataset_arn"]
-    import capo_cleanroomsml.types.audience_model_status
-
-    out["status"] = capo_cleanroomsml.types.audience_model_status.serialize_json(
-        value["status"]
-    )
-    if "status_details" in value:
-        import capo_cleanroomsml.types.status_details
-
-        out["statusDetails"] = capo_cleanroomsml.types.status_details.serialize_json(
-            value["status_details"]
-        )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "tags" in value:
-        import capo_cleanroomsml.types.tag_map
-
-        out["tags"] = capo_cleanroomsml.types.tag_map.serialize_json(value["tags"])
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetAudienceModelResponse:
     out: GetAudienceModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:

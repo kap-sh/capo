@@ -15,19 +15,6 @@ class GetInAppTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInAppTemplateResponse) -> dict:
-    out: dict = {}
-    if "in_app_template_response" in value:
-        import capo_pinpoint.types.in_app_template_response
-
-        out["InAppTemplateResponse"] = (
-            capo_pinpoint.types.in_app_template_response.serialize_json(
-                value["in_app_template_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetInAppTemplateResponse:
     out: GetInAppTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("InAppTemplateResponse") is not None:

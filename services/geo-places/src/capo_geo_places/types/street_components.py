@@ -31,31 +31,6 @@ class StreetComponents(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreetComponents) -> dict:
-    out: dict = {}
-    if "base_name" in value:
-        out["BaseName"] = value["base_name"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "type_placement" in value:
-        import capo_geo_places.types.type_placement
-
-        out["TypePlacement"] = capo_geo_places.types.type_placement.serialize_json(
-            value["type_placement"]
-        )
-    if "type_separator" in value:
-        out["TypeSeparator"] = value["type_separator"]
-    if "prefix" in value:
-        out["Prefix"] = value["prefix"]
-    if "suffix" in value:
-        out["Suffix"] = value["suffix"]
-    if "direction" in value:
-        out["Direction"] = value["direction"]
-    if "language" in value:
-        out["Language"] = value["language"]
-    return out
-
-
 def deserialize_json(data: dict) -> StreetComponents:
     out: StreetComponents = {}  # type: ignore[typeddict-item]
     if data.get("BaseName") is not None:

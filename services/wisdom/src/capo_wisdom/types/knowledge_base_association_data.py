@@ -17,15 +17,6 @@ class KnowledgeBaseAssociationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseAssociationData) -> dict:
-    out: dict = {}
-    if "knowledge_base_id" in value:
-        out["knowledgeBaseId"] = value["knowledge_base_id"]
-    if "knowledge_base_arn" in value:
-        out["knowledgeBaseArn"] = value["knowledge_base_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> KnowledgeBaseAssociationData:
     out: KnowledgeBaseAssociationData = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:

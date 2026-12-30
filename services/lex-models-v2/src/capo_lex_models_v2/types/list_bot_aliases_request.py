@@ -27,16 +27,3 @@ def serialize_json(value: ListBotAliasesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListBotAliasesRequest:
-    out: ListBotAliasesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("botId") is not None:
-        out["bot_id"] = data["botId"]
-    else:
-        out["bot_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

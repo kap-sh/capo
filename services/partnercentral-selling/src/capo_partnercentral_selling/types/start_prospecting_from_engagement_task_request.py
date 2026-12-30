@@ -36,30 +36,3 @@ def serialize_aws_json_1_0(value: StartProspectingFromEngagementTaskRequest) -> 
     out["TaskName"] = value["task_name"]
     out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StartProspectingFromEngagementTaskRequest:
-    out: StartProspectingFromEngagementTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Identifiers") is not None:
-        import capo_partnercentral_selling.types.engagement_identifier_list
-
-        out["identifiers"] = (
-            capo_partnercentral_selling.types.engagement_identifier_list.deserialize_aws_json_1_0(
-                data["Identifiers"]
-            )
-        )
-    else:
-        out["identifiers"] = []
-    if data.get("TaskName") is not None:
-        out["task_name"] = data["TaskName"]
-    else:
-        out["task_name"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    return out

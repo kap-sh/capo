@@ -35,27 +35,6 @@ class RegisteredSubscriptionProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredSubscriptionProvider) -> dict:
-    out: dict = {}
-    if "subscription_provider_arn" in value:
-        out["SubscriptionProviderArn"] = value["subscription_provider_arn"]
-    if "subscription_provider_source" in value:
-        out["SubscriptionProviderSource"] = value["subscription_provider_source"]
-    if "secret_arn" in value:
-        out["SecretArn"] = value["secret_arn"]
-    if "subscription_provider_status" in value:
-        out["SubscriptionProviderStatus"] = value["subscription_provider_status"]
-    if "subscription_provider_status_message" in value:
-        out["SubscriptionProviderStatusMessage"] = value[
-            "subscription_provider_status_message"
-        ]
-    if "last_successful_data_retrieval_time" in value:
-        out["LastSuccessfulDataRetrievalTime"] = value[
-            "last_successful_data_retrieval_time"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisteredSubscriptionProvider:
     out: RegisteredSubscriptionProvider = {}  # type: ignore[typeddict-item]
     if data.get("SubscriptionProviderArn") is not None:

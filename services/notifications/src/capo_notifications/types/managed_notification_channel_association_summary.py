@@ -23,21 +23,6 @@ class ManagedNotificationChannelAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedNotificationChannelAssociationSummary) -> dict:
-    out: dict = {}
-    out["channelIdentifier"] = value["channel_identifier"]
-    import capo_notifications.types.channel_type
-
-    out["channelType"] = capo_notifications.types.channel_type.serialize_json(
-        value["channel_type"]
-    )
-    if "override_option" in value:
-        out["overrideOption"] = value["override_option"]
-    if "is_sensitive_events_subscribed" in value:
-        out["isSensitiveEventsSubscribed"] = value["is_sensitive_events_subscribed"]
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedNotificationChannelAssociationSummary:
     out: ManagedNotificationChannelAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("channelIdentifier") is not None:

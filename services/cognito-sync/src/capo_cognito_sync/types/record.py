@@ -28,31 +28,6 @@ class Record(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Record) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["Key"] = value["key"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "sync_count" in value:
-        out["SyncCount"] = value["sync_count"]
-    if "last_modified_date" in value:
-        import capo_cognito_sync.types.date
-
-        out["LastModifiedDate"] = capo_cognito_sync.types.date.serialize_json(
-            value["last_modified_date"]
-        )
-    if "last_modified_by" in value:
-        out["LastModifiedBy"] = value["last_modified_by"]
-    if "device_last_modified_date" in value:
-        import capo_cognito_sync.types.date
-
-        out["DeviceLastModifiedDate"] = capo_cognito_sync.types.date.serialize_json(
-            value["device_last_modified_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Record:
     out: Record = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

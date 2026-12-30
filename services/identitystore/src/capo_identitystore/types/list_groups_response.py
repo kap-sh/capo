@@ -17,18 +17,6 @@ class ListGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGroupsResponse) -> dict:
-    out: dict = {}
-    import capo_identitystore.types.groups
-
-    out["Groups"] = capo_identitystore.types.groups.serialize_aws_json_1_1(
-        value["groups"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListGroupsResponse:
     out: ListGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Groups") is not None:

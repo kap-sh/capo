@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DeleteInferenceRouterInput) -> dict:
     if "inference_router_name" in value:
         out["InferenceRouterName"] = value["inference_router_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteInferenceRouterInput:
-    out: DeleteInferenceRouterInput = {}  # type: ignore[typeddict-item]
-    if data.get("InferenceRouterName") is not None:
-        out["inference_router_name"] = data["InferenceRouterName"]
-    return out

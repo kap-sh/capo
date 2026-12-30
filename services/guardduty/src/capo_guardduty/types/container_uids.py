@@ -9,9 +9,5 @@ ContainerUids: TypeAlias = list["capo_guardduty.types.container_uid.ContainerUid
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerUids) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> ContainerUids:
     return [item for item in data if item is not None]

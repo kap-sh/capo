@@ -19,19 +19,6 @@ class CrossReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossReference) -> dict:
-    out: dict = {}
-    out["Source"] = value["source"]
-    out["SourcePlaceId"] = value["source_place_id"]
-    if "source_categories" in value:
-        import capo_geo_places.types.category_list
-
-        out["SourceCategories"] = capo_geo_places.types.category_list.serialize_json(
-            value["source_categories"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CrossReference:
     out: CrossReference = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:

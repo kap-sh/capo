@@ -44,44 +44,6 @@ class AlertSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlertSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "alert_id" in value:
-        out["alertId"] = value["alert_id"]
-    if "space_id" in value:
-        out["spaceId"] = value["space_id"]
-    if "slo_id" in value:
-        out["sloId"] = value["slo_id"]
-    if "profile_id" in value:
-        out["profileId"] = value["profile_id"]
-    if "notification_status" in value:
-        import capo_cloudwatchomni.types.notification_status
-
-        out["notificationStatus"] = (
-            capo_cloudwatchomni.types.notification_status.serialize_cbor(
-                value["notification_status"]
-            )
-        )
-    import capo_cloudwatchomni.types.alert_state_info
-
-    out["state"] = capo_cloudwatchomni.types.alert_state_info.serialize_cbor(
-        value["state"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    out["alertArn"] = value["alert_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AlertSummary:
     out: AlertSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

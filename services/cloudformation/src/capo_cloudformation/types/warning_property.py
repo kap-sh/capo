@@ -26,20 +26,6 @@ class WarningProperty(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: WarningProperty, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "property_path" in value:
-        pairs.append((f"{key_prefix}PropertyPath", str(value["property_path"])))
-    if "required" in value:
-        pairs.append(
-            (f"{key_prefix}Required", "true" if value["required"] else "false")
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-
-
 def deserialize_query(el: Element) -> WarningProperty:
     out: WarningProperty = {}  # type: ignore[typeddict-item]
     child_property_path = el.find("PropertyPath")

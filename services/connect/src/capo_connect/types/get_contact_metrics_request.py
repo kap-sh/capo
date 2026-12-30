@@ -27,24 +27,3 @@ def serialize_json(value: GetContactMetricsRequest) -> dict:
 
     out["Metrics"] = capo_connect.types.contact_metrics.serialize_json(value["metrics"])
     return out
-
-
-def deserialize_json(data: dict) -> GetContactMetricsRequest:
-    out: GetContactMetricsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("Metrics") is not None:
-        import capo_connect.types.contact_metrics
-
-        out["metrics"] = capo_connect.types.contact_metrics.deserialize_json(
-            data["Metrics"]
-        )
-    else:
-        out["metrics"] = []
-    return out

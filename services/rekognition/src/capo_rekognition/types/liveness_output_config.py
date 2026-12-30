@@ -25,14 +25,3 @@ def serialize_aws_json_1_1(value: LivenessOutputConfig) -> dict:
     if "s3_key_prefix" in value:
         out["S3KeyPrefix"] = value["s3_key_prefix"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> LivenessOutputConfig:
-    out: LivenessOutputConfig = {}  # type: ignore[typeddict-item]
-    if data.get("S3Bucket") is not None:
-        out["s3_bucket"] = data["S3Bucket"]
-    else:
-        out["s3_bucket"] = ""
-    if data.get("S3KeyPrefix") is not None:
-        out["s3_key_prefix"] = data["S3KeyPrefix"]
-    return out

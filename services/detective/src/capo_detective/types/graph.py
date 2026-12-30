@@ -17,19 +17,6 @@ class Graph(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Graph) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "created_time" in value:
-        import capo_detective.types.timestamp
-
-        out["CreatedTime"] = capo_detective.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Graph:
     out: Graph = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

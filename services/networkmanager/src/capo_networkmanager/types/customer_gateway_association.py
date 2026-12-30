@@ -32,27 +32,6 @@ class CustomerGatewayAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerGatewayAssociation) -> dict:
-    out: dict = {}
-    if "customer_gateway_arn" in value:
-        out["CustomerGatewayArn"] = value["customer_gateway_arn"]
-    if "global_network_id" in value:
-        out["GlobalNetworkId"] = value["global_network_id"]
-    if "device_id" in value:
-        out["DeviceId"] = value["device_id"]
-    if "link_id" in value:
-        out["LinkId"] = value["link_id"]
-    if "state" in value:
-        import capo_networkmanager.types.customer_gateway_association_state
-
-        out["State"] = (
-            capo_networkmanager.types.customer_gateway_association_state.serialize_json(
-                value["state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CustomerGatewayAssociation:
     out: CustomerGatewayAssociation = {}  # type: ignore[typeddict-item]
     if data.get("CustomerGatewayArn") is not None:

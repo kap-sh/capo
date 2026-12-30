@@ -21,22 +21,6 @@ class MacHost(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: MacHost, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "host_id" in value:
-        pairs.append((f"{key_prefix}HostId", str(value["host_id"])))
-    if "mac_os_latest_supported_versions" in value:
-        import capo_ec2.types.mac_os_version_string_list
-
-        capo_ec2.types.mac_os_version_string_list.serialize_ec2_query(
-            value["mac_os_latest_supported_versions"],
-            pairs,
-            f"{key_prefix}MacOSLatestSupportedVersionSet",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> MacHost:
     out: MacHost = {}  # type: ignore[typeddict-item]
     child_host_id = el.find("hostId")

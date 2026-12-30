@@ -16,12 +16,3 @@ class ListTagsForResourceInput(TypedDict, closed=True):
 def serialize_json(value: ListTagsForResourceInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListTagsForResourceInput:
-    out: ListTagsForResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkloadArn") is not None:
-        out["workload_arn"] = data["WorkloadArn"]
-    else:
-        out["workload_arn"] = ""
-    return out

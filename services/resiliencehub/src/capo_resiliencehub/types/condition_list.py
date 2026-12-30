@@ -16,14 +16,3 @@ def serialize_json(value: ConditionList) -> list:
     for item in value:
         out.append(capo_resiliencehub.types.condition.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ConditionList:
-    import capo_resiliencehub.types.condition
-
-    out: ConditionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_resiliencehub.types.condition.deserialize_json(item))
-    return out

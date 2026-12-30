@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: RejectChannelHandshakeRequest) -> dict:
     out["catalog"] = value["catalog"]
     out["identifier"] = value["identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RejectChannelHandshakeRequest:
-    out: RejectChannelHandshakeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("catalog") is not None:
-        out["catalog"] = data["catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    return out

@@ -19,16 +19,6 @@ class SuggestionMatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuggestionMatch) -> dict:
-    out: dict = {}
-    if "suggestion" in value:
-        out["suggestion"] = value["suggestion"]
-    out["score"] = value.get("score", 0)
-    if "id" in value:
-        out["id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SuggestionMatch:
     out: SuggestionMatch = {}  # type: ignore[typeddict-item]
     if data.get("suggestion") is not None:

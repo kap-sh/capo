@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: LustreLogCreateConfiguration) -> dict:
     if "destination" in value:
         out["Destination"] = value["destination"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> LustreLogCreateConfiguration:
-    out: LustreLogCreateConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Level") is not None:
-        import capo_fsx.types.lustre_access_audit_log_level
-
-        out["level"] = (
-            capo_fsx.types.lustre_access_audit_log_level.deserialize_aws_json_1_1(
-                data["Level"]
-            )
-        )
-    if data.get("Destination") is not None:
-        out["destination"] = data["Destination"]
-    return out

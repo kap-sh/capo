@@ -28,27 +28,6 @@ class BatchListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchListItem) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "created_at" in value:
-        import capo_omics.types.batch_timestamp
-
-        out["createdAt"] = capo_omics.types.batch_timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "total_runs" in value:
-        out["totalRuns"] = value["total_runs"]
-    if "workflow_id" in value:
-        out["workflowId"] = value["workflow_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchListItem:
     out: BatchListItem = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

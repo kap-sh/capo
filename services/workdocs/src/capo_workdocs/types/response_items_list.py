@@ -9,15 +9,6 @@ ResponseItemsList: TypeAlias = list["capo_workdocs.types.response_item.ResponseI
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseItemsList) -> list:
-    import capo_workdocs.types.response_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_workdocs.types.response_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ResponseItemsList:
     import capo_workdocs.types.response_item
 

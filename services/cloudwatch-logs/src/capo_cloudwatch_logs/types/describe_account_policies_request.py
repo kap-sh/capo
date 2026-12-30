@@ -45,34 +45,3 @@ def serialize_aws_json_1_1(value: DescribeAccountPoliciesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeAccountPoliciesRequest:
-    out: DescribeAccountPoliciesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyType") is not None:
-        import capo_cloudwatch_logs.types.policy_type
-
-        out["policy_type"] = (
-            capo_cloudwatch_logs.types.policy_type.deserialize_aws_json_1_1(
-                data["policyType"]
-            )
-        )
-    else:
-        import typing
-
-        out["policy_type"] = typing.cast(
-            "capo_cloudwatch_logs.types.policy_type.PolicyType", ""
-        )
-    if data.get("policyName") is not None:
-        out["policy_name"] = data["policyName"]
-    if data.get("accountIdentifiers") is not None:
-        import capo_cloudwatch_logs.types.account_ids
-
-        out["account_identifiers"] = (
-            capo_cloudwatch_logs.types.account_ids.deserialize_aws_json_1_1(
-                data["accountIdentifiers"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -21,21 +21,6 @@ class ExperimentTemplateTargetFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentTemplateTargetFilter) -> dict:
-    out: dict = {}
-    if "path" in value:
-        out["path"] = value["path"]
-    if "values" in value:
-        import capo_fis.types.experiment_template_target_filter_values
-
-        out["values"] = (
-            capo_fis.types.experiment_template_target_filter_values.serialize_json(
-                value["values"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentTemplateTargetFilter:
     out: ExperimentTemplateTargetFilter = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:

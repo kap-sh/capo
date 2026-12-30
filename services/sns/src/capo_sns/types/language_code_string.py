@@ -1,8 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sns#LanguageCodeString``."""
 
-from typing import Literal, TypeAlias, cast
-
-from capo_sns._protocol.xml import Element
+from typing import Literal, TypeAlias
 
 """Supported language code for sending OTP message"""
 LanguageCodeString: TypeAlias = Literal[
@@ -27,15 +25,7 @@ def to_query_text(value: LanguageCodeString) -> str:
     return value
 
 
-def from_query_text(text: str) -> LanguageCodeString:
-    return cast(LanguageCodeString, text)
-
-
 def serialize_query(
     value: LanguageCodeString, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     pairs.append((prefix, to_query_text(value)))
-
-
-def deserialize_query(el: Element) -> LanguageCodeString:
-    return from_query_text(el.text or "")

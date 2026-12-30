@@ -14,17 +14,6 @@ class GetUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetUserResponse) -> dict:
-    out: dict = {}
-    if "user_aliases" in value:
-        import capo_qbusiness.types.user_aliases
-
-        out["userAliases"] = capo_qbusiness.types.user_aliases.serialize_json(
-            value["user_aliases"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetUserResponse:
     out: GetUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("userAliases") is not None:

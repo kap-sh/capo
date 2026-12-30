@@ -48,25 +48,6 @@ def serialize_json(value: UpdateVoiceParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateVoiceParameters:
-    out: UpdateVoiceParameters = {}  # type: ignore[typeddict-item]
-    if data.get("inlineTemplateBody") is not None:
-        out["inline_template_body"] = data["inlineTemplateBody"]
-    if data.get("languageCode") is not None:
-        out["language_code"] = data["languageCode"]
-    if data.get("voiceId") is not None:
-        out["voice_id"] = data["voiceId"]
-    if data.get("voiceMessageBodyTextType") is not None:
-        import capo_endusermessaging.types.voice_message_body_text_type
-
-        out["voice_message_body_text_type"] = (
-            capo_endusermessaging.types.voice_message_body_text_type.deserialize_json(
-                data["voiceMessageBodyTextType"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateVoiceParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_template_body" in value:

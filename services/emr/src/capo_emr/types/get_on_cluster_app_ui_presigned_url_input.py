@@ -48,24 +48,3 @@ def serialize_aws_json_1_1(value: GetOnClusterAppUIPresignedURLInput) -> dict:
     if "execution_role_arn" in value:
         out["ExecutionRoleArn"] = value["execution_role_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetOnClusterAppUIPresignedURLInput:
-    out: GetOnClusterAppUIPresignedURLInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    if data.get("OnClusterAppUIType") is not None:
-        import capo_emr.types.on_cluster_app_ui_type
-
-        out["on_cluster_app_ui_type"] = (
-            capo_emr.types.on_cluster_app_ui_type.deserialize_aws_json_1_1(
-                data["OnClusterAppUIType"]
-            )
-        )
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    if data.get("ExecutionRoleArn") is not None:
-        out["execution_role_arn"] = data["ExecutionRoleArn"]
-    return out

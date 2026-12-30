@@ -11,19 +11,6 @@ ThirdPartyTelemetryEnrichmentSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThirdPartyTelemetryEnrichmentSummaries) -> list:
-    import capo_observabilityadmin.types.third_party_telemetry_enrichment_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_observabilityadmin.types.third_party_telemetry_enrichment_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ThirdPartyTelemetryEnrichmentSummaries:
     import capo_observabilityadmin.types.third_party_telemetry_enrichment_summary
 

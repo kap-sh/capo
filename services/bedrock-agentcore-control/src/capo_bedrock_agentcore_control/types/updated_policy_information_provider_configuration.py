@@ -27,16 +27,3 @@ def serialize_json(value: UpdatedPolicyInformationProviderConfiguration) -> dict
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatedPolicyInformationProviderConfiguration:
-    out: UpdatedPolicyInformationProviderConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("providerConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.update_policy_information_provider_configuration
-
-        out["provider_configuration"] = (
-            capo_bedrock_agentcore_control.types.update_policy_information_provider_configuration.deserialize_json(
-                data["providerConfiguration"]
-            )
-        )
-    return out

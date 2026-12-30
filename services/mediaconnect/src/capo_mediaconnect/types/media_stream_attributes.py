@@ -16,17 +16,6 @@ class MediaStreamAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaStreamAttributes) -> dict:
-    out: dict = {}
-    if "fmtp" in value:
-        import capo_mediaconnect.types.fmtp
-
-        out["fmtp"] = capo_mediaconnect.types.fmtp.serialize_json(value["fmtp"])
-    if "lang" in value:
-        out["lang"] = value["lang"]
-    return out
-
-
 def deserialize_json(data: dict) -> MediaStreamAttributes:
     out: MediaStreamAttributes = {}  # type: ignore[typeddict-item]
     if data.get("fmtp") is not None:

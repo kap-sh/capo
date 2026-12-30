@@ -28,22 +28,3 @@ def serialize_aws_json_1_0(
         value["db_servers"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> AssociateVirtualMachinesToCloudVmClusterInput:
-    out: AssociateVirtualMachinesToCloudVmClusterInput = {}  # type: ignore[typeddict-item]
-    if data.get("cloudVmClusterId") is not None:
-        out["cloud_vm_cluster_id"] = data["cloudVmClusterId"]
-    else:
-        out["cloud_vm_cluster_id"] = ""
-    if data.get("dbServers") is not None:
-        import capo_odb.types.string_list
-
-        out["db_servers"] = capo_odb.types.string_list.deserialize_aws_json_1_0(
-            data["dbServers"]
-        )
-    else:
-        out["db_servers"] = []
-    return out

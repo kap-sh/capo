@@ -19,21 +19,6 @@ class CreateDetectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDetectorResponse) -> dict:
-    out: dict = {}
-    if "detector_id" in value:
-        out["detectorId"] = value["detector_id"]
-    if "unprocessed_data_sources" in value:
-        import capo_guardduty.types.unprocessed_data_sources_result
-
-        out["unprocessedDataSources"] = (
-            capo_guardduty.types.unprocessed_data_sources_result.serialize_json(
-                value["unprocessed_data_sources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDetectorResponse:
     out: CreateDetectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("detectorId") is not None:

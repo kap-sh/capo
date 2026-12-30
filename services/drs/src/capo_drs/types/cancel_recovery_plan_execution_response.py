@@ -18,18 +18,6 @@ class CancelRecoveryPlanExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelRecoveryPlanExecutionResponse) -> dict:
-    out: dict = {}
-    import capo_drs.types.recovery_plan_execution
-
-    out["recoveryPlanExecution"] = (
-        capo_drs.types.recovery_plan_execution.serialize_json(
-            value["recovery_plan_execution"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CancelRecoveryPlanExecutionResponse:
     out: CancelRecoveryPlanExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPlanExecution") is not None:

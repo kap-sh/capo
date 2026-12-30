@@ -17,16 +17,6 @@ class ListFiltersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFiltersResponse) -> dict:
-    out: dict = {}
-    import capo_inspector2.types.filter_list
-
-    out["filters"] = capo_inspector2.types.filter_list.serialize_json(value["filters"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFiltersResponse:
     out: ListFiltersResponse = {}  # type: ignore[typeddict-item]
     if data.get("filters") is not None:

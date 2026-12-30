@@ -11,17 +11,6 @@ AutomatedReasoningPolicyTestCaseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyTestCaseList) -> list:
-    import capo_bedrock.types.automated_reasoning_policy_test_case
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock.types.automated_reasoning_policy_test_case.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AutomatedReasoningPolicyTestCaseList:
     import capo_bedrock.types.automated_reasoning_policy_test_case
 

@@ -17,19 +17,6 @@ class ListResourceProfileDetectionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourceProfileDetectionsResponse) -> dict:
-    out: dict = {}
-    if "detections" in value:
-        import capo_macie2.types.__list_of_detection
-
-        out["detections"] = capo_macie2.types.__list_of_detection.serialize_json(
-            value["detections"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListResourceProfileDetectionsResponse:
     out: ListResourceProfileDetectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("detections") is not None:

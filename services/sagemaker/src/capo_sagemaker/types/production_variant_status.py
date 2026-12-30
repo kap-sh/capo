@@ -22,25 +22,6 @@ class ProductionVariantStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductionVariantStatus) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_sagemaker.types.variant_status
-
-        out["Status"] = capo_sagemaker.types.variant_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "start_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["StartTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProductionVariantStatus:
     out: ProductionVariantStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

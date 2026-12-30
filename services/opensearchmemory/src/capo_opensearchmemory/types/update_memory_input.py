@@ -63,41 +63,6 @@ def serialize_aws_json_1_0(value: UpdateMemoryInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateMemoryInput:
-    out: UpdateMemoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("memoryId") is not None:
-        out["memory_id"] = data["memoryId"]
-    else:
-        out["memory_id"] = ""
-    if data.get("content") is not None:
-        out["content"] = data["content"]
-    if data.get("metadata") is not None:
-        import capo_opensearchmemory.types.metadata_map
-
-        out["metadata"] = (
-            capo_opensearchmemory.types.metadata_map.deserialize_aws_json_1_0(
-                data["metadata"]
-            )
-        )
-    if data.get("metadataMode") is not None:
-        import capo_opensearchmemory.types.metadata_mode
-
-        out["metadata_mode"] = (
-            capo_opensearchmemory.types.metadata_mode.deserialize_aws_json_1_0(
-                data["metadataMode"]
-            )
-        )
-    if data.get("actorId") is not None:
-        out["actor_id"] = data["actorId"]
-    if data.get("strategyName") is not None:
-        out["strategy_name"] = data["strategyName"]
-    return out
-
-
 def redact_sensitive(value: UpdateMemoryInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

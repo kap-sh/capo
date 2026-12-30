@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_observabilityadmin.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_observabilityadmin.types.client_token
     import capo_observabilityadmin.types.connector_identifier
@@ -38,31 +36,6 @@ def serialize_json(value: PutConnectorTelemetryManifestInput) -> dict:
         out["ExpectedVersion"] = value["expected_version"]
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> PutConnectorTelemetryManifestInput:
-    out: PutConnectorTelemetryManifestInput = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorIdentifier") is not None:
-        out["connector_identifier"] = data["ConnectorIdentifier"]
-    else:
-        out["connector_identifier"] = ""
-    if data.get("Manifest") is not None:
-        import capo_observabilityadmin.types.telemetry_manifest
-
-        out["manifest"] = (
-            capo_observabilityadmin.types.telemetry_manifest.deserialize_json(
-                data["Manifest"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutConnectorTelemetryManifestInput.manifest required"
-        )
-    if data.get("ExpectedVersion") is not None:
-        out["expected_version"] = data["ExpectedVersion"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out
 
 

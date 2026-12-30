@@ -73,38 +73,3 @@ def serialize_json(value: NewGatingRule) -> dict:
     if "wait_period_ms" in value:
         out["WaitPeriodMs"] = value["wait_period_ms"]
     return out
-
-
-def deserialize_json(data: dict) -> NewGatingRule:
-    out: NewGatingRule = {}  # type: ignore[typeddict-item]
-    if data.get("ControlPanelArn") is not None:
-        out["control_panel_arn"] = data["ControlPanelArn"]
-    if data.get("GatingControls") is not None:
-        import capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09
-
-        out["gating_controls"] = (
-            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09.deserialize_json(
-                data["GatingControls"]
-            )
-        )
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("RuleConfig") is not None:
-        import capo_route53_recovery_control_config.types.rule_config
-
-        out["rule_config"] = (
-            capo_route53_recovery_control_config.types.rule_config.deserialize_json(
-                data["RuleConfig"]
-            )
-        )
-    if data.get("TargetControls") is not None:
-        import capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09
-
-        out["target_controls"] = (
-            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09.deserialize_json(
-                data["TargetControls"]
-            )
-        )
-    if data.get("WaitPeriodMs") is not None:
-        out["wait_period_ms"] = data["WaitPeriodMs"]
-    return out

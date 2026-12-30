@@ -17,12 +17,3 @@ class DeregisterNotificationHubRequest(TypedDict, closed=True):
 def serialize_json(value: DeregisterNotificationHubRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeregisterNotificationHubRequest:
-    out: DeregisterNotificationHubRequest = {}  # type: ignore[typeddict-item]
-    if data.get("notificationHubRegion") is not None:
-        out["notification_hub_region"] = data["notificationHubRegion"]
-    else:
-        out["notification_hub_region"] = ""
-    return out

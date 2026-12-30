@@ -26,47 +26,6 @@ class ContainerServicePower(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerServicePower) -> dict:
-    out: dict = {}
-    if "power_id" in value:
-        out["powerId"] = value["power_id"]
-    if "price" in value:
-        out["price"] = (
-            "NaN"
-            if value["price"] != value["price"]
-            else "Infinity"
-            if value["price"] == float("inf")
-            else "-Infinity"
-            if value["price"] == float("-inf")
-            else value["price"]
-        )
-    if "cpu_count" in value:
-        out["cpuCount"] = (
-            "NaN"
-            if value["cpu_count"] != value["cpu_count"]
-            else "Infinity"
-            if value["cpu_count"] == float("inf")
-            else "-Infinity"
-            if value["cpu_count"] == float("-inf")
-            else value["cpu_count"]
-        )
-    if "ram_size_in_gb" in value:
-        out["ramSizeInGb"] = (
-            "NaN"
-            if value["ram_size_in_gb"] != value["ram_size_in_gb"]
-            else "Infinity"
-            if value["ram_size_in_gb"] == float("inf")
-            else "-Infinity"
-            if value["ram_size_in_gb"] == float("-inf")
-            else value["ram_size_in_gb"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "is_active" in value:
-        out["isActive"] = value["is_active"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ContainerServicePower:
     out: ContainerServicePower = {}  # type: ignore[typeddict-item]
     if data.get("powerId") is not None:

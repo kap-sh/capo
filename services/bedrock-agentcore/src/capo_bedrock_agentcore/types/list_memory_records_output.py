@@ -19,20 +19,6 @@ class ListMemoryRecordsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMemoryRecordsOutput) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.memory_record_summary_list
-
-    out["memoryRecordSummaries"] = (
-        capo_bedrock_agentcore.types.memory_record_summary_list.serialize_json(
-            value["memory_record_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListMemoryRecordsOutput:
     out: ListMemoryRecordsOutput = {}  # type: ignore[typeddict-item]
     if data.get("memoryRecordSummaries") is not None:

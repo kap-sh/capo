@@ -59,32 +59,3 @@ def serialize_json(value: DefaultPushNotificationMessage) -> dict:
     if "url" in value:
         out["Url"] = value["url"]
     return out
-
-
-def deserialize_json(data: dict) -> DefaultPushNotificationMessage:
-    out: DefaultPushNotificationMessage = {}  # type: ignore[typeddict-item]
-    if data.get("Action") is not None:
-        import capo_pinpoint.types.action
-
-        out["action"] = capo_pinpoint.types.action.deserialize_json(data["Action"])
-    if data.get("Body") is not None:
-        out["body"] = data["Body"]
-    if data.get("Data") is not None:
-        import capo_pinpoint.types.map_of__string
-
-        out["data"] = capo_pinpoint.types.map_of__string.deserialize_json(data["Data"])
-    if data.get("SilentPush") is not None:
-        out["silent_push"] = data["SilentPush"]
-    if data.get("Substitutions") is not None:
-        import capo_pinpoint.types.map_of_list_of__string
-
-        out["substitutions"] = (
-            capo_pinpoint.types.map_of_list_of__string.deserialize_json(
-                data["Substitutions"]
-            )
-        )
-    if data.get("Title") is not None:
-        out["title"] = data["Title"]
-    if data.get("Url") is not None:
-        out["url"] = data["Url"]
-    return out

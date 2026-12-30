@@ -18,19 +18,6 @@ class SystemUserJourneyUpdatedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemUserJourneyUpdatedMetadata) -> dict:
-    out: dict = {}
-    if "user_journey_name" in value:
-        out["userJourneyName"] = value["user_journey_name"]
-    if "changes" in value:
-        import capo_resiliencehubv2.types.user_journey_changes
-
-        out["changes"] = capo_resiliencehubv2.types.user_journey_changes.serialize_json(
-            value["changes"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SystemUserJourneyUpdatedMetadata:
     out: SystemUserJourneyUpdatedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("userJourneyName") is not None:

@@ -33,31 +33,6 @@ class Session(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Session) -> dict:
-    out: dict = {}
-    out["sessionArn"] = value["session_arn"]
-    out["principalArn"] = value["principal_arn"]
-    if "role" in value:
-        out["role"] = value["role"]
-    if "status" in value:
-        import capo_signin.types.session_status
-
-        out["status"] = capo_signin.types.session_status.serialize_json(value["status"])
-    out["issuedAt"] = value["issued_at"]
-    out["expiresAt"] = value["expires_at"]
-    if "client_id" in value:
-        out["clientId"] = value["client_id"]
-    if "client_type" in value:
-        import capo_signin.types.client_type
-
-        out["clientType"] = capo_signin.types.client_type.serialize_json(
-            value["client_type"]
-        )
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    return out
-
-
 def deserialize_json(data: dict) -> Session:
     out: Session = {}  # type: ignore[typeddict-item]
     if data.get("sessionArn") is not None:

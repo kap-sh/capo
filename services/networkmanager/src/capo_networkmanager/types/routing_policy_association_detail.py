@@ -20,27 +20,6 @@ class RoutingPolicyAssociationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingPolicyAssociationDetail) -> dict:
-    out: dict = {}
-    if "routing_policy_names" in value:
-        import capo_networkmanager.types.constrained_string_list
-
-        out["RoutingPolicyNames"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
-                value["routing_policy_names"]
-            )
-        )
-    if "shared_segments" in value:
-        import capo_networkmanager.types.constrained_string_list
-
-        out["SharedSegments"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
-                value["shared_segments"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RoutingPolicyAssociationDetail:
     out: RoutingPolicyAssociationDetail = {}  # type: ignore[typeddict-item]
     if data.get("RoutingPolicyNames") is not None:

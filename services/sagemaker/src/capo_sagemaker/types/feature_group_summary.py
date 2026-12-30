@@ -34,37 +34,6 @@ class FeatureGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FeatureGroupSummary) -> dict:
-    out: dict = {}
-    if "feature_group_name" in value:
-        out["FeatureGroupName"] = value["feature_group_name"]
-    if "feature_group_arn" in value:
-        out["FeatureGroupArn"] = value["feature_group_arn"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "feature_group_status" in value:
-        import capo_sagemaker.types.feature_group_status
-
-        out["FeatureGroupStatus"] = (
-            capo_sagemaker.types.feature_group_status.serialize_aws_json_1_1(
-                value["feature_group_status"]
-            )
-        )
-    if "offline_store_status" in value:
-        import capo_sagemaker.types.offline_store_status
-
-        out["OfflineStoreStatus"] = (
-            capo_sagemaker.types.offline_store_status.serialize_aws_json_1_1(
-                value["offline_store_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FeatureGroupSummary:
     out: FeatureGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("FeatureGroupName") is not None:

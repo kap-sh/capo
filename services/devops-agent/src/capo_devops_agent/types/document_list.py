@@ -6,9 +6,5 @@ DocumentList: TypeAlias = list["object"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> DocumentList:
     return [item for item in data if item is not None]

@@ -22,18 +22,5 @@ def serialize_json(value: RouteIntermodalEnabledLegsList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> RouteIntermodalEnabledLegsList:
-    import capo_geo_routes.types.route_intermodal_enabled_legs
-
-    out: RouteIntermodalEnabledLegsList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_routes.types.route_intermodal_enabled_legs.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: RouteIntermodalEnabledLegsList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

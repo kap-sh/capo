@@ -30,30 +30,6 @@ class GetTableAutoScalingSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetTableAutoScalingSettingsResponse) -> dict:
-    out: dict = {}
-    out["keyspaceName"] = value["keyspace_name"]
-    out["tableName"] = value["table_name"]
-    out["resourceArn"] = value["resource_arn"]
-    if "auto_scaling_specification" in value:
-        import capo_keyspaces.types.auto_scaling_specification
-
-        out["autoScalingSpecification"] = (
-            capo_keyspaces.types.auto_scaling_specification.serialize_aws_json_1_0(
-                value["auto_scaling_specification"]
-            )
-        )
-    if "replica_specifications" in value:
-        import capo_keyspaces.types.replica_auto_scaling_specification_list
-
-        out["replicaSpecifications"] = (
-            capo_keyspaces.types.replica_auto_scaling_specification_list.serialize_aws_json_1_0(
-                value["replica_specifications"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetTableAutoScalingSettingsResponse:
     out: GetTableAutoScalingSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:
@@ -88,30 +64,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetTableAutoScalingSettingsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetTableAutoScalingSettingsResponse) -> dict:
-    out: dict = {}
-    out["keyspaceName"] = value["keyspace_name"]
-    out["tableName"] = value["table_name"]
-    out["resourceArn"] = value["resource_arn"]
-    if "auto_scaling_specification" in value:
-        import capo_keyspaces.types.auto_scaling_specification
-
-        out["autoScalingSpecification"] = (
-            capo_keyspaces.types.auto_scaling_specification.serialize_cbor(
-                value["auto_scaling_specification"]
-            )
-        )
-    if "replica_specifications" in value:
-        import capo_keyspaces.types.replica_auto_scaling_specification_list
-
-        out["replicaSpecifications"] = (
-            capo_keyspaces.types.replica_auto_scaling_specification_list.serialize_cbor(
-                value["replica_specifications"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetTableAutoScalingSettingsResponse:
     out: GetTableAutoScalingSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:

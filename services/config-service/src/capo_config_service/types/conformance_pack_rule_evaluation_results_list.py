@@ -11,19 +11,6 @@ ConformancePackRuleEvaluationResultsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConformancePackRuleEvaluationResultsList) -> list:
-    import capo_config_service.types.conformance_pack_evaluation_result
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_config_service.types.conformance_pack_evaluation_result.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ConformancePackRuleEvaluationResultsList:
     import capo_config_service.types.conformance_pack_evaluation_result
 

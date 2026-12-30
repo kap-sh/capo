@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 from capo_route_53.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -29,29 +29,6 @@ class CreateHostedZoneResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateHostedZoneResponse, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.hosted_zone
-
-    capo_route_53.types.hosted_zone.serialize_xml(
-        value["hosted_zone"], el, "HostedZone"
-    )
-    import capo_route_53.types.change_info
-
-    capo_route_53.types.change_info.serialize_xml(
-        value["change_info"], el, "ChangeInfo"
-    )
-    import capo_route_53.types.delegation_set
-
-    capo_route_53.types.delegation_set.serialize_xml(
-        value["delegation_set"], el, "DelegationSet"
-    )
-    if "vpc" in value:
-        import capo_route_53.types.vpc
-
-        capo_route_53.types.vpc.serialize_xml(value["vpc"], el, "VPC")
-
-
 def deserialize_xml(el: Element) -> CreateHostedZoneResponse:
     out: CreateHostedZoneResponse = {}  # type: ignore[typeddict-item]
     child_hosted_zone = el.find("HostedZone")

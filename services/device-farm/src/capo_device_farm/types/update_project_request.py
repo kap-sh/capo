@@ -59,32 +59,3 @@ def serialize_aws_json_1_1(value: UpdateProjectRequest) -> dict:
     if "execution_role_arn" in value:
         out["executionRoleArn"] = value["execution_role_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateProjectRequest:
-    out: UpdateProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("defaultJobTimeoutMinutes") is not None:
-        out["default_job_timeout_minutes"] = data["defaultJobTimeoutMinutes"]
-    if data.get("vpcConfig") is not None:
-        import capo_device_farm.types.vpc_config
-
-        out["vpc_config"] = capo_device_farm.types.vpc_config.deserialize_aws_json_1_1(
-            data["vpcConfig"]
-        )
-    if data.get("environmentVariables") is not None:
-        import capo_device_farm.types.environment_variables
-
-        out["environment_variables"] = (
-            capo_device_farm.types.environment_variables.deserialize_aws_json_1_1(
-                data["environmentVariables"]
-            )
-        )
-    if data.get("executionRoleArn") is not None:
-        out["execution_role_arn"] = data["executionRoleArn"]
-    return out

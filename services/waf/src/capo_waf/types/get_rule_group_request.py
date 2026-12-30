@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetRuleGroupRequest) -> dict:
     out: dict = {}
     out["RuleGroupId"] = value["rule_group_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRuleGroupRequest:
-    out: GetRuleGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuleGroupId") is not None:
-        out["rule_group_id"] = data["RuleGroupId"]
-    else:
-        out["rule_group_id"] = ""
-    return out

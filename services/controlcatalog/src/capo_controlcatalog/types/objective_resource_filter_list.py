@@ -20,16 +20,3 @@ def serialize_json(value: ObjectiveResourceFilterList) -> list:
             capo_controlcatalog.types.objective_resource_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ObjectiveResourceFilterList:
-    import capo_controlcatalog.types.objective_resource_filter
-
-    out: ObjectiveResourceFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_controlcatalog.types.objective_resource_filter.deserialize_json(item)
-        )
-    return out

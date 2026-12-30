@@ -31,30 +31,6 @@ class WebAuthnCredentialDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WebAuthnCredentialDescription) -> dict:
-    out: dict = {}
-    out["CredentialId"] = value["credential_id"]
-    out["FriendlyCredentialName"] = value["friendly_credential_name"]
-    out["RelyingPartyId"] = value["relying_party_id"]
-    if "authenticator_attachment" in value:
-        out["AuthenticatorAttachment"] = value["authenticator_attachment"]
-    import capo_cognito_identity_provider.types.web_authn_authenticator_transports_list
-
-    out["AuthenticatorTransports"] = (
-        capo_cognito_identity_provider.types.web_authn_authenticator_transports_list.serialize_aws_json_1_1(
-            value["authenticator_transports"]
-        )
-    )
-    import capo_cognito_identity_provider.types.date_type
-
-    out["CreatedAt"] = (
-        capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WebAuthnCredentialDescription:
     out: WebAuthnCredentialDescription = {}  # type: ignore[typeddict-item]
     if data.get("CredentialId") is not None:

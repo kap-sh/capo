@@ -31,21 +31,6 @@ def serialize_json(value: UpdateGitHubIntegrationDetail) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateGitHubIntegrationDetail:
-    out: UpdateGitHubIntegrationDetail = {}  # type: ignore[typeddict-item]
-    if data.get("code") is not None:
-        out["code"] = data["code"]
-    else:
-        out["code"] = ""
-    if data.get("installationId") is not None:
-        out["installation_id"] = data["installationId"]
-    else:
-        out["installation_id"] = ""
-    if data.get("stateToken") is not None:
-        out["state_token"] = data["stateToken"]
-    return out
-
-
 def redact_sensitive(value: UpdateGitHubIntegrationDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code" in value:

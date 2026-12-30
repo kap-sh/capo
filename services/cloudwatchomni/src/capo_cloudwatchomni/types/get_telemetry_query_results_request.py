@@ -21,16 +21,3 @@ def serialize_cbor(value: GetTelemetryQueryResultsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetTelemetryQueryResultsRequest:
-    out: GetTelemetryQueryResultsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("queryId") is not None:
-        out["query_id"] = data["queryId"]
-    else:
-        out["query_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

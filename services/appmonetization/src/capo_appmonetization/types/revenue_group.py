@@ -24,17 +24,6 @@ class RevenueGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevenueGroup) -> dict:
-    out: dict = {}
-    out["key"] = value["key"]
-    if "users" in value:
-        out["users"] = value["users"]
-    out["subscriptionRevenue"] = value["subscription_revenue"]
-    out["usageRevenue"] = value["usage_revenue"]
-    out["totalRevenue"] = value["total_revenue"]
-    return out
-
-
 def deserialize_json(data: dict) -> RevenueGroup:
     out: RevenueGroup = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

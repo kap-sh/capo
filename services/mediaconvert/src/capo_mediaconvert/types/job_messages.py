@@ -16,23 +16,6 @@ class JobMessages(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobMessages) -> dict:
-    out: dict = {}
-    if "info" in value:
-        import capo_mediaconvert.types.__list_of__string
-
-        out["info"] = capo_mediaconvert.types.__list_of__string.serialize_json(
-            value["info"]
-        )
-    if "warning" in value:
-        import capo_mediaconvert.types.__list_of__string
-
-        out["warning"] = capo_mediaconvert.types.__list_of__string.serialize_json(
-            value["warning"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> JobMessages:
     out: JobMessages = {}  # type: ignore[typeddict-item]
     if data.get("info") is not None:

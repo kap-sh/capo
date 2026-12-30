@@ -16,18 +16,6 @@ class DescribeVpnConnectionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeVpnConnectionsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpn_connections" in value:
-        import capo_ec2.types.vpn_connection_list
-
-        capo_ec2.types.vpn_connection_list.serialize_ec2_query(
-            value["vpn_connections"], pairs, f"{key_prefix}VpnConnectionSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeVpnConnectionsResult:
     out: DescribeVpnConnectionsResult = {}  # type: ignore[typeddict-item]
     child_vpn_connections = el.find("vpnConnectionSet")

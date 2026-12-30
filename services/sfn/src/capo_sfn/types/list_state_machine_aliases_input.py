@@ -28,16 +28,3 @@ def serialize_aws_json_1_0(value: ListStateMachineAliasesInput) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListStateMachineAliasesInput:
-    out: ListStateMachineAliasesInput = {}  # type: ignore[typeddict-item]
-    if data.get("stateMachineArn") is not None:
-        out["state_machine_arn"] = data["stateMachineArn"]
-    else:
-        out["state_machine_arn"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

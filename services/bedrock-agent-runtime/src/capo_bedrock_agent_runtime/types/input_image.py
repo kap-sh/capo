@@ -34,35 +34,6 @@ def serialize_json(value: InputImage) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InputImage:
-    out: InputImage = {}  # type: ignore[typeddict-item]
-    if data.get("format") is not None:
-        import capo_bedrock_agent_runtime.types.input_image_format
-
-        out["format"] = (
-            capo_bedrock_agent_runtime.types.input_image_format.deserialize_json(
-                data["format"]
-            )
-        )
-    else:
-        import typing
-
-        out["format"] = typing.cast(
-            "capo_bedrock_agent_runtime.types.input_image_format.InputImageFormat", ""
-        )
-    if data.get("inlineContent") is not None:
-        import capo_bedrock_agent_runtime.types.byte_content_blob
-
-        out["inline_content"] = (
-            capo_bedrock_agent_runtime.types.byte_content_blob.deserialize_json(
-                data["inlineContent"]
-            )
-        )
-    else:
-        out["inline_content"] = b""
-    return out
-
-
 def redact_sensitive(value: InputImage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_content" in value:

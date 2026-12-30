@@ -17,15 +17,6 @@ class OpsItemAlreadyExistsException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpsItemAlreadyExistsException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "ops_item_id" in value:
-        out["OpsItemId"] = value["ops_item_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OpsItemAlreadyExistsException_:
     out: OpsItemAlreadyExistsException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

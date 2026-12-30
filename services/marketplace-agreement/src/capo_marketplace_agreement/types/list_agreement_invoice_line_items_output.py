@@ -19,21 +19,6 @@ class ListAgreementInvoiceLineItemsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAgreementInvoiceLineItemsOutput) -> dict:
-    out: dict = {}
-    if "agreement_invoice_line_item_group_summaries" in value:
-        import capo_marketplace_agreement.types.agreement_invoice_line_item_group_summaries
-
-        out["agreementInvoiceLineItemGroupSummaries"] = (
-            capo_marketplace_agreement.types.agreement_invoice_line_item_group_summaries.serialize_aws_json_1_0(
-                value["agreement_invoice_line_item_group_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAgreementInvoiceLineItemsOutput:
     out: ListAgreementInvoiceLineItemsOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementInvoiceLineItemGroupSummaries") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListAgreementInvoiceLineItemsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAgreementInvoiceLineItemsOutput) -> dict:
-    out: dict = {}
-    if "agreement_invoice_line_item_group_summaries" in value:
-        import capo_marketplace_agreement.types.agreement_invoice_line_item_group_summaries
-
-        out["agreementInvoiceLineItemGroupSummaries"] = (
-            capo_marketplace_agreement.types.agreement_invoice_line_item_group_summaries.serialize_cbor(
-                value["agreement_invoice_line_item_group_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAgreementInvoiceLineItemsOutput:
     out: ListAgreementInvoiceLineItemsOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementInvoiceLineItemGroupSummaries") is not None:

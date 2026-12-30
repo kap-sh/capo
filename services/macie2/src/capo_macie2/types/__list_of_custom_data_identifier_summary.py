@@ -11,17 +11,6 @@ __listOfCustomDataIdentifierSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfCustomDataIdentifierSummary) -> list:
-    import capo_macie2.types.custom_data_identifier_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_macie2.types.custom_data_identifier_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> __listOfCustomDataIdentifierSummary:
     import capo_macie2.types.custom_data_identifier_summary
 

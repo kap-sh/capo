@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agentcore.types.max_results
     import capo_bedrock_agentcore.types.memory_id
@@ -47,35 +45,6 @@ def serialize_json(value: RetrieveMemoryRecordsInput) -> dict:
         out["nextToken"] = value["next_token"]
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_json(data: dict) -> RetrieveMemoryRecordsInput:
-    out: RetrieveMemoryRecordsInput = {}  # type: ignore[typeddict-item]
-    if data.get("memoryId") is not None:
-        out["memory_id"] = data["memoryId"]
-    else:
-        out["memory_id"] = ""
-    if data.get("namespace") is not None:
-        out["namespace"] = data["namespace"]
-    if data.get("namespacePath") is not None:
-        out["namespace_path"] = data["namespacePath"]
-    if data.get("searchCriteria") is not None:
-        import capo_bedrock_agentcore.types.search_criteria
-
-        out["search_criteria"] = (
-            capo_bedrock_agentcore.types.search_criteria.deserialize_json(
-                data["searchCriteria"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "RetrieveMemoryRecordsInput.search_criteria required"
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
     return out
 
 

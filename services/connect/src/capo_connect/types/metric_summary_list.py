@@ -9,15 +9,6 @@ MetricSummaryList: TypeAlias = list["capo_connect.types.metric_summary.MetricSum
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricSummaryList) -> list:
-    import capo_connect.types.metric_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.metric_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> MetricSummaryList:
     import capo_connect.types.metric_summary
 

@@ -11,19 +11,6 @@ BatchCreateSecurityRequirementResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateSecurityRequirementResultList) -> list:
-    import capo_securityagent.types.batch_create_security_requirement_result
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_securityagent.types.batch_create_security_requirement_result.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchCreateSecurityRequirementResultList:
     import capo_securityagent.types.batch_create_security_requirement_result
 

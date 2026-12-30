@@ -22,18 +22,3 @@ class DeleteFlowVersionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteFlowVersionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteFlowVersionRequest:
-    out: DeleteFlowVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("flowIdentifier") is not None:
-        out["flow_identifier"] = data["flowIdentifier"]
-    else:
-        out["flow_identifier"] = ""
-    if data.get("flowVersion") is not None:
-        out["flow_version"] = data["flowVersion"]
-    else:
-        out["flow_version"] = ""
-    if data.get("skipResourceInUseCheck") is not None:
-        out["skip_resource_in_use_check"] = data["skipResourceInUseCheck"]
-    return out

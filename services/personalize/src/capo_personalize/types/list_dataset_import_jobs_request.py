@@ -29,14 +29,3 @@ def serialize_aws_json_1_1(value: ListDatasetImportJobsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListDatasetImportJobsRequest:
-    out: ListDatasetImportJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datasetArn") is not None:
-        out["dataset_arn"] = data["datasetArn"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

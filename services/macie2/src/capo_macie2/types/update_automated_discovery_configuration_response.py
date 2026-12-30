@@ -8,11 +8,6 @@ class UpdateAutomatedDiscoveryConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAutomatedDiscoveryConfigurationResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAutomatedDiscoveryConfigurationResponse:
     out: UpdateAutomatedDiscoveryConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

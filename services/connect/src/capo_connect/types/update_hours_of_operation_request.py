@@ -50,30 +50,3 @@ def serialize_json(value: UpdateHoursOfOperationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateHoursOfOperationRequest:
-    out: UpdateHoursOfOperationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("HoursOfOperationId") is not None:
-        out["hours_of_operation_id"] = data["HoursOfOperationId"]
-    else:
-        out["hours_of_operation_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("TimeZone") is not None:
-        out["time_zone"] = data["TimeZone"]
-    if data.get("Config") is not None:
-        import capo_connect.types.hours_of_operation_config_list
-
-        out["config"] = (
-            capo_connect.types.hours_of_operation_config_list.deserialize_json(
-                data["Config"]
-            )
-        )
-    return out

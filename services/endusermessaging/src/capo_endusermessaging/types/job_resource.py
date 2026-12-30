@@ -20,18 +20,6 @@ class JobResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobResource) -> dict:
-    out: dict = {}
-    import capo_endusermessaging.types.job_resource_type
-
-    out["resourceType"] = capo_endusermessaging.types.job_resource_type.serialize_json(
-        value["resource_type"]
-    )
-    out["resourceId"] = value["resource_id"]
-    out["resourceArn"] = value["resource_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> JobResource:
     out: JobResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

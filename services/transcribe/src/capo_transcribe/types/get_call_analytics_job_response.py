@@ -16,19 +16,6 @@ class GetCallAnalyticsJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCallAnalyticsJobResponse) -> dict:
-    out: dict = {}
-    if "call_analytics_job" in value:
-        import capo_transcribe.types.call_analytics_job
-
-        out["CallAnalyticsJob"] = (
-            capo_transcribe.types.call_analytics_job.serialize_aws_json_1_1(
-                value["call_analytics_job"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCallAnalyticsJobResponse:
     out: GetCallAnalyticsJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("CallAnalyticsJob") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetCallAnalyticsJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetCallAnalyticsJobResponse) -> dict:
-    out: dict = {}
-    if "call_analytics_job" in value:
-        import capo_transcribe.types.call_analytics_job
-
-        out["CallAnalyticsJob"] = (
-            capo_transcribe.types.call_analytics_job.serialize_cbor(
-                value["call_analytics_job"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetCallAnalyticsJobResponse:
     out: GetCallAnalyticsJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("CallAnalyticsJob") is not None:

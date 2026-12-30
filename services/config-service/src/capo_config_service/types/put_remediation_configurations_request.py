@@ -26,18 +26,3 @@ def serialize_aws_json_1_1(value: PutRemediationConfigurationsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutRemediationConfigurationsRequest:
-    out: PutRemediationConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RemediationConfigurations") is not None:
-        import capo_config_service.types.remediation_configurations
-
-        out["remediation_configurations"] = (
-            capo_config_service.types.remediation_configurations.deserialize_aws_json_1_1(
-                data["RemediationConfigurations"]
-            )
-        )
-    else:
-        out["remediation_configurations"] = []
-    return out

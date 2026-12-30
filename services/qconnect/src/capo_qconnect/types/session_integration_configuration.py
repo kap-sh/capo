@@ -14,13 +14,6 @@ class SessionIntegrationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionIntegrationConfiguration) -> dict:
-    out: dict = {}
-    if "topic_integration_arn" in value:
-        out["topicIntegrationArn"] = value["topic_integration_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> SessionIntegrationConfiguration:
     out: SessionIntegrationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("topicIntegrationArn") is not None:

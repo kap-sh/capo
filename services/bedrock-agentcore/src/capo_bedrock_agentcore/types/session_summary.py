@@ -21,18 +21,6 @@ class SessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionSummary) -> dict:
-    out: dict = {}
-    out["sessionId"] = value["session_id"]
-    out["actorId"] = value["actor_id"]
-    import capo_bedrock_agentcore.types._prelude.timestamp
-
-    out["createdAt"] = capo_bedrock_agentcore.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SessionSummary:
     out: SessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

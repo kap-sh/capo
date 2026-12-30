@@ -19,16 +19,6 @@ class SourceRoleTemplate(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SourceRoleTemplate, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}TemplateArn", str(value["template_arn"])))
-    pairs.append(
-        (f"{key_prefix}TemplateMinorVersion", str(value["template_minor_version"]))
-    )
-
-
 def deserialize_query(el: Element) -> SourceRoleTemplate:
     out: SourceRoleTemplate = {}  # type: ignore[typeddict-item]
     child_template_arn = el.find("TemplateArn")

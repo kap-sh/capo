@@ -22,16 +22,6 @@ class DataSetExportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetExportSummary) -> dict:
-    out: dict = {}
-    out["total"] = value.get("total", 0)
-    out["succeeded"] = value.get("succeeded", 0)
-    out["failed"] = value.get("failed", 0)
-    out["pending"] = value.get("pending", 0)
-    out["inProgress"] = value.get("in_progress", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> DataSetExportSummary:
     out: DataSetExportSummary = {}  # type: ignore[typeddict-item]
     if data.get("total") is not None:

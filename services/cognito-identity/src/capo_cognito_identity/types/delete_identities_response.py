@@ -16,19 +16,6 @@ class DeleteIdentitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteIdentitiesResponse) -> dict:
-    out: dict = {}
-    if "unprocessed_identity_ids" in value:
-        import capo_cognito_identity.types.unprocessed_identity_id_list
-
-        out["UnprocessedIdentityIds"] = (
-            capo_cognito_identity.types.unprocessed_identity_id_list.serialize_aws_json_1_1(
-                value["unprocessed_identity_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteIdentitiesResponse:
     out: DeleteIdentitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("UnprocessedIdentityIds") is not None:

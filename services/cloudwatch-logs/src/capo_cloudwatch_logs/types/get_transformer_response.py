@@ -24,25 +24,6 @@ class GetTransformerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTransformerResponse) -> dict:
-    out: dict = {}
-    if "log_group_identifier" in value:
-        out["logGroupIdentifier"] = value["log_group_identifier"]
-    if "creation_time" in value:
-        out["creationTime"] = value["creation_time"]
-    if "last_modified_time" in value:
-        out["lastModifiedTime"] = value["last_modified_time"]
-    if "transformer_config" in value:
-        import capo_cloudwatch_logs.types.processors
-
-        out["transformerConfig"] = (
-            capo_cloudwatch_logs.types.processors.serialize_aws_json_1_1(
-                value["transformer_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetTransformerResponse:
     out: GetTransformerResponse = {}  # type: ignore[typeddict-item]
     if data.get("logGroupIdentifier") is not None:

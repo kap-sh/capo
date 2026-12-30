@@ -19,21 +19,6 @@ class ListPrincipalThingsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPrincipalThingsV2Response) -> dict:
-    out: dict = {}
-    if "principal_thing_objects" in value:
-        import capo_iot.types.principal_thing_objects
-
-        out["principalThingObjects"] = (
-            capo_iot.types.principal_thing_objects.serialize_json(
-                value["principal_thing_objects"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPrincipalThingsV2Response:
     out: ListPrincipalThingsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("principalThingObjects") is not None:

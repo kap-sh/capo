@@ -33,20 +33,3 @@ def serialize_aws_json_1_0(value: AwsEncryptionKeyConfigurationInput) -> dict:
     if "kms_key_id" in value:
         out["kmsKeyId"] = value["kms_key_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AwsEncryptionKeyConfigurationInput:
-    out: AwsEncryptionKeyConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("iamRoleArn") is not None:
-        out["iam_role_arn"] = data["iamRoleArn"]
-    if data.get("externalIdType") is not None:
-        import capo_odb.types.external_id_type
-
-        out["external_id_type"] = (
-            capo_odb.types.external_id_type.deserialize_aws_json_1_0(
-                data["externalIdType"]
-            )
-        )
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    return out

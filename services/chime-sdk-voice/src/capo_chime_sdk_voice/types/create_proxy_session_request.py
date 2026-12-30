@@ -90,63 +90,6 @@ def serialize_json(value: CreateProxySessionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateProxySessionRequest:
-    out: CreateProxySessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VoiceConnectorId") is not None:
-        out["voice_connector_id"] = data["VoiceConnectorId"]
-    else:
-        out["voice_connector_id"] = ""
-    if data.get("ParticipantPhoneNumbers") is not None:
-        import capo_chime_sdk_voice.types.participant_phone_number_list
-
-        out["participant_phone_numbers"] = (
-            capo_chime_sdk_voice.types.participant_phone_number_list.deserialize_json(
-                data["ParticipantPhoneNumbers"]
-            )
-        )
-    else:
-        out["participant_phone_numbers"] = []
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("ExpiryMinutes") is not None:
-        out["expiry_minutes"] = data["ExpiryMinutes"]
-    if data.get("Capabilities") is not None:
-        import capo_chime_sdk_voice.types.capability_list
-
-        out["capabilities"] = (
-            capo_chime_sdk_voice.types.capability_list.deserialize_json(
-                data["Capabilities"]
-            )
-        )
-    else:
-        out["capabilities"] = []
-    if data.get("NumberSelectionBehavior") is not None:
-        import capo_chime_sdk_voice.types.number_selection_behavior
-
-        out["number_selection_behavior"] = (
-            capo_chime_sdk_voice.types.number_selection_behavior.deserialize_json(
-                data["NumberSelectionBehavior"]
-            )
-        )
-    if data.get("GeoMatchLevel") is not None:
-        import capo_chime_sdk_voice.types.geo_match_level
-
-        out["geo_match_level"] = (
-            capo_chime_sdk_voice.types.geo_match_level.deserialize_json(
-                data["GeoMatchLevel"]
-            )
-        )
-    if data.get("GeoMatchParams") is not None:
-        import capo_chime_sdk_voice.types.geo_match_params
-
-        out["geo_match_params"] = (
-            capo_chime_sdk_voice.types.geo_match_params.deserialize_json(
-                data["GeoMatchParams"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateProxySessionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "participant_phone_numbers" in value:

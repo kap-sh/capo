@@ -40,22 +40,3 @@ def serialize_json(value: UpdateAllowListRequest) -> dict:
     if "name" in value:
         out["name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAllowListRequest:
-    out: UpdateAllowListRequest = {}  # type: ignore[typeddict-item]
-    if data.get("criteria") is not None:
-        import capo_macie2.types.allow_list_criteria
-
-        out["criteria"] = capo_macie2.types.allow_list_criteria.deserialize_json(
-            data["criteria"]
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    return out

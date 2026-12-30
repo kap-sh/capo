@@ -14,17 +14,6 @@ class CreateLocationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLocationOutput) -> dict:
-    out: dict = {}
-    if "location" in value:
-        import capo_gamelift.types.location_model
-
-        out["Location"] = capo_gamelift.types.location_model.serialize_aws_json_1_1(
-            value["location"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateLocationOutput:
     out: CreateLocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:
@@ -37,17 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateLocationOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLocationOutput) -> dict:
-    out: dict = {}
-    if "location" in value:
-        import capo_gamelift.types.location_model
-
-        out["Location"] = capo_gamelift.types.location_model.serialize_cbor(
-            value["location"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateLocationOutput:
     out: CreateLocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:

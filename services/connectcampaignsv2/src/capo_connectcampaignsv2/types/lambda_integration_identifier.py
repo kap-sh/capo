@@ -17,12 +17,3 @@ def serialize_json(value: LambdaIntegrationIdentifier) -> dict:
     out: dict = {}
     out["functionArn"] = value["function_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> LambdaIntegrationIdentifier:
-    out: LambdaIntegrationIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("functionArn") is not None:
-        out["function_arn"] = data["functionArn"]
-    else:
-        out["function_arn"] = ""
-    return out

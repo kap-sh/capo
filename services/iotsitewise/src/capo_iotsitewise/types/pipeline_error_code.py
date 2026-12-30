@@ -12,9 +12,5 @@ PipelineErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PipelineErrorCode:
     return cast(PipelineErrorCode, data)

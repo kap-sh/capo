@@ -45,26 +45,3 @@ def serialize_aws_json_1_0(value: ListOpportunityBulkJobsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListOpportunityBulkJobsRequest:
-    out: ListOpportunityBulkJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("JobId") is not None:
-        out["job_id"] = data["JobId"]
-    if data.get("Status") is not None:
-        import capo_partnercentral_selling.types.bulk_job_status
-
-        out["status"] = (
-            capo_partnercentral_selling.types.bulk_job_status.deserialize_aws_json_1_0(
-                data["Status"]
-            )
-        )
-    return out

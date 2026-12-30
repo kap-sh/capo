@@ -21,21 +21,6 @@ class ListUsersInGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUsersInGroupResponse) -> dict:
-    out: dict = {}
-    if "users" in value:
-        import capo_cognito_identity_provider.types.users_list_type
-
-        out["Users"] = (
-            capo_cognito_identity_provider.types.users_list_type.serialize_aws_json_1_1(
-                value["users"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListUsersInGroupResponse:
     out: ListUsersInGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:

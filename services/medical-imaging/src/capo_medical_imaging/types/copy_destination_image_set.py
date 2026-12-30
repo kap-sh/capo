@@ -22,16 +22,3 @@ def serialize_json(value: CopyDestinationImageSet) -> dict:
     out["imageSetId"] = value["image_set_id"]
     out["latestVersionId"] = value["latest_version_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CopyDestinationImageSet:
-    out: CopyDestinationImageSet = {}  # type: ignore[typeddict-item]
-    if data.get("imageSetId") is not None:
-        out["image_set_id"] = data["imageSetId"]
-    else:
-        out["image_set_id"] = ""
-    if data.get("latestVersionId") is not None:
-        out["latest_version_id"] = data["latestVersionId"]
-    else:
-        out["latest_version_id"] = ""
-    return out

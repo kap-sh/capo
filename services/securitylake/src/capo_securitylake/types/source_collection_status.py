@@ -10,9 +10,5 @@ SourceCollectionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceCollectionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SourceCollectionStatus:
     return cast(SourceCollectionStatus, data)

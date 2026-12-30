@@ -19,14 +19,6 @@ class TooManyTagsException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TooManyTagsException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    if "resource_name" in value:
-        out["ResourceName"] = value["resource_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> TooManyTagsException_:
     out: TooManyTagsException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

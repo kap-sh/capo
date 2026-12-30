@@ -29,30 +29,6 @@ class CreateSolFunctionPackageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSolFunctionPackageOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_tnb.types.onboarding_state
-
-    out["onboardingState"] = capo_tnb.types.onboarding_state.serialize_json(
-        value["onboarding_state"]
-    )
-    import capo_tnb.types.operational_state
-
-    out["operationalState"] = capo_tnb.types.operational_state.serialize_json(
-        value["operational_state"]
-    )
-    import capo_tnb.types.usage_state
-
-    out["usageState"] = capo_tnb.types.usage_state.serialize_json(value["usage_state"])
-    if "tags" in value:
-        import capo_tnb.types.tag_map
-
-        out["tags"] = capo_tnb.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSolFunctionPackageOutput:
     out: CreateSolFunctionPackageOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

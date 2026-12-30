@@ -28,22 +28,3 @@ def serialize_json(value: PutWhatsAppBusinessAccountEventDestinationsInput) -> d
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutWhatsAppBusinessAccountEventDestinationsInput:
-    out: PutWhatsAppBusinessAccountEventDestinationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("eventDestinations") is not None:
-        import capo_socialmessaging.types.whats_app_business_account_event_destinations
-
-        out["event_destinations"] = (
-            capo_socialmessaging.types.whats_app_business_account_event_destinations.deserialize_json(
-                data["eventDestinations"]
-            )
-        )
-    else:
-        out["event_destinations"] = []
-    return out

@@ -36,41 +36,6 @@ class InsightResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightResult) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.insight_type
-
-    out["type"] = capo_bedrock_agentcore.types.insight_type.serialize_json(
-        value["type"]
-    )
-    out["name"] = value["name"]
-    out["description"] = value["description"]
-    import capo_bedrock_agentcore._protocol.serialize
-
-    out["createdAt"] = capo_bedrock_agentcore._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "affected_session_count" in value:
-        out["affectedSessionCount"] = value["affected_session_count"]
-    if "sample_sessions" in value:
-        import capo_bedrock_agentcore.types.insight_sample_session_list
-
-        out["sampleSessions"] = (
-            capo_bedrock_agentcore.types.insight_sample_session_list.serialize_json(
-                value["sample_sessions"]
-            )
-        )
-    if "root_causes" in value:
-        import capo_bedrock_agentcore.types.insight_root_cause_list
-
-        out["rootCauses"] = (
-            capo_bedrock_agentcore.types.insight_root_cause_list.serialize_json(
-                value["root_causes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InsightResult:
     out: InsightResult = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

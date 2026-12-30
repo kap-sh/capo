@@ -38,24 +38,3 @@ def serialize_json(value: CreateTenantRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateTenantRequest:
-    out: CreateTenantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TenantName") is not None:
-        out["tenant_name"] = data["TenantName"]
-    else:
-        out["tenant_name"] = ""
-    if data.get("Tags") is not None:
-        import capo_sesv2.types.tag_list
-
-        out["tags"] = capo_sesv2.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("SuppressionAttributes") is not None:
-        import capo_sesv2.types.tenant_suppression_attributes
-
-        out["suppression_attributes"] = (
-            capo_sesv2.types.tenant_suppression_attributes.deserialize_json(
-                data["SuppressionAttributes"]
-            )
-        )
-    return out

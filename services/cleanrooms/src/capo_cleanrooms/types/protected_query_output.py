@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cleanrooms.errors import DeserializationError, SerializationError
+from capo_cleanrooms.errors import DeserializationError
 from capo_cleanrooms.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,39 +34,6 @@ ProtectedQueryOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedQueryOutput) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ProtectedQueryOutput: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "s3" in value:
-        import capo_cleanrooms.types.protected_query_s3_output
-
-        return {
-            "s3": capo_cleanrooms.types.protected_query_s3_output.serialize_json(
-                value["s3"]
-            )
-        }
-    elif "memberList" in value:
-        import capo_cleanrooms.types.protected_query_member_output_list
-
-        return {
-            "memberList": capo_cleanrooms.types.protected_query_member_output_list.serialize_json(
-                value["memberList"]
-            )
-        }
-    elif "distribute" in value:
-        import capo_cleanrooms.types.protected_query_distribute_output
-
-        return {
-            "distribute": capo_cleanrooms.types.protected_query_distribute_output.serialize_json(
-                value["distribute"]
-            )
-        }
-    else:
-        raise SerializationError("ProtectedQueryOutput: no variant present")
-
-
 def deserialize_json(data: dict) -> ProtectedQueryOutput:
     if data.get("s3") is not None:
         import capo_cleanrooms.types.protected_query_s3_output

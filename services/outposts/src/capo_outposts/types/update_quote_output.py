@@ -14,15 +14,6 @@ class UpdateQuoteOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQuoteOutput) -> dict:
-    out: dict = {}
-    if "quote" in value:
-        import capo_outposts.types.quote
-
-        out["Quote"] = capo_outposts.types.quote.serialize_json(value["quote"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateQuoteOutput:
     out: UpdateQuoteOutput = {}  # type: ignore[typeddict-item]
     if data.get("Quote") is not None:

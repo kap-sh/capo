@@ -22,14 +22,3 @@ class GetDurableExecutionRequest(TypedDict, closed=True):
 def serialize_json(value: GetDurableExecutionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDurableExecutionRequest:
-    out: GetDurableExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DurableExecutionArn") is not None:
-        out["durable_execution_arn"] = data["DurableExecutionArn"]
-    else:
-        out["durable_execution_arn"] = ""
-    if data.get("IncludeExecutionData") is not None:
-        out["include_execution_data"] = data["IncludeExecutionData"]
-    return out

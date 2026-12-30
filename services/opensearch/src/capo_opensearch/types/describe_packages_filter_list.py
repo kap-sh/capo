@@ -18,16 +18,3 @@ def serialize_json(value: DescribePackagesFilterList) -> list:
     for item in value:
         out.append(capo_opensearch.types.describe_packages_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> DescribePackagesFilterList:
-    import capo_opensearch.types.describe_packages_filter
-
-    out: DescribePackagesFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_opensearch.types.describe_packages_filter.deserialize_json(item)
-        )
-    return out

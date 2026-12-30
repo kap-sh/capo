@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: ListKeysRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListKeysRequest:
-    out: ListKeysRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("ResourceOwners") is not None:
-        import capo_kms.types.resource_owners_list
-
-        out["resource_owners"] = (
-            capo_kms.types.resource_owners_list.deserialize_aws_json_1_1(
-                data["ResourceOwners"]
-            )
-        )
-    return out

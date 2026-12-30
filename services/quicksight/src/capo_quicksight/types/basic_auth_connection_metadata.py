@@ -28,23 +28,6 @@ def serialize_json(value: BasicAuthConnectionMetadata) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BasicAuthConnectionMetadata:
-    out: BasicAuthConnectionMetadata = {}  # type: ignore[typeddict-item]
-    if data.get("BaseEndpoint") is not None:
-        out["base_endpoint"] = data["BaseEndpoint"]
-    else:
-        out["base_endpoint"] = ""
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    else:
-        out["password"] = ""
-    return out
-
-
 def redact_sensitive(value: BasicAuthConnectionMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:

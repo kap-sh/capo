@@ -17,12 +17,3 @@ class GetVoiceChannelRequest(TypedDict, closed=True):
 def serialize_json(value: GetVoiceChannelRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetVoiceChannelRequest:
-    out: GetVoiceChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    return out

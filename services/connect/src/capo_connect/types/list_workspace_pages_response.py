@@ -17,18 +17,6 @@ class ListWorkspacePagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkspacePagesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_connect.types.workspace_page_list
-
-    out["WorkspacePageList"] = capo_connect.types.workspace_page_list.serialize_json(
-        value["workspace_page_list"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListWorkspacePagesResponse:
     out: ListWorkspacePagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

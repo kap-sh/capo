@@ -26,35 +26,9 @@ def serialize_aws_json_1_1(value: AssociateWorkspaceApplicationRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AssociateWorkspaceApplicationRequest:
-    out: AssociateWorkspaceApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkspaceId") is not None:
-        out["workspace_id"] = data["WorkspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AssociateWorkspaceApplicationRequest) -> dict:
     out: dict = {}
     out["WorkspaceId"] = value["workspace_id"]
     out["ApplicationId"] = value["application_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> AssociateWorkspaceApplicationRequest:
-    out: AssociateWorkspaceApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkspaceId") is not None:
-        out["workspace_id"] = data["WorkspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
     return out

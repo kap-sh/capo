@@ -32,25 +32,6 @@ def serialize_json(value: BatchCreateUserRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchCreateUserRequest:
-    out: BatchCreateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    else:
-        out["network_id"] = ""
-    if data.get("users") is not None:
-        import capo_wickr.types.batch_create_user_request_items
-
-        out["users"] = (
-            capo_wickr.types.batch_create_user_request_items.deserialize_json(
-                data["users"]
-            )
-        )
-    else:
-        out["users"] = []
-    return out
-
-
 def redact_sensitive(value: BatchCreateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "users" in value:

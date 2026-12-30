@@ -35,47 +35,6 @@ class ServicePrincipalNameSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServicePrincipalNameSummary) -> dict:
-    out: dict = {}
-    if "directory_registration_arn" in value:
-        out["DirectoryRegistrationArn"] = value["directory_registration_arn"]
-    if "connector_arn" in value:
-        out["ConnectorArn"] = value["connector_arn"]
-    if "status" in value:
-        import capo_pca_connector_ad.types.service_principal_name_status
-
-        out["Status"] = (
-            capo_pca_connector_ad.types.service_principal_name_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        import capo_pca_connector_ad.types.service_principal_name_status_reason
-
-        out["StatusReason"] = (
-            capo_pca_connector_ad.types.service_principal_name_status_reason.serialize_json(
-                value["status_reason"]
-            )
-        )
-    if "created_at" in value:
-        import capo_pca_connector_ad.types._prelude.timestamp
-
-        out["CreatedAt"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.serialize_json(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_pca_connector_ad.types._prelude.timestamp
-
-        out["UpdatedAt"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServicePrincipalNameSummary:
     out: ServicePrincipalNameSummary = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryRegistrationArn") is not None:

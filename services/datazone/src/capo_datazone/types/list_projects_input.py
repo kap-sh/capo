@@ -34,27 +34,6 @@ def serialize_json(value: ListProjectsInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ListProjectsInput:
-    out: ListProjectsInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("userIdentifier") is not None:
-        out["user_identifier"] = data["userIdentifier"]
-    if data.get("groupIdentifier") is not None:
-        out["group_identifier"] = data["groupIdentifier"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("projectCategory") is not None:
-        out["project_category"] = data["projectCategory"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out
-
-
 def redact_sensitive(value: ListProjectsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

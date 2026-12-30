@@ -22,24 +22,3 @@ class DescribeResourceCollectionHealthRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeResourceCollectionHealthRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeResourceCollectionHealthRequest:
-    out: DescribeResourceCollectionHealthRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceCollectionType") is not None:
-        import capo_devops_guru.types.resource_collection_type
-
-        out["resource_collection_type"] = (
-            capo_devops_guru.types.resource_collection_type.deserialize_json(
-                data["ResourceCollectionType"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_collection_type"] = typing.cast(
-            "capo_devops_guru.types.resource_collection_type.ResourceCollectionType", ""
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

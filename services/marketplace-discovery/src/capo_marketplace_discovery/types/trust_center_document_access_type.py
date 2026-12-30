@@ -11,9 +11,5 @@ TrustCenterDocumentAccessType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustCenterDocumentAccessType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TrustCenterDocumentAccessType:
     return cast(TrustCenterDocumentAccessType, data)

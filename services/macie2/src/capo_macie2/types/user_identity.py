@@ -32,47 +32,6 @@ class UserIdentity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserIdentity) -> dict:
-    out: dict = {}
-    if "assumed_role" in value:
-        import capo_macie2.types.assumed_role
-
-        out["assumedRole"] = capo_macie2.types.assumed_role.serialize_json(
-            value["assumed_role"]
-        )
-    if "aws_account" in value:
-        import capo_macie2.types.aws_account
-
-        out["awsAccount"] = capo_macie2.types.aws_account.serialize_json(
-            value["aws_account"]
-        )
-    if "aws_service" in value:
-        import capo_macie2.types.aws_service
-
-        out["awsService"] = capo_macie2.types.aws_service.serialize_json(
-            value["aws_service"]
-        )
-    if "federated_user" in value:
-        import capo_macie2.types.federated_user
-
-        out["federatedUser"] = capo_macie2.types.federated_user.serialize_json(
-            value["federated_user"]
-        )
-    if "iam_user" in value:
-        import capo_macie2.types.iam_user
-
-        out["iamUser"] = capo_macie2.types.iam_user.serialize_json(value["iam_user"])
-    if "root" in value:
-        import capo_macie2.types.user_identity_root
-
-        out["root"] = capo_macie2.types.user_identity_root.serialize_json(value["root"])
-    if "type" in value:
-        import capo_macie2.types.user_identity_type
-
-        out["type"] = capo_macie2.types.user_identity_type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> UserIdentity:
     out: UserIdentity = {}  # type: ignore[typeddict-item]
     if data.get("assumedRole") is not None:

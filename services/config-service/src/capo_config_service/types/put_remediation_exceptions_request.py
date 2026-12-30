@@ -44,32 +44,3 @@ def serialize_aws_json_1_1(value: PutRemediationExceptionsRequest) -> dict:
             value["expiration_time"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutRemediationExceptionsRequest:
-    out: PutRemediationExceptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigRuleName") is not None:
-        out["config_rule_name"] = data["ConfigRuleName"]
-    else:
-        out["config_rule_name"] = ""
-    if data.get("ResourceKeys") is not None:
-        import capo_config_service.types.remediation_exception_resource_keys
-
-        out["resource_keys"] = (
-            capo_config_service.types.remediation_exception_resource_keys.deserialize_aws_json_1_1(
-                data["ResourceKeys"]
-            )
-        )
-    else:
-        out["resource_keys"] = []
-    if data.get("Message") is not None:
-        out["message"] = data["Message"]
-    if data.get("ExpirationTime") is not None:
-        import capo_config_service.types.date
-
-        out["expiration_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
-                data["ExpirationTime"]
-            )
-        )
-    return out

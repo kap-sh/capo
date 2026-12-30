@@ -16,19 +16,6 @@ class CreateRecommendationTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRecommendationTemplateResponse) -> dict:
-    out: dict = {}
-    if "recommendation_template" in value:
-        import capo_resiliencehub.types.recommendation_template
-
-        out["recommendationTemplate"] = (
-            capo_resiliencehub.types.recommendation_template.serialize_json(
-                value["recommendation_template"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateRecommendationTemplateResponse:
     out: CreateRecommendationTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendationTemplate") is not None:

@@ -22,17 +22,6 @@ class ListedWorkflow(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListedWorkflow) -> dict:
-    out: dict = {}
-    if "workflow_id" in value:
-        out["WorkflowId"] = value["workflow_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListedWorkflow:
     out: ListedWorkflow = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowId") is not None:

@@ -23,23 +23,6 @@ class GroupSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupSummary) -> dict:
-    out: dict = {}
-    out["SID"] = value["sid"]
-    out["SAMAccountName"] = value["sam_account_name"]
-    import capo_directory_service_data.types.group_type
-
-    out["GroupType"] = capo_directory_service_data.types.group_type.serialize_json(
-        value["group_type"]
-    )
-    import capo_directory_service_data.types.group_scope
-
-    out["GroupScope"] = capo_directory_service_data.types.group_scope.serialize_json(
-        value["group_scope"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GroupSummary:
     out: GroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("SID") is not None:

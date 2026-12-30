@@ -16,19 +16,6 @@ class GetIngestionJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetIngestionJobResponse) -> dict:
-    out: dict = {}
-    if "ingestion_job_detail" in value:
-        import capo_opensearchserverless.types.ingestion_job_detail
-
-        out["ingestionJobDetail"] = (
-            capo_opensearchserverless.types.ingestion_job_detail.serialize_aws_json_1_0(
-                value["ingestion_job_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetIngestionJobResponse:
     out: GetIngestionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ingestionJobDetail") is not None:

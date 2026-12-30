@@ -45,45 +45,6 @@ class GrantListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GrantListEntry) -> dict:
-    out: dict = {}
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    if "grant_id" in value:
-        out["GrantId"] = value["grant_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "creation_date" in value:
-        import capo_kms.types.date_type
-
-        out["CreationDate"] = capo_kms.types.date_type.serialize_aws_json_1_1(
-            value["creation_date"]
-        )
-    if "grantee_principal" in value:
-        out["GranteePrincipal"] = value["grantee_principal"]
-    if "retiring_principal" in value:
-        out["RetiringPrincipal"] = value["retiring_principal"]
-    if "issuing_account" in value:
-        out["IssuingAccount"] = value["issuing_account"]
-    if "operations" in value:
-        import capo_kms.types.grant_operation_list
-
-        out["Operations"] = capo_kms.types.grant_operation_list.serialize_aws_json_1_1(
-            value["operations"]
-        )
-    if "constraints" in value:
-        import capo_kms.types.grant_constraints
-
-        out["Constraints"] = capo_kms.types.grant_constraints.serialize_aws_json_1_1(
-            value["constraints"]
-        )
-    if "grantee_service_principal" in value:
-        out["GranteeServicePrincipal"] = value["grantee_service_principal"]
-    if "retiring_service_principal" in value:
-        out["RetiringServicePrincipal"] = value["retiring_service_principal"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GrantListEntry:
     out: GrantListEntry = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:

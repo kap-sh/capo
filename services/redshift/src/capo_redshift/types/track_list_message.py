@@ -19,20 +19,6 @@ class TrackListMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TrackListMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "maintenance_tracks" in value:
-        import capo_redshift.types.track_list
-
-        capo_redshift.types.track_list.serialize_query(
-            value["maintenance_tracks"], pairs, f"{key_prefix}MaintenanceTracks"
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> TrackListMessage:
     out: TrackListMessage = {}  # type: ignore[typeddict-item]
     child_maintenance_tracks = el.find("MaintenanceTracks")

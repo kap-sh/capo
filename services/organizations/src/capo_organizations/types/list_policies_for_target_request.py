@@ -36,28 +36,3 @@ def serialize_aws_json_1_1(value: ListPoliciesForTargetRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListPoliciesForTargetRequest:
-    out: ListPoliciesForTargetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TargetId") is not None:
-        out["target_id"] = data["TargetId"]
-    else:
-        out["target_id"] = ""
-    if data.get("Filter") is not None:
-        import capo_organizations.types.policy_type
-
-        out["filter"] = capo_organizations.types.policy_type.deserialize_aws_json_1_1(
-            data["Filter"]
-        )
-    else:
-        import typing
-
-        out["filter"] = typing.cast(
-            "capo_organizations.types.policy_type.PolicyType", ""
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

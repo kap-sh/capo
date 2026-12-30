@@ -29,26 +29,3 @@ def serialize_aws_json_1_1(value: UpdateSMBSecurityStrategyInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateSMBSecurityStrategyInput:
-    out: UpdateSMBSecurityStrategyInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("SMBSecurityStrategy") is not None:
-        import capo_storage_gateway.types.smb_security_strategy
-
-        out["smb_security_strategy"] = (
-            capo_storage_gateway.types.smb_security_strategy.deserialize_aws_json_1_1(
-                data["SMBSecurityStrategy"]
-            )
-        )
-    else:
-        import typing
-
-        out["smb_security_strategy"] = typing.cast(
-            "capo_storage_gateway.types.smb_security_strategy.SMBSecurityStrategy", ""
-        )
-    return out

@@ -61,43 +61,6 @@ def serialize_aws_json_1_1(value: StartFileTransferRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StartFileTransferRequest:
-    out: StartFileTransferRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorId") is not None:
-        out["connector_id"] = data["ConnectorId"]
-    else:
-        out["connector_id"] = ""
-    if data.get("SendFilePaths") is not None:
-        import capo_transfer.types.file_paths
-
-        out["send_file_paths"] = (
-            capo_transfer.types.file_paths.deserialize_aws_json_1_1(
-                data["SendFilePaths"]
-            )
-        )
-    if data.get("RetrieveFilePaths") is not None:
-        import capo_transfer.types.file_paths
-
-        out["retrieve_file_paths"] = (
-            capo_transfer.types.file_paths.deserialize_aws_json_1_1(
-                data["RetrieveFilePaths"]
-            )
-        )
-    if data.get("LocalDirectoryPath") is not None:
-        out["local_directory_path"] = data["LocalDirectoryPath"]
-    if data.get("RemoteDirectoryPath") is not None:
-        out["remote_directory_path"] = data["RemoteDirectoryPath"]
-    if data.get("CustomHttpHeaders") is not None:
-        import capo_transfer.types.custom_http_headers
-
-        out["custom_http_headers"] = (
-            capo_transfer.types.custom_http_headers.deserialize_aws_json_1_1(
-                data["CustomHttpHeaders"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: StartFileTransferRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_http_headers" in value:

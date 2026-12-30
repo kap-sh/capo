@@ -9,15 +9,6 @@ UserList: TypeAlias = list["capo_directory_service_data.types.user.User"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserList) -> list:
-    import capo_directory_service_data.types.user
-
-    out: list = []
-    for item in value:
-        out.append(capo_directory_service_data.types.user.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> UserList:
     import capo_directory_service_data.types.user
 

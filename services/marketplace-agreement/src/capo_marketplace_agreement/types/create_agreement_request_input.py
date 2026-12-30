@@ -83,57 +83,6 @@ def serialize_aws_json_1_0(value: CreateAgreementRequestInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateAgreementRequestInput:
-    out: CreateAgreementRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("intent") is not None:
-        import capo_marketplace_agreement.types.intent
-
-        out["intent"] = (
-            capo_marketplace_agreement.types.intent.deserialize_aws_json_1_0(
-                data["intent"]
-            )
-        )
-    else:
-        import typing
-
-        out["intent"] = typing.cast(
-            "capo_marketplace_agreement.types.intent.Intent", ""
-        )
-    if data.get("requestedTerms") is not None:
-        import capo_marketplace_agreement.types.requested_term_list
-
-        out["requested_terms"] = (
-            capo_marketplace_agreement.types.requested_term_list.deserialize_aws_json_1_0(
-                data["requestedTerms"]
-            )
-        )
-    else:
-        out["requested_terms"] = []
-    if data.get("sourceAgreementIdentifier") is not None:
-        out["source_agreement_identifier"] = data["sourceAgreementIdentifier"]
-    if data.get("agreementProposalIdentifier") is not None:
-        out["agreement_proposal_identifier"] = data["agreementProposalIdentifier"]
-    if data.get("taxConfiguration") is not None:
-        import capo_marketplace_agreement.types.tax_configuration
-
-        out["tax_configuration"] = (
-            capo_marketplace_agreement.types.tax_configuration.deserialize_aws_json_1_0(
-                data["taxConfiguration"]
-            )
-        )
-    if data.get("acceptorContact") is not None:
-        import capo_marketplace_agreement.types.acceptor_contact
-
-        out["acceptor_contact"] = (
-            capo_marketplace_agreement.types.acceptor_contact.deserialize_aws_json_1_0(
-                data["acceptorContact"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateAgreementRequestInput) -> dict:
     out: dict = {}
@@ -169,55 +118,6 @@ def serialize_cbor(value: CreateAgreementRequestInput) -> dict:
         out["acceptorContact"] = (
             capo_marketplace_agreement.types.acceptor_contact.serialize_cbor(
                 value["acceptor_contact"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateAgreementRequestInput:
-    out: CreateAgreementRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("intent") is not None:
-        import capo_marketplace_agreement.types.intent
-
-        out["intent"] = capo_marketplace_agreement.types.intent.deserialize_cbor(
-            data["intent"]
-        )
-    else:
-        import typing
-
-        out["intent"] = typing.cast(
-            "capo_marketplace_agreement.types.intent.Intent", ""
-        )
-    if data.get("requestedTerms") is not None:
-        import capo_marketplace_agreement.types.requested_term_list
-
-        out["requested_terms"] = (
-            capo_marketplace_agreement.types.requested_term_list.deserialize_cbor(
-                data["requestedTerms"]
-            )
-        )
-    else:
-        out["requested_terms"] = []
-    if data.get("sourceAgreementIdentifier") is not None:
-        out["source_agreement_identifier"] = data["sourceAgreementIdentifier"]
-    if data.get("agreementProposalIdentifier") is not None:
-        out["agreement_proposal_identifier"] = data["agreementProposalIdentifier"]
-    if data.get("taxConfiguration") is not None:
-        import capo_marketplace_agreement.types.tax_configuration
-
-        out["tax_configuration"] = (
-            capo_marketplace_agreement.types.tax_configuration.deserialize_cbor(
-                data["taxConfiguration"]
-            )
-        )
-    if data.get("acceptorContact") is not None:
-        import capo_marketplace_agreement.types.acceptor_contact
-
-        out["acceptor_contact"] = (
-            capo_marketplace_agreement.types.acceptor_contact.deserialize_cbor(
-                data["acceptorContact"]
             )
         )
     return out

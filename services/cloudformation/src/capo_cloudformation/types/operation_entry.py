@@ -21,20 +21,6 @@ class OperationEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: OperationEntry, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "operation_type" in value:
-        import capo_cloudformation.types.operation_type
-
-        capo_cloudformation.types.operation_type.serialize_query(
-            value["operation_type"], pairs, f"{key_prefix}OperationType"
-        )
-    if "operation_id" in value:
-        pairs.append((f"{key_prefix}OperationId", str(value["operation_id"])))
-
-
 def deserialize_query(el: Element) -> OperationEntry:
     out: OperationEntry = {}  # type: ignore[typeddict-item]
     child_operation_type = el.find("OperationType")

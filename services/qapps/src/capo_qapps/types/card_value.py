@@ -32,24 +32,3 @@ def serialize_json(value: CardValue) -> dict:
             value["submission_mutation"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CardValue:
-    out: CardValue = {}  # type: ignore[typeddict-item]
-    if data.get("cardId") is not None:
-        out["card_id"] = data["cardId"]
-    else:
-        out["card_id"] = ""
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    else:
-        out["value"] = ""
-    if data.get("submissionMutation") is not None:
-        import capo_qapps.types.submission_mutation
-
-        out["submission_mutation"] = (
-            capo_qapps.types.submission_mutation.deserialize_json(
-                data["submissionMutation"]
-            )
-        )
-    return out

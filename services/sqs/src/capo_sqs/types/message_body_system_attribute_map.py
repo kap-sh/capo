@@ -25,22 +25,3 @@ def serialize_aws_json_1_0(input_to_serialize: MessageBodySystemAttributeMap) ->
             )
         ] = capo_sqs.types.message_system_attribute_value.serialize_aws_json_1_0(value)
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> MessageBodySystemAttributeMap:
-    out: MessageBodySystemAttributeMap = {}
-    for key, value in data.items():
-        import capo_sqs.types.message_system_attribute_name_for_sends
-
-        if value is None:
-            continue
-        import capo_sqs.types.message_system_attribute_value
-
-        out[
-            capo_sqs.types.message_system_attribute_name_for_sends.deserialize_aws_json_1_0(
-                key
-            )
-        ] = capo_sqs.types.message_system_attribute_value.deserialize_aws_json_1_0(
-            value
-        )
-    return out

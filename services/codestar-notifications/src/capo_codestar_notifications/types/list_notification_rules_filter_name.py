@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.codestarnotifications#ListNotificationRulesFilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ListNotificationRulesFilterName: TypeAlias = Literal[
     "EVENT_TYPE_ID",
@@ -13,7 +13,3 @@ ListNotificationRulesFilterName: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ListNotificationRulesFilterName) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ListNotificationRulesFilterName:
-    return cast(ListNotificationRulesFilterName, data)

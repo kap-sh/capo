@@ -19,19 +19,6 @@ class AssociateAwsAccountWithPartnerAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateAwsAccountWithPartnerAccountResponse) -> dict:
-    out: dict = {}
-    if "sidewalk" in value:
-        import capo_iot_wireless.types.sidewalk_account_info
-
-        out["Sidewalk"] = capo_iot_wireless.types.sidewalk_account_info.serialize_json(
-            value["sidewalk"]
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateAwsAccountWithPartnerAccountResponse:
     out: AssociateAwsAccountWithPartnerAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("Sidewalk") is not None:

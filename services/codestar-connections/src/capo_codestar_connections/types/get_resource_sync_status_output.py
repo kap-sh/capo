@@ -25,34 +25,6 @@ class GetResourceSyncStatusOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetResourceSyncStatusOutput) -> dict:
-    out: dict = {}
-    if "desired_state" in value:
-        import capo_codestar_connections.types.revision
-
-        out["DesiredState"] = (
-            capo_codestar_connections.types.revision.serialize_aws_json_1_0(
-                value["desired_state"]
-            )
-        )
-    if "latest_successful_sync" in value:
-        import capo_codestar_connections.types.resource_sync_attempt
-
-        out["LatestSuccessfulSync"] = (
-            capo_codestar_connections.types.resource_sync_attempt.serialize_aws_json_1_0(
-                value["latest_successful_sync"]
-            )
-        )
-    import capo_codestar_connections.types.resource_sync_attempt
-
-    out["LatestSync"] = (
-        capo_codestar_connections.types.resource_sync_attempt.serialize_aws_json_1_0(
-            value["latest_sync"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetResourceSyncStatusOutput:
     out: GetResourceSyncStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("DesiredState") is not None:

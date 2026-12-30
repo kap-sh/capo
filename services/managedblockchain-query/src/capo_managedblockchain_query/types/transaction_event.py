@@ -50,46 +50,6 @@ TransactionEvent = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransactionEvent) -> dict:
-    out: dict = {}
-    out["network"] = value["network"]
-    out["transactionHash"] = value["transaction_hash"]
-    out["eventType"] = value["event_type"]
-    if "from" in value:
-        out["from"] = value["from"]
-    if "to" in value:
-        out["to"] = value["to"]
-    if "value" in value:
-        out["value"] = value["value"]
-    if "contract_address" in value:
-        out["contractAddress"] = value["contract_address"]
-    if "token_id" in value:
-        out["tokenId"] = value["token_id"]
-    if "transaction_id" in value:
-        out["transactionId"] = value["transaction_id"]
-    if "vout_index" in value:
-        out["voutIndex"] = value["vout_index"]
-    if "vout_spent" in value:
-        out["voutSpent"] = value["vout_spent"]
-    if "spent_vout_transaction_id" in value:
-        out["spentVoutTransactionId"] = value["spent_vout_transaction_id"]
-    if "spent_vout_transaction_hash" in value:
-        out["spentVoutTransactionHash"] = value["spent_vout_transaction_hash"]
-    if "spent_vout_index" in value:
-        out["spentVoutIndex"] = value["spent_vout_index"]
-    if "blockchain_instant" in value:
-        import capo_managedblockchain_query.types.blockchain_instant
-
-        out["blockchainInstant"] = (
-            capo_managedblockchain_query.types.blockchain_instant.serialize_json(
-                value["blockchain_instant"]
-            )
-        )
-    if "confirmation_status" in value:
-        out["confirmationStatus"] = value["confirmation_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> TransactionEvent:
     out: TransactionEvent = {}  # type: ignore[typeddict-item]
     if data.get("network") is not None:

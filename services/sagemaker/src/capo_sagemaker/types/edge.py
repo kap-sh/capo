@@ -25,23 +25,6 @@ class Edge(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Edge) -> dict:
-    out: dict = {}
-    if "source_arn" in value:
-        out["SourceArn"] = value["source_arn"]
-    if "destination_arn" in value:
-        out["DestinationArn"] = value["destination_arn"]
-    if "association_type" in value:
-        import capo_sagemaker.types.association_edge_type
-
-        out["AssociationType"] = (
-            capo_sagemaker.types.association_edge_type.serialize_aws_json_1_1(
-                value["association_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Edge:
     out: Edge = {}  # type: ignore[typeddict-item]
     if data.get("SourceArn") is not None:

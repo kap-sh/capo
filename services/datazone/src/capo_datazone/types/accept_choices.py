@@ -18,17 +18,6 @@ def serialize_json(value: AcceptChoices) -> list:
     return out
 
 
-def deserialize_json(data: list) -> AcceptChoices:
-    import capo_datazone.types.accept_choice
-
-    out: AcceptChoices = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_datazone.types.accept_choice.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: AcceptChoices) -> list[Any]:
     import capo_datazone.types.accept_choice
 

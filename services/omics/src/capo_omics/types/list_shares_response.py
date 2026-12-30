@@ -16,16 +16,6 @@ class ListSharesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSharesResponse) -> dict:
-    out: dict = {}
-    import capo_omics.types.share_details_list
-
-    out["shares"] = capo_omics.types.share_details_list.serialize_json(value["shares"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSharesResponse:
     out: ListSharesResponse = {}  # type: ignore[typeddict-item]
     if data.get("shares") is not None:

@@ -41,53 +41,6 @@ class UserDefinedFunction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserDefinedFunction) -> dict:
-    out: dict = {}
-    if "function_name" in value:
-        out["FunctionName"] = value["function_name"]
-    if "database_name" in value:
-        out["DatabaseName"] = value["database_name"]
-    if "class_name" in value:
-        out["ClassName"] = value["class_name"]
-    if "owner_name" in value:
-        out["OwnerName"] = value["owner_name"]
-    if "function_type" in value:
-        import capo_glue.types.function_type
-
-        out["FunctionType"] = capo_glue.types.function_type.serialize_aws_json_1_1(
-            value["function_type"]
-        )
-    if "owner_type" in value:
-        import capo_glue.types.principal_type
-
-        out["OwnerType"] = capo_glue.types.principal_type.serialize_aws_json_1_1(
-            value["owner_type"]
-        )
-    if "create_time" in value:
-        import capo_glue.types.timestamp
-
-        out["CreateTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["create_time"]
-        )
-    if "resource_uris" in value:
-        import capo_glue.types.resource_uri_list
-
-        out["ResourceUris"] = capo_glue.types.resource_uri_list.serialize_aws_json_1_1(
-            value["resource_uris"]
-        )
-    if "artifact_location" in value:
-        out["ArtifactLocation"] = value["artifact_location"]
-    if "governance_mode" in value:
-        import capo_glue.types.governance_mode
-
-        out["GovernanceMode"] = capo_glue.types.governance_mode.serialize_aws_json_1_1(
-            value["governance_mode"]
-        )
-    if "catalog_id" in value:
-        out["CatalogId"] = value["catalog_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UserDefinedFunction:
     out: UserDefinedFunction = {}  # type: ignore[typeddict-item]
     if data.get("FunctionName") is not None:

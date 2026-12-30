@@ -14,13 +14,6 @@ class CreateSpaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSpaceResponse) -> dict:
-    out: dict = {}
-    if "space_arn" in value:
-        out["SpaceArn"] = value["space_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateSpaceResponse:
     out: CreateSpaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("SpaceArn") is not None:

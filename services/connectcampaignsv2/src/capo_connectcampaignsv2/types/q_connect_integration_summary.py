@@ -13,12 +13,6 @@ class QConnectIntegrationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QConnectIntegrationSummary) -> dict:
-    out: dict = {}
-    out["knowledgeBaseArn"] = value["knowledge_base_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> QConnectIntegrationSummary:
     out: QConnectIntegrationSummary = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseArn") is not None:

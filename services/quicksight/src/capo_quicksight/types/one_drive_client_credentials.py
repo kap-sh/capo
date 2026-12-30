@@ -26,19 +26,6 @@ def serialize_json(value: OneDriveClientCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OneDriveClientCredentials:
-    out: OneDriveClientCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    else:
-        out["kms_key_arn"] = ""
-    if data.get("CertThumbprint") is not None:
-        out["cert_thumbprint"] = data["CertThumbprint"]
-    else:
-        out["cert_thumbprint"] = ""
-    return out
-
-
 def redact_sensitive(value: OneDriveClientCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kms_key_arn" in value:

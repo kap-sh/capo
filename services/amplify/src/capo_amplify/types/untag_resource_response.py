@@ -8,11 +8,6 @@ class UntagResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UntagResourceResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UntagResourceResponse:
     out: UntagResourceResponse = {}  # type: ignore[typeddict-item]
     return out

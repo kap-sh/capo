@@ -20,14 +20,3 @@ class RestartConnectorRequest(TypedDict, closed=True):
 def serialize_json(value: RestartConnectorRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> RestartConnectorRequest:
-    out: RestartConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("connectorArn") is not None:
-        out["connector_arn"] = data["connectorArn"]
-    else:
-        out["connector_arn"] = ""
-    if data.get("onlyFailedTasks") is not None:
-        out["only_failed_tasks"] = data["onlyFailedTasks"]
-    return out

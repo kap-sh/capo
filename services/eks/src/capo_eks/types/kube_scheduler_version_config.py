@@ -16,19 +16,6 @@ class KubeSchedulerVersionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubeSchedulerVersionConfig) -> dict:
-    out: dict = {}
-    if "node_resources_fit" in value:
-        import capo_eks.types.node_resources_fit_version_config
-
-        out["nodeResourcesFit"] = (
-            capo_eks.types.node_resources_fit_version_config.serialize_json(
-                value["node_resources_fit"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KubeSchedulerVersionConfig:
     out: KubeSchedulerVersionConfig = {}  # type: ignore[typeddict-item]
     if data.get("nodeResourcesFit") is not None:

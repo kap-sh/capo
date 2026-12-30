@@ -19,21 +19,6 @@ class ListResourcesForTagOptionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourcesForTagOptionOutput) -> dict:
-    out: dict = {}
-    if "resource_details" in value:
-        import capo_service_catalog.types.resource_details
-
-        out["ResourceDetails"] = (
-            capo_service_catalog.types.resource_details.serialize_aws_json_1_1(
-                value["resource_details"]
-            )
-        )
-    if "page_token" in value:
-        out["PageToken"] = value["page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListResourcesForTagOptionOutput:
     out: ListResourcesForTagOptionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceDetails") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListResourcesForTagOptionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListResourcesForTagOptionOutput) -> dict:
-    out: dict = {}
-    if "resource_details" in value:
-        import capo_service_catalog.types.resource_details
-
-        out["ResourceDetails"] = (
-            capo_service_catalog.types.resource_details.serialize_cbor(
-                value["resource_details"]
-            )
-        )
-    if "page_token" in value:
-        out["PageToken"] = value["page_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListResourcesForTagOptionOutput:
     out: ListResourcesForTagOptionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceDetails") is not None:

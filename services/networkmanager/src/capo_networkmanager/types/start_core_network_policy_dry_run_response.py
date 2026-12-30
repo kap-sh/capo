@@ -22,21 +22,6 @@ class StartCoreNetworkPolicyDryRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCoreNetworkPolicyDryRunResponse) -> dict:
-    out: dict = {}
-    if "core_network_id" in value:
-        out["CoreNetworkId"] = value["core_network_id"]
-    if "policy_version_id" in value:
-        out["PolicyVersionId"] = value["policy_version_id"]
-    if "dry_run_state" in value:
-        import capo_networkmanager.types.dry_run_state
-
-        out["DryRunState"] = capo_networkmanager.types.dry_run_state.serialize_json(
-            value["dry_run_state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartCoreNetworkPolicyDryRunResponse:
     out: StartCoreNetworkPolicyDryRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:

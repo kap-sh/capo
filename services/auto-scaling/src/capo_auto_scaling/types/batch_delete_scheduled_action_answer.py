@@ -18,20 +18,6 @@ class BatchDeleteScheduledActionAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: BatchDeleteScheduledActionAnswer, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "failed_scheduled_actions" in value:
-        import capo_auto_scaling.types.failed_scheduled_update_group_action_requests
-
-        capo_auto_scaling.types.failed_scheduled_update_group_action_requests.serialize_query(
-            value["failed_scheduled_actions"],
-            pairs,
-            f"{key_prefix}FailedScheduledActions",
-        )
-
-
 def deserialize_query(el: Element) -> BatchDeleteScheduledActionAnswer:
     out: BatchDeleteScheduledActionAnswer = {}  # type: ignore[typeddict-item]
     child_failed_scheduled_actions = el.find("FailedScheduledActions")

@@ -22,23 +22,6 @@ class GetServiceEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServiceEndpointResponse) -> dict:
-    out: dict = {}
-    if "service_type" in value:
-        import capo_iot_wireless.types.wireless_gateway_service_type
-
-        out["ServiceType"] = (
-            capo_iot_wireless.types.wireless_gateway_service_type.serialize_json(
-                value["service_type"]
-            )
-        )
-    if "service_endpoint" in value:
-        out["ServiceEndpoint"] = value["service_endpoint"]
-    if "server_trust" in value:
-        out["ServerTrust"] = value["server_trust"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetServiceEndpointResponse:
     out: GetServiceEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServiceType") is not None:

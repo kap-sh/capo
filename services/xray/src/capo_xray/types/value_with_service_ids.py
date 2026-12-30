@@ -17,23 +17,6 @@ class ValueWithServiceIds(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValueWithServiceIds) -> dict:
-    out: dict = {}
-    if "annotation_value" in value:
-        import capo_xray.types.annotation_value
-
-        out["AnnotationValue"] = capo_xray.types.annotation_value.serialize_json(
-            value["annotation_value"]
-        )
-    if "service_ids" in value:
-        import capo_xray.types.service_ids
-
-        out["ServiceIds"] = capo_xray.types.service_ids.serialize_json(
-            value["service_ids"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ValueWithServiceIds:
     out: ValueWithServiceIds = {}  # type: ignore[typeddict-item]
     if data.get("AnnotationValue") is not None:

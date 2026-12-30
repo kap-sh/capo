@@ -11,15 +11,6 @@ LayoutSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayoutSummaryList) -> list:
-    import capo_connectcases.types.layout_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_connectcases.types.layout_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> LayoutSummaryList:
     import capo_connectcases.types.layout_summary
 

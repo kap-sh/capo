@@ -23,31 +23,6 @@ class DataQualityRulesetEvaluationRunDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityRulesetEvaluationRunDescription) -> dict:
-    out: dict = {}
-    if "run_id" in value:
-        out["RunId"] = value["run_id"]
-    if "status" in value:
-        import capo_glue.types.task_status_type
-
-        out["Status"] = capo_glue.types.task_status_type.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "started_on" in value:
-        import capo_glue.types.timestamp
-
-        out["StartedOn"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["started_on"]
-        )
-    if "data_source" in value:
-        import capo_glue.types.data_source
-
-        out["DataSource"] = capo_glue.types.data_source.serialize_aws_json_1_1(
-            value["data_source"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataQualityRulesetEvaluationRunDescription:
     out: DataQualityRulesetEvaluationRunDescription = {}  # type: ignore[typeddict-item]
     if data.get("RunId") is not None:

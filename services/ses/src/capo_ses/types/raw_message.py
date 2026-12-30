@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.raw_message_data
 
@@ -25,15 +23,3 @@ def serialize_query(
     capo_ses.types.raw_message_data.serialize_query(
         value["data"], pairs, f"{key_prefix}Data"
     )
-
-
-def deserialize_query(el: Element) -> RawMessage:
-    out: RawMessage = {}  # type: ignore[typeddict-item]
-    child_data = el.find("Data")
-    if child_data is not None:
-        import capo_ses.types.raw_message_data
-
-        out["data"] = capo_ses.types.raw_message_data.deserialize_query(child_data)
-    else:
-        out["data"] = b""
-    return out

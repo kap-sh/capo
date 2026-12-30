@@ -16,19 +16,6 @@ class IpamOrganizationalUnitExclusion(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamOrganizationalUnitExclusion, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "organizations_entity_path" in value:
-        pairs.append(
-            (
-                f"{key_prefix}OrganizationsEntityPath",
-                str(value["organizations_entity_path"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> IpamOrganizationalUnitExclusion:
     out: IpamOrganizationalUnitExclusion = {}  # type: ignore[typeddict-item]
     child_organizations_entity_path = el.find("organizationsEntityPath")

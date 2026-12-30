@@ -47,32 +47,3 @@ def serialize_cbor(value: GetSpaceDataAccessInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> GetSpaceDataAccessInput:
-    out: GetSpaceDataAccessInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("targetScopes") is not None:
-        import capo_cloudwatchomni.types.data_access_target_list
-
-        out["target_scopes"] = (
-            capo_cloudwatchomni.types.data_access_target_list.deserialize_cbor(
-                data["targetScopes"]
-            )
-        )
-    else:
-        out["target_scopes"] = []
-    if data.get("durationSeconds") is not None:
-        out["duration_seconds"] = data["durationSeconds"]
-    if data.get("auditContext") is not None:
-        import capo_cloudwatchomni.types.data_access_audit_context
-
-        out["audit_context"] = (
-            capo_cloudwatchomni.types.data_access_audit_context.deserialize_cbor(
-                data["auditContext"]
-            )
-        )
-    return out

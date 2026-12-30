@@ -48,35 +48,6 @@ def serialize_json(value: AcceptPredictionsInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AcceptPredictionsInput:
-    out: AcceptPredictionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("revision") is not None:
-        out["revision"] = data["revision"]
-    if data.get("acceptRule") is not None:
-        import capo_datazone.types.accept_rule
-
-        out["accept_rule"] = capo_datazone.types.accept_rule.deserialize_json(
-            data["acceptRule"]
-        )
-    if data.get("acceptChoices") is not None:
-        import capo_datazone.types.accept_choices
-
-        out["accept_choices"] = capo_datazone.types.accept_choices.deserialize_json(
-            data["acceptChoices"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: AcceptPredictionsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "accept_choices" in value:

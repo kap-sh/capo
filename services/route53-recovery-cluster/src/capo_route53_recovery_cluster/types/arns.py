@@ -11,7 +11,3 @@ Arns: TypeAlias = list["capo_route53_recovery_cluster.types.arn.Arn"]
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: Arns) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_0(data: list) -> Arns:
-    return [item for item in data if item is not None]

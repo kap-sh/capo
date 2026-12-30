@@ -16,19 +16,6 @@ class GetDomainSuggestionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDomainSuggestionsResponse) -> dict:
-    out: dict = {}
-    if "suggestions_list" in value:
-        import capo_route_53_domains.types.domain_suggestions_list
-
-        out["SuggestionsList"] = (
-            capo_route_53_domains.types.domain_suggestions_list.serialize_aws_json_1_1(
-                value["suggestions_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDomainSuggestionsResponse:
     out: GetDomainSuggestionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SuggestionsList") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetDomainSuggestionsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetDomainSuggestionsResponse) -> dict:
-    out: dict = {}
-    if "suggestions_list" in value:
-        import capo_route_53_domains.types.domain_suggestions_list
-
-        out["SuggestionsList"] = (
-            capo_route_53_domains.types.domain_suggestions_list.serialize_cbor(
-                value["suggestions_list"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetDomainSuggestionsResponse:
     out: GetDomainSuggestionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SuggestionsList") is not None:

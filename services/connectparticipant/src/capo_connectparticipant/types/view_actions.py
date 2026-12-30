@@ -9,10 +9,6 @@ ViewActions: TypeAlias = list["capo_connectparticipant.types.view_action.ViewAct
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ViewActions) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> ViewActions:
     return [item for item in data if item is not None]
 

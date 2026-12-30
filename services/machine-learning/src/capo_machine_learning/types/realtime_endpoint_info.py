@@ -25,30 +25,6 @@ class RealtimeEndpointInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RealtimeEndpointInfo) -> dict:
-    out: dict = {}
-    out["PeakRequestsPerSecond"] = value.get("peak_requests_per_second", 0)
-    if "created_at" in value:
-        import capo_machine_learning.types.epoch_time
-
-        out["CreatedAt"] = (
-            capo_machine_learning.types.epoch_time.serialize_aws_json_1_1(
-                value["created_at"]
-            )
-        )
-    if "endpoint_url" in value:
-        out["EndpointUrl"] = value["endpoint_url"]
-    if "endpoint_status" in value:
-        import capo_machine_learning.types.realtime_endpoint_status
-
-        out["EndpointStatus"] = (
-            capo_machine_learning.types.realtime_endpoint_status.serialize_aws_json_1_1(
-                value["endpoint_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RealtimeEndpointInfo:
     out: RealtimeEndpointInfo = {}  # type: ignore[typeddict-item]
     if data.get("PeakRequestsPerSecond") is not None:

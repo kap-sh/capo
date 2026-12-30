@@ -42,39 +42,6 @@ class RecommenderFilterSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommenderFilterSummary) -> dict:
-    out: dict = {}
-    if "recommender_filter_name" in value:
-        out["RecommenderFilterName"] = value["recommender_filter_name"]
-    if "recommender_schema_name" in value:
-        out["RecommenderSchemaName"] = value["recommender_schema_name"]
-    if "recommender_filter_expression" in value:
-        out["RecommenderFilterExpression"] = value["recommender_filter_expression"]
-    if "created_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_customer_profiles.types.recommender_filter_status
-
-        out["Status"] = (
-            capo_customer_profiles.types.recommender_filter_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> RecommenderFilterSummary:
     out: RecommenderFilterSummary = {}  # type: ignore[typeddict-item]
     if data.get("RecommenderFilterName") is not None:

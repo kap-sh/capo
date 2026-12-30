@@ -22,21 +22,6 @@ class GetLFTagResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLFTagResponse) -> dict:
-    out: dict = {}
-    if "catalog_id" in value:
-        out["CatalogId"] = value["catalog_id"]
-    if "tag_key" in value:
-        out["TagKey"] = value["tag_key"]
-    if "tag_values" in value:
-        import capo_lakeformation.types.tag_value_list
-
-        out["TagValues"] = capo_lakeformation.types.tag_value_list.serialize_json(
-            value["tag_values"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetLFTagResponse:
     out: GetLFTagResponse = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:

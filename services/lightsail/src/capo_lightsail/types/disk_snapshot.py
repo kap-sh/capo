@@ -56,63 +56,6 @@ class DiskSnapshot(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiskSnapshot) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "support_code" in value:
-        out["supportCode"] = value["support_code"]
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "location" in value:
-        import capo_lightsail.types.resource_location
-
-        out["location"] = capo_lightsail.types.resource_location.serialize_aws_json_1_1(
-            value["location"]
-        )
-    if "resource_type" in value:
-        import capo_lightsail.types.resource_type
-
-        out["resourceType"] = capo_lightsail.types.resource_type.serialize_aws_json_1_1(
-            value["resource_type"]
-        )
-    if "tags" in value:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "size_in_gb" in value:
-        out["sizeInGb"] = value["size_in_gb"]
-    if "state" in value:
-        import capo_lightsail.types.disk_snapshot_state
-
-        out["state"] = capo_lightsail.types.disk_snapshot_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "progress" in value:
-        out["progress"] = value["progress"]
-    if "from_disk_name" in value:
-        out["fromDiskName"] = value["from_disk_name"]
-    if "from_disk_arn" in value:
-        out["fromDiskArn"] = value["from_disk_arn"]
-    if "from_instance_name" in value:
-        out["fromInstanceName"] = value["from_instance_name"]
-    if "from_instance_arn" in value:
-        out["fromInstanceArn"] = value["from_instance_arn"]
-    if "is_from_auto_snapshot" in value:
-        out["isFromAutoSnapshot"] = value["is_from_auto_snapshot"]
-    if "full_snapshot_size_in_bytes" in value:
-        out["fullSnapshotSizeInBytes"] = value["full_snapshot_size_in_bytes"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DiskSnapshot:
     out: DiskSnapshot = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

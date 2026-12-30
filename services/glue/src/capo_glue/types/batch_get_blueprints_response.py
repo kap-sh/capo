@@ -17,25 +17,6 @@ class BatchGetBlueprintsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetBlueprintsResponse) -> dict:
-    out: dict = {}
-    if "blueprints" in value:
-        import capo_glue.types.blueprints
-
-        out["Blueprints"] = capo_glue.types.blueprints.serialize_aws_json_1_1(
-            value["blueprints"]
-        )
-    if "missing_blueprints" in value:
-        import capo_glue.types.blueprint_names
-
-        out["MissingBlueprints"] = (
-            capo_glue.types.blueprint_names.serialize_aws_json_1_1(
-                value["missing_blueprints"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetBlueprintsResponse:
     out: BatchGetBlueprintsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Blueprints") is not None:

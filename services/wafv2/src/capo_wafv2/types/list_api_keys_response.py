@@ -20,23 +20,6 @@ class ListAPIKeysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAPIKeysResponse) -> dict:
-    out: dict = {}
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    if "api_key_summaries" in value:
-        import capo_wafv2.types.api_key_summaries
-
-        out["APIKeySummaries"] = (
-            capo_wafv2.types.api_key_summaries.serialize_aws_json_1_1(
-                value["api_key_summaries"]
-            )
-        )
-    if "application_integration_url" in value:
-        out["ApplicationIntegrationURL"] = value["application_integration_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAPIKeysResponse:
     out: ListAPIKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:

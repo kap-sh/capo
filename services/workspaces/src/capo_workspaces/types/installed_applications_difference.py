@@ -16,19 +16,6 @@ class InstalledApplicationsDifference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstalledApplicationsDifference) -> dict:
-    out: dict = {}
-    if "removed_applications" in value:
-        import capo_workspaces.types.work_space_application_summary_list
-
-        out["RemovedApplications"] = (
-            capo_workspaces.types.work_space_application_summary_list.serialize_aws_json_1_1(
-                value["removed_applications"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstalledApplicationsDifference:
     out: InstalledApplicationsDifference = {}  # type: ignore[typeddict-item]
     if data.get("RemovedApplications") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> InstalledApplicationsDifference:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InstalledApplicationsDifference) -> dict:
-    out: dict = {}
-    if "removed_applications" in value:
-        import capo_workspaces.types.work_space_application_summary_list
-
-        out["RemovedApplications"] = (
-            capo_workspaces.types.work_space_application_summary_list.serialize_cbor(
-                value["removed_applications"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> InstalledApplicationsDifference:
     out: InstalledApplicationsDifference = {}  # type: ignore[typeddict-item]
     if data.get("RemovedApplications") is not None:

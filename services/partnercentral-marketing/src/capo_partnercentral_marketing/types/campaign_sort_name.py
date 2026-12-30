@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.partnercentralmarketing#CampaignSortName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """The attribute `ListCampaigns` sorts by."""
 CampaignSortName: TypeAlias = Literal[
@@ -14,7 +14,3 @@ CampaignSortName: TypeAlias = Literal[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CampaignSortName) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> CampaignSortName:
-    return cast(CampaignSortName, data)

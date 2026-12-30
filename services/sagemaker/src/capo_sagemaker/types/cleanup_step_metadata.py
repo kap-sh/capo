@@ -25,35 +25,6 @@ class CleanupStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CleanupStepMetadata) -> dict:
-    out: dict = {}
-    if "cleaned_steps" in value:
-        import capo_sagemaker.types.cleanup_step_name_list
-
-        out["CleanedSteps"] = (
-            capo_sagemaker.types.cleanup_step_name_list.serialize_aws_json_1_1(
-                value["cleaned_steps"]
-            )
-        )
-    if "failed_steps" in value:
-        import capo_sagemaker.types.cleanup_failure_list
-
-        out["FailedSteps"] = (
-            capo_sagemaker.types.cleanup_failure_list.serialize_aws_json_1_1(
-                value["failed_steps"]
-            )
-        )
-    if "skipped_steps" in value:
-        import capo_sagemaker.types.cleanup_step_name_list
-
-        out["SkippedSteps"] = (
-            capo_sagemaker.types.cleanup_step_name_list.serialize_aws_json_1_1(
-                value["skipped_steps"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CleanupStepMetadata:
     out: CleanupStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("CleanedSteps") is not None:

@@ -31,35 +31,6 @@ class GetSensitivityInspectionTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSensitivityInspectionTemplateResponse) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["description"] = value["description"]
-    if "excludes" in value:
-        import capo_macie2.types.sensitivity_inspection_template_excludes
-
-        out["excludes"] = (
-            capo_macie2.types.sensitivity_inspection_template_excludes.serialize_json(
-                value["excludes"]
-            )
-        )
-    if "includes" in value:
-        import capo_macie2.types.sensitivity_inspection_template_includes
-
-        out["includes"] = (
-            capo_macie2.types.sensitivity_inspection_template_includes.serialize_json(
-                value["includes"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "sensitivity_inspection_template_id" in value:
-        out["sensitivityInspectionTemplateId"] = value[
-            "sensitivity_inspection_template_id"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> GetSensitivityInspectionTemplateResponse:
     out: GetSensitivityInspectionTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:

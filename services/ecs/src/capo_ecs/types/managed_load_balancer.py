@@ -29,38 +29,6 @@ class ManagedLoadBalancer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedLoadBalancer) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    import capo_ecs.types.managed_resource_status
-
-    out["status"] = capo_ecs.types.managed_resource_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    import capo_ecs.types.timestamp
-
-    out["updatedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-        value["updated_at"]
-    )
-    out["scheme"] = value["scheme"]
-    if "subnet_ids" in value:
-        import capo_ecs.types.string_list
-
-        out["subnetIds"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
-            value["subnet_ids"]
-        )
-    if "security_group_ids" in value:
-        import capo_ecs.types.string_list
-
-        out["securityGroupIds"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
-            value["security_group_ids"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedLoadBalancer:
     out: ManagedLoadBalancer = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

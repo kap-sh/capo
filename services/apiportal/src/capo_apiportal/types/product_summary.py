@@ -38,42 +38,6 @@ class ProductSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProductSummary) -> dict:
-    out: dict = {}
-    out["productId"] = value["product_id"]
-    out["productArn"] = value["product_arn"]
-    out["displayName"] = value["display_name"]
-    out["description"] = value["description"]
-    import capo_apiportal.types._prelude.timestamp
-
-    out["updatedAt"] = capo_apiportal.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "api_selection_configuration" in value:
-        import capo_apiportal.types.api_selection_configuration
-
-        out["apiSelectionConfiguration"] = (
-            capo_apiportal.types.api_selection_configuration.serialize_json(
-                value["api_selection_configuration"]
-            )
-        )
-    if "status" in value:
-        import capo_apiportal.types.product_status
-
-        out["status"] = capo_apiportal.types.product_status.serialize_json(
-            value["status"]
-        )
-    if "failure_reason" in value:
-        import capo_apiportal.types.product_failure_reason
-
-        out["failureReason"] = (
-            capo_apiportal.types.product_failure_reason.serialize_json(
-                value["failure_reason"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProductSummary:
     out: ProductSummary = {}  # type: ignore[typeddict-item]
     if data.get("productId") is not None:

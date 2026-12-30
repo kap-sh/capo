@@ -42,45 +42,6 @@ class DescribeQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeQueryResponse) -> dict:
-    out: dict = {}
-    if "query_id" in value:
-        out["QueryId"] = value["query_id"]
-    if "query_string" in value:
-        out["QueryString"] = value["query_string"]
-    if "query_status" in value:
-        import capo_cloudtrail.types.query_status
-
-        out["QueryStatus"] = capo_cloudtrail.types.query_status.serialize_aws_json_1_1(
-            value["query_status"]
-        )
-    if "query_statistics" in value:
-        import capo_cloudtrail.types.query_statistics_for_describe_query
-
-        out["QueryStatistics"] = (
-            capo_cloudtrail.types.query_statistics_for_describe_query.serialize_aws_json_1_1(
-                value["query_statistics"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "delivery_s3_uri" in value:
-        out["DeliveryS3Uri"] = value["delivery_s3_uri"]
-    if "delivery_status" in value:
-        import capo_cloudtrail.types.delivery_status
-
-        out["DeliveryStatus"] = (
-            capo_cloudtrail.types.delivery_status.serialize_aws_json_1_1(
-                value["delivery_status"]
-            )
-        )
-    if "prompt" in value:
-        out["Prompt"] = value["prompt"]
-    if "event_data_store_owner_account_id" in value:
-        out["EventDataStoreOwnerAccountId"] = value["event_data_store_owner_account_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeQueryResponse:
     out: DescribeQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:

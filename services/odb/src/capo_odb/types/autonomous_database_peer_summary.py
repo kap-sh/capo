@@ -21,19 +21,6 @@ class AutonomousDatabasePeerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AutonomousDatabasePeerSummary) -> dict:
-    out: dict = {}
-    if "autonomous_database_id" in value:
-        out["autonomousDatabaseId"] = value["autonomous_database_id"]
-    if "autonomous_database_arn" in value:
-        out["autonomousDatabaseArn"] = value["autonomous_database_arn"]
-    if "ocid" in value:
-        out["ocid"] = value["ocid"]
-    if "region" in value:
-        out["region"] = value["region"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabasePeerSummary:
     out: AutonomousDatabasePeerSummary = {}  # type: ignore[typeddict-item]
     if data.get("autonomousDatabaseId") is not None:

@@ -19,17 +19,6 @@ class ClientCertificates(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientCertificates) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_api_gateway.types.list_of_client_certificate
-
-        out["item"] = capo_api_gateway.types.list_of_client_certificate.serialize_json(
-            value["items"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ClientCertificates:
     out: ClientCertificates = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:

@@ -31,19 +31,6 @@ def serialize_json(value: UpdateDataAutomationLibraryRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateDataAutomationLibraryRequest:
-    out: UpdateDataAutomationLibraryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("libraryArn") is not None:
-        out["library_arn"] = data["libraryArn"]
-    else:
-        out["library_arn"] = ""
-    if data.get("libraryDescription") is not None:
-        out["library_description"] = data["libraryDescription"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: UpdateDataAutomationLibraryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "library_description" in value:

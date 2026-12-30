@@ -27,27 +27,6 @@ class AudioSourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioSourceDetails) -> dict:
-    out: dict = {}
-    if "media_id" in value:
-        out["mediaId"] = value["media_id"]
-    if "media_mime_type" in value:
-        out["mediaMimeType"] = value["media_mime_type"]
-    if "start_time_milliseconds" in value:
-        out["startTimeMilliseconds"] = value["start_time_milliseconds"]
-    if "end_time_milliseconds" in value:
-        out["endTimeMilliseconds"] = value["end_time_milliseconds"]
-    if "audio_extraction_type" in value:
-        import capo_qbusiness.types.audio_extraction_type
-
-        out["audioExtractionType"] = (
-            capo_qbusiness.types.audio_extraction_type.serialize_json(
-                value["audio_extraction_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AudioSourceDetails:
     out: AudioSourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("mediaId") is not None:

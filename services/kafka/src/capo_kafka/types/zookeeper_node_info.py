@@ -24,33 +24,6 @@ class ZookeeperNodeInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ZookeeperNodeInfo) -> dict:
-    out: dict = {}
-    if "attached_eni_id" in value:
-        out["attachedENIId"] = value["attached_eni_id"]
-    if "client_vpc_ip_address" in value:
-        out["clientVpcIpAddress"] = value["client_vpc_ip_address"]
-    if "endpoints" in value:
-        import capo_kafka.types.__list_of__string
-
-        out["endpoints"] = capo_kafka.types.__list_of__string.serialize_json(
-            value["endpoints"]
-        )
-    if "zookeeper_id" in value:
-        out["zookeeperId"] = (
-            "NaN"
-            if value["zookeeper_id"] != value["zookeeper_id"]
-            else "Infinity"
-            if value["zookeeper_id"] == float("inf")
-            else "-Infinity"
-            if value["zookeeper_id"] == float("-inf")
-            else value["zookeeper_id"]
-        )
-    if "zookeeper_version" in value:
-        out["zookeeperVersion"] = value["zookeeper_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> ZookeeperNodeInfo:
     out: ZookeeperNodeInfo = {}  # type: ignore[typeddict-item]
     if data.get("attachedENIId") is not None:

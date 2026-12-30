@@ -21,31 +21,6 @@ class GetResourceLFTagsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourceLFTagsResponse) -> dict:
-    out: dict = {}
-    if "lf_tag_on_database" in value:
-        import capo_lakeformation.types.lf_tags_list
-
-        out["LFTagOnDatabase"] = capo_lakeformation.types.lf_tags_list.serialize_json(
-            value["lf_tag_on_database"]
-        )
-    if "lf_tags_on_table" in value:
-        import capo_lakeformation.types.lf_tags_list
-
-        out["LFTagsOnTable"] = capo_lakeformation.types.lf_tags_list.serialize_json(
-            value["lf_tags_on_table"]
-        )
-    if "lf_tags_on_columns" in value:
-        import capo_lakeformation.types.column_lf_tags_list
-
-        out["LFTagsOnColumns"] = (
-            capo_lakeformation.types.column_lf_tags_list.serialize_json(
-                value["lf_tags_on_columns"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetResourceLFTagsResponse:
     out: GetResourceLFTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LFTagOnDatabase") is not None:

@@ -29,25 +29,6 @@ class CancelChannelContractDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelChannelContractDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        import capo_partnercentral_channel.types.channel_contract_status
-
-        out["status"] = (
-            capo_partnercentral_channel.types.channel_contract_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "cancellation_reason" in value:
-        out["cancellationReason"] = value["cancellation_reason"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CancelChannelContractDetail:
     out: CancelChannelContractDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

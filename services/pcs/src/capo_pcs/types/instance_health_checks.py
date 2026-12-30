@@ -19,27 +19,6 @@ class InstanceHealthChecks(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InstanceHealthChecks) -> dict:
-    out: dict = {}
-    if "health_monitoring" in value:
-        import capo_pcs.types.health_monitoring
-
-        out["healthMonitoring"] = (
-            capo_pcs.types.health_monitoring.serialize_aws_json_1_0(
-                value["health_monitoring"]
-            )
-        )
-    if "deep_health_checks" in value:
-        import capo_pcs.types.deep_health_checks
-
-        out["deepHealthChecks"] = (
-            capo_pcs.types.deep_health_checks.serialize_aws_json_1_0(
-                value["deep_health_checks"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InstanceHealthChecks:
     out: InstanceHealthChecks = {}  # type: ignore[typeddict-item]
     if data.get("healthMonitoring") is not None:

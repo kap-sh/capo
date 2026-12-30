@@ -20,14 +20,6 @@ class DeactivateEvaluationFormResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeactivateEvaluationFormResponse) -> dict:
-    out: dict = {}
-    out["EvaluationFormId"] = value["evaluation_form_id"]
-    out["EvaluationFormArn"] = value["evaluation_form_arn"]
-    out["EvaluationFormVersion"] = value.get("evaluation_form_version", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> DeactivateEvaluationFormResponse:
     out: DeactivateEvaluationFormResponse = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationFormId") is not None:

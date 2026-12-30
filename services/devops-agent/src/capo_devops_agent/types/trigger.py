@@ -35,31 +35,6 @@ class Trigger(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Trigger) -> dict:
-    out: dict = {}
-    out["triggerId"] = value["trigger_id"]
-    out["agentSpaceId"] = value["agent_space_id"]
-    out["type"] = value["type"]
-    import capo_devops_agent.types.trigger_condition
-
-    out["condition"] = capo_devops_agent.types.trigger_condition.serialize_json(
-        value["condition"]
-    )
-    out["action"] = value["action"]
-    out["status"] = value["status"]
-    import capo_devops_agent.types._prelude.timestamp
-
-    out["createdAt"] = capo_devops_agent.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_devops_agent.types._prelude.timestamp
-
-    out["updatedAt"] = capo_devops_agent.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Trigger:
     out: Trigger = {}  # type: ignore[typeddict-item]
     if data.get("triggerId") is not None:

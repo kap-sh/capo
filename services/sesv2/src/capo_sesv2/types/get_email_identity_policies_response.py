@@ -14,15 +14,6 @@ class GetEmailIdentityPoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEmailIdentityPoliciesResponse) -> dict:
-    out: dict = {}
-    if "policies" in value:
-        import capo_sesv2.types.policy_map
-
-        out["Policies"] = capo_sesv2.types.policy_map.serialize_json(value["policies"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetEmailIdentityPoliciesResponse:
     out: GetEmailIdentityPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policies") is not None:

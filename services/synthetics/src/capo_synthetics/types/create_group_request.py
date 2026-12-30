@@ -25,16 +25,3 @@ def serialize_json(value: CreateGroupRequest) -> dict:
 
         out["Tags"] = capo_synthetics.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateGroupRequest:
-    out: CreateGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Tags") is not None:
-        import capo_synthetics.types.tag_map
-
-        out["tags"] = capo_synthetics.types.tag_map.deserialize_json(data["Tags"])
-    return out

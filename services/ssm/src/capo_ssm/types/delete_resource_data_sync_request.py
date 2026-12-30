@@ -25,14 +25,3 @@ def serialize_aws_json_1_1(value: DeleteResourceDataSyncRequest) -> dict:
     if "sync_type" in value:
         out["SyncType"] = value["sync_type"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteResourceDataSyncRequest:
-    out: DeleteResourceDataSyncRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SyncName") is not None:
-        out["sync_name"] = data["SyncName"]
-    else:
-        out["sync_name"] = ""
-    if data.get("SyncType") is not None:
-        out["sync_type"] = data["SyncType"]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lex_models_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lex_models_v2.types.description
     import capo_lex_models_v2.types.name
@@ -58,50 +56,5 @@ def serialize_json(value: StartTestSetGenerationRequest) -> dict:
 
         out["testSetTags"] = capo_lex_models_v2.types.tag_map.serialize_json(
             value["test_set_tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> StartTestSetGenerationRequest:
-    out: StartTestSetGenerationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("testSetName") is not None:
-        out["test_set_name"] = data["testSetName"]
-    else:
-        out["test_set_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("storageLocation") is not None:
-        import capo_lex_models_v2.types.test_set_storage_location
-
-        out["storage_location"] = (
-            capo_lex_models_v2.types.test_set_storage_location.deserialize_json(
-                data["storageLocation"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartTestSetGenerationRequest.storage_location required"
-        )
-    if data.get("generationDataSource") is not None:
-        import capo_lex_models_v2.types.test_set_generation_data_source
-
-        out["generation_data_source"] = (
-            capo_lex_models_v2.types.test_set_generation_data_source.deserialize_json(
-                data["generationDataSource"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartTestSetGenerationRequest.generation_data_source required"
-        )
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("testSetTags") is not None:
-        import capo_lex_models_v2.types.tag_map
-
-        out["test_set_tags"] = capo_lex_models_v2.types.tag_map.deserialize_json(
-            data["testSetTags"]
         )
     return out

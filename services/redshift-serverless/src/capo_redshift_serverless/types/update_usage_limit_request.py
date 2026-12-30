@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: UpdateUsageLimitRequest) -> dict:
     if "breach_action" in value:
         out["breachAction"] = value["breach_action"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateUsageLimitRequest:
-    out: UpdateUsageLimitRequest = {}  # type: ignore[typeddict-item]
-    if data.get("usageLimitId") is not None:
-        out["usage_limit_id"] = data["usageLimitId"]
-    else:
-        out["usage_limit_id"] = ""
-    if data.get("amount") is not None:
-        out["amount"] = data["amount"]
-    if data.get("breachAction") is not None:
-        out["breach_action"] = data["breachAction"]
-    return out

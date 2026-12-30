@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.string
@@ -20,15 +20,6 @@ class ValidationTokenDetail(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ValidationTokenDetail, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Domain").text = str(value["domain"])
-    if "redirect_to" in value:
-        SubElement(el, "RedirectTo").text = str(value["redirect_to"])
-    if "redirect_from" in value:
-        SubElement(el, "RedirectFrom").text = str(value["redirect_from"])
-
-
 def deserialize_xml(el: Element) -> ValidationTokenDetail:
     out: ValidationTokenDetail = {}  # type: ignore[typeddict-item]
     child_domain = el.find("Domain")

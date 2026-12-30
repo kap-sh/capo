@@ -11,7 +11,3 @@ RecipeVersionList: TypeAlias = list["capo_databrew.types.recipe_version.RecipeVe
 # --- restJson1 ser/de ---
 def serialize_json(value: RecipeVersionList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> RecipeVersionList:
-    return [item for item in data if item is not None]

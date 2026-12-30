@@ -19,21 +19,6 @@ class ListJobsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListJobsResult) -> dict:
-    out: dict = {}
-    if "job_list_entries" in value:
-        import capo_snowball.types.job_list_entry_list
-
-        out["JobListEntries"] = (
-            capo_snowball.types.job_list_entry_list.serialize_aws_json_1_1(
-                value["job_list_entries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListJobsResult:
     out: ListJobsResult = {}  # type: ignore[typeddict-item]
     if data.get("JobListEntries") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListJobsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListJobsResult) -> dict:
-    out: dict = {}
-    if "job_list_entries" in value:
-        import capo_snowball.types.job_list_entry_list
-
-        out["JobListEntries"] = capo_snowball.types.job_list_entry_list.serialize_cbor(
-            value["job_list_entries"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListJobsResult:
     out: ListJobsResult = {}  # type: ignore[typeddict-item]
     if data.get("JobListEntries") is not None:

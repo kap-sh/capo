@@ -43,27 +43,6 @@ def serialize_aws_json_1_0(value: StartWorkflowRunRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StartWorkflowRunRequest:
-    out: StartWorkflowRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkflowArn") is not None:
-        out["workflow_arn"] = data["WorkflowArn"]
-    else:
-        out["workflow_arn"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("OverrideParameters") is not None:
-        import capo_mwaa_serverless.types.object_map
-
-        out["override_parameters"] = (
-            capo_mwaa_serverless.types.object_map.deserialize_aws_json_1_0(
-                data["OverrideParameters"]
-            )
-        )
-    if data.get("WorkflowVersion") is not None:
-        out["workflow_version"] = data["WorkflowVersion"]
-    return out
-
-
 def redact_sensitive(value: StartWorkflowRunRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "override_parameters" in value:

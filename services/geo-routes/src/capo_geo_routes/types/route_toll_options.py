@@ -58,33 +58,6 @@ def serialize_json(value: RouteTollOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RouteTollOptions:
-    out: RouteTollOptions = {}  # type: ignore[typeddict-item]
-    if data.get("AllTransponders") is not None:
-        out["all_transponders"] = data["AllTransponders"]
-    if data.get("AllVignettes") is not None:
-        out["all_vignettes"] = data["AllVignettes"]
-    if data.get("Currency") is not None:
-        out["currency"] = data["Currency"]
-    if data.get("EmissionType") is not None:
-        import capo_geo_routes.types.route_emission_type
-
-        out["emission_type"] = (
-            capo_geo_routes.types.route_emission_type.deserialize_json(
-                data["EmissionType"]
-            )
-        )
-    if data.get("VehicleCategory") is not None:
-        import capo_geo_routes.types.route_toll_vehicle_category
-
-        out["vehicle_category"] = (
-            capo_geo_routes.types.route_toll_vehicle_category.deserialize_json(
-                data["VehicleCategory"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: RouteTollOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "all_transponders" in value:

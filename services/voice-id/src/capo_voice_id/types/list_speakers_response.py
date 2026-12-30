@@ -19,21 +19,6 @@ class ListSpeakersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListSpeakersResponse) -> dict:
-    out: dict = {}
-    if "speaker_summaries" in value:
-        import capo_voice_id.types.speaker_summaries
-
-        out["SpeakerSummaries"] = (
-            capo_voice_id.types.speaker_summaries.serialize_aws_json_1_0(
-                value["speaker_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListSpeakersResponse:
     out: ListSpeakersResponse = {}  # type: ignore[typeddict-item]
     if data.get("SpeakerSummaries") is not None:

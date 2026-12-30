@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kms#AlgorithmSpec``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AlgorithmSpec: TypeAlias = Literal[
     "RSAES_PKCS1_V1_5",
@@ -15,7 +15,3 @@ AlgorithmSpec: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: AlgorithmSpec) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> AlgorithmSpec:
-    return cast(AlgorithmSpec, data)

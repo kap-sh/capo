@@ -19,21 +19,6 @@ class ListOnPremisesInstancesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOnPremisesInstancesOutput) -> dict:
-    out: dict = {}
-    if "instance_names" in value:
-        import capo_codedeploy.types.instance_name_list
-
-        out["instanceNames"] = (
-            capo_codedeploy.types.instance_name_list.serialize_aws_json_1_1(
-                value["instance_names"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListOnPremisesInstancesOutput:
     out: ListOnPremisesInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("instanceNames") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListOnPremisesInstancesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListOnPremisesInstancesOutput) -> dict:
-    out: dict = {}
-    if "instance_names" in value:
-        import capo_codedeploy.types.instance_name_list
-
-        out["instanceNames"] = capo_codedeploy.types.instance_name_list.serialize_cbor(
-            value["instance_names"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListOnPremisesInstancesOutput:
     out: ListOnPremisesInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("instanceNames") is not None:

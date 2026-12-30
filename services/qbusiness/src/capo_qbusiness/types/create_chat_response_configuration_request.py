@@ -45,32 +45,3 @@ def serialize_json(value: CreateChatResponseConfigurationRequest) -> dict:
 
         out["tags"] = capo_qbusiness.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateChatResponseConfigurationRequest:
-    out: CreateChatResponseConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    else:
-        out["display_name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("responseConfigurations") is not None:
-        import capo_qbusiness.types.response_configurations
-
-        out["response_configurations"] = (
-            capo_qbusiness.types.response_configurations.deserialize_json(
-                data["responseConfigurations"]
-            )
-        )
-    else:
-        out["response_configurations"] = {}
-    if data.get("tags") is not None:
-        import capo_qbusiness.types.tags
-
-        out["tags"] = capo_qbusiness.types.tags.deserialize_json(data["tags"])
-    return out

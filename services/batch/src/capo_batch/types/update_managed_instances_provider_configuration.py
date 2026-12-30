@@ -49,28 +49,3 @@ def serialize_json(value: UpdateManagedInstancesProviderConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateManagedInstancesProviderConfiguration:
-    out: UpdateManagedInstancesProviderConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("propagateTags") is not None:
-        out["propagate_tags"] = data["propagateTags"]
-    if data.get("infrastructureRoleArn") is not None:
-        out["infrastructure_role_arn"] = data["infrastructureRoleArn"]
-    if data.get("instanceLaunchTemplate") is not None:
-        import capo_batch.types.instance_launch_template_update
-
-        out["instance_launch_template"] = (
-            capo_batch.types.instance_launch_template_update.deserialize_json(
-                data["instanceLaunchTemplate"]
-            )
-        )
-    if data.get("infrastructureOptimization") is not None:
-        import capo_batch.types.infrastructure_optimization
-
-        out["infrastructure_optimization"] = (
-            capo_batch.types.infrastructure_optimization.deserialize_json(
-                data["infrastructureOptimization"]
-            )
-        )
-    return out

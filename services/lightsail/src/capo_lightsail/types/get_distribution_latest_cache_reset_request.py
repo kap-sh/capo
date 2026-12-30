@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: GetDistributionLatestCacheResetRequest) -> dic
     if "distribution_name" in value:
         out["distributionName"] = value["distribution_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDistributionLatestCacheResetRequest:
-    out: GetDistributionLatestCacheResetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("distributionName") is not None:
-        out["distribution_name"] = data["distributionName"]
-    return out

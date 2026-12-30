@@ -30,18 +30,3 @@ def serialize_aws_json_1_1(value: UpdateFileSystemLustreMetadataConfiguration) -
             value["mode"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateFileSystemLustreMetadataConfiguration:
-    out: UpdateFileSystemLustreMetadataConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Iops") is not None:
-        out["iops"] = data["Iops"]
-    if data.get("Mode") is not None:
-        import capo_fsx.types.metadata_configuration_mode
-
-        out["mode"] = (
-            capo_fsx.types.metadata_configuration_mode.deserialize_aws_json_1_1(
-                data["Mode"]
-            )
-        )
-    return out

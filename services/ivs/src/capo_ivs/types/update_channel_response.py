@@ -14,15 +14,6 @@ class UpdateChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChannelResponse) -> dict:
-    out: dict = {}
-    if "channel" in value:
-        import capo_ivs.types.channel
-
-        out["channel"] = capo_ivs.types.channel.serialize_json(value["channel"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateChannelResponse:
     out: UpdateChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("channel") is not None:

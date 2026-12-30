@@ -50,48 +50,6 @@ class VmInstanceAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VmInstanceAggregationResponse) -> dict:
-    out: dict = {}
-    out["resourceId"] = value["resource_id"]
-    if "cloud_provider" in value:
-        out["cloudProvider"] = value["cloud_provider"]
-    if "cloud_account_id" in value:
-        out["cloudAccountId"] = value["cloud_account_id"]
-    if "cloud_partition" in value:
-        out["cloudPartition"] = value["cloud_partition"]
-    if "cloud_region" in value:
-        out["cloudRegion"] = value["cloud_region"]
-    if "cloud_org_id" in value:
-        out["cloudOrgId"] = value["cloud_org_id"]
-    if "vm_image_reference" in value:
-        out["vmImageReference"] = value["vm_image_reference"]
-    if "operating_system" in value:
-        out["operatingSystem"] = value["operating_system"]
-    if "tags" in value:
-        import capo_inspector2.types.tag_map
-
-        out["tags"] = capo_inspector2.types.tag_map.serialize_json(value["tags"])
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "severity_counts" in value:
-        import capo_inspector2.types.severity_counts
-
-        out["severityCounts"] = capo_inspector2.types.severity_counts.serialize_json(
-            value["severity_counts"]
-        )
-    if "network_findings" in value:
-        out["networkFindings"] = value["network_findings"]
-    if "exploit_available_active_findings_count" in value:
-        out["exploitAvailableActiveFindingsCount"] = value[
-            "exploit_available_active_findings_count"
-        ]
-    if "fix_available_active_findings_count" in value:
-        out["fixAvailableActiveFindingsCount"] = value[
-            "fix_available_active_findings_count"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> VmInstanceAggregationResponse:
     out: VmInstanceAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:

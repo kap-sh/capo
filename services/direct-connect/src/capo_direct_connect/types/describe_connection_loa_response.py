@@ -14,15 +14,6 @@ class DescribeConnectionLoaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConnectionLoaResponse) -> dict:
-    out: dict = {}
-    if "loa" in value:
-        import capo_direct_connect.types.loa
-
-        out["loa"] = capo_direct_connect.types.loa.serialize_aws_json_1_1(value["loa"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionLoaResponse:
     out: DescribeConnectionLoaResponse = {}  # type: ignore[typeddict-item]
     if data.get("loa") is not None:
@@ -33,15 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionLoaResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeConnectionLoaResponse) -> dict:
-    out: dict = {}
-    if "loa" in value:
-        import capo_direct_connect.types.loa
-
-        out["loa"] = capo_direct_connect.types.loa.serialize_cbor(value["loa"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeConnectionLoaResponse:
     out: DescribeConnectionLoaResponse = {}  # type: ignore[typeddict-item]
     if data.get("loa") is not None:

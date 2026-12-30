@@ -9,9 +9,5 @@ Cwes: TypeAlias = list["capo_inspector2.types.cwe.Cwe"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Cwes) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> Cwes:
     return [item for item in data if item is not None]

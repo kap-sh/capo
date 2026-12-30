@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.engine_type
     import capo_elasticache.types.string
@@ -48,32 +46,3 @@ def serialize_query(
         )
     if "engine" in value:
         pairs.append((f"{key_prefix}Engine", str(value["engine"])))
-
-
-def deserialize_query(el: Element) -> ModifyUserGroupMessage:
-    out: ModifyUserGroupMessage = {}  # type: ignore[typeddict-item]
-    child_user_group_id = el.find("UserGroupId")
-    if child_user_group_id is not None:
-        out["user_group_id"] = str(child_user_group_id.text or "")
-    child_user_ids_to_add = el.find("UserIdsToAdd")
-    if child_user_ids_to_add is not None:
-        import capo_elasticache.types.user_id_list_input
-
-        out["user_ids_to_add"] = (
-            capo_elasticache.types.user_id_list_input.deserialize_query(
-                child_user_ids_to_add
-            )
-        )
-    child_user_ids_to_remove = el.find("UserIdsToRemove")
-    if child_user_ids_to_remove is not None:
-        import capo_elasticache.types.user_id_list_input
-
-        out["user_ids_to_remove"] = (
-            capo_elasticache.types.user_id_list_input.deserialize_query(
-                child_user_ids_to_remove
-            )
-        )
-    child_engine = el.find("Engine")
-    if child_engine is not None:
-        out["engine"] = str(child_engine.text or "")
-    return out

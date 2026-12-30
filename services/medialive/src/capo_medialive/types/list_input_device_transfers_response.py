@@ -19,21 +19,6 @@ class ListInputDeviceTransfersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInputDeviceTransfersResponse) -> dict:
-    out: dict = {}
-    if "input_device_transfers" in value:
-        import capo_medialive.types.__list_of_transferring_input_device_summary
-
-        out["inputDeviceTransfers"] = (
-            capo_medialive.types.__list_of_transferring_input_device_summary.serialize_json(
-                value["input_device_transfers"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListInputDeviceTransfersResponse:
     out: ListInputDeviceTransfersResponse = {}  # type: ignore[typeddict-item]
     if data.get("inputDeviceTransfers") is not None:

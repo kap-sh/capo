@@ -19,18 +19,6 @@ class CreateEnvironmentConnectionOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateEnvironmentConnectionOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.connection_status
-
-    out["status"] = capo_assurance.types.connection_status.serialize_cbor(
-        value["status"]
-    )
-    if "authorization_url" in value:
-        out["authorizationUrl"] = value["authorization_url"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateEnvironmentConnectionOutput:
     out: CreateEnvironmentConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

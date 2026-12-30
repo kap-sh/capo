@@ -16,19 +16,6 @@ class QueryInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryInfo) -> dict:
-    out: dict = {}
-    if "select_fields" in value:
-        import capo_config_service.types.field_info_list
-
-        out["SelectFields"] = (
-            capo_config_service.types.field_info_list.serialize_aws_json_1_1(
-                value["select_fields"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QueryInfo:
     out: QueryInfo = {}  # type: ignore[typeddict-item]
     if data.get("SelectFields") is not None:

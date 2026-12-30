@@ -20,25 +20,6 @@ class PermissionSetProvisioningStatusMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PermissionSetProvisioningStatusMetadata) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_sso_admin.types.status_values
-
-        out["Status"] = capo_sso_admin.types.status_values.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "created_date" in value:
-        import capo_sso_admin.types.date
-
-        out["CreatedDate"] = capo_sso_admin.types.date.serialize_aws_json_1_1(
-            value["created_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PermissionSetProvisioningStatusMetadata:
     out: PermissionSetProvisioningStatusMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

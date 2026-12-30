@@ -41,42 +41,6 @@ class CisScanResultDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisScanResultDetails) -> dict:
-    out: dict = {}
-    out["scanArn"] = value["scan_arn"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "target_resource_id" in value:
-        out["targetResourceId"] = value["target_resource_id"]
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    if "status" in value:
-        import capo_inspector2.types.cis_finding_status
-
-        out["status"] = capo_inspector2.types.cis_finding_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "check_id" in value:
-        out["checkId"] = value["check_id"]
-    if "title" in value:
-        out["title"] = value["title"]
-    if "check_description" in value:
-        out["checkDescription"] = value["check_description"]
-    if "remediation" in value:
-        out["remediation"] = value["remediation"]
-    if "level" in value:
-        import capo_inspector2.types.cis_security_level
-
-        out["level"] = capo_inspector2.types.cis_security_level.serialize_json(
-            value["level"]
-        )
-    if "finding_arn" in value:
-        out["findingArn"] = value["finding_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CisScanResultDetails:
     out: CisScanResultDetails = {}  # type: ignore[typeddict-item]
     if data.get("scanArn") is not None:

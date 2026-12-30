@@ -14,13 +14,6 @@ class ReadSetS3Access(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadSetS3Access) -> dict:
-    out: dict = {}
-    if "s3_uri" in value:
-        out["s3Uri"] = value["s3_uri"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReadSetS3Access:
     out: ReadSetS3Access = {}  # type: ignore[typeddict-item]
     if data.get("s3Uri") is not None:

@@ -11,9 +11,5 @@ SanitizationWarningReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SanitizationWarningReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SanitizationWarningReason:
     return cast(SanitizationWarningReason, data)

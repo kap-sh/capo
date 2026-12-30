@@ -24,23 +24,6 @@ class SearchNotificationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchNotificationsResponse) -> dict:
-    out: dict = {}
-    if "notifications" in value:
-        import capo_connect.types.notification_search_summary_list
-
-        out["Notifications"] = (
-            capo_connect.types.notification_search_summary_list.serialize_json(
-                value["notifications"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "approximate_total_count" in value:
-        out["ApproximateTotalCount"] = value["approximate_total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchNotificationsResponse:
     out: SearchNotificationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Notifications") is not None:

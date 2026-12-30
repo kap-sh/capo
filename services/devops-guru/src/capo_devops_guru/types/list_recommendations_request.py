@@ -35,20 +35,3 @@ def serialize_json(value: ListRecommendationsRequest) -> dict:
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ListRecommendationsRequest:
-    out: ListRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InsightId") is not None:
-        out["insight_id"] = data["InsightId"]
-    else:
-        out["insight_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Locale") is not None:
-        import capo_devops_guru.types.locale
-
-        out["locale"] = capo_devops_guru.types.locale.deserialize_json(data["Locale"])
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    return out

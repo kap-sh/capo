@@ -52,59 +52,6 @@ class DescribeCustomWorkspaceImageImportResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCustomWorkspaceImageImportResult) -> dict:
-    out: dict = {}
-    if "image_id" in value:
-        out["ImageId"] = value["image_id"]
-    if "infrastructure_configuration_arn" in value:
-        out["InfrastructureConfigurationArn"] = value[
-            "infrastructure_configuration_arn"
-        ]
-    if "state" in value:
-        import capo_workspaces.types.custom_workspace_image_import_state
-
-        out["State"] = (
-            capo_workspaces.types.custom_workspace_image_import_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "state_message" in value:
-        out["StateMessage"] = value["state_message"]
-    if "progress_percentage" in value:
-        out["ProgressPercentage"] = value["progress_percentage"]
-    if "created" in value:
-        import capo_workspaces.types.timestamp
-
-        out["Created"] = capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-            value["created"]
-        )
-    if "last_updated_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["LastUpdatedTime"] = capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-            value["last_updated_time"]
-        )
-    if "image_source" in value:
-        import capo_workspaces.types.image_source_identifier
-
-        out["ImageSource"] = (
-            capo_workspaces.types.image_source_identifier.serialize_aws_json_1_1(
-                value["image_source"]
-            )
-        )
-    if "image_builder_instance_id" in value:
-        out["ImageBuilderInstanceId"] = value["image_builder_instance_id"]
-    if "error_details" in value:
-        import capo_workspaces.types.custom_workspace_image_import_error_details_list
-
-        out["ErrorDetails"] = (
-            capo_workspaces.types.custom_workspace_image_import_error_details_list.serialize_aws_json_1_1(
-                value["error_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeCustomWorkspaceImageImportResult:
     out: DescribeCustomWorkspaceImageImportResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:
@@ -159,59 +106,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCustomWorkspaceImageImportRe
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeCustomWorkspaceImageImportResult) -> dict:
-    out: dict = {}
-    if "image_id" in value:
-        out["ImageId"] = value["image_id"]
-    if "infrastructure_configuration_arn" in value:
-        out["InfrastructureConfigurationArn"] = value[
-            "infrastructure_configuration_arn"
-        ]
-    if "state" in value:
-        import capo_workspaces.types.custom_workspace_image_import_state
-
-        out["State"] = (
-            capo_workspaces.types.custom_workspace_image_import_state.serialize_cbor(
-                value["state"]
-            )
-        )
-    if "state_message" in value:
-        out["StateMessage"] = value["state_message"]
-    if "progress_percentage" in value:
-        out["ProgressPercentage"] = value["progress_percentage"]
-    if "created" in value:
-        import capo_workspaces.types.timestamp
-
-        out["Created"] = capo_workspaces.types.timestamp.serialize_cbor(
-            value["created"]
-        )
-    if "last_updated_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["LastUpdatedTime"] = capo_workspaces.types.timestamp.serialize_cbor(
-            value["last_updated_time"]
-        )
-    if "image_source" in value:
-        import capo_workspaces.types.image_source_identifier
-
-        out["ImageSource"] = (
-            capo_workspaces.types.image_source_identifier.serialize_cbor(
-                value["image_source"]
-            )
-        )
-    if "image_builder_instance_id" in value:
-        out["ImageBuilderInstanceId"] = value["image_builder_instance_id"]
-    if "error_details" in value:
-        import capo_workspaces.types.custom_workspace_image_import_error_details_list
-
-        out["ErrorDetails"] = (
-            capo_workspaces.types.custom_workspace_image_import_error_details_list.serialize_cbor(
-                value["error_details"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeCustomWorkspaceImageImportResult:
     out: DescribeCustomWorkspaceImageImportResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:

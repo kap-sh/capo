@@ -22,24 +22,6 @@ class RegisteredRemoteAgentDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredRemoteAgentDetails) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["endpoint"] = value["endpoint"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_devops_agent.types.remote_agent_authorization_method
-
-    out["authorizationMethod"] = (
-        capo_devops_agent.types.remote_agent_authorization_method.serialize_json(
-            value["authorization_method"]
-        )
-    )
-    if "api_key_header" in value:
-        out["apiKeyHeader"] = value["api_key_header"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisteredRemoteAgentDetails:
     out: RegisteredRemoteAgentDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

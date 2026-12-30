@@ -24,29 +24,6 @@ class InvalidRequestException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidRequestException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "reason" in value:
-        import capo_comprehend.types.invalid_request_reason
-
-        out["Reason"] = (
-            capo_comprehend.types.invalid_request_reason.serialize_aws_json_1_1(
-                value["reason"]
-            )
-        )
-    if "detail" in value:
-        import capo_comprehend.types.invalid_request_detail
-
-        out["Detail"] = (
-            capo_comprehend.types.invalid_request_detail.serialize_aws_json_1_1(
-                value["detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidRequestException_:
     out: InvalidRequestException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -71,25 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidRequestException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvalidRequestException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "reason" in value:
-        import capo_comprehend.types.invalid_request_reason
-
-        out["Reason"] = capo_comprehend.types.invalid_request_reason.serialize_cbor(
-            value["reason"]
-        )
-    if "detail" in value:
-        import capo_comprehend.types.invalid_request_detail
-
-        out["Detail"] = capo_comprehend.types.invalid_request_detail.serialize_cbor(
-            value["detail"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> InvalidRequestException_:
     out: InvalidRequestException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

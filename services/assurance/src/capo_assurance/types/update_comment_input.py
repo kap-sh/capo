@@ -45,37 +45,6 @@ def serialize_cbor(value: UpdateCommentInput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> UpdateCommentInput:
-    out: UpdateCommentInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("project") is not None:
-        out["project"] = data["project"]
-    else:
-        out["project"] = ""
-    if data.get("framework") is not None:
-        out["framework"] = data["framework"]
-    else:
-        out["framework"] = ""
-    if data.get("frameworkVersion") is not None:
-        out["framework_version"] = data["frameworkVersion"]
-    else:
-        out["framework_version"] = ""
-    if data.get("controlId") is not None:
-        out["control_id"] = data["controlId"]
-    else:
-        out["control_id"] = ""
-    if data.get("commentId") is not None:
-        out["comment_id"] = data["commentId"]
-    else:
-        out["comment_id"] = ""
-    if data.get("content") is not None:
-        out["content"] = data["content"]
-    return out
-
-
 def redact_sensitive(value: UpdateCommentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

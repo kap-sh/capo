@@ -25,14 +25,3 @@ def serialize_aws_json_1_1(value: DeleteProgressUpdateStreamRequest) -> dict:
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteProgressUpdateStreamRequest:
-    out: DeleteProgressUpdateStreamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProgressUpdateStreamName") is not None:
-        out["progress_update_stream_name"] = data["ProgressUpdateStreamName"]
-    else:
-        out["progress_update_stream_name"] = ""
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out

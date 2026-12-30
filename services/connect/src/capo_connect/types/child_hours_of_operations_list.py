@@ -11,17 +11,6 @@ ChildHoursOfOperationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChildHoursOfOperationsList) -> list:
-    import capo_connect.types.hours_of_operations_identifier
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_connect.types.hours_of_operations_identifier.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ChildHoursOfOperationsList:
     import capo_connect.types.hours_of_operations_identifier
 

@@ -46,45 +46,6 @@ class DescribeLakeFormationIdentityCenterConfigurationResponse(TypedDict, closed
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: DescribeLakeFormationIdentityCenterConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    if "catalog_id" in value:
-        out["CatalogId"] = value["catalog_id"]
-    if "instance_arn" in value:
-        out["InstanceArn"] = value["instance_arn"]
-    if "application_arn" in value:
-        out["ApplicationArn"] = value["application_arn"]
-    if "external_filtering" in value:
-        import capo_lakeformation.types.external_filtering_configuration
-
-        out["ExternalFiltering"] = (
-            capo_lakeformation.types.external_filtering_configuration.serialize_json(
-                value["external_filtering"]
-            )
-        )
-    if "share_recipients" in value:
-        import capo_lakeformation.types.data_lake_principal_list
-
-        out["ShareRecipients"] = (
-            capo_lakeformation.types.data_lake_principal_list.serialize_json(
-                value["share_recipients"]
-            )
-        )
-    if "service_integrations" in value:
-        import capo_lakeformation.types.service_integration_list
-
-        out["ServiceIntegrations"] = (
-            capo_lakeformation.types.service_integration_list.serialize_json(
-                value["service_integrations"]
-            )
-        )
-    if "resource_share" in value:
-        out["ResourceShare"] = value["resource_share"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> DescribeLakeFormationIdentityCenterConfigurationResponse:

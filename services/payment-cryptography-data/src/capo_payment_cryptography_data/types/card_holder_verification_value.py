@@ -28,20 +28,3 @@ def serialize_json(value: CardHolderVerificationValue) -> dict:
     out["PanSequenceNumber"] = value["pan_sequence_number"]
     out["ApplicationTransactionCounter"] = value["application_transaction_counter"]
     return out
-
-
-def deserialize_json(data: dict) -> CardHolderVerificationValue:
-    out: CardHolderVerificationValue = {}  # type: ignore[typeddict-item]
-    if data.get("UnpredictableNumber") is not None:
-        out["unpredictable_number"] = data["UnpredictableNumber"]
-    else:
-        out["unpredictable_number"] = ""
-    if data.get("PanSequenceNumber") is not None:
-        out["pan_sequence_number"] = data["PanSequenceNumber"]
-    else:
-        out["pan_sequence_number"] = ""
-    if data.get("ApplicationTransactionCounter") is not None:
-        out["application_transaction_counter"] = data["ApplicationTransactionCounter"]
-    else:
-        out["application_transaction_counter"] = ""
-    return out

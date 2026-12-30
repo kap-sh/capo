@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.double_optional
     import capo_rds.types.integer_optional
@@ -64,17 +62,3 @@ def serialize_query(
                 str(value["seconds_until_auto_pause"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> ServerlessV2ScalingConfiguration:
-    out: ServerlessV2ScalingConfiguration = {}  # type: ignore[typeddict-item]
-    child_min_capacity = el.find("MinCapacity")
-    if child_min_capacity is not None:
-        out["min_capacity"] = float(child_min_capacity.text or "")
-    child_max_capacity = el.find("MaxCapacity")
-    if child_max_capacity is not None:
-        out["max_capacity"] = float(child_max_capacity.text or "")
-    child_seconds_until_auto_pause = el.find("SecondsUntilAutoPause")
-    if child_seconds_until_auto_pause is not None:
-        out["seconds_until_auto_pause"] = int(child_seconds_until_auto_pause.text or "")
-    return out

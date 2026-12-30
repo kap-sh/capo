@@ -20,16 +20,3 @@ class DeleteReferenceRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteReferenceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteReferenceRequest:
-    out: DeleteReferenceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("referenceStoreId") is not None:
-        out["reference_store_id"] = data["referenceStoreId"]
-    else:
-        out["reference_store_id"] = ""
-    return out

@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: GetPipelineDefinitionInput) -> dict:
     if "version" in value:
         out["version"] = value["version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetPipelineDefinitionInput:
-    out: GetPipelineDefinitionInput = {}  # type: ignore[typeddict-item]
-    if data.get("pipelineId") is not None:
-        out["pipeline_id"] = data["pipelineId"]
-    else:
-        out["pipeline_id"] = ""
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    return out

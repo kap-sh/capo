@@ -16,14 +16,6 @@ class EnclaveOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: EnclaveOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "enabled" in value:
-        pairs.append((f"{key_prefix}Enabled", "true" if value["enabled"] else "false"))
-
-
 def deserialize_ec2_query(el: Element) -> EnclaveOptions:
     out: EnclaveOptions = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("enabled")

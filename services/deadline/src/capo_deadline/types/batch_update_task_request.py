@@ -25,16 +25,3 @@ def serialize_json(value: BatchUpdateTaskRequest) -> dict:
         value["tasks"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchUpdateTaskRequest:
-    out: BatchUpdateTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tasks") is not None:
-        import capo_deadline.types.batch_update_task_items
-
-        out["tasks"] = capo_deadline.types.batch_update_task_items.deserialize_json(
-            data["tasks"]
-        )
-    else:
-        out["tasks"] = []
-    return out

@@ -17,18 +17,6 @@ class ListBlockedGuestUsersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBlockedGuestUsersResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_wickr.types.blocked_guest_user_list
-
-    out["blocklist"] = capo_wickr.types.blocked_guest_user_list.serialize_json(
-        value["blocklist"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListBlockedGuestUsersResponse:
     out: ListBlockedGuestUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

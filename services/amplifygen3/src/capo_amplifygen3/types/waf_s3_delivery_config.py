@@ -24,26 +24,6 @@ class WafS3DeliveryConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WafS3DeliveryConfig) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.waf_s3_delivery_status
-
-    out["Status"] = capo_amplifygen3.types.waf_s3_delivery_status.serialize_json(
-        value["status"]
-    )
-    if "sampling_rate" in value:
-        out["SamplingRate"] = value["sampling_rate"]
-    if "scope" in value:
-        import capo_amplifygen3.types.waf_log_scope
-
-        out["Scope"] = capo_amplifygen3.types.waf_log_scope.serialize_json(
-            value["scope"]
-        )
-    if "bucket_arn" in value:
-        out["BucketArn"] = value["bucket_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> WafS3DeliveryConfig:
     out: WafS3DeliveryConfig = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

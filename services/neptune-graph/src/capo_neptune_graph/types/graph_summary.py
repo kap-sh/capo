@@ -43,40 +43,6 @@ class GraphSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GraphSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    if "status" in value:
-        import capo_neptune_graph.types.graph_status
-
-        out["status"] = capo_neptune_graph.types.graph_status.serialize_json(
-            value["status"]
-        )
-    if "provisioned_memory" in value:
-        out["provisionedMemory"] = value["provisioned_memory"]
-    if "public_connectivity" in value:
-        out["publicConnectivity"] = value["public_connectivity"]
-    if "endpoint" in value:
-        out["endpoint"] = value["endpoint"]
-    if "replica_count" in value:
-        out["replicaCount"] = value["replica_count"]
-    if "kms_key_identifier" in value:
-        out["kmsKeyIdentifier"] = value["kms_key_identifier"]
-    if "deletion_protection" in value:
-        out["deletionProtection"] = value["deletion_protection"]
-    if "compute_configuration" in value:
-        import capo_neptune_graph.types.compute_configuration
-
-        out["computeConfiguration"] = (
-            capo_neptune_graph.types.compute_configuration.serialize_json(
-                value["compute_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GraphSummary:
     out: GraphSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

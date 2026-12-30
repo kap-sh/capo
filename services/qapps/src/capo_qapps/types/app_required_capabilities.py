@@ -11,15 +11,6 @@ AppRequiredCapabilities: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppRequiredCapabilities) -> list:
-    import capo_qapps.types.app_required_capability
-
-    out: list = []
-    for item in value:
-        out.append(capo_qapps.types.app_required_capability.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AppRequiredCapabilities:
     import capo_qapps.types.app_required_capability
 

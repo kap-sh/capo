@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import SerializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -139,77 +139,3 @@ def serialize_json(value: BrowserAction) -> dict:
         }
     else:
         raise SerializationError("BrowserAction: no variant present")
-
-
-def deserialize_json(data: dict) -> BrowserAction:
-    if data.get("mouseClick") is not None:
-        import capo_bedrock_agentcore.types.mouse_click_arguments
-
-        return {
-            "mouseClick": capo_bedrock_agentcore.types.mouse_click_arguments.deserialize_json(
-                data["mouseClick"]
-            )
-        }
-    elif data.get("mouseMove") is not None:
-        import capo_bedrock_agentcore.types.mouse_move_arguments
-
-        return {
-            "mouseMove": capo_bedrock_agentcore.types.mouse_move_arguments.deserialize_json(
-                data["mouseMove"]
-            )
-        }
-    elif data.get("mouseDrag") is not None:
-        import capo_bedrock_agentcore.types.mouse_drag_arguments
-
-        return {
-            "mouseDrag": capo_bedrock_agentcore.types.mouse_drag_arguments.deserialize_json(
-                data["mouseDrag"]
-            )
-        }
-    elif data.get("mouseScroll") is not None:
-        import capo_bedrock_agentcore.types.mouse_scroll_arguments
-
-        return {
-            "mouseScroll": capo_bedrock_agentcore.types.mouse_scroll_arguments.deserialize_json(
-                data["mouseScroll"]
-            )
-        }
-    elif data.get("keyType") is not None:
-        import capo_bedrock_agentcore.types.key_type_arguments
-
-        return {
-            "keyType": capo_bedrock_agentcore.types.key_type_arguments.deserialize_json(
-                data["keyType"]
-            )
-        }
-    elif data.get("keyPress") is not None:
-        import capo_bedrock_agentcore.types.key_press_arguments
-
-        return {
-            "keyPress": capo_bedrock_agentcore.types.key_press_arguments.deserialize_json(
-                data["keyPress"]
-            )
-        }
-    elif data.get("keyShortcut") is not None:
-        import capo_bedrock_agentcore.types.key_shortcut_arguments
-
-        return {
-            "keyShortcut": capo_bedrock_agentcore.types.key_shortcut_arguments.deserialize_json(
-                data["keyShortcut"]
-            )
-        }
-    elif data.get("screenshot") is not None:
-        import capo_bedrock_agentcore.types.screenshot_arguments
-
-        return {
-            "screenshot": capo_bedrock_agentcore.types.screenshot_arguments.deserialize_json(
-                data["screenshot"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("BrowserAction: no recognized variant key")

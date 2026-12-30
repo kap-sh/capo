@@ -20,15 +20,6 @@ class RemoteAccessEndpoints(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoteAccessEndpoints) -> dict:
-    out: dict = {}
-    if "remote_driver_endpoint" in value:
-        out["remoteDriverEndpoint"] = value["remote_driver_endpoint"]
-    if "interactive_endpoint" in value:
-        out["interactiveEndpoint"] = value["interactive_endpoint"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RemoteAccessEndpoints:
     out: RemoteAccessEndpoints = {}  # type: ignore[typeddict-item]
     if data.get("remoteDriverEndpoint") is not None:

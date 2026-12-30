@@ -39,46 +39,6 @@ class AnalyzedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyzedResource) -> dict:
-    out: dict = {}
-    out["resourceArn"] = value["resource_arn"]
-    out["resourceType"] = value["resource_type"]
-    import capo_accessanalyzer.types.timestamp
-
-    out["createdAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_accessanalyzer.types.timestamp
-
-    out["analyzedAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["analyzed_at"]
-    )
-    import capo_accessanalyzer.types.timestamp
-
-    out["updatedAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    out["isPublic"] = value["is_public"]
-    if "actions" in value:
-        import capo_accessanalyzer.types.action_list
-
-        out["actions"] = capo_accessanalyzer.types.action_list.serialize_json(
-            value["actions"]
-        )
-    if "shared_via" in value:
-        import capo_accessanalyzer.types.shared_via_list
-
-        out["sharedVia"] = capo_accessanalyzer.types.shared_via_list.serialize_json(
-            value["shared_via"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    out["resourceOwnerAccount"] = value["resource_owner_account"]
-    if "error" in value:
-        out["error"] = value["error"]
-    return out
-
-
 def deserialize_json(data: dict) -> AnalyzedResource:
     out: AnalyzedResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:

@@ -51,43 +51,6 @@ class UserAccessResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserAccessResultItem) -> dict:
-    out: dict = {}
-    if "app" in value:
-        out["app"] = value["app"]
-    if "tenant_id" in value:
-        out["tenantId"] = value["tenant_id"]
-    if "tenant_display_name" in value:
-        out["tenantDisplayName"] = value["tenant_display_name"]
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "result_status" in value:
-        import capo_appfabric.types.result_status
-
-        out["resultStatus"] = capo_appfabric.types.result_status.serialize_json(
-            value["result_status"]
-        )
-    if "email" in value:
-        out["email"] = value["email"]
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    if "user_full_name" in value:
-        out["userFullName"] = value["user_full_name"]
-    if "user_first_name" in value:
-        out["userFirstName"] = value["user_first_name"]
-    if "user_last_name" in value:
-        out["userLastName"] = value["user_last_name"]
-    if "user_status" in value:
-        out["userStatus"] = value["user_status"]
-    if "task_error" in value:
-        import capo_appfabric.types.task_error
-
-        out["taskError"] = capo_appfabric.types.task_error.serialize_json(
-            value["task_error"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UserAccessResultItem:
     out: UserAccessResultItem = {}  # type: ignore[typeddict-item]
     if data.get("app") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.affinity
     import capo_ec2.types.dedicated_host_id
@@ -67,38 +65,3 @@ def serialize_ec2_query(
         )
     if "host_id" in value:
         pairs.append((f"{key_prefix}HostId", str(value["host_id"])))
-
-
-def deserialize_ec2_query(el: Element) -> ModifyInstancePlacementRequest:
-    out: ModifyInstancePlacementRequest = {}  # type: ignore[typeddict-item]
-    child_group_name = el.find("GroupName")
-    if child_group_name is not None:
-        out["group_name"] = str(child_group_name.text or "")
-    child_partition_number = el.find("PartitionNumber")
-    if child_partition_number is not None:
-        out["partition_number"] = int(child_partition_number.text or "")
-    child_host_resource_group_arn = el.find("HostResourceGroupArn")
-    if child_host_resource_group_arn is not None:
-        out["host_resource_group_arn"] = str(child_host_resource_group_arn.text or "")
-    child_group_id = el.find("GroupId")
-    if child_group_id is not None:
-        out["group_id"] = str(child_group_id.text or "")
-    child_instance_id = el.find("instanceId")
-    if child_instance_id is not None:
-        out["instance_id"] = str(child_instance_id.text or "")
-    child_tenancy = el.find("tenancy")
-    if child_tenancy is not None:
-        import capo_ec2.types.host_tenancy
-
-        out["tenancy"] = capo_ec2.types.host_tenancy.deserialize_ec2_query(
-            child_tenancy
-        )
-    child_affinity = el.find("affinity")
-    if child_affinity is not None:
-        import capo_ec2.types.affinity
-
-        out["affinity"] = capo_ec2.types.affinity.deserialize_ec2_query(child_affinity)
-    child_host_id = el.find("hostId")
-    if child_host_id is not None:
-        out["host_id"] = str(child_host_id.text or "")
-    return out

@@ -64,38 +64,3 @@ def serialize_aws_json_1_1(value: ListSecretsRequest) -> dict:
             value["sort_by"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListSecretsRequest:
-    out: ListSecretsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IncludePlannedDeletion") is not None:
-        out["include_planned_deletion"] = data["IncludePlannedDeletion"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Filters") is not None:
-        import capo_secrets_manager.types.filters_list_type
-
-        out["filters"] = (
-            capo_secrets_manager.types.filters_list_type.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_secrets_manager.types.sort_order_type
-
-        out["sort_order"] = (
-            capo_secrets_manager.types.sort_order_type.deserialize_aws_json_1_1(
-                data["SortOrder"]
-            )
-        )
-    if data.get("SortBy") is not None:
-        import capo_secrets_manager.types.sort_by_type
-
-        out["sort_by"] = (
-            capo_secrets_manager.types.sort_by_type.deserialize_aws_json_1_1(
-                data["SortBy"]
-            )
-        )
-    return out

@@ -11,17 +11,6 @@ SolutionList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SolutionList) -> list:
-    import capo_partnercentral_selling.types.solution_base
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_partnercentral_selling.types.solution_base.serialize_aws_json_1_0(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> SolutionList:
     import capo_partnercentral_selling.types.solution_base
 

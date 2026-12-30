@@ -22,16 +22,3 @@ def serialize_json(value: GsmLocalId) -> dict:
     out["Bsic"] = value["bsic"]
     out["Bcch"] = value["bcch"]
     return out
-
-
-def deserialize_json(data: dict) -> GsmLocalId:
-    out: GsmLocalId = {}  # type: ignore[typeddict-item]
-    if data.get("Bsic") is not None:
-        out["bsic"] = data["Bsic"]
-    else:
-        out["bsic"] = 0
-    if data.get("Bcch") is not None:
-        out["bcch"] = data["Bcch"]
-    else:
-        out["bcch"] = 0
-    return out

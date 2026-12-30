@@ -11,15 +11,6 @@ UnprocessedStatisticsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessedStatisticsList) -> list:
-    import capo_xray.types.unprocessed_statistics
-
-    out: list = []
-    for item in value:
-        out.append(capo_xray.types.unprocessed_statistics.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> UnprocessedStatisticsList:
     import capo_xray.types.unprocessed_statistics
 

@@ -11,15 +11,6 @@ PreparedStatementDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreparedStatementDetailsList) -> list:
-    import capo_athena.types.prepared_statement
-
-    out: list = []
-    for item in value:
-        out.append(capo_athena.types.prepared_statement.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PreparedStatementDetailsList:
     import capo_athena.types.prepared_statement
 

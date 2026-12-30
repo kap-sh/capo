@@ -21,19 +21,6 @@ class ListProxySessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProxySessionsResponse) -> dict:
-    out: dict = {}
-    if "proxy_sessions" in value:
-        import capo_chime_sdk_voice.types.proxy_sessions
-
-        out["ProxySessions"] = capo_chime_sdk_voice.types.proxy_sessions.serialize_json(
-            value["proxy_sessions"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListProxySessionsResponse:
     out: ListProxySessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProxySessions") is not None:

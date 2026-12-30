@@ -20,19 +20,6 @@ class AccessTokenSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessTokenSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    if "expires_time" in value:
-        import capo_codecatalyst._protocol.serialize
-
-        out["expiresTime"] = capo_codecatalyst._protocol.serialize.fmt_date_time(
-            value["expires_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccessTokenSummary:
     out: AccessTokenSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

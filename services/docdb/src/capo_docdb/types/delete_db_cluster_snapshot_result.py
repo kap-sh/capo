@@ -17,18 +17,6 @@ class DeleteDBClusterSnapshotResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeleteDBClusterSnapshotResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster_snapshot" in value:
-        import capo_docdb.types.db_cluster_snapshot
-
-        capo_docdb.types.db_cluster_snapshot.serialize_query(
-            value["db_cluster_snapshot"], pairs, f"{key_prefix}DBClusterSnapshot"
-        )
-
-
 def deserialize_query(el: Element) -> DeleteDBClusterSnapshotResult:
     out: DeleteDBClusterSnapshotResult = {}  # type: ignore[typeddict-item]
     child_db_cluster_snapshot = el.find("DBClusterSnapshot")

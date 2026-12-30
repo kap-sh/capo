@@ -18,14 +18,3 @@ def serialize_json(value: SharePrincipalList) -> list:
     for item in value:
         out.append(capo_workdocs.types.share_principal.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SharePrincipalList:
-    import capo_workdocs.types.share_principal
-
-    out: SharePrincipalList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_workdocs.types.share_principal.deserialize_json(item))
-    return out

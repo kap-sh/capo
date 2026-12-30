@@ -18,16 +18,3 @@ def serialize_json(value: DataLakeConfigurationList) -> list:
     for item in value:
         out.append(capo_securitylake.types.data_lake_configuration.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> DataLakeConfigurationList:
-    import capo_securitylake.types.data_lake_configuration
-
-    out: DataLakeConfigurationList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_securitylake.types.data_lake_configuration.deserialize_json(item)
-        )
-    return out

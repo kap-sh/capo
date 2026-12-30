@@ -52,66 +52,6 @@ class GetPolicyStoreOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetPolicyStoreOutput) -> dict:
-    out: dict = {}
-    out["policyStoreId"] = value["policy_store_id"]
-    out["arn"] = value["arn"]
-    import capo_verifiedpermissions.types.validation_settings
-
-    out["validationSettings"] = (
-        capo_verifiedpermissions.types.validation_settings.serialize_aws_json_1_0(
-            value["validation_settings"]
-        )
-    )
-    import capo_verifiedpermissions.types.timestamp_format
-
-    out["createdDate"] = (
-        capo_verifiedpermissions.types.timestamp_format.serialize_aws_json_1_0(
-            value["created_date"]
-        )
-    )
-    import capo_verifiedpermissions.types.timestamp_format
-
-    out["lastUpdatedDate"] = (
-        capo_verifiedpermissions.types.timestamp_format.serialize_aws_json_1_0(
-            value["last_updated_date"]
-        )
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "deletion_protection" in value:
-        import capo_verifiedpermissions.types.deletion_protection
-
-        out["deletionProtection"] = (
-            capo_verifiedpermissions.types.deletion_protection.serialize_aws_json_1_0(
-                value["deletion_protection"]
-            )
-        )
-    if "encryption_state" in value:
-        import capo_verifiedpermissions.types.encryption_state
-
-        out["encryptionState"] = (
-            capo_verifiedpermissions.types.encryption_state.serialize_aws_json_1_0(
-                value["encryption_state"]
-            )
-        )
-    if "cedar_version" in value:
-        import capo_verifiedpermissions.types.cedar_version
-
-        out["cedarVersion"] = (
-            capo_verifiedpermissions.types.cedar_version.serialize_aws_json_1_0(
-                value["cedar_version"]
-            )
-        )
-    if "tags" in value:
-        import capo_verifiedpermissions.types.tag_map
-
-        out["tags"] = capo_verifiedpermissions.types.tag_map.serialize_aws_json_1_0(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetPolicyStoreOutput:
     out: GetPolicyStoreOutput = {}  # type: ignore[typeddict-item]
     if data.get("policyStoreId") is not None:

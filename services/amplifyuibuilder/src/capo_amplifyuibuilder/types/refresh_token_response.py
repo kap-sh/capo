@@ -16,13 +16,6 @@ class RefreshTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RefreshTokenResponse) -> dict:
-    out: dict = {}
-    out["accessToken"] = value["access_token"]
-    out["expiresIn"] = value["expires_in"]
-    return out
-
-
 def deserialize_json(data: dict) -> RefreshTokenResponse:
     out: RefreshTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessToken") is not None:

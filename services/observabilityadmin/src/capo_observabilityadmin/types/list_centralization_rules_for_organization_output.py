@@ -19,21 +19,6 @@ class ListCentralizationRulesForOrganizationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCentralizationRulesForOrganizationOutput) -> dict:
-    out: dict = {}
-    if "centralization_rule_summaries" in value:
-        import capo_observabilityadmin.types.centralization_rule_summaries
-
-        out["CentralizationRuleSummaries"] = (
-            capo_observabilityadmin.types.centralization_rule_summaries.serialize_json(
-                value["centralization_rule_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCentralizationRulesForOrganizationOutput:
     out: ListCentralizationRulesForOrganizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("CentralizationRuleSummaries") is not None:

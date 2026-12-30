@@ -18,20 +18,6 @@ class ListDictionariesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDictionariesResponse) -> dict:
-    out: dict = {}
-    import capo_elementalinference.types.dictionary_summary_list
-
-    out["dictionaries"] = (
-        capo_elementalinference.types.dictionary_summary_list.serialize_json(
-            value["dictionaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDictionariesResponse:
     out: ListDictionariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("dictionaries") is not None:

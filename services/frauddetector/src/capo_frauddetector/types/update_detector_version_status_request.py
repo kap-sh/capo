@@ -34,30 +34,3 @@ def serialize_aws_json_1_1(value: UpdateDetectorVersionStatusRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateDetectorVersionStatusRequest:
-    out: UpdateDetectorVersionStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("detectorId") is not None:
-        out["detector_id"] = data["detectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("detectorVersionId") is not None:
-        out["detector_version_id"] = data["detectorVersionId"]
-    else:
-        out["detector_version_id"] = ""
-    if data.get("status") is not None:
-        import capo_frauddetector.types.detector_version_status
-
-        out["status"] = (
-            capo_frauddetector.types.detector_version_status.deserialize_aws_json_1_1(
-                data["status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_frauddetector.types.detector_version_status.DetectorVersionStatus", ""
-        )
-    return out

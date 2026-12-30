@@ -28,16 +28,3 @@ def serialize_aws_json_1_0(value: ListMapRunsInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListMapRunsInput:
-    out: ListMapRunsInput = {}  # type: ignore[typeddict-item]
-    if data.get("executionArn") is not None:
-        out["execution_arn"] = data["executionArn"]
-    else:
-        out["execution_arn"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

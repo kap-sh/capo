@@ -16,17 +16,6 @@ class EventSourceDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventSourceDetails) -> dict:
-    out: dict = {}
-    if "webhook_details" in value:
-        import capo_eventbridgev2.types.webhook_details
-
-        out["WebhookDetails"] = capo_eventbridgev2.types.webhook_details.serialize_cbor(
-            value["webhook_details"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EventSourceDetails:
     out: EventSourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("WebhookDetails") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#Role``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Role: TypeAlias = Literal[
     "ADMIN",
@@ -15,7 +15,3 @@ Role: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Role) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Role:
-    return cast(Role, data)

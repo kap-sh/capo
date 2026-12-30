@@ -21,35 +21,6 @@ class DeferredMaintenanceWindow(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeferredMaintenanceWindow, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "defer_maintenance_identifier" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DeferMaintenanceIdentifier",
-                str(value["defer_maintenance_identifier"]),
-            )
-        )
-    if "defer_maintenance_start_time" in value:
-        import capo_redshift.types.t_stamp
-
-        capo_redshift.types.t_stamp.serialize_query(
-            value["defer_maintenance_start_time"],
-            pairs,
-            f"{key_prefix}DeferMaintenanceStartTime",
-        )
-    if "defer_maintenance_end_time" in value:
-        import capo_redshift.types.t_stamp
-
-        capo_redshift.types.t_stamp.serialize_query(
-            value["defer_maintenance_end_time"],
-            pairs,
-            f"{key_prefix}DeferMaintenanceEndTime",
-        )
-
-
 def deserialize_query(el: Element) -> DeferredMaintenanceWindow:
     out: DeferredMaintenanceWindow = {}  # type: ignore[typeddict-item]
     child_defer_maintenance_identifier = el.find("DeferMaintenanceIdentifier")

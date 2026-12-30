@@ -17,15 +17,6 @@ class PrepareFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrepareFlowResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_bedrock_agent.types.flow_status
-
-    out["status"] = capo_bedrock_agent.types.flow_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> PrepareFlowResponse:
     out: PrepareFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -20,16 +20,3 @@ def serialize_json(value: SearchExpression) -> dict:
 
     out["filters"] = capo_qconnect.types.filter_list.serialize_json(value["filters"])
     return out
-
-
-def deserialize_json(data: dict) -> SearchExpression:
-    out: SearchExpression = {}  # type: ignore[typeddict-item]
-    if data.get("filters") is not None:
-        import capo_qconnect.types.filter_list
-
-        out["filters"] = capo_qconnect.types.filter_list.deserialize_json(
-            data["filters"]
-        )
-    else:
-        out["filters"] = []
-    return out

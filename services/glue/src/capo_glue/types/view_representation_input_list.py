@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: ViewRepresentationInputList) -> list:
             capo_glue.types.view_representation_input.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> ViewRepresentationInputList:
-    import capo_glue.types.view_representation_input
-
-    out: ViewRepresentationInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_glue.types.view_representation_input.deserialize_aws_json_1_1(item)
-        )
-    return out

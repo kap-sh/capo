@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: ProjectConfig) -> dict:
     if "leaderboard_arn" in value:
         out["LeaderboardArn"] = value["leaderboard_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ProjectConfig:
-    out: ProjectConfig = {}  # type: ignore[typeddict-item]
-    if data.get("RepositoryConfig") is not None:
-        import capo_sagemaker.types.repository_config
-
-        out["repository_config"] = (
-            capo_sagemaker.types.repository_config.deserialize_aws_json_1_1(
-                data["RepositoryConfig"]
-            )
-        )
-    if data.get("LeaderboardArn") is not None:
-        out["leaderboard_arn"] = data["LeaderboardArn"]
-    return out

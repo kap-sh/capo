@@ -16,19 +16,6 @@ class BatchUpdateAutomatedDiscoveryAccountsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateAutomatedDiscoveryAccountsResponse) -> dict:
-    out: dict = {}
-    if "errors" in value:
-        import capo_macie2.types.__list_of_automated_discovery_account_update_error
-
-        out["errors"] = (
-            capo_macie2.types.__list_of_automated_discovery_account_update_error.serialize_json(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchUpdateAutomatedDiscoveryAccountsResponse:
     out: BatchUpdateAutomatedDiscoveryAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:

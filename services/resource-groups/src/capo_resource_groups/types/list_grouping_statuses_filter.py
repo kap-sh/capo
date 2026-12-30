@@ -34,33 +34,3 @@ def serialize_json(value: ListGroupingStatusesFilter) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> ListGroupingStatusesFilter:
-    out: ListGroupingStatusesFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        import capo_resource_groups.types.list_grouping_statuses_filter_name
-
-        out["name"] = (
-            capo_resource_groups.types.list_grouping_statuses_filter_name.deserialize_json(
-                data["Name"]
-            )
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_resource_groups.types.list_grouping_statuses_filter_name.ListGroupingStatusesFilterName",
-            "",
-        )
-    if data.get("Values") is not None:
-        import capo_resource_groups.types.list_grouping_statuses_filter_values
-
-        out["values"] = (
-            capo_resource_groups.types.list_grouping_statuses_filter_values.deserialize_json(
-                data["Values"]
-            )
-        )
-    else:
-        out["values"] = []
-    return out

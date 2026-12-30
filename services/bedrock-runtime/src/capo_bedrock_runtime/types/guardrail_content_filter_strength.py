@@ -11,9 +11,5 @@ GuardrailContentFilterStrength: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContentFilterStrength) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GuardrailContentFilterStrength:
     return cast(GuardrailContentFilterStrength, data)

@@ -14,13 +14,6 @@ class GetFileUploadURLResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFileUploadURLResponse) -> dict:
-    out: dict = {}
-    if "file_upload_url" in value:
-        out["FileUploadURL"] = value["file_upload_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetFileUploadURLResponse:
     out: GetFileUploadURLResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileUploadURL") is not None:

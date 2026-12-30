@@ -22,21 +22,6 @@ class SendMessageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendMessageResult) -> dict:
-    out: dict = {}
-    if "md5_of_message_body" in value:
-        out["MD5OfMessageBody"] = value["md5_of_message_body"]
-    if "md5_of_message_attributes" in value:
-        out["MD5OfMessageAttributes"] = value["md5_of_message_attributes"]
-    if "md5_of_message_system_attributes" in value:
-        out["MD5OfMessageSystemAttributes"] = value["md5_of_message_system_attributes"]
-    if "message_id" in value:
-        out["MessageId"] = value["message_id"]
-    if "sequence_number" in value:
-        out["SequenceNumber"] = value["sequence_number"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SendMessageResult:
     out: SendMessageResult = {}  # type: ignore[typeddict-item]
     if data.get("MD5OfMessageBody") is not None:

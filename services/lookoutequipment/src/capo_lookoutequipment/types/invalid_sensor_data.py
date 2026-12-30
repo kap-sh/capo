@@ -16,13 +16,6 @@ class InvalidSensorData(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvalidSensorData) -> dict:
-    out: dict = {}
-    out["AffectedSensorCount"] = value["affected_sensor_count"]
-    out["TotalNumberOfInvalidValues"] = value["total_number_of_invalid_values"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InvalidSensorData:
     out: InvalidSensorData = {}  # type: ignore[typeddict-item]
     if data.get("AffectedSensorCount") is not None:

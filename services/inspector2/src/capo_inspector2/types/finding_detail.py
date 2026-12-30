@@ -44,63 +44,6 @@ class FindingDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingDetail) -> dict:
-    out: dict = {}
-    if "finding_arn" in value:
-        out["findingArn"] = value["finding_arn"]
-    if "cisa_data" in value:
-        import capo_inspector2.types.cisa_data
-
-        out["cisaData"] = capo_inspector2.types.cisa_data.serialize_json(
-            value["cisa_data"]
-        )
-    if "risk_score" in value:
-        out["riskScore"] = value["risk_score"]
-    if "evidences" in value:
-        import capo_inspector2.types.evidence_list
-
-        out["evidences"] = capo_inspector2.types.evidence_list.serialize_json(
-            value["evidences"]
-        )
-    if "ttps" in value:
-        import capo_inspector2.types.ttps
-
-        out["ttps"] = capo_inspector2.types.ttps.serialize_json(value["ttps"])
-    if "tools" in value:
-        import capo_inspector2.types.tools
-
-        out["tools"] = capo_inspector2.types.tools.serialize_json(value["tools"])
-    if "exploit_observed" in value:
-        import capo_inspector2.types.exploit_observed
-
-        out["exploitObserved"] = capo_inspector2.types.exploit_observed.serialize_json(
-            value["exploit_observed"]
-        )
-    if "reference_urls" in value:
-        import capo_inspector2.types.vulnerability_reference_urls
-
-        out["referenceUrls"] = (
-            capo_inspector2.types.vulnerability_reference_urls.serialize_json(
-                value["reference_urls"]
-            )
-        )
-    if "cwes" in value:
-        import capo_inspector2.types.cwes
-
-        out["cwes"] = capo_inspector2.types.cwes.serialize_json(value["cwes"])
-    if "epss_score" in value:
-        out["epssScore"] = (
-            "NaN"
-            if value["epss_score"] != value["epss_score"]
-            else "Infinity"
-            if value["epss_score"] == float("inf")
-            else "-Infinity"
-            if value["epss_score"] == float("-inf")
-            else value["epss_score"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FindingDetail:
     out: FindingDetail = {}  # type: ignore[typeddict-item]
     if data.get("findingArn") is not None:

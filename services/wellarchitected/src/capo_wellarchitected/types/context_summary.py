@@ -46,52 +46,6 @@ class ContextSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["profileArn"] = value["profile_arn"]
-    out["title"] = value["title"]
-    import capo_wellarchitected.types.context_type
-
-    out["contextType"] = capo_wellarchitected.types.context_type.serialize_json(
-        value["context_type"]
-    )
-    import capo_wellarchitected.types.context_content
-
-    out["content"] = capo_wellarchitected.types.context_content.serialize_json(
-        value["content"]
-    )
-    if "application_type" in value:
-        import capo_wellarchitected.types.application_type
-
-        out["applicationType"] = (
-            capo_wellarchitected.types.application_type.serialize_json(
-                value["application_type"]
-            )
-        )
-    if "criticality" in value:
-        import capo_wellarchitected.types.criticality
-
-        out["criticality"] = capo_wellarchitected.types.criticality.serialize_json(
-            value["criticality"]
-        )
-    out["createdBy"] = value["created_by"]
-    import capo_wellarchitected._protocol.serialize
-
-    out["createdAt"] = capo_wellarchitected._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "last_modified_by" in value:
-        out["lastModifiedBy"] = value["last_modified_by"]
-    if "last_modified_at" in value:
-        import capo_wellarchitected._protocol.serialize
-
-        out["lastModifiedAt"] = capo_wellarchitected._protocol.serialize.fmt_date_time(
-            value["last_modified_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ContextSummary:
     out: ContextSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

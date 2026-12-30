@@ -14,12 +14,6 @@ class CreateWebACLMigrationStackResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWebACLMigrationStackResponse) -> dict:
-    out: dict = {}
-    out["S3ObjectUrl"] = value["s3_object_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateWebACLMigrationStackResponse:
     out: CreateWebACLMigrationStackResponse = {}  # type: ignore[typeddict-item]
     if data.get("S3ObjectUrl") is not None:

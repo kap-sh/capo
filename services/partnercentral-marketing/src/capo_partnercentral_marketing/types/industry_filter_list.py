@@ -18,14 +18,3 @@ def serialize_cbor(value: IndustryFilterList) -> list:
     for item in value:
         out.append(capo_partnercentral_marketing.types.industry.serialize_cbor(item))
     return out
-
-
-def deserialize_cbor(data: list) -> IndustryFilterList:
-    import capo_partnercentral_marketing.types.industry
-
-    out: IndustryFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_partnercentral_marketing.types.industry.deserialize_cbor(item))
-    return out

@@ -30,22 +30,3 @@ def serialize_json(value: LicenseServerSettings) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> LicenseServerSettings:
-    out: LicenseServerSettings = {}  # type: ignore[typeddict-item]
-    if data.get("ServerType") is not None:
-        out["server_type"] = data["ServerType"]
-    else:
-        out["server_type"] = ""
-    if data.get("ServerSettings") is not None:
-        import capo_license_manager_user_subscriptions.types.server_settings
-
-        out["server_settings"] = (
-            capo_license_manager_user_subscriptions.types.server_settings.deserialize_json(
-                data["ServerSettings"]
-            )
-        )
-    else:
-        out["server_settings"] = {"$unknown": {"name": ""}}
-    return out

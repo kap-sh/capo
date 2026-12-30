@@ -22,18 +22,3 @@ def serialize_json(value: IncrementalTrainingDataChannels) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> IncrementalTrainingDataChannels:
-    import capo_cleanroomsml.types.incremental_training_data_channel
-
-    out: IncrementalTrainingDataChannels = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cleanroomsml.types.incremental_training_data_channel.deserialize_json(
-                item
-            )
-        )
-    return out

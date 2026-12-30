@@ -14,13 +14,6 @@ class CreateNotebookOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNotebookOutput) -> dict:
-    out: dict = {}
-    if "notebook_id" in value:
-        out["NotebookId"] = value["notebook_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateNotebookOutput:
     out: CreateNotebookOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotebookId") is not None:

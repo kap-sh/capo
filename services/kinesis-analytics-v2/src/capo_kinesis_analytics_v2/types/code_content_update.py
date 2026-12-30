@@ -47,26 +47,3 @@ def serialize_aws_json_1_1(value: CodeContentUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CodeContentUpdate:
-    out: CodeContentUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("TextContentUpdate") is not None:
-        out["text_content_update"] = data["TextContentUpdate"]
-    if data.get("ZipFileContentUpdate") is not None:
-        import capo_kinesis_analytics_v2.types.zip_file_content
-
-        out["zip_file_content_update"] = (
-            capo_kinesis_analytics_v2.types.zip_file_content.deserialize_aws_json_1_1(
-                data["ZipFileContentUpdate"]
-            )
-        )
-    if data.get("S3ContentLocationUpdate") is not None:
-        import capo_kinesis_analytics_v2.types.s3_content_location_update
-
-        out["s3_content_location_update"] = (
-            capo_kinesis_analytics_v2.types.s3_content_location_update.deserialize_aws_json_1_1(
-                data["S3ContentLocationUpdate"]
-            )
-        )
-    return out

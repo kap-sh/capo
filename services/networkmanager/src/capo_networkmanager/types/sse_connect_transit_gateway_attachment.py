@@ -57,59 +57,6 @@ class SseConnectTransitGatewayAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SseConnectTransitGatewayAttachment) -> dict:
-    out: dict = {}
-    if "sse_connect_transit_gateway_attachment_id" in value:
-        out["SseConnectTransitGatewayAttachmentId"] = value[
-            "sse_connect_transit_gateway_attachment_id"
-        ]
-    if "sse_connect_transit_gateway_attachment_arn" in value:
-        out["SseConnectTransitGatewayAttachmentArn"] = value[
-            "sse_connect_transit_gateway_attachment_arn"
-        ]
-    if "sse_connect_id" in value:
-        out["SseConnectId"] = value["sse_connect_id"]
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    if "transit_gateway_arn" in value:
-        out["TransitGatewayArn"] = value["transit_gateway_arn"]
-    if "transit_gateway_attachment_id" in value:
-        out["TransitGatewayAttachmentId"] = value["transit_gateway_attachment_id"]
-    if "state" in value:
-        import capo_networkmanager.types.sse_connect_transit_gateway_attachment_state
-
-        out["State"] = (
-            capo_networkmanager.types.sse_connect_transit_gateway_attachment_state.serialize_json(
-                value["state"]
-            )
-        )
-    if "state_reason" in value:
-        import capo_networkmanager.types.sse_connect_transit_gateway_attachment_state_reason
-
-        out["StateReason"] = (
-            capo_networkmanager.types.sse_connect_transit_gateway_attachment_state_reason.serialize_json(
-                value["state_reason"]
-            )
-        )
-    if "created_at" in value:
-        import capo_networkmanager.types.date_time
-
-        out["CreatedAt"] = capo_networkmanager.types.date_time.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_networkmanager.types.date_time
-
-        out["UpdatedAt"] = capo_networkmanager.types.date_time.serialize_json(
-            value["updated_at"]
-        )
-    if "tags" in value:
-        import capo_networkmanager.types.tag_list
-
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> SseConnectTransitGatewayAttachment:
     out: SseConnectTransitGatewayAttachment = {}  # type: ignore[typeddict-item]
     if data.get("SseConnectTransitGatewayAttachmentId") is not None:

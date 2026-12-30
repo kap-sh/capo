@@ -29,30 +29,6 @@ class RegistrationVersionInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegistrationVersionInformation) -> dict:
-    out: dict = {}
-    out["VersionNumber"] = value["version_number"]
-    out["RegistrationVersionStatus"] = value["registration_version_status"]
-    import capo_pinpoint_sms_voice_v2.types.registration_version_status_history
-
-    out["RegistrationVersionStatusHistory"] = (
-        capo_pinpoint_sms_voice_v2.types.registration_version_status_history.serialize_aws_json_1_0(
-            value["registration_version_status_history"]
-        )
-    )
-    if "denied_reasons" in value:
-        import capo_pinpoint_sms_voice_v2.types.registration_denied_reason_information_list
-
-        out["DeniedReasons"] = (
-            capo_pinpoint_sms_voice_v2.types.registration_denied_reason_information_list.serialize_aws_json_1_0(
-                value["denied_reasons"]
-            )
-        )
-    if "feedback" in value:
-        out["Feedback"] = value["feedback"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RegistrationVersionInformation:
     out: RegistrationVersionInformation = {}  # type: ignore[typeddict-item]
     if data.get("VersionNumber") is not None:

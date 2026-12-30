@@ -19,20 +19,6 @@ class ListMarketplaceRevenueSharesOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListMarketplaceRevenueSharesOutput) -> dict:
-    out: dict = {}
-    import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_summary_list
-
-    out["MarketplaceRevenueShareSummaries"] = (
-        capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_summary_list.serialize_cbor(
-            value["marketplace_revenue_share_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListMarketplaceRevenueSharesOutput:
     out: ListMarketplaceRevenueSharesOutput = {}  # type: ignore[typeddict-item]
     if data.get("MarketplaceRevenueShareSummaries") is not None:

@@ -36,25 +36,6 @@ def serialize_aws_json_1_1(value: CreateCertificateAuthorityReplicaRequest) -> d
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateCertificateAuthorityReplicaRequest:
-    out: CreateCertificateAuthorityReplicaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
-    if data.get("ReplicaRegion") is not None:
-        out["replica_region"] = data["ReplicaRegion"]
-    else:
-        out["replica_region"] = ""
-    if data.get("Tags") is not None:
-        import capo_acm_pca.types.tag_list
-
-        out["tags"] = capo_acm_pca.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateCertificateAuthorityReplicaRequest) -> dict:
     out: dict = {}
@@ -66,23 +47,4 @@ def serialize_cbor(value: CreateCertificateAuthorityReplicaRequest) -> dict:
         out["Tags"] = capo_acm_pca.types.tag_list.serialize_cbor(value["tags"])
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateCertificateAuthorityReplicaRequest:
-    out: CreateCertificateAuthorityReplicaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
-    if data.get("ReplicaRegion") is not None:
-        out["replica_region"] = data["ReplicaRegion"]
-    else:
-        out["replica_region"] = ""
-    if data.get("Tags") is not None:
-        import capo_acm_pca.types.tag_list
-
-        out["tags"] = capo_acm_pca.types.tag_list.deserialize_cbor(data["Tags"])
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
     return out

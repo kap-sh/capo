@@ -21,18 +21,6 @@ class ModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelSummary) -> dict:
-    out: dict = {}
-    out["modelId"] = value["model_id"]
-    import capo_nova_act.types.model_lifecycle
-
-    out["modelLifecycle"] = capo_nova_act.types.model_lifecycle.serialize_json(
-        value["model_lifecycle"]
-    )
-    out["minimumCompatibilityVersion"] = value["minimum_compatibility_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> ModelSummary:
     out: ModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:

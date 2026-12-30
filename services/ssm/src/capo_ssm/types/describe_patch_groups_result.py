@@ -19,21 +19,6 @@ class DescribePatchGroupsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePatchGroupsResult) -> dict:
-    out: dict = {}
-    if "mappings" in value:
-        import capo_ssm.types.patch_group_patch_baseline_mapping_list
-
-        out["Mappings"] = (
-            capo_ssm.types.patch_group_patch_baseline_mapping_list.serialize_aws_json_1_1(
-                value["mappings"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribePatchGroupsResult:
     out: DescribePatchGroupsResult = {}  # type: ignore[typeddict-item]
     if data.get("Mappings") is not None:

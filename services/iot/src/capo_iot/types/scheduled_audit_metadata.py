@@ -30,29 +30,6 @@ class ScheduledAuditMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduledAuditMetadata) -> dict:
-    out: dict = {}
-    if "scheduled_audit_name" in value:
-        out["scheduledAuditName"] = value["scheduled_audit_name"]
-    if "scheduled_audit_arn" in value:
-        out["scheduledAuditArn"] = value["scheduled_audit_arn"]
-    if "frequency" in value:
-        import capo_iot.types.audit_frequency
-
-        out["frequency"] = capo_iot.types.audit_frequency.serialize_json(
-            value["frequency"]
-        )
-    if "day_of_month" in value:
-        out["dayOfMonth"] = value["day_of_month"]
-    if "day_of_week" in value:
-        import capo_iot.types.day_of_week
-
-        out["dayOfWeek"] = capo_iot.types.day_of_week.serialize_json(
-            value["day_of_week"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScheduledAuditMetadata:
     out: ScheduledAuditMetadata = {}  # type: ignore[typeddict-item]
     if data.get("scheduledAuditName") is not None:

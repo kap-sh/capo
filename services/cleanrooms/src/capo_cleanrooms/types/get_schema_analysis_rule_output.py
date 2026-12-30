@@ -16,16 +16,6 @@ class GetSchemaAnalysisRuleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSchemaAnalysisRuleOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.analysis_rule
-
-    out["analysisRule"] = capo_cleanrooms.types.analysis_rule.serialize_json(
-        value["analysis_rule"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSchemaAnalysisRuleOutput:
     out: GetSchemaAnalysisRuleOutput = {}  # type: ignore[typeddict-item]
     if data.get("analysisRule") is not None:

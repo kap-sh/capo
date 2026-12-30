@@ -11,17 +11,6 @@ AssociatedClientDeviceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedClientDeviceList) -> list:
-    import capo_greengrassv2.types.associated_client_device
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_greengrassv2.types.associated_client_device.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AssociatedClientDeviceList:
     import capo_greengrassv2.types.associated_client_device
 

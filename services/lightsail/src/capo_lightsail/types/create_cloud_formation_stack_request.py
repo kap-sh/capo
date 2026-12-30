@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: CreateCloudFormationStackRequest) -> dict:
         value["instances"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateCloudFormationStackRequest:
-    out: CreateCloudFormationStackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instances") is not None:
-        import capo_lightsail.types.instance_entry_list
-
-        out["instances"] = (
-            capo_lightsail.types.instance_entry_list.deserialize_aws_json_1_1(
-                data["instances"]
-            )
-        )
-    else:
-        out["instances"] = []
-    return out

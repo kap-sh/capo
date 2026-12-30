@@ -57,30 +57,3 @@ def serialize_json(value: CreateDatastoreRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateDatastoreRequest:
-    out: CreateDatastoreRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datastoreName") is not None:
-        out["datastore_name"] = data["datastoreName"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("tags") is not None:
-        import capo_medical_imaging.types.tag_map
-
-        out["tags"] = capo_medical_imaging.types.tag_map.deserialize_json(data["tags"])
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("lambdaAuthorizerArn") is not None:
-        out["lambda_authorizer_arn"] = data["lambdaAuthorizerArn"]
-    if data.get("losslessStorageFormat") is not None:
-        import capo_medical_imaging.types.lossless_storage_format
-
-        out["lossless_storage_format"] = (
-            capo_medical_imaging.types.lossless_storage_format.deserialize_json(
-                data["losslessStorageFormat"]
-            )
-        )
-    return out

@@ -16,15 +16,6 @@ class GetServiceRoleForAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServiceRoleForAccountResponse) -> dict:
-    out: dict = {}
-    if "associated_at" in value:
-        out["AssociatedAt"] = value["associated_at"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetServiceRoleForAccountResponse:
     out: GetServiceRoleForAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssociatedAt") is not None:

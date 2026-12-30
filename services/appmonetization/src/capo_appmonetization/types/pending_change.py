@@ -20,20 +20,6 @@ class PendingChange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PendingChange) -> dict:
-    out: dict = {}
-    if "plan_id" in value:
-        out["planId"] = value["plan_id"]
-    if "plan_name" in value:
-        out["planName"] = value["plan_name"]
-    import capo_appmonetization.types.timestamp
-
-    out["effectiveAt"] = capo_appmonetization.types.timestamp.serialize_json(
-        value["effective_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PendingChange:
     out: PendingChange = {}  # type: ignore[typeddict-item]
     if data.get("planId") is not None:

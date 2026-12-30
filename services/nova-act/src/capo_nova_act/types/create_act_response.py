@@ -17,15 +17,6 @@ class CreateActResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateActResponse) -> dict:
-    out: dict = {}
-    out["actId"] = value["act_id"]
-    import capo_nova_act.types.act_status
-
-    out["status"] = capo_nova_act.types.act_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateActResponse:
     out: CreateActResponse = {}  # type: ignore[typeddict-item]
     if data.get("actId") is not None:

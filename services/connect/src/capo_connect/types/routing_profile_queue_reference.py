@@ -24,20 +24,3 @@ def serialize_json(value: RoutingProfileQueueReference) -> dict:
 
     out["Channel"] = capo_connect.types.channel.serialize_json(value["channel"])
     return out
-
-
-def deserialize_json(data: dict) -> RoutingProfileQueueReference:
-    out: RoutingProfileQueueReference = {}  # type: ignore[typeddict-item]
-    if data.get("QueueId") is not None:
-        out["queue_id"] = data["QueueId"]
-    else:
-        out["queue_id"] = ""
-    if data.get("Channel") is not None:
-        import capo_connect.types.channel
-
-        out["channel"] = capo_connect.types.channel.deserialize_json(data["Channel"])
-    else:
-        import typing
-
-        out["channel"] = typing.cast("capo_connect.types.channel.Channel", "")
-    return out

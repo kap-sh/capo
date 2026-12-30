@@ -22,20 +22,5 @@ def serialize_json(value: RouteMatrixHazardousCargoTypeList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> RouteMatrixHazardousCargoTypeList:
-    import capo_geo_routes.types.route_matrix_hazardous_cargo_type
-
-    out: RouteMatrixHazardousCargoTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_routes.types.route_matrix_hazardous_cargo_type.deserialize_json(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: RouteMatrixHazardousCargoTypeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

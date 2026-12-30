@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: GlobalInferenceGatewayMemberFilters) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> GlobalInferenceGatewayMemberFilters:
-    import capo_sagemaker.types.global_inference_gateway_member_filter
-
-    out: GlobalInferenceGatewayMemberFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_sagemaker.types.global_inference_gateway_member_filter.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

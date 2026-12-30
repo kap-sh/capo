@@ -13,15 +13,6 @@ PathToMapOfMethodSnapshot: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: PathToMapOfMethodSnapshot) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_api_gateway.types.map_of_method_snapshot
-
-        out[key] = capo_api_gateway.types.map_of_method_snapshot.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> PathToMapOfMethodSnapshot:
     out: PathToMapOfMethodSnapshot = {}
     for key, value in data.items():

@@ -11,15 +11,6 @@ EntityOwners: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityOwners) -> list:
-    import capo_datazone.types.owner_properties_output
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.owner_properties_output.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> EntityOwners:
     import capo_datazone.types.owner_properties_output
 

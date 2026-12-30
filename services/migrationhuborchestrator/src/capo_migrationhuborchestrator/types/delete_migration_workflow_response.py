@@ -23,17 +23,6 @@ class DeleteMigrationWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMigrationWorkflowResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteMigrationWorkflowResponse:
     out: DeleteMigrationWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

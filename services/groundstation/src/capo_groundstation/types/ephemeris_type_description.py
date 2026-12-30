@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_groundstation.errors import DeserializationError, SerializationError
+from capo_groundstation.errors import DeserializationError
 from capo_groundstation.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -32,39 +32,6 @@ EphemerisTypeDescription: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EphemerisTypeDescription) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"EphemerisTypeDescription: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "tle" in value:
-        import capo_groundstation.types.ephemeris_description
-
-        return {
-            "tle": capo_groundstation.types.ephemeris_description.serialize_json(
-                value["tle"]
-            )
-        }
-    elif "oem" in value:
-        import capo_groundstation.types.ephemeris_description
-
-        return {
-            "oem": capo_groundstation.types.ephemeris_description.serialize_json(
-                value["oem"]
-            )
-        }
-    elif "azEl" in value:
-        import capo_groundstation.types.ephemeris_description
-
-        return {
-            "azEl": capo_groundstation.types.ephemeris_description.serialize_json(
-                value["azEl"]
-            )
-        }
-    else:
-        raise SerializationError("EphemerisTypeDescription: no variant present")
-
-
 def deserialize_json(data: dict) -> EphemerisTypeDescription:
     if data.get("tle") is not None:
         import capo_groundstation.types.ephemeris_description

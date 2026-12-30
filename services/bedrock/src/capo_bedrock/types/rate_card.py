@@ -11,15 +11,6 @@ RateCard: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RateCard) -> list:
-    import capo_bedrock.types.dimensional_price_rate
-
-    out: list = []
-    for item in value:
-        out.append(capo_bedrock.types.dimensional_price_rate.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RateCard:
     import capo_bedrock.types.dimensional_price_rate
 

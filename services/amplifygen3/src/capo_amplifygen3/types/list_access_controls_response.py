@@ -19,20 +19,6 @@ class ListAccessControlsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccessControlsResponse) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.access_control_summary_list
-
-    out["AccessControls"] = (
-        capo_amplifygen3.types.access_control_summary_list.serialize_json(
-            value["access_controls"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAccessControlsResponse:
     out: ListAccessControlsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccessControls") is not None:

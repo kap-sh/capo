@@ -22,31 +22,6 @@ class Attack(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Attack) -> dict:
-    out: dict = {}
-    if "tactic" in value:
-        import capo_guardduty.types.threat_reference
-
-        out["tactic"] = capo_guardduty.types.threat_reference.serialize_json(
-            value["tactic"]
-        )
-    if "technique" in value:
-        import capo_guardduty.types.threat_reference
-
-        out["technique"] = capo_guardduty.types.threat_reference.serialize_json(
-            value["technique"]
-        )
-    if "findings" in value:
-        import capo_guardduty.types.finding_references
-
-        out["findings"] = capo_guardduty.types.finding_references.serialize_json(
-            value["findings"]
-        )
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> Attack:
     out: Attack = {}  # type: ignore[typeddict-item]
     if data.get("tactic") is not None:

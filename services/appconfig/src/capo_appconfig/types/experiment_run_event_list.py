@@ -11,15 +11,6 @@ ExperimentRunEventList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentRunEventList) -> list:
-    import capo_appconfig.types.experiment_run_event
-
-    out: list = []
-    for item in value:
-        out.append(capo_appconfig.types.experiment_run_event.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ExperimentRunEventList:
     import capo_appconfig.types.experiment_run_event
 

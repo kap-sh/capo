@@ -17,20 +17,6 @@ class ListSseConnectTransitGatewayAttachmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSseConnectTransitGatewayAttachmentsResponse) -> dict:
-    out: dict = {}
-    import capo_networkmanager.types.sse_connect_transit_gateway_attachment_list
-
-    out["SseConnectTransitGatewayAttachments"] = (
-        capo_networkmanager.types.sse_connect_transit_gateway_attachment_list.serialize_json(
-            value["sse_connect_transit_gateway_attachments"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSseConnectTransitGatewayAttachmentsResponse:
     out: ListSseConnectTransitGatewayAttachmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SseConnectTransitGatewayAttachments") is not None:

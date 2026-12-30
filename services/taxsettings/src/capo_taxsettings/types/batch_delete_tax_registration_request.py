@@ -22,16 +22,3 @@ def serialize_json(value: BatchDeleteTaxRegistrationRequest) -> dict:
         value["account_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteTaxRegistrationRequest:
-    out: BatchDeleteTaxRegistrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountIds") is not None:
-        import capo_taxsettings.types.account_ids
-
-        out["account_ids"] = capo_taxsettings.types.account_ids.deserialize_json(
-            data["accountIds"]
-        )
-    else:
-        out["account_ids"] = []
-    return out

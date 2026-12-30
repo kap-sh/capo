@@ -81,51 +81,6 @@ def serialize_json(value: UpdateBackendAuthUserPoolConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateBackendAuthUserPoolConfig:
-    out: UpdateBackendAuthUserPoolConfig = {}  # type: ignore[typeddict-item]
-    if data.get("forgotPassword") is not None:
-        import capo_amplifybackend.types.update_backend_auth_forgot_password_config
-
-        out["forgot_password"] = (
-            capo_amplifybackend.types.update_backend_auth_forgot_password_config.deserialize_json(
-                data["forgotPassword"]
-            )
-        )
-    if data.get("mfa") is not None:
-        import capo_amplifybackend.types.update_backend_auth_mfa_config
-
-        out["mfa"] = (
-            capo_amplifybackend.types.update_backend_auth_mfa_config.deserialize_json(
-                data["mfa"]
-            )
-        )
-    if data.get("oAuth") is not None:
-        import capo_amplifybackend.types.update_backend_auth_o_auth_config
-
-        out["o_auth"] = (
-            capo_amplifybackend.types.update_backend_auth_o_auth_config.deserialize_json(
-                data["oAuth"]
-            )
-        )
-    if data.get("passwordPolicy") is not None:
-        import capo_amplifybackend.types.update_backend_auth_password_policy_config
-
-        out["password_policy"] = (
-            capo_amplifybackend.types.update_backend_auth_password_policy_config.deserialize_json(
-                data["passwordPolicy"]
-            )
-        )
-    if data.get("verificationMessage") is not None:
-        import capo_amplifybackend.types.update_backend_auth_verification_message_config
-
-        out["verification_message"] = (
-            capo_amplifybackend.types.update_backend_auth_verification_message_config.deserialize_json(
-                data["verificationMessage"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateBackendAuthUserPoolConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "forgot_password" in value:

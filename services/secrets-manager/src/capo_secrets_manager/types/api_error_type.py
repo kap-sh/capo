@@ -20,17 +20,6 @@ class APIErrorType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: APIErrorType) -> dict:
-    out: dict = {}
-    if "secret_id" in value:
-        out["SecretId"] = value["secret_id"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> APIErrorType:
     out: APIErrorType = {}  # type: ignore[typeddict-item]
     if data.get("SecretId") is not None:

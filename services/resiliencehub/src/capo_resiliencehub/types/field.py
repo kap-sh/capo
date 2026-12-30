@@ -31,20 +31,3 @@ def serialize_json(value: Field) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> Field:
-    out: Field = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("aggregation") is not None:
-        import capo_resiliencehub.types.field_aggregation_type
-
-        out["aggregation"] = (
-            capo_resiliencehub.types.field_aggregation_type.deserialize_json(
-                data["aggregation"]
-            )
-        )
-    return out

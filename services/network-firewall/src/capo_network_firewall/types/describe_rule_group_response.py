@@ -34,43 +34,6 @@ class DescribeRuleGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRuleGroupResponse) -> dict:
-    out: dict = {}
-    out["UpdateToken"] = value["update_token"]
-    if "rule_group" in value:
-        import capo_network_firewall.types.rule_group
-
-        out["RuleGroup"] = (
-            capo_network_firewall.types.rule_group.serialize_aws_json_1_0(
-                value["rule_group"]
-            )
-        )
-    if "firewall_rule_group" in value:
-        import capo_network_firewall.types.firewall_rule_group
-
-        out["FirewallRuleGroup"] = (
-            capo_network_firewall.types.firewall_rule_group.serialize_aws_json_1_0(
-                value["firewall_rule_group"]
-            )
-        )
-    if "ips_rule_group" in value:
-        import capo_network_firewall.types.ips_rule_group
-
-        out["IpsRuleGroup"] = (
-            capo_network_firewall.types.ips_rule_group.serialize_aws_json_1_0(
-                value["ips_rule_group"]
-            )
-        )
-    import capo_network_firewall.types.rule_group_response
-
-    out["RuleGroupResponse"] = (
-        capo_network_firewall.types.rule_group_response.serialize_aws_json_1_0(
-            value["rule_group_response"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupResponse:
     out: DescribeRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
@@ -117,39 +80,6 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeRuleGroupResponse) -> dict:
-    out: dict = {}
-    out["UpdateToken"] = value["update_token"]
-    if "rule_group" in value:
-        import capo_network_firewall.types.rule_group
-
-        out["RuleGroup"] = capo_network_firewall.types.rule_group.serialize_cbor(
-            value["rule_group"]
-        )
-    if "firewall_rule_group" in value:
-        import capo_network_firewall.types.firewall_rule_group
-
-        out["FirewallRuleGroup"] = (
-            capo_network_firewall.types.firewall_rule_group.serialize_cbor(
-                value["firewall_rule_group"]
-            )
-        )
-    if "ips_rule_group" in value:
-        import capo_network_firewall.types.ips_rule_group
-
-        out["IpsRuleGroup"] = capo_network_firewall.types.ips_rule_group.serialize_cbor(
-            value["ips_rule_group"]
-        )
-    import capo_network_firewall.types.rule_group_response
-
-    out["RuleGroupResponse"] = (
-        capo_network_firewall.types.rule_group_response.serialize_cbor(
-            value["rule_group_response"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeRuleGroupResponse:
     out: DescribeRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:

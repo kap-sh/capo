@@ -24,18 +24,6 @@ class DnsRuleGroupLimitExceededViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DnsRuleGroupLimitExceededViolation) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "violation_target_description" in value:
-        out["ViolationTargetDescription"] = value["violation_target_description"]
-    out["NumberOfRuleGroupsAlreadyAssociated"] = value.get(
-        "number_of_rule_groups_already_associated", 0
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DnsRuleGroupLimitExceededViolation:
     out: DnsRuleGroupLimitExceededViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
@@ -52,18 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> DnsRuleGroupLimitExceededViolation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DnsRuleGroupLimitExceededViolation) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "violation_target_description" in value:
-        out["ViolationTargetDescription"] = value["violation_target_description"]
-    out["NumberOfRuleGroupsAlreadyAssociated"] = value.get(
-        "number_of_rule_groups_already_associated", 0
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DnsRuleGroupLimitExceededViolation:
     out: DnsRuleGroupLimitExceededViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:

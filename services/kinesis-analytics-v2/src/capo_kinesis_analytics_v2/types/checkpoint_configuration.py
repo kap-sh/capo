@@ -47,28 +47,3 @@ def serialize_aws_json_1_1(value: CheckpointConfiguration) -> dict:
     if "min_pause_between_checkpoints" in value:
         out["MinPauseBetweenCheckpoints"] = value["min_pause_between_checkpoints"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CheckpointConfiguration:
-    out: CheckpointConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationType") is not None:
-        import capo_kinesis_analytics_v2.types.configuration_type
-
-        out["configuration_type"] = (
-            capo_kinesis_analytics_v2.types.configuration_type.deserialize_aws_json_1_1(
-                data["ConfigurationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["configuration_type"] = typing.cast(
-            "capo_kinesis_analytics_v2.types.configuration_type.ConfigurationType", ""
-        )
-    if data.get("CheckpointingEnabled") is not None:
-        out["checkpointing_enabled"] = data["CheckpointingEnabled"]
-    if data.get("CheckpointInterval") is not None:
-        out["checkpoint_interval"] = data["CheckpointInterval"]
-    if data.get("MinPauseBetweenCheckpoints") is not None:
-        out["min_pause_between_checkpoints"] = data["MinPauseBetweenCheckpoints"]
-    return out

@@ -47,56 +47,6 @@ class GetAdvancedPromptOptimizationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAdvancedPromptOptimizationJobResponse) -> dict:
-    out: dict = {}
-    out["jobArn"] = value["job_arn"]
-    out["jobName"] = value["job_name"]
-    if "job_description" in value:
-        out["jobDescription"] = value["job_description"]
-    import capo_bedrock.types.advanced_prompt_optimization_job_status
-
-    out["jobStatus"] = (
-        capo_bedrock.types.advanced_prompt_optimization_job_status.serialize_json(
-            value["job_status"]
-        )
-    )
-    import capo_bedrock.types.advanced_prompt_optimization_input_config
-
-    out["inputConfig"] = (
-        capo_bedrock.types.advanced_prompt_optimization_input_config.serialize_json(
-            value["input_config"]
-        )
-    )
-    import capo_bedrock.types.advanced_prompt_optimization_output_config
-
-    out["outputConfig"] = (
-        capo_bedrock.types.advanced_prompt_optimization_output_config.serialize_json(
-            value["output_config"]
-        )
-    )
-    if "encryption_key_arn" in value:
-        out["encryptionKeyArn"] = value["encryption_key_arn"]
-    import capo_bedrock.types.timestamp
-
-    out["creationTime"] = capo_bedrock.types.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    if "last_modified_time" in value:
-        import capo_bedrock.types.timestamp
-
-        out["lastModifiedTime"] = capo_bedrock.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    import capo_bedrock.types.model_configurations
-
-    out["modelConfigurations"] = capo_bedrock.types.model_configurations.serialize_json(
-        value["model_configurations"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAdvancedPromptOptimizationJobResponse:
     out: GetAdvancedPromptOptimizationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:

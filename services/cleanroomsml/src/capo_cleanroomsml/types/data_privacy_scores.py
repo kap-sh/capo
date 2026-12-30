@@ -14,18 +14,6 @@ class DataPrivacyScores(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataPrivacyScores) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml.types.membership_inference_attack_score_list
-
-    out["membershipInferenceAttackScores"] = (
-        capo_cleanroomsml.types.membership_inference_attack_score_list.serialize_json(
-            value["membership_inference_attack_scores"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DataPrivacyScores:
     out: DataPrivacyScores = {}  # type: ignore[typeddict-item]
     if data.get("membershipInferenceAttackScores") is not None:

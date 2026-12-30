@@ -9,9 +9,5 @@ LayerAvailability: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LayerAvailability) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> LayerAvailability:
     return cast(LayerAvailability, data)

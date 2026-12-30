@@ -45,30 +45,3 @@ def serialize_aws_json_1_1(value: ListClustersInput) -> dict:
     if "marker" in value:
         out["Marker"] = value["marker"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListClustersInput:
-    out: ListClustersInput = {}  # type: ignore[typeddict-item]
-    if data.get("CreatedAfter") is not None:
-        import capo_emr.types.date
-
-        out["created_after"] = capo_emr.types.date.deserialize_aws_json_1_1(
-            data["CreatedAfter"]
-        )
-    if data.get("CreatedBefore") is not None:
-        import capo_emr.types.date
-
-        out["created_before"] = capo_emr.types.date.deserialize_aws_json_1_1(
-            data["CreatedBefore"]
-        )
-    if data.get("ClusterStates") is not None:
-        import capo_emr.types.cluster_state_list
-
-        out["cluster_states"] = (
-            capo_emr.types.cluster_state_list.deserialize_aws_json_1_1(
-                data["ClusterStates"]
-            )
-        )
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out

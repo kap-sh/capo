@@ -55,31 +55,6 @@ def serialize_json(value: CreateAgentRuntimeEndpointRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateAgentRuntimeEndpointRequest:
-    out: CreateAgentRuntimeEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentRuntimeId") is not None:
-        out["agent_runtime_id"] = data["agentRuntimeId"]
-    else:
-        out["agent_runtime_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("agentRuntimeVersion") is not None:
-        out["agent_runtime_version"] = data["agentRuntimeVersion"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_bedrock_agentcore_control.types.tags_map
-
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateAgentRuntimeEndpointRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

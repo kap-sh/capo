@@ -41,20 +41,3 @@ def serialize_aws_json_1_1(value: UploadEntityDefinitionsRequest) -> dict:
     if "deprecate_existing_entities" in value:
         out["deprecateExistingEntities"] = value["deprecate_existing_entities"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UploadEntityDefinitionsRequest:
-    out: UploadEntityDefinitionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("document") is not None:
-        import capo_iotthingsgraph.types.definition_document
-
-        out["document"] = (
-            capo_iotthingsgraph.types.definition_document.deserialize_aws_json_1_1(
-                data["document"]
-            )
-        )
-    if data.get("syncWithPublicNamespace") is not None:
-        out["sync_with_public_namespace"] = data["syncWithPublicNamespace"]
-    if data.get("deprecateExistingEntities") is not None:
-        out["deprecate_existing_entities"] = data["deprecateExistingEntities"]
-    return out

@@ -45,48 +45,6 @@ class EmailApproverOutcome(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EmailApproverOutcome) -> dict:
-    out: dict = {}
-    if "note" in value:
-        out["note"] = value["note"]
-    import capo_marketplace_agreement.types.approver_outcome_status
-
-    out["status"] = (
-        capo_marketplace_agreement.types.approver_outcome_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    import capo_marketplace_agreement.types.timestamp
-
-    out["updatedAt"] = (
-        capo_marketplace_agreement.types.timestamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    )
-    if "approver_outcome_id" in value:
-        out["approverOutcomeId"] = value["approver_outcome_id"]
-    out["emailAddress"] = value["email_address"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "purchase_orders" in value:
-        import capo_marketplace_agreement.types.agreement_approval_purchase_orders
-
-        out["purchaseOrders"] = (
-            capo_marketplace_agreement.types.agreement_approval_purchase_orders.serialize_aws_json_1_0(
-                value["purchase_orders"]
-            )
-        )
-    if "overridden_by" in value:
-        import capo_marketplace_agreement.types.caller_identity
-
-        out["overriddenBy"] = (
-            capo_marketplace_agreement.types.caller_identity.serialize_aws_json_1_0(
-                value["overridden_by"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EmailApproverOutcome:
     out: EmailApproverOutcome = {}  # type: ignore[typeddict-item]
     if data.get("note") is not None:
@@ -146,46 +104,6 @@ def deserialize_aws_json_1_0(data: dict) -> EmailApproverOutcome:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EmailApproverOutcome) -> dict:
-    out: dict = {}
-    if "note" in value:
-        out["note"] = value["note"]
-    import capo_marketplace_agreement.types.approver_outcome_status
-
-    out["status"] = (
-        capo_marketplace_agreement.types.approver_outcome_status.serialize_cbor(
-            value["status"]
-        )
-    )
-    import capo_marketplace_agreement.types.timestamp
-
-    out["updatedAt"] = capo_marketplace_agreement.types.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    if "approver_outcome_id" in value:
-        out["approverOutcomeId"] = value["approver_outcome_id"]
-    out["emailAddress"] = value["email_address"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "purchase_orders" in value:
-        import capo_marketplace_agreement.types.agreement_approval_purchase_orders
-
-        out["purchaseOrders"] = (
-            capo_marketplace_agreement.types.agreement_approval_purchase_orders.serialize_cbor(
-                value["purchase_orders"]
-            )
-        )
-    if "overridden_by" in value:
-        import capo_marketplace_agreement.types.caller_identity
-
-        out["overriddenBy"] = (
-            capo_marketplace_agreement.types.caller_identity.serialize_cbor(
-                value["overridden_by"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EmailApproverOutcome:
     out: EmailApproverOutcome = {}  # type: ignore[typeddict-item]
     if data.get("note") is not None:

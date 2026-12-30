@@ -14,13 +14,6 @@ class ClusterServiceConnectDefaults(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterServiceConnectDefaults) -> dict:
-    out: dict = {}
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterServiceConnectDefaults:
     out: ClusterServiceConnectDefaults = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:

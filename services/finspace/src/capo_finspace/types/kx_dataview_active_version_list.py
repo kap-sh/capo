@@ -11,15 +11,6 @@ KxDataviewActiveVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxDataviewActiveVersionList) -> list:
-    import capo_finspace.types.kx_dataview_active_version
-
-    out: list = []
-    for item in value:
-        out.append(capo_finspace.types.kx_dataview_active_version.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> KxDataviewActiveVersionList:
     import capo_finspace.types.kx_dataview_active_version
 

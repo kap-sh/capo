@@ -21,15 +21,6 @@ class ProvisioningArtifactOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisioningArtifactOutput) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["Key"] = value["key"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactOutput:
     out: ProvisioningArtifactOutput = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
@@ -40,15 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProvisioningArtifactOutput) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["Key"] = value["key"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProvisioningArtifactOutput:
     out: ProvisioningArtifactOutput = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

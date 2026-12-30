@@ -11,17 +11,6 @@ ScheduledWindowExecutionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScheduledWindowExecutionList) -> list:
-    import capo_ssm.types.scheduled_window_execution
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_ssm.types.scheduled_window_execution.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ScheduledWindowExecutionList:
     import capo_ssm.types.scheduled_window_execution
 

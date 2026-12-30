@@ -24,22 +24,3 @@ class DescribeComputationModelExecutionSummaryRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeComputationModelExecutionSummaryRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeComputationModelExecutionSummaryRequest:
-    out: DescribeComputationModelExecutionSummaryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("computationModelId") is not None:
-        out["computation_model_id"] = data["computationModelId"]
-    else:
-        out["computation_model_id"] = ""
-    if data.get("resolveToResourceType") is not None:
-        import capo_iotsitewise.types.resolve_to_resource_type
-
-        out["resolve_to_resource_type"] = (
-            capo_iotsitewise.types.resolve_to_resource_type.deserialize_json(
-                data["resolveToResourceType"]
-            )
-        )
-    if data.get("resolveToResourceId") is not None:
-        out["resolve_to_resource_id"] = data["resolveToResourceId"]
-    return out

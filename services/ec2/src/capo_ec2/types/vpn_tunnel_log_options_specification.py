@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.cloud_watch_log_options_specification
 
@@ -28,17 +26,3 @@ def serialize_ec2_query(
         capo_ec2.types.cloud_watch_log_options_specification.serialize_ec2_query(
             value["cloud_watch_log_options"], pairs, f"{key_prefix}CloudWatchLogOptions"
         )
-
-
-def deserialize_ec2_query(el: Element) -> VpnTunnelLogOptionsSpecification:
-    out: VpnTunnelLogOptionsSpecification = {}  # type: ignore[typeddict-item]
-    child_cloud_watch_log_options = el.find("CloudWatchLogOptions")
-    if child_cloud_watch_log_options is not None:
-        import capo_ec2.types.cloud_watch_log_options_specification
-
-        out["cloud_watch_log_options"] = (
-            capo_ec2.types.cloud_watch_log_options_specification.deserialize_ec2_query(
-                child_cloud_watch_log_options
-            )
-        )
-    return out

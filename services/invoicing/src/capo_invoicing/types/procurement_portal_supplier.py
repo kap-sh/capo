@@ -27,24 +27,6 @@ class ProcurementPortalSupplier(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProcurementPortalSupplier) -> dict:
-    out: dict = {}
-    out["SupplierIdentifier"] = value["supplier_identifier"]
-    if "seller_of_record" in value:
-        out["SellerOfRecord"] = value["seller_of_record"]
-    if "country_code" in value:
-        out["CountryCode"] = value["country_code"]
-    if "environment" in value:
-        import capo_invoicing.types.procurement_portal_env
-
-        out["Environment"] = (
-            capo_invoicing.types.procurement_portal_env.serialize_aws_json_1_0(
-                value["environment"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalSupplier:
     out: ProcurementPortalSupplier = {}  # type: ignore[typeddict-item]
     if data.get("SupplierIdentifier") is not None:

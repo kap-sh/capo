@@ -14,17 +14,6 @@ class GetProposalOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProposalOutput) -> dict:
-    out: dict = {}
-    if "proposal" in value:
-        import capo_managedblockchain.types.proposal
-
-        out["Proposal"] = capo_managedblockchain.types.proposal.serialize_json(
-            value["proposal"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetProposalOutput:
     out: GetProposalOutput = {}  # type: ignore[typeddict-item]
     if data.get("Proposal") is not None:

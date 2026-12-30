@@ -24,18 +24,3 @@ def serialize_json(input_to_serialize: FormatConfig) -> dict:
             )
         ] = value
     return out
-
-
-def deserialize_json(data: dict) -> FormatConfig:
-    out: FormatConfig = {}
-    for key, value in data.items():
-        import capo_kinesis_video_archived_media.types.format_config_key
-
-        if value is None:
-            continue
-        out[
-            capo_kinesis_video_archived_media.types.format_config_key.deserialize_json(
-                key
-            )
-        ] = value
-    return out

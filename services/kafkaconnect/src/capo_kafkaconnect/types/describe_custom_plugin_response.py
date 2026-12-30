@@ -38,43 +38,6 @@ class DescribeCustomPluginResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeCustomPluginResponse) -> dict:
-    out: dict = {}
-    if "creation_time" in value:
-        import capo_kafkaconnect.types.__timestamp_iso8601
-
-        out["creationTime"] = (
-            capo_kafkaconnect.types.__timestamp_iso8601.serialize_json(
-                value["creation_time"]
-            )
-        )
-    if "custom_plugin_arn" in value:
-        out["customPluginArn"] = value["custom_plugin_arn"]
-    if "custom_plugin_state" in value:
-        out["customPluginState"] = value["custom_plugin_state"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "latest_revision" in value:
-        import capo_kafkaconnect.types.custom_plugin_revision_summary
-
-        out["latestRevision"] = (
-            capo_kafkaconnect.types.custom_plugin_revision_summary.serialize_json(
-                value["latest_revision"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "state_description" in value:
-        import capo_kafkaconnect.types.state_description
-
-        out["stateDescription"] = (
-            capo_kafkaconnect.types.state_description.serialize_json(
-                value["state_description"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeCustomPluginResponse:
     out: DescribeCustomPluginResponse = {}  # type: ignore[typeddict-item]
     if data.get("creationTime") is not None:

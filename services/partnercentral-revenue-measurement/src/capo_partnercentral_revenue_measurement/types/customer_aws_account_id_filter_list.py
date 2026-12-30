@@ -15,9 +15,5 @@ def serialize_cbor(value: CustomerAwsAccountIdFilterList) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> CustomerAwsAccountIdFilterList:
-    return [item for item in data if item is not None]
-
-
 def redact_sensitive(value: CustomerAwsAccountIdFilterList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

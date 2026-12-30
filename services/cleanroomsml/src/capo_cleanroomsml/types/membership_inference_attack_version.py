@@ -6,9 +6,5 @@ MembershipInferenceAttackVersion: TypeAlias = Literal["DISTANCE_TO_CLOSEST_RECOR
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipInferenceAttackVersion) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MembershipInferenceAttackVersion:
     return cast(MembershipInferenceAttackVersion, data)

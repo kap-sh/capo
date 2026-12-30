@@ -42,25 +42,6 @@ class WorkflowStepExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowStepExecution) -> dict:
-    out: dict = {}
-    if "step_execution_id" in value:
-        out["stepExecutionId"] = value["step_execution_id"]
-    if "image_build_version_arn" in value:
-        out["imageBuildVersionArn"] = value["image_build_version_arn"]
-    if "workflow_execution_id" in value:
-        out["workflowExecutionId"] = value["workflow_execution_id"]
-    if "workflow_build_version_arn" in value:
-        out["workflowBuildVersionArn"] = value["workflow_build_version_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "action" in value:
-        out["action"] = value["action"]
-    if "start_time" in value:
-        out["startTime"] = value["start_time"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkflowStepExecution:
     out: WorkflowStepExecution = {}  # type: ignore[typeddict-item]
     if data.get("stepExecutionId") is not None:

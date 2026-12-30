@@ -17,18 +17,6 @@ class ListMicrovmImagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMicrovmImagesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_lambda_microvms.types.microvm_image_summaries
-
-    out["items"] = capo_lambda_microvms.types.microvm_image_summaries.serialize_json(
-        value["items"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListMicrovmImagesResponse:
     out: ListMicrovmImagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

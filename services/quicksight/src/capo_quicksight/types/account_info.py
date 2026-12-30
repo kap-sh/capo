@@ -25,25 +25,6 @@ class AccountInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountInfo) -> dict:
-    out: dict = {}
-    if "account_name" in value:
-        out["AccountName"] = value["account_name"]
-    if "edition" in value:
-        import capo_quicksight.types.edition
-
-        out["Edition"] = capo_quicksight.types.edition.serialize_json(value["edition"])
-    if "notification_email" in value:
-        out["NotificationEmail"] = value["notification_email"]
-    if "authentication_type" in value:
-        out["AuthenticationType"] = value["authentication_type"]
-    if "account_subscription_status" in value:
-        out["AccountSubscriptionStatus"] = value["account_subscription_status"]
-    if "iam_identity_center_instance_arn" in value:
-        out["IAMIdentityCenterInstanceArn"] = value["iam_identity_center_instance_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccountInfo:
     out: AccountInfo = {}  # type: ignore[typeddict-item]
     if data.get("AccountName") is not None:

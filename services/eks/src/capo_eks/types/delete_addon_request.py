@@ -23,18 +23,3 @@ class DeleteAddonRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAddonRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAddonRequest:
-    out: DeleteAddonRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("addonName") is not None:
-        out["addon_name"] = data["addonName"]
-    else:
-        out["addon_name"] = ""
-    if data.get("preserve") is not None:
-        out["preserve"] = data["preserve"]
-    return out

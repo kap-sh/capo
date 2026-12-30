@@ -11,15 +11,6 @@ ChangeProgressStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChangeProgressStatusList) -> list:
-    import capo_osis.types.change_progress_status
-
-    out: list = []
-    for item in value:
-        out.append(capo_osis.types.change_progress_status.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ChangeProgressStatusList:
     import capo_osis.types.change_progress_status
 

@@ -20,16 +20,6 @@ class CreateOutboundExternalLinkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOutboundExternalLinkResponse) -> dict:
-    out: dict = {}
-    out["gatewayId"] = value["gateway_id"]
-    out["linkId"] = value["link_id"]
-    import capo_rtbfabric.types.link_status
-
-    out["status"] = capo_rtbfabric.types.link_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateOutboundExternalLinkResponse:
     out: CreateOutboundExternalLinkResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:

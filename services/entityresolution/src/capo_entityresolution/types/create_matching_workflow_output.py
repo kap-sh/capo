@@ -46,45 +46,6 @@ class CreateMatchingWorkflowOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMatchingWorkflowOutput) -> dict:
-    out: dict = {}
-    out["workflowName"] = value["workflow_name"]
-    out["workflowArn"] = value["workflow_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_entityresolution.types.input_source_config
-
-    out["inputSourceConfig"] = (
-        capo_entityresolution.types.input_source_config.serialize_json(
-            value["input_source_config"]
-        )
-    )
-    import capo_entityresolution.types.output_source_config
-
-    out["outputSourceConfig"] = (
-        capo_entityresolution.types.output_source_config.serialize_json(
-            value["output_source_config"]
-        )
-    )
-    import capo_entityresolution.types.resolution_techniques
-
-    out["resolutionTechniques"] = (
-        capo_entityresolution.types.resolution_techniques.serialize_json(
-            value["resolution_techniques"]
-        )
-    )
-    if "incremental_run_config" in value:
-        import capo_entityresolution.types.incremental_run_config
-
-        out["incrementalRunConfig"] = (
-            capo_entityresolution.types.incremental_run_config.serialize_json(
-                value["incremental_run_config"]
-            )
-        )
-    out["roleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMatchingWorkflowOutput:
     out: CreateMatchingWorkflowOutput = {}  # type: ignore[typeddict-item]
     if data.get("workflowName") is not None:

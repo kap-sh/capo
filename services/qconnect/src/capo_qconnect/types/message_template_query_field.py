@@ -41,30 +41,3 @@ def serialize_json(value: MessageTemplateQueryField) -> dict:
     if "priority" in value:
         out["priority"] = value["priority"]
     return out
-
-
-def deserialize_json(data: dict) -> MessageTemplateQueryField:
-    out: MessageTemplateQueryField = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("values") is not None:
-        import capo_qconnect.types.message_template_query_value_list
-
-        out["values"] = (
-            capo_qconnect.types.message_template_query_value_list.deserialize_json(
-                data["values"]
-            )
-        )
-    else:
-        out["values"] = []
-    if data.get("operator") is not None:
-        out["operator"] = data["operator"]
-    else:
-        out["operator"] = ""
-    if data.get("allowFuzziness") is not None:
-        out["allow_fuzziness"] = data["allowFuzziness"]
-    if data.get("priority") is not None:
-        out["priority"] = data["priority"]
-    return out

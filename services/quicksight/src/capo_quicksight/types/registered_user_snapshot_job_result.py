@@ -16,19 +16,6 @@ class RegisteredUserSnapshotJobResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredUserSnapshotJobResult) -> dict:
-    out: dict = {}
-    if "file_groups" in value:
-        import capo_quicksight.types.snapshot_job_result_file_group_list
-
-        out["FileGroups"] = (
-            capo_quicksight.types.snapshot_job_result_file_group_list.serialize_json(
-                value["file_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RegisteredUserSnapshotJobResult:
     out: RegisteredUserSnapshotJobResult = {}  # type: ignore[typeddict-item]
     if data.get("FileGroups") is not None:

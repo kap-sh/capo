@@ -48,26 +48,3 @@ def serialize_aws_json_1_1(value: CreateVolumeFromBackupRequest) -> dict:
 
         out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateVolumeFromBackupRequest:
-    out: CreateVolumeFromBackupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BackupId") is not None:
-        out["backup_id"] = data["BackupId"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("OntapConfiguration") is not None:
-        import capo_fsx.types.create_ontap_volume_configuration
-
-        out["ontap_configuration"] = (
-            capo_fsx.types.create_ontap_volume_configuration.deserialize_aws_json_1_1(
-                data["OntapConfiguration"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_fsx.types.tags
-
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    return out

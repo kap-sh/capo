@@ -32,27 +32,6 @@ class ConfigurationProfileSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationProfileSummary) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "location_uri" in value:
-        out["LocationUri"] = value["location_uri"]
-    if "validator_types" in value:
-        import capo_appconfig.types.validator_type_list
-
-        out["ValidatorTypes"] = capo_appconfig.types.validator_type_list.serialize_json(
-            value["validator_types"]
-        )
-    if "type" in value:
-        out["Type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationProfileSummary:
     out: ConfigurationProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

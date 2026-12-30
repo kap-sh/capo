@@ -32,28 +32,6 @@ class AgentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSummary) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["AgentId"] = value["agent_id"]
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_quicksight.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_quicksight.types._prelude.timestamp
-
-    out["UpdatedAt"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "icon_id" in value:
-        out["IconId"] = value["icon_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> AgentSummary:
     out: AgentSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

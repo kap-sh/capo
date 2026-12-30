@@ -48,51 +48,6 @@ class Pipeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Pipeline) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "input_bucket" in value:
-        out["InputBucket"] = value["input_bucket"]
-    if "output_bucket" in value:
-        out["OutputBucket"] = value["output_bucket"]
-    if "role" in value:
-        out["Role"] = value["role"]
-    if "aws_kms_key_arn" in value:
-        out["AwsKmsKeyArn"] = value["aws_kms_key_arn"]
-    if "notifications" in value:
-        import capo_elastic_transcoder.types.notifications
-
-        out["Notifications"] = (
-            capo_elastic_transcoder.types.notifications.serialize_json(
-                value["notifications"]
-            )
-        )
-    if "content_config" in value:
-        import capo_elastic_transcoder.types.pipeline_output_config
-
-        out["ContentConfig"] = (
-            capo_elastic_transcoder.types.pipeline_output_config.serialize_json(
-                value["content_config"]
-            )
-        )
-    if "thumbnail_config" in value:
-        import capo_elastic_transcoder.types.pipeline_output_config
-
-        out["ThumbnailConfig"] = (
-            capo_elastic_transcoder.types.pipeline_output_config.serialize_json(
-                value["thumbnail_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Pipeline:
     out: Pipeline = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

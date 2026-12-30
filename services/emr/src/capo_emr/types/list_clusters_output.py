@@ -17,19 +17,6 @@ class ListClustersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListClustersOutput) -> dict:
-    out: dict = {}
-    if "clusters" in value:
-        import capo_emr.types.cluster_summary_list
-
-        out["Clusters"] = capo_emr.types.cluster_summary_list.serialize_aws_json_1_1(
-            value["clusters"]
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListClustersOutput:
     out: ListClustersOutput = {}  # type: ignore[typeddict-item]
     if data.get("Clusters") is not None:

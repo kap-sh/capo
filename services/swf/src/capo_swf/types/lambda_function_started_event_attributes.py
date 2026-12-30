@@ -14,12 +14,6 @@ class LambdaFunctionStartedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LambdaFunctionStartedEventAttributes) -> dict:
-    out: dict = {}
-    out["scheduledEventId"] = value.get("scheduled_event_id", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionStartedEventAttributes:
     out: LambdaFunctionStartedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("scheduledEventId") is not None:

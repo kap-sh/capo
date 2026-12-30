@@ -38,34 +38,6 @@ class DescribeChangeSetHooksOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeChangeSetHooksOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "change_set_id" in value:
-        pairs.append((f"{key_prefix}ChangeSetId", str(value["change_set_id"])))
-    if "change_set_name" in value:
-        pairs.append((f"{key_prefix}ChangeSetName", str(value["change_set_name"])))
-    if "hooks" in value:
-        import capo_cloudformation.types.change_set_hooks
-
-        capo_cloudformation.types.change_set_hooks.serialize_query(
-            value["hooks"], pairs, f"{key_prefix}Hooks"
-        )
-    if "status" in value:
-        import capo_cloudformation.types.change_set_hooks_status
-
-        capo_cloudformation.types.change_set_hooks_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "stack_id" in value:
-        pairs.append((f"{key_prefix}StackId", str(value["stack_id"])))
-    if "stack_name" in value:
-        pairs.append((f"{key_prefix}StackName", str(value["stack_name"])))
-
-
 def deserialize_query(el: Element) -> DescribeChangeSetHooksOutput:
     out: DescribeChangeSetHooksOutput = {}  # type: ignore[typeddict-item]
     child_change_set_id = el.find("ChangeSetId")

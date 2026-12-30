@@ -32,33 +32,6 @@ class RoutingRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingRule) -> dict:
-    out: dict = {}
-    if "actions" in value:
-        import capo_apigatewayv2.types.__list_of_routing_rule_action
-
-        out["actions"] = (
-            capo_apigatewayv2.types.__list_of_routing_rule_action.serialize_json(
-                value["actions"]
-            )
-        )
-    if "conditions" in value:
-        import capo_apigatewayv2.types.__list_of_routing_rule_condition
-
-        out["conditions"] = (
-            capo_apigatewayv2.types.__list_of_routing_rule_condition.serialize_json(
-                value["conditions"]
-            )
-        )
-    if "priority" in value:
-        out["priority"] = value["priority"]
-    if "routing_rule_arn" in value:
-        out["routingRuleArn"] = value["routing_rule_arn"]
-    if "routing_rule_id" in value:
-        out["routingRuleId"] = value["routing_rule_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RoutingRule:
     out: RoutingRule = {}  # type: ignore[typeddict-item]
     if data.get("actions") is not None:

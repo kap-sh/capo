@@ -36,24 +36,3 @@ def serialize_aws_json_1_1(value: CreateBucketRequest) -> dict:
     if "enable_object_versioning" in value:
         out["enableObjectVersioning"] = value["enable_object_versioning"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateBucketRequest:
-    out: CreateBucketRequest = {}  # type: ignore[typeddict-item]
-    if data.get("bucketName") is not None:
-        out["bucket_name"] = data["bucketName"]
-    else:
-        out["bucket_name"] = ""
-    if data.get("bundleId") is not None:
-        out["bundle_id"] = data["bundleId"]
-    else:
-        out["bundle_id"] = ""
-    if data.get("tags") is not None:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    if data.get("enableObjectVersioning") is not None:
-        out["enable_object_versioning"] = data["enableObjectVersioning"]
-    return out

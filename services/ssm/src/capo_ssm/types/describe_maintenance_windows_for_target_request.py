@@ -44,35 +44,3 @@ def serialize_aws_json_1_1(value: DescribeMaintenanceWindowsForTargetRequest) ->
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeMaintenanceWindowsForTargetRequest:
-    out: DescribeMaintenanceWindowsForTargetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Targets") is not None:
-        import capo_ssm.types.targets
-
-        out["targets"] = capo_ssm.types.targets.deserialize_aws_json_1_1(
-            data["Targets"]
-        )
-    else:
-        out["targets"] = []
-    if data.get("ResourceType") is not None:
-        import capo_ssm.types.maintenance_window_resource_type
-
-        out["resource_type"] = (
-            capo_ssm.types.maintenance_window_resource_type.deserialize_aws_json_1_1(
-                data["ResourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_ssm.types.maintenance_window_resource_type.MaintenanceWindowResourceType",
-            "",
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

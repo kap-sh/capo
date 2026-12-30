@@ -37,22 +37,3 @@ def serialize_aws_json_1_1(value: ListAssessmentRunAgentsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListAssessmentRunAgentsRequest:
-    out: ListAssessmentRunAgentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentRunArn") is not None:
-        out["assessment_run_arn"] = data["assessmentRunArn"]
-    else:
-        out["assessment_run_arn"] = ""
-    if data.get("filter") is not None:
-        import capo_inspector.types.agent_filter
-
-        out["filter"] = capo_inspector.types.agent_filter.deserialize_aws_json_1_1(
-            data["filter"]
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

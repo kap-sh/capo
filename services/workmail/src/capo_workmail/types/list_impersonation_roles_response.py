@@ -19,21 +19,6 @@ class ListImpersonationRolesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListImpersonationRolesResponse) -> dict:
-    out: dict = {}
-    if "roles" in value:
-        import capo_workmail.types.impersonation_role_list
-
-        out["Roles"] = (
-            capo_workmail.types.impersonation_role_list.serialize_aws_json_1_1(
-                value["roles"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListImpersonationRolesResponse:
     out: ListImpersonationRolesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Roles") is not None:

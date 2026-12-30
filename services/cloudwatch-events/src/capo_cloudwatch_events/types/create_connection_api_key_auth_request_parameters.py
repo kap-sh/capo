@@ -26,19 +26,6 @@ def serialize_aws_json_1_1(value: CreateConnectionApiKeyAuthRequestParameters) -
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateConnectionApiKeyAuthRequestParameters:
-    out: CreateConnectionApiKeyAuthRequestParameters = {}  # type: ignore[typeddict-item]
-    if data.get("ApiKeyName") is not None:
-        out["api_key_name"] = data["ApiKeyName"]
-    else:
-        out["api_key_name"] = ""
-    if data.get("ApiKeyValue") is not None:
-        out["api_key_value"] = data["ApiKeyValue"]
-    else:
-        out["api_key_value"] = ""
-    return out
-
-
 def redact_sensitive(
     value: CreateConnectionApiKeyAuthRequestParameters,
 ) -> dict[str, Any]:

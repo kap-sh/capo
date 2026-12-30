@@ -29,49 +29,6 @@ class Label(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Label) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    if "instances" in value:
-        import capo_rekognition.types.instances
-
-        out["Instances"] = capo_rekognition.types.instances.serialize_aws_json_1_1(
-            value["instances"]
-        )
-    if "parents" in value:
-        import capo_rekognition.types.parents
-
-        out["Parents"] = capo_rekognition.types.parents.serialize_aws_json_1_1(
-            value["parents"]
-        )
-    if "aliases" in value:
-        import capo_rekognition.types.label_aliases
-
-        out["Aliases"] = capo_rekognition.types.label_aliases.serialize_aws_json_1_1(
-            value["aliases"]
-        )
-    if "categories" in value:
-        import capo_rekognition.types.label_categories
-
-        out["Categories"] = (
-            capo_rekognition.types.label_categories.serialize_aws_json_1_1(
-                value["categories"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Label:
     out: Label = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

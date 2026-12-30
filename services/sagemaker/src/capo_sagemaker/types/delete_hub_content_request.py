@@ -46,22 +46,3 @@ def serialize_aws_json_1_1(value: DeleteHubContentRequest) -> dict:
     if "hub_content_version" in value:
         out["HubContentVersion"] = value["hub_content_version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteHubContentRequest:
-    out: DeleteHubContentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HubName") is not None:
-        out["hub_name"] = data["HubName"]
-    if data.get("HubContentType") is not None:
-        import capo_sagemaker.types.hub_content_type
-
-        out["hub_content_type"] = (
-            capo_sagemaker.types.hub_content_type.deserialize_aws_json_1_1(
-                data["HubContentType"]
-            )
-        )
-    if data.get("HubContentName") is not None:
-        out["hub_content_name"] = data["HubContentName"]
-    if data.get("HubContentVersion") is not None:
-        out["hub_content_version"] = data["HubContentVersion"]
-    return out

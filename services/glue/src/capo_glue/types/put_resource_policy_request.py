@@ -54,32 +54,3 @@ def serialize_aws_json_1_1(value: PutResourcePolicyRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutResourcePolicyRequest:
-    out: PutResourcePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PolicyInJson") is not None:
-        out["policy_in_json"] = data["PolicyInJson"]
-    else:
-        out["policy_in_json"] = ""
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    if data.get("PolicyHashCondition") is not None:
-        out["policy_hash_condition"] = data["PolicyHashCondition"]
-    if data.get("PolicyExistsCondition") is not None:
-        import capo_glue.types.exist_condition
-
-        out["policy_exists_condition"] = (
-            capo_glue.types.exist_condition.deserialize_aws_json_1_1(
-                data["PolicyExistsCondition"]
-            )
-        )
-    if data.get("EnableHybrid") is not None:
-        import capo_glue.types.enable_hybrid_values
-
-        out["enable_hybrid"] = (
-            capo_glue.types.enable_hybrid_values.deserialize_aws_json_1_1(
-                data["EnableHybrid"]
-            )
-        )
-    return out

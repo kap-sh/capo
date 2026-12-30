@@ -23,14 +23,3 @@ def serialize_json(value: DeviceJobConfig) -> dict:
             value["ota_job_config"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> DeviceJobConfig:
-    out: DeviceJobConfig = {}  # type: ignore[typeddict-item]
-    if data.get("OTAJobConfig") is not None:
-        import capo_panorama.types.ota_job_config
-
-        out["ota_job_config"] = capo_panorama.types.ota_job_config.deserialize_json(
-            data["OTAJobConfig"]
-        )
-    return out

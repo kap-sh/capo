@@ -32,21 +32,6 @@ class ModelMonitorScorerStat(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelMonitorScorerStat) -> dict:
-    out: dict = {}
-    if "evaluator_arn" in value:
-        out["EvaluatorArn"] = value["evaluator_arn"]
-    if "scorer_invocations_run" in value:
-        out["ScorerInvocationsRun"] = value["scorer_invocations_run"]
-    if "scorer_invocations_succeeded" in value:
-        out["ScorerInvocationsSucceeded"] = value["scorer_invocations_succeeded"]
-    if "scorer_invocations_failed" in value:
-        out["ScorerInvocationsFailed"] = value["scorer_invocations_failed"]
-    if "failure_kind" in value:
-        out["FailureKind"] = value["failure_kind"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModelMonitorScorerStat:
     out: ModelMonitorScorerStat = {}  # type: ignore[typeddict-item]
     if data.get("EvaluatorArn") is not None:

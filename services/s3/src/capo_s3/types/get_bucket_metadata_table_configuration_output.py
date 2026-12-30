@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.get_bucket_metadata_table_configuration_result
@@ -18,20 +18,6 @@ class GetBucketMetadataTableConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: GetBucketMetadataTableConfigurationOutput, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "get_bucket_metadata_table_configuration_result" in value:
-        import capo_s3.types.get_bucket_metadata_table_configuration_result
-
-        capo_s3.types.get_bucket_metadata_table_configuration_result.serialize_xml(
-            value["get_bucket_metadata_table_configuration_result"],
-            el,
-            "GetBucketMetadataTableConfigurationResult",
-        )
-
-
 def deserialize_xml(el: Element) -> GetBucketMetadataTableConfigurationOutput:
     out: GetBucketMetadataTableConfigurationOutput = {}  # type: ignore[typeddict-item]
     child_get_bucket_metadata_table_configuration_result = el.find(

@@ -11,15 +11,6 @@ LinkAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkAssociationList) -> list:
-    import capo_networkmanager.types.link_association
-
-    out: list = []
-    for item in value:
-        out.append(capo_networkmanager.types.link_association.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> LinkAssociationList:
     import capo_networkmanager.types.link_association
 

@@ -18,18 +18,6 @@ class IpamPublicAddressTags(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamPublicAddressTags, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "eip_tags" in value:
-        import capo_ec2.types.ipam_public_address_tag_list
-
-        capo_ec2.types.ipam_public_address_tag_list.serialize_ec2_query(
-            value["eip_tags"], pairs, f"{key_prefix}EipTagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> IpamPublicAddressTags:
     out: IpamPublicAddressTags = {}  # type: ignore[typeddict-item]
     child_eip_tags = el.find("eipTagSet")

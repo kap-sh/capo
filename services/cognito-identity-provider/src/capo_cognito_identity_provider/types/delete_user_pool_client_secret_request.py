@@ -32,23 +32,6 @@ def serialize_aws_json_1_1(value: DeleteUserPoolClientSecretRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteUserPoolClientSecretRequest:
-    out: DeleteUserPoolClientSecretRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("ClientSecretId") is not None:
-        out["client_secret_id"] = data["ClientSecretId"]
-    else:
-        out["client_secret_id"] = ""
-    return out
-
-
 def redact_sensitive(value: DeleteUserPoolClientSecretRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:

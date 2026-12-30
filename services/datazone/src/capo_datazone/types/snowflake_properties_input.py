@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_datazone.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_datazone.types.connectivity_properties
     import capo_datazone.types.identity_mapping
@@ -48,37 +46,6 @@ def serialize_json(value: SnowflakePropertiesInput) -> dict:
 
         out["lineageSync"] = capo_datazone.types.lineage_sync_input.serialize_json(
             value["lineage_sync"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> SnowflakePropertiesInput:
-    out: SnowflakePropertiesInput = {}  # type: ignore[typeddict-item]
-    if data.get("connectivityProperties") is not None:
-        import capo_datazone.types.connectivity_properties
-
-        out["connectivity_properties"] = (
-            capo_datazone.types.connectivity_properties.deserialize_json(
-                data["connectivityProperties"]
-            )
-        )
-    if data.get("snowflakeRole") is not None:
-        out["snowflake_role"] = data["snowflakeRole"]
-    else:
-        out["snowflake_role"] = ""
-    if data.get("identityMapping") is not None:
-        import capo_datazone.types.identity_mapping
-
-        out["identity_mapping"] = capo_datazone.types.identity_mapping.deserialize_json(
-            data["identityMapping"]
-        )
-    else:
-        raise DeserializationError("SnowflakePropertiesInput.identity_mapping required")
-    if data.get("lineageSync") is not None:
-        import capo_datazone.types.lineage_sync_input
-
-        out["lineage_sync"] = capo_datazone.types.lineage_sync_input.deserialize_json(
-            data["lineageSync"]
         )
     return out
 

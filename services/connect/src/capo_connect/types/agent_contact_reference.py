@@ -32,47 +32,6 @@ class AgentContactReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentContactReference) -> dict:
-    out: dict = {}
-    if "contact_id" in value:
-        out["ContactId"] = value["contact_id"]
-    if "channel" in value:
-        import capo_connect.types.channel
-
-        out["Channel"] = capo_connect.types.channel.serialize_json(value["channel"])
-    if "initiation_method" in value:
-        import capo_connect.types.contact_initiation_method
-
-        out["InitiationMethod"] = (
-            capo_connect.types.contact_initiation_method.serialize_json(
-                value["initiation_method"]
-            )
-        )
-    if "agent_contact_state" in value:
-        import capo_connect.types.contact_state
-
-        out["AgentContactState"] = capo_connect.types.contact_state.serialize_json(
-            value["agent_contact_state"]
-        )
-    if "state_start_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["StateStartTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["state_start_timestamp"]
-        )
-    if "connected_to_agent_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["ConnectedToAgentTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["connected_to_agent_timestamp"]
-        )
-    if "queue" in value:
-        import capo_connect.types.queue_reference
-
-        out["Queue"] = capo_connect.types.queue_reference.serialize_json(value["queue"])
-    return out
-
-
 def deserialize_json(data: dict) -> AgentContactReference:
     out: AgentContactReference = {}  # type: ignore[typeddict-item]
     if data.get("ContactId") is not None:

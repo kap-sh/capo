@@ -22,21 +22,6 @@ class ServiceUnavailableError_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceUnavailableError_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "error" in value:
-        import capo_storage_gateway.types.storage_gateway_error
-
-        out["error"] = (
-            capo_storage_gateway.types.storage_gateway_error.serialize_aws_json_1_1(
-                value["error"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceUnavailableError_:
     out: ServiceUnavailableError_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

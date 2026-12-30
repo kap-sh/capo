@@ -24,14 +24,3 @@ def serialize_aws_json_1_0(value: DeleteDbInstanceInput) -> dict:
     if "retain_automated_backups" in value:
         out["retainAutomatedBackups"] = value["retain_automated_backups"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteDbInstanceInput:
-    out: DeleteDbInstanceInput = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("retainAutomatedBackups") is not None:
-        out["retain_automated_backups"] = data["retainAutomatedBackups"]
-    return out

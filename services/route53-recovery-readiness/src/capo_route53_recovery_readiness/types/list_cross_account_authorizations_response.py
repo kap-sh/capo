@@ -19,21 +19,6 @@ class ListCrossAccountAuthorizationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCrossAccountAuthorizationsResponse) -> dict:
-    out: dict = {}
-    if "cross_account_authorizations" in value:
-        import capo_route53_recovery_readiness.types.__list_of_cross_account_authorization
-
-        out["crossAccountAuthorizations"] = (
-            capo_route53_recovery_readiness.types.__list_of_cross_account_authorization.serialize_json(
-                value["cross_account_authorizations"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCrossAccountAuthorizationsResponse:
     out: ListCrossAccountAuthorizationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("crossAccountAuthorizations") is not None:

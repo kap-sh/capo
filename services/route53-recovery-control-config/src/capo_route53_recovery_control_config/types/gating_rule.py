@@ -52,53 +52,6 @@ class GatingRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatingRule) -> dict:
-    out: dict = {}
-    if "control_panel_arn" in value:
-        out["ControlPanelArn"] = value["control_panel_arn"]
-    if "gating_controls" in value:
-        import capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09
-
-        out["GatingControls"] = (
-            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09.serialize_json(
-                value["gating_controls"]
-            )
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "rule_config" in value:
-        import capo_route53_recovery_control_config.types.rule_config
-
-        out["RuleConfig"] = (
-            capo_route53_recovery_control_config.types.rule_config.serialize_json(
-                value["rule_config"]
-            )
-        )
-    if "safety_rule_arn" in value:
-        out["SafetyRuleArn"] = value["safety_rule_arn"]
-    if "status" in value:
-        import capo_route53_recovery_control_config.types.status
-
-        out["Status"] = (
-            capo_route53_recovery_control_config.types.status.serialize_json(
-                value["status"]
-            )
-        )
-    if "target_controls" in value:
-        import capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09
-
-        out["TargetControls"] = (
-            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09.serialize_json(
-                value["target_controls"]
-            )
-        )
-    if "wait_period_ms" in value:
-        out["WaitPeriodMs"] = value["wait_period_ms"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    return out
-
-
 def deserialize_json(data: dict) -> GatingRule:
     out: GatingRule = {}  # type: ignore[typeddict-item]
     if data.get("ControlPanelArn") is not None:

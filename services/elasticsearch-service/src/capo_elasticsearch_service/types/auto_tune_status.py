@@ -28,35 +28,6 @@ class AutoTuneStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoTuneStatus) -> dict:
-    out: dict = {}
-    import capo_elasticsearch_service.types.update_timestamp
-
-    out["CreationDate"] = (
-        capo_elasticsearch_service.types.update_timestamp.serialize_json(
-            value["creation_date"]
-        )
-    )
-    import capo_elasticsearch_service.types.update_timestamp
-
-    out["UpdateDate"] = (
-        capo_elasticsearch_service.types.update_timestamp.serialize_json(
-            value["update_date"]
-        )
-    )
-    out["UpdateVersion"] = value.get("update_version", 0)
-    import capo_elasticsearch_service.types.auto_tune_state
-
-    out["State"] = capo_elasticsearch_service.types.auto_tune_state.serialize_json(
-        value["state"]
-    )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "pending_deletion" in value:
-        out["PendingDeletion"] = value["pending_deletion"]
-    return out
-
-
 def deserialize_json(data: dict) -> AutoTuneStatus:
     out: AutoTuneStatus = {}  # type: ignore[typeddict-item]
     if data.get("CreationDate") is not None:

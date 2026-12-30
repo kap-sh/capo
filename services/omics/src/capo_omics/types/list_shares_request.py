@@ -29,20 +29,3 @@ def serialize_json(value: ListSharesRequest) -> dict:
 
         out["filter"] = capo_omics.types.filter.serialize_json(value["filter"])
     return out
-
-
-def deserialize_json(data: dict) -> ListSharesRequest:
-    out: ListSharesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceOwner") is not None:
-        out["resource_owner"] = data["resourceOwner"]
-    else:
-        out["resource_owner"] = ""
-    if data.get("filter") is not None:
-        import capo_omics.types.filter
-
-        out["filter"] = capo_omics.types.filter.deserialize_json(data["filter"])
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

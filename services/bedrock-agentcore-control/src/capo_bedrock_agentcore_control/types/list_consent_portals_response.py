@@ -16,20 +16,6 @@ class ListConsentPortalsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConsentPortalsResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.consent_portal_summaries
-
-    out["consentPortals"] = (
-        capo_bedrock_agentcore_control.types.consent_portal_summaries.serialize_json(
-            value["consent_portals"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListConsentPortalsResponse:
     out: ListConsentPortalsResponse = {}  # type: ignore[typeddict-item]
     if data.get("consentPortals") is not None:

@@ -29,18 +29,3 @@ def serialize_json(value: ApiInventoryFilters) -> dict:
     if "resource_arn" in value:
         out["resourceArn"] = value["resource_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> ApiInventoryFilters:
-    out: ApiInventoryFilters = {}  # type: ignore[typeddict-item]
-    if data.get("discoverySource") is not None:
-        import capo_apiportal.types.discovery_source
-
-        out["discovery_source"] = (
-            capo_apiportal.types.discovery_source.deserialize_json(
-                data["discoverySource"]
-            )
-        )
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    return out

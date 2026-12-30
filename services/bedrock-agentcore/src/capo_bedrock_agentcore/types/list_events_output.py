@@ -19,18 +19,6 @@ class ListEventsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEventsOutput) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.event_list
-
-    out["events"] = capo_bedrock_agentcore.types.event_list.serialize_json(
-        value["events"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEventsOutput:
     out: ListEventsOutput = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:

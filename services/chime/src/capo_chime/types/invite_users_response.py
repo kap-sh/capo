@@ -14,15 +14,6 @@ class InviteUsersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InviteUsersResponse) -> dict:
-    out: dict = {}
-    if "invites" in value:
-        import capo_chime.types.invite_list
-
-        out["Invites"] = capo_chime.types.invite_list.serialize_json(value["invites"])
-    return out
-
-
 def deserialize_json(data: dict) -> InviteUsersResponse:
     out: InviteUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Invites") is not None:

@@ -30,26 +30,3 @@ def serialize_json(value: UpdateDashboardLinksRequest) -> dict:
         value["link_entities"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDashboardLinksRequest:
-    out: UpdateDashboardLinksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("DashboardId") is not None:
-        out["dashboard_id"] = data["DashboardId"]
-    else:
-        out["dashboard_id"] = ""
-    if data.get("LinkEntities") is not None:
-        import capo_quicksight.types.link_entity_arn_list
-
-        out["link_entities"] = (
-            capo_quicksight.types.link_entity_arn_list.deserialize_json(
-                data["LinkEntities"]
-            )
-        )
-    else:
-        out["link_entities"] = []
-    return out

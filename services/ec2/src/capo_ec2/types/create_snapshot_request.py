@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.snapshot_location_enum
@@ -56,36 +54,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> CreateSnapshotRequest:
-    out: CreateSnapshotRequest = {}  # type: ignore[typeddict-item]
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_outpost_arn = el.find("OutpostArn")
-    if child_outpost_arn is not None:
-        out["outpost_arn"] = str(child_outpost_arn.text or "")
-    child_volume_id = el.find("VolumeId")
-    if child_volume_id is not None:
-        out["volume_id"] = str(child_volume_id.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_location = el.find("Location")
-    if child_location is not None:
-        import capo_ec2.types.snapshot_location_enum
-
-        out["location"] = capo_ec2.types.snapshot_location_enum.deserialize_ec2_query(
-            child_location
-        )
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

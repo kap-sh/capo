@@ -59,51 +59,6 @@ def serialize_aws_json_1_1(value: CreateRuleRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateRuleRequest:
-    out: CreateRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ruleId") is not None:
-        out["rule_id"] = data["ruleId"]
-    else:
-        out["rule_id"] = ""
-    if data.get("detectorId") is not None:
-        out["detector_id"] = data["detectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("expression") is not None:
-        out["expression"] = data["expression"]
-    else:
-        out["expression"] = ""
-    if data.get("language") is not None:
-        import capo_frauddetector.types.language
-
-        out["language"] = capo_frauddetector.types.language.deserialize_aws_json_1_1(
-            data["language"]
-        )
-    else:
-        import typing
-
-        out["language"] = typing.cast("capo_frauddetector.types.language.Language", "")
-    if data.get("outcomes") is not None:
-        import capo_frauddetector.types.non_empty_list_of_strings
-
-        out["outcomes"] = (
-            capo_frauddetector.types.non_empty_list_of_strings.deserialize_aws_json_1_1(
-                data["outcomes"]
-            )
-        )
-    else:
-        out["outcomes"] = []
-    if data.get("tags") is not None:
-        import capo_frauddetector.types.tag_list
-
-        out["tags"] = capo_frauddetector.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateRuleRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:

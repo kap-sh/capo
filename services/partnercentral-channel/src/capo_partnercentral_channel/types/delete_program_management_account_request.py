@@ -29,18 +29,3 @@ def serialize_aws_json_1_0(value: DeleteProgramManagementAccountRequest) -> dict
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteProgramManagementAccountRequest:
-    out: DeleteProgramManagementAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("catalog") is not None:
-        out["catalog"] = data["catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

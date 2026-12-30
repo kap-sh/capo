@@ -26,17 +26,6 @@ class DeleteGlobalInferenceGatewayResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteGlobalInferenceGatewayResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteGlobalInferenceGatewayResponse:
     out: DeleteGlobalInferenceGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

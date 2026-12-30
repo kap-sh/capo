@@ -18,17 +18,6 @@ class FilterSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterSource) -> dict:
-    out: dict = {}
-    if "bot_category" in value:
-        out["BotCategory"] = value["bot_category"]
-    if "bot_organization" in value:
-        out["BotOrganization"] = value["bot_organization"]
-    if "bot_name" in value:
-        out["BotName"] = value["bot_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FilterSource:
     out: FilterSource = {}  # type: ignore[typeddict-item]
     if data.get("BotCategory") is not None:

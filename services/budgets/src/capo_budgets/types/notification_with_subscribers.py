@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_budgets.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_budgets.types.notification
     import capo_budgets.types.subscribers
@@ -31,27 +29,6 @@ def serialize_aws_json_1_1(value: NotificationWithSubscribers) -> dict:
     out["Subscribers"] = capo_budgets.types.subscribers.serialize_aws_json_1_1(
         value["subscribers"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> NotificationWithSubscribers:
-    out: NotificationWithSubscribers = {}  # type: ignore[typeddict-item]
-    if data.get("Notification") is not None:
-        import capo_budgets.types.notification
-
-        out["notification"] = capo_budgets.types.notification.deserialize_aws_json_1_1(
-            data["Notification"]
-        )
-    else:
-        raise DeserializationError("NotificationWithSubscribers.notification required")
-    if data.get("Subscribers") is not None:
-        import capo_budgets.types.subscribers
-
-        out["subscribers"] = capo_budgets.types.subscribers.deserialize_aws_json_1_1(
-            data["Subscribers"]
-        )
-    else:
-        out["subscribers"] = []
     return out
 
 

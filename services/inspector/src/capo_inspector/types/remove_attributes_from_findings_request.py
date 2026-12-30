@@ -34,28 +34,3 @@ def serialize_aws_json_1_1(value: RemoveAttributesFromFindingsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemoveAttributesFromFindingsRequest:
-    out: RemoveAttributesFromFindingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("findingArns") is not None:
-        import capo_inspector.types.add_remove_attributes_finding_arn_list
-
-        out["finding_arns"] = (
-            capo_inspector.types.add_remove_attributes_finding_arn_list.deserialize_aws_json_1_1(
-                data["findingArns"]
-            )
-        )
-    else:
-        out["finding_arns"] = []
-    if data.get("attributeKeys") is not None:
-        import capo_inspector.types.user_attribute_key_list
-
-        out["attribute_keys"] = (
-            capo_inspector.types.user_attribute_key_list.deserialize_aws_json_1_1(
-                data["attributeKeys"]
-            )
-        )
-    else:
-        out["attribute_keys"] = []
-    return out

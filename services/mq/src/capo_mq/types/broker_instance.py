@@ -19,21 +19,6 @@ class BrokerInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrokerInstance) -> dict:
-    out: dict = {}
-    if "console_url" in value:
-        out["consoleURL"] = value["console_url"]
-    if "endpoints" in value:
-        import capo_mq.types.__list_of__string
-
-        out["endpoints"] = capo_mq.types.__list_of__string.serialize_json(
-            value["endpoints"]
-        )
-    if "ip_address" in value:
-        out["ipAddress"] = value["ip_address"]
-    return out
-
-
 def deserialize_json(data: dict) -> BrokerInstance:
     out: BrokerInstance = {}  # type: ignore[typeddict-item]
     if data.get("consoleURL") is not None:

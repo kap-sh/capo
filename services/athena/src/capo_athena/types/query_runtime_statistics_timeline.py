@@ -24,27 +24,6 @@ class QueryRuntimeStatisticsTimeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryRuntimeStatisticsTimeline) -> dict:
-    out: dict = {}
-    if "query_queue_time_in_millis" in value:
-        out["QueryQueueTimeInMillis"] = value["query_queue_time_in_millis"]
-    if "service_pre_processing_time_in_millis" in value:
-        out["ServicePreProcessingTimeInMillis"] = value[
-            "service_pre_processing_time_in_millis"
-        ]
-    if "query_planning_time_in_millis" in value:
-        out["QueryPlanningTimeInMillis"] = value["query_planning_time_in_millis"]
-    if "engine_execution_time_in_millis" in value:
-        out["EngineExecutionTimeInMillis"] = value["engine_execution_time_in_millis"]
-    if "service_processing_time_in_millis" in value:
-        out["ServiceProcessingTimeInMillis"] = value[
-            "service_processing_time_in_millis"
-        ]
-    if "total_execution_time_in_millis" in value:
-        out["TotalExecutionTimeInMillis"] = value["total_execution_time_in_millis"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueryRuntimeStatisticsTimeline:
     out: QueryRuntimeStatisticsTimeline = {}  # type: ignore[typeddict-item]
     if data.get("QueryQueueTimeInMillis") is not None:

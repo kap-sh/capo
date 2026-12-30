@@ -26,25 +26,6 @@ class DecisionTaskCompletedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DecisionTaskCompletedEventAttributes) -> dict:
-    out: dict = {}
-    if "execution_context" in value:
-        out["executionContext"] = value["execution_context"]
-    out["scheduledEventId"] = value.get("scheduled_event_id", 0)
-    out["startedEventId"] = value.get("started_event_id", 0)
-    if "task_list" in value:
-        import capo_swf.types.task_list
-
-        out["taskList"] = capo_swf.types.task_list.serialize_aws_json_1_0(
-            value["task_list"]
-        )
-    if "task_list_schedule_to_start_timeout" in value:
-        out["taskListScheduleToStartTimeout"] = value[
-            "task_list_schedule_to_start_timeout"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DecisionTaskCompletedEventAttributes:
     out: DecisionTaskCompletedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("executionContext") is not None:

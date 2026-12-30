@@ -28,36 +28,6 @@ class CreateCustomDomainAssociationResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateCustomDomainAssociationResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "custom_domain_name" in value:
-        pairs.append(
-            (f"{key_prefix}CustomDomainName", str(value["custom_domain_name"]))
-        )
-    if "custom_domain_certificate_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CustomDomainCertificateArn",
-                str(value["custom_domain_certificate_arn"]),
-            )
-        )
-    if "cluster_identifier" in value:
-        pairs.append(
-            (f"{key_prefix}ClusterIdentifier", str(value["cluster_identifier"]))
-        )
-    if "custom_domain_cert_expiry_time" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CustomDomainCertExpiryTime",
-                str(value["custom_domain_cert_expiry_time"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> CreateCustomDomainAssociationResult:
     out: CreateCustomDomainAssociationResult = {}  # type: ignore[typeddict-item]
     child_custom_domain_name = el.find("CustomDomainName")

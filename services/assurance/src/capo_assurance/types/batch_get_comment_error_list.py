@@ -11,15 +11,6 @@ BatchGetCommentErrorList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetCommentErrorList) -> list:
-    import capo_assurance.types.batch_get_comment_error
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.batch_get_comment_error.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> BatchGetCommentErrorList:
     import capo_assurance.types.batch_get_comment_error
 

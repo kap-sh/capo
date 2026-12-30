@@ -26,20 +26,3 @@ def serialize_json(value: IcebergPartitionSpec) -> dict:
     if "spec_id" in value:
         out["spec-id"] = value["spec_id"]
     return out
-
-
-def deserialize_json(data: dict) -> IcebergPartitionSpec:
-    out: IcebergPartitionSpec = {}  # type: ignore[typeddict-item]
-    if data.get("fields") is not None:
-        import capo_s3tables.types.iceberg_partition_field_list
-
-        out["fields"] = (
-            capo_s3tables.types.iceberg_partition_field_list.deserialize_json(
-                data["fields"]
-            )
-        )
-    else:
-        out["fields"] = []
-    if data.get("spec-id") is not None:
-        out["spec_id"] = data["spec-id"]
-    return out

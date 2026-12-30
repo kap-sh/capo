@@ -11,19 +11,6 @@ ListEdgeAgentConfigurationsEdgeConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEdgeAgentConfigurationsEdgeConfigList) -> list:
-    import capo_kinesis_video.types.list_edge_agent_configurations_edge_config
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_kinesis_video.types.list_edge_agent_configurations_edge_config.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ListEdgeAgentConfigurationsEdgeConfigList:
     import capo_kinesis_video.types.list_edge_agent_configurations_edge_config
 

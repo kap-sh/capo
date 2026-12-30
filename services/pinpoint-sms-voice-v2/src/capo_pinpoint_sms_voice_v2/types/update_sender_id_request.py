@@ -26,18 +26,3 @@ def serialize_aws_json_1_0(value: UpdateSenderIdRequest) -> dict:
     if "deletion_protection_enabled" in value:
         out["DeletionProtectionEnabled"] = value["deletion_protection_enabled"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateSenderIdRequest:
-    out: UpdateSenderIdRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SenderId") is not None:
-        out["sender_id"] = data["SenderId"]
-    else:
-        out["sender_id"] = ""
-    if data.get("IsoCountryCode") is not None:
-        out["iso_country_code"] = data["IsoCountryCode"]
-    else:
-        out["iso_country_code"] = ""
-    if data.get("DeletionProtectionEnabled") is not None:
-        out["deletion_protection_enabled"] = data["DeletionProtectionEnabled"]
-    return out

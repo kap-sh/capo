@@ -23,20 +23,3 @@ def serialize_aws_json_1_1(value: Expiration) -> dict:
 
     out["Type"] = capo_acm.types.time_type.serialize_aws_json_1_1(value["type"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> Expiration:
-    out: Expiration = {}  # type: ignore[typeddict-item]
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = 0
-    if data.get("Type") is not None:
-        import capo_acm.types.time_type
-
-        out["type"] = capo_acm.types.time_type.deserialize_aws_json_1_1(data["Type"])
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_acm.types.time_type.TimeType", "")
-    return out

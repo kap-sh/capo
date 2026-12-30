@@ -16,22 +16,6 @@ class PredictionTimeRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredictionTimeRange) -> dict:
-    out: dict = {}
-    import capo_devops_guru.types.timestamp
-
-    out["StartTime"] = capo_devops_guru.types.timestamp.serialize_json(
-        value["start_time"]
-    )
-    if "end_time" in value:
-        import capo_devops_guru.types.timestamp
-
-        out["EndTime"] = capo_devops_guru.types.timestamp.serialize_json(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PredictionTimeRange:
     out: PredictionTimeRange = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:

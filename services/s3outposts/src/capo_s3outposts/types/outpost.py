@@ -26,20 +26,6 @@ class Outpost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Outpost) -> dict:
-    out: dict = {}
-    if "outpost_arn" in value:
-        out["OutpostArn"] = value["outpost_arn"]
-    if "s3_outpost_arn" in value:
-        out["S3OutpostArn"] = value["s3_outpost_arn"]
-    if "outpost_id" in value:
-        out["OutpostId"] = value["outpost_id"]
-    if "owner_id" in value:
-        out["OwnerId"] = value["owner_id"]
-    out["CapacityInBytes"] = value.get("capacity_in_bytes", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> Outpost:
     out: Outpost = {}  # type: ignore[typeddict-item]
     if data.get("OutpostArn") is not None:

@@ -29,19 +29,6 @@ def serialize_json(value: UpdatedAgentSkillsMdDescriptor) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatedAgentSkillsMdDescriptor:
-    out: UpdatedAgentSkillsMdDescriptor = {}  # type: ignore[typeddict-item]
-    if data.get("optionalValue") is not None:
-        import capo_agent_registry_control.types.updated_agent_skills_md_descriptor_fields
-
-        out["optional_value"] = (
-            capo_agent_registry_control.types.updated_agent_skills_md_descriptor_fields.deserialize_json(
-                data["optionalValue"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatedAgentSkillsMdDescriptor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optional_value" in value:

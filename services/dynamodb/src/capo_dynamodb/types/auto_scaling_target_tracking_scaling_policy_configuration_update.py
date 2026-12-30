@@ -42,20 +42,3 @@ def serialize_aws_json_1_0(
         else value["target_value"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> AutoScalingTargetTrackingScalingPolicyConfigurationUpdate:
-    out: AutoScalingTargetTrackingScalingPolicyConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("DisableScaleIn") is not None:
-        out["disable_scale_in"] = data["DisableScaleIn"]
-    if data.get("ScaleInCooldown") is not None:
-        out["scale_in_cooldown"] = data["ScaleInCooldown"]
-    if data.get("ScaleOutCooldown") is not None:
-        out["scale_out_cooldown"] = data["ScaleOutCooldown"]
-    if data.get("TargetValue") is not None:
-        out["target_value"] = float(data["TargetValue"])
-    else:
-        out["target_value"] = 0.0
-    return out

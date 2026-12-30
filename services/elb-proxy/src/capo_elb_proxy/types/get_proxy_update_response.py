@@ -33,40 +33,6 @@ class GetProxyUpdateResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetProxyUpdateResponse) -> dict:
-    out: dict = {}
-    out["proxyArn"] = value["proxy_arn"]
-    out["updateId"] = value["update_id"]
-    import capo_elb_proxy.types.proxy_update_state
-
-    out["state"] = capo_elb_proxy.types.proxy_update_state.serialize_cbor(
-        value["state"]
-    )
-    import capo_elb_proxy.types.proxy_update_details
-
-    out["details"] = capo_elb_proxy.types.proxy_update_details.serialize_cbor(
-        value["details"]
-    )
-    import capo_elb_proxy.types._prelude.timestamp
-
-    out["submittedAt"] = capo_elb_proxy.types._prelude.timestamp.serialize_cbor(
-        value["submitted_at"]
-    )
-    if "validated_at" in value:
-        import capo_elb_proxy.types._prelude.timestamp
-
-        out["validatedAt"] = capo_elb_proxy.types._prelude.timestamp.serialize_cbor(
-            value["validated_at"]
-        )
-    if "completed_at" in value:
-        import capo_elb_proxy.types._prelude.timestamp
-
-        out["completedAt"] = capo_elb_proxy.types._prelude.timestamp.serialize_cbor(
-            value["completed_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetProxyUpdateResponse:
     out: GetProxyUpdateResponse = {}  # type: ignore[typeddict-item]
     if data.get("proxyArn") is not None:

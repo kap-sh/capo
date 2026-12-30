@@ -24,17 +24,6 @@ class TransferCreditResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TransferCreditResponse) -> dict:
-    out: dict = {}
-    out["sourceCreditId"] = value["source_credit_id"]
-    if "new_credit_id" in value:
-        out["newCreditId"] = value["new_credit_id"]
-    out["destinationAccountId"] = value["destination_account_id"]
-    out["amount"] = value["amount"]
-    out["dryRun"] = value["dry_run"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TransferCreditResponse:
     out: TransferCreditResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceCreditId") is not None:

@@ -37,40 +37,6 @@ class DelegationCapability(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DelegationCapability) -> dict:
-    out: dict = {}
-    out["CapabilityArn"] = value["capability_arn"]
-    if "capability_name" in value:
-        out["CapabilityName"] = value["capability_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "grant_type" in value:
-        import capo_coda.types.grant_type
-
-        out["GrantType"] = capo_coda.types.grant_type.serialize_aws_json_1_0(
-            value["grant_type"]
-        )
-    if "role_name" in value:
-        out["RoleName"] = value["role_name"]
-    if "parameters" in value:
-        import capo_coda.types.parameter_value_list
-
-        out["Parameters"] = capo_coda.types.parameter_value_list.serialize_aws_json_1_0(
-            value["parameters"]
-        )
-    if "managed_policy_arns" in value:
-        import capo_coda.types.managed_policy_arn_list
-
-        out["ManagedPolicyArns"] = (
-            capo_coda.types.managed_policy_arn_list.serialize_aws_json_1_0(
-                value["managed_policy_arns"]
-            )
-        )
-    if "policy_document" in value:
-        out["PolicyDocument"] = value["policy_document"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DelegationCapability:
     out: DelegationCapability = {}  # type: ignore[typeddict-item]
     if data.get("CapabilityArn") is not None:

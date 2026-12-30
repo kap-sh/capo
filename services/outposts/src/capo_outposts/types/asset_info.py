@@ -28,35 +28,6 @@ class AssetInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetInfo) -> dict:
-    out: dict = {}
-    if "asset_id" in value:
-        out["AssetId"] = value["asset_id"]
-    if "rack_id" in value:
-        out["RackId"] = value["rack_id"]
-    if "asset_type" in value:
-        import capo_outposts.types.asset_type
-
-        out["AssetType"] = capo_outposts.types.asset_type.serialize_json(
-            value["asset_type"]
-        )
-    if "compute_attributes" in value:
-        import capo_outposts.types.compute_attributes
-
-        out["ComputeAttributes"] = (
-            capo_outposts.types.compute_attributes.serialize_json(
-                value["compute_attributes"]
-            )
-        )
-    if "asset_location" in value:
-        import capo_outposts.types.asset_location
-
-        out["AssetLocation"] = capo_outposts.types.asset_location.serialize_json(
-            value["asset_location"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssetInfo:
     out: AssetInfo = {}  # type: ignore[typeddict-item]
     if data.get("AssetId") is not None:

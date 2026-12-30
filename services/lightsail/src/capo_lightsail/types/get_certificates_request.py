@@ -46,22 +46,3 @@ def serialize_aws_json_1_1(value: GetCertificatesRequest) -> dict:
     if "page_token" in value:
         out["pageToken"] = value["page_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCertificatesRequest:
-    out: GetCertificatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("certificateStatuses") is not None:
-        import capo_lightsail.types.certificate_status_list
-
-        out["certificate_statuses"] = (
-            capo_lightsail.types.certificate_status_list.deserialize_aws_json_1_1(
-                data["certificateStatuses"]
-            )
-        )
-    if data.get("includeCertificateDetails") is not None:
-        out["include_certificate_details"] = data["includeCertificateDetails"]
-    if data.get("certificateName") is not None:
-        out["certificate_name"] = data["certificateName"]
-    if data.get("pageToken") is not None:
-        out["page_token"] = data["pageToken"]
-    return out

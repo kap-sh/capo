@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datazone#SearchOutputAdditionalAttribute``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SearchOutputAdditionalAttribute: TypeAlias = Literal[
     "FORMS",
@@ -12,7 +12,3 @@ SearchOutputAdditionalAttribute: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SearchOutputAdditionalAttribute) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SearchOutputAdditionalAttribute:
-    return cast(SearchOutputAdditionalAttribute, data)

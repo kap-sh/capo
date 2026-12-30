@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.create_verified_access_native_application_oidc_options
@@ -133,95 +131,6 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}NativeApplicationOidcOptions",
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreateVerifiedAccessTrustProviderRequest:
-    out: CreateVerifiedAccessTrustProviderRequest = {}  # type: ignore[typeddict-item]
-    child_trust_provider_type = el.find("TrustProviderType")
-    if child_trust_provider_type is not None:
-        import capo_ec2.types.trust_provider_type
-
-        out["trust_provider_type"] = (
-            capo_ec2.types.trust_provider_type.deserialize_ec2_query(
-                child_trust_provider_type
-            )
-        )
-    child_user_trust_provider_type = el.find("UserTrustProviderType")
-    if child_user_trust_provider_type is not None:
-        import capo_ec2.types.user_trust_provider_type
-
-        out["user_trust_provider_type"] = (
-            capo_ec2.types.user_trust_provider_type.deserialize_ec2_query(
-                child_user_trust_provider_type
-            )
-        )
-    child_device_trust_provider_type = el.find("DeviceTrustProviderType")
-    if child_device_trust_provider_type is not None:
-        import capo_ec2.types.device_trust_provider_type
-
-        out["device_trust_provider_type"] = (
-            capo_ec2.types.device_trust_provider_type.deserialize_ec2_query(
-                child_device_trust_provider_type
-            )
-        )
-    child_oidc_options = el.find("OidcOptions")
-    if child_oidc_options is not None:
-        import capo_ec2.types.create_verified_access_trust_provider_oidc_options
-
-        out["oidc_options"] = (
-            capo_ec2.types.create_verified_access_trust_provider_oidc_options.deserialize_ec2_query(
-                child_oidc_options
-            )
-        )
-    child_device_options = el.find("DeviceOptions")
-    if child_device_options is not None:
-        import capo_ec2.types.create_verified_access_trust_provider_device_options
-
-        out["device_options"] = (
-            capo_ec2.types.create_verified_access_trust_provider_device_options.deserialize_ec2_query(
-                child_device_options
-            )
-        )
-    child_policy_reference_name = el.find("PolicyReferenceName")
-    if child_policy_reference_name is not None:
-        out["policy_reference_name"] = str(child_policy_reference_name.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_sse_specification = el.find("SseSpecification")
-    if child_sse_specification is not None:
-        import capo_ec2.types.verified_access_sse_specification_request
-
-        out["sse_specification"] = (
-            capo_ec2.types.verified_access_sse_specification_request.deserialize_ec2_query(
-                child_sse_specification
-            )
-        )
-    child_native_application_oidc_options = el.find("NativeApplicationOidcOptions")
-    if child_native_application_oidc_options is not None:
-        import capo_ec2.types.create_verified_access_native_application_oidc_options
-
-        out["native_application_oidc_options"] = (
-            capo_ec2.types.create_verified_access_native_application_oidc_options.deserialize_ec2_query(
-                child_native_application_oidc_options
-            )
-        )
-    return out
 
 
 def redact_sensitive(value: CreateVerifiedAccessTrustProviderRequest) -> dict[str, Any]:

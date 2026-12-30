@@ -18,14 +18,6 @@ class BadRequest_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BadRequest_) -> dict:
-    out: dict = {}
-    out["ErrorCode"] = value["error_code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BadRequest_:
     out: BadRequest_ = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

@@ -19,14 +19,6 @@ class TrustedAdvisorCheckRefreshStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrustedAdvisorCheckRefreshStatus) -> dict:
-    out: dict = {}
-    out["checkId"] = value["check_id"]
-    out["status"] = value["status"]
-    out["millisUntilNextRefreshable"] = value.get("millis_until_next_refreshable", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrustedAdvisorCheckRefreshStatus:
     out: TrustedAdvisorCheckRefreshStatus = {}  # type: ignore[typeddict-item]
     if data.get("checkId") is not None:

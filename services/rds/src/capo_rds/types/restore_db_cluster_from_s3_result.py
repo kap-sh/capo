@@ -15,18 +15,6 @@ class RestoreDBClusterFromS3Result(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RestoreDBClusterFromS3Result, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster" in value:
-        import capo_rds.types.db_cluster
-
-        capo_rds.types.db_cluster.serialize_query(
-            value["db_cluster"], pairs, f"{key_prefix}DBCluster"
-        )
-
-
 def deserialize_query(el: Element) -> RestoreDBClusterFromS3Result:
     out: RestoreDBClusterFromS3Result = {}  # type: ignore[typeddict-item]
     child_db_cluster = el.find("DBCluster")

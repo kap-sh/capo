@@ -34,44 +34,6 @@ class PricingPlan(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PricingPlan) -> dict:
-    out: dict = {}
-    if "pricing_plan_id" in value:
-        out["pricingPlanId"] = value["pricing_plan_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "start_date" in value:
-        import capo_billing.types._prelude.timestamp
-
-        out["startDate"] = capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["start_date"]
-        )
-    if "end_date" in value:
-        import capo_billing.types._prelude.timestamp
-
-        out["endDate"] = capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["end_date"]
-        )
-    if "plan_discount_percent" in value:
-        out["planDiscountPercent"] = value["plan_discount_percent"]
-    if "discount_applies_to_minimum_charge" in value:
-        out["discountAppliesToMinimumCharge"] = value[
-            "discount_applies_to_minimum_charge"
-        ]
-    if "minimum_charge" in value:
-        out["minimumCharge"] = value["minimum_charge"]
-    if "tiered" in value:
-        out["tiered"] = value["tiered"]
-    import capo_billing.types.pricing_plan_tier_list
-
-    out["tiers"] = capo_billing.types.pricing_plan_tier_list.serialize_aws_json_1_0(
-        value["tiers"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PricingPlan:
     out: PricingPlan = {}  # type: ignore[typeddict-item]
     if data.get("pricingPlanId") is not None:

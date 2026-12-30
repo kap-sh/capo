@@ -20,16 +20,3 @@ class DescribeContactEvaluationRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeContactEvaluationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeContactEvaluationRequest:
-    out: DescribeContactEvaluationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("EvaluationId") is not None:
-        out["evaluation_id"] = data["EvaluationId"]
-    else:
-        out["evaluation_id"] = ""
-    return out

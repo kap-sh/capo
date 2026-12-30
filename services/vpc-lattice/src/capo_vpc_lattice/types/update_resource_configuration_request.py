@@ -48,32 +48,3 @@ def serialize_json(value: UpdateResourceConfigurationRequest) -> dict:
             value["port_ranges"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateResourceConfigurationRequest:
-    out: UpdateResourceConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceConfigurationIdentifier") is not None:
-        out["resource_configuration_identifier"] = data[
-            "resourceConfigurationIdentifier"
-        ]
-    else:
-        out["resource_configuration_identifier"] = ""
-    if data.get("resourceConfigurationDefinition") is not None:
-        import capo_vpc_lattice.types.resource_configuration_definition
-
-        out["resource_configuration_definition"] = (
-            capo_vpc_lattice.types.resource_configuration_definition.deserialize_json(
-                data["resourceConfigurationDefinition"]
-            )
-        )
-    if data.get("allowAssociationToShareableServiceNetwork") is not None:
-        out["allow_association_to_shareable_service_network"] = data[
-            "allowAssociationToShareableServiceNetwork"
-        ]
-    if data.get("portRanges") is not None:
-        import capo_vpc_lattice.types.port_range_list
-
-        out["port_ranges"] = capo_vpc_lattice.types.port_range_list.deserialize_json(
-            data["portRanges"]
-        )
-    return out

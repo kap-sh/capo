@@ -45,36 +45,3 @@ def serialize_aws_json_1_1(value: ListPriceListsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListPriceListsRequest:
-    out: ListPriceListsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceCode") is not None:
-        out["service_code"] = data["ServiceCode"]
-    else:
-        out["service_code"] = ""
-    if data.get("EffectiveDate") is not None:
-        import capo_pricing.types.effective_date
-
-        out["effective_date"] = (
-            capo_pricing.types.effective_date.deserialize_aws_json_1_1(
-                data["EffectiveDate"]
-            )
-        )
-    else:
-        import datetime
-
-        out["effective_date"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    if data.get("RegionCode") is not None:
-        out["region_code"] = data["RegionCode"]
-    if data.get("CurrencyCode") is not None:
-        out["currency_code"] = data["CurrencyCode"]
-    else:
-        out["currency_code"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

@@ -42,16 +42,3 @@ def serialize_aws_json_1_1(value: RemoveInferenceGatewayRequest) -> dict:
     if "name" in value:
         out["Name"] = value["name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemoveInferenceGatewayRequest:
-    out: RemoveInferenceGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    return out

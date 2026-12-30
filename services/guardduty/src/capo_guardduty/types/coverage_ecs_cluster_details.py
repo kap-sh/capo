@@ -22,27 +22,6 @@ class CoverageEcsClusterDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoverageEcsClusterDetails) -> dict:
-    out: dict = {}
-    if "cluster_name" in value:
-        out["clusterName"] = value["cluster_name"]
-    if "fargate_details" in value:
-        import capo_guardduty.types.fargate_details
-
-        out["fargateDetails"] = capo_guardduty.types.fargate_details.serialize_json(
-            value["fargate_details"]
-        )
-    if "container_instance_details" in value:
-        import capo_guardduty.types.container_instance_details
-
-        out["containerInstanceDetails"] = (
-            capo_guardduty.types.container_instance_details.serialize_json(
-                value["container_instance_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CoverageEcsClusterDetails:
     out: CoverageEcsClusterDetails = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:

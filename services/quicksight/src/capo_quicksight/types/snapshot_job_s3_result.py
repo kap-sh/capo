@@ -24,29 +24,6 @@ class SnapshotJobS3Result(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotJobS3Result) -> dict:
-    out: dict = {}
-    if "s3_destination_configuration" in value:
-        import capo_quicksight.types.snapshot_s3_destination_configuration
-
-        out["S3DestinationConfiguration"] = (
-            capo_quicksight.types.snapshot_s3_destination_configuration.serialize_json(
-                value["s3_destination_configuration"]
-            )
-        )
-    if "s3_uri" in value:
-        out["S3Uri"] = value["s3_uri"]
-    if "error_info" in value:
-        import capo_quicksight.types.snapshot_job_result_error_info_list
-
-        out["ErrorInfo"] = (
-            capo_quicksight.types.snapshot_job_result_error_info_list.serialize_json(
-                value["error_info"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SnapshotJobS3Result:
     out: SnapshotJobS3Result = {}  # type: ignore[typeddict-item]
     if data.get("S3DestinationConfiguration") is not None:

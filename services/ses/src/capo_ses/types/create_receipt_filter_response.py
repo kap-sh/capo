@@ -10,12 +10,6 @@ class CreateReceiptFilterResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateReceiptFilterResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pass
-
-
 def deserialize_query(el: Element) -> CreateReceiptFilterResponse:
     out: CreateReceiptFilterResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -35,32 +35,6 @@ class LookupSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LookupSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_cloudwatchomni.types.lookup_column_list
-
-    out["columns"] = capo_cloudwatchomni.types.lookup_column_list.serialize_cbor(
-        value["columns"]
-    )
-    out["rowCount"] = value["row_count"]
-    out["sizeBytes"] = value["size_bytes"]
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> LookupSummary:
     out: LookupSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

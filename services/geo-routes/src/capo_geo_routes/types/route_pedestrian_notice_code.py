@@ -13,9 +13,5 @@ RoutePedestrianNoticeCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutePedestrianNoticeCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RoutePedestrianNoticeCode:
     return cast(RoutePedestrianNoticeCode, data)

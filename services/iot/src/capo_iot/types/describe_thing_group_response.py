@@ -45,44 +45,6 @@ class DescribeThingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeThingGroupResponse) -> dict:
-    out: dict = {}
-    if "thing_group_name" in value:
-        out["thingGroupName"] = value["thing_group_name"]
-    if "thing_group_id" in value:
-        out["thingGroupId"] = value["thing_group_id"]
-    if "thing_group_arn" in value:
-        out["thingGroupArn"] = value["thing_group_arn"]
-    out["version"] = value.get("version", 0)
-    if "thing_group_properties" in value:
-        import capo_iot.types.thing_group_properties
-
-        out["thingGroupProperties"] = (
-            capo_iot.types.thing_group_properties.serialize_json(
-                value["thing_group_properties"]
-            )
-        )
-    if "thing_group_metadata" in value:
-        import capo_iot.types.thing_group_metadata
-
-        out["thingGroupMetadata"] = capo_iot.types.thing_group_metadata.serialize_json(
-            value["thing_group_metadata"]
-        )
-    if "index_name" in value:
-        out["indexName"] = value["index_name"]
-    if "query_string" in value:
-        out["queryString"] = value["query_string"]
-    if "query_version" in value:
-        out["queryVersion"] = value["query_version"]
-    if "status" in value:
-        import capo_iot.types.dynamic_group_status
-
-        out["status"] = capo_iot.types.dynamic_group_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeThingGroupResponse:
     out: DescribeThingGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("thingGroupName") is not None:

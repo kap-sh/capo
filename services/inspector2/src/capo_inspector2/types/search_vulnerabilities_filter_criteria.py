@@ -22,16 +22,3 @@ def serialize_json(value: SearchVulnerabilitiesFilterCriteria) -> dict:
         value["vulnerability_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> SearchVulnerabilitiesFilterCriteria:
-    out: SearchVulnerabilitiesFilterCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("vulnerabilityIds") is not None:
-        import capo_inspector2.types.vuln_id_list
-
-        out["vulnerability_ids"] = capo_inspector2.types.vuln_id_list.deserialize_json(
-            data["vulnerabilityIds"]
-        )
-    else:
-        out["vulnerability_ids"] = []
-    return out

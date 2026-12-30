@@ -20,17 +20,6 @@ def serialize_json(value: ManualEvidenceList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> ManualEvidenceList:
-    import capo_auditmanager.types.manual_evidence
-
-    out: ManualEvidenceList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_auditmanager.types.manual_evidence.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: ManualEvidenceList) -> list[Any]:
     import capo_auditmanager.types.manual_evidence
 

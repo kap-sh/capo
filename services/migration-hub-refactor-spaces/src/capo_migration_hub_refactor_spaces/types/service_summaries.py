@@ -11,19 +11,6 @@ ServiceSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceSummaries) -> list:
-    import capo_migration_hub_refactor_spaces.types.service_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_migration_hub_refactor_spaces.types.service_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ServiceSummaries:
     import capo_migration_hub_refactor_spaces.types.service_summary
 

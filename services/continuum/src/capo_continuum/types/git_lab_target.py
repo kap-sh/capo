@@ -29,18 +29,6 @@ class GitLabTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitLabTarget) -> dict:
-    out: dict = {}
-    out["projectPath"] = value["project_path"]
-    if "merge_request_number" in value:
-        out["mergeRequestNumber"] = value["merge_request_number"]
-    if "merge_request_uri" in value:
-        out["mergeRequestUri"] = value["merge_request_uri"]
-    if "head_sha" in value:
-        out["headSha"] = value["head_sha"]
-    return out
-
-
 def deserialize_json(data: dict) -> GitLabTarget:
     out: GitLabTarget = {}  # type: ignore[typeddict-item]
     if data.get("projectPath") is not None:

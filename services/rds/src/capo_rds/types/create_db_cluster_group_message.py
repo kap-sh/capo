@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.db_cluster_group_identifier
@@ -136,76 +134,6 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}AdminUserPassword", str(value["admin_user_password"]))
         )
-
-
-def deserialize_query(el: Element) -> CreateDBClusterGroupMessage:
-    out: CreateDBClusterGroupMessage = {}  # type: ignore[typeddict-item]
-    child_db_cluster_group_identifier = el.find("DBClusterGroupIdentifier")
-    if child_db_cluster_group_identifier is not None:
-        out["db_cluster_group_identifier"] = str(
-            child_db_cluster_group_identifier.text or ""
-        )
-    else:
-        out["db_cluster_group_identifier"] = ""
-    child_engine = el.find("Engine")
-    if child_engine is not None:
-        out["engine"] = str(child_engine.text or "")
-    else:
-        out["engine"] = ""
-    child_preferred_maintenance_window = el.find("PreferredMaintenanceWindow")
-    if child_preferred_maintenance_window is not None:
-        out["preferred_maintenance_window"] = str(
-            child_preferred_maintenance_window.text or ""
-        )
-    child_copy_tags_to_snapshot = el.find("CopyTagsToSnapshot")
-    if child_copy_tags_to_snapshot is not None:
-        out["copy_tags_to_snapshot"] = (
-            child_copy_tags_to_snapshot.text or ""
-        ).lower() == "true"
-    child_preferred_backup_window = el.find("PreferredBackupWindow")
-    if child_preferred_backup_window is not None:
-        out["preferred_backup_window"] = str(child_preferred_backup_window.text or "")
-    child_backup_retention_period = el.find("BackupRetentionPeriod")
-    if child_backup_retention_period is not None:
-        out["backup_retention_period"] = int(child_backup_retention_period.text or "")
-    child_deletion_protection = el.find("DeletionProtection")
-    if child_deletion_protection is not None:
-        out["deletion_protection"] = (
-            child_deletion_protection.text or ""
-        ).lower() == "true"
-    child_enable_routing = el.find("EnableRouting")
-    if child_enable_routing is not None:
-        out["enable_routing"] = (child_enable_routing.text or "").lower() == "true"
-    child_routing_endpoint_configuration = el.find("RoutingEndpointConfiguration")
-    if child_routing_endpoint_configuration is not None:
-        import capo_rds.types.routing_endpoint_configuration
-
-        out["routing_endpoint_configuration"] = (
-            capo_rds.types.routing_endpoint_configuration.deserialize_query(
-                child_routing_endpoint_configuration
-            )
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    child_tag_specifications = el.find("TagSpecifications")
-    if child_tag_specifications is not None:
-        import capo_rds.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_rds.types.tag_specification_list.deserialize_query(
-                child_tag_specifications
-            )
-        )
-    child_admin_username = el.find("AdminUsername")
-    if child_admin_username is not None:
-        out["admin_username"] = str(child_admin_username.text or "")
-    child_admin_user_password = el.find("AdminUserPassword")
-    if child_admin_user_password is not None:
-        out["admin_user_password"] = str(child_admin_user_password.text or "")
-    return out
 
 
 def redact_sensitive(value: CreateDBClusterGroupMessage) -> dict[str, Any]:

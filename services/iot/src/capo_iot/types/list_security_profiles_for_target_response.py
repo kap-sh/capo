@@ -19,21 +19,6 @@ class ListSecurityProfilesForTargetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSecurityProfilesForTargetResponse) -> dict:
-    out: dict = {}
-    if "security_profile_target_mappings" in value:
-        import capo_iot.types.security_profile_target_mappings
-
-        out["securityProfileTargetMappings"] = (
-            capo_iot.types.security_profile_target_mappings.serialize_json(
-                value["security_profile_target_mappings"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSecurityProfilesForTargetResponse:
     out: ListSecurityProfilesForTargetResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityProfileTargetMappings") is not None:

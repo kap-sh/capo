@@ -40,26 +40,3 @@ def serialize_aws_json_1_1(value: QueryForecastRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> QueryForecastRequest:
-    out: QueryForecastRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ForecastArn") is not None:
-        out["forecast_arn"] = data["ForecastArn"]
-    else:
-        out["forecast_arn"] = ""
-    if data.get("StartDate") is not None:
-        out["start_date"] = data["StartDate"]
-    if data.get("EndDate") is not None:
-        out["end_date"] = data["EndDate"]
-    if data.get("Filters") is not None:
-        import capo_forecastquery.types.filters
-
-        out["filters"] = capo_forecastquery.types.filters.deserialize_aws_json_1_1(
-            data["Filters"]
-        )
-    else:
-        out["filters"] = {}
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

@@ -41,29 +41,6 @@ class UpdateSlackChannelConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSlackChannelConfigurationResult) -> dict:
-    out: dict = {}
-    if "team_id" in value:
-        out["teamId"] = value["team_id"]
-    if "channel_id" in value:
-        out["channelId"] = value["channel_id"]
-    if "channel_name" in value:
-        out["channelName"] = value["channel_name"]
-    if "notify_on_create_or_reopen_case" in value:
-        out["notifyOnCreateOrReopenCase"] = value["notify_on_create_or_reopen_case"]
-    if "notify_on_add_correspondence_to_case" in value:
-        out["notifyOnAddCorrespondenceToCase"] = value[
-            "notify_on_add_correspondence_to_case"
-        ]
-    if "notify_on_resolve_case" in value:
-        out["notifyOnResolveCase"] = value["notify_on_resolve_case"]
-    if "notify_on_case_severity" in value:
-        out["notifyOnCaseSeverity"] = value["notify_on_case_severity"]
-    if "channel_role_arn" in value:
-        out["channelRoleArn"] = value["channel_role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSlackChannelConfigurationResult:
     out: UpdateSlackChannelConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("teamId") is not None:

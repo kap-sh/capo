@@ -38,47 +38,6 @@ class Import(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Import) -> dict:
-    out: dict = {}
-    if "import_id" in value:
-        out["importId"] = value["import_id"]
-    if "import_source_arn" in value:
-        out["importSourceArn"] = value["import_source_arn"]
-    if "import_status" in value:
-        import capo_cloudwatch_logs.types.import_status
-
-        out["importStatus"] = (
-            capo_cloudwatch_logs.types.import_status.serialize_aws_json_1_1(
-                value["import_status"]
-            )
-        )
-    if "import_destination_arn" in value:
-        out["importDestinationArn"] = value["import_destination_arn"]
-    if "import_statistics" in value:
-        import capo_cloudwatch_logs.types.import_statistics
-
-        out["importStatistics"] = (
-            capo_cloudwatch_logs.types.import_statistics.serialize_aws_json_1_1(
-                value["import_statistics"]
-            )
-        )
-    if "import_filter" in value:
-        import capo_cloudwatch_logs.types.import_filter
-
-        out["importFilter"] = (
-            capo_cloudwatch_logs.types.import_filter.serialize_aws_json_1_1(
-                value["import_filter"]
-            )
-        )
-    if "creation_time" in value:
-        out["creationTime"] = value["creation_time"]
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Import:
     out: Import = {}  # type: ignore[typeddict-item]
     if data.get("importId") is not None:

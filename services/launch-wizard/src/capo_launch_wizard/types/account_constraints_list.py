@@ -11,15 +11,6 @@ AccountConstraintsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountConstraintsList) -> list:
-    import capo_launch_wizard.types.account_constraint
-
-    out: list = []
-    for item in value:
-        out.append(capo_launch_wizard.types.account_constraint.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AccountConstraintsList:
     import capo_launch_wizard.types.account_constraint
 

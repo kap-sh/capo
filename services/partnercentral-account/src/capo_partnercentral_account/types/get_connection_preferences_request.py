@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetConnectionPreferencesRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetConnectionPreferencesRequest:
-    out: GetConnectionPreferencesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    return out

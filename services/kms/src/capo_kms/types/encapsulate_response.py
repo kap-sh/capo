@@ -27,35 +27,6 @@ class EncapsulateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncapsulateResponse) -> dict:
-    out: dict = {}
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    if "shared_secret" in value:
-        import capo_kms.types.plaintext_type
-
-        out["SharedSecret"] = capo_kms.types.plaintext_type.serialize_aws_json_1_1(
-            value["shared_secret"]
-        )
-    if "shared_secret_ciphertext_blob" in value:
-        import capo_kms.types.ciphertext_type
-
-        out["SharedSecretCiphertextBlob"] = (
-            capo_kms.types.ciphertext_type.serialize_aws_json_1_1(
-                value["shared_secret_ciphertext_blob"]
-            )
-        )
-    if "encapsulation_algorithm" in value:
-        import capo_kms.types.encapsulation_algorithm_spec
-
-        out["EncapsulationAlgorithm"] = (
-            capo_kms.types.encapsulation_algorithm_spec.serialize_aws_json_1_1(
-                value["encapsulation_algorithm"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EncapsulateResponse:
     out: EncapsulateResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:

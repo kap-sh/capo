@@ -25,18 +25,3 @@ def serialize_xml(
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "WebACLArn").text = str(value["web_acl_arn"])
-
-
-def deserialize_xml(el: Element) -> AssociateDistributionWebACLRequest:
-    out: AssociateDistributionWebACLRequest = {}  # type: ignore[typeddict-item]
-    child_id = el.find("Id")
-    if child_id is not None:
-        out["id"] = str(child_id.text or "")
-    else:
-        out["id"] = ""
-    child_web_acl_arn = el.find("WebACLArn")
-    if child_web_acl_arn is not None:
-        out["web_acl_arn"] = str(child_web_acl_arn.text or "")
-    else:
-        out["web_acl_arn"] = ""
-    return out

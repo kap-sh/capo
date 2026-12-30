@@ -17,13 +17,6 @@ class SchedulerNotRunningException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchedulerNotRunningException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SchedulerNotRunningException_:
     out: SchedulerNotRunningException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

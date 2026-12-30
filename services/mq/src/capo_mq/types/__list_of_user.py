@@ -16,14 +16,3 @@ def serialize_json(value: __listOfUser) -> list:
     for item in value:
         out.append(capo_mq.types.user.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfUser:
-    import capo_mq.types.user
-
-    out: __listOfUser = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_mq.types.user.deserialize_json(item))
-    return out

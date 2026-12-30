@@ -38,26 +38,3 @@ def serialize_json(value: CreateUserProfileInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateUserProfileInput:
-    out: CreateUserProfileInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("userIdentifier") is not None:
-        out["user_identifier"] = data["userIdentifier"]
-    else:
-        out["user_identifier"] = ""
-    if data.get("userType") is not None:
-        import capo_datazone.types.user_type
-
-        out["user_type"] = capo_datazone.types.user_type.deserialize_json(
-            data["userType"]
-        )
-    if data.get("sessionName") is not None:
-        out["session_name"] = data["sessionName"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

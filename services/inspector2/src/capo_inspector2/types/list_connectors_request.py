@@ -40,23 +40,6 @@ def serialize_json(value: ListConnectorsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ListConnectorsRequest:
-    out: ListConnectorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("filterCriteria") is not None:
-        import capo_inspector2.types.connector_filter_criteria
-
-        out["filter_criteria"] = (
-            capo_inspector2.types.connector_filter_criteria.deserialize_json(
-                data["filterCriteria"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ListConnectorsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:

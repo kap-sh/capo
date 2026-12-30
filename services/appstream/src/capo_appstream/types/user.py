@@ -40,37 +40,6 @@ class User(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: User) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "user_name" in value:
-        out["UserName"] = value["user_name"]
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "first_name" in value:
-        out["FirstName"] = value["first_name"]
-    if "last_name" in value:
-        out["LastName"] = value["last_name"]
-    if "created_time" in value:
-        import capo_appstream.types.timestamp
-
-        out["CreatedTime"] = capo_appstream.types.timestamp.serialize_aws_json_1_1(
-            value["created_time"]
-        )
-    if "authentication_type" in value:
-        import capo_appstream.types.authentication_type
-
-        out["AuthenticationType"] = (
-            capo_appstream.types.authentication_type.serialize_aws_json_1_1(
-                value["authentication_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
@@ -103,37 +72,6 @@ def deserialize_aws_json_1_1(data: dict) -> User:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: User) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "user_name" in value:
-        out["UserName"] = value["user_name"]
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "first_name" in value:
-        out["FirstName"] = value["first_name"]
-    if "last_name" in value:
-        out["LastName"] = value["last_name"]
-    if "created_time" in value:
-        import capo_appstream.types.timestamp
-
-        out["CreatedTime"] = capo_appstream.types.timestamp.serialize_cbor(
-            value["created_time"]
-        )
-    if "authentication_type" in value:
-        import capo_appstream.types.authentication_type
-
-        out["AuthenticationType"] = (
-            capo_appstream.types.authentication_type.serialize_cbor(
-                value["authentication_type"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

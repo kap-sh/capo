@@ -17,23 +17,6 @@ class BatchGetAssetPropertyValueErrorInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetAssetPropertyValueErrorInfo) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.batch_get_asset_property_value_error_code
-
-    out["errorCode"] = (
-        capo_iotsitewise.types.batch_get_asset_property_value_error_code.serialize_json(
-            value["error_code"]
-        )
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["errorTimestamp"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["error_timestamp"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetAssetPropertyValueErrorInfo:
     out: BatchGetAssetPropertyValueErrorInfo = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:

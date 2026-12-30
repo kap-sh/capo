@@ -9,9 +9,5 @@ ConnectorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ConnectorType:
     return cast(ConnectorType, data)

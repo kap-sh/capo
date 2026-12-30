@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteAggregationAuthorizationRequest) -> dict
     out["AuthorizedAccountId"] = value["authorized_account_id"]
     out["AuthorizedAwsRegion"] = value["authorized_aws_region"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAggregationAuthorizationRequest:
-    out: DeleteAggregationAuthorizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AuthorizedAccountId") is not None:
-        out["authorized_account_id"] = data["AuthorizedAccountId"]
-    else:
-        out["authorized_account_id"] = ""
-    if data.get("AuthorizedAwsRegion") is not None:
-        out["authorized_aws_region"] = data["AuthorizedAwsRegion"]
-    else:
-        out["authorized_aws_region"] = ""
-    return out

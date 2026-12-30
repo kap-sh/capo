@@ -16,18 +16,6 @@ class GetCapabilityGrantOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetCapabilityGrantOutput) -> dict:
-    out: dict = {}
-    import capo_coda.types.capability_grant_detail
-
-    out["CapabilityGrant"] = (
-        capo_coda.types.capability_grant_detail.serialize_aws_json_1_0(
-            value["capability_grant"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetCapabilityGrantOutput:
     out: GetCapabilityGrantOutput = {}  # type: ignore[typeddict-item]
     if data.get("CapabilityGrant") is not None:

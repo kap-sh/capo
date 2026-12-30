@@ -23,25 +23,6 @@ class GetSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSubscriptionResponse) -> dict:
-    out: dict = {}
-    if "subscription_type" in value:
-        out["subscriptionType"] = value["subscription_type"]
-    if "aws_account_name" in value:
-        out["awsAccountName"] = value["aws_account_name"]
-    if "pending_subscription_type" in value:
-        out["pendingSubscriptionType"] = value["pending_subscription_type"]
-    if "pending_subscription_start_time" in value:
-        import capo_codecatalyst._protocol.serialize
-
-        out["pendingSubscriptionStartTime"] = (
-            capo_codecatalyst._protocol.serialize.fmt_date_time(
-                value["pending_subscription_start_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSubscriptionResponse:
     out: GetSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscriptionType") is not None:

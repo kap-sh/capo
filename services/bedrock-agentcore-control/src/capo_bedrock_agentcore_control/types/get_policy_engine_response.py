@@ -52,54 +52,6 @@ class GetPolicyEngineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPolicyEngineResponse) -> dict:
-    out: dict = {}
-    out["policyEngineId"] = value["policy_engine_id"]
-    out["name"] = value["name"]
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    out["policyEngineArn"] = value["policy_engine_arn"]
-    import capo_bedrock_agentcore_control.types.policy_engine_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.policy_engine_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "encryption_key_arn" in value:
-        out["encryptionKeyArn"] = value["encryption_key_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agentcore_control.types.policy_status_reasons
-
-    out["statusReasons"] = (
-        capo_bedrock_agentcore_control.types.policy_status_reasons.serialize_json(
-            value["status_reasons"]
-        )
-    )
-    if "policy_information_provider_configuration" in value:
-        import capo_bedrock_agentcore_control.types.policy_information_provider_configurations
-
-        out["policyInformationProviderConfiguration"] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_configurations.serialize_json(
-                value["policy_information_provider_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetPolicyEngineResponse:
     out: GetPolicyEngineResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyEngineId") is not None:

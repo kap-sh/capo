@@ -40,24 +40,3 @@ def serialize_json(value: LandingZoneOperationFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> LandingZoneOperationFilter:
-    out: LandingZoneOperationFilter = {}  # type: ignore[typeddict-item]
-    if data.get("types") is not None:
-        import capo_controltower.types.landing_zone_operation_types
-
-        out["types"] = (
-            capo_controltower.types.landing_zone_operation_types.deserialize_json(
-                data["types"]
-            )
-        )
-    if data.get("statuses") is not None:
-        import capo_controltower.types.landing_zone_operation_statuses
-
-        out["statuses"] = (
-            capo_controltower.types.landing_zone_operation_statuses.deserialize_json(
-                data["statuses"]
-            )
-        )
-    return out

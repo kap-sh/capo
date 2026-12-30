@@ -22,16 +22,3 @@ class DescribeExtractionDefinitionRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeExtractionDefinitionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeExtractionDefinitionRequest:
-    out: DescribeExtractionDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ExtractionDefinitionId") is not None:
-        out["extraction_definition_id"] = data["ExtractionDefinitionId"]
-    else:
-        out["extraction_definition_id"] = ""
-    return out

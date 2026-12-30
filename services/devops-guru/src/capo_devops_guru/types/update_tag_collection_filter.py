@@ -26,20 +26,3 @@ def serialize_json(value: UpdateTagCollectionFilter) -> dict:
         value["tag_values"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTagCollectionFilter:
-    out: UpdateTagCollectionFilter = {}  # type: ignore[typeddict-item]
-    if data.get("AppBoundaryKey") is not None:
-        out["app_boundary_key"] = data["AppBoundaryKey"]
-    else:
-        out["app_boundary_key"] = ""
-    if data.get("TagValues") is not None:
-        import capo_devops_guru.types.update_tag_values
-
-        out["tag_values"] = capo_devops_guru.types.update_tag_values.deserialize_json(
-            data["TagValues"]
-        )
-    else:
-        out["tag_values"] = []
-    return out

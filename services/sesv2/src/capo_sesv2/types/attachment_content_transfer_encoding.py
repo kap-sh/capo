@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sesv2#AttachmentContentTransferEncoding``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AttachmentContentTransferEncoding: TypeAlias = Literal[
     "BASE64",
@@ -12,7 +12,3 @@ AttachmentContentTransferEncoding: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AttachmentContentTransferEncoding) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AttachmentContentTransferEncoding:
-    return cast(AttachmentContentTransferEncoding, data)

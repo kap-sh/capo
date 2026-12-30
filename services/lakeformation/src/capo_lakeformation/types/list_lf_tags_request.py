@@ -44,22 +44,3 @@ def serialize_json(value: ListLFTagsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListLFTagsRequest:
-    out: ListLFTagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("ResourceShareType") is not None:
-        import capo_lakeformation.types.resource_share_type
-
-        out["resource_share_type"] = (
-            capo_lakeformation.types.resource_share_type.deserialize_json(
-                data["ResourceShareType"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

@@ -41,24 +41,3 @@ def serialize_aws_json_1_1(value: ListTestGridSessionArtifactsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTestGridSessionArtifactsRequest:
-    out: ListTestGridSessionArtifactsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sessionArn") is not None:
-        out["session_arn"] = data["sessionArn"]
-    else:
-        out["session_arn"] = ""
-    if data.get("type") is not None:
-        import capo_device_farm.types.test_grid_session_artifact_category
-
-        out["type"] = (
-            capo_device_farm.types.test_grid_session_artifact_category.deserialize_aws_json_1_1(
-                data["type"]
-            )
-        )
-    if data.get("maxResult") is not None:
-        out["max_result"] = data["maxResult"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

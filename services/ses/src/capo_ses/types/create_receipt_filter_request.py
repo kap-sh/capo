@@ -4,9 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_ses._protocol.xml import Element
-from capo_ses.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ses.types.receipt_filter
 
@@ -26,15 +23,3 @@ def serialize_query(
     capo_ses.types.receipt_filter.serialize_query(
         value["filter"], pairs, f"{key_prefix}Filter"
     )
-
-
-def deserialize_query(el: Element) -> CreateReceiptFilterRequest:
-    out: CreateReceiptFilterRequest = {}  # type: ignore[typeddict-item]
-    child_filter = el.find("Filter")
-    if child_filter is not None:
-        import capo_ses.types.receipt_filter
-
-        out["filter"] = capo_ses.types.receipt_filter.deserialize_query(child_filter)
-    else:
-        raise DeserializationError("CreateReceiptFilterRequest.filter required")
-    return out

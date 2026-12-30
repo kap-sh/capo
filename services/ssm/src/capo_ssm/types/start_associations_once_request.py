@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: StartAssociationsOnceRequest) -> dict:
         value["association_ids"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartAssociationsOnceRequest:
-    out: StartAssociationsOnceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssociationIds") is not None:
-        import capo_ssm.types.association_id_list
-
-        out["association_ids"] = (
-            capo_ssm.types.association_id_list.deserialize_aws_json_1_1(
-                data["AssociationIds"]
-            )
-        )
-    else:
-        out["association_ids"] = []
-    return out

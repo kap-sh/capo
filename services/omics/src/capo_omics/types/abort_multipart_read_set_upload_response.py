@@ -8,11 +8,6 @@ class AbortMultipartReadSetUploadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbortMultipartReadSetUploadResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> AbortMultipartReadSetUploadResponse:
     out: AbortMultipartReadSetUploadResponse = {}  # type: ignore[typeddict-item]
     return out

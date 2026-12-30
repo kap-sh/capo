@@ -68,59 +68,6 @@ class CollectionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CollectionDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "standby_replicas" in value:
-        out["standbyReplicas"] = value["standby_replicas"]
-    if "deletion_protection" in value:
-        out["deletionProtection"] = value["deletion_protection"]
-    if "vector_options" in value:
-        import capo_opensearchserverless.types.vector_options
-
-        out["vectorOptions"] = (
-            capo_opensearchserverless.types.vector_options.serialize_aws_json_1_0(
-                value["vector_options"]
-            )
-        )
-    if "created_date" in value:
-        out["createdDate"] = value["created_date"]
-    if "last_modified_date" in value:
-        out["lastModifiedDate"] = value["last_modified_date"]
-    if "collection_endpoint" in value:
-        out["collectionEndpoint"] = value["collection_endpoint"]
-    if "dashboard_endpoint" in value:
-        out["dashboardEndpoint"] = value["dashboard_endpoint"]
-    if "fips_endpoints" in value:
-        import capo_opensearchserverless.types.fips_endpoints
-
-        out["fipsEndpoints"] = (
-            capo_opensearchserverless.types.fips_endpoints.serialize_aws_json_1_0(
-                value["fips_endpoints"]
-            )
-        )
-    if "failure_code" in value:
-        out["failureCode"] = value["failure_code"]
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    if "collection_group_name" in value:
-        out["collectionGroupName"] = value["collection_group_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CollectionDetail:
     out: CollectionDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

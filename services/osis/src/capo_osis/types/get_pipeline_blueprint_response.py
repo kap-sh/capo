@@ -17,19 +17,6 @@ class GetPipelineBlueprintResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPipelineBlueprintResponse) -> dict:
-    out: dict = {}
-    if "blueprint" in value:
-        import capo_osis.types.pipeline_blueprint
-
-        out["Blueprint"] = capo_osis.types.pipeline_blueprint.serialize_json(
-            value["blueprint"]
-        )
-    if "format" in value:
-        out["Format"] = value["format"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetPipelineBlueprintResponse:
     out: GetPipelineBlueprintResponse = {}  # type: ignore[typeddict-item]
     if data.get("Blueprint") is not None:

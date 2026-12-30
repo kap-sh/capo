@@ -38,24 +38,3 @@ def serialize_aws_json_1_1(value: DataQualityConfigurationV2) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DataQualityConfigurationV2:
-    out: DataQualityConfigurationV2 = {}  # type: ignore[typeddict-item]
-    if data.get("ObservationsEnabled") is not None:
-        import capo_glue.types.observation_configuration
-
-        out["observations_enabled"] = (
-            capo_glue.types.observation_configuration.deserialize_aws_json_1_1(
-                data["ObservationsEnabled"]
-            )
-        )
-    if data.get("ObservationMode") is not None:
-        import capo_glue.types.observation_mode
-
-        out["observation_mode"] = (
-            capo_glue.types.observation_mode.deserialize_aws_json_1_1(
-                data["ObservationMode"]
-            )
-        )
-    return out

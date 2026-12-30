@@ -23,18 +23,3 @@ class GetJobRunRequest(TypedDict, closed=True):
 def serialize_json(value: GetJobRunRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetJobRunRequest:
-    out: GetJobRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("jobRunId") is not None:
-        out["job_run_id"] = data["jobRunId"]
-    else:
-        out["job_run_id"] = ""
-    if data.get("attempt") is not None:
-        out["attempt"] = data["attempt"]
-    return out

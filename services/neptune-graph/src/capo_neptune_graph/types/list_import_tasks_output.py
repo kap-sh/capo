@@ -17,18 +17,6 @@ class ListImportTasksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImportTasksOutput) -> dict:
-    out: dict = {}
-    import capo_neptune_graph.types.import_task_summary_list
-
-    out["tasks"] = capo_neptune_graph.types.import_task_summary_list.serialize_json(
-        value["tasks"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListImportTasksOutput:
     out: ListImportTasksOutput = {}  # type: ignore[typeddict-item]
     if data.get("tasks") is not None:

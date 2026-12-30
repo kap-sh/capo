@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_connectcases.errors import DeserializationError, SerializationError
+from capo_connectcases.errors import SerializationError
 from capo_connectcases.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -81,45 +81,3 @@ def serialize_json(value: CustomFieldsFilter) -> dict:
         }
     else:
         raise SerializationError("CustomFieldsFilter: no variant present")
-
-
-def deserialize_json(data: dict) -> CustomFieldsFilter:
-    if data.get("field") is not None:
-        import capo_connectcases.types.field_filter
-
-        return {
-            "field": capo_connectcases.types.field_filter.deserialize_json(
-                data["field"]
-            )
-        }
-    elif data.get("not") is not None:
-        import capo_connectcases.types.custom_fields_filter
-
-        return {
-            "not": capo_connectcases.types.custom_fields_filter.deserialize_json(
-                data["not"]
-            )
-        }
-    elif data.get("andAll") is not None:
-        import capo_connectcases.types.custom_fields_filter_list
-
-        return {
-            "andAll": capo_connectcases.types.custom_fields_filter_list.deserialize_json(
-                data["andAll"]
-            )
-        }
-    elif data.get("orAll") is not None:
-        import capo_connectcases.types.custom_fields_filter_list
-
-        return {
-            "orAll": capo_connectcases.types.custom_fields_filter_list.deserialize_json(
-                data["orAll"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("CustomFieldsFilter: no recognized variant key")

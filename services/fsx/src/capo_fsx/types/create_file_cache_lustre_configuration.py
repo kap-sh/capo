@@ -51,28 +51,3 @@ def serialize_aws_json_1_1(value: CreateFileCacheLustreConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateFileCacheLustreConfiguration:
-    out: CreateFileCacheLustreConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("PerUnitStorageThroughput") is not None:
-        out["per_unit_storage_throughput"] = data["PerUnitStorageThroughput"]
-    if data.get("DeploymentType") is not None:
-        import capo_fsx.types.file_cache_lustre_deployment_type
-
-        out["deployment_type"] = (
-            capo_fsx.types.file_cache_lustre_deployment_type.deserialize_aws_json_1_1(
-                data["DeploymentType"]
-            )
-        )
-    if data.get("WeeklyMaintenanceStartTime") is not None:
-        out["weekly_maintenance_start_time"] = data["WeeklyMaintenanceStartTime"]
-    if data.get("MetadataConfiguration") is not None:
-        import capo_fsx.types.file_cache_lustre_metadata_configuration
-
-        out["metadata_configuration"] = (
-            capo_fsx.types.file_cache_lustre_metadata_configuration.deserialize_aws_json_1_1(
-                data["MetadataConfiguration"]
-            )
-        )
-    return out

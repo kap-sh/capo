@@ -16,18 +16,6 @@ class DescribeStreamOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeStreamOutput) -> dict:
-    out: dict = {}
-    import capo_kinesis.types.stream_description
-
-    out["StreamDescription"] = (
-        capo_kinesis.types.stream_description.serialize_aws_json_1_1(
-            value["stream_description"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeStreamOutput:
     out: DescribeStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamDescription") is not None:

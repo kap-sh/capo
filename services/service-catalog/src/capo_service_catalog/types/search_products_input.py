@@ -68,41 +68,6 @@ def serialize_aws_json_1_1(value: SearchProductsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SearchProductsInput:
-    out: SearchProductsInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("Filters") is not None:
-        import capo_service_catalog.types.product_view_filters
-
-        out["filters"] = (
-            capo_service_catalog.types.product_view_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("SortBy") is not None:
-        import capo_service_catalog.types.product_view_sort_by
-
-        out["sort_by"] = (
-            capo_service_catalog.types.product_view_sort_by.deserialize_aws_json_1_1(
-                data["SortBy"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_service_catalog.types.sort_order
-
-        out["sort_order"] = (
-            capo_service_catalog.types.sort_order.deserialize_aws_json_1_1(
-                data["SortOrder"]
-            )
-        )
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: SearchProductsInput) -> dict:
     out: dict = {}
@@ -130,37 +95,4 @@ def serialize_cbor(value: SearchProductsInput) -> dict:
         )
     if "page_token" in value:
         out["PageToken"] = value["page_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> SearchProductsInput:
-    out: SearchProductsInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("Filters") is not None:
-        import capo_service_catalog.types.product_view_filters
-
-        out["filters"] = (
-            capo_service_catalog.types.product_view_filters.deserialize_cbor(
-                data["Filters"]
-            )
-        )
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("SortBy") is not None:
-        import capo_service_catalog.types.product_view_sort_by
-
-        out["sort_by"] = (
-            capo_service_catalog.types.product_view_sort_by.deserialize_cbor(
-                data["SortBy"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_service_catalog.types.sort_order
-
-        out["sort_order"] = capo_service_catalog.types.sort_order.deserialize_cbor(
-            data["SortOrder"]
-        )
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
     return out

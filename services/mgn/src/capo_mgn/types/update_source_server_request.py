@@ -55,28 +55,3 @@ def serialize_json(value: UpdateSourceServerRequest) -> dict:
     if "platform" in value:
         out["platform"] = value["platform"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSourceServerRequest:
-    out: UpdateSourceServerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountID") is not None:
-        out["account_id"] = data["accountID"]
-    if data.get("sourceServerID") is not None:
-        out["source_server_id"] = data["sourceServerID"]
-    else:
-        out["source_server_id"] = ""
-    if data.get("connectorAction") is not None:
-        import capo_mgn.types.source_server_connector_action
-
-        out["connector_action"] = (
-            capo_mgn.types.source_server_connector_action.deserialize_json(
-                data["connectorAction"]
-            )
-        )
-    if data.get("userProvidedID") is not None:
-        out["user_provided_id"] = data["userProvidedID"]
-    if data.get("fqdnForActionFramework") is not None:
-        out["fqdn_for_action_framework"] = data["fqdnForActionFramework"]
-    if data.get("platform") is not None:
-        out["platform"] = data["platform"]
-    return out

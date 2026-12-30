@@ -16,13 +16,6 @@ class InvalidS3KeyException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidS3KeyException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidS3KeyException_:
     out: InvalidS3KeyException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

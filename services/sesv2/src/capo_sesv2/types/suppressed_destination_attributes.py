@@ -17,15 +17,6 @@ class SuppressedDestinationAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuppressedDestinationAttributes) -> dict:
-    out: dict = {}
-    if "message_id" in value:
-        out["MessageId"] = value["message_id"]
-    if "feedback_id" in value:
-        out["FeedbackId"] = value["feedback_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SuppressedDestinationAttributes:
     out: SuppressedDestinationAttributes = {}  # type: ignore[typeddict-item]
     if data.get("MessageId") is not None:

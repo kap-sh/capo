@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import SerializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -49,29 +49,3 @@ def serialize_json(value: EvaluationTarget) -> dict:
         }
     else:
         raise SerializationError("EvaluationTarget: no variant present")
-
-
-def deserialize_json(data: dict) -> EvaluationTarget:
-    if data.get("spanIds") is not None:
-        import capo_bedrock_agentcore.types.span_ids
-
-        return {
-            "spanIds": capo_bedrock_agentcore.types.span_ids.deserialize_json(
-                data["spanIds"]
-            )
-        }
-    elif data.get("traceIds") is not None:
-        import capo_bedrock_agentcore.types.trace_ids
-
-        return {
-            "traceIds": capo_bedrock_agentcore.types.trace_ids.deserialize_json(
-                data["traceIds"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("EvaluationTarget: no recognized variant key")

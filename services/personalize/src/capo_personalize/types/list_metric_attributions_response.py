@@ -19,21 +19,6 @@ class ListMetricAttributionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMetricAttributionsResponse) -> dict:
-    out: dict = {}
-    if "metric_attributions" in value:
-        import capo_personalize.types.metric_attributions
-
-        out["metricAttributions"] = (
-            capo_personalize.types.metric_attributions.serialize_aws_json_1_1(
-                value["metric_attributions"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListMetricAttributionsResponse:
     out: ListMetricAttributionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricAttributions") is not None:

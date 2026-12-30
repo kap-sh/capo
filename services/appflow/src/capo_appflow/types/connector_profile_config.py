@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_appflow.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_appflow.types.connector_profile_credentials
     import capo_appflow.types.connector_profile_properties
@@ -38,31 +36,6 @@ def serialize_json(value: ConnectorProfileConfig) -> dict:
         out["connectorProfileCredentials"] = (
             capo_appflow.types.connector_profile_credentials.serialize_json(
                 value["connector_profile_credentials"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> ConnectorProfileConfig:
-    out: ConnectorProfileConfig = {}  # type: ignore[typeddict-item]
-    if data.get("connectorProfileProperties") is not None:
-        import capo_appflow.types.connector_profile_properties
-
-        out["connector_profile_properties"] = (
-            capo_appflow.types.connector_profile_properties.deserialize_json(
-                data["connectorProfileProperties"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ConnectorProfileConfig.connector_profile_properties required"
-        )
-    if data.get("connectorProfileCredentials") is not None:
-        import capo_appflow.types.connector_profile_credentials
-
-        out["connector_profile_credentials"] = (
-            capo_appflow.types.connector_profile_credentials.deserialize_json(
-                data["connectorProfileCredentials"]
             )
         )
     return out

@@ -17,12 +17,3 @@ class GetRawMessageContentRequest(TypedDict, closed=True):
 def serialize_json(value: GetRawMessageContentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetRawMessageContentRequest:
-    out: GetRawMessageContentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("messageId") is not None:
-        out["message_id"] = data["messageId"]
-    else:
-        out["message_id"] = ""
-    return out

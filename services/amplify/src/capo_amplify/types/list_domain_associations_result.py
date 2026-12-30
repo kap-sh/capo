@@ -17,18 +17,6 @@ class ListDomainAssociationsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDomainAssociationsResult) -> dict:
-    out: dict = {}
-    import capo_amplify.types.domain_associations
-
-    out["domainAssociations"] = capo_amplify.types.domain_associations.serialize_json(
-        value["domain_associations"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDomainAssociationsResult:
     out: ListDomainAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("domainAssociations") is not None:

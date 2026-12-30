@@ -40,69 +40,6 @@ class ReservedDBInstancesOffering(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ReservedDBInstancesOffering, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "reserved_db_instances_offering_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ReservedDBInstancesOfferingId",
-                str(value["reserved_db_instances_offering_id"]),
-            )
-        )
-    if "db_instance_class" in value:
-        pairs.append((f"{key_prefix}DBInstanceClass", str(value["db_instance_class"])))
-    if "duration" in value:
-        pairs.append((f"{key_prefix}Duration", str(value["duration"])))
-    if "fixed_price" in value:
-        pairs.append(
-            (
-                f"{key_prefix}FixedPrice",
-                (
-                    "NaN"
-                    if value["fixed_price"] != value["fixed_price"]
-                    else "Infinity"
-                    if value["fixed_price"] == float("inf")
-                    else "-Infinity"
-                    if value["fixed_price"] == float("-inf")
-                    else str(value["fixed_price"])
-                ),
-            )
-        )
-    if "usage_price" in value:
-        pairs.append(
-            (
-                f"{key_prefix}UsagePrice",
-                (
-                    "NaN"
-                    if value["usage_price"] != value["usage_price"]
-                    else "Infinity"
-                    if value["usage_price"] == float("inf")
-                    else "-Infinity"
-                    if value["usage_price"] == float("-inf")
-                    else str(value["usage_price"])
-                ),
-            )
-        )
-    if "currency_code" in value:
-        pairs.append((f"{key_prefix}CurrencyCode", str(value["currency_code"])))
-    if "product_description" in value:
-        pairs.append(
-            (f"{key_prefix}ProductDescription", str(value["product_description"]))
-        )
-    if "offering_type" in value:
-        pairs.append((f"{key_prefix}OfferingType", str(value["offering_type"])))
-    if "multi_az" in value:
-        pairs.append((f"{key_prefix}MultiAZ", "true" if value["multi_az"] else "false"))
-    if "recurring_charges" in value:
-        import capo_rds.types.recurring_charge_list
-
-        capo_rds.types.recurring_charge_list.serialize_query(
-            value["recurring_charges"], pairs, f"{key_prefix}RecurringCharges"
-        )
-
-
 def deserialize_query(el: Element) -> ReservedDBInstancesOffering:
     out: ReservedDBInstancesOffering = {}  # type: ignore[typeddict-item]
     child_reserved_db_instances_offering_id = el.find("ReservedDBInstancesOfferingId")

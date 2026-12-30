@@ -39,57 +39,6 @@ class Workflow(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Workflow) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "default_run_properties" in value:
-        import capo_glue.types.workflow_run_properties
-
-        out["DefaultRunProperties"] = (
-            capo_glue.types.workflow_run_properties.serialize_aws_json_1_1(
-                value["default_run_properties"]
-            )
-        )
-    if "created_on" in value:
-        import capo_glue.types.timestamp_value
-
-        out["CreatedOn"] = capo_glue.types.timestamp_value.serialize_aws_json_1_1(
-            value["created_on"]
-        )
-    if "last_modified_on" in value:
-        import capo_glue.types.timestamp_value
-
-        out["LastModifiedOn"] = capo_glue.types.timestamp_value.serialize_aws_json_1_1(
-            value["last_modified_on"]
-        )
-    if "last_run" in value:
-        import capo_glue.types.workflow_run
-
-        out["LastRun"] = capo_glue.types.workflow_run.serialize_aws_json_1_1(
-            value["last_run"]
-        )
-    if "graph" in value:
-        import capo_glue.types.workflow_graph
-
-        out["Graph"] = capo_glue.types.workflow_graph.serialize_aws_json_1_1(
-            value["graph"]
-        )
-    if "max_concurrent_runs" in value:
-        out["MaxConcurrentRuns"] = value["max_concurrent_runs"]
-    if "blueprint_details" in value:
-        import capo_glue.types.blueprint_details
-
-        out["BlueprintDetails"] = (
-            capo_glue.types.blueprint_details.serialize_aws_json_1_1(
-                value["blueprint_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Workflow:
     out: Workflow = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

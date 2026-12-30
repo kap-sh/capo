@@ -25,29 +25,6 @@ class DescribeLocationFsxLustreResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeLocationFsxLustreResponse) -> dict:
-    out: dict = {}
-    if "location_arn" in value:
-        out["LocationArn"] = value["location_arn"]
-    if "location_uri" in value:
-        out["LocationUri"] = value["location_uri"]
-    if "security_group_arns" in value:
-        import capo_datasync.types.ec2_security_group_arn_list
-
-        out["SecurityGroupArns"] = (
-            capo_datasync.types.ec2_security_group_arn_list.serialize_aws_json_1_1(
-                value["security_group_arns"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_datasync.types.time
-
-        out["CreationTime"] = capo_datasync.types.time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeLocationFsxLustreResponse:
     out: DescribeLocationFsxLustreResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
@@ -72,29 +49,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationFsxLustreResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeLocationFsxLustreResponse) -> dict:
-    out: dict = {}
-    if "location_arn" in value:
-        out["LocationArn"] = value["location_arn"]
-    if "location_uri" in value:
-        out["LocationUri"] = value["location_uri"]
-    if "security_group_arns" in value:
-        import capo_datasync.types.ec2_security_group_arn_list
-
-        out["SecurityGroupArns"] = (
-            capo_datasync.types.ec2_security_group_arn_list.serialize_cbor(
-                value["security_group_arns"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_datasync.types.time
-
-        out["CreationTime"] = capo_datasync.types.time.serialize_cbor(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeLocationFsxLustreResponse:
     out: DescribeLocationFsxLustreResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:

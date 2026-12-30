@@ -62,41 +62,6 @@ def serialize_cbor(value: PutEventsRequestEntry) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> PutEventsRequestEntry:
-    out: PutEventsRequestEntry = {}  # type: ignore[typeddict-item]
-    if data.get("Source") is not None:
-        out["source"] = data["Source"]
-    else:
-        out["source"] = ""
-    if data.get("DetailType") is not None:
-        out["detail_type"] = data["DetailType"]
-    else:
-        out["detail_type"] = ""
-    if data.get("Detail") is not None:
-        out["detail"] = data["Detail"]
-    if data.get("Resources") is not None:
-        import capo_eventbridgev2.types.put_events_resource_list
-
-        out["resources"] = (
-            capo_eventbridgev2.types.put_events_resource_list.deserialize_cbor(
-                data["Resources"]
-            )
-        )
-    if data.get("Time") is not None:
-        import capo_eventbridgev2.types.timestamp
-
-        out["time"] = capo_eventbridgev2.types.timestamp.deserialize_cbor(data["Time"])
-    if data.get("SystemMetadata") is not None:
-        import capo_eventbridgev2.types.put_events_system_metadata
-
-        out["system_metadata"] = (
-            capo_eventbridgev2.types.put_events_system_metadata.deserialize_cbor(
-                data["SystemMetadata"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: PutEventsRequestEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "detail" in value:

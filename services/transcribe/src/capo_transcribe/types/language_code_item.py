@@ -19,29 +19,6 @@ class LanguageCodeItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LanguageCodeItem) -> dict:
-    out: dict = {}
-    if "language_code" in value:
-        import capo_transcribe.types.language_code
-
-        out["LanguageCode"] = (
-            capo_transcribe.types.language_code.serialize_aws_json_1_1(
-                value["language_code"]
-            )
-        )
-    if "duration_in_seconds" in value:
-        out["DurationInSeconds"] = (
-            "NaN"
-            if value["duration_in_seconds"] != value["duration_in_seconds"]
-            else "Infinity"
-            if value["duration_in_seconds"] == float("inf")
-            else "-Infinity"
-            if value["duration_in_seconds"] == float("-inf")
-            else value["duration_in_seconds"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LanguageCodeItem:
     out: LanguageCodeItem = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:
@@ -58,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> LanguageCodeItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LanguageCodeItem) -> dict:
-    out: dict = {}
-    if "language_code" in value:
-        import capo_transcribe.types.language_code
-
-        out["LanguageCode"] = capo_transcribe.types.language_code.serialize_cbor(
-            value["language_code"]
-        )
-    if "duration_in_seconds" in value:
-        out["DurationInSeconds"] = value["duration_in_seconds"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> LanguageCodeItem:
     out: LanguageCodeItem = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:

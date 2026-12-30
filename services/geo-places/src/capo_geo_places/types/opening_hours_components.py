@@ -18,17 +18,6 @@ class OpeningHoursComponents(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpeningHoursComponents) -> dict:
-    out: dict = {}
-    if "open_time" in value:
-        out["OpenTime"] = value["open_time"]
-    if "open_duration" in value:
-        out["OpenDuration"] = value["open_duration"]
-    if "recurrence" in value:
-        out["Recurrence"] = value["recurrence"]
-    return out
-
-
 def deserialize_json(data: dict) -> OpeningHoursComponents:
     out: OpeningHoursComponents = {}  # type: ignore[typeddict-item]
     if data.get("OpenTime") is not None:

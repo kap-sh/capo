@@ -27,14 +27,3 @@ def serialize_json(value: InputSourceRequest) -> dict:
     if "username" in value:
         out["username"] = value["username"]
     return out
-
-
-def deserialize_json(data: dict) -> InputSourceRequest:
-    out: InputSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("passwordParam") is not None:
-        out["password_param"] = data["passwordParam"]
-    if data.get("url") is not None:
-        out["url"] = data["url"]
-    if data.get("username") is not None:
-        out["username"] = data["username"]
-    return out

@@ -31,34 +31,6 @@ class DescribeScraperLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeScraperLoggingConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_amp.types.scraper_logging_configuration_status
-
-    out["status"] = capo_amp.types.scraper_logging_configuration_status.serialize_json(
-        value["status"]
-    )
-    out["scraperId"] = value["scraper_id"]
-    import capo_amp.types.scraper_logging_destination
-
-    out["loggingDestination"] = (
-        capo_amp.types.scraper_logging_destination.serialize_json(
-            value["logging_destination"]
-        )
-    )
-    import capo_amp.types.scraper_components
-
-    out["scraperComponents"] = capo_amp.types.scraper_components.serialize_json(
-        value["scraper_components"]
-    )
-    import capo_amp.types._prelude.timestamp
-
-    out["modifiedAt"] = capo_amp.types._prelude.timestamp.serialize_json(
-        value["modified_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeScraperLoggingConfigurationResponse:
     out: DescribeScraperLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -25,20 +25,3 @@ class DisassociateMemberFromQueueRequest(TypedDict, closed=True):
 def serialize_json(value: DisassociateMemberFromQueueRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateMemberFromQueueRequest:
-    out: DisassociateMemberFromQueueRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("queueId") is not None:
-        out["queue_id"] = data["queueId"]
-    else:
-        out["queue_id"] = ""
-    if data.get("principalId") is not None:
-        out["principal_id"] = data["principalId"]
-    else:
-        out["principal_id"] = ""
-    return out

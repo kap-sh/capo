@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.deadline#ComparisonOperator``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ComparisonOperator: TypeAlias = Literal[
     "EQUAL",
@@ -17,7 +17,3 @@ ComparisonOperator: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ComparisonOperator) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ComparisonOperator:
-    return cast(ComparisonOperator, data)

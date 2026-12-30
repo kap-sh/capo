@@ -19,19 +19,6 @@ class ListKxScalingGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListKxScalingGroupsResponse) -> dict:
-    out: dict = {}
-    if "scaling_groups" in value:
-        import capo_finspace.types.kx_scaling_group_list
-
-        out["scalingGroups"] = capo_finspace.types.kx_scaling_group_list.serialize_json(
-            value["scaling_groups"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListKxScalingGroupsResponse:
     out: ListKxScalingGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("scalingGroups") is not None:

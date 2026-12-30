@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.inspector#StopAction``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 StopAction: TypeAlias = Literal[
     "START_EVALUATION",
@@ -11,7 +11,3 @@ StopAction: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: StopAction) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> StopAction:
-    return cast(StopAction, data)

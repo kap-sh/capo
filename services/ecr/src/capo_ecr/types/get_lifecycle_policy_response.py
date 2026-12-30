@@ -27,25 +27,6 @@ class GetLifecyclePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLifecyclePolicyResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "lifecycle_policy_text" in value:
-        out["lifecyclePolicyText"] = value["lifecycle_policy_text"]
-    if "last_evaluated_at" in value:
-        import capo_ecr.types.evaluation_timestamp
-
-        out["lastEvaluatedAt"] = (
-            capo_ecr.types.evaluation_timestamp.serialize_aws_json_1_1(
-                value["last_evaluated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetLifecyclePolicyResponse:
     out: GetLifecyclePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

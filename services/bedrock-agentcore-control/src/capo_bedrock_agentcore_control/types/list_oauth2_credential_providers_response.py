@@ -16,20 +16,6 @@ class ListOauth2CredentialProvidersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOauth2CredentialProvidersResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.oauth2_credential_providers
-
-    out["credentialProviders"] = (
-        capo_bedrock_agentcore_control.types.oauth2_credential_providers.serialize_json(
-            value["credential_providers"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListOauth2CredentialProvidersResponse:
     out: ListOauth2CredentialProvidersResponse = {}  # type: ignore[typeddict-item]
     if data.get("credentialProviders") is not None:

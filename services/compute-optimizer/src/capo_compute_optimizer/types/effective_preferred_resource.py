@@ -29,43 +29,6 @@ class EffectivePreferredResource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EffectivePreferredResource) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_compute_optimizer.types.preferred_resource_name
-
-        out["name"] = (
-            capo_compute_optimizer.types.preferred_resource_name.serialize_aws_json_1_0(
-                value["name"]
-            )
-        )
-    if "include_list" in value:
-        import capo_compute_optimizer.types.preferred_resource_values
-
-        out["includeList"] = (
-            capo_compute_optimizer.types.preferred_resource_values.serialize_aws_json_1_0(
-                value["include_list"]
-            )
-        )
-    if "effective_include_list" in value:
-        import capo_compute_optimizer.types.preferred_resource_values
-
-        out["effectiveIncludeList"] = (
-            capo_compute_optimizer.types.preferred_resource_values.serialize_aws_json_1_0(
-                value["effective_include_list"]
-            )
-        )
-    if "exclude_list" in value:
-        import capo_compute_optimizer.types.preferred_resource_values
-
-        out["excludeList"] = (
-            capo_compute_optimizer.types.preferred_resource_values.serialize_aws_json_1_0(
-                value["exclude_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EffectivePreferredResource:
     out: EffectivePreferredResource = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
@@ -104,43 +67,6 @@ def deserialize_aws_json_1_0(data: dict) -> EffectivePreferredResource:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EffectivePreferredResource) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_compute_optimizer.types.preferred_resource_name
-
-        out["name"] = (
-            capo_compute_optimizer.types.preferred_resource_name.serialize_cbor(
-                value["name"]
-            )
-        )
-    if "include_list" in value:
-        import capo_compute_optimizer.types.preferred_resource_values
-
-        out["includeList"] = (
-            capo_compute_optimizer.types.preferred_resource_values.serialize_cbor(
-                value["include_list"]
-            )
-        )
-    if "effective_include_list" in value:
-        import capo_compute_optimizer.types.preferred_resource_values
-
-        out["effectiveIncludeList"] = (
-            capo_compute_optimizer.types.preferred_resource_values.serialize_cbor(
-                value["effective_include_list"]
-            )
-        )
-    if "exclude_list" in value:
-        import capo_compute_optimizer.types.preferred_resource_values
-
-        out["excludeList"] = (
-            capo_compute_optimizer.types.preferred_resource_values.serialize_cbor(
-                value["exclude_list"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EffectivePreferredResource:
     out: EffectivePreferredResource = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

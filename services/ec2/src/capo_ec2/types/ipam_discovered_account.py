@@ -34,42 +34,6 @@ class IpamDiscoveredAccount(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamDiscoveredAccount, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "account_id" in value:
-        pairs.append((f"{key_prefix}AccountId", str(value["account_id"])))
-    if "discovery_region" in value:
-        pairs.append((f"{key_prefix}DiscoveryRegion", str(value["discovery_region"])))
-    if "failure_reason" in value:
-        import capo_ec2.types.ipam_discovery_failure_reason
-
-        capo_ec2.types.ipam_discovery_failure_reason.serialize_ec2_query(
-            value["failure_reason"], pairs, f"{key_prefix}FailureReason"
-        )
-    if "last_attempted_discovery_time" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["last_attempted_discovery_time"],
-            pairs,
-            f"{key_prefix}LastAttemptedDiscoveryTime",
-        )
-    if "last_successful_discovery_time" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["last_successful_discovery_time"],
-            pairs,
-            f"{key_prefix}LastSuccessfulDiscoveryTime",
-        )
-    if "organizational_unit_id" in value:
-        pairs.append(
-            (f"{key_prefix}OrganizationalUnitId", str(value["organizational_unit_id"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> IpamDiscoveredAccount:
     out: IpamDiscoveredAccount = {}  # type: ignore[typeddict-item]
     child_account_id = el.find("accountId")

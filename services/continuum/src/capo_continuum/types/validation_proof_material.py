@@ -17,14 +17,6 @@ class ValidationProofMaterial(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationProofMaterial) -> dict:
-    out: dict = {}
-    out["content"] = value["content"]
-    if "path" in value:
-        out["path"] = value["path"]
-    return out
-
-
 def deserialize_json(data: dict) -> ValidationProofMaterial:
     out: ValidationProofMaterial = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:

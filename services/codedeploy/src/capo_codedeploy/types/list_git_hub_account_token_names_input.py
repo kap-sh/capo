@@ -21,23 +21,9 @@ def serialize_aws_json_1_1(value: ListGitHubAccountTokenNamesInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListGitHubAccountTokenNamesInput:
-    out: ListGitHubAccountTokenNamesInput = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListGitHubAccountTokenNamesInput) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListGitHubAccountTokenNamesInput:
-    out: ListGitHubAccountTokenNamesInput = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

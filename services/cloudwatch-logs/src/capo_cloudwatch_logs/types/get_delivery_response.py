@@ -14,17 +14,6 @@ class GetDeliveryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDeliveryResponse) -> dict:
-    out: dict = {}
-    if "delivery" in value:
-        import capo_cloudwatch_logs.types.delivery
-
-        out["delivery"] = capo_cloudwatch_logs.types.delivery.serialize_aws_json_1_1(
-            value["delivery"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDeliveryResponse:
     out: GetDeliveryResponse = {}  # type: ignore[typeddict-item]
     if data.get("delivery") is not None:

@@ -19,21 +19,6 @@ class ListKeyPhrasesDetectionJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListKeyPhrasesDetectionJobsResponse) -> dict:
-    out: dict = {}
-    if "key_phrases_detection_job_properties_list" in value:
-        import capo_comprehend.types.key_phrases_detection_job_properties_list
-
-        out["KeyPhrasesDetectionJobPropertiesList"] = (
-            capo_comprehend.types.key_phrases_detection_job_properties_list.serialize_aws_json_1_1(
-                value["key_phrases_detection_job_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListKeyPhrasesDetectionJobsResponse:
     out: ListKeyPhrasesDetectionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyPhrasesDetectionJobPropertiesList") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListKeyPhrasesDetectionJobsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListKeyPhrasesDetectionJobsResponse) -> dict:
-    out: dict = {}
-    if "key_phrases_detection_job_properties_list" in value:
-        import capo_comprehend.types.key_phrases_detection_job_properties_list
-
-        out["KeyPhrasesDetectionJobPropertiesList"] = (
-            capo_comprehend.types.key_phrases_detection_job_properties_list.serialize_cbor(
-                value["key_phrases_detection_job_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListKeyPhrasesDetectionJobsResponse:
     out: ListKeyPhrasesDetectionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyPhrasesDetectionJobPropertiesList") is not None:

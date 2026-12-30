@@ -32,18 +32,3 @@ def serialize_json(value: StandardsSubscriptionRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> StandardsSubscriptionRequest:
-    out: StandardsSubscriptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StandardsArn") is not None:
-        out["standards_arn"] = data["StandardsArn"]
-    if data.get("StandardsInput") is not None:
-        import capo_securityhub.types.standards_input_parameter_map
-
-        out["standards_input"] = (
-            capo_securityhub.types.standards_input_parameter_map.deserialize_json(
-                data["StandardsInput"]
-            )
-        )
-    return out

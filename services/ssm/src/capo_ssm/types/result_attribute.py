@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: ResultAttribute) -> dict:
     out: dict = {}
     out["TypeName"] = value["type_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ResultAttribute:
-    out: ResultAttribute = {}  # type: ignore[typeddict-item]
-    if data.get("TypeName") is not None:
-        out["type_name"] = data["TypeName"]
-    else:
-        out["type_name"] = ""
-    return out

@@ -13,20 +13,6 @@ PropertyDifferences: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PropertyDifferences, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudformation.types.property_difference
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudformation.types.property_difference.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> PropertyDifferences:
     import capo_cloudformation.types.property_difference
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> PropertyDifferences:
             capo_cloudformation.types.property_difference.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: PropertyDifferences, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudformation.types.property_difference
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudformation.types.property_difference.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> PropertyDifferences:

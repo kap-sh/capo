@@ -24,15 +24,3 @@ def serialize_xml(value: AccelerateConfiguration, parent: Element, tag: str) -> 
         capo_s3.types.bucket_accelerate_status.serialize_xml(
             value["status"], el, "Status"
         )
-
-
-def deserialize_xml(el: Element) -> AccelerateConfiguration:
-    out: AccelerateConfiguration = {}  # type: ignore[typeddict-item]
-    child_status = el.find("Status")
-    if child_status is not None:
-        import capo_s3.types.bucket_accelerate_status
-
-        out["status"] = capo_s3.types.bucket_accelerate_status.deserialize_xml(
-            child_status
-        )
-    return out

@@ -14,12 +14,6 @@ class RotateWebhookCredentialsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RotateWebhookCredentialsResponse) -> dict:
-    out: dict = {}
-    out["SecretArn"] = value["secret_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RotateWebhookCredentialsResponse:
     out: RotateWebhookCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecretArn") is not None:

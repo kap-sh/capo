@@ -16,19 +16,6 @@ class UpdateDirectConnectGatewayAttachmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDirectConnectGatewayAttachmentResponse) -> dict:
-    out: dict = {}
-    if "direct_connect_gateway_attachment" in value:
-        import capo_networkmanager.types.direct_connect_gateway_attachment
-
-        out["DirectConnectGatewayAttachment"] = (
-            capo_networkmanager.types.direct_connect_gateway_attachment.serialize_json(
-                value["direct_connect_gateway_attachment"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDirectConnectGatewayAttachmentResponse:
     out: UpdateDirectConnectGatewayAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("DirectConnectGatewayAttachment") is not None:

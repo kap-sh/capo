@@ -11,15 +11,6 @@ ErrorRootCauseEntityPath: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ErrorRootCauseEntityPath) -> list:
-    import capo_xray.types.error_root_cause_entity
-
-    out: list = []
-    for item in value:
-        out.append(capo_xray.types.error_root_cause_entity.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ErrorRootCauseEntityPath:
     import capo_xray.types.error_root_cause_entity
 

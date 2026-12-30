@@ -31,20 +31,3 @@ def serialize_cbor(value: ContextFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> ContextFilter:
-    out: ContextFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    else:
-        out["key"] = ""
-    if data.get("Values") is not None:
-        import capo_partnercentral_revenue_measurement.types.context_filter_value_list
-
-        out["values"] = (
-            capo_partnercentral_revenue_measurement.types.context_filter_value_list.deserialize_cbor(
-                data["Values"]
-            )
-        )
-    return out

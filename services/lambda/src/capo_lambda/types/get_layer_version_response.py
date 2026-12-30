@@ -46,44 +46,6 @@ class GetLayerVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLayerVersionResponse) -> dict:
-    out: dict = {}
-    if "content" in value:
-        import capo_lambda.types.layer_version_content_output
-
-        out["Content"] = capo_lambda.types.layer_version_content_output.serialize_json(
-            value["content"]
-        )
-    if "layer_arn" in value:
-        out["LayerArn"] = value["layer_arn"]
-    if "layer_version_arn" in value:
-        out["LayerVersionArn"] = value["layer_version_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_date" in value:
-        out["CreatedDate"] = value["created_date"]
-    out["Version"] = value.get("version", 0)
-    if "compatible_architectures" in value:
-        import capo_lambda.types.compatible_architectures
-
-        out["CompatibleArchitectures"] = (
-            capo_lambda.types.compatible_architectures.serialize_json(
-                value["compatible_architectures"]
-            )
-        )
-    if "compatible_runtimes" in value:
-        import capo_lambda.types.compatible_runtimes
-
-        out["CompatibleRuntimes"] = (
-            capo_lambda.types.compatible_runtimes.serialize_json(
-                value["compatible_runtimes"]
-            )
-        )
-    if "license_info" in value:
-        out["LicenseInfo"] = value["license_info"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetLayerVersionResponse:
     out: GetLayerVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:

@@ -17,20 +17,6 @@ class ListBrandProfileAttributesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBrandProfileAttributesOutput) -> dict:
-    out: dict = {}
-    import capo_endusermessaging.types.brand_profile_attribute_summary_list
-
-    out["brandProfileAttributes"] = (
-        capo_endusermessaging.types.brand_profile_attribute_summary_list.serialize_json(
-            value["brand_profile_attributes"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBrandProfileAttributesOutput:
     out: ListBrandProfileAttributesOutput = {}  # type: ignore[typeddict-item]
     if data.get("brandProfileAttributes") is not None:

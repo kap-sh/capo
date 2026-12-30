@@ -44,40 +44,6 @@ class AwsLambdaFunctionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsLambdaFunctionDetails) -> dict:
-    out: dict = {}
-    out["functionName"] = value["function_name"]
-    out["runtime"] = value["runtime"]
-    out["codeSha256"] = value["code_sha256"]
-    out["version"] = value["version"]
-    out["executionRoleArn"] = value["execution_role_arn"]
-    if "layers" in value:
-        import capo_inspector2.types.layer_list
-
-        out["layers"] = capo_inspector2.types.layer_list.serialize_json(value["layers"])
-    if "vpc_config" in value:
-        import capo_inspector2.types.lambda_vpc_config
-
-        out["vpcConfig"] = capo_inspector2.types.lambda_vpc_config.serialize_json(
-            value["vpc_config"]
-        )
-    if "package_type" in value:
-        out["packageType"] = value["package_type"]
-    if "architectures" in value:
-        import capo_inspector2.types.architecture_list
-
-        out["architectures"] = capo_inspector2.types.architecture_list.serialize_json(
-            value["architectures"]
-        )
-    if "last_modified_at" in value:
-        import capo_inspector2.types._prelude.timestamp
-
-        out["lastModifiedAt"] = capo_inspector2.types._prelude.timestamp.serialize_json(
-            value["last_modified_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AwsLambdaFunctionDetails:
     out: AwsLambdaFunctionDetails = {}  # type: ignore[typeddict-item]
     if data.get("functionName") is not None:

@@ -37,41 +37,6 @@ class ReEncryptResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReEncryptResponse) -> dict:
-    out: dict = {}
-    if "ciphertext_blob" in value:
-        import capo_kms.types.ciphertext_type
-
-        out["CiphertextBlob"] = capo_kms.types.ciphertext_type.serialize_aws_json_1_1(
-            value["ciphertext_blob"]
-        )
-    if "source_key_id" in value:
-        out["SourceKeyId"] = value["source_key_id"]
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    if "source_encryption_algorithm" in value:
-        import capo_kms.types.encryption_algorithm_spec
-
-        out["SourceEncryptionAlgorithm"] = (
-            capo_kms.types.encryption_algorithm_spec.serialize_aws_json_1_1(
-                value["source_encryption_algorithm"]
-            )
-        )
-    if "destination_encryption_algorithm" in value:
-        import capo_kms.types.encryption_algorithm_spec
-
-        out["DestinationEncryptionAlgorithm"] = (
-            capo_kms.types.encryption_algorithm_spec.serialize_aws_json_1_1(
-                value["destination_encryption_algorithm"]
-            )
-        )
-    if "source_key_material_id" in value:
-        out["SourceKeyMaterialId"] = value["source_key_material_id"]
-    if "destination_key_material_id" in value:
-        out["DestinationKeyMaterialId"] = value["destination_key_material_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReEncryptResponse:
     out: ReEncryptResponse = {}  # type: ignore[typeddict-item]
     if data.get("CiphertextBlob") is not None:

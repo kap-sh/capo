@@ -25,14 +25,3 @@ def serialize_json(value: DatasetSource) -> dict:
     if "dataset_version" in value:
         out["datasetVersion"] = value["dataset_version"]
     return out
-
-
-def deserialize_json(data: dict) -> DatasetSource:
-    out: DatasetSource = {}  # type: ignore[typeddict-item]
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    else:
-        out["dataset_id"] = ""
-    if data.get("datasetVersion") is not None:
-        out["dataset_version"] = data["datasetVersion"]
-    return out

@@ -19,10 +19,3 @@ def serialize_json(value: EnableImportFindingsForProductRequest) -> dict:
     if "product_arn" in value:
         out["ProductArn"] = value["product_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> EnableImportFindingsForProductRequest:
-    out: EnableImportFindingsForProductRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProductArn") is not None:
-        out["product_arn"] = data["ProductArn"]
-    return out

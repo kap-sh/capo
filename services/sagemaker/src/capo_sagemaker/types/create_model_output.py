@@ -14,13 +14,6 @@ class CreateModelOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateModelOutput) -> dict:
-    out: dict = {}
-    if "model_arn" in value:
-        out["ModelArn"] = value["model_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateModelOutput:
     out: CreateModelOutput = {}  # type: ignore[typeddict-item]
     if data.get("ModelArn") is not None:

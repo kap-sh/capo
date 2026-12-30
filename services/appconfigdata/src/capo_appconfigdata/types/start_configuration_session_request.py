@@ -33,24 +33,3 @@ def serialize_json(value: StartConfigurationSessionRequest) -> dict:
             "required_minimum_poll_interval_in_seconds"
         ]
     return out
-
-
-def deserialize_json(data: dict) -> StartConfigurationSessionRequest:
-    out: StartConfigurationSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationIdentifier") is not None:
-        out["application_identifier"] = data["ApplicationIdentifier"]
-    else:
-        out["application_identifier"] = ""
-    if data.get("EnvironmentIdentifier") is not None:
-        out["environment_identifier"] = data["EnvironmentIdentifier"]
-    else:
-        out["environment_identifier"] = ""
-    if data.get("ConfigurationProfileIdentifier") is not None:
-        out["configuration_profile_identifier"] = data["ConfigurationProfileIdentifier"]
-    else:
-        out["configuration_profile_identifier"] = ""
-    if data.get("RequiredMinimumPollIntervalInSeconds") is not None:
-        out["required_minimum_poll_interval_in_seconds"] = data[
-            "RequiredMinimumPollIntervalInSeconds"
-        ]
-    return out

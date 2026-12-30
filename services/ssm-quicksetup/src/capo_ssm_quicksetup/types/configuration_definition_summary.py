@@ -22,25 +22,6 @@ class ConfigurationDefinitionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationDefinitionSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "type_version" in value:
-        out["TypeVersion"] = value["type_version"]
-    if "first_class_parameters" in value:
-        import capo_ssm_quicksetup.types.configuration_parameters_map
-
-        out["FirstClassParameters"] = (
-            capo_ssm_quicksetup.types.configuration_parameters_map.serialize_json(
-                value["first_class_parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationDefinitionSummary:
     out: ConfigurationDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

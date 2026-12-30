@@ -27,25 +27,6 @@ class PackageVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageVersionSummary) -> dict:
-    out: dict = {}
-    out["version"] = value["version"]
-    if "revision" in value:
-        out["revision"] = value["revision"]
-    import capo_codeartifact.types.package_version_status
-
-    out["status"] = capo_codeartifact.types.package_version_status.serialize_json(
-        value["status"]
-    )
-    if "origin" in value:
-        import capo_codeartifact.types.package_version_origin
-
-        out["origin"] = capo_codeartifact.types.package_version_origin.serialize_json(
-            value["origin"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PackageVersionSummary:
     out: PackageVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:

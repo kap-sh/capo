@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: PutAutoTerminationPolicyInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutAutoTerminationPolicyInput:
-    out: PutAutoTerminationPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    if data.get("AutoTerminationPolicy") is not None:
-        import capo_emr.types.auto_termination_policy
-
-        out["auto_termination_policy"] = (
-            capo_emr.types.auto_termination_policy.deserialize_aws_json_1_1(
-                data["AutoTerminationPolicy"]
-            )
-        )
-    return out

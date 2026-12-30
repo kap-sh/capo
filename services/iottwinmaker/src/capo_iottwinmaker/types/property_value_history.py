@@ -21,22 +21,6 @@ class PropertyValueHistory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyValueHistory) -> dict:
-    out: dict = {}
-    import capo_iottwinmaker.types.entity_property_reference
-
-    out["entityPropertyReference"] = (
-        capo_iottwinmaker.types.entity_property_reference.serialize_json(
-            value["entity_property_reference"]
-        )
-    )
-    if "values" in value:
-        import capo_iottwinmaker.types.values
-
-        out["values"] = capo_iottwinmaker.types.values.serialize_json(value["values"])
-    return out
-
-
 def deserialize_json(data: dict) -> PropertyValueHistory:
     out: PropertyValueHistory = {}  # type: ignore[typeddict-item]
     if data.get("entityPropertyReference") is not None:

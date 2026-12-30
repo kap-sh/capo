@@ -19,20 +19,6 @@ class DescribeSecurityGroupsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeSecurityGroupsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "security_groups" in value:
-        import capo_ec2.types.security_group_list
-
-        capo_ec2.types.security_group_list.serialize_ec2_query(
-            value["security_groups"], pairs, f"{key_prefix}SecurityGroupInfo"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeSecurityGroupsResult:
     out: DescribeSecurityGroupsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datazone#AttributeEntityType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AttributeEntityType: TypeAlias = Literal[
     "ASSET",
@@ -11,7 +11,3 @@ AttributeEntityType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AttributeEntityType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AttributeEntityType:
-    return cast(AttributeEntityType, data)

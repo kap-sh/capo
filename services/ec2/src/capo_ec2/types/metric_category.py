@@ -26,28 +26,6 @@ class MetricCategory(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: MetricCategory, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "metric_category_id" in value:
-        pairs.append(
-            (f"{key_prefix}MetricCategoryId", str(value["metric_category_id"]))
-        )
-    if "metrics" in value:
-        import capo_ec2.types.metric_category_metric_name_list
-
-        capo_ec2.types.metric_category_metric_name_list.serialize_ec2_query(
-            value["metrics"], pairs, f"{key_prefix}MetricSet"
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> MetricCategory:
     out: MetricCategory = {}  # type: ignore[typeddict-item]
     child_metric_category_id = el.find("metricCategoryId")

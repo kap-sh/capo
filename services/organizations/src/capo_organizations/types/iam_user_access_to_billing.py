@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.organizations#IAMUserAccessToBilling``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 IAMUserAccessToBilling: TypeAlias = Literal[
     "ALLOW",
@@ -11,7 +11,3 @@ IAMUserAccessToBilling: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: IAMUserAccessToBilling) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> IAMUserAccessToBilling:
-    return cast(IAMUserAccessToBilling, data)

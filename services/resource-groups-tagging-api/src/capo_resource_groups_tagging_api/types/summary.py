@@ -35,28 +35,6 @@ class Summary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Summary) -> dict:
-    out: dict = {}
-    if "last_updated" in value:
-        out["LastUpdated"] = value["last_updated"]
-    if "target_id" in value:
-        out["TargetId"] = value["target_id"]
-    if "target_id_type" in value:
-        import capo_resource_groups_tagging_api.types.target_id_type
-
-        out["TargetIdType"] = (
-            capo_resource_groups_tagging_api.types.target_id_type.serialize_aws_json_1_1(
-                value["target_id_type"]
-            )
-        )
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    out["NonCompliantResources"] = value.get("non_compliant_resources", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Summary:
     out: Summary = {}  # type: ignore[typeddict-item]
     if data.get("LastUpdated") is not None:
@@ -83,28 +61,6 @@ def deserialize_aws_json_1_1(data: dict) -> Summary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Summary) -> dict:
-    out: dict = {}
-    if "last_updated" in value:
-        out["LastUpdated"] = value["last_updated"]
-    if "target_id" in value:
-        out["TargetId"] = value["target_id"]
-    if "target_id_type" in value:
-        import capo_resource_groups_tagging_api.types.target_id_type
-
-        out["TargetIdType"] = (
-            capo_resource_groups_tagging_api.types.target_id_type.serialize_cbor(
-                value["target_id_type"]
-            )
-        )
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    out["NonCompliantResources"] = value.get("non_compliant_resources", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> Summary:
     out: Summary = {}  # type: ignore[typeddict-item]
     if data.get("LastUpdated") is not None:

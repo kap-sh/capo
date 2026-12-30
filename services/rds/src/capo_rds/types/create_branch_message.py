@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.branch_name
     import capo_rds.types.branch_scaling_configuration
@@ -65,40 +63,3 @@ def serialize_query(
         )
     if "ttl_seconds" in value:
         pairs.append((f"{key_prefix}TtlSeconds", str(value["ttl_seconds"])))
-
-
-def deserialize_query(el: Element) -> CreateBranchMessage:
-    out: CreateBranchMessage = {}  # type: ignore[typeddict-item]
-    child_branch_name = el.find("BranchName")
-    if child_branch_name is not None:
-        out["branch_name"] = str(child_branch_name.text or "")
-    else:
-        out["branch_name"] = ""
-    child_scaling_configuration = el.find("ScalingConfiguration")
-    if child_scaling_configuration is not None:
-        import capo_rds.types.branch_scaling_configuration
-
-        out["scaling_configuration"] = (
-            capo_rds.types.branch_scaling_configuration.deserialize_query(
-                child_scaling_configuration
-            )
-        )
-    child_source_branch_name = el.find("SourceBranchName")
-    if child_source_branch_name is not None:
-        out["source_branch_name"] = str(child_source_branch_name.text or "")
-    child_source_db_cluster_identifier = el.find("SourceDBClusterIdentifier")
-    if child_source_db_cluster_identifier is not None:
-        out["source_db_cluster_identifier"] = str(
-            child_source_db_cluster_identifier.text or ""
-        )
-    else:
-        out["source_db_cluster_identifier"] = ""
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    child_ttl_seconds = el.find("TtlSeconds")
-    if child_ttl_seconds is not None:
-        out["ttl_seconds"] = int(child_ttl_seconds.text or "")
-    return out

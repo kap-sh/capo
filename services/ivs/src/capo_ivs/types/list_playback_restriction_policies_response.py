@@ -19,20 +19,6 @@ class ListPlaybackRestrictionPoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPlaybackRestrictionPoliciesResponse) -> dict:
-    out: dict = {}
-    import capo_ivs.types.playback_restriction_policy_list
-
-    out["playbackRestrictionPolicies"] = (
-        capo_ivs.types.playback_restriction_policy_list.serialize_json(
-            value["playback_restriction_policies"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPlaybackRestrictionPoliciesResponse:
     out: ListPlaybackRestrictionPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("playbackRestrictionPolicies") is not None:

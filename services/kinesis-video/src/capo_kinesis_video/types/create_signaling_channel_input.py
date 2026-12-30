@@ -49,32 +49,3 @@ def serialize_json(value: CreateSignalingChannelInput) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateSignalingChannelInput:
-    out: CreateSignalingChannelInput = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelName") is not None:
-        out["channel_name"] = data["ChannelName"]
-    else:
-        out["channel_name"] = ""
-    if data.get("ChannelType") is not None:
-        import capo_kinesis_video.types.channel_type
-
-        out["channel_type"] = capo_kinesis_video.types.channel_type.deserialize_json(
-            data["ChannelType"]
-        )
-    if data.get("SingleMasterConfiguration") is not None:
-        import capo_kinesis_video.types.single_master_configuration
-
-        out["single_master_configuration"] = (
-            capo_kinesis_video.types.single_master_configuration.deserialize_json(
-                data["SingleMasterConfiguration"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_kinesis_video.types.tag_on_create_list
-
-        out["tags"] = capo_kinesis_video.types.tag_on_create_list.deserialize_json(
-            data["Tags"]
-        )
-    return out

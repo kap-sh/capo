@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.member_cluster_override
 
@@ -27,15 +25,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> MemberClusterOverrideList:
-    import capo_rds.types.member_cluster_override
-
-    out: MemberClusterOverrideList = []
-    for child in el.findall("MemberClusterOverride"):
-        out.append(capo_rds.types.member_cluster_override.deserialize_query(child))
-    return out
-
-
 def serialize_query_flat(
     value: MemberClusterOverrideList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
@@ -48,12 +37,3 @@ def serialize_query_flat(
         capo_rds.types.member_cluster_override.serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
-
-
-def deserialize_query_flat(parent: Element, tag: str) -> MemberClusterOverrideList:
-    import capo_rds.types.member_cluster_override
-
-    out: MemberClusterOverrideList = []
-    for child in parent.findall(tag):
-        out.append(capo_rds.types.member_cluster_override.deserialize_query(child))
-    return out

@@ -28,26 +28,3 @@ def serialize_aws_json_1_0(value: DisassociateReplicationGroupMemberAction) -> d
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DisassociateReplicationGroupMemberAction:
-    out: DisassociateReplicationGroupMemberAction = {}  # type: ignore[typeddict-item]
-    if data.get("RegionName") is not None:
-        out["region_name"] = data["RegionName"]
-    else:
-        out["region_name"] = ""
-    if data.get("DisassociationMode") is not None:
-        import capo_dynamodb.types.disassociation_mode
-
-        out["disassociation_mode"] = (
-            capo_dynamodb.types.disassociation_mode.deserialize_aws_json_1_0(
-                data["DisassociationMode"]
-            )
-        )
-    else:
-        import typing
-
-        out["disassociation_mode"] = typing.cast(
-            "capo_dynamodb.types.disassociation_mode.DisassociationMode", ""
-        )
-    return out

@@ -19,19 +19,6 @@ class RegisteredNewRelicDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredNewRelicDetails) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    import capo_devops_agent.types.new_relic_region
-
-    out["region"] = capo_devops_agent.types.new_relic_region.serialize_json(
-        value["region"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisteredNewRelicDetails:
     out: RegisteredNewRelicDetails = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

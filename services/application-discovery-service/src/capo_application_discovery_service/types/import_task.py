@@ -72,65 +72,6 @@ class ImportTask(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportTask) -> dict:
-    out: dict = {}
-    if "import_task_id" in value:
-        out["importTaskId"] = value["import_task_id"]
-    if "client_request_token" in value:
-        out["clientRequestToken"] = value["client_request_token"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "import_url" in value:
-        out["importUrl"] = value["import_url"]
-    if "status" in value:
-        import capo_application_discovery_service.types.import_status
-
-        out["status"] = (
-            capo_application_discovery_service.types.import_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "import_request_time" in value:
-        import capo_application_discovery_service.types.time_stamp
-
-        out["importRequestTime"] = (
-            capo_application_discovery_service.types.time_stamp.serialize_aws_json_1_1(
-                value["import_request_time"]
-            )
-        )
-    if "import_completion_time" in value:
-        import capo_application_discovery_service.types.time_stamp
-
-        out["importCompletionTime"] = (
-            capo_application_discovery_service.types.time_stamp.serialize_aws_json_1_1(
-                value["import_completion_time"]
-            )
-        )
-    if "import_deleted_time" in value:
-        import capo_application_discovery_service.types.time_stamp
-
-        out["importDeletedTime"] = (
-            capo_application_discovery_service.types.time_stamp.serialize_aws_json_1_1(
-                value["import_deleted_time"]
-            )
-        )
-    if "file_classification" in value:
-        import capo_application_discovery_service.types.file_classification
-
-        out["fileClassification"] = (
-            capo_application_discovery_service.types.file_classification.serialize_aws_json_1_1(
-                value["file_classification"]
-            )
-        )
-    out["serverImportSuccess"] = value.get("server_import_success", 0)
-    out["serverImportFailure"] = value.get("server_import_failure", 0)
-    out["applicationImportSuccess"] = value.get("application_import_success", 0)
-    out["applicationImportFailure"] = value.get("application_import_failure", 0)
-    if "errors_and_failed_entries_zip" in value:
-        out["errorsAndFailedEntriesZip"] = value["errors_and_failed_entries_zip"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImportTask:
     out: ImportTask = {}  # type: ignore[typeddict-item]
     if data.get("importTaskId") is not None:

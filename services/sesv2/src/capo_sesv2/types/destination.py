@@ -39,26 +39,3 @@ def serialize_json(value: Destination) -> dict:
             value["bcc_addresses"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> Destination:
-    out: Destination = {}  # type: ignore[typeddict-item]
-    if data.get("ToAddresses") is not None:
-        import capo_sesv2.types.email_address_list
-
-        out["to_addresses"] = capo_sesv2.types.email_address_list.deserialize_json(
-            data["ToAddresses"]
-        )
-    if data.get("CcAddresses") is not None:
-        import capo_sesv2.types.email_address_list
-
-        out["cc_addresses"] = capo_sesv2.types.email_address_list.deserialize_json(
-            data["CcAddresses"]
-        )
-    if data.get("BccAddresses") is not None:
-        import capo_sesv2.types.email_address_list
-
-        out["bcc_addresses"] = capo_sesv2.types.email_address_list.deserialize_json(
-            data["BccAddresses"]
-        )
-    return out

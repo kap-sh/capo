@@ -48,28 +48,3 @@ def serialize_aws_json_1_1(value: FileCacheDataRepositoryAssociation) -> dict:
             value["nfs"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> FileCacheDataRepositoryAssociation:
-    out: FileCacheDataRepositoryAssociation = {}  # type: ignore[typeddict-item]
-    if data.get("FileCachePath") is not None:
-        out["file_cache_path"] = data["FileCachePath"]
-    if data.get("DataRepositoryPath") is not None:
-        out["data_repository_path"] = data["DataRepositoryPath"]
-    if data.get("DataRepositorySubdirectories") is not None:
-        import capo_fsx.types.sub_directories_paths
-
-        out["data_repository_subdirectories"] = (
-            capo_fsx.types.sub_directories_paths.deserialize_aws_json_1_1(
-                data["DataRepositorySubdirectories"]
-            )
-        )
-    if data.get("NFS") is not None:
-        import capo_fsx.types.file_cache_nfs_configuration
-
-        out["nfs"] = (
-            capo_fsx.types.file_cache_nfs_configuration.deserialize_aws_json_1_1(
-                data["NFS"]
-            )
-        )
-    return out

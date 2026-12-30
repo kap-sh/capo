@@ -13,7 +13,3 @@ PutEventsResourceList: TypeAlias = list[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PutEventsResourceList) -> list:
     return list(value)
-
-
-def deserialize_cbor(data: list) -> PutEventsResourceList:
-    return [item for item in data if item is not None]

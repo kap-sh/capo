@@ -44,26 +44,3 @@ def serialize_json(value: CreateClusterV2Request) -> dict:
             value["serverless"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateClusterV2Request:
-    out: CreateClusterV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    if data.get("tags") is not None:
-        import capo_kafka.types.__map_of__string
-
-        out["tags"] = capo_kafka.types.__map_of__string.deserialize_json(data["tags"])
-    if data.get("provisioned") is not None:
-        import capo_kafka.types.provisioned_request
-
-        out["provisioned"] = capo_kafka.types.provisioned_request.deserialize_json(
-            data["provisioned"]
-        )
-    if data.get("serverless") is not None:
-        import capo_kafka.types.serverless_request
-
-        out["serverless"] = capo_kafka.types.serverless_request.deserialize_json(
-            data["serverless"]
-        )
-    return out

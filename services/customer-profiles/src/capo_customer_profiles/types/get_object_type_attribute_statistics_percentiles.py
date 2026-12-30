@@ -22,56 +22,6 @@ class GetObjectTypeAttributeStatisticsPercentiles(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetObjectTypeAttributeStatisticsPercentiles) -> dict:
-    out: dict = {}
-    out["P5"] = (
-        "NaN"
-        if value["p5"] != value["p5"]
-        else "Infinity"
-        if value["p5"] == float("inf")
-        else "-Infinity"
-        if value["p5"] == float("-inf")
-        else value["p5"]
-    )
-    out["P25"] = (
-        "NaN"
-        if value["p25"] != value["p25"]
-        else "Infinity"
-        if value["p25"] == float("inf")
-        else "-Infinity"
-        if value["p25"] == float("-inf")
-        else value["p25"]
-    )
-    out["P50"] = (
-        "NaN"
-        if value["p50"] != value["p50"]
-        else "Infinity"
-        if value["p50"] == float("inf")
-        else "-Infinity"
-        if value["p50"] == float("-inf")
-        else value["p50"]
-    )
-    out["P75"] = (
-        "NaN"
-        if value["p75"] != value["p75"]
-        else "Infinity"
-        if value["p75"] == float("inf")
-        else "-Infinity"
-        if value["p75"] == float("-inf")
-        else value["p75"]
-    )
-    out["P95"] = (
-        "NaN"
-        if value["p95"] != value["p95"]
-        else "Infinity"
-        if value["p95"] == float("inf")
-        else "-Infinity"
-        if value["p95"] == float("-inf")
-        else value["p95"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetObjectTypeAttributeStatisticsPercentiles:
     out: GetObjectTypeAttributeStatisticsPercentiles = {}  # type: ignore[typeddict-item]
     if data.get("P5") is not None:

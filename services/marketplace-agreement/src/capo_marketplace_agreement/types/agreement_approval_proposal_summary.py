@@ -29,29 +29,6 @@ class AgreementApprovalProposalSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AgreementApprovalProposalSummary) -> dict:
-    out: dict = {}
-    out["offerId"] = value["offer_id"]
-    if "offer_set_id" in value:
-        out["offerSetId"] = value["offer_set_id"]
-    if "resources" in value:
-        import capo_marketplace_agreement.types.agreement_approval_resources
-
-        out["resources"] = (
-            capo_marketplace_agreement.types.agreement_approval_resources.serialize_aws_json_1_0(
-                value["resources"]
-            )
-        )
-    import capo_marketplace_agreement.types.offer_visibility_scope
-
-    out["visibilityScope"] = (
-        capo_marketplace_agreement.types.offer_visibility_scope.serialize_aws_json_1_0(
-            value["visibility_scope"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalProposalSummary:
     out: AgreementApprovalProposalSummary = {}  # type: ignore[typeddict-item]
     if data.get("offerId") is not None:
@@ -87,29 +64,6 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalProposalSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgreementApprovalProposalSummary) -> dict:
-    out: dict = {}
-    out["offerId"] = value["offer_id"]
-    if "offer_set_id" in value:
-        out["offerSetId"] = value["offer_set_id"]
-    if "resources" in value:
-        import capo_marketplace_agreement.types.agreement_approval_resources
-
-        out["resources"] = (
-            capo_marketplace_agreement.types.agreement_approval_resources.serialize_cbor(
-                value["resources"]
-            )
-        )
-    import capo_marketplace_agreement.types.offer_visibility_scope
-
-    out["visibilityScope"] = (
-        capo_marketplace_agreement.types.offer_visibility_scope.serialize_cbor(
-            value["visibility_scope"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgreementApprovalProposalSummary:
     out: AgreementApprovalProposalSummary = {}  # type: ignore[typeddict-item]
     if data.get("offerId") is not None:

@@ -28,27 +28,6 @@ class FailedServiceActionAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailedServiceActionAssociation) -> dict:
-    out: dict = {}
-    if "service_action_id" in value:
-        out["ServiceActionId"] = value["service_action_id"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "provisioning_artifact_id" in value:
-        out["ProvisioningArtifactId"] = value["provisioning_artifact_id"]
-    if "error_code" in value:
-        import capo_service_catalog.types.service_action_association_error_code
-
-        out["ErrorCode"] = (
-            capo_service_catalog.types.service_action_association_error_code.serialize_aws_json_1_1(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FailedServiceActionAssociation:
     out: FailedServiceActionAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ServiceActionId") is not None:
@@ -71,27 +50,6 @@ def deserialize_aws_json_1_1(data: dict) -> FailedServiceActionAssociation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FailedServiceActionAssociation) -> dict:
-    out: dict = {}
-    if "service_action_id" in value:
-        out["ServiceActionId"] = value["service_action_id"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "provisioning_artifact_id" in value:
-        out["ProvisioningArtifactId"] = value["provisioning_artifact_id"]
-    if "error_code" in value:
-        import capo_service_catalog.types.service_action_association_error_code
-
-        out["ErrorCode"] = (
-            capo_service_catalog.types.service_action_association_error_code.serialize_cbor(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> FailedServiceActionAssociation:
     out: FailedServiceActionAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ServiceActionId") is not None:

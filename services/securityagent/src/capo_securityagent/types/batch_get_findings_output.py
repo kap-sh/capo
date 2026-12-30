@@ -17,23 +17,6 @@ class BatchGetFindingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetFindingsOutput) -> dict:
-    out: dict = {}
-    if "findings" in value:
-        import capo_securityagent.types.finding_list
-
-        out["findings"] = capo_securityagent.types.finding_list.serialize_json(
-            value["findings"]
-        )
-    if "not_found" in value:
-        import capo_securityagent.types.finding_id_list
-
-        out["notFound"] = capo_securityagent.types.finding_id_list.serialize_json(
-            value["not_found"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetFindingsOutput:
     out: BatchGetFindingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:

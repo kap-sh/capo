@@ -30,41 +30,6 @@ class Entitlement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Entitlement) -> dict:
-    out: dict = {}
-    if "data_transfer_subscriber_fee_percent" in value:
-        out["dataTransferSubscriberFeePercent"] = value[
-            "data_transfer_subscriber_fee_percent"
-        ]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "encryption" in value:
-        import capo_mediaconnect.types.encryption
-
-        out["encryption"] = capo_mediaconnect.types.encryption.serialize_json(
-            value["encryption"]
-        )
-    if "entitlement_arn" in value:
-        out["entitlementArn"] = value["entitlement_arn"]
-    if "entitlement_status" in value:
-        import capo_mediaconnect.types.entitlement_status
-
-        out["entitlementStatus"] = (
-            capo_mediaconnect.types.entitlement_status.serialize_json(
-                value["entitlement_status"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "subscribers" in value:
-        import capo_mediaconnect.types.__list_of_string
-
-        out["subscribers"] = capo_mediaconnect.types.__list_of_string.serialize_json(
-            value["subscribers"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Entitlement:
     out: Entitlement = {}  # type: ignore[typeddict-item]
     if data.get("dataTransferSubscriberFeePercent") is not None:

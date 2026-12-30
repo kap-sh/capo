@@ -63,34 +63,3 @@ def serialize_aws_json_1_1(value: UpdateActionRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateActionRequest:
-    out: UpdateActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ActionName") is not None:
-        out["action_name"] = data["ActionName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Status") is not None:
-        import capo_sagemaker.types.action_status
-
-        out["status"] = capo_sagemaker.types.action_status.deserialize_aws_json_1_1(
-            data["Status"]
-        )
-    if data.get("Properties") is not None:
-        import capo_sagemaker.types.lineage_entity_parameters
-
-        out["properties"] = (
-            capo_sagemaker.types.lineage_entity_parameters.deserialize_aws_json_1_1(
-                data["Properties"]
-            )
-        )
-    if data.get("PropertiesToRemove") is not None:
-        import capo_sagemaker.types.list_lineage_entity_parameter_key
-
-        out["properties_to_remove"] = (
-            capo_sagemaker.types.list_lineage_entity_parameter_key.deserialize_aws_json_1_1(
-                data["PropertiesToRemove"]
-            )
-        )
-    return out

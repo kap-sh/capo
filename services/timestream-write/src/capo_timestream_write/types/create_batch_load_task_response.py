@@ -14,12 +14,6 @@ class CreateBatchLoadTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateBatchLoadTaskResponse) -> dict:
-    out: dict = {}
-    out["TaskId"] = value["task_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateBatchLoadTaskResponse:
     out: CreateBatchLoadTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:

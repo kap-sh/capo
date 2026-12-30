@@ -24,21 +24,6 @@ def serialize_aws_json_1_1(value: DescribeWorkspaceDirectoriesFilterList) -> lis
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DescribeWorkspaceDirectoriesFilterList:
-    import capo_workspaces.types.describe_workspace_directories_filter
-
-    out: DescribeWorkspaceDirectoriesFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_workspaces.types.describe_workspace_directories_filter.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeWorkspaceDirectoriesFilterList) -> list:
     import capo_workspaces.types.describe_workspace_directories_filter
@@ -47,21 +32,6 @@ def serialize_cbor(value: DescribeWorkspaceDirectoriesFilterList) -> list:
     for item in value:
         out.append(
             capo_workspaces.types.describe_workspace_directories_filter.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: list) -> DescribeWorkspaceDirectoriesFilterList:
-    import capo_workspaces.types.describe_workspace_directories_filter
-
-    out: DescribeWorkspaceDirectoriesFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_workspaces.types.describe_workspace_directories_filter.deserialize_cbor(
                 item
             )
         )

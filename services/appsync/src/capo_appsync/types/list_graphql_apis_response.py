@@ -17,19 +17,6 @@ class ListGraphqlApisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGraphqlApisResponse) -> dict:
-    out: dict = {}
-    if "graphql_apis" in value:
-        import capo_appsync.types.graphql_apis
-
-        out["graphqlApis"] = capo_appsync.types.graphql_apis.serialize_json(
-            value["graphql_apis"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListGraphqlApisResponse:
     out: ListGraphqlApisResponse = {}  # type: ignore[typeddict-item]
     if data.get("graphqlApis") is not None:

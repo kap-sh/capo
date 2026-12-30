@@ -34,30 +34,6 @@ class ViolationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ViolationDetail) -> dict:
-    out: dict = {}
-    out["PolicyId"] = value["policy_id"]
-    out["MemberAccount"] = value["member_account"]
-    out["ResourceId"] = value["resource_id"]
-    out["ResourceType"] = value["resource_type"]
-    import capo_fms.types.resource_violations
-
-    out["ResourceViolations"] = (
-        capo_fms.types.resource_violations.serialize_aws_json_1_1(
-            value["resource_violations"]
-        )
-    )
-    if "resource_tags" in value:
-        import capo_fms.types.tag_list
-
-        out["ResourceTags"] = capo_fms.types.tag_list.serialize_aws_json_1_1(
-            value["resource_tags"]
-        )
-    if "resource_description" in value:
-        out["ResourceDescription"] = value["resource_description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ViolationDetail:
     out: ViolationDetail = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:
@@ -98,28 +74,6 @@ def deserialize_aws_json_1_1(data: dict) -> ViolationDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ViolationDetail) -> dict:
-    out: dict = {}
-    out["PolicyId"] = value["policy_id"]
-    out["MemberAccount"] = value["member_account"]
-    out["ResourceId"] = value["resource_id"]
-    out["ResourceType"] = value["resource_type"]
-    import capo_fms.types.resource_violations
-
-    out["ResourceViolations"] = capo_fms.types.resource_violations.serialize_cbor(
-        value["resource_violations"]
-    )
-    if "resource_tags" in value:
-        import capo_fms.types.tag_list
-
-        out["ResourceTags"] = capo_fms.types.tag_list.serialize_cbor(
-            value["resource_tags"]
-        )
-    if "resource_description" in value:
-        out["ResourceDescription"] = value["resource_description"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ViolationDetail:
     out: ViolationDetail = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:

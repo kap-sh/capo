@@ -18,21 +18,6 @@ class DescribeConfigurationTemplatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConfigurationTemplatesResponse) -> dict:
-    out: dict = {}
-    if "configuration_templates" in value:
-        import capo_cloudwatch_logs.types.configuration_templates
-
-        out["configurationTemplates"] = (
-            capo_cloudwatch_logs.types.configuration_templates.serialize_aws_json_1_1(
-                value["configuration_templates"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeConfigurationTemplatesResponse:
     out: DescribeConfigurationTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("configurationTemplates") is not None:

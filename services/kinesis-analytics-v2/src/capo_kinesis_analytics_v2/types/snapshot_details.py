@@ -37,44 +37,6 @@ class SnapshotDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotDetails) -> dict:
-    out: dict = {}
-    out["SnapshotName"] = value["snapshot_name"]
-    import capo_kinesis_analytics_v2.types.snapshot_status
-
-    out["SnapshotStatus"] = (
-        capo_kinesis_analytics_v2.types.snapshot_status.serialize_aws_json_1_1(
-            value["snapshot_status"]
-        )
-    )
-    out["ApplicationVersionId"] = value["application_version_id"]
-    if "snapshot_creation_timestamp" in value:
-        import capo_kinesis_analytics_v2.types.timestamp
-
-        out["SnapshotCreationTimestamp"] = (
-            capo_kinesis_analytics_v2.types.timestamp.serialize_aws_json_1_1(
-                value["snapshot_creation_timestamp"]
-            )
-        )
-    if "runtime_environment" in value:
-        import capo_kinesis_analytics_v2.types.runtime_environment
-
-        out["RuntimeEnvironment"] = (
-            capo_kinesis_analytics_v2.types.runtime_environment.serialize_aws_json_1_1(
-                value["runtime_environment"]
-            )
-        )
-    if "application_encryption_configuration_description" in value:
-        import capo_kinesis_analytics_v2.types.application_encryption_configuration_description
-
-        out["ApplicationEncryptionConfigurationDescription"] = (
-            capo_kinesis_analytics_v2.types.application_encryption_configuration_description.serialize_aws_json_1_1(
-                value["application_encryption_configuration_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SnapshotDetails:
     out: SnapshotDetails = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotName") is not None:

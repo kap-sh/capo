@@ -21,15 +21,6 @@ class DeleteCoreNetworkPrefixListAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCoreNetworkPrefixListAssociationResponse) -> dict:
-    out: dict = {}
-    if "core_network_id" in value:
-        out["CoreNetworkId"] = value["core_network_id"]
-    if "prefix_list_arn" in value:
-        out["PrefixListArn"] = value["prefix_list_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteCoreNetworkPrefixListAssociationResponse:
     out: DeleteCoreNetworkPrefixListAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:

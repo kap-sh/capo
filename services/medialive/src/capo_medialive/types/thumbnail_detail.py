@@ -19,19 +19,6 @@ class ThumbnailDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThumbnailDetail) -> dict:
-    out: dict = {}
-    if "pipeline_id" in value:
-        out["pipelineId"] = value["pipeline_id"]
-    if "thumbnails" in value:
-        import capo_medialive.types.__list_of_thumbnail
-
-        out["thumbnails"] = capo_medialive.types.__list_of_thumbnail.serialize_json(
-            value["thumbnails"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ThumbnailDetail:
     out: ThumbnailDetail = {}  # type: ignore[typeddict-item]
     if data.get("pipelineId") is not None:

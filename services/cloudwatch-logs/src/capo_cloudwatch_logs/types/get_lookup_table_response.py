@@ -36,25 +36,6 @@ class GetLookupTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLookupTableResponse) -> dict:
-    out: dict = {}
-    if "lookup_table_arn" in value:
-        out["lookupTableArn"] = value["lookup_table_arn"]
-    if "lookup_table_name" in value:
-        out["lookupTableName"] = value["lookup_table_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "table_body" in value:
-        out["tableBody"] = value["table_body"]
-    if "size_bytes" in value:
-        out["sizeBytes"] = value["size_bytes"]
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetLookupTableResponse:
     out: GetLookupTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("lookupTableArn") is not None:

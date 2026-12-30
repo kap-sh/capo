@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: DescribeAutoMLJobV2Request) -> dict:
     if "auto_ml_job_name" in value:
         out["AutoMLJobName"] = value["auto_ml_job_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Request:
-    out: DescribeAutoMLJobV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("AutoMLJobName") is not None:
-        out["auto_ml_job_name"] = data["AutoMLJobName"]
-    return out

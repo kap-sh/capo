@@ -29,33 +29,6 @@ class SearchAgentContextResultEntity(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchAgentContextResultEntity) -> dict:
-    out: dict = {}
-    if "node_id" in value:
-        out["nodeId"] = value["node_id"]
-    if "edge_id" in value:
-        import capo_context.types.edge_identifier
-
-        out["edgeId"] = capo_context.types.edge_identifier.serialize_cbor(
-            value["edge_id"]
-        )
-    import capo_context.types.entity_type
-
-    out["entityType"] = capo_context.types.entity_type.serialize_cbor(
-        value["entity_type"]
-    )
-    if "summary" in value:
-        out["summary"] = value["summary"]
-    out["score"] = value["score"]
-    if "properties" in value:
-        import capo_context.types.metadata
-
-        out["properties"] = capo_context.types.metadata.serialize_cbor(
-            value["properties"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SearchAgentContextResultEntity:
     out: SearchAgentContextResultEntity = {}  # type: ignore[typeddict-item]
     if data.get("nodeId") is not None:

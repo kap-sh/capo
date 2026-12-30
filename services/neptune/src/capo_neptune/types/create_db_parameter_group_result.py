@@ -17,18 +17,6 @@ class CreateDBParameterGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateDBParameterGroupResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_parameter_group" in value:
-        import capo_neptune.types.db_parameter_group
-
-        capo_neptune.types.db_parameter_group.serialize_query(
-            value["db_parameter_group"], pairs, f"{key_prefix}DBParameterGroup"
-        )
-
-
 def deserialize_query(el: Element) -> CreateDBParameterGroupResult:
     out: CreateDBParameterGroupResult = {}  # type: ignore[typeddict-item]
     child_db_parameter_group = el.find("DBParameterGroup")

@@ -44,36 +44,3 @@ def serialize_aws_json_1_1(value: NotifyApplicationStateRequest) -> dict:
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> NotifyApplicationStateRequest:
-    out: NotifyApplicationStateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("Status") is not None:
-        import capo_migration_hub.types.application_status
-
-        out["status"] = (
-            capo_migration_hub.types.application_status.deserialize_aws_json_1_1(
-                data["Status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_migration_hub.types.application_status.ApplicationStatus", ""
-        )
-    if data.get("UpdateDateTime") is not None:
-        import capo_migration_hub.types.update_date_time
-
-        out["update_date_time"] = (
-            capo_migration_hub.types.update_date_time.deserialize_aws_json_1_1(
-                data["UpdateDateTime"]
-            )
-        )
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out

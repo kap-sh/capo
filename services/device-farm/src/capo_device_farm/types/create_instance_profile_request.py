@@ -45,26 +45,3 @@ def serialize_aws_json_1_1(value: CreateInstanceProfileRequest) -> dict:
     if "reboot_after_use" in value:
         out["rebootAfterUse"] = value["reboot_after_use"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateInstanceProfileRequest:
-    out: CreateInstanceProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("packageCleanup") is not None:
-        out["package_cleanup"] = data["packageCleanup"]
-    if data.get("excludeAppPackagesFromCleanup") is not None:
-        import capo_device_farm.types.package_ids
-
-        out["exclude_app_packages_from_cleanup"] = (
-            capo_device_farm.types.package_ids.deserialize_aws_json_1_1(
-                data["excludeAppPackagesFromCleanup"]
-            )
-        )
-    if data.get("rebootAfterUse") is not None:
-        out["reboot_after_use"] = data["rebootAfterUse"]
-    return out

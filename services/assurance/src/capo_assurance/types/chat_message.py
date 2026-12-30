@@ -24,21 +24,6 @@ class ChatMessage(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ChatMessage) -> dict:
-    out: dict = {}
-    import capo_assurance.types.chat_author
-
-    out["author"] = capo_assurance.types.chat_author.serialize_cbor(value["author"])
-    out["content"] = value["content"]
-    import capo_assurance.types._prelude.timestamp
-
-    out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    out["sequenceNumber"] = value["sequence_number"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ChatMessage:
     out: ChatMessage = {}  # type: ignore[typeddict-item]
     if data.get("author") is not None:

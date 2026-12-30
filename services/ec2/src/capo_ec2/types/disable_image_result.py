@@ -19,14 +19,6 @@ DisableImageResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DisableImageResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "return" in value:
-        pairs.append((f"{key_prefix}Return", "true" if value["return"] else "false"))
-
-
 def deserialize_ec2_query(el: Element) -> DisableImageResult:
     out: DisableImageResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")

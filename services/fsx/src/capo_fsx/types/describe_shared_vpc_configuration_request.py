@@ -11,8 +11,3 @@ class DescribeSharedVpcConfigurationRequest(TypedDict, closed=True):
 def serialize_aws_json_1_1(value: DescribeSharedVpcConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeSharedVpcConfigurationRequest:
-    out: DescribeSharedVpcConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out

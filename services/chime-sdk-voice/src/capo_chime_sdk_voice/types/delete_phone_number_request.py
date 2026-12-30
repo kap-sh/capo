@@ -21,15 +21,6 @@ def serialize_json(value: DeletePhoneNumberRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeletePhoneNumberRequest:
-    out: DeletePhoneNumberRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PhoneNumberId") is not None:
-        out["phone_number_id"] = data["PhoneNumberId"]
-    else:
-        out["phone_number_id"] = ""
-    return out
-
-
 def redact_sensitive(value: DeletePhoneNumberRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number_id" in value:

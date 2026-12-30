@@ -24,21 +24,6 @@ def serialize_json(value: HarnessToolResultContentBlocks) -> list:
     return out
 
 
-def deserialize_json(data: list) -> HarnessToolResultContentBlocks:
-    import capo_bedrock_agentcore.types.harness_tool_result_content_block
-
-    out: HarnessToolResultContentBlocks = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agentcore.types.harness_tool_result_content_block.deserialize_json(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: HarnessToolResultContentBlocks) -> list[Any]:
     import capo_bedrock_agentcore.types.harness_tool_result_content_block
 

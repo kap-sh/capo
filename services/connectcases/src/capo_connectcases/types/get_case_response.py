@@ -23,23 +23,6 @@ class GetCaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCaseResponse) -> dict:
-    out: dict = {}
-    import capo_connectcases.types.field_value_list
-
-    out["fields"] = capo_connectcases.types.field_value_list.serialize_json(
-        value["fields"]
-    )
-    out["templateId"] = value["template_id"]
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "tags" in value:
-        import capo_connectcases.types.tags
-
-        out["tags"] = capo_connectcases.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetCaseResponse:
     out: GetCaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("fields") is not None:

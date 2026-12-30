@@ -23,14 +23,3 @@ class GetDedicatedIpsRequest(TypedDict, closed=True):
 def serialize_json(value: GetDedicatedIpsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDedicatedIpsRequest:
-    out: GetDedicatedIpsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PoolName") is not None:
-        out["pool_name"] = data["PoolName"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    return out

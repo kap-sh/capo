@@ -37,39 +37,6 @@ class ExpectedCharge(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExpectedCharge) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "time" in value:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["time"] = capo_marketplace_agreement.types.timestamp.serialize_aws_json_1_0(
-            value["time"]
-        )
-    if "amount" in value:
-        out["amount"] = value["amount"]
-    if "amount_after_tax" in value:
-        out["amountAfterTax"] = value["amount_after_tax"]
-    if "timing" in value:
-        import capo_marketplace_agreement.types.timing
-
-        out["timing"] = capo_marketplace_agreement.types.timing.serialize_aws_json_1_0(
-            value["timing"]
-        )
-    if "estimated_taxes" in value:
-        import capo_marketplace_agreement.types.estimated_taxes
-
-        out["estimatedTaxes"] = (
-            capo_marketplace_agreement.types.estimated_taxes.serialize_aws_json_1_0(
-                value["estimated_taxes"]
-            )
-        )
-    if "purchase_order_reference" in value:
-        out["purchaseOrderReference"] = value["purchase_order_reference"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ExpectedCharge:
     out: ExpectedCharge = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
@@ -108,39 +75,6 @@ def deserialize_aws_json_1_0(data: dict) -> ExpectedCharge:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExpectedCharge) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "time" in value:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["time"] = capo_marketplace_agreement.types.timestamp.serialize_cbor(
-            value["time"]
-        )
-    if "amount" in value:
-        out["amount"] = value["amount"]
-    if "amount_after_tax" in value:
-        out["amountAfterTax"] = value["amount_after_tax"]
-    if "timing" in value:
-        import capo_marketplace_agreement.types.timing
-
-        out["timing"] = capo_marketplace_agreement.types.timing.serialize_cbor(
-            value["timing"]
-        )
-    if "estimated_taxes" in value:
-        import capo_marketplace_agreement.types.estimated_taxes
-
-        out["estimatedTaxes"] = (
-            capo_marketplace_agreement.types.estimated_taxes.serialize_cbor(
-                value["estimated_taxes"]
-            )
-        )
-    if "purchase_order_reference" in value:
-        out["purchaseOrderReference"] = value["purchase_order_reference"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExpectedCharge:
     out: ExpectedCharge = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -17,15 +17,6 @@ class Record(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Record) -> dict:
-    out: dict = {}
-    if "json_path" in value:
-        out["jsonPath"] = value["json_path"]
-    if "record_index" in value:
-        out["recordIndex"] = value["record_index"]
-    return out
-
-
 def deserialize_json(data: dict) -> Record:
     out: Record = {}  # type: ignore[typeddict-item]
     if data.get("jsonPath") is not None:

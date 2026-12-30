@@ -28,20 +28,3 @@ def serialize_aws_json_1_1(value: CreatePullRequestApprovalRuleInput) -> dict:
     out["approvalRuleName"] = value["approval_rule_name"]
     out["approvalRuleContent"] = value["approval_rule_content"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreatePullRequestApprovalRuleInput:
-    out: CreatePullRequestApprovalRuleInput = {}  # type: ignore[typeddict-item]
-    if data.get("pullRequestId") is not None:
-        out["pull_request_id"] = data["pullRequestId"]
-    else:
-        out["pull_request_id"] = ""
-    if data.get("approvalRuleName") is not None:
-        out["approval_rule_name"] = data["approvalRuleName"]
-    else:
-        out["approval_rule_name"] = ""
-    if data.get("approvalRuleContent") is not None:
-        out["approval_rule_content"] = data["approvalRuleContent"]
-    else:
-        out["approval_rule_content"] = ""
-    return out

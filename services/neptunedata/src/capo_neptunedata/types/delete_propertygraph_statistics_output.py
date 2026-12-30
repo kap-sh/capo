@@ -20,21 +20,6 @@ class DeletePropertygraphStatisticsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePropertygraphStatisticsOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["status"] = value["status"]
-    if "payload" in value:
-        import capo_neptunedata.types.delete_statistics_value_map
-
-        out["payload"] = (
-            capo_neptunedata.types.delete_statistics_value_map.serialize_json(
-                value["payload"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeletePropertygraphStatisticsOutput:
     out: DeletePropertygraphStatisticsOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

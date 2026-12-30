@@ -17,17 +17,6 @@ class CreateLoginProfileResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateLoginProfileResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.login_profile
-
-    capo_iam.types.login_profile.serialize_query(
-        value["login_profile"], pairs, f"{key_prefix}LoginProfile"
-    )
-
-
 def deserialize_query(el: Element) -> CreateLoginProfileResponse:
     out: CreateLoginProfileResponse = {}  # type: ignore[typeddict-item]
     child_login_profile = el.find("LoginProfile")

@@ -17,18 +17,6 @@ class ListActionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListActionsOutput) -> dict:
-    out: dict = {}
-    import capo_supportauthz.types.action_summaries
-
-    out["actionSummaries"] = capo_supportauthz.types.action_summaries.serialize_json(
-        value["action_summaries"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListActionsOutput:
     out: ListActionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("actionSummaries") is not None:

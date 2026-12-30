@@ -19,20 +19,6 @@ class IntegrationType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationType) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    import capo_amplifygen3.types.integration_environment_variable_descriptor_list
-
-    out["EnvironmentVariables"] = (
-        capo_amplifygen3.types.integration_environment_variable_descriptor_list.serialize_json(
-            value["environment_variables"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> IntegrationType:
     out: IntegrationType = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

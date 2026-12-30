@@ -12,9 +12,5 @@ EphemerisInvalidReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EphemerisInvalidReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EphemerisInvalidReason:
     return cast(EphemerisInvalidReason, data)

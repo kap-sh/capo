@@ -14,12 +14,6 @@ class DescribeInboundDmarcSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeInboundDmarcSettingsResponse) -> dict:
-    out: dict = {}
-    out["Enforced"] = value.get("enforced", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeInboundDmarcSettingsResponse:
     out: DescribeInboundDmarcSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Enforced") is not None:

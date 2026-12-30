@@ -12,9 +12,5 @@ AccelerationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccelerationStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AccelerationStatus:
     return cast(AccelerationStatus, data)

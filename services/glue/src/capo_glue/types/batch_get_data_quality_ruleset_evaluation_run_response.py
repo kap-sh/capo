@@ -21,29 +21,6 @@ class BatchGetDataQualityRulesetEvaluationRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: BatchGetDataQualityRulesetEvaluationRunResponse,
-) -> dict:
-    out: dict = {}
-    if "runs" in value:
-        import capo_glue.types.data_quality_ruleset_evaluation_runs_list
-
-        out["Runs"] = (
-            capo_glue.types.data_quality_ruleset_evaluation_runs_list.serialize_aws_json_1_1(
-                value["runs"]
-            )
-        )
-    if "runs_not_found" in value:
-        import capo_glue.types.data_quality_ruleset_evaluation_run_id_list
-
-        out["RunsNotFound"] = (
-            capo_glue.types.data_quality_ruleset_evaluation_run_id_list.serialize_aws_json_1_1(
-                value["runs_not_found"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> BatchGetDataQualityRulesetEvaluationRunResponse:

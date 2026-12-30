@@ -9,9 +9,5 @@ KafkaVersionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaVersionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> KafkaVersionStatus:
     return cast(KafkaVersionStatus, data)

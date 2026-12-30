@@ -20,17 +20,6 @@ class EgressEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EgressEndpoint) -> dict:
-    out: dict = {}
-    if "packaging_configuration_id" in value:
-        out["packagingConfigurationId"] = value["packaging_configuration_id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "url" in value:
-        out["url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> EgressEndpoint:
     out: EgressEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("packagingConfigurationId") is not None:

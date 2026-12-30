@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_geo_routes.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_geo_routes.types.waypoint_optimization_avoidance_area_geometry
 
@@ -25,23 +23,6 @@ def serialize_json(value: WaypointOptimizationAvoidanceArea) -> dict:
             value["geometry"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> WaypointOptimizationAvoidanceArea:
-    out: WaypointOptimizationAvoidanceArea = {}  # type: ignore[typeddict-item]
-    if data.get("Geometry") is not None:
-        import capo_geo_routes.types.waypoint_optimization_avoidance_area_geometry
-
-        out["geometry"] = (
-            capo_geo_routes.types.waypoint_optimization_avoidance_area_geometry.deserialize_json(
-                data["Geometry"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "WaypointOptimizationAvoidanceArea.geometry required"
-        )
     return out
 
 

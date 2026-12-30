@@ -30,27 +30,3 @@ def serialize_aws_json_1_1(value: UpdateResolverConfigRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateResolverConfigRequest:
-    out: UpdateResolverConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("AutodefinedReverseFlag") is not None:
-        import capo_route53resolver.types.autodefined_reverse_flag
-
-        out["autodefined_reverse_flag"] = (
-            capo_route53resolver.types.autodefined_reverse_flag.deserialize_aws_json_1_1(
-                data["AutodefinedReverseFlag"]
-            )
-        )
-    else:
-        import typing
-
-        out["autodefined_reverse_flag"] = typing.cast(
-            "capo_route53resolver.types.autodefined_reverse_flag.AutodefinedReverseFlag",
-            "",
-        )
-    return out

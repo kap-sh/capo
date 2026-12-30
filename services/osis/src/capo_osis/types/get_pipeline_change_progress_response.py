@@ -16,19 +16,6 @@ class GetPipelineChangeProgressResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPipelineChangeProgressResponse) -> dict:
-    out: dict = {}
-    if "change_progress_statuses" in value:
-        import capo_osis.types.change_progress_status_list
-
-        out["ChangeProgressStatuses"] = (
-            capo_osis.types.change_progress_status_list.serialize_json(
-                value["change_progress_statuses"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetPipelineChangeProgressResponse:
     out: GetPipelineChangeProgressResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeProgressStatuses") is not None:

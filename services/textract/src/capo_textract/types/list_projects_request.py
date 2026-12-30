@@ -41,23 +41,6 @@ def serialize_aws_json_1_1(value: ListProjectsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListProjectsRequest:
-    out: ListProjectsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("BlueprintFilter") is not None:
-        import capo_textract.types.blueprint_filter
-
-        out["blueprint_filter"] = (
-            capo_textract.types.blueprint_filter.deserialize_aws_json_1_1(
-                data["BlueprintFilter"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListProjectsRequest) -> dict:
     out: dict = {}
@@ -70,20 +53,5 @@ def serialize_cbor(value: ListProjectsRequest) -> dict:
 
         out["BlueprintFilter"] = capo_textract.types.blueprint_filter.serialize_cbor(
             value["blueprint_filter"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListProjectsRequest:
-    out: ListProjectsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("BlueprintFilter") is not None:
-        import capo_textract.types.blueprint_filter
-
-        out["blueprint_filter"] = capo_textract.types.blueprint_filter.deserialize_cbor(
-            data["BlueprintFilter"]
         )
     return out

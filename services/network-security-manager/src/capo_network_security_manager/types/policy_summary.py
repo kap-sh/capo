@@ -50,45 +50,6 @@ class PolicySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicySummary) -> dict:
-    out: dict = {}
-    out["policyId"] = value["policy_id"]
-    out["policyArn"] = value["policy_arn"]
-    if "policy_name" in value:
-        out["policyName"] = value["policy_name"]
-    if "status" in value:
-        import capo_network_security_manager.types.entity_status
-
-        out["status"] = (
-            capo_network_security_manager.types.entity_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "version" in value:
-        out["version"] = value["version"]
-    if "has_published_version" in value:
-        out["hasPublishedVersion"] = value["has_published_version"]
-    if "firewall_type" in value:
-        import capo_network_security_manager.types.policy_firewall_type
-
-        out["firewallType"] = (
-            capo_network_security_manager.types.policy_firewall_type.serialize_json(
-                value["firewall_type"]
-            )
-        )
-    if "priority" in value:
-        out["priority"] = value["priority"]
-    if "updated_at" in value:
-        import capo_network_security_manager.types.date_timestamp
-
-        out["updatedAt"] = (
-            capo_network_security_manager.types.date_timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PolicySummary:
     out: PolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("policyId") is not None:

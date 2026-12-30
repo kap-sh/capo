@@ -17,20 +17,6 @@ class ListMessageTemplateVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMessageTemplateVersionsResponse) -> dict:
-    out: dict = {}
-    import capo_qconnect.types.message_template_version_summary_list
-
-    out["messageTemplateVersionSummaries"] = (
-        capo_qconnect.types.message_template_version_summary_list.serialize_json(
-            value["message_template_version_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListMessageTemplateVersionsResponse:
     out: ListMessageTemplateVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("messageTemplateVersionSummaries") is not None:

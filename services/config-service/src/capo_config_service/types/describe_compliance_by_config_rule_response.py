@@ -19,21 +19,6 @@ class DescribeComplianceByConfigRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeComplianceByConfigRuleResponse) -> dict:
-    out: dict = {}
-    if "compliance_by_config_rules" in value:
-        import capo_config_service.types.compliance_by_config_rules
-
-        out["ComplianceByConfigRules"] = (
-            capo_config_service.types.compliance_by_config_rules.serialize_aws_json_1_1(
-                value["compliance_by_config_rules"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeComplianceByConfigRuleResponse:
     out: DescribeComplianceByConfigRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceByConfigRules") is not None:

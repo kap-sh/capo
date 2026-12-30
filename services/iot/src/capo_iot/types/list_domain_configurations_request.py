@@ -23,18 +23,3 @@ class ListDomainConfigurationsRequest(TypedDict, closed=True):
 def serialize_json(value: ListDomainConfigurationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListDomainConfigurationsRequest:
-    out: ListDomainConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("marker") is not None:
-        out["marker"] = data["marker"]
-    if data.get("pageSize") is not None:
-        out["page_size"] = data["pageSize"]
-    if data.get("serviceType") is not None:
-        import capo_iot.types.service_type
-
-        out["service_type"] = capo_iot.types.service_type.deserialize_json(
-            data["serviceType"]
-        )
-    return out

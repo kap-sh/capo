@@ -53,53 +53,6 @@ class CheckDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "provider" in value:
-        import capo_wellarchitected.types.check_provider
-
-        out["Provider"] = capo_wellarchitected.types.check_provider.serialize_json(
-            value["provider"]
-        )
-    if "lens_arn" in value:
-        out["LensArn"] = value["lens_arn"]
-    if "pillar_id" in value:
-        out["PillarId"] = value["pillar_id"]
-    if "question_id" in value:
-        out["QuestionId"] = value["question_id"]
-    if "choice_id" in value:
-        out["ChoiceId"] = value["choice_id"]
-    if "status" in value:
-        import capo_wellarchitected.types.check_status
-
-        out["Status"] = capo_wellarchitected.types.check_status.serialize_json(
-            value["status"]
-        )
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "flagged_resources" in value:
-        out["FlaggedResources"] = value["flagged_resources"]
-    if "reason" in value:
-        import capo_wellarchitected.types.check_failure_reason
-
-        out["Reason"] = capo_wellarchitected.types.check_failure_reason.serialize_json(
-            value["reason"]
-        )
-    if "updated_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_wellarchitected.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CheckDetail:
     out: CheckDetail = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

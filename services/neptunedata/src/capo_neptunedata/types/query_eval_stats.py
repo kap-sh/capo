@@ -15,19 +15,6 @@ class QueryEvalStats(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryEvalStats) -> dict:
-    out: dict = {}
-    if "waited" in value:
-        out["waited"] = value["waited"]
-    if "elapsed" in value:
-        out["elapsed"] = value["elapsed"]
-    if "cancelled" in value:
-        out["cancelled"] = value["cancelled"]
-    if "subqueries" in value:
-        out["subqueries"] = value["subqueries"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueryEvalStats:
     out: QueryEvalStats = {}  # type: ignore[typeddict-item]
     if data.get("waited") is not None:

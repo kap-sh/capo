@@ -11,17 +11,6 @@ ResourceEndpointList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceEndpointList) -> list:
-    import capo_kinesis_video.types.resource_endpoint_list_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_kinesis_video.types.resource_endpoint_list_item.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ResourceEndpointList:
     import capo_kinesis_video.types.resource_endpoint_list_item
 

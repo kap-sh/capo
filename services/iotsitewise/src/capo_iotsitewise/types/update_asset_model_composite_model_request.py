@@ -70,38 +70,3 @@ def serialize_json(value: UpdateAssetModelCompositeModelRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAssetModelCompositeModelRequest:
-    out: UpdateAssetModelCompositeModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assetModelId") is not None:
-        out["asset_model_id"] = data["assetModelId"]
-    else:
-        out["asset_model_id"] = ""
-    if data.get("assetModelCompositeModelId") is not None:
-        out["asset_model_composite_model_id"] = data["assetModelCompositeModelId"]
-    else:
-        out["asset_model_composite_model_id"] = ""
-    if data.get("assetModelCompositeModelExternalId") is not None:
-        out["asset_model_composite_model_external_id"] = data[
-            "assetModelCompositeModelExternalId"
-        ]
-    if data.get("assetModelCompositeModelDescription") is not None:
-        out["asset_model_composite_model_description"] = data[
-            "assetModelCompositeModelDescription"
-        ]
-    if data.get("assetModelCompositeModelName") is not None:
-        out["asset_model_composite_model_name"] = data["assetModelCompositeModelName"]
-    else:
-        out["asset_model_composite_model_name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("assetModelCompositeModelProperties") is not None:
-        import capo_iotsitewise.types.asset_model_properties
-
-        out["asset_model_composite_model_properties"] = (
-            capo_iotsitewise.types.asset_model_properties.deserialize_json(
-                data["assetModelCompositeModelProperties"]
-            )
-        )
-    return out

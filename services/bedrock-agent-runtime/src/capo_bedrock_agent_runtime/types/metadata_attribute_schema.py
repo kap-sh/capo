@@ -28,28 +28,3 @@ def serialize_json(value: MetadataAttributeSchema) -> dict:
     )
     out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> MetadataAttributeSchema:
-    out: MetadataAttributeSchema = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("type") is not None:
-        import capo_bedrock_agent_runtime.types.attribute_type
-
-        out["type"] = capo_bedrock_agent_runtime.types.attribute_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock_agent_runtime.types.attribute_type.AttributeType", ""
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    else:
-        out["description"] = ""
-    return out

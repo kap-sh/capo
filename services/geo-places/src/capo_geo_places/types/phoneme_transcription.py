@@ -20,17 +20,6 @@ class PhonemeTranscription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhonemeTranscription) -> dict:
-    out: dict = {}
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "language" in value:
-        out["Language"] = value["language"]
-    if "preferred" in value:
-        out["Preferred"] = value["preferred"]
-    return out
-
-
 def deserialize_json(data: dict) -> PhonemeTranscription:
     out: PhonemeTranscription = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

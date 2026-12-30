@@ -1,8 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.cloudwatch#RecentlyActive``."""
 
-from typing import Literal, TypeAlias, cast
-
-from capo_cloudwatch._protocol.xml import Element
+from typing import Literal, TypeAlias
 
 RecentlyActive: TypeAlias = Literal["PT3H",]
 
@@ -12,17 +10,9 @@ def serialize_aws_json_1_0(value: RecentlyActive) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> RecentlyActive:
-    return cast(RecentlyActive, data)
-
-
 # --- awsQuery ser/de ---
 def to_query_text(value: RecentlyActive) -> str:
     return value
-
-
-def from_query_text(text: str) -> RecentlyActive:
-    return cast(RecentlyActive, text)
 
 
 def serialize_query(
@@ -31,14 +21,6 @@ def serialize_query(
     pairs.append((prefix, to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> RecentlyActive:
-    return from_query_text(el.text or "")
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: RecentlyActive) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> RecentlyActive:
-    return cast(RecentlyActive, data)

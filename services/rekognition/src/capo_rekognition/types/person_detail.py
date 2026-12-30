@@ -20,24 +20,6 @@ class PersonDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PersonDetail) -> dict:
-    out: dict = {}
-    out["Index"] = value.get("index", 0)
-    if "bounding_box" in value:
-        import capo_rekognition.types.bounding_box
-
-        out["BoundingBox"] = capo_rekognition.types.bounding_box.serialize_aws_json_1_1(
-            value["bounding_box"]
-        )
-    if "face" in value:
-        import capo_rekognition.types.face_detail
-
-        out["Face"] = capo_rekognition.types.face_detail.serialize_aws_json_1_1(
-            value["face"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PersonDetail:
     out: PersonDetail = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:

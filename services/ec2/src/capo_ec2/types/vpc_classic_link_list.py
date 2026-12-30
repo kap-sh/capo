@@ -11,19 +11,6 @@ VpcClassicLinkList: TypeAlias = list["capo_ec2.types.vpc_classic_link.VpcClassic
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VpcClassicLinkList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.vpc_classic_link
-
-        capo_ec2.types.vpc_classic_link.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VpcClassicLinkList:
     import capo_ec2.types.vpc_classic_link
 

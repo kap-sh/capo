@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_workspaces_web.errors import DeserializationError, SerializationError
+from capo_workspaces_web.errors import SerializationError
 from capo_workspaces_web.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -41,21 +41,3 @@ def serialize_json(value: IconImageInput) -> dict:
         return {"s3Uri": value["s3Uri"]}
     else:
         raise SerializationError("IconImageInput: no variant present")
-
-
-def deserialize_json(data: dict) -> IconImageInput:
-    if data.get("blob") is not None:
-        import capo_workspaces_web.types.icon_image
-
-        return {
-            "blob": capo_workspaces_web.types.icon_image.deserialize_json(data["blob"])
-        }
-    elif data.get("s3Uri") is not None:
-        return {"s3Uri": data["s3Uri"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("IconImageInput: no recognized variant key")

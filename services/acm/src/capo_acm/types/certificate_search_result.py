@@ -22,27 +22,6 @@ class CertificateSearchResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CertificateSearchResult) -> dict:
-    out: dict = {}
-    if "certificate_arn" in value:
-        out["CertificateArn"] = value["certificate_arn"]
-    if "x509_attributes" in value:
-        import capo_acm.types.x509_attributes
-
-        out["X509Attributes"] = capo_acm.types.x509_attributes.serialize_aws_json_1_1(
-            value["x509_attributes"]
-        )
-    if "certificate_metadata" in value:
-        import capo_acm.types.certificate_metadata
-
-        out["CertificateMetadata"] = (
-            capo_acm.types.certificate_metadata.serialize_aws_json_1_1(
-                value["certificate_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CertificateSearchResult:
     out: CertificateSearchResult = {}  # type: ignore[typeddict-item]
     if data.get("CertificateArn") is not None:

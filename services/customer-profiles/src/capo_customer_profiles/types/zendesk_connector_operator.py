@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.customerprofiles#ZendeskConnectorOperator``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ZendeskConnectorOperator: TypeAlias = Literal[
     "PROJECTION",
@@ -23,7 +23,3 @@ ZendeskConnectorOperator: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ZendeskConnectorOperator) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ZendeskConnectorOperator:
-    return cast(ZendeskConnectorOperator, data)

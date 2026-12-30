@@ -10,9 +10,5 @@ CertificateDomainValidationStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CertificateDomainValidationStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> CertificateDomainValidationStatus:
     return cast(CertificateDomainValidationStatus, data)

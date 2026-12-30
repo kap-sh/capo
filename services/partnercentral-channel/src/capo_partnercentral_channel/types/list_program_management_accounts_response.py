@@ -19,21 +19,6 @@ class ListProgramManagementAccountsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListProgramManagementAccountsResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_partnercentral_channel.types.program_management_account_summaries
-
-        out["items"] = (
-            capo_partnercentral_channel.types.program_management_account_summaries.serialize_aws_json_1_0(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListProgramManagementAccountsResponse:
     out: ListProgramManagementAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

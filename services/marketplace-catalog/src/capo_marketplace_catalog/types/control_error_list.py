@@ -11,15 +11,6 @@ ControlErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlErrorList) -> list:
-    import capo_marketplace_catalog.types.control_error
-
-    out: list = []
-    for item in value:
-        out.append(capo_marketplace_catalog.types.control_error.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ControlErrorList:
     import capo_marketplace_catalog.types.control_error
 

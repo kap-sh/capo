@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock.errors import DeserializationError, SerializationError
+from capo_bedrock.errors import DeserializationError
 from capo_bedrock.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -76,81 +76,6 @@ AutomatedReasoningPolicyBuildResultAssets: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyBuildResultAssets) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AutomatedReasoningPolicyBuildResultAssets: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "policyDefinition" in value:
-        import capo_bedrock.types.automated_reasoning_policy_definition
-
-        return {
-            "policyDefinition": capo_bedrock.types.automated_reasoning_policy_definition.serialize_json(
-                value["policyDefinition"]
-            )
-        }
-    elif "qualityReport" in value:
-        import capo_bedrock.types.automated_reasoning_policy_definition_quality_report
-
-        return {
-            "qualityReport": capo_bedrock.types.automated_reasoning_policy_definition_quality_report.serialize_json(
-                value["qualityReport"]
-            )
-        }
-    elif "buildLog" in value:
-        import capo_bedrock.types.automated_reasoning_policy_build_log
-
-        return {
-            "buildLog": capo_bedrock.types.automated_reasoning_policy_build_log.serialize_json(
-                value["buildLog"]
-            )
-        }
-    elif "generatedTestCases" in value:
-        import capo_bedrock.types.automated_reasoning_policy_generated_test_cases
-
-        return {
-            "generatedTestCases": capo_bedrock.types.automated_reasoning_policy_generated_test_cases.serialize_json(
-                value["generatedTestCases"]
-            )
-        }
-    elif "policyScenarios" in value:
-        import capo_bedrock.types.automated_reasoning_policy_scenarios
-
-        return {
-            "policyScenarios": capo_bedrock.types.automated_reasoning_policy_scenarios.serialize_json(
-                value["policyScenarios"]
-            )
-        }
-    elif "assetManifest" in value:
-        import capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest
-
-        return {
-            "assetManifest": capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest.serialize_json(
-                value["assetManifest"]
-            )
-        }
-    elif "document" in value:
-        import capo_bedrock.types.automated_reasoning_policy_source_document
-
-        return {
-            "document": capo_bedrock.types.automated_reasoning_policy_source_document.serialize_json(
-                value["document"]
-            )
-        }
-    elif "fidelityReport" in value:
-        import capo_bedrock.types.automated_reasoning_policy_fidelity_report
-
-        return {
-            "fidelityReport": capo_bedrock.types.automated_reasoning_policy_fidelity_report.serialize_json(
-                value["fidelityReport"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "AutomatedReasoningPolicyBuildResultAssets: no variant present"
-        )
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildResultAssets:
     if data.get("policyDefinition") is not None:
         import capo_bedrock.types.automated_reasoning_policy_definition

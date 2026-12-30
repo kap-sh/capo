@@ -44,26 +44,6 @@ class PutSchemaVersionMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutSchemaVersionMetadataResponse) -> dict:
-    out: dict = {}
-    if "schema_arn" in value:
-        out["SchemaArn"] = value["schema_arn"]
-    if "schema_name" in value:
-        out["SchemaName"] = value["schema_name"]
-    if "registry_name" in value:
-        out["RegistryName"] = value["registry_name"]
-    out["LatestVersion"] = value.get("latest_version", False)
-    if "version_number" in value:
-        out["VersionNumber"] = value["version_number"]
-    if "schema_version_id" in value:
-        out["SchemaVersionId"] = value["schema_version_id"]
-    if "metadata_key" in value:
-        out["MetadataKey"] = value["metadata_key"]
-    if "metadata_value" in value:
-        out["MetadataValue"] = value["metadata_value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutSchemaVersionMetadataResponse:
     out: PutSchemaVersionMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("SchemaArn") is not None:

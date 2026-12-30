@@ -16,18 +16,6 @@ class GetTelemetryMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTelemetryMetadataResponse) -> dict:
-    out: dict = {}
-    import capo_inspector.types.telemetry_metadata_list
-
-    out["telemetryMetadata"] = (
-        capo_inspector.types.telemetry_metadata_list.serialize_aws_json_1_1(
-            value["telemetry_metadata"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetTelemetryMetadataResponse:
     out: GetTelemetryMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("telemetryMetadata") is not None:

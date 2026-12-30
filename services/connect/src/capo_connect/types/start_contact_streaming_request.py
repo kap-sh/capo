@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.chat_streaming_configuration
     import capo_connect.types.client_token
@@ -39,33 +37,4 @@ def serialize_json(value: StartContactStreamingRequest) -> dict:
         )
     )
     out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartContactStreamingRequest:
-    out: StartContactStreamingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("ChatStreamingConfiguration") is not None:
-        import capo_connect.types.chat_streaming_configuration
-
-        out["chat_streaming_configuration"] = (
-            capo_connect.types.chat_streaming_configuration.deserialize_json(
-                data["ChatStreamingConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartContactStreamingRequest.chat_streaming_configuration required"
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
     return out

@@ -32,18 +32,3 @@ def serialize_json(value: UpdateWorkspaceRequest) -> dict:
     if "s3_location" in value:
         out["s3Location"] = value["s3_location"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateWorkspaceRequest:
-    out: UpdateWorkspaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("role") is not None:
-        out["role"] = data["role"]
-    if data.get("s3Location") is not None:
-        out["s3_location"] = data["s3Location"]
-    return out

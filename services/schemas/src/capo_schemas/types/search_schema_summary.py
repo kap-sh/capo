@@ -23,25 +23,6 @@ class SearchSchemaSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchSchemaSummary) -> dict:
-    out: dict = {}
-    if "registry_name" in value:
-        out["RegistryName"] = value["registry_name"]
-    if "schema_arn" in value:
-        out["SchemaArn"] = value["schema_arn"]
-    if "schema_name" in value:
-        out["SchemaName"] = value["schema_name"]
-    if "schema_versions" in value:
-        import capo_schemas.types.__list_of_search_schema_version_summary
-
-        out["SchemaVersions"] = (
-            capo_schemas.types.__list_of_search_schema_version_summary.serialize_json(
-                value["schema_versions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SearchSchemaSummary:
     out: SearchSchemaSummary = {}  # type: ignore[typeddict-item]
     if data.get("RegistryName") is not None:

@@ -11,7 +11,3 @@ VersionNames: TypeAlias = list["capo_rekognition.types.version_name.VersionName"
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: VersionNames) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_1(data: list) -> VersionNames:
-    return [item for item in data if item is not None]

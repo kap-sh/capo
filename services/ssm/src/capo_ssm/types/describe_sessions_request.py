@@ -39,28 +39,3 @@ def serialize_aws_json_1_1(value: DescribeSessionsRequest) -> dict:
             value["filters"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeSessionsRequest:
-    out: DescribeSessionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("State") is not None:
-        import capo_ssm.types.session_state
-
-        out["state"] = capo_ssm.types.session_state.deserialize_aws_json_1_1(
-            data["State"]
-        )
-    else:
-        import typing
-
-        out["state"] = typing.cast("capo_ssm.types.session_state.SessionState", "")
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Filters") is not None:
-        import capo_ssm.types.session_filter_list
-
-        out["filters"] = capo_ssm.types.session_filter_list.deserialize_aws_json_1_1(
-            data["Filters"]
-        )
-    return out

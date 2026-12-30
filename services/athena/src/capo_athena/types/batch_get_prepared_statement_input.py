@@ -29,22 +29,3 @@ def serialize_json(value: BatchGetPreparedStatementInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetPreparedStatementInput:
-    out: BatchGetPreparedStatementInput = {}  # type: ignore[typeddict-item]
-    if data.get("PreparedStatementNames") is not None:
-        import capo_athena.types.prepared_statement_name_list
-
-        out["prepared_statement_names"] = (
-            capo_athena.types.prepared_statement_name_list.deserialize_json(
-                data["PreparedStatementNames"]
-            )
-        )
-    else:
-        out["prepared_statement_names"] = []
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
-    return out

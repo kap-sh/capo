@@ -29,26 +29,3 @@ def serialize_json(value: CompareDomainConfigurationRequest) -> dict:
         value["categories"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> CompareDomainConfigurationRequest:
-    out: CompareDomainConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceDomainArn") is not None:
-        out["source_domain_arn"] = data["SourceDomainArn"]
-    else:
-        out["source_domain_arn"] = ""
-    if data.get("TargetDomainArn") is not None:
-        out["target_domain_arn"] = data["TargetDomainArn"]
-    else:
-        out["target_domain_arn"] = ""
-    if data.get("Categories") is not None:
-        import capo_opensearch.types.metadata_category_list
-
-        out["categories"] = (
-            capo_opensearch.types.metadata_category_list.deserialize_json(
-                data["Categories"]
-            )
-        )
-    else:
-        out["categories"] = []
-    return out

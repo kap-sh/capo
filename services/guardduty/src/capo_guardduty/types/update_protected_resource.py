@@ -25,16 +25,3 @@ def serialize_json(value: UpdateProtectedResource) -> dict:
             value["s3_bucket"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateProtectedResource:
-    out: UpdateProtectedResource = {}  # type: ignore[typeddict-item]
-    if data.get("s3Bucket") is not None:
-        import capo_guardduty.types.update_s3_bucket_resource
-
-        out["s3_bucket"] = (
-            capo_guardduty.types.update_s3_bucket_resource.deserialize_json(
-                data["s3Bucket"]
-            )
-        )
-    return out

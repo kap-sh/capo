@@ -53,33 +53,6 @@ def serialize_json(value: UpdateApiKeyCredentialProviderRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateApiKeyCredentialProviderRequest:
-    out: UpdateApiKeyCredentialProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("apiKey") is not None:
-        out["api_key"] = data["apiKey"]
-    if data.get("apiKeySecretConfig") is not None:
-        import capo_bedrock_agentcore_control.types.secret_reference
-
-        out["api_key_secret_config"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.deserialize_json(
-                data["apiKeySecretConfig"]
-            )
-        )
-    if data.get("apiKeySecretSource") is not None:
-        import capo_bedrock_agentcore_control.types.secret_source_type
-
-        out["api_key_secret_source"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.deserialize_json(
-                data["apiKeySecretSource"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateApiKeyCredentialProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key" in value:

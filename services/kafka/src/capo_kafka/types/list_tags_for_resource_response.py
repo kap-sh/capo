@@ -14,15 +14,6 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTagsForResourceResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_kafka.types.__map_of__string
-
-        out["tags"] = capo_kafka.types.__map_of__string.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:

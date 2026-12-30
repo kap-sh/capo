@@ -19,12 +19,3 @@ class ListLoaderJobsInput(TypedDict, closed=True):
 def serialize_json(value: ListLoaderJobsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListLoaderJobsInput:
-    out: ListLoaderJobsInput = {}  # type: ignore[typeddict-item]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    if data.get("includeQueuedLoads") is not None:
-        out["include_queued_loads"] = data["includeQueuedLoads"]
-    return out

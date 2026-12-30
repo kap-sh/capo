@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_device_farm.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_device_farm.types.amazon_resource_name
     import capo_device_farm.types.device_selection_configuration
@@ -81,53 +79,6 @@ def serialize_aws_json_1_1(value: ScheduleRunRequest) -> dict:
         out["executionConfiguration"] = (
             capo_device_farm.types.execution_configuration.serialize_aws_json_1_1(
                 value["execution_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ScheduleRunRequest:
-    out: ScheduleRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("projectArn") is not None:
-        out["project_arn"] = data["projectArn"]
-    else:
-        out["project_arn"] = ""
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    if data.get("devicePoolArn") is not None:
-        out["device_pool_arn"] = data["devicePoolArn"]
-    if data.get("deviceSelectionConfiguration") is not None:
-        import capo_device_farm.types.device_selection_configuration
-
-        out["device_selection_configuration"] = (
-            capo_device_farm.types.device_selection_configuration.deserialize_aws_json_1_1(
-                data["deviceSelectionConfiguration"]
-            )
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("test") is not None:
-        import capo_device_farm.types.schedule_run_test
-
-        out["test"] = capo_device_farm.types.schedule_run_test.deserialize_aws_json_1_1(
-            data["test"]
-        )
-    else:
-        raise DeserializationError("ScheduleRunRequest.test required")
-    if data.get("configuration") is not None:
-        import capo_device_farm.types.schedule_run_configuration
-
-        out["configuration"] = (
-            capo_device_farm.types.schedule_run_configuration.deserialize_aws_json_1_1(
-                data["configuration"]
-            )
-        )
-    if data.get("executionConfiguration") is not None:
-        import capo_device_farm.types.execution_configuration
-
-        out["execution_configuration"] = (
-            capo_device_farm.types.execution_configuration.deserialize_aws_json_1_1(
-                data["executionConfiguration"]
             )
         )
     return out

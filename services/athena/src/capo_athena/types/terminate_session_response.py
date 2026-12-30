@@ -14,15 +14,6 @@ class TerminateSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TerminateSessionResponse) -> dict:
-    out: dict = {}
-    if "state" in value:
-        import capo_athena.types.session_state
-
-        out["State"] = capo_athena.types.session_state.serialize_json(value["state"])
-    return out
-
-
 def deserialize_json(data: dict) -> TerminateSessionResponse:
     out: TerminateSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:

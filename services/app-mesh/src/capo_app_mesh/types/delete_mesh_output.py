@@ -16,14 +16,6 @@ class DeleteMeshOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMeshOutput) -> dict:
-    out: dict = {}
-    import capo_app_mesh.types.mesh_data
-
-    out["mesh"] = capo_app_mesh.types.mesh_data.serialize_json(value["mesh"])
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteMeshOutput:
     out: DeleteMeshOutput = {}  # type: ignore[typeddict-item]
     if data.get("mesh") is not None:

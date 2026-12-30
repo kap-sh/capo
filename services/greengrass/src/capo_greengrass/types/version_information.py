@@ -20,19 +20,6 @@ class VersionInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VersionInformation) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "creation_timestamp" in value:
-        out["CreationTimestamp"] = value["creation_timestamp"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> VersionInformation:
     out: VersionInformation = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

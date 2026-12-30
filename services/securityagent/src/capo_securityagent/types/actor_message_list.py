@@ -11,15 +11,6 @@ ActorMessageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActorMessageList) -> list:
-    import capo_securityagent.types.actor_message
-
-    out: list = []
-    for item in value:
-        out.append(capo_securityagent.types.actor_message.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ActorMessageList:
     import capo_securityagent.types.actor_message
 

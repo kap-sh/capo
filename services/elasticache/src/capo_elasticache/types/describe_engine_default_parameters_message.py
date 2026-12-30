@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.integer_optional
     import capo_elasticache.types.string
@@ -38,19 +36,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
     if "marker" in value:
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
-def deserialize_query(el: Element) -> DescribeEngineDefaultParametersMessage:
-    out: DescribeEngineDefaultParametersMessage = {}  # type: ignore[typeddict-item]
-    child_cache_parameter_group_family = el.find("CacheParameterGroupFamily")
-    if child_cache_parameter_group_family is not None:
-        out["cache_parameter_group_family"] = str(
-            child_cache_parameter_group_family.text or ""
-        )
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

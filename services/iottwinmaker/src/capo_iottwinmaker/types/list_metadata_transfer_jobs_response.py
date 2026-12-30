@@ -17,20 +17,6 @@ class ListMetadataTransferJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMetadataTransferJobsResponse) -> dict:
-    out: dict = {}
-    import capo_iottwinmaker.types.metadata_transfer_job_summaries
-
-    out["metadataTransferJobSummaries"] = (
-        capo_iottwinmaker.types.metadata_transfer_job_summaries.serialize_json(
-            value["metadata_transfer_job_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListMetadataTransferJobsResponse:
     out: ListMetadataTransferJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("metadataTransferJobSummaries") is not None:

@@ -22,35 +22,6 @@ class Contacts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Contacts) -> dict:
-    out: dict = {}
-    if "phones" in value:
-        import capo_geo_places.types.contact_details_list
-
-        out["Phones"] = capo_geo_places.types.contact_details_list.serialize_json(
-            value["phones"]
-        )
-    if "faxes" in value:
-        import capo_geo_places.types.contact_details_list
-
-        out["Faxes"] = capo_geo_places.types.contact_details_list.serialize_json(
-            value["faxes"]
-        )
-    if "websites" in value:
-        import capo_geo_places.types.contact_details_list
-
-        out["Websites"] = capo_geo_places.types.contact_details_list.serialize_json(
-            value["websites"]
-        )
-    if "emails" in value:
-        import capo_geo_places.types.contact_details_list
-
-        out["Emails"] = capo_geo_places.types.contact_details_list.serialize_json(
-            value["emails"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Contacts:
     out: Contacts = {}  # type: ignore[typeddict-item]
     if data.get("Phones") is not None:

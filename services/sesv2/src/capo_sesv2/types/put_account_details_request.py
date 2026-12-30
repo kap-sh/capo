@@ -62,41 +62,6 @@ def serialize_json(value: PutAccountDetailsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutAccountDetailsRequest:
-    out: PutAccountDetailsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MailType") is not None:
-        import capo_sesv2.types.mail_type
-
-        out["mail_type"] = capo_sesv2.types.mail_type.deserialize_json(data["MailType"])
-    else:
-        import typing
-
-        out["mail_type"] = typing.cast("capo_sesv2.types.mail_type.MailType", "")
-    if data.get("WebsiteURL") is not None:
-        out["website_url"] = data["WebsiteURL"]
-    else:
-        out["website_url"] = ""
-    if data.get("ContactLanguage") is not None:
-        import capo_sesv2.types.contact_language
-
-        out["contact_language"] = capo_sesv2.types.contact_language.deserialize_json(
-            data["ContactLanguage"]
-        )
-    if data.get("UseCaseDescription") is not None:
-        out["use_case_description"] = data["UseCaseDescription"]
-    if data.get("AdditionalContactEmailAddresses") is not None:
-        import capo_sesv2.types.additional_contact_email_addresses
-
-        out["additional_contact_email_addresses"] = (
-            capo_sesv2.types.additional_contact_email_addresses.deserialize_json(
-                data["AdditionalContactEmailAddresses"]
-            )
-        )
-    if data.get("ProductionAccessEnabled") is not None:
-        out["production_access_enabled"] = data["ProductionAccessEnabled"]
-    return out
-
-
 def redact_sensitive(value: PutAccountDetailsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "website_url" in value:

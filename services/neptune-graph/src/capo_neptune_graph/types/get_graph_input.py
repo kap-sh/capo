@@ -17,12 +17,3 @@ class GetGraphInput(TypedDict, closed=True):
 def serialize_json(value: GetGraphInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetGraphInput:
-    out: GetGraphInput = {}  # type: ignore[typeddict-item]
-    if data.get("graphIdentifier") is not None:
-        out["graph_identifier"] = data["graphIdentifier"]
-    else:
-        out["graph_identifier"] = ""
-    return out

@@ -50,30 +50,3 @@ def serialize_aws_json_1_1(value: CreateExperienceRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateExperienceRequest:
-    out: CreateExperienceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("Configuration") is not None:
-        import capo_kendra.types.experience_configuration
-
-        out["configuration"] = (
-            capo_kendra.types.experience_configuration.deserialize_aws_json_1_1(
-                data["Configuration"]
-            )
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

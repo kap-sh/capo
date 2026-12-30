@@ -18,20 +18,6 @@ class ListAutonomousVirtualMachinesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAutonomousVirtualMachinesOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_odb.types.autonomous_virtual_machine_list
-
-    out["autonomousVirtualMachines"] = (
-        capo_odb.types.autonomous_virtual_machine_list.serialize_aws_json_1_0(
-            value["autonomous_virtual_machines"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAutonomousVirtualMachinesOutput:
     out: ListAutonomousVirtualMachinesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

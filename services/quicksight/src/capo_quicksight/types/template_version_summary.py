@@ -28,29 +28,6 @@ class TemplateVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateVersionSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "version_number" in value:
-        out["VersionNumber"] = value["version_number"]
-    if "created_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "status" in value:
-        import capo_quicksight.types.resource_status
-
-        out["Status"] = capo_quicksight.types.resource_status.serialize_json(
-            value["status"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> TemplateVersionSummary:
     out: TemplateVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

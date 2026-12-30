@@ -16,19 +16,6 @@ class UpdateCostAllocationTagsStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCostAllocationTagsStatusResponse) -> dict:
-    out: dict = {}
-    if "errors" in value:
-        import capo_cost_explorer.types.update_cost_allocation_tags_status_errors
-
-        out["Errors"] = (
-            capo_cost_explorer.types.update_cost_allocation_tags_status_errors.serialize_aws_json_1_1(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateCostAllocationTagsStatusResponse:
     out: UpdateCostAllocationTagsStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:

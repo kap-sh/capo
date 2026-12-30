@@ -17,19 +17,6 @@ class CreateDatasetGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDatasetGroupResponse) -> dict:
-    out: dict = {}
-    if "dataset_group_arn" in value:
-        out["datasetGroupArn"] = value["dataset_group_arn"]
-    if "domain" in value:
-        import capo_personalize.types.domain
-
-        out["domain"] = capo_personalize.types.domain.serialize_aws_json_1_1(
-            value["domain"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateDatasetGroupResponse:
     out: CreateDatasetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetGroupArn") is not None:

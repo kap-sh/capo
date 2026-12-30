@@ -27,18 +27,3 @@ def serialize_json(value: AssociateEmailIdentityCertificateRequest) -> dict:
         out["FromAddress"] = value["from_address"]
     out["CertificateArn"] = value["certificate_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateEmailIdentityCertificateRequest:
-    out: AssociateEmailIdentityCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EmailIdentity") is not None:
-        out["email_identity"] = data["EmailIdentity"]
-    else:
-        out["email_identity"] = ""
-    if data.get("FromAddress") is not None:
-        out["from_address"] = data["FromAddress"]
-    if data.get("CertificateArn") is not None:
-        out["certificate_arn"] = data["CertificateArn"]
-    else:
-        out["certificate_arn"] = ""
-    return out

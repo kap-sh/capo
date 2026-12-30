@@ -14,13 +14,6 @@ class CreateCampaignResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCampaignResponse) -> dict:
-    out: dict = {}
-    if "campaign_arn" in value:
-        out["campaignArn"] = value["campaign_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateCampaignResponse:
     out: CreateCampaignResponse = {}  # type: ignore[typeddict-item]
     if data.get("campaignArn") is not None:

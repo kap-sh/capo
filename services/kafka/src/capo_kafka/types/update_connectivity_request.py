@@ -41,26 +41,3 @@ def serialize_json(value: UpdateConnectivityRequest) -> dict:
             value["zookeeper_access"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateConnectivityRequest:
-    out: UpdateConnectivityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("connectivityInfo") is not None:
-        import capo_kafka.types.connectivity_info
-
-        out["connectivity_info"] = capo_kafka.types.connectivity_info.deserialize_json(
-            data["connectivityInfo"]
-        )
-    if data.get("currentVersion") is not None:
-        out["current_version"] = data["currentVersion"]
-    if data.get("zookeeperAccess") is not None:
-        import capo_kafka.types.zookeeper_access
-
-        out["zookeeper_access"] = capo_kafka.types.zookeeper_access.deserialize_json(
-            data["zookeeperAccess"]
-        )
-    return out

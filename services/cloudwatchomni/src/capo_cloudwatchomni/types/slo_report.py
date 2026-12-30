@@ -32,32 +32,6 @@ class SloReport(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloReport) -> dict:
-    out: dict = {}
-    out["sloId"] = value["slo_id"]
-    import capo_cloudwatchomni.types.slo_report_state
-
-    out["state"] = capo_cloudwatchomni.types.slo_report_state.serialize_cbor(
-        value["state"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["measuredAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["measured_at"]
-    )
-    if "attainment" in value:
-        out["attainment"] = value["attainment"]
-    if "error_budget_consumed_ratio" in value:
-        out["errorBudgetConsumedRatio"] = value["error_budget_consumed_ratio"]
-    if "burn_rate" in value:
-        import capo_cloudwatchomni.types.slo_report_burn_rate
-
-        out["burnRate"] = capo_cloudwatchomni.types.slo_report_burn_rate.serialize_cbor(
-            value["burn_rate"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SloReport:
     out: SloReport = {}  # type: ignore[typeddict-item]
     if data.get("sloId") is not None:

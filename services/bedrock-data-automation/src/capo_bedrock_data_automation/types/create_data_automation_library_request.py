@@ -51,33 +51,6 @@ def serialize_json(value: CreateDataAutomationLibraryRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateDataAutomationLibraryRequest:
-    out: CreateDataAutomationLibraryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("libraryName") is not None:
-        out["library_name"] = data["libraryName"]
-    else:
-        out["library_name"] = ""
-    if data.get("libraryDescription") is not None:
-        out["library_description"] = data["libraryDescription"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("encryptionConfiguration") is not None:
-        import capo_bedrock_data_automation.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_bedrock_data_automation.types.encryption_configuration.deserialize_json(
-                data["encryptionConfiguration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_bedrock_data_automation.types.tag_list
-
-        out["tags"] = capo_bedrock_data_automation.types.tag_list.deserialize_json(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateDataAutomationLibraryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "library_name" in value:

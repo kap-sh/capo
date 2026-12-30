@@ -14,17 +14,6 @@ class KeyUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KeyUsage) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_acm.types.key_usage_name
-
-        out["Name"] = capo_acm.types.key_usage_name.serialize_aws_json_1_1(
-            value["name"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> KeyUsage:
     out: KeyUsage = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

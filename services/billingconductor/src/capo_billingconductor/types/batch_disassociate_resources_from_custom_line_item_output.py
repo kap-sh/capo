@@ -20,27 +20,6 @@ class BatchDisassociateResourcesFromCustomLineItemOutput(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDisassociateResourcesFromCustomLineItemOutput) -> dict:
-    out: dict = {}
-    if "successfully_disassociated_resources" in value:
-        import capo_billingconductor.types.disassociate_resources_response_list
-
-        out["SuccessfullyDisassociatedResources"] = (
-            capo_billingconductor.types.disassociate_resources_response_list.serialize_json(
-                value["successfully_disassociated_resources"]
-            )
-        )
-    if "failed_disassociated_resources" in value:
-        import capo_billingconductor.types.disassociate_resources_response_list
-
-        out["FailedDisassociatedResources"] = (
-            capo_billingconductor.types.disassociate_resources_response_list.serialize_json(
-                value["failed_disassociated_resources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDisassociateResourcesFromCustomLineItemOutput:
     out: BatchDisassociateResourcesFromCustomLineItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("SuccessfullyDisassociatedResources") is not None:

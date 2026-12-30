@@ -23,12 +23,3 @@ def serialize_json(value: UpdateProgramTransition) -> dict:
     if "duration_millis" in value:
         out["DurationMillis"] = value["duration_millis"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateProgramTransition:
-    out: UpdateProgramTransition = {}  # type: ignore[typeddict-item]
-    if data.get("ScheduledStartTimeMillis") is not None:
-        out["scheduled_start_time_millis"] = data["ScheduledStartTimeMillis"]
-    if data.get("DurationMillis") is not None:
-        out["duration_millis"] = data["DurationMillis"]
-    return out

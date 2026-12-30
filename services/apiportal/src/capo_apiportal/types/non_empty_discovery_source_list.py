@@ -18,14 +18,3 @@ def serialize_json(value: NonEmptyDiscoverySourceList) -> list:
     for item in value:
         out.append(capo_apiportal.types.discovery_source.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> NonEmptyDiscoverySourceList:
-    import capo_apiportal.types.discovery_source
-
-    out: NonEmptyDiscoverySourceList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_apiportal.types.discovery_source.deserialize_json(item))
-    return out

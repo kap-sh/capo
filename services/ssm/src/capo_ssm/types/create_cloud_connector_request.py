@@ -55,34 +55,3 @@ def serialize_aws_json_1_1(value: CreateCloudConnectorRequest) -> dict:
 
         out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateCloudConnectorRequest:
-    out: CreateCloudConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    else:
-        out["display_name"] = ""
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Configuration") is not None:
-        import capo_ssm.types.cloud_connector_configuration
-
-        out["configuration"] = (
-            capo_ssm.types.cloud_connector_configuration.deserialize_aws_json_1_1(
-                data["Configuration"]
-            )
-        )
-    else:
-        out["configuration"] = {"$unknown": {"name": ""}}
-    if data.get("ConfigConnectorArn") is not None:
-        out["config_connector_arn"] = data["ConfigConnectorArn"]
-    if data.get("Tags") is not None:
-        import capo_ssm.types.tag_list
-
-        out["tags"] = capo_ssm.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    return out

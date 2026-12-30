@@ -14,16 +14,6 @@ class DeleteThingShadowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteThingShadowResponse) -> dict:
-    out: dict = {}
-    import capo_iot_data_plane.types.json_document
-
-    out["payload"] = capo_iot_data_plane.types.json_document.serialize_json(
-        value["payload"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteThingShadowResponse:
     out: DeleteThingShadowResponse = {}  # type: ignore[typeddict-item]
     if data.get("payload") is not None:

@@ -39,31 +39,3 @@ def serialize_json(value: TokenExchangeActorConfigurationInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TokenExchangeActorConfigurationInput:
-    out: TokenExchangeActorConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("actorTokenContent") is not None:
-        import capo_credentialbroker_control.types.actor_token_content
-
-        out["actor_token_content"] = (
-            capo_credentialbroker_control.types.actor_token_content.deserialize_json(
-                data["actorTokenContent"]
-            )
-        )
-    else:
-        import typing
-
-        out["actor_token_content"] = typing.cast(
-            "capo_credentialbroker_control.types.actor_token_content.ActorTokenContent",
-            "",
-        )
-    if data.get("actorTokenScopes") is not None:
-        import capo_credentialbroker_control.types.scope_list
-
-        out["actor_token_scopes"] = (
-            capo_credentialbroker_control.types.scope_list.deserialize_json(
-                data["actorTokenScopes"]
-            )
-        )
-    return out

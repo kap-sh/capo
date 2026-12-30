@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: ListAccountAssignmentsFilter) -> dict:
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListAccountAssignmentsFilter:
-    out: ListAccountAssignmentsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    return out

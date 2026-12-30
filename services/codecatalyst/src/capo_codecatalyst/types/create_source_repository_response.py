@@ -24,16 +24,6 @@ class CreateSourceRepositoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSourceRepositoryResponse) -> dict:
-    out: dict = {}
-    out["spaceName"] = value["space_name"]
-    out["projectName"] = value["project_name"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSourceRepositoryResponse:
     out: CreateSourceRepositoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceName") is not None:

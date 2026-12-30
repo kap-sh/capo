@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.catalog_id_string
     import capo_glue.types.name_string
@@ -35,29 +33,4 @@ def serialize_aws_json_1_1(value: CreatePartitionRequest) -> dict:
     out["PartitionInput"] = capo_glue.types.partition_input.serialize_aws_json_1_1(
         value["partition_input"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreatePartitionRequest:
-    out: CreatePartitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("PartitionInput") is not None:
-        import capo_glue.types.partition_input
-
-        out["partition_input"] = (
-            capo_glue.types.partition_input.deserialize_aws_json_1_1(
-                data["PartitionInput"]
-            )
-        )
-    else:
-        raise DeserializationError("CreatePartitionRequest.partition_input required")
     return out

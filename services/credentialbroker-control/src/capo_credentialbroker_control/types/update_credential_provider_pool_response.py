@@ -44,53 +44,6 @@ class UpdateCredentialProviderPoolResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCredentialProviderPoolResponse) -> dict:
-    out: dict = {}
-    out["credentialProviderPoolArn"] = value["credential_provider_pool_arn"]
-    out["credentialProviderPoolId"] = value["credential_provider_pool_id"]
-    out["name"] = value["name"]
-    import capo_credentialbroker_control.types.status
-
-    out["status"] = capo_credentialbroker_control.types.status.serialize_json(
-        value["status"]
-    )
-    if "encryption_configuration" in value:
-        import capo_credentialbroker_control.types.encryption_configuration
-
-        out["encryptionConfiguration"] = (
-            capo_credentialbroker_control.types.encryption_configuration.serialize_json(
-                value["encryption_configuration"]
-            )
-        )
-    if "identity_center_configuration" in value:
-        import capo_credentialbroker_control.types.identity_center_configuration
-
-        out["identityCenterConfiguration"] = (
-            capo_credentialbroker_control.types.identity_center_configuration.serialize_json(
-                value["identity_center_configuration"]
-            )
-        )
-    if "identity_center_application_arn" in value:
-        out["identityCenterApplicationArn"] = value["identity_center_application_arn"]
-    if "created_at" in value:
-        import capo_credentialbroker_control.types._prelude.timestamp
-
-        out["createdAt"] = (
-            capo_credentialbroker_control.types._prelude.timestamp.serialize_json(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_credentialbroker_control.types._prelude.timestamp
-
-        out["updatedAt"] = (
-            capo_credentialbroker_control.types._prelude.timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateCredentialProviderPoolResponse:
     out: UpdateCredentialProviderPoolResponse = {}  # type: ignore[typeddict-item]
     if data.get("credentialProviderPoolArn") is not None:

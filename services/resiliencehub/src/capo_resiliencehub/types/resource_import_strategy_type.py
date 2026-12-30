@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.resiliencehub#ResourceImportStrategyType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ResourceImportStrategyType: TypeAlias = Literal[
     "AddOnly",
@@ -11,7 +11,3 @@ ResourceImportStrategyType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ResourceImportStrategyType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ResourceImportStrategyType:
-    return cast(ResourceImportStrategyType, data)

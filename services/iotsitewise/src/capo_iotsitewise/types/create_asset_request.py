@@ -49,28 +49,3 @@ def serialize_json(value: CreateAssetRequest) -> dict:
     if "asset_description" in value:
         out["assetDescription"] = value["asset_description"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateAssetRequest:
-    out: CreateAssetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assetName") is not None:
-        out["asset_name"] = data["assetName"]
-    else:
-        out["asset_name"] = ""
-    if data.get("assetModelId") is not None:
-        out["asset_model_id"] = data["assetModelId"]
-    else:
-        out["asset_model_id"] = ""
-    if data.get("assetId") is not None:
-        out["asset_id"] = data["assetId"]
-    if data.get("assetExternalId") is not None:
-        out["asset_external_id"] = data["assetExternalId"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_iotsitewise.types.tag_map
-
-        out["tags"] = capo_iotsitewise.types.tag_map.deserialize_json(data["tags"])
-    if data.get("assetDescription") is not None:
-        out["asset_description"] = data["assetDescription"]
-    return out

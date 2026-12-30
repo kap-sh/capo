@@ -45,51 +45,6 @@ class SipRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SipRule) -> dict:
-    out: dict = {}
-    if "sip_rule_id" in value:
-        out["SipRuleId"] = value["sip_rule_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "disabled" in value:
-        out["Disabled"] = value["disabled"]
-    if "trigger_type" in value:
-        import capo_chime_sdk_voice.types.sip_rule_trigger_type
-
-        out["TriggerType"] = (
-            capo_chime_sdk_voice.types.sip_rule_trigger_type.serialize_json(
-                value["trigger_type"]
-            )
-        )
-    if "trigger_value" in value:
-        out["TriggerValue"] = value["trigger_value"]
-    if "target_applications" in value:
-        import capo_chime_sdk_voice.types.sip_rule_target_application_list
-
-        out["TargetApplications"] = (
-            capo_chime_sdk_voice.types.sip_rule_target_application_list.serialize_json(
-                value["target_applications"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "updated_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["UpdatedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["updated_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SipRule:
     out: SipRule = {}  # type: ignore[typeddict-item]
     if data.get("SipRuleId") is not None:

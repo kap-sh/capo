@@ -16,19 +16,6 @@ class CountryHighlights(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CountryHighlights) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_geo_places.types.highlight_list
-
-        out["Code"] = capo_geo_places.types.highlight_list.serialize_json(value["code"])
-    if "name" in value:
-        import capo_geo_places.types.highlight_list
-
-        out["Name"] = capo_geo_places.types.highlight_list.serialize_json(value["name"])
-    return out
-
-
 def deserialize_json(data: dict) -> CountryHighlights:
     out: CountryHighlights = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

@@ -21,26 +21,6 @@ class AssetRelationshipSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetRelationshipSummary) -> dict:
-    out: dict = {}
-    if "hierarchy_info" in value:
-        import capo_iotsitewise.types.asset_hierarchy_info
-
-        out["hierarchyInfo"] = (
-            capo_iotsitewise.types.asset_hierarchy_info.serialize_json(
-                value["hierarchy_info"]
-            )
-        )
-    import capo_iotsitewise.types.asset_relationship_type
-
-    out["relationshipType"] = (
-        capo_iotsitewise.types.asset_relationship_type.serialize_json(
-            value["relationship_type"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AssetRelationshipSummary:
     out: AssetRelationshipSummary = {}  # type: ignore[typeddict-item]
     if data.get("hierarchyInfo") is not None:

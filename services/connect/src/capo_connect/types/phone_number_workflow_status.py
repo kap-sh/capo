@@ -10,9 +10,5 @@ PhoneNumberWorkflowStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberWorkflowStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PhoneNumberWorkflowStatus:
     return cast(PhoneNumberWorkflowStatus, data)

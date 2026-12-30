@@ -37,31 +37,6 @@ class ServiceTemplateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServiceTemplateSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    import capo_proton.types._prelude.timestamp
-
-    out["createdAt"] = capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_proton.types._prelude.timestamp
-
-    out["lastModifiedAt"] = capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["last_modified_at"]
-    )
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "recommended_version" in value:
-        out["recommendedVersion"] = value["recommended_version"]
-    if "pipeline_provisioning" in value:
-        out["pipelineProvisioning"] = value["pipeline_provisioning"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ServiceTemplateSummary:
     out: ServiceTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

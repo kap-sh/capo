@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_pca_connector_ad.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_pca_connector_ad.types.access_rights
     import capo_pca_connector_ad.types.client_token
@@ -41,35 +39,4 @@ def serialize_json(value: CreateTemplateGroupAccessControlEntryRequest) -> dict:
     )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateTemplateGroupAccessControlEntryRequest:
-    out: CreateTemplateGroupAccessControlEntryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateArn") is not None:
-        out["template_arn"] = data["TemplateArn"]
-    else:
-        out["template_arn"] = ""
-    if data.get("GroupSecurityIdentifier") is not None:
-        out["group_security_identifier"] = data["GroupSecurityIdentifier"]
-    else:
-        out["group_security_identifier"] = ""
-    if data.get("GroupDisplayName") is not None:
-        out["group_display_name"] = data["GroupDisplayName"]
-    else:
-        out["group_display_name"] = ""
-    if data.get("AccessRights") is not None:
-        import capo_pca_connector_ad.types.access_rights
-
-        out["access_rights"] = (
-            capo_pca_connector_ad.types.access_rights.deserialize_json(
-                data["AccessRights"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateTemplateGroupAccessControlEntryRequest.access_rights required"
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out

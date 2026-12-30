@@ -53,32 +53,3 @@ def serialize_cbor(value: UpdateSpaceInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> UpdateSpaceInput:
-    out: UpdateSpaceInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("identityCenterConfiguration") is not None:
-        import capo_cloudwatchomni.types.space_identity_center_configuration
-
-        out["identity_center_configuration"] = (
-            capo_cloudwatchomni.types.space_identity_center_configuration.deserialize_cbor(
-                data["identityCenterConfiguration"]
-            )
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("agentCoreEvaluationRoleArn") is not None:
-        out["agent_core_evaluation_role_arn"] = data["agentCoreEvaluationRoleArn"]
-    if data.get("encryptionConfiguration") is not None:
-        import capo_cloudwatchomni.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_cloudwatchomni.types.encryption_configuration.deserialize_cbor(
-                data["encryptionConfiguration"]
-            )
-        )
-    return out

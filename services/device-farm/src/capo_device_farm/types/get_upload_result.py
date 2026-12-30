@@ -14,17 +14,6 @@ class GetUploadResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetUploadResult) -> dict:
-    out: dict = {}
-    if "upload" in value:
-        import capo_device_farm.types.upload
-
-        out["upload"] = capo_device_farm.types.upload.serialize_aws_json_1_1(
-            value["upload"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetUploadResult:
     out: GetUploadResult = {}  # type: ignore[typeddict-item]
     if data.get("upload") is not None:

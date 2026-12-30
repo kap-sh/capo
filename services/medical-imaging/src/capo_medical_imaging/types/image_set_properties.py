@@ -40,54 +40,6 @@ class ImageSetProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageSetProperties) -> dict:
-    out: dict = {}
-    out["imageSetId"] = value["image_set_id"]
-    out["versionId"] = value["version_id"]
-    import capo_medical_imaging.types.image_set_state
-
-    out["imageSetState"] = capo_medical_imaging.types.image_set_state.serialize_json(
-        value["image_set_state"]
-    )
-    if "image_set_workflow_status" in value:
-        import capo_medical_imaging.types.image_set_workflow_status
-
-        out["ImageSetWorkflowStatus"] = (
-            capo_medical_imaging.types.image_set_workflow_status.serialize_json(
-                value["image_set_workflow_status"]
-            )
-        )
-    if "created_at" in value:
-        import capo_medical_imaging.types.date
-
-        out["createdAt"] = capo_medical_imaging.types.date.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_medical_imaging.types.date
-
-        out["updatedAt"] = capo_medical_imaging.types.date.serialize_json(
-            value["updated_at"]
-        )
-    if "deleted_at" in value:
-        import capo_medical_imaging.types.date
-
-        out["deletedAt"] = capo_medical_imaging.types.date.serialize_json(
-            value["deleted_at"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    if "overrides" in value:
-        import capo_medical_imaging.types.overrides
-
-        out["overrides"] = capo_medical_imaging.types.overrides.serialize_json(
-            value["overrides"]
-        )
-    if "is_primary" in value:
-        out["isPrimary"] = value["is_primary"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImageSetProperties:
     out: ImageSetProperties = {}  # type: ignore[typeddict-item]
     if data.get("imageSetId") is not None:

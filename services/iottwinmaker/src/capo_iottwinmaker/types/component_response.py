@@ -53,53 +53,6 @@ class ComponentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentResponse) -> dict:
-    out: dict = {}
-    if "component_name" in value:
-        out["componentName"] = value["component_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "component_type_id" in value:
-        out["componentTypeId"] = value["component_type_id"]
-    if "status" in value:
-        import capo_iottwinmaker.types.status
-
-        out["status"] = capo_iottwinmaker.types.status.serialize_json(value["status"])
-    if "defined_in" in value:
-        out["definedIn"] = value["defined_in"]
-    if "properties" in value:
-        import capo_iottwinmaker.types.property_responses
-
-        out["properties"] = capo_iottwinmaker.types.property_responses.serialize_json(
-            value["properties"]
-        )
-    if "property_groups" in value:
-        import capo_iottwinmaker.types.component_property_group_responses
-
-        out["propertyGroups"] = (
-            capo_iottwinmaker.types.component_property_group_responses.serialize_json(
-                value["property_groups"]
-            )
-        )
-    if "sync_source" in value:
-        out["syncSource"] = value["sync_source"]
-    if "are_all_properties_returned" in value:
-        out["areAllPropertiesReturned"] = value["are_all_properties_returned"]
-    if "composite_components" in value:
-        import capo_iottwinmaker.types.composite_component_response
-
-        out["compositeComponents"] = (
-            capo_iottwinmaker.types.composite_component_response.serialize_json(
-                value["composite_components"]
-            )
-        )
-    if "are_all_composite_components_returned" in value:
-        out["areAllCompositeComponentsReturned"] = value[
-            "are_all_composite_components_returned"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> ComponentResponse:
     out: ComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("componentName") is not None:

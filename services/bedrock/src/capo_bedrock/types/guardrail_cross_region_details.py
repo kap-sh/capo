@@ -21,15 +21,6 @@ class GuardrailCrossRegionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailCrossRegionDetails) -> dict:
-    out: dict = {}
-    if "guardrail_profile_id" in value:
-        out["guardrailProfileId"] = value["guardrail_profile_id"]
-    if "guardrail_profile_arn" in value:
-        out["guardrailProfileArn"] = value["guardrail_profile_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailCrossRegionDetails:
     out: GuardrailCrossRegionDetails = {}  # type: ignore[typeddict-item]
     if data.get("guardrailProfileId") is not None:

@@ -41,34 +41,6 @@ class GuardrailSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_bedrock.types.guardrail_status
-
-    out["status"] = capo_bedrock.types.guardrail_status.serialize_json(value["status"])
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["version"] = value["version"]
-    import capo_bedrock.types.timestamp
-
-    out["createdAt"] = capo_bedrock.types.timestamp.serialize_json(value["created_at"])
-    import capo_bedrock.types.timestamp
-
-    out["updatedAt"] = capo_bedrock.types.timestamp.serialize_json(value["updated_at"])
-    if "cross_region_details" in value:
-        import capo_bedrock.types.guardrail_cross_region_details
-
-        out["crossRegionDetails"] = (
-            capo_bedrock.types.guardrail_cross_region_details.serialize_json(
-                value["cross_region_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailSummary:
     out: GuardrailSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

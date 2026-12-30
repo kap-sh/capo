@@ -27,31 +27,6 @@ class RecommenderSchemaSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommenderSchemaSummary) -> dict:
-    out: dict = {}
-    out["RecommenderSchemaName"] = value["recommender_schema_name"]
-    import capo_customer_profiles.types.recommender_schema_fields
-
-    out["Fields"] = (
-        capo_customer_profiles.types.recommender_schema_fields.serialize_json(
-            value["fields"]
-        )
-    )
-    import capo_customer_profiles.types.timestamp
-
-    out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_customer_profiles.types.recommender_schema_status
-
-    out["Status"] = (
-        capo_customer_profiles.types.recommender_schema_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RecommenderSchemaSummary:
     out: RecommenderSchemaSummary = {}  # type: ignore[typeddict-item]
     if data.get("RecommenderSchemaName") is not None:

@@ -35,38 +35,6 @@ class ImportInstanceVolumeDetailItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ImportInstanceVolumeDetailItem, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "availability_zone_id" in value:
-        pairs.append(
-            (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
-        )
-    if "bytes_converted" in value:
-        pairs.append((f"{key_prefix}BytesConverted", str(value["bytes_converted"])))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "image" in value:
-        import capo_ec2.types.disk_image_description
-
-        capo_ec2.types.disk_image_description.serialize_ec2_query(
-            value["image"], pairs, f"{key_prefix}Image"
-        )
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-    if "status_message" in value:
-        pairs.append((f"{key_prefix}StatusMessage", str(value["status_message"])))
-    if "volume" in value:
-        import capo_ec2.types.disk_image_volume_description
-
-        capo_ec2.types.disk_image_volume_description.serialize_ec2_query(
-            value["volume"], pairs, f"{key_prefix}Volume"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ImportInstanceVolumeDetailItem:
     out: ImportInstanceVolumeDetailItem = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("availabilityZone")

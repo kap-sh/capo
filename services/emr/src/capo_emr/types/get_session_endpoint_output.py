@@ -23,27 +23,6 @@ class GetSessionEndpointOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSessionEndpointOutput) -> dict:
-    out: dict = {}
-    if "endpoint" in value:
-        out["Endpoint"] = value["endpoint"]
-    if "auth_token" in value:
-        out["AuthToken"] = value["auth_token"]
-    if "auth_token_expiration_time" in value:
-        import capo_emr.types.date
-
-        out["AuthTokenExpirationTime"] = capo_emr.types.date.serialize_aws_json_1_1(
-            value["auth_token_expiration_time"]
-        )
-    if "credentials" in value:
-        import capo_emr.types.credentials
-
-        out["Credentials"] = capo_emr.types.credentials.serialize_aws_json_1_1(
-            value["credentials"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSessionEndpointOutput:
     out: GetSessionEndpointOutput = {}  # type: ignore[typeddict-item]
     if data.get("Endpoint") is not None:

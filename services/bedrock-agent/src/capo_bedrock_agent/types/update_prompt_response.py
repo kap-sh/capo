@@ -48,37 +48,6 @@ class UpdatePromptResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePromptResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "customer_encryption_key_arn" in value:
-        out["customerEncryptionKeyArn"] = value["customer_encryption_key_arn"]
-    if "default_variant" in value:
-        out["defaultVariant"] = value["default_variant"]
-    if "variants" in value:
-        import capo_bedrock_agent.types.prompt_variant_list
-
-        out["variants"] = capo_bedrock_agent.types.prompt_variant_list.serialize_json(
-            value["variants"]
-        )
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["version"] = value["version"]
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdatePromptResponse:
     out: UpdatePromptResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -16,18 +16,6 @@ class UpdateIpAccessSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIpAccessSettingsResponse) -> dict:
-    out: dict = {}
-    import capo_workspaces_web.types.ip_access_settings
-
-    out["ipAccessSettings"] = (
-        capo_workspaces_web.types.ip_access_settings.serialize_json(
-            value["ip_access_settings"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateIpAccessSettingsResponse:
     out: UpdateIpAccessSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ipAccessSettings") is not None:

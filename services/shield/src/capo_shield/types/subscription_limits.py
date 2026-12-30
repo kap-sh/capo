@@ -21,25 +21,6 @@ class SubscriptionLimits(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubscriptionLimits) -> dict:
-    out: dict = {}
-    import capo_shield.types.protection_limits
-
-    out["ProtectionLimits"] = (
-        capo_shield.types.protection_limits.serialize_aws_json_1_1(
-            value["protection_limits"]
-        )
-    )
-    import capo_shield.types.protection_group_limits
-
-    out["ProtectionGroupLimits"] = (
-        capo_shield.types.protection_group_limits.serialize_aws_json_1_1(
-            value["protection_group_limits"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SubscriptionLimits:
     out: SubscriptionLimits = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionLimits") is not None:
@@ -68,23 +49,6 @@ def deserialize_aws_json_1_1(data: dict) -> SubscriptionLimits:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SubscriptionLimits) -> dict:
-    out: dict = {}
-    import capo_shield.types.protection_limits
-
-    out["ProtectionLimits"] = capo_shield.types.protection_limits.serialize_cbor(
-        value["protection_limits"]
-    )
-    import capo_shield.types.protection_group_limits
-
-    out["ProtectionGroupLimits"] = (
-        capo_shield.types.protection_group_limits.serialize_cbor(
-            value["protection_group_limits"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SubscriptionLimits:
     out: SubscriptionLimits = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionLimits") is not None:

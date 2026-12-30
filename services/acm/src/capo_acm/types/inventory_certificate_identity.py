@@ -21,20 +21,6 @@ class InventoryCertificateIdentity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryCertificateIdentity) -> dict:
-    out: dict = {}
-    if "subject" in value:
-        out["Subject"] = value["subject"]
-    import capo_acm.types.identity_identifier_list
-
-    out["Identifiers"] = capo_acm.types.identity_identifier_list.serialize_aws_json_1_1(
-        value["identifiers"]
-    )
-    if "has_additional_identifiers" in value:
-        out["HasAdditionalIdentifiers"] = value["has_additional_identifiers"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InventoryCertificateIdentity:
     out: InventoryCertificateIdentity = {}  # type: ignore[typeddict-item]
     if data.get("Subject") is not None:

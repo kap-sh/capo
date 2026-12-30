@@ -38,20 +38,3 @@ def serialize_json(value: UpdateStreamInput) -> dict:
     if "media_type" in value:
         out["MediaType"] = value["media_type"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateStreamInput:
-    out: UpdateStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("CurrentVersion") is not None:
-        out["current_version"] = data["CurrentVersion"]
-    else:
-        out["current_version"] = ""
-    if data.get("DeviceName") is not None:
-        out["device_name"] = data["DeviceName"]
-    if data.get("MediaType") is not None:
-        out["media_type"] = data["MediaType"]
-    return out

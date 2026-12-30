@@ -21,21 +21,6 @@ class PutResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutResourcePolicyResponse) -> dict:
-    out: dict = {}
-    if "resource_policy" in value:
-        import capo_cloudwatch_logs.types.resource_policy
-
-        out["resourcePolicy"] = (
-            capo_cloudwatch_logs.types.resource_policy.serialize_aws_json_1_1(
-                value["resource_policy"]
-            )
-        )
-    if "revision_id" in value:
-        out["revisionId"] = value["revision_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutResourcePolicyResponse:
     out: PutResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourcePolicy") is not None:

@@ -11,19 +11,6 @@ BatchImportEvidenceToAssessmentControlErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchImportEvidenceToAssessmentControlErrors) -> list:
-    import capo_auditmanager.types.batch_import_evidence_to_assessment_control_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_auditmanager.types.batch_import_evidence_to_assessment_control_error.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchImportEvidenceToAssessmentControlErrors:
     import capo_auditmanager.types.batch_import_evidence_to_assessment_control_error
 

@@ -34,45 +34,6 @@ class DeviceType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceType) -> dict:
-    out: dict = {}
-    if "device_key" in value:
-        out["DeviceKey"] = value["device_key"]
-    if "device_attributes" in value:
-        import capo_cognito_identity_provider.types.attribute_list_type
-
-        out["DeviceAttributes"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.serialize_aws_json_1_1(
-                value["device_attributes"]
-            )
-        )
-    if "device_create_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["DeviceCreateDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["device_create_date"]
-            )
-        )
-    if "device_last_modified_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["DeviceLastModifiedDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["device_last_modified_date"]
-            )
-        )
-    if "device_last_authenticated_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["DeviceLastAuthenticatedDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["device_last_authenticated_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeviceType:
     out: DeviceType = {}  # type: ignore[typeddict-item]
     if data.get("DeviceKey") is not None:

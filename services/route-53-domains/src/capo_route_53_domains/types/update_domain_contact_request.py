@@ -78,53 +78,6 @@ def serialize_aws_json_1_1(value: UpdateDomainContactRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateDomainContactRequest:
-    out: UpdateDomainContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("AdminContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["admin_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_aws_json_1_1(
-                data["AdminContact"]
-            )
-        )
-    if data.get("RegistrantContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["registrant_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_aws_json_1_1(
-                data["RegistrantContact"]
-            )
-        )
-    if data.get("TechContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["tech_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_aws_json_1_1(
-                data["TechContact"]
-            )
-        )
-    if data.get("Consent") is not None:
-        import capo_route_53_domains.types.consent
-
-        out["consent"] = capo_route_53_domains.types.consent.deserialize_aws_json_1_1(
-            data["Consent"]
-        )
-    if data.get("BillingContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["billing_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_aws_json_1_1(
-                data["BillingContact"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateDomainContactRequest) -> dict:
     out: dict = {}
@@ -161,53 +114,6 @@ def serialize_cbor(value: UpdateDomainContactRequest) -> dict:
         out["BillingContact"] = (
             capo_route_53_domains.types.contact_detail.serialize_cbor(
                 value["billing_contact"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateDomainContactRequest:
-    out: UpdateDomainContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("AdminContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["admin_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_cbor(
-                data["AdminContact"]
-            )
-        )
-    if data.get("RegistrantContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["registrant_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_cbor(
-                data["RegistrantContact"]
-            )
-        )
-    if data.get("TechContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["tech_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_cbor(
-                data["TechContact"]
-            )
-        )
-    if data.get("Consent") is not None:
-        import capo_route_53_domains.types.consent
-
-        out["consent"] = capo_route_53_domains.types.consent.deserialize_cbor(
-            data["Consent"]
-        )
-    if data.get("BillingContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["billing_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_cbor(
-                data["BillingContact"]
             )
         )
     return out

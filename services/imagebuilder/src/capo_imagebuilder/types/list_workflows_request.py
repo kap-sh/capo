@@ -47,24 +47,3 @@ def serialize_json(value: ListWorkflowsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListWorkflowsRequest:
-    out: ListWorkflowsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("owner") is not None:
-        import capo_imagebuilder.types.ownership
-
-        out["owner"] = capo_imagebuilder.types.ownership.deserialize_json(data["owner"])
-    if data.get("filters") is not None:
-        import capo_imagebuilder.types.filter_list
-
-        out["filters"] = capo_imagebuilder.types.filter_list.deserialize_json(
-            data["filters"]
-        )
-    if data.get("byName") is not None:
-        out["by_name"] = data["byName"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

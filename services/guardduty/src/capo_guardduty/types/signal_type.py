@@ -14,9 +14,5 @@ SignalType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignalType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SignalType:
     return cast(SignalType, data)

@@ -21,23 +21,6 @@ class FlowExecutionError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowExecutionError) -> dict:
-    out: dict = {}
-    if "node_name" in value:
-        out["nodeName"] = value["node_name"]
-    if "error" in value:
-        import capo_bedrock_agent_runtime.types.flow_execution_error_type
-
-        out["error"] = (
-            capo_bedrock_agent_runtime.types.flow_execution_error_type.serialize_json(
-                value["error"]
-            )
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> FlowExecutionError:
     out: FlowExecutionError = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:

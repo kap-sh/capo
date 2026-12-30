@@ -17,22 +17,6 @@ class DeleteDBClusterAutomatedBackupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeleteDBClusterAutomatedBackupResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster_automated_backup" in value:
-        import capo_rds.types.db_cluster_automated_backup
-
-        capo_rds.types.db_cluster_automated_backup.serialize_query(
-            value["db_cluster_automated_backup"],
-            pairs,
-            f"{key_prefix}DBClusterAutomatedBackup",
-        )
-
-
 def deserialize_query(el: Element) -> DeleteDBClusterAutomatedBackupResult:
     out: DeleteDBClusterAutomatedBackupResult = {}  # type: ignore[typeddict-item]
     child_db_cluster_automated_backup = el.find("DBClusterAutomatedBackup")

@@ -22,27 +22,6 @@ class DeleteBuildBatchOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteBuildBatchOutput) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        out["statusCode"] = value["status_code"]
-    if "builds_deleted" in value:
-        import capo_codebuild.types.build_ids
-
-        out["buildsDeleted"] = capo_codebuild.types.build_ids.serialize_aws_json_1_1(
-            value["builds_deleted"]
-        )
-    if "builds_not_deleted" in value:
-        import capo_codebuild.types.builds_not_deleted
-
-        out["buildsNotDeleted"] = (
-            capo_codebuild.types.builds_not_deleted.serialize_aws_json_1_1(
-                value["builds_not_deleted"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteBuildBatchOutput:
     out: DeleteBuildBatchOutput = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:
@@ -65,27 +44,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteBuildBatchOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteBuildBatchOutput) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        out["statusCode"] = value["status_code"]
-    if "builds_deleted" in value:
-        import capo_codebuild.types.build_ids
-
-        out["buildsDeleted"] = capo_codebuild.types.build_ids.serialize_cbor(
-            value["builds_deleted"]
-        )
-    if "builds_not_deleted" in value:
-        import capo_codebuild.types.builds_not_deleted
-
-        out["buildsNotDeleted"] = (
-            capo_codebuild.types.builds_not_deleted.serialize_cbor(
-                value["builds_not_deleted"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteBuildBatchOutput:
     out: DeleteBuildBatchOutput = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:

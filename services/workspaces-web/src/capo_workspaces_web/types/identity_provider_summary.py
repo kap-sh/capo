@@ -24,16 +24,6 @@ class IdentityProviderSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityProviderSummary) -> dict:
-    out: dict = {}
-    out["identityProviderArn"] = value["identity_provider_arn"]
-    if "identity_provider_name" in value:
-        out["identityProviderName"] = value["identity_provider_name"]
-    if "identity_provider_type" in value:
-        out["identityProviderType"] = value["identity_provider_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> IdentityProviderSummary:
     out: IdentityProviderSummary = {}  # type: ignore[typeddict-item]
     if data.get("identityProviderArn") is not None:

@@ -29,28 +29,3 @@ def serialize_json(value: ISO8601TimeRange) -> dict:
         value["end_time"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> ISO8601TimeRange:
-    out: ISO8601TimeRange = {}  # type: ignore[typeddict-item]
-    if data.get("startTime") is not None:
-        import datetime
-
-        out["start_time"] = datetime.datetime.fromisoformat(
-            data["startTime"].replace("Z", "+00:00")
-        )
-    else:
-        import datetime
-
-        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("endTime") is not None:
-        import datetime
-
-        out["end_time"] = datetime.datetime.fromisoformat(
-            data["endTime"].replace("Z", "+00:00")
-        )
-    else:
-        import datetime
-
-        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    return out

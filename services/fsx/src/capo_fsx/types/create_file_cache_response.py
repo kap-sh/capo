@@ -14,17 +14,6 @@ class CreateFileCacheResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFileCacheResponse) -> dict:
-    out: dict = {}
-    if "file_cache" in value:
-        import capo_fsx.types.file_cache_creating
-
-        out["FileCache"] = capo_fsx.types.file_cache_creating.serialize_aws_json_1_1(
-            value["file_cache"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateFileCacheResponse:
     out: CreateFileCacheResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileCache") is not None:

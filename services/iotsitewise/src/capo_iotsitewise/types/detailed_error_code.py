@@ -9,9 +9,5 @@ DetailedErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetailedErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DetailedErrorCode:
     return cast(DetailedErrorCode, data)

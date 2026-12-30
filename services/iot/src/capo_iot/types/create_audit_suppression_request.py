@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iot.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot.types.audit_check_name
     import capo_iot.types.audit_description
@@ -50,39 +48,4 @@ def serialize_json(value: CreateAuditSuppressionRequest) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     out["clientRequestToken"] = value["client_request_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateAuditSuppressionRequest:
-    out: CreateAuditSuppressionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("checkName") is not None:
-        out["check_name"] = data["checkName"]
-    else:
-        out["check_name"] = ""
-    if data.get("resourceIdentifier") is not None:
-        import capo_iot.types.resource_identifier
-
-        out["resource_identifier"] = (
-            capo_iot.types.resource_identifier.deserialize_json(
-                data["resourceIdentifier"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateAuditSuppressionRequest.resource_identifier required"
-        )
-    if data.get("expirationDate") is not None:
-        import capo_iot.types.timestamp
-
-        out["expiration_date"] = capo_iot.types.timestamp.deserialize_json(
-            data["expirationDate"]
-        )
-    if data.get("suppressIndefinitely") is not None:
-        out["suppress_indefinitely"] = data["suppressIndefinitely"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    else:
-        out["client_request_token"] = ""
     return out

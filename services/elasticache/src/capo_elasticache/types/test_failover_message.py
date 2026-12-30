@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.allowed_node_group_id
     import capo_elasticache.types.string
@@ -31,14 +29,3 @@ def serialize_query(
         )
     if "node_group_id" in value:
         pairs.append((f"{key_prefix}NodeGroupId", str(value["node_group_id"])))
-
-
-def deserialize_query(el: Element) -> TestFailoverMessage:
-    out: TestFailoverMessage = {}  # type: ignore[typeddict-item]
-    child_replication_group_id = el.find("ReplicationGroupId")
-    if child_replication_group_id is not None:
-        out["replication_group_id"] = str(child_replication_group_id.text or "")
-    child_node_group_id = el.find("NodeGroupId")
-    if child_node_group_id is not None:
-        out["node_group_id"] = str(child_node_group_id.text or "")
-    return out

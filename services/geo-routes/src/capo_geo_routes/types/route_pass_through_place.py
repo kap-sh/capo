@@ -21,22 +21,6 @@ class RoutePassThroughPlace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutePassThroughPlace) -> dict:
-    out: dict = {}
-    if "original_position" in value:
-        import capo_geo_routes.types.position23
-
-        out["OriginalPosition"] = capo_geo_routes.types.position23.serialize_json(
-            value["original_position"]
-        )
-    import capo_geo_routes.types.position23
-
-    out["Position"] = capo_geo_routes.types.position23.serialize_json(value["position"])
-    if "waypoint_index" in value:
-        out["WaypointIndex"] = value["waypoint_index"]
-    return out
-
-
 def deserialize_json(data: dict) -> RoutePassThroughPlace:
     out: RoutePassThroughPlace = {}  # type: ignore[typeddict-item]
     if data.get("OriginalPosition") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: ExportSnapshotRequest) -> dict:
     out: dict = {}
     out["sourceSnapshotName"] = value["source_snapshot_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ExportSnapshotRequest:
-    out: ExportSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceSnapshotName") is not None:
-        out["source_snapshot_name"] = data["sourceSnapshotName"]
-    else:
-        out["source_snapshot_name"] = ""
-    return out

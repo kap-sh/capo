@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_docdb._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_docdb.types.boolean_optional
     import capo_docdb.types.event_categories_list
@@ -46,29 +44,3 @@ def serialize_query(
         )
     if "enabled" in value:
         pairs.append((f"{key_prefix}Enabled", "true" if value["enabled"] else "false"))
-
-
-def deserialize_query(el: Element) -> ModifyEventSubscriptionMessage:
-    out: ModifyEventSubscriptionMessage = {}  # type: ignore[typeddict-item]
-    child_subscription_name = el.find("SubscriptionName")
-    if child_subscription_name is not None:
-        out["subscription_name"] = str(child_subscription_name.text or "")
-    child_sns_topic_arn = el.find("SnsTopicArn")
-    if child_sns_topic_arn is not None:
-        out["sns_topic_arn"] = str(child_sns_topic_arn.text or "")
-    child_source_type = el.find("SourceType")
-    if child_source_type is not None:
-        out["source_type"] = str(child_source_type.text or "")
-    child_event_categories = el.find("EventCategories")
-    if child_event_categories is not None:
-        import capo_docdb.types.event_categories_list
-
-        out["event_categories"] = (
-            capo_docdb.types.event_categories_list.deserialize_query(
-                child_event_categories
-            )
-        )
-    child_enabled = el.find("Enabled")
-    if child_enabled is not None:
-        out["enabled"] = (child_enabled.text or "").lower() == "true"
-    return out

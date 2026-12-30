@@ -30,30 +30,3 @@ def serialize_json(value: SearchFilter) -> dict:
         value["values"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> SearchFilter:
-    out: SearchFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_elementalinference.types.filter_name
-
-        out["name"] = capo_elementalinference.types.filter_name.deserialize_json(
-            data["name"]
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_elementalinference.types.filter_name.FilterName", ""
-        )
-    if data.get("values") is not None:
-        import capo_elementalinference.types.filter_value_list
-
-        out["values"] = (
-            capo_elementalinference.types.filter_value_list.deserialize_json(
-                data["values"]
-            )
-        )
-    else:
-        out["values"] = []
-    return out

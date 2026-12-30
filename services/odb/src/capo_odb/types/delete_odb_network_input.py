@@ -21,16 +21,3 @@ def serialize_aws_json_1_0(value: DeleteOdbNetworkInput) -> dict:
     out["odbNetworkId"] = value["odb_network_id"]
     out["deleteAssociatedResources"] = value["delete_associated_resources"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteOdbNetworkInput:
-    out: DeleteOdbNetworkInput = {}  # type: ignore[typeddict-item]
-    if data.get("odbNetworkId") is not None:
-        out["odb_network_id"] = data["odbNetworkId"]
-    else:
-        out["odb_network_id"] = ""
-    if data.get("deleteAssociatedResources") is not None:
-        out["delete_associated_resources"] = data["deleteAssociatedResources"]
-    else:
-        out["delete_associated_resources"] = False
-    return out

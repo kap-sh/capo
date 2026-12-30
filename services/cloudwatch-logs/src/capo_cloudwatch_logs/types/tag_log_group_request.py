@@ -24,20 +24,3 @@ def serialize_aws_json_1_1(value: TagLogGroupRequest) -> dict:
 
     out["tags"] = capo_cloudwatch_logs.types.tags.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TagLogGroupRequest:
-    out: TagLogGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupName") is not None:
-        out["log_group_name"] = data["logGroupName"]
-    else:
-        out["log_group_name"] = ""
-    if data.get("tags") is not None:
-        import capo_cloudwatch_logs.types.tags
-
-        out["tags"] = capo_cloudwatch_logs.types.tags.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    else:
-        out["tags"] = {}
-    return out

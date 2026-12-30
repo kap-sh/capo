@@ -26,27 +26,6 @@ class SessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionSummary) -> dict:
-    out: dict = {}
-    if "session_id" in value:
-        out["SessionId"] = value["session_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "engine_version" in value:
-        import capo_athena.types.engine_version
-
-        out["EngineVersion"] = capo_athena.types.engine_version.serialize_json(
-            value["engine_version"]
-        )
-    if "notebook_version" in value:
-        out["NotebookVersion"] = value["notebook_version"]
-    if "status" in value:
-        import capo_athena.types.session_status
-
-        out["Status"] = capo_athena.types.session_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> SessionSummary:
     out: SessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:

@@ -25,14 +25,3 @@ def serialize_json(value: CustomS3Location) -> dict:
     if "bucket_owner_account_id" in value:
         out["bucketOwnerAccountId"] = value["bucket_owner_account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CustomS3Location:
-    out: CustomS3Location = {}  # type: ignore[typeddict-item]
-    if data.get("uri") is not None:
-        out["uri"] = data["uri"]
-    else:
-        out["uri"] = ""
-    if data.get("bucketOwnerAccountId") is not None:
-        out["bucket_owner_account_id"] = data["bucketOwnerAccountId"]
-    return out

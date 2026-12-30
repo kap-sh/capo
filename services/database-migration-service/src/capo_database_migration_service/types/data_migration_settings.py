@@ -26,17 +26,6 @@ class DataMigrationSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataMigrationSettings) -> dict:
-    out: dict = {}
-    if "number_of_jobs" in value:
-        out["NumberOfJobs"] = value["number_of_jobs"]
-    if "cloudwatch_logs_enabled" in value:
-        out["CloudwatchLogsEnabled"] = value["cloudwatch_logs_enabled"]
-    if "selection_rules" in value:
-        out["SelectionRules"] = value["selection_rules"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataMigrationSettings:
     out: DataMigrationSettings = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfJobs") is not None:

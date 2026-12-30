@@ -39,22 +39,3 @@ def serialize_json(value: EnableSecurityHubRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> EnableSecurityHubRequest:
-    out: EnableSecurityHubRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Tags") is not None:
-        import capo_securityhub.types.tag_map
-
-        out["tags"] = capo_securityhub.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("EnableDefaultStandards") is not None:
-        out["enable_default_standards"] = data["EnableDefaultStandards"]
-    if data.get("ControlFindingGenerator") is not None:
-        import capo_securityhub.types.control_finding_generator
-
-        out["control_finding_generator"] = (
-            capo_securityhub.types.control_finding_generator.deserialize_json(
-                data["ControlFindingGenerator"]
-            )
-        )
-    return out

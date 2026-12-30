@@ -16,16 +16,6 @@ class ListSpacesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSpacesOutput) -> dict:
-    out: dict = {}
-    import capo_repostspace.types.spaces_list
-
-    out["spaces"] = capo_repostspace.types.spaces_list.serialize_json(value["spaces"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSpacesOutput:
     out: ListSpacesOutput = {}  # type: ignore[typeddict-item]
     if data.get("spaces") is not None:

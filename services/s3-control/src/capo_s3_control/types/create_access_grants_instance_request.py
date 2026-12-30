@@ -34,16 +34,3 @@ def serialize_xml(
         import capo_s3_control.types.tag_list
 
         capo_s3_control.types.tag_list.serialize_xml(value["tags"], el, "Tags")
-
-
-def deserialize_xml(el: Element) -> CreateAccessGrantsInstanceRequest:
-    out: CreateAccessGrantsInstanceRequest = {}  # type: ignore[typeddict-item]
-    child_identity_center_arn = el.find("IdentityCenterArn")
-    if child_identity_center_arn is not None:
-        out["identity_center_arn"] = str(child_identity_center_arn.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_s3_control.types.tag_list
-
-        out["tags"] = capo_s3_control.types.tag_list.deserialize_xml(child_tags)
-    return out

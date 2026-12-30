@@ -20,21 +20,6 @@ class ErrorDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ErrorDetails) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.error_code
-
-    out["code"] = capo_iotsitewise.types.error_code.serialize_json(value["code"])
-    out["message"] = value["message"]
-    if "details" in value:
-        import capo_iotsitewise.types.detailed_errors
-
-        out["details"] = capo_iotsitewise.types.detailed_errors.serialize_json(
-            value["details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ErrorDetails:
     out: ErrorDetails = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

@@ -18,12 +18,3 @@ def serialize_json(value: DeleteSlackWorkspaceAuthorizationRequest) -> dict:
     out: dict = {}
     out["SlackTeamId"] = value["slack_team_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSlackWorkspaceAuthorizationRequest:
-    out: DeleteSlackWorkspaceAuthorizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SlackTeamId") is not None:
-        out["slack_team_id"] = data["SlackTeamId"]
-    else:
-        out["slack_team_id"] = ""
-    return out

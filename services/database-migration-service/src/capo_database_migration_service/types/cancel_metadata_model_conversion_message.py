@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: CancelMetadataModelConversionMessage) -> dict:
     out["MigrationProjectIdentifier"] = value["migration_project_identifier"]
     out["RequestIdentifier"] = value["request_identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CancelMetadataModelConversionMessage:
-    out: CancelMetadataModelConversionMessage = {}  # type: ignore[typeddict-item]
-    if data.get("MigrationProjectIdentifier") is not None:
-        out["migration_project_identifier"] = data["MigrationProjectIdentifier"]
-    else:
-        out["migration_project_identifier"] = ""
-    if data.get("RequestIdentifier") is not None:
-        out["request_identifier"] = data["RequestIdentifier"]
-    else:
-        out["request_identifier"] = ""
-    return out

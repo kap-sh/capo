@@ -16,21 +16,6 @@ class GetSipMediaApplicationAlexaSkillConfigurationResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: GetSipMediaApplicationAlexaSkillConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    if "sip_media_application_alexa_skill_configuration" in value:
-        import capo_chime_sdk_voice.types.sip_media_application_alexa_skill_configuration
-
-        out["SipMediaApplicationAlexaSkillConfiguration"] = (
-            capo_chime_sdk_voice.types.sip_media_application_alexa_skill_configuration.serialize_json(
-                value["sip_media_application_alexa_skill_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> GetSipMediaApplicationAlexaSkillConfigurationResponse:

@@ -32,20 +32,3 @@ def serialize_aws_json_1_1(value: Image) -> dict:
             value["s3_object"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> Image:
-    out: Image = {}  # type: ignore[typeddict-item]
-    if data.get("Bytes") is not None:
-        import capo_rekognition.types.image_blob
-
-        out["bytes"] = capo_rekognition.types.image_blob.deserialize_aws_json_1_1(
-            data["Bytes"]
-        )
-    if data.get("S3Object") is not None:
-        import capo_rekognition.types.s3_object
-
-        out["s3_object"] = capo_rekognition.types.s3_object.deserialize_aws_json_1_1(
-            data["S3Object"]
-        )
-    return out

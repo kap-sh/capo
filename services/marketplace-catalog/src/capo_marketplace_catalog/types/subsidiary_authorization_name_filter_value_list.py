@@ -13,7 +13,3 @@ SubsidiaryAuthorizationNameFilterValueList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: SubsidiaryAuthorizationNameFilterValueList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> SubsidiaryAuthorizationNameFilterValueList:
-    return [item for item in data if item is not None]

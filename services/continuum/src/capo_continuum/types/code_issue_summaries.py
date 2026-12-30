@@ -9,15 +9,6 @@ CodeIssueSummaries: TypeAlias = list["capo_continuum.types.issue_summary.IssueSu
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeIssueSummaries) -> list:
-    import capo_continuum.types.issue_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_continuum.types.issue_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CodeIssueSummaries:
     import capo_continuum.types.issue_summary
 

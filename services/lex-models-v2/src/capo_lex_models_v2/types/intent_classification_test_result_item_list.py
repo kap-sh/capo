@@ -11,19 +11,6 @@ IntentClassificationTestResultItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentClassificationTestResultItemList) -> list:
-    import capo_lex_models_v2.types.intent_classification_test_result_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_lex_models_v2.types.intent_classification_test_result_item.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> IntentClassificationTestResultItemList:
     import capo_lex_models_v2.types.intent_classification_test_result_item
 

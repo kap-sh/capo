@@ -30,33 +30,6 @@ class BatchCreateCustomVocabularyItemResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateCustomVocabularyItemResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "locale_id" in value:
-        out["localeId"] = value["locale_id"]
-    if "errors" in value:
-        import capo_lex_models_v2.types.failed_custom_vocabulary_items
-
-        out["errors"] = (
-            capo_lex_models_v2.types.failed_custom_vocabulary_items.serialize_json(
-                value["errors"]
-            )
-        )
-    if "resources" in value:
-        import capo_lex_models_v2.types.custom_vocabulary_items
-
-        out["resources"] = (
-            capo_lex_models_v2.types.custom_vocabulary_items.serialize_json(
-                value["resources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchCreateCustomVocabularyItemResponse:
     out: BatchCreateCustomVocabularyItemResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

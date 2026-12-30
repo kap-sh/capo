@@ -17,21 +17,6 @@ class ListPrincipalsForPortfolioOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPrincipalsForPortfolioOutput) -> dict:
-    out: dict = {}
-    if "principals" in value:
-        import capo_service_catalog.types.principals
-
-        out["Principals"] = (
-            capo_service_catalog.types.principals.serialize_aws_json_1_1(
-                value["principals"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPrincipalsForPortfolioOutput:
     out: ListPrincipalsForPortfolioOutput = {}  # type: ignore[typeddict-item]
     if data.get("Principals") is not None:
@@ -48,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListPrincipalsForPortfolioOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListPrincipalsForPortfolioOutput) -> dict:
-    out: dict = {}
-    if "principals" in value:
-        import capo_service_catalog.types.principals
-
-        out["Principals"] = capo_service_catalog.types.principals.serialize_cbor(
-            value["principals"]
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListPrincipalsForPortfolioOutput:
     out: ListPrincipalsForPortfolioOutput = {}  # type: ignore[typeddict-item]
     if data.get("Principals") is not None:

@@ -11,15 +11,6 @@ ImagePermissions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImagePermissions) -> list:
-    import capo_workspaces.types.image_permission
-
-    out: list = []
-    for item in value:
-        out.append(capo_workspaces.types.image_permission.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ImagePermissions:
     import capo_workspaces.types.image_permission
 
@@ -34,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> ImagePermissions:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImagePermissions) -> list:
-    import capo_workspaces.types.image_permission
-
-    out: list = []
-    for item in value:
-        out.append(capo_workspaces.types.image_permission.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ImagePermissions:
     import capo_workspaces.types.image_permission
 

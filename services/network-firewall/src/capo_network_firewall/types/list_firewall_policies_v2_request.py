@@ -30,15 +30,6 @@ def serialize_aws_json_1_0(value: ListFirewallPoliciesV2Request) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListFirewallPoliciesV2Request:
-    out: ListFirewallPoliciesV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListFirewallPoliciesV2Request) -> dict:
     out: dict = {}
@@ -46,13 +37,4 @@ def serialize_cbor(value: ListFirewallPoliciesV2Request) -> dict:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListFirewallPoliciesV2Request:
-    out: ListFirewallPoliciesV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

@@ -11,19 +11,6 @@ __listOfControlPanel: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfControlPanel) -> list:
-    import capo_route53_recovery_control_config.types.control_panel
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_route53_recovery_control_config.types.control_panel.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> __listOfControlPanel:
     import capo_route53_recovery_control_config.types.control_panel
 

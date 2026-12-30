@@ -16,16 +16,6 @@ class AppWebConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppWebConfig) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.app_build_config
-
-    out["BuildConfig"] = capo_amplifygen3.types.app_build_config.serialize_json(
-        value["build_config"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AppWebConfig:
     out: AppWebConfig = {}  # type: ignore[typeddict-item]
     if data.get("BuildConfig") is not None:

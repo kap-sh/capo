@@ -53,32 +53,3 @@ def serialize_aws_json_1_1(value: ListServiceDeploymentsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListServiceDeploymentsRequest:
-    out: ListServiceDeploymentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("service") is not None:
-        out["service"] = data["service"]
-    else:
-        out["service"] = ""
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("status") is not None:
-        import capo_ecs.types.service_deployment_status_list
-
-        out["status"] = (
-            capo_ecs.types.service_deployment_status_list.deserialize_aws_json_1_1(
-                data["status"]
-            )
-        )
-    if data.get("createdAt") is not None:
-        import capo_ecs.types.created_at
-
-        out["created_at"] = capo_ecs.types.created_at.deserialize_aws_json_1_1(
-            data["createdAt"]
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

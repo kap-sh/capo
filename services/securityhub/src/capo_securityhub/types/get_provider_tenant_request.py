@@ -19,12 +19,3 @@ class GetProviderTenantRequest(TypedDict, closed=True):
 def serialize_json(value: GetProviderTenantRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetProviderTenantRequest:
-    out: GetProviderTenantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TenantId") is not None:
-        out["tenant_id"] = data["TenantId"]
-    else:
-        out["tenant_id"] = ""
-    return out

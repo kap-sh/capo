@@ -37,41 +37,6 @@ class DatasetGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetGroup) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "dataset_group_arn" in value:
-        out["datasetGroupArn"] = value["dataset_group_arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "creation_date_time" in value:
-        import capo_personalize.types.date
-
-        out["creationDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_personalize.types.date
-
-        out["lastUpdatedDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["last_updated_date_time"]
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    if "domain" in value:
-        import capo_personalize.types.domain
-
-        out["domain"] = capo_personalize.types.domain.serialize_aws_json_1_1(
-            value["domain"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatasetGroup:
     out: DatasetGroup = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

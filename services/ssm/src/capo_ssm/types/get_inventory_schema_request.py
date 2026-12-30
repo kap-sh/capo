@@ -45,18 +45,3 @@ def serialize_aws_json_1_1(value: GetInventorySchemaRequest) -> dict:
     if "sub_type" in value:
         out["SubType"] = value["sub_type"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetInventorySchemaRequest:
-    out: GetInventorySchemaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TypeName") is not None:
-        out["type_name"] = data["TypeName"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Aggregator") is not None:
-        out["aggregator"] = data["Aggregator"]
-    if data.get("SubType") is not None:
-        out["sub_type"] = data["SubType"]
-    return out

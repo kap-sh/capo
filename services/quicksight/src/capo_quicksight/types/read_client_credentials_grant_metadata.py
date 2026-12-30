@@ -24,28 +24,6 @@ class ReadClientCredentialsGrantMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadClientCredentialsGrantMetadata) -> dict:
-    out: dict = {}
-    out["BaseEndpoint"] = value["base_endpoint"]
-    if "read_client_credentials_details" in value:
-        import capo_quicksight.types.read_client_credentials_details
-
-        out["ReadClientCredentialsDetails"] = (
-            capo_quicksight.types.read_client_credentials_details.serialize_json(
-                value["read_client_credentials_details"]
-            )
-        )
-    if "client_credentials_source" in value:
-        import capo_quicksight.types.client_credentials_source
-
-        out["ClientCredentialsSource"] = (
-            capo_quicksight.types.client_credentials_source.serialize_json(
-                value["client_credentials_source"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReadClientCredentialsGrantMetadata:
     out: ReadClientCredentialsGrantMetadata = {}  # type: ignore[typeddict-item]
     if data.get("BaseEndpoint") is not None:

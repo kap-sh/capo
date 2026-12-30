@@ -49,28 +49,3 @@ def serialize_aws_json_1_1(value: ContainerStateChange) -> dict:
     if "status" in value:
         out["status"] = value["status"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ContainerStateChange:
-    out: ContainerStateChange = {}  # type: ignore[typeddict-item]
-    if data.get("containerName") is not None:
-        out["container_name"] = data["containerName"]
-    if data.get("imageDigest") is not None:
-        out["image_digest"] = data["imageDigest"]
-    if data.get("runtimeId") is not None:
-        out["runtime_id"] = data["runtimeId"]
-    if data.get("exitCode") is not None:
-        out["exit_code"] = data["exitCode"]
-    if data.get("networkBindings") is not None:
-        import capo_ecs.types.network_bindings
-
-        out["network_bindings"] = (
-            capo_ecs.types.network_bindings.deserialize_aws_json_1_1(
-                data["networkBindings"]
-            )
-        )
-    if data.get("reason") is not None:
-        out["reason"] = data["reason"]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    return out

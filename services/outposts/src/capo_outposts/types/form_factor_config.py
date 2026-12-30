@@ -19,25 +19,6 @@ class FormFactorConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormFactorConfig) -> dict:
-    out: dict = {}
-    if "form_factor" in value:
-        import capo_outposts.types.form_factor
-
-        out["FormFactor"] = capo_outposts.types.form_factor.serialize_json(
-            value["form_factor"]
-        )
-    if "outpost_generation" in value:
-        import capo_outposts.types.outpost_generation
-
-        out["OutpostGeneration"] = (
-            capo_outposts.types.outpost_generation.serialize_json(
-                value["outpost_generation"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FormFactorConfig:
     out: FormFactorConfig = {}  # type: ignore[typeddict-item]
     if data.get("FormFactor") is not None:

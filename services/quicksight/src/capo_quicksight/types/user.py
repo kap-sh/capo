@@ -44,42 +44,6 @@ class User(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: User) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "user_name" in value:
-        out["UserName"] = value["user_name"]
-    if "email" in value:
-        out["Email"] = value["email"]
-    if "role" in value:
-        import capo_quicksight.types.user_role
-
-        out["Role"] = capo_quicksight.types.user_role.serialize_json(value["role"])
-    if "identity_type" in value:
-        import capo_quicksight.types.identity_type
-
-        out["IdentityType"] = capo_quicksight.types.identity_type.serialize_json(
-            value["identity_type"]
-        )
-    out["Active"] = value.get("active", False)
-    if "principal_id" in value:
-        out["PrincipalId"] = value["principal_id"]
-    if "custom_permissions_name" in value:
-        out["CustomPermissionsName"] = value["custom_permissions_name"]
-    if "external_login_federation_provider_type" in value:
-        out["ExternalLoginFederationProviderType"] = value[
-            "external_login_federation_provider_type"
-        ]
-    if "external_login_federation_provider_url" in value:
-        out["ExternalLoginFederationProviderUrl"] = value[
-            "external_login_federation_provider_url"
-        ]
-    if "external_login_id" in value:
-        out["ExternalLoginId"] = value["external_login_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

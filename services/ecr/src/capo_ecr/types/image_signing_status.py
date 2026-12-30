@@ -29,23 +29,6 @@ class ImageSigningStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageSigningStatus) -> dict:
-    out: dict = {}
-    if "signing_profile_arn" in value:
-        out["signingProfileArn"] = value["signing_profile_arn"]
-    if "failure_code" in value:
-        out["failureCode"] = value["failure_code"]
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    if "status" in value:
-        import capo_ecr.types.signing_status
-
-        out["status"] = capo_ecr.types.signing_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImageSigningStatus:
     out: ImageSigningStatus = {}  # type: ignore[typeddict-item]
     if data.get("signingProfileArn") is not None:

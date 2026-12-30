@@ -17,21 +17,6 @@ class CapabilityConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityConfigurationResponse) -> dict:
-    out: dict = {}
-    if "argo_cd" in value:
-        import capo_eks.types.argo_cd_config_response
-
-        out["argoCd"] = capo_eks.types.argo_cd_config_response.serialize_json(
-            value["argo_cd"]
-        )
-    if "ack" in value:
-        import capo_eks.types.ack_config_response
-
-        out["ack"] = capo_eks.types.ack_config_response.serialize_json(value["ack"])
-    return out
-
-
 def deserialize_json(data: dict) -> CapabilityConfigurationResponse:
     out: CapabilityConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("argoCd") is not None:

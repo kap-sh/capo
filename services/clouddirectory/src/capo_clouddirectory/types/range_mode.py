@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.clouddirectory#RangeMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RangeMode: TypeAlias = Literal[
     "FIRST",
@@ -14,7 +14,3 @@ RangeMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: RangeMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> RangeMode:
-    return cast(RangeMode, data)

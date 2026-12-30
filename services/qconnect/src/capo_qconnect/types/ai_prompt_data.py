@@ -68,60 +68,6 @@ class AIPromptData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIPromptData) -> dict:
-    out: dict = {}
-    out["assistantId"] = value["assistant_id"]
-    out["assistantArn"] = value["assistant_arn"]
-    out["aiPromptId"] = value["ai_prompt_id"]
-    out["aiPromptArn"] = value["ai_prompt_arn"]
-    out["name"] = value["name"]
-    out["type"] = value["type"]
-    out["templateType"] = value["template_type"]
-    out["modelId"] = value["model_id"]
-    out["apiFormat"] = value["api_format"]
-    import capo_qconnect.types.ai_prompt_template_configuration
-
-    out["templateConfiguration"] = (
-        capo_qconnect.types.ai_prompt_template_configuration.serialize_json(
-            value["template_configuration"]
-        )
-    )
-    if "inference_configuration" in value:
-        import capo_qconnect.types.ai_prompt_inference_configuration
-
-        out["inferenceConfiguration"] = (
-            capo_qconnect.types.ai_prompt_inference_configuration.serialize_json(
-                value["inference_configuration"]
-            )
-        )
-    if "modified_time" in value:
-        import capo_qconnect.types._prelude.timestamp
-
-        out["modifiedTime"] = capo_qconnect.types._prelude.timestamp.serialize_json(
-            value["modified_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_qconnect.types._prelude.timestamp
-
-        out["lastModifiedTime"] = capo_qconnect.types._prelude.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["lastModifiedRegion"] = value["last_modified_region"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["visibilityStatus"] = value["visibility_status"]
-    if "tags" in value:
-        import capo_qconnect.types.tags
-
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
-    if "origin" in value:
-        out["origin"] = value["origin"]
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> AIPromptData:
     out: AIPromptData = {}  # type: ignore[typeddict-item]
     if data.get("assistantId") is not None:

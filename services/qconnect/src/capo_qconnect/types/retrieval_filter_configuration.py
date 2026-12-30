@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_qconnect.errors import DeserializationError, SerializationError
+from capo_qconnect.errors import SerializationError
 from capo_qconnect.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -193,118 +193,6 @@ def serialize_json(value: RetrievalFilterConfiguration) -> dict:
         }
     else:
         raise SerializationError("RetrievalFilterConfiguration: no variant present")
-
-
-def deserialize_json(data: dict) -> RetrievalFilterConfiguration:
-    if data.get("andAll") is not None:
-        import capo_qconnect.types.retrieval_filter_list
-
-        return {
-            "andAll": capo_qconnect.types.retrieval_filter_list.deserialize_json(
-                data["andAll"]
-            )
-        }
-    elif data.get("equals") is not None:
-        import capo_qconnect.types.filter_attribute
-
-        return {
-            "equals": capo_qconnect.types.filter_attribute.deserialize_json(
-                data["equals"]
-            )
-        }
-    elif data.get("greaterThan") is not None:
-        import capo_qconnect.types.filter_attribute
-
-        return {
-            "greaterThan": capo_qconnect.types.filter_attribute.deserialize_json(
-                data["greaterThan"]
-            )
-        }
-    elif data.get("greaterThanOrEquals") is not None:
-        import capo_qconnect.types.filter_attribute
-
-        return {
-            "greaterThanOrEquals": capo_qconnect.types.filter_attribute.deserialize_json(
-                data["greaterThanOrEquals"]
-            )
-        }
-    elif data.get("in") is not None:
-        import capo_qconnect.types.filter_attribute
-
-        return {"in": capo_qconnect.types.filter_attribute.deserialize_json(data["in"])}
-    elif data.get("lessThan") is not None:
-        import capo_qconnect.types.filter_attribute
-
-        return {
-            "lessThan": capo_qconnect.types.filter_attribute.deserialize_json(
-                data["lessThan"]
-            )
-        }
-    elif data.get("lessThanOrEquals") is not None:
-        import capo_qconnect.types.filter_attribute
-
-        return {
-            "lessThanOrEquals": capo_qconnect.types.filter_attribute.deserialize_json(
-                data["lessThanOrEquals"]
-            )
-        }
-    elif data.get("listContains") is not None:
-        import capo_qconnect.types.filter_attribute
-
-        return {
-            "listContains": capo_qconnect.types.filter_attribute.deserialize_json(
-                data["listContains"]
-            )
-        }
-    elif data.get("notEquals") is not None:
-        import capo_qconnect.types.filter_attribute
-
-        return {
-            "notEquals": capo_qconnect.types.filter_attribute.deserialize_json(
-                data["notEquals"]
-            )
-        }
-    elif data.get("notIn") is not None:
-        import capo_qconnect.types.filter_attribute
-
-        return {
-            "notIn": capo_qconnect.types.filter_attribute.deserialize_json(
-                data["notIn"]
-            )
-        }
-    elif data.get("orAll") is not None:
-        import capo_qconnect.types.retrieval_filter_list
-
-        return {
-            "orAll": capo_qconnect.types.retrieval_filter_list.deserialize_json(
-                data["orAll"]
-            )
-        }
-    elif data.get("startsWith") is not None:
-        import capo_qconnect.types.filter_attribute
-
-        return {
-            "startsWith": capo_qconnect.types.filter_attribute.deserialize_json(
-                data["startsWith"]
-            )
-        }
-    elif data.get("stringContains") is not None:
-        import capo_qconnect.types.filter_attribute
-
-        return {
-            "stringContains": capo_qconnect.types.filter_attribute.deserialize_json(
-                data["stringContains"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "RetrievalFilterConfiguration: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: RetrievalFilterConfiguration) -> dict[str, Any]:

@@ -40,42 +40,6 @@ class Property(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Property) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    if "external_id" in value:
-        out["externalId"] = value["external_id"]
-    out["name"] = value["name"]
-    if "alias" in value:
-        out["alias"] = value["alias"]
-    if "notification" in value:
-        import capo_iotsitewise.types.property_notification
-
-        out["notification"] = (
-            capo_iotsitewise.types.property_notification.serialize_json(
-                value["notification"]
-            )
-        )
-    import capo_iotsitewise.types.property_data_type
-
-    out["dataType"] = capo_iotsitewise.types.property_data_type.serialize_json(
-        value["data_type"]
-    )
-    if "unit" in value:
-        out["unit"] = value["unit"]
-    if "type" in value:
-        import capo_iotsitewise.types.property_type
-
-        out["type"] = capo_iotsitewise.types.property_type.serialize_json(value["type"])
-    if "path" in value:
-        import capo_iotsitewise.types.asset_property_path
-
-        out["path"] = capo_iotsitewise.types.asset_property_path.serialize_json(
-            value["path"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Property:
     out: Property = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

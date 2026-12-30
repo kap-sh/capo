@@ -91,57 +91,6 @@ def serialize_json(value: CreatePolicyRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreatePolicyRequest:
-    out: CreatePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("availabilitySlo") is not None:
-        import capo_resiliencehubv2.types.availability_slo
-
-        out["availability_slo"] = (
-            capo_resiliencehubv2.types.availability_slo.deserialize_json(
-                data["availabilitySlo"]
-            )
-        )
-    if data.get("multiAz") is not None:
-        import capo_resiliencehubv2.types.multi_az_targets
-
-        out["multi_az"] = capo_resiliencehubv2.types.multi_az_targets.deserialize_json(
-            data["multiAz"]
-        )
-    if data.get("multiRegion") is not None:
-        import capo_resiliencehubv2.types.multi_region_targets
-
-        out["multi_region"] = (
-            capo_resiliencehubv2.types.multi_region_targets.deserialize_json(
-                data["multiRegion"]
-            )
-        )
-    if data.get("dataRecovery") is not None:
-        import capo_resiliencehubv2.types.data_recovery_targets
-
-        out["data_recovery"] = (
-            capo_resiliencehubv2.types.data_recovery_targets.deserialize_json(
-                data["dataRecovery"]
-            )
-        )
-    if data.get("sharingEnabled") is not None:
-        out["sharing_enabled"] = data["sharingEnabled"]
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("tags") is not None:
-        import capo_resiliencehubv2.types.tag_map
-
-        out["tags"] = capo_resiliencehubv2.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreatePolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

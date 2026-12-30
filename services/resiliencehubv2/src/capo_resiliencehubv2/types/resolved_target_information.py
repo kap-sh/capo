@@ -13,13 +13,6 @@ ResolvedTargetInformation: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ResolvedTargetInformation) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        out[key] = value
-    return out
-
-
 def deserialize_json(data: dict) -> ResolvedTargetInformation:
     out: ResolvedTargetInformation = {}
     for key, value in data.items():

@@ -30,33 +30,6 @@ class ManagedWorkgroupListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedWorkgroupListItem) -> dict:
-    out: dict = {}
-    if "managed_workgroup_name" in value:
-        out["managedWorkgroupName"] = value["managed_workgroup_name"]
-    if "managed_workgroup_id" in value:
-        out["managedWorkgroupId"] = value["managed_workgroup_id"]
-    if "source_arn" in value:
-        out["sourceArn"] = value["source_arn"]
-    if "status" in value:
-        import capo_redshift_serverless.types.managed_workgroup_status
-
-        out["status"] = (
-            capo_redshift_serverless.types.managed_workgroup_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "creation_date" in value:
-        import capo_redshift_serverless._protocol.serialize
-
-        out["creationDate"] = (
-            capo_redshift_serverless._protocol.serialize.fmt_date_time(
-                value["creation_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedWorkgroupListItem:
     out: ManagedWorkgroupListItem = {}  # type: ignore[typeddict-item]
     if data.get("managedWorkgroupName") is not None:

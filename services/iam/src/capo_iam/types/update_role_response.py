@@ -10,12 +10,6 @@ class UpdateRoleResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: UpdateRoleResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pass
-
-
 def deserialize_query(el: Element) -> UpdateRoleResponse:
     out: UpdateRoleResponse = {}  # type: ignore[typeddict-item]
     return out

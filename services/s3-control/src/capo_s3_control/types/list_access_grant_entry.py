@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.access_grant_arn
@@ -50,46 +50,6 @@ class ListAccessGrantEntry(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ListAccessGrantEntry, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "created_at" in value:
-        import capo_s3_control.types.creation_timestamp
-
-        capo_s3_control.types.creation_timestamp.serialize_xml(
-            value["created_at"], el, "CreatedAt"
-        )
-    if "access_grant_id" in value:
-        SubElement(el, "AccessGrantId").text = str(value["access_grant_id"])
-    if "access_grant_arn" in value:
-        SubElement(el, "AccessGrantArn").text = str(value["access_grant_arn"])
-    if "grantee" in value:
-        import capo_s3_control.types.grantee
-
-        capo_s3_control.types.grantee.serialize_xml(value["grantee"], el, "Grantee")
-    if "permission" in value:
-        import capo_s3_control.types.permission
-
-        capo_s3_control.types.permission.serialize_xml(
-            value["permission"], el, "Permission"
-        )
-    if "access_grants_location_id" in value:
-        SubElement(el, "AccessGrantsLocationId").text = str(
-            value["access_grants_location_id"]
-        )
-    if "access_grants_location_configuration" in value:
-        import capo_s3_control.types.access_grants_location_configuration
-
-        capo_s3_control.types.access_grants_location_configuration.serialize_xml(
-            value["access_grants_location_configuration"],
-            el,
-            "AccessGrantsLocationConfiguration",
-        )
-    if "grant_scope" in value:
-        SubElement(el, "GrantScope").text = str(value["grant_scope"])
-    if "application_arn" in value:
-        SubElement(el, "ApplicationArn").text = str(value["application_arn"])
-
-
 def deserialize_xml(el: Element) -> ListAccessGrantEntry:
     out: ListAccessGrantEntry = {}  # type: ignore[typeddict-item]
     child_created_at = el.find("CreatedAt")

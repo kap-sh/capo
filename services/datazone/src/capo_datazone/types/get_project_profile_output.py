@@ -54,59 +54,6 @@ class GetProjectProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProjectProfileOutput) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        import capo_datazone.types.status
-
-        out["status"] = capo_datazone.types.status.serialize_json(value["status"])
-    if "project_resource_tags" in value:
-        import capo_datazone.types.project_resource_tag_parameters
-
-        out["projectResourceTags"] = (
-            capo_datazone.types.project_resource_tag_parameters.serialize_json(
-                value["project_resource_tags"]
-            )
-        )
-    if "allow_custom_project_resource_tags" in value:
-        out["allowCustomProjectResourceTags"] = value[
-            "allow_custom_project_resource_tags"
-        ]
-    if "project_resource_tags_description" in value:
-        out["projectResourceTagsDescription"] = value[
-            "project_resource_tags_description"
-        ]
-    if "environment_configurations" in value:
-        import capo_datazone.types.environment_configurations_list
-
-        out["environmentConfigurations"] = (
-            capo_datazone.types.environment_configurations_list.serialize_json(
-                value["environment_configurations"]
-            )
-        )
-    out["createdBy"] = value["created_by"]
-    if "created_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["createdAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["lastUpdatedAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["last_updated_at"]
-        )
-    if "domain_unit_id" in value:
-        out["domainUnitId"] = value["domain_unit_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetProjectProfileOutput:
     out: GetProjectProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

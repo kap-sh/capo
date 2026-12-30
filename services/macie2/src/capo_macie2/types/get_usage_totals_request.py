@@ -17,10 +17,3 @@ class GetUsageTotalsRequest(TypedDict, closed=True):
 def serialize_json(value: GetUsageTotalsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetUsageTotalsRequest:
-    out: GetUsageTotalsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("timeRange") is not None:
-        out["time_range"] = data["timeRange"]
-    return out

@@ -23,29 +23,6 @@ class GuardrailManagedWord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailManagedWord) -> dict:
-    out: dict = {}
-    if "match" in value:
-        out["match"] = value["match"]
-    if "type" in value:
-        import capo_bedrock_agent_runtime.types.guardrail_managed_word_type
-
-        out["type"] = (
-            capo_bedrock_agent_runtime.types.guardrail_managed_word_type.serialize_json(
-                value["type"]
-            )
-        )
-    if "action" in value:
-        import capo_bedrock_agent_runtime.types.guardrail_word_policy_action
-
-        out["action"] = (
-            capo_bedrock_agent_runtime.types.guardrail_word_policy_action.serialize_json(
-                value["action"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailManagedWord:
     out: GuardrailManagedWord = {}  # type: ignore[typeddict-item]
     if data.get("match") is not None:

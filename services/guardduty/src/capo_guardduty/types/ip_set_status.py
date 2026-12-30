@@ -14,9 +14,5 @@ IpSetStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IpSetStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> IpSetStatus:
     return cast(IpSetStatus, data)

@@ -20,19 +20,6 @@ class SequenceInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SequenceInformation) -> dict:
-    out: dict = {}
-    if "total_read_count" in value:
-        out["totalReadCount"] = value["total_read_count"]
-    if "total_base_count" in value:
-        out["totalBaseCount"] = value["total_base_count"]
-    if "generated_from" in value:
-        out["generatedFrom"] = value["generated_from"]
-    if "alignment" in value:
-        out["alignment"] = value["alignment"]
-    return out
-
-
 def deserialize_json(data: dict) -> SequenceInformation:
     out: SequenceInformation = {}  # type: ignore[typeddict-item]
     if data.get("totalReadCount") is not None:

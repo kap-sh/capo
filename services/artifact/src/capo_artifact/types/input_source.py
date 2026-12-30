@@ -9,9 +9,5 @@ InputSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputSource) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> InputSource:
     return cast(InputSource, data)

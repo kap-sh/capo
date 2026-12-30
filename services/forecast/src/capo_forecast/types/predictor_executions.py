@@ -11,15 +11,6 @@ PredictorExecutions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictorExecutions) -> list:
-    import capo_forecast.types.predictor_execution
-
-    out: list = []
-    for item in value:
-        out.append(capo_forecast.types.predictor_execution.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> PredictorExecutions:
     import capo_forecast.types.predictor_execution
 

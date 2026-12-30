@@ -37,23 +37,6 @@ def serialize_json(value: ListResourcesInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ListResourcesInput:
-    out: ListResourcesInput = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_resource_explorer_2.types.search_filter
-
-        out["filters"] = capo_resource_explorer_2.types.search_filter.deserialize_json(
-            data["Filters"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("ViewArn") is not None:
-        out["view_arn"] = data["ViewArn"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 def redact_sensitive(value: ListResourcesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:

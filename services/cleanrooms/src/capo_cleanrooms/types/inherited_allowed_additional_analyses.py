@@ -17,23 +17,6 @@ class InheritedAllowedAdditionalAnalyses(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InheritedAllowedAdditionalAnalyses) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.allowed_additional_analyses
-
-    out["value"] = capo_cleanrooms.types.allowed_additional_analyses.serialize_json(
-        value["value"]
-    )
-    import capo_cleanrooms.types.inherited_allowed_additional_analyses_source_list
-
-    out["sources"] = (
-        capo_cleanrooms.types.inherited_allowed_additional_analyses_source_list.serialize_json(
-            value["sources"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> InheritedAllowedAdditionalAnalyses:
     out: InheritedAllowedAdditionalAnalyses = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:

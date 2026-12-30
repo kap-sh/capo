@@ -34,20 +34,3 @@ def serialize_aws_json_1_1(value: DeletePrincipalMappingRequest) -> dict:
     if "ordering_id" in value:
         out["OrderingId"] = value["ordering_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeletePrincipalMappingRequest:
-    out: DeletePrincipalMappingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("DataSourceId") is not None:
-        out["data_source_id"] = data["DataSourceId"]
-    if data.get("GroupId") is not None:
-        out["group_id"] = data["GroupId"]
-    else:
-        out["group_id"] = ""
-    if data.get("OrderingId") is not None:
-        out["ordering_id"] = data["OrderingId"]
-    return out

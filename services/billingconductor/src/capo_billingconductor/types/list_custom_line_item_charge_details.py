@@ -29,40 +29,6 @@ class ListCustomLineItemChargeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCustomLineItemChargeDetails) -> dict:
-    out: dict = {}
-    if "flat" in value:
-        import capo_billingconductor.types.list_custom_line_item_flat_charge_details
-
-        out["Flat"] = (
-            capo_billingconductor.types.list_custom_line_item_flat_charge_details.serialize_json(
-                value["flat"]
-            )
-        )
-    if "percentage" in value:
-        import capo_billingconductor.types.list_custom_line_item_percentage_charge_details
-
-        out["Percentage"] = (
-            capo_billingconductor.types.list_custom_line_item_percentage_charge_details.serialize_json(
-                value["percentage"]
-            )
-        )
-    import capo_billingconductor.types.custom_line_item_type
-
-    out["Type"] = capo_billingconductor.types.custom_line_item_type.serialize_json(
-        value["type"]
-    )
-    if "line_item_filters" in value:
-        import capo_billingconductor.types.line_item_filters_list
-
-        out["LineItemFilters"] = (
-            capo_billingconductor.types.line_item_filters_list.serialize_json(
-                value["line_item_filters"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListCustomLineItemChargeDetails:
     out: ListCustomLineItemChargeDetails = {}  # type: ignore[typeddict-item]
     if data.get("Flat") is not None:

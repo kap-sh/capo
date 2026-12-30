@@ -11,19 +11,6 @@ AgentRecommendationRemediations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentRecommendationRemediations) -> list:
-    import capo_wellarchitected.types.agent_recommendation_remediation
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_wellarchitected.types.agent_recommendation_remediation.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AgentRecommendationRemediations:
     import capo_wellarchitected.types.agent_recommendation_remediation
 

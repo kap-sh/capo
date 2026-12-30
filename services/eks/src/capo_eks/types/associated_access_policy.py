@@ -22,31 +22,6 @@ class AssociatedAccessPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedAccessPolicy) -> dict:
-    out: dict = {}
-    if "policy_arn" in value:
-        out["policyArn"] = value["policy_arn"]
-    if "access_scope" in value:
-        import capo_eks.types.access_scope
-
-        out["accessScope"] = capo_eks.types.access_scope.serialize_json(
-            value["access_scope"]
-        )
-    if "associated_at" in value:
-        import capo_eks.types.timestamp
-
-        out["associatedAt"] = capo_eks.types.timestamp.serialize_json(
-            value["associated_at"]
-        )
-    if "modified_at" in value:
-        import capo_eks.types.timestamp
-
-        out["modifiedAt"] = capo_eks.types.timestamp.serialize_json(
-            value["modified_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociatedAccessPolicy:
     out: AssociatedAccessPolicy = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:

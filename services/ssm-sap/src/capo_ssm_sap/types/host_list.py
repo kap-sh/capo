@@ -9,15 +9,6 @@ HostList: TypeAlias = list["capo_ssm_sap.types.host.Host"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HostList) -> list:
-    import capo_ssm_sap.types.host
-
-    out: list = []
-    for item in value:
-        out.append(capo_ssm_sap.types.host.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> HostList:
     import capo_ssm_sap.types.host
 

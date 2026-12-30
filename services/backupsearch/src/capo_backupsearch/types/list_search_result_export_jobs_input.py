@@ -24,20 +24,3 @@ class ListSearchResultExportJobsInput(TypedDict, closed=True):
 def serialize_json(value: ListSearchResultExportJobsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListSearchResultExportJobsInput:
-    out: ListSearchResultExportJobsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Status") is not None:
-        import capo_backupsearch.types.export_job_status
-
-        out["status"] = capo_backupsearch.types.export_job_status.deserialize_json(
-            data["Status"]
-        )
-    if data.get("SearchJobIdentifier") is not None:
-        out["search_job_identifier"] = data["SearchJobIdentifier"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

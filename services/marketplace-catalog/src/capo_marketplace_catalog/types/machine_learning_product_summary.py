@@ -21,21 +21,6 @@ class MachineLearningProductSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MachineLearningProductSummary) -> dict:
-    out: dict = {}
-    if "product_title" in value:
-        out["ProductTitle"] = value["product_title"]
-    if "visibility" in value:
-        import capo_marketplace_catalog.types.machine_learning_product_visibility_string
-
-        out["Visibility"] = (
-            capo_marketplace_catalog.types.machine_learning_product_visibility_string.serialize_json(
-                value["visibility"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MachineLearningProductSummary:
     out: MachineLearningProductSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProductTitle") is not None:

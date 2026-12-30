@@ -24,29 +24,6 @@ class MessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageResponse) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "endpoint_result" in value:
-        import capo_pinpoint.types.map_of_endpoint_message_result
-
-        out["EndpointResult"] = (
-            capo_pinpoint.types.map_of_endpoint_message_result.serialize_json(
-                value["endpoint_result"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "result" in value:
-        import capo_pinpoint.types.map_of_message_result
-
-        out["Result"] = capo_pinpoint.types.map_of_message_result.serialize_json(
-            value["result"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MessageResponse:
     out: MessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

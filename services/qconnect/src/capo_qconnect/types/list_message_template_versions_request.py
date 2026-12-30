@@ -26,20 +26,3 @@ class ListMessageTemplateVersionsRequest(TypedDict, closed=True):
 def serialize_json(value: ListMessageTemplateVersionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListMessageTemplateVersionsRequest:
-    out: ListMessageTemplateVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("messageTemplateId") is not None:
-        out["message_template_id"] = data["messageTemplateId"]
-    else:
-        out["message_template_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

@@ -40,25 +40,6 @@ def serialize_json(value: SelfServiceConversationHistory) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SelfServiceConversationHistory:
-    out: SelfServiceConversationHistory = {}  # type: ignore[typeddict-item]
-    if data.get("turnNumber") is not None:
-        out["turn_number"] = data["turnNumber"]
-    else:
-        out["turn_number"] = 0
-    if data.get("inputTranscript") is not None:
-        out["input_transcript"] = data["inputTranscript"]
-    if data.get("botResponse") is not None:
-        out["bot_response"] = data["botResponse"]
-    if data.get("timestamp") is not None:
-        import capo_qconnect.types._prelude.timestamp
-
-        out["timestamp"] = capo_qconnect.types._prelude.timestamp.deserialize_json(
-            data["timestamp"]
-        )
-    return out
-
-
 def redact_sensitive(value: SelfServiceConversationHistory) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_transcript" in value:

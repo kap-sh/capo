@@ -24,22 +24,6 @@ class RouteServerAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: RouteServerAssociation, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "route_server_id" in value:
-        pairs.append((f"{key_prefix}RouteServerId", str(value["route_server_id"])))
-    if "vpc_id" in value:
-        pairs.append((f"{key_prefix}VpcId", str(value["vpc_id"])))
-    if "state" in value:
-        import capo_ec2.types.route_server_association_state
-
-        capo_ec2.types.route_server_association_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> RouteServerAssociation:
     out: RouteServerAssociation = {}  # type: ignore[typeddict-item]
     child_route_server_id = el.find("routeServerId")

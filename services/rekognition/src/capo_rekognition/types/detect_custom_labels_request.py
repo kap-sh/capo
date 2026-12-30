@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.image
     import capo_rekognition.types.percent
@@ -42,25 +40,4 @@ def serialize_aws_json_1_1(value: DetectCustomLabelsRequest) -> dict:
             if value["min_confidence"] == float("-inf")
             else value["min_confidence"]
         )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DetectCustomLabelsRequest:
-    out: DetectCustomLabelsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProjectVersionArn") is not None:
-        out["project_version_arn"] = data["ProjectVersionArn"]
-    else:
-        out["project_version_arn"] = ""
-    if data.get("Image") is not None:
-        import capo_rekognition.types.image
-
-        out["image"] = capo_rekognition.types.image.deserialize_aws_json_1_1(
-            data["Image"]
-        )
-    else:
-        raise DeserializationError("DetectCustomLabelsRequest.image required")
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("MinConfidence") is not None:
-        out["min_confidence"] = float(data["MinConfidence"])
     return out

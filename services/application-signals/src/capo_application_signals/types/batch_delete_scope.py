@@ -32,31 +32,3 @@ def serialize_json(value: BatchDeleteScope) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteScope:
-    out: BatchDeleteScope = {}  # type: ignore[typeddict-item]
-    if data.get("Service") is not None:
-        out["service"] = data["Service"]
-    else:
-        out["service"] = ""
-    if data.get("Environment") is not None:
-        out["environment"] = data["Environment"]
-    else:
-        out["environment"] = ""
-    if data.get("InstrumentationType") is not None:
-        import capo_application_signals.types.instrumentation_type
-
-        out["instrumentation_type"] = (
-            capo_application_signals.types.instrumentation_type.deserialize_json(
-                data["InstrumentationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["instrumentation_type"] = typing.cast(
-            "capo_application_signals.types.instrumentation_type.InstrumentationType",
-            "",
-        )
-    return out

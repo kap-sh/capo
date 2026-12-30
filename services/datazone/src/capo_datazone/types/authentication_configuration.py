@@ -23,27 +23,6 @@ class AuthenticationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthenticationConfiguration) -> dict:
-    out: dict = {}
-    if "authentication_type" in value:
-        import capo_datazone.types.authentication_type
-
-        out["authenticationType"] = (
-            capo_datazone.types.authentication_type.serialize_json(
-                value["authentication_type"]
-            )
-        )
-    if "secret_arn" in value:
-        out["secretArn"] = value["secret_arn"]
-    if "o_auth2_properties" in value:
-        import capo_datazone.types.o_auth2_properties
-
-        out["oAuth2Properties"] = capo_datazone.types.o_auth2_properties.serialize_json(
-            value["o_auth2_properties"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AuthenticationConfiguration:
     out: AuthenticationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("authenticationType") is not None:

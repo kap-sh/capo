@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iotsitewise._protocol.eventstream import HeaderValue, Message
+from capo_iotsitewise._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_iotsitewise.types.citations
@@ -20,19 +20,6 @@ class InvocationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvocationOutput) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "citations" in value:
-        import capo_iotsitewise.types.citations
-
-        out["citations"] = capo_iotsitewise.types.citations.serialize_json(
-            value["citations"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvocationOutput:
     out: InvocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -44,17 +31,6 @@ def deserialize_json(data: dict) -> InvocationOutput:
             data["citations"]
         )
     return out
-
-
-def serialize_event_json(value: InvocationOutput) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "output",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> InvocationOutput:

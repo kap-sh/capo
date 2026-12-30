@@ -21,15 +21,6 @@ class TextDocumentStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextDocumentStatistics) -> dict:
-    out: dict = {}
-    if "indexed_text_bytes" in value:
-        out["indexedTextBytes"] = value["indexed_text_bytes"]
-    if "indexed_text_document_count" in value:
-        out["indexedTextDocumentCount"] = value["indexed_text_document_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> TextDocumentStatistics:
     out: TextDocumentStatistics = {}  # type: ignore[typeddict-item]
     if data.get("indexedTextBytes") is not None:

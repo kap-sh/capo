@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agentcore_control.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.consent_portal_description_type
     import capo_bedrock_agentcore_control.types.consent_portal_idp_config
@@ -58,46 +56,5 @@ def serialize_json(value: CreateConsentPortalRequest) -> dict:
 
         out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateConsentPortalRequest:
-    out: CreateConsentPortalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("executionRoleArn") is not None:
-        out["execution_role_arn"] = data["executionRoleArn"]
-    else:
-        out["execution_role_arn"] = ""
-    if data.get("idpConfig") is not None:
-        import capo_bedrock_agentcore_control.types.consent_portal_idp_config
-
-        out["idp_config"] = (
-            capo_bedrock_agentcore_control.types.consent_portal_idp_config.deserialize_json(
-                data["idpConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateConsentPortalRequest.idp_config required")
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("sources") is not None:
-        import capo_bedrock_agentcore_control.types.consent_portal_sources
-
-        out["sources"] = (
-            capo_bedrock_agentcore_control.types.consent_portal_sources.deserialize_json(
-                data["sources"]
-            )
-        )
-    else:
-        out["sources"] = []
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_bedrock_agentcore_control.types.tags_map
-
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
-            data["tags"]
         )
     return out

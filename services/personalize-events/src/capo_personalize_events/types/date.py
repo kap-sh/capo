@@ -14,7 +14,3 @@ def serialize_json(value: Date) -> float:
         else value.replace(tzinfo=datetime.timezone.utc)
     )
     return value.timestamp()
-
-
-def deserialize_json(data: float) -> Date:
-    return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)

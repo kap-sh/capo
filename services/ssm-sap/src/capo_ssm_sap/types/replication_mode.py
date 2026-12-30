@@ -12,9 +12,5 @@ ReplicationMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationMode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ReplicationMode:
     return cast(ReplicationMode, data)

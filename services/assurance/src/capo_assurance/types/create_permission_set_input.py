@@ -37,26 +37,3 @@ def serialize_cbor(value: CreatePermissionSetInput) -> dict:
         value["permissions"]
     )
     return out
-
-
-def deserialize_cbor(data: dict) -> CreatePermissionSetInput:
-    out: CreatePermissionSetInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("permissions") is not None:
-        import capo_assurance.types.permissions_list
-
-        out["permissions"] = capo_assurance.types.permissions_list.deserialize_cbor(
-            data["permissions"]
-        )
-    else:
-        out["permissions"] = []
-    return out

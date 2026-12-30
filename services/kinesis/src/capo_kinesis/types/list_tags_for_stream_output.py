@@ -17,15 +17,6 @@ class ListTagsForStreamOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsForStreamOutput) -> dict:
-    out: dict = {}
-    import capo_kinesis.types.tag_list
-
-    out["Tags"] = capo_kinesis.types.tag_list.serialize_aws_json_1_1(value["tags"])
-    out["HasMoreTags"] = value["has_more_tags"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTagsForStreamOutput:
     out: ListTagsForStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

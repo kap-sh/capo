@@ -38,43 +38,6 @@ class DeviceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceSummary) -> dict:
-    out: dict = {}
-    if "device_name" in value:
-        out["DeviceName"] = value["device_name"]
-    if "device_arn" in value:
-        out["DeviceArn"] = value["device_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "device_fleet_name" in value:
-        out["DeviceFleetName"] = value["device_fleet_name"]
-    if "iot_thing_name" in value:
-        out["IotThingName"] = value["iot_thing_name"]
-    if "registration_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["RegistrationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["registration_time"]
-        )
-    if "latest_heartbeat" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LatestHeartbeat"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["latest_heartbeat"]
-        )
-    if "models" in value:
-        import capo_sagemaker.types.edge_model_summaries
-
-        out["Models"] = (
-            capo_sagemaker.types.edge_model_summaries.serialize_aws_json_1_1(
-                value["models"]
-            )
-        )
-    if "agent_version" in value:
-        out["AgentVersion"] = value["agent_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeviceSummary:
     out: DeviceSummary = {}  # type: ignore[typeddict-item]
     if data.get("DeviceName") is not None:

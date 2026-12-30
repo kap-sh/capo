@@ -11,17 +11,6 @@ TemplateShareSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateShareSummaries) -> list:
-    import capo_wellarchitected.types.template_share_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_wellarchitected.types.template_share_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> TemplateShareSummaries:
     import capo_wellarchitected.types.template_share_summary
 

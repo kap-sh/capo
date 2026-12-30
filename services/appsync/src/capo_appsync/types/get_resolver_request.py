@@ -22,20 +22,3 @@ class GetResolverRequest(TypedDict, closed=True):
 def serialize_json(value: GetResolverRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetResolverRequest:
-    out: GetResolverRequest = {}  # type: ignore[typeddict-item]
-    if data.get("apiId") is not None:
-        out["api_id"] = data["apiId"]
-    else:
-        out["api_id"] = ""
-    if data.get("typeName") is not None:
-        out["type_name"] = data["typeName"]
-    else:
-        out["type_name"] = ""
-    if data.get("fieldName") is not None:
-        out["field_name"] = data["fieldName"]
-    else:
-        out["field_name"] = ""
-    return out

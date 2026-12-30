@@ -38,22 +38,3 @@ def serialize_aws_json_1_1(value: ProtectiveEquipmentSummarizationAttributes) ->
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ProtectiveEquipmentSummarizationAttributes:
-    out: ProtectiveEquipmentSummarizationAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("MinConfidence") is not None:
-        out["min_confidence"] = float(data["MinConfidence"])
-    else:
-        out["min_confidence"] = 0.0
-    if data.get("RequiredEquipmentTypes") is not None:
-        import capo_rekognition.types.protective_equipment_types
-
-        out["required_equipment_types"] = (
-            capo_rekognition.types.protective_equipment_types.deserialize_aws_json_1_1(
-                data["RequiredEquipmentTypes"]
-            )
-        )
-    else:
-        out["required_equipment_types"] = []
-    return out

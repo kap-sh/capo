@@ -32,27 +32,6 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> BatchCreateCertificateAuthorityReplicaRequest:
-    out: BatchCreateCertificateAuthorityReplicaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
-    if data.get("Replicas") is not None:
-        import capo_acm_pca.types.batch_create_certificate_authority_replica_request_entry_list
-
-        out["replicas"] = (
-            capo_acm_pca.types.batch_create_certificate_authority_replica_request_entry_list.deserialize_aws_json_1_1(
-                data["Replicas"]
-            )
-        )
-    else:
-        out["replicas"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: BatchCreateCertificateAuthorityReplicaRequest) -> dict:
     out: dict = {}
@@ -64,23 +43,4 @@ def serialize_cbor(value: BatchCreateCertificateAuthorityReplicaRequest) -> dict
             value["replicas"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> BatchCreateCertificateAuthorityReplicaRequest:
-    out: BatchCreateCertificateAuthorityReplicaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
-    if data.get("Replicas") is not None:
-        import capo_acm_pca.types.batch_create_certificate_authority_replica_request_entry_list
-
-        out["replicas"] = (
-            capo_acm_pca.types.batch_create_certificate_authority_replica_request_entry_list.deserialize_cbor(
-                data["Replicas"]
-            )
-        )
-    else:
-        out["replicas"] = []
     return out

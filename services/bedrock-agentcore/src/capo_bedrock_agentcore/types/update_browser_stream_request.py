@@ -32,28 +32,3 @@ def serialize_json(value: UpdateBrowserStreamRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateBrowserStreamRequest:
-    out: UpdateBrowserStreamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("browserIdentifier") is not None:
-        out["browser_identifier"] = data["browserIdentifier"]
-    else:
-        out["browser_identifier"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("streamUpdate") is not None:
-        import capo_bedrock_agentcore.types.stream_update
-
-        out["stream_update"] = (
-            capo_bedrock_agentcore.types.stream_update.deserialize_json(
-                data["streamUpdate"]
-            )
-        )
-    else:
-        out["stream_update"] = {"$unknown": {"name": ""}}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

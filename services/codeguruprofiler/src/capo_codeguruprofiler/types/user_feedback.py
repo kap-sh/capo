@@ -14,12 +14,6 @@ class UserFeedback(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserFeedback) -> dict:
-    out: dict = {}
-    out["type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> UserFeedback:
     out: UserFeedback = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

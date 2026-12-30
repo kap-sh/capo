@@ -34,22 +34,3 @@ def serialize_json(value: UpdatePresetRequest) -> dict:
             value["settings"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePresetRequest:
-    out: UpdatePresetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("category") is not None:
-        out["category"] = data["category"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("settings") is not None:
-        import capo_mediaconvert.types.preset_settings
-
-        out["settings"] = capo_mediaconvert.types.preset_settings.deserialize_json(
-            data["settings"]
-        )
-    return out

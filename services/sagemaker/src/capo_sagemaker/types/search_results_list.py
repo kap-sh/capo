@@ -9,15 +9,6 @@ SearchResultsList: TypeAlias = list["capo_sagemaker.types.search_record.SearchRe
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchResultsList) -> list:
-    import capo_sagemaker.types.search_record
-
-    out: list = []
-    for item in value:
-        out.append(capo_sagemaker.types.search_record.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SearchResultsList:
     import capo_sagemaker.types.search_record
 

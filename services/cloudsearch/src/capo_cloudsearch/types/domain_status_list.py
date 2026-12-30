@@ -11,20 +11,6 @@ DomainStatusList: TypeAlias = list["capo_cloudsearch.types.domain_status.DomainS
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DomainStatusList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudsearch.types.domain_status
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudsearch.types.domain_status.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> DomainStatusList:
     import capo_cloudsearch.types.domain_status
 
@@ -32,20 +18,6 @@ def deserialize_query(el: Element) -> DomainStatusList:
     for child in el.findall("member"):
         out.append(capo_cloudsearch.types.domain_status.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: DomainStatusList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudsearch.types.domain_status
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudsearch.types.domain_status.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> DomainStatusList:

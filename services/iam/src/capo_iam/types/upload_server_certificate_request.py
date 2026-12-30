@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.certificate_body_type
     import capo_iam.types.certificate_chain_type
@@ -54,37 +52,6 @@ def serialize_query(
         capo_iam.types.tag_list_type.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> UploadServerCertificateRequest:
-    out: UploadServerCertificateRequest = {}  # type: ignore[typeddict-item]
-    child_path = el.find("Path")
-    if child_path is not None:
-        out["path"] = str(child_path.text or "")
-    child_server_certificate_name = el.find("ServerCertificateName")
-    if child_server_certificate_name is not None:
-        out["server_certificate_name"] = str(child_server_certificate_name.text or "")
-    else:
-        out["server_certificate_name"] = ""
-    child_certificate_body = el.find("CertificateBody")
-    if child_certificate_body is not None:
-        out["certificate_body"] = str(child_certificate_body.text or "")
-    else:
-        out["certificate_body"] = ""
-    child_private_key = el.find("PrivateKey")
-    if child_private_key is not None:
-        out["private_key"] = str(child_private_key.text or "")
-    else:
-        out["private_key"] = ""
-    child_certificate_chain = el.find("CertificateChain")
-    if child_certificate_chain is not None:
-        out["certificate_chain"] = str(child_certificate_chain.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_iam.types.tag_list_type
-
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
-    return out
 
 
 def redact_sensitive(value: UploadServerCertificateRequest) -> dict[str, Any]:

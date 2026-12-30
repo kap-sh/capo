@@ -38,43 +38,6 @@ class SpaceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpaceDetails) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "resources" in value:
-        import capo_quicksight.types.space_quick_sight_resources
-
-        out["resources"] = (
-            capo_quicksight.types.space_quick_sight_resources.serialize_json(
-                value["resources"]
-            )
-        )
-    if "created_at" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["createdAt"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["updatedAt"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "consumed_source_size" in value:
-        out["consumedSourceSize"] = value["consumed_source_size"]
-    if "consumed_source_doc_count" in value:
-        out["consumedSourceDocCount"] = value["consumed_source_doc_count"]
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "created_by_arn" in value:
-        out["createdByArn"] = value["created_by_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> SpaceDetails:
     out: SpaceDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

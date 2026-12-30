@@ -44,53 +44,6 @@ class IpamDiscoveredRoute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamDiscoveredRoute, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam_resource_discovery_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IpamResourceDiscoveryId",
-                str(value["ipam_resource_discovery_id"]),
-            )
-        )
-    if "resource_region" in value:
-        pairs.append((f"{key_prefix}ResourceRegion", str(value["resource_region"])))
-    if "resource_owner_id" in value:
-        pairs.append((f"{key_prefix}ResourceOwnerId", str(value["resource_owner_id"])))
-    if "cidr" in value:
-        pairs.append((f"{key_prefix}Cidr", str(value["cidr"])))
-    if "asn" in value:
-        pairs.append((f"{key_prefix}Asn", str(value["asn"])))
-    if "state" in value:
-        import capo_ec2.types.ipam_byoip_cidr_state
-
-        capo_ec2.types.ipam_byoip_cidr_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "advertisement_type" in value:
-        import capo_ec2.types.ipam_byoip_advertisement_type
-
-        capo_ec2.types.ipam_byoip_advertisement_type.serialize_ec2_query(
-            value["advertisement_type"], pairs, f"{key_prefix}AdvertisementType"
-        )
-    if "network_border_group" in value:
-        pairs.append(
-            (f"{key_prefix}NetworkBorderGroup", str(value["network_border_group"]))
-        )
-    if "pool_id" in value:
-        pairs.append((f"{key_prefix}PoolId", str(value["pool_id"])))
-    if "ipam_pool_id" in value:
-        pairs.append((f"{key_prefix}IpamPoolId", str(value["ipam_pool_id"])))
-    if "sample_time" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["sample_time"], pairs, f"{key_prefix}SampleTime"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> IpamDiscoveredRoute:
     out: IpamDiscoveredRoute = {}  # type: ignore[typeddict-item]
     child_ipam_resource_discovery_id = el.find("ipamResourceDiscoveryId")

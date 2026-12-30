@@ -16,17 +16,6 @@ class IngestionStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionStatistics) -> dict:
-    out: dict = {}
-    if "s3" in value:
-        import capo_opensearch.types.ingestion_s3_statistics
-
-        out["S3"] = capo_opensearch.types.ingestion_s3_statistics.serialize_json(
-            value["s3"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IngestionStatistics:
     out: IngestionStatistics = {}  # type: ignore[typeddict-item]
     if data.get("S3") is not None:

@@ -17,19 +17,6 @@ class ListKeywordsForDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListKeywordsForDataSourceResponse) -> dict:
-    out: dict = {}
-    if "keywords" in value:
-        import capo_auditmanager.types.keywords
-
-        out["keywords"] = capo_auditmanager.types.keywords.serialize_json(
-            value["keywords"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListKeywordsForDataSourceResponse:
     out: ListKeywordsForDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("keywords") is not None:

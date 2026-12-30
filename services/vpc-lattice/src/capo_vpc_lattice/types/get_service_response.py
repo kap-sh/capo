@@ -62,51 +62,6 @@ class GetServiceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServiceResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["lastUpdatedAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "dns_entry" in value:
-        import capo_vpc_lattice.types.dns_entry
-
-        out["dnsEntry"] = capo_vpc_lattice.types.dns_entry.serialize_json(
-            value["dns_entry"]
-        )
-    if "custom_domain_name" in value:
-        out["customDomainName"] = value["custom_domain_name"]
-    if "certificate_arn" in value:
-        out["certificateArn"] = value["certificate_arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "auth_type" in value:
-        out["authType"] = value["auth_type"]
-    if "idle_timeout_seconds" in value:
-        out["idleTimeoutSeconds"] = value["idle_timeout_seconds"]
-    if "max_request_duration_seconds" in value:
-        out["maxRequestDurationSeconds"] = value["max_request_duration_seconds"]
-    if "failure_code" in value:
-        out["failureCode"] = value["failure_code"]
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetServiceResponse:
     out: GetServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

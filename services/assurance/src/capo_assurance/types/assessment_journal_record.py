@@ -29,34 +29,6 @@ class AssessmentJournalRecord(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssessmentJournalRecord) -> dict:
-    out: dict = {}
-    out["recordId"] = value["record_id"]
-    if "record_type" in value:
-        import capo_assurance.types.journal_record_type
-
-        out["recordType"] = capo_assurance.types.journal_record_type.serialize_cbor(
-            value["record_type"]
-        )
-    if "phase" in value:
-        import capo_assurance.types.assessment_phase
-
-        out["phase"] = capo_assurance.types.assessment_phase.serialize_cbor(
-            value["phase"]
-        )
-    if "created_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "content" in value:
-        out["content"] = value["content"]
-    if "invocation_id" in value:
-        out["invocationId"] = value["invocation_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AssessmentJournalRecord:
     out: AssessmentJournalRecord = {}  # type: ignore[typeddict-item]
     if data.get("recordId") is not None:

@@ -20,27 +20,6 @@ class CostDifference(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CostDifference) -> dict:
-    out: dict = {}
-    if "historical_cost" in value:
-        import capo_bcm_pricing_calculator.types.cost_amount
-
-        out["historicalCost"] = (
-            capo_bcm_pricing_calculator.types.cost_amount.serialize_aws_json_1_0(
-                value["historical_cost"]
-            )
-        )
-    if "estimated_cost" in value:
-        import capo_bcm_pricing_calculator.types.cost_amount
-
-        out["estimatedCost"] = (
-            capo_bcm_pricing_calculator.types.cost_amount.serialize_aws_json_1_0(
-                value["estimated_cost"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CostDifference:
     out: CostDifference = {}  # type: ignore[typeddict-item]
     if data.get("historicalCost") is not None:

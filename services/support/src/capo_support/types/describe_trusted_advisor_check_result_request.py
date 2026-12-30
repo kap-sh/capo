@@ -22,14 +22,3 @@ def serialize_aws_json_1_1(value: DescribeTrustedAdvisorCheckResultRequest) -> d
     if "language" in value:
         out["language"] = value["language"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeTrustedAdvisorCheckResultRequest:
-    out: DescribeTrustedAdvisorCheckResultRequest = {}  # type: ignore[typeddict-item]
-    if data.get("checkId") is not None:
-        out["check_id"] = data["checkId"]
-    else:
-        out["check_id"] = ""
-    if data.get("language") is not None:
-        out["language"] = data["language"]
-    return out

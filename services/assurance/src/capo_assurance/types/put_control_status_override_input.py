@@ -54,47 +54,6 @@ def serialize_cbor(value: PutControlStatusOverrideInput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> PutControlStatusOverrideInput:
-    out: PutControlStatusOverrideInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("project") is not None:
-        out["project"] = data["project"]
-    else:
-        out["project"] = ""
-    if data.get("framework") is not None:
-        out["framework"] = data["framework"]
-    else:
-        out["framework"] = ""
-    if data.get("frameworkVersion") is not None:
-        out["framework_version"] = data["frameworkVersion"]
-    else:
-        out["framework_version"] = ""
-    if data.get("controlId") is not None:
-        out["control_id"] = data["controlId"]
-    else:
-        out["control_id"] = ""
-    if data.get("requirementId") is not None:
-        out["requirement_id"] = data["requirementId"]
-    if data.get("type") is not None:
-        import capo_assurance.types.status_override_type
-
-        out["type"] = capo_assurance.types.status_override_type.deserialize_cbor(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_assurance.types.status_override_type.StatusOverrideType", ""
-        )
-    if data.get("justification") is not None:
-        out["justification"] = data["justification"]
-    return out
-
-
 def redact_sensitive(value: PutControlStatusOverrideInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "justification" in value:

@@ -19,10 +19,3 @@ def serialize_json(value: GetConfigurationRequest) -> dict:
     if "account_id" in value:
         out["accountId"] = value["account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetConfigurationRequest:
-    out: GetConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    return out

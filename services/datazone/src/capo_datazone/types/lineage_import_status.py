@@ -11,9 +11,5 @@ LineageImportStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineageImportStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> LineageImportStatus:
     return cast(LineageImportStatus, data)

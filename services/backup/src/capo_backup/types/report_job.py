@@ -34,39 +34,6 @@ class ReportJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportJob) -> dict:
-    out: dict = {}
-    if "report_job_id" in value:
-        out["ReportJobId"] = value["report_job_id"]
-    if "report_plan_arn" in value:
-        out["ReportPlanArn"] = value["report_plan_arn"]
-    if "report_template" in value:
-        out["ReportTemplate"] = value["report_template"]
-    if "creation_time" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationTime"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "completion_time" in value:
-        import capo_backup.types.timestamp
-
-        out["CompletionTime"] = capo_backup.types.timestamp.serialize_json(
-            value["completion_time"]
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "report_destination" in value:
-        import capo_backup.types.report_destination
-
-        out["ReportDestination"] = capo_backup.types.report_destination.serialize_json(
-            value["report_destination"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReportJob:
     out: ReportJob = {}  # type: ignore[typeddict-item]
     if data.get("ReportJobId") is not None:

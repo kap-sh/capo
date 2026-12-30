@@ -24,29 +24,6 @@ class EvaluationResultIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvaluationResultIdentifier) -> dict:
-    out: dict = {}
-    if "evaluation_result_qualifier" in value:
-        import capo_config_service.types.evaluation_result_qualifier
-
-        out["EvaluationResultQualifier"] = (
-            capo_config_service.types.evaluation_result_qualifier.serialize_aws_json_1_1(
-                value["evaluation_result_qualifier"]
-            )
-        )
-    if "ordering_timestamp" in value:
-        import capo_config_service.types.date
-
-        out["OrderingTimestamp"] = (
-            capo_config_service.types.date.serialize_aws_json_1_1(
-                value["ordering_timestamp"]
-            )
-        )
-    if "resource_evaluation_id" in value:
-        out["ResourceEvaluationId"] = value["resource_evaluation_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EvaluationResultIdentifier:
     out: EvaluationResultIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationResultQualifier") is not None:

@@ -8,11 +8,6 @@ class EnableSecurityHubResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableSecurityHubResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> EnableSecurityHubResponse:
     out: EnableSecurityHubResponse = {}  # type: ignore[typeddict-item]
     return out

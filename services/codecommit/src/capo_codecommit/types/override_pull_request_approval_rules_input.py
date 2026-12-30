@@ -32,30 +32,3 @@ def serialize_aws_json_1_1(value: OverridePullRequestApprovalRulesInput) -> dict
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> OverridePullRequestApprovalRulesInput:
-    out: OverridePullRequestApprovalRulesInput = {}  # type: ignore[typeddict-item]
-    if data.get("pullRequestId") is not None:
-        out["pull_request_id"] = data["pullRequestId"]
-    else:
-        out["pull_request_id"] = ""
-    if data.get("revisionId") is not None:
-        out["revision_id"] = data["revisionId"]
-    else:
-        out["revision_id"] = ""
-    if data.get("overrideStatus") is not None:
-        import capo_codecommit.types.override_status
-
-        out["override_status"] = (
-            capo_codecommit.types.override_status.deserialize_aws_json_1_1(
-                data["overrideStatus"]
-            )
-        )
-    else:
-        import typing
-
-        out["override_status"] = typing.cast(
-            "capo_codecommit.types.override_status.OverrideStatus", ""
-        )
-    return out

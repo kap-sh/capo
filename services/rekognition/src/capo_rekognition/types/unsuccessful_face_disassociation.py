@@ -22,23 +22,6 @@ class UnsuccessfulFaceDisassociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnsuccessfulFaceDisassociation) -> dict:
-    out: dict = {}
-    if "face_id" in value:
-        out["FaceId"] = value["face_id"]
-    if "user_id" in value:
-        out["UserId"] = value["user_id"]
-    if "reasons" in value:
-        import capo_rekognition.types.unsuccessful_face_disassociation_reasons
-
-        out["Reasons"] = (
-            capo_rekognition.types.unsuccessful_face_disassociation_reasons.serialize_aws_json_1_1(
-                value["reasons"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UnsuccessfulFaceDisassociation:
     out: UnsuccessfulFaceDisassociation = {}  # type: ignore[typeddict-item]
     if data.get("FaceId") is not None:

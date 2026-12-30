@@ -20,14 +20,3 @@ def serialize_aws_json_1_1(value: Record) -> dict:
 
     out["Data"] = capo_firehose.types.data.serialize_aws_json_1_1(value["data"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> Record:
-    out: Record = {}  # type: ignore[typeddict-item]
-    if data.get("Data") is not None:
-        import capo_firehose.types.data
-
-        out["data"] = capo_firehose.types.data.deserialize_aws_json_1_1(data["Data"])
-    else:
-        out["data"] = b""
-    return out

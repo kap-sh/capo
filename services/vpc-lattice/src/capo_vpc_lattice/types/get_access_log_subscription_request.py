@@ -17,14 +17,3 @@ class GetAccessLogSubscriptionRequest(TypedDict, closed=True):
 def serialize_json(value: GetAccessLogSubscriptionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAccessLogSubscriptionRequest:
-    out: GetAccessLogSubscriptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accessLogSubscriptionIdentifier") is not None:
-        out["access_log_subscription_identifier"] = data[
-            "accessLogSubscriptionIdentifier"
-        ]
-    else:
-        out["access_log_subscription_identifier"] = ""
-    return out

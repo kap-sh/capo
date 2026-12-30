@@ -19,14 +19,6 @@ class PermissionSetSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PermissionSetSummary) -> dict:
-    out: dict = {}
-    out["permissionSetId"] = value["permission_set_id"]
-    out["name"] = value["name"]
-    out["permissionCount"] = value["permission_count"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PermissionSetSummary:
     out: PermissionSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("permissionSetId") is not None:

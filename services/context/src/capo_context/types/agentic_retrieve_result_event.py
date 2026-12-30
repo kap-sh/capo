@@ -20,24 +20,6 @@ class AgenticRetrieveResultEvent(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticRetrieveResultEvent) -> dict:
-    out: dict = {}
-    import capo_context.types.retrieved_context_list
-
-    out["retrievedContext"] = capo_context.types.retrieved_context_list.serialize_cbor(
-        value["retrieved_context"]
-    )
-    if "answer" in value:
-        out["answer"] = value["answer"]
-    if "citations" in value:
-        import capo_context.types.citation_list
-
-        out["citations"] = capo_context.types.citation_list.serialize_cbor(
-            value["citations"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgenticRetrieveResultEvent:
     out: AgenticRetrieveResultEvent = {}  # type: ignore[typeddict-item]
     if data.get("retrievedContext") is not None:

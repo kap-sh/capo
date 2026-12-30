@@ -17,20 +17,6 @@ class ListPlaceIndexesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPlaceIndexesResponse) -> dict:
-    out: dict = {}
-    import capo_location.types.list_place_indexes_response_entry_list
-
-    out["Entries"] = (
-        capo_location.types.list_place_indexes_response_entry_list.serialize_json(
-            value["entries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPlaceIndexesResponse:
     out: ListPlaceIndexesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entries") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.access_point_bucket_name
@@ -46,33 +46,6 @@ class AccessPoint(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: AccessPoint, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Name").text = str(value["name"])
-    import capo_s3_control.types.network_origin
-
-    capo_s3_control.types.network_origin.serialize_xml(
-        value["network_origin"], el, "NetworkOrigin"
-    )
-    if "vpc_configuration" in value:
-        import capo_s3_control.types.vpc_configuration
-
-        capo_s3_control.types.vpc_configuration.serialize_xml(
-            value["vpc_configuration"], el, "VpcConfiguration"
-        )
-    SubElement(el, "Bucket").text = str(value["bucket"])
-    if "access_point_arn" in value:
-        SubElement(el, "AccessPointArn").text = str(value["access_point_arn"])
-    if "alias" in value:
-        SubElement(el, "Alias").text = str(value["alias"])
-    if "bucket_account_id" in value:
-        SubElement(el, "BucketAccountId").text = str(value["bucket_account_id"])
-    if "data_source_id" in value:
-        SubElement(el, "DataSourceId").text = str(value["data_source_id"])
-    if "data_source_type" in value:
-        SubElement(el, "DataSourceType").text = str(value["data_source_type"])
-
-
 def deserialize_xml(el: Element) -> AccessPoint:
     out: AccessPoint = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")

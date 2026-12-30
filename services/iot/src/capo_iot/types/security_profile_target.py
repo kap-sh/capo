@@ -14,12 +14,6 @@ class SecurityProfileTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityProfileTarget) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> SecurityProfileTarget:
     out: SecurityProfileTarget = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

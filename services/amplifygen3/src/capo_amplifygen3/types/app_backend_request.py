@@ -21,10 +21,3 @@ def serialize_json(value: AppBackendRequest) -> dict:
     if "migrations_directory" in value:
         out["MigrationsDirectory"] = value["migrations_directory"]
     return out
-
-
-def deserialize_json(data: dict) -> AppBackendRequest:
-    out: AppBackendRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MigrationsDirectory") is not None:
-        out["migrations_directory"] = data["MigrationsDirectory"]
-    return out

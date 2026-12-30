@@ -11,17 +11,6 @@ ErrorEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ErrorEntries) -> list:
-    import capo_iottwinmaker.types.batch_put_property_error_entry
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_iottwinmaker.types.batch_put_property_error_entry.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ErrorEntries:
     import capo_iottwinmaker.types.batch_put_property_error_entry
 

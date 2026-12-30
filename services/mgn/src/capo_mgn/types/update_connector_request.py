@@ -36,22 +36,3 @@ def serialize_json(value: UpdateConnectorRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateConnectorRequest:
-    out: UpdateConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("connectorID") is not None:
-        out["connector_id"] = data["connectorID"]
-    else:
-        out["connector_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("ssmCommandConfig") is not None:
-        import capo_mgn.types.connector_ssm_command_config
-
-        out["ssm_command_config"] = (
-            capo_mgn.types.connector_ssm_command_config.deserialize_json(
-                data["ssmCommandConfig"]
-            )
-        )
-    return out

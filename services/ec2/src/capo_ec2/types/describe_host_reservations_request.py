@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.filter_list
     import capo_ec2.types.host_reservation_id_set
@@ -47,28 +45,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}MaxResults", str(value["max_results"])))
     if "next_token" in value:
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
-def deserialize_ec2_query(el: Element) -> DescribeHostReservationsRequest:
-    out: DescribeHostReservationsRequest = {}  # type: ignore[typeddict-item]
-    child_filter = el.find("Filter")
-    if child_filter is not None:
-        import capo_ec2.types.filter_list
-
-        out["filter"] = capo_ec2.types.filter_list.deserialize_ec2_query(child_filter)
-    child_host_reservation_id_set = el.find("HostReservationIdSet")
-    if child_host_reservation_id_set is not None:
-        import capo_ec2.types.host_reservation_id_set
-
-        out["host_reservation_id_set"] = (
-            capo_ec2.types.host_reservation_id_set.deserialize_ec2_query(
-                child_host_reservation_id_set
-            )
-        )
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    return out

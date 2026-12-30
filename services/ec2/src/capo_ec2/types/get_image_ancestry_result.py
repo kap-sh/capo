@@ -18,18 +18,6 @@ class GetImageAncestryResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetImageAncestryResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "image_ancestry_entries" in value:
-        import capo_ec2.types.image_ancestry_entry_list
-
-        capo_ec2.types.image_ancestry_entry_list.serialize_ec2_query(
-            value["image_ancestry_entries"], pairs, f"{key_prefix}ImageAncestryEntrySet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> GetImageAncestryResult:
     out: GetImageAncestryResult = {}  # type: ignore[typeddict-item]
     child_image_ancestry_entries = el.find("imageAncestryEntrySet")

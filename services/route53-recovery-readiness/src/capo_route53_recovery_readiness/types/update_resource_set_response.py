@@ -33,31 +33,6 @@ class UpdateResourceSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceSetResponse) -> dict:
-    out: dict = {}
-    if "resource_set_arn" in value:
-        out["resourceSetArn"] = value["resource_set_arn"]
-    if "resource_set_name" in value:
-        out["resourceSetName"] = value["resource_set_name"]
-    if "resource_set_type" in value:
-        out["resourceSetType"] = value["resource_set_type"]
-    if "resources" in value:
-        import capo_route53_recovery_readiness.types.__list_of_resource
-
-        out["resources"] = (
-            capo_route53_recovery_readiness.types.__list_of_resource.serialize_json(
-                value["resources"]
-            )
-        )
-    if "tags" in value:
-        import capo_route53_recovery_readiness.types.tags
-
-        out["tags"] = capo_route53_recovery_readiness.types.tags.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateResourceSetResponse:
     out: UpdateResourceSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceSetArn") is not None:

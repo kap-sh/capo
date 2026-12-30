@@ -23,31 +23,6 @@ class TransitGatewayMulticastDeregisteredGroupSources(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayMulticastDeregisteredGroupSources,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_multicast_domain_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TransitGatewayMulticastDomainId",
-                str(value["transit_gateway_multicast_domain_id"]),
-            )
-        )
-    if "deregistered_network_interface_ids" in value:
-        import capo_ec2.types.value_string_list
-
-        capo_ec2.types.value_string_list.serialize_ec2_query(
-            value["deregistered_network_interface_ids"],
-            pairs,
-            f"{key_prefix}DeregisteredNetworkInterfaceIds",
-        )
-    if "group_ip_address" in value:
-        pairs.append((f"{key_prefix}GroupIpAddress", str(value["group_ip_address"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> TransitGatewayMulticastDeregisteredGroupSources:

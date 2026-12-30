@@ -28,16 +28,3 @@ def serialize_json(value: SortCriterion) -> dict:
             value["sort_order"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SortCriterion:
-    out: SortCriterion = {}  # type: ignore[typeddict-item]
-    if data.get("Field") is not None:
-        out["field"] = data["Field"]
-    if data.get("SortOrder") is not None:
-        import capo_securityhub.types.sort_order
-
-        out["sort_order"] = capo_securityhub.types.sort_order.deserialize_json(
-            data["SortOrder"]
-        )
-    return out

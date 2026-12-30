@@ -33,24 +33,3 @@ def serialize_json(value: CreateConfigRequest) -> dict:
 
         out["tags"] = capo_groundstation.types.tags_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateConfigRequest:
-    out: CreateConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("configData") is not None:
-        import capo_groundstation.types.config_type_data
-
-        out["config_data"] = capo_groundstation.types.config_type_data.deserialize_json(
-            data["configData"]
-        )
-    else:
-        out["config_data"] = {"$unknown": {"name": ""}}
-    if data.get("tags") is not None:
-        import capo_groundstation.types.tags_map
-
-        out["tags"] = capo_groundstation.types.tags_map.deserialize_json(data["tags"])
-    return out

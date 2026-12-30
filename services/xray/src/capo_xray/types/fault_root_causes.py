@@ -9,15 +9,6 @@ FaultRootCauses: TypeAlias = list["capo_xray.types.fault_root_cause.FaultRootCau
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FaultRootCauses) -> list:
-    import capo_xray.types.fault_root_cause
-
-    out: list = []
-    for item in value:
-        out.append(capo_xray.types.fault_root_cause.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FaultRootCauses:
     import capo_xray.types.fault_root_cause
 

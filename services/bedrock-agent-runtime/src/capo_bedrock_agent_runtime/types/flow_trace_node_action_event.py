@@ -27,24 +27,6 @@ class FlowTraceNodeActionEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowTraceNodeActionEvent) -> dict:
-    out: dict = {}
-    out["nodeName"] = value["node_name"]
-    import capo_bedrock_agent_runtime.types.date_timestamp
-
-    out["timestamp"] = capo_bedrock_agent_runtime.types.date_timestamp.serialize_json(
-        value["timestamp"]
-    )
-    out["requestId"] = value["request_id"]
-    out["serviceName"] = value["service_name"]
-    out["operationName"] = value["operation_name"]
-    if "operation_request" in value:
-        out["operationRequest"] = value["operation_request"]
-    if "operation_response" in value:
-        out["operationResponse"] = value["operation_response"]
-    return out
-
-
 def deserialize_json(data: dict) -> FlowTraceNodeActionEvent:
     out: FlowTraceNodeActionEvent = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:

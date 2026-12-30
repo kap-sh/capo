@@ -9,9 +9,5 @@ ContextChangeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextChangeType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ContextChangeType:
     return cast(ContextChangeType, data)

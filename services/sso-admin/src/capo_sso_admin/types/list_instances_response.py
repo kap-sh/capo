@@ -17,19 +17,6 @@ class ListInstancesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInstancesResponse) -> dict:
-    out: dict = {}
-    if "instances" in value:
-        import capo_sso_admin.types.instance_list
-
-        out["Instances"] = capo_sso_admin.types.instance_list.serialize_aws_json_1_1(
-            value["instances"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListInstancesResponse:
     out: ListInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Instances") is not None:

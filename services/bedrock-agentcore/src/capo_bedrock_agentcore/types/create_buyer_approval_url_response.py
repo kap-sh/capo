@@ -27,19 +27,6 @@ class CreateBuyerApprovalUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBuyerApprovalUrlResponse) -> dict:
-    out: dict = {}
-    out["paymentIntentId"] = value["payment_intent_id"]
-    out["paymentIntentVersion"] = value["payment_intent_version"]
-    out["buyerApprovalUrl"] = value["buyer_approval_url"]
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["expiresAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["expires_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateBuyerApprovalUrlResponse:
     out: CreateBuyerApprovalUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentIntentId") is not None:

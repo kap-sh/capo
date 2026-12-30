@@ -36,22 +36,3 @@ def serialize_aws_json_1_1(value: ModifyHapgRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ModifyHapgRequest:
-    out: ModifyHapgRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HapgArn") is not None:
-        out["hapg_arn"] = data["HapgArn"]
-    else:
-        out["hapg_arn"] = ""
-    if data.get("Label") is not None:
-        out["label"] = data["Label"]
-    if data.get("PartitionSerialList") is not None:
-        import capo_cloudhsm.types.partition_serial_list
-
-        out["partition_serial_list"] = (
-            capo_cloudhsm.types.partition_serial_list.deserialize_aws_json_1_1(
-                data["PartitionSerialList"]
-            )
-        )
-    return out

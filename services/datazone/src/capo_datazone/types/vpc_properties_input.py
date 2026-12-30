@@ -35,24 +35,3 @@ def serialize_json(value: VpcPropertiesInput) -> dict:
     if "security_group_id" in value:
         out["securityGroupId"] = value["security_group_id"]
     return out
-
-
-def deserialize_json(data: dict) -> VpcPropertiesInput:
-    out: VpcPropertiesInput = {}  # type: ignore[typeddict-item]
-    if data.get("vpcId") is not None:
-        out["vpc_id"] = data["vpcId"]
-    else:
-        out["vpc_id"] = ""
-    if data.get("subnetIds") is not None:
-        import capo_datazone.types.vpc_connection_subnet_id_list
-
-        out["subnet_ids"] = (
-            capo_datazone.types.vpc_connection_subnet_id_list.deserialize_json(
-                data["subnetIds"]
-            )
-        )
-    else:
-        out["subnet_ids"] = []
-    if data.get("securityGroupId") is not None:
-        out["security_group_id"] = data["securityGroupId"]
-    return out

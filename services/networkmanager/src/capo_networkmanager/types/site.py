@@ -39,41 +39,6 @@ class Site(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Site) -> dict:
-    out: dict = {}
-    if "site_id" in value:
-        out["SiteId"] = value["site_id"]
-    if "site_arn" in value:
-        out["SiteArn"] = value["site_arn"]
-    if "global_network_id" in value:
-        out["GlobalNetworkId"] = value["global_network_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "location" in value:
-        import capo_networkmanager.types.location
-
-        out["Location"] = capo_networkmanager.types.location.serialize_json(
-            value["location"]
-        )
-    if "created_at" in value:
-        import capo_networkmanager.types.date_time
-
-        out["CreatedAt"] = capo_networkmanager.types.date_time.serialize_json(
-            value["created_at"]
-        )
-    if "state" in value:
-        import capo_networkmanager.types.site_state
-
-        out["State"] = capo_networkmanager.types.site_state.serialize_json(
-            value["state"]
-        )
-    if "tags" in value:
-        import capo_networkmanager.types.tag_list
-
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Site:
     out: Site = {}  # type: ignore[typeddict-item]
     if data.get("SiteId") is not None:

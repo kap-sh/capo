@@ -27,22 +27,3 @@ def serialize_json(value: AssociateTimeSeriesToAssetPropertyRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateTimeSeriesToAssetPropertyRequest:
-    out: AssociateTimeSeriesToAssetPropertyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("alias") is not None:
-        out["alias"] = data["alias"]
-    else:
-        out["alias"] = ""
-    if data.get("assetId") is not None:
-        out["asset_id"] = data["assetId"]
-    else:
-        out["asset_id"] = ""
-    if data.get("propertyId") is not None:
-        out["property_id"] = data["propertyId"]
-    else:
-        out["property_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

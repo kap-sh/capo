@@ -33,51 +33,6 @@ class GetDataCatalogExportConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDataCatalogExportConfigurationOutput) -> dict:
-    out: dict = {}
-    if "created_at" in value:
-        import capo_glue.types.created_at
-
-        out["CreatedAt"] = capo_glue.types.created_at.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_glue.types.updated_at
-
-        out["UpdatedAt"] = capo_glue.types.updated_at.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    if "s3_tables_configuration" in value:
-        import capo_glue.types.s3_tables_configuration_result
-
-        out["S3TablesConfiguration"] = (
-            capo_glue.types.s3_tables_configuration_result.serialize_aws_json_1_1(
-                value["s3_tables_configuration"]
-            )
-        )
-    if "assets" in value:
-        import capo_glue.types.assets_export_result
-
-        out["Assets"] = capo_glue.types.assets_export_result.serialize_aws_json_1_1(
-            value["assets"]
-        )
-    if "lineage" in value:
-        import capo_glue.types.lineage_export_result
-
-        out["Lineage"] = capo_glue.types.lineage_export_result.serialize_aws_json_1_1(
-            value["lineage"]
-        )
-    if "data_quality" in value:
-        import capo_glue.types.data_quality_export_result
-
-        out["DataQuality"] = (
-            capo_glue.types.data_quality_export_result.serialize_aws_json_1_1(
-                value["data_quality"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDataCatalogExportConfigurationOutput:
     out: GetDataCatalogExportConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("CreatedAt") is not None:

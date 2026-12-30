@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetSchemaInput) -> dict:
     out: dict = {}
     out["policyStoreId"] = value["policy_store_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetSchemaInput:
-    out: GetSchemaInput = {}  # type: ignore[typeddict-item]
-    if data.get("policyStoreId") is not None:
-        out["policy_store_id"] = data["policyStoreId"]
-    else:
-        out["policy_store_id"] = ""
-    return out

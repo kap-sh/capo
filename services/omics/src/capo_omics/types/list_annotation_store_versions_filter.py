@@ -19,10 +19,3 @@ def serialize_json(value: ListAnnotationStoreVersionsFilter) -> dict:
     if "status" in value:
         out["status"] = value["status"]
     return out
-
-
-def deserialize_json(data: dict) -> ListAnnotationStoreVersionsFilter:
-    out: ListAnnotationStoreVersionsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    return out

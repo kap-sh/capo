@@ -58,34 +58,3 @@ def serialize_json(value: UpdateReviewTemplateInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateReviewTemplateInput:
-    out: UpdateReviewTemplateInput = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateArn") is not None:
-        out["template_arn"] = data["TemplateArn"]
-    else:
-        out["template_arn"] = ""
-    if data.get("TemplateName") is not None:
-        out["template_name"] = data["TemplateName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Notes") is not None:
-        out["notes"] = data["Notes"]
-    if data.get("LensesToAssociate") is not None:
-        import capo_wellarchitected.types.review_template_lens_aliases
-
-        out["lenses_to_associate"] = (
-            capo_wellarchitected.types.review_template_lens_aliases.deserialize_json(
-                data["LensesToAssociate"]
-            )
-        )
-    if data.get("LensesToDisassociate") is not None:
-        import capo_wellarchitected.types.review_template_lens_aliases
-
-        out["lenses_to_disassociate"] = (
-            capo_wellarchitected.types.review_template_lens_aliases.deserialize_json(
-                data["LensesToDisassociate"]
-            )
-        )
-    return out

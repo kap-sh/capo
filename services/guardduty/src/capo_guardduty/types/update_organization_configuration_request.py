@@ -61,38 +61,3 @@ def serialize_json(value: UpdateOrganizationConfigurationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateOrganizationConfigurationRequest:
-    out: UpdateOrganizationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("autoEnable") is not None:
-        out["auto_enable"] = data["autoEnable"]
-    if data.get("dataSources") is not None:
-        import capo_guardduty.types.organization_data_source_configurations
-
-        out["data_sources"] = (
-            capo_guardduty.types.organization_data_source_configurations.deserialize_json(
-                data["dataSources"]
-            )
-        )
-    if data.get("features") is not None:
-        import capo_guardduty.types.organization_features_configurations
-
-        out["features"] = (
-            capo_guardduty.types.organization_features_configurations.deserialize_json(
-                data["features"]
-            )
-        )
-    if data.get("autoEnableOrganizationMembers") is not None:
-        import capo_guardduty.types.auto_enable_members
-
-        out["auto_enable_organization_members"] = (
-            capo_guardduty.types.auto_enable_members.deserialize_json(
-                data["autoEnableOrganizationMembers"]
-            )
-        )
-    return out

@@ -34,26 +34,3 @@ def serialize_json(value: UpdateBasePathMappingRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateBasePathMappingRequest:
-    out: UpdateBasePathMappingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainName") is not None:
-        out["domain_name"] = data["domainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("domainNameId") is not None:
-        out["domain_name_id"] = data["domainNameId"]
-    if data.get("basePath") is not None:
-        out["base_path"] = data["basePath"]
-    else:
-        out["base_path"] = ""
-    if data.get("patchOperations") is not None:
-        import capo_api_gateway.types.list_of_patch_operation
-
-        out["patch_operations"] = (
-            capo_api_gateway.types.list_of_patch_operation.deserialize_json(
-                data["patchOperations"]
-            )
-        )
-    return out

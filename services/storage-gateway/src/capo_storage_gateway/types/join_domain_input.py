@@ -57,39 +57,6 @@ def serialize_aws_json_1_1(value: JoinDomainInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JoinDomainInput:
-    out: JoinDomainInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("OrganizationalUnit") is not None:
-        out["organizational_unit"] = data["OrganizationalUnit"]
-    if data.get("DomainControllers") is not None:
-        import capo_storage_gateway.types.hosts
-
-        out["domain_controllers"] = (
-            capo_storage_gateway.types.hosts.deserialize_aws_json_1_1(
-                data["DomainControllers"]
-            )
-        )
-    if data.get("TimeoutInSeconds") is not None:
-        out["timeout_in_seconds"] = data["TimeoutInSeconds"]
-    if data.get("UserName") is not None:
-        out["user_name"] = data["UserName"]
-    else:
-        out["user_name"] = ""
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    else:
-        out["password"] = ""
-    return out
-
-
 def redact_sensitive(value: JoinDomainInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:

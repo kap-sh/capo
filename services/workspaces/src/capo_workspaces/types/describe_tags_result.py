@@ -14,17 +14,6 @@ class DescribeTagsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTagsResult) -> dict:
-    out: dict = {}
-    if "tag_list" in value:
-        import capo_workspaces.types.tag_list
-
-        out["TagList"] = capo_workspaces.types.tag_list.serialize_aws_json_1_1(
-            value["tag_list"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeTagsResult:
     out: DescribeTagsResult = {}  # type: ignore[typeddict-item]
     if data.get("TagList") is not None:
@@ -37,17 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTagsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeTagsResult) -> dict:
-    out: dict = {}
-    if "tag_list" in value:
-        import capo_workspaces.types.tag_list
-
-        out["TagList"] = capo_workspaces.types.tag_list.serialize_cbor(
-            value["tag_list"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeTagsResult:
     out: DescribeTagsResult = {}  # type: ignore[typeddict-item]
     if data.get("TagList") is not None:

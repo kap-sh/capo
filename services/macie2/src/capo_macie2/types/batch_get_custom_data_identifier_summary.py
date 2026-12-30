@@ -26,27 +26,6 @@ class BatchGetCustomDataIdentifierSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetCustomDataIdentifierSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["createdAt"] = capo_macie2.types.__timestamp_iso8601.serialize_json(
-            value["created_at"]
-        )
-    if "deleted" in value:
-        out["deleted"] = value["deleted"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetCustomDataIdentifierSummary:
     out: BatchGetCustomDataIdentifierSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

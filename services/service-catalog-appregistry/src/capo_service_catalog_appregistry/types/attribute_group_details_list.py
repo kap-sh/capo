@@ -11,19 +11,6 @@ AttributeGroupDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeGroupDetailsList) -> list:
-    import capo_service_catalog_appregistry.types.attribute_group_details
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_service_catalog_appregistry.types.attribute_group_details.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AttributeGroupDetailsList:
     import capo_service_catalog_appregistry.types.attribute_group_details
 

@@ -25,22 +25,3 @@ def serialize_json(value: PutProfileOutboundRequestBatchRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutProfileOutboundRequestBatchRequest:
-    out: PutProfileOutboundRequestBatchRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("profileOutboundRequests") is not None:
-        import capo_connectcampaignsv2.types.profile_outbound_request_list
-
-        out["profile_outbound_requests"] = (
-            capo_connectcampaignsv2.types.profile_outbound_request_list.deserialize_json(
-                data["profileOutboundRequests"]
-            )
-        )
-    else:
-        out["profile_outbound_requests"] = []
-    return out

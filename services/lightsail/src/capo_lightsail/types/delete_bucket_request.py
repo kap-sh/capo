@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: DeleteBucketRequest) -> dict:
     if "force_delete" in value:
         out["forceDelete"] = value["force_delete"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteBucketRequest:
-    out: DeleteBucketRequest = {}  # type: ignore[typeddict-item]
-    if data.get("bucketName") is not None:
-        out["bucket_name"] = data["bucketName"]
-    else:
-        out["bucket_name"] = ""
-    if data.get("forceDelete") is not None:
-        out["force_delete"] = data["forceDelete"]
-    return out

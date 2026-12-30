@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.language_code_string
     import capo_sns.types.phone_number_string
@@ -30,23 +28,6 @@ def serialize_query(
         capo_sns.types.language_code_string.serialize_query(
             value["language_code"], pairs, f"{key_prefix}LanguageCode"
         )
-
-
-def deserialize_query(el: Element) -> CreateSMSSandboxPhoneNumberInput:
-    out: CreateSMSSandboxPhoneNumberInput = {}  # type: ignore[typeddict-item]
-    child_phone_number = el.find("PhoneNumber")
-    if child_phone_number is not None:
-        out["phone_number"] = str(child_phone_number.text or "")
-    else:
-        out["phone_number"] = ""
-    child_language_code = el.find("LanguageCode")
-    if child_language_code is not None:
-        import capo_sns.types.language_code_string
-
-        out["language_code"] = capo_sns.types.language_code_string.deserialize_query(
-            child_language_code
-        )
-    return out
 
 
 def redact_sensitive(value: CreateSMSSandboxPhoneNumberInput) -> dict[str, Any]:

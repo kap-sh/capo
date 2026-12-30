@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_acm_pca.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_acm_pca.types.certificate_authority_configuration
     import capo_acm_pca.types.certificate_authority_type
@@ -106,75 +104,6 @@ def serialize_aws_json_1_1(value: CreateCertificateAuthorityRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateCertificateAuthorityRequest:
-    out: CreateCertificateAuthorityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityConfiguration") is not None:
-        import capo_acm_pca.types.certificate_authority_configuration
-
-        out["certificate_authority_configuration"] = (
-            capo_acm_pca.types.certificate_authority_configuration.deserialize_aws_json_1_1(
-                data["CertificateAuthorityConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateCertificateAuthorityRequest.certificate_authority_configuration required"
-        )
-    if data.get("RevocationConfiguration") is not None:
-        import capo_acm_pca.types.revocation_configuration
-
-        out["revocation_configuration"] = (
-            capo_acm_pca.types.revocation_configuration.deserialize_aws_json_1_1(
-                data["RevocationConfiguration"]
-            )
-        )
-    if data.get("CertificateAuthorityType") is not None:
-        import capo_acm_pca.types.certificate_authority_type
-
-        out["certificate_authority_type"] = (
-            capo_acm_pca.types.certificate_authority_type.deserialize_aws_json_1_1(
-                data["CertificateAuthorityType"]
-            )
-        )
-    else:
-        import typing
-
-        out["certificate_authority_type"] = typing.cast(
-            "capo_acm_pca.types.certificate_authority_type.CertificateAuthorityType", ""
-        )
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    if data.get("KeyStorageSecurityStandard") is not None:
-        import capo_acm_pca.types.key_storage_security_standard
-
-        out["key_storage_security_standard"] = (
-            capo_acm_pca.types.key_storage_security_standard.deserialize_aws_json_1_1(
-                data["KeyStorageSecurityStandard"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_acm_pca.types.tag_list
-
-        out["tags"] = capo_acm_pca.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("UsageMode") is not None:
-        import capo_acm_pca.types.certificate_authority_usage_mode
-
-        out["usage_mode"] = (
-            capo_acm_pca.types.certificate_authority_usage_mode.deserialize_aws_json_1_1(
-                data["UsageMode"]
-            )
-        )
-    if data.get("ServiceAffiliation") is not None:
-        import capo_acm_pca.types.service_affiliation
-
-        out["service_affiliation"] = (
-            capo_acm_pca.types.service_affiliation.deserialize_aws_json_1_1(
-                data["ServiceAffiliation"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateCertificateAuthorityRequest) -> dict:
     out: dict = {}
@@ -228,75 +157,6 @@ def serialize_cbor(value: CreateCertificateAuthorityRequest) -> dict:
         out["ServiceAffiliation"] = (
             capo_acm_pca.types.service_affiliation.serialize_cbor(
                 value["service_affiliation"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateCertificateAuthorityRequest:
-    out: CreateCertificateAuthorityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityConfiguration") is not None:
-        import capo_acm_pca.types.certificate_authority_configuration
-
-        out["certificate_authority_configuration"] = (
-            capo_acm_pca.types.certificate_authority_configuration.deserialize_cbor(
-                data["CertificateAuthorityConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateCertificateAuthorityRequest.certificate_authority_configuration required"
-        )
-    if data.get("RevocationConfiguration") is not None:
-        import capo_acm_pca.types.revocation_configuration
-
-        out["revocation_configuration"] = (
-            capo_acm_pca.types.revocation_configuration.deserialize_cbor(
-                data["RevocationConfiguration"]
-            )
-        )
-    if data.get("CertificateAuthorityType") is not None:
-        import capo_acm_pca.types.certificate_authority_type
-
-        out["certificate_authority_type"] = (
-            capo_acm_pca.types.certificate_authority_type.deserialize_cbor(
-                data["CertificateAuthorityType"]
-            )
-        )
-    else:
-        import typing
-
-        out["certificate_authority_type"] = typing.cast(
-            "capo_acm_pca.types.certificate_authority_type.CertificateAuthorityType", ""
-        )
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    if data.get("KeyStorageSecurityStandard") is not None:
-        import capo_acm_pca.types.key_storage_security_standard
-
-        out["key_storage_security_standard"] = (
-            capo_acm_pca.types.key_storage_security_standard.deserialize_cbor(
-                data["KeyStorageSecurityStandard"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_acm_pca.types.tag_list
-
-        out["tags"] = capo_acm_pca.types.tag_list.deserialize_cbor(data["Tags"])
-    if data.get("UsageMode") is not None:
-        import capo_acm_pca.types.certificate_authority_usage_mode
-
-        out["usage_mode"] = (
-            capo_acm_pca.types.certificate_authority_usage_mode.deserialize_cbor(
-                data["UsageMode"]
-            )
-        )
-    if data.get("ServiceAffiliation") is not None:
-        import capo_acm_pca.types.service_affiliation
-
-        out["service_affiliation"] = (
-            capo_acm_pca.types.service_affiliation.deserialize_cbor(
-                data["ServiceAffiliation"]
             )
         )
     return out

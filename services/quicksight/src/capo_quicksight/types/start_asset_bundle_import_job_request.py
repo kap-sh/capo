@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_quicksight.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_quicksight.types.asset_bundle_import_failure_action
     import capo_quicksight.types.asset_bundle_import_job_override_parameters
@@ -99,71 +97,6 @@ def serialize_json(value: StartAssetBundleImportJobRequest) -> dict:
         out["OverrideValidationStrategy"] = (
             capo_quicksight.types.asset_bundle_import_job_override_validation_strategy.serialize_json(
                 value["override_validation_strategy"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> StartAssetBundleImportJobRequest:
-    out: StartAssetBundleImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("AssetBundleImportJobId") is not None:
-        out["asset_bundle_import_job_id"] = data["AssetBundleImportJobId"]
-    else:
-        out["asset_bundle_import_job_id"] = ""
-    if data.get("AssetBundleImportSource") is not None:
-        import capo_quicksight.types.asset_bundle_import_source
-
-        out["asset_bundle_import_source"] = (
-            capo_quicksight.types.asset_bundle_import_source.deserialize_json(
-                data["AssetBundleImportSource"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartAssetBundleImportJobRequest.asset_bundle_import_source required"
-        )
-    if data.get("OverrideParameters") is not None:
-        import capo_quicksight.types.asset_bundle_import_job_override_parameters
-
-        out["override_parameters"] = (
-            capo_quicksight.types.asset_bundle_import_job_override_parameters.deserialize_json(
-                data["OverrideParameters"]
-            )
-        )
-    if data.get("FailureAction") is not None:
-        import capo_quicksight.types.asset_bundle_import_failure_action
-
-        out["failure_action"] = (
-            capo_quicksight.types.asset_bundle_import_failure_action.deserialize_json(
-                data["FailureAction"]
-            )
-        )
-    if data.get("OverridePermissions") is not None:
-        import capo_quicksight.types.asset_bundle_import_job_override_permissions
-
-        out["override_permissions"] = (
-            capo_quicksight.types.asset_bundle_import_job_override_permissions.deserialize_json(
-                data["OverridePermissions"]
-            )
-        )
-    if data.get("OverrideTags") is not None:
-        import capo_quicksight.types.asset_bundle_import_job_override_tags
-
-        out["override_tags"] = (
-            capo_quicksight.types.asset_bundle_import_job_override_tags.deserialize_json(
-                data["OverrideTags"]
-            )
-        )
-    if data.get("OverrideValidationStrategy") is not None:
-        import capo_quicksight.types.asset_bundle_import_job_override_validation_strategy
-
-        out["override_validation_strategy"] = (
-            capo_quicksight.types.asset_bundle_import_job_override_validation_strategy.deserialize_json(
-                data["OverrideValidationStrategy"]
             )
         )
     return out

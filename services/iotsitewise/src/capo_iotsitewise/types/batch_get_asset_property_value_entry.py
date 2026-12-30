@@ -34,18 +34,3 @@ def serialize_json(value: BatchGetAssetPropertyValueEntry) -> dict:
     if "property_alias" in value:
         out["propertyAlias"] = value["property_alias"]
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetAssetPropertyValueEntry:
-    out: BatchGetAssetPropertyValueEntry = {}  # type: ignore[typeddict-item]
-    if data.get("entryId") is not None:
-        out["entry_id"] = data["entryId"]
-    else:
-        out["entry_id"] = ""
-    if data.get("assetId") is not None:
-        out["asset_id"] = data["assetId"]
-    if data.get("propertyId") is not None:
-        out["property_id"] = data["propertyId"]
-    if data.get("propertyAlias") is not None:
-        out["property_alias"] = data["propertyAlias"]
-    return out

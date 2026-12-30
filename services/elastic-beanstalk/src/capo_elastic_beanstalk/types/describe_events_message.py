@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.application_name
     import capo_elastic_beanstalk.types.configuration_template_name
@@ -101,60 +99,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
     if "next_token" in value:
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
-def deserialize_query(el: Element) -> DescribeEventsMessage:
-    out: DescribeEventsMessage = {}  # type: ignore[typeddict-item]
-    child_application_name = el.find("ApplicationName")
-    if child_application_name is not None:
-        out["application_name"] = str(child_application_name.text or "")
-    child_version_label = el.find("VersionLabel")
-    if child_version_label is not None:
-        out["version_label"] = str(child_version_label.text or "")
-    child_template_name = el.find("TemplateName")
-    if child_template_name is not None:
-        out["template_name"] = str(child_template_name.text or "")
-    child_environment_id = el.find("EnvironmentId")
-    if child_environment_id is not None:
-        out["environment_id"] = str(child_environment_id.text or "")
-    child_environment_name = el.find("EnvironmentName")
-    if child_environment_name is not None:
-        out["environment_name"] = str(child_environment_name.text or "")
-    child_platform_arn = el.find("PlatformArn")
-    if child_platform_arn is not None:
-        out["platform_arn"] = str(child_platform_arn.text or "")
-    child_request_id = el.find("RequestId")
-    if child_request_id is not None:
-        out["request_id"] = str(child_request_id.text or "")
-    child_severity = el.find("Severity")
-    if child_severity is not None:
-        import capo_elastic_beanstalk.types.event_severity
-
-        out["severity"] = capo_elastic_beanstalk.types.event_severity.deserialize_query(
-            child_severity
-        )
-    child_start_time = el.find("StartTime")
-    if child_start_time is not None:
-        import capo_elastic_beanstalk.types.time_filter_start
-
-        out["start_time"] = (
-            capo_elastic_beanstalk.types.time_filter_start.deserialize_query(
-                child_start_time
-            )
-        )
-    child_end_time = el.find("EndTime")
-    if child_end_time is not None:
-        import capo_elastic_beanstalk.types.time_filter_end
-
-        out["end_time"] = (
-            capo_elastic_beanstalk.types.time_filter_end.deserialize_query(
-                child_end_time
-            )
-        )
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    return out

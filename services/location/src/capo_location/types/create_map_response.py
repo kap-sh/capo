@@ -20,18 +20,6 @@ class CreateMapResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMapResponse) -> dict:
-    out: dict = {}
-    out["MapName"] = value["map_name"]
-    out["MapArn"] = value["map_arn"]
-    import capo_location.types.timestamp
-
-    out["CreateTime"] = capo_location.types.timestamp.serialize_json(
-        value["create_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMapResponse:
     out: CreateMapResponse = {}  # type: ignore[typeddict-item]
     if data.get("MapName") is not None:

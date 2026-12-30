@@ -57,26 +57,3 @@ def serialize_aws_json_1_1(value: UpdateSnapmirrorPolicyRequest) -> dict:
     if "throttle_in_kbps" in value:
         out["ThrottleInKbps"] = value["throttle_in_kbps"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateSnapmirrorPolicyRequest:
-    out: UpdateSnapmirrorPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("SnapmirrorPolicyId") is not None:
-        out["snapmirror_policy_id"] = data["SnapmirrorPolicyId"]
-    if data.get("RetentionRules") is not None:
-        import capo_fsx.types.snapmirror_policy_retention_rules
-
-        out["retention_rules"] = (
-            capo_fsx.types.snapmirror_policy_retention_rules.deserialize_aws_json_1_1(
-                data["RetentionRules"]
-            )
-        )
-    if data.get("TransferSchedule") is not None:
-        out["transfer_schedule"] = data["TransferSchedule"]
-    if data.get("NetworkCompressionEnabled") is not None:
-        out["network_compression_enabled"] = data["NetworkCompressionEnabled"]
-    if data.get("ThrottleInKbps") is not None:
-        out["throttle_in_kbps"] = data["ThrottleInKbps"]
-    return out

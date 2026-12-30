@@ -24,41 +24,6 @@ class Capacity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Capacity) -> dict:
-    out: dict = {}
-    if "read_capacity_units" in value:
-        out["ReadCapacityUnits"] = (
-            "NaN"
-            if value["read_capacity_units"] != value["read_capacity_units"]
-            else "Infinity"
-            if value["read_capacity_units"] == float("inf")
-            else "-Infinity"
-            if value["read_capacity_units"] == float("-inf")
-            else value["read_capacity_units"]
-        )
-    if "write_capacity_units" in value:
-        out["WriteCapacityUnits"] = (
-            "NaN"
-            if value["write_capacity_units"] != value["write_capacity_units"]
-            else "Infinity"
-            if value["write_capacity_units"] == float("inf")
-            else "-Infinity"
-            if value["write_capacity_units"] == float("-inf")
-            else value["write_capacity_units"]
-        )
-    if "capacity_units" in value:
-        out["CapacityUnits"] = (
-            "NaN"
-            if value["capacity_units"] != value["capacity_units"]
-            else "Infinity"
-            if value["capacity_units"] == float("inf")
-            else "-Infinity"
-            if value["capacity_units"] == float("-inf")
-            else value["capacity_units"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Capacity:
     out: Capacity = {}  # type: ignore[typeddict-item]
     if data.get("ReadCapacityUnits") is not None:

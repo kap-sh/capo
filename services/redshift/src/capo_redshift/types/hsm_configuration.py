@@ -25,33 +25,6 @@ class HsmConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: HsmConfiguration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "hsm_configuration_identifier" in value:
-        pairs.append(
-            (
-                f"{key_prefix}HsmConfigurationIdentifier",
-                str(value["hsm_configuration_identifier"]),
-            )
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "hsm_ip_address" in value:
-        pairs.append((f"{key_prefix}HsmIpAddress", str(value["hsm_ip_address"])))
-    if "hsm_partition_name" in value:
-        pairs.append(
-            (f"{key_prefix}HsmPartitionName", str(value["hsm_partition_name"]))
-        )
-    if "tags" in value:
-        import capo_redshift.types.tag_list
-
-        capo_redshift.types.tag_list.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-
-
 def deserialize_query(el: Element) -> HsmConfiguration:
     out: HsmConfiguration = {}  # type: ignore[typeddict-item]
     child_hsm_configuration_identifier = el.find("HsmConfigurationIdentifier")

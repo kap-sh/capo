@@ -21,16 +21,3 @@ def serialize_json(value: SendCisSessionHealthRequest) -> dict:
     out["scanJobId"] = value["scan_job_id"]
     out["sessionToken"] = value["session_token"]
     return out
-
-
-def deserialize_json(data: dict) -> SendCisSessionHealthRequest:
-    out: SendCisSessionHealthRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scanJobId") is not None:
-        out["scan_job_id"] = data["scanJobId"]
-    else:
-        out["scan_job_id"] = ""
-    if data.get("sessionToken") is not None:
-        out["session_token"] = data["sessionToken"]
-    else:
-        out["session_token"] = ""
-    return out

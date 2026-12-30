@@ -35,26 +35,3 @@ def serialize_json(value: CreateDataSetRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateDataSetRequest:
-    out: CreateDataSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssetType") is not None:
-        out["asset_type"] = data["AssetType"]
-    else:
-        out["asset_type"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    else:
-        out["description"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Tags") is not None:
-        import capo_dataexchange.types.map_of__string
-
-        out["tags"] = capo_dataexchange.types.map_of__string.deserialize_json(
-            data["Tags"]
-        )
-    return out

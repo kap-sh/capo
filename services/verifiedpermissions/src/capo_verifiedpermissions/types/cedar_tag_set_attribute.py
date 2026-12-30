@@ -22,21 +22,6 @@ def serialize_aws_json_1_0(value: CedarTagSetAttribute) -> list:
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> CedarTagSetAttribute:
-    import capo_verifiedpermissions.types.cedar_tag_value
-
-    out: CedarTagSetAttribute = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_verifiedpermissions.types.cedar_tag_value.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CedarTagSetAttribute) -> list[Any]:
     import capo_verifiedpermissions.types.cedar_tag_value
 

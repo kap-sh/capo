@@ -28,35 +28,6 @@ class MlflowAppSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MlflowAppSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_sagemaker.types.mlflow_app_status
-
-        out["Status"] = capo_sagemaker.types.mlflow_app_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "mlflow_version" in value:
-        out["MlflowVersion"] = value["mlflow_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MlflowAppSummary:
     out: MlflowAppSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -17,15 +17,6 @@ class PendingAggregationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PendingAggregationRequest) -> dict:
-    out: dict = {}
-    if "requester_account_id" in value:
-        out["RequesterAccountId"] = value["requester_account_id"]
-    if "requester_aws_region" in value:
-        out["RequesterAwsRegion"] = value["requester_aws_region"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PendingAggregationRequest:
     out: PendingAggregationRequest = {}  # type: ignore[typeddict-item]
     if data.get("RequesterAccountId") is not None:

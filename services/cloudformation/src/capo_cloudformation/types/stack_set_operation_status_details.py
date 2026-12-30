@@ -31,36 +31,6 @@ class StackSetOperationStatusDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: StackSetOperationStatusDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "stages" in value:
-        import capo_cloudformation.types.stages
-
-        capo_cloudformation.types.stages.serialize_query(
-            value["stages"], pairs, f"{key_prefix}Stages"
-        )
-    if "total_accounts_count" in value:
-        pairs.append(
-            (f"{key_prefix}TotalAccountsCount", str(value["total_accounts_count"]))
-        )
-    if "total_stack_instances_count" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TotalStackInstancesCount",
-                str(value["total_stack_instances_count"]),
-            )
-        )
-    if "failed_stack_instances_count" in value:
-        pairs.append(
-            (
-                f"{key_prefix}FailedStackInstancesCount",
-                str(value["failed_stack_instances_count"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> StackSetOperationStatusDetails:
     out: StackSetOperationStatusDetails = {}  # type: ignore[typeddict-item]
     child_stages = el.find("Stages")

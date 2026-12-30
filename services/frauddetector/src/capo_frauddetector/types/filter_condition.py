@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: FilterCondition) -> dict:
     if "value" in value:
         out["value"] = value["value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> FilterCondition:
-    out: FilterCondition = {}  # type: ignore[typeddict-item]
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    return out

@@ -17,21 +17,6 @@ class ListSdiSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSdiSourcesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "sdi_sources" in value:
-        import capo_medialive.types.__list_of_sdi_source_summary
-
-        out["sdiSources"] = (
-            capo_medialive.types.__list_of_sdi_source_summary.serialize_json(
-                value["sdi_sources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListSdiSourcesResponse:
     out: ListSdiSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

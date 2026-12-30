@@ -36,20 +36,3 @@ def serialize_json(value: CanaryScheduleInput) -> dict:
             value["retry_config"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CanaryScheduleInput:
-    out: CanaryScheduleInput = {}  # type: ignore[typeddict-item]
-    if data.get("Expression") is not None:
-        out["expression"] = data["Expression"]
-    else:
-        out["expression"] = ""
-    if data.get("DurationInSeconds") is not None:
-        out["duration_in_seconds"] = data["DurationInSeconds"]
-    if data.get("RetryConfig") is not None:
-        import capo_synthetics.types.retry_config_input
-
-        out["retry_config"] = capo_synthetics.types.retry_config_input.deserialize_json(
-            data["RetryConfig"]
-        )
-    return out

@@ -43,55 +43,6 @@ class UserPoolDescriptionType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserPoolDescriptionType) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "lambda_config" in value:
-        import capo_cognito_identity_provider.types.lambda_config_type
-
-        out["LambdaConfig"] = (
-            capo_cognito_identity_provider.types.lambda_config_type.serialize_aws_json_1_1(
-                value["lambda_config"]
-            )
-        )
-    if "status" in value:
-        import capo_cognito_identity_provider.types.status_type
-
-        out["Status"] = (
-            capo_cognito_identity_provider.types.status_type.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "last_modified_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["LastModifiedDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["last_modified_date"]
-            )
-        )
-    if "creation_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["CreationDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["creation_date"]
-            )
-        )
-    if "replica_regions" in value:
-        import capo_cognito_identity_provider.types.replica_regions_type
-
-        out["ReplicaRegions"] = (
-            capo_cognito_identity_provider.types.replica_regions_type.serialize_aws_json_1_1(
-                value["replica_regions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UserPoolDescriptionType:
     out: UserPoolDescriptionType = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

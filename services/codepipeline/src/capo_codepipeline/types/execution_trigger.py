@@ -17,21 +17,6 @@ class ExecutionTrigger(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionTrigger) -> dict:
-    out: dict = {}
-    if "trigger_type" in value:
-        import capo_codepipeline.types.trigger_type
-
-        out["triggerType"] = (
-            capo_codepipeline.types.trigger_type.serialize_aws_json_1_1(
-                value["trigger_type"]
-            )
-        )
-    if "trigger_detail" in value:
-        out["triggerDetail"] = value["trigger_detail"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExecutionTrigger:
     out: ExecutionTrigger = {}  # type: ignore[typeddict-item]
     if data.get("triggerType") is not None:
@@ -48,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> ExecutionTrigger:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExecutionTrigger) -> dict:
-    out: dict = {}
-    if "trigger_type" in value:
-        import capo_codepipeline.types.trigger_type
-
-        out["triggerType"] = capo_codepipeline.types.trigger_type.serialize_cbor(
-            value["trigger_type"]
-        )
-    if "trigger_detail" in value:
-        out["triggerDetail"] = value["trigger_detail"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExecutionTrigger:
     out: ExecutionTrigger = {}  # type: ignore[typeddict-item]
     if data.get("triggerType") is not None:

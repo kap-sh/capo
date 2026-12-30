@@ -24,18 +24,3 @@ def serialize_json(input_to_serialize: MultiplexPacketIdentifiersMapping) -> dic
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> MultiplexPacketIdentifiersMapping:
-    out: MultiplexPacketIdentifiersMapping = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_medialive.types.multiplex_program_packet_identifiers_map
-
-        out[key] = (
-            capo_medialive.types.multiplex_program_packet_identifiers_map.deserialize_json(
-                value
-            )
-        )
-    return out

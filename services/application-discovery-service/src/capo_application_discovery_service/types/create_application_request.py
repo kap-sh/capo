@@ -32,16 +32,3 @@ def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
     if "wave" in value:
         out["wave"] = value["wave"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateApplicationRequest:
-    out: CreateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("wave") is not None:
-        out["wave"] = data["wave"]
-    return out

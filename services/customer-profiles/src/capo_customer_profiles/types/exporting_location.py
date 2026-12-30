@@ -16,19 +16,6 @@ class ExportingLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportingLocation) -> dict:
-    out: dict = {}
-    if "s3_exporting" in value:
-        import capo_customer_profiles.types.s3_exporting_location
-
-        out["S3Exporting"] = (
-            capo_customer_profiles.types.s3_exporting_location.serialize_json(
-                value["s3_exporting"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExportingLocation:
     out: ExportingLocation = {}  # type: ignore[typeddict-item]
     if data.get("S3Exporting") is not None:

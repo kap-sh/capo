@@ -58,69 +58,6 @@ class GetSigningProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSigningProfileResponse) -> dict:
-    out: dict = {}
-    if "profile_name" in value:
-        out["profileName"] = value["profile_name"]
-    if "profile_version" in value:
-        out["profileVersion"] = value["profile_version"]
-    if "profile_version_arn" in value:
-        out["profileVersionArn"] = value["profile_version_arn"]
-    if "revocation_record" in value:
-        import capo_signer.types.signing_profile_revocation_record
-
-        out["revocationRecord"] = (
-            capo_signer.types.signing_profile_revocation_record.serialize_json(
-                value["revocation_record"]
-            )
-        )
-    if "signing_material" in value:
-        import capo_signer.types.signing_material
-
-        out["signingMaterial"] = capo_signer.types.signing_material.serialize_json(
-            value["signing_material"]
-        )
-    if "platform_id" in value:
-        out["platformId"] = value["platform_id"]
-    if "platform_display_name" in value:
-        out["platformDisplayName"] = value["platform_display_name"]
-    if "signature_validity_period" in value:
-        import capo_signer.types.signature_validity_period
-
-        out["signatureValidityPeriod"] = (
-            capo_signer.types.signature_validity_period.serialize_json(
-                value["signature_validity_period"]
-            )
-        )
-    if "overrides" in value:
-        import capo_signer.types.signing_platform_overrides
-
-        out["overrides"] = capo_signer.types.signing_platform_overrides.serialize_json(
-            value["overrides"]
-        )
-    if "signing_parameters" in value:
-        import capo_signer.types.signing_parameters
-
-        out["signingParameters"] = capo_signer.types.signing_parameters.serialize_json(
-            value["signing_parameters"]
-        )
-    if "status" in value:
-        import capo_signer.types.signing_profile_status
-
-        out["status"] = capo_signer.types.signing_profile_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "tags" in value:
-        import capo_signer.types.tag_map
-
-        out["tags"] = capo_signer.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetSigningProfileResponse:
     out: GetSigningProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileName") is not None:

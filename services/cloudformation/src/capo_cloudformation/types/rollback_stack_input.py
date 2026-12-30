@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.client_request_token
     import capo_cloudformation.types.deployment_config
@@ -59,31 +57,3 @@ def serialize_query(
         capo_cloudformation.types.deployment_config.serialize_query(
             value["deployment_config"], pairs, f"{key_prefix}DeploymentConfig"
         )
-
-
-def deserialize_query(el: Element) -> RollbackStackInput:
-    out: RollbackStackInput = {}  # type: ignore[typeddict-item]
-    child_stack_name = el.find("StackName")
-    if child_stack_name is not None:
-        out["stack_name"] = str(child_stack_name.text or "")
-    child_role_arn = el.find("RoleARN")
-    if child_role_arn is not None:
-        out["role_arn"] = str(child_role_arn.text or "")
-    child_client_request_token = el.find("ClientRequestToken")
-    if child_client_request_token is not None:
-        out["client_request_token"] = str(child_client_request_token.text or "")
-    child_retain_except_on_create = el.find("RetainExceptOnCreate")
-    if child_retain_except_on_create is not None:
-        out["retain_except_on_create"] = (
-            child_retain_except_on_create.text or ""
-        ).lower() == "true"
-    child_deployment_config = el.find("DeploymentConfig")
-    if child_deployment_config is not None:
-        import capo_cloudformation.types.deployment_config
-
-        out["deployment_config"] = (
-            capo_cloudformation.types.deployment_config.deserialize_query(
-                child_deployment_config
-            )
-        )
-    return out

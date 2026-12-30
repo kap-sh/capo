@@ -22,18 +22,3 @@ def serialize_json(value: RealTimeContactAnalysisSegmentTypes) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> RealTimeContactAnalysisSegmentTypes:
-    import capo_connect.types.real_time_contact_analysis_segment_type
-
-    out: RealTimeContactAnalysisSegmentTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.real_time_contact_analysis_segment_type.deserialize_json(
-                item
-            )
-        )
-    return out

@@ -46,53 +46,6 @@ class Vlan(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Vlan) -> dict:
-    out: dict = {}
-    if "vlan_id" in value:
-        out["vlanId"] = value["vlan_id"]
-    if "cidr" in value:
-        out["cidr"] = value["cidr"]
-    if "availability_zone" in value:
-        out["availabilityZone"] = value["availability_zone"]
-    if "function_name" in value:
-        out["functionName"] = value["function_name"]
-    if "subnet_id" in value:
-        out["subnetId"] = value["subnet_id"]
-    if "created_at" in value:
-        import capo_evs.types._prelude.timestamp
-
-        out["createdAt"] = capo_evs.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "modified_at" in value:
-        import capo_evs.types._prelude.timestamp
-
-        out["modifiedAt"] = capo_evs.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["modified_at"]
-        )
-    if "vlan_state" in value:
-        import capo_evs.types.vlan_state
-
-        out["vlanState"] = capo_evs.types.vlan_state.serialize_aws_json_1_0(
-            value["vlan_state"]
-        )
-    if "state_details" in value:
-        out["stateDetails"] = value["state_details"]
-    if "eip_associations" in value:
-        import capo_evs.types.eip_association_list
-
-        out["eipAssociations"] = (
-            capo_evs.types.eip_association_list.serialize_aws_json_1_0(
-                value["eip_associations"]
-            )
-        )
-    if "is_public" in value:
-        out["isPublic"] = value["is_public"]
-    if "network_acl_id" in value:
-        out["networkAclId"] = value["network_acl_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Vlan:
     out: Vlan = {}  # type: ignore[typeddict-item]
     if data.get("vlanId") is not None:

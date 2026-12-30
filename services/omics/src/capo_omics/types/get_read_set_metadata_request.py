@@ -20,16 +20,3 @@ class GetReadSetMetadataRequest(TypedDict, closed=True):
 def serialize_json(value: GetReadSetMetadataRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetReadSetMetadataRequest:
-    out: GetReadSetMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("sequenceStoreId") is not None:
-        out["sequence_store_id"] = data["sequenceStoreId"]
-    else:
-        out["sequence_store_id"] = ""
-    return out

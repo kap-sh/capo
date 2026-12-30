@@ -16,14 +16,3 @@ def serialize_json(value: DryRunRouteTypeList) -> list:
     for item in value:
         out.append(capo_networkmanager.types.route_type.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> DryRunRouteTypeList:
-    import capo_networkmanager.types.route_type
-
-    out: DryRunRouteTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_networkmanager.types.route_type.deserialize_json(item))
-    return out

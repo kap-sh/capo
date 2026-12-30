@@ -19,7 +19,3 @@ def serialize_json(value: DoubleList) -> list:
         )
         for item in value
     ]
-
-
-def deserialize_json(data: list) -> DoubleList:
-    return [float(item) for item in data if item is not None]

@@ -26,15 +26,6 @@ def serialize_json(value: SlaFilter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SlaFilter:
-    out: SlaFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    return out
-
-
 def redact_sensitive(value: SlaFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

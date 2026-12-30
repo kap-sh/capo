@@ -9,15 +9,6 @@ KeyValuePairList: TypeAlias = list["capo_macie2.types.key_value_pair.KeyValuePai
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyValuePairList) -> list:
-    import capo_macie2.types.key_value_pair
-
-    out: list = []
-    for item in value:
-        out.append(capo_macie2.types.key_value_pair.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> KeyValuePairList:
     import capo_macie2.types.key_value_pair
 

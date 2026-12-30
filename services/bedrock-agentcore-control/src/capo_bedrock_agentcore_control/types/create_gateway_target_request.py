@@ -104,63 +104,6 @@ def serialize_json(value: CreateGatewayTargetRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateGatewayTargetRequest:
-    out: CreateGatewayTargetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayIdentifier") is not None:
-        out["gateway_identifier"] = data["gatewayIdentifier"]
-    else:
-        out["gateway_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("targetConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.target_configuration
-
-        out["target_configuration"] = (
-            capo_bedrock_agentcore_control.types.target_configuration.deserialize_json(
-                data["targetConfiguration"]
-            )
-        )
-    else:
-        out["target_configuration"] = {"$unknown": {"name": ""}}
-    if data.get("credentialProviderConfigurations") is not None:
-        import capo_bedrock_agentcore_control.types.credential_provider_configurations
-
-        out["credential_provider_configurations"] = (
-            capo_bedrock_agentcore_control.types.credential_provider_configurations.deserialize_json(
-                data["credentialProviderConfigurations"]
-            )
-        )
-    if data.get("metadataConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.metadata_configuration
-
-        out["metadata_configuration"] = (
-            capo_bedrock_agentcore_control.types.metadata_configuration.deserialize_json(
-                data["metadataConfiguration"]
-            )
-        )
-    if data.get("privateEndpoint") is not None:
-        import capo_bedrock_agentcore_control.types.private_endpoint
-
-        out["private_endpoint"] = (
-            capo_bedrock_agentcore_control.types.private_endpoint.deserialize_json(
-                data["privateEndpoint"]
-            )
-        )
-    if data.get("certificateConfigurations") is not None:
-        import capo_bedrock_agentcore_control.types.certificate_configuration_list
-
-        out["certificate_configurations"] = (
-            capo_bedrock_agentcore_control.types.certificate_configuration_list.deserialize_json(
-                data["certificateConfigurations"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateGatewayTargetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

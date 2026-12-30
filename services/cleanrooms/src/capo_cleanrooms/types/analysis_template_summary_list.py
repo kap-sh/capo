@@ -11,15 +11,6 @@ AnalysisTemplateSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisTemplateSummaryList) -> list:
-    import capo_cleanrooms.types.analysis_template_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_cleanrooms.types.analysis_template_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AnalysisTemplateSummaryList:
     import capo_cleanrooms.types.analysis_template_summary
 

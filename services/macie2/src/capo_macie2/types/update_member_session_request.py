@@ -24,16 +24,3 @@ def serialize_json(value: UpdateMemberSessionRequest) -> dict:
 
         out["status"] = capo_macie2.types.macie_status.serialize_json(value["status"])
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMemberSessionRequest:
-    out: UpdateMemberSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("status") is not None:
-        import capo_macie2.types.macie_status
-
-        out["status"] = capo_macie2.types.macie_status.deserialize_json(data["status"])
-    return out

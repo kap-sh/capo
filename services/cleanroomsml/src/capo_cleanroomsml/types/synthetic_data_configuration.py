@@ -23,26 +23,6 @@ class SyntheticDataConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyntheticDataConfiguration) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml.types.ml_synthetic_data_parameters
-
-    out["syntheticDataParameters"] = (
-        capo_cleanroomsml.types.ml_synthetic_data_parameters.serialize_json(
-            value["synthetic_data_parameters"]
-        )
-    )
-    if "synthetic_data_evaluation_scores" in value:
-        import capo_cleanroomsml.types.synthetic_data_evaluation_scores
-
-        out["syntheticDataEvaluationScores"] = (
-            capo_cleanroomsml.types.synthetic_data_evaluation_scores.serialize_json(
-                value["synthetic_data_evaluation_scores"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SyntheticDataConfiguration:
     out: SyntheticDataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("syntheticDataParameters") is not None:

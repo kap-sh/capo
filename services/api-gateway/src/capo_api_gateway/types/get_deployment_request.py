@@ -22,22 +22,3 @@ class GetDeploymentRequest(TypedDict, closed=True):
 def serialize_json(value: GetDeploymentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDeploymentRequest:
-    out: GetDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("restApiId") is not None:
-        out["rest_api_id"] = data["restApiId"]
-    else:
-        out["rest_api_id"] = ""
-    if data.get("deploymentId") is not None:
-        out["deployment_id"] = data["deploymentId"]
-    else:
-        out["deployment_id"] = ""
-    if data.get("embed") is not None:
-        import capo_api_gateway.types.list_of_string
-
-        out["embed"] = capo_api_gateway.types.list_of_string.deserialize_json(
-            data["embed"]
-        )
-    return out

@@ -40,24 +40,3 @@ def serialize_json(value: SearchResourcesCriteria) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SearchResourcesCriteria:
-    out: SearchResourcesCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("simpleCriterion") is not None:
-        import capo_macie2.types.search_resources_simple_criterion
-
-        out["simple_criterion"] = (
-            capo_macie2.types.search_resources_simple_criterion.deserialize_json(
-                data["simpleCriterion"]
-            )
-        )
-    if data.get("tagCriterion") is not None:
-        import capo_macie2.types.search_resources_tag_criterion
-
-        out["tag_criterion"] = (
-            capo_macie2.types.search_resources_tag_criterion.deserialize_json(
-                data["tagCriterion"]
-            )
-        )
-    return out

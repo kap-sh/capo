@@ -19,25 +19,6 @@ class BuyerAgreementApprovalPlanGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BuyerAgreementApprovalPlanGroup) -> dict:
-    out: dict = {}
-    import capo_marketplace_agreement.types.buyer_agreement_approval_criteria
-
-    out["approvalCriteria"] = (
-        capo_marketplace_agreement.types.buyer_agreement_approval_criteria.serialize_aws_json_1_0(
-            value["approval_criteria"]
-        )
-    )
-    import capo_marketplace_agreement.types.buyer_approvers
-
-    out["approvers"] = (
-        capo_marketplace_agreement.types.buyer_approvers.serialize_aws_json_1_0(
-            value["approvers"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPlanGroup:
     out: BuyerAgreementApprovalPlanGroup = {}  # type: ignore[typeddict-item]
     if data.get("approvalCriteria") is not None:
@@ -66,23 +47,6 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPlanGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BuyerAgreementApprovalPlanGroup) -> dict:
-    out: dict = {}
-    import capo_marketplace_agreement.types.buyer_agreement_approval_criteria
-
-    out["approvalCriteria"] = (
-        capo_marketplace_agreement.types.buyer_agreement_approval_criteria.serialize_cbor(
-            value["approval_criteria"]
-        )
-    )
-    import capo_marketplace_agreement.types.buyer_approvers
-
-    out["approvers"] = capo_marketplace_agreement.types.buyer_approvers.serialize_cbor(
-        value["approvers"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BuyerAgreementApprovalPlanGroup:
     out: BuyerAgreementApprovalPlanGroup = {}  # type: ignore[typeddict-item]
     if data.get("approvalCriteria") is not None:

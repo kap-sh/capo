@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: StartSessionRequest) -> dict:
     if "resource_identifier" in value:
         out["ResourceIdentifier"] = value["resource_identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartSessionRequest:
-    out: StartSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceIdentifier") is not None:
-        out["resource_identifier"] = data["ResourceIdentifier"]
-    return out

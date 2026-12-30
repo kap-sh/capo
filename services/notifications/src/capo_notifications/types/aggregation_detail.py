@@ -16,19 +16,6 @@ class AggregationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationDetail) -> dict:
-    out: dict = {}
-    if "summarization_dimensions" in value:
-        import capo_notifications.types.summarization_dimension_details
-
-        out["summarizationDimensions"] = (
-            capo_notifications.types.summarization_dimension_details.serialize_json(
-                value["summarization_dimensions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AggregationDetail:
     out: AggregationDetail = {}  # type: ignore[typeddict-item]
     if data.get("summarizationDimensions") is not None:

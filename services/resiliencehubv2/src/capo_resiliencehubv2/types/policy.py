@@ -56,69 +56,6 @@ class Policy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Policy) -> dict:
-    out: dict = {}
-    out["policyArn"] = value["policy_arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "availability_slo" in value:
-        import capo_resiliencehubv2.types.availability_slo
-
-        out["availabilitySlo"] = (
-            capo_resiliencehubv2.types.availability_slo.serialize_json(
-                value["availability_slo"]
-            )
-        )
-    if "multi_az" in value:
-        import capo_resiliencehubv2.types.multi_az_targets
-
-        out["multiAz"] = capo_resiliencehubv2.types.multi_az_targets.serialize_json(
-            value["multi_az"]
-        )
-    if "multi_region" in value:
-        import capo_resiliencehubv2.types.multi_region_targets
-
-        out["multiRegion"] = (
-            capo_resiliencehubv2.types.multi_region_targets.serialize_json(
-                value["multi_region"]
-            )
-        )
-    if "data_recovery" in value:
-        import capo_resiliencehubv2.types.data_recovery_targets
-
-        out["dataRecovery"] = (
-            capo_resiliencehubv2.types.data_recovery_targets.serialize_json(
-                value["data_recovery"]
-            )
-        )
-    if "sharing_enabled" in value:
-        out["sharingEnabled"] = value["sharing_enabled"]
-    if "organization_id" in value:
-        out["organizationId"] = value["organization_id"]
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    if "tags" in value:
-        import capo_resiliencehubv2.types.tag_map
-
-        out["tags"] = capo_resiliencehubv2.types.tag_map.serialize_json(value["tags"])
-    if "associated_service_count" in value:
-        out["associatedServiceCount"] = value["associated_service_count"]
-    if "created_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["createdAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["updatedAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Policy:
     out: Policy = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:

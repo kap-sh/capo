@@ -19,9 +19,5 @@ TaskRunStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskRunStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TaskRunStatus:
     return cast(TaskRunStatus, data)

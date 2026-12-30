@@ -23,17 +23,6 @@ class OpportunitySearchTeamMember(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunitySearchTeamMember) -> dict:
-    out: dict = {}
-    if "first_name" in value:
-        out["FirstName"] = value["first_name"]
-    if "last_name" in value:
-        out["LastName"] = value["last_name"]
-    if "business_title" in value:
-        out["BusinessTitle"] = value["business_title"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchTeamMember:
     out: OpportunitySearchTeamMember = {}  # type: ignore[typeddict-item]
     if data.get("FirstName") is not None:

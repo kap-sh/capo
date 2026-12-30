@@ -11,19 +11,6 @@ PendingCreateStandbyWorkspacesRequestList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PendingCreateStandbyWorkspacesRequestList) -> list:
-    import capo_workspaces.types.pending_create_standby_workspaces_request
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_workspaces.types.pending_create_standby_workspaces_request.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> PendingCreateStandbyWorkspacesRequestList:
     import capo_workspaces.types.pending_create_standby_workspaces_request
 
@@ -40,19 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> PendingCreateStandbyWorkspacesReques
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PendingCreateStandbyWorkspacesRequestList) -> list:
-    import capo_workspaces.types.pending_create_standby_workspaces_request
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_workspaces.types.pending_create_standby_workspaces_request.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> PendingCreateStandbyWorkspacesRequestList:
     import capo_workspaces.types.pending_create_standby_workspaces_request
 

@@ -23,13 +23,6 @@ def serialize_json(value: UpdatedDescriptorData) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatedDescriptorData:
-    out: UpdatedDescriptorData = {}  # type: ignore[typeddict-item]
-    if data.get("optionalValue") is not None:
-        out["optional_value"] = data["optionalValue"]
-    return out
-
-
 def redact_sensitive(value: UpdatedDescriptorData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optional_value" in value:

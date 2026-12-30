@@ -31,38 +31,6 @@ class DescribeGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeGroupResponse) -> dict:
-    out: dict = {}
-    if "group_id" in value:
-        out["GroupId"] = value["group_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "email" in value:
-        out["Email"] = value["email"]
-    if "state" in value:
-        import capo_workmail.types.entity_state
-
-        out["State"] = capo_workmail.types.entity_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "enabled_date" in value:
-        import capo_workmail.types.timestamp
-
-        out["EnabledDate"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["enabled_date"]
-        )
-    if "disabled_date" in value:
-        import capo_workmail.types.timestamp
-
-        out["DisabledDate"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["disabled_date"]
-        )
-    out["HiddenFromGlobalAddressList"] = value.get(
-        "hidden_from_global_address_list", False
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeGroupResponse:
     out: DescribeGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("GroupId") is not None:

@@ -61,55 +61,6 @@ class Transcript(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Transcript) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "participant_id" in value:
-        out["ParticipantId"] = value["participant_id"]
-    if "participant_role" in value:
-        out["ParticipantRole"] = value["participant_role"]
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "begin_offset_millis" in value:
-        out["BeginOffsetMillis"] = value["begin_offset_millis"]
-    if "end_offset_millis" in value:
-        out["EndOffsetMillis"] = value["end_offset_millis"]
-    if "sentiment" in value:
-        import capo_connect_contact_lens.types.sentiment_value
-
-        out["Sentiment"] = (
-            capo_connect_contact_lens.types.sentiment_value.serialize_json(
-                value["sentiment"]
-            )
-        )
-    if "issues_detected" in value:
-        import capo_connect_contact_lens.types.issues_detected
-
-        out["IssuesDetected"] = (
-            capo_connect_contact_lens.types.issues_detected.serialize_json(
-                value["issues_detected"]
-            )
-        )
-    if "language_code" in value:
-        out["LanguageCode"] = value["language_code"]
-    if "interaction_stage" in value:
-        import capo_connect_contact_lens.types.interaction_stage
-
-        out["InteractionStage"] = (
-            capo_connect_contact_lens.types.interaction_stage.serialize_json(
-                value["interaction_stage"]
-            )
-        )
-    if "input_type" in value:
-        import capo_connect_contact_lens.types.input_type
-
-        out["InputType"] = capo_connect_contact_lens.types.input_type.serialize_json(
-            value["input_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Transcript:
     out: Transcript = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

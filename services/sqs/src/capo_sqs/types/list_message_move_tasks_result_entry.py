@@ -37,31 +37,6 @@ class ListMessageMoveTasksResultEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListMessageMoveTasksResultEntry) -> dict:
-    out: dict = {}
-    if "task_handle" in value:
-        out["TaskHandle"] = value["task_handle"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "source_arn" in value:
-        out["SourceArn"] = value["source_arn"]
-    if "destination_arn" in value:
-        out["DestinationArn"] = value["destination_arn"]
-    if "max_number_of_messages_per_second" in value:
-        out["MaxNumberOfMessagesPerSecond"] = value["max_number_of_messages_per_second"]
-    out["ApproximateNumberOfMessagesMoved"] = value.get(
-        "approximate_number_of_messages_moved", 0
-    )
-    if "approximate_number_of_messages_to_move" in value:
-        out["ApproximateNumberOfMessagesToMove"] = value[
-            "approximate_number_of_messages_to_move"
-        ]
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    out["StartedTimestamp"] = value.get("started_timestamp", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListMessageMoveTasksResultEntry:
     out: ListMessageMoveTasksResultEntry = {}  # type: ignore[typeddict-item]
     if data.get("TaskHandle") is not None:

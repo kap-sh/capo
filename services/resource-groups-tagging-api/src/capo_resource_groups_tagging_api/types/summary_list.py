@@ -9,17 +9,6 @@ SummaryList: TypeAlias = list["capo_resource_groups_tagging_api.types.summary.Su
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SummaryList) -> list:
-    import capo_resource_groups_tagging_api.types.summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_resource_groups_tagging_api.types.summary.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SummaryList:
     import capo_resource_groups_tagging_api.types.summary
 
@@ -36,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> SummaryList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SummaryList) -> list:
-    import capo_resource_groups_tagging_api.types.summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_resource_groups_tagging_api.types.summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> SummaryList:
     import capo_resource_groups_tagging_api.types.summary
 

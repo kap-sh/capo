@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.auto_update
     import capo_cloudformation.types.logging_config
@@ -86,52 +84,3 @@ def serialize_query(
         )
     if "major_version" in value:
         pairs.append((f"{key_prefix}MajorVersion", str(value["major_version"])))
-
-
-def deserialize_query(el: Element) -> ActivateTypeInput:
-    out: ActivateTypeInput = {}  # type: ignore[typeddict-item]
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_cloudformation.types.third_party_type
-
-        out["type"] = capo_cloudformation.types.third_party_type.deserialize_query(
-            child_type
-        )
-    child_public_type_arn = el.find("PublicTypeArn")
-    if child_public_type_arn is not None:
-        out["public_type_arn"] = str(child_public_type_arn.text or "")
-    child_publisher_id = el.find("PublisherId")
-    if child_publisher_id is not None:
-        out["publisher_id"] = str(child_publisher_id.text or "")
-    child_type_name = el.find("TypeName")
-    if child_type_name is not None:
-        out["type_name"] = str(child_type_name.text or "")
-    child_type_name_alias = el.find("TypeNameAlias")
-    if child_type_name_alias is not None:
-        out["type_name_alias"] = str(child_type_name_alias.text or "")
-    child_auto_update = el.find("AutoUpdate")
-    if child_auto_update is not None:
-        out["auto_update"] = (child_auto_update.text or "").lower() == "true"
-    child_logging_config = el.find("LoggingConfig")
-    if child_logging_config is not None:
-        import capo_cloudformation.types.logging_config
-
-        out["logging_config"] = (
-            capo_cloudformation.types.logging_config.deserialize_query(
-                child_logging_config
-            )
-        )
-    child_execution_role_arn = el.find("ExecutionRoleArn")
-    if child_execution_role_arn is not None:
-        out["execution_role_arn"] = str(child_execution_role_arn.text or "")
-    child_version_bump = el.find("VersionBump")
-    if child_version_bump is not None:
-        import capo_cloudformation.types.version_bump
-
-        out["version_bump"] = capo_cloudformation.types.version_bump.deserialize_query(
-            child_version_bump
-        )
-    child_major_version = el.find("MajorVersion")
-    if child_major_version is not None:
-        out["major_version"] = int(child_major_version.text or "")
-    return out

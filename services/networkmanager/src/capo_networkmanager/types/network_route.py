@@ -39,42 +39,6 @@ class NetworkRoute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkRoute) -> dict:
-    out: dict = {}
-    if "destination_cidr_block" in value:
-        out["DestinationCidrBlock"] = value["destination_cidr_block"]
-    if "destinations" in value:
-        import capo_networkmanager.types.network_route_destination_list
-
-        out["Destinations"] = (
-            capo_networkmanager.types.network_route_destination_list.serialize_json(
-                value["destinations"]
-            )
-        )
-    if "prefix_list_id" in value:
-        out["PrefixListId"] = value["prefix_list_id"]
-    if "state" in value:
-        import capo_networkmanager.types.route_state
-
-        out["State"] = capo_networkmanager.types.route_state.serialize_json(
-            value["state"]
-        )
-    if "type" in value:
-        import capo_networkmanager.types.route_type
-
-        out["Type"] = capo_networkmanager.types.route_type.serialize_json(value["type"])
-    out["IsOverlappingRoute"] = value.get("is_overlapping_route", False)
-    if "dry_run_change_state" in value:
-        import capo_networkmanager.types.dry_run_change_state
-
-        out["DryRunChangeState"] = (
-            capo_networkmanager.types.dry_run_change_state.serialize_json(
-                value["dry_run_change_state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkRoute:
     out: NetworkRoute = {}  # type: ignore[typeddict-item]
     if data.get("DestinationCidrBlock") is not None:

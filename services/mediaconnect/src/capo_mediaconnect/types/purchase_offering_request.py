@@ -20,16 +20,3 @@ def serialize_json(value: PurchaseOfferingRequest) -> dict:
     if "start" in value:
         out["start"] = value["start"]
     return out
-
-
-def deserialize_json(data: dict) -> PurchaseOfferingRequest:
-    out: PurchaseOfferingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OfferingArn") is not None:
-        out["offering_arn"] = data["OfferingArn"]
-    else:
-        out["offering_arn"] = ""
-    if data.get("reservationName") is not None:
-        out["reservation_name"] = data["reservationName"]
-    if data.get("start") is not None:
-        out["start"] = data["start"]
-    return out

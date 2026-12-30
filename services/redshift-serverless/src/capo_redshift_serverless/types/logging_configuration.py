@@ -68,32 +68,3 @@ def serialize_aws_json_1_1(value: LoggingConfiguration) -> dict:
     if "s3_table_granularity" in value:
         out["s3TableGranularity"] = value["s3_table_granularity"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> LoggingConfiguration:
-    out: LoggingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("logExports") is not None:
-        import capo_redshift_serverless.types.log_export_list
-
-        out["log_exports"] = (
-            capo_redshift_serverless.types.log_export_list.deserialize_aws_json_1_1(
-                data["logExports"]
-            )
-        )
-    if data.get("logDestinationType") is not None:
-        out["log_destination_type"] = data["logDestinationType"]
-    if data.get("s3TableAction") is not None:
-        out["s3_table_action"] = data["s3TableAction"]
-    if data.get("s3TableNames") is not None:
-        import capo_redshift_serverless.types.s3_table_name_list
-
-        out["s3_table_names"] = (
-            capo_redshift_serverless.types.s3_table_name_list.deserialize_aws_json_1_1(
-                data["s3TableNames"]
-            )
-        )
-    if data.get("s3TableKmsKeyId") is not None:
-        out["s3_table_kms_key_id"] = data["s3TableKmsKeyId"]
-    if data.get("s3TableGranularity") is not None:
-        out["s3_table_granularity"] = data["s3TableGranularity"]
-    return out

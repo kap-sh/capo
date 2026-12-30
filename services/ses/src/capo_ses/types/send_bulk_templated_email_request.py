@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.address
     import capo_ses.types.address_list
@@ -85,63 +83,3 @@ def serialize_query(
     capo_ses.types.bulk_email_destination_list.serialize_query(
         value["destinations"], pairs, f"{key_prefix}Destinations"
     )
-
-
-def deserialize_query(el: Element) -> SendBulkTemplatedEmailRequest:
-    out: SendBulkTemplatedEmailRequest = {}  # type: ignore[typeddict-item]
-    child_source = el.find("Source")
-    if child_source is not None:
-        out["source"] = str(child_source.text or "")
-    else:
-        out["source"] = ""
-    child_source_arn = el.find("SourceArn")
-    if child_source_arn is not None:
-        out["source_arn"] = str(child_source_arn.text or "")
-    child_reply_to_addresses = el.find("ReplyToAddresses")
-    if child_reply_to_addresses is not None:
-        import capo_ses.types.address_list
-
-        out["reply_to_addresses"] = capo_ses.types.address_list.deserialize_query(
-            child_reply_to_addresses
-        )
-    child_return_path = el.find("ReturnPath")
-    if child_return_path is not None:
-        out["return_path"] = str(child_return_path.text or "")
-    child_return_path_arn = el.find("ReturnPathArn")
-    if child_return_path_arn is not None:
-        out["return_path_arn"] = str(child_return_path_arn.text or "")
-    child_configuration_set_name = el.find("ConfigurationSetName")
-    if child_configuration_set_name is not None:
-        out["configuration_set_name"] = str(child_configuration_set_name.text or "")
-    child_default_tags = el.find("DefaultTags")
-    if child_default_tags is not None:
-        import capo_ses.types.message_tag_list
-
-        out["default_tags"] = capo_ses.types.message_tag_list.deserialize_query(
-            child_default_tags
-        )
-    child_template = el.find("Template")
-    if child_template is not None:
-        out["template"] = str(child_template.text or "")
-    else:
-        out["template"] = ""
-    child_template_arn = el.find("TemplateArn")
-    if child_template_arn is not None:
-        out["template_arn"] = str(child_template_arn.text or "")
-    child_default_template_data = el.find("DefaultTemplateData")
-    if child_default_template_data is not None:
-        out["default_template_data"] = str(child_default_template_data.text or "")
-    else:
-        out["default_template_data"] = ""
-    child_destinations = el.find("Destinations")
-    if child_destinations is not None:
-        import capo_ses.types.bulk_email_destination_list
-
-        out["destinations"] = (
-            capo_ses.types.bulk_email_destination_list.deserialize_query(
-                child_destinations
-            )
-        )
-    else:
-        out["destinations"] = []
-    return out

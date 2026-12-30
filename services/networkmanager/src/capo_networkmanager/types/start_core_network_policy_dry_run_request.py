@@ -25,18 +25,3 @@ def serialize_json(value: StartCoreNetworkPolicyDryRunRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartCoreNetworkPolicyDryRunRequest:
-    out: StartCoreNetworkPolicyDryRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CoreNetworkId") is not None:
-        out["core_network_id"] = data["CoreNetworkId"]
-    else:
-        out["core_network_id"] = ""
-    if data.get("PolicyVersionId") is not None:
-        out["policy_version_id"] = data["PolicyVersionId"]
-    else:
-        out["policy_version_id"] = 0
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

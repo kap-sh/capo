@@ -26,19 +26,6 @@ def serialize_aws_json_1_0(value: OpenIdConnectGroupConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> OpenIdConnectGroupConfiguration:
-    out: OpenIdConnectGroupConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("groupClaim") is not None:
-        out["group_claim"] = data["groupClaim"]
-    else:
-        out["group_claim"] = ""
-    if data.get("groupEntityType") is not None:
-        out["group_entity_type"] = data["groupEntityType"]
-    else:
-        out["group_entity_type"] = ""
-    return out
-
-
 def redact_sensitive(value: OpenIdConnectGroupConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "group_claim" in value:

@@ -22,20 +22,6 @@ class Capability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Capability) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["purpose"] = value["purpose"]
-    if "required" in value:
-        out["required"] = value["required"]
-    import capo_cloudextensions.types.capability_definition
-
-    out["definition"] = capo_cloudextensions.types.capability_definition.serialize_json(
-        value["definition"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Capability:
     out: Capability = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

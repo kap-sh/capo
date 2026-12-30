@@ -30,37 +30,6 @@ class UpdateBackupPlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBackupPlanOutput) -> dict:
-    out: dict = {}
-    if "backup_plan_id" in value:
-        out["BackupPlanId"] = value["backup_plan_id"]
-    if "backup_plan_arn" in value:
-        out["BackupPlanArn"] = value["backup_plan_arn"]
-    if "creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "version_id" in value:
-        out["VersionId"] = value["version_id"]
-    if "advanced_backup_settings" in value:
-        import capo_backup.types.advanced_backup_settings
-
-        out["AdvancedBackupSettings"] = (
-            capo_backup.types.advanced_backup_settings.serialize_json(
-                value["advanced_backup_settings"]
-            )
-        )
-    if "scan_settings" in value:
-        import capo_backup.types.scan_settings
-
-        out["ScanSettings"] = capo_backup.types.scan_settings.serialize_json(
-            value["scan_settings"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateBackupPlanOutput:
     out: UpdateBackupPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlanId") is not None:

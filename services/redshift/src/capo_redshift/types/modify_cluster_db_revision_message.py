@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.string
 
@@ -28,14 +26,3 @@ def serialize_query(
         )
     if "revision_target" in value:
         pairs.append((f"{key_prefix}RevisionTarget", str(value["revision_target"])))
-
-
-def deserialize_query(el: Element) -> ModifyClusterDbRevisionMessage:
-    out: ModifyClusterDbRevisionMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_revision_target = el.find("RevisionTarget")
-    if child_revision_target is not None:
-        out["revision_target"] = str(child_revision_target.text or "")
-    return out

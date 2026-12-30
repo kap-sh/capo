@@ -2,8 +2,6 @@
 
 from typing_extensions import TypedDict
 
-from capo_sts._protocol.xml import Element
-
 
 class GetCallerIdentityRequest(TypedDict, closed=True):
     pass
@@ -14,8 +12,3 @@ def serialize_query(
     value: GetCallerIdentityRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     pass
-
-
-def deserialize_query(el: Element) -> GetCallerIdentityRequest:
-    out: GetCallerIdentityRequest = {}  # type: ignore[typeddict-item]
-    return out

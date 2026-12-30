@@ -21,27 +21,6 @@ class ConfigurableEnvironmentAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurableEnvironmentAction) -> dict:
-    out: dict = {}
-    out["type"] = value["type"]
-    if "auth" in value:
-        import capo_datazone.types.configurable_action_type_authorization
-
-        out["auth"] = (
-            capo_datazone.types.configurable_action_type_authorization.serialize_json(
-                value["auth"]
-            )
-        )
-    import capo_datazone.types.configurable_action_parameter_list
-
-    out["parameters"] = (
-        capo_datazone.types.configurable_action_parameter_list.serialize_json(
-            value["parameters"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurableEnvironmentAction:
     out: ConfigurableEnvironmentAction = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

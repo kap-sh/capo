@@ -25,18 +25,6 @@ class UserSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserSummary) -> dict:
-    out: dict = {}
-    out["SID"] = value["sid"]
-    out["SAMAccountName"] = value["sam_account_name"]
-    if "given_name" in value:
-        out["GivenName"] = value["given_name"]
-    if "surname" in value:
-        out["Surname"] = value["surname"]
-    out["Enabled"] = value["enabled"]
-    return out
-
-
 def deserialize_json(data: dict) -> UserSummary:
     out: UserSummary = {}  # type: ignore[typeddict-item]
     if data.get("SID") is not None:

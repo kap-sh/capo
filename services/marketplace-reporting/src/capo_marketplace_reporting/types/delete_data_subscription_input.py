@@ -18,12 +18,3 @@ def serialize_json(value: DeleteDataSubscriptionInput) -> dict:
     out: dict = {}
     out["dataSubscriptionIdentifier"] = value["data_subscription_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDataSubscriptionInput:
-    out: DeleteDataSubscriptionInput = {}  # type: ignore[typeddict-item]
-    if data.get("dataSubscriptionIdentifier") is not None:
-        out["data_subscription_identifier"] = data["dataSubscriptionIdentifier"]
-    else:
-        out["data_subscription_identifier"] = ""
-    return out

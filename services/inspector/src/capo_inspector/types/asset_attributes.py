@@ -41,40 +41,6 @@ class AssetAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssetAttributes) -> dict:
-    out: dict = {}
-    out["schemaVersion"] = value.get("schema_version", 0)
-    if "agent_id" in value:
-        out["agentId"] = value["agent_id"]
-    if "auto_scaling_group" in value:
-        out["autoScalingGroup"] = value["auto_scaling_group"]
-    if "ami_id" in value:
-        out["amiId"] = value["ami_id"]
-    if "hostname" in value:
-        out["hostname"] = value["hostname"]
-    if "ipv4_addresses" in value:
-        import capo_inspector.types.ipv4_address_list
-
-        out["ipv4Addresses"] = (
-            capo_inspector.types.ipv4_address_list.serialize_aws_json_1_1(
-                value["ipv4_addresses"]
-            )
-        )
-    if "tags" in value:
-        import capo_inspector.types.tags
-
-        out["tags"] = capo_inspector.types.tags.serialize_aws_json_1_1(value["tags"])
-    if "network_interfaces" in value:
-        import capo_inspector.types.network_interfaces
-
-        out["networkInterfaces"] = (
-            capo_inspector.types.network_interfaces.serialize_aws_json_1_1(
-                value["network_interfaces"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssetAttributes:
     out: AssetAttributes = {}  # type: ignore[typeddict-item]
     if data.get("schemaVersion") is not None:

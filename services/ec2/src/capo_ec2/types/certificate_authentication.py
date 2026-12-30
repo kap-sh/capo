@@ -16,19 +16,6 @@ class CertificateAuthentication(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CertificateAuthentication, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "client_root_certificate_chain" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ClientRootCertificateChain",
-                str(value["client_root_certificate_chain"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CertificateAuthentication:
     out: CertificateAuthentication = {}  # type: ignore[typeddict-item]
     child_client_root_certificate_chain = el.find("clientRootCertificateChain")

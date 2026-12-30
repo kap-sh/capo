@@ -43,28 +43,3 @@ def serialize_json(value: UpdateSecurityRequest) -> dict:
             value["encryption_info"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSecurityRequest:
-    out: UpdateSecurityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientAuthentication") is not None:
-        import capo_kafka.types.client_authentication
-
-        out["client_authentication"] = (
-            capo_kafka.types.client_authentication.deserialize_json(
-                data["clientAuthentication"]
-            )
-        )
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("currentVersion") is not None:
-        out["current_version"] = data["currentVersion"]
-    if data.get("encryptionInfo") is not None:
-        import capo_kafka.types.encryption_info
-
-        out["encryption_info"] = capo_kafka.types.encryption_info.deserialize_json(
-            data["encryptionInfo"]
-        )
-    return out

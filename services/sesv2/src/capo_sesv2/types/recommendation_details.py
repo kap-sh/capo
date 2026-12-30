@@ -52,57 +52,6 @@ class RecommendationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationDetails) -> dict:
-    out: dict = {}
-    out["RecommendationId"] = value["recommendation_id"]
-    if "title" in value:
-        out["Title"] = value["title"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "type" in value:
-        import capo_sesv2.types.recommendation_type
-
-        out["Type"] = capo_sesv2.types.recommendation_type.serialize_json(value["type"])
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_sesv2.types.recommendation_status
-
-    out["Status"] = capo_sesv2.types.recommendation_status.serialize_json(
-        value["status"]
-    )
-    if "impact" in value:
-        import capo_sesv2.types.recommendation_impact
-
-        out["Impact"] = capo_sesv2.types.recommendation_impact.serialize_json(
-            value["impact"]
-        )
-    if "vital" in value:
-        import capo_sesv2.types.health_vital_name
-
-        out["Vital"] = capo_sesv2.types.health_vital_name.serialize_json(value["vital"])
-    if "success_condition" in value:
-        out["SuccessCondition"] = value["success_condition"]
-    if "created_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["CreatedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "last_updated_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["LastUpdatedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["last_updated_timestamp"]
-        )
-    if "action" in value:
-        import capo_sesv2.types.recommendation_action
-
-        out["Action"] = capo_sesv2.types.recommendation_action.serialize_json(
-            value["action"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationDetails:
     out: RecommendationDetails = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationId") is not None:

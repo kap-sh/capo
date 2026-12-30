@@ -14,16 +14,6 @@ class StopDurableExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopDurableExecutionResponse) -> dict:
-    out: dict = {}
-    import capo_lambda.types.execution_timestamp
-
-    out["StopTimestamp"] = capo_lambda.types.execution_timestamp.serialize_json(
-        value["stop_timestamp"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StopDurableExecutionResponse:
     out: StopDurableExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("StopTimestamp") is not None:

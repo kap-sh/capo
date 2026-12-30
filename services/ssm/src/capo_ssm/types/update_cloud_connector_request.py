@@ -43,24 +43,3 @@ def serialize_aws_json_1_1(value: UpdateCloudConnectorRequest) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateCloudConnectorRequest:
-    out: UpdateCloudConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CloudConnectorId") is not None:
-        out["cloud_connector_id"] = data["CloudConnectorId"]
-    else:
-        out["cloud_connector_id"] = ""
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("Configuration") is not None:
-        import capo_ssm.types.cloud_connector_configuration
-
-        out["configuration"] = (
-            capo_ssm.types.cloud_connector_configuration.deserialize_aws_json_1_1(
-                data["Configuration"]
-            )
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

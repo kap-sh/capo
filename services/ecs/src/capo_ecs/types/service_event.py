@@ -19,21 +19,6 @@ class ServiceEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceEvent) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "created_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["createdAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceEvent:
     out: ServiceEvent = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -43,28 +43,3 @@ def serialize_json(value: AttachDataSourceRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> AttachDataSourceRequest:
-    out: AttachDataSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("dataSourceArn") is not None:
-        out["data_source_arn"] = data["dataSourceArn"]
-    else:
-        out["data_source_arn"] = ""
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    if data.get("workspaceConfiguration") is not None:
-        import capo_opensearch.types.workspace_configuration_input
-
-        out["workspace_configuration"] = (
-            capo_opensearch.types.workspace_configuration_input.deserialize_json(
-                data["workspaceConfiguration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

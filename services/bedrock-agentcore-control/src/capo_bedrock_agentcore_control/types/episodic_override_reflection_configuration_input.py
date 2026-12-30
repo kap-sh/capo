@@ -61,43 +61,6 @@ def serialize_json(value: EpisodicOverrideReflectionConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EpisodicOverrideReflectionConfigurationInput:
-    out: EpisodicOverrideReflectionConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("appendToPrompt") is not None:
-        out["append_to_prompt"] = data["appendToPrompt"]
-    else:
-        out["append_to_prompt"] = ""
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    if data.get("namespaces") is not None:
-        import capo_bedrock_agentcore_control.types.namespaces_list
-
-        out["namespaces"] = (
-            capo_bedrock_agentcore_control.types.namespaces_list.deserialize_json(
-                data["namespaces"]
-            )
-        )
-    if data.get("namespaceTemplates") is not None:
-        import capo_bedrock_agentcore_control.types.namespaces_list
-
-        out["namespace_templates"] = (
-            capo_bedrock_agentcore_control.types.namespaces_list.deserialize_json(
-                data["namespaceTemplates"]
-            )
-        )
-    if data.get("memoryRecordSchema") is not None:
-        import capo_bedrock_agentcore_control.types.memory_record_schema
-
-        out["memory_record_schema"] = (
-            capo_bedrock_agentcore_control.types.memory_record_schema.deserialize_json(
-                data["memoryRecordSchema"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(
     value: EpisodicOverrideReflectionConfigurationInput,
 ) -> dict[str, Any]:

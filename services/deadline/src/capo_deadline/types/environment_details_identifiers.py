@@ -22,16 +22,3 @@ def serialize_json(value: EnvironmentDetailsIdentifiers) -> dict:
     out["jobId"] = value["job_id"]
     out["environmentId"] = value["environment_id"]
     return out
-
-
-def deserialize_json(data: dict) -> EnvironmentDetailsIdentifiers:
-    out: EnvironmentDetailsIdentifiers = {}  # type: ignore[typeddict-item]
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    return out

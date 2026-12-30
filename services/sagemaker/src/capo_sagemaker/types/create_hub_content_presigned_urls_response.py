@@ -19,21 +19,6 @@ class CreateHubContentPresignedUrlsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateHubContentPresignedUrlsResponse) -> dict:
-    out: dict = {}
-    if "authorized_url_configs" in value:
-        import capo_sagemaker.types.authorized_url_configs
-
-        out["AuthorizedUrlConfigs"] = (
-            capo_sagemaker.types.authorized_url_configs.serialize_aws_json_1_1(
-                value["authorized_url_configs"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateHubContentPresignedUrlsResponse:
     out: CreateHubContentPresignedUrlsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthorizedUrlConfigs") is not None:

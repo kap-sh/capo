@@ -21,20 +21,6 @@ class TagDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TagDescription, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "resource_arn" in value:
-        pairs.append((f"{key_prefix}ResourceArn", str(value["resource_arn"])))
-    if "tags" in value:
-        import capo_elastic_load_balancing_v2.types.tag_list
-
-        capo_elastic_load_balancing_v2.types.tag_list.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-
-
 def deserialize_query(el: Element) -> TagDescription:
     out: TagDescription = {}  # type: ignore[typeddict-item]
     child_resource_arn = el.find("ResourceArn")

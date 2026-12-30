@@ -13,7 +13,3 @@ DeliveryDestinationNames: TypeAlias = list[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: DeliveryDestinationNames) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_1(data: list) -> DeliveryDestinationNames:
-    return [item for item in data if item is not None]

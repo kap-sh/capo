@@ -17,19 +17,6 @@ class GetActiveNamesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetActiveNamesResult) -> dict:
-    out: dict = {}
-    if "active_names" in value:
-        import capo_lightsail.types.string_list
-
-        out["activeNames"] = capo_lightsail.types.string_list.serialize_aws_json_1_1(
-            value["active_names"]
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetActiveNamesResult:
     out: GetActiveNamesResult = {}  # type: ignore[typeddict-item]
     if data.get("activeNames") is not None:

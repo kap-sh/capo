@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: ValidateResourcePolicyRequest) -> dict:
         out["SecretId"] = value["secret_id"]
     out["ResourcePolicy"] = value["resource_policy"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ValidateResourcePolicyRequest:
-    out: ValidateResourcePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SecretId") is not None:
-        out["secret_id"] = data["SecretId"]
-    if data.get("ResourcePolicy") is not None:
-        out["resource_policy"] = data["ResourcePolicy"]
-    else:
-        out["resource_policy"] = ""
-    return out

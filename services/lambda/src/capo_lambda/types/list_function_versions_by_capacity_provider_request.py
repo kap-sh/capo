@@ -25,16 +25,3 @@ class ListFunctionVersionsByCapacityProviderRequest(TypedDict, closed=True):
 def serialize_json(value: ListFunctionVersionsByCapacityProviderRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListFunctionVersionsByCapacityProviderRequest:
-    out: ListFunctionVersionsByCapacityProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CapacityProviderName") is not None:
-        out["capacity_provider_name"] = data["CapacityProviderName"]
-    else:
-        out["capacity_provider_name"] = ""
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
-    return out

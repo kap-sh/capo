@@ -30,25 +30,6 @@ def serialize_aws_json_1_1(value: AssociateWorkspaceModelsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AssociateWorkspaceModelsRequest:
-    out: AssociateWorkspaceModelsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkspaceId") is not None:
-        out["workspace_id"] = data["WorkspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("ModelIds") is not None:
-        import capo_workspaces.types.workspace_model_id_list
-
-        out["model_ids"] = (
-            capo_workspaces.types.workspace_model_id_list.deserialize_aws_json_1_1(
-                data["ModelIds"]
-            )
-        )
-    else:
-        out["model_ids"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AssociateWorkspaceModelsRequest) -> dict:
     out: dict = {}
@@ -58,23 +39,4 @@ def serialize_cbor(value: AssociateWorkspaceModelsRequest) -> dict:
     out["ModelIds"] = capo_workspaces.types.workspace_model_id_list.serialize_cbor(
         value["model_ids"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> AssociateWorkspaceModelsRequest:
-    out: AssociateWorkspaceModelsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkspaceId") is not None:
-        out["workspace_id"] = data["WorkspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("ModelIds") is not None:
-        import capo_workspaces.types.workspace_model_id_list
-
-        out["model_ids"] = (
-            capo_workspaces.types.workspace_model_id_list.deserialize_cbor(
-                data["ModelIds"]
-            )
-        )
-    else:
-        out["model_ids"] = []
     return out

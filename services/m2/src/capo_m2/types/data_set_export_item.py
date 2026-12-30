@@ -26,20 +26,3 @@ def serialize_json(value: DataSetExportItem) -> dict:
         value["external_location"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> DataSetExportItem:
-    out: DataSetExportItem = {}  # type: ignore[typeddict-item]
-    if data.get("datasetName") is not None:
-        out["dataset_name"] = data["datasetName"]
-    else:
-        out["dataset_name"] = ""
-    if data.get("externalLocation") is not None:
-        import capo_m2.types.external_location
-
-        out["external_location"] = capo_m2.types.external_location.deserialize_json(
-            data["externalLocation"]
-        )
-    else:
-        out["external_location"] = {"$unknown": {"name": ""}}
-    return out

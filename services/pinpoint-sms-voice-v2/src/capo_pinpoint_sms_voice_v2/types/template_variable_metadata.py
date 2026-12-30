@@ -35,29 +35,6 @@ class TemplateVariableMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TemplateVariableMetadata) -> dict:
-    out: dict = {}
-    out["Type"] = value["type"]
-    out["Required"] = value.get("required", False)
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "max_length" in value:
-        out["MaxLength"] = value["max_length"]
-    if "min_value" in value:
-        out["MinValue"] = value["min_value"]
-    if "max_value" in value:
-        out["MaxValue"] = value["max_value"]
-    if "default_value" in value:
-        out["DefaultValue"] = value["default_value"]
-    if "pattern" in value:
-        out["Pattern"] = value["pattern"]
-    if "sample" in value:
-        out["Sample"] = value["sample"]
-    if "source" in value:
-        out["Source"] = value["source"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TemplateVariableMetadata:
     out: TemplateVariableMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

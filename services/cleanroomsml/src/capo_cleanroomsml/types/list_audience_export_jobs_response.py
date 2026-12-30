@@ -19,20 +19,6 @@ class ListAudienceExportJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAudienceExportJobsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_cleanroomsml.types.audience_export_job_list
-
-    out["audienceExportJobs"] = (
-        capo_cleanroomsml.types.audience_export_job_list.serialize_json(
-            value["audience_export_jobs"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListAudienceExportJobsResponse:
     out: ListAudienceExportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

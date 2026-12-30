@@ -34,32 +34,6 @@ class Disk(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Disk) -> dict:
-    out: dict = {}
-    if "disk_id" in value:
-        out["DiskId"] = value["disk_id"]
-    if "disk_path" in value:
-        out["DiskPath"] = value["disk_path"]
-    if "disk_node" in value:
-        out["DiskNode"] = value["disk_node"]
-    if "disk_status" in value:
-        out["DiskStatus"] = value["disk_status"]
-    out["DiskSizeInBytes"] = value.get("disk_size_in_bytes", 0)
-    if "disk_allocation_type" in value:
-        out["DiskAllocationType"] = value["disk_allocation_type"]
-    if "disk_allocation_resource" in value:
-        out["DiskAllocationResource"] = value["disk_allocation_resource"]
-    if "disk_attribute_list" in value:
-        import capo_storage_gateway.types.disk_attribute_list
-
-        out["DiskAttributeList"] = (
-            capo_storage_gateway.types.disk_attribute_list.serialize_aws_json_1_1(
-                value["disk_attribute_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Disk:
     out: Disk = {}  # type: ignore[typeddict-item]
     if data.get("DiskId") is not None:

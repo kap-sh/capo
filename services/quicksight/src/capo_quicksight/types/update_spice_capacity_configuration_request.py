@@ -25,24 +25,3 @@ def serialize_json(value: UpdateSPICECapacityConfigurationRequest) -> dict:
         value["purchase_mode"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSPICECapacityConfigurationRequest:
-    out: UpdateSPICECapacityConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("PurchaseMode") is not None:
-        import capo_quicksight.types.purchase_mode
-
-        out["purchase_mode"] = capo_quicksight.types.purchase_mode.deserialize_json(
-            data["PurchaseMode"]
-        )
-    else:
-        import typing
-
-        out["purchase_mode"] = typing.cast(
-            "capo_quicksight.types.purchase_mode.PurchaseMode", ""
-        )
-    return out

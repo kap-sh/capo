@@ -13,9 +13,5 @@ PaymentInstrumentStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentInstrumentStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PaymentInstrumentStatus:
     return cast(PaymentInstrumentStatus, data)

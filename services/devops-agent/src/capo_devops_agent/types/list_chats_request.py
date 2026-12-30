@@ -31,26 +31,3 @@ class ListChatsRequest(TypedDict, closed=True):
 def serialize_json(value: ListChatsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListChatsRequest:
-    out: ListChatsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("archiveStatus") is not None:
-        import capo_devops_agent.types.chat_archive_status
-
-        out["archive_status"] = (
-            capo_devops_agent.types.chat_archive_status.deserialize_json(
-                data["archiveStatus"]
-            )
-        )
-    return out

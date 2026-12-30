@@ -43,34 +43,3 @@ def serialize_json(value: CreateCustomMetricRequest) -> dict:
         out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
     out["clientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateCustomMetricRequest:
-    out: CreateCustomMetricRequest = {}  # type: ignore[typeddict-item]
-    if data.get("metricName") is not None:
-        out["metric_name"] = data["metricName"]
-    else:
-        out["metric_name"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("metricType") is not None:
-        import capo_iot.types.custom_metric_type
-
-        out["metric_type"] = capo_iot.types.custom_metric_type.deserialize_json(
-            data["metricType"]
-        )
-    else:
-        import typing
-
-        out["metric_type"] = typing.cast(
-            "capo_iot.types.custom_metric_type.CustomMetricType", ""
-        )
-    if data.get("tags") is not None:
-        import capo_iot.types.tag_list
-
-        out["tags"] = capo_iot.types.tag_list.deserialize_json(data["tags"])
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    else:
-        out["client_request_token"] = ""
-    return out

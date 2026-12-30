@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.account_alias_type
 
@@ -21,13 +19,3 @@ def serialize_query(
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}AccountAlias", str(value["account_alias"])))
-
-
-def deserialize_query(el: Element) -> CreateAccountAliasRequest:
-    out: CreateAccountAliasRequest = {}  # type: ignore[typeddict-item]
-    child_account_alias = el.find("AccountAlias")
-    if child_account_alias is not None:
-        out["account_alias"] = str(child_account_alias.text or "")
-    else:
-        out["account_alias"] = ""
-    return out

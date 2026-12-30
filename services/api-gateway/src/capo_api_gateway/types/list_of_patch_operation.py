@@ -18,14 +18,3 @@ def serialize_json(value: ListOfPatchOperation) -> list:
     for item in value:
         out.append(capo_api_gateway.types.patch_operation.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ListOfPatchOperation:
-    import capo_api_gateway.types.patch_operation
-
-    out: ListOfPatchOperation = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_api_gateway.types.patch_operation.deserialize_json(item))
-    return out

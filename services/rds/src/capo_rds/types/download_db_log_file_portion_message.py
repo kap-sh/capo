@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.integer
     import capo_rds.types.string
@@ -37,20 +35,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
     if "number_of_lines" in value:
         pairs.append((f"{key_prefix}NumberOfLines", str(value["number_of_lines"])))
-
-
-def deserialize_query(el: Element) -> DownloadDBLogFilePortionMessage:
-    out: DownloadDBLogFilePortionMessage = {}  # type: ignore[typeddict-item]
-    child_db_instance_identifier = el.find("DBInstanceIdentifier")
-    if child_db_instance_identifier is not None:
-        out["db_instance_identifier"] = str(child_db_instance_identifier.text or "")
-    child_log_file_name = el.find("LogFileName")
-    if child_log_file_name is not None:
-        out["log_file_name"] = str(child_log_file_name.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_number_of_lines = el.find("NumberOfLines")
-    if child_number_of_lines is not None:
-        out["number_of_lines"] = int(child_number_of_lines.text or "")
-    return out

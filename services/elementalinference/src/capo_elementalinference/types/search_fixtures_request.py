@@ -51,38 +51,3 @@ def serialize_json(value: SearchFixturesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> SearchFixturesRequest:
-    out: SearchFixturesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sport") is not None:
-        import capo_elementalinference.types.data_source_sport
-
-        out["sport"] = capo_elementalinference.types.data_source_sport.deserialize_json(
-            data["sport"]
-        )
-    else:
-        import typing
-
-        out["sport"] = typing.cast(
-            "capo_elementalinference.types.data_source_sport.DataSourceSport", ""
-        )
-    if data.get("startDate") is not None:
-        out["start_date"] = data["startDate"]
-    else:
-        out["start_date"] = ""
-    if data.get("endDate") is not None:
-        out["end_date"] = data["endDate"]
-    if data.get("filters") is not None:
-        import capo_elementalinference.types.search_filter_list
-
-        out["filters"] = (
-            capo_elementalinference.types.search_filter_list.deserialize_json(
-                data["filters"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

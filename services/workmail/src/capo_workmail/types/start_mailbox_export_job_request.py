@@ -47,38 +47,3 @@ def serialize_aws_json_1_1(value: StartMailboxExportJobRequest) -> dict:
     out["S3BucketName"] = value["s3_bucket_name"]
     out["S3Prefix"] = value["s3_prefix"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartMailboxExportJobRequest:
-    out: StartMailboxExportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("EntityId") is not None:
-        out["entity_id"] = data["EntityId"]
-    else:
-        out["entity_id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    else:
-        out["kms_key_arn"] = ""
-    if data.get("S3BucketName") is not None:
-        out["s3_bucket_name"] = data["S3BucketName"]
-    else:
-        out["s3_bucket_name"] = ""
-    if data.get("S3Prefix") is not None:
-        out["s3_prefix"] = data["S3Prefix"]
-    else:
-        out["s3_prefix"] = ""
-    return out

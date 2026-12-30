@@ -8,11 +8,6 @@ class DeleteConfigurationSetEventDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConfigurationSetEventDestinationResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteConfigurationSetEventDestinationResponse:
     out: DeleteConfigurationSetEventDestinationResponse = {}  # type: ignore[typeddict-item]
     return out

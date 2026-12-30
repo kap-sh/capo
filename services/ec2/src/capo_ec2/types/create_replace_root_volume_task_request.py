@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.image_id
@@ -77,45 +75,3 @@ def serialize_ec2_query(
         )
     if "volume_id" in value:
         pairs.append((f"{key_prefix}VolumeId", str(value["volume_id"])))
-
-
-def deserialize_ec2_query(el: Element) -> CreateReplaceRootVolumeTaskRequest:
-    out: CreateReplaceRootVolumeTaskRequest = {}  # type: ignore[typeddict-item]
-    child_instance_id = el.find("InstanceId")
-    if child_instance_id is not None:
-        out["instance_id"] = str(child_instance_id.text or "")
-    child_snapshot_id = el.find("SnapshotId")
-    if child_snapshot_id is not None:
-        out["snapshot_id"] = str(child_snapshot_id.text or "")
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_image_id = el.find("ImageId")
-    if child_image_id is not None:
-        out["image_id"] = str(child_image_id.text or "")
-    child_delete_replaced_root_volume = el.find("DeleteReplacedRootVolume")
-    if child_delete_replaced_root_volume is not None:
-        out["delete_replaced_root_volume"] = (
-            child_delete_replaced_root_volume.text or ""
-        ).lower() == "true"
-    child_volume_initialization_rate = el.find("VolumeInitializationRate")
-    if child_volume_initialization_rate is not None:
-        out["volume_initialization_rate"] = int(
-            child_volume_initialization_rate.text or ""
-        )
-    child_volume_id = el.find("VolumeId")
-    if child_volume_id is not None:
-        out["volume_id"] = str(child_volume_id.text or "")
-    return out

@@ -27,14 +27,3 @@ def serialize_aws_json_1_1(value: ListUserPoolsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListUserPoolsRequest:
-    out: ListUserPoolsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    else:
-        out["max_results"] = 0
-    return out

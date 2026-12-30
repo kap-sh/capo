@@ -23,22 +23,3 @@ def serialize_aws_json_1_0(value: SchedulerRequest) -> dict:
     out["type"] = capo_pcs.types.scheduler_type.serialize_aws_json_1_0(value["type"])
     out["version"] = value["version"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SchedulerRequest:
-    out: SchedulerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_pcs.types.scheduler_type
-
-        out["type"] = capo_pcs.types.scheduler_type.deserialize_aws_json_1_0(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_pcs.types.scheduler_type.SchedulerType", "")
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    else:
-        out["version"] = ""
-    return out

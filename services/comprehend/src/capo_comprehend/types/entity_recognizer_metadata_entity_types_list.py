@@ -11,19 +11,6 @@ EntityRecognizerMetadataEntityTypesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityRecognizerMetadataEntityTypesList) -> list:
-    import capo_comprehend.types.entity_recognizer_metadata_entity_types_list_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_comprehend.types.entity_recognizer_metadata_entity_types_list_item.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> EntityRecognizerMetadataEntityTypesList:
     import capo_comprehend.types.entity_recognizer_metadata_entity_types_list_item
 
@@ -40,19 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> EntityRecognizerMetadataEntityTypesL
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityRecognizerMetadataEntityTypesList) -> list:
-    import capo_comprehend.types.entity_recognizer_metadata_entity_types_list_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_comprehend.types.entity_recognizer_metadata_entity_types_list_item.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> EntityRecognizerMetadataEntityTypesList:
     import capo_comprehend.types.entity_recognizer_metadata_entity_types_list_item
 

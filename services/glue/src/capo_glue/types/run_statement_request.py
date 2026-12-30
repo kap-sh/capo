@@ -29,18 +29,3 @@ def serialize_aws_json_1_1(value: RunStatementRequest) -> dict:
     if "request_origin" in value:
         out["RequestOrigin"] = value["request_origin"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RunStatementRequest:
-    out: RunStatementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SessionId") is not None:
-        out["session_id"] = data["SessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("Code") is not None:
-        out["code"] = data["Code"]
-    else:
-        out["code"] = ""
-    if data.get("RequestOrigin") is not None:
-        out["request_origin"] = data["RequestOrigin"]
-    return out

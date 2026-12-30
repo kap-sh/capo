@@ -16,18 +16,6 @@ class EnableAccessControlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableAccessControlResponse) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.access_control_status
-
-    out["Status"] = capo_amplifygen3.types.access_control_status.serialize_json(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> EnableAccessControlResponse:
     out: EnableAccessControlResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

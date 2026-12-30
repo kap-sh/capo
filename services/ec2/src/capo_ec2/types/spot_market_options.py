@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.date_time
     import capo_ec2.types.instance_interruption_behavior
@@ -62,39 +60,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}InstanceInterruptionBehavior",
         )
-
-
-def deserialize_ec2_query(el: Element) -> SpotMarketOptions:
-    out: SpotMarketOptions = {}  # type: ignore[typeddict-item]
-    child_max_price = el.find("MaxPrice")
-    if child_max_price is not None:
-        out["max_price"] = str(child_max_price.text or "")
-    child_spot_instance_type = el.find("SpotInstanceType")
-    if child_spot_instance_type is not None:
-        import capo_ec2.types.spot_instance_type
-
-        out["spot_instance_type"] = (
-            capo_ec2.types.spot_instance_type.deserialize_ec2_query(
-                child_spot_instance_type
-            )
-        )
-    child_block_duration_minutes = el.find("BlockDurationMinutes")
-    if child_block_duration_minutes is not None:
-        out["block_duration_minutes"] = int(child_block_duration_minutes.text or "")
-    child_valid_until = el.find("ValidUntil")
-    if child_valid_until is not None:
-        import capo_ec2.types.date_time
-
-        out["valid_until"] = capo_ec2.types.date_time.deserialize_ec2_query(
-            child_valid_until
-        )
-    child_instance_interruption_behavior = el.find("InstanceInterruptionBehavior")
-    if child_instance_interruption_behavior is not None:
-        import capo_ec2.types.instance_interruption_behavior
-
-        out["instance_interruption_behavior"] = (
-            capo_ec2.types.instance_interruption_behavior.deserialize_ec2_query(
-                child_instance_interruption_behavior
-            )
-        )
-    return out

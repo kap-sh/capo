@@ -40,35 +40,6 @@ class UpdateCloudWatchAlarmTemplateGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCloudWatchAlarmTemplateGroupResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_medialive.types.__timestamp_iso8601
-
-        out["createdAt"] = capo_medialive.types.__timestamp_iso8601.serialize_json(
-            value["created_at"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "modified_at" in value:
-        import capo_medialive.types.__timestamp_iso8601
-
-        out["modifiedAt"] = capo_medialive.types.__timestamp_iso8601.serialize_json(
-            value["modified_at"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "tags" in value:
-        import capo_medialive.types.tag_map
-
-        out["tags"] = capo_medialive.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateCloudWatchAlarmTemplateGroupResponse:
     out: UpdateCloudWatchAlarmTemplateGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

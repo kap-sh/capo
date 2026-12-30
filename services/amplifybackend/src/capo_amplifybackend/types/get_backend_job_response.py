@@ -28,27 +28,6 @@ class GetBackendJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBackendJobResponse) -> dict:
-    out: dict = {}
-    if "app_id" in value:
-        out["appId"] = value["app_id"]
-    if "backend_environment_name" in value:
-        out["backendEnvironmentName"] = value["backend_environment_name"]
-    if "create_time" in value:
-        out["createTime"] = value["create_time"]
-    if "error" in value:
-        out["error"] = value["error"]
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "operation" in value:
-        out["operation"] = value["operation"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "update_time" in value:
-        out["updateTime"] = value["update_time"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBackendJobResponse:
     out: GetBackendJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

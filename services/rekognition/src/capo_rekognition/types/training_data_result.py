@@ -19,31 +19,6 @@ class TrainingDataResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingDataResult) -> dict:
-    out: dict = {}
-    if "input" in value:
-        import capo_rekognition.types.training_data
-
-        out["Input"] = capo_rekognition.types.training_data.serialize_aws_json_1_1(
-            value["input"]
-        )
-    if "output" in value:
-        import capo_rekognition.types.training_data
-
-        out["Output"] = capo_rekognition.types.training_data.serialize_aws_json_1_1(
-            value["output"]
-        )
-    if "validation" in value:
-        import capo_rekognition.types.validation_data
-
-        out["Validation"] = (
-            capo_rekognition.types.validation_data.serialize_aws_json_1_1(
-                value["validation"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrainingDataResult:
     out: TrainingDataResult = {}  # type: ignore[typeddict-item]
     if data.get("Input") is not None:

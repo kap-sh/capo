@@ -17,20 +17,6 @@ class ResourceCountsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceCountsSummary) -> dict:
-    out: dict = {}
-    out["total"] = value["total"]
-    if "failed" in value:
-        out["failed"] = value["failed"]
-    if "up_to_date" in value:
-        out["upToDate"] = value["up_to_date"]
-    if "behind_major" in value:
-        out["behindMajor"] = value["behind_major"]
-    if "behind_minor" in value:
-        out["behindMinor"] = value["behind_minor"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResourceCountsSummary:
     out: ResourceCountsSummary = {}  # type: ignore[typeddict-item]
     if data.get("total") is not None:

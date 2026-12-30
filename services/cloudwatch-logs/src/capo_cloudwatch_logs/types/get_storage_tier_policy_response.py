@@ -17,21 +17,6 @@ class GetStorageTierPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetStorageTierPolicyResponse) -> dict:
-    out: dict = {}
-    if "storage_tier" in value:
-        import capo_cloudwatch_logs.types.storage_tier
-
-        out["storageTier"] = (
-            capo_cloudwatch_logs.types.storage_tier.serialize_aws_json_1_1(
-                value["storage_tier"]
-            )
-        )
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetStorageTierPolicyResponse:
     out: GetStorageTierPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageTier") is not None:

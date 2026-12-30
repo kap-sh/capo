@@ -31,23 +31,6 @@ class Destination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Destination) -> dict:
-    out: dict = {}
-    if "destination_name" in value:
-        out["destinationName"] = value["destination_name"]
-    if "target_arn" in value:
-        out["targetArn"] = value["target_arn"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "access_policy" in value:
-        out["accessPolicy"] = value["access_policy"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "creation_time" in value:
-        out["creationTime"] = value["creation_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Destination:
     out: Destination = {}  # type: ignore[typeddict-item]
     if data.get("destinationName") is not None:

@@ -31,31 +31,6 @@ class StringSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringSetting) -> dict:
-    out: dict = {}
-    if "default" in value:
-        out["default"] = value["default"]
-    if "format" in value:
-        import capo_cloudextensions.types.format_type
-
-        out["format"] = capo_cloudextensions.types.format_type.serialize_json(
-            value["format"]
-        )
-    if "pattern" in value:
-        out["pattern"] = value["pattern"]
-    if "enum" in value:
-        import capo_cloudextensions.types.string_enum_list
-
-        out["enum"] = capo_cloudextensions.types.string_enum_list.serialize_json(
-            value["enum"]
-        )
-    if "min_length" in value:
-        out["minLength"] = value["min_length"]
-    if "max_length" in value:
-        out["maxLength"] = value["max_length"]
-    return out
-
-
 def deserialize_json(data: dict) -> StringSetting:
     out: StringSetting = {}  # type: ignore[typeddict-item]
     if data.get("default") is not None:

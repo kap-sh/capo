@@ -11,17 +11,6 @@ ConfigureTagsForOrganizationResponseTagKeyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ConfigureTagsForOrganizationResponseTagKeyList,
-) -> list:
-    import capo_health.types.organization_tag_key
-
-    out: list = []
-    for item in value:
-        out.append(capo_health.types.organization_tag_key.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: list,
 ) -> ConfigureTagsForOrganizationResponseTagKeyList:
@@ -38,15 +27,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConfigureTagsForOrganizationResponseTagKeyList) -> list:
-    import capo_health.types.organization_tag_key
-
-    out: list = []
-    for item in value:
-        out.append(capo_health.types.organization_tag_key.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ConfigureTagsForOrganizationResponseTagKeyList:
     import capo_health.types.organization_tag_key
 

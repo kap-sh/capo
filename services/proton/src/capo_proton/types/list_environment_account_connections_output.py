@@ -17,20 +17,6 @@ class ListEnvironmentAccountConnectionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEnvironmentAccountConnectionsOutput) -> dict:
-    out: dict = {}
-    import capo_proton.types.environment_account_connection_summary_list
-
-    out["environmentAccountConnections"] = (
-        capo_proton.types.environment_account_connection_summary_list.serialize_aws_json_1_0(
-            value["environment_account_connections"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentAccountConnectionsOutput:
     out: ListEnvironmentAccountConnectionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentAccountConnections") is not None:

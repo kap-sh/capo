@@ -11,15 +11,6 @@ RecommenderRecipesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommenderRecipesList) -> list:
-    import capo_customer_profiles.types.recommender_recipe
-
-    out: list = []
-    for item in value:
-        out.append(capo_customer_profiles.types.recommender_recipe.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RecommenderRecipesList:
     import capo_customer_profiles.types.recommender_recipe
 

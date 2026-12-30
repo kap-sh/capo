@@ -13,20 +13,6 @@ CacheSecurityGroupMembershipList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CacheSecurityGroupMembershipList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.cache_security_group_membership
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.cache_security_group_membership.serialize_query(
-            item, pairs, f"{prefix}.CacheSecurityGroup.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> CacheSecurityGroupMembershipList:
     import capo_elasticache.types.cache_security_group_membership
 
@@ -38,20 +24,6 @@ def deserialize_query(el: Element) -> CacheSecurityGroupMembershipList:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: CacheSecurityGroupMembershipList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.cache_security_group_membership
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.cache_security_group_membership.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

@@ -23,19 +23,6 @@ class CreateEntityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEntityResponse) -> dict:
-    out: dict = {}
-    out["entityId"] = value["entity_id"]
-    out["arn"] = value["arn"]
-    import capo_iottwinmaker.types.timestamp
-
-    out["creationDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["creation_date_time"]
-    )
-    out["state"] = value["state"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateEntityResponse:
     out: CreateEntityResponse = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:

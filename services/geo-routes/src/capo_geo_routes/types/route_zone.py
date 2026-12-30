@@ -17,19 +17,6 @@ class RouteZone(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteZone) -> dict:
-    out: dict = {}
-    if "category" in value:
-        import capo_geo_routes.types.route_zone_category
-
-        out["Category"] = capo_geo_routes.types.route_zone_category.serialize_json(
-            value["category"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteZone:
     out: RouteZone = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:

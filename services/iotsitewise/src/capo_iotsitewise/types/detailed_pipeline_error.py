@@ -18,17 +18,6 @@ class DetailedPipelineError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetailedPipelineError) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.detailed_pipeline_error_code
-
-    out["code"] = capo_iotsitewise.types.detailed_pipeline_error_code.serialize_json(
-        value["code"]
-    )
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> DetailedPipelineError:
     out: DetailedPipelineError = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

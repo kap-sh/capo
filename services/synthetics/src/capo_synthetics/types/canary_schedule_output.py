@@ -24,21 +24,6 @@ class CanaryScheduleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CanaryScheduleOutput) -> dict:
-    out: dict = {}
-    if "expression" in value:
-        out["Expression"] = value["expression"]
-    if "duration_in_seconds" in value:
-        out["DurationInSeconds"] = value["duration_in_seconds"]
-    if "retry_config" in value:
-        import capo_synthetics.types.retry_config_output
-
-        out["RetryConfig"] = capo_synthetics.types.retry_config_output.serialize_json(
-            value["retry_config"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CanaryScheduleOutput:
     out: CanaryScheduleOutput = {}  # type: ignore[typeddict-item]
     if data.get("Expression") is not None:

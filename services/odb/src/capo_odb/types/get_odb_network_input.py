@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetOdbNetworkInput) -> dict:
     out: dict = {}
     out["odbNetworkId"] = value["odb_network_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetOdbNetworkInput:
-    out: GetOdbNetworkInput = {}  # type: ignore[typeddict-item]
-    if data.get("odbNetworkId") is not None:
-        out["odb_network_id"] = data["odbNetworkId"]
-    else:
-        out["odb_network_id"] = ""
-    return out

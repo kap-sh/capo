@@ -16,16 +16,6 @@ class RouteTollPaymentSite(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTollPaymentSite) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    import capo_geo_routes.types.position23
-
-    out["Position"] = capo_geo_routes.types.position23.serialize_json(value["position"])
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTollPaymentSite:
     out: RouteTollPaymentSite = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -22,23 +22,6 @@ class ListChannelMembershipsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListChannelMembershipsResponse) -> dict:
-    out: dict = {}
-    if "channel_arn" in value:
-        out["ChannelArn"] = value["channel_arn"]
-    if "channel_memberships" in value:
-        import capo_chime_sdk_messaging.types.channel_membership_summary_list
-
-        out["ChannelMemberships"] = (
-            capo_chime_sdk_messaging.types.channel_membership_summary_list.serialize_json(
-                value["channel_memberships"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListChannelMembershipsResponse:
     out: ListChannelMembershipsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:

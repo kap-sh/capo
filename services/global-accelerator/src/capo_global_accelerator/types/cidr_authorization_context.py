@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: CidrAuthorizationContext) -> dict:
     out["Message"] = value["message"]
     out["Signature"] = value["signature"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CidrAuthorizationContext:
-    out: CidrAuthorizationContext = {}  # type: ignore[typeddict-item]
-    if data.get("Message") is not None:
-        out["message"] = data["Message"]
-    else:
-        out["message"] = ""
-    if data.get("Signature") is not None:
-        out["signature"] = data["Signature"]
-    else:
-        out["signature"] = ""
-    return out

@@ -19,21 +19,6 @@ class ListApprovalTeamsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApprovalTeamsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "approval_teams" in value:
-        import capo_mpa.types.list_approval_teams_response_approval_teams
-
-        out["ApprovalTeams"] = (
-            capo_mpa.types.list_approval_teams_response_approval_teams.serialize_json(
-                value["approval_teams"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListApprovalTeamsResponse:
     out: ListApprovalTeamsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

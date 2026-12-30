@@ -22,26 +22,6 @@ class SpanTextValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpanTextValue) -> dict:
-    out: dict = {}
-    out["value"] = value["value"]
-    if "citations" in value:
-        import capo_qconnect.types.span_citation_list
-
-        out["citations"] = capo_qconnect.types.span_citation_list.serialize_json(
-            value["citations"]
-        )
-    if "ai_guardrail_assessment" in value:
-        import capo_qconnect.types.ai_guardrail_assessment
-
-        out["aiGuardrailAssessment"] = (
-            capo_qconnect.types.ai_guardrail_assessment.serialize_json(
-                value["ai_guardrail_assessment"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SpanTextValue:
     out: SpanTextValue = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:

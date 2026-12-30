@@ -21,27 +21,6 @@ class ExternalSystemsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalSystemsConfiguration) -> dict:
-    out: dict = {}
-    if "session_border_controller_types" in value:
-        import capo_chime_sdk_voice.types.session_border_controller_type_list
-
-        out["SessionBorderControllerTypes"] = (
-            capo_chime_sdk_voice.types.session_border_controller_type_list.serialize_json(
-                value["session_border_controller_types"]
-            )
-        )
-    if "contact_center_system_types" in value:
-        import capo_chime_sdk_voice.types.contact_center_system_type_list
-
-        out["ContactCenterSystemTypes"] = (
-            capo_chime_sdk_voice.types.contact_center_system_type_list.serialize_json(
-                value["contact_center_system_types"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExternalSystemsConfiguration:
     out: ExternalSystemsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SessionBorderControllerTypes") is not None:

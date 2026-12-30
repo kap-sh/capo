@@ -40,24 +40,3 @@ def serialize_json(value: ObjectAttributeAction) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ObjectAttributeAction:
-    out: ObjectAttributeAction = {}  # type: ignore[typeddict-item]
-    if data.get("ObjectAttributeActionType") is not None:
-        import capo_clouddirectory.types.update_action_type
-
-        out["object_attribute_action_type"] = (
-            capo_clouddirectory.types.update_action_type.deserialize_json(
-                data["ObjectAttributeActionType"]
-            )
-        )
-    if data.get("ObjectAttributeUpdateValue") is not None:
-        import capo_clouddirectory.types.typed_attribute_value
-
-        out["object_attribute_update_value"] = (
-            capo_clouddirectory.types.typed_attribute_value.deserialize_json(
-                data["ObjectAttributeUpdateValue"]
-            )
-        )
-    return out

@@ -40,26 +40,3 @@ def serialize_aws_json_1_0(value: CreateObservabilityConfigurationRequest) -> di
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateObservabilityConfigurationRequest:
-    out: CreateObservabilityConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ObservabilityConfigurationName") is not None:
-        out["observability_configuration_name"] = data["ObservabilityConfigurationName"]
-    else:
-        out["observability_configuration_name"] = ""
-    if data.get("TraceConfiguration") is not None:
-        import capo_apprunner.types.trace_configuration
-
-        out["trace_configuration"] = (
-            capo_apprunner.types.trace_configuration.deserialize_aws_json_1_0(
-                data["TraceConfiguration"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_apprunner.types.tag_list
-
-        out["tags"] = capo_apprunner.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    return out

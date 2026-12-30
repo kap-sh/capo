@@ -16,19 +16,6 @@ class CancelStepsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelStepsOutput) -> dict:
-    out: dict = {}
-    if "cancel_steps_info_list" in value:
-        import capo_emr.types.cancel_steps_info_list
-
-        out["CancelStepsInfoList"] = (
-            capo_emr.types.cancel_steps_info_list.serialize_aws_json_1_1(
-                value["cancel_steps_info_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CancelStepsOutput:
     out: CancelStepsOutput = {}  # type: ignore[typeddict-item]
     if data.get("CancelStepsInfoList") is not None:

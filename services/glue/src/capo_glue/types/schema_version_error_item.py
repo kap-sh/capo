@@ -17,19 +17,6 @@ class SchemaVersionErrorItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaVersionErrorItem) -> dict:
-    out: dict = {}
-    if "version_number" in value:
-        out["VersionNumber"] = value["version_number"]
-    if "error_details" in value:
-        import capo_glue.types.error_details
-
-        out["ErrorDetails"] = capo_glue.types.error_details.serialize_aws_json_1_1(
-            value["error_details"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SchemaVersionErrorItem:
     out: SchemaVersionErrorItem = {}  # type: ignore[typeddict-item]
     if data.get("VersionNumber") is not None:

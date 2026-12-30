@@ -25,27 +25,6 @@ class CreateLogicallyAirGappedBackupVaultOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLogicallyAirGappedBackupVaultOutput) -> dict:
-    out: dict = {}
-    if "backup_vault_name" in value:
-        out["BackupVaultName"] = value["backup_vault_name"]
-    if "backup_vault_arn" in value:
-        out["BackupVaultArn"] = value["backup_vault_arn"]
-    if "creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "vault_state" in value:
-        import capo_backup.types.vault_state
-
-        out["VaultState"] = capo_backup.types.vault_state.serialize_json(
-            value["vault_state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateLogicallyAirGappedBackupVaultOutput:
     out: CreateLogicallyAirGappedBackupVaultOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupVaultName") is not None:

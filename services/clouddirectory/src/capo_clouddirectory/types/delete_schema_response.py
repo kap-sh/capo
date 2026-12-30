@@ -14,13 +14,6 @@ class DeleteSchemaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSchemaResponse) -> dict:
-    out: dict = {}
-    if "schema_arn" in value:
-        out["SchemaArn"] = value["schema_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteSchemaResponse:
     out: DeleteSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("SchemaArn") is not None:

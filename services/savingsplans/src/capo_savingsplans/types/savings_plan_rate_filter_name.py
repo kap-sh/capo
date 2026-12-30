@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.savingsplans#SavingsPlanRateFilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SavingsPlanRateFilterName: TypeAlias = Literal[
     "region",
@@ -17,7 +17,3 @@ SavingsPlanRateFilterName: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SavingsPlanRateFilterName) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SavingsPlanRateFilterName:
-    return cast(SavingsPlanRateFilterName, data)

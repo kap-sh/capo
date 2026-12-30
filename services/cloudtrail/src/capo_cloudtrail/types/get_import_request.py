@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetImportRequest) -> dict:
     out: dict = {}
     out["ImportId"] = value["import_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetImportRequest:
-    out: GetImportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ImportId") is not None:
-        out["import_id"] = data["ImportId"]
-    else:
-        out["import_id"] = ""
-    return out

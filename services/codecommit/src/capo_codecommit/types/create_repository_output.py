@@ -16,19 +16,6 @@ class CreateRepositoryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRepositoryOutput) -> dict:
-    out: dict = {}
-    if "repository_metadata" in value:
-        import capo_codecommit.types.repository_metadata
-
-        out["repositoryMetadata"] = (
-            capo_codecommit.types.repository_metadata.serialize_aws_json_1_1(
-                value["repository_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateRepositoryOutput:
     out: CreateRepositoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("repositoryMetadata") is not None:

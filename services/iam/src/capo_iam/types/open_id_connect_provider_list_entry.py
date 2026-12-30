@@ -18,22 +18,6 @@ class OpenIDConnectProviderListEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: OpenIDConnectProviderListEntry, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "arn" in value:
-        pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-    pairs.append(
-        (
-            f"{key_prefix}IsTrustedIdentityPropagationEnabled",
-            "true"
-            if value.get("is_trusted_identity_propagation_enabled", False)
-            else "false",
-        )
-    )
-
-
 def deserialize_query(el: Element) -> OpenIDConnectProviderListEntry:
     out: OpenIDConnectProviderListEntry = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")

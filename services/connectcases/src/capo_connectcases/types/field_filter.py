@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_connectcases.errors import DeserializationError, SerializationError
+from capo_connectcases.errors import SerializationError
 from capo_connectcases.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -102,61 +102,3 @@ def serialize_json(value: FieldFilter) -> dict:
         }
     else:
         raise SerializationError("FieldFilter: no variant present")
-
-
-def deserialize_json(data: dict) -> FieldFilter:
-    if data.get("equalTo") is not None:
-        import capo_connectcases.types.field_value
-
-        return {
-            "equalTo": capo_connectcases.types.field_value.deserialize_json(
-                data["equalTo"]
-            )
-        }
-    elif data.get("contains") is not None:
-        import capo_connectcases.types.field_value
-
-        return {
-            "contains": capo_connectcases.types.field_value.deserialize_json(
-                data["contains"]
-            )
-        }
-    elif data.get("greaterThan") is not None:
-        import capo_connectcases.types.field_value
-
-        return {
-            "greaterThan": capo_connectcases.types.field_value.deserialize_json(
-                data["greaterThan"]
-            )
-        }
-    elif data.get("greaterThanOrEqualTo") is not None:
-        import capo_connectcases.types.field_value
-
-        return {
-            "greaterThanOrEqualTo": capo_connectcases.types.field_value.deserialize_json(
-                data["greaterThanOrEqualTo"]
-            )
-        }
-    elif data.get("lessThan") is not None:
-        import capo_connectcases.types.field_value
-
-        return {
-            "lessThan": capo_connectcases.types.field_value.deserialize_json(
-                data["lessThan"]
-            )
-        }
-    elif data.get("lessThanOrEqualTo") is not None:
-        import capo_connectcases.types.field_value
-
-        return {
-            "lessThanOrEqualTo": capo_connectcases.types.field_value.deserialize_json(
-                data["lessThanOrEqualTo"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("FieldFilter: no recognized variant key")

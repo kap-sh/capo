@@ -18,14 +18,3 @@ def serialize_json(value: TimerDefinitions) -> list:
     for item in value:
         out.append(capo_iot_events_data.types.timer_definition.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> TimerDefinitions:
-    import capo_iot_events_data.types.timer_definition
-
-    out: TimerDefinitions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_iot_events_data.types.timer_definition.deserialize_json(item))
-    return out

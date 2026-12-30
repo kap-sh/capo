@@ -44,49 +44,6 @@ class Delegation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Delegation) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "assessment_name" in value:
-        out["assessmentName"] = value["assessment_name"]
-    if "assessment_id" in value:
-        out["assessmentId"] = value["assessment_id"]
-    if "status" in value:
-        import capo_auditmanager.types.delegation_status
-
-        out["status"] = capo_auditmanager.types.delegation_status.serialize_json(
-            value["status"]
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "role_type" in value:
-        import capo_auditmanager.types.role_type
-
-        out["roleType"] = capo_auditmanager.types.role_type.serialize_json(
-            value["role_type"]
-        )
-    if "creation_time" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["creationTime"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "last_updated" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["lastUpdated"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["last_updated"]
-        )
-    if "control_set_id" in value:
-        out["controlSetId"] = value["control_set_id"]
-    if "comment" in value:
-        out["comment"] = value["comment"]
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> Delegation:
     out: Delegation = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

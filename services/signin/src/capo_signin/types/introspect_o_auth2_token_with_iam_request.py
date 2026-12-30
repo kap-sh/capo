@@ -25,17 +25,6 @@ def serialize_json(value: IntrospectOAuth2TokenWithIAMRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IntrospectOAuth2TokenWithIAMRequest:
-    out: IntrospectOAuth2TokenWithIAMRequest = {}  # type: ignore[typeddict-item]
-    if data.get("token") is not None:
-        out["token"] = data["token"]
-    else:
-        out["token"] = ""
-    if data.get("token_type_hint") is not None:
-        out["token_type_hint"] = data["token_type_hint"]
-    return out
-
-
 def redact_sensitive(value: IntrospectOAuth2TokenWithIAMRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token" in value:

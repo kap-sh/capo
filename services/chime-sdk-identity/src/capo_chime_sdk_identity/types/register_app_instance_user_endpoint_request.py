@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_chime_sdk_identity.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_chime_sdk_identity.types.allow_messages
     import capo_chime_sdk_identity.types.app_instance_user_endpoint_type
@@ -70,60 +68,6 @@ def serialize_json(value: RegisterAppInstanceUserEndpointRequest) -> dict:
         out["AllowMessages"] = (
             capo_chime_sdk_identity.types.allow_messages.serialize_json(
                 value["allow_messages"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> RegisterAppInstanceUserEndpointRequest:
-    out: RegisterAppInstanceUserEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppInstanceUserArn") is not None:
-        out["app_instance_user_arn"] = data["AppInstanceUserArn"]
-    else:
-        out["app_instance_user_arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Type") is not None:
-        import capo_chime_sdk_identity.types.app_instance_user_endpoint_type
-
-        out["type"] = (
-            capo_chime_sdk_identity.types.app_instance_user_endpoint_type.deserialize_json(
-                data["Type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_chime_sdk_identity.types.app_instance_user_endpoint_type.AppInstanceUserEndpointType",
-            "",
-        )
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("EndpointAttributes") is not None:
-        import capo_chime_sdk_identity.types.endpoint_attributes
-
-        out["endpoint_attributes"] = (
-            capo_chime_sdk_identity.types.endpoint_attributes.deserialize_json(
-                data["EndpointAttributes"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "RegisterAppInstanceUserEndpointRequest.endpoint_attributes required"
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    else:
-        out["client_request_token"] = ""
-    if data.get("AllowMessages") is not None:
-        import capo_chime_sdk_identity.types.allow_messages
-
-        out["allow_messages"] = (
-            capo_chime_sdk_identity.types.allow_messages.deserialize_json(
-                data["AllowMessages"]
             )
         )
     return out

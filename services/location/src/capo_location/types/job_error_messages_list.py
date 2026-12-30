@@ -11,9 +11,5 @@ JobErrorMessagesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobErrorMessagesList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> JobErrorMessagesList:
     return [item for item in data if item is not None]

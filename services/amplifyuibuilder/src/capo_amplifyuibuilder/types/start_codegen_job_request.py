@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_amplifyuibuilder.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_amplifyuibuilder.types.app_id
     import capo_amplifyuibuilder.types.start_codegen_job_data
@@ -34,31 +32,4 @@ def serialize_json(value: StartCodegenJobRequest) -> dict:
             value["codegen_job_to_create"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> StartCodegenJobRequest:
-    out: StartCodegenJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("environmentName") is not None:
-        out["environment_name"] = data["environmentName"]
-    else:
-        out["environment_name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("codegenJobToCreate") is not None:
-        import capo_amplifyuibuilder.types.start_codegen_job_data
-
-        out["codegen_job_to_create"] = (
-            capo_amplifyuibuilder.types.start_codegen_job_data.deserialize_json(
-                data["codegenJobToCreate"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartCodegenJobRequest.codegen_job_to_create required"
-        )
     return out

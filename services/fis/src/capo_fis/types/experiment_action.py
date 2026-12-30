@@ -47,55 +47,6 @@ class ExperimentAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentAction) -> dict:
-    out: dict = {}
-    if "action_id" in value:
-        out["actionId"] = value["action_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "parameters" in value:
-        import capo_fis.types.experiment_action_parameter_map
-
-        out["parameters"] = (
-            capo_fis.types.experiment_action_parameter_map.serialize_json(
-                value["parameters"]
-            )
-        )
-    if "targets" in value:
-        import capo_fis.types.experiment_action_target_map
-
-        out["targets"] = capo_fis.types.experiment_action_target_map.serialize_json(
-            value["targets"]
-        )
-    if "start_after" in value:
-        import capo_fis.types.experiment_action_start_after_list
-
-        out["startAfter"] = (
-            capo_fis.types.experiment_action_start_after_list.serialize_json(
-                value["start_after"]
-            )
-        )
-    if "state" in value:
-        import capo_fis.types.experiment_action_state
-
-        out["state"] = capo_fis.types.experiment_action_state.serialize_json(
-            value["state"]
-        )
-    if "start_time" in value:
-        import capo_fis.types.experiment_action_start_time
-
-        out["startTime"] = capo_fis.types.experiment_action_start_time.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_fis.types.experiment_action_end_time
-
-        out["endTime"] = capo_fis.types.experiment_action_end_time.serialize_json(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentAction:
     out: ExperimentAction = {}  # type: ignore[typeddict-item]
     if data.get("actionId") is not None:

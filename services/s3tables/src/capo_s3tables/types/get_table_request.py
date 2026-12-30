@@ -26,16 +26,3 @@ class GetTableRequest(TypedDict, closed=True):
 def serialize_json(value: GetTableRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTableRequest:
-    out: GetTableRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tableBucketARN") is not None:
-        out["table_bucket_arn"] = data["tableBucketARN"]
-    if data.get("namespace") is not None:
-        out["namespace"] = data["namespace"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("tableArn") is not None:
-        out["table_arn"] = data["tableArn"]
-    return out

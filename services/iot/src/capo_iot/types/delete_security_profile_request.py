@@ -20,14 +20,3 @@ class DeleteSecurityProfileRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteSecurityProfileRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSecurityProfileRequest:
-    out: DeleteSecurityProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("securityProfileName") is not None:
-        out["security_profile_name"] = data["securityProfileName"]
-    else:
-        out["security_profile_name"] = ""
-    if data.get("expectedVersion") is not None:
-        out["expected_version"] = data["expectedVersion"]
-    return out

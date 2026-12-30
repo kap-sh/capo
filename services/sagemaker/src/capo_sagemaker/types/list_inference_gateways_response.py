@@ -21,21 +21,6 @@ class ListInferenceGatewaysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInferenceGatewaysResponse) -> dict:
-    out: dict = {}
-    if "inference_gateway_summaries" in value:
-        import capo_sagemaker.types.global_inference_gateway_member_summaries
-
-        out["InferenceGatewaySummaries"] = (
-            capo_sagemaker.types.global_inference_gateway_member_summaries.serialize_aws_json_1_1(
-                value["inference_gateway_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListInferenceGatewaysResponse:
     out: ListInferenceGatewaysResponse = {}  # type: ignore[typeddict-item]
     if data.get("InferenceGatewaySummaries") is not None:

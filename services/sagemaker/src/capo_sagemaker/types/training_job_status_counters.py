@@ -32,21 +32,6 @@ class TrainingJobStatusCounters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingJobStatusCounters) -> dict:
-    out: dict = {}
-    if "completed" in value:
-        out["Completed"] = value["completed"]
-    if "in_progress" in value:
-        out["InProgress"] = value["in_progress"]
-    if "retryable_error" in value:
-        out["RetryableError"] = value["retryable_error"]
-    if "non_retryable_error" in value:
-        out["NonRetryableError"] = value["non_retryable_error"]
-    if "stopped" in value:
-        out["Stopped"] = value["stopped"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrainingJobStatusCounters:
     out: TrainingJobStatusCounters = {}  # type: ignore[typeddict-item]
     if data.get("Completed") is not None:

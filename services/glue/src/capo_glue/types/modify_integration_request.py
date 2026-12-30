@@ -47,26 +47,3 @@ def serialize_aws_json_1_1(value: ModifyIntegrationRequest) -> dict:
     if "integration_name" in value:
         out["IntegrationName"] = value["integration_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ModifyIntegrationRequest:
-    out: ModifyIntegrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IntegrationIdentifier") is not None:
-        out["integration_identifier"] = data["IntegrationIdentifier"]
-    else:
-        out["integration_identifier"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DataFilter") is not None:
-        out["data_filter"] = data["DataFilter"]
-    if data.get("IntegrationConfig") is not None:
-        import capo_glue.types.integration_config
-
-        out["integration_config"] = (
-            capo_glue.types.integration_config.deserialize_aws_json_1_1(
-                data["IntegrationConfig"]
-            )
-        )
-    if data.get("IntegrationName") is not None:
-        out["integration_name"] = data["IntegrationName"]
-    return out

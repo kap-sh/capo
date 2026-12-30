@@ -48,48 +48,6 @@ def serialize_aws_json_1_0(value: CreateEngagementContextRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateEngagementContextRequest:
-    out: CreateEngagementContextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("EngagementIdentifier") is not None:
-        out["engagement_identifier"] = data["EngagementIdentifier"]
-    else:
-        out["engagement_identifier"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("Type") is not None:
-        import capo_partnercentral_selling.types.engagement_context_type
-
-        out["type"] = (
-            capo_partnercentral_selling.types.engagement_context_type.deserialize_aws_json_1_0(
-                data["Type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_partnercentral_selling.types.engagement_context_type.EngagementContextType",
-            "",
-        )
-    if data.get("Payload") is not None:
-        import capo_partnercentral_selling.types.engagement_context_payload
-
-        out["payload"] = (
-            capo_partnercentral_selling.types.engagement_context_payload.deserialize_aws_json_1_0(
-                data["Payload"]
-            )
-        )
-    else:
-        out["payload"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: CreateEngagementContextRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:

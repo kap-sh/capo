@@ -17,12 +17,3 @@ class DeleteMultiRegionEndpointRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteMultiRegionEndpointRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteMultiRegionEndpointRequest:
-    out: DeleteMultiRegionEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointName") is not None:
-        out["endpoint_name"] = data["EndpointName"]
-    else:
-        out["endpoint_name"] = ""
-    return out

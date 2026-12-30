@@ -20,23 +20,6 @@ class DatabaseConfigurationMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseConfigurationMetadata) -> dict:
-    out: dict = {}
-    if "rollback_status" in value:
-        import capo_sagemaker.types.database_configuration_rollback_status
-
-        out["RollbackStatus"] = (
-            capo_sagemaker.types.database_configuration_rollback_status.serialize_aws_json_1_1(
-                value["rollback_status"]
-            )
-        )
-    if "advisory" in value:
-        out["Advisory"] = value["advisory"]
-    if "failure_message" in value:
-        out["FailureMessage"] = value["failure_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatabaseConfigurationMetadata:
     out: DatabaseConfigurationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("RollbackStatus") is not None:

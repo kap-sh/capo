@@ -26,26 +26,3 @@ def serialize_aws_json_1_1(value: UpdateResolverDnssecConfigRequest) -> dict:
         value["validation"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateResolverDnssecConfigRequest:
-    out: UpdateResolverDnssecConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("Validation") is not None:
-        import capo_route53resolver.types.validation
-
-        out["validation"] = (
-            capo_route53resolver.types.validation.deserialize_aws_json_1_1(
-                data["Validation"]
-            )
-        )
-    else:
-        import typing
-
-        out["validation"] = typing.cast(
-            "capo_route53resolver.types.validation.Validation", ""
-        )
-    return out

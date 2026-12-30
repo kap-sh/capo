@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: GetFlowTemplateRequest) -> dict:
     if "revision_number" in value:
         out["revisionNumber"] = value["revision_number"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetFlowTemplateRequest:
-    out: GetFlowTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("revisionNumber") is not None:
-        out["revision_number"] = data["revisionNumber"]
-    return out

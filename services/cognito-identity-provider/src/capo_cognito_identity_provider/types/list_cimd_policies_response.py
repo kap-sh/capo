@@ -19,20 +19,6 @@ class ListCIMDPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCIMDPoliciesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_cognito_identity_provider.types.cimd_policy_summary_list_type
-
-    out["CIMDPolicies"] = (
-        capo_cognito_identity_provider.types.cimd_policy_summary_list_type.serialize_aws_json_1_1(
-            value["cimd_policies"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCIMDPoliciesResponse:
     out: ListCIMDPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

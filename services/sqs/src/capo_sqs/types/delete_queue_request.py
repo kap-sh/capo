@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteQueueRequest) -> dict:
     out: dict = {}
     out["QueueUrl"] = value["queue_url"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteQueueRequest:
-    out: DeleteQueueRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueueUrl") is not None:
-        out["queue_url"] = data["QueueUrl"]
-    else:
-        out["queue_url"] = ""
-    return out

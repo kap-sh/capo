@@ -17,23 +17,6 @@ class SuggestResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuggestResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_cloudsearch_domain.types.suggest_status
-
-        out["status"] = capo_cloudsearch_domain.types.suggest_status.serialize_json(
-            value["status"]
-        )
-    if "suggest" in value:
-        import capo_cloudsearch_domain.types.suggest_model
-
-        out["suggest"] = capo_cloudsearch_domain.types.suggest_model.serialize_json(
-            value["suggest"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SuggestResponse:
     out: SuggestResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

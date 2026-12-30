@@ -31,22 +31,3 @@ def serialize_json(value: ContactConfiguration) -> dict:
         )
     out["IncludeRawMessage"] = value.get("include_raw_message", False)
     return out
-
-
-def deserialize_json(data: dict) -> ContactConfiguration:
-    out: ContactConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("ParticipantRole") is not None:
-        import capo_connect.types.participant_role
-
-        out["participant_role"] = capo_connect.types.participant_role.deserialize_json(
-            data["ParticipantRole"]
-        )
-    if data.get("IncludeRawMessage") is not None:
-        out["include_raw_message"] = data["IncludeRawMessage"]
-    else:
-        out["include_raw_message"] = False
-    return out

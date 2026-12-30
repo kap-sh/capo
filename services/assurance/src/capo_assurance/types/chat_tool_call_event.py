@@ -16,15 +16,6 @@ class ChatToolCallEvent(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ChatToolCallEvent) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "event_description" in value:
-        out["eventDescription"] = value["event_description"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ChatToolCallEvent:
     out: ChatToolCallEvent = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

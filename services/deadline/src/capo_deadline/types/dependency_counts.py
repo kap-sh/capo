@@ -20,15 +20,6 @@ class DependencyCounts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DependencyCounts) -> dict:
-    out: dict = {}
-    out["dependenciesResolved"] = value["dependencies_resolved"]
-    out["dependenciesUnresolved"] = value["dependencies_unresolved"]
-    out["consumersResolved"] = value["consumers_resolved"]
-    out["consumersUnresolved"] = value["consumers_unresolved"]
-    return out
-
-
 def deserialize_json(data: dict) -> DependencyCounts:
     out: DependencyCounts = {}  # type: ignore[typeddict-item]
     if data.get("dependenciesResolved") is not None:

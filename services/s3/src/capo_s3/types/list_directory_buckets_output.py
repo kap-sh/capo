@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.buckets
@@ -21,16 +21,6 @@ class ListDirectoryBucketsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ListDirectoryBucketsOutput, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "buckets" in value:
-        import capo_s3.types.buckets
-
-        capo_s3.types.buckets.serialize_xml(value["buckets"], el, "Buckets")
-    if "continuation_token" in value:
-        SubElement(el, "ContinuationToken").text = str(value["continuation_token"])
-
-
 def deserialize_xml(el: Element) -> ListDirectoryBucketsOutput:
     out: ListDirectoryBucketsOutput = {}  # type: ignore[typeddict-item]
     child_buckets = el.find("Buckets")

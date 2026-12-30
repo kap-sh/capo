@@ -54,28 +54,3 @@ def serialize_aws_json_1_1(value: CreateTrialRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateTrialRequest:
-    out: CreateTrialRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrialName") is not None:
-        out["trial_name"] = data["TrialName"]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("ExperimentName") is not None:
-        out["experiment_name"] = data["ExperimentName"]
-    if data.get("MetadataProperties") is not None:
-        import capo_sagemaker.types.metadata_properties
-
-        out["metadata_properties"] = (
-            capo_sagemaker.types.metadata_properties.deserialize_aws_json_1_1(
-                data["MetadataProperties"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_sagemaker.types.tag_list
-
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

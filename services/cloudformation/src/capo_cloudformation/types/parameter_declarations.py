@@ -13,20 +13,6 @@ ParameterDeclarations: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ParameterDeclarations, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudformation.types.parameter_declaration
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudformation.types.parameter_declaration.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ParameterDeclarations:
     import capo_cloudformation.types.parameter_declaration
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> ParameterDeclarations:
             capo_cloudformation.types.parameter_declaration.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: ParameterDeclarations, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudformation.types.parameter_declaration
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudformation.types.parameter_declaration.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> ParameterDeclarations:

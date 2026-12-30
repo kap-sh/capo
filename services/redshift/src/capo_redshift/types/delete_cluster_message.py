@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.boolean
     import capo_redshift.types.integer_optional
@@ -55,28 +53,3 @@ def serialize_query(
                 str(value["final_cluster_snapshot_retention_period"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> DeleteClusterMessage:
-    out: DeleteClusterMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_skip_final_cluster_snapshot = el.find("SkipFinalClusterSnapshot")
-    if child_skip_final_cluster_snapshot is not None:
-        out["skip_final_cluster_snapshot"] = (
-            child_skip_final_cluster_snapshot.text or ""
-        ).lower() == "true"
-    child_final_cluster_snapshot_identifier = el.find("FinalClusterSnapshotIdentifier")
-    if child_final_cluster_snapshot_identifier is not None:
-        out["final_cluster_snapshot_identifier"] = str(
-            child_final_cluster_snapshot_identifier.text or ""
-        )
-    child_final_cluster_snapshot_retention_period = el.find(
-        "FinalClusterSnapshotRetentionPeriod"
-    )
-    if child_final_cluster_snapshot_retention_period is not None:
-        out["final_cluster_snapshot_retention_period"] = int(
-            child_final_cluster_snapshot_retention_period.text or ""
-        )
-    return out

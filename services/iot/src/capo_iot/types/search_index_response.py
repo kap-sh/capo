@@ -22,25 +22,6 @@ class SearchIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchIndexResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "things" in value:
-        import capo_iot.types.thing_document_list
-
-        out["things"] = capo_iot.types.thing_document_list.serialize_json(
-            value["things"]
-        )
-    if "thing_groups" in value:
-        import capo_iot.types.thing_group_document_list
-
-        out["thingGroups"] = capo_iot.types.thing_group_document_list.serialize_json(
-            value["thing_groups"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SearchIndexResponse:
     out: SearchIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

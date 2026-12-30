@@ -16,16 +16,3 @@ def serialize_aws_json_1_0(value: TimePeriod) -> dict:
     out["start"] = value["start"]
     out["end"] = value["end"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TimePeriod:
-    out: TimePeriod = {}  # type: ignore[typeddict-item]
-    if data.get("start") is not None:
-        out["start"] = data["start"]
-    else:
-        out["start"] = ""
-    if data.get("end") is not None:
-        out["end"] = data["end"]
-    else:
-        out["end"] = ""
-    return out

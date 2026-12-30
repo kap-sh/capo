@@ -21,21 +21,6 @@ class ListVirtualInterfaceTestHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListVirtualInterfaceTestHistoryResponse) -> dict:
-    out: dict = {}
-    if "virtual_interface_test_history" in value:
-        import capo_direct_connect.types.virtual_interface_test_history_list
-
-        out["virtualInterfaceTestHistory"] = (
-            capo_direct_connect.types.virtual_interface_test_history_list.serialize_aws_json_1_1(
-                value["virtual_interface_test_history"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListVirtualInterfaceTestHistoryResponse:
     out: ListVirtualInterfaceTestHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaceTestHistory") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListVirtualInterfaceTestHistoryRespo
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListVirtualInterfaceTestHistoryResponse) -> dict:
-    out: dict = {}
-    if "virtual_interface_test_history" in value:
-        import capo_direct_connect.types.virtual_interface_test_history_list
-
-        out["virtualInterfaceTestHistory"] = (
-            capo_direct_connect.types.virtual_interface_test_history_list.serialize_cbor(
-                value["virtual_interface_test_history"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListVirtualInterfaceTestHistoryResponse:
     out: ListVirtualInterfaceTestHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaceTestHistory") is not None:

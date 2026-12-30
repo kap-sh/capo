@@ -37,51 +37,6 @@ class ChannelNamespace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelNamespace) -> dict:
-    out: dict = {}
-    if "api_id" in value:
-        out["apiId"] = value["api_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "subscribe_auth_modes" in value:
-        import capo_appsync.types.auth_modes
-
-        out["subscribeAuthModes"] = capo_appsync.types.auth_modes.serialize_json(
-            value["subscribe_auth_modes"]
-        )
-    if "publish_auth_modes" in value:
-        import capo_appsync.types.auth_modes
-
-        out["publishAuthModes"] = capo_appsync.types.auth_modes.serialize_json(
-            value["publish_auth_modes"]
-        )
-    if "code_handlers" in value:
-        out["codeHandlers"] = value["code_handlers"]
-    if "tags" in value:
-        import capo_appsync.types.tag_map
-
-        out["tags"] = capo_appsync.types.tag_map.serialize_json(value["tags"])
-    if "channel_namespace_arn" in value:
-        out["channelNamespaceArn"] = value["channel_namespace_arn"]
-    if "created" in value:
-        import capo_appsync.types.timestamp
-
-        out["created"] = capo_appsync.types.timestamp.serialize_json(value["created"])
-    if "last_modified" in value:
-        import capo_appsync.types.timestamp
-
-        out["lastModified"] = capo_appsync.types.timestamp.serialize_json(
-            value["last_modified"]
-        )
-    if "handler_configs" in value:
-        import capo_appsync.types.handler_configs
-
-        out["handlerConfigs"] = capo_appsync.types.handler_configs.serialize_json(
-            value["handler_configs"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelNamespace:
     out: ChannelNamespace = {}  # type: ignore[typeddict-item]
     if data.get("apiId") is not None:

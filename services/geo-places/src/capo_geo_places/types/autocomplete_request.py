@@ -92,59 +92,6 @@ def serialize_json(value: AutocompleteRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutocompleteRequest:
-    out: AutocompleteRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueryText") is not None:
-        out["query_text"] = data["QueryText"]
-    else:
-        out["query_text"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("BiasPosition") is not None:
-        import capo_geo_places.types.position
-
-        out["bias_position"] = capo_geo_places.types.position.deserialize_json(
-            data["BiasPosition"]
-        )
-    if data.get("Filter") is not None:
-        import capo_geo_places.types.autocomplete_filter
-
-        out["filter"] = capo_geo_places.types.autocomplete_filter.deserialize_json(
-            data["Filter"]
-        )
-    if data.get("PostalCodeMode") is not None:
-        import capo_geo_places.types.postal_code_mode
-
-        out["postal_code_mode"] = (
-            capo_geo_places.types.postal_code_mode.deserialize_json(
-                data["PostalCodeMode"]
-            )
-        )
-    if data.get("AdditionalFeatures") is not None:
-        import capo_geo_places.types.autocomplete_additional_feature_list
-
-        out["additional_features"] = (
-            capo_geo_places.types.autocomplete_additional_feature_list.deserialize_json(
-                data["AdditionalFeatures"]
-            )
-        )
-    if data.get("Language") is not None:
-        out["language"] = data["Language"]
-    if data.get("PoliticalView") is not None:
-        out["political_view"] = data["PoliticalView"]
-    if data.get("IntendedUse") is not None:
-        import capo_geo_places.types.autocomplete_intended_use
-
-        out["intended_use"] = (
-            capo_geo_places.types.autocomplete_intended_use.deserialize_json(
-                data["IntendedUse"]
-            )
-        )
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    return out
-
-
 def redact_sensitive(value: AutocompleteRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_text" in value:

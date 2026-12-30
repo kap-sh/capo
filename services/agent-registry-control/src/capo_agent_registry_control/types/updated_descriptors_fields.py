@@ -107,67 +107,6 @@ def serialize_json(value: UpdatedDescriptorsFields) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatedDescriptorsFields:
-    out: UpdatedDescriptorsFields = {}  # type: ignore[typeddict-item]
-    if data.get("mcpServer") is not None:
-        import capo_agent_registry_control.types.updated_mcp_server_descriptor
-
-        out["mcp_server"] = (
-            capo_agent_registry_control.types.updated_mcp_server_descriptor.deserialize_json(
-                data["mcpServer"]
-            )
-        )
-    if data.get("a2aAgentCard") is not None:
-        import capo_agent_registry_control.types.updated_a2a_agent_card_descriptor
-
-        out["a2a_agent_card"] = (
-            capo_agent_registry_control.types.updated_a2a_agent_card_descriptor.deserialize_json(
-                data["a2aAgentCard"]
-            )
-        )
-    if data.get("agentSkillsDefinition") is not None:
-        import capo_agent_registry_control.types.updated_agent_skills_definition_descriptor
-
-        out["agent_skills_definition"] = (
-            capo_agent_registry_control.types.updated_agent_skills_definition_descriptor.deserialize_json(
-                data["agentSkillsDefinition"]
-            )
-        )
-    if data.get("custom") is not None:
-        import capo_agent_registry_control.types.updated_custom_descriptor
-
-        out["custom"] = (
-            capo_agent_registry_control.types.updated_custom_descriptor.deserialize_json(
-                data["custom"]
-            )
-        )
-    if data.get("http") is not None:
-        import capo_agent_registry_control.types.updated_http_descriptor
-
-        out["http"] = (
-            capo_agent_registry_control.types.updated_http_descriptor.deserialize_json(
-                data["http"]
-            )
-        )
-    if data.get("agui") is not None:
-        import capo_agent_registry_control.types.updated_ag_ui_descriptor
-
-        out["agui"] = (
-            capo_agent_registry_control.types.updated_ag_ui_descriptor.deserialize_json(
-                data["agui"]
-            )
-        )
-    if data.get("signatureAgentCard") is not None:
-        import capo_agent_registry_control.types.updated_signature_agent_card_descriptor
-
-        out["signature_agent_card"] = (
-            capo_agent_registry_control.types.updated_signature_agent_card_descriptor.deserialize_json(
-                data["signatureAgentCard"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatedDescriptorsFields) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "mcp_server" in value:

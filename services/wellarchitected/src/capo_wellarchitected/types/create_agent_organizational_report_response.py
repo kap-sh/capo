@@ -17,19 +17,6 @@ class CreateAgentOrganizationalReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAgentOrganizationalReportResponse) -> dict:
-    out: dict = {}
-    out["reportId"] = value["report_id"]
-    import capo_wellarchitected.types.organizational_report_state
-
-    out["state"] = (
-        capo_wellarchitected.types.organizational_report_state.serialize_json(
-            value["state"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAgentOrganizationalReportResponse:
     out: CreateAgentOrganizationalReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:

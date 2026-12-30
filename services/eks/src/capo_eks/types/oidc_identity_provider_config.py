@@ -39,43 +39,6 @@ class OidcIdentityProviderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OidcIdentityProviderConfig) -> dict:
-    out: dict = {}
-    if "identity_provider_config_name" in value:
-        out["identityProviderConfigName"] = value["identity_provider_config_name"]
-    if "identity_provider_config_arn" in value:
-        out["identityProviderConfigArn"] = value["identity_provider_config_arn"]
-    if "cluster_name" in value:
-        out["clusterName"] = value["cluster_name"]
-    if "issuer_url" in value:
-        out["issuerUrl"] = value["issuer_url"]
-    if "client_id" in value:
-        out["clientId"] = value["client_id"]
-    if "username_claim" in value:
-        out["usernameClaim"] = value["username_claim"]
-    if "username_prefix" in value:
-        out["usernamePrefix"] = value["username_prefix"]
-    if "groups_claim" in value:
-        out["groupsClaim"] = value["groups_claim"]
-    if "groups_prefix" in value:
-        out["groupsPrefix"] = value["groups_prefix"]
-    if "required_claims" in value:
-        import capo_eks.types.required_claims_map
-
-        out["requiredClaims"] = capo_eks.types.required_claims_map.serialize_json(
-            value["required_claims"]
-        )
-    if "tags" in value:
-        import capo_eks.types.tag_map
-
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
-    if "status" in value:
-        import capo_eks.types.config_status
-
-        out["status"] = capo_eks.types.config_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> OidcIdentityProviderConfig:
     out: OidcIdentityProviderConfig = {}  # type: ignore[typeddict-item]
     if data.get("identityProviderConfigName") is not None:

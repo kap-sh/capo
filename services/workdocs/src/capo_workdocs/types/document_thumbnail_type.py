@@ -10,9 +10,5 @@ DocumentThumbnailType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentThumbnailType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DocumentThumbnailType:
     return cast(DocumentThumbnailType, data)

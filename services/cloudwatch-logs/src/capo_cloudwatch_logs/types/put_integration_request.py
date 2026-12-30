@@ -38,36 +38,3 @@ def serialize_aws_json_1_1(value: PutIntegrationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutIntegrationRequest:
-    out: PutIntegrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("integrationName") is not None:
-        out["integration_name"] = data["integrationName"]
-    else:
-        out["integration_name"] = ""
-    if data.get("resourceConfig") is not None:
-        import capo_cloudwatch_logs.types.resource_config
-
-        out["resource_config"] = (
-            capo_cloudwatch_logs.types.resource_config.deserialize_aws_json_1_1(
-                data["resourceConfig"]
-            )
-        )
-    else:
-        out["resource_config"] = {"$unknown": {"name": ""}}
-    if data.get("integrationType") is not None:
-        import capo_cloudwatch_logs.types.integration_type
-
-        out["integration_type"] = (
-            capo_cloudwatch_logs.types.integration_type.deserialize_aws_json_1_1(
-                data["integrationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["integration_type"] = typing.cast(
-            "capo_cloudwatch_logs.types.integration_type.IntegrationType", ""
-        )
-    return out

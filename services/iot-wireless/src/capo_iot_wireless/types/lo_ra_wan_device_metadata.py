@@ -36,37 +36,6 @@ class LoRaWANDeviceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANDeviceMetadata) -> dict:
-    out: dict = {}
-    if "dev_eui" in value:
-        out["DevEui"] = value["dev_eui"]
-    if "f_port" in value:
-        out["FPort"] = value["f_port"]
-    if "data_rate" in value:
-        out["DataRate"] = value["data_rate"]
-    if "frequency" in value:
-        out["Frequency"] = value["frequency"]
-    if "timestamp" in value:
-        out["Timestamp"] = value["timestamp"]
-    if "gateways" in value:
-        import capo_iot_wireless.types.lo_ra_wan_gateway_metadata_list
-
-        out["Gateways"] = (
-            capo_iot_wireless.types.lo_ra_wan_gateway_metadata_list.serialize_json(
-                value["gateways"]
-            )
-        )
-    if "public_gateways" in value:
-        import capo_iot_wireless.types.lo_ra_wan_public_gateway_metadata_list
-
-        out["PublicGateways"] = (
-            capo_iot_wireless.types.lo_ra_wan_public_gateway_metadata_list.serialize_json(
-                value["public_gateways"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LoRaWANDeviceMetadata:
     out: LoRaWANDeviceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("DevEui") is not None:

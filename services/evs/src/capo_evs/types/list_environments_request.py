@@ -33,18 +33,3 @@ def serialize_aws_json_1_0(value: ListEnvironmentsRequest) -> dict:
             value["state"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentsRequest:
-    out: ListEnvironmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("state") is not None:
-        import capo_evs.types.environment_state_list
-
-        out["state"] = capo_evs.types.environment_state_list.deserialize_aws_json_1_0(
-            data["state"]
-        )
-    return out

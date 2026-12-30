@@ -31,16 +31,3 @@ def serialize_json(value: SendEventRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> SendEventRequest:
-    out: SendEventRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContentType") is not None:
-        out["content_type"] = data["ContentType"]
-    else:
-        out["content_type"] = ""
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

@@ -17,19 +17,6 @@ class AddReplicationPeerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddReplicationPeerResponse) -> dict:
-    out: dict = {}
-    if "domain_arn" in value:
-        out["DomainArn"] = value["domain_arn"]
-    if "status" in value:
-        import capo_opensearch.types.replication_status
-
-        out["Status"] = capo_opensearch.types.replication_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AddReplicationPeerResponse:
     out: AddReplicationPeerResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainArn") is not None:

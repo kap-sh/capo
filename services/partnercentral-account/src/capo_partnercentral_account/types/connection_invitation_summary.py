@@ -48,60 +48,6 @@ class ConnectionInvitationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConnectionInvitationSummary) -> dict:
-    out: dict = {}
-    out["Catalog"] = value["catalog"]
-    out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    if "connection_id" in value:
-        out["ConnectionId"] = value["connection_id"]
-    import capo_partnercentral_account.types.connection_type
-
-    out["ConnectionType"] = (
-        capo_partnercentral_account.types.connection_type.serialize_aws_json_1_0(
-            value["connection_type"]
-        )
-    )
-    import capo_partnercentral_account.types.date_time
-
-    out["CreatedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    )
-    import capo_partnercentral_account.types.date_time
-
-    out["UpdatedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    )
-    if "expires_at" in value:
-        import capo_partnercentral_account.types.date_time
-
-        out["ExpiresAt"] = (
-            capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-                value["expires_at"]
-            )
-        )
-    out["OtherParticipantIdentifier"] = value["other_participant_identifier"]
-    import capo_partnercentral_account.types.participant_type
-
-    out["ParticipantType"] = (
-        capo_partnercentral_account.types.participant_type.serialize_aws_json_1_0(
-            value["participant_type"]
-        )
-    )
-    import capo_partnercentral_account.types.invitation_status
-
-    out["Status"] = (
-        capo_partnercentral_account.types.invitation_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ConnectionInvitationSummary:
     out: ConnectionInvitationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:

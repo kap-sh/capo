@@ -21,29 +21,6 @@ class IssuanceDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IssuanceDetail) -> dict:
-    out: dict = {}
-    if "issuance_id" in value:
-        out["IssuanceId"] = value["issuance_id"]
-    if "issuance_amount" in value:
-        import capo_partnercentral_benefits.types.monetary_value
-
-        out["IssuanceAmount"] = (
-            capo_partnercentral_benefits.types.monetary_value.serialize_aws_json_1_0(
-                value["issuance_amount"]
-            )
-        )
-    if "issued_at" in value:
-        import capo_partnercentral_benefits.types.timestamp
-
-        out["IssuedAt"] = (
-            capo_partnercentral_benefits.types.timestamp.serialize_aws_json_1_0(
-                value["issued_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> IssuanceDetail:
     out: IssuanceDetail = {}  # type: ignore[typeddict-item]
     if data.get("IssuanceId") is not None:

@@ -11,17 +11,6 @@ ContainerGroupDefinitionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerGroupDefinitionList) -> list:
-    import capo_gamelift.types.container_group_definition
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_gamelift.types.container_group_definition.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ContainerGroupDefinitionList:
     import capo_gamelift.types.container_group_definition
 
@@ -38,15 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> ContainerGroupDefinitionList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerGroupDefinitionList) -> list:
-    import capo_gamelift.types.container_group_definition
-
-    out: list = []
-    for item in value:
-        out.append(capo_gamelift.types.container_group_definition.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ContainerGroupDefinitionList:
     import capo_gamelift.types.container_group_definition
 

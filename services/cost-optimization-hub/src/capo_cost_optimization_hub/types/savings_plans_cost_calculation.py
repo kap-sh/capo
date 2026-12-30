@@ -16,19 +16,6 @@ class SavingsPlansCostCalculation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SavingsPlansCostCalculation) -> dict:
-    out: dict = {}
-    if "pricing" in value:
-        import capo_cost_optimization_hub.types.savings_plans_pricing
-
-        out["pricing"] = (
-            capo_cost_optimization_hub.types.savings_plans_pricing.serialize_aws_json_1_0(
-                value["pricing"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SavingsPlansCostCalculation:
     out: SavingsPlansCostCalculation = {}  # type: ignore[typeddict-item]
     if data.get("pricing") is not None:

@@ -23,19 +23,6 @@ def serialize_json(value: RotateIdentityProviderSecretRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RotateIdentityProviderSecretRequest:
-    out: RotateIdentityProviderSecretRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppName") is not None:
-        out["app_name"] = data["AppName"]
-    else:
-        out["app_name"] = ""
-    if data.get("ClientSecret") is not None:
-        out["client_secret"] = data["ClientSecret"]
-    else:
-        out["client_secret"] = ""
-    return out
-
-
 def redact_sensitive(value: RotateIdentityProviderSecretRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:

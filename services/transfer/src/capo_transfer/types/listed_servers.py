@@ -9,15 +9,6 @@ ListedServers: TypeAlias = list["capo_transfer.types.listed_server.ListedServer"
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListedServers) -> list:
-    import capo_transfer.types.listed_server
-
-    out: list = []
-    for item in value:
-        out.append(capo_transfer.types.listed_server.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ListedServers:
     import capo_transfer.types.listed_server
 

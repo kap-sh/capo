@@ -17,19 +17,6 @@ class ListRetrieversResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRetrieversResponse) -> dict:
-    out: dict = {}
-    if "retrievers" in value:
-        import capo_qbusiness.types.retrievers
-
-        out["retrievers"] = capo_qbusiness.types.retrievers.serialize_json(
-            value["retrievers"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRetrieversResponse:
     out: ListRetrieversResponse = {}  # type: ignore[typeddict-item]
     if data.get("retrievers") is not None:

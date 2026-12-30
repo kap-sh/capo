@@ -9,13 +9,6 @@ class RetrievalResultSqlLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalResultSqlLocation) -> dict:
-    out: dict = {}
-    if "query" in value:
-        out["query"] = value["query"]
-    return out
-
-
 def deserialize_json(data: dict) -> RetrievalResultSqlLocation:
     out: RetrievalResultSqlLocation = {}  # type: ignore[typeddict-item]
     if data.get("query") is not None:

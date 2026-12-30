@@ -59,33 +59,6 @@ def serialize_json(value: CreateAutomatedReasoningPolicyRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateAutomatedReasoningPolicyRequest:
-    out: CreateAutomatedReasoningPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("policyDefinition") is not None:
-        import capo_bedrock.types.automated_reasoning_policy_definition
-
-        out["policy_definition"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition.deserialize_json(
-                data["policyDefinition"]
-            )
-        )
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("tags") is not None:
-        import capo_bedrock.types.tag_list
-
-        out["tags"] = capo_bedrock.types.tag_list.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateAutomatedReasoningPolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

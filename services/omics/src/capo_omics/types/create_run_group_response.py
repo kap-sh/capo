@@ -20,19 +20,6 @@ class CreateRunGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRunGroupResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "tags" in value:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateRunGroupResponse:
     out: CreateRunGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

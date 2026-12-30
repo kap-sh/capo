@@ -21,21 +21,6 @@ class ValidationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ValidationException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "reason" in value:
-        import capo_mailmanager.types.validation_exception_reason
-
-        out["Reason"] = (
-            capo_mailmanager.types.validation_exception_reason.serialize_aws_json_1_0(
-                value["reason"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> ValidationException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ValidationException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "reason" in value:
-        import capo_mailmanager.types.validation_exception_reason
-
-        out["Reason"] = (
-            capo_mailmanager.types.validation_exception_reason.serialize_cbor(
-                value["reason"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

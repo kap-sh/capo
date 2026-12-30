@@ -42,37 +42,6 @@ class WorkflowVersionListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowVersionListItem) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "workflow_id" in value:
-        out["workflowId"] = value["workflow_id"]
-    if "version_name" in value:
-        out["versionName"] = value["version_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "digest" in value:
-        out["digest"] = value["digest"]
-    if "creation_time" in value:
-        import capo_omics.types.workflow_timestamp
-
-        out["creationTime"] = capo_omics.types.workflow_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "metadata" in value:
-        import capo_omics.types.workflow_metadata
-
-        out["metadata"] = capo_omics.types.workflow_metadata.serialize_json(
-            value["metadata"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WorkflowVersionListItem:
     out: WorkflowVersionListItem = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

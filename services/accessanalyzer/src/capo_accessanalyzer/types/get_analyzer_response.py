@@ -16,16 +16,6 @@ class GetAnalyzerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAnalyzerResponse) -> dict:
-    out: dict = {}
-    import capo_accessanalyzer.types.analyzer_summary
-
-    out["analyzer"] = capo_accessanalyzer.types.analyzer_summary.serialize_json(
-        value["analyzer"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAnalyzerResponse:
     out: GetAnalyzerResponse = {}  # type: ignore[typeddict-item]
     if data.get("analyzer") is not None:

@@ -41,43 +41,6 @@ class ExtractedInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractedInformation) -> dict:
-    out: dict = {}
-    if "extraction_definition_id" in value:
-        out["ExtractionDefinitionId"] = value["extraction_definition_id"]
-    if "extraction_definition_name" in value:
-        out["ExtractionDefinitionName"] = value["extraction_definition_name"]
-    if "extraction_definition_display_label" in value:
-        out["ExtractionDefinitionDisplayLabel"] = value[
-            "extraction_definition_display_label"
-        ]
-    if "extracted_values" in value:
-        import capo_connect_contact_lens.types.extracted_information_values
-
-        out["ExtractedValues"] = (
-            capo_connect_contact_lens.types.extracted_information_values.serialize_json(
-                value["extracted_values"]
-            )
-        )
-    if "failure_code" in value:
-        import capo_connect_contact_lens.types.extracted_information_failure_code
-
-        out["FailureCode"] = (
-            capo_connect_contact_lens.types.extracted_information_failure_code.serialize_json(
-                value["failure_code"]
-            )
-        )
-    if "interaction_stage" in value:
-        import capo_connect_contact_lens.types.interaction_stage
-
-        out["InteractionStage"] = (
-            capo_connect_contact_lens.types.interaction_stage.serialize_json(
-                value["interaction_stage"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExtractedInformation:
     out: ExtractedInformation = {}  # type: ignore[typeddict-item]
     if data.get("ExtractionDefinitionId") is not None:

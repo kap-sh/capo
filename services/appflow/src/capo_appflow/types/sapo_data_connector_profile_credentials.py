@@ -40,27 +40,6 @@ def serialize_json(value: SAPODataConnectorProfileCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SAPODataConnectorProfileCredentials:
-    out: SAPODataConnectorProfileCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("basicAuthCredentials") is not None:
-        import capo_appflow.types.basic_auth_credentials
-
-        out["basic_auth_credentials"] = (
-            capo_appflow.types.basic_auth_credentials.deserialize_json(
-                data["basicAuthCredentials"]
-            )
-        )
-    if data.get("oAuthCredentials") is not None:
-        import capo_appflow.types.o_auth_credentials
-
-        out["o_auth_credentials"] = (
-            capo_appflow.types.o_auth_credentials.deserialize_json(
-                data["oAuthCredentials"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: SAPODataConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "basic_auth_credentials" in value:

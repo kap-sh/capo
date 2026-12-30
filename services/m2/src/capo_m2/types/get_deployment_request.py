@@ -19,16 +19,3 @@ class GetDeploymentRequest(TypedDict, closed=True):
 def serialize_json(value: GetDeploymentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDeploymentRequest:
-    out: GetDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("deploymentId") is not None:
-        out["deployment_id"] = data["deploymentId"]
-    else:
-        out["deployment_id"] = ""
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    return out

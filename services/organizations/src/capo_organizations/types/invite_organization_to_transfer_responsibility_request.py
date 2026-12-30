@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_organizations.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_organizations.types.handshake_notes
     import capo_organizations.types.handshake_party
@@ -60,66 +58,6 @@ def serialize_aws_json_1_1(
 
         out["Tags"] = capo_organizations.types.tags.serialize_aws_json_1_1(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> InviteOrganizationToTransferResponsibilityRequest:
-    out: InviteOrganizationToTransferResponsibilityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_organizations.types.responsibility_transfer_type
-
-        out["type"] = (
-            capo_organizations.types.responsibility_transfer_type.deserialize_aws_json_1_1(
-                data["Type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_organizations.types.responsibility_transfer_type.ResponsibilityTransferType",
-            "",
-        )
-    if data.get("Target") is not None:
-        import capo_organizations.types.handshake_party
-
-        out["target"] = (
-            capo_organizations.types.handshake_party.deserialize_aws_json_1_1(
-                data["Target"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "InviteOrganizationToTransferResponsibilityRequest.target required"
-        )
-    if data.get("Notes") is not None:
-        out["notes"] = data["Notes"]
-    if data.get("StartTimestamp") is not None:
-        import capo_organizations.types.timestamp
-
-        out["start_timestamp"] = (
-            capo_organizations.types.timestamp.deserialize_aws_json_1_1(
-                data["StartTimestamp"]
-            )
-        )
-    else:
-        import datetime
-
-        out["start_timestamp"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    if data.get("SourceName") is not None:
-        out["source_name"] = data["SourceName"]
-    else:
-        out["source_name"] = ""
-    if data.get("Tags") is not None:
-        import capo_organizations.types.tags
-
-        out["tags"] = capo_organizations.types.tags.deserialize_aws_json_1_1(
-            data["Tags"]
         )
     return out
 

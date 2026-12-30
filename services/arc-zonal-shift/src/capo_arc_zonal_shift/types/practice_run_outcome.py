@@ -12,9 +12,5 @@ PracticeRunOutcome: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PracticeRunOutcome) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PracticeRunOutcome:
     return cast(PracticeRunOutcome, data)

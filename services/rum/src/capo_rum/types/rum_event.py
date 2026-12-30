@@ -37,32 +37,3 @@ def serialize_json(value: RumEvent) -> dict:
         out["metadata"] = value["metadata"]
     out["details"] = value["details"]
     return out
-
-
-def deserialize_json(data: dict) -> RumEvent:
-    out: RumEvent = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("timestamp") is not None:
-        import capo_rum.types._prelude.timestamp
-
-        out["timestamp"] = capo_rum.types._prelude.timestamp.deserialize_json(
-            data["timestamp"]
-        )
-    else:
-        import datetime
-
-        out["timestamp"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("metadata") is not None:
-        out["metadata"] = data["metadata"]
-    if data.get("details") is not None:
-        out["details"] = data["details"]
-    else:
-        out["details"] = ""
-    return out

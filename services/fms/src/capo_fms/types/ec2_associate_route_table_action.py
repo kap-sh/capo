@@ -23,30 +23,6 @@ class EC2AssociateRouteTableAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EC2AssociateRouteTableAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_fms.types.action_target
-
-    out["RouteTableId"] = capo_fms.types.action_target.serialize_aws_json_1_1(
-        value["route_table_id"]
-    )
-    if "subnet_id" in value:
-        import capo_fms.types.action_target
-
-        out["SubnetId"] = capo_fms.types.action_target.serialize_aws_json_1_1(
-            value["subnet_id"]
-        )
-    if "gateway_id" in value:
-        import capo_fms.types.action_target
-
-        out["GatewayId"] = capo_fms.types.action_target.serialize_aws_json_1_1(
-            value["gateway_id"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EC2AssociateRouteTableAction:
     out: EC2AssociateRouteTableAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
@@ -77,30 +53,6 @@ def deserialize_aws_json_1_1(data: dict) -> EC2AssociateRouteTableAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EC2AssociateRouteTableAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_fms.types.action_target
-
-    out["RouteTableId"] = capo_fms.types.action_target.serialize_cbor(
-        value["route_table_id"]
-    )
-    if "subnet_id" in value:
-        import capo_fms.types.action_target
-
-        out["SubnetId"] = capo_fms.types.action_target.serialize_cbor(
-            value["subnet_id"]
-        )
-    if "gateway_id" in value:
-        import capo_fms.types.action_target
-
-        out["GatewayId"] = capo_fms.types.action_target.serialize_cbor(
-            value["gateway_id"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EC2AssociateRouteTableAction:
     out: EC2AssociateRouteTableAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

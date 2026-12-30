@@ -26,17 +26,6 @@ class RegisterAccountAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterAccountAssociationResponse) -> dict:
-    out: dict = {}
-    if "account_association_id" in value:
-        out["AccountAssociationId"] = value["account_association_id"]
-    if "device_discovery_id" in value:
-        out["DeviceDiscoveryId"] = value["device_discovery_id"]
-    if "managed_thing_id" in value:
-        out["ManagedThingId"] = value["managed_thing_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterAccountAssociationResponse:
     out: RegisterAccountAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountAssociationId") is not None:

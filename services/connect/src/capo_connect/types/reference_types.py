@@ -16,14 +16,3 @@ def serialize_json(value: ReferenceTypes) -> list:
     for item in value:
         out.append(capo_connect.types.reference_type.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ReferenceTypes:
-    import capo_connect.types.reference_type
-
-    out: ReferenceTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.reference_type.deserialize_json(item))
-    return out

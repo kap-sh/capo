@@ -19,22 +19,6 @@ class InferICD10CMResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferICD10CMResponse) -> dict:
-    out: dict = {}
-    import capo_comprehendmedical.types.icd10_cm_entity_list
-
-    out["Entities"] = (
-        capo_comprehendmedical.types.icd10_cm_entity_list.serialize_aws_json_1_1(
-            value["entities"]
-        )
-    )
-    if "pagination_token" in value:
-        out["PaginationToken"] = value["pagination_token"]
-    if "model_version" in value:
-        out["ModelVersion"] = value["model_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InferICD10CMResponse:
     out: InferICD10CMResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
@@ -55,20 +39,6 @@ def deserialize_aws_json_1_1(data: dict) -> InferICD10CMResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InferICD10CMResponse) -> dict:
-    out: dict = {}
-    import capo_comprehendmedical.types.icd10_cm_entity_list
-
-    out["Entities"] = capo_comprehendmedical.types.icd10_cm_entity_list.serialize_cbor(
-        value["entities"]
-    )
-    if "pagination_token" in value:
-        out["PaginationToken"] = value["pagination_token"]
-    if "model_version" in value:
-        out["ModelVersion"] = value["model_version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InferICD10CMResponse:
     out: InferICD10CMResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:

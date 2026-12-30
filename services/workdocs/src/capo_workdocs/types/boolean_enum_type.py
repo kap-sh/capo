@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.workdocs#BooleanEnumType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 BooleanEnumType: TypeAlias = Literal[
     "TRUE",
@@ -11,7 +11,3 @@ BooleanEnumType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: BooleanEnumType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> BooleanEnumType:
-    return cast(BooleanEnumType, data)

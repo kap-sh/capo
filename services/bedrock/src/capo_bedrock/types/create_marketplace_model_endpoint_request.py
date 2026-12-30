@@ -51,32 +51,3 @@ def serialize_json(value: CreateMarketplaceModelEndpointRequest) -> dict:
 
         out["tags"] = capo_bedrock.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateMarketplaceModelEndpointRequest:
-    out: CreateMarketplaceModelEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("modelSourceIdentifier") is not None:
-        out["model_source_identifier"] = data["modelSourceIdentifier"]
-    else:
-        out["model_source_identifier"] = ""
-    if data.get("endpointConfig") is not None:
-        import capo_bedrock.types.endpoint_config
-
-        out["endpoint_config"] = capo_bedrock.types.endpoint_config.deserialize_json(
-            data["endpointConfig"]
-        )
-    else:
-        out["endpoint_config"] = {"$unknown": {"name": ""}}
-    if data.get("acceptEula") is not None:
-        out["accept_eula"] = data["acceptEula"]
-    if data.get("endpointName") is not None:
-        out["endpoint_name"] = data["endpointName"]
-    else:
-        out["endpoint_name"] = ""
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("tags") is not None:
-        import capo_bedrock.types.tag_list
-
-        out["tags"] = capo_bedrock.types.tag_list.deserialize_json(data["tags"])
-    return out

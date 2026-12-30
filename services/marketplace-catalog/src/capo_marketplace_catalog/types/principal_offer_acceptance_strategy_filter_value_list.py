@@ -22,18 +22,3 @@ def serialize_json(value: PrincipalOfferAcceptanceStrategyFilterValueList) -> li
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> PrincipalOfferAcceptanceStrategyFilterValueList:
-    import capo_marketplace_catalog.types.principal_offer_acceptance_strategy_string
-
-    out: PrincipalOfferAcceptanceStrategyFilterValueList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_marketplace_catalog.types.principal_offer_acceptance_strategy_string.deserialize_json(
-                item
-            )
-        )
-    return out

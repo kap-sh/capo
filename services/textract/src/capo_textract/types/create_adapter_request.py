@@ -58,39 +58,6 @@ def serialize_aws_json_1_1(value: CreateAdapterRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateAdapterRequest:
-    out: CreateAdapterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AdapterName") is not None:
-        out["adapter_name"] = data["AdapterName"]
-    else:
-        out["adapter_name"] = ""
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("FeatureTypes") is not None:
-        import capo_textract.types.feature_types
-
-        out["feature_types"] = (
-            capo_textract.types.feature_types.deserialize_aws_json_1_1(
-                data["FeatureTypes"]
-            )
-        )
-    else:
-        out["feature_types"] = []
-    if data.get("AutoUpdate") is not None:
-        import capo_textract.types.auto_update
-
-        out["auto_update"] = capo_textract.types.auto_update.deserialize_aws_json_1_1(
-            data["AutoUpdate"]
-        )
-    if data.get("Tags") is not None:
-        import capo_textract.types.tag_map
-
-        out["tags"] = capo_textract.types.tag_map.deserialize_aws_json_1_1(data["Tags"])
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateAdapterRequest) -> dict:
     out: dict = {}
@@ -114,35 +81,4 @@ def serialize_cbor(value: CreateAdapterRequest) -> dict:
         import capo_textract.types.tag_map
 
         out["Tags"] = capo_textract.types.tag_map.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateAdapterRequest:
-    out: CreateAdapterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AdapterName") is not None:
-        out["adapter_name"] = data["AdapterName"]
-    else:
-        out["adapter_name"] = ""
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("FeatureTypes") is not None:
-        import capo_textract.types.feature_types
-
-        out["feature_types"] = capo_textract.types.feature_types.deserialize_cbor(
-            data["FeatureTypes"]
-        )
-    else:
-        out["feature_types"] = []
-    if data.get("AutoUpdate") is not None:
-        import capo_textract.types.auto_update
-
-        out["auto_update"] = capo_textract.types.auto_update.deserialize_cbor(
-            data["AutoUpdate"]
-        )
-    if data.get("Tags") is not None:
-        import capo_textract.types.tag_map
-
-        out["tags"] = capo_textract.types.tag_map.deserialize_cbor(data["Tags"])
     return out

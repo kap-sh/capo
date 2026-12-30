@@ -20,19 +20,6 @@ class ThrottlingException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThrottlingException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "payload" in value:
-        import capo_iot_jobs_data_plane.types.binary_blob
-
-        out["payload"] = capo_iot_jobs_data_plane.types.binary_blob.serialize_json(
-            value["payload"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ThrottlingException_:
     out: ThrottlingException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

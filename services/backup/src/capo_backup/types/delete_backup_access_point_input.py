@@ -17,12 +17,3 @@ class DeleteBackupAccessPointInput(TypedDict, closed=True):
 def serialize_json(value: DeleteBackupAccessPointInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteBackupAccessPointInput:
-    out: DeleteBackupAccessPointInput = {}  # type: ignore[typeddict-item]
-    if data.get("AccessPointArn") is not None:
-        out["access_point_arn"] = data["AccessPointArn"]
-    else:
-        out["access_point_arn"] = ""
-    return out

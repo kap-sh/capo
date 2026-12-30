@@ -26,18 +26,6 @@ class CustomerAgentInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomerAgentInfo) -> dict:
-    out: dict = {}
-    out["activeAgents"] = value.get("active_agents", 0)
-    out["healthyAgents"] = value.get("healthy_agents", 0)
-    out["blackListedAgents"] = value.get("black_listed_agents", 0)
-    out["shutdownAgents"] = value.get("shutdown_agents", 0)
-    out["unhealthyAgents"] = value.get("unhealthy_agents", 0)
-    out["totalAgents"] = value.get("total_agents", 0)
-    out["unknownAgents"] = value.get("unknown_agents", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CustomerAgentInfo:
     out: CustomerAgentInfo = {}  # type: ignore[typeddict-item]
     if data.get("activeAgents") is not None:

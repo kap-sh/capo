@@ -19,20 +19,6 @@ class ListClientMetadataURLsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListClientMetadataURLsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_cognito_identity_provider.types.client_metadata_url_list_type
-
-    out["ClientMetadataURLs"] = (
-        capo_cognito_identity_provider.types.client_metadata_url_list_type.serialize_aws_json_1_1(
-            value["client_metadata_ur_ls"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListClientMetadataURLsResponse:
     out: ListClientMetadataURLsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

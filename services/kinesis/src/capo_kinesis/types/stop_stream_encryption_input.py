@@ -41,32 +41,3 @@ def serialize_aws_json_1_1(value: StopStreamEncryptionInput) -> dict:
     if "stream_id" in value:
         out["StreamId"] = value["stream_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopStreamEncryptionInput:
-    out: StopStreamEncryptionInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("EncryptionType") is not None:
-        import capo_kinesis.types.encryption_type
-
-        out["encryption_type"] = (
-            capo_kinesis.types.encryption_type.deserialize_aws_json_1_1(
-                data["EncryptionType"]
-            )
-        )
-    else:
-        import typing
-
-        out["encryption_type"] = typing.cast(
-            "capo_kinesis.types.encryption_type.EncryptionType", ""
-        )
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    else:
-        out["key_id"] = ""
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    return out

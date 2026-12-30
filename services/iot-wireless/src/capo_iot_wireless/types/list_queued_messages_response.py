@@ -19,21 +19,6 @@ class ListQueuedMessagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQueuedMessagesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "downlink_queue_messages_list" in value:
-        import capo_iot_wireless.types.downlink_queue_messages_list
-
-        out["DownlinkQueueMessagesList"] = (
-            capo_iot_wireless.types.downlink_queue_messages_list.serialize_json(
-                value["downlink_queue_messages_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListQueuedMessagesResponse:
     out: ListQueuedMessagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

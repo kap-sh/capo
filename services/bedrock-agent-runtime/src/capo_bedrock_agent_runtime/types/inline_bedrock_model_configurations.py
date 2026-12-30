@@ -27,16 +27,3 @@ def serialize_json(value: InlineBedrockModelConfigurations) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> InlineBedrockModelConfigurations:
-    out: InlineBedrockModelConfigurations = {}  # type: ignore[typeddict-item]
-    if data.get("performanceConfig") is not None:
-        import capo_bedrock_agent_runtime.types.performance_configuration
-
-        out["performance_config"] = (
-            capo_bedrock_agent_runtime.types.performance_configuration.deserialize_json(
-                data["performanceConfig"]
-            )
-        )
-    return out

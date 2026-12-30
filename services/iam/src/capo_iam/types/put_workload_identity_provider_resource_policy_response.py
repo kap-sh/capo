@@ -10,14 +10,6 @@ class PutWorkloadIdentityProviderResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PutWorkloadIdentityProviderResourcePolicyResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    pass
-
-
 def deserialize_query(el: Element) -> PutWorkloadIdentityProviderResourcePolicyResponse:
     out: PutWorkloadIdentityProviderResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -20,18 +20,3 @@ class ListFoundationModelAgreementOffersRequest(TypedDict, closed=True):
 def serialize_json(value: ListFoundationModelAgreementOffersRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListFoundationModelAgreementOffersRequest:
-    out: ListFoundationModelAgreementOffersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    if data.get("offerType") is not None:
-        import capo_bedrock.types.offer_type
-
-        out["offer_type"] = capo_bedrock.types.offer_type.deserialize_json(
-            data["offerType"]
-        )
-    return out

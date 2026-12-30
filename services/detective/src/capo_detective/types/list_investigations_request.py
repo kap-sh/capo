@@ -48,28 +48,3 @@ def serialize_json(value: ListInvestigationsRequest) -> dict:
             value["sort_criteria"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListInvestigationsRequest:
-    out: ListInvestigationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GraphArn") is not None:
-        out["graph_arn"] = data["GraphArn"]
-    else:
-        out["graph_arn"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("FilterCriteria") is not None:
-        import capo_detective.types.filter_criteria
-
-        out["filter_criteria"] = capo_detective.types.filter_criteria.deserialize_json(
-            data["FilterCriteria"]
-        )
-    if data.get("SortCriteria") is not None:
-        import capo_detective.types.sort_criteria
-
-        out["sort_criteria"] = capo_detective.types.sort_criteria.deserialize_json(
-            data["SortCriteria"]
-        )
-    return out

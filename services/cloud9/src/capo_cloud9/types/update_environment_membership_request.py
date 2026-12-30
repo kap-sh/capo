@@ -30,30 +30,3 @@ def serialize_aws_json_1_1(value: UpdateEnvironmentMembershipRequest) -> dict:
         value["permissions"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateEnvironmentMembershipRequest:
-    out: UpdateEnvironmentMembershipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("userArn") is not None:
-        out["user_arn"] = data["userArn"]
-    else:
-        out["user_arn"] = ""
-    if data.get("permissions") is not None:
-        import capo_cloud9.types.member_permissions
-
-        out["permissions"] = (
-            capo_cloud9.types.member_permissions.deserialize_aws_json_1_1(
-                data["permissions"]
-            )
-        )
-    else:
-        import typing
-
-        out["permissions"] = typing.cast(
-            "capo_cloud9.types.member_permissions.MemberPermissions", ""
-        )
-    return out

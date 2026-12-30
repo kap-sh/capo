@@ -32,21 +32,6 @@ class EntityDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityDetail) -> dict:
-    out: dict = {}
-    if "entity_type" in value:
-        out["EntityType"] = value["entity_type"]
-    if "entity_arn" in value:
-        out["EntityArn"] = value["entity_arn"]
-    if "entity_identifier" in value:
-        out["EntityIdentifier"] = value["entity_identifier"]
-    if "last_modified_date" in value:
-        out["LastModifiedDate"] = value["last_modified_date"]
-    if "details_document" in value:
-        out["DetailsDocument"] = value["details_document"]
-    return out
-
-
 def deserialize_json(data: dict) -> EntityDetail:
     out: EntityDetail = {}  # type: ignore[typeddict-item]
     if data.get("EntityType") is not None:

@@ -17,15 +17,6 @@ class FrontOfQuotaShareJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrontOfQuotaShareJobSummary) -> dict:
-    out: dict = {}
-    if "job_arn" in value:
-        out["jobArn"] = value["job_arn"]
-    if "earliest_time_at_position" in value:
-        out["earliestTimeAtPosition"] = value["earliest_time_at_position"]
-    return out
-
-
 def deserialize_json(data: dict) -> FrontOfQuotaShareJobSummary:
     out: FrontOfQuotaShareJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:

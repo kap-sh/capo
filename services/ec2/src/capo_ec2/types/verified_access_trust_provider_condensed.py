@@ -33,45 +33,6 @@ class VerifiedAccessTrustProviderCondensed(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VerifiedAccessTrustProviderCondensed,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "verified_access_trust_provider_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VerifiedAccessTrustProviderId",
-                str(value["verified_access_trust_provider_id"]),
-            )
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "trust_provider_type" in value:
-        import capo_ec2.types.trust_provider_type
-
-        capo_ec2.types.trust_provider_type.serialize_ec2_query(
-            value["trust_provider_type"], pairs, f"{key_prefix}TrustProviderType"
-        )
-    if "user_trust_provider_type" in value:
-        import capo_ec2.types.user_trust_provider_type
-
-        capo_ec2.types.user_trust_provider_type.serialize_ec2_query(
-            value["user_trust_provider_type"],
-            pairs,
-            f"{key_prefix}UserTrustProviderType",
-        )
-    if "device_trust_provider_type" in value:
-        import capo_ec2.types.device_trust_provider_type
-
-        capo_ec2.types.device_trust_provider_type.serialize_ec2_query(
-            value["device_trust_provider_type"],
-            pairs,
-            f"{key_prefix}DeviceTrustProviderType",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VerifiedAccessTrustProviderCondensed:
     out: VerifiedAccessTrustProviderCondensed = {}  # type: ignore[typeddict-item]
     child_verified_access_trust_provider_id = el.find("verifiedAccessTrustProviderId")

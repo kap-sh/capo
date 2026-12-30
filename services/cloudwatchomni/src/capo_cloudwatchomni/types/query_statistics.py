@@ -24,27 +24,6 @@ class QueryStatistics(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: QueryStatistics) -> dict:
-    out: dict = {}
-    if "bytes_scanned" in value:
-        out["bytesScanned"] = value["bytes_scanned"]
-    if "percent_complete" in value:
-        out["percentComplete"] = value["percent_complete"]
-    if "records_scanned" in value:
-        out["recordsScanned"] = value["records_scanned"]
-    if "records_matched" in value:
-        out["recordsMatched"] = value["records_matched"]
-    if "partial_results" in value:
-        import capo_cloudwatchomni.types.partial_results
-
-        out["partialResults"] = (
-            capo_cloudwatchomni.types.partial_results.serialize_cbor(
-                value["partial_results"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> QueryStatistics:
     out: QueryStatistics = {}  # type: ignore[typeddict-item]
     if data.get("bytesScanned") is not None:

@@ -21,15 +21,6 @@ class StartResourceStateUpdateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartResourceStateUpdateResponse) -> dict:
-    out: dict = {}
-    if "lifecycle_execution_id" in value:
-        out["lifecycleExecutionId"] = value["lifecycle_execution_id"]
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartResourceStateUpdateResponse:
     out: StartResourceStateUpdateResponse = {}  # type: ignore[typeddict-item]
     if data.get("lifecycleExecutionId") is not None:

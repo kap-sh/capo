@@ -19,25 +19,6 @@ class SelectAggregateResourceConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SelectAggregateResourceConfigResponse) -> dict:
-    out: dict = {}
-    if "results" in value:
-        import capo_config_service.types.results
-
-        out["Results"] = capo_config_service.types.results.serialize_aws_json_1_1(
-            value["results"]
-        )
-    if "query_info" in value:
-        import capo_config_service.types.query_info
-
-        out["QueryInfo"] = capo_config_service.types.query_info.serialize_aws_json_1_1(
-            value["query_info"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SelectAggregateResourceConfigResponse:
     out: SelectAggregateResourceConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:

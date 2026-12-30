@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 from capo_route_53.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -20,18 +20,6 @@ class GetDNSSECResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetDNSSECResponse, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.dnssec_status
-
-    capo_route_53.types.dnssec_status.serialize_xml(value["status"], el, "Status")
-    import capo_route_53.types.key_signing_keys
-
-    capo_route_53.types.key_signing_keys.serialize_xml(
-        value["key_signing_keys"], el, "KeySigningKeys"
-    )
-
-
 def deserialize_xml(el: Element) -> GetDNSSECResponse:
     out: GetDNSSECResponse = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")

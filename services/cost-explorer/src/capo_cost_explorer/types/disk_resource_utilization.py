@@ -28,19 +28,6 @@ class DiskResourceUtilization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiskResourceUtilization) -> dict:
-    out: dict = {}
-    if "disk_read_ops_per_second" in value:
-        out["DiskReadOpsPerSecond"] = value["disk_read_ops_per_second"]
-    if "disk_write_ops_per_second" in value:
-        out["DiskWriteOpsPerSecond"] = value["disk_write_ops_per_second"]
-    if "disk_read_bytes_per_second" in value:
-        out["DiskReadBytesPerSecond"] = value["disk_read_bytes_per_second"]
-    if "disk_write_bytes_per_second" in value:
-        out["DiskWriteBytesPerSecond"] = value["disk_write_bytes_per_second"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DiskResourceUtilization:
     out: DiskResourceUtilization = {}  # type: ignore[typeddict-item]
     if data.get("DiskReadOpsPerSecond") is not None:

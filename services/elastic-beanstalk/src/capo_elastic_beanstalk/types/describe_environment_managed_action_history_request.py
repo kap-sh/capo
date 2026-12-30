@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.environment_id
     import capo_elastic_beanstalk.types.environment_name
@@ -45,20 +43,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
     if "max_items" in value:
         pairs.append((f"{key_prefix}MaxItems", str(value["max_items"])))
-
-
-def deserialize_query(el: Element) -> DescribeEnvironmentManagedActionHistoryRequest:
-    out: DescribeEnvironmentManagedActionHistoryRequest = {}  # type: ignore[typeddict-item]
-    child_environment_id = el.find("EnvironmentId")
-    if child_environment_id is not None:
-        out["environment_id"] = str(child_environment_id.text or "")
-    child_environment_name = el.find("EnvironmentName")
-    if child_environment_name is not None:
-        out["environment_name"] = str(child_environment_name.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_max_items = el.find("MaxItems")
-    if child_max_items is not None:
-        out["max_items"] = int(child_max_items.text or "")
-    return out

@@ -17,15 +17,6 @@ class DeleteAccountDefaultProtectConfigurationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: DeleteAccountDefaultProtectConfigurationResult,
-) -> dict:
-    out: dict = {}
-    out["DefaultProtectConfigurationArn"] = value["default_protect_configuration_arn"]
-    out["DefaultProtectConfigurationId"] = value["default_protect_configuration_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> DeleteAccountDefaultProtectConfigurationResult:

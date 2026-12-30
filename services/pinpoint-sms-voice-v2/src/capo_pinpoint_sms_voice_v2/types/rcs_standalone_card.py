@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_pinpoint_sms_voice_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_pinpoint_sms_voice_v2.types.rcs_card_content
 
@@ -32,25 +30,4 @@ def serialize_aws_json_1_0(value: RcsStandaloneCard) -> dict:
             value["card_content"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RcsStandaloneCard:
-    out: RcsStandaloneCard = {}  # type: ignore[typeddict-item]
-    if data.get("CardOrientation") is not None:
-        out["card_orientation"] = data["CardOrientation"]
-    else:
-        out["card_orientation"] = ""
-    if data.get("ThumbnailImageAlignment") is not None:
-        out["thumbnail_image_alignment"] = data["ThumbnailImageAlignment"]
-    if data.get("CardContent") is not None:
-        import capo_pinpoint_sms_voice_v2.types.rcs_card_content
-
-        out["card_content"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_card_content.deserialize_aws_json_1_0(
-                data["CardContent"]
-            )
-        )
-    else:
-        raise DeserializationError("RcsStandaloneCard.card_content required")
     return out

@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_transcribe_streaming._protocol.eventstream import HeaderValue, Message
+from capo_transcribe_streaming._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_transcribe_streaming.types.matched_category_details
@@ -24,27 +24,6 @@ class CategoryEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CategoryEvent) -> dict:
-    out: dict = {}
-    if "matched_categories" in value:
-        import capo_transcribe_streaming.types.string_list
-
-        out["MatchedCategories"] = (
-            capo_transcribe_streaming.types.string_list.serialize_json(
-                value["matched_categories"]
-            )
-        )
-    if "matched_details" in value:
-        import capo_transcribe_streaming.types.matched_category_details
-
-        out["MatchedDetails"] = (
-            capo_transcribe_streaming.types.matched_category_details.serialize_json(
-                value["matched_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CategoryEvent:
     out: CategoryEvent = {}  # type: ignore[typeddict-item]
     if data.get("MatchedCategories") is not None:
@@ -64,17 +43,6 @@ def deserialize_json(data: dict) -> CategoryEvent:
             )
         )
     return out
-
-
-def serialize_event_json(value: CategoryEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "CategoryEvent",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> CategoryEvent:

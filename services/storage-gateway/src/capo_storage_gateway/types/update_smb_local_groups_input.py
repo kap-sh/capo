@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_storage_gateway.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_storage_gateway.types.gateway_arn
     import capo_storage_gateway.types.smb_local_groups
@@ -28,25 +26,4 @@ def serialize_aws_json_1_1(value: UpdateSMBLocalGroupsInput) -> dict:
             value["smb_local_groups"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateSMBLocalGroupsInput:
-    out: UpdateSMBLocalGroupsInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("SMBLocalGroups") is not None:
-        import capo_storage_gateway.types.smb_local_groups
-
-        out["smb_local_groups"] = (
-            capo_storage_gateway.types.smb_local_groups.deserialize_aws_json_1_1(
-                data["SMBLocalGroups"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateSMBLocalGroupsInput.smb_local_groups required"
-        )
     return out

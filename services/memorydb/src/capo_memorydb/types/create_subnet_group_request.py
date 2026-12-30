@@ -41,33 +41,6 @@ def serialize_aws_json_1_1(value: CreateSubnetGroupRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateSubnetGroupRequest:
-    out: CreateSubnetGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SubnetGroupName") is not None:
-        out["subnet_group_name"] = data["SubnetGroupName"]
-    else:
-        out["subnet_group_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("SubnetIds") is not None:
-        import capo_memorydb.types.subnet_identifier_list
-
-        out["subnet_ids"] = (
-            capo_memorydb.types.subnet_identifier_list.deserialize_aws_json_1_1(
-                data["SubnetIds"]
-            )
-        )
-    else:
-        out["subnet_ids"] = []
-    if data.get("Tags") is not None:
-        import capo_memorydb.types.tag_list
-
-        out["tags"] = capo_memorydb.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateSubnetGroupRequest) -> dict:
     out: dict = {}
@@ -83,27 +56,4 @@ def serialize_cbor(value: CreateSubnetGroupRequest) -> dict:
         import capo_memorydb.types.tag_list
 
         out["Tags"] = capo_memorydb.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateSubnetGroupRequest:
-    out: CreateSubnetGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SubnetGroupName") is not None:
-        out["subnet_group_name"] = data["SubnetGroupName"]
-    else:
-        out["subnet_group_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("SubnetIds") is not None:
-        import capo_memorydb.types.subnet_identifier_list
-
-        out["subnet_ids"] = capo_memorydb.types.subnet_identifier_list.deserialize_cbor(
-            data["SubnetIds"]
-        )
-    else:
-        out["subnet_ids"] = []
-    if data.get("Tags") is not None:
-        import capo_memorydb.types.tag_list
-
-        out["tags"] = capo_memorydb.types.tag_list.deserialize_cbor(data["Tags"])
     return out

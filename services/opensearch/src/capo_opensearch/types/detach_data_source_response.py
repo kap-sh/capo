@@ -17,17 +17,6 @@ class DetachDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetachDataSourceResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "data_source_arn" in value:
-        out["dataSourceArn"] = value["data_source_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DetachDataSourceResponse:
     out: DetachDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -27,12 +27,3 @@ def serialize_aws_json_1_1(value: DeleteStorageVirtualMachinePeerRequest) -> dic
     if "storage_virtual_machine_peer_id" in value:
         out["StorageVirtualMachinePeerId"] = value["storage_virtual_machine_peer_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteStorageVirtualMachinePeerRequest:
-    out: DeleteStorageVirtualMachinePeerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("StorageVirtualMachinePeerId") is not None:
-        out["storage_virtual_machine_peer_id"] = data["StorageVirtualMachinePeerId"]
-    return out

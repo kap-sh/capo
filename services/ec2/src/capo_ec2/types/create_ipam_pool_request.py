@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.address_family
     import capo_ec2.types.boolean
@@ -160,99 +158,3 @@ def serialize_ec2_query(
         capo_ec2.types.ipam_pool_source_resource_request.serialize_ec2_query(
             value["source_resource"], pairs, f"{key_prefix}SourceResource"
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreateIpamPoolRequest:
-    out: CreateIpamPoolRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_ipam_scope_id = el.find("IpamScopeId")
-    if child_ipam_scope_id is not None:
-        out["ipam_scope_id"] = str(child_ipam_scope_id.text or "")
-    child_locale = el.find("Locale")
-    if child_locale is not None:
-        out["locale"] = str(child_locale.text or "")
-    child_source_ipam_pool_id = el.find("SourceIpamPoolId")
-    if child_source_ipam_pool_id is not None:
-        out["source_ipam_pool_id"] = str(child_source_ipam_pool_id.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_address_family = el.find("AddressFamily")
-    if child_address_family is not None:
-        import capo_ec2.types.address_family
-
-        out["address_family"] = capo_ec2.types.address_family.deserialize_ec2_query(
-            child_address_family
-        )
-    child_auto_import = el.find("AutoImport")
-    if child_auto_import is not None:
-        out["auto_import"] = (child_auto_import.text or "").lower() == "true"
-    child_publicly_advertisable = el.find("PubliclyAdvertisable")
-    if child_publicly_advertisable is not None:
-        out["publicly_advertisable"] = (
-            child_publicly_advertisable.text or ""
-        ).lower() == "true"
-    child_allocation_min_netmask_length = el.find("AllocationMinNetmaskLength")
-    if child_allocation_min_netmask_length is not None:
-        out["allocation_min_netmask_length"] = int(
-            child_allocation_min_netmask_length.text or ""
-        )
-    child_allocation_max_netmask_length = el.find("AllocationMaxNetmaskLength")
-    if child_allocation_max_netmask_length is not None:
-        out["allocation_max_netmask_length"] = int(
-            child_allocation_max_netmask_length.text or ""
-        )
-    child_allocation_default_netmask_length = el.find("AllocationDefaultNetmaskLength")
-    if child_allocation_default_netmask_length is not None:
-        out["allocation_default_netmask_length"] = int(
-            child_allocation_default_netmask_length.text or ""
-        )
-    child_allocation_resource_tags = el.find("AllocationResourceTag")
-    if child_allocation_resource_tags is not None:
-        import capo_ec2.types.request_ipam_resource_tag_list
-
-        out["allocation_resource_tags"] = (
-            capo_ec2.types.request_ipam_resource_tag_list.deserialize_ec2_query(
-                child_allocation_resource_tags
-            )
-        )
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_aws_service = el.find("AwsService")
-    if child_aws_service is not None:
-        import capo_ec2.types.ipam_pool_aws_service
-
-        out["aws_service"] = capo_ec2.types.ipam_pool_aws_service.deserialize_ec2_query(
-            child_aws_service
-        )
-    child_public_ip_source = el.find("PublicIpSource")
-    if child_public_ip_source is not None:
-        import capo_ec2.types.ipam_pool_public_ip_source
-
-        out["public_ip_source"] = (
-            capo_ec2.types.ipam_pool_public_ip_source.deserialize_ec2_query(
-                child_public_ip_source
-            )
-        )
-    child_source_resource = el.find("SourceResource")
-    if child_source_resource is not None:
-        import capo_ec2.types.ipam_pool_source_resource_request
-
-        out["source_resource"] = (
-            capo_ec2.types.ipam_pool_source_resource_request.deserialize_ec2_query(
-                child_source_resource
-            )
-        )
-    return out

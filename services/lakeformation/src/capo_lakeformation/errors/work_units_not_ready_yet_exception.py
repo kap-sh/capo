@@ -17,13 +17,6 @@ class WorkUnitsNotReadyYetException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkUnitsNotReadyYetException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkUnitsNotReadyYetException_:
     out: WorkUnitsNotReadyYetException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

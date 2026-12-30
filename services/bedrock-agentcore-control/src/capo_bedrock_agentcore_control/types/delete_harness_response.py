@@ -14,17 +14,6 @@ class DeleteHarnessResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteHarnessResponse) -> dict:
-    out: dict = {}
-    if "harness" in value:
-        import capo_bedrock_agentcore_control.types.harness
-
-        out["harness"] = capo_bedrock_agentcore_control.types.harness.serialize_json(
-            value["harness"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteHarnessResponse:
     out: DeleteHarnessResponse = {}  # type: ignore[typeddict-item]
     if data.get("harness") is not None:

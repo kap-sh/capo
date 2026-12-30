@@ -22,19 +22,6 @@ class GetKxUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetKxUserResponse) -> dict:
-    out: dict = {}
-    if "user_name" in value:
-        out["userName"] = value["user_name"]
-    if "user_arn" in value:
-        out["userArn"] = value["user_arn"]
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    if "iam_role" in value:
-        out["iamRole"] = value["iam_role"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetKxUserResponse:
     out: GetKxUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("userName") is not None:

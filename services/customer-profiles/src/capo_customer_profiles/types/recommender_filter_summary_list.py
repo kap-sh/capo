@@ -11,17 +11,6 @@ RecommenderFilterSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommenderFilterSummaryList) -> list:
-    import capo_customer_profiles.types.recommender_filter_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_customer_profiles.types.recommender_filter_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> RecommenderFilterSummaryList:
     import capo_customer_profiles.types.recommender_filter_summary
 

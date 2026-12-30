@@ -34,36 +34,6 @@ class DescribeGroupMembershipResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeGroupMembershipResponse) -> dict:
-    out: dict = {}
-    out["IdentityStoreId"] = value["identity_store_id"]
-    out["MembershipId"] = value["membership_id"]
-    out["MembershipArn"] = value["membership_arn"]
-    out["GroupId"] = value["group_id"]
-    import capo_identitystore.types.member_id
-
-    out["MemberId"] = capo_identitystore.types.member_id.serialize_aws_json_1_1(
-        value["member_id"]
-    )
-    if "created_at" in value:
-        import capo_identitystore.types.date_type
-
-        out["CreatedAt"] = capo_identitystore.types.date_type.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_identitystore.types.date_type
-
-        out["UpdatedAt"] = capo_identitystore.types.date_type.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "updated_by" in value:
-        out["UpdatedBy"] = value["updated_by"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeGroupMembershipResponse:
     out: DescribeGroupMembershipResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityStoreId") is not None:

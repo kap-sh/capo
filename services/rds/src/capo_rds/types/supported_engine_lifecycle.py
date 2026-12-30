@@ -23,34 +23,6 @@ class SupportedEngineLifecycle(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SupportedEngineLifecycle, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "lifecycle_support_name" in value:
-        import capo_rds.types.lifecycle_support_name
-
-        capo_rds.types.lifecycle_support_name.serialize_query(
-            value["lifecycle_support_name"], pairs, f"{key_prefix}LifecycleSupportName"
-        )
-    if "lifecycle_support_start_date" in value:
-        import capo_rds.types.t_stamp
-
-        capo_rds.types.t_stamp.serialize_query(
-            value["lifecycle_support_start_date"],
-            pairs,
-            f"{key_prefix}LifecycleSupportStartDate",
-        )
-    if "lifecycle_support_end_date" in value:
-        import capo_rds.types.t_stamp
-
-        capo_rds.types.t_stamp.serialize_query(
-            value["lifecycle_support_end_date"],
-            pairs,
-            f"{key_prefix}LifecycleSupportEndDate",
-        )
-
-
 def deserialize_query(el: Element) -> SupportedEngineLifecycle:
     out: SupportedEngineLifecycle = {}  # type: ignore[typeddict-item]
     child_lifecycle_support_name = el.find("LifecycleSupportName")

@@ -22,18 +22,3 @@ def serialize_json(value: InstrumentationConfigurationStatusList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> InstrumentationConfigurationStatusList:
-    import capo_application_signals.types.instrumentation_configuration_status_report
-
-    out: InstrumentationConfigurationStatusList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_application_signals.types.instrumentation_configuration_status_report.deserialize_json(
-                item
-            )
-        )
-    return out

@@ -31,28 +31,6 @@ class GetParametersForImportOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetParametersForImportOutput) -> dict:
-    out: dict = {}
-    out["WrappingKeyCertificate"] = value["wrapping_key_certificate"]
-    out["WrappingKeyCertificateChain"] = value["wrapping_key_certificate_chain"]
-    import capo_payment_cryptography.types.key_algorithm
-
-    out["WrappingKeyAlgorithm"] = (
-        capo_payment_cryptography.types.key_algorithm.serialize_aws_json_1_0(
-            value["wrapping_key_algorithm"]
-        )
-    )
-    out["ImportToken"] = value["import_token"]
-    import capo_payment_cryptography.types.timestamp
-
-    out["ParametersValidUntilTimestamp"] = (
-        capo_payment_cryptography.types.timestamp.serialize_aws_json_1_0(
-            value["parameters_valid_until_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetParametersForImportOutput:
     out: GetParametersForImportOutput = {}  # type: ignore[typeddict-item]
     if data.get("WrappingKeyCertificate") is not None:

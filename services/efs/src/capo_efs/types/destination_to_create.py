@@ -41,18 +41,3 @@ def serialize_json(value: DestinationToCreate) -> dict:
     if "role_arn" in value:
         out["RoleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DestinationToCreate:
-    out: DestinationToCreate = {}  # type: ignore[typeddict-item]
-    if data.get("Region") is not None:
-        out["region"] = data["Region"]
-    if data.get("AvailabilityZoneName") is not None:
-        out["availability_zone_name"] = data["AvailabilityZoneName"]
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    if data.get("FileSystemId") is not None:
-        out["file_system_id"] = data["FileSystemId"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    return out

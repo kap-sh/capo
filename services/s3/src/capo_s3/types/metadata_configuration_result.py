@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 from capo_s3.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -32,41 +32,6 @@ class MetadataConfigurationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: MetadataConfigurationResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    import capo_s3.types.destination_result
-
-    capo_s3.types.destination_result.serialize_xml(
-        value["destination_result"], el, "DestinationResult"
-    )
-    if "journal_table_configuration_result" in value:
-        import capo_s3.types.journal_table_configuration_result
-
-        capo_s3.types.journal_table_configuration_result.serialize_xml(
-            value["journal_table_configuration_result"],
-            el,
-            "JournalTableConfigurationResult",
-        )
-    if "inventory_table_configuration_result" in value:
-        import capo_s3.types.inventory_table_configuration_result
-
-        capo_s3.types.inventory_table_configuration_result.serialize_xml(
-            value["inventory_table_configuration_result"],
-            el,
-            "InventoryTableConfigurationResult",
-        )
-    if "annotation_table_configuration_result" in value:
-        import capo_s3.types.annotation_table_configuration_result
-
-        capo_s3.types.annotation_table_configuration_result.serialize_xml(
-            value["annotation_table_configuration_result"],
-            el,
-            "AnnotationTableConfigurationResult",
-        )
-
-
 def deserialize_xml(el: Element) -> MetadataConfigurationResult:
     out: MetadataConfigurationResult = {}  # type: ignore[typeddict-item]
     child_destination_result = el.find("DestinationResult")

@@ -11,15 +11,6 @@ BatchGetFieldErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetFieldErrorList) -> list:
-    import capo_connectcases.types.field_error
-
-    out: list = []
-    for item in value:
-        out.append(capo_connectcases.types.field_error.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> BatchGetFieldErrorList:
     import capo_connectcases.types.field_error
 

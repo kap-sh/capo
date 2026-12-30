@@ -52,69 +52,6 @@ class Report(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Report) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "type" in value:
-        import capo_codebuild.types.report_type
-
-        out["type"] = capo_codebuild.types.report_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "report_group_arn" in value:
-        out["reportGroupArn"] = value["report_group_arn"]
-    if "execution_id" in value:
-        out["executionId"] = value["execution_id"]
-    if "status" in value:
-        import capo_codebuild.types.report_status_type
-
-        out["status"] = capo_codebuild.types.report_status_type.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "created" in value:
-        import capo_codebuild.types.timestamp
-
-        out["created"] = capo_codebuild.types.timestamp.serialize_aws_json_1_1(
-            value["created"]
-        )
-    if "expired" in value:
-        import capo_codebuild.types.timestamp
-
-        out["expired"] = capo_codebuild.types.timestamp.serialize_aws_json_1_1(
-            value["expired"]
-        )
-    if "export_config" in value:
-        import capo_codebuild.types.report_export_config
-
-        out["exportConfig"] = (
-            capo_codebuild.types.report_export_config.serialize_aws_json_1_1(
-                value["export_config"]
-            )
-        )
-    if "truncated" in value:
-        out["truncated"] = value["truncated"]
-    if "test_summary" in value:
-        import capo_codebuild.types.test_report_summary
-
-        out["testSummary"] = (
-            capo_codebuild.types.test_report_summary.serialize_aws_json_1_1(
-                value["test_summary"]
-            )
-        )
-    if "code_coverage_summary" in value:
-        import capo_codebuild.types.code_coverage_report_summary
-
-        out["codeCoverageSummary"] = (
-            capo_codebuild.types.code_coverage_report_summary.serialize_aws_json_1_1(
-                value["code_coverage_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Report:
     out: Report = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
@@ -181,59 +118,6 @@ def deserialize_aws_json_1_1(data: dict) -> Report:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Report) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "type" in value:
-        import capo_codebuild.types.report_type
-
-        out["type"] = capo_codebuild.types.report_type.serialize_cbor(value["type"])
-    if "name" in value:
-        out["name"] = value["name"]
-    if "report_group_arn" in value:
-        out["reportGroupArn"] = value["report_group_arn"]
-    if "execution_id" in value:
-        out["executionId"] = value["execution_id"]
-    if "status" in value:
-        import capo_codebuild.types.report_status_type
-
-        out["status"] = capo_codebuild.types.report_status_type.serialize_cbor(
-            value["status"]
-        )
-    if "created" in value:
-        import capo_codebuild.types.timestamp
-
-        out["created"] = capo_codebuild.types.timestamp.serialize_cbor(value["created"])
-    if "expired" in value:
-        import capo_codebuild.types.timestamp
-
-        out["expired"] = capo_codebuild.types.timestamp.serialize_cbor(value["expired"])
-    if "export_config" in value:
-        import capo_codebuild.types.report_export_config
-
-        out["exportConfig"] = capo_codebuild.types.report_export_config.serialize_cbor(
-            value["export_config"]
-        )
-    if "truncated" in value:
-        out["truncated"] = value["truncated"]
-    if "test_summary" in value:
-        import capo_codebuild.types.test_report_summary
-
-        out["testSummary"] = capo_codebuild.types.test_report_summary.serialize_cbor(
-            value["test_summary"]
-        )
-    if "code_coverage_summary" in value:
-        import capo_codebuild.types.code_coverage_report_summary
-
-        out["codeCoverageSummary"] = (
-            capo_codebuild.types.code_coverage_report_summary.serialize_cbor(
-                value["code_coverage_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Report:
     out: Report = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

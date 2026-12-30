@@ -17,19 +17,6 @@ class ListImageReferrersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListImageReferrersResponse) -> dict:
-    out: dict = {}
-    if "referrers" in value:
-        import capo_ecr.types.image_referrer_list
-
-        out["referrers"] = capo_ecr.types.image_referrer_list.serialize_aws_json_1_1(
-            value["referrers"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListImageReferrersResponse:
     out: ListImageReferrersResponse = {}  # type: ignore[typeddict-item]
     if data.get("referrers") is not None:

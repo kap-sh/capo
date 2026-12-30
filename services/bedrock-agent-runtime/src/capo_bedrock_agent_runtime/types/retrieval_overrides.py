@@ -33,21 +33,6 @@ def serialize_json(value: RetrievalOverrides) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RetrievalOverrides:
-    out: RetrievalOverrides = {}  # type: ignore[typeddict-item]
-    if data.get("filter") is not None:
-        import capo_bedrock_agent_runtime.types.retrieval_filter
-
-        out["filter"] = (
-            capo_bedrock_agent_runtime.types.retrieval_filter.deserialize_json(
-                data["filter"]
-            )
-        )
-    if data.get("maxNumberOfResults") is not None:
-        out["max_number_of_results"] = data["maxNumberOfResults"]
-    return out
-
-
 def redact_sensitive(value: RetrievalOverrides) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter" in value:

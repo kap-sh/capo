@@ -16,18 +16,6 @@ class CreateWorkspaceEnforcedPolicyResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWorkspaceEnforcedPolicyResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.workspace_enforced_policy_summary
-
-    out["PolicySummary"] = (
-        capo_workspaces.types.workspace_enforced_policy_summary.serialize_aws_json_1_1(
-            value["policy_summary"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateWorkspaceEnforcedPolicyResult:
     out: CreateWorkspaceEnforcedPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("PolicySummary") is not None:
@@ -46,18 +34,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateWorkspaceEnforcedPolicyResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateWorkspaceEnforcedPolicyResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.workspace_enforced_policy_summary
-
-    out["PolicySummary"] = (
-        capo_workspaces.types.workspace_enforced_policy_summary.serialize_cbor(
-            value["policy_summary"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateWorkspaceEnforcedPolicyResult:
     out: CreateWorkspaceEnforcedPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("PolicySummary") is not None:

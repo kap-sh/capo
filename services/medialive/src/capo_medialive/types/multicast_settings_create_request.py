@@ -26,16 +26,3 @@ def serialize_json(value: MulticastSettingsCreateRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> MulticastSettingsCreateRequest:
-    out: MulticastSettingsCreateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sources") is not None:
-        import capo_medialive.types.__list_of_multicast_source_create_request
-
-        out["sources"] = (
-            capo_medialive.types.__list_of_multicast_source_create_request.deserialize_json(
-                data["sources"]
-            )
-        )
-    return out

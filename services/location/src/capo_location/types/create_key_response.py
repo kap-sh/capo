@@ -23,19 +23,6 @@ class CreateKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKeyResponse) -> dict:
-    out: dict = {}
-    out["Key"] = value["key"]
-    out["KeyArn"] = value["key_arn"]
-    out["KeyName"] = value["key_name"]
-    import capo_location.types.timestamp
-
-    out["CreateTime"] = capo_location.types.timestamp.serialize_json(
-        value["create_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateKeyResponse:
     out: CreateKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

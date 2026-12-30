@@ -47,60 +47,6 @@ class GetBillScenarioResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetBillScenarioResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "bill_interval" in value:
-        import capo_bcm_pricing_calculator.types.bill_interval
-
-        out["billInterval"] = (
-            capo_bcm_pricing_calculator.types.bill_interval.serialize_aws_json_1_0(
-                value["bill_interval"]
-            )
-        )
-    if "status" in value:
-        import capo_bcm_pricing_calculator.types.bill_scenario_status
-
-        out["status"] = (
-            capo_bcm_pricing_calculator.types.bill_scenario_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "created_at" in value:
-        import capo_bcm_pricing_calculator.types._prelude.timestamp
-
-        out["createdAt"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["created_at"]
-            )
-        )
-    if "expires_at" in value:
-        import capo_bcm_pricing_calculator.types._prelude.timestamp
-
-        out["expiresAt"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["expires_at"]
-            )
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    if "group_sharing_preference" in value:
-        import capo_bcm_pricing_calculator.types.group_sharing_preference_enum
-
-        out["groupSharingPreference"] = (
-            capo_bcm_pricing_calculator.types.group_sharing_preference_enum.serialize_aws_json_1_0(
-                value["group_sharing_preference"]
-            )
-        )
-    if "cost_category_group_sharing_preference_arn" in value:
-        out["costCategoryGroupSharingPreferenceArn"] = value[
-            "cost_category_group_sharing_preference_arn"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetBillScenarioResponse:
     out: GetBillScenarioResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

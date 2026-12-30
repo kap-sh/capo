@@ -17,18 +17,6 @@ class ListRelatedItemsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRelatedItemsOutput) -> dict:
-    out: dict = {}
-    import capo_ssm_incidents.types.related_item_list
-
-    out["relatedItems"] = capo_ssm_incidents.types.related_item_list.serialize_json(
-        value["related_items"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRelatedItemsOutput:
     out: ListRelatedItemsOutput = {}  # type: ignore[typeddict-item]
     if data.get("relatedItems") is not None:

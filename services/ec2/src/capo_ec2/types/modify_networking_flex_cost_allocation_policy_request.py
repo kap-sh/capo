@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.flex_cost_allocation_policy_id
@@ -84,54 +82,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> ModifyNetworkingFlexCostAllocationPolicyRequest:
-    out: ModifyNetworkingFlexCostAllocationPolicyRequest = {}  # type: ignore[typeddict-item]
-    child_fca_policy_id = el.find("FcaPolicyId")
-    if child_fca_policy_id is not None:
-        out["fca_policy_id"] = str(child_fca_policy_id.text or "")
-    child_nat_fca_policy_document = el.find("NatFcaPolicyDocument")
-    if child_nat_fca_policy_document is not None:
-        import capo_ec2.types.nat_flex_cost_allocation_policy_document
-
-        out["nat_fca_policy_document"] = (
-            capo_ec2.types.nat_flex_cost_allocation_policy_document.deserialize_ec2_query(
-                child_nat_fca_policy_document
-            )
-        )
-    child_instance_fca_policy_document = el.find("InstanceFcaPolicyDocument")
-    if child_instance_fca_policy_document is not None:
-        import capo_ec2.types.instance_flex_cost_allocation_policy_document
-
-        out["instance_fca_policy_document"] = (
-            capo_ec2.types.instance_flex_cost_allocation_policy_document.deserialize_ec2_query(
-                child_instance_fca_policy_document
-            )
-        )
-    child_pcx_fca_policy_document = el.find("PcxFcaPolicyDocument")
-    if child_pcx_fca_policy_document is not None:
-        import capo_ec2.types.pcx_flex_cost_allocation_policy_document
-
-        out["pcx_fca_policy_document"] = (
-            capo_ec2.types.pcx_flex_cost_allocation_policy_document.deserialize_ec2_query(
-                child_pcx_fca_policy_document
-            )
-        )
-    child_show_back_enabled = el.find("ShowBackEnabled")
-    if child_show_back_enabled is not None:
-        out["show_back_enabled"] = (
-            child_show_back_enabled.text or ""
-        ).lower() == "true"
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

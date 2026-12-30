@@ -16,16 +16,6 @@ class ListLinksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLinksOutput) -> dict:
-    out: dict = {}
-    import capo_oam.types.list_links_items
-
-    out["Items"] = capo_oam.types.list_links_items.serialize_json(value["items"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListLinksOutput:
     out: ListLinksOutput = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

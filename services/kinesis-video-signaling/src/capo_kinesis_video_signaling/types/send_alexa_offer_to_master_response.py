@@ -14,13 +14,6 @@ class SendAlexaOfferToMasterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendAlexaOfferToMasterResponse) -> dict:
-    out: dict = {}
-    if "answer" in value:
-        out["Answer"] = value["answer"]
-    return out
-
-
 def deserialize_json(data: dict) -> SendAlexaOfferToMasterResponse:
     out: SendAlexaOfferToMasterResponse = {}  # type: ignore[typeddict-item]
     if data.get("Answer") is not None:

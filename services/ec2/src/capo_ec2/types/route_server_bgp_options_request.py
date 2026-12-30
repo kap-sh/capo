@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.long
     import capo_ec2.types.route_server_peer_liveness_mode
@@ -35,20 +33,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}PeerLivenessDetection",
         )
-
-
-def deserialize_ec2_query(el: Element) -> RouteServerBgpOptionsRequest:
-    out: RouteServerBgpOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_peer_asn = el.find("PeerAsn")
-    if child_peer_asn is not None:
-        out["peer_asn"] = int(child_peer_asn.text or "")
-    child_peer_liveness_detection = el.find("PeerLivenessDetection")
-    if child_peer_liveness_detection is not None:
-        import capo_ec2.types.route_server_peer_liveness_mode
-
-        out["peer_liveness_detection"] = (
-            capo_ec2.types.route_server_peer_liveness_mode.deserialize_ec2_query(
-                child_peer_liveness_detection
-            )
-        )
-    return out

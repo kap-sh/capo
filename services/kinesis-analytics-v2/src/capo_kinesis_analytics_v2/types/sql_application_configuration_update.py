@@ -53,32 +53,3 @@ def serialize_aws_json_1_1(value: SqlApplicationConfigurationUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SqlApplicationConfigurationUpdate:
-    out: SqlApplicationConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("InputUpdates") is not None:
-        import capo_kinesis_analytics_v2.types.input_updates
-
-        out["input_updates"] = (
-            capo_kinesis_analytics_v2.types.input_updates.deserialize_aws_json_1_1(
-                data["InputUpdates"]
-            )
-        )
-    if data.get("OutputUpdates") is not None:
-        import capo_kinesis_analytics_v2.types.output_updates
-
-        out["output_updates"] = (
-            capo_kinesis_analytics_v2.types.output_updates.deserialize_aws_json_1_1(
-                data["OutputUpdates"]
-            )
-        )
-    if data.get("ReferenceDataSourceUpdates") is not None:
-        import capo_kinesis_analytics_v2.types.reference_data_source_updates
-
-        out["reference_data_source_updates"] = (
-            capo_kinesis_analytics_v2.types.reference_data_source_updates.deserialize_aws_json_1_1(
-                data["ReferenceDataSourceUpdates"]
-            )
-        )
-    return out

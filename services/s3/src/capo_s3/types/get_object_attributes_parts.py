@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.is_truncated
@@ -33,28 +33,6 @@ class GetObjectAttributesParts(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetObjectAttributesParts, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "total_parts_count" in value:
-        SubElement(el, "PartsCount").text = str(value["total_parts_count"])
-    if "part_number_marker" in value:
-        SubElement(el, "PartNumberMarker").text = str(value["part_number_marker"])
-    if "next_part_number_marker" in value:
-        SubElement(el, "NextPartNumberMarker").text = str(
-            value["next_part_number_marker"]
-        )
-    if "max_parts" in value:
-        SubElement(el, "MaxParts").text = str(value["max_parts"])
-    if "is_truncated" in value:
-        SubElement(el, "IsTruncated").text = (
-            "true" if value["is_truncated"] else "false"
-        )
-    if "parts" in value:
-        import capo_s3.types.parts_list
-
-        capo_s3.types.parts_list.serialize_xml_flat(value["parts"], el, "Part")
-
-
 def deserialize_xml(el: Element) -> GetObjectAttributesParts:
     out: GetObjectAttributesParts = {}  # type: ignore[typeddict-item]
     child_total_parts_count = el.find("PartsCount")

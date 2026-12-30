@@ -53,43 +53,6 @@ class DescribeNodeFromTemplateJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeNodeFromTemplateJobResponse) -> dict:
-    out: dict = {}
-    out["JobId"] = value["job_id"]
-    out["Status"] = value["status"]
-    out["StatusMessage"] = value["status_message"]
-    import capo_panorama.types.created_time
-
-    out["CreatedTime"] = capo_panorama.types.created_time.serialize_json(
-        value["created_time"]
-    )
-    import capo_panorama.types.last_updated_time
-
-    out["LastUpdatedTime"] = capo_panorama.types.last_updated_time.serialize_json(
-        value["last_updated_time"]
-    )
-    out["OutputPackageName"] = value["output_package_name"]
-    out["OutputPackageVersion"] = value["output_package_version"]
-    out["NodeName"] = value["node_name"]
-    if "node_description" in value:
-        out["NodeDescription"] = value["node_description"]
-    out["TemplateType"] = value["template_type"]
-    import capo_panorama.types.template_parameters_map
-
-    out["TemplateParameters"] = (
-        capo_panorama.types.template_parameters_map.serialize_json(
-            value["template_parameters"]
-        )
-    )
-    if "job_tags" in value:
-        import capo_panorama.types.job_tags_list
-
-        out["JobTags"] = capo_panorama.types.job_tags_list.serialize_json(
-            value["job_tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeNodeFromTemplateJobResponse:
     out: DescribeNodeFromTemplateJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

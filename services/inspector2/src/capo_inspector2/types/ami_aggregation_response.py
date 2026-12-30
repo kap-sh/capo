@@ -44,34 +44,6 @@ class AmiAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmiAggregationResponse) -> dict:
-    out: dict = {}
-    out["ami"] = value["ami"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "cloud_provider" in value:
-        out["cloudProvider"] = value["cloud_provider"]
-    if "cloud_partition" in value:
-        out["cloudPartition"] = value["cloud_partition"]
-    if "cloud_region" in value:
-        out["cloudRegion"] = value["cloud_region"]
-    if "cloud_org_id" in value:
-        out["cloudOrgId"] = value["cloud_org_id"]
-    if "cloud_account_id" in value:
-        out["cloudAccountId"] = value["cloud_account_id"]
-    if "severity_counts" in value:
-        import capo_inspector2.types.severity_counts
-
-        out["severityCounts"] = capo_inspector2.types.severity_counts.serialize_json(
-            value["severity_counts"]
-        )
-    if "affected_instances" in value:
-        out["affectedInstances"] = value["affected_instances"]
-    if "scan_source" in value:
-        out["scanSource"] = value["scan_source"]
-    return out
-
-
 def deserialize_json(data: dict) -> AmiAggregationResponse:
     out: AmiAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ami") is not None:

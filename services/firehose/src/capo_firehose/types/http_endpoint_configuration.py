@@ -32,19 +32,6 @@ def serialize_aws_json_1_1(value: HttpEndpointConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HttpEndpointConfiguration:
-    out: HttpEndpointConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Url") is not None:
-        out["url"] = data["Url"]
-    else:
-        out["url"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("AccessKey") is not None:
-        out["access_key"] = data["AccessKey"]
-    return out
-
-
 def redact_sensitive(value: HttpEndpointConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "url" in value:

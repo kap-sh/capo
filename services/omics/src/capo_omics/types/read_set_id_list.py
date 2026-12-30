@@ -11,7 +11,3 @@ ReadSetIdList: TypeAlias = list["capo_omics.types.read_set_id.ReadSetId"]
 # --- restJson1 ser/de ---
 def serialize_json(value: ReadSetIdList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ReadSetIdList:
-    return [item for item in data if item is not None]

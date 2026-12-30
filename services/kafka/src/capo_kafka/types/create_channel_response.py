@@ -16,15 +16,6 @@ class CreateChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelResponse) -> dict:
-    out: dict = {}
-    if "channel_arn" in value:
-        out["channelArn"] = value["channel_arn"]
-    if "cluster_operation_arn" in value:
-        out["clusterOperationArn"] = value["cluster_operation_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateChannelResponse:
     out: CreateChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("channelArn") is not None:

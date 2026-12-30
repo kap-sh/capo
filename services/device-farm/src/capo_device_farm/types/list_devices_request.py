@@ -33,18 +33,3 @@ def serialize_aws_json_1_1(value: ListDevicesRequest) -> dict:
             value["filters"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListDevicesRequest:
-    out: ListDevicesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("filters") is not None:
-        import capo_device_farm.types.device_filters
-
-        out["filters"] = capo_device_farm.types.device_filters.deserialize_aws_json_1_1(
-            data["filters"]
-        )
-    return out

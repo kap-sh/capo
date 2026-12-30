@@ -25,19 +25,6 @@ class CollectionGroupErrorDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CollectionGroupErrorDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CollectionGroupErrorDetail:
     out: CollectionGroupErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

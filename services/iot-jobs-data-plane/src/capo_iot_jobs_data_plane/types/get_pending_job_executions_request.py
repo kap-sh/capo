@@ -17,12 +17,3 @@ class GetPendingJobExecutionsRequest(TypedDict, closed=True):
 def serialize_json(value: GetPendingJobExecutionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetPendingJobExecutionsRequest:
-    out: GetPendingJobExecutionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("thingName") is not None:
-        out["thing_name"] = data["thingName"]
-    else:
-        out["thing_name"] = ""
-    return out

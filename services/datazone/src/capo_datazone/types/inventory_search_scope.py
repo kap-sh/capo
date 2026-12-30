@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datazone#InventorySearchScope``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 InventorySearchScope: TypeAlias = Literal[
     "ASSET",
@@ -13,7 +13,3 @@ InventorySearchScope: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: InventorySearchScope) -> str:
     return value
-
-
-def deserialize_json(data: str) -> InventorySearchScope:
-    return cast(InventorySearchScope, data)

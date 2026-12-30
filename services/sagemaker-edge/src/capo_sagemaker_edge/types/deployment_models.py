@@ -18,14 +18,3 @@ def serialize_json(value: DeploymentModels) -> list:
     for item in value:
         out.append(capo_sagemaker_edge.types.deployment_model.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> DeploymentModels:
-    import capo_sagemaker_edge.types.deployment_model
-
-    out: DeploymentModels = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_sagemaker_edge.types.deployment_model.deserialize_json(item))
-    return out

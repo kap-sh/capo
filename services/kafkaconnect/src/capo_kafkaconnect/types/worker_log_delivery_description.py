@@ -26,33 +26,6 @@ class WorkerLogDeliveryDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerLogDeliveryDescription) -> dict:
-    out: dict = {}
-    if "cloud_watch_logs" in value:
-        import capo_kafkaconnect.types.cloud_watch_logs_log_delivery_description
-
-        out["cloudWatchLogs"] = (
-            capo_kafkaconnect.types.cloud_watch_logs_log_delivery_description.serialize_json(
-                value["cloud_watch_logs"]
-            )
-        )
-    if "firehose" in value:
-        import capo_kafkaconnect.types.firehose_log_delivery_description
-
-        out["firehose"] = (
-            capo_kafkaconnect.types.firehose_log_delivery_description.serialize_json(
-                value["firehose"]
-            )
-        )
-    if "s3" in value:
-        import capo_kafkaconnect.types.s3_log_delivery_description
-
-        out["s3"] = capo_kafkaconnect.types.s3_log_delivery_description.serialize_json(
-            value["s3"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WorkerLogDeliveryDescription:
     out: WorkerLogDeliveryDescription = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchLogs") is not None:

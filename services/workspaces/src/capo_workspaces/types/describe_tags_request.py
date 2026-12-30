@@ -20,26 +20,8 @@ def serialize_aws_json_1_1(value: DescribeTagsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeTagsRequest:
-    out: DescribeTagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeTagsRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeTagsRequest:
-    out: DescribeTagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
     return out

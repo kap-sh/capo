@@ -22,18 +22,3 @@ def serialize_json(value: CreateDashManifests) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> CreateDashManifests:
-    import capo_mediapackagev2.types.create_dash_manifest_configuration
-
-    out: CreateDashManifests = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_mediapackagev2.types.create_dash_manifest_configuration.deserialize_json(
-                item
-            )
-        )
-    return out

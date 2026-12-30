@@ -46,51 +46,6 @@ class Profile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Profile) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "owner_id" in value:
-        out["OwnerId"] = value["owner_id"]
-    if "status" in value:
-        import capo_route53profiles.types.profile_status
-
-        out["Status"] = capo_route53profiles.types.profile_status.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "share_status" in value:
-        import capo_route53profiles.types.share_status
-
-        out["ShareStatus"] = capo_route53profiles.types.share_status.serialize_json(
-            value["share_status"]
-        )
-    if "creation_time" in value:
-        import capo_route53profiles.types.rfc3339_timestamp
-
-        out["CreationTime"] = (
-            capo_route53profiles.types.rfc3339_timestamp.serialize_json(
-                value["creation_time"]
-            )
-        )
-    if "modification_time" in value:
-        import capo_route53profiles.types.rfc3339_timestamp
-
-        out["ModificationTime"] = (
-            capo_route53profiles.types.rfc3339_timestamp.serialize_json(
-                value["modification_time"]
-            )
-        )
-    if "client_token" in value:
-        out["ClientToken"] = value["client_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> Profile:
     out: Profile = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

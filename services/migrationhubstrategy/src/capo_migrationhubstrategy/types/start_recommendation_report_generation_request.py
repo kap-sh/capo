@@ -30,18 +30,3 @@ def serialize_json(value: StartRecommendationReportGenerationRequest) -> dict:
             value["group_id_filter"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartRecommendationReportGenerationRequest:
-    out: StartRecommendationReportGenerationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("outputFormat") is not None:
-        out["output_format"] = data["outputFormat"]
-    if data.get("groupIdFilter") is not None:
-        import capo_migrationhubstrategy.types.group_ids
-
-        out["group_id_filter"] = (
-            capo_migrationhubstrategy.types.group_ids.deserialize_json(
-                data["groupIdFilter"]
-            )
-        )
-    return out

@@ -18,18 +18,6 @@ class UpdateExpressConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateExpressConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_redshift_serverless.types.express_configuration
-
-    out["expressConfiguration"] = (
-        capo_redshift_serverless.types.express_configuration.serialize_aws_json_1_1(
-            value["express_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateExpressConfigurationResponse:
     out: UpdateExpressConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("expressConfiguration") is not None:

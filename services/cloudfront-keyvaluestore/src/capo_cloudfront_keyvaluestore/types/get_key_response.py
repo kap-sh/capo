@@ -21,15 +21,6 @@ class GetKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetKeyResponse) -> dict:
-    out: dict = {}
-    out["Key"] = value["key"]
-    out["Value"] = value["value"]
-    out["ItemCount"] = value["item_count"]
-    out["TotalSizeInBytes"] = value["total_size_in_bytes"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetKeyResponse:
     out: GetKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

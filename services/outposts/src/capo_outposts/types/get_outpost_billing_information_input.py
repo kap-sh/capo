@@ -21,16 +21,3 @@ class GetOutpostBillingInformationInput(TypedDict, closed=True):
 def serialize_json(value: GetOutpostBillingInformationInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetOutpostBillingInformationInput:
-    out: GetOutpostBillingInformationInput = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("OutpostIdentifier") is not None:
-        out["outpost_identifier"] = data["OutpostIdentifier"]
-    else:
-        out["outpost_identifier"] = ""
-    return out

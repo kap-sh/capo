@@ -16,14 +16,6 @@ class UpdateAgentGoalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentGoalResponse) -> dict:
-    out: dict = {}
-    import capo_wellarchitected.types.goal_summary
-
-    out["goal"] = capo_wellarchitected.types.goal_summary.serialize_json(value["goal"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAgentGoalResponse:
     out: UpdateAgentGoalResponse = {}  # type: ignore[typeddict-item]
     if data.get("goal") is not None:

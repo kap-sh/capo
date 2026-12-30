@@ -30,31 +30,6 @@ class CreatePipeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePipeResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "desired_state" in value:
-        out["DesiredState"] = value["desired_state"]
-    if "current_state" in value:
-        out["CurrentState"] = value["current_state"]
-    if "creation_time" in value:
-        import capo_pipes.types.timestamp
-
-        out["CreationTime"] = capo_pipes.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_pipes.types.timestamp
-
-        out["LastModifiedTime"] = capo_pipes.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePipeResponse:
     out: CreatePipeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -16,13 +16,6 @@ class DomainUnitSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainUnitSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DomainUnitSummary:
     out: DomainUnitSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

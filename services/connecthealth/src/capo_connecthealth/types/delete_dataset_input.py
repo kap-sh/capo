@@ -20,16 +20,3 @@ class DeleteDatasetInput(TypedDict, closed=True):
 def serialize_json(value: DeleteDatasetInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDatasetInput:
-    out: DeleteDatasetInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    else:
-        out["dataset_id"] = ""
-    return out

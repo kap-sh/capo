@@ -16,19 +16,6 @@ class ResourceConflict(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceConflict) -> dict:
-    out: dict = {}
-    out["resourceId"] = value["resource_id"]
-    import capo_verifiedpermissions.types.resource_type
-
-    out["resourceType"] = (
-        capo_verifiedpermissions.types.resource_type.serialize_aws_json_1_0(
-            value["resource_type"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResourceConflict:
     out: ResourceConflict = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:

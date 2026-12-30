@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_inspector2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_inspector2.types.code_security_scan_configuration
     import capo_inspector2.types.scan_configuration_arn
@@ -31,25 +29,4 @@ def serialize_json(value: UpdateCodeSecurityScanConfigurationRequest) -> dict:
             value["configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateCodeSecurityScanConfigurationRequest:
-    out: UpdateCodeSecurityScanConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scanConfigurationArn") is not None:
-        out["scan_configuration_arn"] = data["scanConfigurationArn"]
-    else:
-        out["scan_configuration_arn"] = ""
-    if data.get("configuration") is not None:
-        import capo_inspector2.types.code_security_scan_configuration
-
-        out["configuration"] = (
-            capo_inspector2.types.code_security_scan_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateCodeSecurityScanConfigurationRequest.configuration required"
-        )
     return out

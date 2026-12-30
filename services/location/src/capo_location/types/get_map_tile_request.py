@@ -29,29 +29,6 @@ def serialize_json(value: GetMapTileRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetMapTileRequest:
-    out: GetMapTileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MapName") is not None:
-        out["map_name"] = data["MapName"]
-    else:
-        out["map_name"] = ""
-    if data.get("Z") is not None:
-        out["z"] = data["Z"]
-    else:
-        out["z"] = ""
-    if data.get("X") is not None:
-        out["x"] = data["X"]
-    else:
-        out["x"] = ""
-    if data.get("Y") is not None:
-        out["y"] = data["Y"]
-    else:
-        out["y"] = ""
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    return out
-
-
 def redact_sensitive(value: GetMapTileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "z" in value:

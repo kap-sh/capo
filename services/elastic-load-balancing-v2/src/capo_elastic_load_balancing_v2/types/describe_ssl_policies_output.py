@@ -21,20 +21,6 @@ class DescribeSSLPoliciesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeSSLPoliciesOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ssl_policies" in value:
-        import capo_elastic_load_balancing_v2.types.ssl_policies
-
-        capo_elastic_load_balancing_v2.types.ssl_policies.serialize_query(
-            value["ssl_policies"], pairs, f"{key_prefix}SslPolicies"
-        )
-    if "next_marker" in value:
-        pairs.append((f"{key_prefix}NextMarker", str(value["next_marker"])))
-
-
 def deserialize_query(el: Element) -> DescribeSSLPoliciesOutput:
     out: DescribeSSLPoliciesOutput = {}  # type: ignore[typeddict-item]
     child_ssl_policies = el.find("SslPolicies")

@@ -17,23 +17,6 @@ class BatchGetDevicePositionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetDevicePositionResponse) -> dict:
-    out: dict = {}
-    import capo_location.types.batch_get_device_position_error_list
-
-    out["Errors"] = (
-        capo_location.types.batch_get_device_position_error_list.serialize_json(
-            value["errors"]
-        )
-    )
-    import capo_location.types.device_position_list
-
-    out["DevicePositions"] = capo_location.types.device_position_list.serialize_json(
-        value["device_positions"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetDevicePositionResponse:
     out: BatchGetDevicePositionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:

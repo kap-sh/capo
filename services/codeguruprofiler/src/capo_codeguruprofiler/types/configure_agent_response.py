@@ -16,18 +16,6 @@ class ConfigureAgentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigureAgentResponse) -> dict:
-    out: dict = {}
-    import capo_codeguruprofiler.types.agent_configuration
-
-    out["configuration"] = (
-        capo_codeguruprofiler.types.agent_configuration.serialize_json(
-            value["configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigureAgentResponse:
     out: ConfigureAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:

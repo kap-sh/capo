@@ -62,65 +62,6 @@ class DescribeGeneratedTemplateOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeGeneratedTemplateOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "generated_template_id" in value:
-        pairs.append(
-            (f"{key_prefix}GeneratedTemplateId", str(value["generated_template_id"]))
-        )
-    if "generated_template_name" in value:
-        pairs.append(
-            (
-                f"{key_prefix}GeneratedTemplateName",
-                str(value["generated_template_name"]),
-            )
-        )
-    if "resources" in value:
-        import capo_cloudformation.types.resource_details
-
-        capo_cloudformation.types.resource_details.serialize_query(
-            value["resources"], pairs, f"{key_prefix}Resources"
-        )
-    if "status" in value:
-        import capo_cloudformation.types.generated_template_status
-
-        capo_cloudformation.types.generated_template_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "status_reason" in value:
-        pairs.append((f"{key_prefix}StatusReason", str(value["status_reason"])))
-    if "creation_time" in value:
-        import capo_cloudformation.types.creation_time
-
-        capo_cloudformation.types.creation_time.serialize_query(
-            value["creation_time"], pairs, f"{key_prefix}CreationTime"
-        )
-    if "last_updated_time" in value:
-        import capo_cloudformation.types.last_updated_time
-
-        capo_cloudformation.types.last_updated_time.serialize_query(
-            value["last_updated_time"], pairs, f"{key_prefix}LastUpdatedTime"
-        )
-    if "progress" in value:
-        import capo_cloudformation.types.template_progress
-
-        capo_cloudformation.types.template_progress.serialize_query(
-            value["progress"], pairs, f"{key_prefix}Progress"
-        )
-    if "stack_id" in value:
-        pairs.append((f"{key_prefix}StackId", str(value["stack_id"])))
-    if "template_configuration" in value:
-        import capo_cloudformation.types.template_configuration
-
-        capo_cloudformation.types.template_configuration.serialize_query(
-            value["template_configuration"], pairs, f"{key_prefix}TemplateConfiguration"
-        )
-    if "total_warnings" in value:
-        pairs.append((f"{key_prefix}TotalWarnings", str(value["total_warnings"])))
-
-
 def deserialize_query(el: Element) -> DescribeGeneratedTemplateOutput:
     out: DescribeGeneratedTemplateOutput = {}  # type: ignore[typeddict-item]
     child_generated_template_id = el.find("GeneratedTemplateId")

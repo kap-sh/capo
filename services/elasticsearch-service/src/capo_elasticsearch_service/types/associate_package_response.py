@@ -16,19 +16,6 @@ class AssociatePackageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatePackageResponse) -> dict:
-    out: dict = {}
-    if "domain_package_details" in value:
-        import capo_elasticsearch_service.types.domain_package_details
-
-        out["DomainPackageDetails"] = (
-            capo_elasticsearch_service.types.domain_package_details.serialize_json(
-                value["domain_package_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociatePackageResponse:
     out: AssociatePackageResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainPackageDetails") is not None:

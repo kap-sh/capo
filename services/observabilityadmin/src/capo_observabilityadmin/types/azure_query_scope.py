@@ -34,18 +34,3 @@ def serialize_json(value: AzureQueryScope) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AzureQueryScope:
-    out: AzureQueryScope = {}  # type: ignore[typeddict-item]
-    if data.get("ManagementGroupId") is not None:
-        out["management_group_id"] = data["ManagementGroupId"]
-    if data.get("SubscriptionIds") is not None:
-        import capo_observabilityadmin.types.azure_subscription_id_list
-
-        out["subscription_ids"] = (
-            capo_observabilityadmin.types.azure_subscription_id_list.deserialize_json(
-                data["SubscriptionIds"]
-            )
-        )
-    return out

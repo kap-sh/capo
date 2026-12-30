@@ -16,15 +16,6 @@ class AICloudWatchLogs(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AICloudWatchLogs) -> dict:
-    out: dict = {}
-    if "log_group_arn" in value:
-        out["LogGroupArn"] = value["log_group_arn"]
-    if "log_stream_name" in value:
-        out["LogStreamName"] = value["log_stream_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AICloudWatchLogs:
     out: AICloudWatchLogs = {}  # type: ignore[typeddict-item]
     if data.get("LogGroupArn") is not None:

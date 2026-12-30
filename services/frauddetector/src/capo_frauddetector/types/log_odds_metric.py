@@ -19,22 +19,6 @@ class LogOddsMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogOddsMetric) -> dict:
-    out: dict = {}
-    out["variableName"] = value["variable_name"]
-    out["variableType"] = value["variable_type"]
-    out["variableImportance"] = (
-        "NaN"
-        if value["variable_importance"] != value["variable_importance"]
-        else "Infinity"
-        if value["variable_importance"] == float("inf")
-        else "-Infinity"
-        if value["variable_importance"] == float("-inf")
-        else value["variable_importance"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LogOddsMetric:
     out: LogOddsMetric = {}  # type: ignore[typeddict-item]
     if data.get("variableName") is not None:

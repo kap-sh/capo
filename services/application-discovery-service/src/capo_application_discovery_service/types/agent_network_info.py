@@ -16,15 +16,6 @@ class AgentNetworkInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentNetworkInfo) -> dict:
-    out: dict = {}
-    if "ip_address" in value:
-        out["ipAddress"] = value["ip_address"]
-    if "mac_address" in value:
-        out["macAddress"] = value["mac_address"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgentNetworkInfo:
     out: AgentNetworkInfo = {}  # type: ignore[typeddict-item]
     if data.get("ipAddress") is not None:

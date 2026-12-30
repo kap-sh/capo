@@ -20,16 +20,3 @@ def serialize_json(value: SecurityProfileSearchConditionList) -> list:
             capo_connect.types.security_profile_search_criteria.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> SecurityProfileSearchConditionList:
-    import capo_connect.types.security_profile_search_criteria
-
-    out: SecurityProfileSearchConditionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.security_profile_search_criteria.deserialize_json(item)
-        )
-    return out

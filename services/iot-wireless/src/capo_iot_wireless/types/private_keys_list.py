@@ -11,15 +11,6 @@ PrivateKeysList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateKeysList) -> list:
-    import capo_iot_wireless.types.certificate_list
-
-    out: list = []
-    for item in value:
-        out.append(capo_iot_wireless.types.certificate_list.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PrivateKeysList:
     import capo_iot_wireless.types.certificate_list
 

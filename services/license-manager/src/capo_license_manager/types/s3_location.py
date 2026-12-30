@@ -16,15 +16,6 @@ class S3Location(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3Location) -> dict:
-    out: dict = {}
-    if "bucket" in value:
-        out["bucket"] = value["bucket"]
-    if "key_prefix" in value:
-        out["keyPrefix"] = value["key_prefix"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> S3Location:
     out: S3Location = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:

@@ -14,17 +14,6 @@ class UpdateScriptOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateScriptOutput) -> dict:
-    out: dict = {}
-    if "script" in value:
-        import capo_gamelift.types.script
-
-        out["Script"] = capo_gamelift.types.script.serialize_aws_json_1_1(
-            value["script"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateScriptOutput:
     out: UpdateScriptOutput = {}  # type: ignore[typeddict-item]
     if data.get("Script") is not None:
@@ -37,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateScriptOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateScriptOutput) -> dict:
-    out: dict = {}
-    if "script" in value:
-        import capo_gamelift.types.script
-
-        out["Script"] = capo_gamelift.types.script.serialize_cbor(value["script"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateScriptOutput:
     out: UpdateScriptOutput = {}  # type: ignore[typeddict-item]
     if data.get("Script") is not None:

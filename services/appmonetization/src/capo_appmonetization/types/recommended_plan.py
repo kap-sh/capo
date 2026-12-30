@@ -39,42 +39,6 @@ class RecommendedPlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendedPlan) -> dict:
-    out: dict = {}
-    out["planCode"] = value["plan_code"]
-    out["name"] = value["name"]
-    import capo_appmonetization.types.billing_cycle
-
-    out["billingCycle"] = capo_appmonetization.types.billing_cycle.serialize_json(
-        value["billing_cycle"]
-    )
-    import capo_appmonetization.types.price
-
-    out["price"] = capo_appmonetization.types.price.serialize_json(value["price"])
-    import capo_appmonetization.types.recommended_quota_list
-
-    out["includedQuotas"] = (
-        capo_appmonetization.types.recommended_quota_list.serialize_json(
-            value["included_quotas"]
-        )
-    )
-    import capo_appmonetization.types.recommended_plan_code_list
-
-    out["upgradePlanCodes"] = (
-        capo_appmonetization.types.recommended_plan_code_list.serialize_json(
-            value["upgrade_plan_codes"]
-        )
-    )
-    import capo_appmonetization.types.recommended_plan_code_list
-
-    out["downgradePlanCodes"] = (
-        capo_appmonetization.types.recommended_plan_code_list.serialize_json(
-            value["downgrade_plan_codes"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendedPlan:
     out: RecommendedPlan = {}  # type: ignore[typeddict-item]
     if data.get("planCode") is not None:

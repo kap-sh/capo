@@ -37,43 +37,6 @@ class GetRecommendedPolicyV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecommendedPolicyV2Response) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "recommendation_type" in value:
-        import capo_securityhub.types.recommendation_type
-
-        out["RecommendationType"] = (
-            capo_securityhub.types.recommendation_type.serialize_json(
-                value["recommendation_type"]
-            )
-        )
-    if "recommendation_steps" in value:
-        import capo_securityhub.types.recommendation_steps
-
-        out["RecommendationSteps"] = (
-            capo_securityhub.types.recommendation_steps.serialize_json(
-                value["recommendation_steps"]
-            )
-        )
-    if "error" in value:
-        import capo_securityhub.types.recommendation_error
-
-        out["Error"] = capo_securityhub.types.recommendation_error.serialize_json(
-            value["error"]
-        )
-    if "status" in value:
-        import capo_securityhub.types.recommendation_status
-
-        out["Status"] = capo_securityhub.types.recommendation_status.serialize_json(
-            value["status"]
-        )
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetRecommendedPolicyV2Response:
     out: GetRecommendedPolicyV2Response = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

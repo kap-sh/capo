@@ -34,45 +34,6 @@ class ControlAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlAssessment) -> dict:
-    out: dict = {}
-    if "control_id" in value:
-        out["ControlId"] = value["control_id"]
-    if "control_assessment_result" in value:
-        import capo_marketplace_catalog.types.control_assessment_result
-
-        out["ControlAssessmentResult"] = (
-            capo_marketplace_catalog.types.control_assessment_result.serialize_json(
-                value["control_assessment_result"]
-            )
-        )
-    if "verification_source" in value:
-        import capo_marketplace_catalog.types.verification_source
-
-        out["VerificationSource"] = (
-            capo_marketplace_catalog.types.verification_source.serialize_json(
-                value["verification_source"]
-            )
-        )
-    if "errors" in value:
-        import capo_marketplace_catalog.types.control_error_list
-
-        out["Errors"] = (
-            capo_marketplace_catalog.types.control_error_list.serialize_json(
-                value["errors"]
-            )
-        )
-    if "control_summary" in value:
-        import capo_marketplace_catalog.types.control_summary
-
-        out["ControlSummary"] = (
-            capo_marketplace_catalog.types.control_summary.serialize_json(
-                value["control_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ControlAssessment:
     out: ControlAssessment = {}  # type: ignore[typeddict-item]
     if data.get("ControlId") is not None:

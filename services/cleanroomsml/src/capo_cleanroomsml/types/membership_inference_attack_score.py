@@ -16,27 +16,6 @@ class MembershipInferenceAttackScore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipInferenceAttackScore) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml.types.membership_inference_attack_version
-
-    out["attackVersion"] = (
-        capo_cleanroomsml.types.membership_inference_attack_version.serialize_json(
-            value["attack_version"]
-        )
-    )
-    out["score"] = (
-        "NaN"
-        if value["score"] != value["score"]
-        else "Infinity"
-        if value["score"] == float("inf")
-        else "-Infinity"
-        if value["score"] == float("-inf")
-        else value["score"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> MembershipInferenceAttackScore:
     out: MembershipInferenceAttackScore = {}  # type: ignore[typeddict-item]
     if data.get("attackVersion") is not None:

@@ -33,26 +33,3 @@ def serialize_json(value: CreateDatasetInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateDatasetInput:
-    out: CreateDatasetInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("config") is not None:
-        import capo_connecthealth.types.dataset_config
-
-        out["config"] = capo_connecthealth.types.dataset_config.deserialize_json(
-            data["config"]
-        )
-    else:
-        out["config"] = {"$unknown": {"name": ""}}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

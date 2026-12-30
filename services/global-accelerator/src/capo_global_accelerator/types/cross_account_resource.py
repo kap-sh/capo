@@ -22,17 +22,6 @@ class CrossAccountResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CrossAccountResource) -> dict:
-    out: dict = {}
-    if "endpoint_id" in value:
-        out["EndpointId"] = value["endpoint_id"]
-    if "cidr" in value:
-        out["Cidr"] = value["cidr"]
-    if "attachment_arn" in value:
-        out["AttachmentArn"] = value["attachment_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CrossAccountResource:
     out: CrossAccountResource = {}  # type: ignore[typeddict-item]
     if data.get("EndpointId") is not None:

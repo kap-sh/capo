@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_qconnect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_qconnect.types.contact_attributes
     import capo_qconnect.types.max_results
@@ -42,37 +40,6 @@ def serialize_json(value: SearchQuickResponsesRequest) -> dict:
 
         out["attributes"] = capo_qconnect.types.contact_attributes.serialize_json(
             value["attributes"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> SearchQuickResponsesRequest:
-    out: SearchQuickResponsesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("searchExpression") is not None:
-        import capo_qconnect.types.quick_response_search_expression
-
-        out["search_expression"] = (
-            capo_qconnect.types.quick_response_search_expression.deserialize_json(
-                data["searchExpression"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "SearchQuickResponsesRequest.search_expression required"
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("attributes") is not None:
-        import capo_qconnect.types.contact_attributes
-
-        out["attributes"] = capo_qconnect.types.contact_attributes.deserialize_json(
-            data["attributes"]
         )
     return out
 

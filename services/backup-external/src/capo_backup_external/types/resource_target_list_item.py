@@ -44,57 +44,6 @@ class ResourceTargetListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTargetListItem) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    import capo_backup_external.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_backup_external.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "external_identifier" in value:
-        out["ExternalIdentifier"] = value["external_identifier"]
-    if "external_name" in value:
-        out["ExternalName"] = value["external_name"]
-    if "last_synced_at" in value:
-        import capo_backup_external.types._prelude.timestamp
-
-        out["LastSyncedAt"] = (
-            capo_backup_external.types._prelude.timestamp.serialize_json(
-                value["last_synced_at"]
-            )
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    out["ProviderArn"] = value["provider_arn"]
-    import capo_backup_external.types.resource_provider_type
-
-    out["ProviderType"] = (
-        capo_backup_external.types.resource_provider_type.serialize_json(
-            value["provider_type"]
-        )
-    )
-    import capo_backup_external.types.resource_target_status
-
-    out["Status"] = capo_backup_external.types.resource_target_status.serialize_json(
-        value["status"]
-    )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    import capo_backup_external.types.resource_target_type
-
-    out["TargetType"] = capo_backup_external.types.resource_target_type.serialize_json(
-        value["target_type"]
-    )
-    if "updated_at" in value:
-        import capo_backup_external.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_backup_external.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceTargetListItem:
     out: ResourceTargetListItem = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

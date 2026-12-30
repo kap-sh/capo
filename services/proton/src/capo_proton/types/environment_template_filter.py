@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: EnvironmentTemplateFilter) -> dict:
     out["templateName"] = value["template_name"]
     out["majorVersion"] = value["major_version"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> EnvironmentTemplateFilter:
-    out: EnvironmentTemplateFilter = {}  # type: ignore[typeddict-item]
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("majorVersion") is not None:
-        out["major_version"] = data["majorVersion"]
-    else:
-        out["major_version"] = ""
-    return out

@@ -30,20 +30,3 @@ def serialize_json(value: ListCasesForContactRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListCasesForContactRequest:
-    out: ListCasesForContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("contactArn") is not None:
-        out["contact_arn"] = data["contactArn"]
-    else:
-        out["contact_arn"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

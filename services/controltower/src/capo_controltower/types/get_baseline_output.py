@@ -18,15 +18,6 @@ class GetBaselineOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBaselineOutput) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBaselineOutput:
     out: GetBaselineOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

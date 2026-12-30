@@ -14,15 +14,6 @@ class ExplicitDeny(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExplicitDeny) -> dict:
-    out: dict = {}
-    if "policies" in value:
-        import capo_iot.types.policies
-
-        out["policies"] = capo_iot.types.policies.serialize_json(value["policies"])
-    return out
-
-
 def deserialize_json(data: dict) -> ExplicitDeny:
     out: ExplicitDeny = {}  # type: ignore[typeddict-item]
     if data.get("policies") is not None:

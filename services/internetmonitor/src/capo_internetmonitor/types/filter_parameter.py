@@ -32,18 +32,3 @@ def serialize_json(value: FilterParameter) -> dict:
             value["values"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> FilterParameter:
-    out: FilterParameter = {}  # type: ignore[typeddict-item]
-    if data.get("Field") is not None:
-        out["field"] = data["Field"]
-    if data.get("Operator") is not None:
-        out["operator"] = data["Operator"]
-    if data.get("Values") is not None:
-        import capo_internetmonitor.types.filter_list
-
-        out["values"] = capo_internetmonitor.types.filter_list.deserialize_json(
-            data["Values"]
-        )
-    return out

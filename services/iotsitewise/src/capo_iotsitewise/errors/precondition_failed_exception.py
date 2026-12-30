@@ -22,14 +22,6 @@ class PreconditionFailedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreconditionFailedException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    out["resourceId"] = value["resource_id"]
-    out["resourceArn"] = value["resource_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> PreconditionFailedException_:
     out: PreconditionFailedException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

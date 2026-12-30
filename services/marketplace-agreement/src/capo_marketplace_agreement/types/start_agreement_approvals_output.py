@@ -14,18 +14,6 @@ class StartAgreementApprovalsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartAgreementApprovalsOutput) -> dict:
-    out: dict = {}
-    import capo_marketplace_agreement.types.agreement_approval_summaries
-
-    out["approvalSummaries"] = (
-        capo_marketplace_agreement.types.agreement_approval_summaries.serialize_aws_json_1_0(
-            value["approval_summaries"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartAgreementApprovalsOutput:
     out: StartAgreementApprovalsOutput = {}  # type: ignore[typeddict-item]
     if data.get("approvalSummaries") is not None:
@@ -42,18 +30,6 @@ def deserialize_aws_json_1_0(data: dict) -> StartAgreementApprovalsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartAgreementApprovalsOutput) -> dict:
-    out: dict = {}
-    import capo_marketplace_agreement.types.agreement_approval_summaries
-
-    out["approvalSummaries"] = (
-        capo_marketplace_agreement.types.agreement_approval_summaries.serialize_cbor(
-            value["approval_summaries"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartAgreementApprovalsOutput:
     out: StartAgreementApprovalsOutput = {}  # type: ignore[typeddict-item]
     if data.get("approvalSummaries") is not None:

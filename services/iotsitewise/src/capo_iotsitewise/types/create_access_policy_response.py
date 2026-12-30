@@ -17,13 +17,6 @@ class CreateAccessPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccessPolicyResponse) -> dict:
-    out: dict = {}
-    out["accessPolicyId"] = value["access_policy_id"]
-    out["accessPolicyArn"] = value["access_policy_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAccessPolicyResponse:
     out: CreateAccessPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessPolicyId") is not None:

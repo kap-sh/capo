@@ -22,20 +22,6 @@ class CreatePackageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePackageResponse) -> dict:
-    out: dict = {}
-    if "package_id" in value:
-        out["PackageId"] = value["package_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    import capo_panorama.types.storage_location
-
-    out["StorageLocation"] = capo_panorama.types.storage_location.serialize_json(
-        value["storage_location"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePackageResponse:
     out: CreatePackageResponse = {}  # type: ignore[typeddict-item]
     if data.get("PackageId") is not None:

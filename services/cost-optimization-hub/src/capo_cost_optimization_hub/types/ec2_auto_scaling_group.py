@@ -21,27 +21,6 @@ class Ec2AutoScalingGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Ec2AutoScalingGroup) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_cost_optimization_hub.types.ec2_auto_scaling_group_configuration
-
-        out["configuration"] = (
-            capo_cost_optimization_hub.types.ec2_auto_scaling_group_configuration.serialize_aws_json_1_0(
-                value["configuration"]
-            )
-        )
-    if "cost_calculation" in value:
-        import capo_cost_optimization_hub.types.resource_cost_calculation
-
-        out["costCalculation"] = (
-            capo_cost_optimization_hub.types.resource_cost_calculation.serialize_aws_json_1_0(
-                value["cost_calculation"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Ec2AutoScalingGroup:
     out: Ec2AutoScalingGroup = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:

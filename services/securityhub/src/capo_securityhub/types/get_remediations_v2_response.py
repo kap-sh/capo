@@ -19,19 +19,6 @@ class GetRemediationsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRemediationsV2Response) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_securityhub.types.remediation_v2_item_list
-
-        out["Items"] = capo_securityhub.types.remediation_v2_item_list.serialize_json(
-            value["items"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetRemediationsV2Response:
     out: GetRemediationsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

@@ -13,17 +13,6 @@ class BridgeFlowOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BridgeFlowOutput) -> dict:
-    out: dict = {}
-    if "flow_arn" in value:
-        out["flowArn"] = value["flow_arn"]
-    if "flow_source_arn" in value:
-        out["flowSourceArn"] = value["flow_source_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> BridgeFlowOutput:
     out: BridgeFlowOutput = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:

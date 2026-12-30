@@ -14,12 +14,6 @@ class BatchPutAttributeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutAttributeOutput) -> dict:
-    out: dict = {}
-    out["attributeIdentifier"] = value["attribute_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchPutAttributeOutput:
     out: BatchPutAttributeOutput = {}  # type: ignore[typeddict-item]
     if data.get("attributeIdentifier") is not None:

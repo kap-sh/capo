@@ -19,12 +19,3 @@ class DeleteContainerRecipeRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteContainerRecipeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteContainerRecipeRequest:
-    out: DeleteContainerRecipeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("containerRecipeArn") is not None:
-        out["container_recipe_arn"] = data["containerRecipeArn"]
-    else:
-        out["container_recipe_arn"] = ""
-    return out

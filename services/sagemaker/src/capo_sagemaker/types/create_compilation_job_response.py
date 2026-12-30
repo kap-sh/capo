@@ -16,13 +16,6 @@ class CreateCompilationJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCompilationJobResponse) -> dict:
-    out: dict = {}
-    if "compilation_job_arn" in value:
-        out["CompilationJobArn"] = value["compilation_job_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateCompilationJobResponse:
     out: CreateCompilationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("CompilationJobArn") is not None:

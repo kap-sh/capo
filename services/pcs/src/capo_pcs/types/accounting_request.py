@@ -24,20 +24,3 @@ def serialize_aws_json_1_0(value: AccountingRequest) -> dict:
 
     out["mode"] = capo_pcs.types.accounting_mode.serialize_aws_json_1_0(value["mode"])
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AccountingRequest:
-    out: AccountingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("defaultPurgeTimeInDays") is not None:
-        out["default_purge_time_in_days"] = data["defaultPurgeTimeInDays"]
-    if data.get("mode") is not None:
-        import capo_pcs.types.accounting_mode
-
-        out["mode"] = capo_pcs.types.accounting_mode.deserialize_aws_json_1_0(
-            data["mode"]
-        )
-    else:
-        import typing
-
-        out["mode"] = typing.cast("capo_pcs.types.accounting_mode.AccountingMode", "")
-    return out

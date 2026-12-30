@@ -38,18 +38,3 @@ def serialize_aws_json_1_1(value: ListCrossAccountResourcesRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListCrossAccountResourcesRequest:
-    out: ListCrossAccountResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AcceleratorArn") is not None:
-        out["accelerator_arn"] = data["AcceleratorArn"]
-    if data.get("ResourceOwnerAwsAccountId") is not None:
-        out["resource_owner_aws_account_id"] = data["ResourceOwnerAwsAccountId"]
-    else:
-        out["resource_owner_aws_account_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

@@ -50,49 +50,6 @@ class StartEngagementFromOpportunityTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartEngagementFromOpportunityTaskResponse) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["TaskId"] = value["task_id"]
-    if "task_arn" in value:
-        out["TaskArn"] = value["task_arn"]
-    if "start_time" in value:
-        import capo_partnercentral_selling.types.date_time
-
-        out["StartTime"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-                value["start_time"]
-            )
-        )
-    if "task_status" in value:
-        import capo_partnercentral_selling.types.task_status
-
-        out["TaskStatus"] = (
-            capo_partnercentral_selling.types.task_status.serialize_aws_json_1_0(
-                value["task_status"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "reason_code" in value:
-        import capo_partnercentral_selling.types.reason_code
-
-        out["ReasonCode"] = (
-            capo_partnercentral_selling.types.reason_code.serialize_aws_json_1_0(
-                value["reason_code"]
-            )
-        )
-    if "opportunity_id" in value:
-        out["OpportunityId"] = value["opportunity_id"]
-    if "resource_snapshot_job_id" in value:
-        out["ResourceSnapshotJobId"] = value["resource_snapshot_job_id"]
-    if "engagement_id" in value:
-        out["EngagementId"] = value["engagement_id"]
-    if "engagement_invitation_id" in value:
-        out["EngagementInvitationId"] = value["engagement_invitation_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartEngagementFromOpportunityTaskResponse:
     out: StartEngagementFromOpportunityTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:

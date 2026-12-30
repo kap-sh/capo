@@ -16,16 +16,3 @@ def serialize_json(value: IssueDestination) -> dict:
     out["integrationId"] = value["integration_id"]
     out["projectKey"] = value["project_key"]
     return out
-
-
-def deserialize_json(data: dict) -> IssueDestination:
-    out: IssueDestination = {}  # type: ignore[typeddict-item]
-    if data.get("integrationId") is not None:
-        out["integration_id"] = data["integrationId"]
-    else:
-        out["integration_id"] = ""
-    if data.get("projectKey") is not None:
-        out["project_key"] = data["projectKey"]
-    else:
-        out["project_key"] = ""
-    return out

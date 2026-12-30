@@ -10,9 +10,5 @@ TelemetryEnrichmentStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetryEnrichmentStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TelemetryEnrichmentStatus:
     return cast(TelemetryEnrichmentStatus, data)

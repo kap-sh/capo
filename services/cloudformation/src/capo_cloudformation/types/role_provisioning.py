@@ -41,55 +41,6 @@ class RoleProvisioning(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RoleProvisioning, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status" in value:
-        import capo_cloudformation.types.stage_status
-
-        capo_cloudformation.types.stage_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "succeeded_accounts_count" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SucceededAccountsCount",
-                str(value["succeeded_accounts_count"]),
-            )
-        )
-    if "failed_accounts_count" in value:
-        pairs.append(
-            (f"{key_prefix}FailedAccountsCount", str(value["failed_accounts_count"]))
-        )
-    if "completed_accounts_count" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CompletedAccountsCount",
-                str(value["completed_accounts_count"]),
-            )
-        )
-    if "pending_accounts_count" in value:
-        pairs.append(
-            (f"{key_prefix}PendingAccountsCount", str(value["pending_accounts_count"]))
-        )
-    if "percentage_completed" in value:
-        pairs.append(
-            (
-                f"{key_prefix}PercentageCompleted",
-                (
-                    "NaN"
-                    if value["percentage_completed"] != value["percentage_completed"]
-                    else "Infinity"
-                    if value["percentage_completed"] == float("inf")
-                    else "-Infinity"
-                    if value["percentage_completed"] == float("-inf")
-                    else str(value["percentage_completed"])
-                ),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> RoleProvisioning:
     out: RoleProvisioning = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")

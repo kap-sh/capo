@@ -28,14 +28,3 @@ def serialize_json(value: UpdatePipeSourceSqsQueueParameters) -> dict:
             "maximum_batching_window_in_seconds"
         ]
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePipeSourceSqsQueueParameters:
-    out: UpdatePipeSourceSqsQueueParameters = {}  # type: ignore[typeddict-item]
-    if data.get("BatchSize") is not None:
-        out["batch_size"] = data["BatchSize"]
-    if data.get("MaximumBatchingWindowInSeconds") is not None:
-        out["maximum_batching_window_in_seconds"] = data[
-            "MaximumBatchingWindowInSeconds"
-        ]
-    return out

@@ -14,12 +14,6 @@ class VoiceSpoofingRisk(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VoiceSpoofingRisk) -> dict:
-    out: dict = {}
-    out["RiskScore"] = value["risk_score"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VoiceSpoofingRisk:
     out: VoiceSpoofingRisk = {}  # type: ignore[typeddict-item]
     if data.get("RiskScore") is not None:

@@ -17,14 +17,6 @@ class PutRecordOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRecordOutput) -> dict:
-    out: dict = {}
-    out["RecordId"] = value["record_id"]
-    if "encrypted" in value:
-        out["Encrypted"] = value["encrypted"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutRecordOutput:
     out: PutRecordOutput = {}  # type: ignore[typeddict-item]
     if data.get("RecordId") is not None:

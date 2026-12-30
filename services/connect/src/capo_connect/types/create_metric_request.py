@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.client_token
     import capo_connect.types.instance_id
@@ -73,57 +71,4 @@ def serialize_json(value: CreateMetricRequest) -> dict:
         import capo_connect.types.tag_map
 
         out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateMetricRequest:
-    out: CreateMetricRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("MetricCalculation") is not None:
-        import capo_connect.types.metric_calculation
-
-        out["metric_calculation"] = (
-            capo_connect.types.metric_calculation.deserialize_json(
-                data["MetricCalculation"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateMetricRequest.metric_calculation required")
-    if data.get("Unit") is not None:
-        import capo_connect.types.metric_unit
-
-        out["unit"] = capo_connect.types.metric_unit.deserialize_json(data["Unit"])
-    else:
-        import typing
-
-        out["unit"] = typing.cast("capo_connect.types.metric_unit.MetricUnit", "")
-    if data.get("Status") is not None:
-        import capo_connect.types.metric_status
-
-        out["status"] = capo_connect.types.metric_status.deserialize_json(
-            data["Status"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("PositiveTrendIndicator") is not None:
-        import capo_connect.types.trend_indicator
-
-        out["positive_trend_indicator"] = (
-            capo_connect.types.trend_indicator.deserialize_json(
-                data["PositiveTrendIndicator"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_connect.types.tag_map
-
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
     return out

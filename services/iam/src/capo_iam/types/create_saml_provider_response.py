@@ -19,20 +19,6 @@ class CreateSAMLProviderResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateSAMLProviderResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "saml_provider_arn" in value:
-        pairs.append((f"{key_prefix}SAMLProviderArn", str(value["saml_provider_arn"])))
-    if "tags" in value:
-        import capo_iam.types.tag_list_type
-
-        capo_iam.types.tag_list_type.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-
-
 def deserialize_query(el: Element) -> CreateSAMLProviderResponse:
     out: CreateSAMLProviderResponse = {}  # type: ignore[typeddict-item]
     child_saml_provider_arn = el.find("SAMLProviderArn")

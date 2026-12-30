@@ -37,23 +37,6 @@ def serialize_json(value: PutMpaConfigurationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutMpaConfigurationRequest:
-    out: PutMpaConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MpaApprovalTeamArn") is not None:
-        out["mpa_approval_team_arn"] = data["MpaApprovalTeamArn"]
-    else:
-        out["mpa_approval_team_arn"] = ""
-    if data.get("ProtectedActionsVersion") is not None:
-        out["protected_actions_version"] = data["ProtectedActionsVersion"]
-    else:
-        out["protected_actions_version"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("RequesterComment") is not None:
-        out["requester_comment"] = data["RequesterComment"]
-    return out
-
-
 def redact_sensitive(value: PutMpaConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "requester_comment" in value:

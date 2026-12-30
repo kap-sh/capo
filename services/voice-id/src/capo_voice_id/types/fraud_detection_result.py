@@ -39,55 +39,6 @@ class FraudDetectionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FraudDetectionResult) -> dict:
-    out: dict = {}
-    if "fraud_detection_result_id" in value:
-        out["FraudDetectionResultId"] = value["fraud_detection_result_id"]
-    if "audio_aggregation_started_at" in value:
-        import capo_voice_id.types.timestamp
-
-        out["AudioAggregationStartedAt"] = (
-            capo_voice_id.types.timestamp.serialize_aws_json_1_0(
-                value["audio_aggregation_started_at"]
-            )
-        )
-    if "audio_aggregation_ended_at" in value:
-        import capo_voice_id.types.timestamp
-
-        out["AudioAggregationEndedAt"] = (
-            capo_voice_id.types.timestamp.serialize_aws_json_1_0(
-                value["audio_aggregation_ended_at"]
-            )
-        )
-    if "configuration" in value:
-        import capo_voice_id.types.fraud_detection_configuration
-
-        out["Configuration"] = (
-            capo_voice_id.types.fraud_detection_configuration.serialize_aws_json_1_0(
-                value["configuration"]
-            )
-        )
-    if "decision" in value:
-        out["Decision"] = value["decision"]
-    if "reasons" in value:
-        import capo_voice_id.types.fraud_detection_reasons
-
-        out["Reasons"] = (
-            capo_voice_id.types.fraud_detection_reasons.serialize_aws_json_1_0(
-                value["reasons"]
-            )
-        )
-    if "risk_details" in value:
-        import capo_voice_id.types.fraud_risk_details
-
-        out["RiskDetails"] = (
-            capo_voice_id.types.fraud_risk_details.serialize_aws_json_1_0(
-                value["risk_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FraudDetectionResult:
     out: FraudDetectionResult = {}  # type: ignore[typeddict-item]
     if data.get("FraudDetectionResultId") is not None:

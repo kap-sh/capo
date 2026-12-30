@@ -16,19 +16,6 @@ class GetFunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFunctionResponse) -> dict:
-    out: dict = {}
-    if "function_configuration" in value:
-        import capo_appsync.types.function_configuration
-
-        out["functionConfiguration"] = (
-            capo_appsync.types.function_configuration.serialize_json(
-                value["function_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFunctionResponse:
     out: GetFunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("functionConfiguration") is not None:

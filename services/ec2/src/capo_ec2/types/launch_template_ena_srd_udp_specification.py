@@ -16,21 +16,6 @@ class LaunchTemplateEnaSrdUdpSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: LaunchTemplateEnaSrdUdpSpecification,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ena_srd_udp_enabled" in value:
-        pairs.append(
-            (
-                f"{key_prefix}EnaSrdUdpEnabled",
-                "true" if value["ena_srd_udp_enabled"] else "false",
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> LaunchTemplateEnaSrdUdpSpecification:
     out: LaunchTemplateEnaSrdUdpSpecification = {}  # type: ignore[typeddict-item]
     child_ena_srd_udp_enabled = el.find("enaSrdUdpEnabled")

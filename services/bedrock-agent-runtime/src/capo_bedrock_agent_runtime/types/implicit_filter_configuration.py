@@ -30,25 +30,6 @@ def serialize_json(value: ImplicitFilterConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ImplicitFilterConfiguration:
-    out: ImplicitFilterConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("metadataAttributes") is not None:
-        import capo_bedrock_agent_runtime.types.metadata_attribute_schema_list
-
-        out["metadata_attributes"] = (
-            capo_bedrock_agent_runtime.types.metadata_attribute_schema_list.deserialize_json(
-                data["metadataAttributes"]
-            )
-        )
-    else:
-        out["metadata_attributes"] = []
-    if data.get("modelArn") is not None:
-        out["model_arn"] = data["modelArn"]
-    else:
-        out["model_arn"] = ""
-    return out
-
-
 def redact_sensitive(value: ImplicitFilterConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata_attributes" in value:

@@ -62,26 +62,3 @@ def serialize_json(value: HarnessGeminiModelConfig) -> dict:
     if "additional_params" in value:
         out["additionalParams"] = value["additional_params"]
     return out
-
-
-def deserialize_json(data: dict) -> HarnessGeminiModelConfig:
-    out: HarnessGeminiModelConfig = {}  # type: ignore[typeddict-item]
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    if data.get("apiKeyArn") is not None:
-        out["api_key_arn"] = data["apiKeyArn"]
-    else:
-        out["api_key_arn"] = ""
-    if data.get("maxTokens") is not None:
-        out["max_tokens"] = data["maxTokens"]
-    if data.get("temperature") is not None:
-        out["temperature"] = float(data["temperature"])
-    if data.get("topP") is not None:
-        out["top_p"] = float(data["topP"])
-    if data.get("topK") is not None:
-        out["top_k"] = data["topK"]
-    if data.get("additionalParams") is not None:
-        out["additional_params"] = data["additionalParams"]
-    return out

@@ -60,36 +60,3 @@ def serialize_aws_json_1_1(value: PutEventConfigurationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutEventConfigurationRequest:
-    out: PutEventConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrailName") is not None:
-        out["trail_name"] = data["TrailName"]
-    if data.get("EventDataStore") is not None:
-        out["event_data_store"] = data["EventDataStore"]
-    if data.get("MaxEventSize") is not None:
-        import capo_cloudtrail.types.max_event_size
-
-        out["max_event_size"] = (
-            capo_cloudtrail.types.max_event_size.deserialize_aws_json_1_1(
-                data["MaxEventSize"]
-            )
-        )
-    if data.get("ContextKeySelectors") is not None:
-        import capo_cloudtrail.types.context_key_selectors
-
-        out["context_key_selectors"] = (
-            capo_cloudtrail.types.context_key_selectors.deserialize_aws_json_1_1(
-                data["ContextKeySelectors"]
-            )
-        )
-    if data.get("AggregationConfigurations") is not None:
-        import capo_cloudtrail.types.aggregation_configurations
-
-        out["aggregation_configurations"] = (
-            capo_cloudtrail.types.aggregation_configurations.deserialize_aws_json_1_1(
-                data["AggregationConfigurations"]
-            )
-        )
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.servicecatalog#EngineWorkflowStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 EngineWorkflowStatus: TypeAlias = Literal[
     "SUCCEEDED",
@@ -13,14 +13,6 @@ def serialize_aws_json_1_1(value: EngineWorkflowStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> EngineWorkflowStatus:
-    return cast(EngineWorkflowStatus, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: EngineWorkflowStatus) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> EngineWorkflowStatus:
-    return cast(EngineWorkflowStatus, data)

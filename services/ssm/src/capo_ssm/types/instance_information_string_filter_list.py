@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: InstanceInformationStringFilterList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> InstanceInformationStringFilterList:
-    import capo_ssm.types.instance_information_string_filter
-
-    out: InstanceInformationStringFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_ssm.types.instance_information_string_filter.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

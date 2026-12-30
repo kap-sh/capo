@@ -29,14 +29,3 @@ def serialize_aws_json_1_1(value: ListAliasesRequest) -> dict:
     if "marker" in value:
         out["Marker"] = value["marker"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListAliasesRequest:
-    out: ListAliasesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out

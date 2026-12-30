@@ -43,65 +43,6 @@ class DescribeOfferingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeOfferingResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "duration" in value:
-        out["duration"] = value["duration"]
-    if "duration_units" in value:
-        import capo_medialive.types.offering_duration_units
-
-        out["durationUnits"] = (
-            capo_medialive.types.offering_duration_units.serialize_json(
-                value["duration_units"]
-            )
-        )
-    if "fixed_price" in value:
-        out["fixedPrice"] = (
-            "NaN"
-            if value["fixed_price"] != value["fixed_price"]
-            else "Infinity"
-            if value["fixed_price"] == float("inf")
-            else "-Infinity"
-            if value["fixed_price"] == float("-inf")
-            else value["fixed_price"]
-        )
-    if "offering_description" in value:
-        out["offeringDescription"] = value["offering_description"]
-    if "offering_id" in value:
-        out["offeringId"] = value["offering_id"]
-    if "offering_type" in value:
-        import capo_medialive.types.offering_type
-
-        out["offeringType"] = capo_medialive.types.offering_type.serialize_json(
-            value["offering_type"]
-        )
-    if "region" in value:
-        out["region"] = value["region"]
-    if "resource_specification" in value:
-        import capo_medialive.types.reservation_resource_specification
-
-        out["resourceSpecification"] = (
-            capo_medialive.types.reservation_resource_specification.serialize_json(
-                value["resource_specification"]
-            )
-        )
-    if "usage_price" in value:
-        out["usagePrice"] = (
-            "NaN"
-            if value["usage_price"] != value["usage_price"]
-            else "Infinity"
-            if value["usage_price"] == float("inf")
-            else "-Infinity"
-            if value["usage_price"] == float("-inf")
-            else value["usage_price"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeOfferingResponse:
     out: DescribeOfferingResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

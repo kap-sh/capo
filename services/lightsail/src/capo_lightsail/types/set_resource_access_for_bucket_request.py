@@ -30,30 +30,3 @@ def serialize_aws_json_1_1(value: SetResourceAccessForBucketRequest) -> dict:
         value["access"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SetResourceAccessForBucketRequest:
-    out: SetResourceAccessForBucketRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceName") is not None:
-        out["resource_name"] = data["resourceName"]
-    else:
-        out["resource_name"] = ""
-    if data.get("bucketName") is not None:
-        out["bucket_name"] = data["bucketName"]
-    else:
-        out["bucket_name"] = ""
-    if data.get("access") is not None:
-        import capo_lightsail.types.resource_bucket_access
-
-        out["access"] = (
-            capo_lightsail.types.resource_bucket_access.deserialize_aws_json_1_1(
-                data["access"]
-            )
-        )
-    else:
-        import typing
-
-        out["access"] = typing.cast(
-            "capo_lightsail.types.resource_bucket_access.ResourceBucketAccess", ""
-        )
-    return out

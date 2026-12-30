@@ -21,10 +21,3 @@ def serialize_json(value: RegisteredUserQSearchBarEmbeddingConfiguration) -> dic
     if "initial_topic_id" in value:
         out["InitialTopicId"] = value["initial_topic_id"]
     return out
-
-
-def deserialize_json(data: dict) -> RegisteredUserQSearchBarEmbeddingConfiguration:
-    out: RegisteredUserQSearchBarEmbeddingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("InitialTopicId") is not None:
-        out["initial_topic_id"] = data["InitialTopicId"]
-    return out

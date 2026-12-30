@@ -13,7 +13,3 @@ SearchableSegmentAttributeValueList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: SearchableSegmentAttributeValueList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> SearchableSegmentAttributeValueList:
-    return [item for item in data if item is not None]

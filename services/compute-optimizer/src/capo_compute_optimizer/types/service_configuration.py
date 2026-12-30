@@ -32,33 +32,6 @@ class ServiceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServiceConfiguration) -> dict:
-    out: dict = {}
-    if "memory" in value:
-        out["memory"] = value["memory"]
-    if "cpu" in value:
-        out["cpu"] = value["cpu"]
-    if "container_configurations" in value:
-        import capo_compute_optimizer.types.container_configurations
-
-        out["containerConfigurations"] = (
-            capo_compute_optimizer.types.container_configurations.serialize_aws_json_1_0(
-                value["container_configurations"]
-            )
-        )
-    if "auto_scaling_configuration" in value:
-        import capo_compute_optimizer.types.auto_scaling_configuration
-
-        out["autoScalingConfiguration"] = (
-            capo_compute_optimizer.types.auto_scaling_configuration.serialize_aws_json_1_0(
-                value["auto_scaling_configuration"]
-            )
-        )
-    if "task_definition_arn" in value:
-        out["taskDefinitionArn"] = value["task_definition_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ServiceConfiguration:
     out: ServiceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("memory") is not None:
@@ -87,33 +60,6 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceConfiguration) -> dict:
-    out: dict = {}
-    if "memory" in value:
-        out["memory"] = value["memory"]
-    if "cpu" in value:
-        out["cpu"] = value["cpu"]
-    if "container_configurations" in value:
-        import capo_compute_optimizer.types.container_configurations
-
-        out["containerConfigurations"] = (
-            capo_compute_optimizer.types.container_configurations.serialize_cbor(
-                value["container_configurations"]
-            )
-        )
-    if "auto_scaling_configuration" in value:
-        import capo_compute_optimizer.types.auto_scaling_configuration
-
-        out["autoScalingConfiguration"] = (
-            capo_compute_optimizer.types.auto_scaling_configuration.serialize_cbor(
-                value["auto_scaling_configuration"]
-            )
-        )
-    if "task_definition_arn" in value:
-        out["taskDefinitionArn"] = value["task_definition_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ServiceConfiguration:
     out: ServiceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("memory") is not None:

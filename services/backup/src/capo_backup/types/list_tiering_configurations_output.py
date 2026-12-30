@@ -19,21 +19,6 @@ class ListTieringConfigurationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTieringConfigurationsOutput) -> dict:
-    out: dict = {}
-    if "tiering_configurations" in value:
-        import capo_backup.types.tiering_configurations_list
-
-        out["TieringConfigurations"] = (
-            capo_backup.types.tiering_configurations_list.serialize_json(
-                value["tiering_configurations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTieringConfigurationsOutput:
     out: ListTieringConfigurationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("TieringConfigurations") is not None:

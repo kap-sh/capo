@@ -42,32 +42,3 @@ def serialize_json(value: StartCopyJobInput) -> dict:
             value["lifecycle"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartCopyJobInput:
-    out: StartCopyJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("RecoveryPointArn") is not None:
-        out["recovery_point_arn"] = data["RecoveryPointArn"]
-    else:
-        out["recovery_point_arn"] = ""
-    if data.get("SourceBackupVaultName") is not None:
-        out["source_backup_vault_name"] = data["SourceBackupVaultName"]
-    else:
-        out["source_backup_vault_name"] = ""
-    if data.get("DestinationBackupVaultArn") is not None:
-        out["destination_backup_vault_arn"] = data["DestinationBackupVaultArn"]
-    else:
-        out["destination_backup_vault_arn"] = ""
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    else:
-        out["iam_role_arn"] = ""
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    if data.get("Lifecycle") is not None:
-        import capo_backup.types.lifecycle
-
-        out["lifecycle"] = capo_backup.types.lifecycle.deserialize_json(
-            data["Lifecycle"]
-        )
-    return out

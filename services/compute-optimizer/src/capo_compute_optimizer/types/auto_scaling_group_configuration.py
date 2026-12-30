@@ -43,49 +43,6 @@ class AutoScalingGroupConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AutoScalingGroupConfiguration) -> dict:
-    out: dict = {}
-    out["desiredCapacity"] = value.get("desired_capacity", 0)
-    out["minSize"] = value.get("min_size", 0)
-    out["maxSize"] = value.get("max_size", 0)
-    if "instance_type" in value:
-        out["instanceType"] = value["instance_type"]
-    if "allocation_strategy" in value:
-        import capo_compute_optimizer.types.allocation_strategy
-
-        out["allocationStrategy"] = (
-            capo_compute_optimizer.types.allocation_strategy.serialize_aws_json_1_0(
-                value["allocation_strategy"]
-            )
-        )
-    if "estimated_instance_hour_reduction_percentage" in value:
-        out["estimatedInstanceHourReductionPercentage"] = (
-            "NaN"
-            if value["estimated_instance_hour_reduction_percentage"]
-            != value["estimated_instance_hour_reduction_percentage"]
-            else "Infinity"
-            if value["estimated_instance_hour_reduction_percentage"] == float("inf")
-            else "-Infinity"
-            if value["estimated_instance_hour_reduction_percentage"] == float("-inf")
-            else value["estimated_instance_hour_reduction_percentage"]
-        )
-    if "type" in value:
-        import capo_compute_optimizer.types.asg_type
-
-        out["type"] = capo_compute_optimizer.types.asg_type.serialize_aws_json_1_0(
-            value["type"]
-        )
-    if "mixed_instance_types" in value:
-        import capo_compute_optimizer.types.mixed_instance_types
-
-        out["mixedInstanceTypes"] = (
-            capo_compute_optimizer.types.mixed_instance_types.serialize_aws_json_1_0(
-                value["mixed_instance_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupConfiguration:
     out: AutoScalingGroupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("desiredCapacity") is not None:
@@ -132,42 +89,6 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AutoScalingGroupConfiguration) -> dict:
-    out: dict = {}
-    out["desiredCapacity"] = value.get("desired_capacity", 0)
-    out["minSize"] = value.get("min_size", 0)
-    out["maxSize"] = value.get("max_size", 0)
-    if "instance_type" in value:
-        out["instanceType"] = value["instance_type"]
-    if "allocation_strategy" in value:
-        import capo_compute_optimizer.types.allocation_strategy
-
-        out["allocationStrategy"] = (
-            capo_compute_optimizer.types.allocation_strategy.serialize_cbor(
-                value["allocation_strategy"]
-            )
-        )
-    if "estimated_instance_hour_reduction_percentage" in value:
-        out["estimatedInstanceHourReductionPercentage"] = value[
-            "estimated_instance_hour_reduction_percentage"
-        ]
-    if "type" in value:
-        import capo_compute_optimizer.types.asg_type
-
-        out["type"] = capo_compute_optimizer.types.asg_type.serialize_cbor(
-            value["type"]
-        )
-    if "mixed_instance_types" in value:
-        import capo_compute_optimizer.types.mixed_instance_types
-
-        out["mixedInstanceTypes"] = (
-            capo_compute_optimizer.types.mixed_instance_types.serialize_cbor(
-                value["mixed_instance_types"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AutoScalingGroupConfiguration:
     out: AutoScalingGroupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("desiredCapacity") is not None:

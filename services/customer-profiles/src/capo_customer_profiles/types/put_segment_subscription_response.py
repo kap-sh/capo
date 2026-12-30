@@ -24,33 +24,6 @@ class PutSegmentSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutSegmentSubscriptionResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_customer_profiles.types.segment_subscription_status
-
-        out["Status"] = (
-            capo_customer_profiles.types.segment_subscription_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "schedule_configuration" in value:
-        import capo_customer_profiles.types.schedule_configuration
-
-        out["ScheduleConfiguration"] = (
-            capo_customer_profiles.types.schedule_configuration.serialize_json(
-                value["schedule_configuration"]
-            )
-        )
-    if "started_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["StartedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["started_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PutSegmentSubscriptionResponse:
     out: PutSegmentSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

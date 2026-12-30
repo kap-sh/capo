@@ -47,30 +47,3 @@ def serialize_json(value: SearchFilters) -> dict:
             value["time_intervals"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SearchFilters:
-    out: SearchFilters = {}  # type: ignore[typeddict-item]
-    if data.get("timeSeriesIds") is not None:
-        import capo_iotsitewise.types.time_series_id_list
-
-        out["time_series_ids"] = (
-            capo_iotsitewise.types.time_series_id_list.deserialize_json(
-                data["timeSeriesIds"]
-            )
-        )
-    if data.get("datasetIds") is not None:
-        import capo_iotsitewise.types.data_set_id_list
-
-        out["dataset_ids"] = capo_iotsitewise.types.data_set_id_list.deserialize_json(
-            data["datasetIds"]
-        )
-    if data.get("timeIntervals") is not None:
-        import capo_iotsitewise.types.time_interval_list
-
-        out["time_intervals"] = (
-            capo_iotsitewise.types.time_interval_list.deserialize_json(
-                data["timeIntervals"]
-            )
-        )
-    return out

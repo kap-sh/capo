@@ -45,27 +45,6 @@ def serialize_aws_json_1_1(value: UpdateEnvironmentRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateEnvironmentRequest:
-    out: UpdateEnvironmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("managedCredentialsAction") is not None:
-        import capo_cloud9.types.managed_credentials_action
-
-        out["managed_credentials_action"] = (
-            capo_cloud9.types.managed_credentials_action.deserialize_aws_json_1_1(
-                data["managedCredentialsAction"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateEnvironmentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

@@ -8,11 +8,6 @@ class DeleteCommentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteCommentOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteCommentOutput:
     out: DeleteCommentOutput = {}  # type: ignore[typeddict-item]
     return out

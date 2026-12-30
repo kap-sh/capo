@@ -9,13 +9,6 @@ class MlflowPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MlflowPropertiesOutput) -> dict:
-    out: dict = {}
-    if "tracking_server_arn" in value:
-        out["trackingServerArn"] = value["tracking_server_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> MlflowPropertiesOutput:
     out: MlflowPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("trackingServerArn") is not None:

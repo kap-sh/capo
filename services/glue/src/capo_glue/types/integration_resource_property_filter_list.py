@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: IntegrationResourcePropertyFilterList) -> list
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> IntegrationResourcePropertyFilterList:
-    import capo_glue.types.integration_resource_property_filter
-
-    out: IntegrationResourcePropertyFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_glue.types.integration_resource_property_filter.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

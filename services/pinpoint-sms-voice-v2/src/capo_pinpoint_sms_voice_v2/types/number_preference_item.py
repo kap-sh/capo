@@ -36,28 +36,3 @@ def serialize_aws_json_1_0(value: NumberPreferenceItem) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> NumberPreferenceItem:
-    out: NumberPreferenceItem = {}  # type: ignore[typeddict-item]
-    if data.get("PreferenceType") is not None:
-        import capo_pinpoint_sms_voice_v2.types.preference_type_list
-
-        out["preference_type"] = (
-            capo_pinpoint_sms_voice_v2.types.preference_type_list.deserialize_aws_json_1_0(
-                data["PreferenceType"]
-            )
-        )
-    else:
-        out["preference_type"] = []
-    if data.get("Filter") is not None:
-        import capo_pinpoint_sms_voice_v2.types.number_filter_list
-
-        out["filter"] = (
-            capo_pinpoint_sms_voice_v2.types.number_filter_list.deserialize_aws_json_1_0(
-                data["Filter"]
-            )
-        )
-    else:
-        out["filter"] = []
-    return out

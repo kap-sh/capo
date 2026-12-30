@@ -29,45 +29,6 @@ class ReplicaAutoScalingDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicaAutoScalingDescription) -> dict:
-    out: dict = {}
-    if "region_name" in value:
-        out["RegionName"] = value["region_name"]
-    if "global_secondary_indexes" in value:
-        import capo_dynamodb.types.replica_global_secondary_index_auto_scaling_description_list
-
-        out["GlobalSecondaryIndexes"] = (
-            capo_dynamodb.types.replica_global_secondary_index_auto_scaling_description_list.serialize_aws_json_1_0(
-                value["global_secondary_indexes"]
-            )
-        )
-    if "replica_provisioned_read_capacity_auto_scaling_settings" in value:
-        import capo_dynamodb.types.auto_scaling_settings_description
-
-        out["ReplicaProvisionedReadCapacityAutoScalingSettings"] = (
-            capo_dynamodb.types.auto_scaling_settings_description.serialize_aws_json_1_0(
-                value["replica_provisioned_read_capacity_auto_scaling_settings"]
-            )
-        )
-    if "replica_provisioned_write_capacity_auto_scaling_settings" in value:
-        import capo_dynamodb.types.auto_scaling_settings_description
-
-        out["ReplicaProvisionedWriteCapacityAutoScalingSettings"] = (
-            capo_dynamodb.types.auto_scaling_settings_description.serialize_aws_json_1_0(
-                value["replica_provisioned_write_capacity_auto_scaling_settings"]
-            )
-        )
-    if "replica_status" in value:
-        import capo_dynamodb.types.replica_status
-
-        out["ReplicaStatus"] = (
-            capo_dynamodb.types.replica_status.serialize_aws_json_1_0(
-                value["replica_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ReplicaAutoScalingDescription:
     out: ReplicaAutoScalingDescription = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:

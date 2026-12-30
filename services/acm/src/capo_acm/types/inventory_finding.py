@@ -41,43 +41,6 @@ class InventoryFinding(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryFinding) -> dict:
-    out: dict = {}
-    out["FindingId"] = value["finding_id"]
-    out["CertificateIdentifier"] = value["certificate_identifier"]
-    import capo_acm.types.finding_rule_id
-
-    out["RuleId"] = capo_acm.types.finding_rule_id.serialize_aws_json_1_1(
-        value["rule_id"]
-    )
-    import capo_acm.types.finding_severity
-
-    out["Severity"] = capo_acm.types.finding_severity.serialize_aws_json_1_1(
-        value["severity"]
-    )
-    import capo_acm.types.finding_scope
-
-    out["Scope"] = capo_acm.types.finding_scope.serialize_aws_json_1_1(value["scope"])
-    if "reason" in value:
-        import capo_acm.types.finding_reason
-
-        out["Reason"] = capo_acm.types.finding_reason.serialize_aws_json_1_1(
-            value["reason"]
-        )
-    if "expected" in value:
-        out["Expected"] = value["expected"]
-    if "actual" in value:
-        out["Actual"] = value["actual"]
-    if "remediation" in value:
-        out["Remediation"] = value["remediation"]
-    import capo_acm.types._prelude.timestamp
-
-    out["EvaluatedAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-        value["evaluated_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InventoryFinding:
     out: InventoryFinding = {}  # type: ignore[typeddict-item]
     if data.get("FindingId") is not None:

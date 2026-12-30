@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing_v2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.listener_arn
     import capo_elastic_load_balancing_v2.types.marker
@@ -43,26 +41,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
     if "page_size" in value:
         pairs.append((f"{key_prefix}PageSize", str(value["page_size"])))
-
-
-def deserialize_query(el: Element) -> DescribeRulesInput:
-    out: DescribeRulesInput = {}  # type: ignore[typeddict-item]
-    child_listener_arn = el.find("ListenerArn")
-    if child_listener_arn is not None:
-        out["listener_arn"] = str(child_listener_arn.text or "")
-    child_rule_arns = el.find("RuleArns")
-    if child_rule_arns is not None:
-        import capo_elastic_load_balancing_v2.types.rule_arns
-
-        out["rule_arns"] = (
-            capo_elastic_load_balancing_v2.types.rule_arns.deserialize_query(
-                child_rule_arns
-            )
-        )
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_page_size = el.find("PageSize")
-    if child_page_size is not None:
-        out["page_size"] = int(child_page_size.text or "")
-    return out

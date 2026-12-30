@@ -11,19 +11,6 @@ CallAnalyticsSkippedFeatureList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CallAnalyticsSkippedFeatureList) -> list:
-    import capo_transcribe.types.call_analytics_skipped_feature
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_transcribe.types.call_analytics_skipped_feature.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> CallAnalyticsSkippedFeatureList:
     import capo_transcribe.types.call_analytics_skipped_feature
 
@@ -40,17 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> CallAnalyticsSkippedFeatureList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CallAnalyticsSkippedFeatureList) -> list:
-    import capo_transcribe.types.call_analytics_skipped_feature
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_transcribe.types.call_analytics_skipped_feature.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> CallAnalyticsSkippedFeatureList:
     import capo_transcribe.types.call_analytics_skipped_feature
 

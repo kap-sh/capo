@@ -17,25 +17,6 @@ class UpdateDeadLetterQueueRecordsVisibilityOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDeadLetterQueueRecordsVisibilityOutput) -> dict:
-    out: dict = {}
-    import capo_kinesis.types.update_dead_letter_queue_records_visibility_result_entry_list
-
-    out["Successful"] = (
-        capo_kinesis.types.update_dead_letter_queue_records_visibility_result_entry_list.serialize_aws_json_1_1(
-            value["successful"]
-        )
-    )
-    import capo_kinesis.types.update_dead_letter_queue_records_visibility_error_entry_list
-
-    out["Failed"] = (
-        capo_kinesis.types.update_dead_letter_queue_records_visibility_error_entry_list.serialize_aws_json_1_1(
-            value["failed"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> UpdateDeadLetterQueueRecordsVisibilityOutput:

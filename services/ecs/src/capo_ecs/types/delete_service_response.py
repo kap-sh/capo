@@ -14,15 +14,6 @@ class DeleteServiceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteServiceResponse) -> dict:
-    out: dict = {}
-    if "service" in value:
-        import capo_ecs.types.service
-
-        out["service"] = capo_ecs.types.service.serialize_aws_json_1_1(value["service"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteServiceResponse:
     out: DeleteServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:

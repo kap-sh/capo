@@ -19,10 +19,3 @@ def serialize_json(value: RouterDestinationSettings) -> dict:
     if "availability_zone_name" in value:
         out["availabilityZoneName"] = value["availability_zone_name"]
     return out
-
-
-def deserialize_json(data: dict) -> RouterDestinationSettings:
-    out: RouterDestinationSettings = {}  # type: ignore[typeddict-item]
-    if data.get("availabilityZoneName") is not None:
-        out["availability_zone_name"] = data["availabilityZoneName"]
-    return out

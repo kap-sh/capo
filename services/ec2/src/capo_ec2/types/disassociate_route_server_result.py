@@ -18,20 +18,6 @@ class DisassociateRouteServerResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DisassociateRouteServerResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "route_server_association" in value:
-        import capo_ec2.types.route_server_association
-
-        capo_ec2.types.route_server_association.serialize_ec2_query(
-            value["route_server_association"],
-            pairs,
-            f"{key_prefix}RouteServerAssociation",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DisassociateRouteServerResult:
     out: DisassociateRouteServerResult = {}  # type: ignore[typeddict-item]
     child_route_server_association = el.find("routeServerAssociation")

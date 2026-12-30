@@ -27,35 +27,6 @@ class ResourceDiscoveryStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceDiscoveryStatus) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_resiliencehubv2.types.resource_discovery_run_status
-
-        out["status"] = (
-            capo_resiliencehubv2.types.resource_discovery_run_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "last_run_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["lastRunAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["last_run_at"]
-        )
-    if "error_code" in value:
-        import capo_resiliencehubv2.types.resource_discovery_error_code
-
-        out["errorCode"] = (
-            capo_resiliencehubv2.types.resource_discovery_error_code.serialize_json(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceDiscoveryStatus:
     out: ResourceDiscoveryStatus = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

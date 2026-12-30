@@ -9,15 +9,6 @@ PathElementList: TypeAlias = list["capo_accessanalyzer.types.path_element.PathEl
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PathElementList) -> list:
-    import capo_accessanalyzer.types.path_element
-
-    out: list = []
-    for item in value:
-        out.append(capo_accessanalyzer.types.path_element.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PathElementList:
     import capo_accessanalyzer.types.path_element
 

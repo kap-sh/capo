@@ -16,14 +16,6 @@ class ProtectedJobS3OutputConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedJobS3OutputConfigurationOutput) -> dict:
-    out: dict = {}
-    out["bucket"] = value["bucket"]
-    if "key_prefix" in value:
-        out["keyPrefix"] = value["key_prefix"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProtectedJobS3OutputConfigurationOutput:
     out: ProtectedJobS3OutputConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:

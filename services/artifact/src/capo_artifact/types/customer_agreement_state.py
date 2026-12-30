@@ -10,9 +10,5 @@ CustomerAgreementState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerAgreementState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CustomerAgreementState:
     return cast(CustomerAgreementState, data)

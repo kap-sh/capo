@@ -11,15 +11,6 @@ EventActorSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventActorSummaryList) -> list:
-    import capo_wafv2.types.event_actor_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_wafv2.types.event_actor_summary.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> EventActorSummaryList:
     import capo_wafv2.types.event_actor_summary
 

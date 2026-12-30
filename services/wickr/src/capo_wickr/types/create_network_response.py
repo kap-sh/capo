@@ -19,17 +19,6 @@ class CreateNetworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNetworkResponse) -> dict:
-    out: dict = {}
-    if "network_id" in value:
-        out["networkId"] = value["network_id"]
-    if "network_name" in value:
-        out["networkName"] = value["network_name"]
-    if "encryption_key_arn" in value:
-        out["encryptionKeyArn"] = value["encryption_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateNetworkResponse:
     out: CreateNetworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("networkId") is not None:

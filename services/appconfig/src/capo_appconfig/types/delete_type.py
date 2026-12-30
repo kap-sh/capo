@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.appconfig#DeleteType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DeleteType: TypeAlias = Literal[
     "ARCHIVE",
@@ -11,7 +11,3 @@ DeleteType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DeleteType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DeleteType:
-    return cast(DeleteType, data)

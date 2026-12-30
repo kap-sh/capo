@@ -29,35 +29,6 @@ class DeliveryStreamEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeliveryStreamEncryptionConfiguration) -> dict:
-    out: dict = {}
-    if "key_arn" in value:
-        out["KeyARN"] = value["key_arn"]
-    if "key_type" in value:
-        import capo_firehose.types.key_type
-
-        out["KeyType"] = capo_firehose.types.key_type.serialize_aws_json_1_1(
-            value["key_type"]
-        )
-    if "status" in value:
-        import capo_firehose.types.delivery_stream_encryption_status
-
-        out["Status"] = (
-            capo_firehose.types.delivery_stream_encryption_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "failure_description" in value:
-        import capo_firehose.types.failure_description
-
-        out["FailureDescription"] = (
-            capo_firehose.types.failure_description.serialize_aws_json_1_1(
-                value["failure_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeliveryStreamEncryptionConfiguration:
     out: DeliveryStreamEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KeyARN") is not None:

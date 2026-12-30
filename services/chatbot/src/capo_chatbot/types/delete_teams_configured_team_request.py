@@ -18,12 +18,3 @@ def serialize_json(value: DeleteTeamsConfiguredTeamRequest) -> dict:
     out: dict = {}
     out["TeamId"] = value["team_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTeamsConfiguredTeamRequest:
-    out: DeleteTeamsConfiguredTeamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TeamId") is not None:
-        out["team_id"] = data["TeamId"]
-    else:
-        out["team_id"] = ""
-    return out

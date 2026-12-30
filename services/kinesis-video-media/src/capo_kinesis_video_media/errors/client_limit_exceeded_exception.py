@@ -16,13 +16,6 @@ class ClientLimitExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientLimitExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ClientLimitExceededException_:
     out: ClientLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -22,16 +22,6 @@ class TaskExecutionFoldersFailedDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskExecutionFoldersFailedDetail) -> dict:
-    out: dict = {}
-    out["List"] = value.get("list", 0)
-    out["Prepare"] = value.get("prepare", 0)
-    out["Transfer"] = value.get("transfer", 0)
-    out["Verify"] = value.get("verify", 0)
-    out["Delete"] = value.get("delete", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TaskExecutionFoldersFailedDetail:
     out: TaskExecutionFoldersFailedDetail = {}  # type: ignore[typeddict-item]
     if data.get("List") is not None:
@@ -58,16 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> TaskExecutionFoldersFailedDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskExecutionFoldersFailedDetail) -> dict:
-    out: dict = {}
-    out["List"] = value.get("list", 0)
-    out["Prepare"] = value.get("prepare", 0)
-    out["Transfer"] = value.get("transfer", 0)
-    out["Verify"] = value.get("verify", 0)
-    out["Delete"] = value.get("delete", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> TaskExecutionFoldersFailedDetail:
     out: TaskExecutionFoldersFailedDetail = {}  # type: ignore[typeddict-item]
     if data.get("List") is not None:

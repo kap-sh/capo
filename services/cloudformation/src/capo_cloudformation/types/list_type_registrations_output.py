@@ -21,22 +21,6 @@ class ListTypeRegistrationsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListTypeRegistrationsOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "registration_token_list" in value:
-        import capo_cloudformation.types.registration_token_list
-
-        capo_cloudformation.types.registration_token_list.serialize_query(
-            value["registration_token_list"],
-            pairs,
-            f"{key_prefix}RegistrationTokenList",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> ListTypeRegistrationsOutput:
     out: ListTypeRegistrationsOutput = {}  # type: ignore[typeddict-item]
     child_registration_token_list = el.find("RegistrationTokenList")

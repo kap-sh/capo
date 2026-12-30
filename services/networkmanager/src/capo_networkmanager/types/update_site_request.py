@@ -38,27 +38,6 @@ def serialize_json(value: UpdateSiteRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateSiteRequest:
-    out: UpdateSiteRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GlobalNetworkId") is not None:
-        out["global_network_id"] = data["GlobalNetworkId"]
-    else:
-        out["global_network_id"] = ""
-    if data.get("SiteId") is not None:
-        out["site_id"] = data["SiteId"]
-    else:
-        out["site_id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Location") is not None:
-        import capo_networkmanager.types.location
-
-        out["location"] = capo_networkmanager.types.location.deserialize_json(
-            data["Location"]
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateSiteRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "location" in value:

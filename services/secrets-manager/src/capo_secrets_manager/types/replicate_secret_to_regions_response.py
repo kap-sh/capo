@@ -19,21 +19,6 @@ class ReplicateSecretToRegionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicateSecretToRegionsResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "replication_status" in value:
-        import capo_secrets_manager.types.replication_status_list_type
-
-        out["ReplicationStatus"] = (
-            capo_secrets_manager.types.replication_status_list_type.serialize_aws_json_1_1(
-                value["replication_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicateSecretToRegionsResponse:
     out: ReplicateSecretToRegionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:

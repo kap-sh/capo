@@ -95,57 +95,6 @@ def serialize_json(value: UpdateQuickResponseRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateQuickResponseRequest:
-    out: UpdateQuickResponseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("quickResponseId") is not None:
-        out["quick_response_id"] = data["quickResponseId"]
-    else:
-        out["quick_response_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("content") is not None:
-        import capo_wisdom.types.quick_response_data_provider
-
-        out["content"] = (
-            capo_wisdom.types.quick_response_data_provider.deserialize_json(
-                data["content"]
-            )
-        )
-    if data.get("contentType") is not None:
-        out["content_type"] = data["contentType"]
-    if data.get("groupingConfiguration") is not None:
-        import capo_wisdom.types.grouping_configuration
-
-        out["grouping_configuration"] = (
-            capo_wisdom.types.grouping_configuration.deserialize_json(
-                data["groupingConfiguration"]
-            )
-        )
-    if data.get("removeGroupingConfiguration") is not None:
-        out["remove_grouping_configuration"] = data["removeGroupingConfiguration"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("removeDescription") is not None:
-        out["remove_description"] = data["removeDescription"]
-    if data.get("shortcutKey") is not None:
-        out["shortcut_key"] = data["shortcutKey"]
-    if data.get("removeShortcutKey") is not None:
-        out["remove_shortcut_key"] = data["removeShortcutKey"]
-    if data.get("isActive") is not None:
-        out["is_active"] = data["isActive"]
-    if data.get("channels") is not None:
-        import capo_wisdom.types.channels
-
-        out["channels"] = capo_wisdom.types.channels.deserialize_json(data["channels"])
-    if data.get("language") is not None:
-        out["language"] = data["language"]
-    return out
-
-
 def redact_sensitive(value: UpdateQuickResponseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

@@ -33,25 +33,6 @@ class TaskScheduledEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TaskScheduledEventDetails) -> dict:
-    out: dict = {}
-    out["resourceType"] = value["resource_type"]
-    out["resource"] = value["resource"]
-    out["region"] = value["region"]
-    out["parameters"] = value["parameters"]
-    if "timeout_in_seconds" in value:
-        out["timeoutInSeconds"] = value["timeout_in_seconds"]
-    if "heartbeat_in_seconds" in value:
-        out["heartbeatInSeconds"] = value["heartbeat_in_seconds"]
-    if "task_credentials" in value:
-        import capo_sfn.types.task_credentials
-
-        out["taskCredentials"] = capo_sfn.types.task_credentials.serialize_aws_json_1_0(
-            value["task_credentials"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TaskScheduledEventDetails:
     out: TaskScheduledEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

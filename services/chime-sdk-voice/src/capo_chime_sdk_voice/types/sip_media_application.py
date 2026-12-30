@@ -42,43 +42,6 @@ class SipMediaApplication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SipMediaApplication) -> dict:
-    out: dict = {}
-    if "sip_media_application_id" in value:
-        out["SipMediaApplicationId"] = value["sip_media_application_id"]
-    if "aws_region" in value:
-        out["AwsRegion"] = value["aws_region"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "endpoints" in value:
-        import capo_chime_sdk_voice.types.sip_media_application_endpoint_list
-
-        out["Endpoints"] = (
-            capo_chime_sdk_voice.types.sip_media_application_endpoint_list.serialize_json(
-                value["endpoints"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "updated_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["UpdatedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["updated_timestamp"]
-            )
-        )
-    if "sip_media_application_arn" in value:
-        out["SipMediaApplicationArn"] = value["sip_media_application_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> SipMediaApplication:
     out: SipMediaApplication = {}  # type: ignore[typeddict-item]
     if data.get("SipMediaApplicationId") is not None:

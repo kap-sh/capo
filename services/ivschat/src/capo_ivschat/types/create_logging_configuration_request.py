@@ -40,24 +40,3 @@ def serialize_json(value: CreateLoggingConfigurationRequest) -> dict:
 
         out["tags"] = capo_ivschat.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateLoggingConfigurationRequest:
-    out: CreateLoggingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("destinationConfiguration") is not None:
-        import capo_ivschat.types.destination_configuration
-
-        out["destination_configuration"] = (
-            capo_ivschat.types.destination_configuration.deserialize_json(
-                data["destinationConfiguration"]
-            )
-        )
-    else:
-        out["destination_configuration"] = {"$unknown": {"name": ""}}
-    if data.get("tags") is not None:
-        import capo_ivschat.types.tags
-
-        out["tags"] = capo_ivschat.types.tags.deserialize_json(data["tags"])
-    return out

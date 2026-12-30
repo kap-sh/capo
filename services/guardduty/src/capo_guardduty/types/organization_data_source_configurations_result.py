@@ -26,35 +26,6 @@ class OrganizationDataSourceConfigurationsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationDataSourceConfigurationsResult) -> dict:
-    out: dict = {}
-    if "s3_logs" in value:
-        import capo_guardduty.types.organization_s3_logs_configuration_result
-
-        out["s3Logs"] = (
-            capo_guardduty.types.organization_s3_logs_configuration_result.serialize_json(
-                value["s3_logs"]
-            )
-        )
-    if "kubernetes" in value:
-        import capo_guardduty.types.organization_kubernetes_configuration_result
-
-        out["kubernetes"] = (
-            capo_guardduty.types.organization_kubernetes_configuration_result.serialize_json(
-                value["kubernetes"]
-            )
-        )
-    if "malware_protection" in value:
-        import capo_guardduty.types.organization_malware_protection_configuration_result
-
-        out["malwareProtection"] = (
-            capo_guardduty.types.organization_malware_protection_configuration_result.serialize_json(
-                value["malware_protection"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OrganizationDataSourceConfigurationsResult:
     out: OrganizationDataSourceConfigurationsResult = {}  # type: ignore[typeddict-item]
     if data.get("s3Logs") is not None:

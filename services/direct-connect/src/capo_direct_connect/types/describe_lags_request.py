@@ -35,17 +35,6 @@ def serialize_aws_json_1_1(value: DescribeLagsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeLagsRequest:
-    out: DescribeLagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("lagId") is not None:
-        out["lag_id"] = data["lagId"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeLagsRequest) -> dict:
     out: dict = {}
@@ -55,15 +44,4 @@ def serialize_cbor(value: DescribeLagsRequest) -> dict:
         out["maxResults"] = value["max_results"]
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeLagsRequest:
-    out: DescribeLagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("lagId") is not None:
-        out["lag_id"] = data["lagId"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

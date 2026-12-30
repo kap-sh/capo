@@ -59,62 +59,6 @@ class BatchEvaluationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchEvaluationSummary) -> dict:
-    out: dict = {}
-    out["batchEvaluationId"] = value["batch_evaluation_id"]
-    out["batchEvaluationArn"] = value["batch_evaluation_arn"]
-    out["batchEvaluationName"] = value["batch_evaluation_name"]
-    import capo_bedrock_agentcore.types.batch_evaluation_status
-
-    out["status"] = capo_bedrock_agentcore.types.batch_evaluation_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock_agentcore._protocol.serialize
-
-    out["createdAt"] = capo_bedrock_agentcore._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "evaluators" in value:
-        import capo_bedrock_agentcore.types.evaluator_list
-
-        out["evaluators"] = capo_bedrock_agentcore.types.evaluator_list.serialize_json(
-            value["evaluators"]
-        )
-    if "insights" in value:
-        import capo_bedrock_agentcore.types.insight_list
-
-        out["insights"] = capo_bedrock_agentcore.types.insight_list.serialize_json(
-            value["insights"]
-        )
-    if "evaluation_results" in value:
-        import capo_bedrock_agentcore.types.evaluation_job_results
-
-        out["evaluationResults"] = (
-            capo_bedrock_agentcore.types.evaluation_job_results.serialize_json(
-                value["evaluation_results"]
-            )
-        )
-    if "error_details" in value:
-        import capo_bedrock_agentcore.types.error_details_list
-
-        out["errorDetails"] = (
-            capo_bedrock_agentcore.types.error_details_list.serialize_json(
-                value["error_details"]
-            )
-        )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "updated_at" in value:
-        import capo_bedrock_agentcore._protocol.serialize
-
-        out["updatedAt"] = capo_bedrock_agentcore._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchEvaluationSummary:
     out: BatchEvaluationSummary = {}  # type: ignore[typeddict-item]
     if data.get("batchEvaluationId") is not None:

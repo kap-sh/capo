@@ -29,40 +29,6 @@ class CodeCoverageReportSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CodeCoverageReportSummary) -> dict:
-    out: dict = {}
-    if "line_coverage_percentage" in value:
-        out["lineCoveragePercentage"] = (
-            "NaN"
-            if value["line_coverage_percentage"] != value["line_coverage_percentage"]
-            else "Infinity"
-            if value["line_coverage_percentage"] == float("inf")
-            else "-Infinity"
-            if value["line_coverage_percentage"] == float("-inf")
-            else value["line_coverage_percentage"]
-        )
-    if "lines_covered" in value:
-        out["linesCovered"] = value["lines_covered"]
-    if "lines_missed" in value:
-        out["linesMissed"] = value["lines_missed"]
-    if "branch_coverage_percentage" in value:
-        out["branchCoveragePercentage"] = (
-            "NaN"
-            if value["branch_coverage_percentage"]
-            != value["branch_coverage_percentage"]
-            else "Infinity"
-            if value["branch_coverage_percentage"] == float("inf")
-            else "-Infinity"
-            if value["branch_coverage_percentage"] == float("-inf")
-            else value["branch_coverage_percentage"]
-        )
-    if "branches_covered" in value:
-        out["branchesCovered"] = value["branches_covered"]
-    if "branches_missed" in value:
-        out["branchesMissed"] = value["branches_missed"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CodeCoverageReportSummary:
     out: CodeCoverageReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("lineCoveragePercentage") is not None:
@@ -81,23 +47,6 @@ def deserialize_aws_json_1_1(data: dict) -> CodeCoverageReportSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CodeCoverageReportSummary) -> dict:
-    out: dict = {}
-    if "line_coverage_percentage" in value:
-        out["lineCoveragePercentage"] = value["line_coverage_percentage"]
-    if "lines_covered" in value:
-        out["linesCovered"] = value["lines_covered"]
-    if "lines_missed" in value:
-        out["linesMissed"] = value["lines_missed"]
-    if "branch_coverage_percentage" in value:
-        out["branchCoveragePercentage"] = value["branch_coverage_percentage"]
-    if "branches_covered" in value:
-        out["branchesCovered"] = value["branches_covered"]
-    if "branches_missed" in value:
-        out["branchesMissed"] = value["branches_missed"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CodeCoverageReportSummary:
     out: CodeCoverageReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("lineCoveragePercentage") is not None:

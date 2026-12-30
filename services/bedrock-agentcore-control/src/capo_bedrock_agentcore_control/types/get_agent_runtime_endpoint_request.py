@@ -24,19 +24,6 @@ def serialize_json(value: GetAgentRuntimeEndpointRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetAgentRuntimeEndpointRequest:
-    out: GetAgentRuntimeEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentRuntimeId") is not None:
-        out["agent_runtime_id"] = data["agentRuntimeId"]
-    else:
-        out["agent_runtime_id"] = ""
-    if data.get("endpointName") is not None:
-        out["endpoint_name"] = data["endpointName"]
-    else:
-        out["endpoint_name"] = ""
-    return out
-
-
 def redact_sensitive(value: GetAgentRuntimeEndpointRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoint_name" in value:

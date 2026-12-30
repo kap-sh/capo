@@ -41,28 +41,3 @@ def serialize_xml(value: CreateKeyValueStoreRequest, parent: Element, tag: str) 
         import capo_cloudfront.types.tags
 
         capo_cloudfront.types.tags.serialize_xml(value["tags"], el, "Tags")
-
-
-def deserialize_xml(el: Element) -> CreateKeyValueStoreRequest:
-    out: CreateKeyValueStoreRequest = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    else:
-        out["name"] = ""
-    child_comment = el.find("Comment")
-    if child_comment is not None:
-        out["comment"] = str(child_comment.text or "")
-    child_import_source = el.find("ImportSource")
-    if child_import_source is not None:
-        import capo_cloudfront.types.import_source
-
-        out["import_source"] = capo_cloudfront.types.import_source.deserialize_xml(
-            child_import_source
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_cloudfront.types.tags
-
-        out["tags"] = capo_cloudfront.types.tags.deserialize_xml(child_tags)
-    return out

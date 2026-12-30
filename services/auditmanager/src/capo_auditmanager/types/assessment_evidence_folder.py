@@ -58,54 +58,6 @@ class AssessmentEvidenceFolder(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentEvidenceFolder) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "date" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["date"] = capo_auditmanager.types.timestamp.serialize_json(value["date"])
-    if "assessment_id" in value:
-        out["assessmentId"] = value["assessment_id"]
-    if "control_set_id" in value:
-        out["controlSetId"] = value["control_set_id"]
-    if "control_id" in value:
-        out["controlId"] = value["control_id"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "data_source" in value:
-        out["dataSource"] = value["data_source"]
-    if "author" in value:
-        out["author"] = value["author"]
-    out["totalEvidence"] = value.get("total_evidence", 0)
-    out["assessmentReportSelectionCount"] = value.get(
-        "assessment_report_selection_count", 0
-    )
-    if "control_name" in value:
-        out["controlName"] = value["control_name"]
-    out["evidenceResourcesIncludedCount"] = value.get(
-        "evidence_resources_included_count", 0
-    )
-    out["evidenceByTypeConfigurationDataCount"] = value.get(
-        "evidence_by_type_configuration_data_count", 0
-    )
-    out["evidenceByTypeManualCount"] = value.get("evidence_by_type_manual_count", 0)
-    out["evidenceByTypeComplianceCheckCount"] = value.get(
-        "evidence_by_type_compliance_check_count", 0
-    )
-    out["evidenceByTypeComplianceCheckIssuesCount"] = value.get(
-        "evidence_by_type_compliance_check_issues_count", 0
-    )
-    out["evidenceByTypeUserActivityCount"] = value.get(
-        "evidence_by_type_user_activity_count", 0
-    )
-    out["evidenceAwsServiceSourceCount"] = value.get(
-        "evidence_aws_service_source_count", 0
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentEvidenceFolder:
     out: AssessmentEvidenceFolder = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

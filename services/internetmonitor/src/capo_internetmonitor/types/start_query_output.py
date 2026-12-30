@@ -9,12 +9,6 @@ class StartQueryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartQueryOutput) -> dict:
-    out: dict = {}
-    out["QueryId"] = value["query_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartQueryOutput:
     out: StartQueryOutput = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:

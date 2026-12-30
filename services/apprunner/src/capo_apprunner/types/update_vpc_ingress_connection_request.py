@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_apprunner.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_apprunner.types.app_runner_resource_arn
     import capo_apprunner.types.ingress_vpc_configuration
@@ -33,25 +31,4 @@ def serialize_aws_json_1_0(value: UpdateVpcIngressConnectionRequest) -> dict:
             value["ingress_vpc_configuration"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateVpcIngressConnectionRequest:
-    out: UpdateVpcIngressConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VpcIngressConnectionArn") is not None:
-        out["vpc_ingress_connection_arn"] = data["VpcIngressConnectionArn"]
-    else:
-        out["vpc_ingress_connection_arn"] = ""
-    if data.get("IngressVpcConfiguration") is not None:
-        import capo_apprunner.types.ingress_vpc_configuration
-
-        out["ingress_vpc_configuration"] = (
-            capo_apprunner.types.ingress_vpc_configuration.deserialize_aws_json_1_0(
-                data["IngressVpcConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateVpcIngressConnectionRequest.ingress_vpc_configuration required"
-        )
     return out

@@ -19,21 +19,6 @@ class ListXssMatchSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListXssMatchSetsResponse) -> dict:
-    out: dict = {}
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    if "xss_match_sets" in value:
-        import capo_waf_regional.types.xss_match_set_summaries
-
-        out["XssMatchSets"] = (
-            capo_waf_regional.types.xss_match_set_summaries.serialize_aws_json_1_1(
-                value["xss_match_sets"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListXssMatchSetsResponse:
     out: ListXssMatchSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:

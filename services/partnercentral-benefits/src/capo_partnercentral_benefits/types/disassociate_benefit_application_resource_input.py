@@ -26,20 +26,3 @@ def serialize_aws_json_1_0(value: DisassociateBenefitApplicationResourceInput) -
     out["BenefitApplicationIdentifier"] = value["benefit_application_identifier"]
     out["ResourceArn"] = value["resource_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DisassociateBenefitApplicationResourceInput:
-    out: DisassociateBenefitApplicationResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("BenefitApplicationIdentifier") is not None:
-        out["benefit_application_identifier"] = data["BenefitApplicationIdentifier"]
-    else:
-        out["benefit_application_identifier"] = ""
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    return out

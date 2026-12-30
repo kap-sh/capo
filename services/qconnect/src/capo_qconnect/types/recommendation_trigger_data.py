@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_qconnect.errors import DeserializationError, SerializationError
+from capo_qconnect.errors import DeserializationError
 from capo_qconnect.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -21,23 +21,6 @@ RecommendationTriggerData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationTriggerData) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"RecommendationTriggerData: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "query" in value:
-        import capo_qconnect.types.query_recommendation_trigger_data
-
-        return {
-            "query": capo_qconnect.types.query_recommendation_trigger_data.serialize_json(
-                value["query"]
-            )
-        }
-    else:
-        raise SerializationError("RecommendationTriggerData: no variant present")
-
-
 def deserialize_json(data: dict) -> RecommendationTriggerData:
     if data.get("query") is not None:
         import capo_qconnect.types.query_recommendation_trigger_data

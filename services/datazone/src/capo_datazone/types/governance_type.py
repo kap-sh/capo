@@ -9,9 +9,5 @@ GovernanceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GovernanceType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GovernanceType:
     return cast(GovernanceType, data)

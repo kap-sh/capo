@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.string
     import capo_rds.types.string_list
@@ -48,30 +46,3 @@ def serialize_query(
         capo_rds.types.string_list.serialize_query(
             value["excluded_members"], pairs, f"{key_prefix}ExcludedMembers"
         )
-
-
-def deserialize_query(el: Element) -> ModifyDBClusterEndpointMessage:
-    out: ModifyDBClusterEndpointMessage = {}  # type: ignore[typeddict-item]
-    child_db_cluster_endpoint_identifier = el.find("DBClusterEndpointIdentifier")
-    if child_db_cluster_endpoint_identifier is not None:
-        out["db_cluster_endpoint_identifier"] = str(
-            child_db_cluster_endpoint_identifier.text or ""
-        )
-    child_endpoint_type = el.find("EndpointType")
-    if child_endpoint_type is not None:
-        out["endpoint_type"] = str(child_endpoint_type.text or "")
-    child_static_members = el.find("StaticMembers")
-    if child_static_members is not None:
-        import capo_rds.types.string_list
-
-        out["static_members"] = capo_rds.types.string_list.deserialize_query(
-            child_static_members
-        )
-    child_excluded_members = el.find("ExcludedMembers")
-    if child_excluded_members is not None:
-        import capo_rds.types.string_list
-
-        out["excluded_members"] = capo_rds.types.string_list.deserialize_query(
-            child_excluded_members
-        )
-    return out

@@ -45,30 +45,3 @@ def serialize_xml(value: InputSerialization, parent: Element, tag: str) -> None:
         import capo_s3.types.parquet_input
 
         capo_s3.types.parquet_input.serialize_xml(value["parquet"], el, "Parquet")
-
-
-def deserialize_xml(el: Element) -> InputSerialization:
-    out: InputSerialization = {}  # type: ignore[typeddict-item]
-    child_csv = el.find("CSV")
-    if child_csv is not None:
-        import capo_s3.types.csv_input
-
-        out["csv"] = capo_s3.types.csv_input.deserialize_xml(child_csv)
-    child_compression_type = el.find("CompressionType")
-    if child_compression_type is not None:
-        import capo_s3.types.compression_type
-
-        out["compression_type"] = capo_s3.types.compression_type.deserialize_xml(
-            child_compression_type
-        )
-    child_json = el.find("JSON")
-    if child_json is not None:
-        import capo_s3.types.json_input
-
-        out["json"] = capo_s3.types.json_input.deserialize_xml(child_json)
-    child_parquet = el.find("Parquet")
-    if child_parquet is not None:
-        import capo_s3.types.parquet_input
-
-        out["parquet"] = capo_s3.types.parquet_input.deserialize_xml(child_parquet)
-    return out

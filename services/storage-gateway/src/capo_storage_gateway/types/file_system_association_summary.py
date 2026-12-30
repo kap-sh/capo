@@ -28,19 +28,6 @@ class FileSystemAssociationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileSystemAssociationSummary) -> dict:
-    out: dict = {}
-    if "file_system_association_id" in value:
-        out["FileSystemAssociationId"] = value["file_system_association_id"]
-    if "file_system_association_arn" in value:
-        out["FileSystemAssociationARN"] = value["file_system_association_arn"]
-    if "file_system_association_status" in value:
-        out["FileSystemAssociationStatus"] = value["file_system_association_status"]
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FileSystemAssociationSummary:
     out: FileSystemAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("FileSystemAssociationId") is not None:

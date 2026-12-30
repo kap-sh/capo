@@ -57,56 +57,6 @@ class TestRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestRecommendation) -> dict:
-    out: dict = {}
-    if "recommendation_id" in value:
-        out["recommendationId"] = value["recommendation_id"]
-    out["referenceId"] = value["reference_id"]
-    if "app_component_id" in value:
-        out["appComponentId"] = value["app_component_id"]
-    if "app_component_name" in value:
-        out["appComponentName"] = value["app_component_name"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "intent" in value:
-        out["intent"] = value["intent"]
-    if "risk" in value:
-        import capo_resiliencehub.types.test_risk
-
-        out["risk"] = capo_resiliencehub.types.test_risk.serialize_json(value["risk"])
-    if "type" in value:
-        import capo_resiliencehub.types.test_type
-
-        out["type"] = capo_resiliencehub.types.test_type.serialize_json(value["type"])
-    if "description" in value:
-        out["description"] = value["description"]
-    if "items" in value:
-        import capo_resiliencehub.types.recommendation_item_list
-
-        out["items"] = capo_resiliencehub.types.recommendation_item_list.serialize_json(
-            value["items"]
-        )
-    if "prerequisite" in value:
-        out["prerequisite"] = value["prerequisite"]
-    if "depends_on_alarms" in value:
-        import capo_resiliencehub.types.alarm_reference_id_list
-
-        out["dependsOnAlarms"] = (
-            capo_resiliencehub.types.alarm_reference_id_list.serialize_json(
-                value["depends_on_alarms"]
-            )
-        )
-    if "recommendation_status" in value:
-        import capo_resiliencehub.types.recommendation_status
-
-        out["recommendationStatus"] = (
-            capo_resiliencehub.types.recommendation_status.serialize_json(
-                value["recommendation_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TestRecommendation:
     out: TestRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("recommendationId") is not None:

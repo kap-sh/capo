@@ -28,19 +28,6 @@ class TlsCertificateData(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TlsCertificateData) -> dict:
-    out: dict = {}
-    if "certificate_arn" in value:
-        out["CertificateArn"] = value["certificate_arn"]
-    if "certificate_serial" in value:
-        out["CertificateSerial"] = value["certificate_serial"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TlsCertificateData:
     out: TlsCertificateData = {}  # type: ignore[typeddict-item]
     if data.get("CertificateArn") is not None:
@@ -55,19 +42,6 @@ def deserialize_aws_json_1_0(data: dict) -> TlsCertificateData:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TlsCertificateData) -> dict:
-    out: dict = {}
-    if "certificate_arn" in value:
-        out["CertificateArn"] = value["certificate_arn"]
-    if "certificate_serial" in value:
-        out["CertificateSerial"] = value["certificate_serial"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TlsCertificateData:
     out: TlsCertificateData = {}  # type: ignore[typeddict-item]
     if data.get("CertificateArn") is not None:

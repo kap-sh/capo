@@ -25,18 +25,3 @@ def serialize_json(value: CategoryInput) -> dict:
     if "color" in value:
         out["color"] = value["color"]
     return out
-
-
-def deserialize_json(data: dict) -> CategoryInput:
-    out: CategoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    else:
-        out["title"] = ""
-    if data.get("color") is not None:
-        out["color"] = data["color"]
-    return out

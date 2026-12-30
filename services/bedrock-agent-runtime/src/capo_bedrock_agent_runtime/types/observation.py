@@ -47,67 +47,6 @@ class Observation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Observation) -> dict:
-    out: dict = {}
-    if "trace_id" in value:
-        out["traceId"] = value["trace_id"]
-    if "type" in value:
-        import capo_bedrock_agent_runtime.types.type
-
-        out["type"] = capo_bedrock_agent_runtime.types.type.serialize_json(
-            value["type"]
-        )
-    if "action_group_invocation_output" in value:
-        import capo_bedrock_agent_runtime.types.action_group_invocation_output
-
-        out["actionGroupInvocationOutput"] = (
-            capo_bedrock_agent_runtime.types.action_group_invocation_output.serialize_json(
-                value["action_group_invocation_output"]
-            )
-        )
-    if "agent_collaborator_invocation_output" in value:
-        import capo_bedrock_agent_runtime.types.agent_collaborator_invocation_output
-
-        out["agentCollaboratorInvocationOutput"] = (
-            capo_bedrock_agent_runtime.types.agent_collaborator_invocation_output.serialize_json(
-                value["agent_collaborator_invocation_output"]
-            )
-        )
-    if "knowledge_base_lookup_output" in value:
-        import capo_bedrock_agent_runtime.types.knowledge_base_lookup_output
-
-        out["knowledgeBaseLookupOutput"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_lookup_output.serialize_json(
-                value["knowledge_base_lookup_output"]
-            )
-        )
-    if "final_response" in value:
-        import capo_bedrock_agent_runtime.types.final_response
-
-        out["finalResponse"] = (
-            capo_bedrock_agent_runtime.types.final_response.serialize_json(
-                value["final_response"]
-            )
-        )
-    if "reprompt_response" in value:
-        import capo_bedrock_agent_runtime.types.reprompt_response
-
-        out["repromptResponse"] = (
-            capo_bedrock_agent_runtime.types.reprompt_response.serialize_json(
-                value["reprompt_response"]
-            )
-        )
-    if "code_interpreter_invocation_output" in value:
-        import capo_bedrock_agent_runtime.types.code_interpreter_invocation_output
-
-        out["codeInterpreterInvocationOutput"] = (
-            capo_bedrock_agent_runtime.types.code_interpreter_invocation_output.serialize_json(
-                value["code_interpreter_invocation_output"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Observation:
     out: Observation = {}  # type: ignore[typeddict-item]
     if data.get("traceId") is not None:

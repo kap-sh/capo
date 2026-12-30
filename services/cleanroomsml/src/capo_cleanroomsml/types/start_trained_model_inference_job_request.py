@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cleanroomsml.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cleanroomsml.types.account_id
     import capo_cleanroomsml.types.configured_model_algorithm_association_arn
@@ -126,92 +124,5 @@ def serialize_json(value: StartTrainedModelInferenceJobRequest) -> dict:
     if "ml_model_inference_payer_account_id" in value:
         out["mlModelInferencePayerAccountId"] = value[
             "ml_model_inference_payer_account_id"
-        ]
-    return out
-
-
-def deserialize_json(data: dict) -> StartTrainedModelInferenceJobRequest:
-    out: StartTrainedModelInferenceJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("trainedModelArn") is not None:
-        out["trained_model_arn"] = data["trainedModelArn"]
-    else:
-        out["trained_model_arn"] = ""
-    if data.get("trainedModelVersionIdentifier") is not None:
-        out["trained_model_version_identifier"] = data["trainedModelVersionIdentifier"]
-    if data.get("configuredModelAlgorithmAssociationArn") is not None:
-        out["configured_model_algorithm_association_arn"] = data[
-            "configuredModelAlgorithmAssociationArn"
-        ]
-    if data.get("resourceConfig") is not None:
-        import capo_cleanroomsml.types.inference_resource_config
-
-        out["resource_config"] = (
-            capo_cleanroomsml.types.inference_resource_config.deserialize_json(
-                data["resourceConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartTrainedModelInferenceJobRequest.resource_config required"
-        )
-    if data.get("outputConfiguration") is not None:
-        import capo_cleanroomsml.types.inference_output_configuration
-
-        out["output_configuration"] = (
-            capo_cleanroomsml.types.inference_output_configuration.deserialize_json(
-                data["outputConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartTrainedModelInferenceJobRequest.output_configuration required"
-        )
-    if data.get("dataSource") is not None:
-        import capo_cleanroomsml.types.model_inference_data_source
-
-        out["data_source"] = (
-            capo_cleanroomsml.types.model_inference_data_source.deserialize_json(
-                data["dataSource"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartTrainedModelInferenceJobRequest.data_source required"
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("containerExecutionParameters") is not None:
-        import capo_cleanroomsml.types.inference_container_execution_parameters
-
-        out["container_execution_parameters"] = (
-            capo_cleanroomsml.types.inference_container_execution_parameters.deserialize_json(
-                data["containerExecutionParameters"]
-            )
-        )
-    if data.get("environment") is not None:
-        import capo_cleanroomsml.types.inference_environment_map
-
-        out["environment"] = (
-            capo_cleanroomsml.types.inference_environment_map.deserialize_json(
-                data["environment"]
-            )
-        )
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("tags") is not None:
-        import capo_cleanroomsml.types.tag_map
-
-        out["tags"] = capo_cleanroomsml.types.tag_map.deserialize_json(data["tags"])
-    if data.get("mlModelInferencePayerAccountId") is not None:
-        out["ml_model_inference_payer_account_id"] = data[
-            "mlModelInferencePayerAccountId"
         ]
     return out

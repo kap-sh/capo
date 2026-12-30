@@ -20,16 +20,3 @@ class DeleteTestCaseRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteTestCaseRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTestCaseRequest:
-    out: DeleteTestCaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("TestCaseId") is not None:
-        out["test_case_id"] = data["TestCaseId"]
-    else:
-        out["test_case_id"] = ""
-    return out

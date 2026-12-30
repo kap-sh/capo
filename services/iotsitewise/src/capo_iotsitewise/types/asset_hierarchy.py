@@ -20,16 +20,6 @@ class AssetHierarchy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetHierarchy) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "external_id" in value:
-        out["externalId"] = value["external_id"]
-    out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssetHierarchy:
     out: AssetHierarchy = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

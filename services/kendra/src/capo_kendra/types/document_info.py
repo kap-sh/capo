@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: DocumentInfo) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DocumentInfo:
-    out: DocumentInfo = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentId") is not None:
-        out["document_id"] = data["DocumentId"]
-    else:
-        out["document_id"] = ""
-    if data.get("Attributes") is not None:
-        import capo_kendra.types.document_attribute_list
-
-        out["attributes"] = (
-            capo_kendra.types.document_attribute_list.deserialize_aws_json_1_1(
-                data["Attributes"]
-            )
-        )
-    return out

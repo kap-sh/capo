@@ -19,21 +19,6 @@ class ListFeaturedResultsSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFeaturedResultsSetsResponse) -> dict:
-    out: dict = {}
-    if "featured_results_set_summary_items" in value:
-        import capo_kendra.types.featured_results_set_summary_items
-
-        out["FeaturedResultsSetSummaryItems"] = (
-            capo_kendra.types.featured_results_set_summary_items.serialize_aws_json_1_1(
-                value["featured_results_set_summary_items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListFeaturedResultsSetsResponse:
     out: ListFeaturedResultsSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FeaturedResultsSetSummaryItems") is not None:

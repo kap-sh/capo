@@ -19,16 +19,6 @@ class Endpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Endpoint) -> dict:
-    out: dict = {}
-    if "address" in value:
-        out["Address"] = value["address"]
-    out["Port"] = value.get("port", 0)
-    if "url" in value:
-        out["URL"] = value["url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Endpoint:
     out: Endpoint = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:

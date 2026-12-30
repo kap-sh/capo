@@ -21,22 +21,6 @@ class GetTransitGatewayRouteTableAssociationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetTransitGatewayRouteTableAssociationsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "associations" in value:
-        import capo_ec2.types.transit_gateway_route_table_association_list
-
-        capo_ec2.types.transit_gateway_route_table_association_list.serialize_ec2_query(
-            value["associations"], pairs, f"{key_prefix}Associations"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> GetTransitGatewayRouteTableAssociationsResult:
     out: GetTransitGatewayRouteTableAssociationsResult = {}  # type: ignore[typeddict-item]
     child_associations = el.find("associations")

@@ -17,19 +17,6 @@ class DescribeTapesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTapesOutput) -> dict:
-    out: dict = {}
-    if "tapes" in value:
-        import capo_storage_gateway.types.tapes
-
-        out["Tapes"] = capo_storage_gateway.types.tapes.serialize_aws_json_1_1(
-            value["tapes"]
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeTapesOutput:
     out: DescribeTapesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tapes") is not None:

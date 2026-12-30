@@ -34,44 +34,6 @@ class GetDependencyInsightsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDependencyInsightsResponse) -> dict:
-    out: dict = {}
-    if "overview" in value:
-        out["overview"] = value["overview"]
-    if "insights" in value:
-        import capo_resiliencehubv2.types.dependency_insights_list
-
-        out["insights"] = (
-            capo_resiliencehubv2.types.dependency_insights_list.serialize_json(
-                value["insights"]
-            )
-        )
-    import capo_resiliencehubv2.types.dependency_insights_status
-
-    out["status"] = (
-        capo_resiliencehubv2.types.dependency_insights_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "created_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["createdAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "error_code" in value:
-        import capo_resiliencehubv2.types.dependency_insights_error_code
-
-        out["errorCode"] = (
-            capo_resiliencehubv2.types.dependency_insights_error_code.serialize_json(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDependencyInsightsResponse:
     out: GetDependencyInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("overview") is not None:

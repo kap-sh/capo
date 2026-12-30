@@ -16,18 +16,6 @@ class ModifyLaunchTemplateResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyLaunchTemplateResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "launch_template" in value:
-        import capo_ec2.types.launch_template
-
-        capo_ec2.types.launch_template.serialize_ec2_query(
-            value["launch_template"], pairs, f"{key_prefix}LaunchTemplate"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyLaunchTemplateResult:
     out: ModifyLaunchTemplateResult = {}  # type: ignore[typeddict-item]
     child_launch_template = el.find("launchTemplate")

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetDevEndpointRequest) -> dict:
     out: dict = {}
     out["EndpointName"] = value["endpoint_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDevEndpointRequest:
-    out: GetDevEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointName") is not None:
-        out["endpoint_name"] = data["EndpointName"]
-    else:
-        out["endpoint_name"] = ""
-    return out

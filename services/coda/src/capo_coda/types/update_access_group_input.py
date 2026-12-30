@@ -33,18 +33,3 @@ def serialize_aws_json_1_0(value: UpdateAccessGroupInput) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateAccessGroupInput:
-    out: UpdateAccessGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("AccessGroupArn") is not None:
-        out["access_group_arn"] = data["AccessGroupArn"]
-    else:
-        out["access_group_arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

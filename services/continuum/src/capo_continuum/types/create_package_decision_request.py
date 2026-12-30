@@ -23,14 +23,3 @@ def serialize_json(value: CreatePackageDecisionRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreatePackageDecisionRequest:
-    out: CreatePackageDecisionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("purl") is not None:
-        out["purl"] = data["purl"]
-    else:
-        out["purl"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

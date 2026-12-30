@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.job_failure_code
@@ -21,14 +21,6 @@ class JobFailure(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: JobFailure, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "failure_code" in value:
-        SubElement(el, "FailureCode").text = str(value["failure_code"])
-    if "failure_reason" in value:
-        SubElement(el, "FailureReason").text = str(value["failure_reason"])
-
-
 def deserialize_xml(el: Element) -> JobFailure:
     out: JobFailure = {}  # type: ignore[typeddict-item]
     child_failure_code = el.find("FailureCode")

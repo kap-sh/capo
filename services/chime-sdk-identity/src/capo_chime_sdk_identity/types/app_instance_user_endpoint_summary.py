@@ -39,41 +39,6 @@ class AppInstanceUserEndpointSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppInstanceUserEndpointSummary) -> dict:
-    out: dict = {}
-    if "app_instance_user_arn" in value:
-        out["AppInstanceUserArn"] = value["app_instance_user_arn"]
-    if "endpoint_id" in value:
-        out["EndpointId"] = value["endpoint_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_chime_sdk_identity.types.app_instance_user_endpoint_type
-
-        out["Type"] = (
-            capo_chime_sdk_identity.types.app_instance_user_endpoint_type.serialize_json(
-                value["type"]
-            )
-        )
-    if "allow_messages" in value:
-        import capo_chime_sdk_identity.types.allow_messages
-
-        out["AllowMessages"] = (
-            capo_chime_sdk_identity.types.allow_messages.serialize_json(
-                value["allow_messages"]
-            )
-        )
-    if "endpoint_state" in value:
-        import capo_chime_sdk_identity.types.endpoint_state
-
-        out["EndpointState"] = (
-            capo_chime_sdk_identity.types.endpoint_state.serialize_json(
-                value["endpoint_state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AppInstanceUserEndpointSummary:
     out: AppInstanceUserEndpointSummary = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceUserArn") is not None:

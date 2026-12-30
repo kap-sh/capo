@@ -16,13 +16,6 @@ class DuplicateConnectionsFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DuplicateConnectionsFlowValidationDetails) -> dict:
-    out: dict = {}
-    out["source"] = value["source"]
-    out["target"] = value["target"]
-    return out
-
-
 def deserialize_json(data: dict) -> DuplicateConnectionsFlowValidationDetails:
     out: DuplicateConnectionsFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:

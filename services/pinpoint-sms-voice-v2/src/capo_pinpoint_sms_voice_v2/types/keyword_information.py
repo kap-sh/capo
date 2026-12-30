@@ -20,14 +20,6 @@ class KeywordInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KeywordInformation) -> dict:
-    out: dict = {}
-    out["Keyword"] = value["keyword"]
-    out["KeywordMessage"] = value["keyword_message"]
-    out["KeywordAction"] = value["keyword_action"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> KeywordInformation:
     out: KeywordInformation = {}  # type: ignore[typeddict-item]
     if data.get("Keyword") is not None:

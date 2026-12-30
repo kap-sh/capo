@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotdataplane#PayloadFormatIndicator``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PayloadFormatIndicator: TypeAlias = Literal[
     "UNSPECIFIED_BYTES",
@@ -11,7 +11,3 @@ PayloadFormatIndicator: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PayloadFormatIndicator) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PayloadFormatIndicator:
-    return cast(PayloadFormatIndicator, data)

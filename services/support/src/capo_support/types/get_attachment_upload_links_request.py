@@ -42,24 +42,3 @@ def serialize_aws_json_1_1(value: GetAttachmentUploadLinksRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetAttachmentUploadLinksRequest:
-    out: GetAttachmentUploadLinksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("fileName") is not None:
-        out["file_name"] = data["fileName"]
-    else:
-        out["file_name"] = ""
-    if data.get("fileSizeBytes") is not None:
-        out["file_size_bytes"] = data["fileSizeBytes"]
-    if data.get("uploadId") is not None:
-        out["upload_id"] = data["uploadId"]
-    if data.get("uploadRange") is not None:
-        import capo_support.types.upload_range
-
-        out["upload_range"] = capo_support.types.upload_range.deserialize_aws_json_1_1(
-            data["uploadRange"]
-        )
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

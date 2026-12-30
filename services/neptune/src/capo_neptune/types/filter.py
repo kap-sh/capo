@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_neptune._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_neptune.types.filter_value_list
     import capo_neptune.types.string
@@ -29,18 +27,3 @@ def serialize_query(value: Filter, pairs: list[tuple[str, str]], prefix: str) ->
         capo_neptune.types.filter_value_list.serialize_query(
             value["values"], pairs, f"{key_prefix}Values"
         )
-
-
-def deserialize_query(el: Element) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    child_values = el.find("Values")
-    if child_values is not None:
-        import capo_neptune.types.filter_value_list
-
-        out["values"] = capo_neptune.types.filter_value_list.deserialize_query(
-            child_values
-        )
-    return out

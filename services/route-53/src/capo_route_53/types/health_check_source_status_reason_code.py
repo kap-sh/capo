@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 HealthCheckSourceStatusReasonCode: TypeAlias = Literal[
     "INSUFFICIENT_SUBNET_IPS",
@@ -16,18 +16,8 @@ HealthCheckSourceStatusReasonCode: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: HealthCheckSourceStatusReasonCode) -> str:
-    return value
-
-
 def from_xml_text(text: str) -> HealthCheckSourceStatusReasonCode:
     return cast(HealthCheckSourceStatusReasonCode, text)
-
-
-def serialize_xml(
-    value: HealthCheckSourceStatusReasonCode, parent: Element, tag: str
-) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
 
 
 def deserialize_xml(el: Element) -> HealthCheckSourceStatusReasonCode:

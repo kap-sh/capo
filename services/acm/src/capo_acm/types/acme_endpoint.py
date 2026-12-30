@@ -43,63 +43,6 @@ class AcmeEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcmeEndpoint) -> dict:
-    out: dict = {}
-    if "acme_endpoint_arn" in value:
-        out["AcmeEndpointArn"] = value["acme_endpoint_arn"]
-    if "endpoint_url" in value:
-        out["EndpointUrl"] = value["endpoint_url"]
-    if "status" in value:
-        import capo_acm.types.acme_endpoint_status
-
-        out["Status"] = capo_acm.types.acme_endpoint_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "authorization_behavior" in value:
-        import capo_acm.types.acme_authorization_behavior
-
-        out["AuthorizationBehavior"] = (
-            capo_acm.types.acme_authorization_behavior.serialize_aws_json_1_1(
-                value["authorization_behavior"]
-            )
-        )
-    if "contact" in value:
-        import capo_acm.types.acme_contact
-
-        out["Contact"] = capo_acm.types.acme_contact.serialize_aws_json_1_1(
-            value["contact"]
-        )
-    if "certificate_authority" in value:
-        import capo_acm.types.certificate_authority
-
-        out["CertificateAuthority"] = (
-            capo_acm.types.certificate_authority.serialize_aws_json_1_1(
-                value["certificate_authority"]
-            )
-        )
-    if "certificate_tags" in value:
-        import capo_acm.types.tag_list
-
-        out["CertificateTags"] = capo_acm.types.tag_list.serialize_aws_json_1_1(
-            value["certificate_tags"]
-        )
-    if "created_at" in value:
-        import capo_acm.types._prelude.timestamp
-
-        out["CreatedAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_acm.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AcmeEndpoint:
     out: AcmeEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("AcmeEndpointArn") is not None:

@@ -31,31 +31,6 @@ class Result(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Result) -> dict:
-    out: dict = {}
-    if "analysis_type" in value:
-        out["analysisType"] = value["analysis_type"]
-    if "analysis_status" in value:
-        import capo_migrationhubstrategy.types.analysis_status_union
-
-        out["analysisStatus"] = (
-            capo_migrationhubstrategy.types.analysis_status_union.serialize_json(
-                value["analysis_status"]
-            )
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "antipattern_report_result_list" in value:
-        import capo_migrationhubstrategy.types.antipattern_report_result_list
-
-        out["antipatternReportResultList"] = (
-            capo_migrationhubstrategy.types.antipattern_report_result_list.serialize_json(
-                value["antipattern_report_result_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Result:
     out: Result = {}  # type: ignore[typeddict-item]
     if data.get("analysisType") is not None:

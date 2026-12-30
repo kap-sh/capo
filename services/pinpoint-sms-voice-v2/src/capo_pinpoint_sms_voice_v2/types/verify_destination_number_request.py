@@ -24,16 +24,3 @@ def serialize_aws_json_1_0(value: VerifyDestinationNumberRequest) -> dict:
     out["VerifiedDestinationNumberId"] = value["verified_destination_number_id"]
     out["VerificationCode"] = value["verification_code"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> VerifyDestinationNumberRequest:
-    out: VerifyDestinationNumberRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VerifiedDestinationNumberId") is not None:
-        out["verified_destination_number_id"] = data["VerifiedDestinationNumberId"]
-    else:
-        out["verified_destination_number_id"] = ""
-    if data.get("VerificationCode") is not None:
-        out["verification_code"] = data["VerificationCode"]
-    else:
-        out["verification_code"] = ""
-    return out

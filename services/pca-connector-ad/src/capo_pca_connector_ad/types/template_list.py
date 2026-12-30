@@ -11,15 +11,6 @@ TemplateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateList) -> list:
-    import capo_pca_connector_ad.types.template_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_pca_connector_ad.types.template_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TemplateList:
     import capo_pca_connector_ad.types.template_summary
 

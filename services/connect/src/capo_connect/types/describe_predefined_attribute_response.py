@@ -16,19 +16,6 @@ class DescribePredefinedAttributeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePredefinedAttributeResponse) -> dict:
-    out: dict = {}
-    if "predefined_attribute" in value:
-        import capo_connect.types.predefined_attribute
-
-        out["PredefinedAttribute"] = (
-            capo_connect.types.predefined_attribute.serialize_json(
-                value["predefined_attribute"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribePredefinedAttributeResponse:
     out: DescribePredefinedAttributeResponse = {}  # type: ignore[typeddict-item]
     if data.get("PredefinedAttribute") is not None:

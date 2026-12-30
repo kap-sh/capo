@@ -18,15 +18,6 @@ class EngagementMemberSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementMemberSummary) -> dict:
-    out: dict = {}
-    if "company_name" in value:
-        out["CompanyName"] = value["company_name"]
-    if "website_url" in value:
-        out["WebsiteUrl"] = value["website_url"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EngagementMemberSummary:
     out: EngagementMemberSummary = {}  # type: ignore[typeddict-item]
     if data.get("CompanyName") is not None:

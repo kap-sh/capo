@@ -40,24 +40,3 @@ def serialize_json(value: UpdateConnectorRegistrationRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateConnectorRegistrationRequest:
-    out: UpdateConnectorRegistrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("connectorLabel") is not None:
-        out["connector_label"] = data["connectorLabel"]
-    else:
-        out["connector_label"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("connectorProvisioningConfig") is not None:
-        import capo_appflow.types.connector_provisioning_config
-
-        out["connector_provisioning_config"] = (
-            capo_appflow.types.connector_provisioning_config.deserialize_json(
-                data["connectorProvisioningConfig"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

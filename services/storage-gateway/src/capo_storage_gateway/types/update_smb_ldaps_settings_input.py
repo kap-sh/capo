@@ -35,31 +35,6 @@ def serialize_aws_json_1_1(value: UpdateSMBLdapsSettingsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateSMBLdapsSettingsInput:
-    out: UpdateSMBLdapsSettingsInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("Transport") is not None:
-        import capo_storage_gateway.types.ldap_transport
-
-        out["transport"] = (
-            capo_storage_gateway.types.ldap_transport.deserialize_aws_json_1_1(
-                data["Transport"]
-            )
-        )
-    else:
-        import typing
-
-        out["transport"] = typing.cast(
-            "capo_storage_gateway.types.ldap_transport.LdapTransport", ""
-        )
-    if data.get("LdapsCaCertificateBundle") is not None:
-        out["ldaps_ca_certificate_bundle"] = data["LdapsCaCertificateBundle"]
-    return out
-
-
 def redact_sensitive(value: UpdateSMBLdapsSettingsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ldaps_ca_certificate_bundle" in value:

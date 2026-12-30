@@ -19,19 +19,6 @@ class Certificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Certificate) -> dict:
-    out: dict = {}
-    if "data" in value:
-        out["data"] = value["data"]
-    if "active" in value:
-        import capo_eks.types.active_certificate_authority
-
-        out["active"] = capo_eks.types.active_certificate_authority.serialize_json(
-            value["active"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Certificate:
     out: Certificate = {}  # type: ignore[typeddict-item]
     if data.get("data") is not None:

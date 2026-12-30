@@ -41,43 +41,6 @@ class GetSuiteDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSuiteDefinitionResponse) -> dict:
-    out: dict = {}
-    if "suite_definition_id" in value:
-        out["suiteDefinitionId"] = value["suite_definition_id"]
-    if "suite_definition_arn" in value:
-        out["suiteDefinitionArn"] = value["suite_definition_arn"]
-    if "suite_definition_version" in value:
-        out["suiteDefinitionVersion"] = value["suite_definition_version"]
-    if "latest_version" in value:
-        out["latestVersion"] = value["latest_version"]
-    if "suite_definition_configuration" in value:
-        import capo_iotdeviceadvisor.types.suite_definition_configuration
-
-        out["suiteDefinitionConfiguration"] = (
-            capo_iotdeviceadvisor.types.suite_definition_configuration.serialize_json(
-                value["suite_definition_configuration"]
-            )
-        )
-    if "created_at" in value:
-        import capo_iotdeviceadvisor.types.timestamp
-
-        out["createdAt"] = capo_iotdeviceadvisor.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_modified_at" in value:
-        import capo_iotdeviceadvisor.types.timestamp
-
-        out["lastModifiedAt"] = capo_iotdeviceadvisor.types.timestamp.serialize_json(
-            value["last_modified_at"]
-        )
-    if "tags" in value:
-        import capo_iotdeviceadvisor.types.tag_map
-
-        out["tags"] = capo_iotdeviceadvisor.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetSuiteDefinitionResponse:
     out: GetSuiteDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("suiteDefinitionId") is not None:

@@ -20,17 +20,6 @@ class IterationContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IterationContext) -> dict:
-    out: dict = {}
-    if "parent_step_name" in value:
-        out["ParentStepName"] = value["parent_step_name"]
-    if "index" in value:
-        out["Index"] = value["index"]
-    if "item" in value:
-        out["Item"] = value["item"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IterationContext:
     out: IterationContext = {}  # type: ignore[typeddict-item]
     if data.get("ParentStepName") is not None:

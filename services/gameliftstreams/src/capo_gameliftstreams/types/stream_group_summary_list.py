@@ -11,15 +11,6 @@ StreamGroupSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamGroupSummaryList) -> list:
-    import capo_gameliftstreams.types.stream_group_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_gameliftstreams.types.stream_group_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> StreamGroupSummaryList:
     import capo_gameliftstreams.types.stream_group_summary
 

@@ -28,16 +28,3 @@ def serialize_json(value: ListSubCheckRuleResultsInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListSubCheckRuleResultsInput:
-    out: ListSubCheckRuleResultsInput = {}  # type: ignore[typeddict-item]
-    if data.get("SubCheckResultId") is not None:
-        out["sub_check_result_id"] = data["SubCheckResultId"]
-    else:
-        out["sub_check_result_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

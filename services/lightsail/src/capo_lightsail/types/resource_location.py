@@ -17,19 +17,6 @@ class ResourceLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceLocation) -> dict:
-    out: dict = {}
-    if "availability_zone" in value:
-        out["availabilityZone"] = value["availability_zone"]
-    if "region_name" in value:
-        import capo_lightsail.types.region_name
-
-        out["regionName"] = capo_lightsail.types.region_name.serialize_aws_json_1_1(
-            value["region_name"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceLocation:
     out: ResourceLocation = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZone") is not None:

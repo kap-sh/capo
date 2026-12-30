@@ -31,20 +31,3 @@ def serialize_aws_json_1_0(value: DeletePolicyStoreAliasInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeletePolicyStoreAliasInput:
-    out: DeletePolicyStoreAliasInput = {}  # type: ignore[typeddict-item]
-    if data.get("aliasName") is not None:
-        out["alias_name"] = data["aliasName"]
-    else:
-        out["alias_name"] = ""
-    if data.get("deletionMode") is not None:
-        import capo_verifiedpermissions.types.deletion_mode
-
-        out["deletion_mode"] = (
-            capo_verifiedpermissions.types.deletion_mode.deserialize_aws_json_1_0(
-                data["deletionMode"]
-            )
-        )
-    return out

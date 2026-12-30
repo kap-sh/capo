@@ -25,16 +25,3 @@ class ListInvocationsRequest(TypedDict, closed=True):
 def serialize_json(value: ListInvocationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListInvocationsRequest:
-    out: ListInvocationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("sessionIdentifier") is not None:
-        out["session_identifier"] = data["sessionIdentifier"]
-    else:
-        out["session_identifier"] = ""
-    return out

@@ -19,21 +19,6 @@ class DescribeModelVersionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeModelVersionsResult) -> dict:
-    out: dict = {}
-    if "model_version_details" in value:
-        import capo_frauddetector.types.model_version_detail_list
-
-        out["modelVersionDetails"] = (
-            capo_frauddetector.types.model_version_detail_list.serialize_aws_json_1_1(
-                value["model_version_details"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeModelVersionsResult:
     out: DescribeModelVersionsResult = {}  # type: ignore[typeddict-item]
     if data.get("modelVersionDetails") is not None:

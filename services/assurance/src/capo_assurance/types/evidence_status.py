@@ -14,9 +14,5 @@ EvidenceStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EvidenceStatus) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> EvidenceStatus:
     return cast(EvidenceStatus, data)

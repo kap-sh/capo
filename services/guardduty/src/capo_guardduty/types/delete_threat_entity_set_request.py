@@ -20,14 +20,3 @@ class DeleteThreatEntitySetRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteThreatEntitySetRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteThreatEntitySetRequest:
-    out: DeleteThreatEntitySetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("ThreatEntitySetId") is not None:
-        out["threat_entity_set_id"] = data["ThreatEntitySetId"]
-    return out

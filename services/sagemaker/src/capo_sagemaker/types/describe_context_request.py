@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DescribeContextRequest) -> dict:
     if "context_name" in value:
         out["ContextName"] = value["context_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeContextRequest:
-    out: DescribeContextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContextName") is not None:
-        out["context_name"] = data["ContextName"]
-    return out

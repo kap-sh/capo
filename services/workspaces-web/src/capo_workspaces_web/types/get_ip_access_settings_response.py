@@ -16,19 +16,6 @@ class GetIpAccessSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIpAccessSettingsResponse) -> dict:
-    out: dict = {}
-    if "ip_access_settings" in value:
-        import capo_workspaces_web.types.ip_access_settings
-
-        out["ipAccessSettings"] = (
-            capo_workspaces_web.types.ip_access_settings.serialize_json(
-                value["ip_access_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetIpAccessSettingsResponse:
     out: GetIpAccessSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ipAccessSettings") is not None:

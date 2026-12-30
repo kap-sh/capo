@@ -17,13 +17,6 @@ class MetricUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricUsage) -> dict:
-    out: dict = {}
-    out["metricId"] = value["metric_id"]
-    out["quantity"] = value["quantity"]
-    return out
-
-
 def deserialize_json(data: dict) -> MetricUsage:
     out: MetricUsage = {}  # type: ignore[typeddict-item]
     if data.get("metricId") is not None:

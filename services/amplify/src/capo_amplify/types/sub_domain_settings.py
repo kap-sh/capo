@@ -18,14 +18,3 @@ def serialize_json(value: SubDomainSettings) -> list:
     for item in value:
         out.append(capo_amplify.types.sub_domain_setting.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SubDomainSettings:
-    import capo_amplify.types.sub_domain_setting
-
-    out: SubDomainSettings = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_amplify.types.sub_domain_setting.deserialize_json(item))
-    return out

@@ -11,15 +11,6 @@ class Category(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Category) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "is_primary" in value:
-        out["isPrimary"] = value["is_primary"]
-    return out
-
-
 def deserialize_json(data: dict) -> Category:
     out: Category = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

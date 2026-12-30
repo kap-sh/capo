@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.dns_name
@@ -36,35 +36,6 @@ class ListTrafficPolicyInstancesByPolicyResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListTrafficPolicyInstancesByPolicyResponse, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.traffic_policy_instances
-
-    capo_route_53.types.traffic_policy_instances.serialize_xml(
-        value["traffic_policy_instances"], el, "TrafficPolicyInstances"
-    )
-    if "hosted_zone_id_marker" in value:
-        SubElement(el, "HostedZoneIdMarker").text = str(value["hosted_zone_id_marker"])
-    if "traffic_policy_instance_name_marker" in value:
-        SubElement(el, "TrafficPolicyInstanceNameMarker").text = str(
-            value["traffic_policy_instance_name_marker"]
-        )
-    if "traffic_policy_instance_type_marker" in value:
-        import capo_route_53.types.rr_type
-
-        capo_route_53.types.rr_type.serialize_xml(
-            value["traffic_policy_instance_type_marker"],
-            el,
-            "TrafficPolicyInstanceTypeMarker",
-        )
-    SubElement(el, "IsTruncated").text = (
-        "true" if value.get("is_truncated", False) else "false"
-    )
-    SubElement(el, "MaxItems").text = str(value["max_items"])
-
-
 def deserialize_xml(el: Element) -> ListTrafficPolicyInstancesByPolicyResponse:
     out: ListTrafficPolicyInstancesByPolicyResponse = {}  # type: ignore[typeddict-item]
     child_traffic_policy_instances = el.find("TrafficPolicyInstances")

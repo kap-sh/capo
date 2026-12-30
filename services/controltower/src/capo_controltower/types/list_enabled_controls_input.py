@@ -45,22 +45,3 @@ def serialize_json(value: ListEnabledControlsInput) -> dict:
     if "include_children" in value:
         out["includeChildren"] = value["include_children"]
     return out
-
-
-def deserialize_json(data: dict) -> ListEnabledControlsInput:
-    out: ListEnabledControlsInput = {}  # type: ignore[typeddict-item]
-    if data.get("targetIdentifier") is not None:
-        out["target_identifier"] = data["targetIdentifier"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filter") is not None:
-        import capo_controltower.types.enabled_control_filter
-
-        out["filter"] = capo_controltower.types.enabled_control_filter.deserialize_json(
-            data["filter"]
-        )
-    if data.get("includeChildren") is not None:
-        out["include_children"] = data["includeChildren"]
-    return out

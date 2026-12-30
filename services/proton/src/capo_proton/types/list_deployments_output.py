@@ -17,20 +17,6 @@ class ListDeploymentsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDeploymentsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_proton.types.deployment_summary_list
-
-    out["deployments"] = (
-        capo_proton.types.deployment_summary_list.serialize_aws_json_1_0(
-            value["deployments"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListDeploymentsOutput:
     out: ListDeploymentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

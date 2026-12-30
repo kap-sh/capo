@@ -20,19 +20,6 @@ class SensitivityAggregations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SensitivityAggregations) -> dict:
-    out: dict = {}
-    if "classifiable_size_in_bytes" in value:
-        out["classifiableSizeInBytes"] = value["classifiable_size_in_bytes"]
-    if "publicly_accessible_count" in value:
-        out["publiclyAccessibleCount"] = value["publicly_accessible_count"]
-    if "total_count" in value:
-        out["totalCount"] = value["total_count"]
-    if "total_size_in_bytes" in value:
-        out["totalSizeInBytes"] = value["total_size_in_bytes"]
-    return out
-
-
 def deserialize_json(data: dict) -> SensitivityAggregations:
     out: SensitivityAggregations = {}  # type: ignore[typeddict-item]
     if data.get("classifiableSizeInBytes") is not None:

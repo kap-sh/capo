@@ -41,30 +41,3 @@ def serialize_aws_json_1_0(value: CanDbcDefinition) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CanDbcDefinition:
-    out: CanDbcDefinition = {}  # type: ignore[typeddict-item]
-    if data.get("networkInterface") is not None:
-        out["network_interface"] = data["networkInterface"]
-    else:
-        out["network_interface"] = ""
-    if data.get("canDbcFiles") is not None:
-        import capo_iotfleetwise.types.network_files_list
-
-        out["can_dbc_files"] = (
-            capo_iotfleetwise.types.network_files_list.deserialize_aws_json_1_0(
-                data["canDbcFiles"]
-            )
-        )
-    else:
-        out["can_dbc_files"] = []
-    if data.get("signalsMap") is not None:
-        import capo_iotfleetwise.types.model_signals_map
-
-        out["signals_map"] = (
-            capo_iotfleetwise.types.model_signals_map.deserialize_aws_json_1_0(
-                data["signalsMap"]
-            )
-        )
-    return out

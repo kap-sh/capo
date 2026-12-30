@@ -19,24 +19,6 @@ class BatchGetDataQualityResultResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetDataQualityResultResponse) -> dict:
-    out: dict = {}
-    import capo_glue.types.data_quality_results_list
-
-    out["Results"] = capo_glue.types.data_quality_results_list.serialize_aws_json_1_1(
-        value["results"]
-    )
-    if "results_not_found" in value:
-        import capo_glue.types.data_quality_result_ids
-
-        out["ResultsNotFound"] = (
-            capo_glue.types.data_quality_result_ids.serialize_aws_json_1_1(
-                value["results_not_found"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetDataQualityResultResponse:
     out: BatchGetDataQualityResultResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:

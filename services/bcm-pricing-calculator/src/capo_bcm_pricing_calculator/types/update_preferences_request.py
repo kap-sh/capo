@@ -51,32 +51,3 @@ def serialize_aws_json_1_0(value: UpdatePreferencesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdatePreferencesRequest:
-    out: UpdatePreferencesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("managementAccountRateTypeSelections") is not None:
-        import capo_bcm_pricing_calculator.types.rate_types
-
-        out["management_account_rate_type_selections"] = (
-            capo_bcm_pricing_calculator.types.rate_types.deserialize_aws_json_1_0(
-                data["managementAccountRateTypeSelections"]
-            )
-        )
-    if data.get("memberAccountRateTypeSelections") is not None:
-        import capo_bcm_pricing_calculator.types.rate_types
-
-        out["member_account_rate_type_selections"] = (
-            capo_bcm_pricing_calculator.types.rate_types.deserialize_aws_json_1_0(
-                data["memberAccountRateTypeSelections"]
-            )
-        )
-    if data.get("standaloneAccountRateTypeSelections") is not None:
-        import capo_bcm_pricing_calculator.types.rate_types
-
-        out["standalone_account_rate_type_selections"] = (
-            capo_bcm_pricing_calculator.types.rate_types.deserialize_aws_json_1_0(
-                data["standaloneAccountRateTypeSelections"]
-            )
-        )
-    return out

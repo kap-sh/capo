@@ -14,17 +14,6 @@ class DescribeAppInstanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAppInstanceResponse) -> dict:
-    out: dict = {}
-    if "app_instance" in value:
-        import capo_chime_sdk_identity.types.app_instance
-
-        out["AppInstance"] = capo_chime_sdk_identity.types.app_instance.serialize_json(
-            value["app_instance"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAppInstanceResponse:
     out: DescribeAppInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstance") is not None:

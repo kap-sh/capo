@@ -17,19 +17,6 @@ class DescribeApplicationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeApplicationsResult) -> dict:
-    out: dict = {}
-    if "applications" in value:
-        import capo_appstream.types.applications
-
-        out["Applications"] = capo_appstream.types.applications.serialize_aws_json_1_1(
-            value["applications"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationsResult:
     out: DescribeApplicationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Applications") is not None:
@@ -46,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeApplicationsResult) -> dict:
-    out: dict = {}
-    if "applications" in value:
-        import capo_appstream.types.applications
-
-        out["Applications"] = capo_appstream.types.applications.serialize_cbor(
-            value["applications"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeApplicationsResult:
     out: DescribeApplicationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Applications") is not None:

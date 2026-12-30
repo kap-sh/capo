@@ -11,19 +11,6 @@ AccountEnrollmentStatuses: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountEnrollmentStatuses) -> list:
-    import capo_cost_optimization_hub.types.account_enrollment_status
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cost_optimization_hub.types.account_enrollment_status.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> AccountEnrollmentStatuses:
     import capo_cost_optimization_hub.types.account_enrollment_status
 

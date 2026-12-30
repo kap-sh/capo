@@ -29,37 +29,6 @@ class Fmtp(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Fmtp) -> dict:
-    out: dict = {}
-    if "channel_order" in value:
-        out["channelOrder"] = value["channel_order"]
-    if "colorimetry" in value:
-        import capo_mediaconnect.types.colorimetry
-
-        out["colorimetry"] = capo_mediaconnect.types.colorimetry.serialize_json(
-            value["colorimetry"]
-        )
-    if "exact_framerate" in value:
-        out["exactFramerate"] = value["exact_framerate"]
-    if "par" in value:
-        out["par"] = value["par"]
-    if "range" in value:
-        import capo_mediaconnect.types.range
-
-        out["range"] = capo_mediaconnect.types.range.serialize_json(value["range"])
-    if "scan_mode" in value:
-        import capo_mediaconnect.types.scan_mode
-
-        out["scanMode"] = capo_mediaconnect.types.scan_mode.serialize_json(
-            value["scan_mode"]
-        )
-    if "tcs" in value:
-        import capo_mediaconnect.types.tcs
-
-        out["tcs"] = capo_mediaconnect.types.tcs.serialize_json(value["tcs"])
-    return out
-
-
 def deserialize_json(data: dict) -> Fmtp:
     out: Fmtp = {}  # type: ignore[typeddict-item]
     if data.get("channelOrder") is not None:

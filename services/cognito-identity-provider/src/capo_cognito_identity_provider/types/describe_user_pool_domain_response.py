@@ -16,19 +16,6 @@ class DescribeUserPoolDomainResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeUserPoolDomainResponse) -> dict:
-    out: dict = {}
-    if "domain_description" in value:
-        import capo_cognito_identity_provider.types.domain_description_type
-
-        out["DomainDescription"] = (
-            capo_cognito_identity_provider.types.domain_description_type.serialize_aws_json_1_1(
-                value["domain_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeUserPoolDomainResponse:
     out: DescribeUserPoolDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainDescription") is not None:

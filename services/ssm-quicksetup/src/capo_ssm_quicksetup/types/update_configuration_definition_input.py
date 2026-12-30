@@ -50,34 +50,3 @@ def serialize_json(value: UpdateConfigurationDefinitionInput) -> dict:
             "local_deployment_administration_role_arn"
         ]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateConfigurationDefinitionInput:
-    out: UpdateConfigurationDefinitionInput = {}  # type: ignore[typeddict-item]
-    if data.get("ManagerArn") is not None:
-        out["manager_arn"] = data["ManagerArn"]
-    else:
-        out["manager_arn"] = ""
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("TypeVersion") is not None:
-        out["type_version"] = data["TypeVersion"]
-    if data.get("Parameters") is not None:
-        import capo_ssm_quicksetup.types.configuration_parameters_map
-
-        out["parameters"] = (
-            capo_ssm_quicksetup.types.configuration_parameters_map.deserialize_json(
-                data["Parameters"]
-            )
-        )
-    if data.get("LocalDeploymentExecutionRoleName") is not None:
-        out["local_deployment_execution_role_name"] = data[
-            "LocalDeploymentExecutionRoleName"
-        ]
-    if data.get("LocalDeploymentAdministrationRoleArn") is not None:
-        out["local_deployment_administration_role_arn"] = data[
-            "LocalDeploymentAdministrationRoleArn"
-        ]
-    return out

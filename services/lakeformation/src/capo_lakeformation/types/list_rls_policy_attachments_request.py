@@ -49,28 +49,3 @@ def serialize_json(value: ListRLSPolicyAttachmentsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListRLSPolicyAttachmentsRequest:
-    out: ListRLSPolicyAttachmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Resource") is not None:
-        import capo_lakeformation.types.resource
-
-        out["resource"] = capo_lakeformation.types.resource.deserialize_json(
-            data["Resource"]
-        )
-    if data.get("Principal") is not None:
-        import capo_lakeformation.types.data_lake_principal
-
-        out["principal"] = (
-            capo_lakeformation.types.data_lake_principal.deserialize_json(
-                data["Principal"]
-            )
-        )
-    if data.get("PolicyName") is not None:
-        out["policy_name"] = data["PolicyName"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

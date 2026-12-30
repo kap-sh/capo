@@ -11,13 +11,6 @@ class CreateFlow420Exception_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFlow420Exception_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateFlow420Exception_:
     out: CreateFlow420Exception_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

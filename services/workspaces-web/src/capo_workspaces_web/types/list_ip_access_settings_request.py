@@ -22,12 +22,3 @@ class ListIpAccessSettingsRequest(TypedDict, closed=True):
 def serialize_json(value: ListIpAccessSettingsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListIpAccessSettingsRequest:
-    out: ListIpAccessSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

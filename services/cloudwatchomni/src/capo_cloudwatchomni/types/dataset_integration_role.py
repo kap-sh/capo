@@ -14,12 +14,6 @@ class DatasetIntegrationRole(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DatasetIntegrationRole) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DatasetIntegrationRole:
     out: DatasetIntegrationRole = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

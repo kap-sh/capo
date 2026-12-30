@@ -9,15 +9,6 @@ RouteWebLinkList: TypeAlias = list["capo_geo_routes.types.route_web_link.RouteWe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteWebLinkList) -> list:
-    import capo_geo_routes.types.route_web_link
-
-    out: list = []
-    for item in value:
-        out.append(capo_geo_routes.types.route_web_link.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RouteWebLinkList:
     import capo_geo_routes.types.route_web_link
 

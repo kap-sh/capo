@@ -19,17 +19,6 @@ class AssetBundleImportJobError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobError) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssetBundleImportJobError:
     out: AssetBundleImportJobError = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

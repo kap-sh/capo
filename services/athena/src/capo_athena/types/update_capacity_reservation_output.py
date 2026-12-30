@@ -8,11 +8,6 @@ class UpdateCapacityReservationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCapacityReservationOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateCapacityReservationOutput:
     out: UpdateCapacityReservationOutput = {}  # type: ignore[typeddict-item]
     return out

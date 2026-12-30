@@ -16,31 +16,6 @@ class WeightedQuantileLoss(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WeightedQuantileLoss) -> dict:
-    out: dict = {}
-    if "quantile" in value:
-        out["Quantile"] = (
-            "NaN"
-            if value["quantile"] != value["quantile"]
-            else "Infinity"
-            if value["quantile"] == float("inf")
-            else "-Infinity"
-            if value["quantile"] == float("-inf")
-            else value["quantile"]
-        )
-    if "loss_value" in value:
-        out["LossValue"] = (
-            "NaN"
-            if value["loss_value"] != value["loss_value"]
-            else "Infinity"
-            if value["loss_value"] == float("inf")
-            else "-Infinity"
-            if value["loss_value"] == float("-inf")
-            else value["loss_value"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WeightedQuantileLoss:
     out: WeightedQuantileLoss = {}  # type: ignore[typeddict-item]
     if data.get("Quantile") is not None:

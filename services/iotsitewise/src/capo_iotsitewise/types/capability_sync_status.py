@@ -12,9 +12,5 @@ CapabilitySyncStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilitySyncStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CapabilitySyncStatus:
     return cast(CapabilitySyncStatus, data)

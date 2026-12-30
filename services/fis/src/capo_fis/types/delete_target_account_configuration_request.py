@@ -20,16 +20,3 @@ class DeleteTargetAccountConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteTargetAccountConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTargetAccountConfigurationRequest:
-    out: DeleteTargetAccountConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("experimentTemplateId") is not None:
-        out["experiment_template_id"] = data["experimentTemplateId"]
-    else:
-        out["experiment_template_id"] = ""
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    return out

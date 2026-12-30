@@ -47,27 +47,6 @@ def serialize_aws_json_1_1(value: GetEntitlementsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetEntitlementsRequest:
-    out: GetEntitlementsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProductCode") is not None:
-        out["product_code"] = data["ProductCode"]
-    else:
-        out["product_code"] = ""
-    if data.get("Filter") is not None:
-        import capo_marketplace_entitlement_service.types.get_entitlement_filters
-
-        out["filter"] = (
-            capo_marketplace_entitlement_service.types.get_entitlement_filters.deserialize_aws_json_1_1(
-                data["Filter"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetEntitlementsRequest) -> dict:
     out: dict = {}
@@ -84,25 +63,4 @@ def serialize_cbor(value: GetEntitlementsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetEntitlementsRequest:
-    out: GetEntitlementsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProductCode") is not None:
-        out["product_code"] = data["ProductCode"]
-    else:
-        out["product_code"] = ""
-    if data.get("Filter") is not None:
-        import capo_marketplace_entitlement_service.types.get_entitlement_filters
-
-        out["filter"] = (
-            capo_marketplace_entitlement_service.types.get_entitlement_filters.deserialize_cbor(
-                data["Filter"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

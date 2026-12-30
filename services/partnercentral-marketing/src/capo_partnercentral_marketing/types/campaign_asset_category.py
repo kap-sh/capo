@@ -13,9 +13,5 @@ CampaignAssetCategory: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignAssetCategory) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> CampaignAssetCategory:
     return cast(CampaignAssetCategory, data)

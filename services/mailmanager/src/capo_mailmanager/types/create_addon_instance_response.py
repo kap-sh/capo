@@ -14,12 +14,6 @@ class CreateAddonInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateAddonInstanceResponse) -> dict:
-    out: dict = {}
-    out["AddonInstanceId"] = value["addon_instance_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateAddonInstanceResponse:
     out: CreateAddonInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddonInstanceId") is not None:
@@ -30,12 +24,6 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAddonInstanceResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAddonInstanceResponse) -> dict:
-    out: dict = {}
-    out["AddonInstanceId"] = value["addon_instance_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateAddonInstanceResponse:
     out: CreateAddonInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddonInstanceId") is not None:

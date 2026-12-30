@@ -29,24 +29,6 @@ class ThrottlingException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ThrottlingException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    out["RetryAfterSeconds"] = value.get("retry_after_seconds", 0)
-    if "reason" in value:
-        import capo_identitystore.types.throttling_exception_reason
-
-        out["Reason"] = (
-            capo_identitystore.types.throttling_exception_reason.serialize_aws_json_1_1(
-                value["reason"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ThrottlingException_:
     out: ThrottlingException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

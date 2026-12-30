@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.call_as
     import capo_cloudformation.types.stack_name_or_id
@@ -61,36 +59,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}TemplateSummaryConfig",
         )
-
-
-def deserialize_query(el: Element) -> GetTemplateSummaryInput:
-    out: GetTemplateSummaryInput = {}  # type: ignore[typeddict-item]
-    child_template_body = el.find("TemplateBody")
-    if child_template_body is not None:
-        out["template_body"] = str(child_template_body.text or "")
-    child_template_url = el.find("TemplateURL")
-    if child_template_url is not None:
-        out["template_url"] = str(child_template_url.text or "")
-    child_stack_name = el.find("StackName")
-    if child_stack_name is not None:
-        out["stack_name"] = str(child_stack_name.text or "")
-    child_stack_set_name = el.find("StackSetName")
-    if child_stack_set_name is not None:
-        out["stack_set_name"] = str(child_stack_set_name.text or "")
-    child_call_as = el.find("CallAs")
-    if child_call_as is not None:
-        import capo_cloudformation.types.call_as
-
-        out["call_as"] = capo_cloudformation.types.call_as.deserialize_query(
-            child_call_as
-        )
-    child_template_summary_config = el.find("TemplateSummaryConfig")
-    if child_template_summary_config is not None:
-        import capo_cloudformation.types.template_summary_config
-
-        out["template_summary_config"] = (
-            capo_cloudformation.types.template_summary_config.deserialize_query(
-                child_template_summary_config
-            )
-        )
-    return out

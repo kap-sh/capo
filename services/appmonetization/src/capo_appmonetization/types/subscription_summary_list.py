@@ -11,15 +11,6 @@ SubscriptionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriptionSummaryList) -> list:
-    import capo_appmonetization.types.subscription_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_appmonetization.types.subscription_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SubscriptionSummaryList:
     import capo_appmonetization.types.subscription_summary
 

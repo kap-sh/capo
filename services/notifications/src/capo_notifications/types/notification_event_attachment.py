@@ -26,15 +26,6 @@ class NotificationEventAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationEventAttachment) -> dict:
-    out: dict = {}
-    out["displayName"] = value["display_name"]
-    if "attachment_download_url" in value:
-        out["attachmentDownloadUrl"] = value["attachment_download_url"]
-    out["contentType"] = value["content_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> NotificationEventAttachment:
     out: NotificationEventAttachment = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:

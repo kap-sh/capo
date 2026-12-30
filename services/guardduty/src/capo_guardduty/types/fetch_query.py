@@ -37,41 +37,6 @@ class FetchQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FetchQuery) -> dict:
-    out: dict = {}
-    if "criteria" in value:
-        import capo_guardduty.types.fetch_criteria
-
-        out["criteria"] = capo_guardduty.types.fetch_criteria.serialize_json(
-            value["criteria"]
-        )
-    if "time_window" in value:
-        import capo_guardduty.types.fetch_time_window
-
-        out["timeWindow"] = capo_guardduty.types.fetch_time_window.serialize_json(
-            value["time_window"]
-        )
-    if "row_limit" in value:
-        out["rowLimit"] = value["row_limit"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "indicator" in value:
-        out["indicator"] = value["indicator"]
-    if "indicator_type" in value:
-        import capo_guardduty.types.investigation_indicator_type
-
-        out["indicatorType"] = (
-            capo_guardduty.types.investigation_indicator_type.serialize_json(
-                value["indicator_type"]
-            )
-        )
-    if "finding_type" in value:
-        out["findingType"] = value["finding_type"]
-    if "finding_id" in value:
-        out["findingId"] = value["finding_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> FetchQuery:
     out: FetchQuery = {}  # type: ignore[typeddict-item]
     if data.get("criteria") is not None:

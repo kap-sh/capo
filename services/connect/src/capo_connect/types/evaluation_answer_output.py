@@ -23,33 +23,6 @@ class EvaluationAnswerOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationAnswerOutput) -> dict:
-    out: dict = {}
-    if "value" in value:
-        import capo_connect.types.evaluation_answer_data
-
-        out["Value"] = capo_connect.types.evaluation_answer_data.serialize_json(
-            value["value"]
-        )
-    if "system_suggested_value" in value:
-        import capo_connect.types.evaluation_answer_data
-
-        out["SystemSuggestedValue"] = (
-            capo_connect.types.evaluation_answer_data.serialize_json(
-                value["system_suggested_value"]
-            )
-        )
-    if "suggested_answers" in value:
-        import capo_connect.types.evaluation_suggested_answers_list
-
-        out["SuggestedAnswers"] = (
-            capo_connect.types.evaluation_suggested_answers_list.serialize_json(
-                value["suggested_answers"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationAnswerOutput:
     out: EvaluationAnswerOutput = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

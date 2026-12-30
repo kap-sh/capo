@@ -23,31 +23,6 @@ class IcebergOrphanFileDeletionMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergOrphanFileDeletionMetrics) -> dict:
-    out: dict = {}
-    out["NumberOfOrphanFilesDeleted"] = value.get("number_of_orphan_files_deleted", 0)
-    out["DpuHours"] = (
-        "NaN"
-        if value.get("dpu_hours", 0) != value.get("dpu_hours", 0)
-        else "Infinity"
-        if value.get("dpu_hours", 0) == float("inf")
-        else "-Infinity"
-        if value.get("dpu_hours", 0) == float("-inf")
-        else value.get("dpu_hours", 0)
-    )
-    out["NumberOfDpus"] = value.get("number_of_dpus", 0)
-    out["JobDurationInHour"] = (
-        "NaN"
-        if value.get("job_duration_in_hour", 0) != value.get("job_duration_in_hour", 0)
-        else "Infinity"
-        if value.get("job_duration_in_hour", 0) == float("inf")
-        else "-Infinity"
-        if value.get("job_duration_in_hour", 0) == float("-inf")
-        else value.get("job_duration_in_hour", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IcebergOrphanFileDeletionMetrics:
     out: IcebergOrphanFileDeletionMetrics = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfOrphanFilesDeleted") is not None:

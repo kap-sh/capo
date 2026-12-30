@@ -19,21 +19,6 @@ class ListCustomEntityTypesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCustomEntityTypesResponse) -> dict:
-    out: dict = {}
-    if "custom_entity_types" in value:
-        import capo_glue.types.custom_entity_types
-
-        out["CustomEntityTypes"] = (
-            capo_glue.types.custom_entity_types.serialize_aws_json_1_1(
-                value["custom_entity_types"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCustomEntityTypesResponse:
     out: ListCustomEntityTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("CustomEntityTypes") is not None:

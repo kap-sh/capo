@@ -18,21 +18,6 @@ class ExportLicenseRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportLicenseRecommendationsResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "s3_destination" in value:
-        import capo_compute_optimizer.types.s3_destination
-
-        out["s3Destination"] = (
-            capo_compute_optimizer.types.s3_destination.serialize_aws_json_1_0(
-                value["s3_destination"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ExportLicenseRecommendationsResponse:
     out: ExportLicenseRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
@@ -49,21 +34,6 @@ def deserialize_aws_json_1_0(data: dict) -> ExportLicenseRecommendationsResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExportLicenseRecommendationsResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "s3_destination" in value:
-        import capo_compute_optimizer.types.s3_destination
-
-        out["s3Destination"] = (
-            capo_compute_optimizer.types.s3_destination.serialize_cbor(
-                value["s3_destination"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExportLicenseRecommendationsResponse:
     out: ExportLicenseRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

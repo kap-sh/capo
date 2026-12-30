@@ -22,23 +22,6 @@ class PluginTypeMetadataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginTypeMetadataSummary) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_qbusiness.types.plugin_type
-
-        out["type"] = capo_qbusiness.types.plugin_type.serialize_json(value["type"])
-    if "category" in value:
-        import capo_qbusiness.types.plugin_type_category
-
-        out["category"] = capo_qbusiness.types.plugin_type_category.serialize_json(
-            value["category"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> PluginTypeMetadataSummary:
     out: PluginTypeMetadataSummary = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

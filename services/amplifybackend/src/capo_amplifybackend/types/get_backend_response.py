@@ -29,31 +29,6 @@ class GetBackendResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBackendResponse) -> dict:
-    out: dict = {}
-    if "amplify_feature_flags" in value:
-        out["amplifyFeatureFlags"] = value["amplify_feature_flags"]
-    if "amplify_meta_config" in value:
-        out["amplifyMetaConfig"] = value["amplify_meta_config"]
-    if "app_id" in value:
-        out["appId"] = value["app_id"]
-    if "app_name" in value:
-        out["appName"] = value["app_name"]
-    if "backend_environment_list" in value:
-        import capo_amplifybackend.types.list_of__string
-
-        out["backendEnvironmentList"] = (
-            capo_amplifybackend.types.list_of__string.serialize_json(
-                value["backend_environment_list"]
-            )
-        )
-    if "backend_environment_name" in value:
-        out["backendEnvironmentName"] = value["backend_environment_name"]
-    if "error" in value:
-        out["error"] = value["error"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBackendResponse:
     out: GetBackendResponse = {}  # type: ignore[typeddict-item]
     if data.get("amplifyFeatureFlags") is not None:

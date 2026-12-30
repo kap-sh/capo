@@ -30,22 +30,3 @@ def serialize_json(value: GetDataEndpointInput) -> dict:
 
     out["APIName"] = capo_kinesis_video.types.api_name.serialize_json(value["api_name"])
     return out
-
-
-def deserialize_json(data: dict) -> GetDataEndpointInput:
-    out: GetDataEndpointInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("APIName") is not None:
-        import capo_kinesis_video.types.api_name
-
-        out["api_name"] = capo_kinesis_video.types.api_name.deserialize_json(
-            data["APIName"]
-        )
-    else:
-        import typing
-
-        out["api_name"] = typing.cast("capo_kinesis_video.types.api_name.APIName", "")
-    return out

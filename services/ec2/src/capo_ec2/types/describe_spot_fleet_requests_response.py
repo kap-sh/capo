@@ -21,22 +21,6 @@ class DescribeSpotFleetRequestsResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeSpotFleetRequestsResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "spot_fleet_request_configs" in value:
-        import capo_ec2.types.spot_fleet_request_config_set
-
-        capo_ec2.types.spot_fleet_request_config_set.serialize_ec2_query(
-            value["spot_fleet_request_configs"],
-            pairs,
-            f"{key_prefix}SpotFleetRequestConfigSet",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeSpotFleetRequestsResponse:
     out: DescribeSpotFleetRequestsResponse = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")

@@ -43,24 +43,3 @@ def serialize_json(value: CreateSessionRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateSessionRequest:
-    out: CreateSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sessionMetadata") is not None:
-        import capo_bedrock_agent_runtime.types.session_metadata_map
-
-        out["session_metadata"] = (
-            capo_bedrock_agent_runtime.types.session_metadata_map.deserialize_json(
-                data["sessionMetadata"]
-            )
-        )
-    if data.get("encryptionKeyArn") is not None:
-        out["encryption_key_arn"] = data["encryptionKeyArn"]
-    if data.get("tags") is not None:
-        import capo_bedrock_agent_runtime.types.tags_map
-
-        out["tags"] = capo_bedrock_agent_runtime.types.tags_map.deserialize_json(
-            data["tags"]
-        )
-    return out

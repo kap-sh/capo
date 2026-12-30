@@ -22,20 +22,6 @@ class AddDraftAppVersionResourceMappingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddDraftAppVersionResourceMappingsResponse) -> dict:
-    out: dict = {}
-    out["appArn"] = value["app_arn"]
-    out["appVersion"] = value["app_version"]
-    import capo_resiliencehub.types.resource_mapping_list
-
-    out["resourceMappings"] = (
-        capo_resiliencehub.types.resource_mapping_list.serialize_json(
-            value["resource_mappings"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AddDraftAppVersionResourceMappingsResponse:
     out: AddDraftAppVersionResourceMappingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:

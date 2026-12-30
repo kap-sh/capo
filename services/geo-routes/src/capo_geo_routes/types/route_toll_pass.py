@@ -30,27 +30,6 @@ class RouteTollPass(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTollPass) -> dict:
-    out: dict = {}
-    if "includes_return_trip" in value:
-        out["IncludesReturnTrip"] = value["includes_return_trip"]
-    if "senior_pass" in value:
-        out["SeniorPass"] = value["senior_pass"]
-    if "transfer_count" in value:
-        out["TransferCount"] = value["transfer_count"]
-    if "trip_count" in value:
-        out["TripCount"] = value["trip_count"]
-    if "validity_period" in value:
-        import capo_geo_routes.types.route_toll_pass_validity_period
-
-        out["ValidityPeriod"] = (
-            capo_geo_routes.types.route_toll_pass_validity_period.serialize_json(
-                value["validity_period"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTollPass:
     out: RouteTollPass = {}  # type: ignore[typeddict-item]
     if data.get("IncludesReturnTrip") is not None:

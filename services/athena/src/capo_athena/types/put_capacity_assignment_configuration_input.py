@@ -31,22 +31,3 @@ def serialize_json(value: PutCapacityAssignmentConfigurationInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutCapacityAssignmentConfigurationInput:
-    out: PutCapacityAssignmentConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("CapacityReservationName") is not None:
-        out["capacity_reservation_name"] = data["CapacityReservationName"]
-    else:
-        out["capacity_reservation_name"] = ""
-    if data.get("CapacityAssignments") is not None:
-        import capo_athena.types.capacity_assignments_list
-
-        out["capacity_assignments"] = (
-            capo_athena.types.capacity_assignments_list.deserialize_json(
-                data["CapacityAssignments"]
-            )
-        )
-    else:
-        out["capacity_assignments"] = []
-    return out

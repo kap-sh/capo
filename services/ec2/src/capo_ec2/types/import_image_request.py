@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.boot_mode_values
@@ -117,85 +115,6 @@ def serialize_ec2_query(
         capo_ec2.types.boot_mode_values.serialize_ec2_query(
             value["boot_mode"], pairs, f"{key_prefix}BootMode"
         )
-
-
-def deserialize_ec2_query(el: Element) -> ImportImageRequest:
-    out: ImportImageRequest = {}  # type: ignore[typeddict-item]
-    child_architecture = el.find("Architecture")
-    if child_architecture is not None:
-        out["architecture"] = str(child_architecture.text or "")
-    child_client_data = el.find("ClientData")
-    if child_client_data is not None:
-        import capo_ec2.types.client_data
-
-        out["client_data"] = capo_ec2.types.client_data.deserialize_ec2_query(
-            child_client_data
-        )
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_disk_containers = el.find("DiskContainer")
-    if child_disk_containers is not None:
-        import capo_ec2.types.image_disk_container_list
-
-        out["disk_containers"] = (
-            capo_ec2.types.image_disk_container_list.deserialize_ec2_query(
-                child_disk_containers
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_encrypted = el.find("Encrypted")
-    if child_encrypted is not None:
-        out["encrypted"] = (child_encrypted.text or "").lower() == "true"
-    child_hypervisor = el.find("Hypervisor")
-    if child_hypervisor is not None:
-        out["hypervisor"] = str(child_hypervisor.text or "")
-    child_kms_key_id = el.find("KmsKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_license_type = el.find("LicenseType")
-    if child_license_type is not None:
-        out["license_type"] = str(child_license_type.text or "")
-    child_platform = el.find("Platform")
-    if child_platform is not None:
-        out["platform"] = str(child_platform.text or "")
-    child_role_name = el.find("RoleName")
-    if child_role_name is not None:
-        out["role_name"] = str(child_role_name.text or "")
-    child_license_specifications = el.find("LicenseSpecifications")
-    if child_license_specifications is not None:
-        import capo_ec2.types.import_image_license_specification_list_request
-
-        out["license_specifications"] = (
-            capo_ec2.types.import_image_license_specification_list_request.deserialize_ec2_query(
-                child_license_specifications
-            )
-        )
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_usage_operation = el.find("UsageOperation")
-    if child_usage_operation is not None:
-        out["usage_operation"] = str(child_usage_operation.text or "")
-    child_boot_mode = el.find("BootMode")
-    if child_boot_mode is not None:
-        import capo_ec2.types.boot_mode_values
-
-        out["boot_mode"] = capo_ec2.types.boot_mode_values.deserialize_ec2_query(
-            child_boot_mode
-        )
-    return out
 
 
 def redact_sensitive(value: ImportImageRequest) -> dict[str, Any]:

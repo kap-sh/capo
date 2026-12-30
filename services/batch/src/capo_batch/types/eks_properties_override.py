@@ -27,16 +27,3 @@ def serialize_json(value: EksPropertiesOverride) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> EksPropertiesOverride:
-    out: EksPropertiesOverride = {}  # type: ignore[typeddict-item]
-    if data.get("podProperties") is not None:
-        import capo_batch.types.eks_pod_properties_override
-
-        out["pod_properties"] = (
-            capo_batch.types.eks_pod_properties_override.deserialize_json(
-                data["podProperties"]
-            )
-        )
-    return out

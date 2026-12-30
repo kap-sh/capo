@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: RemoteDebugConfigForUpdate) -> dict:
     if "enable_remote_debug" in value:
         out["EnableRemoteDebug"] = value["enable_remote_debug"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemoteDebugConfigForUpdate:
-    out: RemoteDebugConfigForUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("EnableRemoteDebug") is not None:
-        out["enable_remote_debug"] = data["EnableRemoteDebug"]
-    return out

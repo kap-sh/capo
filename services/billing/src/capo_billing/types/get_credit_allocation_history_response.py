@@ -24,30 +24,6 @@ class GetCreditAllocationHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetCreditAllocationHistoryResponse) -> dict:
-    out: dict = {}
-    if "credit_allocation_history_list" in value:
-        import capo_billing.types.credit_allocation_history_list
-
-        out["creditAllocationHistoryList"] = (
-            capo_billing.types.credit_allocation_history_list.serialize_aws_json_1_0(
-                value["credit_allocation_history_list"]
-            )
-        )
-    out["partialResults"] = value["partial_results"]
-    if "failed_months" in value:
-        import capo_billing.types.failed_months_list
-
-        out["failedMonths"] = (
-            capo_billing.types.failed_months_list.serialize_aws_json_1_0(
-                value["failed_months"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetCreditAllocationHistoryResponse:
     out: GetCreditAllocationHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("creditAllocationHistoryList") is not None:

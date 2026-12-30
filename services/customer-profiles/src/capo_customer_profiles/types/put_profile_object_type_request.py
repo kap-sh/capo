@@ -92,57 +92,6 @@ def serialize_json(value: PutProfileObjectTypeRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutProfileObjectTypeRequest:
-    out: PutProfileObjectTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("ObjectTypeName") is not None:
-        out["object_type_name"] = data["ObjectTypeName"]
-    else:
-        out["object_type_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    else:
-        out["description"] = ""
-    if data.get("TemplateId") is not None:
-        out["template_id"] = data["TemplateId"]
-    if data.get("ExpirationDays") is not None:
-        out["expiration_days"] = data["ExpirationDays"]
-    if data.get("EncryptionKey") is not None:
-        out["encryption_key"] = data["EncryptionKey"]
-    if data.get("AllowProfileCreation") is not None:
-        out["allow_profile_creation"] = data["AllowProfileCreation"]
-    if data.get("SourceLastUpdatedTimestampFormat") is not None:
-        out["source_last_updated_timestamp_format"] = data[
-            "SourceLastUpdatedTimestampFormat"
-        ]
-    if data.get("MaxProfileObjectCount") is not None:
-        out["max_profile_object_count"] = data["MaxProfileObjectCount"]
-    if data.get("SourcePriority") is not None:
-        out["source_priority"] = data["SourcePriority"]
-    if data.get("Fields") is not None:
-        import capo_customer_profiles.types.field_map
-
-        out["fields"] = capo_customer_profiles.types.field_map.deserialize_json(
-            data["Fields"]
-        )
-    if data.get("Keys") is not None:
-        import capo_customer_profiles.types.key_map
-
-        out["keys"] = capo_customer_profiles.types.key_map.deserialize_json(
-            data["Keys"]
-        )
-    if data.get("Tags") is not None:
-        import capo_customer_profiles.types.tag_map
-
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: PutProfileObjectTypeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

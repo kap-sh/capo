@@ -26,33 +26,6 @@ class ColorInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColorInformation) -> dict:
-    out: dict = {}
-    if "colorimetry" in value:
-        import capo_mediaconnect.types.video_colorimetry
-
-        out["colorimetry"] = capo_mediaconnect.types.video_colorimetry.serialize_json(
-            value["colorimetry"]
-        )
-    if "transfer_characteristics" in value:
-        import capo_mediaconnect.types.video_transfer_characteristics
-
-        out["transferCharacteristics"] = (
-            capo_mediaconnect.types.video_transfer_characteristics.serialize_json(
-                value["transfer_characteristics"]
-            )
-        )
-    if "matrix_coefficients" in value:
-        import capo_mediaconnect.types.video_matrix_coefficients
-
-        out["matrixCoefficients"] = (
-            capo_mediaconnect.types.video_matrix_coefficients.serialize_json(
-                value["matrix_coefficients"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ColorInformation:
     out: ColorInformation = {}  # type: ignore[typeddict-item]
     if data.get("colorimetry") is not None:

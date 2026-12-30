@@ -19,17 +19,6 @@ class ResponseResourceMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResponseResourceMetric) -> dict:
-    out: dict = {}
-    if "metric" in value:
-        out["Metric"] = value["metric"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "unit" in value:
-        out["Unit"] = value["unit"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResponseResourceMetric:
     out: ResponseResourceMetric = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
@@ -42,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ResponseResourceMetric:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResponseResourceMetric) -> dict:
-    out: dict = {}
-    if "metric" in value:
-        out["Metric"] = value["metric"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "unit" in value:
-        out["Unit"] = value["unit"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResponseResourceMetric:
     out: ResponseResourceMetric = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:

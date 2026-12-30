@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.geomaps#LabelSize``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 LabelSize: TypeAlias = Literal[
     "Small",
@@ -11,7 +11,3 @@ LabelSize: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: LabelSize) -> str:
     return value
-
-
-def deserialize_json(data: str) -> LabelSize:
-    return cast(LabelSize, data)

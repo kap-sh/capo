@@ -42,31 +42,6 @@ class CoreNetworkSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreNetworkSummary) -> dict:
-    out: dict = {}
-    if "core_network_id" in value:
-        out["CoreNetworkId"] = value["core_network_id"]
-    if "core_network_arn" in value:
-        out["CoreNetworkArn"] = value["core_network_arn"]
-    if "global_network_id" in value:
-        out["GlobalNetworkId"] = value["global_network_id"]
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    if "state" in value:
-        import capo_networkmanager.types.core_network_state
-
-        out["State"] = capo_networkmanager.types.core_network_state.serialize_json(
-            value["state"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "tags" in value:
-        import capo_networkmanager.types.tag_list
-
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CoreNetworkSummary:
     out: CoreNetworkSummary = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:

@@ -11,19 +11,6 @@ ExportedEnvironmentVariables: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportedEnvironmentVariables) -> list:
-    import capo_codebuild.types.exported_environment_variable
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_codebuild.types.exported_environment_variable.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ExportedEnvironmentVariables:
     import capo_codebuild.types.exported_environment_variable
 
@@ -40,17 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> ExportedEnvironmentVariables:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExportedEnvironmentVariables) -> list:
-    import capo_codebuild.types.exported_environment_variable
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_codebuild.types.exported_environment_variable.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> ExportedEnvironmentVariables:
     import capo_codebuild.types.exported_environment_variable
 

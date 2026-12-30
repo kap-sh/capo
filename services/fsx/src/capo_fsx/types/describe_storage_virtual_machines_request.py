@@ -48,28 +48,3 @@ def serialize_aws_json_1_1(value: DescribeStorageVirtualMachinesRequest) -> dict
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeStorageVirtualMachinesRequest:
-    out: DescribeStorageVirtualMachinesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StorageVirtualMachineIds") is not None:
-        import capo_fsx.types.storage_virtual_machine_ids
-
-        out["storage_virtual_machine_ids"] = (
-            capo_fsx.types.storage_virtual_machine_ids.deserialize_aws_json_1_1(
-                data["StorageVirtualMachineIds"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_fsx.types.storage_virtual_machine_filters
-
-        out["filters"] = (
-            capo_fsx.types.storage_virtual_machine_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

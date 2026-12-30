@@ -16,16 +16,3 @@ class DeleteMLEndpointInput(TypedDict, closed=True):
 def serialize_json(value: DeleteMLEndpointInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteMLEndpointInput:
-    out: DeleteMLEndpointInput = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("neptuneIamRoleArn") is not None:
-        out["neptune_iam_role_arn"] = data["neptuneIamRoleArn"]
-    if data.get("clean") is not None:
-        out["clean"] = data["clean"]
-    return out

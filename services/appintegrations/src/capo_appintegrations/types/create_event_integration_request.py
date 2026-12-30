@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_appintegrations.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_appintegrations.types.description
     import capo_appintegrations.types.event_bridge_bus
@@ -50,35 +48,4 @@ def serialize_json(value: CreateEventIntegrationRequest) -> dict:
         import capo_appintegrations.types.tag_map
 
         out["Tags"] = capo_appintegrations.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateEventIntegrationRequest:
-    out: CreateEventIntegrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("EventFilter") is not None:
-        import capo_appintegrations.types.event_filter
-
-        out["event_filter"] = capo_appintegrations.types.event_filter.deserialize_json(
-            data["EventFilter"]
-        )
-    else:
-        raise DeserializationError(
-            "CreateEventIntegrationRequest.event_filter required"
-        )
-    if data.get("EventBridgeBus") is not None:
-        out["event_bridge_bus"] = data["EventBridgeBus"]
-    else:
-        out["event_bridge_bus"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_appintegrations.types.tag_map
-
-        out["tags"] = capo_appintegrations.types.tag_map.deserialize_json(data["Tags"])
     return out

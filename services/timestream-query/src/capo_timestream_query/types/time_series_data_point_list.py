@@ -11,19 +11,6 @@ TimeSeriesDataPointList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TimeSeriesDataPointList) -> list:
-    import capo_timestream_query.types.time_series_data_point
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_timestream_query.types.time_series_data_point.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> TimeSeriesDataPointList:
     import capo_timestream_query.types.time_series_data_point
 

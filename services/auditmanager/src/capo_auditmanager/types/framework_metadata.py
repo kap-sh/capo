@@ -27,19 +27,6 @@ class FrameworkMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameworkMetadata) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "logo" in value:
-        out["logo"] = value["logo"]
-    if "compliance_type" in value:
-        out["complianceType"] = value["compliance_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> FrameworkMetadata:
     out: FrameworkMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

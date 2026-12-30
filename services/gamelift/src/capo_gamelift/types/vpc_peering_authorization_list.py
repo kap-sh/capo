@@ -11,17 +11,6 @@ VpcPeeringAuthorizationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcPeeringAuthorizationList) -> list:
-    import capo_gamelift.types.vpc_peering_authorization
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_gamelift.types.vpc_peering_authorization.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> VpcPeeringAuthorizationList:
     import capo_gamelift.types.vpc_peering_authorization
 
@@ -36,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> VpcPeeringAuthorizationList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VpcPeeringAuthorizationList) -> list:
-    import capo_gamelift.types.vpc_peering_authorization
-
-    out: list = []
-    for item in value:
-        out.append(capo_gamelift.types.vpc_peering_authorization.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> VpcPeeringAuthorizationList:
     import capo_gamelift.types.vpc_peering_authorization
 

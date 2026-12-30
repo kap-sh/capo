@@ -26,23 +26,6 @@ class ClientSecretDescriptorType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClientSecretDescriptorType) -> dict:
-    out: dict = {}
-    if "client_secret_id" in value:
-        out["ClientSecretId"] = value["client_secret_id"]
-    if "client_secret_value" in value:
-        out["ClientSecretValue"] = value["client_secret_value"]
-    if "client_secret_create_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["ClientSecretCreateDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["client_secret_create_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClientSecretDescriptorType:
     out: ClientSecretDescriptorType = {}  # type: ignore[typeddict-item]
     if data.get("ClientSecretId") is not None:

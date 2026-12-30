@@ -17,21 +17,6 @@ class ListSharedReportGroupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSharedReportGroupsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "report_groups" in value:
-        import capo_codebuild.types.report_group_arns
-
-        out["reportGroups"] = (
-            capo_codebuild.types.report_group_arns.serialize_aws_json_1_1(
-                value["report_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSharedReportGroupsOutput:
     out: ListSharedReportGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
@@ -48,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListSharedReportGroupsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSharedReportGroupsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "report_groups" in value:
-        import capo_codebuild.types.report_group_arns
-
-        out["reportGroups"] = capo_codebuild.types.report_group_arns.serialize_cbor(
-            value["report_groups"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListSharedReportGroupsOutput:
     out: ListSharedReportGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

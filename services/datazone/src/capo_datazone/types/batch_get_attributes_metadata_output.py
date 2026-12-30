@@ -19,24 +19,6 @@ class BatchGetAttributesMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetAttributesMetadataOutput) -> dict:
-    out: dict = {}
-    if "attributes" in value:
-        import capo_datazone.types.batch_get_attribute_items
-
-        out["attributes"] = (
-            capo_datazone.types.batch_get_attribute_items.serialize_json(
-                value["attributes"]
-            )
-        )
-    import capo_datazone.types.attributes_errors
-
-    out["errors"] = capo_datazone.types.attributes_errors.serialize_json(
-        value["errors"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetAttributesMetadataOutput:
     out: BatchGetAttributesMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:

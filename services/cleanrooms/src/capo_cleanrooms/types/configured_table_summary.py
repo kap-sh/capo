@@ -42,50 +42,6 @@ class ConfiguredTableSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfiguredTableSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    if "table_type" in value:
-        import capo_cleanrooms.types.table_reference_type
-
-        out["tableType"] = capo_cleanrooms.types.table_reference_type.serialize_json(
-            value["table_type"]
-        )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    import capo_cleanrooms.types.configured_table_analysis_rule_type_list
-
-    out["analysisRuleTypes"] = (
-        capo_cleanrooms.types.configured_table_analysis_rule_type_list.serialize_json(
-            value["analysis_rule_types"]
-        )
-    )
-    import capo_cleanrooms.types.analysis_method
-
-    out["analysisMethod"] = capo_cleanrooms.types.analysis_method.serialize_json(
-        value["analysis_method"]
-    )
-    if "selected_analysis_methods" in value:
-        import capo_cleanrooms.types.selected_analysis_methods
-
-        out["selectedAnalysisMethods"] = (
-            capo_cleanrooms.types.selected_analysis_methods.serialize_json(
-                value["selected_analysis_methods"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfiguredTableSummary:
     out: ConfiguredTableSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

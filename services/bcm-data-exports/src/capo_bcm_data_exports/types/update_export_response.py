@@ -14,13 +14,6 @@ class UpdateExportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateExportResponse) -> dict:
-    out: dict = {}
-    if "export_arn" in value:
-        out["ExportArn"] = value["export_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateExportResponse:
     out: UpdateExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExportArn") is not None:

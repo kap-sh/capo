@@ -16,19 +16,6 @@ class TagResourcesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagResourcesOutput) -> dict:
-    out: dict = {}
-    if "failed_resources_map" in value:
-        import capo_resource_groups_tagging_api.types.failed_resources_map
-
-        out["FailedResourcesMap"] = (
-            capo_resource_groups_tagging_api.types.failed_resources_map.serialize_aws_json_1_1(
-                value["failed_resources_map"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TagResourcesOutput:
     out: TagResourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("FailedResourcesMap") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> TagResourcesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagResourcesOutput) -> dict:
-    out: dict = {}
-    if "failed_resources_map" in value:
-        import capo_resource_groups_tagging_api.types.failed_resources_map
-
-        out["FailedResourcesMap"] = (
-            capo_resource_groups_tagging_api.types.failed_resources_map.serialize_cbor(
-                value["failed_resources_map"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TagResourcesOutput:
     out: TagResourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("FailedResourcesMap") is not None:

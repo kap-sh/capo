@@ -51,26 +51,3 @@ def serialize_aws_json_1_0(value: RcsShowLocationAction) -> dict:
     if "label" in value:
         out["Label"] = value["label"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RcsShowLocationAction:
-    out: RcsShowLocationAction = {}  # type: ignore[typeddict-item]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    else:
-        out["text"] = ""
-    if data.get("PostbackData") is not None:
-        out["postback_data"] = data["PostbackData"]
-    else:
-        out["postback_data"] = ""
-    if data.get("Latitude") is not None:
-        out["latitude"] = float(data["Latitude"])
-    else:
-        out["latitude"] = 0.0
-    if data.get("Longitude") is not None:
-        out["longitude"] = float(data["Longitude"])
-    else:
-        out["longitude"] = 0.0
-    if data.get("Label") is not None:
-        out["label"] = data["Label"]
-    return out

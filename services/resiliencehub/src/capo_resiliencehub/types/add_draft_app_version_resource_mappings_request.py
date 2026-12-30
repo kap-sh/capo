@@ -30,22 +30,3 @@ def serialize_json(value: AddDraftAppVersionResourceMappingsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> AddDraftAppVersionResourceMappingsRequest:
-    out: AddDraftAppVersionResourceMappingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    else:
-        out["app_arn"] = ""
-    if data.get("resourceMappings") is not None:
-        import capo_resiliencehub.types.resource_mapping_list
-
-        out["resource_mappings"] = (
-            capo_resiliencehub.types.resource_mapping_list.deserialize_json(
-                data["resourceMappings"]
-            )
-        )
-    else:
-        out["resource_mappings"] = []
-    return out

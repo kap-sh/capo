@@ -22,19 +22,6 @@ class BatchDisassociateApprovalRuleTemplateFromRepositoriesError(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: BatchDisassociateApprovalRuleTemplateFromRepositoriesError,
-) -> dict:
-    out: dict = {}
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> BatchDisassociateApprovalRuleTemplateFromRepositoriesError:

@@ -13,21 +13,6 @@ LocalGatewayRouteTableVirtualInterfaceGroupAssociationSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: LocalGatewayRouteTableVirtualInterfaceGroupAssociationSet,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.local_gateway_route_table_virtual_interface_group_association
-
-        capo_ec2.types.local_gateway_route_table_virtual_interface_group_association.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> LocalGatewayRouteTableVirtualInterfaceGroupAssociationSet:

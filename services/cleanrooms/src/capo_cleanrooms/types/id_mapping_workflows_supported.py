@@ -6,9 +6,5 @@ IdMappingWorkflowsSupported: TypeAlias = list["object"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingWorkflowsSupported) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> IdMappingWorkflowsSupported:
     return [item for item in data if item is not None]

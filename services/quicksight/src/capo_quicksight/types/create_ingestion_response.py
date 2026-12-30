@@ -28,23 +28,6 @@ class CreateIngestionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIngestionResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "ingestion_id" in value:
-        out["IngestionId"] = value["ingestion_id"]
-    if "ingestion_status" in value:
-        import capo_quicksight.types.ingestion_status
-
-        out["IngestionStatus"] = capo_quicksight.types.ingestion_status.serialize_json(
-            value["ingestion_status"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateIngestionResponse:
     out: CreateIngestionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

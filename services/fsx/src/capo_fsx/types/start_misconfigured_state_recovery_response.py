@@ -13,17 +13,6 @@ class StartMisconfiguredStateRecoveryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartMisconfiguredStateRecoveryResponse) -> dict:
-    out: dict = {}
-    if "file_system" in value:
-        import capo_fsx.types.file_system
-
-        out["FileSystem"] = capo_fsx.types.file_system.serialize_aws_json_1_1(
-            value["file_system"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartMisconfiguredStateRecoveryResponse:
     out: StartMisconfiguredStateRecoveryResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileSystem") is not None:

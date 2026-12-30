@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis_analytics_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_analytics_v2.types.role_arn
     import capo_kinesis_analytics_v2.types.s3_prefix_location
@@ -56,48 +54,4 @@ def serialize_aws_json_1_1(value: ImportSourceConfiguration) -> dict:
             value["source_s3_prefix_location"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ImportSourceConfiguration:
-    out: ImportSourceConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("SourceType") is not None:
-        import capo_kinesis_analytics_v2.types.storage_location_type
-
-        out["source_type"] = (
-            capo_kinesis_analytics_v2.types.storage_location_type.deserialize_aws_json_1_1(
-                data["SourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["source_type"] = typing.cast(
-            "capo_kinesis_analytics_v2.types.storage_location_type.StorageLocationType",
-            "",
-        )
-    if data.get("ImportRoleArn") is not None:
-        out["import_role_arn"] = data["ImportRoleArn"]
-    else:
-        out["import_role_arn"] = ""
-    if data.get("SourceEncryptionConfiguration") is not None:
-        import capo_kinesis_analytics_v2.types.snapshot_encryption_configuration
-
-        out["source_encryption_configuration"] = (
-            capo_kinesis_analytics_v2.types.snapshot_encryption_configuration.deserialize_aws_json_1_1(
-                data["SourceEncryptionConfiguration"]
-            )
-        )
-    if data.get("SourceS3PrefixLocation") is not None:
-        import capo_kinesis_analytics_v2.types.s3_prefix_location
-
-        out["source_s3_prefix_location"] = (
-            capo_kinesis_analytics_v2.types.s3_prefix_location.deserialize_aws_json_1_1(
-                data["SourceS3PrefixLocation"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ImportSourceConfiguration.source_s3_prefix_location required"
-        )
     return out

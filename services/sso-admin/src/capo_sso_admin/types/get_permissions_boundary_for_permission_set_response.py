@@ -16,21 +16,6 @@ class GetPermissionsBoundaryForPermissionSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: GetPermissionsBoundaryForPermissionSetResponse,
-) -> dict:
-    out: dict = {}
-    if "permissions_boundary" in value:
-        import capo_sso_admin.types.permissions_boundary
-
-        out["PermissionsBoundary"] = (
-            capo_sso_admin.types.permissions_boundary.serialize_aws_json_1_1(
-                value["permissions_boundary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> GetPermissionsBoundaryForPermissionSetResponse:

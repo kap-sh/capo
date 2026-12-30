@@ -18,12 +18,3 @@ def serialize_json(value: DeleteCentralizationRuleForOrganizationInput) -> dict:
     out: dict = {}
     out["RuleIdentifier"] = value["rule_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCentralizationRuleForOrganizationInput:
-    out: DeleteCentralizationRuleForOrganizationInput = {}  # type: ignore[typeddict-item]
-    if data.get("RuleIdentifier") is not None:
-        out["rule_identifier"] = data["RuleIdentifier"]
-    else:
-        out["rule_identifier"] = ""
-    return out

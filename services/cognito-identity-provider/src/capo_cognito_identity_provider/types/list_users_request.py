@@ -54,26 +54,3 @@ def serialize_aws_json_1_1(value: ListUsersRequest) -> dict:
     if "filter" in value:
         out["Filter"] = value["filter"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListUsersRequest:
-    out: ListUsersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("AttributesToGet") is not None:
-        import capo_cognito_identity_provider.types.searched_attribute_names_list_type
-
-        out["attributes_to_get"] = (
-            capo_cognito_identity_provider.types.searched_attribute_names_list_type.deserialize_aws_json_1_1(
-                data["AttributesToGet"]
-            )
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("PaginationToken") is not None:
-        out["pagination_token"] = data["PaginationToken"]
-    if data.get("Filter") is not None:
-        out["filter"] = data["Filter"]
-    return out

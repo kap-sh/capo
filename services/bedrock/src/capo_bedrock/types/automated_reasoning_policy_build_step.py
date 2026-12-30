@@ -22,33 +22,6 @@ class AutomatedReasoningPolicyBuildStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyBuildStep) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.automated_reasoning_policy_build_step_context
-
-    out["context"] = (
-        capo_bedrock.types.automated_reasoning_policy_build_step_context.serialize_json(
-            value["context"]
-        )
-    )
-    if "prior_element" in value:
-        import capo_bedrock.types.automated_reasoning_policy_definition_element
-
-        out["priorElement"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_element.serialize_json(
-                value["prior_element"]
-            )
-        )
-    import capo_bedrock.types.automated_reasoning_policy_build_step_message_list
-
-    out["messages"] = (
-        capo_bedrock.types.automated_reasoning_policy_build_step_message_list.serialize_json(
-            value["messages"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildStep:
     out: AutomatedReasoningPolicyBuildStep = {}  # type: ignore[typeddict-item]
     if data.get("context") is not None:

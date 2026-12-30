@@ -19,14 +19,3 @@ class DeleteClusterRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteClusterRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteClusterRequest:
-    out: DeleteClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("CurrentVersion") is not None:
-        out["current_version"] = data["CurrentVersion"]
-    return out

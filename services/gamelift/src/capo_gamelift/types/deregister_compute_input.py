@@ -28,15 +28,6 @@ def serialize_aws_json_1_1(value: DeregisterComputeInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeregisterComputeInput:
-    out: DeregisterComputeInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("ComputeName") is not None:
-        out["compute_name"] = data["ComputeName"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeregisterComputeInput) -> dict:
     out: dict = {}
@@ -44,13 +35,4 @@ def serialize_cbor(value: DeregisterComputeInput) -> dict:
         out["FleetId"] = value["fleet_id"]
     if "compute_name" in value:
         out["ComputeName"] = value["compute_name"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeregisterComputeInput:
-    out: DeregisterComputeInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("ComputeName") is not None:
-        out["compute_name"] = data["ComputeName"]
     return out

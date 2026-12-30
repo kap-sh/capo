@@ -35,39 +35,6 @@ class Alias(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Alias) -> dict:
-    out: dict = {}
-    if "alias_id" in value:
-        out["AliasId"] = value["alias_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "alias_arn" in value:
-        out["AliasArn"] = value["alias_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "routing_strategy" in value:
-        import capo_gamelift.types.routing_strategy
-
-        out["RoutingStrategy"] = (
-            capo_gamelift.types.routing_strategy.serialize_aws_json_1_1(
-                value["routing_strategy"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["LastUpdatedTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["last_updated_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Alias:
     out: Alias = {}  # type: ignore[typeddict-item]
     if data.get("AliasId") is not None:
@@ -104,37 +71,6 @@ def deserialize_aws_json_1_1(data: dict) -> Alias:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Alias) -> dict:
-    out: dict = {}
-    if "alias_id" in value:
-        out["AliasId"] = value["alias_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "alias_arn" in value:
-        out["AliasArn"] = value["alias_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "routing_strategy" in value:
-        import capo_gamelift.types.routing_strategy
-
-        out["RoutingStrategy"] = capo_gamelift.types.routing_strategy.serialize_cbor(
-            value["routing_strategy"]
-        )
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["LastUpdatedTime"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["last_updated_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Alias:
     out: Alias = {}  # type: ignore[typeddict-item]
     if data.get("AliasId") is not None:

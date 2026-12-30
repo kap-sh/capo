@@ -55,36 +55,6 @@ class QuickResponseSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickResponseSummary) -> dict:
-    out: dict = {}
-    out["quickResponseArn"] = value["quick_response_arn"]
-    out["quickResponseId"] = value["quick_response_id"]
-    out["knowledgeBaseArn"] = value["knowledge_base_arn"]
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    out["name"] = value["name"]
-    out["contentType"] = value["content_type"]
-    out["status"] = value["status"]
-    out["createdTime"] = value["created_time"].timestamp()
-    out["lastModifiedTime"] = value["last_modified_time"].timestamp()
-    if "last_modified_region" in value:
-        out["lastModifiedRegion"] = value["last_modified_region"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "last_modified_by" in value:
-        out["lastModifiedBy"] = value["last_modified_by"]
-    if "is_active" in value:
-        out["isActive"] = value["is_active"]
-    if "channels" in value:
-        import capo_qconnect.types.channels
-
-        out["channels"] = capo_qconnect.types.channels.serialize_json(value["channels"])
-    if "tags" in value:
-        import capo_qconnect.types.tags
-
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> QuickResponseSummary:
     out: QuickResponseSummary = {}  # type: ignore[typeddict-item]
     if data.get("quickResponseArn") is not None:

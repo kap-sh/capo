@@ -16,19 +16,6 @@ class UpdateVpcEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateVpcEndpointResponse) -> dict:
-    out: dict = {}
-    if "update_vpc_endpoint_detail" in value:
-        import capo_opensearchserverless.types.update_vpc_endpoint_detail
-
-        out["UpdateVpcEndpointDetail"] = (
-            capo_opensearchserverless.types.update_vpc_endpoint_detail.serialize_aws_json_1_0(
-                value["update_vpc_endpoint_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateVpcEndpointResponse:
     out: UpdateVpcEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateVpcEndpointDetail") is not None:

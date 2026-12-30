@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_payment_cryptography_data.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_payment_cryptography_data.types._unknown import UnknownUnionMember
@@ -54,32 +53,6 @@ def serialize_json(value: CryptogramAuthResponse) -> dict:
         }
     else:
         raise SerializationError("CryptogramAuthResponse: no variant present")
-
-
-def deserialize_json(data: dict) -> CryptogramAuthResponse:
-    if data.get("ArpcMethod1") is not None:
-        import capo_payment_cryptography_data.types.cryptogram_verification_arpc_method1
-
-        return {
-            "ArpcMethod1": capo_payment_cryptography_data.types.cryptogram_verification_arpc_method1.deserialize_json(
-                data["ArpcMethod1"]
-            )
-        }
-    elif data.get("ArpcMethod2") is not None:
-        import capo_payment_cryptography_data.types.cryptogram_verification_arpc_method2
-
-        return {
-            "ArpcMethod2": capo_payment_cryptography_data.types.cryptogram_verification_arpc_method2.deserialize_json(
-                data["ArpcMethod2"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("CryptogramAuthResponse: no recognized variant key")
 
 
 def redact_sensitive(value: CryptogramAuthResponse) -> dict[str, Any]:

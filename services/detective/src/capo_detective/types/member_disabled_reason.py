@@ -9,9 +9,5 @@ MemberDisabledReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberDisabledReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MemberDisabledReason:
     return cast(MemberDisabledReason, data)

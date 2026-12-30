@@ -26,26 +26,6 @@ class ResourceIdentifierSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ResourceIdentifierSummary, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "resource_type" in value:
-        pairs.append((f"{key_prefix}ResourceType", str(value["resource_type"])))
-    if "logical_resource_ids" in value:
-        import capo_cloudformation.types.logical_resource_ids
-
-        capo_cloudformation.types.logical_resource_ids.serialize_query(
-            value["logical_resource_ids"], pairs, f"{key_prefix}LogicalResourceIds"
-        )
-    if "resource_identifiers" in value:
-        import capo_cloudformation.types.resource_identifiers
-
-        capo_cloudformation.types.resource_identifiers.serialize_query(
-            value["resource_identifiers"], pairs, f"{key_prefix}ResourceIdentifiers"
-        )
-
-
 def deserialize_query(el: Element) -> ResourceIdentifierSummary:
     out: ResourceIdentifierSummary = {}  # type: ignore[typeddict-item]
     child_resource_type = el.find("ResourceType")

@@ -21,22 +21,6 @@ class GpuInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GpuInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "gpus" in value:
-        import capo_ec2.types.gpu_device_info_list
-
-        capo_ec2.types.gpu_device_info_list.serialize_ec2_query(
-            value["gpus"], pairs, f"{key_prefix}Gpus"
-        )
-    if "total_gpu_memory_in_mi_b" in value:
-        pairs.append(
-            (f"{key_prefix}TotalGpuMemoryInMiB", str(value["total_gpu_memory_in_mi_b"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> GpuInfo:
     out: GpuInfo = {}  # type: ignore[typeddict-item]
     child_gpus = el.find("gpus")

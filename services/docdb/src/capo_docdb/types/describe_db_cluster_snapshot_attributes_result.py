@@ -17,22 +17,6 @@ class DescribeDBClusterSnapshotAttributesResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeDBClusterSnapshotAttributesResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster_snapshot_attributes_result" in value:
-        import capo_docdb.types.db_cluster_snapshot_attributes_result
-
-        capo_docdb.types.db_cluster_snapshot_attributes_result.serialize_query(
-            value["db_cluster_snapshot_attributes_result"],
-            pairs,
-            f"{key_prefix}DBClusterSnapshotAttributesResult",
-        )
-
-
 def deserialize_query(el: Element) -> DescribeDBClusterSnapshotAttributesResult:
     out: DescribeDBClusterSnapshotAttributesResult = {}  # type: ignore[typeddict-item]
     child_db_cluster_snapshot_attributes_result = el.find(

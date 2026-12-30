@@ -26,35 +26,6 @@ class DaemonTaskDefinitionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonTaskDefinitionSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "registered_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["registeredAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["registered_at"]
-        )
-    if "registered_by" in value:
-        out["registeredBy"] = value["registered_by"]
-    if "delete_requested_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["deleteRequestedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["delete_requested_at"]
-        )
-    if "status" in value:
-        import capo_ecs.types.daemon_task_definition_status
-
-        out["status"] = (
-            capo_ecs.types.daemon_task_definition_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DaemonTaskDefinitionSummary:
     out: DaemonTaskDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

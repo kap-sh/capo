@@ -55,30 +55,3 @@ def serialize_json(value: SearchFacetsInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> SearchFacetsInput:
-    out: SearchFacetsInput = {}  # type: ignore[typeddict-item]
-    if data.get("locale") is not None:
-        out["locale"] = data["locale"]
-    if data.get("searchText") is not None:
-        out["search_text"] = data["searchText"]
-    if data.get("filters") is not None:
-        import capo_marketplace_discovery.types.search_filter_list
-
-        out["filters"] = (
-            capo_marketplace_discovery.types.search_filter_list.deserialize_json(
-                data["filters"]
-            )
-        )
-    if data.get("facetTypes") is not None:
-        import capo_marketplace_discovery.types.facet_type_list
-
-        out["facet_types"] = (
-            capo_marketplace_discovery.types.facet_type_list.deserialize_json(
-                data["facetTypes"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

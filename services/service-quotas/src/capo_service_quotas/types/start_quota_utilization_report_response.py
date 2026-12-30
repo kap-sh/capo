@@ -20,21 +20,6 @@ class StartQuotaUtilizationReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartQuotaUtilizationReportResponse) -> dict:
-    out: dict = {}
-    if "report_id" in value:
-        out["ReportId"] = value["report_id"]
-    if "status" in value:
-        import capo_service_quotas.types.report_status
-
-        out["Status"] = capo_service_quotas.types.report_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartQuotaUtilizationReportResponse:
     out: StartQuotaUtilizationReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReportId") is not None:

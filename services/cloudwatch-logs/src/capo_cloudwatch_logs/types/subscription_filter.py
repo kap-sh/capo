@@ -56,50 +56,6 @@ class SubscriptionFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubscriptionFilter) -> dict:
-    out: dict = {}
-    if "filter_name" in value:
-        out["filterName"] = value["filter_name"]
-    if "log_group_name" in value:
-        out["logGroupName"] = value["log_group_name"]
-    if "filter_pattern" in value:
-        out["filterPattern"] = value["filter_pattern"]
-    if "destination_arn" in value:
-        out["destinationArn"] = value["destination_arn"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "distribution" in value:
-        import capo_cloudwatch_logs.types.distribution
-
-        out["distribution"] = (
-            capo_cloudwatch_logs.types.distribution.serialize_aws_json_1_1(
-                value["distribution"]
-            )
-        )
-    out["applyOnTransformedLogs"] = value.get("apply_on_transformed_logs", False)
-    if "creation_time" in value:
-        out["creationTime"] = value["creation_time"]
-    if "field_selection_criteria" in value:
-        out["fieldSelectionCriteria"] = value["field_selection_criteria"]
-    if "emit_system_fields" in value:
-        import capo_cloudwatch_logs.types.emit_system_fields
-
-        out["emitSystemFields"] = (
-            capo_cloudwatch_logs.types.emit_system_fields.serialize_aws_json_1_1(
-                value["emit_system_fields"]
-            )
-        )
-    if "otlp_destination" in value:
-        import capo_cloudwatch_logs.types.otlp_destination_configuration
-
-        out["otlpDestination"] = (
-            capo_cloudwatch_logs.types.otlp_destination_configuration.serialize_aws_json_1_1(
-                value["otlp_destination"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SubscriptionFilter:
     out: SubscriptionFilter = {}  # type: ignore[typeddict-item]
     if data.get("filterName") is not None:

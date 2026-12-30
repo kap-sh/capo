@@ -20,27 +20,6 @@ class UpdateEnrollmentConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateEnrollmentConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_compute_optimizer_automation.types.enrollment_status
-
-    out["status"] = (
-        capo_compute_optimizer_automation.types.enrollment_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    import capo_compute_optimizer_automation.types._prelude.timestamp
-
-    out["lastUpdatedTimestamp"] = (
-        capo_compute_optimizer_automation.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["last_updated_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateEnrollmentConfigurationResponse:
     out: UpdateEnrollmentConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
@@ -78,27 +57,6 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateEnrollmentConfigurationRespons
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateEnrollmentConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_compute_optimizer_automation.types.enrollment_status
-
-    out["status"] = (
-        capo_compute_optimizer_automation.types.enrollment_status.serialize_cbor(
-            value["status"]
-        )
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    import capo_compute_optimizer_automation.types._prelude.timestamp
-
-    out["lastUpdatedTimestamp"] = (
-        capo_compute_optimizer_automation.types._prelude.timestamp.serialize_cbor(
-            value["last_updated_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateEnrollmentConfigurationResponse:
     out: UpdateEnrollmentConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

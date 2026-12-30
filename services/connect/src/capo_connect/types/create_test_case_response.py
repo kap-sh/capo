@@ -17,15 +17,6 @@ class CreateTestCaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTestCaseResponse) -> dict:
-    out: dict = {}
-    if "test_case_id" in value:
-        out["TestCaseId"] = value["test_case_id"]
-    if "test_case_arn" in value:
-        out["TestCaseArn"] = value["test_case_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTestCaseResponse:
     out: CreateTestCaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("TestCaseId") is not None:

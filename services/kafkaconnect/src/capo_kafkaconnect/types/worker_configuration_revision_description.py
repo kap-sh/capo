@@ -27,24 +27,6 @@ class WorkerConfigurationRevisionDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerConfigurationRevisionDescription) -> dict:
-    out: dict = {}
-    if "creation_time" in value:
-        import capo_kafkaconnect.types.__timestamp_iso8601
-
-        out["creationTime"] = (
-            capo_kafkaconnect.types.__timestamp_iso8601.serialize_json(
-                value["creation_time"]
-            )
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "properties_file_content" in value:
-        out["propertiesFileContent"] = value["properties_file_content"]
-    out["revision"] = value.get("revision", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> WorkerConfigurationRevisionDescription:
     out: WorkerConfigurationRevisionDescription = {}  # type: ignore[typeddict-item]
     if data.get("creationTime") is not None:

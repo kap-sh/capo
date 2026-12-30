@@ -34,14 +34,3 @@ def serialize_aws_json_1_1(value: ProviderUserIdentifierType) -> dict:
     if "provider_attribute_value" in value:
         out["ProviderAttributeValue"] = value["provider_attribute_value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ProviderUserIdentifierType:
-    out: ProviderUserIdentifierType = {}  # type: ignore[typeddict-item]
-    if data.get("ProviderName") is not None:
-        out["provider_name"] = data["ProviderName"]
-    if data.get("ProviderAttributeName") is not None:
-        out["provider_attribute_name"] = data["ProviderAttributeName"]
-    if data.get("ProviderAttributeValue") is not None:
-        out["provider_attribute_value"] = data["ProviderAttributeValue"]
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.wafregional#ResourceType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ResourceType: TypeAlias = Literal[
     "APPLICATION_LOAD_BALANCER",
@@ -11,7 +11,3 @@ ResourceType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ResourceType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ResourceType:
-    return cast(ResourceType, data)

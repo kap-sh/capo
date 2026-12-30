@@ -13,16 +13,6 @@ class ProjectSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProjectSummary:
     out: ProjectSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

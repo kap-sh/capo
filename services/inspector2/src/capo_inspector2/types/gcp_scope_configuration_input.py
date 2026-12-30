@@ -51,32 +51,3 @@ def serialize_json(value: GcpScopeConfigurationInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> GcpScopeConfigurationInput:
-    out: GcpScopeConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("vmScanning") is not None:
-        import capo_inspector2.types.gcp_capability_scope_input
-
-        out["vm_scanning"] = (
-            capo_inspector2.types.gcp_capability_scope_input.deserialize_json(
-                data["vmScanning"]
-            )
-        )
-    if data.get("containerImageScanning") is not None:
-        import capo_inspector2.types.gcp_capability_scope_input
-
-        out["container_image_scanning"] = (
-            capo_inspector2.types.gcp_capability_scope_input.deserialize_json(
-                data["containerImageScanning"]
-            )
-        )
-    if data.get("serverlessScanning") is not None:
-        import capo_inspector2.types.gcp_capability_scope_input
-
-        out["serverless_scanning"] = (
-            capo_inspector2.types.gcp_capability_scope_input.deserialize_json(
-                data["serverlessScanning"]
-            )
-        )
-    return out

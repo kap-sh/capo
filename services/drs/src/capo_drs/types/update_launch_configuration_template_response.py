@@ -16,19 +16,6 @@ class UpdateLaunchConfigurationTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLaunchConfigurationTemplateResponse) -> dict:
-    out: dict = {}
-    if "launch_configuration_template" in value:
-        import capo_drs.types.launch_configuration_template
-
-        out["launchConfigurationTemplate"] = (
-            capo_drs.types.launch_configuration_template.serialize_json(
-                value["launch_configuration_template"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateLaunchConfigurationTemplateResponse:
     out: UpdateLaunchConfigurationTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("launchConfigurationTemplate") is not None:

@@ -25,18 +25,3 @@ def serialize_aws_json_1_1(value: GetEntitiesRequest) -> dict:
     if "namespace_version" in value:
         out["namespaceVersion"] = value["namespace_version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetEntitiesRequest:
-    out: GetEntitiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ids") is not None:
-        import capo_iotthingsgraph.types.urns
-
-        out["ids"] = capo_iotthingsgraph.types.urns.deserialize_aws_json_1_1(
-            data["ids"]
-        )
-    else:
-        out["ids"] = []
-    if data.get("namespaceVersion") is not None:
-        out["namespace_version"] = data["namespaceVersion"]
-    return out

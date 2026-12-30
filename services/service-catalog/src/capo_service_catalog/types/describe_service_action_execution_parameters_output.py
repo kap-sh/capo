@@ -16,21 +16,6 @@ class DescribeServiceActionExecutionParametersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeServiceActionExecutionParametersOutput,
-) -> dict:
-    out: dict = {}
-    if "service_action_parameters" in value:
-        import capo_service_catalog.types.execution_parameters
-
-        out["ServiceActionParameters"] = (
-            capo_service_catalog.types.execution_parameters.serialize_aws_json_1_1(
-                value["service_action_parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeServiceActionExecutionParametersOutput:
@@ -47,19 +32,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeServiceActionExecutionParametersOutput) -> dict:
-    out: dict = {}
-    if "service_action_parameters" in value:
-        import capo_service_catalog.types.execution_parameters
-
-        out["ServiceActionParameters"] = (
-            capo_service_catalog.types.execution_parameters.serialize_cbor(
-                value["service_action_parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeServiceActionExecutionParametersOutput:
     out: DescribeServiceActionExecutionParametersOutput = {}  # type: ignore[typeddict-item]
     if data.get("ServiceActionParameters") is not None:

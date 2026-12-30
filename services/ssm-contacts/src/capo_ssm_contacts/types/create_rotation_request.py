@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ssm_contacts.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ssm_contacts.types.date_time
     import capo_ssm_contacts.types.idempotency_token
@@ -70,51 +68,4 @@ def serialize_aws_json_1_1(value: CreateRotationRequest) -> dict:
         )
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateRotationRequest:
-    out: CreateRotationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ContactIds") is not None:
-        import capo_ssm_contacts.types.rotation_contacts_arn_list
-
-        out["contact_ids"] = (
-            capo_ssm_contacts.types.rotation_contacts_arn_list.deserialize_aws_json_1_1(
-                data["ContactIds"]
-            )
-        )
-    else:
-        out["contact_ids"] = []
-    if data.get("StartTime") is not None:
-        import capo_ssm_contacts.types.date_time
-
-        out["start_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
-            data["StartTime"]
-        )
-    if data.get("TimeZoneId") is not None:
-        out["time_zone_id"] = data["TimeZoneId"]
-    else:
-        out["time_zone_id"] = ""
-    if data.get("Recurrence") is not None:
-        import capo_ssm_contacts.types.recurrence_settings
-
-        out["recurrence"] = (
-            capo_ssm_contacts.types.recurrence_settings.deserialize_aws_json_1_1(
-                data["Recurrence"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateRotationRequest.recurrence required")
-    if data.get("Tags") is not None:
-        import capo_ssm_contacts.types.tags_list
-
-        out["tags"] = capo_ssm_contacts.types.tags_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
     return out

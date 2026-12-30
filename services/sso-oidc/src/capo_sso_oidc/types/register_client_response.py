@@ -29,21 +29,6 @@ class RegisterClientResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterClientResponse) -> dict:
-    out: dict = {}
-    if "client_id" in value:
-        out["clientId"] = value["client_id"]
-    if "client_secret" in value:
-        out["clientSecret"] = value["client_secret"]
-    out["clientIdIssuedAt"] = value.get("client_id_issued_at", 0)
-    out["clientSecretExpiresAt"] = value.get("client_secret_expires_at", 0)
-    if "authorization_endpoint" in value:
-        out["authorizationEndpoint"] = value["authorization_endpoint"]
-    if "token_endpoint" in value:
-        out["tokenEndpoint"] = value["token_endpoint"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterClientResponse:
     out: RegisterClientResponse = {}  # type: ignore[typeddict-item]
     if data.get("clientId") is not None:

@@ -21,21 +21,6 @@ class ListAssociatedRoute53HealthChecksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssociatedRoute53HealthChecksResponse) -> dict:
-    out: dict = {}
-    if "health_check_ids" in value:
-        import capo_route53_recovery_control_config.types.__list_of__string_max36_pattern_s
-
-        out["HealthCheckIds"] = (
-            capo_route53_recovery_control_config.types.__list_of__string_max36_pattern_s.serialize_json(
-                value["health_check_ids"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAssociatedRoute53HealthChecksResponse:
     out: ListAssociatedRoute53HealthChecksResponse = {}  # type: ignore[typeddict-item]
     if data.get("HealthCheckIds") is not None:

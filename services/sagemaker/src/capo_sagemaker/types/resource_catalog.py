@@ -29,23 +29,6 @@ class ResourceCatalog(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceCatalog) -> dict:
-    out: dict = {}
-    if "resource_catalog_arn" in value:
-        out["ResourceCatalogArn"] = value["resource_catalog_arn"]
-    if "resource_catalog_name" in value:
-        out["ResourceCatalogName"] = value["resource_catalog_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceCatalog:
     out: ResourceCatalog = {}  # type: ignore[typeddict-item]
     if data.get("ResourceCatalogArn") is not None:

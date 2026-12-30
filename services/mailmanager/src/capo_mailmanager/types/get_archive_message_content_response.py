@@ -14,17 +14,6 @@ class GetArchiveMessageContentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetArchiveMessageContentResponse) -> dict:
-    out: dict = {}
-    if "body" in value:
-        import capo_mailmanager.types.message_body
-
-        out["Body"] = capo_mailmanager.types.message_body.serialize_aws_json_1_0(
-            value["body"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetArchiveMessageContentResponse:
     out: GetArchiveMessageContentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:
@@ -37,15 +26,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetArchiveMessageContentResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetArchiveMessageContentResponse) -> dict:
-    out: dict = {}
-    if "body" in value:
-        import capo_mailmanager.types.message_body
-
-        out["Body"] = capo_mailmanager.types.message_body.serialize_cbor(value["body"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetArchiveMessageContentResponse:
     out: GetArchiveMessageContentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:

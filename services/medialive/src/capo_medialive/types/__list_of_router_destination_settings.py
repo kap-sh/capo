@@ -20,16 +20,3 @@ def serialize_json(value: __listOfRouterDestinationSettings) -> list:
             capo_medialive.types.router_destination_settings.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> __listOfRouterDestinationSettings:
-    import capo_medialive.types.router_destination_settings
-
-    out: __listOfRouterDestinationSettings = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_medialive.types.router_destination_settings.deserialize_json(item)
-        )
-    return out

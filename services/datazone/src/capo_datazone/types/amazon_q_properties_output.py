@@ -13,16 +13,6 @@ class AmazonQPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonQPropertiesOutput) -> dict:
-    out: dict = {}
-    out["isEnabled"] = value["is_enabled"]
-    if "profile_arn" in value:
-        out["profileArn"] = value["profile_arn"]
-    if "auth_mode" in value:
-        out["authMode"] = value["auth_mode"]
-    return out
-
-
 def deserialize_json(data: dict) -> AmazonQPropertiesOutput:
     out: AmazonQPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("isEnabled") is not None:

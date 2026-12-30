@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_opensearch.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_opensearch.types.guid
     import capo_opensearch.types.insight_feedback_entity
@@ -42,35 +40,4 @@ def serialize_json(value: InsightFeedbackRequest) -> dict:
     )
     if "feedback_text" in value:
         out["FeedbackText"] = value["feedback_text"]
-    return out
-
-
-def deserialize_json(data: dict) -> InsightFeedbackRequest:
-    out: InsightFeedbackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Entity") is not None:
-        import capo_opensearch.types.insight_feedback_entity
-
-        out["entity"] = capo_opensearch.types.insight_feedback_entity.deserialize_json(
-            data["Entity"]
-        )
-    else:
-        raise DeserializationError("InsightFeedbackRequest.entity required")
-    if data.get("InsightId") is not None:
-        out["insight_id"] = data["InsightId"]
-    else:
-        out["insight_id"] = ""
-    if data.get("Thumbs") is not None:
-        import capo_opensearch.types.insight_feedback_thumbs
-
-        out["thumbs"] = capo_opensearch.types.insight_feedback_thumbs.deserialize_json(
-            data["Thumbs"]
-        )
-    else:
-        import typing
-
-        out["thumbs"] = typing.cast(
-            "capo_opensearch.types.insight_feedback_thumbs.InsightFeedbackThumbs", ""
-        )
-    if data.get("FeedbackText") is not None:
-        out["feedback_text"] = data["FeedbackText"]
     return out

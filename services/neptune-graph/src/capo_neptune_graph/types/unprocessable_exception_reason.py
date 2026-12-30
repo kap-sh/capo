@@ -12,9 +12,5 @@ UnprocessableExceptionReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessableExceptionReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> UnprocessableExceptionReason:
     return cast(UnprocessableExceptionReason, data)

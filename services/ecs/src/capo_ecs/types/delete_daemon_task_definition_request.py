@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteDaemonTaskDefinitionRequest) -> dict:
     out: dict = {}
     out["daemonTaskDefinition"] = value["daemon_task_definition"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteDaemonTaskDefinitionRequest:
-    out: DeleteDaemonTaskDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("daemonTaskDefinition") is not None:
-        out["daemon_task_definition"] = data["daemonTaskDefinition"]
-    else:
-        out["daemon_task_definition"] = ""
-    return out

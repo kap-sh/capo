@@ -21,21 +21,6 @@ class SavingsPlanOfferingProperty(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SavingsPlanOfferingProperty) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_savingsplans.types.savings_plan_offering_property_key
-
-        out["name"] = (
-            capo_savingsplans.types.savings_plan_offering_property_key.serialize_json(
-                value["name"]
-            )
-        )
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> SavingsPlanOfferingProperty:
     out: SavingsPlanOfferingProperty = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

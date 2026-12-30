@@ -42,43 +42,6 @@ class AgentSpace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSpace) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "locale" in value:
-        out["locale"] = value["locale"]
-    import capo_devops_agent._protocol.serialize
-
-    out["createdAt"] = capo_devops_agent._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_devops_agent._protocol.serialize
-
-    out["updatedAt"] = capo_devops_agent._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    out["agentSpaceId"] = value["agent_space_id"]
-    if "preferences" in value:
-        import capo_devops_agent.types.agent_space_preferences
-
-        out["preferences"] = (
-            capo_devops_agent.types.agent_space_preferences.serialize_json(
-                value["preferences"]
-            )
-        )
-    if "aws_source_mode" in value:
-        import capo_devops_agent.types.aws_source_mode
-
-        out["awsSourceMode"] = capo_devops_agent.types.aws_source_mode.serialize_json(
-            value["aws_source_mode"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentSpace:
     out: AgentSpace = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

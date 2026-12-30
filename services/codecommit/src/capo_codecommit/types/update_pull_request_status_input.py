@@ -30,26 +30,3 @@ def serialize_aws_json_1_1(value: UpdatePullRequestStatusInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdatePullRequestStatusInput:
-    out: UpdatePullRequestStatusInput = {}  # type: ignore[typeddict-item]
-    if data.get("pullRequestId") is not None:
-        out["pull_request_id"] = data["pullRequestId"]
-    else:
-        out["pull_request_id"] = ""
-    if data.get("pullRequestStatus") is not None:
-        import capo_codecommit.types.pull_request_status_enum
-
-        out["pull_request_status"] = (
-            capo_codecommit.types.pull_request_status_enum.deserialize_aws_json_1_1(
-                data["pullRequestStatus"]
-            )
-        )
-    else:
-        import typing
-
-        out["pull_request_status"] = typing.cast(
-            "capo_codecommit.types.pull_request_status_enum.PullRequestStatusEnum", ""
-        )
-    return out

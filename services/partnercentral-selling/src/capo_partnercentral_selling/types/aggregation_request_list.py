@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: AggregationRequestList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> AggregationRequestList:
-    import capo_partnercentral_selling.types.aggregation_request
-
-    out: AggregationRequestList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_selling.types.aggregation_request.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

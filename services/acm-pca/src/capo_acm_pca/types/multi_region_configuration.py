@@ -16,19 +16,6 @@ class MultiRegionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MultiRegionConfiguration) -> dict:
-    out: dict = {}
-    if "multi_region_type" in value:
-        import capo_acm_pca.types.multi_region_type
-
-        out["MultiRegionType"] = (
-            capo_acm_pca.types.multi_region_type.serialize_aws_json_1_1(
-                value["multi_region_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MultiRegionConfiguration:
     out: MultiRegionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MultiRegionType") is not None:
@@ -43,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> MultiRegionConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MultiRegionConfiguration) -> dict:
-    out: dict = {}
-    if "multi_region_type" in value:
-        import capo_acm_pca.types.multi_region_type
-
-        out["MultiRegionType"] = capo_acm_pca.types.multi_region_type.serialize_cbor(
-            value["multi_region_type"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> MultiRegionConfiguration:
     out: MultiRegionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MultiRegionType") is not None:

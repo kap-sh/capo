@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_omics.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_omics.types.configuration_description
     import capo_omics.types.configuration_name
@@ -45,35 +43,4 @@ def serialize_json(value: CreateConfigurationRequest) -> dict:
 
         out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
     out["requestId"] = value["request_id"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateConfigurationRequest:
-    out: CreateConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("runConfigurations") is not None:
-        import capo_omics.types.run_configurations
-
-        out["run_configurations"] = (
-            capo_omics.types.run_configurations.deserialize_json(
-                data["runConfigurations"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateConfigurationRequest.run_configurations required"
-        )
-    if data.get("tags") is not None:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
-    if data.get("requestId") is not None:
-        out["request_id"] = data["requestId"]
-    else:
-        out["request_id"] = ""
     return out

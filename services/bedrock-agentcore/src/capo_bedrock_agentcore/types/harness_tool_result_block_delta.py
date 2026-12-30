@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import DeserializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,19 +28,6 @@ HarnessToolResultBlockDelta: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessToolResultBlockDelta) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"HarnessToolResultBlockDelta: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "text" in value:
-        return {"text": value["text"]}
-    elif "json" in value:
-        return {"json": value["json"]}
-    else:
-        raise SerializationError("HarnessToolResultBlockDelta: no variant present")
-
-
 def deserialize_json(data: dict) -> HarnessToolResultBlockDelta:
     if data.get("text") is not None:
         return {"text": data["text"]}

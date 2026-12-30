@@ -29,11 +29,6 @@ def serialize_json(value: RequestPayloadPart) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RequestPayloadPart:
-    out: RequestPayloadPart = {}  # type: ignore[typeddict-item]
-    return out
-
-
 def serialize_event_json(value: RequestPayloadPart) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
@@ -49,21 +44,6 @@ def serialize_event_json(value: RequestPayloadPart) -> bytes:
         headers["P"] = value["p"]
     payload = value["bytes"]
     return Message(headers=headers, payload=payload).encode()
-
-
-def deserialize_event_json(message: Message) -> RequestPayloadPart:
-    headers = message.headers  # noqa: F841
-    payload = message.payload  # noqa: F841
-    out: RequestPayloadPart = {}  # type: ignore[typeddict-item]
-    if "DataType" in headers:
-        out["data_type"] = headers["DataType"]  # ty: ignore[invalid-assignment]
-    if "CompletionState" in headers:
-        out["completion_state"] = headers["CompletionState"]  # ty: ignore[invalid-assignment]
-    if "P" in headers:
-        out["p"] = headers["P"]  # ty: ignore[invalid-assignment]
-    if payload:
-        out["bytes"] = payload
-    return out
 
 
 def redact_sensitive(value: RequestPayloadPart) -> dict[str, Any]:

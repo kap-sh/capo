@@ -19,21 +19,6 @@ class ListMonitoringAlertsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMonitoringAlertsResponse) -> dict:
-    out: dict = {}
-    if "monitoring_alert_summaries" in value:
-        import capo_sagemaker.types.monitoring_alert_summary_list
-
-        out["MonitoringAlertSummaries"] = (
-            capo_sagemaker.types.monitoring_alert_summary_list.serialize_aws_json_1_1(
-                value["monitoring_alert_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListMonitoringAlertsResponse:
     out: ListMonitoringAlertsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MonitoringAlertSummaries") is not None:

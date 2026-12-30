@@ -13,20 +13,6 @@ RemediationIssues: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: RemediationIssues) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_network_security_manager.types.policy_firewall_type
-        import capo_network_security_manager.types.remediation_issue_details
-
-        out[
-            capo_network_security_manager.types.policy_firewall_type.serialize_json(key)
-        ] = capo_network_security_manager.types.remediation_issue_details.serialize_json(
-            value
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RemediationIssues:
     out: RemediationIssues = {}
     for key, value in data.items():

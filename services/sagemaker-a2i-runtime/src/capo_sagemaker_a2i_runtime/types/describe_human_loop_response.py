@@ -44,43 +44,6 @@ class DescribeHumanLoopResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeHumanLoopResponse) -> dict:
-    out: dict = {}
-    if "creation_time" in value:
-        import capo_sagemaker_a2i_runtime.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker_a2i_runtime.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "failure_code" in value:
-        out["FailureCode"] = value["failure_code"]
-    if "human_loop_status" in value:
-        import capo_sagemaker_a2i_runtime.types.human_loop_status
-
-        out["HumanLoopStatus"] = (
-            capo_sagemaker_a2i_runtime.types.human_loop_status.serialize_json(
-                value["human_loop_status"]
-            )
-        )
-    if "human_loop_name" in value:
-        out["HumanLoopName"] = value["human_loop_name"]
-    if "human_loop_arn" in value:
-        out["HumanLoopArn"] = value["human_loop_arn"]
-    if "flow_definition_arn" in value:
-        out["FlowDefinitionArn"] = value["flow_definition_arn"]
-    if "human_loop_output" in value:
-        import capo_sagemaker_a2i_runtime.types.human_loop_output
-
-        out["HumanLoopOutput"] = (
-            capo_sagemaker_a2i_runtime.types.human_loop_output.serialize_json(
-                value["human_loop_output"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeHumanLoopResponse:
     out: DescribeHumanLoopResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:

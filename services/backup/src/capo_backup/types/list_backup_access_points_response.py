@@ -16,18 +16,6 @@ class ListBackupAccessPointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBackupAccessPointsResponse) -> dict:
-    out: dict = {}
-    import capo_backup.types.backup_access_points
-
-    out["BackupAccessPoints"] = capo_backup.types.backup_access_points.serialize_json(
-        value["backup_access_points"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBackupAccessPointsResponse:
     out: ListBackupAccessPointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("BackupAccessPoints") is not None:

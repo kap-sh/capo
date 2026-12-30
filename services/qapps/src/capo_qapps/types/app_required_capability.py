@@ -11,9 +11,5 @@ AppRequiredCapability: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppRequiredCapability) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AppRequiredCapability:
     return cast(AppRequiredCapability, data)

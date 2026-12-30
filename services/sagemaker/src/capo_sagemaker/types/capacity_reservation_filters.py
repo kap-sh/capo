@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: CapacityReservationFilters) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> CapacityReservationFilters:
-    import capo_sagemaker.types.capacity_reservation_filter
-
-    out: CapacityReservationFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_sagemaker.types.capacity_reservation_filter.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

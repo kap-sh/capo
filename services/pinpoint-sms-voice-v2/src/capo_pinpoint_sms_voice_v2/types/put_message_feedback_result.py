@@ -19,13 +19,6 @@ class PutMessageFeedbackResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutMessageFeedbackResult) -> dict:
-    out: dict = {}
-    out["MessageId"] = value["message_id"]
-    out["MessageFeedbackStatus"] = value["message_feedback_status"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PutMessageFeedbackResult:
     out: PutMessageFeedbackResult = {}  # type: ignore[typeddict-item]
     if data.get("MessageId") is not None:

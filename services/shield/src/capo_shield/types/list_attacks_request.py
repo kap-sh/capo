@@ -56,35 +56,6 @@ def serialize_aws_json_1_1(value: ListAttacksRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListAttacksRequest:
-    out: ListAttacksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArns") is not None:
-        import capo_shield.types.resource_arn_filter_list
-
-        out["resource_arns"] = (
-            capo_shield.types.resource_arn_filter_list.deserialize_aws_json_1_1(
-                data["ResourceArns"]
-            )
-        )
-    if data.get("StartTime") is not None:
-        import capo_shield.types.time_range
-
-        out["start_time"] = capo_shield.types.time_range.deserialize_aws_json_1_1(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_shield.types.time_range
-
-        out["end_time"] = capo_shield.types.time_range.deserialize_aws_json_1_1(
-            data["EndTime"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListAttacksRequest) -> dict:
     out: dict = {}
@@ -108,31 +79,4 @@ def serialize_cbor(value: ListAttacksRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListAttacksRequest:
-    out: ListAttacksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArns") is not None:
-        import capo_shield.types.resource_arn_filter_list
-
-        out["resource_arns"] = (
-            capo_shield.types.resource_arn_filter_list.deserialize_cbor(
-                data["ResourceArns"]
-            )
-        )
-    if data.get("StartTime") is not None:
-        import capo_shield.types.time_range
-
-        out["start_time"] = capo_shield.types.time_range.deserialize_cbor(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_shield.types.time_range
-
-        out["end_time"] = capo_shield.types.time_range.deserialize_cbor(data["EndTime"])
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

@@ -29,31 +29,6 @@ class IdentitySourceItemDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IdentitySourceItemDetails) -> dict:
-    out: dict = {}
-    if "client_ids" in value:
-        import capo_verifiedpermissions.types.client_ids
-
-        out["clientIds"] = (
-            capo_verifiedpermissions.types.client_ids.serialize_aws_json_1_0(
-                value["client_ids"]
-            )
-        )
-    if "user_pool_arn" in value:
-        out["userPoolArn"] = value["user_pool_arn"]
-    if "discovery_url" in value:
-        out["discoveryUrl"] = value["discovery_url"]
-    if "open_id_issuer" in value:
-        import capo_verifiedpermissions.types.open_id_issuer
-
-        out["openIdIssuer"] = (
-            capo_verifiedpermissions.types.open_id_issuer.serialize_aws_json_1_0(
-                value["open_id_issuer"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> IdentitySourceItemDetails:
     out: IdentitySourceItemDetails = {}  # type: ignore[typeddict-item]
     if data.get("clientIds") is not None:

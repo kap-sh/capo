@@ -9,15 +9,6 @@ ThreatList: TypeAlias = list["capo_securityagent.types.threat.Threat"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreatList) -> list:
-    import capo_securityagent.types.threat
-
-    out: list = []
-    for item in value:
-        out.append(capo_securityagent.types.threat.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ThreatList:
     import capo_securityagent.types.threat
 

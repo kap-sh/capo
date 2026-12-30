@@ -17,12 +17,3 @@ class DisassociateStreamForSegmentsRequest(TypedDict, closed=True):
 def serialize_json(value: DisassociateStreamForSegmentsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateStreamForSegmentsRequest:
-    out: DisassociateStreamForSegmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    return out

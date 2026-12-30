@@ -25,28 +25,6 @@ class LinkedAccountDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LinkedAccountDetail) -> dict:
-    out: dict = {}
-    out["LinkedAccountArn"] = value["linked_account_arn"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    import capo_coda.types.timestamp
-
-    out["CreatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_coda.types.timestamp
-
-    out["UpdatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["updated_at"]
-    )
-    if "tags" in value:
-        import capo_coda.types.tag_map
-
-        out["Tags"] = capo_coda.types.tag_map.serialize_aws_json_1_0(value["tags"])
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LinkedAccountDetail:
     out: LinkedAccountDetail = {}  # type: ignore[typeddict-item]
     if data.get("LinkedAccountArn") is not None:

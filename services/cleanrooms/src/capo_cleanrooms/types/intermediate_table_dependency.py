@@ -26,24 +26,6 @@ class IntermediateTableDependency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntermediateTableDependency) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    import capo_cleanrooms.types.base_table_dependency_type
-
-    out["type"] = capo_cleanrooms.types.base_table_dependency_type.serialize_json(
-        value["type"]
-    )
-    import capo_cleanrooms.types.base_table_parent_type
-
-    out["parentType"] = capo_cleanrooms.types.base_table_parent_type.serialize_json(
-        value["parent_type"]
-    )
-    out["creatorAccountId"] = value["creator_account_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> IntermediateTableDependency:
     out: IntermediateTableDependency = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -49,66 +49,6 @@ class Backup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Backup) -> dict:
-    out: dict = {}
-    out["BackupId"] = value["backup_id"]
-    if "backup_arn" in value:
-        out["BackupArn"] = value["backup_arn"]
-    if "backup_state" in value:
-        import capo_cloudhsm_v2.types.backup_state
-
-        out["BackupState"] = capo_cloudhsm_v2.types.backup_state.serialize_aws_json_1_1(
-            value["backup_state"]
-        )
-    if "cluster_id" in value:
-        out["ClusterId"] = value["cluster_id"]
-    if "create_timestamp" in value:
-        import capo_cloudhsm_v2.types.timestamp
-
-        out["CreateTimestamp"] = (
-            capo_cloudhsm_v2.types.timestamp.serialize_aws_json_1_1(
-                value["create_timestamp"]
-            )
-        )
-    if "copy_timestamp" in value:
-        import capo_cloudhsm_v2.types.timestamp
-
-        out["CopyTimestamp"] = capo_cloudhsm_v2.types.timestamp.serialize_aws_json_1_1(
-            value["copy_timestamp"]
-        )
-    if "never_expires" in value:
-        out["NeverExpires"] = value["never_expires"]
-    if "source_region" in value:
-        out["SourceRegion"] = value["source_region"]
-    if "source_backup" in value:
-        out["SourceBackup"] = value["source_backup"]
-    if "source_cluster" in value:
-        out["SourceCluster"] = value["source_cluster"]
-    if "delete_timestamp" in value:
-        import capo_cloudhsm_v2.types.timestamp
-
-        out["DeleteTimestamp"] = (
-            capo_cloudhsm_v2.types.timestamp.serialize_aws_json_1_1(
-                value["delete_timestamp"]
-            )
-        )
-    if "tag_list" in value:
-        import capo_cloudhsm_v2.types.tag_list
-
-        out["TagList"] = capo_cloudhsm_v2.types.tag_list.serialize_aws_json_1_1(
-            value["tag_list"]
-        )
-    if "hsm_type" in value:
-        out["HsmType"] = value["hsm_type"]
-    if "mode" in value:
-        import capo_cloudhsm_v2.types.cluster_mode
-
-        out["Mode"] = capo_cloudhsm_v2.types.cluster_mode.serialize_aws_json_1_1(
-            value["mode"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Backup:
     out: Backup = {}  # type: ignore[typeddict-item]
     if data.get("BackupId") is not None:
@@ -177,60 +117,6 @@ def deserialize_aws_json_1_1(data: dict) -> Backup:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Backup) -> dict:
-    out: dict = {}
-    out["BackupId"] = value["backup_id"]
-    if "backup_arn" in value:
-        out["BackupArn"] = value["backup_arn"]
-    if "backup_state" in value:
-        import capo_cloudhsm_v2.types.backup_state
-
-        out["BackupState"] = capo_cloudhsm_v2.types.backup_state.serialize_cbor(
-            value["backup_state"]
-        )
-    if "cluster_id" in value:
-        out["ClusterId"] = value["cluster_id"]
-    if "create_timestamp" in value:
-        import capo_cloudhsm_v2.types.timestamp
-
-        out["CreateTimestamp"] = capo_cloudhsm_v2.types.timestamp.serialize_cbor(
-            value["create_timestamp"]
-        )
-    if "copy_timestamp" in value:
-        import capo_cloudhsm_v2.types.timestamp
-
-        out["CopyTimestamp"] = capo_cloudhsm_v2.types.timestamp.serialize_cbor(
-            value["copy_timestamp"]
-        )
-    if "never_expires" in value:
-        out["NeverExpires"] = value["never_expires"]
-    if "source_region" in value:
-        out["SourceRegion"] = value["source_region"]
-    if "source_backup" in value:
-        out["SourceBackup"] = value["source_backup"]
-    if "source_cluster" in value:
-        out["SourceCluster"] = value["source_cluster"]
-    if "delete_timestamp" in value:
-        import capo_cloudhsm_v2.types.timestamp
-
-        out["DeleteTimestamp"] = capo_cloudhsm_v2.types.timestamp.serialize_cbor(
-            value["delete_timestamp"]
-        )
-    if "tag_list" in value:
-        import capo_cloudhsm_v2.types.tag_list
-
-        out["TagList"] = capo_cloudhsm_v2.types.tag_list.serialize_cbor(
-            value["tag_list"]
-        )
-    if "hsm_type" in value:
-        out["HsmType"] = value["hsm_type"]
-    if "mode" in value:
-        import capo_cloudhsm_v2.types.cluster_mode
-
-        out["Mode"] = capo_cloudhsm_v2.types.cluster_mode.serialize_cbor(value["mode"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> Backup:
     out: Backup = {}  # type: ignore[typeddict-item]
     if data.get("BackupId") is not None:

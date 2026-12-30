@@ -17,21 +17,6 @@ class ListCandidatesForAutoMLJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCandidatesForAutoMLJobResponse) -> dict:
-    out: dict = {}
-    if "candidates" in value:
-        import capo_sagemaker.types.auto_ml_candidates
-
-        out["Candidates"] = (
-            capo_sagemaker.types.auto_ml_candidates.serialize_aws_json_1_1(
-                value["candidates"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCandidatesForAutoMLJobResponse:
     out: ListCandidatesForAutoMLJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Candidates") is not None:

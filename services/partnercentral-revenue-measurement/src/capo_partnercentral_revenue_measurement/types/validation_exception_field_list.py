@@ -11,19 +11,6 @@ ValidationExceptionFieldList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ValidationExceptionFieldList) -> list:
-    import capo_partnercentral_revenue_measurement.types.validation_exception_field
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_partnercentral_revenue_measurement.types.validation_exception_field.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> ValidationExceptionFieldList:
     import capo_partnercentral_revenue_measurement.types.validation_exception_field
 

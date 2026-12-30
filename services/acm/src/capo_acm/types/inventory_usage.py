@@ -32,30 +32,6 @@ class InventoryUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryUsage) -> dict:
-    out: dict = {}
-    out["CertificateIdentifier"] = value["certificate_identifier"]
-    import capo_acm.types.usage_target
-
-    out["Target"] = capo_acm.types.usage_target.serialize_aws_json_1_1(value["target"])
-    import capo_acm.types._prelude.timestamp
-
-    out["LastObservedAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-        value["last_observed_at"]
-    )
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "agent_reported" in value:
-        import capo_acm.types.agent_usage_detail
-
-        out["AgentReported"] = capo_acm.types.agent_usage_detail.serialize_aws_json_1_1(
-            value["agent_reported"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InventoryUsage:
     out: InventoryUsage = {}  # type: ignore[typeddict-item]
     if data.get("CertificateIdentifier") is not None:

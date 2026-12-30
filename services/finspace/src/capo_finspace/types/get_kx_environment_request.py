@@ -17,12 +17,3 @@ class GetKxEnvironmentRequest(TypedDict, closed=True):
 def serialize_json(value: GetKxEnvironmentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetKxEnvironmentRequest:
-    out: GetKxEnvironmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    return out

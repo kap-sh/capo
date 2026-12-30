@@ -16,21 +16,6 @@ class InstanceRequirementsEniConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceRequirementsEniConfiguration) -> dict:
-    out: dict = {}
-    if "customer_eni" in value:
-        out["CustomerEni"] = value["customer_eni"]
-    if "additional_enis" in value:
-        import capo_sagemaker.types.additional_enis
-
-        out["AdditionalEnis"] = (
-            capo_sagemaker.types.additional_enis.serialize_aws_json_1_1(
-                value["additional_enis"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsEniConfiguration:
     out: InstanceRequirementsEniConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CustomerEni") is not None:

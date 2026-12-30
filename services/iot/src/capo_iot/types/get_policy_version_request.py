@@ -20,16 +20,3 @@ class GetPolicyVersionRequest(TypedDict, closed=True):
 def serialize_json(value: GetPolicyVersionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetPolicyVersionRequest:
-    out: GetPolicyVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyName") is not None:
-        out["policy_name"] = data["policyName"]
-    else:
-        out["policy_name"] = ""
-    if data.get("policyVersionId") is not None:
-        out["policy_version_id"] = data["policyVersionId"]
-    else:
-        out["policy_version_id"] = ""
-    return out

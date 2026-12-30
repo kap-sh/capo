@@ -37,42 +37,6 @@ class AgentRecommendationRemediation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentRecommendationRemediation) -> dict:
-    out: dict = {}
-    out["recommendationArn"] = value["recommendation_arn"]
-    import capo_wellarchitected.types.remediation_type
-
-    out["type"] = capo_wellarchitected.types.remediation_type.serialize_json(
-        value["type"]
-    )
-    import capo_wellarchitected.types.remediation_steps
-
-    out["steps"] = capo_wellarchitected.types.remediation_steps.serialize_json(
-        value["steps"]
-    )
-    if "resource_links" in value:
-        import capo_wellarchitected.types.resource_links
-
-        out["resourceLinks"] = capo_wellarchitected.types.resource_links.serialize_json(
-            value["resource_links"]
-        )
-    out["createdBy"] = value["created_by"]
-    import capo_wellarchitected._protocol.serialize
-
-    out["createdAt"] = capo_wellarchitected._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "last_modified_by" in value:
-        out["lastModifiedBy"] = value["last_modified_by"]
-    if "last_modified_at" in value:
-        import capo_wellarchitected._protocol.serialize
-
-        out["lastModifiedAt"] = capo_wellarchitected._protocol.serialize.fmt_date_time(
-            value["last_modified_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentRecommendationRemediation:
     out: AgentRecommendationRemediation = {}  # type: ignore[typeddict-item]
     if data.get("recommendationArn") is not None:

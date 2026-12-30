@@ -50,30 +50,3 @@ def serialize_aws_json_1_0(value: RespondDecisionTaskCompletedInput) -> dict:
             "task_list_schedule_to_start_timeout"
         ]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RespondDecisionTaskCompletedInput:
-    out: RespondDecisionTaskCompletedInput = {}  # type: ignore[typeddict-item]
-    if data.get("taskToken") is not None:
-        out["task_token"] = data["taskToken"]
-    else:
-        out["task_token"] = ""
-    if data.get("decisions") is not None:
-        import capo_swf.types.decision_list
-
-        out["decisions"] = capo_swf.types.decision_list.deserialize_aws_json_1_0(
-            data["decisions"]
-        )
-    if data.get("executionContext") is not None:
-        out["execution_context"] = data["executionContext"]
-    if data.get("taskList") is not None:
-        import capo_swf.types.task_list
-
-        out["task_list"] = capo_swf.types.task_list.deserialize_aws_json_1_0(
-            data["taskList"]
-        )
-    if data.get("taskListScheduleToStartTimeout") is not None:
-        out["task_list_schedule_to_start_timeout"] = data[
-            "taskListScheduleToStartTimeout"
-        ]
-    return out

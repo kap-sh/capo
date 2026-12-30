@@ -48,35 +48,6 @@ def serialize_json(value: GetDevicePositionHistoryRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetDevicePositionHistoryRequest:
-    out: GetDevicePositionHistoryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrackerName") is not None:
-        out["tracker_name"] = data["TrackerName"]
-    else:
-        out["tracker_name"] = ""
-    if data.get("DeviceId") is not None:
-        out["device_id"] = data["DeviceId"]
-    else:
-        out["device_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("StartTimeInclusive") is not None:
-        import capo_location.types.timestamp
-
-        out["start_time_inclusive"] = capo_location.types.timestamp.deserialize_json(
-            data["StartTimeInclusive"]
-        )
-    if data.get("EndTimeExclusive") is not None:
-        import capo_location.types.timestamp
-
-        out["end_time_exclusive"] = capo_location.types.timestamp.deserialize_json(
-            data["EndTimeExclusive"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out
-
-
 def redact_sensitive(value: GetDevicePositionHistoryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "start_time_inclusive" in value:

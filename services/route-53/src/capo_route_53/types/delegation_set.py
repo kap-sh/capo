@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.delegation_set_name_servers
@@ -24,19 +24,6 @@ class DelegationSet(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DelegationSet, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "id" in value:
-        SubElement(el, "Id").text = str(value["id"])
-    if "caller_reference" in value:
-        SubElement(el, "CallerReference").text = str(value["caller_reference"])
-    import capo_route_53.types.delegation_set_name_servers
-
-    capo_route_53.types.delegation_set_name_servers.serialize_xml(
-        value["name_servers"], el, "NameServers"
-    )
-
-
 def deserialize_xml(el: Element) -> DelegationSet:
     out: DelegationSet = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

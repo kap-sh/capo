@@ -39,47 +39,6 @@ class ConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "manager_arn" in value:
-        out["ManagerArn"] = value["manager_arn"]
-    if "configuration_definition_id" in value:
-        out["ConfigurationDefinitionId"] = value["configuration_definition_id"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "type_version" in value:
-        out["TypeVersion"] = value["type_version"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "account" in value:
-        out["Account"] = value["account"]
-    if "created_at" in value:
-        import capo_ssm_quicksetup._protocol.serialize
-
-        out["CreatedAt"] = capo_ssm_quicksetup._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "first_class_parameters" in value:
-        import capo_ssm_quicksetup.types.configuration_parameters_map
-
-        out["FirstClassParameters"] = (
-            capo_ssm_quicksetup.types.configuration_parameters_map.serialize_json(
-                value["first_class_parameters"]
-            )
-        )
-    if "status_summaries" in value:
-        import capo_ssm_quicksetup.types.status_summaries_list
-
-        out["StatusSummaries"] = (
-            capo_ssm_quicksetup.types.status_summaries_list.serialize_json(
-                value["status_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationSummary:
     out: ConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

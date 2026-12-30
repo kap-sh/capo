@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: UpdateGatewayNetworkConfiguration) -> dict:
     if "inbound_security_group" in value:
         out["inboundSecurityGroup"] = value["inbound_security_group"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateGatewayNetworkConfiguration:
-    out: UpdateGatewayNetworkConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("inboundSecurityGroup") is not None:
-        out["inbound_security_group"] = data["inboundSecurityGroup"]
-    return out

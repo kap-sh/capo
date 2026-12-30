@@ -14,12 +14,6 @@ class EnableDelegatedAdminAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableDelegatedAdminAccountResponse) -> dict:
-    out: dict = {}
-    out["delegatedAdminAccountId"] = value["delegated_admin_account_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> EnableDelegatedAdminAccountResponse:
     out: EnableDelegatedAdminAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("delegatedAdminAccountId") is not None:

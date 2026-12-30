@@ -39,52 +39,6 @@ class TransitGatewayConnectPeer(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayConnectPeer, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_attachment_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TransitGatewayAttachmentId",
-                str(value["transit_gateway_attachment_id"]),
-            )
-        )
-    if "transit_gateway_connect_peer_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TransitGatewayConnectPeerId",
-                str(value["transit_gateway_connect_peer_id"]),
-            )
-        )
-    if "state" in value:
-        import capo_ec2.types.transit_gateway_connect_peer_state
-
-        capo_ec2.types.transit_gateway_connect_peer_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "creation_time" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["creation_time"], pairs, f"{key_prefix}CreationTime"
-        )
-    if "connect_peer_configuration" in value:
-        import capo_ec2.types.transit_gateway_connect_peer_configuration
-
-        capo_ec2.types.transit_gateway_connect_peer_configuration.serialize_ec2_query(
-            value["connect_peer_configuration"],
-            pairs,
-            f"{key_prefix}ConnectPeerConfiguration",
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TransitGatewayConnectPeer:
     out: TransitGatewayConnectPeer = {}  # type: ignore[typeddict-item]
     child_transit_gateway_attachment_id = el.find("transitGatewayAttachmentId")

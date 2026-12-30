@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.route53resolver#FirewallDomainUpdateOperation``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FirewallDomainUpdateOperation: TypeAlias = Literal[
     "ADD",
@@ -13,7 +13,3 @@ FirewallDomainUpdateOperation: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: FirewallDomainUpdateOperation) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> FirewallDomainUpdateOperation:
-    return cast(FirewallDomainUpdateOperation, data)

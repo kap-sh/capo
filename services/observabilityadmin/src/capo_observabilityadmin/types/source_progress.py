@@ -11,15 +11,6 @@ class SourceProgress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceProgress) -> dict:
-    out: dict = {}
-    if "active" in value:
-        out["Active"] = value["active"]
-    if "total" in value:
-        out["Total"] = value["total"]
-    return out
-
-
 def deserialize_json(data: dict) -> SourceProgress:
     out: SourceProgress = {}  # type: ignore[typeddict-item]
     if data.get("Active") is not None:

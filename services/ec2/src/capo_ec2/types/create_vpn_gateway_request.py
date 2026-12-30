@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.gateway_type
@@ -52,31 +50,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}AmazonSideAsn", str(value["amazon_side_asn"])))
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> CreateVpnGatewayRequest:
-    out: CreateVpnGatewayRequest = {}  # type: ignore[typeddict-item]
-    child_availability_zone = el.find("AvailabilityZone")
-    if child_availability_zone is not None:
-        out["availability_zone"] = str(child_availability_zone.text or "")
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_ec2.types.gateway_type
-
-        out["type"] = capo_ec2.types.gateway_type.deserialize_ec2_query(child_type)
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_amazon_side_asn = el.find("AmazonSideAsn")
-    if child_amazon_side_asn is not None:
-        out["amazon_side_asn"] = int(child_amazon_side_asn.text or "")
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

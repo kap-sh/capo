@@ -13,9 +13,5 @@ BackendStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackendStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BackendStatus:
     return cast(BackendStatus, data)

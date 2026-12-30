@@ -25,25 +25,6 @@ class StopWorkflowRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StopWorkflowRunResponse) -> dict:
-    out: dict = {}
-    if "workflow_arn" in value:
-        out["WorkflowArn"] = value["workflow_arn"]
-    if "workflow_version" in value:
-        out["WorkflowVersion"] = value["workflow_version"]
-    if "run_id" in value:
-        out["RunId"] = value["run_id"]
-    if "status" in value:
-        import capo_mwaa_serverless.types.workflow_run_status
-
-        out["Status"] = (
-            capo_mwaa_serverless.types.workflow_run_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StopWorkflowRunResponse:
     out: StopWorkflowRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowArn") is not None:

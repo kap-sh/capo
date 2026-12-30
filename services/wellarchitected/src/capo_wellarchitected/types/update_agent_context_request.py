@@ -40,29 +40,6 @@ def serialize_json(value: UpdateAgentContextRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAgentContextRequest:
-    out: UpdateAgentContextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("profileArn") is not None:
-        out["profile_arn"] = data["profileArn"]
-    else:
-        out["profile_arn"] = ""
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    if data.get("content") is not None:
-        import capo_wellarchitected.types.context_content
-
-        out["content"] = capo_wellarchitected.types.context_content.deserialize_json(
-            data["content"]
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateAgentContextRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:

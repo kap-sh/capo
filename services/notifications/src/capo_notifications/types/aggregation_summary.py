@@ -32,47 +32,6 @@ class AggregationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationSummary) -> dict:
-    out: dict = {}
-    out["eventCount"] = value["event_count"]
-    import capo_notifications.types.aggregation_keys
-
-    out["aggregatedBy"] = capo_notifications.types.aggregation_keys.serialize_json(
-        value["aggregated_by"]
-    )
-    import capo_notifications.types.summarization_dimension_overview
-
-    out["aggregatedAccounts"] = (
-        capo_notifications.types.summarization_dimension_overview.serialize_json(
-            value["aggregated_accounts"]
-        )
-    )
-    import capo_notifications.types.summarization_dimension_overview
-
-    out["aggregatedRegions"] = (
-        capo_notifications.types.summarization_dimension_overview.serialize_json(
-            value["aggregated_regions"]
-        )
-    )
-    if "aggregated_organizational_units" in value:
-        import capo_notifications.types.summarization_dimension_overview
-
-        out["aggregatedOrganizationalUnits"] = (
-            capo_notifications.types.summarization_dimension_overview.serialize_json(
-                value["aggregated_organizational_units"]
-            )
-        )
-    if "additional_summarization_dimensions" in value:
-        import capo_notifications.types.summarization_dimension_overviews
-
-        out["additionalSummarizationDimensions"] = (
-            capo_notifications.types.summarization_dimension_overviews.serialize_json(
-                value["additional_summarization_dimensions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AggregationSummary:
     out: AggregationSummary = {}  # type: ignore[typeddict-item]
     if data.get("eventCount") is not None:

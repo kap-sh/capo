@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sesv2#RecommendationDecision``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RecommendationDecision: TypeAlias = Literal[
     "ACCEPTED",
@@ -12,7 +12,3 @@ RecommendationDecision: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: RecommendationDecision) -> str:
     return value
-
-
-def deserialize_json(data: str) -> RecommendationDecision:
-    return cast(RecommendationDecision, data)

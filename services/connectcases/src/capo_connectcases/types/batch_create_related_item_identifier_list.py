@@ -22,18 +22,3 @@ def serialize_json(value: BatchCreateRelatedItemIdentifierList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> BatchCreateRelatedItemIdentifierList:
-    import capo_connectcases.types.batch_create_related_item_identifier
-
-    out: BatchCreateRelatedItemIdentifierList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connectcases.types.batch_create_related_item_identifier.deserialize_json(
-                item
-            )
-        )
-    return out

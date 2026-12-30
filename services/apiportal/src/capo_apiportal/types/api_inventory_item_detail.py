@@ -45,57 +45,6 @@ class ApiInventoryItemDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiInventoryItemDetail) -> dict:
-    out: dict = {}
-    import capo_apiportal.types.http_method
-
-    out["method"] = capo_apiportal.types.http_method.serialize_json(value["method"])
-    out["host"] = value["host"]
-    out["port"] = value["port"]
-    out["path"] = value["path"]
-    out["accountId"] = value["account_id"]
-    out["resourceArn"] = value["resource_arn"]
-    out["region"] = value["region"]
-    import capo_apiportal.types.discovery_source
-
-    out["discoverySource"] = capo_apiportal.types.discovery_source.serialize_json(
-        value["discovery_source"]
-    )
-    if "visibility" in value:
-        import capo_apiportal.types.visibility
-
-        out["visibility"] = capo_apiportal.types.visibility.serialize_json(
-            value["visibility"]
-        )
-    if "waf_status" in value:
-        import capo_apiportal.types.waf_status
-
-        out["wafStatus"] = capo_apiportal.types.waf_status.serialize_json(
-            value["waf_status"]
-        )
-    if "classification" in value:
-        import capo_apiportal.types.classification
-
-        out["classification"] = capo_apiportal.types.classification.serialize_json(
-            value["classification"]
-        )
-    if "managed_by" in value:
-        import capo_apiportal.types.managed_by
-
-        out["managedBy"] = capo_apiportal.types.managed_by.serialize_json(
-            value["managed_by"]
-        )
-    if "workloads" in value:
-        import capo_apiportal.types.workload_list
-
-        out["workloads"] = capo_apiportal.types.workload_list.serialize_json(
-            value["workloads"]
-        )
-    if "managed_api_id" in value:
-        out["managedApiId"] = value["managed_api_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApiInventoryItemDetail:
     out: ApiInventoryItemDetail = {}  # type: ignore[typeddict-item]
     if data.get("method") is not None:

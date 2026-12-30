@@ -17,17 +17,6 @@ class DescribeJobLogItemsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeJobLogItemsResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_mgn.types.job_logs
-
-        out["items"] = capo_mgn.types.job_logs.serialize_json(value["items"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeJobLogItemsResponse:
     out: DescribeJobLogItemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

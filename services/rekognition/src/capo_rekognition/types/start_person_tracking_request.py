@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.client_request_token
     import capo_rekognition.types.job_tag
@@ -46,29 +44,4 @@ def serialize_aws_json_1_1(value: StartPersonTrackingRequest) -> dict:
         )
     if "job_tag" in value:
         out["JobTag"] = value["job_tag"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartPersonTrackingRequest:
-    out: StartPersonTrackingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Video") is not None:
-        import capo_rekognition.types.video
-
-        out["video"] = capo_rekognition.types.video.deserialize_aws_json_1_1(
-            data["Video"]
-        )
-    else:
-        raise DeserializationError("StartPersonTrackingRequest.video required")
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("NotificationChannel") is not None:
-        import capo_rekognition.types.notification_channel
-
-        out["notification_channel"] = (
-            capo_rekognition.types.notification_channel.deserialize_aws_json_1_1(
-                data["NotificationChannel"]
-            )
-        )
-    if data.get("JobTag") is not None:
-        out["job_tag"] = data["JobTag"]
     return out

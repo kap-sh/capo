@@ -24,18 +24,3 @@ def serialize_json(value: BatchDeleteInstrumentationConfigurationsRequest) -> di
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteInstrumentationConfigurationsRequest:
-    out: BatchDeleteInstrumentationConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeletionTarget") is not None:
-        import capo_application_signals.types.batch_delete_deletion_target
-
-        out["deletion_target"] = (
-            capo_application_signals.types.batch_delete_deletion_target.deserialize_json(
-                data["DeletionTarget"]
-            )
-        )
-    else:
-        out["deletion_target"] = {"$unknown": {"name": ""}}
-    return out

@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: GetRotationOverrideRequest) -> dict:
     out["RotationId"] = value["rotation_id"]
     out["RotationOverrideId"] = value["rotation_override_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRotationOverrideRequest:
-    out: GetRotationOverrideRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RotationId") is not None:
-        out["rotation_id"] = data["RotationId"]
-    else:
-        out["rotation_id"] = ""
-    if data.get("RotationOverrideId") is not None:
-        out["rotation_override_id"] = data["RotationOverrideId"]
-    else:
-        out["rotation_override_id"] = ""
-    return out

@@ -13,17 +13,6 @@ class StatusCounts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatusCounts) -> dict:
-    out: dict = {}
-    if "failed" in value:
-        out["failed"] = value["failed"]
-    if "skipped" in value:
-        out["skipped"] = value["skipped"]
-    if "passed" in value:
-        out["passed"] = value["passed"]
-    return out
-
-
 def deserialize_json(data: dict) -> StatusCounts:
     out: StatusCounts = {}  # type: ignore[typeddict-item]
     if data.get("failed") is not None:

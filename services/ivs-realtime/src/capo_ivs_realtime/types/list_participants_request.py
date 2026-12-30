@@ -58,28 +58,3 @@ def serialize_json(value: ListParticipantsRequest) -> dict:
     if "filter_by_recording_state" in value:
         out["filterByRecordingState"] = value["filter_by_recording_state"]
     return out
-
-
-def deserialize_json(data: dict) -> ListParticipantsRequest:
-    out: ListParticipantsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("stageArn") is not None:
-        out["stage_arn"] = data["stageArn"]
-    else:
-        out["stage_arn"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("filterByUserId") is not None:
-        out["filter_by_user_id"] = data["filterByUserId"]
-    if data.get("filterByPublished") is not None:
-        out["filter_by_published"] = data["filterByPublished"]
-    if data.get("filterByState") is not None:
-        out["filter_by_state"] = data["filterByState"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filterByRecordingState") is not None:
-        out["filter_by_recording_state"] = data["filterByRecordingState"]
-    return out

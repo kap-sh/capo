@@ -42,40 +42,6 @@ class GetCaseRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCaseRuleResponse) -> dict:
-    out: dict = {}
-    out["caseRuleId"] = value["case_rule_id"]
-    out["name"] = value["name"]
-    out["caseRuleArn"] = value["case_rule_arn"]
-    import capo_connectcases.types.case_rule_details
-
-    out["rule"] = capo_connectcases.types.case_rule_details.serialize_json(
-        value["rule"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    out["deleted"] = value.get("deleted", False)
-    if "created_time" in value:
-        import capo_connectcases.types.created_time
-
-        out["createdTime"] = capo_connectcases.types.created_time.serialize_json(
-            value["created_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_connectcases.types.last_modified_time
-
-        out["lastModifiedTime"] = (
-            capo_connectcases.types.last_modified_time.serialize_json(
-                value["last_modified_time"]
-            )
-        )
-    if "tags" in value:
-        import capo_connectcases.types.tags
-
-        out["tags"] = capo_connectcases.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetCaseRuleResponse:
     out: GetCaseRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("caseRuleId") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.wellarchitected#ProfileOwnerType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ProfileOwnerType: TypeAlias = Literal[
     "SELF",
@@ -11,7 +11,3 @@ ProfileOwnerType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ProfileOwnerType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ProfileOwnerType:
-    return cast(ProfileOwnerType, data)

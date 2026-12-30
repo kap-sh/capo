@@ -34,20 +34,3 @@ def serialize_aws_json_1_1(value: DescribeInstancePatchStatesRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeInstancePatchStatesRequest:
-    out: DescribeInstancePatchStatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceIds") is not None:
-        import capo_ssm.types.instance_id_list
-
-        out["instance_ids"] = capo_ssm.types.instance_id_list.deserialize_aws_json_1_1(
-            data["InstanceIds"]
-        )
-    else:
-        out["instance_ids"] = []
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

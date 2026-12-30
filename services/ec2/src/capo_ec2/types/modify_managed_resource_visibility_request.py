@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.managed_resource_default_visibility
@@ -35,20 +33,3 @@ def serialize_ec2_query(
         capo_ec2.types.managed_resource_default_visibility.serialize_ec2_query(
             value["default_visibility"], pairs, f"{key_prefix}DefaultVisibility"
         )
-
-
-def deserialize_ec2_query(el: Element) -> ModifyManagedResourceVisibilityRequest:
-    out: ModifyManagedResourceVisibilityRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_default_visibility = el.find("DefaultVisibility")
-    if child_default_visibility is not None:
-        import capo_ec2.types.managed_resource_default_visibility
-
-        out["default_visibility"] = (
-            capo_ec2.types.managed_resource_default_visibility.deserialize_ec2_query(
-                child_default_visibility
-            )
-        )
-    return out

@@ -30,18 +30,3 @@ def serialize_json(value: SearchSortResult) -> dict:
 
         out["Order"] = capo_workdocs.types.sort_order.serialize_json(value["order"])
     return out
-
-
-def deserialize_json(data: dict) -> SearchSortResult:
-    out: SearchSortResult = {}  # type: ignore[typeddict-item]
-    if data.get("Field") is not None:
-        import capo_workdocs.types.order_by_field_type
-
-        out["field"] = capo_workdocs.types.order_by_field_type.deserialize_json(
-            data["Field"]
-        )
-    if data.get("Order") is not None:
-        import capo_workdocs.types.sort_order
-
-        out["order"] = capo_workdocs.types.sort_order.deserialize_json(data["Order"])
-    return out

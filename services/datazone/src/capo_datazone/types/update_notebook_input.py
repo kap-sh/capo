@@ -91,61 +91,6 @@ def serialize_json(value: UpdateNotebookInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateNotebookInput:
-    out: UpdateNotebookInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("status") is not None:
-        import capo_datazone.types.notebook_status
-
-        out["status"] = capo_datazone.types.notebook_status.deserialize_json(
-            data["status"]
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("cellOrder") is not None:
-        import capo_datazone.types.cell_order
-
-        out["cell_order"] = capo_datazone.types.cell_order.deserialize_json(
-            data["cellOrder"]
-        )
-    if data.get("type") is not None:
-        import capo_datazone.types.notebook_type
-
-        out["type"] = capo_datazone.types.notebook_type.deserialize_json(data["type"])
-    if data.get("metadata") is not None:
-        import capo_datazone.types.metadata
-
-        out["metadata"] = capo_datazone.types.metadata.deserialize_json(
-            data["metadata"]
-        )
-    if data.get("parameters") is not None:
-        import capo_datazone.types.parameters
-
-        out["parameters"] = capo_datazone.types.parameters.deserialize_json(
-            data["parameters"]
-        )
-    if data.get("environmentConfiguration") is not None:
-        import capo_datazone.types.environment_config
-
-        out["environment_configuration"] = (
-            capo_datazone.types.environment_config.deserialize_json(
-                data["environmentConfiguration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: UpdateNotebookInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

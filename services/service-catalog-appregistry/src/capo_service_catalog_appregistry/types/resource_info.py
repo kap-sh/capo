@@ -32,37 +32,6 @@ class ResourceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceInfo) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "resource_type" in value:
-        import capo_service_catalog_appregistry.types.resource_type
-
-        out["resourceType"] = (
-            capo_service_catalog_appregistry.types.resource_type.serialize_json(
-                value["resource_type"]
-            )
-        )
-    if "resource_details" in value:
-        import capo_service_catalog_appregistry.types.resource_details
-
-        out["resourceDetails"] = (
-            capo_service_catalog_appregistry.types.resource_details.serialize_json(
-                value["resource_details"]
-            )
-        )
-    if "options" in value:
-        import capo_service_catalog_appregistry.types.options
-
-        out["options"] = capo_service_catalog_appregistry.types.options.serialize_json(
-            value["options"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceInfo:
     out: ResourceInfo = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

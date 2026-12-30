@@ -53,38 +53,3 @@ def serialize_aws_json_1_1(value: CreateAssessmentTemplateRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateAssessmentTemplateRequest:
-    out: CreateAssessmentTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentTargetArn") is not None:
-        out["assessment_target_arn"] = data["assessmentTargetArn"]
-    else:
-        out["assessment_target_arn"] = ""
-    if data.get("assessmentTemplateName") is not None:
-        out["assessment_template_name"] = data["assessmentTemplateName"]
-    else:
-        out["assessment_template_name"] = ""
-    if data.get("durationInSeconds") is not None:
-        out["duration_in_seconds"] = data["durationInSeconds"]
-    else:
-        out["duration_in_seconds"] = 0
-    if data.get("rulesPackageArns") is not None:
-        import capo_inspector.types.assessment_template_rules_package_arn_list
-
-        out["rules_package_arns"] = (
-            capo_inspector.types.assessment_template_rules_package_arn_list.deserialize_aws_json_1_1(
-                data["rulesPackageArns"]
-            )
-        )
-    else:
-        out["rules_package_arns"] = []
-    if data.get("userAttributesForFindings") is not None:
-        import capo_inspector.types.user_attribute_list
-
-        out["user_attributes_for_findings"] = (
-            capo_inspector.types.user_attribute_list.deserialize_aws_json_1_1(
-                data["userAttributesForFindings"]
-            )
-        )
-    return out

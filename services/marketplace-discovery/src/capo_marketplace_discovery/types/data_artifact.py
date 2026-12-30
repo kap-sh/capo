@@ -15,17 +15,6 @@ class DataArtifact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataArtifact) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["description"] = value["description"]
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    out["resourceType"] = value["resource_type"]
-    out["dataClassification"] = value["data_classification"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataArtifact:
     out: DataArtifact = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:

@@ -19,21 +19,6 @@ class ListIndicesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListIndicesResponse) -> dict:
-    out: dict = {}
-    if "index_configuration_summary_items" in value:
-        import capo_kendra.types.index_configuration_summary_list
-
-        out["IndexConfigurationSummaryItems"] = (
-            capo_kendra.types.index_configuration_summary_list.serialize_aws_json_1_1(
-                value["index_configuration_summary_items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListIndicesResponse:
     out: ListIndicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("IndexConfigurationSummaryItems") is not None:

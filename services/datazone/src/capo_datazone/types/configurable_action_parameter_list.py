@@ -11,17 +11,6 @@ ConfigurableActionParameterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurableActionParameterList) -> list:
-    import capo_datazone.types.configurable_action_parameter
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_datazone.types.configurable_action_parameter.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ConfigurableActionParameterList:
     import capo_datazone.types.configurable_action_parameter
 

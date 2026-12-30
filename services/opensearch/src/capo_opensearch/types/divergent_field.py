@@ -22,23 +22,6 @@ class DivergentField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DivergentField) -> dict:
-    out: dict = {}
-    if "path" in value:
-        out["Path"] = value["path"]
-    if "source_value" in value:
-        out["SourceValue"] = value["source_value"]
-    if "target_value" in value:
-        out["TargetValue"] = value["target_value"]
-    if "policy" in value:
-        import capo_opensearch.types.diff_field_policy
-
-        out["Policy"] = capo_opensearch.types.diff_field_policy.serialize_json(
-            value["policy"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DivergentField:
     out: DivergentField = {}  # type: ignore[typeddict-item]
     if data.get("Path") is not None:

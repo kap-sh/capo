@@ -19,20 +19,6 @@ class ListLinkedAccountsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListLinkedAccountsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_coda.types.linked_account_summary_list
-
-    out["LinkedAccounts"] = (
-        capo_coda.types.linked_account_summary_list.serialize_aws_json_1_0(
-            value["linked_accounts"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListLinkedAccountsOutput:
     out: ListLinkedAccountsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

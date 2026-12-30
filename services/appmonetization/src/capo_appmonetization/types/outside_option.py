@@ -56,24 +56,3 @@ def serialize_json(value: OutsideOption) -> dict:
             value["features"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> OutsideOption:
-    out: OutsideOption = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("monthlyCost") is not None:
-        out["monthly_cost"] = float(data["monthlyCost"])
-    else:
-        out["monthly_cost"] = 0.0
-    if data.get("quality") is not None:
-        out["quality"] = float(data["quality"])
-    if data.get("features") is not None:
-        import capo_appmonetization.types.feature_score_map
-
-        out["features"] = capo_appmonetization.types.feature_score_map.deserialize_json(
-            data["features"]
-        )
-    return out

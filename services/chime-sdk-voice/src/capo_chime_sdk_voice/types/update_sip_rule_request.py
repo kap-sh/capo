@@ -39,26 +39,3 @@ def serialize_json(value: UpdateSipRuleRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSipRuleRequest:
-    out: UpdateSipRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SipRuleId") is not None:
-        out["sip_rule_id"] = data["SipRuleId"]
-    else:
-        out["sip_rule_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Disabled") is not None:
-        out["disabled"] = data["Disabled"]
-    if data.get("TargetApplications") is not None:
-        import capo_chime_sdk_voice.types.sip_rule_target_application_list
-
-        out["target_applications"] = (
-            capo_chime_sdk_voice.types.sip_rule_target_application_list.deserialize_json(
-                data["TargetApplications"]
-            )
-        )
-    return out

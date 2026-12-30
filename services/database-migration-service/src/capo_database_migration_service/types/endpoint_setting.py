@@ -44,41 +44,6 @@ class EndpointSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointSetting) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_database_migration_service.types.endpoint_setting_type_value
-
-        out["Type"] = (
-            capo_database_migration_service.types.endpoint_setting_type_value.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "enum_values" in value:
-        import capo_database_migration_service.types.endpoint_setting_enum_values
-
-        out["EnumValues"] = (
-            capo_database_migration_service.types.endpoint_setting_enum_values.serialize_aws_json_1_1(
-                value["enum_values"]
-            )
-        )
-    if "sensitive" in value:
-        out["Sensitive"] = value["sensitive"]
-    if "units" in value:
-        out["Units"] = value["units"]
-    if "applicability" in value:
-        out["Applicability"] = value["applicability"]
-    if "int_value_min" in value:
-        out["IntValueMin"] = value["int_value_min"]
-    if "int_value_max" in value:
-        out["IntValueMax"] = value["int_value_max"]
-    if "default_value" in value:
-        out["DefaultValue"] = value["default_value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EndpointSetting:
     out: EndpointSetting = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

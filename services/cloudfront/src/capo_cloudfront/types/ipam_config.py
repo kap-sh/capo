@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.integer
@@ -19,16 +19,6 @@ class IpamConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: IpamConfig, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Quantity").text = str(value["quantity"])
-    import capo_cloudfront.types.ipam_cidr_config_list
-
-    capo_cloudfront.types.ipam_cidr_config_list.serialize_xml(
-        value["ipam_cidr_configs"], el, "IpamCidrConfigs"
-    )
-
-
 def deserialize_xml(el: Element) -> IpamConfig:
     out: IpamConfig = {}  # type: ignore[typeddict-item]
     child_quantity = el.find("Quantity")

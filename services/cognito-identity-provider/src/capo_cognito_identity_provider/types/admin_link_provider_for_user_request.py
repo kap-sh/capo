@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cognito_identity_provider.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.provider_user_identifier_type
     import capo_cognito_identity_provider.types.string_type
@@ -38,37 +36,4 @@ def serialize_aws_json_1_1(value: AdminLinkProviderForUserRequest) -> dict:
             value["source_user"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AdminLinkProviderForUserRequest:
-    out: AdminLinkProviderForUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("DestinationUser") is not None:
-        import capo_cognito_identity_provider.types.provider_user_identifier_type
-
-        out["destination_user"] = (
-            capo_cognito_identity_provider.types.provider_user_identifier_type.deserialize_aws_json_1_1(
-                data["DestinationUser"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AdminLinkProviderForUserRequest.destination_user required"
-        )
-    if data.get("SourceUser") is not None:
-        import capo_cognito_identity_provider.types.provider_user_identifier_type
-
-        out["source_user"] = (
-            capo_cognito_identity_provider.types.provider_user_identifier_type.deserialize_aws_json_1_1(
-                data["SourceUser"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AdminLinkProviderForUserRequest.source_user required"
-        )
     return out

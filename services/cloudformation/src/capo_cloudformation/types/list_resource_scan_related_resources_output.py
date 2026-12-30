@@ -21,22 +21,6 @@ class ListResourceScanRelatedResourcesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListResourceScanRelatedResourcesOutput,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "related_resources" in value:
-        import capo_cloudformation.types.related_resources
-
-        capo_cloudformation.types.related_resources.serialize_query(
-            value["related_resources"], pairs, f"{key_prefix}RelatedResources"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> ListResourceScanRelatedResourcesOutput:
     out: ListResourceScanRelatedResourcesOutput = {}  # type: ignore[typeddict-item]
     child_related_resources = el.find("RelatedResources")

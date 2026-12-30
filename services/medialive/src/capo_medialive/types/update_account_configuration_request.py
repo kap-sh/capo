@@ -26,16 +26,3 @@ def serialize_json(value: UpdateAccountConfigurationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAccountConfigurationRequest:
-    out: UpdateAccountConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountConfiguration") is not None:
-        import capo_medialive.types.account_configuration
-
-        out["account_configuration"] = (
-            capo_medialive.types.account_configuration.deserialize_json(
-                data["accountConfiguration"]
-            )
-        )
-    return out

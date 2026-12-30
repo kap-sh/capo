@@ -26,25 +26,6 @@ class ChannelGroupListConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelGroupListConfiguration) -> dict:
-    out: dict = {}
-    out["ChannelGroupName"] = value["channel_group_name"]
-    out["Arn"] = value["arn"]
-    import capo_mediapackagev2.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_mediapackagev2.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_mediapackagev2.types._prelude.timestamp
-
-    out["ModifiedAt"] = capo_mediapackagev2.types._prelude.timestamp.serialize_json(
-        value["modified_at"]
-    )
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelGroupListConfiguration:
     out: ChannelGroupListConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ChannelGroupName") is not None:

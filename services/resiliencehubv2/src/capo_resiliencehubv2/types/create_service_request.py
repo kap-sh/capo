@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_resiliencehubv2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_resiliencehubv2.types.arn
     import capo_resiliencehubv2.types.associated_system_list
@@ -108,77 +106,6 @@ def serialize_json(value: CreateServiceRequest) -> dict:
         out["tags"] = capo_resiliencehubv2.types.tag_map.serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateServiceRequest:
-    out: CreateServiceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("associatedSystems") is not None:
-        import capo_resiliencehubv2.types.associated_system_list
-
-        out["associated_systems"] = (
-            capo_resiliencehubv2.types.associated_system_list.deserialize_json(
-                data["associatedSystems"]
-            )
-        )
-    if data.get("policyArn") is not None:
-        out["policy_arn"] = data["policyArn"]
-    if data.get("regions") is not None:
-        import capo_resiliencehubv2.types.region_list
-
-        out["regions"] = capo_resiliencehubv2.types.region_list.deserialize_json(
-            data["regions"]
-        )
-    else:
-        out["regions"] = []
-    if data.get("permissionModel") is not None:
-        import capo_resiliencehubv2.types.permission_model
-
-        out["permission_model"] = (
-            capo_resiliencehubv2.types.permission_model.deserialize_json(
-                data["permissionModel"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateServiceRequest.permission_model required")
-    if data.get("dependencyDiscovery") is not None:
-        import capo_resiliencehubv2.types.dependency_discovery_input
-
-        out["dependency_discovery"] = (
-            capo_resiliencehubv2.types.dependency_discovery_input.deserialize_json(
-                data["dependencyDiscovery"]
-            )
-        )
-    if data.get("reportConfiguration") is not None:
-        import capo_resiliencehubv2.types.service_report_configuration
-
-        out["report_configuration"] = (
-            capo_resiliencehubv2.types.service_report_configuration.deserialize_json(
-                data["reportConfiguration"]
-            )
-        )
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("devOpsAgentConfiguration") is not None:
-        import capo_resiliencehubv2.types.dev_ops_agent_configuration
-
-        out["dev_ops_agent_configuration"] = (
-            capo_resiliencehubv2.types.dev_ops_agent_configuration.deserialize_json(
-                data["devOpsAgentConfiguration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_resiliencehubv2.types.tag_map
-
-        out["tags"] = capo_resiliencehubv2.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out
 
 

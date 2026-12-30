@@ -40,24 +40,3 @@ def serialize_aws_json_1_1(value: RecipientInfo) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RecipientInfo:
-    out: RecipientInfo = {}  # type: ignore[typeddict-item]
-    if data.get("KeyEncryptionAlgorithm") is not None:
-        import capo_kms.types.key_encryption_mechanism
-
-        out["key_encryption_algorithm"] = (
-            capo_kms.types.key_encryption_mechanism.deserialize_aws_json_1_1(
-                data["KeyEncryptionAlgorithm"]
-            )
-        )
-    if data.get("AttestationDocument") is not None:
-        import capo_kms.types.attestation_document_type
-
-        out["attestation_document"] = (
-            capo_kms.types.attestation_document_type.deserialize_aws_json_1_1(
-                data["AttestationDocument"]
-            )
-        )
-    return out

@@ -14,17 +14,6 @@ class StartExportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartExportResponse) -> dict:
-    out: dict = {}
-    if "export_task" in value:
-        import capo_mgn.types.export_task
-
-        out["exportTask"] = capo_mgn.types.export_task.serialize_json(
-            value["export_task"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartExportResponse:
     out: StartExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("exportTask") is not None:

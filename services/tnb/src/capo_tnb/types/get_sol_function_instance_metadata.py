@@ -16,19 +16,6 @@ class GetSolFunctionInstanceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSolFunctionInstanceMetadata) -> dict:
-    out: dict = {}
-    import capo_tnb._protocol.serialize
-
-    out["createdAt"] = capo_tnb._protocol.serialize.fmt_date_time(value["created_at"])
-    import capo_tnb._protocol.serialize
-
-    out["lastModified"] = capo_tnb._protocol.serialize.fmt_date_time(
-        value["last_modified"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSolFunctionInstanceMetadata:
     out: GetSolFunctionInstanceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("createdAt") is not None:

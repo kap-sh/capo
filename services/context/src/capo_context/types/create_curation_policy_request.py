@@ -46,26 +46,3 @@ def serialize_cbor(value: CreateCurationPolicyRequest) -> dict:
 
         out["tags"] = capo_context.types.tag_map.serialize_cbor(value["tags"])
     return out
-
-
-def deserialize_cbor(data: dict) -> CreateCurationPolicyRequest:
-    out: CreateCurationPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("policyDocument") is not None:
-        out["policy_document"] = data["policyDocument"]
-    else:
-        out["policy_document"] = ""
-    if data.get("autoRejectAfterSeconds") is not None:
-        out["auto_reject_after_seconds"] = data["autoRejectAfterSeconds"]
-    if data.get("tags") is not None:
-        import capo_context.types.tag_map
-
-        out["tags"] = capo_context.types.tag_map.deserialize_cbor(data["tags"])
-    return out

@@ -34,20 +34,3 @@ def serialize_aws_json_1_0(value: UpdateProgramManagementAccountRequest) -> dict
     if "display_name" in value:
         out["displayName"] = value["display_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateProgramManagementAccountRequest:
-    out: UpdateProgramManagementAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("catalog") is not None:
-        out["catalog"] = data["catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("revision") is not None:
-        out["revision"] = data["revision"]
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    return out

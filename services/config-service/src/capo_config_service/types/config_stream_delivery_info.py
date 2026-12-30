@@ -22,31 +22,6 @@ class ConfigStreamDeliveryInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigStreamDeliveryInfo) -> dict:
-    out: dict = {}
-    if "last_status" in value:
-        import capo_config_service.types.delivery_status
-
-        out["lastStatus"] = (
-            capo_config_service.types.delivery_status.serialize_aws_json_1_1(
-                value["last_status"]
-            )
-        )
-    if "last_error_code" in value:
-        out["lastErrorCode"] = value["last_error_code"]
-    if "last_error_message" in value:
-        out["lastErrorMessage"] = value["last_error_message"]
-    if "last_status_change_time" in value:
-        import capo_config_service.types.date
-
-        out["lastStatusChangeTime"] = (
-            capo_config_service.types.date.serialize_aws_json_1_1(
-                value["last_status_change_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConfigStreamDeliveryInfo:
     out: ConfigStreamDeliveryInfo = {}  # type: ignore[typeddict-item]
     if data.get("lastStatus") is not None:

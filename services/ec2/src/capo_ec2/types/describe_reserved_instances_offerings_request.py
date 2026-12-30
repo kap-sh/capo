@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.availability_zone_id
     import capo_ec2.types.boolean
@@ -140,92 +138,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
     if "max_results" in value:
         pairs.append((f"{key_prefix}MaxResults", str(value["max_results"])))
-
-
-def deserialize_ec2_query(el: Element) -> DescribeReservedInstancesOfferingsRequest:
-    out: DescribeReservedInstancesOfferingsRequest = {}  # type: ignore[typeddict-item]
-    child_availability_zone = el.find("AvailabilityZone")
-    if child_availability_zone is not None:
-        out["availability_zone"] = str(child_availability_zone.text or "")
-    child_include_marketplace = el.find("IncludeMarketplace")
-    if child_include_marketplace is not None:
-        out["include_marketplace"] = (
-            child_include_marketplace.text or ""
-        ).lower() == "true"
-    child_instance_type = el.find("InstanceType")
-    if child_instance_type is not None:
-        import capo_ec2.types.instance_type
-
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
-            child_instance_type
-        )
-    child_max_duration = el.find("MaxDuration")
-    if child_max_duration is not None:
-        out["max_duration"] = int(child_max_duration.text or "")
-    child_max_instance_count = el.find("MaxInstanceCount")
-    if child_max_instance_count is not None:
-        out["max_instance_count"] = int(child_max_instance_count.text or "")
-    child_min_duration = el.find("MinDuration")
-    if child_min_duration is not None:
-        out["min_duration"] = int(child_min_duration.text or "")
-    child_offering_class = el.find("OfferingClass")
-    if child_offering_class is not None:
-        import capo_ec2.types.offering_class_type
-
-        out["offering_class"] = (
-            capo_ec2.types.offering_class_type.deserialize_ec2_query(
-                child_offering_class
-            )
-        )
-    child_product_description = el.find("ProductDescription")
-    if child_product_description is not None:
-        import capo_ec2.types.ri_product_description
-
-        out["product_description"] = (
-            capo_ec2.types.ri_product_description.deserialize_ec2_query(
-                child_product_description
-            )
-        )
-    child_reserved_instances_offering_ids = el.find("ReservedInstancesOfferingId")
-    if child_reserved_instances_offering_ids is not None:
-        import capo_ec2.types.reserved_instances_offering_id_string_list
-
-        out["reserved_instances_offering_ids"] = (
-            capo_ec2.types.reserved_instances_offering_id_string_list.deserialize_ec2_query(
-                child_reserved_instances_offering_ids
-            )
-        )
-    child_availability_zone_id = el.find("AvailabilityZoneId")
-    if child_availability_zone_id is not None:
-        out["availability_zone_id"] = str(child_availability_zone_id.text or "")
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_filters = el.find("Filter")
-    if child_filters is not None:
-        import capo_ec2.types.filter_list
-
-        out["filters"] = capo_ec2.types.filter_list.deserialize_ec2_query(child_filters)
-    child_instance_tenancy = el.find("instanceTenancy")
-    if child_instance_tenancy is not None:
-        import capo_ec2.types.tenancy
-
-        out["instance_tenancy"] = capo_ec2.types.tenancy.deserialize_ec2_query(
-            child_instance_tenancy
-        )
-    child_offering_type = el.find("offeringType")
-    if child_offering_type is not None:
-        import capo_ec2.types.offering_type_values
-
-        out["offering_type"] = (
-            capo_ec2.types.offering_type_values.deserialize_ec2_query(
-                child_offering_type
-            )
-        )
-    child_next_token = el.find("nextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_max_results = el.find("maxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    return out

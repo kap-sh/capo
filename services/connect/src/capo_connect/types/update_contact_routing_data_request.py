@@ -45,28 +45,3 @@ def serialize_json(value: UpdateContactRoutingDataRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateContactRoutingDataRequest:
-    out: UpdateContactRoutingDataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("QueueTimeAdjustmentSeconds") is not None:
-        out["queue_time_adjustment_seconds"] = data["QueueTimeAdjustmentSeconds"]
-    if data.get("QueuePriority") is not None:
-        out["queue_priority"] = data["QueuePriority"]
-    if data.get("RoutingCriteria") is not None:
-        import capo_connect.types.routing_criteria_input
-
-        out["routing_criteria"] = (
-            capo_connect.types.routing_criteria_input.deserialize_json(
-                data["RoutingCriteria"]
-            )
-        )
-    return out

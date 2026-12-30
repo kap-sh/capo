@@ -18,14 +18,6 @@ class WarmThroughputSpecificationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WarmThroughputSpecificationSummary) -> dict:
-    out: dict = {}
-    out["readUnitsPerSecond"] = value["read_units_per_second"]
-    out["writeUnitsPerSecond"] = value["write_units_per_second"]
-    out["status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WarmThroughputSpecificationSummary:
     out: WarmThroughputSpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("readUnitsPerSecond") is not None:
@@ -44,14 +36,6 @@ def deserialize_aws_json_1_0(data: dict) -> WarmThroughputSpecificationSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WarmThroughputSpecificationSummary) -> dict:
-    out: dict = {}
-    out["readUnitsPerSecond"] = value["read_units_per_second"]
-    out["writeUnitsPerSecond"] = value["write_units_per_second"]
-    out["status"] = value["status"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> WarmThroughputSpecificationSummary:
     out: WarmThroughputSpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("readUnitsPerSecond") is not None:

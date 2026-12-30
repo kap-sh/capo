@@ -16,13 +16,6 @@ class UpdateCodeRepositoryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCodeRepositoryOutput) -> dict:
-    out: dict = {}
-    if "code_repository_arn" in value:
-        out["CodeRepositoryArn"] = value["code_repository_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateCodeRepositoryOutput:
     out: UpdateCodeRepositoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("CodeRepositoryArn") is not None:

@@ -41,24 +41,3 @@ def serialize_aws_json_1_1(value: ListApplicationsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListApplicationsRequest:
-    out: ListApplicationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceArn") is not None:
-        out["instance_arn"] = data["InstanceArn"]
-    else:
-        out["instance_arn"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Filter") is not None:
-        import capo_sso_admin.types.list_applications_filter
-
-        out["filter"] = (
-            capo_sso_admin.types.list_applications_filter.deserialize_aws_json_1_1(
-                data["Filter"]
-            )
-        )
-    return out

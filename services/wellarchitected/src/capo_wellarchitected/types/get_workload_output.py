@@ -13,17 +13,6 @@ class GetWorkloadOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkloadOutput) -> dict:
-    out: dict = {}
-    if "workload" in value:
-        import capo_wellarchitected.types.workload
-
-        out["Workload"] = capo_wellarchitected.types.workload.serialize_json(
-            value["workload"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetWorkloadOutput:
     out: GetWorkloadOutput = {}  # type: ignore[typeddict-item]
     if data.get("Workload") is not None:

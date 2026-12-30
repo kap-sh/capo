@@ -11,17 +11,6 @@ AutoSnapshotDetailsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoSnapshotDetailsList) -> list:
-    import capo_lightsail.types.auto_snapshot_details
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_lightsail.types.auto_snapshot_details.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AutoSnapshotDetailsList:
     import capo_lightsail.types.auto_snapshot_details
 

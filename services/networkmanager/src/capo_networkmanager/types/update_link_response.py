@@ -14,15 +14,6 @@ class UpdateLinkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLinkResponse) -> dict:
-    out: dict = {}
-    if "link" in value:
-        import capo_networkmanager.types.link
-
-        out["Link"] = capo_networkmanager.types.link.serialize_json(value["link"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateLinkResponse:
     out: UpdateLinkResponse = {}  # type: ignore[typeddict-item]
     if data.get("Link") is not None:

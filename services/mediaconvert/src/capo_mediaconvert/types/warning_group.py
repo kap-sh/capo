@@ -16,15 +16,6 @@ class WarningGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WarningGroup) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["code"] = value["code"]
-    if "count" in value:
-        out["count"] = value["count"]
-    return out
-
-
 def deserialize_json(data: dict) -> WarningGroup:
     out: WarningGroup = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

@@ -33,33 +33,6 @@ class Ingestion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ingestion) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["appBundleArn"] = value["app_bundle_arn"]
-    out["app"] = value["app"]
-    out["tenantId"] = value["tenant_id"]
-    import capo_appfabric.types.date_time
-
-    out["createdAt"] = capo_appfabric.types.date_time.serialize_json(
-        value["created_at"]
-    )
-    import capo_appfabric.types.date_time
-
-    out["updatedAt"] = capo_appfabric.types.date_time.serialize_json(
-        value["updated_at"]
-    )
-    import capo_appfabric.types.ingestion_state
-
-    out["state"] = capo_appfabric.types.ingestion_state.serialize_json(value["state"])
-    import capo_appfabric.types.ingestion_type
-
-    out["ingestionType"] = capo_appfabric.types.ingestion_type.serialize_json(
-        value["ingestion_type"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Ingestion:
     out: Ingestion = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

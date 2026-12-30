@@ -16,16 +16,6 @@ class ServiceMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceMetadata) -> dict:
-    out: dict = {}
-    import capo_transfer.types.user_details
-
-    out["UserDetails"] = capo_transfer.types.user_details.serialize_aws_json_1_1(
-        value["user_details"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceMetadata:
     out: ServiceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("UserDetails") is not None:

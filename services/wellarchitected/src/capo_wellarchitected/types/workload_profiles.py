@@ -11,15 +11,6 @@ WorkloadProfiles: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadProfiles) -> list:
-    import capo_wellarchitected.types.workload_profile
-
-    out: list = []
-    for item in value:
-        out.append(capo_wellarchitected.types.workload_profile.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> WorkloadProfiles:
     import capo_wellarchitected.types.workload_profile
 

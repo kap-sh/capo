@@ -28,33 +28,6 @@ class EventTopic(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventTopic) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "topic_name" in value:
-        out["TopicName"] = value["topic_name"]
-    if "topic_arn" in value:
-        out["TopicArn"] = value["topic_arn"]
-    if "created_date_time" in value:
-        import capo_directory_service.types.created_date_time
-
-        out["CreatedDateTime"] = (
-            capo_directory_service.types.created_date_time.serialize_aws_json_1_1(
-                value["created_date_time"]
-            )
-        )
-    if "status" in value:
-        import capo_directory_service.types.topic_status
-
-        out["Status"] = (
-            capo_directory_service.types.topic_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventTopic:
     out: EventTopic = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
@@ -83,31 +56,6 @@ def deserialize_aws_json_1_1(data: dict) -> EventTopic:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventTopic) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "topic_name" in value:
-        out["TopicName"] = value["topic_name"]
-    if "topic_arn" in value:
-        out["TopicArn"] = value["topic_arn"]
-    if "created_date_time" in value:
-        import capo_directory_service.types.created_date_time
-
-        out["CreatedDateTime"] = (
-            capo_directory_service.types.created_date_time.serialize_cbor(
-                value["created_date_time"]
-            )
-        )
-    if "status" in value:
-        import capo_directory_service.types.topic_status
-
-        out["Status"] = capo_directory_service.types.topic_status.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EventTopic:
     out: EventTopic = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

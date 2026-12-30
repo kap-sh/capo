@@ -16,19 +16,6 @@ class GuardrailAutomatedReasoningTranslationOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailAutomatedReasoningTranslationOption) -> dict:
-    out: dict = {}
-    if "translations" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_translation_list
-
-        out["translations"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_translation_list.serialize_json(
-                value["translations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailAutomatedReasoningTranslationOption:
     out: GuardrailAutomatedReasoningTranslationOption = {}  # type: ignore[typeddict-item]
     if data.get("translations") is not None:

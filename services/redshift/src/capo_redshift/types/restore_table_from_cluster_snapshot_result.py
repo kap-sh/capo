@@ -17,20 +17,6 @@ class RestoreTableFromClusterSnapshotResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RestoreTableFromClusterSnapshotResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "table_restore_status" in value:
-        import capo_redshift.types.table_restore_status
-
-        capo_redshift.types.table_restore_status.serialize_query(
-            value["table_restore_status"], pairs, f"{key_prefix}TableRestoreStatus"
-        )
-
-
 def deserialize_query(el: Element) -> RestoreTableFromClusterSnapshotResult:
     out: RestoreTableFromClusterSnapshotResult = {}  # type: ignore[typeddict-item]
     child_table_restore_status = el.find("TableRestoreStatus")

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.availability_zone_id
     import capo_ec2.types.dedicated_host_id
@@ -74,40 +72,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}PartitionNumber", str(value["partition_number"])))
     if "group_id" in value:
         pairs.append((f"{key_prefix}GroupId", str(value["group_id"])))
-
-
-def deserialize_ec2_query(el: Element) -> LaunchTemplatePlacementRequest:
-    out: LaunchTemplatePlacementRequest = {}  # type: ignore[typeddict-item]
-    child_availability_zone = el.find("AvailabilityZone")
-    if child_availability_zone is not None:
-        out["availability_zone"] = str(child_availability_zone.text or "")
-    child_availability_zone_id = el.find("AvailabilityZoneId")
-    if child_availability_zone_id is not None:
-        out["availability_zone_id"] = str(child_availability_zone_id.text or "")
-    child_affinity = el.find("Affinity")
-    if child_affinity is not None:
-        out["affinity"] = str(child_affinity.text or "")
-    child_group_name = el.find("GroupName")
-    if child_group_name is not None:
-        out["group_name"] = str(child_group_name.text or "")
-    child_host_id = el.find("HostId")
-    if child_host_id is not None:
-        out["host_id"] = str(child_host_id.text or "")
-    child_tenancy = el.find("Tenancy")
-    if child_tenancy is not None:
-        import capo_ec2.types.tenancy
-
-        out["tenancy"] = capo_ec2.types.tenancy.deserialize_ec2_query(child_tenancy)
-    child_spread_domain = el.find("SpreadDomain")
-    if child_spread_domain is not None:
-        out["spread_domain"] = str(child_spread_domain.text or "")
-    child_host_resource_group_arn = el.find("HostResourceGroupArn")
-    if child_host_resource_group_arn is not None:
-        out["host_resource_group_arn"] = str(child_host_resource_group_arn.text or "")
-    child_partition_number = el.find("PartitionNumber")
-    if child_partition_number is not None:
-        out["partition_number"] = int(child_partition_number.text or "")
-    child_group_id = el.find("GroupId")
-    if child_group_id is not None:
-        out["group_id"] = str(child_group_id.text or "")
-    return out

@@ -49,30 +49,3 @@ def serialize_json(value: AssetModelCompositeModelDefinition) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AssetModelCompositeModelDefinition:
-    out: AssetModelCompositeModelDefinition = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("externalId") is not None:
-        out["external_id"] = data["externalId"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("properties") is not None:
-        import capo_iotsitewise.types.asset_model_property_definitions
-
-        out["properties"] = (
-            capo_iotsitewise.types.asset_model_property_definitions.deserialize_json(
-                data["properties"]
-            )
-        )
-    return out

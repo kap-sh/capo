@@ -26,18 +26,3 @@ def serialize_json(value: AssociateAnalyticsDataSetRequest) -> dict:
     if "target_account_id" in value:
         out["TargetAccountId"] = value["target_account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateAnalyticsDataSetRequest:
-    out: AssociateAnalyticsDataSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("DataSetId") is not None:
-        out["data_set_id"] = data["DataSetId"]
-    else:
-        out["data_set_id"] = ""
-    if data.get("TargetAccountId") is not None:
-        out["target_account_id"] = data["TargetAccountId"]
-    return out

@@ -44,30 +44,3 @@ def serialize_json(value: CreateEndpointRequest) -> dict:
     if "customer_owned_ipv4_pool" in value:
         out["CustomerOwnedIpv4Pool"] = value["customer_owned_ipv4_pool"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateEndpointRequest:
-    out: CreateEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OutpostId") is not None:
-        out["outpost_id"] = data["OutpostId"]
-    else:
-        out["outpost_id"] = ""
-    if data.get("SubnetId") is not None:
-        out["subnet_id"] = data["SubnetId"]
-    else:
-        out["subnet_id"] = ""
-    if data.get("SecurityGroupId") is not None:
-        out["security_group_id"] = data["SecurityGroupId"]
-    else:
-        out["security_group_id"] = ""
-    if data.get("AccessType") is not None:
-        import capo_s3outposts.types.endpoint_access_type
-
-        out["access_type"] = (
-            capo_s3outposts.types.endpoint_access_type.deserialize_json(
-                data["AccessType"]
-            )
-        )
-    if data.get("CustomerOwnedIpv4Pool") is not None:
-        out["customer_owned_ipv4_pool"] = data["CustomerOwnedIpv4Pool"]
-    return out

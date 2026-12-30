@@ -44,49 +44,6 @@ class ModelInvocationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelInvocationInput) -> dict:
-    out: dict = {}
-    if "trace_id" in value:
-        out["traceId"] = value["trace_id"]
-    if "text" in value:
-        out["text"] = value["text"]
-    if "type" in value:
-        import capo_bedrock_agent_runtime.types.prompt_type
-
-        out["type"] = capo_bedrock_agent_runtime.types.prompt_type.serialize_json(
-            value["type"]
-        )
-    if "override_lambda" in value:
-        out["overrideLambda"] = value["override_lambda"]
-    if "prompt_creation_mode" in value:
-        import capo_bedrock_agent_runtime.types.creation_mode
-
-        out["promptCreationMode"] = (
-            capo_bedrock_agent_runtime.types.creation_mode.serialize_json(
-                value["prompt_creation_mode"]
-            )
-        )
-    if "inference_configuration" in value:
-        import capo_bedrock_agent_runtime.types.inference_configuration
-
-        out["inferenceConfiguration"] = (
-            capo_bedrock_agent_runtime.types.inference_configuration.serialize_json(
-                value["inference_configuration"]
-            )
-        )
-    if "parser_mode" in value:
-        import capo_bedrock_agent_runtime.types.creation_mode
-
-        out["parserMode"] = (
-            capo_bedrock_agent_runtime.types.creation_mode.serialize_json(
-                value["parser_mode"]
-            )
-        )
-    if "foundation_model" in value:
-        out["foundationModel"] = value["foundation_model"]
-    return out
-
-
 def deserialize_json(data: dict) -> ModelInvocationInput:
     out: ModelInvocationInput = {}  # type: ignore[typeddict-item]
     if data.get("traceId") is not None:

@@ -17,12 +17,3 @@ class CancelSolNetworkOperationInput(TypedDict, closed=True):
 def serialize_json(value: CancelSolNetworkOperationInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CancelSolNetworkOperationInput:
-    out: CancelSolNetworkOperationInput = {}  # type: ignore[typeddict-item]
-    if data.get("nsLcmOpOccId") is not None:
-        out["ns_lcm_op_occ_id"] = data["nsLcmOpOccId"]
-    else:
-        out["ns_lcm_op_occ_id"] = ""
-    return out

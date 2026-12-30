@@ -23,29 +23,6 @@ class Baseline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Baseline) -> dict:
-    out: dict = {}
-    if "total_findings" in value:
-        out["totalFindings"] = value["total_findings"]
-    if "baseline_findings" in value:
-        import capo_guardduty.types.finding_type_classifications
-
-        out["baselineFindings"] = (
-            capo_guardduty.types.finding_type_classifications.serialize_json(
-                value["baseline_findings"]
-            )
-        )
-    if "anomalous_findings" in value:
-        import capo_guardduty.types.finding_type_classifications
-
-        out["anomalousFindings"] = (
-            capo_guardduty.types.finding_type_classifications.serialize_json(
-                value["anomalous_findings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Baseline:
     out: Baseline = {}  # type: ignore[typeddict-item]
     if data.get("totalFindings") is not None:

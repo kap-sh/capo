@@ -18,22 +18,6 @@ class DeleteTransitGatewayPolicyTableResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteTransitGatewayPolicyTableResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_policy_table" in value:
-        import capo_ec2.types.transit_gateway_policy_table
-
-        capo_ec2.types.transit_gateway_policy_table.serialize_ec2_query(
-            value["transit_gateway_policy_table"],
-            pairs,
-            f"{key_prefix}TransitGatewayPolicyTable",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteTransitGatewayPolicyTableResult:
     out: DeleteTransitGatewayPolicyTableResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_policy_table = el.find("transitGatewayPolicyTable")

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.availability_zone_ids_limit1
     import capo_auto_scaling.types.availability_zones_limit1
@@ -80,51 +78,3 @@ def serialize_query(
         capo_auto_scaling.types.retry_strategy.serialize_query(
             value["retry_strategy"], pairs, f"{key_prefix}RetryStrategy"
         )
-
-
-def deserialize_query(el: Element) -> LaunchInstancesRequest:
-    out: LaunchInstancesRequest = {}  # type: ignore[typeddict-item]
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_requested_capacity = el.find("RequestedCapacity")
-    if child_requested_capacity is not None:
-        out["requested_capacity"] = int(child_requested_capacity.text or "")
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_availability_zones = el.find("AvailabilityZones")
-    if child_availability_zones is not None:
-        import capo_auto_scaling.types.availability_zones_limit1
-
-        out["availability_zones"] = (
-            capo_auto_scaling.types.availability_zones_limit1.deserialize_query(
-                child_availability_zones
-            )
-        )
-    child_availability_zone_ids = el.find("AvailabilityZoneIds")
-    if child_availability_zone_ids is not None:
-        import capo_auto_scaling.types.availability_zone_ids_limit1
-
-        out["availability_zone_ids"] = (
-            capo_auto_scaling.types.availability_zone_ids_limit1.deserialize_query(
-                child_availability_zone_ids
-            )
-        )
-    child_subnet_ids = el.find("SubnetIds")
-    if child_subnet_ids is not None:
-        import capo_auto_scaling.types.subnet_ids_limit1
-
-        out["subnet_ids"] = capo_auto_scaling.types.subnet_ids_limit1.deserialize_query(
-            child_subnet_ids
-        )
-    child_retry_strategy = el.find("RetryStrategy")
-    if child_retry_strategy is not None:
-        import capo_auto_scaling.types.retry_strategy
-
-        out["retry_strategy"] = (
-            capo_auto_scaling.types.retry_strategy.deserialize_query(
-                child_retry_strategy
-            )
-        )
-    return out

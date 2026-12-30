@@ -18,17 +18,6 @@ class JobLogs(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobLogs) -> dict:
-    out: dict = {}
-    if "job_completion_report_uri" in value:
-        out["JobCompletionReportURI"] = value["job_completion_report_uri"]
-    if "job_success_log_uri" in value:
-        out["JobSuccessLogURI"] = value["job_success_log_uri"]
-    if "job_failure_log_uri" in value:
-        out["JobFailureLogURI"] = value["job_failure_log_uri"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> JobLogs:
     out: JobLogs = {}  # type: ignore[typeddict-item]
     if data.get("JobCompletionReportURI") is not None:
@@ -41,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> JobLogs:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: JobLogs) -> dict:
-    out: dict = {}
-    if "job_completion_report_uri" in value:
-        out["JobCompletionReportURI"] = value["job_completion_report_uri"]
-    if "job_success_log_uri" in value:
-        out["JobSuccessLogURI"] = value["job_success_log_uri"]
-    if "job_failure_log_uri" in value:
-        out["JobFailureLogURI"] = value["job_failure_log_uri"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> JobLogs:
     out: JobLogs = {}  # type: ignore[typeddict-item]
     if data.get("JobCompletionReportURI") is not None:

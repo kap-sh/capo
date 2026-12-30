@@ -59,67 +59,6 @@ class ChannelDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChannelDescription) -> dict:
-    out: dict = {}
-    out["ChannelName"] = value["channel_name"]
-    out["ChannelARN"] = value["channel_arn"]
-    out["ChannelId"] = value["channel_id"]
-    import capo_kinesis.types.channel_status
-
-    out["ChannelStatus"] = capo_kinesis.types.channel_status.serialize_aws_json_1_1(
-        value["channel_status"]
-    )
-    if "channel_status_reason" in value:
-        out["ChannelStatusReason"] = value["channel_status_reason"]
-    import capo_kinesis.types.timestamp
-
-    out["ChannelCreationTimestamp"] = (
-        capo_kinesis.types.timestamp.serialize_aws_json_1_1(
-            value["channel_creation_timestamp"]
-        )
-    )
-    out["ServiceExecutionRoleARN"] = value["service_execution_role_arn"]
-    import capo_kinesis.types.channel_stream_description_list
-
-    out["StreamConfigurationList"] = (
-        capo_kinesis.types.channel_stream_description_list.serialize_aws_json_1_1(
-            value["stream_configuration_list"]
-        )
-    )
-    if "s3_destination_configuration" in value:
-        import capo_kinesis.types.s3_destination_description
-
-        out["S3DestinationConfiguration"] = (
-            capo_kinesis.types.s3_destination_description.serialize_aws_json_1_1(
-                value["s3_destination_configuration"]
-            )
-        )
-    if "s3_tables_destination_configuration" in value:
-        import capo_kinesis.types.s3_tables_destination_description
-
-        out["S3TablesDestinationConfiguration"] = (
-            capo_kinesis.types.s3_tables_destination_description.serialize_aws_json_1_1(
-                value["s3_tables_destination_configuration"]
-            )
-        )
-    if "encryption_configuration" in value:
-        import capo_kinesis.types.channel_encryption_configuration
-
-        out["EncryptionConfiguration"] = (
-            capo_kinesis.types.channel_encryption_configuration.serialize_aws_json_1_1(
-                value["encryption_configuration"]
-            )
-        )
-    import capo_kinesis.types.channel_logging_configuration
-
-    out["LoggingConfiguration"] = (
-        capo_kinesis.types.channel_logging_configuration.serialize_aws_json_1_1(
-            value["logging_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ChannelDescription:
     out: ChannelDescription = {}  # type: ignore[typeddict-item]
     if data.get("ChannelName") is not None:

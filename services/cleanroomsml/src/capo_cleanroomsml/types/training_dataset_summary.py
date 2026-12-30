@@ -33,30 +33,6 @@ class TrainingDatasetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainingDatasetSummary) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    out["trainingDatasetArn"] = value["training_dataset_arn"]
-    out["name"] = value["name"]
-    import capo_cleanroomsml.types.training_dataset_status
-
-    out["status"] = capo_cleanroomsml.types.training_dataset_status.serialize_json(
-        value["status"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> TrainingDatasetSummary:
     out: TrainingDatasetSummary = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:

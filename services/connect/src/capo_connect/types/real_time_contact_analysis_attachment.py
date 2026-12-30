@@ -23,21 +23,6 @@ class RealTimeContactAnalysisAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeContactAnalysisAttachment) -> dict:
-    out: dict = {}
-    out["AttachmentName"] = value["attachment_name"]
-    if "content_type" in value:
-        out["ContentType"] = value["content_type"]
-    out["AttachmentId"] = value["attachment_id"]
-    if "status" in value:
-        import capo_connect.types.artifact_status
-
-        out["Status"] = capo_connect.types.artifact_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RealTimeContactAnalysisAttachment:
     out: RealTimeContactAnalysisAttachment = {}  # type: ignore[typeddict-item]
     if data.get("AttachmentName") is not None:

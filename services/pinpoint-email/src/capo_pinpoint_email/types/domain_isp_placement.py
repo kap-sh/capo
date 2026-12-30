@@ -24,37 +24,6 @@ class DomainIspPlacement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainIspPlacement) -> dict:
-    out: dict = {}
-    if "isp_name" in value:
-        out["IspName"] = value["isp_name"]
-    if "inbox_raw_count" in value:
-        out["InboxRawCount"] = value["inbox_raw_count"]
-    if "spam_raw_count" in value:
-        out["SpamRawCount"] = value["spam_raw_count"]
-    if "inbox_percentage" in value:
-        out["InboxPercentage"] = (
-            "NaN"
-            if value["inbox_percentage"] != value["inbox_percentage"]
-            else "Infinity"
-            if value["inbox_percentage"] == float("inf")
-            else "-Infinity"
-            if value["inbox_percentage"] == float("-inf")
-            else value["inbox_percentage"]
-        )
-    if "spam_percentage" in value:
-        out["SpamPercentage"] = (
-            "NaN"
-            if value["spam_percentage"] != value["spam_percentage"]
-            else "Infinity"
-            if value["spam_percentage"] == float("inf")
-            else "-Infinity"
-            if value["spam_percentage"] == float("-inf")
-            else value["spam_percentage"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DomainIspPlacement:
     out: DomainIspPlacement = {}  # type: ignore[typeddict-item]
     if data.get("IspName") is not None:

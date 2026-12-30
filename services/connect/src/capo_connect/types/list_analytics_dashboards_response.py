@@ -17,20 +17,6 @@ class ListAnalyticsDashboardsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAnalyticsDashboardsResponse) -> dict:
-    out: dict = {}
-    import capo_connect.types.analytics_dashboard_summary_list
-
-    out["DashboardSummaryList"] = (
-        capo_connect.types.analytics_dashboard_summary_list.serialize_json(
-            value["dashboard_summary_list"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAnalyticsDashboardsResponse:
     out: ListAnalyticsDashboardsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DashboardSummaryList") is not None:

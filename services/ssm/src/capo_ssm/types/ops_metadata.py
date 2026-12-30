@@ -27,29 +27,6 @@ class OpsMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpsMetadata) -> dict:
-    out: dict = {}
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "ops_metadata_arn" in value:
-        out["OpsMetadataArn"] = value["ops_metadata_arn"]
-    if "last_modified_date" in value:
-        import capo_ssm.types.date_time
-
-        out["LastModifiedDate"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["last_modified_date"]
-        )
-    if "last_modified_user" in value:
-        out["LastModifiedUser"] = value["last_modified_user"]
-    if "creation_date" in value:
-        import capo_ssm.types.date_time
-
-        out["CreationDate"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["creation_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OpsMetadata:
     out: OpsMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:

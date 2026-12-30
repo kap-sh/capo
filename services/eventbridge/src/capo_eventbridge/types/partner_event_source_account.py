@@ -22,31 +22,6 @@ class PartnerEventSourceAccount(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartnerEventSourceAccount) -> dict:
-    out: dict = {}
-    if "account" in value:
-        out["Account"] = value["account"]
-    if "creation_time" in value:
-        import capo_eventbridge.types.timestamp
-
-        out["CreationTime"] = capo_eventbridge.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "expiration_time" in value:
-        import capo_eventbridge.types.timestamp
-
-        out["ExpirationTime"] = capo_eventbridge.types.timestamp.serialize_aws_json_1_1(
-            value["expiration_time"]
-        )
-    if "state" in value:
-        import capo_eventbridge.types.event_source_state
-
-        out["State"] = capo_eventbridge.types.event_source_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PartnerEventSourceAccount:
     out: PartnerEventSourceAccount = {}  # type: ignore[typeddict-item]
     if data.get("Account") is not None:

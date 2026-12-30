@@ -22,23 +22,6 @@ class PutPremiumRepositoryCatalogDataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPremiumRepositoryCatalogDataResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "catalog_data" in value:
-        import capo_ecr_public.types.repository_catalog_data
-
-        out["catalogData"] = (
-            capo_ecr_public.types.repository_catalog_data.serialize_aws_json_1_1(
-                value["catalog_data"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutPremiumRepositoryCatalogDataResponse:
     out: PutPremiumRepositoryCatalogDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

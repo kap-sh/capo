@@ -25,19 +25,6 @@ class CreateTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTaskResponse) -> dict:
-    out: dict = {}
-    out["taskName"] = value["task_name"]
-    out["taskArn"] = value["task_arn"]
-    out["version"] = value["version"]
-    import capo_iotsitewise.types.resource_status
-
-    out["status"] = capo_iotsitewise.types.resource_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTaskResponse:
     out: CreateTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskName") is not None:

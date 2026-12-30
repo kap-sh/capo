@@ -20,16 +20,3 @@ def serialize_json(value: RouterNetworkInterfaceTypeList) -> list:
             capo_mediaconnect.types.router_network_interface_type.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> RouterNetworkInterfaceTypeList:
-    import capo_mediaconnect.types.router_network_interface_type
-
-    out: RouterNetworkInterfaceTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_mediaconnect.types.router_network_interface_type.deserialize_json(item)
-        )
-    return out

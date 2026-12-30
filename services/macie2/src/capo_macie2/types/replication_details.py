@@ -21,21 +21,6 @@ class ReplicationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationDetails) -> dict:
-    out: dict = {}
-    if "replicated" in value:
-        out["replicated"] = value["replicated"]
-    if "replicated_externally" in value:
-        out["replicatedExternally"] = value["replicated_externally"]
-    if "replication_accounts" in value:
-        import capo_macie2.types.__list_of__string
-
-        out["replicationAccounts"] = capo_macie2.types.__list_of__string.serialize_json(
-            value["replication_accounts"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReplicationDetails:
     out: ReplicationDetails = {}  # type: ignore[typeddict-item]
     if data.get("replicated") is not None:

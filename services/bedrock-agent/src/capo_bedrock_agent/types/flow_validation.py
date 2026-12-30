@@ -27,31 +27,6 @@ class FlowValidation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowValidation) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    import capo_bedrock_agent.types.flow_validation_severity
-
-    out["severity"] = capo_bedrock_agent.types.flow_validation_severity.serialize_json(
-        value["severity"]
-    )
-    if "details" in value:
-        import capo_bedrock_agent.types.flow_validation_details
-
-        out["details"] = (
-            capo_bedrock_agent.types.flow_validation_details.serialize_json(
-                value["details"]
-            )
-        )
-    if "type" in value:
-        import capo_bedrock_agent.types.flow_validation_type
-
-        out["type"] = capo_bedrock_agent.types.flow_validation_type.serialize_json(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FlowValidation:
     out: FlowValidation = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

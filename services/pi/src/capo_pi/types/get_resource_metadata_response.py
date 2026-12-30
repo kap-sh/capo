@@ -17,19 +17,6 @@ class GetResourceMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResourceMetadataResponse) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    if "features" in value:
-        import capo_pi.types.feature_metadata_map
-
-        out["Features"] = capo_pi.types.feature_metadata_map.serialize_aws_json_1_1(
-            value["features"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetResourceMetadataResponse:
     out: GetResourceMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetResourceMetadataResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetResourceMetadataResponse) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    if "features" in value:
-        import capo_pi.types.feature_metadata_map
-
-        out["Features"] = capo_pi.types.feature_metadata_map.serialize_cbor(
-            value["features"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetResourceMetadataResponse:
     out: GetResourceMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:

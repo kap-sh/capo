@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_comprehend.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_comprehend.types.client_request_token_string
     import capo_comprehend.types.comprehend_arn_name
@@ -116,83 +114,6 @@ def serialize_aws_json_1_1(value: CreateDocumentClassifierRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateDocumentClassifierRequest:
-    out: CreateDocumentClassifierRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentClassifierName") is not None:
-        out["document_classifier_name"] = data["DocumentClassifierName"]
-    else:
-        out["document_classifier_name"] = ""
-    if data.get("VersionName") is not None:
-        out["version_name"] = data["VersionName"]
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    else:
-        out["data_access_role_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_comprehend.types.tag_list
-
-        out["tags"] = capo_comprehend.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("InputDataConfig") is not None:
-        import capo_comprehend.types.document_classifier_input_data_config
-
-        out["input_data_config"] = (
-            capo_comprehend.types.document_classifier_input_data_config.deserialize_aws_json_1_1(
-                data["InputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateDocumentClassifierRequest.input_data_config required"
-        )
-    if data.get("OutputDataConfig") is not None:
-        import capo_comprehend.types.document_classifier_output_data_config
-
-        out["output_data_config"] = (
-            capo_comprehend.types.document_classifier_output_data_config.deserialize_aws_json_1_1(
-                data["OutputDataConfig"]
-            )
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("LanguageCode") is not None:
-        import capo_comprehend.types.language_code
-
-        out["language_code"] = (
-            capo_comprehend.types.language_code.deserialize_aws_json_1_1(
-                data["LanguageCode"]
-            )
-        )
-    else:
-        import typing
-
-        out["language_code"] = typing.cast(
-            "capo_comprehend.types.language_code.LanguageCode", ""
-        )
-    if data.get("VolumeKmsKeyId") is not None:
-        out["volume_kms_key_id"] = data["VolumeKmsKeyId"]
-    if data.get("VpcConfig") is not None:
-        import capo_comprehend.types.vpc_config
-
-        out["vpc_config"] = capo_comprehend.types.vpc_config.deserialize_aws_json_1_1(
-            data["VpcConfig"]
-        )
-    if data.get("Mode") is not None:
-        import capo_comprehend.types.document_classifier_mode
-
-        out["mode"] = (
-            capo_comprehend.types.document_classifier_mode.deserialize_aws_json_1_1(
-                data["Mode"]
-            )
-        )
-    if data.get("ModelKmsKeyId") is not None:
-        out["model_kms_key_id"] = data["ModelKmsKeyId"]
-    if data.get("ModelPolicy") is not None:
-        out["model_policy"] = data["ModelPolicy"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateDocumentClassifierRequest) -> dict:
     out: dict = {}
@@ -244,75 +165,4 @@ def serialize_cbor(value: CreateDocumentClassifierRequest) -> dict:
         out["ModelKmsKeyId"] = value["model_kms_key_id"]
     if "model_policy" in value:
         out["ModelPolicy"] = value["model_policy"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateDocumentClassifierRequest:
-    out: CreateDocumentClassifierRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentClassifierName") is not None:
-        out["document_classifier_name"] = data["DocumentClassifierName"]
-    else:
-        out["document_classifier_name"] = ""
-    if data.get("VersionName") is not None:
-        out["version_name"] = data["VersionName"]
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    else:
-        out["data_access_role_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_comprehend.types.tag_list
-
-        out["tags"] = capo_comprehend.types.tag_list.deserialize_cbor(data["Tags"])
-    if data.get("InputDataConfig") is not None:
-        import capo_comprehend.types.document_classifier_input_data_config
-
-        out["input_data_config"] = (
-            capo_comprehend.types.document_classifier_input_data_config.deserialize_cbor(
-                data["InputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateDocumentClassifierRequest.input_data_config required"
-        )
-    if data.get("OutputDataConfig") is not None:
-        import capo_comprehend.types.document_classifier_output_data_config
-
-        out["output_data_config"] = (
-            capo_comprehend.types.document_classifier_output_data_config.deserialize_cbor(
-                data["OutputDataConfig"]
-            )
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("LanguageCode") is not None:
-        import capo_comprehend.types.language_code
-
-        out["language_code"] = capo_comprehend.types.language_code.deserialize_cbor(
-            data["LanguageCode"]
-        )
-    else:
-        import typing
-
-        out["language_code"] = typing.cast(
-            "capo_comprehend.types.language_code.LanguageCode", ""
-        )
-    if data.get("VolumeKmsKeyId") is not None:
-        out["volume_kms_key_id"] = data["VolumeKmsKeyId"]
-    if data.get("VpcConfig") is not None:
-        import capo_comprehend.types.vpc_config
-
-        out["vpc_config"] = capo_comprehend.types.vpc_config.deserialize_cbor(
-            data["VpcConfig"]
-        )
-    if data.get("Mode") is not None:
-        import capo_comprehend.types.document_classifier_mode
-
-        out["mode"] = capo_comprehend.types.document_classifier_mode.deserialize_cbor(
-            data["Mode"]
-        )
-    if data.get("ModelKmsKeyId") is not None:
-        out["model_kms_key_id"] = data["ModelKmsKeyId"]
-    if data.get("ModelPolicy") is not None:
-        out["model_policy"] = data["ModelPolicy"]
     return out

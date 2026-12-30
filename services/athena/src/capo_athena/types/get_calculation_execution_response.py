@@ -36,37 +36,6 @@ class GetCalculationExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCalculationExecutionResponse) -> dict:
-    out: dict = {}
-    if "calculation_execution_id" in value:
-        out["CalculationExecutionId"] = value["calculation_execution_id"]
-    if "session_id" in value:
-        out["SessionId"] = value["session_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "working_directory" in value:
-        out["WorkingDirectory"] = value["working_directory"]
-    if "status" in value:
-        import capo_athena.types.calculation_status
-
-        out["Status"] = capo_athena.types.calculation_status.serialize_json(
-            value["status"]
-        )
-    if "statistics" in value:
-        import capo_athena.types.calculation_statistics
-
-        out["Statistics"] = capo_athena.types.calculation_statistics.serialize_json(
-            value["statistics"]
-        )
-    if "result" in value:
-        import capo_athena.types.calculation_result
-
-        out["Result"] = capo_athena.types.calculation_result.serialize_json(
-            value["result"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCalculationExecutionResponse:
     out: GetCalculationExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CalculationExecutionId") is not None:

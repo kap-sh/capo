@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: GetRepositoryPolicyRequest) -> dict:
         out["registryId"] = value["registry_id"]
     out["repositoryName"] = value["repository_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRepositoryPolicyRequest:
-    out: GetRepositoryPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    return out

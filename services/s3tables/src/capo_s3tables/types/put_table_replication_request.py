@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3tables.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_s3tables.types.table_arn
     import capo_s3tables.types.table_replication_configuration
@@ -30,25 +28,4 @@ def serialize_json(value: PutTableReplicationRequest) -> dict:
             value["configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> PutTableReplicationRequest:
-    out: PutTableReplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tableArn") is not None:
-        out["table_arn"] = data["tableArn"]
-    else:
-        out["table_arn"] = ""
-    if data.get("versionToken") is not None:
-        out["version_token"] = data["versionToken"]
-    if data.get("configuration") is not None:
-        import capo_s3tables.types.table_replication_configuration
-
-        out["configuration"] = (
-            capo_s3tables.types.table_replication_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    else:
-        raise DeserializationError("PutTableReplicationRequest.configuration required")
     return out

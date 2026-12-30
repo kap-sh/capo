@@ -43,50 +43,6 @@ class PrefetchSchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrefetchSchedule) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    if "consumption" in value:
-        import capo_mediatailor.types.prefetch_consumption
-
-        out["Consumption"] = capo_mediatailor.types.prefetch_consumption.serialize_json(
-            value["consumption"]
-        )
-    out["Name"] = value["name"]
-    out["PlaybackConfigurationName"] = value["playback_configuration_name"]
-    if "retrieval" in value:
-        import capo_mediatailor.types.prefetch_retrieval
-
-        out["Retrieval"] = capo_mediatailor.types.prefetch_retrieval.serialize_json(
-            value["retrieval"]
-        )
-    if "schedule_type" in value:
-        import capo_mediatailor.types.prefetch_schedule_type
-
-        out["ScheduleType"] = (
-            capo_mediatailor.types.prefetch_schedule_type.serialize_json(
-                value["schedule_type"]
-            )
-        )
-    if "recurring_prefetch_configuration" in value:
-        import capo_mediatailor.types.recurring_prefetch_configuration
-
-        out["RecurringPrefetchConfiguration"] = (
-            capo_mediatailor.types.recurring_prefetch_configuration.serialize_json(
-                value["recurring_prefetch_configuration"]
-            )
-        )
-    if "stream_id" in value:
-        out["StreamId"] = value["stream_id"]
-    if "tags" in value:
-        import capo_mediatailor.types.__map_of__string
-
-        out["tags"] = capo_mediatailor.types.__map_of__string.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PrefetchSchedule:
     out: PrefetchSchedule = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

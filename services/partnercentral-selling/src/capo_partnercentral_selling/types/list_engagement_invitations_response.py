@@ -18,21 +18,6 @@ class ListEngagementInvitationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEngagementInvitationsResponse) -> dict:
-    out: dict = {}
-    if "engagement_invitation_summaries" in value:
-        import capo_partnercentral_selling.types.engagement_invitation_summaries
-
-        out["EngagementInvitationSummaries"] = (
-            capo_partnercentral_selling.types.engagement_invitation_summaries.serialize_aws_json_1_0(
-                value["engagement_invitation_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListEngagementInvitationsResponse:
     out: ListEngagementInvitationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EngagementInvitationSummaries") is not None:

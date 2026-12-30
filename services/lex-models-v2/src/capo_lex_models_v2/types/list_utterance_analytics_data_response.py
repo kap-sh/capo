@@ -22,23 +22,6 @@ class ListUtteranceAnalyticsDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListUtteranceAnalyticsDataResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "utterances" in value:
-        import capo_lex_models_v2.types.utterance_specifications
-
-        out["utterances"] = (
-            capo_lex_models_v2.types.utterance_specifications.serialize_json(
-                value["utterances"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListUtteranceAnalyticsDataResponse:
     out: ListUtteranceAnalyticsDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

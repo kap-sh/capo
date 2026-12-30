@@ -9,15 +9,6 @@ QueryExecutionList: TypeAlias = list["capo_athena.types.query_execution.QueryExe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryExecutionList) -> list:
-    import capo_athena.types.query_execution
-
-    out: list = []
-    for item in value:
-        out.append(capo_athena.types.query_execution.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> QueryExecutionList:
     import capo_athena.types.query_execution
 

@@ -34,32 +34,6 @@ class RateCardItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RateCardItem) -> dict:
-    out: dict = {}
-    out["dimensionKey"] = value["dimension_key"]
-    out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "dimension_labels" in value:
-        import capo_marketplace_discovery.types.dimension_label_list
-
-        out["dimensionLabels"] = (
-            capo_marketplace_discovery.types.dimension_label_list.serialize_json(
-                value["dimension_labels"]
-            )
-        )
-    out["unit"] = value["unit"]
-    out["price"] = value["price"]
-    import capo_marketplace_discovery.types.regional_price_list
-
-    out["regionalPrices"] = (
-        capo_marketplace_discovery.types.regional_price_list.serialize_json(
-            value.get("regional_prices", [])
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RateCardItem:
     out: RateCardItem = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:

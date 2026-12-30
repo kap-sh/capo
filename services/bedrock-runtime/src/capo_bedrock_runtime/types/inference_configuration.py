@@ -55,22 +55,3 @@ def serialize_json(value: InferenceConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> InferenceConfiguration:
-    out: InferenceConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("maxTokens") is not None:
-        out["max_tokens"] = data["maxTokens"]
-    if data.get("temperature") is not None:
-        out["temperature"] = float(data["temperature"])
-    if data.get("topP") is not None:
-        out["top_p"] = float(data["topP"])
-    if data.get("stopSequences") is not None:
-        import capo_bedrock_runtime.types.non_empty_string_list
-
-        out["stop_sequences"] = (
-            capo_bedrock_runtime.types.non_empty_string_list.deserialize_json(
-                data["stopSequences"]
-            )
-        )
-    return out

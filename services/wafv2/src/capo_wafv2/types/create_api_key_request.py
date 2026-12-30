@@ -28,26 +28,3 @@ def serialize_aws_json_1_1(value: CreateAPIKeyRequest) -> dict:
         value["token_domains"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateAPIKeyRequest:
-    out: CreateAPIKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_wafv2.types.scope.Scope", "")
-    if data.get("TokenDomains") is not None:
-        import capo_wafv2.types.api_key_token_domains
-
-        out["token_domains"] = (
-            capo_wafv2.types.api_key_token_domains.deserialize_aws_json_1_1(
-                data["TokenDomains"]
-            )
-        )
-    else:
-        out["token_domains"] = []
-    return out

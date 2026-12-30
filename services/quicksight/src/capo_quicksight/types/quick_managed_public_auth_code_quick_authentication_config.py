@@ -19,17 +19,6 @@ class QuickManagedPublicAuthCodeQuickAuthenticationConfig(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickManagedPublicAuthCodeQuickAuthenticationConfig) -> dict:
-    out: dict = {}
-    import capo_quicksight.types.redirect_uri_list
-
-    out["RedirectUris"] = capo_quicksight.types.redirect_uri_list.serialize_json(
-        value["redirect_uris"]
-    )
-    out["ClientId"] = value["client_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> QuickManagedPublicAuthCodeQuickAuthenticationConfig:
     out: QuickManagedPublicAuthCodeQuickAuthenticationConfig = {}  # type: ignore[typeddict-item]
     if data.get("RedirectUris") is not None:

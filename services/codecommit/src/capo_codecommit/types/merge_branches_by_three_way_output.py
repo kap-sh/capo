@@ -16,15 +16,6 @@ class MergeBranchesByThreeWayOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MergeBranchesByThreeWayOutput) -> dict:
-    out: dict = {}
-    if "commit_id" in value:
-        out["commitId"] = value["commit_id"]
-    if "tree_id" in value:
-        out["treeId"] = value["tree_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MergeBranchesByThreeWayOutput:
     out: MergeBranchesByThreeWayOutput = {}  # type: ignore[typeddict-item]
     if data.get("commitId") is not None:

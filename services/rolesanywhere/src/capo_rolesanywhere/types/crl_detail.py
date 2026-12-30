@@ -42,45 +42,6 @@ class CrlDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrlDetail) -> dict:
-    out: dict = {}
-    if "crl_id" in value:
-        out["crlId"] = value["crl_id"]
-    if "crl_arn" in value:
-        out["crlArn"] = value["crl_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "enabled" in value:
-        out["enabled"] = value["enabled"]
-    if "crl_data" in value:
-        import capo_rolesanywhere.types._prelude.blob
-
-        out["crlData"] = capo_rolesanywhere.types._prelude.blob.serialize_json(
-            value["crl_data"]
-        )
-    if "trust_anchor_arn" in value:
-        out["trustAnchorArn"] = value["trust_anchor_arn"]
-    if "created_at" in value:
-        import capo_rolesanywhere._protocol.serialize
-
-        out["createdAt"] = capo_rolesanywhere._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_rolesanywhere._protocol.serialize
-
-        out["updatedAt"] = capo_rolesanywhere._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    if "alias_name" in value:
-        out["aliasName"] = value["alias_name"]
-    if "alias_arn" in value:
-        out["aliasArn"] = value["alias_arn"]
-    if "previous_alias_name" in value:
-        out["previousAliasName"] = value["previous_alias_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> CrlDetail:
     out: CrlDetail = {}  # type: ignore[typeddict-item]
     if data.get("crlId") is not None:

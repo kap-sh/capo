@@ -46,35 +46,6 @@ def serialize_json(value: UpdateBlueprintRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateBlueprintRequest:
-    out: UpdateBlueprintRequest = {}  # type: ignore[typeddict-item]
-    if data.get("blueprintArn") is not None:
-        out["blueprint_arn"] = data["blueprintArn"]
-    else:
-        out["blueprint_arn"] = ""
-    if data.get("schema") is not None:
-        out["schema"] = data["schema"]
-    else:
-        out["schema"] = ""
-    if data.get("blueprintStage") is not None:
-        import capo_bedrock_data_automation.types.blueprint_stage
-
-        out["blueprint_stage"] = (
-            capo_bedrock_data_automation.types.blueprint_stage.deserialize_json(
-                data["blueprintStage"]
-            )
-        )
-    if data.get("encryptionConfiguration") is not None:
-        import capo_bedrock_data_automation.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_bedrock_data_automation.types.encryption_configuration.deserialize_json(
-                data["encryptionConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateBlueprintRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "schema" in value:

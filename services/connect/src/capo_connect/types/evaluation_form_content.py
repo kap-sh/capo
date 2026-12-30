@@ -61,64 +61,6 @@ class EvaluationFormContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormContent) -> dict:
-    out: dict = {}
-    out["EvaluationFormVersion"] = value.get("evaluation_form_version", 0)
-    out["EvaluationFormId"] = value["evaluation_form_id"]
-    out["EvaluationFormArn"] = value["evaluation_form_arn"]
-    out["Title"] = value["title"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_connect.types.evaluation_form_items_list
-
-    out["Items"] = capo_connect.types.evaluation_form_items_list.serialize_json(
-        value["items"]
-    )
-    if "scoring_strategy" in value:
-        import capo_connect.types.evaluation_form_scoring_strategy
-
-        out["ScoringStrategy"] = (
-            capo_connect.types.evaluation_form_scoring_strategy.serialize_json(
-                value["scoring_strategy"]
-            )
-        )
-    if "auto_evaluation_configuration" in value:
-        import capo_connect.types.evaluation_form_auto_evaluation_configuration
-
-        out["AutoEvaluationConfiguration"] = (
-            capo_connect.types.evaluation_form_auto_evaluation_configuration.serialize_json(
-                value["auto_evaluation_configuration"]
-            )
-        )
-    if "target_configuration" in value:
-        import capo_connect.types.evaluation_form_target_configuration
-
-        out["TargetConfiguration"] = (
-            capo_connect.types.evaluation_form_target_configuration.serialize_json(
-                value["target_configuration"]
-            )
-        )
-    if "language_configuration" in value:
-        import capo_connect.types.evaluation_form_language_configuration
-
-        out["LanguageConfiguration"] = (
-            capo_connect.types.evaluation_form_language_configuration.serialize_json(
-                value["language_configuration"]
-            )
-        )
-    if "review_configuration" in value:
-        import capo_connect.types.evaluation_review_configuration
-
-        out["ReviewConfiguration"] = (
-            capo_connect.types.evaluation_review_configuration.serialize_json(
-                value["review_configuration"]
-            )
-        )
-    if "ai_version" in value:
-        out["AIVersion"] = value["ai_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationFormContent:
     out: EvaluationFormContent = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationFormVersion") is not None:

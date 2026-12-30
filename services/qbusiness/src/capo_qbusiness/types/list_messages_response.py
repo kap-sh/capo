@@ -17,19 +17,6 @@ class ListMessagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMessagesResponse) -> dict:
-    out: dict = {}
-    if "messages" in value:
-        import capo_qbusiness.types.messages
-
-        out["messages"] = capo_qbusiness.types.messages.serialize_json(
-            value["messages"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListMessagesResponse:
     out: ListMessagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:

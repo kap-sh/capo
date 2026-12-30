@@ -13,12 +13,3 @@ def serialize_aws_json_1_0(value: UpdateSchedulerRequest) -> dict:
     out: dict = {}
     out["version"] = value["version"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateSchedulerRequest:
-    out: UpdateSchedulerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    else:
-        out["version"] = ""
-    return out

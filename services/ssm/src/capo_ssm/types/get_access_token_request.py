@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetAccessTokenRequest) -> dict:
     out: dict = {}
     out["AccessRequestId"] = value["access_request_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetAccessTokenRequest:
-    out: GetAccessTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccessRequestId") is not None:
-        out["access_request_id"] = data["AccessRequestId"]
-    else:
-        out["access_request_id"] = ""
-    return out

@@ -31,41 +31,6 @@ class VpcInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcInterface) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "network_interface_ids" in value:
-        import capo_mediaconnect.types.__list_of_string
-
-        out["networkInterfaceIds"] = (
-            capo_mediaconnect.types.__list_of_string.serialize_json(
-                value["network_interface_ids"]
-            )
-        )
-    if "network_interface_type" in value:
-        import capo_mediaconnect.types.network_interface_type
-
-        out["networkInterfaceType"] = (
-            capo_mediaconnect.types.network_interface_type.serialize_json(
-                value["network_interface_type"]
-            )
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "security_group_ids" in value:
-        import capo_mediaconnect.types.__list_of_string
-
-        out["securityGroupIds"] = (
-            capo_mediaconnect.types.__list_of_string.serialize_json(
-                value["security_group_ids"]
-            )
-        )
-    if "subnet_id" in value:
-        out["subnetId"] = value["subnet_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> VpcInterface:
     out: VpcInterface = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

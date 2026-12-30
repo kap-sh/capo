@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
 
@@ -35,31 +34,6 @@ ReflectionConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReflectionConfiguration) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ReflectionConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "customReflectionConfiguration" in value:
-        import capo_bedrock_agentcore_control.types.custom_reflection_configuration
-
-        return {
-            "customReflectionConfiguration": capo_bedrock_agentcore_control.types.custom_reflection_configuration.serialize_json(
-                value["customReflectionConfiguration"]
-            )
-        }
-    elif "episodicReflectionConfiguration" in value:
-        import capo_bedrock_agentcore_control.types.episodic_reflection_configuration
-
-        return {
-            "episodicReflectionConfiguration": capo_bedrock_agentcore_control.types.episodic_reflection_configuration.serialize_json(
-                value["episodicReflectionConfiguration"]
-            )
-        }
-    else:
-        raise SerializationError("ReflectionConfiguration: no variant present")
-
-
 def deserialize_json(data: dict) -> ReflectionConfiguration:
     if data.get("customReflectionConfiguration") is not None:
         import capo_bedrock_agentcore_control.types.custom_reflection_configuration

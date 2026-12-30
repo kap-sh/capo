@@ -33,24 +33,3 @@ def serialize_json(value: DisassociateSourceServersRequest) -> dict:
     if "account_id" in value:
         out["accountID"] = value["account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateSourceServersRequest:
-    out: DisassociateSourceServersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationID") is not None:
-        out["application_id"] = data["applicationID"]
-    else:
-        out["application_id"] = ""
-    if data.get("sourceServerIDs") is not None:
-        import capo_mgn.types.disassociate_source_servers_request_source_server_i_ds
-
-        out["source_server_i_ds"] = (
-            capo_mgn.types.disassociate_source_servers_request_source_server_i_ds.deserialize_json(
-                data["sourceServerIDs"]
-            )
-        )
-    else:
-        out["source_server_i_ds"] = []
-    if data.get("accountID") is not None:
-        out["account_id"] = data["accountID"]
-    return out

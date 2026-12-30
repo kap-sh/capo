@@ -20,19 +20,6 @@ class BucketCountByEffectivePermission(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BucketCountByEffectivePermission) -> dict:
-    out: dict = {}
-    if "publicly_accessible" in value:
-        out["publiclyAccessible"] = value["publicly_accessible"]
-    if "publicly_readable" in value:
-        out["publiclyReadable"] = value["publicly_readable"]
-    if "publicly_writable" in value:
-        out["publiclyWritable"] = value["publicly_writable"]
-    if "unknown" in value:
-        out["unknown"] = value["unknown"]
-    return out
-
-
 def deserialize_json(data: dict) -> BucketCountByEffectivePermission:
     out: BucketCountByEffectivePermission = {}  # type: ignore[typeddict-item]
     if data.get("publiclyAccessible") is not None:

@@ -29,18 +29,3 @@ def serialize_aws_json_1_1(value: DeleteProjectPolicyRequest) -> dict:
     if "policy_revision_id" in value:
         out["PolicyRevisionId"] = value["policy_revision_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteProjectPolicyRequest:
-    out: DeleteProjectPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProjectArn") is not None:
-        out["project_arn"] = data["ProjectArn"]
-    else:
-        out["project_arn"] = ""
-    if data.get("PolicyName") is not None:
-        out["policy_name"] = data["PolicyName"]
-    else:
-        out["policy_name"] = ""
-    if data.get("PolicyRevisionId") is not None:
-        out["policy_revision_id"] = data["PolicyRevisionId"]
-    return out

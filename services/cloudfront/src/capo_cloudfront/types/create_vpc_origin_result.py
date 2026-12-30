@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.string
@@ -21,16 +21,6 @@ class CreateVpcOriginResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateVpcOriginResult, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "vpc_origin" in value:
-        import capo_cloudfront.types.vpc_origin
-
-        capo_cloudfront.types.vpc_origin.serialize_xml(
-            value["vpc_origin"], el, "VpcOrigin"
-        )
-
-
 def deserialize_xml(el: Element) -> CreateVpcOriginResult:
     out: CreateVpcOriginResult = {}  # type: ignore[typeddict-item]
     child_vpc_origin = el.find("VpcOrigin")

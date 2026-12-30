@@ -19,16 +19,6 @@ class GetInstanceUefiDataResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetInstanceUefiDataResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-    if "uefi_data" in value:
-        pairs.append((f"{key_prefix}UefiData", str(value["uefi_data"])))
-
-
 def deserialize_ec2_query(el: Element) -> GetInstanceUefiDataResult:
     out: GetInstanceUefiDataResult = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")

@@ -16,19 +16,6 @@ class DescribeConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "configurations" in value:
-        import capo_application_discovery_service.types.describe_configurations_attributes
-
-        out["configurations"] = (
-            capo_application_discovery_service.types.describe_configurations_attributes.serialize_aws_json_1_1(
-                value["configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeConfigurationsResponse:
     out: DescribeConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("configurations") is not None:

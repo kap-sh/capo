@@ -17,21 +17,6 @@ class DescribeFindingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFindingsResponse) -> dict:
-    out: dict = {}
-    import capo_inspector.types.finding_list
-
-    out["findings"] = capo_inspector.types.finding_list.serialize_aws_json_1_1(
-        value["findings"]
-    )
-    import capo_inspector.types.failed_items
-
-    out["failedItems"] = capo_inspector.types.failed_items.serialize_aws_json_1_1(
-        value["failed_items"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeFindingsResponse:
     out: DescribeFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:

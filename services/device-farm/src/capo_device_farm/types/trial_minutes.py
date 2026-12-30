@@ -16,31 +16,6 @@ class TrialMinutes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrialMinutes) -> dict:
-    out: dict = {}
-    if "total" in value:
-        out["total"] = (
-            "NaN"
-            if value["total"] != value["total"]
-            else "Infinity"
-            if value["total"] == float("inf")
-            else "-Infinity"
-            if value["total"] == float("-inf")
-            else value["total"]
-        )
-    if "remaining" in value:
-        out["remaining"] = (
-            "NaN"
-            if value["remaining"] != value["remaining"]
-            else "Infinity"
-            if value["remaining"] == float("inf")
-            else "-Infinity"
-            if value["remaining"] == float("-inf")
-            else value["remaining"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrialMinutes:
     out: TrialMinutes = {}  # type: ignore[typeddict-item]
     if data.get("total") is not None:

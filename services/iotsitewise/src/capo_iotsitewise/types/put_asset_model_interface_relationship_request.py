@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iotsitewise.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iotsitewise.types.client_token
     import capo_iotsitewise.types.custom_id
@@ -35,31 +33,4 @@ def serialize_json(value: PutAssetModelInterfaceRelationshipRequest) -> dict:
     )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> PutAssetModelInterfaceRelationshipRequest:
-    out: PutAssetModelInterfaceRelationshipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assetModelId") is not None:
-        out["asset_model_id"] = data["assetModelId"]
-    else:
-        out["asset_model_id"] = ""
-    if data.get("interfaceAssetModelId") is not None:
-        out["interface_asset_model_id"] = data["interfaceAssetModelId"]
-    else:
-        out["interface_asset_model_id"] = ""
-    if data.get("propertyMappingConfiguration") is not None:
-        import capo_iotsitewise.types.property_mapping_configuration
-
-        out["property_mapping_configuration"] = (
-            capo_iotsitewise.types.property_mapping_configuration.deserialize_json(
-                data["propertyMappingConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutAssetModelInterfaceRelationshipRequest.property_mapping_configuration required"
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

@@ -20,16 +20,3 @@ def serialize_json(value: BatchUpdateCaseIdentifierList) -> list:
             capo_connectcases.types.batch_update_case_identifier.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> BatchUpdateCaseIdentifierList:
-    import capo_connectcases.types.batch_update_case_identifier
-
-    out: BatchUpdateCaseIdentifierList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connectcases.types.batch_update_case_identifier.deserialize_json(item)
-        )
-    return out

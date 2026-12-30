@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.async_operation
@@ -16,18 +16,6 @@ class DescribeMultiRegionAccessPointOperationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: DescribeMultiRegionAccessPointOperationResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "async_operation" in value:
-        import capo_s3_control.types.async_operation
-
-        capo_s3_control.types.async_operation.serialize_xml(
-            value["async_operation"], el, "AsyncOperation"
-        )
-
-
 def deserialize_xml(el: Element) -> DescribeMultiRegionAccessPointOperationResult:
     out: DescribeMultiRegionAccessPointOperationResult = {}  # type: ignore[typeddict-item]
     child_async_operation = el.find("AsyncOperation")

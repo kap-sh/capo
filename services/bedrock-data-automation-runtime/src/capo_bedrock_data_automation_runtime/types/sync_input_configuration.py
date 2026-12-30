@@ -29,18 +29,3 @@ def serialize_aws_json_1_1(value: SyncInputConfiguration) -> dict:
     if "s3_uri" in value:
         out["s3Uri"] = value["s3_uri"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SyncInputConfiguration:
-    out: SyncInputConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("bytes") is not None:
-        import capo_bedrock_data_automation_runtime.types._prelude.blob
-
-        out["bytes"] = (
-            capo_bedrock_data_automation_runtime.types._prelude.blob.deserialize_aws_json_1_1(
-                data["bytes"]
-            )
-        )
-    if data.get("s3Uri") is not None:
-        out["s3_uri"] = data["s3Uri"]
-    return out

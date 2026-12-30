@@ -48,65 +48,6 @@ class WorkspaceBundle(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspaceBundle) -> dict:
-    out: dict = {}
-    if "bundle_id" in value:
-        out["BundleId"] = value["bundle_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "image_id" in value:
-        out["ImageId"] = value["image_id"]
-    if "root_storage" in value:
-        import capo_workspaces.types.root_storage
-
-        out["RootStorage"] = capo_workspaces.types.root_storage.serialize_aws_json_1_1(
-            value["root_storage"]
-        )
-    if "user_storage" in value:
-        import capo_workspaces.types.user_storage
-
-        out["UserStorage"] = capo_workspaces.types.user_storage.serialize_aws_json_1_1(
-            value["user_storage"]
-        )
-    if "compute_type" in value:
-        import capo_workspaces.types.compute_type
-
-        out["ComputeType"] = capo_workspaces.types.compute_type.serialize_aws_json_1_1(
-            value["compute_type"]
-        )
-    if "last_updated_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["LastUpdatedTime"] = capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-            value["last_updated_time"]
-        )
-    if "creation_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["CreationTime"] = capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "state" in value:
-        import capo_workspaces.types.workspace_bundle_state
-
-        out["State"] = (
-            capo_workspaces.types.workspace_bundle_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "bundle_type" in value:
-        import capo_workspaces.types.bundle_type
-
-        out["BundleType"] = capo_workspaces.types.bundle_type.serialize_aws_json_1_1(
-            value["bundle_type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WorkspaceBundle:
     out: WorkspaceBundle = {}  # type: ignore[typeddict-item]
     if data.get("BundleId") is not None:
@@ -175,63 +116,6 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceBundle:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspaceBundle) -> dict:
-    out: dict = {}
-    if "bundle_id" in value:
-        out["BundleId"] = value["bundle_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "image_id" in value:
-        out["ImageId"] = value["image_id"]
-    if "root_storage" in value:
-        import capo_workspaces.types.root_storage
-
-        out["RootStorage"] = capo_workspaces.types.root_storage.serialize_cbor(
-            value["root_storage"]
-        )
-    if "user_storage" in value:
-        import capo_workspaces.types.user_storage
-
-        out["UserStorage"] = capo_workspaces.types.user_storage.serialize_cbor(
-            value["user_storage"]
-        )
-    if "compute_type" in value:
-        import capo_workspaces.types.compute_type
-
-        out["ComputeType"] = capo_workspaces.types.compute_type.serialize_cbor(
-            value["compute_type"]
-        )
-    if "last_updated_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["LastUpdatedTime"] = capo_workspaces.types.timestamp.serialize_cbor(
-            value["last_updated_time"]
-        )
-    if "creation_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["CreationTime"] = capo_workspaces.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    if "state" in value:
-        import capo_workspaces.types.workspace_bundle_state
-
-        out["State"] = capo_workspaces.types.workspace_bundle_state.serialize_cbor(
-            value["state"]
-        )
-    if "bundle_type" in value:
-        import capo_workspaces.types.bundle_type
-
-        out["BundleType"] = capo_workspaces.types.bundle_type.serialize_cbor(
-            value["bundle_type"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> WorkspaceBundle:
     out: WorkspaceBundle = {}  # type: ignore[typeddict-item]
     if data.get("BundleId") is not None:

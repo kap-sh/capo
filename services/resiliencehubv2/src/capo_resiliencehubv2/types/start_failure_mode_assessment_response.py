@@ -25,29 +25,6 @@ class StartFailureModeAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartFailureModeAssessmentResponse) -> dict:
-    out: dict = {}
-    if "assessment_id" in value:
-        out["assessmentId"] = value["assessment_id"]
-    if "service_arn" in value:
-        out["serviceArn"] = value["service_arn"]
-    if "assessment_status" in value:
-        import capo_resiliencehubv2.types.assessment_status
-
-        out["assessmentStatus"] = (
-            capo_resiliencehubv2.types.assessment_status.serialize_json(
-                value["assessment_status"]
-            )
-        )
-    if "started_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["startedAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["started_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartFailureModeAssessmentResponse:
     out: StartFailureModeAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentId") is not None:

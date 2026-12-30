@@ -24,24 +24,6 @@ class TraceMetricStats(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TraceMetricStats) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.trace_metric_name
-
-    out["name"] = capo_cloudwatchomni.types.trace_metric_name.serialize_cbor(
-        value["name"]
-    )
-    out["version"] = value["version"]
-    out["count"] = value["count"]
-    if "mean" in value:
-        out["mean"] = value["mean"]
-    if "p50" in value:
-        out["p50"] = value["p50"]
-    if "p90" in value:
-        out["p90"] = value["p90"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TraceMetricStats:
     out: TraceMetricStats = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

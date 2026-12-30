@@ -21,21 +21,6 @@ class ListOtaTasksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOtaTasksResponse) -> dict:
-    out: dict = {}
-    if "tasks" in value:
-        import capo_iot_managed_integrations.types.ota_task_list_definition
-
-        out["Tasks"] = (
-            capo_iot_managed_integrations.types.ota_task_list_definition.serialize_json(
-                value["tasks"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListOtaTasksResponse:
     out: ListOtaTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tasks") is not None:

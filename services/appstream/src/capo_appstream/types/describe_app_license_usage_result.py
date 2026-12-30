@@ -19,21 +19,6 @@ class DescribeAppLicenseUsageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAppLicenseUsageResult) -> dict:
-    out: dict = {}
-    if "app_license_usages" in value:
-        import capo_appstream.types.admin_app_license_usage_list
-
-        out["AppLicenseUsages"] = (
-            capo_appstream.types.admin_app_license_usage_list.serialize_aws_json_1_1(
-                value["app_license_usages"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAppLicenseUsageResult:
     out: DescribeAppLicenseUsageResult = {}  # type: ignore[typeddict-item]
     if data.get("AppLicenseUsages") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAppLicenseUsageResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAppLicenseUsageResult) -> dict:
-    out: dict = {}
-    if "app_license_usages" in value:
-        import capo_appstream.types.admin_app_license_usage_list
-
-        out["AppLicenseUsages"] = (
-            capo_appstream.types.admin_app_license_usage_list.serialize_cbor(
-                value["app_license_usages"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeAppLicenseUsageResult:
     out: DescribeAppLicenseUsageResult = {}  # type: ignore[typeddict-item]
     if data.get("AppLicenseUsages") is not None:

@@ -33,35 +33,6 @@ class ProductionVariantCapacityReservationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductionVariantCapacityReservationSummary) -> dict:
-    out: dict = {}
-    if "ml_reservation_arn" in value:
-        out["MlReservationArn"] = value["ml_reservation_arn"]
-    if "capacity_reservation_preference" in value:
-        import capo_sagemaker.types.capacity_reservation_preference
-
-        out["CapacityReservationPreference"] = (
-            capo_sagemaker.types.capacity_reservation_preference.serialize_aws_json_1_1(
-                value["capacity_reservation_preference"]
-            )
-        )
-    if "total_instance_count" in value:
-        out["TotalInstanceCount"] = value["total_instance_count"]
-    if "available_instance_count" in value:
-        out["AvailableInstanceCount"] = value["available_instance_count"]
-    if "used_by_current_endpoint" in value:
-        out["UsedByCurrentEndpoint"] = value["used_by_current_endpoint"]
-    if "ec2_capacity_reservations" in value:
-        import capo_sagemaker.types.ec2_capacity_reservations_list
-
-        out["Ec2CapacityReservations"] = (
-            capo_sagemaker.types.ec2_capacity_reservations_list.serialize_aws_json_1_1(
-                value["ec2_capacity_reservations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProductionVariantCapacityReservationSummary:
     out: ProductionVariantCapacityReservationSummary = {}  # type: ignore[typeddict-item]
     if data.get("MlReservationArn") is not None:

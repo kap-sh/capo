@@ -28,25 +28,6 @@ class DescribeDataSetPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDataSetPermissionsResponse) -> dict:
-    out: dict = {}
-    if "data_set_arn" in value:
-        out["DataSetArn"] = value["data_set_arn"]
-    if "data_set_id" in value:
-        out["DataSetId"] = value["data_set_id"]
-    if "permissions" in value:
-        import capo_quicksight.types.resource_permission_list
-
-        out["Permissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
-                value["permissions"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDataSetPermissionsResponse:
     out: DescribeDataSetPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataSetArn") is not None:

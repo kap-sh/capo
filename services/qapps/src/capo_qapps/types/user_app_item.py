@@ -32,26 +32,6 @@ class UserAppItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserAppItem) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    out["appArn"] = value["app_arn"]
-    out["title"] = value["title"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_qapps.types.q_apps_timestamp
-
-    out["createdAt"] = capo_qapps.types.q_apps_timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "can_edit" in value:
-        out["canEdit"] = value["can_edit"]
-    if "status" in value:
-        out["status"] = value["status"]
-    out["isVerified"] = value.get("is_verified", False)
-    return out
-
-
 def deserialize_json(data: dict) -> UserAppItem:
     out: UserAppItem = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

@@ -20,19 +20,6 @@ class FailedDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedDocument) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "error" in value:
-        import capo_qbusiness.types.error_detail
-
-        out["error"] = capo_qbusiness.types.error_detail.serialize_json(value["error"])
-    if "data_source_id" in value:
-        out["dataSourceId"] = value["data_source_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailedDocument:
     out: FailedDocument = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -44,30 +44,3 @@ def serialize_json(value: CreateTrainingDatasetRequest) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateTrainingDatasetRequest:
-    out: CreateTrainingDatasetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("trainingData") is not None:
-        import capo_cleanroomsml.types.dataset_list
-
-        out["training_data"] = capo_cleanroomsml.types.dataset_list.deserialize_json(
-            data["trainingData"]
-        )
-    else:
-        out["training_data"] = []
-    if data.get("tags") is not None:
-        import capo_cleanroomsml.types.tag_map
-
-        out["tags"] = capo_cleanroomsml.types.tag_map.deserialize_json(data["tags"])
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

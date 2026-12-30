@@ -19,20 +19,6 @@ class PortalStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortalStatus) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.portal_state
-
-    out["state"] = capo_iotsitewise.types.portal_state.serialize_json(value["state"])
-    if "error" in value:
-        import capo_iotsitewise.types.monitor_error_details
-
-        out["error"] = capo_iotsitewise.types.monitor_error_details.serialize_json(
-            value["error"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PortalStatus:
     out: PortalStatus = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:

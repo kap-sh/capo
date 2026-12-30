@@ -11,9 +11,5 @@ ResolverRuleStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResolverRuleStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> ResolverRuleStatus:
     return cast(ResolverRuleStatus, data)

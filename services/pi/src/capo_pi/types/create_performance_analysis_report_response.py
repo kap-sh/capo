@@ -14,13 +14,6 @@ class CreatePerformanceAnalysisReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePerformanceAnalysisReportResponse) -> dict:
-    out: dict = {}
-    if "analysis_report_id" in value:
-        out["AnalysisReportId"] = value["analysis_report_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreatePerformanceAnalysisReportResponse:
     out: CreatePerformanceAnalysisReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReportId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreatePerformanceAnalysisReportRespo
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreatePerformanceAnalysisReportResponse) -> dict:
-    out: dict = {}
-    if "analysis_report_id" in value:
-        out["AnalysisReportId"] = value["analysis_report_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreatePerformanceAnalysisReportResponse:
     out: CreatePerformanceAnalysisReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReportId") is not None:

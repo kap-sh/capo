@@ -36,51 +36,6 @@ class MediaPipeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaPipeline) -> dict:
-    out: dict = {}
-    if "media_capture_pipeline" in value:
-        import capo_chime_sdk_media_pipelines.types.media_capture_pipeline
-
-        out["MediaCapturePipeline"] = (
-            capo_chime_sdk_media_pipelines.types.media_capture_pipeline.serialize_json(
-                value["media_capture_pipeline"]
-            )
-        )
-    if "media_live_connector_pipeline" in value:
-        import capo_chime_sdk_media_pipelines.types.media_live_connector_pipeline
-
-        out["MediaLiveConnectorPipeline"] = (
-            capo_chime_sdk_media_pipelines.types.media_live_connector_pipeline.serialize_json(
-                value["media_live_connector_pipeline"]
-            )
-        )
-    if "media_concatenation_pipeline" in value:
-        import capo_chime_sdk_media_pipelines.types.media_concatenation_pipeline
-
-        out["MediaConcatenationPipeline"] = (
-            capo_chime_sdk_media_pipelines.types.media_concatenation_pipeline.serialize_json(
-                value["media_concatenation_pipeline"]
-            )
-        )
-    if "media_insights_pipeline" in value:
-        import capo_chime_sdk_media_pipelines.types.media_insights_pipeline
-
-        out["MediaInsightsPipeline"] = (
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline.serialize_json(
-                value["media_insights_pipeline"]
-            )
-        )
-    if "media_stream_pipeline" in value:
-        import capo_chime_sdk_media_pipelines.types.media_stream_pipeline
-
-        out["MediaStreamPipeline"] = (
-            capo_chime_sdk_media_pipelines.types.media_stream_pipeline.serialize_json(
-                value["media_stream_pipeline"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MediaPipeline:
     out: MediaPipeline = {}  # type: ignore[typeddict-item]
     if data.get("MediaCapturePipeline") is not None:

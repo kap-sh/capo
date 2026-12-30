@@ -21,27 +21,6 @@ class AwsEnrichment(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsEnrichment) -> dict:
-    out: dict = {}
-    if "customer" in value:
-        import capo_partnercentral_selling.types.aws_enrichment_customer
-
-        out["Customer"] = (
-            capo_partnercentral_selling.types.aws_enrichment_customer.serialize_aws_json_1_0(
-                value["customer"]
-            )
-        )
-    if "insights" in value:
-        import capo_partnercentral_selling.types.aws_enrichment_insights
-
-        out["Insights"] = (
-            capo_partnercentral_selling.types.aws_enrichment_insights.serialize_aws_json_1_0(
-                value["insights"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AwsEnrichment:
     out: AwsEnrichment = {}  # type: ignore[typeddict-item]
     if data.get("Customer") is not None:

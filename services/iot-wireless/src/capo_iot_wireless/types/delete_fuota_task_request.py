@@ -16,12 +16,3 @@ class DeleteFuotaTaskRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteFuotaTaskRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteFuotaTaskRequest:
-    out: DeleteFuotaTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    return out

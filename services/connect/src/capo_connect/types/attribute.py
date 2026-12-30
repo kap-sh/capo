@@ -21,21 +21,6 @@ class Attribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Attribute) -> dict:
-    out: dict = {}
-    if "attribute_type" in value:
-        import capo_connect.types.instance_attribute_type
-
-        out["AttributeType"] = (
-            capo_connect.types.instance_attribute_type.serialize_json(
-                value["attribute_type"]
-            )
-        )
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> Attribute:
     out: Attribute = {}  # type: ignore[typeddict-item]
     if data.get("AttributeType") is not None:

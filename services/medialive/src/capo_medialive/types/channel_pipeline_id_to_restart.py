@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.medialive#ChannelPipelineIdToRestart``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """Property of RestartChannelPipelinesRequest"""
 ChannelPipelineIdToRestart: TypeAlias = Literal[
@@ -12,7 +12,3 @@ ChannelPipelineIdToRestart: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ChannelPipelineIdToRestart) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ChannelPipelineIdToRestart:
-    return cast(ChannelPipelineIdToRestart, data)

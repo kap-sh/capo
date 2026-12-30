@@ -16,19 +16,6 @@ class DetectKeyPhrasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectKeyPhrasesResponse) -> dict:
-    out: dict = {}
-    if "key_phrases" in value:
-        import capo_comprehend.types.list_of_key_phrases
-
-        out["KeyPhrases"] = (
-            capo_comprehend.types.list_of_key_phrases.serialize_aws_json_1_1(
-                value["key_phrases"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DetectKeyPhrasesResponse:
     out: DetectKeyPhrasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyPhrases") is not None:
@@ -43,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DetectKeyPhrasesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DetectKeyPhrasesResponse) -> dict:
-    out: dict = {}
-    if "key_phrases" in value:
-        import capo_comprehend.types.list_of_key_phrases
-
-        out["KeyPhrases"] = capo_comprehend.types.list_of_key_phrases.serialize_cbor(
-            value["key_phrases"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DetectKeyPhrasesResponse:
     out: DetectKeyPhrasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyPhrases") is not None:

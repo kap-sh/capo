@@ -13,13 +13,6 @@ class InvokeInferenceRouterAsyncOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeInferenceRouterAsyncOutput) -> dict:
-    out: dict = {}
-    if "inference_id" in value:
-        out["InferenceId"] = value["inference_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvokeInferenceRouterAsyncOutput:
     out: InvokeInferenceRouterAsyncOutput = {}  # type: ignore[typeddict-item]
     if data.get("InferenceId") is not None:

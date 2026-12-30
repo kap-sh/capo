@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.delete_cluster_snapshot_message
 
@@ -27,17 +25,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> DeleteClusterSnapshotMessageList:
-    import capo_redshift.types.delete_cluster_snapshot_message
-
-    out: DeleteClusterSnapshotMessageList = []
-    for child in el.findall("DeleteClusterSnapshotMessage"):
-        out.append(
-            capo_redshift.types.delete_cluster_snapshot_message.deserialize_query(child)
-        )
-    return out
-
-
 def serialize_query_flat(
     value: DeleteClusterSnapshotMessageList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
@@ -50,16 +37,3 @@ def serialize_query_flat(
         capo_redshift.types.delete_cluster_snapshot_message.serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
-
-
-def deserialize_query_flat(
-    parent: Element, tag: str
-) -> DeleteClusterSnapshotMessageList:
-    import capo_redshift.types.delete_cluster_snapshot_message
-
-    out: DeleteClusterSnapshotMessageList = []
-    for child in parent.findall(tag):
-        out.append(
-            capo_redshift.types.delete_cluster_snapshot_message.deserialize_query(child)
-        )
-    return out

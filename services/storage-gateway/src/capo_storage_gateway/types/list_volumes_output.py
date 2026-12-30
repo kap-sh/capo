@@ -19,23 +19,6 @@ class ListVolumesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListVolumesOutput) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    if "volume_infos" in value:
-        import capo_storage_gateway.types.volume_infos
-
-        out["VolumeInfos"] = (
-            capo_storage_gateway.types.volume_infos.serialize_aws_json_1_1(
-                value["volume_infos"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListVolumesOutput:
     out: ListVolumesOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteRealtimeEndpointInput) -> dict:
     out: dict = {}
     out["MLModelId"] = value["ml_model_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteRealtimeEndpointInput:
-    out: DeleteRealtimeEndpointInput = {}  # type: ignore[typeddict-item]
-    if data.get("MLModelId") is not None:
-        out["ml_model_id"] = data["MLModelId"]
-    else:
-        out["ml_model_id"] = ""
-    return out

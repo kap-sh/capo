@@ -17,8 +17,3 @@ class DeleteSchemaRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteSchemaRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSchemaRequest:
-    out: DeleteSchemaRequest = {}  # type: ignore[typeddict-item]
-    return out

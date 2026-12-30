@@ -9,9 +9,5 @@ ImageTagList: TypeAlias = list["capo_ecr_public.types.image_tag.ImageTag"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageTagList) -> list:
-    return list(value)
-
-
 def deserialize_aws_json_1_1(data: list) -> ImageTagList:
     return [item for item in data if item is not None]

@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_sagemakertrainingsessionruntime.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_sagemakertrainingsessionruntime.types._unknown import UnknownUnionMember
 
@@ -37,39 +36,6 @@ SampleOperationResult: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleOperationResult) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"SampleOperationResult: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "sample" in value:
-        import capo_sagemakertrainingsessionruntime.types.sample_response
-
-        return {
-            "sample": capo_sagemakertrainingsessionruntime.types.sample_response.serialize_json(
-                value["sample"]
-            )
-        }
-    elif "computeLogprobs" in value:
-        import capo_sagemakertrainingsessionruntime.types.compute_logprobs_result
-
-        return {
-            "computeLogprobs": capo_sagemakertrainingsessionruntime.types.compute_logprobs_result.serialize_json(
-                value["computeLogprobs"]
-            )
-        }
-    elif "loadWeightsForSampling" in value:
-        import capo_sagemakertrainingsessionruntime.types.load_weights_for_sampling_result
-
-        return {
-            "loadWeightsForSampling": capo_sagemakertrainingsessionruntime.types.load_weights_for_sampling_result.serialize_json(
-                value["loadWeightsForSampling"]
-            )
-        }
-    else:
-        raise SerializationError("SampleOperationResult: no variant present")
-
-
 def deserialize_json(data: dict) -> SampleOperationResult:
     if data.get("sample") is not None:
         import capo_sagemakertrainingsessionruntime.types.sample_response

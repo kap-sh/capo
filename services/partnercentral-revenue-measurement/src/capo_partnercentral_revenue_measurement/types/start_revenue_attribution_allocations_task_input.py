@@ -57,47 +57,6 @@ def serialize_cbor(value: StartRevenueAttributionAllocationsTaskInput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> StartRevenueAttributionAllocationsTaskInput:
-    out: StartRevenueAttributionAllocationsTaskInput = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        import capo_partnercentral_revenue_measurement.types.catalog_name
-
-        out["catalog"] = (
-            capo_partnercentral_revenue_measurement.types.catalog_name.deserialize_cbor(
-                data["Catalog"]
-            )
-        )
-    else:
-        import typing
-
-        out["catalog"] = typing.cast(
-            "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName", ""
-        )
-    if data.get("RevenueAttributionIdentifier") is not None:
-        out["revenue_attribution_identifier"] = data["RevenueAttributionIdentifier"]
-    else:
-        out["revenue_attribution_identifier"] = ""
-    if data.get("RevenueAttributionRevision") is not None:
-        out["revenue_attribution_revision"] = data["RevenueAttributionRevision"]
-    else:
-        out["revenue_attribution_revision"] = ""
-    if data.get("RevenueShareAllocations") is not None:
-        import capo_partnercentral_revenue_measurement.types.revenue_share_allocation_change_list
-
-        out["revenue_share_allocations"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_share_allocation_change_list.deserialize_cbor(
-                data["RevenueShareAllocations"]
-            )
-        )
-    else:
-        out["revenue_share_allocations"] = []
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out
-
-
 def redact_sensitive(
     value: StartRevenueAttributionAllocationsTaskInput,
 ) -> dict[str, Any]:

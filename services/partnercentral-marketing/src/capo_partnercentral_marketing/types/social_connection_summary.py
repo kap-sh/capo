@@ -35,42 +35,6 @@ class SocialConnectionSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SocialConnectionSummary) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    import capo_partnercentral_marketing.types.platform
-
-    out["Platform"] = capo_partnercentral_marketing.types.platform.serialize_cbor(
-        value["platform"]
-    )
-    import capo_partnercentral_marketing.types.social_connection_status
-
-    out["Status"] = (
-        capo_partnercentral_marketing.types.social_connection_status.serialize_cbor(
-            value["status"]
-        )
-    )
-    if "page_name" in value:
-        out["PageName"] = value["page_name"]
-    if "account_name" in value:
-        out["AccountName"] = value["account_name"]
-    if "connected_at" in value:
-        import capo_partnercentral_marketing.types.timestamp
-
-        out["ConnectedAt"] = (
-            capo_partnercentral_marketing.types.timestamp.serialize_cbor(
-                value["connected_at"]
-            )
-        )
-    if "expires_at" in value:
-        import capo_partnercentral_marketing.types.timestamp
-
-        out["ExpiresAt"] = capo_partnercentral_marketing.types.timestamp.serialize_cbor(
-            value["expires_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SocialConnectionSummary:
     out: SocialConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

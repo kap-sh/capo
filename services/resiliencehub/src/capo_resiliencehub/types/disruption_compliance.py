@@ -34,30 +34,6 @@ class DisruptionCompliance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisruptionCompliance) -> dict:
-    out: dict = {}
-    out["achievableRtoInSecs"] = value.get("achievable_rto_in_secs", 0)
-    out["currentRtoInSecs"] = value.get("current_rto_in_secs", 0)
-    if "rto_reference_id" in value:
-        out["rtoReferenceId"] = value["rto_reference_id"]
-    if "rto_description" in value:
-        out["rtoDescription"] = value["rto_description"]
-    out["currentRpoInSecs"] = value.get("current_rpo_in_secs", 0)
-    if "rpo_reference_id" in value:
-        out["rpoReferenceId"] = value["rpo_reference_id"]
-    if "rpo_description" in value:
-        out["rpoDescription"] = value["rpo_description"]
-    import capo_resiliencehub.types.compliance_status
-
-    out["complianceStatus"] = capo_resiliencehub.types.compliance_status.serialize_json(
-        value["compliance_status"]
-    )
-    out["achievableRpoInSecs"] = value.get("achievable_rpo_in_secs", 0)
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> DisruptionCompliance:
     out: DisruptionCompliance = {}  # type: ignore[typeddict-item]
     if data.get("achievableRtoInSecs") is not None:

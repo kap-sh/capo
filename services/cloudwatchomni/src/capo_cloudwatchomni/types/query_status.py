@@ -12,9 +12,5 @@ QueryStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: QueryStatus) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> QueryStatus:
     return cast(QueryStatus, data)

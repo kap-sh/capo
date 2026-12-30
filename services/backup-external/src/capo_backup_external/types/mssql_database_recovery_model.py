@@ -10,9 +10,5 @@ MssqlDatabaseRecoveryModel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MssqlDatabaseRecoveryModel) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MssqlDatabaseRecoveryModel:
     return cast(MssqlDatabaseRecoveryModel, data)

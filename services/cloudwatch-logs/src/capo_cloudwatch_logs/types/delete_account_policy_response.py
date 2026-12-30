@@ -16,19 +16,6 @@ class DeleteAccountPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAccountPolicyResponse) -> dict:
-    out: dict = {}
-    if "dry_run_result" in value:
-        import capo_cloudwatch_logs.types.dry_run_result
-
-        out["dryRunResult"] = (
-            capo_cloudwatch_logs.types.dry_run_result.serialize_aws_json_1_1(
-                value["dry_run_result"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteAccountPolicyResponse:
     out: DeleteAccountPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("dryRunResult") is not None:

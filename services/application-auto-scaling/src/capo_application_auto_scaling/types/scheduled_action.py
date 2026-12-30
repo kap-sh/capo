@@ -53,63 +53,6 @@ class ScheduledAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScheduledAction) -> dict:
-    out: dict = {}
-    out["ScheduledActionName"] = value["scheduled_action_name"]
-    out["ScheduledActionARN"] = value["scheduled_action_arn"]
-    import capo_application_auto_scaling.types.service_namespace
-
-    out["ServiceNamespace"] = (
-        capo_application_auto_scaling.types.service_namespace.serialize_aws_json_1_1(
-            value["service_namespace"]
-        )
-    )
-    out["Schedule"] = value["schedule"]
-    if "timezone" in value:
-        out["Timezone"] = value["timezone"]
-    out["ResourceId"] = value["resource_id"]
-    if "scalable_dimension" in value:
-        import capo_application_auto_scaling.types.scalable_dimension
-
-        out["ScalableDimension"] = (
-            capo_application_auto_scaling.types.scalable_dimension.serialize_aws_json_1_1(
-                value["scalable_dimension"]
-            )
-        )
-    if "start_time" in value:
-        import capo_application_auto_scaling.types.timestamp_type
-
-        out["StartTime"] = (
-            capo_application_auto_scaling.types.timestamp_type.serialize_aws_json_1_1(
-                value["start_time"]
-            )
-        )
-    if "end_time" in value:
-        import capo_application_auto_scaling.types.timestamp_type
-
-        out["EndTime"] = (
-            capo_application_auto_scaling.types.timestamp_type.serialize_aws_json_1_1(
-                value["end_time"]
-            )
-        )
-    if "scalable_target_action" in value:
-        import capo_application_auto_scaling.types.scalable_target_action
-
-        out["ScalableTargetAction"] = (
-            capo_application_auto_scaling.types.scalable_target_action.serialize_aws_json_1_1(
-                value["scalable_target_action"]
-            )
-        )
-    import capo_application_auto_scaling.types.timestamp_type
-
-    out["CreationTime"] = (
-        capo_application_auto_scaling.types.timestamp_type.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScheduledAction:
     out: ScheduledAction = {}  # type: ignore[typeddict-item]
     if data.get("ScheduledActionName") is not None:

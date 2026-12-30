@@ -20,15 +20,6 @@ class GetDashboardEmbedUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDashboardEmbedUrlResponse) -> dict:
-    out: dict = {}
-    if "embed_url" in value:
-        out["EmbedUrl"] = value["embed_url"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDashboardEmbedUrlResponse:
     out: GetDashboardEmbedUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("EmbedUrl") is not None:

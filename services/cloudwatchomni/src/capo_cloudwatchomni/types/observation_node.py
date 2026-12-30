@@ -26,24 +26,6 @@ class ObservationNode(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ObservationNode) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_cloudwatchomni.types.node_type
-
-    out["nodeType"] = capo_cloudwatchomni.types.node_type.serialize_cbor(
-        value["node_type"]
-    )
-    out["accountId"] = value["account_id"]
-    if "source_account_id" in value:
-        out["sourceAccountId"] = value["source_account_id"]
-    out["region"] = value["region"]
-    out["cloudProvider"] = value["cloud_provider"]
-    if "node_id" in value:
-        out["nodeId"] = value["node_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ObservationNode:
     out: ObservationNode = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

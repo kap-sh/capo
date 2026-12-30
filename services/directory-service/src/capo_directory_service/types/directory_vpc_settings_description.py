@@ -27,31 +27,6 @@ class DirectoryVpcSettingsDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectoryVpcSettingsDescription) -> dict:
-    out: dict = {}
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "subnet_ids" in value:
-        import capo_directory_service.types.subnet_ids
-
-        out["SubnetIds"] = (
-            capo_directory_service.types.subnet_ids.serialize_aws_json_1_1(
-                value["subnet_ids"]
-            )
-        )
-    if "security_group_id" in value:
-        out["SecurityGroupId"] = value["security_group_id"]
-    if "availability_zones" in value:
-        import capo_directory_service.types.availability_zones
-
-        out["AvailabilityZones"] = (
-            capo_directory_service.types.availability_zones.serialize_aws_json_1_1(
-                value["availability_zones"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DirectoryVpcSettingsDescription:
     out: DirectoryVpcSettingsDescription = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
@@ -78,29 +53,6 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryVpcSettingsDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DirectoryVpcSettingsDescription) -> dict:
-    out: dict = {}
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "subnet_ids" in value:
-        import capo_directory_service.types.subnet_ids
-
-        out["SubnetIds"] = capo_directory_service.types.subnet_ids.serialize_cbor(
-            value["subnet_ids"]
-        )
-    if "security_group_id" in value:
-        out["SecurityGroupId"] = value["security_group_id"]
-    if "availability_zones" in value:
-        import capo_directory_service.types.availability_zones
-
-        out["AvailabilityZones"] = (
-            capo_directory_service.types.availability_zones.serialize_cbor(
-                value["availability_zones"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DirectoryVpcSettingsDescription:
     out: DirectoryVpcSettingsDescription = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:

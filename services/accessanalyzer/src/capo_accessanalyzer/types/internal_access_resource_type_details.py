@@ -13,17 +13,6 @@ class InternalAccessResourceTypeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternalAccessResourceTypeDetails) -> dict:
-    out: dict = {}
-    if "total_active_findings" in value:
-        out["totalActiveFindings"] = value["total_active_findings"]
-    if "total_resolved_findings" in value:
-        out["totalResolvedFindings"] = value["total_resolved_findings"]
-    if "total_archived_findings" in value:
-        out["totalArchivedFindings"] = value["total_archived_findings"]
-    return out
-
-
 def deserialize_json(data: dict) -> InternalAccessResourceTypeDetails:
     out: InternalAccessResourceTypeDetails = {}  # type: ignore[typeddict-item]
     if data.get("totalActiveFindings") is not None:

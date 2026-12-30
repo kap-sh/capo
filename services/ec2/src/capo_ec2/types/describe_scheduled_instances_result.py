@@ -21,20 +21,6 @@ class DescribeScheduledInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeScheduledInstancesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "scheduled_instance_set" in value:
-        import capo_ec2.types.scheduled_instance_set
-
-        capo_ec2.types.scheduled_instance_set.serialize_ec2_query(
-            value["scheduled_instance_set"], pairs, f"{key_prefix}ScheduledInstanceSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeScheduledInstancesResult:
     out: DescribeScheduledInstancesResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")

@@ -25,20 +25,3 @@ def serialize_json(value: UpdateDimensionRequest) -> dict:
         value["string_values"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDimensionRequest:
-    out: UpdateDimensionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("stringValues") is not None:
-        import capo_iot.types.dimension_string_values
-
-        out["string_values"] = capo_iot.types.dimension_string_values.deserialize_json(
-            data["stringValues"]
-        )
-    else:
-        out["string_values"] = []
-    return out

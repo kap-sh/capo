@@ -14,15 +14,6 @@ class CreateStackResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStackResult) -> dict:
-    out: dict = {}
-    if "stack" in value:
-        import capo_appstream.types.stack
-
-        out["Stack"] = capo_appstream.types.stack.serialize_aws_json_1_1(value["stack"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateStackResult:
     out: CreateStackResult = {}  # type: ignore[typeddict-item]
     if data.get("Stack") is not None:
@@ -35,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateStackResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateStackResult) -> dict:
-    out: dict = {}
-    if "stack" in value:
-        import capo_appstream.types.stack
-
-        out["Stack"] = capo_appstream.types.stack.serialize_cbor(value["stack"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateStackResult:
     out: CreateStackResult = {}  # type: ignore[typeddict-item]
     if data.get("Stack") is not None:

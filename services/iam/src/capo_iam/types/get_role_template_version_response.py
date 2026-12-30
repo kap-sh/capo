@@ -17,17 +17,6 @@ class GetRoleTemplateVersionResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetRoleTemplateVersionResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.role_template_version
-
-    capo_iam.types.role_template_version.serialize_query(
-        value["role_template_version"], pairs, f"{key_prefix}RoleTemplateVersion"
-    )
-
-
 def deserialize_query(el: Element) -> GetRoleTemplateVersionResponse:
     out: GetRoleTemplateVersionResponse = {}  # type: ignore[typeddict-item]
     child_role_template_version = el.find("RoleTemplateVersion")

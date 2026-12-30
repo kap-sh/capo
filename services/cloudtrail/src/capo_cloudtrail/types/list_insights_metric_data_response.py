@@ -39,41 +39,6 @@ class ListInsightsMetricDataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInsightsMetricDataResponse) -> dict:
-    out: dict = {}
-    if "trail_arn" in value:
-        out["TrailARN"] = value["trail_arn"]
-    if "event_source" in value:
-        out["EventSource"] = value["event_source"]
-    if "event_name" in value:
-        out["EventName"] = value["event_name"]
-    if "insight_type" in value:
-        import capo_cloudtrail.types.insight_type
-
-        out["InsightType"] = capo_cloudtrail.types.insight_type.serialize_aws_json_1_1(
-            value["insight_type"]
-        )
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "timestamps" in value:
-        import capo_cloudtrail.types.timestamps
-
-        out["Timestamps"] = capo_cloudtrail.types.timestamps.serialize_aws_json_1_1(
-            value["timestamps"]
-        )
-    if "values" in value:
-        import capo_cloudtrail.types.insights_metric_values
-
-        out["Values"] = (
-            capo_cloudtrail.types.insights_metric_values.serialize_aws_json_1_1(
-                value["values"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListInsightsMetricDataResponse:
     out: ListInsightsMetricDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrailARN") is not None:

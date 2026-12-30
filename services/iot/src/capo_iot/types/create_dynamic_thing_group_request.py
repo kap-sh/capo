@@ -51,32 +51,3 @@ def serialize_json(value: CreateDynamicThingGroupRequest) -> dict:
 
         out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateDynamicThingGroupRequest:
-    out: CreateDynamicThingGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("thingGroupName") is not None:
-        out["thing_group_name"] = data["thingGroupName"]
-    else:
-        out["thing_group_name"] = ""
-    if data.get("thingGroupProperties") is not None:
-        import capo_iot.types.thing_group_properties
-
-        out["thing_group_properties"] = (
-            capo_iot.types.thing_group_properties.deserialize_json(
-                data["thingGroupProperties"]
-            )
-        )
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    if data.get("queryString") is not None:
-        out["query_string"] = data["queryString"]
-    else:
-        out["query_string"] = ""
-    if data.get("queryVersion") is not None:
-        out["query_version"] = data["queryVersion"]
-    if data.get("tags") is not None:
-        import capo_iot.types.tag_list
-
-        out["tags"] = capo_iot.types.tag_list.deserialize_json(data["tags"])
-    return out

@@ -16,19 +16,6 @@ class UpdateSystemTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSystemTemplateResponse) -> dict:
-    out: dict = {}
-    if "summary" in value:
-        import capo_iotthingsgraph.types.system_template_summary
-
-        out["summary"] = (
-            capo_iotthingsgraph.types.system_template_summary.serialize_aws_json_1_1(
-                value["summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateSystemTemplateResponse:
     out: UpdateSystemTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("summary") is not None:

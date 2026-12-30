@@ -22,21 +22,6 @@ class RegexPatternSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegexPatternSet) -> dict:
-    out: dict = {}
-    out["RegexPatternSetId"] = value["regex_pattern_set_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    import capo_waf_regional.types.regex_pattern_strings
-
-    out["RegexPatternStrings"] = (
-        capo_waf_regional.types.regex_pattern_strings.serialize_aws_json_1_1(
-            value["regex_pattern_strings"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegexPatternSet:
     out: RegexPatternSet = {}  # type: ignore[typeddict-item]
     if data.get("RegexPatternSetId") is not None:

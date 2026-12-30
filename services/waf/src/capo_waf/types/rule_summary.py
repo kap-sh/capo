@@ -17,13 +17,6 @@ class RuleSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleSummary) -> dict:
-    out: dict = {}
-    out["RuleId"] = value["rule_id"]
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RuleSummary:
     out: RuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("RuleId") is not None:

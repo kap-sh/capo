@@ -22,25 +22,6 @@ class SensitiveDataItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SensitiveDataItem) -> dict:
-    out: dict = {}
-    if "category" in value:
-        import capo_macie2.types.sensitive_data_item_category
-
-        out["category"] = capo_macie2.types.sensitive_data_item_category.serialize_json(
-            value["category"]
-        )
-    if "detections" in value:
-        import capo_macie2.types.default_detections
-
-        out["detections"] = capo_macie2.types.default_detections.serialize_json(
-            value["detections"]
-        )
-    if "total_count" in value:
-        out["totalCount"] = value["total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SensitiveDataItem:
     out: SensitiveDataItem = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:

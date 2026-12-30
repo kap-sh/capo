@@ -34,22 +34,3 @@ def serialize_json(value: CreateReplicationSetInput) -> dict:
 
         out["tags"] = capo_ssm_incidents.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateReplicationSetInput:
-    out: CreateReplicationSetInput = {}  # type: ignore[typeddict-item]
-    if data.get("regions") is not None:
-        import capo_ssm_incidents.types.region_map_input
-
-        out["regions"] = capo_ssm_incidents.types.region_map_input.deserialize_json(
-            data["regions"]
-        )
-    else:
-        out["regions"] = {}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_ssm_incidents.types.tag_map
-
-        out["tags"] = capo_ssm_incidents.types.tag_map.deserialize_json(data["tags"])
-    return out

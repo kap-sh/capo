@@ -22,25 +22,6 @@ class GetRetrievedTracesGraphResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRetrievedTracesGraphResult) -> dict:
-    out: dict = {}
-    if "retrieval_status" in value:
-        import capo_xray.types.retrieval_status
-
-        out["RetrievalStatus"] = capo_xray.types.retrieval_status.serialize_json(
-            value["retrieval_status"]
-        )
-    if "services" in value:
-        import capo_xray.types.retrieved_services_list
-
-        out["Services"] = capo_xray.types.retrieved_services_list.serialize_json(
-            value["services"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetRetrievedTracesGraphResult:
     out: GetRetrievedTracesGraphResult = {}  # type: ignore[typeddict-item]
     if data.get("RetrievalStatus") is not None:

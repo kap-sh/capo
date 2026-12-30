@@ -11,17 +11,6 @@ AuditEventResultEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditEventResultEntries) -> list:
-    import capo_cloudtrail_data.types.audit_event_result_entry
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudtrail_data.types.audit_event_result_entry.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AuditEventResultEntries:
     import capo_cloudtrail_data.types.audit_event_result_entry
 

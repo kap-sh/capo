@@ -17,18 +17,6 @@ class ListDeploymentsForEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDeploymentsForEnvironmentResponse) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.deployment_summary_list
-
-    out["Deployments"] = capo_amplifygen3.types.deployment_summary_list.serialize_json(
-        value["deployments"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDeploymentsForEnvironmentResponse:
     out: ListDeploymentsForEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Deployments") is not None:

@@ -54,28 +54,3 @@ def serialize_aws_json_1_1(value: UpdateEventBusRequest) -> dict:
             value["log_config"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateEventBusRequest:
-    out: UpdateEventBusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("KmsKeyIdentifier") is not None:
-        out["kms_key_identifier"] = data["KmsKeyIdentifier"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DeadLetterConfig") is not None:
-        import capo_eventbridge.types.dead_letter_config
-
-        out["dead_letter_config"] = (
-            capo_eventbridge.types.dead_letter_config.deserialize_aws_json_1_1(
-                data["DeadLetterConfig"]
-            )
-        )
-    if data.get("LogConfig") is not None:
-        import capo_eventbridge.types.log_config
-
-        out["log_config"] = capo_eventbridge.types.log_config.deserialize_aws_json_1_1(
-            data["LogConfig"]
-        )
-    return out

@@ -17,12 +17,3 @@ class DeleteChannelRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteChannelRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteChannelRequest:
-    out: DeleteChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    return out

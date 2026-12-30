@@ -3,27 +3,14 @@
 import datetime
 from typing import TypeAlias
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 SuspendedDate: TypeAlias = datetime.datetime
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: SuspendedDate) -> str:
-    value = (
-        value.astimezone(datetime.timezone.utc)
-        if value.tzinfo
-        else value.replace(tzinfo=datetime.timezone.utc)
-    )
-    return value.isoformat().replace("+00:00", "Z")
-
-
 def from_xml_text(text: str) -> SuspendedDate:
     return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
-
-
-def serialize_xml(value: SuspendedDate, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
 
 
 def deserialize_xml(el: Element) -> SuspendedDate:

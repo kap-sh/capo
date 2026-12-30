@@ -26,22 +26,3 @@ def serialize_json(value: PutProvisionedConcurrencyConfigRequest) -> dict:
     out: dict = {}
     out["ProvisionedConcurrentExecutions"] = value["provisioned_concurrent_executions"]
     return out
-
-
-def deserialize_json(data: dict) -> PutProvisionedConcurrencyConfigRequest:
-    out: PutProvisionedConcurrencyConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("Qualifier") is not None:
-        out["qualifier"] = data["Qualifier"]
-    else:
-        out["qualifier"] = ""
-    if data.get("ProvisionedConcurrentExecutions") is not None:
-        out["provisioned_concurrent_executions"] = data[
-            "ProvisionedConcurrentExecutions"
-        ]
-    else:
-        out["provisioned_concurrent_executions"] = 0
-    return out

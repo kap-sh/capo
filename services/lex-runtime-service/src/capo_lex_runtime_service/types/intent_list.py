@@ -11,15 +11,6 @@ IntentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentList) -> list:
-    import capo_lex_runtime_service.types.predicted_intent
-
-    out: list = []
-    for item in value:
-        out.append(capo_lex_runtime_service.types.predicted_intent.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> IntentList:
     import capo_lex_runtime_service.types.predicted_intent
 

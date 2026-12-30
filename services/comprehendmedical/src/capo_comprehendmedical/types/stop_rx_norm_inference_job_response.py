@@ -14,13 +14,6 @@ class StopRxNormInferenceJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopRxNormInferenceJobResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StopRxNormInferenceJobResponse:
     out: StopRxNormInferenceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> StopRxNormInferenceJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StopRxNormInferenceJobResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StopRxNormInferenceJobResponse:
     out: StopRxNormInferenceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

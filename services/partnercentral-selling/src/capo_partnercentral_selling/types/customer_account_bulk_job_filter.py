@@ -34,18 +34,3 @@ def serialize_aws_json_1_0(value: CustomerAccountBulkJobFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CustomerAccountBulkJobFilter:
-    out: CustomerAccountBulkJobFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    if data.get("Status") is not None:
-        import capo_partnercentral_selling.types.bulk_job_status
-
-        out["status"] = (
-            capo_partnercentral_selling.types.bulk_job_status.deserialize_aws_json_1_0(
-                data["Status"]
-            )
-        )
-    return out

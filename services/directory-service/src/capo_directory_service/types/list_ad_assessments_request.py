@@ -31,17 +31,6 @@ def serialize_aws_json_1_1(value: ListADAssessmentsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListADAssessmentsRequest:
-    out: ListADAssessmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListADAssessmentsRequest) -> dict:
     out: dict = {}
@@ -51,15 +40,4 @@ def serialize_cbor(value: ListADAssessmentsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "limit" in value:
         out["Limit"] = value["limit"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListADAssessmentsRequest:
-    out: ListADAssessmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
     return out

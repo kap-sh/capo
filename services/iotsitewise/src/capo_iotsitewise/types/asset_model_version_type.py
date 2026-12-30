@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotsitewise#AssetModelVersionType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AssetModelVersionType: TypeAlias = Literal[
     "LATEST",
@@ -11,7 +11,3 @@ AssetModelVersionType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AssetModelVersionType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AssetModelVersionType:
-    return cast(AssetModelVersionType, data)

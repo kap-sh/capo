@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.integer
@@ -85,53 +83,3 @@ def serialize_ec2_query(
         )
     if "kms_key_id" in value:
         pairs.append((f"{key_prefix}KmsKeyId", str(value["kms_key_id"])))
-
-
-def deserialize_ec2_query(el: Element) -> CopyVolumesRequest:
-    out: CopyVolumesRequest = {}  # type: ignore[typeddict-item]
-    child_source_volume_id = el.find("SourceVolumeId")
-    if child_source_volume_id is not None:
-        out["source_volume_id"] = str(child_source_volume_id.text or "")
-    child_iops = el.find("Iops")
-    if child_iops is not None:
-        out["iops"] = int(child_iops.text or "")
-    child_size = el.find("Size")
-    if child_size is not None:
-        out["size"] = int(child_size.text or "")
-    child_volume_type = el.find("VolumeType")
-    if child_volume_type is not None:
-        import capo_ec2.types.volume_type
-
-        out["volume_type"] = capo_ec2.types.volume_type.deserialize_ec2_query(
-            child_volume_type
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_multi_attach_enabled = el.find("MultiAttachEnabled")
-    if child_multi_attach_enabled is not None:
-        out["multi_attach_enabled"] = (
-            child_multi_attach_enabled.text or ""
-        ).lower() == "true"
-    child_throughput = el.find("Throughput")
-    if child_throughput is not None:
-        out["throughput"] = int(child_throughput.text or "")
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_encrypted = el.find("Encrypted")
-    if child_encrypted is not None:
-        out["encrypted"] = (child_encrypted.text or "").lower() == "true"
-    child_kms_key_id = el.find("KmsKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    return out

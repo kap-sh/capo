@@ -30,19 +30,6 @@ def serialize_json(value: ListAccountsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ListAccountsRequest:
-    out: ListAccountsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("UserEmail") is not None:
-        out["user_email"] = data["UserEmail"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out
-
-
 def redact_sensitive(value: ListAccountsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_email" in value:

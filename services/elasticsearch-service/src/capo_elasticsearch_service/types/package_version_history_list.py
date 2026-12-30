@@ -11,19 +11,6 @@ PackageVersionHistoryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageVersionHistoryList) -> list:
-    import capo_elasticsearch_service.types.package_version_history
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_elasticsearch_service.types.package_version_history.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> PackageVersionHistoryList:
     import capo_elasticsearch_service.types.package_version_history
 

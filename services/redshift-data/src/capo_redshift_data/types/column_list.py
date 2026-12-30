@@ -9,17 +9,6 @@ ColumnList: TypeAlias = list["capo_redshift_data.types.column_metadata.ColumnMet
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ColumnList) -> list:
-    import capo_redshift_data.types.column_metadata
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_redshift_data.types.column_metadata.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ColumnList:
     import capo_redshift_data.types.column_metadata
 

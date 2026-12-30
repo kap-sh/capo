@@ -26,25 +26,6 @@ class Artifact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Artifact) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        import capo_device_farm.types.artifact_type
-
-        out["type"] = capo_device_farm.types.artifact_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "extension" in value:
-        out["extension"] = value["extension"]
-    if "url" in value:
-        out["url"] = value["url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Artifact:
     out: Artifact = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

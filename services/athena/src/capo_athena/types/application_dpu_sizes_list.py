@@ -11,15 +11,6 @@ ApplicationDPUSizesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationDPUSizesList) -> list:
-    import capo_athena.types.application_dpu_sizes
-
-    out: list = []
-    for item in value:
-        out.append(capo_athena.types.application_dpu_sizes.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ApplicationDPUSizesList:
     import capo_athena.types.application_dpu_sizes
 

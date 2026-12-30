@@ -16,15 +16,6 @@ class ParameterGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParameterGroup) -> dict:
-    out: dict = {}
-    if "parameter_group_name" in value:
-        out["ParameterGroupName"] = value["parameter_group_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ParameterGroup:
     out: ParameterGroup = {}  # type: ignore[typeddict-item]
     if data.get("ParameterGroupName") is not None:

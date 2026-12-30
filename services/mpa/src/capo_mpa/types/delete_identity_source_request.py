@@ -17,12 +17,3 @@ class DeleteIdentitySourceRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteIdentitySourceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteIdentitySourceRequest:
-    out: DeleteIdentitySourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentitySourceArn") is not None:
-        out["identity_source_arn"] = data["IdentitySourceArn"]
-    else:
-        out["identity_source_arn"] = ""
-    return out

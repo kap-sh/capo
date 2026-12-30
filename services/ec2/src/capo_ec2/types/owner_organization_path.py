@@ -16,14 +16,6 @@ class OwnerOrganizationPath(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: OwnerOrganizationPath, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "path" in value:
-        pairs.append((f"{key_prefix}Path", str(value["path"])))
-
-
 def deserialize_ec2_query(el: Element) -> OwnerOrganizationPath:
     out: OwnerOrganizationPath = {}  # type: ignore[typeddict-item]
     child_path = el.find("path")

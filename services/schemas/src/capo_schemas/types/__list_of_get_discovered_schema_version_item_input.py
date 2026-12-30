@@ -13,7 +13,3 @@ __listOfGetDiscoveredSchemaVersionItemInput: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: __listOfGetDiscoveredSchemaVersionItemInput) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> __listOfGetDiscoveredSchemaVersionItemInput:
-    return [item for item in data if item is not None]

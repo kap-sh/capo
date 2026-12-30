@@ -17,19 +17,6 @@ class GetRuleGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRuleGroupResponse) -> dict:
-    out: dict = {}
-    if "rule_group" in value:
-        import capo_wafv2.types.rule_group
-
-        out["RuleGroup"] = capo_wafv2.types.rule_group.serialize_aws_json_1_1(
-            value["rule_group"]
-        )
-    if "lock_token" in value:
-        out["LockToken"] = value["lock_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRuleGroupResponse:
     out: GetRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroup") is not None:

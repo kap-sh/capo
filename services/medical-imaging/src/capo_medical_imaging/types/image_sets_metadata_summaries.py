@@ -11,17 +11,6 @@ ImageSetsMetadataSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageSetsMetadataSummaries) -> list:
-    import capo_medical_imaging.types.image_sets_metadata_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_medical_imaging.types.image_sets_metadata_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ImageSetsMetadataSummaries:
     import capo_medical_imaging.types.image_sets_metadata_summary
 

@@ -57,37 +57,6 @@ def serialize_cbor(value: StartTaskRequest) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> StartTaskRequest:
-    out: StartTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentContextId") is not None:
-        out["agent_context_id"] = data["agentContextId"]
-    else:
-        out["agent_context_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("inputConfiguration") is not None:
-        import capo_context.types.task_input_configuration
-
-        out["input_configuration"] = (
-            capo_context.types.task_input_configuration.deserialize_cbor(
-                data["inputConfiguration"]
-            )
-        )
-    else:
-        out["input_configuration"] = {"$unknown": {"name": ""}}
-    if data.get("accessControlConfig") is not None:
-        import capo_context.types.access_control_config
-
-        out["access_control_config"] = (
-            capo_context.types.access_control_config.deserialize_cbor(
-                data["accessControlConfig"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: StartTaskRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

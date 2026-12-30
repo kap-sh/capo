@@ -20,20 +20,6 @@ class ListKeyRotationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListKeyRotationsResponse) -> dict:
-    out: dict = {}
-    if "rotations" in value:
-        import capo_kms.types.rotations_list
-
-        out["Rotations"] = capo_kms.types.rotations_list.serialize_aws_json_1_1(
-            value["rotations"]
-        )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    out["Truncated"] = value.get("truncated", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListKeyRotationsResponse:
     out: ListKeyRotationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rotations") is not None:

@@ -11,17 +11,6 @@ SecurityPolicyProtocols: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SecurityPolicyProtocols) -> list:
-    import capo_transfer.types.security_policy_protocol
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_transfer.types.security_policy_protocol.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SecurityPolicyProtocols:
     import capo_transfer.types.security_policy_protocol
 

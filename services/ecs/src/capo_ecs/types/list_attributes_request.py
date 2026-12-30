@@ -44,28 +44,3 @@ def serialize_aws_json_1_1(value: ListAttributesRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListAttributesRequest:
-    out: ListAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("targetType") is not None:
-        import capo_ecs.types.target_type
-
-        out["target_type"] = capo_ecs.types.target_type.deserialize_aws_json_1_1(
-            data["targetType"]
-        )
-    else:
-        import typing
-
-        out["target_type"] = typing.cast("capo_ecs.types.target_type.TargetType", "")
-    if data.get("attributeName") is not None:
-        out["attribute_name"] = data["attributeName"]
-    if data.get("attributeValue") is not None:
-        out["attribute_value"] = data["attributeValue"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

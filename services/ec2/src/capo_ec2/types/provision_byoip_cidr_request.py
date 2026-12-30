@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.cidr_authorization_context
@@ -76,46 +74,3 @@ def serialize_ec2_query(
         pairs.append(
             (f"{key_prefix}NetworkBorderGroup", str(value["network_border_group"]))
         )
-
-
-def deserialize_ec2_query(el: Element) -> ProvisionByoipCidrRequest:
-    out: ProvisionByoipCidrRequest = {}  # type: ignore[typeddict-item]
-    child_cidr = el.find("Cidr")
-    if child_cidr is not None:
-        out["cidr"] = str(child_cidr.text or "")
-    child_cidr_authorization_context = el.find("CidrAuthorizationContext")
-    if child_cidr_authorization_context is not None:
-        import capo_ec2.types.cidr_authorization_context
-
-        out["cidr_authorization_context"] = (
-            capo_ec2.types.cidr_authorization_context.deserialize_ec2_query(
-                child_cidr_authorization_context
-            )
-        )
-    child_publicly_advertisable = el.find("PubliclyAdvertisable")
-    if child_publicly_advertisable is not None:
-        out["publicly_advertisable"] = (
-            child_publicly_advertisable.text or ""
-        ).lower() == "true"
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_pool_tag_specifications = el.find("PoolTagSpecification")
-    if child_pool_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["pool_tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_pool_tag_specifications
-            )
-        )
-    child_multi_region = el.find("MultiRegion")
-    if child_multi_region is not None:
-        out["multi_region"] = (child_multi_region.text or "").lower() == "true"
-    child_network_border_group = el.find("NetworkBorderGroup")
-    if child_network_border_group is not None:
-        out["network_border_group"] = str(child_network_border_group.text or "")
-    return out

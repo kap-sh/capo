@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.entityresolution#StatementEffect``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 StatementEffect: TypeAlias = Literal[
     "Allow",
@@ -11,7 +11,3 @@ StatementEffect: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: StatementEffect) -> str:
     return value
-
-
-def deserialize_json(data: str) -> StatementEffect:
-    return cast(StatementEffect, data)

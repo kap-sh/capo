@@ -30,35 +30,6 @@ class CommentMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommentMetadata) -> dict:
-    out: dict = {}
-    if "comment_id" in value:
-        out["CommentId"] = value["comment_id"]
-    if "contributor" in value:
-        import capo_workdocs.types.user
-
-        out["Contributor"] = capo_workdocs.types.user.serialize_json(
-            value["contributor"]
-        )
-    if "created_timestamp" in value:
-        import capo_workdocs.types.timestamp_type
-
-        out["CreatedTimestamp"] = capo_workdocs.types.timestamp_type.serialize_json(
-            value["created_timestamp"]
-        )
-    if "comment_status" in value:
-        import capo_workdocs.types.comment_status_type
-
-        out["CommentStatus"] = capo_workdocs.types.comment_status_type.serialize_json(
-            value["comment_status"]
-        )
-    if "recipient_id" in value:
-        out["RecipientId"] = value["recipient_id"]
-    if "contributor_id" in value:
-        out["ContributorId"] = value["contributor_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CommentMetadata:
     out: CommentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("CommentId") is not None:

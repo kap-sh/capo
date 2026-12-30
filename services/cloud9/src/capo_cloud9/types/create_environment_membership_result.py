@@ -16,16 +16,6 @@ class CreateEnvironmentMembershipResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEnvironmentMembershipResult) -> dict:
-    out: dict = {}
-    import capo_cloud9.types.environment_member
-
-    out["membership"] = capo_cloud9.types.environment_member.serialize_aws_json_1_1(
-        value["membership"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateEnvironmentMembershipResult:
     out: CreateEnvironmentMembershipResult = {}  # type: ignore[typeddict-item]
     if data.get("membership") is not None:

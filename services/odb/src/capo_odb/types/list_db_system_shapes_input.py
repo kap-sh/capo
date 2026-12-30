@@ -30,18 +30,3 @@ def serialize_aws_json_1_0(value: ListDbSystemShapesInput) -> dict:
     if "shape_family" in value:
         out["shapeFamily"] = value["shape_family"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListDbSystemShapesInput:
-    out: ListDbSystemShapesInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("availabilityZone") is not None:
-        out["availability_zone"] = data["availabilityZone"]
-    if data.get("availabilityZoneId") is not None:
-        out["availability_zone_id"] = data["availabilityZoneId"]
-    if data.get("shapeFamily") is not None:
-        out["shape_family"] = data["shapeFamily"]
-    return out

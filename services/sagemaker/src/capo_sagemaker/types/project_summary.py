@@ -36,39 +36,6 @@ class ProjectSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectSummary) -> dict:
-    out: dict = {}
-    if "project_name" in value:
-        out["ProjectName"] = value["project_name"]
-    if "project_description" in value:
-        out["ProjectDescription"] = value["project_description"]
-    if "project_arn" in value:
-        out["ProjectArn"] = value["project_arn"]
-    if "project_id" in value:
-        out["ProjectId"] = value["project_id"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "project_status" in value:
-        import capo_sagemaker.types.project_status
-
-        out["ProjectStatus"] = (
-            capo_sagemaker.types.project_status.serialize_aws_json_1_1(
-                value["project_status"]
-            )
-        )
-    if "project_type" in value:
-        import capo_sagemaker.types.project_type
-
-        out["ProjectType"] = capo_sagemaker.types.project_type.serialize_aws_json_1_1(
-            value["project_type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProjectSummary:
     out: ProjectSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProjectName") is not None:

@@ -32,31 +32,6 @@ class ValidationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ValidationException_) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "reason" in value:
-        import capo_marketplace_agreement.types.validation_exception_reason
-
-        out["reason"] = (
-            capo_marketplace_agreement.types.validation_exception_reason.serialize_aws_json_1_0(
-                value["reason"]
-            )
-        )
-    if "fields" in value:
-        import capo_marketplace_agreement.types.validation_exception_field_list
-
-        out["fields"] = (
-            capo_marketplace_agreement.types.validation_exception_field_list.serialize_aws_json_1_0(
-                value["fields"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
@@ -83,31 +58,6 @@ def deserialize_aws_json_1_0(data: dict) -> ValidationException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ValidationException_) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "reason" in value:
-        import capo_marketplace_agreement.types.validation_exception_reason
-
-        out["reason"] = (
-            capo_marketplace_agreement.types.validation_exception_reason.serialize_cbor(
-                value["reason"]
-            )
-        )
-    if "fields" in value:
-        import capo_marketplace_agreement.types.validation_exception_field_list
-
-        out["fields"] = (
-            capo_marketplace_agreement.types.validation_exception_field_list.serialize_cbor(
-                value["fields"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

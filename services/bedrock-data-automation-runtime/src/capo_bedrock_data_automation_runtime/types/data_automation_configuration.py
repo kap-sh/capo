@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: DataAutomationConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DataAutomationConfiguration:
-    out: DataAutomationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("dataAutomationProjectArn") is not None:
-        out["data_automation_project_arn"] = data["dataAutomationProjectArn"]
-    else:
-        out["data_automation_project_arn"] = ""
-    if data.get("stage") is not None:
-        import capo_bedrock_data_automation_runtime.types.data_automation_stage
-
-        out["stage"] = (
-            capo_bedrock_data_automation_runtime.types.data_automation_stage.deserialize_aws_json_1_1(
-                data["stage"]
-            )
-        )
-    return out

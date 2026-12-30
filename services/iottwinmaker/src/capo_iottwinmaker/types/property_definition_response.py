@@ -42,37 +42,6 @@ class PropertyDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyDefinitionResponse) -> dict:
-    out: dict = {}
-    import capo_iottwinmaker.types.data_type
-
-    out["dataType"] = capo_iottwinmaker.types.data_type.serialize_json(
-        value["data_type"]
-    )
-    out["isTimeSeries"] = value["is_time_series"]
-    out["isRequiredInEntity"] = value["is_required_in_entity"]
-    out["isExternalId"] = value["is_external_id"]
-    out["isStoredExternally"] = value["is_stored_externally"]
-    out["isImported"] = value["is_imported"]
-    out["isFinal"] = value["is_final"]
-    out["isInherited"] = value["is_inherited"]
-    if "default_value" in value:
-        import capo_iottwinmaker.types.data_value
-
-        out["defaultValue"] = capo_iottwinmaker.types.data_value.serialize_json(
-            value["default_value"]
-        )
-    if "configuration" in value:
-        import capo_iottwinmaker.types.configuration
-
-        out["configuration"] = capo_iottwinmaker.types.configuration.serialize_json(
-            value["configuration"]
-        )
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> PropertyDefinitionResponse:
     out: PropertyDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataType") is not None:

@@ -23,18 +23,3 @@ class GetFormTypeInput(TypedDict, closed=True):
 def serialize_json(value: GetFormTypeInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetFormTypeInput:
-    out: GetFormTypeInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("formTypeIdentifier") is not None:
-        out["form_type_identifier"] = data["formTypeIdentifier"]
-    else:
-        out["form_type_identifier"] = ""
-    if data.get("revision") is not None:
-        out["revision"] = data["revision"]
-    return out

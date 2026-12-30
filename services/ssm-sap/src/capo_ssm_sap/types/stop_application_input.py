@@ -35,22 +35,3 @@ def serialize_json(value: StopApplicationInput) -> dict:
     if "include_ec2_instance_shutdown" in value:
         out["IncludeEc2InstanceShutdown"] = value["include_ec2_instance_shutdown"]
     return out
-
-
-def deserialize_json(data: dict) -> StopApplicationInput:
-    out: StopApplicationInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("StopConnectedEntity") is not None:
-        import capo_ssm_sap.types.connected_entity_type
-
-        out["stop_connected_entity"] = (
-            capo_ssm_sap.types.connected_entity_type.deserialize_json(
-                data["StopConnectedEntity"]
-            )
-        )
-    if data.get("IncludeEc2InstanceShutdown") is not None:
-        out["include_ec2_instance_shutdown"] = data["IncludeEc2InstanceShutdown"]
-    return out

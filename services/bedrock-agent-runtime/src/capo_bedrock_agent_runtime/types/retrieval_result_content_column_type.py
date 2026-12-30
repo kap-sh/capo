@@ -13,9 +13,5 @@ RetrievalResultContentColumnType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalResultContentColumnType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RetrievalResultContentColumnType:
     return cast(RetrievalResultContentColumnType, data)

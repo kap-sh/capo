@@ -14,13 +14,6 @@ class OrganizationKubernetesAuditLogsConfigurationResult(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationKubernetesAuditLogsConfigurationResult) -> dict:
-    out: dict = {}
-    if "auto_enable" in value:
-        out["autoEnable"] = value["auto_enable"]
-    return out
-
-
 def deserialize_json(data: dict) -> OrganizationKubernetesAuditLogsConfigurationResult:
     out: OrganizationKubernetesAuditLogsConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("autoEnable") is not None:

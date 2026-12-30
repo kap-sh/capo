@@ -13,20 +13,6 @@ TemplateParameters: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TemplateParameters, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudformation.types.template_parameter
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudformation.types.template_parameter.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> TemplateParameters:
     import capo_cloudformation.types.template_parameter
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> TemplateParameters:
             capo_cloudformation.types.template_parameter.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: TemplateParameters, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudformation.types.template_parameter
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudformation.types.template_parameter.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> TemplateParameters:

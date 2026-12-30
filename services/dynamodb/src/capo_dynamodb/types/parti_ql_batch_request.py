@@ -20,16 +20,3 @@ def serialize_aws_json_1_0(value: PartiQLBatchRequest) -> list:
             capo_dynamodb.types.batch_statement_request.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> PartiQLBatchRequest:
-    import capo_dynamodb.types.batch_statement_request
-
-    out: PartiQLBatchRequest = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_dynamodb.types.batch_statement_request.deserialize_aws_json_1_0(item)
-        )
-    return out

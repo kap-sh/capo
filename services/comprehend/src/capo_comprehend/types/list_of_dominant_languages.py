@@ -11,15 +11,6 @@ ListOfDominantLanguages: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOfDominantLanguages) -> list:
-    import capo_comprehend.types.dominant_language
-
-    out: list = []
-    for item in value:
-        out.append(capo_comprehend.types.dominant_language.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ListOfDominantLanguages:
     import capo_comprehend.types.dominant_language
 
@@ -34,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> ListOfDominantLanguages:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListOfDominantLanguages) -> list:
-    import capo_comprehend.types.dominant_language
-
-    out: list = []
-    for item in value:
-        out.append(capo_comprehend.types.dominant_language.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ListOfDominantLanguages:
     import capo_comprehend.types.dominant_language
 

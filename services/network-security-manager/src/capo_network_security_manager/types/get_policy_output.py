@@ -67,59 +67,6 @@ class GetPolicyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPolicyOutput) -> dict:
-    out: dict = {}
-    out["policyId"] = value["policy_id"]
-    out["policyArn"] = value["policy_arn"]
-    out["policyName"] = value["policy_name"]
-    if "policy_description" in value:
-        out["policyDescription"] = value["policy_description"]
-    import capo_network_security_manager.types.entity_status
-
-    out["status"] = capo_network_security_manager.types.entity_status.serialize_json(
-        value["status"]
-    )
-    out["priority"] = value["priority"]
-    import capo_network_security_manager.types.associated_template_and_rule_list
-
-    out["associatedTemplateAndRuleList"] = (
-        capo_network_security_manager.types.associated_template_and_rule_list.serialize_json(
-            value["associated_template_and_rule_list"]
-        )
-    )
-    out["version"] = value["version"]
-    if "update_token" in value:
-        out["updateToken"] = value["update_token"]
-    if "is_snapshot" in value:
-        out["isSnapshot"] = value["is_snapshot"]
-    if "has_published_version" in value:
-        out["hasPublishedVersion"] = value["has_published_version"]
-    import capo_network_security_manager.types.policy_firewall_type
-
-    out["firewallType"] = (
-        capo_network_security_manager.types.policy_firewall_type.serialize_json(
-            value["firewall_type"]
-        )
-    )
-    if "policy_configuration" in value:
-        import capo_network_security_manager.types.policy_configuration
-
-        out["policyConfiguration"] = (
-            capo_network_security_manager.types.policy_configuration.serialize_json(
-                value["policy_configuration"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_network_security_manager.types.date_timestamp
-
-        out["updatedAt"] = (
-            capo_network_security_manager.types.date_timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetPolicyOutput:
     out: GetPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("policyId") is not None:

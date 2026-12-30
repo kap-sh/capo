@@ -20,17 +20,6 @@ def serialize_json(value: GuardrailWordsConfig) -> list:
     return out
 
 
-def deserialize_json(data: list) -> GuardrailWordsConfig:
-    import capo_bedrock.types.guardrail_word_config
-
-    out: GuardrailWordsConfig = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_bedrock.types.guardrail_word_config.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: GuardrailWordsConfig) -> list[Any]:
     import capo_bedrock.types.guardrail_word_config
 

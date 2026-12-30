@@ -17,15 +17,6 @@ class InvalidTestCaseException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidTestCaseException_) -> dict:
-    out: dict = {}
-    if "problems" in value:
-        import capo_connect.types.problems
-
-        out["Problems"] = capo_connect.types.problems.serialize_json(value["problems"])
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidTestCaseException_:
     out: InvalidTestCaseException_ = {}  # type: ignore[typeddict-item]
     if data.get("Problems") is not None:

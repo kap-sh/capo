@@ -31,24 +31,3 @@ def serialize_json(value: UpdateJourneyStateRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateJourneyStateRequest:
-    out: UpdateJourneyStateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("JourneyId") is not None:
-        out["journey_id"] = data["JourneyId"]
-    else:
-        out["journey_id"] = ""
-    if data.get("JourneyStateRequest") is not None:
-        import capo_pinpoint.types.journey_state_request
-
-        out["journey_state_request"] = (
-            capo_pinpoint.types.journey_state_request.deserialize_json(
-                data["JourneyStateRequest"]
-            )
-        )
-    return out

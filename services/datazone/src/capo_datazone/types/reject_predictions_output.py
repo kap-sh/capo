@@ -20,14 +20,6 @@ class RejectPredictionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectPredictionsOutput) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["assetId"] = value["asset_id"]
-    out["assetRevision"] = value["asset_revision"]
-    return out
-
-
 def deserialize_json(data: dict) -> RejectPredictionsOutput:
     out: RejectPredictionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

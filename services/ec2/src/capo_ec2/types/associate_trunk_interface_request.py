@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.integer
@@ -53,26 +51,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> AssociateTrunkInterfaceRequest:
-    out: AssociateTrunkInterfaceRequest = {}  # type: ignore[typeddict-item]
-    child_branch_interface_id = el.find("BranchInterfaceId")
-    if child_branch_interface_id is not None:
-        out["branch_interface_id"] = str(child_branch_interface_id.text or "")
-    child_trunk_interface_id = el.find("TrunkInterfaceId")
-    if child_trunk_interface_id is not None:
-        out["trunk_interface_id"] = str(child_trunk_interface_id.text or "")
-    child_vlan_id = el.find("VlanId")
-    if child_vlan_id is not None:
-        out["vlan_id"] = int(child_vlan_id.text or "")
-    child_gre_key = el.find("GreKey")
-    if child_gre_key is not None:
-        out["gre_key"] = int(child_gre_key.text or "")
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

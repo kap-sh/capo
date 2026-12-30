@@ -34,20 +34,3 @@ def serialize_json(value: ListJobsSortCriteria) -> dict:
 
         out["orderBy"] = capo_macie2.types.order_by.serialize_json(value["order_by"])
     return out
-
-
-def deserialize_json(data: dict) -> ListJobsSortCriteria:
-    out: ListJobsSortCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("attributeName") is not None:
-        import capo_macie2.types.list_jobs_sort_attribute_name
-
-        out["attribute_name"] = (
-            capo_macie2.types.list_jobs_sort_attribute_name.deserialize_json(
-                data["attributeName"]
-            )
-        )
-    if data.get("orderBy") is not None:
-        import capo_macie2.types.order_by
-
-        out["order_by"] = capo_macie2.types.order_by.deserialize_json(data["orderBy"])
-    return out

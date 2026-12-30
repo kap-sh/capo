@@ -53,61 +53,6 @@ class GetDetectorVersionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDetectorVersionResult) -> dict:
-    out: dict = {}
-    if "detector_id" in value:
-        out["detectorId"] = value["detector_id"]
-    if "detector_version_id" in value:
-        out["detectorVersionId"] = value["detector_version_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "external_model_endpoints" in value:
-        import capo_frauddetector.types.list_of_strings
-
-        out["externalModelEndpoints"] = (
-            capo_frauddetector.types.list_of_strings.serialize_aws_json_1_1(
-                value["external_model_endpoints"]
-            )
-        )
-    if "model_versions" in value:
-        import capo_frauddetector.types.list_of_model_versions
-
-        out["modelVersions"] = (
-            capo_frauddetector.types.list_of_model_versions.serialize_aws_json_1_1(
-                value["model_versions"]
-            )
-        )
-    if "rules" in value:
-        import capo_frauddetector.types.rule_list
-
-        out["rules"] = capo_frauddetector.types.rule_list.serialize_aws_json_1_1(
-            value["rules"]
-        )
-    if "status" in value:
-        import capo_frauddetector.types.detector_version_status
-
-        out["status"] = (
-            capo_frauddetector.types.detector_version_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    if "created_time" in value:
-        out["createdTime"] = value["created_time"]
-    if "rule_execution_mode" in value:
-        import capo_frauddetector.types.rule_execution_mode
-
-        out["ruleExecutionMode"] = (
-            capo_frauddetector.types.rule_execution_mode.serialize_aws_json_1_1(
-                value["rule_execution_mode"]
-            )
-        )
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDetectorVersionResult:
     out: GetDetectorVersionResult = {}  # type: ignore[typeddict-item]
     if data.get("detectorId") is not None:

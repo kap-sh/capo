@@ -46,60 +46,6 @@ class DelegationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DelegationSummary) -> dict:
-    out: dict = {}
-    out["DelegationArn"] = value["delegation_arn"]
-    out["PackageArn"] = value["package_arn"]
-    out["TargetAccountId"] = value["target_account_id"]
-    import capo_coda.types.delegation_status
-
-    out["Status"] = capo_coda.types.delegation_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    import capo_coda.types.timestamp
-
-    out["ExpiresAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["expires_at"]
-    )
-    if "accepted_at" in value:
-        import capo_coda.types.timestamp
-
-        out["AcceptedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-            value["accepted_at"]
-        )
-    if "revoked_at" in value:
-        import capo_coda.types.timestamp
-
-        out["RevokedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-            value["revoked_at"]
-        )
-    import capo_coda.types.timestamp
-
-    out["CreatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_coda.types.timestamp
-
-    out["UpdatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["updated_at"]
-    )
-    if "renewal_status" in value:
-        import capo_coda.types.renewal_status
-
-        out["RenewalStatus"] = capo_coda.types.renewal_status.serialize_aws_json_1_0(
-            value["renewal_status"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "target_name" in value:
-        out["TargetName"] = value["target_name"]
-    if "tags" in value:
-        import capo_coda.types.tag_map
-
-        out["Tags"] = capo_coda.types.tag_map.serialize_aws_json_1_0(value["tags"])
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DelegationSummary:
     out: DelegationSummary = {}  # type: ignore[typeddict-item]
     if data.get("DelegationArn") is not None:

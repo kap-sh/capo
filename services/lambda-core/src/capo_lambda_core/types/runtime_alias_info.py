@@ -47,40 +47,6 @@ class RuntimeAliasInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeAliasInfo) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Arn"] = value["arn"]
-    out["RuntimeVersion"] = value["runtime_version"]
-    out["RuntimeVersionArn"] = value["runtime_version_arn"]
-    import capo_lambda_core.types.runtime_alias_state
-
-    out["State"] = capo_lambda_core.types.runtime_alias_state.serialize_json(
-        value["state"]
-    )
-    if "pending_deletion_at" in value:
-        out["PendingDeletionAt"] = value["pending_deletion_at"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "compatibility" in value:
-        import capo_lambda_core.types.compatibility
-
-        out["Compatibility"] = capo_lambda_core.types.compatibility.serialize_json(
-            value["compatibility"]
-        )
-    if "release_lifecycle" in value:
-        import capo_lambda_core.types.runtime_release_lifecycle
-
-        out["ReleaseLifecycle"] = (
-            capo_lambda_core.types.runtime_release_lifecycle.serialize_json(
-                value["release_lifecycle"]
-            )
-        )
-    out["Created"] = value["created"]
-    out["LastModified"] = value["last_modified"]
-    return out
-
-
 def deserialize_json(data: dict) -> RuntimeAliasInfo:
     out: RuntimeAliasInfo = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

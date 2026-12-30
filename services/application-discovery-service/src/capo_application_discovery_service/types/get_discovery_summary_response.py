@@ -40,47 +40,6 @@ class GetDiscoverySummaryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDiscoverySummaryResponse) -> dict:
-    out: dict = {}
-    out["servers"] = value.get("servers", 0)
-    out["applications"] = value.get("applications", 0)
-    out["serversMappedToApplications"] = value.get("servers_mapped_to_applications", 0)
-    out["serversMappedtoTags"] = value.get("servers_mappedto_tags", 0)
-    if "agent_summary" in value:
-        import capo_application_discovery_service.types.customer_agent_info
-
-        out["agentSummary"] = (
-            capo_application_discovery_service.types.customer_agent_info.serialize_aws_json_1_1(
-                value["agent_summary"]
-            )
-        )
-    if "connector_summary" in value:
-        import capo_application_discovery_service.types.customer_connector_info
-
-        out["connectorSummary"] = (
-            capo_application_discovery_service.types.customer_connector_info.serialize_aws_json_1_1(
-                value["connector_summary"]
-            )
-        )
-    if "me_collector_summary" in value:
-        import capo_application_discovery_service.types.customer_me_collector_info
-
-        out["meCollectorSummary"] = (
-            capo_application_discovery_service.types.customer_me_collector_info.serialize_aws_json_1_1(
-                value["me_collector_summary"]
-            )
-        )
-    if "agentless_collector_summary" in value:
-        import capo_application_discovery_service.types.customer_agentless_collector_info
-
-        out["agentlessCollectorSummary"] = (
-            capo_application_discovery_service.types.customer_agentless_collector_info.serialize_aws_json_1_1(
-                value["agentless_collector_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDiscoverySummaryResponse:
     out: GetDiscoverySummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("servers") is not None:

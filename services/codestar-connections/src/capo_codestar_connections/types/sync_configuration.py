@@ -54,49 +54,6 @@ class SyncConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SyncConfiguration) -> dict:
-    out: dict = {}
-    out["Branch"] = value["branch"]
-    if "config_file" in value:
-        out["ConfigFile"] = value["config_file"]
-    out["OwnerId"] = value["owner_id"]
-    import capo_codestar_connections.types.provider_type
-
-    out["ProviderType"] = (
-        capo_codestar_connections.types.provider_type.serialize_aws_json_1_0(
-            value["provider_type"]
-        )
-    )
-    out["RepositoryLinkId"] = value["repository_link_id"]
-    out["RepositoryName"] = value["repository_name"]
-    out["ResourceName"] = value["resource_name"]
-    out["RoleArn"] = value["role_arn"]
-    import capo_codestar_connections.types.sync_configuration_type
-
-    out["SyncType"] = (
-        capo_codestar_connections.types.sync_configuration_type.serialize_aws_json_1_0(
-            value["sync_type"]
-        )
-    )
-    if "publish_deployment_status" in value:
-        import capo_codestar_connections.types.publish_deployment_status
-
-        out["PublishDeploymentStatus"] = (
-            capo_codestar_connections.types.publish_deployment_status.serialize_aws_json_1_0(
-                value["publish_deployment_status"]
-            )
-        )
-    if "trigger_resource_update_on" in value:
-        import capo_codestar_connections.types.trigger_resource_update_on
-
-        out["TriggerResourceUpdateOn"] = (
-            capo_codestar_connections.types.trigger_resource_update_on.serialize_aws_json_1_0(
-                value["trigger_resource_update_on"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
     out: SyncConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Branch") is not None:

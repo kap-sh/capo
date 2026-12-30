@@ -17,20 +17,6 @@ class CreateRedshiftIdcApplicationResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateRedshiftIdcApplicationResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "redshift_idc_application" in value:
-        import capo_redshift.types.redshift_idc_application
-
-        capo_redshift.types.redshift_idc_application.serialize_query(
-            value["redshift_idc_application"],
-            pairs,
-            f"{key_prefix}RedshiftIdcApplication",
-        )
-
-
 def deserialize_query(el: Element) -> CreateRedshiftIdcApplicationResult:
     out: CreateRedshiftIdcApplicationResult = {}  # type: ignore[typeddict-item]
     child_redshift_idc_application = el.find("RedshiftIdcApplication")

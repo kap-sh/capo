@@ -64,51 +64,6 @@ def serialize_aws_json_1_0(value: CreateDataTransformationProfileRequest) -> dic
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateDataTransformationProfileRequest:
-    out: CreateDataTransformationProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceFormat") is not None:
-        import capo_healthlake.types.source_format
-
-        out["source_format"] = (
-            capo_healthlake.types.source_format.deserialize_aws_json_1_0(
-                data["SourceFormat"]
-            )
-        )
-    else:
-        import typing
-
-        out["source_format"] = typing.cast(
-            "capo_healthlake.types.source_format.SourceFormat", ""
-        )
-    if data.get("Source") is not None:
-        import capo_healthlake.types.create_data_transformation_profile_source
-
-        out["source"] = (
-            capo_healthlake.types.create_data_transformation_profile_source.deserialize_aws_json_1_0(
-                data["Source"]
-            )
-        )
-    else:
-        out["source"] = {"$unknown": {"name": ""}}
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    if data.get("ProfileDescription") is not None:
-        out["profile_description"] = data["ProfileDescription"]
-    if data.get("ProfileName") is not None:
-        out["profile_name"] = data["ProfileName"]
-    else:
-        out["profile_name"] = ""
-    if data.get("Tags") is not None:
-        import capo_healthlake.types.tag_map
-
-        out["tags"] = capo_healthlake.types.tag_map.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateDataTransformationProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:

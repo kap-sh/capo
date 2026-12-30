@@ -16,19 +16,6 @@ class EnvironmentWebConfigSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentWebConfigSummary) -> dict:
-    out: dict = {}
-    if "access_log_config" in value:
-        import capo_amplifygen3.types.access_log_config
-
-        out["AccessLogConfig"] = (
-            capo_amplifygen3.types.access_log_config.serialize_json(
-                value["access_log_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnvironmentWebConfigSummary:
     out: EnvironmentWebConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("AccessLogConfig") is not None:

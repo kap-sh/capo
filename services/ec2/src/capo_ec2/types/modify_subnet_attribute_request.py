@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.attribute_boolean_value
     import capo_ec2.types.coip_pool_id
@@ -136,97 +134,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}DisableLniAtDeviceIndex",
         )
-
-
-def deserialize_ec2_query(el: Element) -> ModifySubnetAttributeRequest:
-    out: ModifySubnetAttributeRequest = {}  # type: ignore[typeddict-item]
-    child_assign_ipv6_address_on_creation = el.find("AssignIpv6AddressOnCreation")
-    if child_assign_ipv6_address_on_creation is not None:
-        import capo_ec2.types.attribute_boolean_value
-
-        out["assign_ipv6_address_on_creation"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
-                child_assign_ipv6_address_on_creation
-            )
-        )
-    child_map_public_ip_on_launch = el.find("MapPublicIpOnLaunch")
-    if child_map_public_ip_on_launch is not None:
-        import capo_ec2.types.attribute_boolean_value
-
-        out["map_public_ip_on_launch"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
-                child_map_public_ip_on_launch
-            )
-        )
-    child_subnet_id = el.find("subnetId")
-    if child_subnet_id is not None:
-        out["subnet_id"] = str(child_subnet_id.text or "")
-    child_map_customer_owned_ip_on_launch = el.find("MapCustomerOwnedIpOnLaunch")
-    if child_map_customer_owned_ip_on_launch is not None:
-        import capo_ec2.types.attribute_boolean_value
-
-        out["map_customer_owned_ip_on_launch"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
-                child_map_customer_owned_ip_on_launch
-            )
-        )
-    child_customer_owned_ipv4_pool = el.find("CustomerOwnedIpv4Pool")
-    if child_customer_owned_ipv4_pool is not None:
-        out["customer_owned_ipv4_pool"] = str(child_customer_owned_ipv4_pool.text or "")
-    child_enable_dns64 = el.find("EnableDns64")
-    if child_enable_dns64 is not None:
-        import capo_ec2.types.attribute_boolean_value
-
-        out["enable_dns64"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
-                child_enable_dns64
-            )
-        )
-    child_private_dns_hostname_type_on_launch = el.find(
-        "PrivateDnsHostnameTypeOnLaunch"
-    )
-    if child_private_dns_hostname_type_on_launch is not None:
-        import capo_ec2.types.hostname_type
-
-        out["private_dns_hostname_type_on_launch"] = (
-            capo_ec2.types.hostname_type.deserialize_ec2_query(
-                child_private_dns_hostname_type_on_launch
-            )
-        )
-    child_enable_resource_name_dns_a_record_on_launch = el.find(
-        "EnableResourceNameDnsARecordOnLaunch"
-    )
-    if child_enable_resource_name_dns_a_record_on_launch is not None:
-        import capo_ec2.types.attribute_boolean_value
-
-        out["enable_resource_name_dns_a_record_on_launch"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
-                child_enable_resource_name_dns_a_record_on_launch
-            )
-        )
-    child_enable_resource_name_dns_aaaa_record_on_launch = el.find(
-        "EnableResourceNameDnsAAAARecordOnLaunch"
-    )
-    if child_enable_resource_name_dns_aaaa_record_on_launch is not None:
-        import capo_ec2.types.attribute_boolean_value
-
-        out["enable_resource_name_dns_aaaa_record_on_launch"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
-                child_enable_resource_name_dns_aaaa_record_on_launch
-            )
-        )
-    child_enable_lni_at_device_index = el.find("EnableLniAtDeviceIndex")
-    if child_enable_lni_at_device_index is not None:
-        out["enable_lni_at_device_index"] = int(
-            child_enable_lni_at_device_index.text or ""
-        )
-    child_disable_lni_at_device_index = el.find("DisableLniAtDeviceIndex")
-    if child_disable_lni_at_device_index is not None:
-        import capo_ec2.types.attribute_boolean_value
-
-        out["disable_lni_at_device_index"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
-                child_disable_lni_at_device_index
-            )
-        )
-    return out

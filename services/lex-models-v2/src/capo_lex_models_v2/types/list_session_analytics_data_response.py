@@ -22,23 +22,6 @@ class ListSessionAnalyticsDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSessionAnalyticsDataResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "sessions" in value:
-        import capo_lex_models_v2.types.session_specifications
-
-        out["sessions"] = (
-            capo_lex_models_v2.types.session_specifications.serialize_json(
-                value["sessions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListSessionAnalyticsDataResponse:
     out: ListSessionAnalyticsDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

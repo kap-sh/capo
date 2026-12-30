@@ -16,19 +16,6 @@ class DescribeDomainChangeProgressResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDomainChangeProgressResponse) -> dict:
-    out: dict = {}
-    if "change_progress_status" in value:
-        import capo_elasticsearch_service.types.change_progress_status_details
-
-        out["ChangeProgressStatus"] = (
-            capo_elasticsearch_service.types.change_progress_status_details.serialize_json(
-                value["change_progress_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDomainChangeProgressResponse:
     out: DescribeDomainChangeProgressResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeProgressStatus") is not None:

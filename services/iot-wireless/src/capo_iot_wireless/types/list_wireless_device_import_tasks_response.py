@@ -19,21 +19,6 @@ class ListWirelessDeviceImportTasksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWirelessDeviceImportTasksResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "wireless_device_import_task_list" in value:
-        import capo_iot_wireless.types.wireless_device_import_task_list
-
-        out["WirelessDeviceImportTaskList"] = (
-            capo_iot_wireless.types.wireless_device_import_task_list.serialize_json(
-                value["wireless_device_import_task_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListWirelessDeviceImportTasksResponse:
     out: ListWirelessDeviceImportTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

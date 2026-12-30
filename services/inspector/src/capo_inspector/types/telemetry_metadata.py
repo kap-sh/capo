@@ -19,15 +19,6 @@ class TelemetryMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TelemetryMetadata) -> dict:
-    out: dict = {}
-    out["messageType"] = value["message_type"]
-    out["count"] = value["count"]
-    if "data_size" in value:
-        out["dataSize"] = value["data_size"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TelemetryMetadata:
     out: TelemetryMetadata = {}  # type: ignore[typeddict-item]
     if data.get("messageType") is not None:

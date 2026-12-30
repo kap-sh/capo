@@ -24,29 +24,6 @@ class UpdateRecoveryPointLifecycleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecoveryPointLifecycleOutput) -> dict:
-    out: dict = {}
-    if "backup_vault_arn" in value:
-        out["BackupVaultArn"] = value["backup_vault_arn"]
-    if "recovery_point_arn" in value:
-        out["RecoveryPointArn"] = value["recovery_point_arn"]
-    if "lifecycle" in value:
-        import capo_backup.types.lifecycle
-
-        out["Lifecycle"] = capo_backup.types.lifecycle.serialize_json(
-            value["lifecycle"]
-        )
-    if "calculated_lifecycle" in value:
-        import capo_backup.types.calculated_lifecycle
-
-        out["CalculatedLifecycle"] = (
-            capo_backup.types.calculated_lifecycle.serialize_json(
-                value["calculated_lifecycle"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateRecoveryPointLifecycleOutput:
     out: UpdateRecoveryPointLifecycleOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupVaultArn") is not None:

@@ -15,19 +15,6 @@ class GetJourneyDateRangeKpiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetJourneyDateRangeKpiResponse) -> dict:
-    out: dict = {}
-    if "journey_date_range_kpi_response" in value:
-        import capo_pinpoint.types.journey_date_range_kpi_response
-
-        out["JourneyDateRangeKpiResponse"] = (
-            capo_pinpoint.types.journey_date_range_kpi_response.serialize_json(
-                value["journey_date_range_kpi_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetJourneyDateRangeKpiResponse:
     out: GetJourneyDateRangeKpiResponse = {}  # type: ignore[typeddict-item]
     if data.get("JourneyDateRangeKpiResponse") is not None:

@@ -17,12 +17,3 @@ class DescribeBackupJobInput(TypedDict, closed=True):
 def serialize_json(value: DescribeBackupJobInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeBackupJobInput:
-    out: DescribeBackupJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("BackupJobId") is not None:
-        out["backup_job_id"] = data["BackupJobId"]
-    else:
-        out["backup_job_id"] = ""
-    return out

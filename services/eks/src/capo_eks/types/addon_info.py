@@ -32,35 +32,6 @@ class AddonInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddonInfo) -> dict:
-    out: dict = {}
-    if "addon_name" in value:
-        out["addonName"] = value["addon_name"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "addon_versions" in value:
-        import capo_eks.types.addon_version_info_list
-
-        out["addonVersions"] = capo_eks.types.addon_version_info_list.serialize_json(
-            value["addon_versions"]
-        )
-    if "publisher" in value:
-        out["publisher"] = value["publisher"]
-    if "owner" in value:
-        out["owner"] = value["owner"]
-    if "marketplace_information" in value:
-        import capo_eks.types.marketplace_information
-
-        out["marketplaceInformation"] = (
-            capo_eks.types.marketplace_information.serialize_json(
-                value["marketplace_information"]
-            )
-        )
-    if "default_namespace" in value:
-        out["defaultNamespace"] = value["default_namespace"]
-    return out
-
-
 def deserialize_json(data: dict) -> AddonInfo:
     out: AddonInfo = {}  # type: ignore[typeddict-item]
     if data.get("addonName") is not None:

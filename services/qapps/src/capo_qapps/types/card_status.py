@@ -19,23 +19,6 @@ class CardStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CardStatus) -> dict:
-    out: dict = {}
-    import capo_qapps.types.execution_status
-
-    out["currentState"] = capo_qapps.types.execution_status.serialize_json(
-        value["current_state"]
-    )
-    out["currentValue"] = value["current_value"]
-    if "submissions" in value:
-        import capo_qapps.types.submission_list
-
-        out["submissions"] = capo_qapps.types.submission_list.serialize_json(
-            value["submissions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CardStatus:
     out: CardStatus = {}  # type: ignore[typeddict-item]
     if data.get("currentState") is not None:

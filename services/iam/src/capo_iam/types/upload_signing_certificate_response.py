@@ -17,17 +17,6 @@ class UploadSigningCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: UploadSigningCertificateResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.signing_certificate
-
-    capo_iam.types.signing_certificate.serialize_query(
-        value["certificate"], pairs, f"{key_prefix}Certificate"
-    )
-
-
 def deserialize_query(el: Element) -> UploadSigningCertificateResponse:
     out: UploadSigningCertificateResponse = {}  # type: ignore[typeddict-item]
     child_certificate = el.find("Certificate")

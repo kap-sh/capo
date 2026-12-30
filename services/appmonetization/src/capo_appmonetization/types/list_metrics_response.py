@@ -17,18 +17,6 @@ class ListMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMetricsResponse) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.metric_list
-
-    out["metrics"] = capo_appmonetization.types.metric_list.serialize_json(
-        value["metrics"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListMetricsResponse:
     out: ListMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("metrics") is not None:

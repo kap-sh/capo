@@ -19,21 +19,6 @@ class ListResourceDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourceDefinitionsResponse) -> dict:
-    out: dict = {}
-    if "definitions" in value:
-        import capo_greengrass.types.__list_of_definition_information
-
-        out["Definitions"] = (
-            capo_greengrass.types.__list_of_definition_information.serialize_json(
-                value["definitions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListResourceDefinitionsResponse:
     out: ListResourceDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Definitions") is not None:

@@ -17,19 +17,6 @@ class ListDatabasesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDatabasesOutput) -> dict:
-    out: dict = {}
-    if "database_list" in value:
-        import capo_athena.types.database_list
-
-        out["DatabaseList"] = capo_athena.types.database_list.serialize_json(
-            value["database_list"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDatabasesOutput:
     out: ListDatabasesOutput = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseList") is not None:

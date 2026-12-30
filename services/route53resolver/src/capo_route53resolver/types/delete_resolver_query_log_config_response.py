@@ -16,19 +16,6 @@ class DeleteResolverQueryLogConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteResolverQueryLogConfigResponse) -> dict:
-    out: dict = {}
-    if "resolver_query_log_config" in value:
-        import capo_route53resolver.types.resolver_query_log_config
-
-        out["ResolverQueryLogConfig"] = (
-            capo_route53resolver.types.resolver_query_log_config.serialize_aws_json_1_1(
-                value["resolver_query_log_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteResolverQueryLogConfigResponse:
     out: DeleteResolverQueryLogConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResolverQueryLogConfig") is not None:

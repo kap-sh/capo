@@ -23,16 +23,3 @@ class ListMeteredProductsRequest(TypedDict, closed=True):
 def serialize_json(value: ListMeteredProductsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListMeteredProductsRequest:
-    out: ListMeteredProductsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("licenseEndpointId") is not None:
-        out["license_endpoint_id"] = data["licenseEndpointId"]
-    else:
-        out["license_endpoint_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

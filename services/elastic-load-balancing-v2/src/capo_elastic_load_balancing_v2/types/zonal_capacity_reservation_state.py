@@ -28,36 +28,6 @@ class ZonalCapacityReservationState(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ZonalCapacityReservationState, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "state" in value:
-        import capo_elastic_load_balancing_v2.types.capacity_reservation_status
-
-        capo_elastic_load_balancing_v2.types.capacity_reservation_status.serialize_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "effective_capacity_units" in value:
-        pairs.append(
-            (
-                f"{key_prefix}EffectiveCapacityUnits",
-                (
-                    "NaN"
-                    if value["effective_capacity_units"]
-                    != value["effective_capacity_units"]
-                    else "Infinity"
-                    if value["effective_capacity_units"] == float("inf")
-                    else "-Infinity"
-                    if value["effective_capacity_units"] == float("-inf")
-                    else str(value["effective_capacity_units"])
-                ),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> ZonalCapacityReservationState:
     out: ZonalCapacityReservationState = {}  # type: ignore[typeddict-item]
     child_state = el.find("State")

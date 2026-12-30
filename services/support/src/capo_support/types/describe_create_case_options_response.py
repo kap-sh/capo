@@ -21,21 +21,6 @@ class DescribeCreateCaseOptionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCreateCaseOptionsResponse) -> dict:
-    out: dict = {}
-    if "language_availability" in value:
-        out["languageAvailability"] = value["language_availability"]
-    if "communication_types" in value:
-        import capo_support.types.communication_type_options_list
-
-        out["communicationTypes"] = (
-            capo_support.types.communication_type_options_list.serialize_aws_json_1_1(
-                value["communication_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeCreateCaseOptionsResponse:
     out: DescribeCreateCaseOptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("languageAvailability") is not None:

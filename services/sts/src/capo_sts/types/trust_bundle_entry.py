@@ -19,14 +19,6 @@ class TrustBundleEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TrustBundleEntry, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}TrustDomain", str(value["trust_domain"])))
-    pairs.append((f"{key_prefix}Bundle", str(value["bundle"])))
-
-
 def deserialize_query(el: Element) -> TrustBundleEntry:
     out: TrustBundleEntry = {}  # type: ignore[typeddict-item]
     child_trust_domain = el.find("TrustDomain")

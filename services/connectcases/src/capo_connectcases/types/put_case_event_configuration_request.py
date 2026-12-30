@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_connectcases.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connectcases.types.domain_id
     import capo_connectcases.types.event_bridge_configuration
@@ -30,25 +28,4 @@ def serialize_json(value: PutCaseEventConfigurationRequest) -> dict:
             value["event_bridge"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> PutCaseEventConfigurationRequest:
-    out: PutCaseEventConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("eventBridge") is not None:
-        import capo_connectcases.types.event_bridge_configuration
-
-        out["event_bridge"] = (
-            capo_connectcases.types.event_bridge_configuration.deserialize_json(
-                data["eventBridge"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutCaseEventConfigurationRequest.event_bridge required"
-        )
     return out

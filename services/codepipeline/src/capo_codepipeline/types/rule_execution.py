@@ -47,47 +47,6 @@ class RuleExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleExecution) -> dict:
-    out: dict = {}
-    if "rule_execution_id" in value:
-        out["ruleExecutionId"] = value["rule_execution_id"]
-    if "status" in value:
-        import capo_codepipeline.types.rule_execution_status
-
-        out["status"] = (
-            capo_codepipeline.types.rule_execution_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "summary" in value:
-        out["summary"] = value["summary"]
-    if "last_status_change" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["lastStatusChange"] = (
-            capo_codepipeline.types.timestamp.serialize_aws_json_1_1(
-                value["last_status_change"]
-            )
-        )
-    if "token" in value:
-        out["token"] = value["token"]
-    if "last_updated_by" in value:
-        out["lastUpdatedBy"] = value["last_updated_by"]
-    if "external_execution_id" in value:
-        out["externalExecutionId"] = value["external_execution_id"]
-    if "external_execution_url" in value:
-        out["externalExecutionUrl"] = value["external_execution_url"]
-    if "error_details" in value:
-        import capo_codepipeline.types.error_details
-
-        out["errorDetails"] = (
-            capo_codepipeline.types.error_details.serialize_aws_json_1_1(
-                value["error_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RuleExecution:
     out: RuleExecution = {}  # type: ignore[typeddict-item]
     if data.get("ruleExecutionId") is not None:
@@ -130,41 +89,6 @@ def deserialize_aws_json_1_1(data: dict) -> RuleExecution:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleExecution) -> dict:
-    out: dict = {}
-    if "rule_execution_id" in value:
-        out["ruleExecutionId"] = value["rule_execution_id"]
-    if "status" in value:
-        import capo_codepipeline.types.rule_execution_status
-
-        out["status"] = capo_codepipeline.types.rule_execution_status.serialize_cbor(
-            value["status"]
-        )
-    if "summary" in value:
-        out["summary"] = value["summary"]
-    if "last_status_change" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["lastStatusChange"] = capo_codepipeline.types.timestamp.serialize_cbor(
-            value["last_status_change"]
-        )
-    if "token" in value:
-        out["token"] = value["token"]
-    if "last_updated_by" in value:
-        out["lastUpdatedBy"] = value["last_updated_by"]
-    if "external_execution_id" in value:
-        out["externalExecutionId"] = value["external_execution_id"]
-    if "external_execution_url" in value:
-        out["externalExecutionUrl"] = value["external_execution_url"]
-    if "error_details" in value:
-        import capo_codepipeline.types.error_details
-
-        out["errorDetails"] = capo_codepipeline.types.error_details.serialize_cbor(
-            value["error_details"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RuleExecution:
     out: RuleExecution = {}  # type: ignore[typeddict-item]
     if data.get("ruleExecutionId") is not None:

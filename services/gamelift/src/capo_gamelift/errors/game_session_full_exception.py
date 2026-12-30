@@ -16,13 +16,6 @@ class GameSessionFullException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GameSessionFullException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GameSessionFullException_:
     out: GameSessionFullException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionFullException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GameSessionFullException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GameSessionFullException_:
     out: GameSessionFullException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

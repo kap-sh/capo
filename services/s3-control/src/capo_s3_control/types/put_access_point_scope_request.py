@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import TypedDict
 
 from capo_s3_control._protocol.xml import Element, SubElement
-from capo_s3_control.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3_control.types.access_point_name
@@ -28,20 +27,3 @@ def serialize_xml(value: PutAccessPointScopeRequest, parent: Element, tag: str) 
     import capo_s3_control.types.scope
 
     capo_s3_control.types.scope.serialize_xml(value["scope"], el, "Scope")
-
-
-def deserialize_xml(el: Element) -> PutAccessPointScopeRequest:
-    out: PutAccessPointScopeRequest = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    else:
-        out["name"] = ""
-    child_scope = el.find("Scope")
-    if child_scope is not None:
-        import capo_s3_control.types.scope
-
-        out["scope"] = capo_s3_control.types.scope.deserialize_xml(child_scope)
-    else:
-        raise DeserializationError("PutAccessPointScopeRequest.scope required")
-    return out

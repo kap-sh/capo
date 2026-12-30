@@ -25,21 +25,6 @@ class AgentsAlreadyRunningAssessmentException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentsAlreadyRunningAssessmentException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    import capo_inspector.types.agent_already_running_assessment_list
-
-    out["agents"] = (
-        capo_inspector.types.agent_already_running_assessment_list.serialize_aws_json_1_1(
-            value["agents"]
-        )
-    )
-    out["agentsTruncated"] = value["agents_truncated"]
-    out["canRetry"] = value["can_retry"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgentsAlreadyRunningAssessmentException_:
     out: AgentsAlreadyRunningAssessmentException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

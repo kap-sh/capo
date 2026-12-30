@@ -17,12 +17,3 @@ class GetActionRequest(TypedDict, closed=True):
 def serialize_json(value: GetActionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetActionRequest:
-    out: GetActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

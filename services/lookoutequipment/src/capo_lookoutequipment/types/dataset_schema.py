@@ -21,10 +21,3 @@ def serialize_aws_json_1_0(value: DatasetSchema) -> dict:
     if "inline_data_schema" in value:
         out["InlineDataSchema"] = value["inline_data_schema"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DatasetSchema:
-    out: DatasetSchema = {}  # type: ignore[typeddict-item]
-    if data.get("InlineDataSchema") is not None:
-        out["inline_data_schema"] = data["InlineDataSchema"]
-    return out

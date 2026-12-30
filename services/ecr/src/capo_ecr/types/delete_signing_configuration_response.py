@@ -19,21 +19,6 @@ class DeleteSigningConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSigningConfigurationResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "signing_configuration" in value:
-        import capo_ecr.types.signing_configuration
-
-        out["signingConfiguration"] = (
-            capo_ecr.types.signing_configuration.serialize_aws_json_1_1(
-                value["signing_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteSigningConfigurationResponse:
     out: DeleteSigningConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

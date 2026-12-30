@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeletePatchBaselineRequest) -> dict:
     out: dict = {}
     out["BaselineId"] = value["baseline_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeletePatchBaselineRequest:
-    out: DeletePatchBaselineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BaselineId") is not None:
-        out["baseline_id"] = data["BaselineId"]
-    else:
-        out["baseline_id"] = ""
-    return out

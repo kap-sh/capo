@@ -100,68 +100,6 @@ class InstancePatchState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstancePatchState) -> dict:
-    out: dict = {}
-    out["InstanceId"] = value["instance_id"]
-    out["PatchGroup"] = value["patch_group"]
-    out["BaselineId"] = value["baseline_id"]
-    if "snapshot_id" in value:
-        out["SnapshotId"] = value["snapshot_id"]
-    if "install_override_list" in value:
-        out["InstallOverrideList"] = value["install_override_list"]
-    if "owner_information" in value:
-        out["OwnerInformation"] = value["owner_information"]
-    out["InstalledCount"] = value.get("installed_count", 0)
-    out["InstalledOtherCount"] = value.get("installed_other_count", 0)
-    if "installed_pending_reboot_count" in value:
-        out["InstalledPendingRebootCount"] = value["installed_pending_reboot_count"]
-    if "installed_rejected_count" in value:
-        out["InstalledRejectedCount"] = value["installed_rejected_count"]
-    out["MissingCount"] = value.get("missing_count", 0)
-    out["FailedCount"] = value.get("failed_count", 0)
-    if "unreported_not_applicable_count" in value:
-        out["UnreportedNotApplicableCount"] = value["unreported_not_applicable_count"]
-    out["NotApplicableCount"] = value.get("not_applicable_count", 0)
-    if "available_security_update_count" in value:
-        out["AvailableSecurityUpdateCount"] = value["available_security_update_count"]
-    import capo_ssm.types.date_time
-
-    out["OperationStartTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-        value["operation_start_time"]
-    )
-    import capo_ssm.types.date_time
-
-    out["OperationEndTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-        value["operation_end_time"]
-    )
-    import capo_ssm.types.patch_operation_type
-
-    out["Operation"] = capo_ssm.types.patch_operation_type.serialize_aws_json_1_1(
-        value["operation"]
-    )
-    if "last_no_reboot_install_operation_time" in value:
-        import capo_ssm.types.date_time
-
-        out["LastNoRebootInstallOperationTime"] = (
-            capo_ssm.types.date_time.serialize_aws_json_1_1(
-                value["last_no_reboot_install_operation_time"]
-            )
-        )
-    if "reboot_option" in value:
-        import capo_ssm.types.reboot_option
-
-        out["RebootOption"] = capo_ssm.types.reboot_option.serialize_aws_json_1_1(
-            value["reboot_option"]
-        )
-    if "critical_non_compliant_count" in value:
-        out["CriticalNonCompliantCount"] = value["critical_non_compliant_count"]
-    if "security_non_compliant_count" in value:
-        out["SecurityNonCompliantCount"] = value["security_non_compliant_count"]
-    if "other_non_compliant_count" in value:
-        out["OtherNonCompliantCount"] = value["other_non_compliant_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstancePatchState:
     out: InstancePatchState = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:

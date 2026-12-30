@@ -11,8 +11,3 @@ class DescribeEndpointsRequest(TypedDict, closed=True):
 def serialize_aws_json_1_0(value: DescribeEndpointsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeEndpointsRequest:
-    out: DescribeEndpointsRequest = {}  # type: ignore[typeddict-item]
-    return out

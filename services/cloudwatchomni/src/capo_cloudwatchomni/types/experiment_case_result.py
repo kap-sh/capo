@@ -71,53 +71,6 @@ def serialize_cbor(value: ExperimentCaseResult) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ExperimentCaseResult:
-    out: ExperimentCaseResult = {}  # type: ignore[typeddict-item]
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    else:
-        out["case_id"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    if data.get("executionStatus") is not None:
-        import capo_cloudwatchomni.types.case_execution_status
-
-        out["execution_status"] = (
-            capo_cloudwatchomni.types.case_execution_status.deserialize_cbor(
-                data["executionStatus"]
-            )
-        )
-    else:
-        import typing
-
-        out["execution_status"] = typing.cast(
-            "capo_cloudwatchomni.types.case_execution_status.CaseExecutionStatus", ""
-        )
-    if data.get("statusReason") is not None:
-        import capo_cloudwatchomni.types.case_status_reason
-
-        out["status_reason"] = (
-            capo_cloudwatchomni.types.case_status_reason.deserialize_cbor(
-                data["statusReason"]
-            )
-        )
-    if data.get("turns") is not None:
-        import capo_cloudwatchomni.types.case_turn_list
-
-        out["turns"] = capo_cloudwatchomni.types.case_turn_list.deserialize_cbor(
-            data["turns"]
-        )
-    if data.get("evaluators") is not None:
-        import capo_cloudwatchomni.types.case_evaluator_result_list
-
-        out["evaluators"] = (
-            capo_cloudwatchomni.types.case_evaluator_result_list.deserialize_cbor(
-                data["evaluators"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ExperimentCaseResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "turns" in value:

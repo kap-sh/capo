@@ -34,22 +34,6 @@ class TeamsUserIdentity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TeamsUserIdentity) -> dict:
-    out: dict = {}
-    out["IamRoleArn"] = value["iam_role_arn"]
-    out["ChatConfigurationArn"] = value["chat_configuration_arn"]
-    out["TeamId"] = value["team_id"]
-    if "user_id" in value:
-        out["UserId"] = value["user_id"]
-    if "aws_user_identity" in value:
-        out["AwsUserIdentity"] = value["aws_user_identity"]
-    if "teams_channel_id" in value:
-        out["TeamsChannelId"] = value["teams_channel_id"]
-    if "teams_tenant_id" in value:
-        out["TeamsTenantId"] = value["teams_tenant_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> TeamsUserIdentity:
     out: TeamsUserIdentity = {}  # type: ignore[typeddict-item]
     if data.get("IamRoleArn") is not None:

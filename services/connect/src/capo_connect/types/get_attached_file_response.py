@@ -47,52 +47,6 @@ class GetAttachedFileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAttachedFileResponse) -> dict:
-    out: dict = {}
-    if "file_arn" in value:
-        out["FileArn"] = value["file_arn"]
-    if "file_id" in value:
-        out["FileId"] = value["file_id"]
-    if "creation_time" in value:
-        out["CreationTime"] = value["creation_time"]
-    if "file_status" in value:
-        import capo_connect.types.file_status_type
-
-        out["FileStatus"] = capo_connect.types.file_status_type.serialize_json(
-            value["file_status"]
-        )
-    if "file_name" in value:
-        out["FileName"] = value["file_name"]
-    out["FileSizeInBytes"] = value["file_size_in_bytes"]
-    if "associated_resource_arn" in value:
-        out["AssociatedResourceArn"] = value["associated_resource_arn"]
-    if "file_use_case_type" in value:
-        import capo_connect.types.file_use_case_type
-
-        out["FileUseCaseType"] = capo_connect.types.file_use_case_type.serialize_json(
-            value["file_use_case_type"]
-        )
-    if "created_by" in value:
-        import capo_connect.types.created_by_info
-
-        out["CreatedBy"] = capo_connect.types.created_by_info.serialize_json(
-            value["created_by"]
-        )
-    if "download_url_metadata" in value:
-        import capo_connect.types.download_url_metadata
-
-        out["DownloadUrlMetadata"] = (
-            capo_connect.types.download_url_metadata.serialize_json(
-                value["download_url_metadata"]
-            )
-        )
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetAttachedFileResponse:
     out: GetAttachedFileResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileArn") is not None:

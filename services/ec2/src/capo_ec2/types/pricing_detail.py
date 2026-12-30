@@ -19,29 +19,6 @@ class PricingDetail(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PricingDetail, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "count" in value:
-        pairs.append((f"{key_prefix}Count", str(value["count"])))
-    if "price" in value:
-        pairs.append(
-            (
-                f"{key_prefix}Price",
-                (
-                    "NaN"
-                    if value["price"] != value["price"]
-                    else "Infinity"
-                    if value["price"] == float("inf")
-                    else "-Infinity"
-                    if value["price"] == float("-inf")
-                    else str(value["price"])
-                ),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> PricingDetail:
     out: PricingDetail = {}  # type: ignore[typeddict-item]
     child_count = el.find("count")

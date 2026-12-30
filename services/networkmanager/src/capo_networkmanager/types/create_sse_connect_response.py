@@ -14,17 +14,6 @@ class CreateSseConnectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSseConnectResponse) -> dict:
-    out: dict = {}
-    if "sse_connect" in value:
-        import capo_networkmanager.types.sse_connect
-
-        out["SseConnect"] = capo_networkmanager.types.sse_connect.serialize_json(
-            value["sse_connect"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSseConnectResponse:
     out: CreateSseConnectResponse = {}  # type: ignore[typeddict-item]
     if data.get("SseConnect") is not None:

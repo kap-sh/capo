@@ -31,43 +31,6 @@ class AgenticRetrieveAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveAction) -> dict:
-    out: dict = {}
-    if "retrieve" in value:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_action_details
-
-        out["retrieve"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_action_details.serialize_json(
-                value["retrieve"]
-            )
-        )
-    if "full_document_expansion" in value:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_full_doc_expansion_details
-
-        out["fullDocumentExpansion"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_full_doc_expansion_details.serialize_json(
-                value["full_document_expansion"]
-            )
-        )
-    if "memory_retrieve" in value:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieve_details
-
-        out["memoryRetrieve"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieve_details.serialize_json(
-                value["memory_retrieve"]
-            )
-        )
-    if "code_execution" in value:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_code_execution_details
-
-        out["codeExecution"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_code_execution_details.serialize_json(
-                value["code_execution"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgenticRetrieveAction:
     out: AgenticRetrieveAction = {}  # type: ignore[typeddict-item]
     if data.get("retrieve") is not None:

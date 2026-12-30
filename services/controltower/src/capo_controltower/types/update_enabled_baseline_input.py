@@ -35,24 +35,3 @@ def serialize_json(value: UpdateEnabledBaselineInput) -> dict:
         )
     out["enabledBaselineIdentifier"] = value["enabled_baseline_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateEnabledBaselineInput:
-    out: UpdateEnabledBaselineInput = {}  # type: ignore[typeddict-item]
-    if data.get("baselineVersion") is not None:
-        out["baseline_version"] = data["baselineVersion"]
-    else:
-        out["baseline_version"] = ""
-    if data.get("parameters") is not None:
-        import capo_controltower.types.enabled_baseline_parameters
-
-        out["parameters"] = (
-            capo_controltower.types.enabled_baseline_parameters.deserialize_json(
-                data["parameters"]
-            )
-        )
-    if data.get("enabledBaselineIdentifier") is not None:
-        out["enabled_baseline_identifier"] = data["enabledBaselineIdentifier"]
-    else:
-        out["enabled_baseline_identifier"] = ""
-    return out

@@ -36,38 +36,3 @@ def serialize_aws_json_1_1(value: GetAssessmentReportRequest) -> dict:
         value["report_type"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetAssessmentReportRequest:
-    out: GetAssessmentReportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentRunArn") is not None:
-        out["assessment_run_arn"] = data["assessmentRunArn"]
-    else:
-        out["assessment_run_arn"] = ""
-    if data.get("reportFileFormat") is not None:
-        import capo_inspector.types.report_file_format
-
-        out["report_file_format"] = (
-            capo_inspector.types.report_file_format.deserialize_aws_json_1_1(
-                data["reportFileFormat"]
-            )
-        )
-    else:
-        import typing
-
-        out["report_file_format"] = typing.cast(
-            "capo_inspector.types.report_file_format.ReportFileFormat", ""
-        )
-    if data.get("reportType") is not None:
-        import capo_inspector.types.report_type
-
-        out["report_type"] = capo_inspector.types.report_type.deserialize_aws_json_1_1(
-            data["reportType"]
-        )
-    else:
-        import typing
-
-        out["report_type"] = typing.cast(
-            "capo_inspector.types.report_type.ReportType", ""
-        )
-    return out

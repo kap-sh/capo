@@ -17,19 +17,6 @@ class ListParentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListParentsResponse) -> dict:
-    out: dict = {}
-    if "parents" in value:
-        import capo_organizations.types.parents
-
-        out["Parents"] = capo_organizations.types.parents.serialize_aws_json_1_1(
-            value["parents"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListParentsResponse:
     out: ListParentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Parents") is not None:

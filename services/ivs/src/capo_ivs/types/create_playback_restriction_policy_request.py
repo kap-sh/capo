@@ -61,32 +61,3 @@ def serialize_json(value: CreatePlaybackRestrictionPolicyRequest) -> dict:
 
         out["tags"] = capo_ivs.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreatePlaybackRestrictionPolicyRequest:
-    out: CreatePlaybackRestrictionPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("allowedCountries") is not None:
-        import capo_ivs.types.playback_restriction_policy_allowed_country_list
-
-        out["allowed_countries"] = (
-            capo_ivs.types.playback_restriction_policy_allowed_country_list.deserialize_json(
-                data["allowedCountries"]
-            )
-        )
-    if data.get("allowedOrigins") is not None:
-        import capo_ivs.types.playback_restriction_policy_allowed_origin_list
-
-        out["allowed_origins"] = (
-            capo_ivs.types.playback_restriction_policy_allowed_origin_list.deserialize_json(
-                data["allowedOrigins"]
-            )
-        )
-    if data.get("enableStrictOriginEnforcement") is not None:
-        out["enable_strict_origin_enforcement"] = data["enableStrictOriginEnforcement"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("tags") is not None:
-        import capo_ivs.types.tags
-
-        out["tags"] = capo_ivs.types.tags.deserialize_json(data["tags"])
-    return out

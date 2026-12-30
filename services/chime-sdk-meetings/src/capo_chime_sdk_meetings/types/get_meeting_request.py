@@ -17,12 +17,3 @@ class GetMeetingRequest(TypedDict, closed=True):
 def serialize_json(value: GetMeetingRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMeetingRequest:
-    out: GetMeetingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MeetingId") is not None:
-        out["meeting_id"] = data["MeetingId"]
-    else:
-        out["meeting_id"] = ""
-    return out

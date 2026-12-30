@@ -13,15 +13,6 @@ FunctionsResponse: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: FunctionsResponse) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_iottwinmaker.types.function_response
-
-        out[key] = capo_iottwinmaker.types.function_response.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> FunctionsResponse:
     out: FunctionsResponse = {}
     for key, value in data.items():

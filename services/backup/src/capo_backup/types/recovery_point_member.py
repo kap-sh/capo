@@ -24,19 +24,6 @@ class RecoveryPointMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPointMember) -> dict:
-    out: dict = {}
-    if "recovery_point_arn" in value:
-        out["RecoveryPointArn"] = value["recovery_point_arn"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "backup_vault_name" in value:
-        out["BackupVaultName"] = value["backup_vault_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecoveryPointMember:
     out: RecoveryPointMember = {}  # type: ignore[typeddict-item]
     if data.get("RecoveryPointArn") is not None:

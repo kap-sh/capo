@@ -8,11 +8,6 @@ class AdminSetUserSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminSetUserSettingsResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AdminSetUserSettingsResponse:
     out: AdminSetUserSettingsResponse = {}  # type: ignore[typeddict-item]
     return out

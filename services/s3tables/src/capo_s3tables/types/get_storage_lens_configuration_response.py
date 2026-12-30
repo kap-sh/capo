@@ -18,18 +18,6 @@ class GetStorageLensConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStorageLensConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_s3tables.types.storage_lens_configuration
-
-    out["storageLensConfiguration"] = (
-        capo_s3tables.types.storage_lens_configuration.serialize_json(
-            value["storage_lens_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetStorageLensConfigurationResponse:
     out: GetStorageLensConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageLensConfiguration") is not None:

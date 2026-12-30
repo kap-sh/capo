@@ -87,45 +87,6 @@ class DICOMTags(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DICOMTags) -> dict:
-    out: dict = {}
-    if "dicom_patient_id" in value:
-        out["DICOMPatientId"] = value["dicom_patient_id"]
-    if "dicom_patient_name" in value:
-        out["DICOMPatientName"] = value["dicom_patient_name"]
-    if "dicom_patient_birth_date" in value:
-        out["DICOMPatientBirthDate"] = value["dicom_patient_birth_date"]
-    if "dicom_patient_sex" in value:
-        out["DICOMPatientSex"] = value["dicom_patient_sex"]
-    if "dicom_study_instance_uid" in value:
-        out["DICOMStudyInstanceUID"] = value["dicom_study_instance_uid"]
-    if "dicom_study_id" in value:
-        out["DICOMStudyId"] = value["dicom_study_id"]
-    if "dicom_study_description" in value:
-        out["DICOMStudyDescription"] = value["dicom_study_description"]
-    out["DICOMNumberOfStudyRelatedSeries"] = value.get(
-        "dicom_number_of_study_related_series", 0
-    )
-    out["DICOMNumberOfStudyRelatedInstances"] = value.get(
-        "dicom_number_of_study_related_instances", 0
-    )
-    if "dicom_accession_number" in value:
-        out["DICOMAccessionNumber"] = value["dicom_accession_number"]
-    if "dicom_series_instance_uid" in value:
-        out["DICOMSeriesInstanceUID"] = value["dicom_series_instance_uid"]
-    if "dicom_series_modality" in value:
-        out["DICOMSeriesModality"] = value["dicom_series_modality"]
-    if "dicom_series_body_part" in value:
-        out["DICOMSeriesBodyPart"] = value["dicom_series_body_part"]
-    if "dicom_series_number" in value:
-        out["DICOMSeriesNumber"] = value["dicom_series_number"]
-    if "dicom_study_date" in value:
-        out["DICOMStudyDate"] = value["dicom_study_date"]
-    if "dicom_study_time" in value:
-        out["DICOMStudyTime"] = value["dicom_study_time"]
-    return out
-
-
 def deserialize_json(data: dict) -> DICOMTags:
     out: DICOMTags = {}  # type: ignore[typeddict-item]
     if data.get("DICOMPatientId") is not None:

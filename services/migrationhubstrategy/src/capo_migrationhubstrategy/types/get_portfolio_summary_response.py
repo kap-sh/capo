@@ -16,19 +16,6 @@ class GetPortfolioSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPortfolioSummaryResponse) -> dict:
-    out: dict = {}
-    if "assessment_summary" in value:
-        import capo_migrationhubstrategy.types.assessment_summary
-
-        out["assessmentSummary"] = (
-            capo_migrationhubstrategy.types.assessment_summary.serialize_json(
-                value["assessment_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetPortfolioSummaryResponse:
     out: GetPortfolioSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentSummary") is not None:

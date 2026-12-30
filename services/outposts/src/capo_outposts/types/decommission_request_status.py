@@ -10,9 +10,5 @@ DecommissionRequestStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DecommissionRequestStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DecommissionRequestStatus:
     return cast(DecommissionRequestStatus, data)

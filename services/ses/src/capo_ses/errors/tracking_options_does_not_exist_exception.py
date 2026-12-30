@@ -22,20 +22,6 @@ class TrackingOptionsDoesNotExistException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TrackingOptionsDoesNotExistException_,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "configuration_set_name" in value:
-        pairs.append(
-            (f"{key_prefix}ConfigurationSetName", str(value["configuration_set_name"]))
-        )
-    if "message" in value:
-        pairs.append((f"{key_prefix}message", str(value["message"])))
-
-
 def deserialize_query(el: Element) -> TrackingOptionsDoesNotExistException_:
     out: TrackingOptionsDoesNotExistException_ = {}  # type: ignore[typeddict-item]
     child_configuration_set_name = el.find("ConfigurationSetName")

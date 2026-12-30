@@ -33,16 +33,3 @@ def serialize_aws_json_1_1(value: ListTableRestoreStatusRequest) -> dict:
     if "workgroup_name" in value:
         out["workgroupName"] = value["workgroup_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTableRestoreStatusRequest:
-    out: ListTableRestoreStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("namespaceName") is not None:
-        out["namespace_name"] = data["namespaceName"]
-    if data.get("workgroupName") is not None:
-        out["workgroup_name"] = data["workgroupName"]
-    return out

@@ -24,17 +24,6 @@ class PercentageRange(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PercentageRange) -> dict:
-    out: dict = {}
-    if "min_value" in value:
-        out["minValue"] = value["min_value"]
-    if "max_value" in value:
-        out["maxValue"] = value["max_value"]
-    if "default_value" in value:
-        out["defaultValue"] = value["default_value"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PercentageRange:
     out: PercentageRange = {}  # type: ignore[typeddict-item]
     if data.get("minValue") is not None:
@@ -47,17 +36,6 @@ def deserialize_aws_json_1_0(data: dict) -> PercentageRange:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PercentageRange) -> dict:
-    out: dict = {}
-    if "min_value" in value:
-        out["minValue"] = value["min_value"]
-    if "max_value" in value:
-        out["maxValue"] = value["max_value"]
-    if "default_value" in value:
-        out["defaultValue"] = value["default_value"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PercentageRange:
     out: PercentageRange = {}  # type: ignore[typeddict-item]
     if data.get("minValue") is not None:

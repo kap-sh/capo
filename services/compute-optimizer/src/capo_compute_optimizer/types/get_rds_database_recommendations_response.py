@@ -24,29 +24,6 @@ class GetRDSDatabaseRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRDSDatabaseRecommendationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "rds_db_recommendations" in value:
-        import capo_compute_optimizer.types.rdsdb_recommendations
-
-        out["rdsDBRecommendations"] = (
-            capo_compute_optimizer.types.rdsdb_recommendations.serialize_aws_json_1_0(
-                value["rds_db_recommendations"]
-            )
-        )
-    if "errors" in value:
-        import capo_compute_optimizer.types.get_recommendation_errors
-
-        out["errors"] = (
-            capo_compute_optimizer.types.get_recommendation_errors.serialize_aws_json_1_0(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetRDSDatabaseRecommendationsResponse:
     out: GetRDSDatabaseRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
@@ -71,29 +48,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetRDSDatabaseRecommendationsRespons
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetRDSDatabaseRecommendationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "rds_db_recommendations" in value:
-        import capo_compute_optimizer.types.rdsdb_recommendations
-
-        out["rdsDBRecommendations"] = (
-            capo_compute_optimizer.types.rdsdb_recommendations.serialize_cbor(
-                value["rds_db_recommendations"]
-            )
-        )
-    if "errors" in value:
-        import capo_compute_optimizer.types.get_recommendation_errors
-
-        out["errors"] = (
-            capo_compute_optimizer.types.get_recommendation_errors.serialize_cbor(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetRDSDatabaseRecommendationsResponse:
     out: GetRDSDatabaseRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

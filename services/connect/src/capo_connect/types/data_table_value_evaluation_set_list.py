@@ -20,16 +20,3 @@ def serialize_json(value: DataTableValueEvaluationSetList) -> list:
             capo_connect.types.data_table_value_evaluation_set.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> DataTableValueEvaluationSetList:
-    import capo_connect.types.data_table_value_evaluation_set
-
-    out: DataTableValueEvaluationSetList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.data_table_value_evaluation_set.deserialize_json(item)
-        )
-    return out

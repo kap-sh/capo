@@ -38,35 +38,3 @@ def serialize_aws_json_1_1(value: AddTagsInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AddTagsInput:
-    out: AddTagsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Tags") is not None:
-        import capo_machine_learning.types.tag_list
-
-        out["tags"] = capo_machine_learning.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    else:
-        out["tags"] = []
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("ResourceType") is not None:
-        import capo_machine_learning.types.taggable_resource_type
-
-        out["resource_type"] = (
-            capo_machine_learning.types.taggable_resource_type.deserialize_aws_json_1_1(
-                data["ResourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_machine_learning.types.taggable_resource_type.TaggableResourceType",
-            "",
-        )
-    return out

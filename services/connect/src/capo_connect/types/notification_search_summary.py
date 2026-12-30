@@ -44,59 +44,6 @@ class NotificationSearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationSearchSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "content" in value:
-        import capo_connect.types.notification_content
-
-        out["Content"] = capo_connect.types.notification_content.serialize_json(
-            value["content"]
-        )
-    if "priority" in value:
-        import capo_connect.types.notification_priority
-
-        out["Priority"] = capo_connect.types.notification_priority.serialize_json(
-            value["priority"]
-        )
-    if "recipients" in value:
-        import capo_connect.types.recipient_list
-
-        out["Recipients"] = capo_connect.types.recipient_list.serialize_json(
-            value["recipients"]
-        )
-    if "created_at" in value:
-        import capo_connect.types.timestamp
-
-        out["CreatedAt"] = capo_connect.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "expires_at" in value:
-        import capo_connect.types.timestamp
-
-        out["ExpiresAt"] = capo_connect.types.timestamp.serialize_json(
-            value["expires_at"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> NotificationSearchSummary:
     out: NotificationSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

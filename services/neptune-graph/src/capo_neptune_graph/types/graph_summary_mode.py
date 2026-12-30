@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.neptunegraph#GraphSummaryMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 GraphSummaryMode: TypeAlias = Literal[
     "BASIC",
@@ -11,7 +11,3 @@ GraphSummaryMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: GraphSummaryMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> GraphSummaryMode:
-    return cast(GraphSummaryMode, data)

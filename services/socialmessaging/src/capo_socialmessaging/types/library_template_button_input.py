@@ -60,32 +60,3 @@ def serialize_json(value: LibraryTemplateButtonInput) -> dict:
             value["supported_apps"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> LibraryTemplateButtonInput:
-    out: LibraryTemplateButtonInput = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    if data.get("phoneNumber") is not None:
-        out["phone_number"] = data["phoneNumber"]
-    if data.get("url") is not None:
-        import capo_socialmessaging.types.meta_url_with_suffix_example
-
-        out["url"] = (
-            capo_socialmessaging.types.meta_url_with_suffix_example.deserialize_json(
-                data["url"]
-            )
-        )
-    if data.get("otpType") is not None:
-        out["otp_type"] = data["otpType"]
-    if data.get("zeroTapTermsAccepted") is not None:
-        out["zero_tap_terms_accepted"] = data["zeroTapTermsAccepted"]
-    if data.get("supportedApps") is not None:
-        import capo_socialmessaging.types.supported_apps
-
-        out["supported_apps"] = (
-            capo_socialmessaging.types.supported_apps.deserialize_json(
-                data["supportedApps"]
-            )
-        )
-    return out

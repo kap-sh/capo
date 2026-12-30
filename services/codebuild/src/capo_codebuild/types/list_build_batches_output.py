@@ -17,19 +17,6 @@ class ListBuildBatchesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListBuildBatchesOutput) -> dict:
-    out: dict = {}
-    if "ids" in value:
-        import capo_codebuild.types.build_batch_ids
-
-        out["ids"] = capo_codebuild.types.build_batch_ids.serialize_aws_json_1_1(
-            value["ids"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListBuildBatchesOutput:
     out: ListBuildBatchesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ids") is not None:
@@ -44,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListBuildBatchesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListBuildBatchesOutput) -> dict:
-    out: dict = {}
-    if "ids" in value:
-        import capo_codebuild.types.build_batch_ids
-
-        out["ids"] = capo_codebuild.types.build_batch_ids.serialize_cbor(value["ids"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListBuildBatchesOutput:
     out: ListBuildBatchesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ids") is not None:

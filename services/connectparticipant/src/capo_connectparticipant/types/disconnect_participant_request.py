@@ -22,10 +22,3 @@ def serialize_json(value: DisconnectParticipantRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DisconnectParticipantRequest:
-    out: DisconnectParticipantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

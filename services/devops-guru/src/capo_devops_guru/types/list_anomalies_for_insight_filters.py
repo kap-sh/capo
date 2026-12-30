@@ -26,16 +26,3 @@ def serialize_json(value: ListAnomaliesForInsightFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListAnomaliesForInsightFilters:
-    out: ListAnomaliesForInsightFilters = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceCollection") is not None:
-        import capo_devops_guru.types.service_collection
-
-        out["service_collection"] = (
-            capo_devops_guru.types.service_collection.deserialize_json(
-                data["ServiceCollection"]
-            )
-        )
-    return out

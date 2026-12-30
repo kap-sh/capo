@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrock#FineTuningJobStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FineTuningJobStatus: TypeAlias = Literal[
     "InProgress",
@@ -14,7 +14,3 @@ FineTuningJobStatus: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: FineTuningJobStatus) -> str:
     return value
-
-
-def deserialize_json(data: str) -> FineTuningJobStatus:
-    return cast(FineTuningJobStatus, data)

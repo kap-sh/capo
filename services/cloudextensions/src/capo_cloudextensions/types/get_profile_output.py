@@ -37,35 +37,6 @@ class GetProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProfileOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    out["entryCount"] = value["entry_count"]
-    import capo_cloudextensions.types.iso_timestamp
-
-    out["createdAt"] = capo_cloudextensions.types.iso_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_cloudextensions.types.iso_timestamp
-
-    out["updatedAt"] = capo_cloudextensions.types.iso_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "extension_defaults" in value:
-        import capo_cloudextensions.types.extension_defaults
-
-        out["extensionDefaults"] = (
-            capo_cloudextensions.types.extension_defaults.serialize_json(
-                value["extension_defaults"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetProfileOutput:
     out: GetProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

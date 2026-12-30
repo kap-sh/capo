@@ -35,37 +35,6 @@ class DataSegmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSegmentSummary) -> dict:
-    out: dict = {}
-    out["sourceDatasetId"] = value["source_dataset_id"]
-    out["timeSeriesId"] = value["time_series_id"]
-    import capo_iotsitewise.types.time_in_nanos
-
-    out["startTimestamp"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
-        value["start_timestamp"]
-    )
-    import capo_iotsitewise.types.time_in_nanos
-
-    out["endTimestamp"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
-        value["end_timestamp"]
-    )
-    out["alias"] = value["alias"]
-    import capo_iotsitewise.types.property_data_type
-
-    out["dataType"] = capo_iotsitewise.types.property_data_type.serialize_json(
-        value["data_type"]
-    )
-    if "enrichment" in value:
-        import capo_iotsitewise.types.data_segment_enrichment
-
-        out["enrichment"] = (
-            capo_iotsitewise.types.data_segment_enrichment.serialize_json(
-                value["enrichment"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataSegmentSummary:
     out: DataSegmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("sourceDatasetId") is not None:

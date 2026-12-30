@@ -26,39 +26,6 @@ class ApplicationOperationInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationOperationInfo) -> dict:
-    out: dict = {}
-    if "operation" in value:
-        out["Operation"] = value["operation"]
-    if "operation_id" in value:
-        out["OperationId"] = value["operation_id"]
-    if "start_time" in value:
-        import capo_kinesis_analytics_v2.types.timestamp
-
-        out["StartTime"] = (
-            capo_kinesis_analytics_v2.types.timestamp.serialize_aws_json_1_1(
-                value["start_time"]
-            )
-        )
-    if "end_time" in value:
-        import capo_kinesis_analytics_v2.types.timestamp
-
-        out["EndTime"] = (
-            capo_kinesis_analytics_v2.types.timestamp.serialize_aws_json_1_1(
-                value["end_time"]
-            )
-        )
-    if "operation_status" in value:
-        import capo_kinesis_analytics_v2.types.operation_status
-
-        out["OperationStatus"] = (
-            capo_kinesis_analytics_v2.types.operation_status.serialize_aws_json_1_1(
-                value["operation_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ApplicationOperationInfo:
     out: ApplicationOperationInfo = {}  # type: ignore[typeddict-item]
     if data.get("Operation") is not None:

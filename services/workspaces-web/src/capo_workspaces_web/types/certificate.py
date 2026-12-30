@@ -35,37 +35,6 @@ class Certificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Certificate) -> dict:
-    out: dict = {}
-    if "thumbprint" in value:
-        out["thumbprint"] = value["thumbprint"]
-    if "subject" in value:
-        out["subject"] = value["subject"]
-    if "issuer" in value:
-        out["issuer"] = value["issuer"]
-    if "not_valid_before" in value:
-        import capo_workspaces_web.types.timestamp
-
-        out["notValidBefore"] = capo_workspaces_web.types.timestamp.serialize_json(
-            value["not_valid_before"]
-        )
-    if "not_valid_after" in value:
-        import capo_workspaces_web.types.timestamp
-
-        out["notValidAfter"] = capo_workspaces_web.types.timestamp.serialize_json(
-            value["not_valid_after"]
-        )
-    if "body" in value:
-        import capo_workspaces_web.types.certificate_authority_body
-
-        out["body"] = (
-            capo_workspaces_web.types.certificate_authority_body.serialize_json(
-                value["body"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Certificate:
     out: Certificate = {}  # type: ignore[typeddict-item]
     if data.get("thumbprint") is not None:

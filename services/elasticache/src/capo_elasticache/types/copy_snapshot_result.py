@@ -15,18 +15,6 @@ class CopySnapshotResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CopySnapshotResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "snapshot" in value:
-        import capo_elasticache.types.snapshot
-
-        capo_elasticache.types.snapshot.serialize_query(
-            value["snapshot"], pairs, f"{key_prefix}Snapshot"
-        )
-
-
 def deserialize_query(el: Element) -> CopySnapshotResult:
     out: CopySnapshotResult = {}  # type: ignore[typeddict-item]
     child_snapshot = el.find("Snapshot")

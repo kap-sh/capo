@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.paymentcryptography#KeyDerivationHashAlgorithm``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 KeyDerivationHashAlgorithm: TypeAlias = Literal[
     "SHA_256",
@@ -12,7 +12,3 @@ KeyDerivationHashAlgorithm: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: KeyDerivationHashAlgorithm) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> KeyDerivationHashAlgorithm:
-    return cast(KeyDerivationHashAlgorithm, data)

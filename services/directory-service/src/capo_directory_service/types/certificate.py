@@ -49,57 +49,6 @@ class Certificate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Certificate) -> dict:
-    out: dict = {}
-    if "certificate_id" in value:
-        out["CertificateId"] = value["certificate_id"]
-    if "state" in value:
-        import capo_directory_service.types.certificate_state
-
-        out["State"] = (
-            capo_directory_service.types.certificate_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "common_name" in value:
-        out["CommonName"] = value["common_name"]
-    if "registered_date_time" in value:
-        import capo_directory_service.types.certificate_registered_date_time
-
-        out["RegisteredDateTime"] = (
-            capo_directory_service.types.certificate_registered_date_time.serialize_aws_json_1_1(
-                value["registered_date_time"]
-            )
-        )
-    if "expiry_date_time" in value:
-        import capo_directory_service.types.certificate_expiry_date_time
-
-        out["ExpiryDateTime"] = (
-            capo_directory_service.types.certificate_expiry_date_time.serialize_aws_json_1_1(
-                value["expiry_date_time"]
-            )
-        )
-    if "type" in value:
-        import capo_directory_service.types.certificate_type
-
-        out["Type"] = (
-            capo_directory_service.types.certificate_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "client_cert_auth_settings" in value:
-        import capo_directory_service.types.client_cert_auth_settings
-
-        out["ClientCertAuthSettings"] = (
-            capo_directory_service.types.client_cert_auth_settings.serialize_aws_json_1_1(
-                value["client_cert_auth_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Certificate:
     out: Certificate = {}  # type: ignore[typeddict-item]
     if data.get("CertificateId") is not None:
@@ -152,53 +101,6 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Certificate) -> dict:
-    out: dict = {}
-    if "certificate_id" in value:
-        out["CertificateId"] = value["certificate_id"]
-    if "state" in value:
-        import capo_directory_service.types.certificate_state
-
-        out["State"] = capo_directory_service.types.certificate_state.serialize_cbor(
-            value["state"]
-        )
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "common_name" in value:
-        out["CommonName"] = value["common_name"]
-    if "registered_date_time" in value:
-        import capo_directory_service.types.certificate_registered_date_time
-
-        out["RegisteredDateTime"] = (
-            capo_directory_service.types.certificate_registered_date_time.serialize_cbor(
-                value["registered_date_time"]
-            )
-        )
-    if "expiry_date_time" in value:
-        import capo_directory_service.types.certificate_expiry_date_time
-
-        out["ExpiryDateTime"] = (
-            capo_directory_service.types.certificate_expiry_date_time.serialize_cbor(
-                value["expiry_date_time"]
-            )
-        )
-    if "type" in value:
-        import capo_directory_service.types.certificate_type
-
-        out["Type"] = capo_directory_service.types.certificate_type.serialize_cbor(
-            value["type"]
-        )
-    if "client_cert_auth_settings" in value:
-        import capo_directory_service.types.client_cert_auth_settings
-
-        out["ClientCertAuthSettings"] = (
-            capo_directory_service.types.client_cert_auth_settings.serialize_cbor(
-                value["client_cert_auth_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Certificate:
     out: Certificate = {}  # type: ignore[typeddict-item]
     if data.get("CertificateId") is not None:

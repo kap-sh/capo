@@ -44,34 +44,3 @@ def serialize_aws_json_1_1(value: CreateDiskRequest) -> dict:
             value["add_ons"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateDiskRequest:
-    out: CreateDiskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("diskName") is not None:
-        out["disk_name"] = data["diskName"]
-    else:
-        out["disk_name"] = ""
-    if data.get("availabilityZone") is not None:
-        out["availability_zone"] = data["availabilityZone"]
-    else:
-        out["availability_zone"] = ""
-    if data.get("sizeInGb") is not None:
-        out["size_in_gb"] = data["sizeInGb"]
-    else:
-        out["size_in_gb"] = 0
-    if data.get("tags") is not None:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    if data.get("addOns") is not None:
-        import capo_lightsail.types.add_on_request_list
-
-        out["add_ons"] = (
-            capo_lightsail.types.add_on_request_list.deserialize_aws_json_1_1(
-                data["addOns"]
-            )
-        )
-    return out

@@ -24,29 +24,6 @@ class CommunicationTypeOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CommunicationTypeOptions) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "supported_hours" in value:
-        import capo_support.types.supported_hours_list
-
-        out["supportedHours"] = (
-            capo_support.types.supported_hours_list.serialize_aws_json_1_1(
-                value["supported_hours"]
-            )
-        )
-    if "dates_without_support" in value:
-        import capo_support.types.dates_without_support_list
-
-        out["datesWithoutSupport"] = (
-            capo_support.types.dates_without_support_list.serialize_aws_json_1_1(
-                value["dates_without_support"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CommunicationTypeOptions:
     out: CommunicationTypeOptions = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

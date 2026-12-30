@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sts._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sts.types.duration_seconds_type
     import capo_sts.types.minimum_session_token_size_type
@@ -66,38 +64,3 @@ def serialize_query(
                 str(value["minimum_session_token_size"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> GetFederationTokenRequest:
-    out: GetFederationTokenRequest = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    else:
-        out["name"] = ""
-    child_policy = el.find("Policy")
-    if child_policy is not None:
-        out["policy"] = str(child_policy.text or "")
-    child_policy_arns = el.find("PolicyArns")
-    if child_policy_arns is not None:
-        import capo_sts.types.policy_descriptor_list_type
-
-        out["policy_arns"] = (
-            capo_sts.types.policy_descriptor_list_type.deserialize_query(
-                child_policy_arns
-            )
-        )
-    child_duration_seconds = el.find("DurationSeconds")
-    if child_duration_seconds is not None:
-        out["duration_seconds"] = int(child_duration_seconds.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_sts.types.tag_list_type
-
-        out["tags"] = capo_sts.types.tag_list_type.deserialize_query(child_tags)
-    child_minimum_session_token_size = el.find("MinimumSessionTokenSize")
-    if child_minimum_session_token_size is not None:
-        out["minimum_session_token_size"] = int(
-            child_minimum_session_token_size.text or ""
-        )
-    return out

@@ -21,27 +21,6 @@ class GuardrailCoverage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailCoverage) -> dict:
-    out: dict = {}
-    if "text_characters" in value:
-        import capo_bedrock_runtime.types.guardrail_text_characters_coverage
-
-        out["textCharacters"] = (
-            capo_bedrock_runtime.types.guardrail_text_characters_coverage.serialize_json(
-                value["text_characters"]
-            )
-        )
-    if "images" in value:
-        import capo_bedrock_runtime.types.guardrail_image_coverage
-
-        out["images"] = (
-            capo_bedrock_runtime.types.guardrail_image_coverage.serialize_json(
-                value["images"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailCoverage:
     out: GuardrailCoverage = {}  # type: ignore[typeddict-item]
     if data.get("textCharacters") is not None:

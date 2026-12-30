@@ -11,8 +11,3 @@ class GetProfileTemplateInput(TypedDict, closed=True):
 def serialize_json(value: GetProfileTemplateInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetProfileTemplateInput:
-    out: GetProfileTemplateInput = {}  # type: ignore[typeddict-item]
-    return out

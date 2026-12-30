@@ -19,21 +19,6 @@ class DescribeChimeWebhookConfigurationsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeChimeWebhookConfigurationsResult) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "webhook_configurations" in value:
-        import capo_chatbot.types.chime_webhook_configuration_list
-
-        out["WebhookConfigurations"] = (
-            capo_chatbot.types.chime_webhook_configuration_list.serialize_json(
-                value["webhook_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeChimeWebhookConfigurationsResult:
     out: DescribeChimeWebhookConfigurationsResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

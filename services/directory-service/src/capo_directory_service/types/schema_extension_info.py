@@ -40,43 +40,6 @@ class SchemaExtensionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaExtensionInfo) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "schema_extension_id" in value:
-        out["SchemaExtensionId"] = value["schema_extension_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "schema_extension_status" in value:
-        import capo_directory_service.types.schema_extension_status
-
-        out["SchemaExtensionStatus"] = (
-            capo_directory_service.types.schema_extension_status.serialize_aws_json_1_1(
-                value["schema_extension_status"]
-            )
-        )
-    if "schema_extension_status_reason" in value:
-        out["SchemaExtensionStatusReason"] = value["schema_extension_status_reason"]
-    if "start_date_time" in value:
-        import capo_directory_service.types.start_date_time
-
-        out["StartDateTime"] = (
-            capo_directory_service.types.start_date_time.serialize_aws_json_1_1(
-                value["start_date_time"]
-            )
-        )
-    if "end_date_time" in value:
-        import capo_directory_service.types.end_date_time
-
-        out["EndDateTime"] = (
-            capo_directory_service.types.end_date_time.serialize_aws_json_1_1(
-                value["end_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SchemaExtensionInfo:
     out: SchemaExtensionInfo = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
@@ -115,41 +78,6 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaExtensionInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SchemaExtensionInfo) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "schema_extension_id" in value:
-        out["SchemaExtensionId"] = value["schema_extension_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "schema_extension_status" in value:
-        import capo_directory_service.types.schema_extension_status
-
-        out["SchemaExtensionStatus"] = (
-            capo_directory_service.types.schema_extension_status.serialize_cbor(
-                value["schema_extension_status"]
-            )
-        )
-    if "schema_extension_status_reason" in value:
-        out["SchemaExtensionStatusReason"] = value["schema_extension_status_reason"]
-    if "start_date_time" in value:
-        import capo_directory_service.types.start_date_time
-
-        out["StartDateTime"] = (
-            capo_directory_service.types.start_date_time.serialize_cbor(
-                value["start_date_time"]
-            )
-        )
-    if "end_date_time" in value:
-        import capo_directory_service.types.end_date_time
-
-        out["EndDateTime"] = capo_directory_service.types.end_date_time.serialize_cbor(
-            value["end_date_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SchemaExtensionInfo:
     out: SchemaExtensionInfo = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

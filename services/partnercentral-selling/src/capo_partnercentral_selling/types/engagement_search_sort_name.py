@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.partnercentralselling#EngagementSearchSortName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The engagement fields that you can sort on in <code>SearchEngagements</code>. Text and score fields sort in lexical (string) order.</p>"""
 EngagementSearchSortName: TypeAlias = Literal[
@@ -36,7 +36,3 @@ EngagementSearchSortName: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: EngagementSearchSortName) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> EngagementSearchSortName:
-    return cast(EngagementSearchSortName, data)

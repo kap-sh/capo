@@ -25,28 +25,6 @@ class RouteToll(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteToll) -> dict:
-    out: dict = {}
-    if "country" in value:
-        out["Country"] = value["country"]
-    import capo_geo_routes.types.route_toll_payment_site_list
-
-    out["PaymentSites"] = (
-        capo_geo_routes.types.route_toll_payment_site_list.serialize_json(
-            value["payment_sites"]
-        )
-    )
-    import capo_geo_routes.types.route_toll_rate_list
-
-    out["Rates"] = capo_geo_routes.types.route_toll_rate_list.serialize_json(
-        value["rates"]
-    )
-    import capo_geo_routes.types.index_list
-
-    out["Systems"] = capo_geo_routes.types.index_list.serialize_json(value["systems"])
-    return out
-
-
 def deserialize_json(data: dict) -> RouteToll:
     out: RouteToll = {}  # type: ignore[typeddict-item]
     if data.get("Country") is not None:

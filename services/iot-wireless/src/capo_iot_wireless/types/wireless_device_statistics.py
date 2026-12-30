@@ -59,59 +59,6 @@ class WirelessDeviceStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WirelessDeviceStatistics) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "type" in value:
-        import capo_iot_wireless.types.wireless_device_type
-
-        out["Type"] = capo_iot_wireless.types.wireless_device_type.serialize_json(
-            value["type"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "destination_name" in value:
-        out["DestinationName"] = value["destination_name"]
-    if "last_uplink_received_at" in value:
-        out["LastUplinkReceivedAt"] = value["last_uplink_received_at"]
-    if "lo_ra_wan" in value:
-        import capo_iot_wireless.types.lo_ra_wan_list_device
-
-        out["LoRaWAN"] = capo_iot_wireless.types.lo_ra_wan_list_device.serialize_json(
-            value["lo_ra_wan"]
-        )
-    if "sidewalk" in value:
-        import capo_iot_wireless.types.sidewalk_list_device
-
-        out["Sidewalk"] = capo_iot_wireless.types.sidewalk_list_device.serialize_json(
-            value["sidewalk"]
-        )
-    if "fuota_device_status" in value:
-        import capo_iot_wireless.types.fuota_device_status
-
-        out["FuotaDeviceStatus"] = (
-            capo_iot_wireless.types.fuota_device_status.serialize_json(
-                value["fuota_device_status"]
-            )
-        )
-    if "multicast_device_status" in value:
-        out["MulticastDeviceStatus"] = value["multicast_device_status"]
-    if "mc_group_id" in value:
-        out["McGroupId"] = value["mc_group_id"]
-    if "positioning" in value:
-        import capo_iot_wireless.types.positioning_config_status
-
-        out["Positioning"] = (
-            capo_iot_wireless.types.positioning_config_status.serialize_json(
-                value["positioning"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WirelessDeviceStatistics:
     out: WirelessDeviceStatistics = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

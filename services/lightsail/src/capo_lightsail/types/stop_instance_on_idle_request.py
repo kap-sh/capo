@@ -23,12 +23,3 @@ def serialize_aws_json_1_1(value: StopInstanceOnIdleRequest) -> dict:
     if "duration" in value:
         out["duration"] = value["duration"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopInstanceOnIdleRequest:
-    out: StopInstanceOnIdleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("threshold") is not None:
-        out["threshold"] = data["threshold"]
-    if data.get("duration") is not None:
-        out["duration"] = data["duration"]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_mwaa_serverless.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_mwaa_serverless.types.code
     import capo_mwaa_serverless.types.definition_s3_location
@@ -117,81 +115,6 @@ def serialize_aws_json_1_0(value: UpdateWorkflowRequest) -> dict:
         out["OnBehalfOf"] = (
             capo_mwaa_serverless.types.on_behalf_of_identity.serialize_aws_json_1_0(
                 value["on_behalf_of"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateWorkflowRequest:
-    out: UpdateWorkflowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkflowArn") is not None:
-        out["workflow_arn"] = data["WorkflowArn"]
-    else:
-        out["workflow_arn"] = ""
-    if data.get("DefinitionS3Location") is not None:
-        import capo_mwaa_serverless.types.definition_s3_location
-
-        out["definition_s3_location"] = (
-            capo_mwaa_serverless.types.definition_s3_location.deserialize_aws_json_1_0(
-                data["DefinitionS3Location"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateWorkflowRequest.definition_s3_location required"
-        )
-    if data.get("Code") is not None:
-        import capo_mwaa_serverless.types.code
-
-        out["code"] = capo_mwaa_serverless.types.code.deserialize_aws_json_1_0(
-            data["Code"]
-        )
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("LoggingConfiguration") is not None:
-        import capo_mwaa_serverless.types.logging_configuration
-
-        out["logging_configuration"] = (
-            capo_mwaa_serverless.types.logging_configuration.deserialize_aws_json_1_0(
-                data["LoggingConfiguration"]
-            )
-        )
-    if data.get("EngineVersion") is not None:
-        import capo_mwaa_serverless.types.engine_version
-
-        out["engine_version"] = (
-            capo_mwaa_serverless.types.engine_version.deserialize_aws_json_1_0(
-                data["EngineVersion"]
-            )
-        )
-    if data.get("NetworkConfiguration") is not None:
-        import capo_mwaa_serverless.types.network_configuration
-
-        out["network_configuration"] = (
-            capo_mwaa_serverless.types.network_configuration.deserialize_aws_json_1_0(
-                data["NetworkConfiguration"]
-            )
-        )
-    if data.get("Environment") is not None:
-        import capo_mwaa_serverless.types.environment
-
-        out["environment"] = (
-            capo_mwaa_serverless.types.environment.deserialize_aws_json_1_0(
-                data["Environment"]
-            )
-        )
-    if data.get("TriggerMode") is not None:
-        out["trigger_mode"] = data["TriggerMode"]
-    if data.get("OnBehalfOf") is not None:
-        import capo_mwaa_serverless.types.on_behalf_of_identity
-
-        out["on_behalf_of"] = (
-            capo_mwaa_serverless.types.on_behalf_of_identity.deserialize_aws_json_1_0(
-                data["OnBehalfOf"]
             )
         )
     return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.string
 
@@ -27,13 +25,3 @@ def serialize_query(
                 str(value["cache_parameter_group_name"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> DeleteCacheParameterGroupMessage:
-    out: DeleteCacheParameterGroupMessage = {}  # type: ignore[typeddict-item]
-    child_cache_parameter_group_name = el.find("CacheParameterGroupName")
-    if child_cache_parameter_group_name is not None:
-        out["cache_parameter_group_name"] = str(
-            child_cache_parameter_group_name.text or ""
-        )
-    return out

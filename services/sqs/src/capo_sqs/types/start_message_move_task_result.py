@@ -14,13 +14,6 @@ class StartMessageMoveTaskResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartMessageMoveTaskResult) -> dict:
-    out: dict = {}
-    if "task_handle" in value:
-        out["TaskHandle"] = value["task_handle"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartMessageMoveTaskResult:
     out: StartMessageMoveTaskResult = {}  # type: ignore[typeddict-item]
     if data.get("TaskHandle") is not None:

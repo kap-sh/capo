@@ -22,23 +22,6 @@ class AIRecommendationOutputResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationOutputResult) -> dict:
-    out: dict = {}
-    if "s3_output_location" in value:
-        out["S3OutputLocation"] = value["s3_output_location"]
-    if "model_package_group_identifier" in value:
-        out["ModelPackageGroupIdentifier"] = value["model_package_group_identifier"]
-    if "mlflow_config" in value:
-        import capo_sagemaker.types.ai_mlflow_config
-
-        out["MlflowConfig"] = (
-            capo_sagemaker.types.ai_mlflow_config.serialize_aws_json_1_1(
-                value["mlflow_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AIRecommendationOutputResult:
     out: AIRecommendationOutputResult = {}  # type: ignore[typeddict-item]
     if data.get("S3OutputLocation") is not None:

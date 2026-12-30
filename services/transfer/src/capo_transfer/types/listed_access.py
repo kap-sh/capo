@@ -25,25 +25,6 @@ class ListedAccess(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListedAccess) -> dict:
-    out: dict = {}
-    if "home_directory" in value:
-        out["HomeDirectory"] = value["home_directory"]
-    if "home_directory_type" in value:
-        import capo_transfer.types.home_directory_type
-
-        out["HomeDirectoryType"] = (
-            capo_transfer.types.home_directory_type.serialize_aws_json_1_1(
-                value["home_directory_type"]
-            )
-        )
-    if "role" in value:
-        out["Role"] = value["role"]
-    if "external_id" in value:
-        out["ExternalId"] = value["external_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListedAccess:
     out: ListedAccess = {}  # type: ignore[typeddict-item]
     if data.get("HomeDirectory") is not None:

@@ -32,38 +32,3 @@ def serialize_json(value: UpdateConfigRequest) -> dict:
         value["config_data"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateConfigRequest:
-    out: UpdateConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configId") is not None:
-        out["config_id"] = data["configId"]
-    else:
-        out["config_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("configType") is not None:
-        import capo_groundstation.types.config_capability_type
-
-        out["config_type"] = (
-            capo_groundstation.types.config_capability_type.deserialize_json(
-                data["configType"]
-            )
-        )
-    else:
-        import typing
-
-        out["config_type"] = typing.cast(
-            "capo_groundstation.types.config_capability_type.ConfigCapabilityType", ""
-        )
-    if data.get("configData") is not None:
-        import capo_groundstation.types.config_type_data
-
-        out["config_data"] = capo_groundstation.types.config_type_data.deserialize_json(
-            data["configData"]
-        )
-    else:
-        out["config_data"] = {"$unknown": {"name": ""}}
-    return out

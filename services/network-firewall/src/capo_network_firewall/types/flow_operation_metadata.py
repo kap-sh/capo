@@ -31,37 +31,6 @@ class FlowOperationMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FlowOperationMetadata) -> dict:
-    out: dict = {}
-    if "flow_operation_id" in value:
-        out["FlowOperationId"] = value["flow_operation_id"]
-    if "flow_operation_type" in value:
-        import capo_network_firewall.types.flow_operation_type
-
-        out["FlowOperationType"] = (
-            capo_network_firewall.types.flow_operation_type.serialize_aws_json_1_0(
-                value["flow_operation_type"]
-            )
-        )
-    if "flow_request_timestamp" in value:
-        import capo_network_firewall.types.flow_request_timestamp
-
-        out["FlowRequestTimestamp"] = (
-            capo_network_firewall.types.flow_request_timestamp.serialize_aws_json_1_0(
-                value["flow_request_timestamp"]
-            )
-        )
-    if "flow_operation_status" in value:
-        import capo_network_firewall.types.flow_operation_status
-
-        out["FlowOperationStatus"] = (
-            capo_network_firewall.types.flow_operation_status.serialize_aws_json_1_0(
-                value["flow_operation_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FlowOperationMetadata:
     out: FlowOperationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("FlowOperationId") is not None:
@@ -94,37 +63,6 @@ def deserialize_aws_json_1_0(data: dict) -> FlowOperationMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FlowOperationMetadata) -> dict:
-    out: dict = {}
-    if "flow_operation_id" in value:
-        out["FlowOperationId"] = value["flow_operation_id"]
-    if "flow_operation_type" in value:
-        import capo_network_firewall.types.flow_operation_type
-
-        out["FlowOperationType"] = (
-            capo_network_firewall.types.flow_operation_type.serialize_cbor(
-                value["flow_operation_type"]
-            )
-        )
-    if "flow_request_timestamp" in value:
-        import capo_network_firewall.types.flow_request_timestamp
-
-        out["FlowRequestTimestamp"] = (
-            capo_network_firewall.types.flow_request_timestamp.serialize_cbor(
-                value["flow_request_timestamp"]
-            )
-        )
-    if "flow_operation_status" in value:
-        import capo_network_firewall.types.flow_operation_status
-
-        out["FlowOperationStatus"] = (
-            capo_network_firewall.types.flow_operation_status.serialize_cbor(
-                value["flow_operation_status"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> FlowOperationMetadata:
     out: FlowOperationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("FlowOperationId") is not None:

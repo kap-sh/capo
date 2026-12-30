@@ -16,19 +16,6 @@ class StartCommandExecutionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartCommandExecutionOutput) -> dict:
-    out: dict = {}
-    if "command_execution" in value:
-        import capo_codebuild.types.command_execution
-
-        out["commandExecution"] = (
-            capo_codebuild.types.command_execution.serialize_aws_json_1_1(
-                value["command_execution"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartCommandExecutionOutput:
     out: StartCommandExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("commandExecution") is not None:
@@ -43,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> StartCommandExecutionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartCommandExecutionOutput) -> dict:
-    out: dict = {}
-    if "command_execution" in value:
-        import capo_codebuild.types.command_execution
-
-        out["commandExecution"] = capo_codebuild.types.command_execution.serialize_cbor(
-            value["command_execution"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartCommandExecutionOutput:
     out: StartCommandExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("commandExecution") is not None:

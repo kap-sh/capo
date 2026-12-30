@@ -27,16 +27,3 @@ def serialize_json(value: PositionSolverConfigurations) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PositionSolverConfigurations:
-    out: PositionSolverConfigurations = {}  # type: ignore[typeddict-item]
-    if data.get("SemtechGnss") is not None:
-        import capo_iot_wireless.types.semtech_gnss_configuration
-
-        out["semtech_gnss"] = (
-            capo_iot_wireless.types.semtech_gnss_configuration.deserialize_json(
-                data["SemtechGnss"]
-            )
-        )
-    return out

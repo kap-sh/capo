@@ -20,16 +20,3 @@ class GetDataAutomationLibraryIngestionJobRequest(TypedDict, closed=True):
 def serialize_json(value: GetDataAutomationLibraryIngestionJobRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDataAutomationLibraryIngestionJobRequest:
-    out: GetDataAutomationLibraryIngestionJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("libraryArn") is not None:
-        out["library_arn"] = data["libraryArn"]
-    else:
-        out["library_arn"] = ""
-    if data.get("jobArn") is not None:
-        out["job_arn"] = data["jobArn"]
-    else:
-        out["job_arn"] = ""
-    return out

@@ -21,9 +21,5 @@ EventErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EventErrorCode:
     return cast(EventErrorCode, data)

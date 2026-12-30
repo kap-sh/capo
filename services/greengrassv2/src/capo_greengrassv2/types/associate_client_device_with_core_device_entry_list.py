@@ -22,18 +22,3 @@ def serialize_json(value: AssociateClientDeviceWithCoreDeviceEntryList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> AssociateClientDeviceWithCoreDeviceEntryList:
-    import capo_greengrassv2.types.associate_client_device_with_core_device_entry
-
-    out: AssociateClientDeviceWithCoreDeviceEntryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_greengrassv2.types.associate_client_device_with_core_device_entry.deserialize_json(
-                item
-            )
-        )
-    return out

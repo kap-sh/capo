@@ -17,12 +17,3 @@ class DeleteRouterOutputRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRouterOutputRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRouterOutputRequest:
-    out: DeleteRouterOutputRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    return out

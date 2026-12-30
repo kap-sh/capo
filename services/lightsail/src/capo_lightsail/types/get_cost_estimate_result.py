@@ -16,19 +16,6 @@ class GetCostEstimateResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCostEstimateResult) -> dict:
-    out: dict = {}
-    if "resources_budget_estimate" in value:
-        import capo_lightsail.types.resources_budget_estimate
-
-        out["resourcesBudgetEstimate"] = (
-            capo_lightsail.types.resources_budget_estimate.serialize_aws_json_1_1(
-                value["resources_budget_estimate"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCostEstimateResult:
     out: GetCostEstimateResult = {}  # type: ignore[typeddict-item]
     if data.get("resourcesBudgetEstimate") is not None:

@@ -25,17 +25,6 @@ def serialize_json(value: ApiKeyCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ApiKeyCredentials:
-    out: ApiKeyCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("apiKey") is not None:
-        out["api_key"] = data["apiKey"]
-    else:
-        out["api_key"] = ""
-    if data.get("apiSecretKey") is not None:
-        out["api_secret_key"] = data["apiSecretKey"]
-    return out
-
-
 def redact_sensitive(value: ApiKeyCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key" in value:

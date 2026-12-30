@@ -14,12 +14,6 @@ class ResultReuseInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultReuseInformation) -> dict:
-    out: dict = {}
-    out["ReusedPreviousResult"] = value.get("reused_previous_result", False)
-    return out
-
-
 def deserialize_json(data: dict) -> ResultReuseInformation:
     out: ResultReuseInformation = {}  # type: ignore[typeddict-item]
     if data.get("ReusedPreviousResult") is not None:

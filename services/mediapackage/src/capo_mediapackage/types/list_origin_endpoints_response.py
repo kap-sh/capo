@@ -19,21 +19,6 @@ class ListOriginEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOriginEndpointsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "origin_endpoints" in value:
-        import capo_mediapackage.types.__list_of_origin_endpoint
-
-        out["originEndpoints"] = (
-            capo_mediapackage.types.__list_of_origin_endpoint.serialize_json(
-                value["origin_endpoints"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListOriginEndpointsResponse:
     out: ListOriginEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

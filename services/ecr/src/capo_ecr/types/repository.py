@@ -45,57 +45,6 @@ class Repository(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Repository) -> dict:
-    out: dict = {}
-    if "repository_arn" in value:
-        out["repositoryArn"] = value["repository_arn"]
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "repository_uri" in value:
-        out["repositoryUri"] = value["repository_uri"]
-    if "created_at" in value:
-        import capo_ecr.types.creation_timestamp
-
-        out["createdAt"] = capo_ecr.types.creation_timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "image_tag_mutability" in value:
-        import capo_ecr.types.image_tag_mutability
-
-        out["imageTagMutability"] = (
-            capo_ecr.types.image_tag_mutability.serialize_aws_json_1_1(
-                value["image_tag_mutability"]
-            )
-        )
-    if "image_tag_mutability_exclusion_filters" in value:
-        import capo_ecr.types.image_tag_mutability_exclusion_filters
-
-        out["imageTagMutabilityExclusionFilters"] = (
-            capo_ecr.types.image_tag_mutability_exclusion_filters.serialize_aws_json_1_1(
-                value["image_tag_mutability_exclusion_filters"]
-            )
-        )
-    if "image_scanning_configuration" in value:
-        import capo_ecr.types.image_scanning_configuration
-
-        out["imageScanningConfiguration"] = (
-            capo_ecr.types.image_scanning_configuration.serialize_aws_json_1_1(
-                value["image_scanning_configuration"]
-            )
-        )
-    if "encryption_configuration" in value:
-        import capo_ecr.types.encryption_configuration
-
-        out["encryptionConfiguration"] = (
-            capo_ecr.types.encryption_configuration.serialize_aws_json_1_1(
-                value["encryption_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Repository:
     out: Repository = {}  # type: ignore[typeddict-item]
     if data.get("repositoryArn") is not None:

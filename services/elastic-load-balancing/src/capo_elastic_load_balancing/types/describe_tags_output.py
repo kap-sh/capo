@@ -18,18 +18,6 @@ class DescribeTagsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeTagsOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "tag_descriptions" in value:
-        import capo_elastic_load_balancing.types.tag_descriptions
-
-        capo_elastic_load_balancing.types.tag_descriptions.serialize_query(
-            value["tag_descriptions"], pairs, f"{key_prefix}TagDescriptions"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeTagsOutput:
     out: DescribeTagsOutput = {}  # type: ignore[typeddict-item]
     child_tag_descriptions = el.find("TagDescriptions")

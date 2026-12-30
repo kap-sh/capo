@@ -39,46 +39,6 @@ class ExportJobProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportJobProperties) -> dict:
-    out: dict = {}
-    out["JobId"] = value["job_id"]
-    if "job_name" in value:
-        out["JobName"] = value["job_name"]
-    import capo_healthlake.types.job_status
-
-    out["JobStatus"] = capo_healthlake.types.job_status.serialize_aws_json_1_0(
-        value["job_status"]
-    )
-    import capo_healthlake.types.health_lake_timestamp
-
-    out["SubmitTime"] = (
-        capo_healthlake.types.health_lake_timestamp.serialize_aws_json_1_0(
-            value["submit_time"]
-        )
-    )
-    if "end_time" in value:
-        import capo_healthlake.types.health_lake_timestamp
-
-        out["EndTime"] = (
-            capo_healthlake.types.health_lake_timestamp.serialize_aws_json_1_0(
-                value["end_time"]
-            )
-        )
-    out["DatastoreId"] = value["datastore_id"]
-    import capo_healthlake.types.output_data_config
-
-    out["OutputDataConfig"] = (
-        capo_healthlake.types.output_data_config.serialize_aws_json_1_0(
-            value["output_data_config"]
-        )
-    )
-    if "data_access_role_arn" in value:
-        out["DataAccessRoleArn"] = value["data_access_role_arn"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ExportJobProperties:
     out: ExportJobProperties = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

@@ -23,16 +23,3 @@ class ListProvisioningTemplateVersionsRequest(TypedDict, closed=True):
 def serialize_json(value: ListProvisioningTemplateVersionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListProvisioningTemplateVersionsRequest:
-    out: ListProvisioningTemplateVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

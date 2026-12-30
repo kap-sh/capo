@@ -20,15 +20,6 @@ def serialize_json(value: IncomingZkaPekDerivationAttributes) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IncomingZkaPekDerivationAttributes:
-    out: IncomingZkaPekDerivationAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("RandomValue") is not None:
-        out["random_value"] = data["RandomValue"]
-    else:
-        out["random_value"] = ""
-    return out
-
-
 def redact_sensitive(value: IncomingZkaPekDerivationAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "random_value" in value:

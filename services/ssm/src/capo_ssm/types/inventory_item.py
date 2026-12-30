@@ -61,38 +61,3 @@ def serialize_aws_json_1_1(value: InventoryItem) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InventoryItem:
-    out: InventoryItem = {}  # type: ignore[typeddict-item]
-    if data.get("TypeName") is not None:
-        out["type_name"] = data["TypeName"]
-    else:
-        out["type_name"] = ""
-    if data.get("SchemaVersion") is not None:
-        out["schema_version"] = data["SchemaVersion"]
-    else:
-        out["schema_version"] = ""
-    if data.get("CaptureTime") is not None:
-        out["capture_time"] = data["CaptureTime"]
-    else:
-        out["capture_time"] = ""
-    if data.get("ContentHash") is not None:
-        out["content_hash"] = data["ContentHash"]
-    if data.get("Content") is not None:
-        import capo_ssm.types.inventory_item_entry_list
-
-        out["content"] = (
-            capo_ssm.types.inventory_item_entry_list.deserialize_aws_json_1_1(
-                data["Content"]
-            )
-        )
-    if data.get("Context") is not None:
-        import capo_ssm.types.inventory_item_content_context
-
-        out["context"] = (
-            capo_ssm.types.inventory_item_content_context.deserialize_aws_json_1_1(
-                data["Context"]
-            )
-        )
-    return out

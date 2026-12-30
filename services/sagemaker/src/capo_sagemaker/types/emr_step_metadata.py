@@ -21,19 +21,6 @@ class EMRStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EMRStepMetadata) -> dict:
-    out: dict = {}
-    if "cluster_id" in value:
-        out["ClusterId"] = value["cluster_id"]
-    if "step_id" in value:
-        out["StepId"] = value["step_id"]
-    if "step_name" in value:
-        out["StepName"] = value["step_name"]
-    if "log_file_path" in value:
-        out["LogFilePath"] = value["log_file_path"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EMRStepMetadata:
     out: EMRStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ClusterId") is not None:

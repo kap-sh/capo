@@ -32,20 +32,3 @@ def serialize_aws_json_1_1(value: SetPremiumRepositoryPolicyRequest) -> dict:
     if "force" in value:
         out["force"] = value["force"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SetPremiumRepositoryPolicyRequest:
-    out: SetPremiumRepositoryPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("policyText") is not None:
-        out["policy_text"] = data["policyText"]
-    else:
-        out["policy_text"] = ""
-    if data.get("force") is not None:
-        out["force"] = data["force"]
-    return out

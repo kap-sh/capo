@@ -11,15 +11,6 @@ CurationProposalSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CurationProposalSummaryList) -> list:
-    import capo_context.types.curation_proposal_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_context.types.curation_proposal_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> CurationProposalSummaryList:
     import capo_context.types.curation_proposal_summary
 

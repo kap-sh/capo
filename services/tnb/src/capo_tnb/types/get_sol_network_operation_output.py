@@ -51,58 +51,6 @@ class GetSolNetworkOperationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSolNetworkOperationOutput) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    if "operation_state" in value:
-        import capo_tnb.types.ns_lcm_operation_state
-
-        out["operationState"] = capo_tnb.types.ns_lcm_operation_state.serialize_json(
-            value["operation_state"]
-        )
-    if "ns_instance_id" in value:
-        out["nsInstanceId"] = value["ns_instance_id"]
-    if "lcm_operation_type" in value:
-        import capo_tnb.types.lcm_operation_type
-
-        out["lcmOperationType"] = capo_tnb.types.lcm_operation_type.serialize_json(
-            value["lcm_operation_type"]
-        )
-    if "update_type" in value:
-        import capo_tnb.types.update_sol_network_type
-
-        out["updateType"] = capo_tnb.types.update_sol_network_type.serialize_json(
-            value["update_type"]
-        )
-    if "error" in value:
-        import capo_tnb.types.problem_details
-
-        out["error"] = capo_tnb.types.problem_details.serialize_json(value["error"])
-    if "metadata" in value:
-        import capo_tnb.types.get_sol_network_operation_metadata
-
-        out["metadata"] = (
-            capo_tnb.types.get_sol_network_operation_metadata.serialize_json(
-                value["metadata"]
-            )
-        )
-    if "tasks" in value:
-        import capo_tnb.types.get_sol_network_operation_tasks_list
-
-        out["tasks"] = (
-            capo_tnb.types.get_sol_network_operation_tasks_list.serialize_json(
-                value["tasks"]
-            )
-        )
-    if "tags" in value:
-        import capo_tnb.types.tag_map
-
-        out["tags"] = capo_tnb.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetSolNetworkOperationOutput:
     out: GetSolNetworkOperationOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

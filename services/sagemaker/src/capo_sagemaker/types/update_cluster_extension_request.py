@@ -43,18 +43,3 @@ def serialize_aws_json_1_1(value: UpdateClusterExtensionRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateClusterExtensionRequest:
-    out: UpdateClusterExtensionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    if data.get("ExtensionArn") is not None:
-        out["extension_arn"] = data["ExtensionArn"]
-    if data.get("ExtensionVersion") is not None:
-        out["extension_version"] = data["ExtensionVersion"]
-    if data.get("ConfigurationValues") is not None:
-        out["configuration_values"] = data["ConfigurationValues"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

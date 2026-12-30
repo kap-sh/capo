@@ -12,8 +12,3 @@ class GetHealthCheckCountRequest(TypedDict, closed=True):
 # --- restXml ser/de ---
 def serialize_xml(value: GetHealthCheckCountRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> GetHealthCheckCountRequest:
-    out: GetHealthCheckCountRequest = {}  # type: ignore[typeddict-item]
-    return out

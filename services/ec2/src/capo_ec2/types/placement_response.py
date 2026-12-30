@@ -16,14 +16,6 @@ class PlacementResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PlacementResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "group_name" in value:
-        pairs.append((f"{key_prefix}GroupName", str(value["group_name"])))
-
-
 def deserialize_ec2_query(el: Element) -> PlacementResponse:
     out: PlacementResponse = {}  # type: ignore[typeddict-item]
     child_group_name = el.find("groupName")

@@ -18,18 +18,6 @@ class GetTableBucketLoggingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableBucketLoggingResponse) -> dict:
-    out: dict = {}
-    import capo_s3tables.types.table_bucket_logging_status
-
-    out["tableBucketLoggingStatus"] = (
-        capo_s3tables.types.table_bucket_logging_status.serialize_json(
-            value["table_bucket_logging_status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTableBucketLoggingResponse:
     out: GetTableBucketLoggingResponse = {}  # type: ignore[typeddict-item]
     if data.get("tableBucketLoggingStatus") is not None:

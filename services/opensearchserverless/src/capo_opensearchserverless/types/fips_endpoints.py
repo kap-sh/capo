@@ -11,15 +11,6 @@ class FipsEndpoints(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FipsEndpoints) -> dict:
-    out: dict = {}
-    if "collection_endpoint" in value:
-        out["collectionEndpoint"] = value["collection_endpoint"]
-    if "dashboard_endpoint" in value:
-        out["dashboardEndpoint"] = value["dashboard_endpoint"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FipsEndpoints:
     out: FipsEndpoints = {}  # type: ignore[typeddict-item]
     if data.get("collectionEndpoint") is not None:

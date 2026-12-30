@@ -27,37 +27,6 @@ class UsageReportSubscription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UsageReportSubscription) -> dict:
-    out: dict = {}
-    if "s3_bucket_name" in value:
-        out["S3BucketName"] = value["s3_bucket_name"]
-    if "schedule" in value:
-        import capo_appstream.types.usage_report_schedule
-
-        out["Schedule"] = (
-            capo_appstream.types.usage_report_schedule.serialize_aws_json_1_1(
-                value["schedule"]
-            )
-        )
-    if "last_generated_report_date" in value:
-        import capo_appstream.types.timestamp
-
-        out["LastGeneratedReportDate"] = (
-            capo_appstream.types.timestamp.serialize_aws_json_1_1(
-                value["last_generated_report_date"]
-            )
-        )
-    if "subscription_errors" in value:
-        import capo_appstream.types.last_report_generation_execution_errors
-
-        out["SubscriptionErrors"] = (
-            capo_appstream.types.last_report_generation_execution_errors.serialize_aws_json_1_1(
-                value["subscription_errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UsageReportSubscription:
     out: UsageReportSubscription = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketName") is not None:
@@ -90,33 +59,6 @@ def deserialize_aws_json_1_1(data: dict) -> UsageReportSubscription:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UsageReportSubscription) -> dict:
-    out: dict = {}
-    if "s3_bucket_name" in value:
-        out["S3BucketName"] = value["s3_bucket_name"]
-    if "schedule" in value:
-        import capo_appstream.types.usage_report_schedule
-
-        out["Schedule"] = capo_appstream.types.usage_report_schedule.serialize_cbor(
-            value["schedule"]
-        )
-    if "last_generated_report_date" in value:
-        import capo_appstream.types.timestamp
-
-        out["LastGeneratedReportDate"] = capo_appstream.types.timestamp.serialize_cbor(
-            value["last_generated_report_date"]
-        )
-    if "subscription_errors" in value:
-        import capo_appstream.types.last_report_generation_execution_errors
-
-        out["SubscriptionErrors"] = (
-            capo_appstream.types.last_report_generation_execution_errors.serialize_cbor(
-                value["subscription_errors"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UsageReportSubscription:
     out: UsageReportSubscription = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketName") is not None:

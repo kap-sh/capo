@@ -17,23 +17,6 @@ class IdNamespaceAssociationInputReferenceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdNamespaceAssociationInputReferenceProperties) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.id_namespace_type
-
-    out["idNamespaceType"] = capo_cleanrooms.types.id_namespace_type.serialize_json(
-        value["id_namespace_type"]
-    )
-    import capo_cleanrooms.types.id_mapping_workflows_supported
-
-    out["idMappingWorkflowsSupported"] = (
-        capo_cleanrooms.types.id_mapping_workflows_supported.serialize_json(
-            value["id_mapping_workflows_supported"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> IdNamespaceAssociationInputReferenceProperties:
     out: IdNamespaceAssociationInputReferenceProperties = {}  # type: ignore[typeddict-item]
     if data.get("idNamespaceType") is not None:

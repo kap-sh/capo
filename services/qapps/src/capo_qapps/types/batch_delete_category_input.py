@@ -25,18 +25,3 @@ def serialize_json(value: BatchDeleteCategoryInput) -> dict:
         value["categories"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteCategoryInput:
-    out: BatchDeleteCategoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("categories") is not None:
-        import capo_qapps.types.delete_category_input_list
-
-        out["categories"] = (
-            capo_qapps.types.delete_category_input_list.deserialize_json(
-                data["categories"]
-            )
-        )
-    else:
-        out["categories"] = []
-    return out

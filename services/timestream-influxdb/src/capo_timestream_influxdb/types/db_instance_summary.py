@@ -51,58 +51,6 @@ class DbInstanceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DbInstanceSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    if "status" in value:
-        import capo_timestream_influxdb.types.status
-
-        out["status"] = capo_timestream_influxdb.types.status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    if "endpoint" in value:
-        out["endpoint"] = value["endpoint"]
-    if "port" in value:
-        out["port"] = value["port"]
-    if "network_type" in value:
-        import capo_timestream_influxdb.types.network_type
-
-        out["networkType"] = (
-            capo_timestream_influxdb.types.network_type.serialize_aws_json_1_0(
-                value["network_type"]
-            )
-        )
-    if "db_instance_type" in value:
-        import capo_timestream_influxdb.types.db_instance_type
-
-        out["dbInstanceType"] = (
-            capo_timestream_influxdb.types.db_instance_type.serialize_aws_json_1_0(
-                value["db_instance_type"]
-            )
-        )
-    if "db_storage_type" in value:
-        import capo_timestream_influxdb.types.db_storage_type
-
-        out["dbStorageType"] = (
-            capo_timestream_influxdb.types.db_storage_type.serialize_aws_json_1_0(
-                value["db_storage_type"]
-            )
-        )
-    if "allocated_storage" in value:
-        out["allocatedStorage"] = value["allocated_storage"]
-    if "deployment_type" in value:
-        import capo_timestream_influxdb.types.deployment_type
-
-        out["deploymentType"] = (
-            capo_timestream_influxdb.types.deployment_type.serialize_aws_json_1_0(
-                value["deployment_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DbInstanceSummary:
     out: DbInstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

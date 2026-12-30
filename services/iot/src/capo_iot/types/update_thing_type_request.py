@@ -29,20 +29,3 @@ def serialize_json(value: UpdateThingTypeRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateThingTypeRequest:
-    out: UpdateThingTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("thingTypeName") is not None:
-        out["thing_type_name"] = data["thingTypeName"]
-    else:
-        out["thing_type_name"] = ""
-    if data.get("thingTypeProperties") is not None:
-        import capo_iot.types.thing_type_properties
-
-        out["thing_type_properties"] = (
-            capo_iot.types.thing_type_properties.deserialize_json(
-                data["thingTypeProperties"]
-            )
-        )
-    return out

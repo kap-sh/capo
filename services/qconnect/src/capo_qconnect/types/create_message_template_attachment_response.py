@@ -16,19 +16,6 @@ class CreateMessageTemplateAttachmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMessageTemplateAttachmentResponse) -> dict:
-    out: dict = {}
-    if "attachment" in value:
-        import capo_qconnect.types.message_template_attachment
-
-        out["attachment"] = (
-            capo_qconnect.types.message_template_attachment.serialize_json(
-                value["attachment"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMessageTemplateAttachmentResponse:
     out: CreateMessageTemplateAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("attachment") is not None:

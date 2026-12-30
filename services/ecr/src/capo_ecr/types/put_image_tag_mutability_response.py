@@ -27,31 +27,6 @@ class PutImageTagMutabilityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutImageTagMutabilityResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "image_tag_mutability" in value:
-        import capo_ecr.types.image_tag_mutability
-
-        out["imageTagMutability"] = (
-            capo_ecr.types.image_tag_mutability.serialize_aws_json_1_1(
-                value["image_tag_mutability"]
-            )
-        )
-    if "image_tag_mutability_exclusion_filters" in value:
-        import capo_ecr.types.image_tag_mutability_exclusion_filters
-
-        out["imageTagMutabilityExclusionFilters"] = (
-            capo_ecr.types.image_tag_mutability_exclusion_filters.serialize_aws_json_1_1(
-                value["image_tag_mutability_exclusion_filters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutImageTagMutabilityResponse:
     out: PutImageTagMutabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

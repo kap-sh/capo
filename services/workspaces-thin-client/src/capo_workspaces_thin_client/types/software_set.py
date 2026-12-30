@@ -36,47 +36,6 @@ class SoftwareSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwareSet) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "released_at" in value:
-        import capo_workspaces_thin_client.types.timestamp
-
-        out["releasedAt"] = capo_workspaces_thin_client.types.timestamp.serialize_json(
-            value["released_at"]
-        )
-    if "supported_until" in value:
-        import capo_workspaces_thin_client.types.timestamp
-
-        out["supportedUntil"] = (
-            capo_workspaces_thin_client.types.timestamp.serialize_json(
-                value["supported_until"]
-            )
-        )
-    if "validation_status" in value:
-        import capo_workspaces_thin_client.types.software_set_validation_status
-
-        out["validationStatus"] = (
-            capo_workspaces_thin_client.types.software_set_validation_status.serialize_json(
-                value["validation_status"]
-            )
-        )
-    if "software" in value:
-        import capo_workspaces_thin_client.types.software_list
-
-        out["software"] = (
-            capo_workspaces_thin_client.types.software_list.serialize_json(
-                value["software"]
-            )
-        )
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> SoftwareSet:
     out: SoftwareSet = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

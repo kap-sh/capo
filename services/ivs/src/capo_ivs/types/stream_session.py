@@ -45,61 +45,6 @@ class StreamSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamSession) -> dict:
-    out: dict = {}
-    if "stream_id" in value:
-        out["streamId"] = value["stream_id"]
-    if "start_time" in value:
-        import capo_ivs.types.time
-
-        out["startTime"] = capo_ivs.types.time.serialize_json(value["start_time"])
-    if "end_time" in value:
-        import capo_ivs.types.time
-
-        out["endTime"] = capo_ivs.types.time.serialize_json(value["end_time"])
-    if "channel" in value:
-        import capo_ivs.types.channel
-
-        out["channel"] = capo_ivs.types.channel.serialize_json(value["channel"])
-    if "ingest_configuration" in value:
-        import capo_ivs.types.ingest_configuration
-
-        out["ingestConfiguration"] = capo_ivs.types.ingest_configuration.serialize_json(
-            value["ingest_configuration"]
-        )
-    if "ingest_configurations" in value:
-        import capo_ivs.types.ingest_configurations
-
-        out["ingestConfigurations"] = (
-            capo_ivs.types.ingest_configurations.serialize_json(
-                value["ingest_configurations"]
-            )
-        )
-    if "recording_configuration" in value:
-        import capo_ivs.types.recording_configuration
-
-        out["recordingConfiguration"] = (
-            capo_ivs.types.recording_configuration.serialize_json(
-                value["recording_configuration"]
-            )
-        )
-    if "truncated_events" in value:
-        import capo_ivs.types.stream_events
-
-        out["truncatedEvents"] = capo_ivs.types.stream_events.serialize_json(
-            value["truncated_events"]
-        )
-    if "failover_slate_configuration" in value:
-        import capo_ivs.types.failover_slate_configuration
-
-        out["failoverSlateConfiguration"] = (
-            capo_ivs.types.failover_slate_configuration.serialize_json(
-                value["failover_slate_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StreamSession:
     out: StreamSession = {}  # type: ignore[typeddict-item]
     if data.get("streamId") is not None:

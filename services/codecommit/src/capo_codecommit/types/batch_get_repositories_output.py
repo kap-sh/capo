@@ -26,35 +26,6 @@ class BatchGetRepositoriesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetRepositoriesOutput) -> dict:
-    out: dict = {}
-    if "repositories" in value:
-        import capo_codecommit.types.repository_metadata_list
-
-        out["repositories"] = (
-            capo_codecommit.types.repository_metadata_list.serialize_aws_json_1_1(
-                value["repositories"]
-            )
-        )
-    if "repositories_not_found" in value:
-        import capo_codecommit.types.repository_not_found_list
-
-        out["repositoriesNotFound"] = (
-            capo_codecommit.types.repository_not_found_list.serialize_aws_json_1_1(
-                value["repositories_not_found"]
-            )
-        )
-    if "errors" in value:
-        import capo_codecommit.types.batch_get_repositories_errors_list
-
-        out["errors"] = (
-            capo_codecommit.types.batch_get_repositories_errors_list.serialize_aws_json_1_1(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetRepositoriesOutput:
     out: BatchGetRepositoriesOutput = {}  # type: ignore[typeddict-item]
     if data.get("repositories") is not None:

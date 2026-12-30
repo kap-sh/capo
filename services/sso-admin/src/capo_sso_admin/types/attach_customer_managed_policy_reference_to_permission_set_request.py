@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_sso_admin.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sso_admin.types.customer_managed_policy_reference
     import capo_sso_admin.types.instance_arn
@@ -37,31 +35,4 @@ def serialize_aws_json_1_1(
             value["customer_managed_policy_reference"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> AttachCustomerManagedPolicyReferenceToPermissionSetRequest:
-    out: AttachCustomerManagedPolicyReferenceToPermissionSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceArn") is not None:
-        out["instance_arn"] = data["InstanceArn"]
-    else:
-        out["instance_arn"] = ""
-    if data.get("PermissionSetArn") is not None:
-        out["permission_set_arn"] = data["PermissionSetArn"]
-    else:
-        out["permission_set_arn"] = ""
-    if data.get("CustomerManagedPolicyReference") is not None:
-        import capo_sso_admin.types.customer_managed_policy_reference
-
-        out["customer_managed_policy_reference"] = (
-            capo_sso_admin.types.customer_managed_policy_reference.deserialize_aws_json_1_1(
-                data["CustomerManagedPolicyReference"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AttachCustomerManagedPolicyReferenceToPermissionSetRequest.customer_managed_policy_reference required"
-        )
     return out

@@ -9,15 +9,6 @@ RunBatchList: TypeAlias = list["capo_omics.types.run_batch_list_item.RunBatchLis
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RunBatchList) -> list:
-    import capo_omics.types.run_batch_list_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_omics.types.run_batch_list_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RunBatchList:
     import capo_omics.types.run_batch_list_item
 

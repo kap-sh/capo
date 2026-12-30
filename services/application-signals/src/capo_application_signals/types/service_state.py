@@ -24,31 +24,6 @@ class ServiceState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceState) -> dict:
-    out: dict = {}
-    if "attribute_filters" in value:
-        import capo_application_signals.types.attribute_filters
-
-        out["AttributeFilters"] = (
-            capo_application_signals.types.attribute_filters.serialize_json(
-                value["attribute_filters"]
-            )
-        )
-    import capo_application_signals.types.attributes
-
-    out["Service"] = capo_application_signals.types.attributes.serialize_json(
-        value["service"]
-    )
-    import capo_application_signals.types.latest_change_events
-
-    out["LatestChangeEvents"] = (
-        capo_application_signals.types.latest_change_events.serialize_json(
-            value["latest_change_events"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceState:
     out: ServiceState = {}  # type: ignore[typeddict-item]
     if data.get("AttributeFilters") is not None:

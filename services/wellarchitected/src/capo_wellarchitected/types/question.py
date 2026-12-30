@@ -9,9 +9,5 @@ Question: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Question) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> Question:
     return cast(Question, data)

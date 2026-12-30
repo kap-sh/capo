@@ -17,15 +17,6 @@ class UpdateChangesetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChangesetResponse) -> dict:
-    out: dict = {}
-    if "changeset_id" in value:
-        out["changesetId"] = value["changeset_id"]
-    if "dataset_id" in value:
-        out["datasetId"] = value["dataset_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateChangesetResponse:
     out: UpdateChangesetResponse = {}  # type: ignore[typeddict-item]
     if data.get("changesetId") is not None:

@@ -8,11 +8,6 @@ class SuspendMicrovmResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuspendMicrovmResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> SuspendMicrovmResponse:
     out: SuspendMicrovmResponse = {}  # type: ignore[typeddict-item]
     return out

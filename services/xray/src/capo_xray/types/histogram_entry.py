@@ -17,21 +17,6 @@ class HistogramEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HistogramEntry) -> dict:
-    out: dict = {}
-    out["Value"] = (
-        "NaN"
-        if value.get("value", 0) != value.get("value", 0)
-        else "Infinity"
-        if value.get("value", 0) == float("inf")
-        else "-Infinity"
-        if value.get("value", 0) == float("-inf")
-        else value.get("value", 0)
-    )
-    out["Count"] = value.get("count", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> HistogramEntry:
     out: HistogramEntry = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

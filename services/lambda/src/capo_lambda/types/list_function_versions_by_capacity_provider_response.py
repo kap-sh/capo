@@ -20,21 +20,6 @@ class ListFunctionVersionsByCapacityProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFunctionVersionsByCapacityProviderResponse) -> dict:
-    out: dict = {}
-    out["CapacityProviderArn"] = value["capacity_provider_arn"]
-    import capo_lambda.types.function_versions_by_capacity_provider_list
-
-    out["FunctionVersions"] = (
-        capo_lambda.types.function_versions_by_capacity_provider_list.serialize_json(
-            value["function_versions"]
-        )
-    )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFunctionVersionsByCapacityProviderResponse:
     out: ListFunctionVersionsByCapacityProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("CapacityProviderArn") is not None:

@@ -20,21 +20,6 @@ class BatchStopJobRunError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchStopJobRunError) -> dict:
-    out: dict = {}
-    if "job_name" in value:
-        out["JobName"] = value["job_name"]
-    if "job_run_id" in value:
-        out["JobRunId"] = value["job_run_id"]
-    if "error_detail" in value:
-        import capo_glue.types.error_detail
-
-        out["ErrorDetail"] = capo_glue.types.error_detail.serialize_aws_json_1_1(
-            value["error_detail"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchStopJobRunError:
     out: BatchStopJobRunError = {}  # type: ignore[typeddict-item]
     if data.get("JobName") is not None:

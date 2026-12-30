@@ -19,21 +19,6 @@ class DescribeServiceUpdatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeServiceUpdatesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "service_updates" in value:
-        import capo_memorydb.types.service_update_list
-
-        out["ServiceUpdates"] = (
-            capo_memorydb.types.service_update_list.serialize_aws_json_1_1(
-                value["service_updates"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeServiceUpdatesResponse:
     out: DescribeServiceUpdatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeServiceUpdatesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeServiceUpdatesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "service_updates" in value:
-        import capo_memorydb.types.service_update_list
-
-        out["ServiceUpdates"] = capo_memorydb.types.service_update_list.serialize_cbor(
-            value["service_updates"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeServiceUpdatesResponse:
     out: DescribeServiceUpdatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

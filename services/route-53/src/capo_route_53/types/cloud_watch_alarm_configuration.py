@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.comparison_operator
@@ -37,39 +37,6 @@ class CloudWatchAlarmConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: CloudWatchAlarmConfiguration, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "EvaluationPeriods").text = str(value["evaluation_periods"])
-    SubElement(el, "Threshold").text = (
-        "NaN"
-        if value["threshold"] != value["threshold"]
-        else "Infinity"
-        if value["threshold"] == float("inf")
-        else "-Infinity"
-        if value["threshold"] == float("-inf")
-        else str(value["threshold"])
-    )
-    import capo_route_53.types.comparison_operator
-
-    capo_route_53.types.comparison_operator.serialize_xml(
-        value["comparison_operator"], el, "ComparisonOperator"
-    )
-    SubElement(el, "Period").text = str(value["period"])
-    SubElement(el, "MetricName").text = str(value["metric_name"])
-    SubElement(el, "Namespace").text = str(value["namespace"])
-    import capo_route_53.types.statistic
-
-    capo_route_53.types.statistic.serialize_xml(value["statistic"], el, "Statistic")
-    if "dimensions" in value:
-        import capo_route_53.types.dimension_list
-
-        capo_route_53.types.dimension_list.serialize_xml(
-            value["dimensions"], el, "Dimensions"
-        )
-
-
 def deserialize_xml(el: Element) -> CloudWatchAlarmConfiguration:
     out: CloudWatchAlarmConfiguration = {}  # type: ignore[typeddict-item]
     child_evaluation_periods = el.find("EvaluationPeriods")

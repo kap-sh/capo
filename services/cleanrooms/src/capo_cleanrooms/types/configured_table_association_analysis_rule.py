@@ -34,38 +34,6 @@ class ConfiguredTableAssociationAnalysisRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfiguredTableAssociationAnalysisRule) -> dict:
-    out: dict = {}
-    out["membershipIdentifier"] = value["membership_identifier"]
-    out["configuredTableAssociationId"] = value["configured_table_association_id"]
-    out["configuredTableAssociationArn"] = value["configured_table_association_arn"]
-    import capo_cleanrooms.types.configured_table_association_analysis_rule_policy
-
-    out["policy"] = (
-        capo_cleanrooms.types.configured_table_association_analysis_rule_policy.serialize_json(
-            value["policy"]
-        )
-    )
-    import capo_cleanrooms.types.configured_table_association_analysis_rule_type
-
-    out["type"] = (
-        capo_cleanrooms.types.configured_table_association_analysis_rule_type.serialize_json(
-            value["type"]
-        )
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfiguredTableAssociationAnalysisRule:
     out: ConfiguredTableAssociationAnalysisRule = {}  # type: ignore[typeddict-item]
     if data.get("membershipIdentifier") is not None:

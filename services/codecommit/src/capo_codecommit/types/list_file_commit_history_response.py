@@ -17,18 +17,6 @@ class ListFileCommitHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFileCommitHistoryResponse) -> dict:
-    out: dict = {}
-    import capo_codecommit.types.revision_dag
-
-    out["revisionDag"] = capo_codecommit.types.revision_dag.serialize_aws_json_1_1(
-        value["revision_dag"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListFileCommitHistoryResponse:
     out: ListFileCommitHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("revisionDag") is not None:

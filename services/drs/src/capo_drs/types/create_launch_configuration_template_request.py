@@ -72,37 +72,6 @@ def serialize_json(value: CreateLaunchConfigurationTemplateRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateLaunchConfigurationTemplateRequest:
-    out: CreateLaunchConfigurationTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tags") is not None:
-        import capo_drs.types.tags_map
-
-        out["tags"] = capo_drs.types.tags_map.deserialize_json(data["tags"])
-    if data.get("launchDisposition") is not None:
-        out["launch_disposition"] = data["launchDisposition"]
-    if data.get("targetInstanceTypeRightSizingMethod") is not None:
-        out["target_instance_type_right_sizing_method"] = data[
-            "targetInstanceTypeRightSizingMethod"
-        ]
-    if data.get("copyPrivateIp") is not None:
-        out["copy_private_ip"] = data["copyPrivateIp"]
-    if data.get("copyTags") is not None:
-        out["copy_tags"] = data["copyTags"]
-    if data.get("licensing") is not None:
-        import capo_drs.types.licensing
-
-        out["licensing"] = capo_drs.types.licensing.deserialize_json(data["licensing"])
-    if data.get("exportBucketArn") is not None:
-        out["export_bucket_arn"] = data["exportBucketArn"]
-    if data.get("postLaunchEnabled") is not None:
-        out["post_launch_enabled"] = data["postLaunchEnabled"]
-    if data.get("launchIntoSourceInstance") is not None:
-        out["launch_into_source_instance"] = data["launchIntoSourceInstance"]
-    if data.get("recoveryMode") is not None:
-        out["recovery_mode"] = data["recoveryMode"]
-    return out
-
-
 def redact_sensitive(value: CreateLaunchConfigurationTemplateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.blue_green_deployment_name
     import capo_rds.types.boolean_optional
@@ -149,67 +147,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}TargetResourceConfigurations",
         )
-
-
-def deserialize_query(el: Element) -> CreateBlueGreenDeploymentRequest:
-    out: CreateBlueGreenDeploymentRequest = {}  # type: ignore[typeddict-item]
-    child_blue_green_deployment_name = el.find("BlueGreenDeploymentName")
-    if child_blue_green_deployment_name is not None:
-        out["blue_green_deployment_name"] = str(
-            child_blue_green_deployment_name.text or ""
-        )
-    child_source = el.find("Source")
-    if child_source is not None:
-        out["source"] = str(child_source.text or "")
-    child_target_engine_version = el.find("TargetEngineVersion")
-    if child_target_engine_version is not None:
-        out["target_engine_version"] = str(child_target_engine_version.text or "")
-    child_target_db_parameter_group_name = el.find("TargetDBParameterGroupName")
-    if child_target_db_parameter_group_name is not None:
-        out["target_db_parameter_group_name"] = str(
-            child_target_db_parameter_group_name.text or ""
-        )
-    child_target_db_cluster_parameter_group_name = el.find(
-        "TargetDBClusterParameterGroupName"
-    )
-    if child_target_db_cluster_parameter_group_name is not None:
-        out["target_db_cluster_parameter_group_name"] = str(
-            child_target_db_cluster_parameter_group_name.text or ""
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    child_target_db_instance_class = el.find("TargetDBInstanceClass")
-    if child_target_db_instance_class is not None:
-        out["target_db_instance_class"] = str(child_target_db_instance_class.text or "")
-    child_upgrade_target_storage_config = el.find("UpgradeTargetStorageConfig")
-    if child_upgrade_target_storage_config is not None:
-        out["upgrade_target_storage_config"] = (
-            child_upgrade_target_storage_config.text or ""
-        ).lower() == "true"
-    child_target_iops = el.find("TargetIops")
-    if child_target_iops is not None:
-        out["target_iops"] = int(child_target_iops.text or "")
-    child_target_storage_type = el.find("TargetStorageType")
-    if child_target_storage_type is not None:
-        out["target_storage_type"] = str(child_target_storage_type.text or "")
-    child_target_allocated_storage = el.find("TargetAllocatedStorage")
-    if child_target_allocated_storage is not None:
-        out["target_allocated_storage"] = int(child_target_allocated_storage.text or "")
-    child_target_storage_throughput = el.find("TargetStorageThroughput")
-    if child_target_storage_throughput is not None:
-        out["target_storage_throughput"] = int(
-            child_target_storage_throughput.text or ""
-        )
-    child_target_resource_configurations = el.find("TargetResourceConfigurations")
-    if child_target_resource_configurations is not None:
-        import capo_rds.types.target_resource_configuration_list
-
-        out["target_resource_configurations"] = (
-            capo_rds.types.target_resource_configuration_list.deserialize_query(
-                child_target_resource_configurations
-            )
-        )
-    return out

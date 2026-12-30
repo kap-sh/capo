@@ -22,18 +22,3 @@ def serialize_json(value: __listOfRollbackTrigger) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> __listOfRollbackTrigger:
-    import capo_serverlessapplicationrepository.types.rollback_trigger
-
-    out: __listOfRollbackTrigger = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_serverlessapplicationrepository.types.rollback_trigger.deserialize_json(
-                item
-            )
-        )
-    return out

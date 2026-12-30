@@ -11,15 +11,6 @@ DirectQueryDataSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DirectQueryDataSourceList) -> list:
-    import capo_opensearch.types.direct_query_data_source
-
-    out: list = []
-    for item in value:
-        out.append(capo_opensearch.types.direct_query_data_source.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DirectQueryDataSourceList:
     import capo_opensearch.types.direct_query_data_source
 

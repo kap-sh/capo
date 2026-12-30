@@ -32,30 +32,6 @@ class JobStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobStep) -> dict:
-    out: dict = {}
-    out["stepNumber"] = value.get("step_number", 0)
-    if "step_name" in value:
-        out["stepName"] = value["step_name"]
-    out["procStepNumber"] = value.get("proc_step_number", 0)
-    if "proc_step_name" in value:
-        out["procStepName"] = value["proc_step_name"]
-    if "step_cond_code" in value:
-        out["stepCondCode"] = value["step_cond_code"]
-    out["stepRestartable"] = value.get("step_restartable", False)
-    if "step_checkpoint" in value:
-        out["stepCheckpoint"] = value["step_checkpoint"]
-    if "step_checkpoint_status" in value:
-        out["stepCheckpointStatus"] = value["step_checkpoint_status"]
-    if "step_checkpoint_time" in value:
-        import capo_m2.types.timestamp
-
-        out["stepCheckpointTime"] = capo_m2.types.timestamp.serialize_json(
-            value["step_checkpoint_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> JobStep:
     out: JobStep = {}  # type: ignore[typeddict-item]
     if data.get("stepNumber") is not None:

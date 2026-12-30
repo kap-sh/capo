@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: DescribeResourceServerRequest) -> dict:
     out["UserPoolId"] = value["user_pool_id"]
     out["Identifier"] = value["identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeResourceServerRequest:
-    out: DescribeResourceServerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    return out

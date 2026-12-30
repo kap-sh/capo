@@ -9,9 +9,5 @@ AgenticRetrieveStep: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticRetrieveStep) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> AgenticRetrieveStep:
     return cast(AgenticRetrieveStep, data)

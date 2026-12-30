@@ -17,13 +17,6 @@ class ClusterSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterSummary) -> dict:
-    out: dict = {}
-    out["identifier"] = value["identifier"]
-    out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ClusterSummary:
     out: ClusterSummary = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:

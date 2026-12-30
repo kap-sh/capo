@@ -22,29 +22,6 @@ class DatasetGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetGroupSummary) -> dict:
-    out: dict = {}
-    if "dataset_group_arn" in value:
-        out["DatasetGroupArn"] = value["dataset_group_arn"]
-    if "dataset_group_name" in value:
-        out["DatasetGroupName"] = value["dataset_group_name"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatasetGroupSummary:
     out: DatasetGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("DatasetGroupArn") is not None:

@@ -26,24 +26,3 @@ def serialize_json(value: TrafficSplitRequestOptions) -> dict:
     )
     out["CloneReadTrafficPercent"] = value.get("clone_read_traffic_percent", 0)
     return out
-
-
-def deserialize_json(data: dict) -> TrafficSplitRequestOptions:
-    out: TrafficSplitRequestOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Strategy") is not None:
-        import capo_opensearch.types.traffic_strategy
-
-        out["strategy"] = capo_opensearch.types.traffic_strategy.deserialize_json(
-            data["Strategy"]
-        )
-    else:
-        import typing
-
-        out["strategy"] = typing.cast(
-            "capo_opensearch.types.traffic_strategy.TrafficStrategy", ""
-        )
-    if data.get("CloneReadTrafficPercent") is not None:
-        out["clone_read_traffic_percent"] = data["CloneReadTrafficPercent"]
-    else:
-        out["clone_read_traffic_percent"] = 0
-    return out

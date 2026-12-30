@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.environment_id
     import capo_elastic_beanstalk.types.environment_name
@@ -55,22 +53,3 @@ def serialize_query(
                 "true" if value["force_terminate"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> TerminateEnvironmentMessage:
-    out: TerminateEnvironmentMessage = {}  # type: ignore[typeddict-item]
-    child_environment_id = el.find("EnvironmentId")
-    if child_environment_id is not None:
-        out["environment_id"] = str(child_environment_id.text or "")
-    child_environment_name = el.find("EnvironmentName")
-    if child_environment_name is not None:
-        out["environment_name"] = str(child_environment_name.text or "")
-    child_terminate_resources = el.find("TerminateResources")
-    if child_terminate_resources is not None:
-        out["terminate_resources"] = (
-            child_terminate_resources.text or ""
-        ).lower() == "true"
-    child_force_terminate = el.find("ForceTerminate")
-    if child_force_terminate is not None:
-        out["force_terminate"] = (child_force_terminate.text or "").lower() == "true"
-    return out

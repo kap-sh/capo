@@ -16,19 +16,6 @@ class GetExperimentTargetAccountConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetExperimentTargetAccountConfigurationResponse) -> dict:
-    out: dict = {}
-    if "target_account_configuration" in value:
-        import capo_fis.types.experiment_target_account_configuration
-
-        out["targetAccountConfiguration"] = (
-            capo_fis.types.experiment_target_account_configuration.serialize_json(
-                value["target_account_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetExperimentTargetAccountConfigurationResponse:
     out: GetExperimentTargetAccountConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("targetAccountConfiguration") is not None:

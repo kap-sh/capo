@@ -18,15 +18,6 @@ class ContentLightLevel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentLightLevel) -> dict:
-    out: dict = {}
-    if "max_content_light_level" in value:
-        out["maxContentLightLevel"] = value["max_content_light_level"]
-    if "max_frame_average_light_level" in value:
-        out["maxFrameAverageLightLevel"] = value["max_frame_average_light_level"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContentLightLevel:
     out: ContentLightLevel = {}  # type: ignore[typeddict-item]
     if data.get("maxContentLightLevel") is not None:

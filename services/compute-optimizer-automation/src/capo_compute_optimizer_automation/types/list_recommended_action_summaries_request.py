@@ -53,31 +53,6 @@ def serialize_aws_json_1_0(value: ListRecommendedActionSummariesRequest) -> dict
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListRecommendedActionSummariesRequest:
-    out: ListRecommendedActionSummariesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filters") is not None:
-        import capo_compute_optimizer_automation.types.recommended_action_filter_list
-
-        out["filters"] = (
-            capo_compute_optimizer_automation.types.recommended_action_filter_list.deserialize_aws_json_1_0(
-                data["filters"]
-            )
-        )
-    if data.get("organizationalUnitIds") is not None:
-        import capo_compute_optimizer_automation.types.organizational_unit_ids
-
-        out["organizational_unit_ids"] = (
-            capo_compute_optimizer_automation.types.organizational_unit_ids.deserialize_aws_json_1_0(
-                data["organizationalUnitIds"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListRecommendedActionSummariesRequest) -> dict:
     out: dict = {}
@@ -101,29 +76,4 @@ def serialize_cbor(value: ListRecommendedActionSummariesRequest) -> dict:
         out["maxResults"] = value["max_results"]
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListRecommendedActionSummariesRequest:
-    out: ListRecommendedActionSummariesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filters") is not None:
-        import capo_compute_optimizer_automation.types.recommended_action_filter_list
-
-        out["filters"] = (
-            capo_compute_optimizer_automation.types.recommended_action_filter_list.deserialize_cbor(
-                data["filters"]
-            )
-        )
-    if data.get("organizationalUnitIds") is not None:
-        import capo_compute_optimizer_automation.types.organizational_unit_ids
-
-        out["organizational_unit_ids"] = (
-            capo_compute_optimizer_automation.types.organizational_unit_ids.deserialize_cbor(
-                data["organizationalUnitIds"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

@@ -17,19 +17,6 @@ class Container(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Container) -> dict:
-    out: dict = {}
-    if "region" in value:
-        out["region"] = value["region"]
-    if "image_uris" in value:
-        import capo_imagebuilder.types.string_list
-
-        out["imageUris"] = capo_imagebuilder.types.string_list.serialize_json(
-            value["image_uris"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Container:
     out: Container = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:

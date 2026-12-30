@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.availability_zone_id
     import capo_ec2.types.boolean
@@ -58,35 +56,6 @@ def serialize_ec2_query(
         capo_ec2.types.volume_detail.serialize_ec2_query(
             value["volume"], pairs, f"{key_prefix}Volume"
         )
-
-
-def deserialize_ec2_query(el: Element) -> ImportVolumeRequest:
-    out: ImportVolumeRequest = {}  # type: ignore[typeddict-item]
-    child_availability_zone_id = el.find("AvailabilityZoneId")
-    if child_availability_zone_id is not None:
-        out["availability_zone_id"] = str(child_availability_zone_id.text or "")
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_availability_zone = el.find("availabilityZone")
-    if child_availability_zone is not None:
-        out["availability_zone"] = str(child_availability_zone.text or "")
-    child_image = el.find("image")
-    if child_image is not None:
-        import capo_ec2.types.disk_image_detail
-
-        out["image"] = capo_ec2.types.disk_image_detail.deserialize_ec2_query(
-            child_image
-        )
-    child_description = el.find("description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_volume = el.find("volume")
-    if child_volume is not None:
-        import capo_ec2.types.volume_detail
-
-        out["volume"] = capo_ec2.types.volume_detail.deserialize_ec2_query(child_volume)
-    return out
 
 
 def redact_sensitive(value: ImportVolumeRequest) -> dict[str, Any]:

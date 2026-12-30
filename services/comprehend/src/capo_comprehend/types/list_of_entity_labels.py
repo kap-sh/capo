@@ -9,15 +9,6 @@ ListOfEntityLabels: TypeAlias = list["capo_comprehend.types.entity_label.EntityL
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOfEntityLabels) -> list:
-    import capo_comprehend.types.entity_label
-
-    out: list = []
-    for item in value:
-        out.append(capo_comprehend.types.entity_label.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ListOfEntityLabels:
     import capo_comprehend.types.entity_label
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> ListOfEntityLabels:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListOfEntityLabels) -> list:
-    import capo_comprehend.types.entity_label
-
-    out: list = []
-    for item in value:
-        out.append(capo_comprehend.types.entity_label.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ListOfEntityLabels:
     import capo_comprehend.types.entity_label
 

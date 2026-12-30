@@ -66,36 +66,3 @@ def serialize_json(value: StartUpdateSignalMapRequest) -> dict:
     if "name" in value:
         out["name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> StartUpdateSignalMapRequest:
-    out: StartUpdateSignalMapRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cloudWatchAlarmTemplateGroupIdentifiers") is not None:
-        import capo_medialive.types.__list_of__string_pattern_s
-
-        out["cloud_watch_alarm_template_group_identifiers"] = (
-            capo_medialive.types.__list_of__string_pattern_s.deserialize_json(
-                data["cloudWatchAlarmTemplateGroupIdentifiers"]
-            )
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("discoveryEntryPointArn") is not None:
-        out["discovery_entry_point_arn"] = data["discoveryEntryPointArn"]
-    if data.get("eventBridgeRuleTemplateGroupIdentifiers") is not None:
-        import capo_medialive.types.__list_of__string_pattern_s
-
-        out["event_bridge_rule_template_group_identifiers"] = (
-            capo_medialive.types.__list_of__string_pattern_s.deserialize_json(
-                data["eventBridgeRuleTemplateGroupIdentifiers"]
-            )
-        )
-    if data.get("forceRediscovery") is not None:
-        out["force_rediscovery"] = data["forceRediscovery"]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    return out

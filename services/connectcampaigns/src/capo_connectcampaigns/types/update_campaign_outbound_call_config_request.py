@@ -40,24 +40,3 @@ def serialize_json(value: UpdateCampaignOutboundCallConfigRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCampaignOutboundCallConfigRequest:
-    out: UpdateCampaignOutboundCallConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("connectContactFlowId") is not None:
-        out["connect_contact_flow_id"] = data["connectContactFlowId"]
-    if data.get("connectSourcePhoneNumber") is not None:
-        out["connect_source_phone_number"] = data["connectSourcePhoneNumber"]
-    if data.get("answerMachineDetectionConfig") is not None:
-        import capo_connectcampaigns.types.answer_machine_detection_config
-
-        out["answer_machine_detection_config"] = (
-            capo_connectcampaigns.types.answer_machine_detection_config.deserialize_json(
-                data["answerMachineDetectionConfig"]
-            )
-        )
-    return out

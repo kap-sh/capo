@@ -20,16 +20,3 @@ class DeleteCalculatedAttributeDefinitionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteCalculatedAttributeDefinitionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCalculatedAttributeDefinitionRequest:
-    out: DeleteCalculatedAttributeDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("CalculatedAttributeName") is not None:
-        out["calculated_attribute_name"] = data["CalculatedAttributeName"]
-    else:
-        out["calculated_attribute_name"] = ""
-    return out

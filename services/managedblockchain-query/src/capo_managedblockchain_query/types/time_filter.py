@@ -41,24 +41,3 @@ def serialize_json(value: TimeFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TimeFilter:
-    out: TimeFilter = {}  # type: ignore[typeddict-item]
-    if data.get("from") is not None:
-        import capo_managedblockchain_query.types.blockchain_instant
-
-        out["from"] = (
-            capo_managedblockchain_query.types.blockchain_instant.deserialize_json(
-                data["from"]
-            )
-        )
-    if data.get("to") is not None:
-        import capo_managedblockchain_query.types.blockchain_instant
-
-        out["to"] = (
-            capo_managedblockchain_query.types.blockchain_instant.deserialize_json(
-                data["to"]
-            )
-        )
-    return out

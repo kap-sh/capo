@@ -19,20 +19,6 @@ class ListRevenueAttributionAllocationsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRevenueAttributionAllocationsOutput) -> dict:
-    out: dict = {}
-    import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_summary_list
-
-    out["RevenueAttributionAllocationSummaries"] = (
-        capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_summary_list.serialize_cbor(
-            value["revenue_attribution_allocation_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListRevenueAttributionAllocationsOutput:
     out: ListRevenueAttributionAllocationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("RevenueAttributionAllocationSummaries") is not None:

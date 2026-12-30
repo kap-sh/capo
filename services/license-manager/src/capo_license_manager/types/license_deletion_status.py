@@ -9,9 +9,5 @@ LicenseDeletionStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LicenseDeletionStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> LicenseDeletionStatus:
     return cast(LicenseDeletionStatus, data)

@@ -11,7 +11,3 @@ MemberArns: TypeAlias = list["capo_chime_sdk_messaging.types.chime_arn.ChimeArn"
 # --- restJson1 ser/de ---
 def serialize_json(value: MemberArns) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> MemberArns:
-    return [item for item in data if item is not None]

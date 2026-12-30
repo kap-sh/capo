@@ -29,19 +29,6 @@ def serialize_json(value: CreateIndexInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateIndexInput:
-    out: CreateIndexInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_resource_explorer_2.types.tag_map
-
-        out["tags"] = capo_resource_explorer_2.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateIndexInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

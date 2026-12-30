@@ -20,17 +20,6 @@ class DescribeFolderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeFolderResponse) -> dict:
-    out: dict = {}
-    if "folder" in value:
-        import capo_quicksight.types.folder
-
-        out["Folder"] = capo_quicksight.types.folder.serialize_json(value["folder"])
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeFolderResponse:
     out: DescribeFolderResponse = {}  # type: ignore[typeddict-item]
     if data.get("Folder") is not None:

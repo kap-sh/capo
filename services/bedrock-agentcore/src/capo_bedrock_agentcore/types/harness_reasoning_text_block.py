@@ -17,14 +17,3 @@ def serialize_json(value: HarnessReasoningTextBlock) -> dict:
     if "signature" in value:
         out["signature"] = value["signature"]
     return out
-
-
-def deserialize_json(data: dict) -> HarnessReasoningTextBlock:
-    out: HarnessReasoningTextBlock = {}  # type: ignore[typeddict-item]
-    if data.get("text") is not None:
-        out["text"] = data["text"]
-    else:
-        out["text"] = ""
-    if data.get("signature") is not None:
-        out["signature"] = data["signature"]
-    return out

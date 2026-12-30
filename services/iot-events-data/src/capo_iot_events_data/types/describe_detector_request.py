@@ -22,14 +22,3 @@ class DescribeDetectorRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeDetectorRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeDetectorRequest:
-    out: DescribeDetectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("detectorModelName") is not None:
-        out["detector_model_name"] = data["detectorModelName"]
-    else:
-        out["detector_model_name"] = ""
-    if data.get("keyValue") is not None:
-        out["key_value"] = data["keyValue"]
-    return out

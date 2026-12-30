@@ -46,43 +46,6 @@ class GetImportedModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetImportedModelResponse) -> dict:
-    out: dict = {}
-    if "model_arn" in value:
-        out["modelArn"] = value["model_arn"]
-    if "model_name" in value:
-        out["modelName"] = value["model_name"]
-    if "job_name" in value:
-        out["jobName"] = value["job_name"]
-    if "job_arn" in value:
-        out["jobArn"] = value["job_arn"]
-    if "model_data_source" in value:
-        import capo_bedrock.types.model_data_source
-
-        out["modelDataSource"] = capo_bedrock.types.model_data_source.serialize_json(
-            value["model_data_source"]
-        )
-    if "creation_time" in value:
-        import capo_bedrock.types.timestamp
-
-        out["creationTime"] = capo_bedrock.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "model_architecture" in value:
-        out["modelArchitecture"] = value["model_architecture"]
-    if "model_kms_key_arn" in value:
-        out["modelKmsKeyArn"] = value["model_kms_key_arn"]
-    if "instruct_supported" in value:
-        out["instructSupported"] = value["instruct_supported"]
-    if "custom_model_units" in value:
-        import capo_bedrock.types.custom_model_units
-
-        out["customModelUnits"] = capo_bedrock.types.custom_model_units.serialize_json(
-            value["custom_model_units"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetImportedModelResponse:
     out: GetImportedModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:

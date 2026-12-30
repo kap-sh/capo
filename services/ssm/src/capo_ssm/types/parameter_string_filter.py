@@ -38,22 +38,3 @@ def serialize_aws_json_1_1(value: ParameterStringFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ParameterStringFilter:
-    out: ParameterStringFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    else:
-        out["key"] = ""
-    if data.get("Option") is not None:
-        out["option"] = data["Option"]
-    if data.get("Values") is not None:
-        import capo_ssm.types.parameter_string_filter_value_list
-
-        out["values"] = (
-            capo_ssm.types.parameter_string_filter_value_list.deserialize_aws_json_1_1(
-                data["Values"]
-            )
-        )
-    return out

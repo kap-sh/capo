@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteForecastExportJobRequest) -> dict:
     out: dict = {}
     out["ForecastExportJobArn"] = value["forecast_export_job_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteForecastExportJobRequest:
-    out: DeleteForecastExportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ForecastExportJobArn") is not None:
-        out["forecast_export_job_arn"] = data["ForecastExportJobArn"]
-    else:
-        out["forecast_export_job_arn"] = ""
-    return out

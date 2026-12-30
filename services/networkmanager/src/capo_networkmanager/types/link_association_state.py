@@ -11,9 +11,5 @@ LinkAssociationState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkAssociationState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> LinkAssociationState:
     return cast(LinkAssociationState, data)

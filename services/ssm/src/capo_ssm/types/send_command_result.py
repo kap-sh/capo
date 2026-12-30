@@ -14,15 +14,6 @@ class SendCommandResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SendCommandResult) -> dict:
-    out: dict = {}
-    if "command" in value:
-        import capo_ssm.types.command
-
-        out["Command"] = capo_ssm.types.command.serialize_aws_json_1_1(value["command"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SendCommandResult:
     out: SendCommandResult = {}  # type: ignore[typeddict-item]
     if data.get("Command") is not None:

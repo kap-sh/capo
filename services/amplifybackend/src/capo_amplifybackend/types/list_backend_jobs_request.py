@@ -42,26 +42,3 @@ def serialize_json(value: ListBackendJobsRequest) -> dict:
     if "status" in value:
         out["status"] = value["status"]
     return out
-
-
-def deserialize_json(data: dict) -> ListBackendJobsRequest:
-    out: ListBackendJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppId") is not None:
-        out["app_id"] = data["AppId"]
-    else:
-        out["app_id"] = ""
-    if data.get("BackendEnvironmentName") is not None:
-        out["backend_environment_name"] = data["BackendEnvironmentName"]
-    else:
-        out["backend_environment_name"] = ""
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("operation") is not None:
-        out["operation"] = data["operation"]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    return out

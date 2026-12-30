@@ -32,19 +32,6 @@ class MetaFlowWhatsAppBusinessAccountInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetaFlowWhatsAppBusinessAccountInfo) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    if "currency" in value:
-        out["currency"] = value["currency"]
-    if "timezone_id" in value:
-        out["timezoneId"] = value["timezone_id"]
-    if "message_template_namespace" in value:
-        out["messageTemplateNamespace"] = value["message_template_namespace"]
-    return out
-
-
 def deserialize_json(data: dict) -> MetaFlowWhatsAppBusinessAccountInfo:
     out: MetaFlowWhatsAppBusinessAccountInfo = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

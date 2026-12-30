@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.origin_request_policy_list
@@ -18,18 +18,6 @@ class ListOriginRequestPoliciesResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListOriginRequestPoliciesResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "origin_request_policy_list" in value:
-        import capo_cloudfront.types.origin_request_policy_list
-
-        capo_cloudfront.types.origin_request_policy_list.serialize_xml(
-            value["origin_request_policy_list"], el, "OriginRequestPolicyList"
-        )
-
-
 def deserialize_xml(el: Element) -> ListOriginRequestPoliciesResult:
     out: ListOriginRequestPoliciesResult = {}  # type: ignore[typeddict-item]
     child_origin_request_policy_list = el.find("OriginRequestPolicyList")

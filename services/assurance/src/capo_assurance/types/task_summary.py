@@ -47,37 +47,6 @@ class TaskSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskSummary) -> dict:
-    out: dict = {}
-    out["environment"] = value["environment"]
-    out["project"] = value["project"]
-    out["framework"] = value["framework"]
-    out["frameworkVersion"] = value["framework_version"]
-    out["controlId"] = value["control_id"]
-    out["taskId"] = value["task_id"]
-    out["title"] = value["title"]
-    import capo_assurance.types.task_status
-
-    out["status"] = capo_assurance.types.task_status.serialize_cbor(value["status"])
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "assessment_id" in value:
-        out["assessmentId"] = value["assessment_id"]
-    if "due_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["dueAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["due_at"]
-        )
-    if "priority" in value:
-        import capo_assurance.types.task_priority
-
-        out["priority"] = capo_assurance.types.task_priority.serialize_cbor(
-            value["priority"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TaskSummary:
     out: TaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:

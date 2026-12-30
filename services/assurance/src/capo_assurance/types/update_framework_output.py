@@ -16,14 +16,6 @@ class UpdateFrameworkOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateFrameworkOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.framework
-
-    out["framework"] = capo_assurance.types.framework.serialize_cbor(value["framework"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateFrameworkOutput:
     out: UpdateFrameworkOutput = {}  # type: ignore[typeddict-item]
     if data.get("framework") is not None:

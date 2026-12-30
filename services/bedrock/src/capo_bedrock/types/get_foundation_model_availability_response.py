@@ -32,36 +32,6 @@ class GetFoundationModelAvailabilityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFoundationModelAvailabilityResponse) -> dict:
-    out: dict = {}
-    out["modelId"] = value["model_id"]
-    import capo_bedrock.types.agreement_availability
-
-    out["agreementAvailability"] = (
-        capo_bedrock.types.agreement_availability.serialize_json(
-            value["agreement_availability"]
-        )
-    )
-    import capo_bedrock.types.authorization_status
-
-    out["authorizationStatus"] = capo_bedrock.types.authorization_status.serialize_json(
-        value["authorization_status"]
-    )
-    import capo_bedrock.types.entitlement_availability
-
-    out["entitlementAvailability"] = (
-        capo_bedrock.types.entitlement_availability.serialize_json(
-            value["entitlement_availability"]
-        )
-    )
-    import capo_bedrock.types.region_availability
-
-    out["regionAvailability"] = capo_bedrock.types.region_availability.serialize_json(
-        value["region_availability"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFoundationModelAvailabilityResponse:
     out: GetFoundationModelAvailabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:

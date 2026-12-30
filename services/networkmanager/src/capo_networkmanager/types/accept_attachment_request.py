@@ -17,12 +17,3 @@ class AcceptAttachmentRequest(TypedDict, closed=True):
 def serialize_json(value: AcceptAttachmentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> AcceptAttachmentRequest:
-    out: AcceptAttachmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AttachmentId") is not None:
-        out["attachment_id"] = data["AttachmentId"]
-    else:
-        out["attachment_id"] = ""
-    return out

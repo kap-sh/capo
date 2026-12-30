@@ -20,15 +20,6 @@ def serialize_json(value: RevokeOAuth2TokenWithIAMRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RevokeOAuth2TokenWithIAMRequest:
-    out: RevokeOAuth2TokenWithIAMRequest = {}  # type: ignore[typeddict-item]
-    if data.get("token") is not None:
-        out["token"] = data["token"]
-    else:
-        out["token"] = ""
-    return out
-
-
 def redact_sensitive(value: RevokeOAuth2TokenWithIAMRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token" in value:

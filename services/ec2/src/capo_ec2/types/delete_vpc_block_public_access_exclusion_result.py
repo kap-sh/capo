@@ -18,22 +18,6 @@ class DeleteVpcBlockPublicAccessExclusionResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteVpcBlockPublicAccessExclusionResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpc_block_public_access_exclusion" in value:
-        import capo_ec2.types.vpc_block_public_access_exclusion
-
-        capo_ec2.types.vpc_block_public_access_exclusion.serialize_ec2_query(
-            value["vpc_block_public_access_exclusion"],
-            pairs,
-            f"{key_prefix}VpcBlockPublicAccessExclusion",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteVpcBlockPublicAccessExclusionResult:
     out: DeleteVpcBlockPublicAccessExclusionResult = {}  # type: ignore[typeddict-item]
     child_vpc_block_public_access_exclusion = el.find("vpcBlockPublicAccessExclusion")

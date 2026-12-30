@@ -19,21 +19,6 @@ class DataAutomationLibrarySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAutomationLibrarySummary) -> dict:
-    out: dict = {}
-    out["libraryArn"] = value["library_arn"]
-    if "library_name" in value:
-        out["libraryName"] = value["library_name"]
-    import capo_bedrock_data_automation.types.date_timestamp
-
-    out["creationTime"] = (
-        capo_bedrock_data_automation.types.date_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DataAutomationLibrarySummary:
     out: DataAutomationLibrarySummary = {}  # type: ignore[typeddict-item]
     if data.get("libraryArn") is not None:

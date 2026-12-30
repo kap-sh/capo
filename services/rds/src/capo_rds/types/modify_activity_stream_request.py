@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.audit_policy_state
     import capo_rds.types.string
@@ -33,18 +31,3 @@ def serialize_query(
         capo_rds.types.audit_policy_state.serialize_query(
             value["audit_policy_state"], pairs, f"{key_prefix}AuditPolicyState"
         )
-
-
-def deserialize_query(el: Element) -> ModifyActivityStreamRequest:
-    out: ModifyActivityStreamRequest = {}  # type: ignore[typeddict-item]
-    child_resource_arn = el.find("ResourceArn")
-    if child_resource_arn is not None:
-        out["resource_arn"] = str(child_resource_arn.text or "")
-    child_audit_policy_state = el.find("AuditPolicyState")
-    if child_audit_policy_state is not None:
-        import capo_rds.types.audit_policy_state
-
-        out["audit_policy_state"] = capo_rds.types.audit_policy_state.deserialize_query(
-            child_audit_policy_state
-        )
-    return out

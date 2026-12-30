@@ -21,15 +21,6 @@ class ClusterInstancePlacement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterInstancePlacement) -> dict:
-    out: dict = {}
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "availability_zone_id" in value:
-        out["AvailabilityZoneId"] = value["availability_zone_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterInstancePlacement:
     out: ClusterInstancePlacement = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZone") is not None:

@@ -24,30 +24,6 @@ class ScheduledChange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduledChange) -> dict:
-    out: dict = {}
-    import capo_pricing_plan_manager.types.scheduled_change_type
-
-    out["changeType"] = (
-        capo_pricing_plan_manager.types.scheduled_change_type.serialize_json(
-            value["change_type"]
-        )
-    )
-    if "effective_date" in value:
-        import capo_pricing_plan_manager._protocol.serialize
-
-        out["effectiveDate"] = (
-            capo_pricing_plan_manager._protocol.serialize.fmt_date_time(
-                value["effective_date"]
-            )
-        )
-    if "plan_tier" in value:
-        out["planTier"] = value["plan_tier"]
-    if "usage_level" in value:
-        out["usageLevel"] = value["usage_level"]
-    return out
-
-
 def deserialize_json(data: dict) -> ScheduledChange:
     out: ScheduledChange = {}  # type: ignore[typeddict-item]
     if data.get("changeType") is not None:

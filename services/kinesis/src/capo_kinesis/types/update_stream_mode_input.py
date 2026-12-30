@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis.types.natural_integer_object
     import capo_kinesis.types.stream_arn
@@ -41,27 +39,4 @@ def serialize_aws_json_1_1(value: UpdateStreamModeInput) -> dict:
     )
     if "warm_throughput_mi_bps" in value:
         out["WarmThroughputMiBps"] = value["warm_throughput_mi_bps"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateStreamModeInput:
-    out: UpdateStreamModeInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    else:
-        out["stream_arn"] = ""
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    if data.get("StreamModeDetails") is not None:
-        import capo_kinesis.types.stream_mode_details
-
-        out["stream_mode_details"] = (
-            capo_kinesis.types.stream_mode_details.deserialize_aws_json_1_1(
-                data["StreamModeDetails"]
-            )
-        )
-    else:
-        raise DeserializationError("UpdateStreamModeInput.stream_mode_details required")
-    if data.get("WarmThroughputMiBps") is not None:
-        out["warm_throughput_mi_bps"] = data["WarmThroughputMiBps"]
     return out

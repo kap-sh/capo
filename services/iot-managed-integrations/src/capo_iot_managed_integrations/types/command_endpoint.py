@@ -32,25 +32,6 @@ def serialize_json(value: CommandEndpoint) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CommandEndpoint:
-    out: CommandEndpoint = {}  # type: ignore[typeddict-item]
-    if data.get("endpointId") is not None:
-        out["endpoint_id"] = data["endpointId"]
-    else:
-        out["endpoint_id"] = ""
-    if data.get("capabilities") is not None:
-        import capo_iot_managed_integrations.types.command_capabilities
-
-        out["capabilities"] = (
-            capo_iot_managed_integrations.types.command_capabilities.deserialize_json(
-                data["capabilities"]
-            )
-        )
-    else:
-        out["capabilities"] = []
-    return out
-
-
 def redact_sensitive(value: CommandEndpoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "capabilities" in value:

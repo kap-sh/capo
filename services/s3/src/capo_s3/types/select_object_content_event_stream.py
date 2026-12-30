@@ -49,38 +49,6 @@ _SelectObjectContentEventStream: TypeAlias = (
 SelectObjectContentEventStream: TypeAlias = AnyIterator[_SelectObjectContentEventStream]
 
 
-def serialize_event_xml(value: _SelectObjectContentEventStream) -> bytes:
-    match value:
-        case {"$unknown": {"name": name}}:
-            raise ValueError(
-                f"SelectObjectContentEventStream: cannot serialize unknown event {name!r}"
-            )
-        case {"Records": payload}:
-            import capo_s3.types.records_event
-
-            return capo_s3.types.records_event.serialize_event_xml(payload)
-        case {"Stats": payload}:
-            import capo_s3.types.stats_event
-
-            return capo_s3.types.stats_event.serialize_event_xml(payload)
-        case {"Progress": payload}:
-            import capo_s3.types.progress_event
-
-            return capo_s3.types.progress_event.serialize_event_xml(payload)
-        case {"Cont": payload}:
-            import capo_s3.types.continuation_event
-
-            return capo_s3.types.continuation_event.serialize_event_xml(payload)
-        case {"End": payload}:
-            import capo_s3.types.end_event
-
-            return capo_s3.types.end_event.serialize_event_xml(payload)
-        case _:
-            raise ValueError(
-                f"SelectObjectContentEventStream: unrecognized variant {value!r}"
-            )
-
-
 def deserialize_event_xml(
     message: Message, *, response: zapros.Response
 ) -> _SelectObjectContentEventStream:

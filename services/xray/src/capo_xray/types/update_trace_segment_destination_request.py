@@ -38,22 +38,3 @@ def serialize_json(value: UpdateTraceSegmentDestinationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTraceSegmentDestinationRequest:
-    out: UpdateTraceSegmentDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Destination") is not None:
-        import capo_xray.types.trace_segment_destination
-
-        out["destination"] = capo_xray.types.trace_segment_destination.deserialize_json(
-            data["Destination"]
-        )
-    if data.get("CloudWatchLogsConfiguration") is not None:
-        import capo_xray.types.cloud_watch_logs_configuration
-
-        out["cloud_watch_logs_configuration"] = (
-            capo_xray.types.cloud_watch_logs_configuration.deserialize_json(
-                data["CloudWatchLogsConfiguration"]
-            )
-        )
-    return out

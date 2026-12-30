@@ -47,28 +47,3 @@ def serialize_aws_json_1_1(value: UpdateHostKeyRequest) -> dict:
     if "kms_key" in value:
         out["KmsKey"] = value["kms_key"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateHostKeyRequest:
-    out: UpdateHostKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServerId") is not None:
-        out["server_id"] = data["ServerId"]
-    else:
-        out["server_id"] = ""
-    if data.get("HostKeyId") is not None:
-        out["host_key_id"] = data["HostKeyId"]
-    else:
-        out["host_key_id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("StorageType") is not None:
-        import capo_transfer.types.host_key_storage_type
-
-        out["storage_type"] = (
-            capo_transfer.types.host_key_storage_type.deserialize_aws_json_1_1(
-                data["StorageType"]
-            )
-        )
-    if data.get("KmsKey") is not None:
-        out["kms_key"] = data["KmsKey"]
-    return out

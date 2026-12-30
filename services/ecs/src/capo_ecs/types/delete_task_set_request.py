@@ -29,22 +29,3 @@ def serialize_aws_json_1_1(value: DeleteTaskSetRequest) -> dict:
     if "force" in value:
         out["force"] = value["force"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteTaskSetRequest:
-    out: DeleteTaskSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    else:
-        out["cluster"] = ""
-    if data.get("service") is not None:
-        out["service"] = data["service"]
-    else:
-        out["service"] = ""
-    if data.get("taskSet") is not None:
-        out["task_set"] = data["taskSet"]
-    else:
-        out["task_set"] = ""
-    if data.get("force") is not None:
-        out["force"] = data["force"]
-    return out

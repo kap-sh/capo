@@ -14,13 +14,6 @@ class MeterUsageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MeterUsageResult) -> dict:
-    out: dict = {}
-    if "metering_record_id" in value:
-        out["MeteringRecordId"] = value["metering_record_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MeterUsageResult:
     out: MeterUsageResult = {}  # type: ignore[typeddict-item]
     if data.get("MeteringRecordId") is not None:

@@ -22,17 +22,6 @@ class CreateBillingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBillingGroupResponse) -> dict:
-    out: dict = {}
-    if "billing_group_name" in value:
-        out["billingGroupName"] = value["billing_group_name"]
-    if "billing_group_arn" in value:
-        out["billingGroupArn"] = value["billing_group_arn"]
-    if "billing_group_id" in value:
-        out["billingGroupId"] = value["billing_group_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateBillingGroupResponse:
     out: CreateBillingGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("billingGroupName") is not None:

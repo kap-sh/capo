@@ -61,52 +61,6 @@ def serialize_json(value: AmexAttributes) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AmexAttributes:
-    out: AmexAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("MajorKeyDerivationMode") is not None:
-        import capo_payment_cryptography_data.types.major_key_derivation_mode
-
-        out["major_key_derivation_mode"] = (
-            capo_payment_cryptography_data.types.major_key_derivation_mode.deserialize_json(
-                data["MajorKeyDerivationMode"]
-            )
-        )
-    else:
-        import typing
-
-        out["major_key_derivation_mode"] = typing.cast(
-            "capo_payment_cryptography_data.types.major_key_derivation_mode.MajorKeyDerivationMode",
-            "",
-        )
-    if data.get("PrimaryAccountNumber") is not None:
-        out["primary_account_number"] = data["PrimaryAccountNumber"]
-    else:
-        out["primary_account_number"] = ""
-    if data.get("PanSequenceNumber") is not None:
-        out["pan_sequence_number"] = data["PanSequenceNumber"]
-    else:
-        out["pan_sequence_number"] = ""
-    if data.get("ApplicationTransactionCounter") is not None:
-        out["application_transaction_counter"] = data["ApplicationTransactionCounter"]
-    else:
-        out["application_transaction_counter"] = ""
-    if data.get("AuthorizationRequestKeyIdentifier") is not None:
-        out["authorization_request_key_identifier"] = data[
-            "AuthorizationRequestKeyIdentifier"
-        ]
-    else:
-        out["authorization_request_key_identifier"] = ""
-    if data.get("CurrentPinAttributes") is not None:
-        import capo_payment_cryptography_data.types.current_pin_attributes
-
-        out["current_pin_attributes"] = (
-            capo_payment_cryptography_data.types.current_pin_attributes.deserialize_json(
-                data["CurrentPinAttributes"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AmexAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:

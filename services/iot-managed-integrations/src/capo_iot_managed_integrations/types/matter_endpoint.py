@@ -34,21 +34,6 @@ def serialize_json(value: MatterEndpoint) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MatterEndpoint:
-    out: MatterEndpoint = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("clusters") is not None:
-        import capo_iot_managed_integrations.types.matter_clusters
-
-        out["clusters"] = (
-            capo_iot_managed_integrations.types.matter_clusters.deserialize_json(
-                data["clusters"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: MatterEndpoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "clusters" in value:

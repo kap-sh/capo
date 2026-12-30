@@ -50,37 +50,6 @@ def serialize_aws_json_1_1(value: CreateResiliencyGroupRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateResiliencyGroupRequest:
-    out: CreateResiliencyGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resiliencyGroupName") is not None:
-        out["resiliency_group_name"] = data["resiliencyGroupName"]
-    else:
-        out["resiliency_group_name"] = ""
-    if data.get("intendedResiliencyModel") is not None:
-        import capo_direct_connect.types.resiliency_model
-
-        out["intended_resiliency_model"] = (
-            capo_direct_connect.types.resiliency_model.deserialize_aws_json_1_1(
-                data["intendedResiliencyModel"]
-            )
-        )
-    else:
-        import typing
-
-        out["intended_resiliency_model"] = typing.cast(
-            "capo_direct_connect.types.resiliency_model.ResiliencyModel", ""
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_direct_connect.types.tag_list
-
-        out["tags"] = capo_direct_connect.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateResiliencyGroupRequest) -> dict:
     out: dict = {}
@@ -98,33 +67,4 @@ def serialize_cbor(value: CreateResiliencyGroupRequest) -> dict:
         import capo_direct_connect.types.tag_list
 
         out["tags"] = capo_direct_connect.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateResiliencyGroupRequest:
-    out: CreateResiliencyGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resiliencyGroupName") is not None:
-        out["resiliency_group_name"] = data["resiliencyGroupName"]
-    else:
-        out["resiliency_group_name"] = ""
-    if data.get("intendedResiliencyModel") is not None:
-        import capo_direct_connect.types.resiliency_model
-
-        out["intended_resiliency_model"] = (
-            capo_direct_connect.types.resiliency_model.deserialize_cbor(
-                data["intendedResiliencyModel"]
-            )
-        )
-    else:
-        import typing
-
-        out["intended_resiliency_model"] = typing.cast(
-            "capo_direct_connect.types.resiliency_model.ResiliencyModel", ""
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_direct_connect.types.tag_list
-
-        out["tags"] = capo_direct_connect.types.tag_list.deserialize_cbor(data["tags"])
     return out

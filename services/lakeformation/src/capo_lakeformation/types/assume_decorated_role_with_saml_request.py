@@ -33,22 +33,3 @@ def serialize_json(value: AssumeDecoratedRoleWithSAMLRequest) -> dict:
     if "duration_seconds" in value:
         out["DurationSeconds"] = value["duration_seconds"]
     return out
-
-
-def deserialize_json(data: dict) -> AssumeDecoratedRoleWithSAMLRequest:
-    out: AssumeDecoratedRoleWithSAMLRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SAMLAssertion") is not None:
-        out["saml_assertion"] = data["SAMLAssertion"]
-    else:
-        out["saml_assertion"] = ""
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("PrincipalArn") is not None:
-        out["principal_arn"] = data["PrincipalArn"]
-    else:
-        out["principal_arn"] = ""
-    if data.get("DurationSeconds") is not None:
-        out["duration_seconds"] = data["DurationSeconds"]
-    return out

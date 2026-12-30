@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.anomaly_detector_type
 
@@ -24,19 +22,6 @@ def serialize_aws_json_1_0(value: AnomalyDetectorTypes) -> list:
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> AnomalyDetectorTypes:
-    import capo_cloudwatch.types.anomaly_detector_type
-
-    out: AnomalyDetectorTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cloudwatch.types.anomaly_detector_type.deserialize_aws_json_1_0(item)
-        )
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: AnomalyDetectorTypes, pairs: list[tuple[str, str]], prefix: str
@@ -50,15 +35,6 @@ def serialize_query(
         capo_cloudwatch.types.anomaly_detector_type.serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
-
-
-def deserialize_query(el: Element) -> AnomalyDetectorTypes:
-    import capo_cloudwatch.types.anomaly_detector_type
-
-    out: AnomalyDetectorTypes = []
-    for child in el.findall("member"):
-        out.append(capo_cloudwatch.types.anomaly_detector_type.deserialize_query(child))
-    return out
 
 
 def serialize_query_flat(
@@ -75,15 +51,6 @@ def serialize_query_flat(
         )
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AnomalyDetectorTypes:
-    import capo_cloudwatch.types.anomaly_detector_type
-
-    out: AnomalyDetectorTypes = []
-    for child in parent.findall(tag):
-        out.append(capo_cloudwatch.types.anomaly_detector_type.deserialize_query(child))
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AnomalyDetectorTypes) -> list:
     import capo_cloudwatch.types.anomaly_detector_type
@@ -91,15 +58,4 @@ def serialize_cbor(value: AnomalyDetectorTypes) -> list:
     out: list = []
     for item in value:
         out.append(capo_cloudwatch.types.anomaly_detector_type.serialize_cbor(item))
-    return out
-
-
-def deserialize_cbor(data: list) -> AnomalyDetectorTypes:
-    import capo_cloudwatch.types.anomaly_detector_type
-
-    out: AnomalyDetectorTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_cloudwatch.types.anomaly_detector_type.deserialize_cbor(item))
     return out

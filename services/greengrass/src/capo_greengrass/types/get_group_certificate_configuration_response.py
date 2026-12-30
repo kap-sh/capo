@@ -22,21 +22,6 @@ class GetGroupCertificateConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGroupCertificateConfigurationResponse) -> dict:
-    out: dict = {}
-    if "certificate_authority_expiry_in_milliseconds" in value:
-        out["CertificateAuthorityExpiryInMilliseconds"] = value[
-            "certificate_authority_expiry_in_milliseconds"
-        ]
-    if "certificate_expiry_in_milliseconds" in value:
-        out["CertificateExpiryInMilliseconds"] = value[
-            "certificate_expiry_in_milliseconds"
-        ]
-    if "group_id" in value:
-        out["GroupId"] = value["group_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetGroupCertificateConfigurationResponse:
     out: GetGroupCertificateConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("CertificateAuthorityExpiryInMilliseconds") is not None:

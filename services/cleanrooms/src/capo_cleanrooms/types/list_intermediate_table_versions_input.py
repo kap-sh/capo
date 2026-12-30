@@ -28,20 +28,3 @@ class ListIntermediateTableVersionsInput(TypedDict, closed=True):
 def serialize_json(value: ListIntermediateTableVersionsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListIntermediateTableVersionsInput:
-    out: ListIntermediateTableVersionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("intermediateTableIdentifier") is not None:
-        out["intermediate_table_identifier"] = data["intermediateTableIdentifier"]
-    else:
-        out["intermediate_table_identifier"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

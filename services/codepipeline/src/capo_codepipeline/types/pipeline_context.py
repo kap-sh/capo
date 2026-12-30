@@ -28,29 +28,6 @@ class PipelineContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineContext) -> dict:
-    out: dict = {}
-    if "pipeline_name" in value:
-        out["pipelineName"] = value["pipeline_name"]
-    if "stage" in value:
-        import capo_codepipeline.types.stage_context
-
-        out["stage"] = capo_codepipeline.types.stage_context.serialize_aws_json_1_1(
-            value["stage"]
-        )
-    if "action" in value:
-        import capo_codepipeline.types.action_context
-
-        out["action"] = capo_codepipeline.types.action_context.serialize_aws_json_1_1(
-            value["action"]
-        )
-    if "pipeline_arn" in value:
-        out["pipelineArn"] = value["pipeline_arn"]
-    if "pipeline_execution_id" in value:
-        out["pipelineExecutionId"] = value["pipeline_execution_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PipelineContext:
     out: PipelineContext = {}  # type: ignore[typeddict-item]
     if data.get("pipelineName") is not None:
@@ -75,29 +52,6 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineContext:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PipelineContext) -> dict:
-    out: dict = {}
-    if "pipeline_name" in value:
-        out["pipelineName"] = value["pipeline_name"]
-    if "stage" in value:
-        import capo_codepipeline.types.stage_context
-
-        out["stage"] = capo_codepipeline.types.stage_context.serialize_cbor(
-            value["stage"]
-        )
-    if "action" in value:
-        import capo_codepipeline.types.action_context
-
-        out["action"] = capo_codepipeline.types.action_context.serialize_cbor(
-            value["action"]
-        )
-    if "pipeline_arn" in value:
-        out["pipelineArn"] = value["pipeline_arn"]
-    if "pipeline_execution_id" in value:
-        out["pipelineExecutionId"] = value["pipeline_execution_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PipelineContext:
     out: PipelineContext = {}  # type: ignore[typeddict-item]
     if data.get("pipelineName") is not None:

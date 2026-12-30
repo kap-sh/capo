@@ -20,25 +20,6 @@ class DescribeComputationModelExecutionSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeComputationModelExecutionSummaryResponse) -> dict:
-    out: dict = {}
-    out["computationModelId"] = value["computation_model_id"]
-    if "resolve_to" in value:
-        import capo_iotsitewise.types.resolve_to
-
-        out["resolveTo"] = capo_iotsitewise.types.resolve_to.serialize_json(
-            value["resolve_to"]
-        )
-    import capo_iotsitewise.types.computation_model_execution_summary
-
-    out["computationModelExecutionSummary"] = (
-        capo_iotsitewise.types.computation_model_execution_summary.serialize_json(
-            value["computation_model_execution_summary"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeComputationModelExecutionSummaryResponse:
     out: DescribeComputationModelExecutionSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("computationModelId") is not None:

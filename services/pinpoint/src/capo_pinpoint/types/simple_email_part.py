@@ -23,12 +23,3 @@ def serialize_json(value: SimpleEmailPart) -> dict:
     if "data" in value:
         out["Data"] = value["data"]
     return out
-
-
-def deserialize_json(data: dict) -> SimpleEmailPart:
-    out: SimpleEmailPart = {}  # type: ignore[typeddict-item]
-    if data.get("Charset") is not None:
-        out["charset"] = data["Charset"]
-    if data.get("Data") is not None:
-        out["data"] = data["Data"]
-    return out

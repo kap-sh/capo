@@ -21,24 +21,6 @@ class DescribeLoadBalancerTargetGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeLoadBalancerTargetGroupsResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "load_balancer_target_groups" in value:
-        import capo_auto_scaling.types.load_balancer_target_group_states
-
-        capo_auto_scaling.types.load_balancer_target_group_states.serialize_query(
-            value["load_balancer_target_groups"],
-            pairs,
-            f"{key_prefix}LoadBalancerTargetGroups",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> DescribeLoadBalancerTargetGroupsResponse:
     out: DescribeLoadBalancerTargetGroupsResponse = {}  # type: ignore[typeddict-item]
     child_load_balancer_target_groups = el.find("LoadBalancerTargetGroups")

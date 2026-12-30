@@ -20,16 +20,3 @@ class DeletePreparedStatementInput(TypedDict, closed=True):
 def serialize_json(value: DeletePreparedStatementInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeletePreparedStatementInput:
-    out: DeletePreparedStatementInput = {}  # type: ignore[typeddict-item]
-    if data.get("StatementName") is not None:
-        out["statement_name"] = data["StatementName"]
-    else:
-        out["statement_name"] = ""
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
-    return out

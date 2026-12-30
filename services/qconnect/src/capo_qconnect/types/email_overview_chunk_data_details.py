@@ -19,15 +19,6 @@ class EmailOverviewChunkDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailOverviewChunkDataDetails) -> dict:
-    out: dict = {}
-    if "completion" in value:
-        out["completion"] = value["completion"]
-    if "next_chunk_token" in value:
-        out["nextChunkToken"] = value["next_chunk_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> EmailOverviewChunkDataDetails:
     out: EmailOverviewChunkDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("completion") is not None:

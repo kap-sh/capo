@@ -19,21 +19,6 @@ class ListRepositoriesInDomainResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRepositoriesInDomainResult) -> dict:
-    out: dict = {}
-    if "repositories" in value:
-        import capo_codeartifact.types.repository_summary_list
-
-        out["repositories"] = (
-            capo_codeartifact.types.repository_summary_list.serialize_json(
-                value["repositories"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRepositoriesInDomainResult:
     out: ListRepositoriesInDomainResult = {}  # type: ignore[typeddict-item]
     if data.get("repositories") is not None:

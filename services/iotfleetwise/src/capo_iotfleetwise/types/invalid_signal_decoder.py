@@ -22,23 +22,6 @@ class InvalidSignalDecoder(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvalidSignalDecoder) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "reason" in value:
-        import capo_iotfleetwise.types.signal_decoder_failure_reason
-
-        out["reason"] = (
-            capo_iotfleetwise.types.signal_decoder_failure_reason.serialize_aws_json_1_0(
-                value["reason"]
-            )
-        )
-    if "hint" in value:
-        out["hint"] = value["hint"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InvalidSignalDecoder:
     out: InvalidSignalDecoder = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

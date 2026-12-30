@@ -20,23 +20,6 @@ class AssociatedHost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedHost) -> dict:
-    out: dict = {}
-    if "hostname" in value:
-        out["Hostname"] = value["hostname"]
-    if "ec2_instance_id" in value:
-        out["Ec2InstanceId"] = value["ec2_instance_id"]
-    if "ip_addresses" in value:
-        import capo_ssm_sap.types.ip_address_list
-
-        out["IpAddresses"] = capo_ssm_sap.types.ip_address_list.serialize_json(
-            value["ip_addresses"]
-        )
-    if "os_version" in value:
-        out["OsVersion"] = value["os_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociatedHost:
     out: AssociatedHost = {}  # type: ignore[typeddict-item]
     if data.get("Hostname") is not None:

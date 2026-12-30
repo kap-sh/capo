@@ -14,18 +14,6 @@ class BatchDisassociateFindingIssueOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDisassociateFindingIssueOutput) -> dict:
-    out: dict = {}
-    import capo_securityagent.types.batch_disassociate_finding_issue_errors
-
-    out["errors"] = (
-        capo_securityagent.types.batch_disassociate_finding_issue_errors.serialize_json(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDisassociateFindingIssueOutput:
     out: BatchDisassociateFindingIssueOutput = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:

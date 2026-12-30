@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.integration_identifier
@@ -41,23 +39,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}FullResync", "true" if value["full_resync"] else "false")
         )
-
-
-def deserialize_query(el: Element) -> ResyncIntegrationMessage:
-    out: ResyncIntegrationMessage = {}  # type: ignore[typeddict-item]
-    child_integration_identifier = el.find("IntegrationIdentifier")
-    if child_integration_identifier is not None:
-        out["integration_identifier"] = str(child_integration_identifier.text or "")
-    else:
-        out["integration_identifier"] = ""
-    child_tables = el.find("Tables")
-    if child_tables is not None:
-        import capo_rds.types.table_identifier_list
-
-        out["tables"] = capo_rds.types.table_identifier_list.deserialize_query(
-            child_tables
-        )
-    child_full_resync = el.find("FullResync")
-    if child_full_resync is not None:
-        out["full_resync"] = (child_full_resync.text or "").lower() == "true"
-    return out

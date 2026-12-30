@@ -19,21 +19,6 @@ class ListTunnelsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTunnelsResponse) -> dict:
-    out: dict = {}
-    if "tunnel_summaries" in value:
-        import capo_iotsecuretunneling.types.tunnel_summary_list
-
-        out["tunnelSummaries"] = (
-            capo_iotsecuretunneling.types.tunnel_summary_list.serialize_aws_json_1_1(
-                value["tunnel_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTunnelsResponse:
     out: ListTunnelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("tunnelSummaries") is not None:

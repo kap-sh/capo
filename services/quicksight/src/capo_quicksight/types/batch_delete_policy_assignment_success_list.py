@@ -11,19 +11,6 @@ BatchDeletePolicyAssignmentSuccessList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeletePolicyAssignmentSuccessList) -> list:
-    import capo_quicksight.types.batch_delete_policy_assignment_success
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_quicksight.types.batch_delete_policy_assignment_success.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchDeletePolicyAssignmentSuccessList:
     import capo_quicksight.types.batch_delete_policy_assignment_success
 

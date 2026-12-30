@@ -15,17 +15,6 @@ class MulticastSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MulticastSettings) -> dict:
-    out: dict = {}
-    if "sources" in value:
-        import capo_medialive.types.__list_of_multicast_source
-
-        out["sources"] = capo_medialive.types.__list_of_multicast_source.serialize_json(
-            value["sources"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MulticastSettings:
     out: MulticastSettings = {}  # type: ignore[typeddict-item]
     if data.get("sources") is not None:

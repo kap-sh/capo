@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_resource_groups.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_resource_groups.types.group_name
     import capo_resource_groups.types.group_string
@@ -33,23 +31,4 @@ def serialize_json(value: UpdateGroupQueryInput) -> dict:
     out["ResourceQuery"] = capo_resource_groups.types.resource_query.serialize_json(
         value["resource_query"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateGroupQueryInput:
-    out: UpdateGroupQueryInput = {}  # type: ignore[typeddict-item]
-    if data.get("GroupName") is not None:
-        out["group_name"] = data["GroupName"]
-    if data.get("Group") is not None:
-        out["group"] = data["Group"]
-    if data.get("ResourceQuery") is not None:
-        import capo_resource_groups.types.resource_query
-
-        out["resource_query"] = (
-            capo_resource_groups.types.resource_query.deserialize_json(
-                data["ResourceQuery"]
-            )
-        )
-    else:
-        raise DeserializationError("UpdateGroupQueryInput.resource_query required")
     return out

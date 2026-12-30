@@ -40,53 +40,6 @@ class ConsolidatedPolicyList(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsolidatedPolicyList) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.analysis_rule_column_list
-
-    out["joinColumns"] = capo_cleanrooms.types.analysis_rule_column_list.serialize_json(
-        value["join_columns"]
-    )
-    if "allowed_join_operators" in value:
-        import capo_cleanrooms.types.join_operators_list
-
-        out["allowedJoinOperators"] = (
-            capo_cleanrooms.types.join_operators_list.serialize_json(
-                value["allowed_join_operators"]
-            )
-        )
-    import capo_cleanrooms.types.analysis_rule_column_list
-
-    out["listColumns"] = capo_cleanrooms.types.analysis_rule_column_list.serialize_json(
-        value["list_columns"]
-    )
-    if "additional_analyses" in value:
-        import capo_cleanrooms.types.additional_analyses
-
-        out["additionalAnalyses"] = (
-            capo_cleanrooms.types.additional_analyses.serialize_json(
-                value["additional_analyses"]
-            )
-        )
-    if "allowed_result_receivers" in value:
-        import capo_cleanrooms.types.allowed_result_receivers
-
-        out["allowedResultReceivers"] = (
-            capo_cleanrooms.types.allowed_result_receivers.serialize_json(
-                value["allowed_result_receivers"]
-            )
-        )
-    if "allowed_additional_analyses" in value:
-        import capo_cleanrooms.types.allowed_additional_analyses
-
-        out["allowedAdditionalAnalyses"] = (
-            capo_cleanrooms.types.allowed_additional_analyses.serialize_json(
-                value["allowed_additional_analyses"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConsolidatedPolicyList:
     out: ConsolidatedPolicyList = {}  # type: ignore[typeddict-item]
     if data.get("joinColumns") is not None:

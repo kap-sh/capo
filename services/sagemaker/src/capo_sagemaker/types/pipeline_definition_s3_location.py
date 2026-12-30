@@ -29,14 +29,3 @@ def serialize_aws_json_1_1(value: PipelineDefinitionS3Location) -> dict:
     if "version_id" in value:
         out["VersionId"] = value["version_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PipelineDefinitionS3Location:
-    out: PipelineDefinitionS3Location = {}  # type: ignore[typeddict-item]
-    if data.get("Bucket") is not None:
-        out["bucket"] = data["Bucket"]
-    if data.get("ObjectKey") is not None:
-        out["object_key"] = data["ObjectKey"]
-    if data.get("VersionId") is not None:
-        out["version_id"] = data["VersionId"]
-    return out

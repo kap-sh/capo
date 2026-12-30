@@ -17,19 +17,6 @@ class SearchTablesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchTablesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "table_list" in value:
-        import capo_glue.types.table_list
-
-        out["TableList"] = capo_glue.types.table_list.serialize_aws_json_1_1(
-            value["table_list"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SearchTablesResponse:
     out: SearchTablesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

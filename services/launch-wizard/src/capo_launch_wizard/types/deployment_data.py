@@ -47,59 +47,6 @@ class DeploymentData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentData) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "workload_name" in value:
-        out["workloadName"] = value["workload_name"]
-    if "pattern_name" in value:
-        out["patternName"] = value["pattern_name"]
-    if "status" in value:
-        import capo_launch_wizard.types.deployment_status
-
-        out["status"] = capo_launch_wizard.types.deployment_status.serialize_json(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_launch_wizard.types._prelude.timestamp
-
-        out["createdAt"] = capo_launch_wizard.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "modified_at" in value:
-        import capo_launch_wizard.types._prelude.timestamp
-
-        out["modifiedAt"] = capo_launch_wizard.types._prelude.timestamp.serialize_json(
-            value["modified_at"]
-        )
-    if "specifications" in value:
-        import capo_launch_wizard.types.deployment_specifications
-
-        out["specifications"] = (
-            capo_launch_wizard.types.deployment_specifications.serialize_json(
-                value["specifications"]
-            )
-        )
-    if "resource_group" in value:
-        out["resourceGroup"] = value["resource_group"]
-    if "deleted_at" in value:
-        import capo_launch_wizard.types._prelude.timestamp
-
-        out["deletedAt"] = capo_launch_wizard.types._prelude.timestamp.serialize_json(
-            value["deleted_at"]
-        )
-    if "tags" in value:
-        import capo_launch_wizard.types.tags
-
-        out["tags"] = capo_launch_wizard.types.tags.serialize_json(value["tags"])
-    if "deployment_arn" in value:
-        out["deploymentArn"] = value["deployment_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentData:
     out: DeploymentData = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

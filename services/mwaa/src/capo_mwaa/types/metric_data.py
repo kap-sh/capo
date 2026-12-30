@@ -16,14 +16,3 @@ def serialize_json(value: MetricData) -> list:
     for item in value:
         out.append(capo_mwaa.types.metric_datum.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> MetricData:
-    import capo_mwaa.types.metric_datum
-
-    out: MetricData = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_mwaa.types.metric_datum.deserialize_json(item))
-    return out

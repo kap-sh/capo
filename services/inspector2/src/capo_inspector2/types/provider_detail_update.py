@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_inspector2.errors import DeserializationError, SerializationError
+from capo_inspector2.errors import SerializationError
 from capo_inspector2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -51,29 +51,3 @@ def serialize_json(value: ProviderDetailUpdate) -> dict:
         }
     else:
         raise SerializationError("ProviderDetailUpdate: no variant present")
-
-
-def deserialize_json(data: dict) -> ProviderDetailUpdate:
-    if data.get("azure") is not None:
-        import capo_inspector2.types.azure_provider_detail_update
-
-        return {
-            "azure": capo_inspector2.types.azure_provider_detail_update.deserialize_json(
-                data["azure"]
-            )
-        }
-    elif data.get("gcp") is not None:
-        import capo_inspector2.types.gcp_provider_detail_update
-
-        return {
-            "gcp": capo_inspector2.types.gcp_provider_detail_update.deserialize_json(
-                data["gcp"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ProviderDetailUpdate: no recognized variant key")

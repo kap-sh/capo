@@ -17,13 +17,6 @@ class BatchCreateBillingAdjustmentItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchCreateBillingAdjustmentItem) -> dict:
-    out: dict = {}
-    out["billingAdjustmentRequestId"] = value["billing_adjustment_request_id"]
-    out["clientToken"] = value["client_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchCreateBillingAdjustmentItem:
     out: BatchCreateBillingAdjustmentItem = {}  # type: ignore[typeddict-item]
     if data.get("billingAdjustmentRequestId") is not None:
@@ -38,13 +31,6 @@ def deserialize_aws_json_1_0(data: dict) -> BatchCreateBillingAdjustmentItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchCreateBillingAdjustmentItem) -> dict:
-    out: dict = {}
-    out["billingAdjustmentRequestId"] = value["billing_adjustment_request_id"]
-    out["clientToken"] = value["client_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchCreateBillingAdjustmentItem:
     out: BatchCreateBillingAdjustmentItem = {}  # type: ignore[typeddict-item]
     if data.get("billingAdjustmentRequestId") is not None:

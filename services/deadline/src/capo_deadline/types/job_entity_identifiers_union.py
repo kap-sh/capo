@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_deadline.errors import DeserializationError, SerializationError
+from capo_deadline.errors import SerializationError
 from capo_deadline.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -79,47 +79,3 @@ def serialize_json(value: JobEntityIdentifiersUnion) -> dict:
         }
     else:
         raise SerializationError("JobEntityIdentifiersUnion: no variant present")
-
-
-def deserialize_json(data: dict) -> JobEntityIdentifiersUnion:
-    if data.get("jobDetails") is not None:
-        import capo_deadline.types.job_details_identifiers
-
-        return {
-            "jobDetails": capo_deadline.types.job_details_identifiers.deserialize_json(
-                data["jobDetails"]
-            )
-        }
-    elif data.get("jobAttachmentDetails") is not None:
-        import capo_deadline.types.job_attachment_details_identifiers
-
-        return {
-            "jobAttachmentDetails": capo_deadline.types.job_attachment_details_identifiers.deserialize_json(
-                data["jobAttachmentDetails"]
-            )
-        }
-    elif data.get("stepDetails") is not None:
-        import capo_deadline.types.step_details_identifiers
-
-        return {
-            "stepDetails": capo_deadline.types.step_details_identifiers.deserialize_json(
-                data["stepDetails"]
-            )
-        }
-    elif data.get("environmentDetails") is not None:
-        import capo_deadline.types.environment_details_identifiers
-
-        return {
-            "environmentDetails": capo_deadline.types.environment_details_identifiers.deserialize_json(
-                data["environmentDetails"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "JobEntityIdentifiersUnion: no recognized variant key"
-        )

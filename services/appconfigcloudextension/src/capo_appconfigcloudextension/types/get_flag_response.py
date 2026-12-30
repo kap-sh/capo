@@ -20,22 +20,6 @@ class GetFlagResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFlagResponse) -> dict:
-    out: dict = {}
-    out["enabled"] = value["enabled"]
-    if "variant" in value:
-        out["variant"] = value["variant"]
-    if "attributes" in value:
-        import capo_appconfigcloudextension.types.flag_attributes
-
-        out["attributes"] = (
-            capo_appconfigcloudextension.types.flag_attributes.serialize_aws_json_1_1(
-                value["attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetFlagResponse:
     out: GetFlagResponse = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:

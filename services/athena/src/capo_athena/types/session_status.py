@@ -28,41 +28,6 @@ class SessionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionStatus) -> dict:
-    out: dict = {}
-    if "start_date_time" in value:
-        import capo_athena.types.date
-
-        out["StartDateTime"] = capo_athena.types.date.serialize_json(
-            value["start_date_time"]
-        )
-    if "last_modified_date_time" in value:
-        import capo_athena.types.date
-
-        out["LastModifiedDateTime"] = capo_athena.types.date.serialize_json(
-            value["last_modified_date_time"]
-        )
-    if "end_date_time" in value:
-        import capo_athena.types.date
-
-        out["EndDateTime"] = capo_athena.types.date.serialize_json(
-            value["end_date_time"]
-        )
-    if "idle_since_date_time" in value:
-        import capo_athena.types.date
-
-        out["IdleSinceDateTime"] = capo_athena.types.date.serialize_json(
-            value["idle_since_date_time"]
-        )
-    if "state" in value:
-        import capo_athena.types.session_state
-
-        out["State"] = capo_athena.types.session_state.serialize_json(value["state"])
-    if "state_change_reason" in value:
-        out["StateChangeReason"] = value["state_change_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> SessionStatus:
     out: SessionStatus = {}  # type: ignore[typeddict-item]
     if data.get("StartDateTime") is not None:

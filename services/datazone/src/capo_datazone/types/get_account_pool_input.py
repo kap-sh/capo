@@ -20,16 +20,3 @@ class GetAccountPoolInput(TypedDict, closed=True):
 def serialize_json(value: GetAccountPoolInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAccountPoolInput:
-    out: GetAccountPoolInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    return out

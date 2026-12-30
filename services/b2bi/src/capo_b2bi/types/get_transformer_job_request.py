@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: GetTransformerJobRequest) -> dict:
     out["transformerJobId"] = value["transformer_job_id"]
     out["transformerId"] = value["transformer_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetTransformerJobRequest:
-    out: GetTransformerJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("transformerJobId") is not None:
-        out["transformer_job_id"] = data["transformerJobId"]
-    else:
-        out["transformer_job_id"] = ""
-    if data.get("transformerId") is not None:
-        out["transformer_id"] = data["transformerId"]
-    else:
-        out["transformer_id"] = ""
-    return out

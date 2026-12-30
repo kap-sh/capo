@@ -19,21 +19,6 @@ class ListNetworkMigrationCodeGenerationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkMigrationCodeGenerationsResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_mgn.types.network_migration_code_generations_list
-
-        out["items"] = (
-            capo_mgn.types.network_migration_code_generations_list.serialize_json(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListNetworkMigrationCodeGenerationsResponse:
     out: ListNetworkMigrationCodeGenerationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

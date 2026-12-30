@@ -11,21 +11,6 @@ class TokenLogprob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TokenLogprob) -> dict:
-    out: dict = {}
-    out["tokenId"] = value["token_id"]
-    out["logprob"] = (
-        "NaN"
-        if value["logprob"] != value["logprob"]
-        else "Infinity"
-        if value["logprob"] == float("inf")
-        else "-Infinity"
-        if value["logprob"] == float("-inf")
-        else value["logprob"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TokenLogprob:
     out: TokenLogprob = {}  # type: ignore[typeddict-item]
     if data.get("tokenId") is not None:

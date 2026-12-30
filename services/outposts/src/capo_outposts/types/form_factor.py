@@ -9,9 +9,5 @@ FormFactor: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormFactor) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FormFactor:
     return cast(FormFactor, data)

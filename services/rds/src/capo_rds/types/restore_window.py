@@ -18,24 +18,6 @@ class RestoreWindow(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RestoreWindow, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "earliest_time" in value:
-        import capo_rds.types.t_stamp
-
-        capo_rds.types.t_stamp.serialize_query(
-            value["earliest_time"], pairs, f"{key_prefix}EarliestTime"
-        )
-    if "latest_time" in value:
-        import capo_rds.types.t_stamp
-
-        capo_rds.types.t_stamp.serialize_query(
-            value["latest_time"], pairs, f"{key_prefix}LatestTime"
-        )
-
-
 def deserialize_query(el: Element) -> RestoreWindow:
     out: RestoreWindow = {}  # type: ignore[typeddict-item]
     child_earliest_time = el.find("EarliestTime")

@@ -23,33 +23,6 @@ class PolicyInformationProviderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyInformationProviderConfiguration) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.policy_information_provider_credential_provider
-
-    out["credentialProvider"] = (
-        capo_bedrock_agentcore_control.types.policy_information_provider_credential_provider.serialize_json(
-            value["credential_provider"]
-        )
-    )
-    out["url"] = value["url"]
-    import capo_bedrock_agentcore_control.types.policy_information_provider_settings
-
-    out["settings"] = (
-        capo_bedrock_agentcore_control.types.policy_information_provider_settings.serialize_json(
-            value["settings"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.policy_information_provider_capabilities
-
-    out["providerCapabilities"] = (
-        capo_bedrock_agentcore_control.types.policy_information_provider_capabilities.serialize_json(
-            value["provider_capabilities"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyInformationProviderConfiguration:
     out: PolicyInformationProviderConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("credentialProvider") is not None:

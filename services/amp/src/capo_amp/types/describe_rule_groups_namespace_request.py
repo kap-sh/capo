@@ -20,16 +20,3 @@ class DescribeRuleGroupsNamespaceRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeRuleGroupsNamespaceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeRuleGroupsNamespaceRequest:
-    out: DescribeRuleGroupsNamespaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    return out

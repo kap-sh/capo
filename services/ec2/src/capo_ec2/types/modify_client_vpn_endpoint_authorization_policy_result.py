@@ -18,20 +18,6 @@ class ModifyClientVpnEndpointAuthorizationPolicyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyClientVpnEndpointAuthorizationPolicyResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status" in value:
-        import capo_ec2.types.client_vpn_authorization_policy_status
-
-        capo_ec2.types.client_vpn_authorization_policy_status.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> ModifyClientVpnEndpointAuthorizationPolicyResult:

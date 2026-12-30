@@ -20,18 +20,6 @@ class DeleteABTestResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteABTestResponse) -> dict:
-    out: dict = {}
-    out["abTestId"] = value["ab_test_id"]
-    out["abTestArn"] = value["ab_test_arn"]
-    import capo_bedrock_agentcore.types.ab_test_status
-
-    out["status"] = capo_bedrock_agentcore.types.ab_test_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteABTestResponse:
     out: DeleteABTestResponse = {}  # type: ignore[typeddict-item]
     if data.get("abTestId") is not None:

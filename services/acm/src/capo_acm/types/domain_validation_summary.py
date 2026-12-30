@@ -23,28 +23,6 @@ class DomainValidationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainValidationSummary) -> dict:
-    out: dict = {}
-    out["DomainName"] = value["domain_name"]
-    if "active_validation_configuration" in value:
-        import capo_acm.types.validation_configuration
-
-        out["ActiveValidationConfiguration"] = (
-            capo_acm.types.validation_configuration.serialize_aws_json_1_1(
-                value["active_validation_configuration"]
-            )
-        )
-    if "requested_validation_configuration" in value:
-        import capo_acm.types.validation_configuration
-
-        out["RequestedValidationConfiguration"] = (
-            capo_acm.types.validation_configuration.serialize_aws_json_1_1(
-                value["requested_validation_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DomainValidationSummary:
     out: DomainValidationSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

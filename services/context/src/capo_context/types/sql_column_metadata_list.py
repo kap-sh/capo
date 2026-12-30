@@ -11,15 +11,6 @@ SqlColumnMetadataList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SqlColumnMetadataList) -> list:
-    import capo_context.types.sql_column_metadata
-
-    out: list = []
-    for item in value:
-        out.append(capo_context.types.sql_column_metadata.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> SqlColumnMetadataList:
     import capo_context.types.sql_column_metadata
 

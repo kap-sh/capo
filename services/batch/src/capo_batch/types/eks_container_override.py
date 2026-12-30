@@ -62,36 +62,3 @@ def serialize_json(value: EksContainerOverride) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> EksContainerOverride:
-    out: EksContainerOverride = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("image") is not None:
-        out["image"] = data["image"]
-    if data.get("command") is not None:
-        import capo_batch.types.string_list
-
-        out["command"] = capo_batch.types.string_list.deserialize_json(data["command"])
-    if data.get("args") is not None:
-        import capo_batch.types.string_list
-
-        out["args"] = capo_batch.types.string_list.deserialize_json(data["args"])
-    if data.get("env") is not None:
-        import capo_batch.types.eks_container_environment_variables
-
-        out["env"] = (
-            capo_batch.types.eks_container_environment_variables.deserialize_json(
-                data["env"]
-            )
-        )
-    if data.get("resources") is not None:
-        import capo_batch.types.eks_container_resource_requirements
-
-        out["resources"] = (
-            capo_batch.types.eks_container_resource_requirements.deserialize_json(
-                data["resources"]
-            )
-        )
-    return out

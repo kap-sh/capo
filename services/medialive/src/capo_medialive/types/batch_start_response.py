@@ -21,27 +21,6 @@ class BatchStartResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchStartResponse) -> dict:
-    out: dict = {}
-    if "failed" in value:
-        import capo_medialive.types.__list_of_batch_failed_result_model
-
-        out["failed"] = (
-            capo_medialive.types.__list_of_batch_failed_result_model.serialize_json(
-                value["failed"]
-            )
-        )
-    if "successful" in value:
-        import capo_medialive.types.__list_of_batch_successful_result_model
-
-        out["successful"] = (
-            capo_medialive.types.__list_of_batch_successful_result_model.serialize_json(
-                value["successful"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchStartResponse:
     out: BatchStartResponse = {}  # type: ignore[typeddict-item]
     if data.get("failed") is not None:

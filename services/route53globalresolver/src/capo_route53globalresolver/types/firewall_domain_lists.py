@@ -11,19 +11,6 @@ FirewallDomainLists: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirewallDomainLists) -> list:
-    import capo_route53globalresolver.types.firewall_domain_lists_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_route53globalresolver.types.firewall_domain_lists_item.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> FirewallDomainLists:
     import capo_route53globalresolver.types.firewall_domain_lists_item
 

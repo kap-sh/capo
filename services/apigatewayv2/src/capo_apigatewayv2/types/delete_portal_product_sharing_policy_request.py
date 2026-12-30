@@ -17,12 +17,3 @@ class DeletePortalProductSharingPolicyRequest(TypedDict, closed=True):
 def serialize_json(value: DeletePortalProductSharingPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeletePortalProductSharingPolicyRequest:
-    out: DeletePortalProductSharingPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PortalProductId") is not None:
-        out["portal_product_id"] = data["PortalProductId"]
-    else:
-        out["portal_product_id"] = ""
-    return out

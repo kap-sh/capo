@@ -19,16 +19,3 @@ class DescribeTopicReassignmentRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeTopicReassignmentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeTopicReassignmentRequest:
-    out: DescribeTopicReassignmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("TopicReassignmentOperationArn") is not None:
-        out["topic_reassignment_operation_arn"] = data["TopicReassignmentOperationArn"]
-    else:
-        out["topic_reassignment_operation_arn"] = ""
-    return out

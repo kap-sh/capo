@@ -16,12 +16,6 @@ class InvokeDataAutomationAsyncResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvokeDataAutomationAsyncResponse) -> dict:
-    out: dict = {}
-    out["invocationArn"] = value["invocation_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvokeDataAutomationAsyncResponse:
     out: InvokeDataAutomationAsyncResponse = {}  # type: ignore[typeddict-item]
     if data.get("invocationArn") is not None:

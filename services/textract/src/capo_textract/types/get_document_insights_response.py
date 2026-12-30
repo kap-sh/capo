@@ -25,28 +25,6 @@ class GetDocumentInsightsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDocumentInsightsResponse) -> dict:
-    out: dict = {}
-    import capo_textract.types.job_status
-
-    out["Status"] = capo_textract.types.job_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    if "output_configuration" in value:
-        import capo_textract.types.output_configuration
-
-        out["OutputConfiguration"] = (
-            capo_textract.types.output_configuration.serialize_aws_json_1_1(
-                value["output_configuration"]
-            )
-        )
-    if "error_type" in value:
-        out["ErrorType"] = value["error_type"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDocumentInsightsResponse:
     out: GetDocumentInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
@@ -75,26 +53,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetDocumentInsightsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetDocumentInsightsResponse) -> dict:
-    out: dict = {}
-    import capo_textract.types.job_status
-
-    out["Status"] = capo_textract.types.job_status.serialize_cbor(value["status"])
-    if "output_configuration" in value:
-        import capo_textract.types.output_configuration
-
-        out["OutputConfiguration"] = (
-            capo_textract.types.output_configuration.serialize_cbor(
-                value["output_configuration"]
-            )
-        )
-    if "error_type" in value:
-        out["ErrorType"] = value["error_type"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetDocumentInsightsResponse:
     out: GetDocumentInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

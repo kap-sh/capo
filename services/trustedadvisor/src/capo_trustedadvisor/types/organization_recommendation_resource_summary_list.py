@@ -11,19 +11,6 @@ OrganizationRecommendationResourceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationRecommendationResourceSummaryList) -> list:
-    import capo_trustedadvisor.types.organization_recommendation_resource_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_trustedadvisor.types.organization_recommendation_resource_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> OrganizationRecommendationResourceSummaryList:
     import capo_trustedadvisor.types.organization_recommendation_resource_summary
 

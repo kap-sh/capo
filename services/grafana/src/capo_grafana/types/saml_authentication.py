@@ -19,18 +19,6 @@ class SamlAuthentication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamlAuthentication) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    if "configuration" in value:
-        import capo_grafana.types.saml_configuration
-
-        out["configuration"] = capo_grafana.types.saml_configuration.serialize_json(
-            value["configuration"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SamlAuthentication:
     out: SamlAuthentication = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -51,49 +51,6 @@ class Task(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Task) -> dict:
-    out: dict = {}
-    out["environment"] = value["environment"]
-    out["project"] = value["project"]
-    out["framework"] = value["framework"]
-    out["frameworkVersion"] = value["framework_version"]
-    out["controlId"] = value["control_id"]
-    out["taskId"] = value["task_id"]
-    out["title"] = value["title"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_assurance.types.task_status
-
-    out["status"] = capo_assurance.types.task_status.serialize_cbor(value["status"])
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "due_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["dueAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["due_at"]
-        )
-    if "priority" in value:
-        import capo_assurance.types.task_priority
-
-        out["priority"] = capo_assurance.types.task_priority.serialize_cbor(
-            value["priority"]
-        )
-    if "created_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["updatedAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Task:
     out: Task = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:

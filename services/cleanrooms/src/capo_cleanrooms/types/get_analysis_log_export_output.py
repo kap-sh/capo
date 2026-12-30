@@ -16,16 +16,6 @@ class GetAnalysisLogExportOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAnalysisLogExportOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.analysis_log_export
-
-    out["analysisLogExport"] = capo_cleanrooms.types.analysis_log_export.serialize_json(
-        value["analysis_log_export"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAnalysisLogExportOutput:
     out: GetAnalysisLogExportOutput = {}  # type: ignore[typeddict-item]
     if data.get("analysisLogExport") is not None:

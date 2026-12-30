@@ -21,20 +21,6 @@ class GetIpamPolicyAllocationRulesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetIpamPolicyAllocationRulesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam_policy_documents" in value:
-        import capo_ec2.types.ipam_policy_document_set
-
-        capo_ec2.types.ipam_policy_document_set.serialize_ec2_query(
-            value["ipam_policy_documents"], pairs, f"{key_prefix}IpamPolicyDocumentSet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> GetIpamPolicyAllocationRulesResult:
     out: GetIpamPolicyAllocationRulesResult = {}  # type: ignore[typeddict-item]
     child_ipam_policy_documents = el.find("ipamPolicyDocumentSet")

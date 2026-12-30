@@ -23,23 +23,6 @@ class PaymentScheduleTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentScheduleTerm) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_marketplace_discovery.types.term_type
-
-    out["type"] = capo_marketplace_discovery.types.term_type.serialize_json(
-        value["type"]
-    )
-    out["currencyCode"] = value["currency_code"]
-    import capo_marketplace_discovery.types.schedule_list
-
-    out["schedule"] = capo_marketplace_discovery.types.schedule_list.serialize_json(
-        value["schedule"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PaymentScheduleTerm:
     out: PaymentScheduleTerm = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

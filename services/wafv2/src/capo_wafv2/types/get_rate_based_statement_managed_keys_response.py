@@ -20,27 +20,6 @@ class GetRateBasedStatementManagedKeysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRateBasedStatementManagedKeysResponse) -> dict:
-    out: dict = {}
-    if "managed_keys_ipv4" in value:
-        import capo_wafv2.types.rate_based_statement_managed_keys_ip_set
-
-        out["ManagedKeysIPV4"] = (
-            capo_wafv2.types.rate_based_statement_managed_keys_ip_set.serialize_aws_json_1_1(
-                value["managed_keys_ipv4"]
-            )
-        )
-    if "managed_keys_ipv6" in value:
-        import capo_wafv2.types.rate_based_statement_managed_keys_ip_set
-
-        out["ManagedKeysIPV6"] = (
-            capo_wafv2.types.rate_based_statement_managed_keys_ip_set.serialize_aws_json_1_1(
-                value["managed_keys_ipv6"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRateBasedStatementManagedKeysResponse:
     out: GetRateBasedStatementManagedKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedKeysIPV4") is not None:

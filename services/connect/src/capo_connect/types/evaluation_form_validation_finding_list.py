@@ -11,17 +11,6 @@ EvaluationFormValidationFindingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormValidationFindingList) -> list:
-    import capo_connect.types.evaluation_form_validation_finding
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_connect.types.evaluation_form_validation_finding.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> EvaluationFormValidationFindingList:
     import capo_connect.types.evaluation_form_validation_finding
 

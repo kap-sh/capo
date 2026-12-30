@@ -42,55 +42,6 @@ class DescribeContributorInsightsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeContributorInsightsOutput) -> dict:
-    out: dict = {}
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "index_name" in value:
-        out["IndexName"] = value["index_name"]
-    if "contributor_insights_rule_list" in value:
-        import capo_dynamodb.types.contributor_insights_rule_list
-
-        out["ContributorInsightsRuleList"] = (
-            capo_dynamodb.types.contributor_insights_rule_list.serialize_aws_json_1_0(
-                value["contributor_insights_rule_list"]
-            )
-        )
-    if "contributor_insights_status" in value:
-        import capo_dynamodb.types.contributor_insights_status
-
-        out["ContributorInsightsStatus"] = (
-            capo_dynamodb.types.contributor_insights_status.serialize_aws_json_1_0(
-                value["contributor_insights_status"]
-            )
-        )
-    if "last_update_date_time" in value:
-        import capo_dynamodb.types.last_update_date_time
-
-        out["LastUpdateDateTime"] = (
-            capo_dynamodb.types.last_update_date_time.serialize_aws_json_1_0(
-                value["last_update_date_time"]
-            )
-        )
-    if "failure_exception" in value:
-        import capo_dynamodb.types.failure_exception
-
-        out["FailureException"] = (
-            capo_dynamodb.types.failure_exception.serialize_aws_json_1_0(
-                value["failure_exception"]
-            )
-        )
-    if "contributor_insights_mode" in value:
-        import capo_dynamodb.types.contributor_insights_mode
-
-        out["ContributorInsightsMode"] = (
-            capo_dynamodb.types.contributor_insights_mode.serialize_aws_json_1_0(
-                value["contributor_insights_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeContributorInsightsOutput:
     out: DescribeContributorInsightsOutput = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:

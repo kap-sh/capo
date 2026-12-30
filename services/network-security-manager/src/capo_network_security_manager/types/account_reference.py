@@ -24,16 +24,6 @@ class AccountReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountReference) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "email" in value:
-        out["email"] = value["email"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccountReference:
     out: AccountReference = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

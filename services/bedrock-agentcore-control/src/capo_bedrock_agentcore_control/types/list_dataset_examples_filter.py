@@ -40,24 +40,3 @@ def serialize_json(value: ListDatasetExamplesFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListDatasetExamplesFilter:
-    out: ListDatasetExamplesFilter = {}  # type: ignore[typeddict-item]
-    if data.get("generationIds") is not None:
-        import capo_bedrock_agentcore_control.types.dataset_generation_id_list
-
-        out["generation_ids"] = (
-            capo_bedrock_agentcore_control.types.dataset_generation_id_list.deserialize_json(
-                data["generationIds"]
-            )
-        )
-    if data.get("exampleFields") is not None:
-        import capo_bedrock_agentcore_control.types.example_field_condition_list
-
-        out["example_fields"] = (
-            capo_bedrock_agentcore_control.types.example_field_condition_list.deserialize_json(
-                data["exampleFields"]
-            )
-        )
-    return out

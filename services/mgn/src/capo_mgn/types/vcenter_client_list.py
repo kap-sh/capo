@@ -9,15 +9,6 @@ VcenterClientList: TypeAlias = list["capo_mgn.types.vcenter_client.VcenterClient
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VcenterClientList) -> list:
-    import capo_mgn.types.vcenter_client
-
-    out: list = []
-    for item in value:
-        out.append(capo_mgn.types.vcenter_client.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> VcenterClientList:
     import capo_mgn.types.vcenter_client
 

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_pinpoint_email.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_pinpoint_email.types.configuration_set_name
     import capo_pinpoint_email.types.destination
@@ -75,47 +73,4 @@ def serialize_json(value: SendEmailRequest) -> dict:
         )
     if "configuration_set_name" in value:
         out["ConfigurationSetName"] = value["configuration_set_name"]
-    return out
-
-
-def deserialize_json(data: dict) -> SendEmailRequest:
-    out: SendEmailRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FromEmailAddress") is not None:
-        out["from_email_address"] = data["FromEmailAddress"]
-    if data.get("Destination") is not None:
-        import capo_pinpoint_email.types.destination
-
-        out["destination"] = capo_pinpoint_email.types.destination.deserialize_json(
-            data["Destination"]
-        )
-    else:
-        raise DeserializationError("SendEmailRequest.destination required")
-    if data.get("ReplyToAddresses") is not None:
-        import capo_pinpoint_email.types.email_address_list
-
-        out["reply_to_addresses"] = (
-            capo_pinpoint_email.types.email_address_list.deserialize_json(
-                data["ReplyToAddresses"]
-            )
-        )
-    if data.get("FeedbackForwardingEmailAddress") is not None:
-        out["feedback_forwarding_email_address"] = data[
-            "FeedbackForwardingEmailAddress"
-        ]
-    if data.get("Content") is not None:
-        import capo_pinpoint_email.types.email_content
-
-        out["content"] = capo_pinpoint_email.types.email_content.deserialize_json(
-            data["Content"]
-        )
-    else:
-        raise DeserializationError("SendEmailRequest.content required")
-    if data.get("EmailTags") is not None:
-        import capo_pinpoint_email.types.message_tag_list
-
-        out["email_tags"] = capo_pinpoint_email.types.message_tag_list.deserialize_json(
-            data["EmailTags"]
-        )
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
     return out

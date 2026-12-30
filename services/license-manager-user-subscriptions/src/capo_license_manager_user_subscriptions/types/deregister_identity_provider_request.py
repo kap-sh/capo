@@ -38,20 +38,3 @@ def serialize_json(value: DeregisterIdentityProviderRequest) -> dict:
     if "identity_provider_arn" in value:
         out["IdentityProviderArn"] = value["identity_provider_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DeregisterIdentityProviderRequest:
-    out: DeregisterIdentityProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityProvider") is not None:
-        import capo_license_manager_user_subscriptions.types.identity_provider
-
-        out["identity_provider"] = (
-            capo_license_manager_user_subscriptions.types.identity_provider.deserialize_json(
-                data["IdentityProvider"]
-            )
-        )
-    if data.get("Product") is not None:
-        out["product"] = data["Product"]
-    if data.get("IdentityProviderArn") is not None:
-        out["identity_provider_arn"] = data["IdentityProviderArn"]
-    return out

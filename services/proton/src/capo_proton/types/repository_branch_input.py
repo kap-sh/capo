@@ -26,20 +26,3 @@ def serialize_aws_json_1_0(value: RepositoryBranchInput) -> dict:
     out["name"] = value["name"]
     out["branch"] = value["branch"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RepositoryBranchInput:
-    out: RepositoryBranchInput = {}  # type: ignore[typeddict-item]
-    if data.get("provider") is not None:
-        out["provider"] = data["provider"]
-    else:
-        out["provider"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("branch") is not None:
-        out["branch"] = data["branch"]
-    else:
-        out["branch"] = ""
-    return out

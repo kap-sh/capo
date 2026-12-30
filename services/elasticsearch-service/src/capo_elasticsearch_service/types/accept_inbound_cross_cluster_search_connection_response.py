@@ -16,19 +16,6 @@ class AcceptInboundCrossClusterSearchConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptInboundCrossClusterSearchConnectionResponse) -> dict:
-    out: dict = {}
-    if "cross_cluster_search_connection" in value:
-        import capo_elasticsearch_service.types.inbound_cross_cluster_search_connection
-
-        out["CrossClusterSearchConnection"] = (
-            capo_elasticsearch_service.types.inbound_cross_cluster_search_connection.serialize_json(
-                value["cross_cluster_search_connection"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AcceptInboundCrossClusterSearchConnectionResponse:
     out: AcceptInboundCrossClusterSearchConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CrossClusterSearchConnection") is not None:

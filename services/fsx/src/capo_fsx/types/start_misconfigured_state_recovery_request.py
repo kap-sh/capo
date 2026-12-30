@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: StartMisconfiguredStateRecoveryRequest) -> dic
     if "file_system_id" in value:
         out["FileSystemId"] = value["file_system_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartMisconfiguredStateRecoveryRequest:
-    out: StartMisconfiguredStateRecoveryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("FileSystemId") is not None:
-        out["file_system_id"] = data["FileSystemId"]
-    return out

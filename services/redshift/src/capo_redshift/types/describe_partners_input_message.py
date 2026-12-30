@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.partner_integration_account_id
     import capo_redshift.types.partner_integration_cluster_identifier
@@ -47,20 +45,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}DatabaseName", str(value["database_name"])))
     if "partner_name" in value:
         pairs.append((f"{key_prefix}PartnerName", str(value["partner_name"])))
-
-
-def deserialize_query(el: Element) -> DescribePartnersInputMessage:
-    out: DescribePartnersInputMessage = {}  # type: ignore[typeddict-item]
-    child_account_id = el.find("AccountId")
-    if child_account_id is not None:
-        out["account_id"] = str(child_account_id.text or "")
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_database_name = el.find("DatabaseName")
-    if child_database_name is not None:
-        out["database_name"] = str(child_database_name.text or "")
-    child_partner_name = el.find("PartnerName")
-    if child_partner_name is not None:
-        out["partner_name"] = str(child_partner_name.text or "")
-    return out

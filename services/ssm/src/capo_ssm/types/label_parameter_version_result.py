@@ -19,20 +19,6 @@ class LabelParameterVersionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelParameterVersionResult) -> dict:
-    out: dict = {}
-    if "invalid_labels" in value:
-        import capo_ssm.types.parameter_label_list
-
-        out["InvalidLabels"] = (
-            capo_ssm.types.parameter_label_list.serialize_aws_json_1_1(
-                value["invalid_labels"]
-            )
-        )
-    out["ParameterVersion"] = value.get("parameter_version", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LabelParameterVersionResult:
     out: LabelParameterVersionResult = {}  # type: ignore[typeddict-item]
     if data.get("InvalidLabels") is not None:

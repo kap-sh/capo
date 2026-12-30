@@ -24,23 +24,6 @@ class GetDataSetExportTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataSetExportTaskResponse) -> dict:
-    out: dict = {}
-    out["taskId"] = value["task_id"]
-    out["status"] = value["status"]
-    if "summary" in value:
-        import capo_m2.types.data_set_export_summary
-
-        out["summary"] = capo_m2.types.data_set_export_summary.serialize_json(
-            value["summary"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataSetExportTaskResponse:
     out: GetDataSetExportTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: AttachLoadBalancerTlsCertificateRequest) -> di
     out["loadBalancerName"] = value["load_balancer_name"]
     out["certificateName"] = value["certificate_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AttachLoadBalancerTlsCertificateRequest:
-    out: AttachLoadBalancerTlsCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("loadBalancerName") is not None:
-        out["load_balancer_name"] = data["loadBalancerName"]
-    else:
-        out["load_balancer_name"] = ""
-    if data.get("certificateName") is not None:
-        out["certificate_name"] = data["certificateName"]
-    else:
-        out["certificate_name"] = ""
-    return out

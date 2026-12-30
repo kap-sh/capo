@@ -71,71 +71,6 @@ class Compute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Compute) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "compute_name" in value:
-        out["ComputeName"] = value["compute_name"]
-    if "compute_arn" in value:
-        out["ComputeArn"] = value["compute_arn"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "dns_name" in value:
-        out["DnsName"] = value["dns_name"]
-    if "compute_status" in value:
-        import capo_gamelift.types.compute_status
-
-        out["ComputeStatus"] = (
-            capo_gamelift.types.compute_status.serialize_aws_json_1_1(
-                value["compute_status"]
-            )
-        )
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "operating_system" in value:
-        import capo_gamelift.types.operating_system
-
-        out["OperatingSystem"] = (
-            capo_gamelift.types.operating_system.serialize_aws_json_1_1(
-                value["operating_system"]
-            )
-        )
-    if "type" in value:
-        import capo_gamelift.types.ec2_instance_type
-
-        out["Type"] = capo_gamelift.types.ec2_instance_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "game_lift_service_sdk_endpoint" in value:
-        out["GameLiftServiceSdkEndpoint"] = value["game_lift_service_sdk_endpoint"]
-    if "game_lift_agent_endpoint" in value:
-        out["GameLiftAgentEndpoint"] = value["game_lift_agent_endpoint"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "container_attributes" in value:
-        import capo_gamelift.types.container_attributes
-
-        out["ContainerAttributes"] = (
-            capo_gamelift.types.container_attributes.serialize_aws_json_1_1(
-                value["container_attributes"]
-            )
-        )
-    if "game_server_container_group_definition_arn" in value:
-        out["GameServerContainerGroupDefinitionArn"] = value[
-            "game_server_container_group_definition_arn"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Compute:
     out: Compute = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
@@ -202,67 +137,6 @@ def deserialize_aws_json_1_1(data: dict) -> Compute:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Compute) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "compute_name" in value:
-        out["ComputeName"] = value["compute_name"]
-    if "compute_arn" in value:
-        out["ComputeArn"] = value["compute_arn"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "dns_name" in value:
-        out["DnsName"] = value["dns_name"]
-    if "compute_status" in value:
-        import capo_gamelift.types.compute_status
-
-        out["ComputeStatus"] = capo_gamelift.types.compute_status.serialize_cbor(
-            value["compute_status"]
-        )
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    if "operating_system" in value:
-        import capo_gamelift.types.operating_system
-
-        out["OperatingSystem"] = capo_gamelift.types.operating_system.serialize_cbor(
-            value["operating_system"]
-        )
-    if "type" in value:
-        import capo_gamelift.types.ec2_instance_type
-
-        out["Type"] = capo_gamelift.types.ec2_instance_type.serialize_cbor(
-            value["type"]
-        )
-    if "game_lift_service_sdk_endpoint" in value:
-        out["GameLiftServiceSdkEndpoint"] = value["game_lift_service_sdk_endpoint"]
-    if "game_lift_agent_endpoint" in value:
-        out["GameLiftAgentEndpoint"] = value["game_lift_agent_endpoint"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "container_attributes" in value:
-        import capo_gamelift.types.container_attributes
-
-        out["ContainerAttributes"] = (
-            capo_gamelift.types.container_attributes.serialize_cbor(
-                value["container_attributes"]
-            )
-        )
-    if "game_server_container_group_definition_arn" in value:
-        out["GameServerContainerGroupDefinitionArn"] = value[
-            "game_server_container_group_definition_arn"
-        ]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Compute:
     out: Compute = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:

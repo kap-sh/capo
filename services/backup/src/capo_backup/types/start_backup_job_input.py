@@ -84,55 +84,6 @@ def serialize_json(value: StartBackupJobInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartBackupJobInput:
-    out: StartBackupJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("BackupVaultName") is not None:
-        out["backup_vault_name"] = data["BackupVaultName"]
-    else:
-        out["backup_vault_name"] = ""
-    if data.get("LogicallyAirGappedBackupVaultArn") is not None:
-        out["logically_air_gapped_backup_vault_arn"] = data[
-            "LogicallyAirGappedBackupVaultArn"
-        ]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    else:
-        out["iam_role_arn"] = ""
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    if data.get("StartWindowMinutes") is not None:
-        out["start_window_minutes"] = data["StartWindowMinutes"]
-    if data.get("CompleteWindowMinutes") is not None:
-        out["complete_window_minutes"] = data["CompleteWindowMinutes"]
-    if data.get("Lifecycle") is not None:
-        import capo_backup.types.lifecycle
-
-        out["lifecycle"] = capo_backup.types.lifecycle.deserialize_json(
-            data["Lifecycle"]
-        )
-    if data.get("RecoveryPointTags") is not None:
-        import capo_backup.types.tags
-
-        out["recovery_point_tags"] = capo_backup.types.tags.deserialize_json(
-            data["RecoveryPointTags"]
-        )
-    if data.get("BackupOptions") is not None:
-        import capo_backup.types.backup_options
-
-        out["backup_options"] = capo_backup.types.backup_options.deserialize_json(
-            data["BackupOptions"]
-        )
-    if data.get("Index") is not None:
-        import capo_backup.types.index
-
-        out["index"] = capo_backup.types.index.deserialize_json(data["Index"])
-    return out
-
-
 def redact_sensitive(value: StartBackupJobInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recovery_point_tags" in value:

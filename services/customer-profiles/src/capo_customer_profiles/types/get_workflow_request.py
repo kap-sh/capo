@@ -20,16 +20,3 @@ class GetWorkflowRequest(TypedDict, closed=True):
 def serialize_json(value: GetWorkflowRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetWorkflowRequest:
-    out: GetWorkflowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("WorkflowId") is not None:
-        out["workflow_id"] = data["WorkflowId"]
-    else:
-        out["workflow_id"] = ""
-    return out

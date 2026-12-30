@@ -27,31 +27,6 @@ class KubernetesUserDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubernetesUserDetails) -> dict:
-    out: dict = {}
-    if "username" in value:
-        out["username"] = value["username"]
-    if "uid" in value:
-        out["uid"] = value["uid"]
-    if "groups" in value:
-        import capo_guardduty.types.groups
-
-        out["groups"] = capo_guardduty.types.groups.serialize_json(value["groups"])
-    if "session_name" in value:
-        import capo_guardduty.types.session_name_list
-
-        out["sessionName"] = capo_guardduty.types.session_name_list.serialize_json(
-            value["session_name"]
-        )
-    if "impersonated_user" in value:
-        import capo_guardduty.types.impersonated_user
-
-        out["impersonatedUser"] = capo_guardduty.types.impersonated_user.serialize_json(
-            value["impersonated_user"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KubernetesUserDetails:
     out: KubernetesUserDetails = {}  # type: ignore[typeddict-item]
     if data.get("username") is not None:

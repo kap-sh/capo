@@ -28,33 +28,6 @@ class Group(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Group) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "tags" in value:
-        import capo_synthetics.types.tag_map
-
-        out["Tags"] = capo_synthetics.types.tag_map.serialize_json(value["tags"])
-    if "created_time" in value:
-        import capo_synthetics.types.timestamp
-
-        out["CreatedTime"] = capo_synthetics.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_synthetics.types.timestamp
-
-        out["LastModifiedTime"] = capo_synthetics.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Group:
     out: Group = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

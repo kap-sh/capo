@@ -23,16 +23,6 @@ class SourceSecurityGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SourceSecurityGroup, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "owner_alias" in value:
-        pairs.append((f"{key_prefix}OwnerAlias", str(value["owner_alias"])))
-    if "group_name" in value:
-        pairs.append((f"{key_prefix}GroupName", str(value["group_name"])))
-
-
 def deserialize_query(el: Element) -> SourceSecurityGroup:
     out: SourceSecurityGroup = {}  # type: ignore[typeddict-item]
     child_owner_alias = el.find("OwnerAlias")

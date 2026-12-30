@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.destination_options_request
@@ -142,97 +140,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}TagFieldSpecification",
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreateFlowLogsRequest:
-    out: CreateFlowLogsRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_deliver_logs_permission_arn = el.find("DeliverLogsPermissionArn")
-    if child_deliver_logs_permission_arn is not None:
-        out["deliver_logs_permission_arn"] = str(
-            child_deliver_logs_permission_arn.text or ""
-        )
-    child_deliver_cross_account_role = el.find("DeliverCrossAccountRole")
-    if child_deliver_cross_account_role is not None:
-        out["deliver_cross_account_role"] = str(
-            child_deliver_cross_account_role.text or ""
-        )
-    child_log_group_name = el.find("LogGroupName")
-    if child_log_group_name is not None:
-        out["log_group_name"] = str(child_log_group_name.text or "")
-    child_resource_ids = el.find("ResourceId")
-    if child_resource_ids is not None:
-        import capo_ec2.types.flow_log_resource_ids
-
-        out["resource_ids"] = (
-            capo_ec2.types.flow_log_resource_ids.deserialize_ec2_query(
-                child_resource_ids
-            )
-        )
-    child_resource_type = el.find("ResourceType")
-    if child_resource_type is not None:
-        import capo_ec2.types.flow_logs_resource_type
-
-        out["resource_type"] = (
-            capo_ec2.types.flow_logs_resource_type.deserialize_ec2_query(
-                child_resource_type
-            )
-        )
-    child_traffic_type = el.find("TrafficType")
-    if child_traffic_type is not None:
-        import capo_ec2.types.traffic_type
-
-        out["traffic_type"] = capo_ec2.types.traffic_type.deserialize_ec2_query(
-            child_traffic_type
-        )
-    child_log_destination_type = el.find("LogDestinationType")
-    if child_log_destination_type is not None:
-        import capo_ec2.types.log_destination_type
-
-        out["log_destination_type"] = (
-            capo_ec2.types.log_destination_type.deserialize_ec2_query(
-                child_log_destination_type
-            )
-        )
-    child_log_destination = el.find("LogDestination")
-    if child_log_destination is not None:
-        out["log_destination"] = str(child_log_destination.text or "")
-    child_log_format = el.find("LogFormat")
-    if child_log_format is not None:
-        out["log_format"] = str(child_log_format.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_max_aggregation_interval = el.find("MaxAggregationInterval")
-    if child_max_aggregation_interval is not None:
-        out["max_aggregation_interval"] = int(child_max_aggregation_interval.text or "")
-    child_destination_options = el.find("DestinationOptions")
-    if child_destination_options is not None:
-        import capo_ec2.types.destination_options_request
-
-        out["destination_options"] = (
-            capo_ec2.types.destination_options_request.deserialize_ec2_query(
-                child_destination_options
-            )
-        )
-    child_tag_field_specifications = el.find("TagFieldSpecification")
-    if child_tag_field_specifications is not None:
-        import capo_ec2.types.tag_field_specification_list_request
-
-        out["tag_field_specifications"] = (
-            capo_ec2.types.tag_field_specification_list_request.deserialize_ec2_query(
-                child_tag_field_specifications
-            )
-        )
-    return out

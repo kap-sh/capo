@@ -14,15 +14,6 @@ class CreateJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateJobResponse) -> dict:
-    out: dict = {}
-    if "job" in value:
-        import capo_elastic_transcoder.types.job
-
-        out["Job"] = capo_elastic_transcoder.types.job.serialize_json(value["job"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateJobResponse:
     out: CreateJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Job") is not None:

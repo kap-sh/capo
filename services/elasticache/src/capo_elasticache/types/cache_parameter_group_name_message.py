@@ -16,19 +16,6 @@ class CacheParameterGroupNameMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CacheParameterGroupNameMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cache_parameter_group_name" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CacheParameterGroupName",
-                str(value["cache_parameter_group_name"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> CacheParameterGroupNameMessage:
     out: CacheParameterGroupNameMessage = {}  # type: ignore[typeddict-item]
     child_cache_parameter_group_name = el.find("CacheParameterGroupName")

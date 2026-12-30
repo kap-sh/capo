@@ -23,19 +23,6 @@ class PutAssetModelInterfaceRelationshipResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAssetModelInterfaceRelationshipResponse) -> dict:
-    out: dict = {}
-    out["assetModelId"] = value["asset_model_id"]
-    out["interfaceAssetModelId"] = value["interface_asset_model_id"]
-    out["assetModelArn"] = value["asset_model_arn"]
-    import capo_iotsitewise.types.asset_model_status
-
-    out["assetModelStatus"] = capo_iotsitewise.types.asset_model_status.serialize_json(
-        value["asset_model_status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PutAssetModelInterfaceRelationshipResponse:
     out: PutAssetModelInterfaceRelationshipResponse = {}  # type: ignore[typeddict-item]
     if data.get("assetModelId") is not None:

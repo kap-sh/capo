@@ -41,49 +41,6 @@ class GetTrafficPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetTrafficPolicyResponse) -> dict:
-    out: dict = {}
-    out["TrafficPolicyName"] = value["traffic_policy_name"]
-    out["TrafficPolicyId"] = value["traffic_policy_id"]
-    if "traffic_policy_arn" in value:
-        out["TrafficPolicyArn"] = value["traffic_policy_arn"]
-    if "policy_statements" in value:
-        import capo_mailmanager.types.policy_statement_list
-
-        out["PolicyStatements"] = (
-            capo_mailmanager.types.policy_statement_list.serialize_aws_json_1_0(
-                value["policy_statements"]
-            )
-        )
-    if "max_message_size_bytes" in value:
-        out["MaxMessageSizeBytes"] = value["max_message_size_bytes"]
-    if "default_action" in value:
-        import capo_mailmanager.types.accept_action
-
-        out["DefaultAction"] = (
-            capo_mailmanager.types.accept_action.serialize_aws_json_1_0(
-                value["default_action"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["created_timestamp"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["LastUpdatedTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["last_updated_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetTrafficPolicyResponse:
     out: GetTrafficPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrafficPolicyName") is not None:
@@ -134,47 +91,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetTrafficPolicyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetTrafficPolicyResponse) -> dict:
-    out: dict = {}
-    out["TrafficPolicyName"] = value["traffic_policy_name"]
-    out["TrafficPolicyId"] = value["traffic_policy_id"]
-    if "traffic_policy_arn" in value:
-        out["TrafficPolicyArn"] = value["traffic_policy_arn"]
-    if "policy_statements" in value:
-        import capo_mailmanager.types.policy_statement_list
-
-        out["PolicyStatements"] = (
-            capo_mailmanager.types.policy_statement_list.serialize_cbor(
-                value["policy_statements"]
-            )
-        )
-    if "max_message_size_bytes" in value:
-        out["MaxMessageSizeBytes"] = value["max_message_size_bytes"]
-    if "default_action" in value:
-        import capo_mailmanager.types.accept_action
-
-        out["DefaultAction"] = capo_mailmanager.types.accept_action.serialize_cbor(
-            value["default_action"]
-        )
-    if "created_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-                value["created_timestamp"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["LastUpdatedTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-                value["last_updated_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetTrafficPolicyResponse:
     out: GetTrafficPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrafficPolicyName") is not None:

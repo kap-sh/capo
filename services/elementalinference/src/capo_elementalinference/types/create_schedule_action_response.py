@@ -28,39 +28,6 @@ class CreateScheduleActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateScheduleActionResponse) -> dict:
-    out: dict = {}
-    out["actionName"] = value["action_name"]
-    import capo_elementalinference.types.schedule_action_start_configuration
-
-    out["startConfiguration"] = (
-        capo_elementalinference.types.schedule_action_start_configuration.serialize_json(
-            value["start_configuration"]
-        )
-    )
-    import capo_elementalinference.types.schedule_action_operations
-
-    out["operations"] = (
-        capo_elementalinference.types.schedule_action_operations.serialize_json(
-            value["operations"]
-        )
-    )
-    import capo_elementalinference.types.schedule_action_status
-
-    out["status"] = capo_elementalinference.types.schedule_action_status.serialize_json(
-        value["status"]
-    )
-    if "error" in value:
-        import capo_elementalinference.types.schedule_action_error
-
-        out["error"] = (
-            capo_elementalinference.types.schedule_action_error.serialize_json(
-                value["error"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateScheduleActionResponse:
     out: CreateScheduleActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:

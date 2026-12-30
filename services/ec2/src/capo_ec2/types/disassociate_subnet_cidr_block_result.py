@@ -21,22 +21,6 @@ class DisassociateSubnetCidrBlockResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DisassociateSubnetCidrBlockResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipv6_cidr_block_association" in value:
-        import capo_ec2.types.subnet_ipv6_cidr_block_association
-
-        capo_ec2.types.subnet_ipv6_cidr_block_association.serialize_ec2_query(
-            value["ipv6_cidr_block_association"],
-            pairs,
-            f"{key_prefix}Ipv6CidrBlockAssociation",
-        )
-    if "subnet_id" in value:
-        pairs.append((f"{key_prefix}SubnetId", str(value["subnet_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> DisassociateSubnetCidrBlockResult:
     out: DisassociateSubnetCidrBlockResult = {}  # type: ignore[typeddict-item]
     child_ipv6_cidr_block_association = el.find("ipv6CidrBlockAssociation")

@@ -22,22 +22,6 @@ class GetDiscoveredResourceCountsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDiscoveredResourceCountsResponse) -> dict:
-    out: dict = {}
-    out["totalDiscoveredResources"] = value.get("total_discovered_resources", 0)
-    if "resource_counts" in value:
-        import capo_config_service.types.resource_counts
-
-        out["resourceCounts"] = (
-            capo_config_service.types.resource_counts.serialize_aws_json_1_1(
-                value["resource_counts"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDiscoveredResourceCountsResponse:
     out: GetDiscoveredResourceCountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("totalDiscoveredResources") is not None:

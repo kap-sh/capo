@@ -23,28 +23,6 @@ class GetCapacityManagerSupportabilityScoresResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetCapacityManagerSupportabilityScoresResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "aggregate_score" in value:
-        import capo_ec2.types.supportability_score
-
-        capo_ec2.types.supportability_score.serialize_ec2_query(
-            value["aggregate_score"], pairs, f"{key_prefix}AggregateScore"
-        )
-    if "capacity_manager_supportability_scores" in value:
-        import capo_ec2.types.capacity_manager_supportability_score_set
-
-        capo_ec2.types.capacity_manager_supportability_score_set.serialize_ec2_query(
-            value["capacity_manager_supportability_scores"],
-            pairs,
-            f"{key_prefix}CapacityManagerSupportabilityScoreSet",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> GetCapacityManagerSupportabilityScoresResult:
     out: GetCapacityManagerSupportabilityScoresResult = {}  # type: ignore[typeddict-item]
     child_aggregate_score = el.find("aggregateScore")

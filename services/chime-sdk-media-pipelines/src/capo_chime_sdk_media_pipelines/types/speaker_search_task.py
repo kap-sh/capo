@@ -30,37 +30,6 @@ class SpeakerSearchTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpeakerSearchTask) -> dict:
-    out: dict = {}
-    if "speaker_search_task_id" in value:
-        out["SpeakerSearchTaskId"] = value["speaker_search_task_id"]
-    if "speaker_search_task_status" in value:
-        import capo_chime_sdk_media_pipelines.types.media_pipeline_task_status
-
-        out["SpeakerSearchTaskStatus"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline_task_status.serialize_json(
-                value["speaker_search_task_status"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "updated_timestamp" in value:
-        import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
-
-        out["UpdatedTimestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.serialize_json(
-                value["updated_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SpeakerSearchTask:
     out: SpeakerSearchTask = {}  # type: ignore[typeddict-item]
     if data.get("SpeakerSearchTaskId") is not None:

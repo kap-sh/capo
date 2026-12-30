@@ -25,27 +25,6 @@ class UserPausedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserPausedDetails) -> dict:
-    out: dict = {}
-    if "job_expires_at" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["jobExpiresAt"] = capo_macie2.types.__timestamp_iso8601.serialize_json(
-            value["job_expires_at"]
-        )
-    if "job_imminent_expiration_health_event_arn" in value:
-        out["jobImminentExpirationHealthEventArn"] = value[
-            "job_imminent_expiration_health_event_arn"
-        ]
-    if "job_paused_at" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["jobPausedAt"] = capo_macie2.types.__timestamp_iso8601.serialize_json(
-            value["job_paused_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UserPausedDetails:
     out: UserPausedDetails = {}  # type: ignore[typeddict-item]
     if data.get("jobExpiresAt") is not None:

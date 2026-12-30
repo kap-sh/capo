@@ -17,15 +17,6 @@ class ThreatReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreatReference) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "uid" in value:
-        out["uid"] = value["uid"]
-    return out
-
-
 def deserialize_json(data: dict) -> ThreatReference:
     out: ThreatReference = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -17,23 +17,6 @@ class RunInsights(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunInsights) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_device_farm.types.report_status
-
-        out["status"] = capo_device_farm.types.report_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "job_report" in value:
-        import capo_device_farm.types.job_report
-
-        out["jobReport"] = capo_device_farm.types.job_report.serialize_aws_json_1_1(
-            value["job_report"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RunInsights:
     out: RunInsights = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

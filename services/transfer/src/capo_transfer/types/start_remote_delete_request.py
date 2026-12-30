@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: StartRemoteDeleteRequest) -> dict:
     out["ConnectorId"] = value["connector_id"]
     out["DeletePath"] = value["delete_path"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartRemoteDeleteRequest:
-    out: StartRemoteDeleteRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorId") is not None:
-        out["connector_id"] = data["ConnectorId"]
-    else:
-        out["connector_id"] = ""
-    if data.get("DeletePath") is not None:
-        out["delete_path"] = data["DeletePath"]
-    else:
-        out["delete_path"] = ""
-    return out

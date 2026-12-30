@@ -70,54 +70,6 @@ def serialize_aws_json_1_0(value: CreateBusinessPlanRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateBusinessPlanRequest:
-    out: CreateBusinessPlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("EndedAt") is not None:
-        import capo_partnercentral_account.types.date_time
-
-        out["ended_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
-                data["EndedAt"]
-            )
-        )
-    if data.get("Location") is not None:
-        import capo_partnercentral_account.types.business_plan_location
-
-        out["location"] = (
-            capo_partnercentral_account.types.business_plan_location.deserialize_aws_json_1_0(
-                data["Location"]
-            )
-        )
-    else:
-        import typing
-
-        out["location"] = typing.cast(
-            "capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation",
-            "",
-        )
-    if data.get("AnalysisDocument") is not None:
-        out["analysis_document"] = data["AnalysisDocument"]
-    if data.get("Tags") is not None:
-        import capo_partnercentral_account.types.tag_list
-
-        out["tags"] = (
-            capo_partnercentral_account.types.tag_list.deserialize_aws_json_1_0(
-                data["Tags"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateBusinessPlanRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "analysis_document" in value:

@@ -18,14 +18,3 @@ def serialize_json(value: AllowedMonitorCapabilities) -> list:
     for item in value:
         out.append(capo_connect.types.monitor_capability.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> AllowedMonitorCapabilities:
-    import capo_connect.types.monitor_capability
-
-    out: AllowedMonitorCapabilities = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.monitor_capability.deserialize_json(item))
-    return out

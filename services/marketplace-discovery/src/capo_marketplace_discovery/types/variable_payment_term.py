@@ -28,26 +28,6 @@ class VariablePaymentTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VariablePaymentTerm) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_marketplace_discovery.types.term_type
-
-    out["type"] = capo_marketplace_discovery.types.term_type.serialize_json(
-        value["type"]
-    )
-    out["currencyCode"] = value["currency_code"]
-    out["maxTotalChargeAmount"] = value["max_total_charge_amount"]
-    import capo_marketplace_discovery.types.variable_payment_request_approval_strategy_list
-
-    out["paymentRequestApprovalStrategies"] = (
-        capo_marketplace_discovery.types.variable_payment_request_approval_strategy_list.serialize_json(
-            value.get("payment_request_approval_strategies", [])
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> VariablePaymentTerm:
     out: VariablePaymentTerm = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

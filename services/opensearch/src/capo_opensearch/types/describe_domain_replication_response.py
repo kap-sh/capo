@@ -22,25 +22,6 @@ class DescribeDomainReplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDomainReplicationResponse) -> dict:
-    out: dict = {}
-    if "domain_arn" in value:
-        out["DomainArn"] = value["domain_arn"]
-    if "role" in value:
-        import capo_opensearch.types.replication_role
-
-        out["Role"] = capo_opensearch.types.replication_role.serialize_json(
-            value["role"]
-        )
-    if "peers" in value:
-        import capo_opensearch.types.replication_peer_list
-
-        out["Peers"] = capo_opensearch.types.replication_peer_list.serialize_json(
-            value["peers"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDomainReplicationResponse:
     out: DescribeDomainReplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainArn") is not None:

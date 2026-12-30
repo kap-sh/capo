@@ -28,25 +28,6 @@ class EvaluateMappingTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluateMappingTemplateResponse) -> dict:
-    out: dict = {}
-    if "evaluation_result" in value:
-        out["evaluationResult"] = value["evaluation_result"]
-    if "error" in value:
-        import capo_appsync.types.error_detail
-
-        out["error"] = capo_appsync.types.error_detail.serialize_json(value["error"])
-    if "logs" in value:
-        import capo_appsync.types.logs
-
-        out["logs"] = capo_appsync.types.logs.serialize_json(value["logs"])
-    if "stash" in value:
-        out["stash"] = value["stash"]
-    if "out_errors" in value:
-        out["outErrors"] = value["out_errors"]
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluateMappingTemplateResponse:
     out: EvaluateMappingTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("evaluationResult") is not None:

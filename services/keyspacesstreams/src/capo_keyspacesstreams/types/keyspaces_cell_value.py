@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_keyspacesstreams.errors import DeserializationError, SerializationError
+from capo_keyspacesstreams.errors import DeserializationError
 from capo_keyspacesstreams.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -149,103 +149,6 @@ KeyspacesCellValue: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KeyspacesCellValue) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"KeyspacesCellValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "asciiT" in value:
-        return {"asciiT": value["asciiT"]}
-    elif "bigintT" in value:
-        return {"bigintT": value["bigintT"]}
-    elif "blobT" in value:
-        import capo_keyspacesstreams.types._prelude.blob
-
-        return {
-            "blobT": capo_keyspacesstreams.types._prelude.blob.serialize_aws_json_1_0(
-                value["blobT"]
-            )
-        }
-    elif "boolT" in value:
-        return {"boolT": value["boolT"]}
-    elif "counterT" in value:
-        return {"counterT": value["counterT"]}
-    elif "dateT" in value:
-        return {"dateT": value["dateT"]}
-    elif "decimalT" in value:
-        return {"decimalT": value["decimalT"]}
-    elif "doubleT" in value:
-        return {"doubleT": value["doubleT"]}
-    elif "durationT" in value:
-        return {"durationT": value["durationT"]}
-    elif "floatT" in value:
-        return {"floatT": value["floatT"]}
-    elif "inetT" in value:
-        return {"inetT": value["inetT"]}
-    elif "intT" in value:
-        return {"intT": value["intT"]}
-    elif "listT" in value:
-        import capo_keyspacesstreams.types.keyspaces_cell_list
-
-        return {
-            "listT": capo_keyspacesstreams.types.keyspaces_cell_list.serialize_aws_json_1_0(
-                value["listT"]
-            )
-        }
-    elif "mapT" in value:
-        import capo_keyspacesstreams.types.keyspaces_cell_map
-
-        return {
-            "mapT": capo_keyspacesstreams.types.keyspaces_cell_map.serialize_aws_json_1_0(
-                value["mapT"]
-            )
-        }
-    elif "setT" in value:
-        import capo_keyspacesstreams.types.keyspaces_cell_list
-
-        return {
-            "setT": capo_keyspacesstreams.types.keyspaces_cell_list.serialize_aws_json_1_0(
-                value["setT"]
-            )
-        }
-    elif "smallintT" in value:
-        return {"smallintT": value["smallintT"]}
-    elif "textT" in value:
-        return {"textT": value["textT"]}
-    elif "timeT" in value:
-        return {"timeT": value["timeT"]}
-    elif "timestampT" in value:
-        return {"timestampT": value["timestampT"]}
-    elif "timeuuidT" in value:
-        return {"timeuuidT": value["timeuuidT"]}
-    elif "tinyintT" in value:
-        return {"tinyintT": value["tinyintT"]}
-    elif "tupleT" in value:
-        import capo_keyspacesstreams.types.keyspaces_cell_list
-
-        return {
-            "tupleT": capo_keyspacesstreams.types.keyspaces_cell_list.serialize_aws_json_1_0(
-                value["tupleT"]
-            )
-        }
-    elif "uuidT" in value:
-        return {"uuidT": value["uuidT"]}
-    elif "varcharT" in value:
-        return {"varcharT": value["varcharT"]}
-    elif "varintT" in value:
-        return {"varintT": value["varintT"]}
-    elif "udtT" in value:
-        import capo_keyspacesstreams.types.keyspaces_udt_map
-
-        return {
-            "udtT": capo_keyspacesstreams.types.keyspaces_udt_map.serialize_aws_json_1_0(
-                value["udtT"]
-            )
-        }
-    else:
-        raise SerializationError("KeyspacesCellValue: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> KeyspacesCellValue:
     if data.get("asciiT") is not None:
         return {"asciiT": data["asciiT"]}

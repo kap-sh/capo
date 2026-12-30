@@ -83,65 +83,6 @@ def serialize_json(value: CreateAIPromptRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateAIPromptRequest:
-    out: CreateAIPromptRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("assistantId") is not None:
-        out["assistant_id"] = data["assistantId"]
-    else:
-        out["assistant_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("templateConfiguration") is not None:
-        import capo_qconnect.types.ai_prompt_template_configuration
-
-        out["template_configuration"] = (
-            capo_qconnect.types.ai_prompt_template_configuration.deserialize_json(
-                data["templateConfiguration"]
-            )
-        )
-    else:
-        out["template_configuration"] = {"$unknown": {"name": ""}}
-    if data.get("visibilityStatus") is not None:
-        out["visibility_status"] = data["visibilityStatus"]
-    else:
-        out["visibility_status"] = ""
-    if data.get("templateType") is not None:
-        out["template_type"] = data["templateType"]
-    else:
-        out["template_type"] = ""
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    if data.get("apiFormat") is not None:
-        out["api_format"] = data["apiFormat"]
-    else:
-        out["api_format"] = ""
-    if data.get("tags") is not None:
-        import capo_qconnect.types.tags
-
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("inferenceConfiguration") is not None:
-        import capo_qconnect.types.ai_prompt_inference_configuration
-
-        out["inference_configuration"] = (
-            capo_qconnect.types.ai_prompt_inference_configuration.deserialize_json(
-                data["inferenceConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateAIPromptRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template_configuration" in value:

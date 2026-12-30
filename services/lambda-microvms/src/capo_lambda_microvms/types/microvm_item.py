@@ -27,24 +27,6 @@ class MicrovmItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MicrovmItem) -> dict:
-    out: dict = {}
-    out["microvmId"] = value["microvm_id"]
-    import capo_lambda_microvms.types.microvm_state
-
-    out["state"] = capo_lambda_microvms.types.microvm_state.serialize_json(
-        value["state"]
-    )
-    out["imageArn"] = value["image_arn"]
-    out["imageVersion"] = value["image_version"]
-    import capo_lambda_microvms.types._prelude.timestamp
-
-    out["startedAt"] = capo_lambda_microvms.types._prelude.timestamp.serialize_json(
-        value["started_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> MicrovmItem:
     out: MicrovmItem = {}  # type: ignore[typeddict-item]
     if data.get("microvmId") is not None:

@@ -72,38 +72,3 @@ def serialize_aws_json_1_1(value: AddCandidateRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AddCandidateRequest:
-    out: AddCandidateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LeaderboardArn") is not None:
-        out["leaderboard_arn"] = data["LeaderboardArn"]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("Labels") is not None:
-        import capo_sagemaker.types.leaderboard_label_map
-
-        out["labels"] = (
-            capo_sagemaker.types.leaderboard_label_map.deserialize_aws_json_1_1(
-                data["Labels"]
-            )
-        )
-    if data.get("CandidateConfig") is not None:
-        import capo_sagemaker.types.leaderboard_candidate_config
-
-        out["candidate_config"] = (
-            capo_sagemaker.types.leaderboard_candidate_config.deserialize_aws_json_1_1(
-                data["CandidateConfig"]
-            )
-        )
-    if data.get("EvaluationResults") is not None:
-        import capo_sagemaker.types.leaderboard_evaluation_result_list
-
-        out["evaluation_results"] = (
-            capo_sagemaker.types.leaderboard_evaluation_result_list.deserialize_aws_json_1_1(
-                data["EvaluationResults"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

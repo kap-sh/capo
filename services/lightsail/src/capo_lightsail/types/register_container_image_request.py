@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: RegisterContainerImageRequest) -> dict:
     out["label"] = value["label"]
     out["digest"] = value["digest"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RegisterContainerImageRequest:
-    out: RegisterContainerImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceName") is not None:
-        out["service_name"] = data["serviceName"]
-    else:
-        out["service_name"] = ""
-    if data.get("label") is not None:
-        out["label"] = data["label"]
-    else:
-        out["label"] = ""
-    if data.get("digest") is not None:
-        out["digest"] = data["digest"]
-    else:
-        out["digest"] = ""
-    return out

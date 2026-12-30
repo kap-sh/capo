@@ -13,7 +13,3 @@ MatterCapabilityReportEndpointSemanticTags: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: MatterCapabilityReportEndpointSemanticTags) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> MatterCapabilityReportEndpointSemanticTags:
-    return [item for item in data if item is not None]

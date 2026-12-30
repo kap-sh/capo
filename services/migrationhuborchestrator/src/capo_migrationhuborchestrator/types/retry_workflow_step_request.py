@@ -25,20 +25,3 @@ class RetryWorkflowStepRequest(TypedDict, closed=True):
 def serialize_json(value: RetryWorkflowStepRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> RetryWorkflowStepRequest:
-    out: RetryWorkflowStepRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workflowId") is not None:
-        out["workflow_id"] = data["workflowId"]
-    else:
-        out["workflow_id"] = ""
-    if data.get("stepGroupId") is not None:
-        out["step_group_id"] = data["stepGroupId"]
-    else:
-        out["step_group_id"] = ""
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

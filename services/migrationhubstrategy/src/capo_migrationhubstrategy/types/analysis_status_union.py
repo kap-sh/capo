@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_migrationhubstrategy.errors import DeserializationError, SerializationError
+from capo_migrationhubstrategy.errors import DeserializationError
 from capo_migrationhubstrategy.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,19 +30,6 @@ AnalysisStatusUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisStatusUnion) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AnalysisStatusUnion: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "runtimeAnalysisStatus" in value:
-        return {"runtimeAnalysisStatus": value["runtimeAnalysisStatus"]}
-    elif "srcCodeOrDbAnalysisStatus" in value:
-        return {"srcCodeOrDbAnalysisStatus": value["srcCodeOrDbAnalysisStatus"]}
-    else:
-        raise SerializationError("AnalysisStatusUnion: no variant present")
-
-
 def deserialize_json(data: dict) -> AnalysisStatusUnion:
     if data.get("runtimeAnalysisStatus") is not None:
         return {"runtimeAnalysisStatus": data["runtimeAnalysisStatus"]}

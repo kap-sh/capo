@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iottwinmaker.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iottwinmaker.types.description
     import capo_iottwinmaker.types.destination_configuration
@@ -45,33 +43,4 @@ def serialize_json(value: CreateMetadataTransferJobRequest) -> dict:
             value["destination"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateMetadataTransferJobRequest:
-    out: CreateMetadataTransferJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("metadataTransferJobId") is not None:
-        out["metadata_transfer_job_id"] = data["metadataTransferJobId"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("sources") is not None:
-        import capo_iottwinmaker.types.source_configurations
-
-        out["sources"] = capo_iottwinmaker.types.source_configurations.deserialize_json(
-            data["sources"]
-        )
-    else:
-        out["sources"] = []
-    if data.get("destination") is not None:
-        import capo_iottwinmaker.types.destination_configuration
-
-        out["destination"] = (
-            capo_iottwinmaker.types.destination_configuration.deserialize_json(
-                data["destination"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateMetadataTransferJobRequest.destination required"
-        )
     return out

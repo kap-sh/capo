@@ -13,18 +13,6 @@ AssessmentCompliance: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: AssessmentCompliance) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_resiliencehub.types.disruption_compliance
-        import capo_resiliencehub.types.disruption_type
-
-        out[capo_resiliencehub.types.disruption_type.serialize_json(key)] = (
-            capo_resiliencehub.types.disruption_compliance.serialize_json(value)
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentCompliance:
     out: AssessmentCompliance = {}
     for key, value in data.items():

@@ -47,28 +47,3 @@ def serialize_json(value: CreateFileSystemRequest) -> dict:
     if "accept_bucket_warning" in value:
         out["acceptBucketWarning"] = value["accept_bucket_warning"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateFileSystemRequest:
-    out: CreateFileSystemRequest = {}  # type: ignore[typeddict-item]
-    if data.get("bucket") is not None:
-        out["bucket"] = data["bucket"]
-    else:
-        out["bucket"] = ""
-    if data.get("prefix") is not None:
-        out["prefix"] = data["prefix"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_s3files.types.tag_list
-
-        out["tags"] = capo_s3files.types.tag_list.deserialize_json(data["tags"])
-    if data.get("acceptBucketWarning") is not None:
-        out["accept_bucket_warning"] = data["acceptBucketWarning"]
-    return out

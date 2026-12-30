@@ -17,25 +17,6 @@ class BatchGetAgenticPersonaConfigurationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetAgenticPersonaConfigurationResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_persona_configuration_list
-
-    out["AgenticPersonaConfigurations"] = (
-        capo_workspaces.types.agentic_persona_configuration_list.serialize_aws_json_1_1(
-            value["agentic_persona_configurations"]
-        )
-    )
-    import capo_workspaces.types.agentic_persona_configuration_error_list
-
-    out["Errors"] = (
-        capo_workspaces.types.agentic_persona_configuration_error_list.serialize_aws_json_1_1(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticPersonaConfigurationResult:
     out: BatchGetAgenticPersonaConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticPersonaConfigurations") is not None:
@@ -62,25 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticPersonaConfigurationR
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetAgenticPersonaConfigurationResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_persona_configuration_list
-
-    out["AgenticPersonaConfigurations"] = (
-        capo_workspaces.types.agentic_persona_configuration_list.serialize_cbor(
-            value["agentic_persona_configurations"]
-        )
-    )
-    import capo_workspaces.types.agentic_persona_configuration_error_list
-
-    out["Errors"] = (
-        capo_workspaces.types.agentic_persona_configuration_error_list.serialize_cbor(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetAgenticPersonaConfigurationResult:
     out: BatchGetAgenticPersonaConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticPersonaConfigurations") is not None:

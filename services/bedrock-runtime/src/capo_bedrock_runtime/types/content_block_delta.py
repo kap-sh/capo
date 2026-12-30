@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_runtime.errors import DeserializationError
 from capo_bedrock_runtime.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -53,57 +53,6 @@ ContentBlockDelta: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentBlockDelta) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ContentBlockDelta: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "text" in value:
-        return {"text": value["text"]}
-    elif "toolUse" in value:
-        import capo_bedrock_runtime.types.tool_use_block_delta
-
-        return {
-            "toolUse": capo_bedrock_runtime.types.tool_use_block_delta.serialize_json(
-                value["toolUse"]
-            )
-        }
-    elif "toolResult" in value:
-        import capo_bedrock_runtime.types.tool_result_blocks_delta
-
-        return {
-            "toolResult": capo_bedrock_runtime.types.tool_result_blocks_delta.serialize_json(
-                value["toolResult"]
-            )
-        }
-    elif "reasoningContent" in value:
-        import capo_bedrock_runtime.types.reasoning_content_block_delta
-
-        return {
-            "reasoningContent": capo_bedrock_runtime.types.reasoning_content_block_delta.serialize_json(
-                value["reasoningContent"]
-            )
-        }
-    elif "citation" in value:
-        import capo_bedrock_runtime.types.citations_delta
-
-        return {
-            "citation": capo_bedrock_runtime.types.citations_delta.serialize_json(
-                value["citation"]
-            )
-        }
-    elif "image" in value:
-        import capo_bedrock_runtime.types.image_block_delta
-
-        return {
-            "image": capo_bedrock_runtime.types.image_block_delta.serialize_json(
-                value["image"]
-            )
-        }
-    else:
-        raise SerializationError("ContentBlockDelta: no variant present")
-
-
 def deserialize_json(data: dict) -> ContentBlockDelta:
     if data.get("text") is not None:
         return {"text": data["text"]}

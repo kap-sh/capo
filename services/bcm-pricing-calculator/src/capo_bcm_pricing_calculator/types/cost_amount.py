@@ -18,29 +18,6 @@ class CostAmount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CostAmount) -> dict:
-    out: dict = {}
-    if "amount" in value:
-        out["amount"] = (
-            "NaN"
-            if value["amount"] != value["amount"]
-            else "Infinity"
-            if value["amount"] == float("inf")
-            else "-Infinity"
-            if value["amount"] == float("-inf")
-            else value["amount"]
-        )
-    if "currency" in value:
-        import capo_bcm_pricing_calculator.types.currency_code
-
-        out["currency"] = (
-            capo_bcm_pricing_calculator.types.currency_code.serialize_aws_json_1_0(
-                value["currency"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CostAmount:
     out: CostAmount = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:

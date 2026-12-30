@@ -11,15 +11,6 @@ OntologyValidationIssues: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyValidationIssues) -> list:
-    import capo_context.types.ontology_validation_issue
-
-    out: list = []
-    for item in value:
-        out.append(capo_context.types.ontology_validation_issue.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> OntologyValidationIssues:
     import capo_context.types.ontology_validation_issue
 

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_connectscheduling.errors import DeserializationError, SerializationError
+from capo_connectscheduling.errors import DeserializationError
 from capo_connectscheduling.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -25,19 +25,6 @@ ActorInfo: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActorInfo) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ActorInfo: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "ConnectUserArn" in value:
-        return {"ConnectUserArn": value["ConnectUserArn"]}
-    elif "AWSIdentityArn" in value:
-        return {"AWSIdentityArn": value["AWSIdentityArn"]}
-    else:
-        raise SerializationError("ActorInfo: no variant present")
-
-
 def deserialize_json(data: dict) -> ActorInfo:
     if data.get("ConnectUserArn") is not None:
         return {"ConnectUserArn": data["ConnectUserArn"]}

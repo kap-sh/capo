@@ -36,38 +36,6 @@ class Composition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Composition) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["stageArn"] = value["stage_arn"]
-    out["state"] = value["state"]
-    import capo_ivs_realtime.types.layout_configuration
-
-    out["layout"] = capo_ivs_realtime.types.layout_configuration.serialize_json(
-        value["layout"]
-    )
-    import capo_ivs_realtime.types.destination_list
-
-    out["destinations"] = capo_ivs_realtime.types.destination_list.serialize_json(
-        value["destinations"]
-    )
-    if "tags" in value:
-        import capo_ivs_realtime.types.tags
-
-        out["tags"] = capo_ivs_realtime.types.tags.serialize_json(value["tags"])
-    if "start_time" in value:
-        import capo_ivs_realtime.types.time
-
-        out["startTime"] = capo_ivs_realtime.types.time.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_ivs_realtime.types.time
-
-        out["endTime"] = capo_ivs_realtime.types.time.serialize_json(value["end_time"])
-    return out
-
-
 def deserialize_json(data: dict) -> Composition:
     out: Composition = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

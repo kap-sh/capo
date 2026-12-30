@@ -11,21 +11,6 @@ BatchDeleteBillScenarioUsageModificationErrors: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: BatchDeleteBillScenarioUsageModificationErrors,
-) -> list:
-    import capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_usage_modification_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_usage_modification_error.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: list,
 ) -> BatchDeleteBillScenarioUsageModificationErrors:

@@ -98,53 +98,6 @@ def serialize_json(value: IsolineAvoidanceOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IsolineAvoidanceOptions:
-    out: IsolineAvoidanceOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Areas") is not None:
-        import capo_geo_routes.types.isoline_avoidance_area_list
-
-        out["areas"] = (
-            capo_geo_routes.types.isoline_avoidance_area_list.deserialize_json(
-                data["Areas"]
-            )
-        )
-    if data.get("CarShuttleTrains") is not None:
-        out["car_shuttle_trains"] = data["CarShuttleTrains"]
-    if data.get("ControlledAccessHighways") is not None:
-        out["controlled_access_highways"] = data["ControlledAccessHighways"]
-    if data.get("DirtRoads") is not None:
-        out["dirt_roads"] = data["DirtRoads"]
-    if data.get("Ferries") is not None:
-        out["ferries"] = data["Ferries"]
-    if data.get("SeasonalClosure") is not None:
-        out["seasonal_closure"] = data["SeasonalClosure"]
-    if data.get("TollRoads") is not None:
-        out["toll_roads"] = data["TollRoads"]
-    if data.get("TollTransponders") is not None:
-        out["toll_transponders"] = data["TollTransponders"]
-    if data.get("TruckRoadTypes") is not None:
-        import capo_geo_routes.types.truck_road_type_list
-
-        out["truck_road_types"] = (
-            capo_geo_routes.types.truck_road_type_list.deserialize_json(
-                data["TruckRoadTypes"]
-            )
-        )
-    if data.get("Tunnels") is not None:
-        out["tunnels"] = data["Tunnels"]
-    if data.get("UTurns") is not None:
-        out["u_turns"] = data["UTurns"]
-    if data.get("ZoneCategories") is not None:
-        import capo_geo_routes.types.isoline_avoidance_zone_category_list
-
-        out["zone_categories"] = (
-            capo_geo_routes.types.isoline_avoidance_zone_category_list.deserialize_json(
-                data["ZoneCategories"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: IsolineAvoidanceOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "areas" in value:

@@ -23,16 +23,3 @@ class ListDiscoverersRequest(TypedDict, closed=True):
 def serialize_json(value: ListDiscoverersRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListDiscoverersRequest:
-    out: ListDiscoverersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DiscovererIdPrefix") is not None:
-        out["discoverer_id_prefix"] = data["DiscovererIdPrefix"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("SourceArnPrefix") is not None:
-        out["source_arn_prefix"] = data["SourceArnPrefix"]
-    return out

@@ -21,19 +21,6 @@ class Cell(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Cell) -> dict:
-    out: dict = {}
-    if "cell_reference" in value:
-        out["cellReference"] = value["cell_reference"]
-    if "column" in value:
-        out["column"] = value["column"]
-    if "column_name" in value:
-        out["columnName"] = value["column_name"]
-    if "row" in value:
-        out["row"] = value["row"]
-    return out
-
-
 def deserialize_json(data: dict) -> Cell:
     out: Cell = {}  # type: ignore[typeddict-item]
     if data.get("cellReference") is not None:

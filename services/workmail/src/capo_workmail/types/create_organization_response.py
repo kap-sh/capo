@@ -14,13 +14,6 @@ class CreateOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateOrganizationResponse) -> dict:
-    out: dict = {}
-    if "organization_id" in value:
-        out["OrganizationId"] = value["organization_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateOrganizationResponse:
     out: CreateOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationId") is not None:

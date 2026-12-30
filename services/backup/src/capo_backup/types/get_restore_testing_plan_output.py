@@ -18,18 +18,6 @@ class GetRestoreTestingPlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRestoreTestingPlanOutput) -> dict:
-    out: dict = {}
-    import capo_backup.types.restore_testing_plan_for_get
-
-    out["RestoreTestingPlan"] = (
-        capo_backup.types.restore_testing_plan_for_get.serialize_json(
-            value["restore_testing_plan"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRestoreTestingPlanOutput:
     out: GetRestoreTestingPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("RestoreTestingPlan") is not None:

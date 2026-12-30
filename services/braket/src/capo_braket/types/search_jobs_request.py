@@ -30,20 +30,3 @@ def serialize_json(value: SearchJobsRequest) -> dict:
         value["filters"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> SearchJobsRequest:
-    out: SearchJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filters") is not None:
-        import capo_braket.types.search_jobs_filter_list
-
-        out["filters"] = capo_braket.types.search_jobs_filter_list.deserialize_json(
-            data["filters"]
-        )
-    else:
-        out["filters"] = []
-    return out

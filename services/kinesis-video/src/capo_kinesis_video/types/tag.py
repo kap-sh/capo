@@ -22,16 +22,3 @@ def serialize_json(value: Tag) -> dict:
     out["Key"] = value["key"]
     out["Value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> Tag:
-    out: Tag = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    else:
-        out["key"] = ""
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    return out

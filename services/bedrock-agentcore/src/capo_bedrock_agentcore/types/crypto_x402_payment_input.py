@@ -30,21 +30,6 @@ def serialize_json(value: CryptoX402PaymentInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CryptoX402PaymentInput:
-    out: CryptoX402PaymentInput = {}  # type: ignore[typeddict-item]
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    else:
-        out["version"] = ""
-    if data.get("payload") is not None:
-        out["payload"] = data["payload"]
-    else:
-        out["payload"] = None
-    if data.get("permit2AllowanceLimit") is not None:
-        out["permit2_allowance_limit"] = data["permit2AllowanceLimit"]
-    return out
-
-
 def redact_sensitive(value: CryptoX402PaymentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:

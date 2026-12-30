@@ -19,21 +19,6 @@ class DescribeRetentionConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRetentionConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "retention_configurations" in value:
-        import capo_config_service.types.retention_configuration_list
-
-        out["RetentionConfigurations"] = (
-            capo_config_service.types.retention_configuration_list.serialize_aws_json_1_1(
-                value["retention_configurations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeRetentionConfigurationsResponse:
     out: DescribeRetentionConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RetentionConfigurations") is not None:

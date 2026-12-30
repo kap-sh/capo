@@ -28,34 +28,6 @@ class ListDevicePositionsResponseEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDevicePositionsResponseEntry) -> dict:
-    out: dict = {}
-    out["DeviceId"] = value["device_id"]
-    import capo_location.types.timestamp
-
-    out["SampleTime"] = capo_location.types.timestamp.serialize_json(
-        value["sample_time"]
-    )
-    import capo_location.types.position
-
-    out["Position"] = capo_location.types.position.serialize_json(value["position"])
-    if "accuracy" in value:
-        import capo_location.types.positional_accuracy
-
-        out["Accuracy"] = capo_location.types.positional_accuracy.serialize_json(
-            value["accuracy"]
-        )
-    if "position_properties" in value:
-        import capo_location.types.position_property_map
-
-        out["PositionProperties"] = (
-            capo_location.types.position_property_map.serialize_json(
-                value["position_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListDevicePositionsResponseEntry:
     out: ListDevicePositionsResponseEntry = {}  # type: ignore[typeddict-item]
     if data.get("DeviceId") is not None:

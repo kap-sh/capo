@@ -25,24 +25,6 @@ class OrderableClusterOption(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: OrderableClusterOption, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cluster_version" in value:
-        pairs.append((f"{key_prefix}ClusterVersion", str(value["cluster_version"])))
-    if "cluster_type" in value:
-        pairs.append((f"{key_prefix}ClusterType", str(value["cluster_type"])))
-    if "node_type" in value:
-        pairs.append((f"{key_prefix}NodeType", str(value["node_type"])))
-    if "availability_zones" in value:
-        import capo_redshift.types.availability_zone_list
-
-        capo_redshift.types.availability_zone_list.serialize_query(
-            value["availability_zones"], pairs, f"{key_prefix}AvailabilityZones"
-        )
-
-
 def deserialize_query(el: Element) -> OrderableClusterOption:
     out: OrderableClusterOption = {}  # type: ignore[typeddict-item]
     child_cluster_version = el.find("ClusterVersion")

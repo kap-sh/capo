@@ -41,21 +41,6 @@ def serialize_aws_json_1_1(value: UpdateConstraintInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateConstraintInput:
-    out: UpdateConstraintInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Parameters") is not None:
-        out["parameters"] = data["Parameters"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateConstraintInput) -> dict:
     out: dict = {}
@@ -66,19 +51,4 @@ def serialize_cbor(value: UpdateConstraintInput) -> dict:
         out["Description"] = value["description"]
     if "parameters" in value:
         out["Parameters"] = value["parameters"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateConstraintInput:
-    out: UpdateConstraintInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Parameters") is not None:
-        out["parameters"] = data["Parameters"]
     return out

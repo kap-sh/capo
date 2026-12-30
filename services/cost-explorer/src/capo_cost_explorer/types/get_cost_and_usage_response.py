@@ -31,37 +31,6 @@ class GetCostAndUsageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCostAndUsageResponse) -> dict:
-    out: dict = {}
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    if "group_definitions" in value:
-        import capo_cost_explorer.types.group_definitions
-
-        out["GroupDefinitions"] = (
-            capo_cost_explorer.types.group_definitions.serialize_aws_json_1_1(
-                value["group_definitions"]
-            )
-        )
-    if "results_by_time" in value:
-        import capo_cost_explorer.types.results_by_time
-
-        out["ResultsByTime"] = (
-            capo_cost_explorer.types.results_by_time.serialize_aws_json_1_1(
-                value["results_by_time"]
-            )
-        )
-    if "dimension_value_attributes" in value:
-        import capo_cost_explorer.types.dimension_values_with_attributes_list
-
-        out["DimensionValueAttributes"] = (
-            capo_cost_explorer.types.dimension_values_with_attributes_list.serialize_aws_json_1_1(
-                value["dimension_value_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCostAndUsageResponse:
     out: GetCostAndUsageResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextPageToken") is not None:

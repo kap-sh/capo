@@ -16,16 +16,6 @@ class StartAppAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAppAssessmentResponse) -> dict:
-    out: dict = {}
-    import capo_resiliencehub.types.app_assessment
-
-    out["assessment"] = capo_resiliencehub.types.app_assessment.serialize_json(
-        value["assessment"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StartAppAssessmentResponse:
     out: StartAppAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessment") is not None:

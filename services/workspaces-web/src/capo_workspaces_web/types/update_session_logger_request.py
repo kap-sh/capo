@@ -48,31 +48,6 @@ def serialize_json(value: UpdateSessionLoggerRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateSessionLoggerRequest:
-    out: UpdateSessionLoggerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sessionLoggerArn") is not None:
-        out["session_logger_arn"] = data["sessionLoggerArn"]
-    else:
-        out["session_logger_arn"] = ""
-    if data.get("eventFilter") is not None:
-        import capo_workspaces_web.types.event_filter
-
-        out["event_filter"] = capo_workspaces_web.types.event_filter.deserialize_json(
-            data["eventFilter"]
-        )
-    if data.get("logConfiguration") is not None:
-        import capo_workspaces_web.types.log_configuration
-
-        out["log_configuration"] = (
-            capo_workspaces_web.types.log_configuration.deserialize_json(
-                data["logConfiguration"]
-            )
-        )
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    return out
-
-
 def redact_sensitive(value: UpdateSessionLoggerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "log_configuration" in value:

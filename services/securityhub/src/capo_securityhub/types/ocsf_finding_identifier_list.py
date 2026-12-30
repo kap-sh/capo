@@ -18,16 +18,3 @@ def serialize_json(value: OcsfFindingIdentifierList) -> list:
     for item in value:
         out.append(capo_securityhub.types.ocsf_finding_identifier.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> OcsfFindingIdentifierList:
-    import capo_securityhub.types.ocsf_finding_identifier
-
-    out: OcsfFindingIdentifierList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_securityhub.types.ocsf_finding_identifier.deserialize_json(item)
-        )
-    return out

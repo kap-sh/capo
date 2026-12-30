@@ -22,25 +22,6 @@ class GetUserDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetUserDetailsResponse) -> dict:
-    out: dict = {}
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    if "user_name" in value:
-        out["userName"] = value["user_name"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "primary_email" in value:
-        import capo_codecatalyst.types.email_address
-
-        out["primaryEmail"] = capo_codecatalyst.types.email_address.serialize_json(
-            value["primary_email"]
-        )
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetUserDetailsResponse:
     out: GetUserDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:

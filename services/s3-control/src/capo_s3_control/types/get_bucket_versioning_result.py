@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.bucket_versioning_status
@@ -21,22 +21,6 @@ class GetBucketVersioningResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetBucketVersioningResult, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "status" in value:
-        import capo_s3_control.types.bucket_versioning_status
-
-        capo_s3_control.types.bucket_versioning_status.serialize_xml(
-            value["status"], el, "Status"
-        )
-    if "mfa_delete" in value:
-        import capo_s3_control.types.mfa_delete_status
-
-        capo_s3_control.types.mfa_delete_status.serialize_xml(
-            value["mfa_delete"], el, "MfaDelete"
-        )
-
-
 def deserialize_xml(el: Element) -> GetBucketVersioningResult:
     out: GetBucketVersioningResult = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")

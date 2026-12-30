@@ -22,14 +22,3 @@ def serialize_aws_json_1_1(value: GetSnapshotRequest) -> dict:
     if "snapshot_arn" in value:
         out["snapshotArn"] = value["snapshot_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetSnapshotRequest:
-    out: GetSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("snapshotName") is not None:
-        out["snapshot_name"] = data["snapshotName"]
-    if data.get("ownerAccount") is not None:
-        out["owner_account"] = data["ownerAccount"]
-    if data.get("snapshotArn") is not None:
-        out["snapshot_arn"] = data["snapshotArn"]
-    return out

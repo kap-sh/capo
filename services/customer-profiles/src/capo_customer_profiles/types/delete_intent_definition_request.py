@@ -20,26 +20,3 @@ class DeleteIntentDefinitionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteIntentDefinitionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteIntentDefinitionRequest:
-    out: DeleteIntentDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("IntentDomain") is not None:
-        import capo_customer_profiles.types.intent_domain
-
-        out["intent_domain"] = (
-            capo_customer_profiles.types.intent_domain.deserialize_json(
-                data["IntentDomain"]
-            )
-        )
-    else:
-        import typing
-
-        out["intent_domain"] = typing.cast(
-            "capo_customer_profiles.types.intent_domain.IntentDomain", ""
-        )
-    return out

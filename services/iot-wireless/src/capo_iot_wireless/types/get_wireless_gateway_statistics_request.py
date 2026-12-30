@@ -17,12 +17,3 @@ class GetWirelessGatewayStatisticsRequest(TypedDict, closed=True):
 def serialize_json(value: GetWirelessGatewayStatisticsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetWirelessGatewayStatisticsRequest:
-    out: GetWirelessGatewayStatisticsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WirelessGatewayId") is not None:
-        out["wireless_gateway_id"] = data["WirelessGatewayId"]
-    else:
-        out["wireless_gateway_id"] = ""
-    return out

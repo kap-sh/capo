@@ -30,22 +30,3 @@ def serialize_aws_json_1_1(value: PutTransformerRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutTransformerRequest:
-    out: PutTransformerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupIdentifier") is not None:
-        out["log_group_identifier"] = data["logGroupIdentifier"]
-    else:
-        out["log_group_identifier"] = ""
-    if data.get("transformerConfig") is not None:
-        import capo_cloudwatch_logs.types.processors
-
-        out["transformer_config"] = (
-            capo_cloudwatch_logs.types.processors.deserialize_aws_json_1_1(
-                data["transformerConfig"]
-            )
-        )
-    else:
-        out["transformer_config"] = []
-    return out

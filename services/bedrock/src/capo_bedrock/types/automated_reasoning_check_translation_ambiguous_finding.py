@@ -21,27 +21,6 @@ class AutomatedReasoningCheckTranslationAmbiguousFinding(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningCheckTranslationAmbiguousFinding) -> dict:
-    out: dict = {}
-    if "options" in value:
-        import capo_bedrock.types.automated_reasoning_check_translation_option_list
-
-        out["options"] = (
-            capo_bedrock.types.automated_reasoning_check_translation_option_list.serialize_json(
-                value["options"]
-            )
-        )
-    if "difference_scenarios" in value:
-        import capo_bedrock.types.automated_reasoning_check_difference_scenario_list
-
-        out["differenceScenarios"] = (
-            capo_bedrock.types.automated_reasoning_check_difference_scenario_list.serialize_json(
-                value["difference_scenarios"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningCheckTranslationAmbiguousFinding:
     out: AutomatedReasoningCheckTranslationAmbiguousFinding = {}  # type: ignore[typeddict-item]
     if data.get("options") is not None:

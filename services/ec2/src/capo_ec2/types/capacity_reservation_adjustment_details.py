@@ -28,38 +28,6 @@ class CapacityReservationAdjustmentDetails(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CapacityReservationAdjustmentDetails,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "start_date" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["start_date"], pairs, f"{key_prefix}StartDate"
-        )
-    if "end_date" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["end_date"], pairs, f"{key_prefix}EndDate"
-        )
-    if "commitment_end_date" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["commitment_end_date"], pairs, f"{key_prefix}CommitmentEndDate"
-        )
-    if "end_date_type" in value:
-        pairs.append((f"{key_prefix}EndDateType", str(value["end_date_type"])))
-    if "commitment_duration" in value:
-        pairs.append(
-            (f"{key_prefix}CommitmentDuration", str(value["commitment_duration"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CapacityReservationAdjustmentDetails:
     out: CapacityReservationAdjustmentDetails = {}  # type: ignore[typeddict-item]
     child_start_date = el.find("startDate")

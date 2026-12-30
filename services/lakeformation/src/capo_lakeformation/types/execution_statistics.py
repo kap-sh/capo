@@ -22,14 +22,6 @@ class ExecutionStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionStatistics) -> dict:
-    out: dict = {}
-    out["AverageExecutionTimeMillis"] = value.get("average_execution_time_millis", 0)
-    out["DataScannedBytes"] = value.get("data_scanned_bytes", 0)
-    out["WorkUnitsExecutedCount"] = value.get("work_units_executed_count", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionStatistics:
     out: ExecutionStatistics = {}  # type: ignore[typeddict-item]
     if data.get("AverageExecutionTimeMillis") is not None:

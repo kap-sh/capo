@@ -48,37 +48,6 @@ def serialize_json(value: BackupPlanInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BackupPlanInput:
-    out: BackupPlanInput = {}  # type: ignore[typeddict-item]
-    if data.get("BackupPlanName") is not None:
-        out["backup_plan_name"] = data["BackupPlanName"]
-    else:
-        out["backup_plan_name"] = ""
-    if data.get("Rules") is not None:
-        import capo_backup.types.backup_rules_input
-
-        out["rules"] = capo_backup.types.backup_rules_input.deserialize_json(
-            data["Rules"]
-        )
-    else:
-        out["rules"] = []
-    if data.get("AdvancedBackupSettings") is not None:
-        import capo_backup.types.advanced_backup_settings
-
-        out["advanced_backup_settings"] = (
-            capo_backup.types.advanced_backup_settings.deserialize_json(
-                data["AdvancedBackupSettings"]
-            )
-        )
-    if data.get("ScanSettings") is not None:
-        import capo_backup.types.scan_settings
-
-        out["scan_settings"] = capo_backup.types.scan_settings.deserialize_json(
-            data["ScanSettings"]
-        )
-    return out
-
-
 def redact_sensitive(value: BackupPlanInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rules" in value:

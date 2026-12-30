@@ -16,13 +16,6 @@ class AssociateSessionLoggerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateSessionLoggerResponse) -> dict:
-    out: dict = {}
-    out["portalArn"] = value["portal_arn"]
-    out["sessionLoggerArn"] = value["session_logger_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateSessionLoggerResponse:
     out: AssociateSessionLoggerResponse = {}  # type: ignore[typeddict-item]
     if data.get("portalArn") is not None:

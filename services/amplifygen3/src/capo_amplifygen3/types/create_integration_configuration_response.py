@@ -14,12 +14,6 @@ class CreateIntegrationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIntegrationConfigurationResponse) -> dict:
-    out: dict = {}
-    out["IntegrationArn"] = value["integration_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateIntegrationConfigurationResponse:
     out: CreateIntegrationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("IntegrationArn") is not None:

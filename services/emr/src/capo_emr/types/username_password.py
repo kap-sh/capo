@@ -16,15 +16,6 @@ class UsernamePassword(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UsernamePassword) -> dict:
-    out: dict = {}
-    if "username" in value:
-        out["Username"] = value["username"]
-    if "password" in value:
-        out["Password"] = value["password"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UsernamePassword:
     out: UsernamePassword = {}  # type: ignore[typeddict-item]
     if data.get("Username") is not None:

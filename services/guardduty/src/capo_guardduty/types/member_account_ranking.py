@@ -28,25 +28,6 @@ class MemberAccountRanking(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberAccountRanking) -> dict:
-    out: dict = {}
-    if "rank" in value:
-        out["rank"] = value["rank"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "finding_count" in value:
-        out["findingCount"] = value["finding_count"]
-    if "risk_level" in value:
-        import capo_guardduty.types.risk_level
-
-        out["riskLevel"] = capo_guardduty.types.risk_level.serialize_json(
-            value["risk_level"]
-        )
-    if "risk_rationale" in value:
-        out["riskRationale"] = value["risk_rationale"]
-    return out
-
-
 def deserialize_json(data: dict) -> MemberAccountRanking:
     out: MemberAccountRanking = {}  # type: ignore[typeddict-item]
     if data.get("rank") is not None:

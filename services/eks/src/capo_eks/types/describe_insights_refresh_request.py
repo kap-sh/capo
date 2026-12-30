@@ -17,12 +17,3 @@ class DescribeInsightsRefreshRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeInsightsRefreshRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeInsightsRefreshRequest:
-    out: DescribeInsightsRefreshRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    return out

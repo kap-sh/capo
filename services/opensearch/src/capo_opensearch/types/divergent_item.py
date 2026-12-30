@@ -17,19 +17,6 @@ class DivergentItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DivergentItem) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "fields" in value:
-        import capo_opensearch.types.divergent_field_list
-
-        out["Fields"] = capo_opensearch.types.divergent_field_list.serialize_json(
-            value["fields"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DivergentItem:
     out: DivergentItem = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

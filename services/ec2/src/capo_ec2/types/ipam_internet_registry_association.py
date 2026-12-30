@@ -50,58 +50,6 @@ class IpamInternetRegistryAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamInternetRegistryAssociation, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-    if "ipam_internet_registry_association_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IpamInternetRegistryAssociationId",
-                str(value["ipam_internet_registry_association_id"]),
-            )
-        )
-    if "ipam_internet_registry_association_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IpamInternetRegistryAssociationArn",
-                str(value["ipam_internet_registry_association_arn"]),
-            )
-        )
-    if "ipam_id" in value:
-        pairs.append((f"{key_prefix}IpamId", str(value["ipam_id"])))
-    if "ipam_region" in value:
-        pairs.append((f"{key_prefix}IpamRegion", str(value["ipam_region"])))
-    if "rir" in value:
-        import capo_ec2.types.rir
-
-        capo_ec2.types.rir.serialize_ec2_query(value["rir"], pairs, f"{key_prefix}Rir")
-    if "organization_handle" in value:
-        pairs.append(
-            (f"{key_prefix}OrganizationHandle", str(value["organization_handle"]))
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "state" in value:
-        import capo_ec2.types.ipam_internet_registry_association_state
-
-        capo_ec2.types.ipam_internet_registry_association_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "state_message" in value:
-        pairs.append((f"{key_prefix}StateMessage", str(value["state_message"])))
-    if "child_request_xml" in value:
-        pairs.append((f"{key_prefix}ChildRequestXml", str(value["child_request_xml"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> IpamInternetRegistryAssociation:
     out: IpamInternetRegistryAssociation = {}  # type: ignore[typeddict-item]
     child_owner_id = el.find("ownerId")

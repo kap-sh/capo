@@ -26,25 +26,6 @@ class EC2InstanceCounts(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EC2InstanceCounts) -> dict:
-    out: dict = {}
-    if "desired" in value:
-        out["DESIRED"] = value["desired"]
-    if "minimum" in value:
-        out["MINIMUM"] = value["minimum"]
-    if "maximum" in value:
-        out["MAXIMUM"] = value["maximum"]
-    if "pending" in value:
-        out["PENDING"] = value["pending"]
-    if "active" in value:
-        out["ACTIVE"] = value["active"]
-    if "idle" in value:
-        out["IDLE"] = value["idle"]
-    if "terminating" in value:
-        out["TERMINATING"] = value["terminating"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EC2InstanceCounts:
     out: EC2InstanceCounts = {}  # type: ignore[typeddict-item]
     if data.get("DESIRED") is not None:
@@ -65,25 +46,6 @@ def deserialize_aws_json_1_1(data: dict) -> EC2InstanceCounts:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EC2InstanceCounts) -> dict:
-    out: dict = {}
-    if "desired" in value:
-        out["DESIRED"] = value["desired"]
-    if "minimum" in value:
-        out["MINIMUM"] = value["minimum"]
-    if "maximum" in value:
-        out["MAXIMUM"] = value["maximum"]
-    if "pending" in value:
-        out["PENDING"] = value["pending"]
-    if "active" in value:
-        out["ACTIVE"] = value["active"]
-    if "idle" in value:
-        out["IDLE"] = value["idle"]
-    if "terminating" in value:
-        out["TERMINATING"] = value["terminating"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> EC2InstanceCounts:
     out: EC2InstanceCounts = {}  # type: ignore[typeddict-item]
     if data.get("DESIRED") is not None:

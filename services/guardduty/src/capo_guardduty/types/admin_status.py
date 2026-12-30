@@ -9,9 +9,5 @@ AdminStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdminStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AdminStatus:
     return cast(AdminStatus, data)

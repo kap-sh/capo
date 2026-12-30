@@ -11,17 +11,6 @@ PillarReviewSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PillarReviewSummaries) -> list:
-    import capo_wellarchitected.types.pillar_review_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_wellarchitected.types.pillar_review_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> PillarReviewSummaries:
     import capo_wellarchitected.types.pillar_review_summary
 

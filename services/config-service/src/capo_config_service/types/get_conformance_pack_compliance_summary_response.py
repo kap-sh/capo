@@ -19,21 +19,6 @@ class GetConformancePackComplianceSummaryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetConformancePackComplianceSummaryResponse) -> dict:
-    out: dict = {}
-    if "conformance_pack_compliance_summary_list" in value:
-        import capo_config_service.types.conformance_pack_compliance_summary_list
-
-        out["ConformancePackComplianceSummaryList"] = (
-            capo_config_service.types.conformance_pack_compliance_summary_list.serialize_aws_json_1_1(
-                value["conformance_pack_compliance_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetConformancePackComplianceSummaryResponse:
     out: GetConformancePackComplianceSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConformancePackComplianceSummaryList") is not None:

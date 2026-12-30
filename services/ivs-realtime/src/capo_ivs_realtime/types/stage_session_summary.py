@@ -19,23 +19,6 @@ class StageSessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StageSessionSummary) -> dict:
-    out: dict = {}
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    if "start_time" in value:
-        import capo_ivs_realtime.types.time
-
-        out["startTime"] = capo_ivs_realtime.types.time.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_ivs_realtime.types.time
-
-        out["endTime"] = capo_ivs_realtime.types.time.serialize_json(value["end_time"])
-    return out
-
-
 def deserialize_json(data: dict) -> StageSessionSummary:
     out: StageSessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

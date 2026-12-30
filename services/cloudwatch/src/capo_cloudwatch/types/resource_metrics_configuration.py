@@ -26,33 +26,6 @@ class ResourceMetricsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceMetricsConfiguration) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "created_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["CreatedAt"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["UpdatedAt"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    if "metric_selections" in value:
-        import capo_cloudwatch.types.resource_metric_selection_list
-
-        out["MetricSelections"] = (
-            capo_cloudwatch.types.resource_metric_selection_list.serialize_aws_json_1_0(
-                value["metric_selections"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResourceMetricsConfiguration:
     out: ResourceMetricsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
@@ -81,32 +54,6 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceMetricsConfiguration:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ResourceMetricsConfiguration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "resource_arn" in value:
-        pairs.append((f"{key_prefix}ResourceArn", str(value["resource_arn"])))
-    if "created_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["created_at"], pairs, f"{key_prefix}CreatedAt"
-        )
-    if "updated_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["updated_at"], pairs, f"{key_prefix}UpdatedAt"
-        )
-    if "metric_selections" in value:
-        import capo_cloudwatch.types.resource_metric_selection_list
-
-        capo_cloudwatch.types.resource_metric_selection_list.serialize_query(
-            value["metric_selections"], pairs, f"{key_prefix}MetricSelections"
-        )
-
-
 def deserialize_query(el: Element) -> ResourceMetricsConfiguration:
     out: ResourceMetricsConfiguration = {}  # type: ignore[typeddict-item]
     child_resource_arn = el.find("ResourceArn")
@@ -139,33 +86,6 @@ def deserialize_query(el: Element) -> ResourceMetricsConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceMetricsConfiguration) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "created_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["CreatedAt"] = capo_cloudwatch.types.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["UpdatedAt"] = capo_cloudwatch.types.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    if "metric_selections" in value:
-        import capo_cloudwatch.types.resource_metric_selection_list
-
-        out["MetricSelections"] = (
-            capo_cloudwatch.types.resource_metric_selection_list.serialize_cbor(
-                value["metric_selections"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResourceMetricsConfiguration:
     out: ResourceMetricsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

@@ -26,37 +26,6 @@ class IngestionStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IngestionStatus) -> dict:
-    out: dict = {}
-    if "latest_ingestion_success_time" in value:
-        import capo_cloudtrail.types.date
-
-        out["LatestIngestionSuccessTime"] = (
-            capo_cloudtrail.types.date.serialize_aws_json_1_1(
-                value["latest_ingestion_success_time"]
-            )
-        )
-    if "latest_ingestion_success_event_id" in value:
-        out["LatestIngestionSuccessEventID"] = value[
-            "latest_ingestion_success_event_id"
-        ]
-    if "latest_ingestion_error_code" in value:
-        out["LatestIngestionErrorCode"] = value["latest_ingestion_error_code"]
-    if "latest_ingestion_attempt_time" in value:
-        import capo_cloudtrail.types.date
-
-        out["LatestIngestionAttemptTime"] = (
-            capo_cloudtrail.types.date.serialize_aws_json_1_1(
-                value["latest_ingestion_attempt_time"]
-            )
-        )
-    if "latest_ingestion_attempt_event_id" in value:
-        out["LatestIngestionAttemptEventID"] = value[
-            "latest_ingestion_attempt_event_id"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IngestionStatus:
     out: IngestionStatus = {}  # type: ignore[typeddict-item]
     if data.get("LatestIngestionSuccessTime") is not None:

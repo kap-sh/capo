@@ -14,13 +14,6 @@ class FeaturedDocumentMissing(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FeaturedDocumentMissing) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FeaturedDocumentMissing:
     out: FeaturedDocumentMissing = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

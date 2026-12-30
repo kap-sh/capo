@@ -11,19 +11,6 @@ AssessmentFrameworkShareRequestList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentFrameworkShareRequestList) -> list:
-    import capo_auditmanager.types.assessment_framework_share_request
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_auditmanager.types.assessment_framework_share_request.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AssessmentFrameworkShareRequestList:
     import capo_auditmanager.types.assessment_framework_share_request
 

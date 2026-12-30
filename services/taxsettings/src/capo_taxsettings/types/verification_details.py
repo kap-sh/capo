@@ -32,18 +32,3 @@ def serialize_json(value: VerificationDetails) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> VerificationDetails:
-    out: VerificationDetails = {}  # type: ignore[typeddict-item]
-    if data.get("dateOfBirth") is not None:
-        out["date_of_birth"] = data["dateOfBirth"]
-    if data.get("taxRegistrationDocuments") is not None:
-        import capo_taxsettings.types.tax_registration_documents
-
-        out["tax_registration_documents"] = (
-            capo_taxsettings.types.tax_registration_documents.deserialize_json(
-                data["taxRegistrationDocuments"]
-            )
-        )
-    return out

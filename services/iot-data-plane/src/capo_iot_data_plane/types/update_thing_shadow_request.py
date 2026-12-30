@@ -28,22 +28,3 @@ def serialize_json(value: UpdateThingShadowRequest) -> dict:
         value["payload"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateThingShadowRequest:
-    out: UpdateThingShadowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("thingName") is not None:
-        out["thing_name"] = data["thingName"]
-    else:
-        out["thing_name"] = ""
-    if data.get("shadowName") is not None:
-        out["shadow_name"] = data["shadowName"]
-    if data.get("payload") is not None:
-        import capo_iot_data_plane.types.json_document
-
-        out["payload"] = capo_iot_data_plane.types.json_document.deserialize_json(
-            data["payload"]
-        )
-    else:
-        out["payload"] = b""
-    return out

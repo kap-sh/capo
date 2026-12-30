@@ -31,20 +31,3 @@ def serialize_json(value: DomainFilter) -> dict:
             value["exclude"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> DomainFilter:
-    out: DomainFilter = {}  # type: ignore[typeddict-item]
-    if data.get("include") is not None:
-        import capo_bedrock_agentcore.types.domain_list
-
-        out["include"] = capo_bedrock_agentcore.types.domain_list.deserialize_json(
-            data["include"]
-        )
-    if data.get("exclude") is not None:
-        import capo_bedrock_agentcore.types.domain_list
-
-        out["exclude"] = capo_bedrock_agentcore.types.domain_list.deserialize_json(
-            data["exclude"]
-        )
-    return out

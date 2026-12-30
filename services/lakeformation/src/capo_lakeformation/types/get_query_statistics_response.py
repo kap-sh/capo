@@ -24,33 +24,6 @@ class GetQueryStatisticsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQueryStatisticsResponse) -> dict:
-    out: dict = {}
-    if "execution_statistics" in value:
-        import capo_lakeformation.types.execution_statistics
-
-        out["ExecutionStatistics"] = (
-            capo_lakeformation.types.execution_statistics.serialize_json(
-                value["execution_statistics"]
-            )
-        )
-    if "planning_statistics" in value:
-        import capo_lakeformation.types.planning_statistics
-
-        out["PlanningStatistics"] = (
-            capo_lakeformation.types.planning_statistics.serialize_json(
-                value["planning_statistics"]
-            )
-        )
-    if "query_submission_time" in value:
-        import capo_lakeformation.types.date_time
-
-        out["QuerySubmissionTime"] = capo_lakeformation.types.date_time.serialize_json(
-            value["query_submission_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetQueryStatisticsResponse:
     out: GetQueryStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionStatistics") is not None:

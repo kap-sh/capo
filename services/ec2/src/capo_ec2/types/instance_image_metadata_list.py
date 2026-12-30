@@ -13,19 +13,6 @@ InstanceImageMetadataList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InstanceImageMetadataList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.instance_image_metadata
-
-        capo_ec2.types.instance_image_metadata.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> InstanceImageMetadataList:
     import capo_ec2.types.instance_image_metadata
 

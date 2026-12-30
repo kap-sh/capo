@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotsitewise#DatasetExportJobFilter``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>Filter for ListDatasetExportJobs. ALL returns jobs in any status; otherwise returns jobs in the specified status.</p>"""
 DatasetExportJobFilter: TypeAlias = Literal[
@@ -16,7 +16,3 @@ DatasetExportJobFilter: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DatasetExportJobFilter) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DatasetExportJobFilter:
-    return cast(DatasetExportJobFilter, data)

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iotsitewise.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iotsitewise.types.client_token
     import capo_iotsitewise.types.identity
@@ -51,53 +49,4 @@ def serialize_json(value: CreateAccessPolicyRequest) -> dict:
         import capo_iotsitewise.types.tag_map
 
         out["tags"] = capo_iotsitewise.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateAccessPolicyRequest:
-    out: CreateAccessPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accessPolicyIdentity") is not None:
-        import capo_iotsitewise.types.identity
-
-        out["access_policy_identity"] = (
-            capo_iotsitewise.types.identity.deserialize_json(
-                data["accessPolicyIdentity"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateAccessPolicyRequest.access_policy_identity required"
-        )
-    if data.get("accessPolicyResource") is not None:
-        import capo_iotsitewise.types.resource
-
-        out["access_policy_resource"] = (
-            capo_iotsitewise.types.resource.deserialize_json(
-                data["accessPolicyResource"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateAccessPolicyRequest.access_policy_resource required"
-        )
-    if data.get("accessPolicyPermission") is not None:
-        import capo_iotsitewise.types.permission
-
-        out["access_policy_permission"] = (
-            capo_iotsitewise.types.permission.deserialize_json(
-                data["accessPolicyPermission"]
-            )
-        )
-    else:
-        import typing
-
-        out["access_policy_permission"] = typing.cast(
-            "capo_iotsitewise.types.permission.Permission", ""
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_iotsitewise.types.tag_map
-
-        out["tags"] = capo_iotsitewise.types.tag_map.deserialize_json(data["tags"])
     return out

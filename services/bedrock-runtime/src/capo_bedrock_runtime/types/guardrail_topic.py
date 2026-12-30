@@ -21,26 +21,6 @@ class GuardrailTopic(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailTopic) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_bedrock_runtime.types.guardrail_topic_type
-
-    out["type"] = capo_bedrock_runtime.types.guardrail_topic_type.serialize_json(
-        value["type"]
-    )
-    import capo_bedrock_runtime.types.guardrail_topic_policy_action
-
-    out["action"] = (
-        capo_bedrock_runtime.types.guardrail_topic_policy_action.serialize_json(
-            value["action"]
-        )
-    )
-    if "detected" in value:
-        out["detected"] = value["detected"]
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailTopic:
     out: GuardrailTopic = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

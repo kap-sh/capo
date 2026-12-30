@@ -40,32 +40,3 @@ def serialize_aws_json_1_0(value: WriteRecordsRequest) -> dict:
         value["records"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> WriteRecordsRequest:
-    out: WriteRecordsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("CommonAttributes") is not None:
-        import capo_timestream_write.types.record
-
-        out["common_attributes"] = (
-            capo_timestream_write.types.record.deserialize_aws_json_1_0(
-                data["CommonAttributes"]
-            )
-        )
-    if data.get("Records") is not None:
-        import capo_timestream_write.types.records
-
-        out["records"] = capo_timestream_write.types.records.deserialize_aws_json_1_0(
-            data["Records"]
-        )
-    else:
-        out["records"] = []
-    return out

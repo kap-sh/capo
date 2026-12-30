@@ -17,13 +17,6 @@ class WorkspaceModel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspaceModel) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WorkspaceModel:
     out: WorkspaceModel = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -38,13 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceModel:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspaceModel) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> WorkspaceModel:
     out: WorkspaceModel = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

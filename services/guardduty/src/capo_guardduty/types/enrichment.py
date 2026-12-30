@@ -20,19 +20,6 @@ class Enrichment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Enrichment) -> dict:
-    out: dict = {}
-    if "country_name" in value:
-        out["countryName"] = value["country_name"]
-    if "asn_org" in value:
-        out["asnOrg"] = value["asn_org"]
-    if "threat_list_name" in value:
-        out["threatListName"] = value["threat_list_name"]
-    if "threat_name" in value:
-        out["threatName"] = value["threat_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> Enrichment:
     out: Enrichment = {}  # type: ignore[typeddict-item]
     if data.get("countryName") is not None:

@@ -21,27 +21,6 @@ class GetGlobalSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGlobalSettingsResponse) -> dict:
-    out: dict = {}
-    if "business_calling" in value:
-        import capo_chime.types.business_calling_settings
-
-        out["BusinessCalling"] = (
-            capo_chime.types.business_calling_settings.serialize_json(
-                value["business_calling"]
-            )
-        )
-    if "voice_connector" in value:
-        import capo_chime.types.voice_connector_settings
-
-        out["VoiceConnector"] = (
-            capo_chime.types.voice_connector_settings.serialize_json(
-                value["voice_connector"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetGlobalSettingsResponse:
     out: GetGlobalSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("BusinessCalling") is not None:

@@ -25,29 +25,6 @@ class ComplianceViolator(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComplianceViolator) -> dict:
-    out: dict = {}
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "violation_reason" in value:
-        import capo_fms.types.violation_reason
-
-        out["ViolationReason"] = capo_fms.types.violation_reason.serialize_aws_json_1_1(
-            value["violation_reason"]
-        )
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "metadata" in value:
-        import capo_fms.types.compliance_violator_metadata
-
-        out["Metadata"] = (
-            capo_fms.types.compliance_violator_metadata.serialize_aws_json_1_1(
-                value["metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ComplianceViolator:
     out: ComplianceViolator = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:
@@ -74,27 +51,6 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceViolator:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ComplianceViolator) -> dict:
-    out: dict = {}
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "violation_reason" in value:
-        import capo_fms.types.violation_reason
-
-        out["ViolationReason"] = capo_fms.types.violation_reason.serialize_cbor(
-            value["violation_reason"]
-        )
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "metadata" in value:
-        import capo_fms.types.compliance_violator_metadata
-
-        out["Metadata"] = capo_fms.types.compliance_violator_metadata.serialize_cbor(
-            value["metadata"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ComplianceViolator:
     out: ComplianceViolator = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:

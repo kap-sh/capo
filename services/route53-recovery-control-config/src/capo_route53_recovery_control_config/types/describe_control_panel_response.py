@@ -16,19 +16,6 @@ class DescribeControlPanelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeControlPanelResponse) -> dict:
-    out: dict = {}
-    if "control_panel" in value:
-        import capo_route53_recovery_control_config.types.control_panel
-
-        out["ControlPanel"] = (
-            capo_route53_recovery_control_config.types.control_panel.serialize_json(
-                value["control_panel"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeControlPanelResponse:
     out: DescribeControlPanelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ControlPanel") is not None:

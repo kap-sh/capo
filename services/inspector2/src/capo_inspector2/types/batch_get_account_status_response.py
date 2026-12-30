@@ -19,24 +19,6 @@ class BatchGetAccountStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetAccountStatusResponse) -> dict:
-    out: dict = {}
-    import capo_inspector2.types.account_state_list
-
-    out["accounts"] = capo_inspector2.types.account_state_list.serialize_json(
-        value["accounts"]
-    )
-    if "failed_accounts" in value:
-        import capo_inspector2.types.failed_account_list
-
-        out["failedAccounts"] = (
-            capo_inspector2.types.failed_account_list.serialize_json(
-                value["failed_accounts"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetAccountStatusResponse:
     out: BatchGetAccountStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("accounts") is not None:

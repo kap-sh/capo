@@ -17,12 +17,3 @@ class DeleteMultiplexRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteMultiplexRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteMultiplexRequest:
-    out: DeleteMultiplexRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MultiplexId") is not None:
-        out["multiplex_id"] = data["MultiplexId"]
-    else:
-        out["multiplex_id"] = ""
-    return out

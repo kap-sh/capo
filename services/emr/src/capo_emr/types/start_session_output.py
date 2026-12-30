@@ -26,25 +26,6 @@ class StartSessionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartSessionOutput) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "cluster_id" in value:
-        out["ClusterId"] = value["cluster_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "state" in value:
-        import capo_emr.types.session_state
-
-        out["State"] = capo_emr.types.session_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartSessionOutput:
     out: StartSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

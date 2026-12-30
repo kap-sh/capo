@@ -40,45 +40,6 @@ class Attachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Attachment) -> dict:
-    out: dict = {}
-    if "attachment_id" in value:
-        out["attachmentId"] = value["attachment_id"]
-    if "conversation_id" in value:
-        out["conversationId"] = value["conversation_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "copy_from" in value:
-        import capo_qbusiness.types.copy_from_source
-
-        out["copyFrom"] = capo_qbusiness.types.copy_from_source.serialize_json(
-            value["copy_from"]
-        )
-    if "file_type" in value:
-        out["fileType"] = value["file_type"]
-    if "file_size" in value:
-        out["fileSize"] = value["file_size"]
-    if "md5chksum" in value:
-        out["md5chksum"] = value["md5chksum"]
-    if "created_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["createdAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "status" in value:
-        import capo_qbusiness.types.attachment_status
-
-        out["status"] = capo_qbusiness.types.attachment_status.serialize_json(
-            value["status"]
-        )
-    if "error" in value:
-        import capo_qbusiness.types.error_detail
-
-        out["error"] = capo_qbusiness.types.error_detail.serialize_json(value["error"])
-    return out
-
-
 def deserialize_json(data: dict) -> Attachment:
     out: Attachment = {}  # type: ignore[typeddict-item]
     if data.get("attachmentId") is not None:

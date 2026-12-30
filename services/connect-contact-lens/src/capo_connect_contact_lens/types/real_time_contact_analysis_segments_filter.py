@@ -27,16 +27,3 @@ def serialize_json(value: RealTimeContactAnalysisSegmentsFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentsFilter:
-    out: RealTimeContactAnalysisSegmentsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("CategoriesAttributeFilter") is not None:
-        import capo_connect_contact_lens.types.categories_attribute_filter
-
-        out["categories_attribute_filter"] = (
-            capo_connect_contact_lens.types.categories_attribute_filter.deserialize_json(
-                data["CategoriesAttributeFilter"]
-            )
-        )
-    return out

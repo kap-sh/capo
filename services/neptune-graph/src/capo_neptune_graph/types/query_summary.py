@@ -22,25 +22,6 @@ class QuerySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuerySummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "query_string" in value:
-        out["queryString"] = value["query_string"]
-    if "waited" in value:
-        out["waited"] = value["waited"]
-    if "elapsed" in value:
-        out["elapsed"] = value["elapsed"]
-    if "state" in value:
-        import capo_neptune_graph.types.query_state
-
-        out["state"] = capo_neptune_graph.types.query_state.serialize_json(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QuerySummary:
     out: QuerySummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

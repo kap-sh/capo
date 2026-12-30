@@ -14,13 +14,6 @@ class GetPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPolicyResponse) -> dict:
-    out: dict = {}
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetPolicyResponse:
     out: GetPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetPolicyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPolicyResponse) -> dict:
-    out: dict = {}
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetPolicyResponse:
     out: GetPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:

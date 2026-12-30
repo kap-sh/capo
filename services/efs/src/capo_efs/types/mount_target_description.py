@@ -53,35 +53,6 @@ class MountTargetDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MountTargetDescription) -> dict:
-    out: dict = {}
-    if "owner_id" in value:
-        out["OwnerId"] = value["owner_id"]
-    out["MountTargetId"] = value["mount_target_id"]
-    out["FileSystemId"] = value["file_system_id"]
-    out["SubnetId"] = value["subnet_id"]
-    import capo_efs.types.life_cycle_state
-
-    out["LifeCycleState"] = capo_efs.types.life_cycle_state.serialize_json(
-        value["life_cycle_state"]
-    )
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "ipv6_address" in value:
-        out["Ipv6Address"] = value["ipv6_address"]
-    if "network_interface_id" in value:
-        out["NetworkInterfaceId"] = value["network_interface_id"]
-    if "availability_zone_id" in value:
-        out["AvailabilityZoneId"] = value["availability_zone_id"]
-    if "availability_zone_name" in value:
-        out["AvailabilityZoneName"] = value["availability_zone_name"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> MountTargetDescription:
     out: MountTargetDescription = {}  # type: ignore[typeddict-item]
     if data.get("OwnerId") is not None:

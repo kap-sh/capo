@@ -41,56 +41,6 @@ class InstanceImageMetadata(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InstanceImageMetadata, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-    if "instance_type" in value:
-        import capo_ec2.types.instance_type
-
-        capo_ec2.types.instance_type.serialize_ec2_query(
-            value["instance_type"], pairs, f"{key_prefix}InstanceType"
-        )
-    if "launch_time" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["launch_time"], pairs, f"{key_prefix}LaunchTime"
-        )
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "zone_id" in value:
-        pairs.append((f"{key_prefix}ZoneId", str(value["zone_id"])))
-    if "state" in value:
-        import capo_ec2.types.instance_state
-
-        capo_ec2.types.instance_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}InstanceState"
-        )
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}InstanceOwnerId", str(value["owner_id"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-    if "image_metadata" in value:
-        import capo_ec2.types.image_metadata
-
-        capo_ec2.types.image_metadata.serialize_ec2_query(
-            value["image_metadata"], pairs, f"{key_prefix}ImageMetadata"
-        )
-    if "operator" in value:
-        import capo_ec2.types.operator_response
-
-        capo_ec2.types.operator_response.serialize_ec2_query(
-            value["operator"], pairs, f"{key_prefix}Operator"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> InstanceImageMetadata:
     out: InstanceImageMetadata = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")

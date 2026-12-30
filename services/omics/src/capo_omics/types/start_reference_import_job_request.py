@@ -36,28 +36,3 @@ def serialize_json(value: StartReferenceImportJobRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> StartReferenceImportJobRequest:
-    out: StartReferenceImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("referenceStoreId") is not None:
-        out["reference_store_id"] = data["referenceStoreId"]
-    else:
-        out["reference_store_id"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("sources") is not None:
-        import capo_omics.types.start_reference_import_job_source_list
-
-        out["sources"] = (
-            capo_omics.types.start_reference_import_job_source_list.deserialize_json(
-                data["sources"]
-            )
-        )
-    else:
-        out["sources"] = []
-    return out

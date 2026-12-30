@@ -54,36 +54,3 @@ def serialize_json(value: OutpostConfigRequest) -> dict:
             value["etcd_placement"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> OutpostConfigRequest:
-    out: OutpostConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("outpostArns") is not None:
-        import capo_eks.types.string_list
-
-        out["outpost_arns"] = capo_eks.types.string_list.deserialize_json(
-            data["outpostArns"]
-        )
-    else:
-        out["outpost_arns"] = []
-    if data.get("controlPlaneInstanceType") is not None:
-        out["control_plane_instance_type"] = data["controlPlaneInstanceType"]
-    else:
-        out["control_plane_instance_type"] = ""
-    if data.get("controlPlanePlacement") is not None:
-        import capo_eks.types.control_plane_placement_request
-
-        out["control_plane_placement"] = (
-            capo_eks.types.control_plane_placement_request.deserialize_json(
-                data["controlPlanePlacement"]
-            )
-        )
-    if data.get("etcdInstanceType") is not None:
-        out["etcd_instance_type"] = data["etcdInstanceType"]
-    if data.get("etcdPlacement") is not None:
-        import capo_eks.types.etcd_placement_request
-
-        out["etcd_placement"] = capo_eks.types.etcd_placement_request.deserialize_json(
-            data["etcdPlacement"]
-        )
-    return out

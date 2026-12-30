@@ -17,19 +17,6 @@ class AccessRestriction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessRestriction) -> dict:
-    out: dict = {}
-    if "restricted" in value:
-        out["Restricted"] = value["restricted"]
-    if "categories" in value:
-        import capo_geo_places.types.category_list
-
-        out["Categories"] = capo_geo_places.types.category_list.serialize_json(
-            value["categories"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccessRestriction:
     out: AccessRestriction = {}  # type: ignore[typeddict-item]
     if data.get("Restricted") is not None:

@@ -19,25 +19,6 @@ class NotificationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationSummary) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_wellarchitected.types.notification_type
-
-        out["Type"] = capo_wellarchitected.types.notification_type.serialize_json(
-            value["type"]
-        )
-    if "lens_upgrade_summary" in value:
-        import capo_wellarchitected.types.lens_upgrade_summary
-
-        out["LensUpgradeSummary"] = (
-            capo_wellarchitected.types.lens_upgrade_summary.serialize_json(
-                value["lens_upgrade_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NotificationSummary:
     out: NotificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

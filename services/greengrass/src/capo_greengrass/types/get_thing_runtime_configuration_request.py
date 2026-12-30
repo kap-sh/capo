@@ -17,12 +17,3 @@ class GetThingRuntimeConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetThingRuntimeConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetThingRuntimeConfigurationRequest:
-    out: GetThingRuntimeConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ThingName") is not None:
-        out["thing_name"] = data["ThingName"]
-    else:
-        out["thing_name"] = ""
-    return out

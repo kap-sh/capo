@@ -59,38 +59,3 @@ def serialize_aws_json_1_1(value: CreateWorkflowRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateWorkflowRequest:
-    out: CreateWorkflowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Steps") is not None:
-        import capo_transfer.types.workflow_steps
-
-        out["steps"] = capo_transfer.types.workflow_steps.deserialize_aws_json_1_1(
-            data["Steps"]
-        )
-    else:
-        out["steps"] = []
-    if data.get("OnExceptionSteps") is not None:
-        import capo_transfer.types.workflow_steps
-
-        out["on_exception_steps"] = (
-            capo_transfer.types.workflow_steps.deserialize_aws_json_1_1(
-                data["OnExceptionSteps"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_transfer.types.tags
-
-        out["tags"] = capo_transfer.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("StructuredLogDestinations") is not None:
-        import capo_transfer.types.structured_log_destinations
-
-        out["structured_log_destinations"] = (
-            capo_transfer.types.structured_log_destinations.deserialize_aws_json_1_1(
-                data["StructuredLogDestinations"]
-            )
-        )
-    return out

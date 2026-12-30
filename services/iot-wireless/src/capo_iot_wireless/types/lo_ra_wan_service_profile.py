@@ -60,32 +60,3 @@ def serialize_json(value: LoRaWANServiceProfile) -> dict:
     if "nb_trans_max" in value:
         out["NbTransMax"] = value["nb_trans_max"]
     return out
-
-
-def deserialize_json(data: dict) -> LoRaWANServiceProfile:
-    out: LoRaWANServiceProfile = {}  # type: ignore[typeddict-item]
-    if data.get("AddGwMetadata") is not None:
-        out["add_gw_metadata"] = data["AddGwMetadata"]
-    else:
-        out["add_gw_metadata"] = False
-    if data.get("DrMin") is not None:
-        out["dr_min"] = data["DrMin"]
-    if data.get("DrMax") is not None:
-        out["dr_max"] = data["DrMax"]
-    if data.get("PrAllowed") is not None:
-        out["pr_allowed"] = data["PrAllowed"]
-    else:
-        out["pr_allowed"] = False
-    if data.get("RaAllowed") is not None:
-        out["ra_allowed"] = data["RaAllowed"]
-    else:
-        out["ra_allowed"] = False
-    if data.get("TxPowerIndexMin") is not None:
-        out["tx_power_index_min"] = data["TxPowerIndexMin"]
-    if data.get("TxPowerIndexMax") is not None:
-        out["tx_power_index_max"] = data["TxPowerIndexMax"]
-    if data.get("NbTransMin") is not None:
-        out["nb_trans_min"] = data["NbTransMin"]
-    if data.get("NbTransMax") is not None:
-        out["nb_trans_max"] = data["NbTransMax"]
-    return out

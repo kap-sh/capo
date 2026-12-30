@@ -25,25 +25,6 @@ class ForecastResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ForecastResult) -> dict:
-    out: dict = {}
-    if "time_period" in value:
-        import capo_cost_explorer.types.date_interval
-
-        out["TimePeriod"] = (
-            capo_cost_explorer.types.date_interval.serialize_aws_json_1_1(
-                value["time_period"]
-            )
-        )
-    if "mean_value" in value:
-        out["MeanValue"] = value["mean_value"]
-    if "prediction_interval_lower_bound" in value:
-        out["PredictionIntervalLowerBound"] = value["prediction_interval_lower_bound"]
-    if "prediction_interval_upper_bound" in value:
-        out["PredictionIntervalUpperBound"] = value["prediction_interval_upper_bound"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ForecastResult:
     out: ForecastResult = {}  # type: ignore[typeddict-item]
     if data.get("TimePeriod") is not None:

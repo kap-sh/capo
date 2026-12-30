@@ -21,22 +21,6 @@ class DBSnapshotTenantDatabasesMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBSnapshotTenantDatabasesMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "db_snapshot_tenant_databases" in value:
-        import capo_rds.types.db_snapshot_tenant_databases_list
-
-        capo_rds.types.db_snapshot_tenant_databases_list.serialize_query(
-            value["db_snapshot_tenant_databases"],
-            pairs,
-            f"{key_prefix}DBSnapshotTenantDatabases",
-        )
-
-
 def deserialize_query(el: Element) -> DBSnapshotTenantDatabasesMessage:
     out: DBSnapshotTenantDatabasesMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

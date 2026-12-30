@@ -11,9 +11,5 @@ DataRetentionStorageScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataRetentionStorageScope) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DataRetentionStorageScope:
     return cast(DataRetentionStorageScope, data)

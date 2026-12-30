@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_geo_routes.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_geo_routes.types.api_key
     import capo_geo_routes.types.geometry_format
@@ -192,117 +190,6 @@ def serialize_json(value: CalculateIsolinesRequest) -> dict:
         out["TravelModeOptions"] = (
             capo_geo_routes.types.isoline_travel_mode_options.serialize_json(
                 value["travel_mode_options"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CalculateIsolinesRequest:
-    out: CalculateIsolinesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Allow") is not None:
-        import capo_geo_routes.types.isoline_allow_options
-
-        out["allow"] = capo_geo_routes.types.isoline_allow_options.deserialize_json(
-            data["Allow"]
-        )
-    if data.get("ArrivalTime") is not None:
-        out["arrival_time"] = data["ArrivalTime"]
-    if data.get("Avoid") is not None:
-        import capo_geo_routes.types.isoline_avoidance_options
-
-        out["avoid"] = capo_geo_routes.types.isoline_avoidance_options.deserialize_json(
-            data["Avoid"]
-        )
-    if data.get("DepartNow") is not None:
-        out["depart_now"] = data["DepartNow"]
-    if data.get("DepartureTime") is not None:
-        out["departure_time"] = data["DepartureTime"]
-    if data.get("Destination") is not None:
-        import capo_geo_routes.types.position
-
-        out["destination"] = capo_geo_routes.types.position.deserialize_json(
-            data["Destination"]
-        )
-    if data.get("DestinationOptions") is not None:
-        import capo_geo_routes.types.isoline_destination_options
-
-        out["destination_options"] = (
-            capo_geo_routes.types.isoline_destination_options.deserialize_json(
-                data["DestinationOptions"]
-            )
-        )
-    if data.get("IsolineGeometryFormat") is not None:
-        import capo_geo_routes.types.geometry_format
-
-        out["isoline_geometry_format"] = (
-            capo_geo_routes.types.geometry_format.deserialize_json(
-                data["IsolineGeometryFormat"]
-            )
-        )
-    if data.get("IsolineGranularity") is not None:
-        import capo_geo_routes.types.isoline_granularity_options
-
-        out["isoline_granularity"] = (
-            capo_geo_routes.types.isoline_granularity_options.deserialize_json(
-                data["IsolineGranularity"]
-            )
-        )
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    if data.get("OptimizeIsolineFor") is not None:
-        import capo_geo_routes.types.isoline_optimization_objective
-
-        out["optimize_isoline_for"] = (
-            capo_geo_routes.types.isoline_optimization_objective.deserialize_json(
-                data["OptimizeIsolineFor"]
-            )
-        )
-    if data.get("OptimizeRoutingFor") is not None:
-        import capo_geo_routes.types.routing_objective
-
-        out["optimize_routing_for"] = (
-            capo_geo_routes.types.routing_objective.deserialize_json(
-                data["OptimizeRoutingFor"]
-            )
-        )
-    if data.get("Origin") is not None:
-        import capo_geo_routes.types.position
-
-        out["origin"] = capo_geo_routes.types.position.deserialize_json(data["Origin"])
-    if data.get("OriginOptions") is not None:
-        import capo_geo_routes.types.isoline_origin_options
-
-        out["origin_options"] = (
-            capo_geo_routes.types.isoline_origin_options.deserialize_json(
-                data["OriginOptions"]
-            )
-        )
-    if data.get("Thresholds") is not None:
-        import capo_geo_routes.types.isoline_thresholds
-
-        out["thresholds"] = capo_geo_routes.types.isoline_thresholds.deserialize_json(
-            data["Thresholds"]
-        )
-    else:
-        raise DeserializationError("CalculateIsolinesRequest.thresholds required")
-    if data.get("Traffic") is not None:
-        import capo_geo_routes.types.isoline_traffic_options
-
-        out["traffic"] = capo_geo_routes.types.isoline_traffic_options.deserialize_json(
-            data["Traffic"]
-        )
-    if data.get("TravelMode") is not None:
-        import capo_geo_routes.types.isoline_travel_mode
-
-        out["travel_mode"] = capo_geo_routes.types.isoline_travel_mode.deserialize_json(
-            data["TravelMode"]
-        )
-    if data.get("TravelModeOptions") is not None:
-        import capo_geo_routes.types.isoline_travel_mode_options
-
-        out["travel_mode_options"] = (
-            capo_geo_routes.types.isoline_travel_mode_options.deserialize_json(
-                data["TravelModeOptions"]
             )
         )
     return out

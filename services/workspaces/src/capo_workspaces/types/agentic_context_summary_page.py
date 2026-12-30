@@ -11,17 +11,6 @@ AgenticContextSummaryPage: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgenticContextSummaryPage) -> list:
-    import capo_workspaces.types.agentic_context_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_workspaces.types.agentic_context_summary.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AgenticContextSummaryPage:
     import capo_workspaces.types.agentic_context_summary
 
@@ -36,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> AgenticContextSummaryPage:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticContextSummaryPage) -> list:
-    import capo_workspaces.types.agentic_context_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_workspaces.types.agentic_context_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> AgenticContextSummaryPage:
     import capo_workspaces.types.agentic_context_summary
 

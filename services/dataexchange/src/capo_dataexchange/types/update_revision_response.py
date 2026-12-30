@@ -43,43 +43,6 @@ class UpdateRevisionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRevisionResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "comment" in value:
-        out["Comment"] = value["comment"]
-    if "created_at" in value:
-        import capo_dataexchange.types.timestamp
-
-        out["CreatedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "data_set_id" in value:
-        out["DataSetId"] = value["data_set_id"]
-    out["Finalized"] = value.get("finalized", False)
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "source_id" in value:
-        out["SourceId"] = value["source_id"]
-    if "updated_at" in value:
-        import capo_dataexchange.types.timestamp
-
-        out["UpdatedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "revocation_comment" in value:
-        out["RevocationComment"] = value["revocation_comment"]
-    out["Revoked"] = value.get("revoked", False)
-    if "revoked_at" in value:
-        import capo_dataexchange.types.timestamp
-
-        out["RevokedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-            value["revoked_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateRevisionResponse:
     out: UpdateRevisionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

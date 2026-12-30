@@ -89,63 +89,6 @@ def serialize_aws_json_1_1(value: InitiateAuthRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InitiateAuthRequest:
-    out: InitiateAuthRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AuthFlow") is not None:
-        import capo_cognito_identity_provider.types.auth_flow_type
-
-        out["auth_flow"] = (
-            capo_cognito_identity_provider.types.auth_flow_type.deserialize_aws_json_1_1(
-                data["AuthFlow"]
-            )
-        )
-    else:
-        import typing
-
-        out["auth_flow"] = typing.cast(
-            "capo_cognito_identity_provider.types.auth_flow_type.AuthFlowType", ""
-        )
-    if data.get("AuthParameters") is not None:
-        import capo_cognito_identity_provider.types.auth_parameters_type
-
-        out["auth_parameters"] = (
-            capo_cognito_identity_provider.types.auth_parameters_type.deserialize_aws_json_1_1(
-                data["AuthParameters"]
-            )
-        )
-    if data.get("ClientMetadata") is not None:
-        import capo_cognito_identity_provider.types.client_metadata_type
-
-        out["client_metadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.deserialize_aws_json_1_1(
-                data["ClientMetadata"]
-            )
-        )
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("AnalyticsMetadata") is not None:
-        import capo_cognito_identity_provider.types.analytics_metadata_type
-
-        out["analytics_metadata"] = (
-            capo_cognito_identity_provider.types.analytics_metadata_type.deserialize_aws_json_1_1(
-                data["AnalyticsMetadata"]
-            )
-        )
-    if data.get("UserContextData") is not None:
-        import capo_cognito_identity_provider.types.user_context_data_type
-
-        out["user_context_data"] = (
-            capo_cognito_identity_provider.types.user_context_data_type.deserialize_aws_json_1_1(
-                data["UserContextData"]
-            )
-        )
-    if data.get("Session") is not None:
-        out["session"] = data["Session"]
-    return out
-
-
 def redact_sensitive(value: InitiateAuthRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_parameters" in value:

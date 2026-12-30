@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: RemoveTagsInput) -> dict:
         value["tag_keys"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemoveTagsInput:
-    out: RemoveTagsInput = {}  # type: ignore[typeddict-item]
-    if data.get("pipelineId") is not None:
-        out["pipeline_id"] = data["pipelineId"]
-    else:
-        out["pipeline_id"] = ""
-    if data.get("tagKeys") is not None:
-        import capo_data_pipeline.types.string_list
-
-        out["tag_keys"] = capo_data_pipeline.types.string_list.deserialize_aws_json_1_1(
-            data["tagKeys"]
-        )
-    else:
-        out["tag_keys"] = []
-    return out

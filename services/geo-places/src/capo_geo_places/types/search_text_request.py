@@ -104,61 +104,6 @@ def serialize_json(value: SearchTextRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SearchTextRequest:
-    out: SearchTextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueryText") is not None:
-        out["query_text"] = data["QueryText"]
-    if data.get("QueryId") is not None:
-        out["query_id"] = data["QueryId"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("BiasPosition") is not None:
-        import capo_geo_places.types.position
-
-        out["bias_position"] = capo_geo_places.types.position.deserialize_json(
-            data["BiasPosition"]
-        )
-    if data.get("Filter") is not None:
-        import capo_geo_places.types.search_text_filter
-
-        out["filter"] = capo_geo_places.types.search_text_filter.deserialize_json(
-            data["Filter"]
-        )
-    if data.get("AdditionalFeatures") is not None:
-        import capo_geo_places.types.search_text_additional_feature_list
-
-        out["additional_features"] = (
-            capo_geo_places.types.search_text_additional_feature_list.deserialize_json(
-                data["AdditionalFeatures"]
-            )
-        )
-    if data.get("Language") is not None:
-        out["language"] = data["Language"]
-    if data.get("PoliticalView") is not None:
-        out["political_view"] = data["PoliticalView"]
-    if data.get("IntendedUse") is not None:
-        import capo_geo_places.types.search_text_intended_use
-
-        out["intended_use"] = (
-            capo_geo_places.types.search_text_intended_use.deserialize_json(
-                data["IntendedUse"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("TravelMode") is not None:
-        import capo_geo_places.types.search_text_travel_mode
-
-        out["travel_mode"] = (
-            capo_geo_places.types.search_text_travel_mode.deserialize_json(
-                data["TravelMode"]
-            )
-        )
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    return out
-
-
 def redact_sensitive(value: SearchTextRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_text" in value:

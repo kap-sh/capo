@@ -51,66 +51,6 @@ class GetOauth2CredentialProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOauth2CredentialProviderResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.secret
-
-    out["clientSecretArn"] = capo_bedrock_agentcore_control.types.secret.serialize_json(
-        value["client_secret_arn"]
-    )
-    if "client_secret_json_key" in value:
-        out["clientSecretJsonKey"] = value["client_secret_json_key"]
-    if "client_secret_source" in value:
-        import capo_bedrock_agentcore_control.types.secret_source_type
-
-        out["clientSecretSource"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.serialize_json(
-                value["client_secret_source"]
-            )
-        )
-    out["name"] = value["name"]
-    out["credentialProviderArn"] = value["credential_provider_arn"]
-    import capo_bedrock_agentcore_control.types.credential_provider_vendor_type
-
-    out["credentialProviderVendor"] = (
-        capo_bedrock_agentcore_control.types.credential_provider_vendor_type.serialize_json(
-            value["credential_provider_vendor"]
-        )
-    )
-    if "callback_url" in value:
-        out["callbackUrl"] = value["callback_url"]
-    import capo_bedrock_agentcore_control.types.oauth2_provider_config_output
-
-    out["oauth2ProviderConfigOutput"] = (
-        capo_bedrock_agentcore_control.types.oauth2_provider_config_output.serialize_json(
-            value["oauth2_provider_config_output"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["createdTime"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["created_time"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["lastUpdatedTime"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    )
-    if "status" in value:
-        import capo_bedrock_agentcore_control.types.status
-
-        out["status"] = capo_bedrock_agentcore_control.types.status.serialize_json(
-            value["status"]
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetOauth2CredentialProviderResponse:
     out: GetOauth2CredentialProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("clientSecretArn") is not None:

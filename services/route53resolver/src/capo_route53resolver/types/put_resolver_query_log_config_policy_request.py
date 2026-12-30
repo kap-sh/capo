@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: PutResolverQueryLogConfigPolicyRequest) -> dic
     out["Arn"] = value["arn"]
     out["ResolverQueryLogConfigPolicy"] = value["resolver_query_log_config_policy"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutResolverQueryLogConfigPolicyRequest:
-    out: PutResolverQueryLogConfigPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("ResolverQueryLogConfigPolicy") is not None:
-        out["resolver_query_log_config_policy"] = data["ResolverQueryLogConfigPolicy"]
-    else:
-        out["resolver_query_log_config_policy"] = ""
-    return out

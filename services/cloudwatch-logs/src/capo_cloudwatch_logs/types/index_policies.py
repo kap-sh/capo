@@ -9,15 +9,6 @@ IndexPolicies: TypeAlias = list["capo_cloudwatch_logs.types.index_policy.IndexPo
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IndexPolicies) -> list:
-    import capo_cloudwatch_logs.types.index_policy
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch_logs.types.index_policy.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> IndexPolicies:
     import capo_cloudwatch_logs.types.index_policy
 

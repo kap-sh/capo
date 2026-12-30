@@ -11,19 +11,6 @@ __listOfApplicationSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfApplicationSummary) -> list:
-    import capo_serverlessapplicationrepository.types.application_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_serverlessapplicationrepository.types.application_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> __listOfApplicationSummary:
     import capo_serverlessapplicationrepository.types.application_summary
 

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_opensearch.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_opensearch.types.insight_entity
     import capo_opensearch.types.insight_page_size
@@ -49,33 +47,4 @@ def serialize_json(value: ListInsightsRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> ListInsightsRequest:
-    out: ListInsightsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Entity") is not None:
-        import capo_opensearch.types.insight_entity
-
-        out["entity"] = capo_opensearch.types.insight_entity.deserialize_json(
-            data["Entity"]
-        )
-    else:
-        raise DeserializationError("ListInsightsRequest.entity required")
-    if data.get("TimeRange") is not None:
-        import capo_opensearch.types.insight_time_range
-
-        out["time_range"] = capo_opensearch.types.insight_time_range.deserialize_json(
-            data["TimeRange"]
-        )
-    if data.get("SortOrder") is not None:
-        import capo_opensearch.types.insight_sort_order
-
-        out["sort_order"] = capo_opensearch.types.insight_sort_order.deserialize_json(
-            data["SortOrder"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

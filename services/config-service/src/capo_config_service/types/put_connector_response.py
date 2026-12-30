@@ -14,12 +14,6 @@ class PutConnectorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutConnectorResponse) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutConnectorResponse:
     out: PutConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

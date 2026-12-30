@@ -17,12 +17,3 @@ class GetAgentInsightStoreRequest(TypedDict, closed=True):
 def serialize_json(value: GetAgentInsightStoreRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAgentInsightStoreRequest:
-    out: GetAgentInsightStoreRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentInsightStoreId") is not None:
-        out["agent_insight_store_id"] = data["agentInsightStoreId"]
-    else:
-        out["agent_insight_store_id"] = ""
-    return out

@@ -16,15 +16,6 @@ class S3BucketInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3BucketInfo) -> dict:
-    out: dict = {}
-    if "creation_date" in value:
-        out["creationDate"] = value["creation_date"]
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3BucketInfo:
     out: S3BucketInfo = {}  # type: ignore[typeddict-item]
     if data.get("creationDate") is not None:

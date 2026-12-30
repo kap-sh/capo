@@ -32,18 +32,3 @@ def serialize_json(value: UpdateOperation) -> dict:
             value["properties"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateOperation:
-    out: UpdateOperation = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("excluded") is not None:
-        out["excluded"] = data["excluded"]
-    if data.get("properties") is not None:
-        import capo_mgn.types.construct_properties
-
-        out["properties"] = capo_mgn.types.construct_properties.deserialize_json(
-            data["properties"]
-        )
-    return out

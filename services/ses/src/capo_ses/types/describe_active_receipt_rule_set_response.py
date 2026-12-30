@@ -21,26 +21,6 @@ class DescribeActiveReceiptRuleSetResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeActiveReceiptRuleSetResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "metadata" in value:
-        import capo_ses.types.receipt_rule_set_metadata
-
-        capo_ses.types.receipt_rule_set_metadata.serialize_query(
-            value["metadata"], pairs, f"{key_prefix}Metadata"
-        )
-    if "rules" in value:
-        import capo_ses.types.receipt_rules_list
-
-        capo_ses.types.receipt_rules_list.serialize_query(
-            value["rules"], pairs, f"{key_prefix}Rules"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeActiveReceiptRuleSetResponse:
     out: DescribeActiveReceiptRuleSetResponse = {}  # type: ignore[typeddict-item]
     child_metadata = el.find("Metadata")

@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 import zapros
 from typing_extensions import TypedDict
 
-from capo_iotsitewise._protocol.eventstream import HeaderValue, Message
+from capo_iotsitewise._protocol.eventstream import Message
 from capo_iotsitewise.errors import ServiceError
 
 if TYPE_CHECKING:
@@ -18,12 +18,6 @@ class LimitExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LimitExceededException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> LimitExceededException_:
     out: LimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -60,17 +54,6 @@ class LimitExceededException(ServiceError):
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "LimitExceededException":
         return cls(deserialize_json(data), message, response=response)
-
-
-def serialize_event_json(value: LimitExceededException_) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "limitExceededException",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> LimitExceededException_:

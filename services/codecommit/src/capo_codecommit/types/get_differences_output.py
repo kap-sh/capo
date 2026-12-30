@@ -17,21 +17,6 @@ class GetDifferencesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDifferencesOutput) -> dict:
-    out: dict = {}
-    if "differences" in value:
-        import capo_codecommit.types.difference_list
-
-        out["differences"] = (
-            capo_codecommit.types.difference_list.serialize_aws_json_1_1(
-                value["differences"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDifferencesOutput:
     out: GetDifferencesOutput = {}  # type: ignore[typeddict-item]
     if data.get("differences") is not None:

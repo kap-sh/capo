@@ -30,47 +30,6 @@ class Attachment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Attachment) -> dict:
-    out: dict = {}
-    if "attachment_arn" in value:
-        out["AttachmentArn"] = value["attachment_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "principals" in value:
-        import capo_global_accelerator.types.principals
-
-        out["Principals"] = (
-            capo_global_accelerator.types.principals.serialize_aws_json_1_1(
-                value["principals"]
-            )
-        )
-    if "resources" in value:
-        import capo_global_accelerator.types.resources
-
-        out["Resources"] = (
-            capo_global_accelerator.types.resources.serialize_aws_json_1_1(
-                value["resources"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_global_accelerator.types.timestamp
-
-        out["LastModifiedTime"] = (
-            capo_global_accelerator.types.timestamp.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "created_time" in value:
-        import capo_global_accelerator.types.timestamp
-
-        out["CreatedTime"] = (
-            capo_global_accelerator.types.timestamp.serialize_aws_json_1_1(
-                value["created_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Attachment:
     out: Attachment = {}  # type: ignore[typeddict-item]
     if data.get("AttachmentArn") is not None:

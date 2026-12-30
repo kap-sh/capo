@@ -13,21 +13,6 @@ UnsuccessfulInstanceCreditSpecificationSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: UnsuccessfulInstanceCreditSpecificationSet,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.unsuccessful_instance_credit_specification_item
-
-        capo_ec2.types.unsuccessful_instance_credit_specification_item.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> UnsuccessfulInstanceCreditSpecificationSet:
     import capo_ec2.types.unsuccessful_instance_credit_specification_item
 

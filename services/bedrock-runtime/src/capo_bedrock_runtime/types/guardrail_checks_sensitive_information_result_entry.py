@@ -24,31 +24,6 @@ class GuardrailChecksSensitiveInformationResultEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailChecksSensitiveInformationResultEntry) -> dict:
-    out: dict = {}
-    import capo_bedrock_runtime.types.guardrail_checks_sensitive_information_entity_type
-
-    out["type"] = (
-        capo_bedrock_runtime.types.guardrail_checks_sensitive_information_entity_type.serialize_json(
-            value["type"]
-        )
-    )
-    out["confidenceScore"] = (
-        "NaN"
-        if value["confidence_score"] != value["confidence_score"]
-        else "Infinity"
-        if value["confidence_score"] == float("inf")
-        else "-Infinity"
-        if value["confidence_score"] == float("-inf")
-        else value["confidence_score"]
-    )
-    out["beginOffset"] = value["begin_offset"]
-    out["endOffset"] = value["end_offset"]
-    out["messageIndex"] = value["message_index"]
-    out["contentIndex"] = value["content_index"]
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailChecksSensitiveInformationResultEntry:
     out: GuardrailChecksSensitiveInformationResultEntry = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

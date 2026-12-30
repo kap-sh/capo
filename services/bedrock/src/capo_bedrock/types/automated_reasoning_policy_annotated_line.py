@@ -18,15 +18,6 @@ class AutomatedReasoningPolicyAnnotatedLine(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyAnnotatedLine) -> dict:
-    out: dict = {}
-    if "line_number" in value:
-        out["lineNumber"] = value["line_number"]
-    if "line_text" in value:
-        out["lineText"] = value["line_text"]
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotatedLine:
     out: AutomatedReasoningPolicyAnnotatedLine = {}  # type: ignore[typeddict-item]
     if data.get("lineNumber") is not None:

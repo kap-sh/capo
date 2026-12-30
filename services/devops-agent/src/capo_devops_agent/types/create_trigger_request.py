@@ -44,32 +44,3 @@ def serialize_json(value: CreateTriggerRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateTriggerRequest:
-    out: CreateTriggerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("condition") is not None:
-        import capo_devops_agent.types.trigger_condition
-
-        out["condition"] = capo_devops_agent.types.trigger_condition.deserialize_json(
-            data["condition"]
-        )
-    else:
-        out["condition"] = {"$unknown": {"name": ""}}
-    if data.get("action") is not None:
-        out["action"] = data["action"]
-    else:
-        out["action"] = None
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

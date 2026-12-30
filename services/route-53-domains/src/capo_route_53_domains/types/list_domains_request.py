@@ -52,31 +52,6 @@ def serialize_aws_json_1_1(value: ListDomainsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListDomainsRequest:
-    out: ListDomainsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FilterConditions") is not None:
-        import capo_route_53_domains.types.filter_conditions
-
-        out["filter_conditions"] = (
-            capo_route_53_domains.types.filter_conditions.deserialize_aws_json_1_1(
-                data["FilterConditions"]
-            )
-        )
-    if data.get("SortCondition") is not None:
-        import capo_route_53_domains.types.sort_condition
-
-        out["sort_condition"] = (
-            capo_route_53_domains.types.sort_condition.deserialize_aws_json_1_1(
-                data["SortCondition"]
-            )
-        )
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListDomainsRequest) -> dict:
     out: dict = {}
@@ -100,29 +75,4 @@ def serialize_cbor(value: ListDomainsRequest) -> dict:
         out["Marker"] = value["marker"]
     if "max_items" in value:
         out["MaxItems"] = value["max_items"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListDomainsRequest:
-    out: ListDomainsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FilterConditions") is not None:
-        import capo_route_53_domains.types.filter_conditions
-
-        out["filter_conditions"] = (
-            capo_route_53_domains.types.filter_conditions.deserialize_cbor(
-                data["FilterConditions"]
-            )
-        )
-    if data.get("SortCondition") is not None:
-        import capo_route_53_domains.types.sort_condition
-
-        out["sort_condition"] = (
-            capo_route_53_domains.types.sort_condition.deserialize_cbor(
-                data["SortCondition"]
-            )
-        )
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
     return out

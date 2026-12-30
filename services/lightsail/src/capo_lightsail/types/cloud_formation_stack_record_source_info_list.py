@@ -11,19 +11,6 @@ CloudFormationStackRecordSourceInfoList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudFormationStackRecordSourceInfoList) -> list:
-    import capo_lightsail.types.cloud_formation_stack_record_source_info
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_lightsail.types.cloud_formation_stack_record_source_info.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> CloudFormationStackRecordSourceInfoList:
     import capo_lightsail.types.cloud_formation_stack_record_source_info
 

@@ -17,16 +17,3 @@ class BatchGetSourceEndpointRequest(TypedDict, closed=True):
 def serialize_json(value: BatchGetSourceEndpointRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetSourceEndpointRequest:
-    out: BatchGetSourceEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arns") is not None:
-        import capo_mediaconnect.types.source_endpoint_arn_list
-
-        out["arns"] = capo_mediaconnect.types.source_endpoint_arn_list.deserialize_json(
-            data["Arns"]
-        )
-    else:
-        out["arns"] = []
-    return out

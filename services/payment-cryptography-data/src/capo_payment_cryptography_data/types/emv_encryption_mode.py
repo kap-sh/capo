@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.paymentcryptographydata#EmvEncryptionMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 EmvEncryptionMode: TypeAlias = Literal[
     "ECB",
@@ -11,7 +11,3 @@ EmvEncryptionMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: EmvEncryptionMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> EmvEncryptionMode:
-    return cast(EmvEncryptionMode, data)

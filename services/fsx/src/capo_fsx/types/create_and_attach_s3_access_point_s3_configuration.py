@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: CreateAndAttachS3AccessPointS3Configuration) -
     if "policy" in value:
         out["Policy"] = value["policy"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateAndAttachS3AccessPointS3Configuration:
-    out: CreateAndAttachS3AccessPointS3Configuration = {}  # type: ignore[typeddict-item]
-    if data.get("VpcConfiguration") is not None:
-        import capo_fsx.types.s3_access_point_vpc_configuration
-
-        out["vpc_configuration"] = (
-            capo_fsx.types.s3_access_point_vpc_configuration.deserialize_aws_json_1_1(
-                data["VpcConfiguration"]
-            )
-        )
-    if data.get("Policy") is not None:
-        out["policy"] = data["Policy"]
-    return out

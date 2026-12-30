@@ -21,10 +21,3 @@ def serialize_json(value: RoutingCriteriaInputStepExpiry) -> dict:
     if "duration_in_seconds" in value:
         out["DurationInSeconds"] = value["duration_in_seconds"]
     return out
-
-
-def deserialize_json(data: dict) -> RoutingCriteriaInputStepExpiry:
-    out: RoutingCriteriaInputStepExpiry = {}  # type: ignore[typeddict-item]
-    if data.get("DurationInSeconds") is not None:
-        out["duration_in_seconds"] = data["DurationInSeconds"]
-    return out

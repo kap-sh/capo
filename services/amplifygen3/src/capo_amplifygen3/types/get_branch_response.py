@@ -38,36 +38,6 @@ class GetBranchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBranchResponse) -> dict:
-    out: dict = {}
-    out["AppName"] = value["app_name"]
-    out["EnvironmentName"] = value["environment_name"]
-    out["BranchName"] = value["branch_name"]
-    out["BranchArn"] = value["branch_arn"]
-    if "git_branch_name" in value:
-        out["GitBranchName"] = value["git_branch_name"]
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "backend" in value:
-        import capo_amplifygen3.types.branch_backend
-
-        out["Backend"] = capo_amplifygen3.types.branch_backend.serialize_json(
-            value["backend"]
-        )
-    if "source_branch" in value:
-        import capo_amplifygen3.types.restore_source_branch
-
-        out["SourceBranch"] = (
-            capo_amplifygen3.types.restore_source_branch.serialize_json(
-                value["source_branch"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetBranchResponse:
     out: GetBranchResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:

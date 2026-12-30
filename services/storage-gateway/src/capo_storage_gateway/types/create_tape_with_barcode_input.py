@@ -55,34 +55,3 @@ def serialize_aws_json_1_1(value: CreateTapeWithBarcodeInput) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateTapeWithBarcodeInput:
-    out: CreateTapeWithBarcodeInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("TapeSizeInBytes") is not None:
-        out["tape_size_in_bytes"] = data["TapeSizeInBytes"]
-    else:
-        out["tape_size_in_bytes"] = 0
-    if data.get("TapeBarcode") is not None:
-        out["tape_barcode"] = data["TapeBarcode"]
-    else:
-        out["tape_barcode"] = ""
-    if data.get("KMSEncrypted") is not None:
-        out["kms_encrypted"] = data["KMSEncrypted"]
-    if data.get("KMSKey") is not None:
-        out["kms_key"] = data["KMSKey"]
-    if data.get("PoolId") is not None:
-        out["pool_id"] = data["PoolId"]
-    if data.get("Worm") is not None:
-        out["worm"] = data["Worm"]
-    if data.get("Tags") is not None:
-        import capo_storage_gateway.types.tags
-
-        out["tags"] = capo_storage_gateway.types.tags.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

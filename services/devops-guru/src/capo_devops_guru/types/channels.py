@@ -11,15 +11,6 @@ Channels: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Channels) -> list:
-    import capo_devops_guru.types.notification_channel
-
-    out: list = []
-    for item in value:
-        out.append(capo_devops_guru.types.notification_channel.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Channels:
     import capo_devops_guru.types.notification_channel
 

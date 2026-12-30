@@ -41,41 +41,6 @@ class VpcEndpointDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VpcEndpointDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "subnet_ids" in value:
-        import capo_opensearchserverless.types.subnet_ids
-
-        out["subnetIds"] = (
-            capo_opensearchserverless.types.subnet_ids.serialize_aws_json_1_0(
-                value["subnet_ids"]
-            )
-        )
-    if "security_group_ids" in value:
-        import capo_opensearchserverless.types.security_group_ids
-
-        out["securityGroupIds"] = (
-            capo_opensearchserverless.types.security_group_ids.serialize_aws_json_1_0(
-                value["security_group_ids"]
-            )
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "created_date" in value:
-        out["createdDate"] = value["created_date"]
-    if "failure_code" in value:
-        out["failureCode"] = value["failure_code"]
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VpcEndpointDetail:
     out: VpcEndpointDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -18,14 +18,6 @@ class DecodeAuthorizationMessageResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DecodeAuthorizationMessageResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "decoded_message" in value:
-        pairs.append((f"{key_prefix}DecodedMessage", str(value["decoded_message"])))
-
-
 def deserialize_query(el: Element) -> DecodeAuthorizationMessageResponse:
     out: DecodeAuthorizationMessageResponse = {}  # type: ignore[typeddict-item]
     child_decoded_message = el.find("DecodedMessage")

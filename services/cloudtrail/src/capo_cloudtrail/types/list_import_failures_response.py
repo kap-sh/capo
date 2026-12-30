@@ -17,21 +17,6 @@ class ListImportFailuresResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListImportFailuresResponse) -> dict:
-    out: dict = {}
-    if "failures" in value:
-        import capo_cloudtrail.types.import_failure_list
-
-        out["Failures"] = (
-            capo_cloudtrail.types.import_failure_list.serialize_aws_json_1_1(
-                value["failures"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListImportFailuresResponse:
     out: ListImportFailuresResponse = {}  # type: ignore[typeddict-item]
     if data.get("Failures") is not None:

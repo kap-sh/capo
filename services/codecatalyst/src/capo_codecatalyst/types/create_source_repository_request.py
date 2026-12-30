@@ -29,22 +29,3 @@ def serialize_json(value: CreateSourceRepositoryRequest) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateSourceRepositoryRequest:
-    out: CreateSourceRepositoryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("spaceName") is not None:
-        out["space_name"] = data["spaceName"]
-    else:
-        out["space_name"] = ""
-    if data.get("projectName") is not None:
-        out["project_name"] = data["projectName"]
-    else:
-        out["project_name"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

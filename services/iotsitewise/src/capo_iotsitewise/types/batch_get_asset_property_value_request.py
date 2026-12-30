@@ -29,20 +29,3 @@ def serialize_json(value: BatchGetAssetPropertyValueRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetAssetPropertyValueRequest:
-    out: BatchGetAssetPropertyValueRequest = {}  # type: ignore[typeddict-item]
-    if data.get("entries") is not None:
-        import capo_iotsitewise.types.batch_get_asset_property_value_entries
-
-        out["entries"] = (
-            capo_iotsitewise.types.batch_get_asset_property_value_entries.deserialize_json(
-                data["entries"]
-            )
-        )
-    else:
-        out["entries"] = []
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

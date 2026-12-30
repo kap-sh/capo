@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import TypedDict
 
 from capo_s3_control._protocol.xml import Element, SubElement
-from capo_s3_control.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3_control.types.account_id
@@ -34,26 +33,3 @@ def serialize_xml(
     capo_s3_control.types.replication_configuration.serialize_xml(
         value["replication_configuration"], el, "ReplicationConfiguration"
     )
-
-
-def deserialize_xml(el: Element) -> PutBucketReplicationRequest:
-    out: PutBucketReplicationRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_replication_configuration = el.find("ReplicationConfiguration")
-    if child_replication_configuration is not None:
-        import capo_s3_control.types.replication_configuration
-
-        out["replication_configuration"] = (
-            capo_s3_control.types.replication_configuration.deserialize_xml(
-                child_replication_configuration
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutBucketReplicationRequest.replication_configuration required"
-        )
-    return out

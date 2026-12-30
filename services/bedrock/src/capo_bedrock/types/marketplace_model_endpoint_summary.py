@@ -29,25 +29,6 @@ class MarketplaceModelEndpointSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MarketplaceModelEndpointSummary) -> dict:
-    out: dict = {}
-    out["endpointArn"] = value["endpoint_arn"]
-    out["modelSourceIdentifier"] = value["model_source_identifier"]
-    if "status" in value:
-        import capo_bedrock.types.status
-
-        out["status"] = capo_bedrock.types.status.serialize_json(value["status"])
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    import capo_bedrock.types.timestamp
-
-    out["createdAt"] = capo_bedrock.types.timestamp.serialize_json(value["created_at"])
-    import capo_bedrock.types.timestamp
-
-    out["updatedAt"] = capo_bedrock.types.timestamp.serialize_json(value["updated_at"])
-    return out
-
-
 def deserialize_json(data: dict) -> MarketplaceModelEndpointSummary:
     out: MarketplaceModelEndpointSummary = {}  # type: ignore[typeddict-item]
     if data.get("endpointArn") is not None:

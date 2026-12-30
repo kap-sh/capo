@@ -21,19 +21,6 @@ class UpdateGatewayCapabilityConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGatewayCapabilityConfigurationResponse) -> dict:
-    out: dict = {}
-    out["capabilityNamespace"] = value["capability_namespace"]
-    import capo_iotsitewise.types.capability_sync_status
-
-    out["capabilitySyncStatus"] = (
-        capo_iotsitewise.types.capability_sync_status.serialize_json(
-            value["capability_sync_status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateGatewayCapabilityConfigurationResponse:
     out: UpdateGatewayCapabilityConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("capabilityNamespace") is not None:

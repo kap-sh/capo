@@ -21,11 +21,6 @@ def serialize_json(value: MedicalScribeBinaryAudioEvent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MedicalScribeBinaryAudioEvent:
-    out: MedicalScribeBinaryAudioEvent = {}  # type: ignore[typeddict-item]
-    return out
-
-
 def serialize_event_json(value: MedicalScribeBinaryAudioEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
@@ -35,11 +30,3 @@ def serialize_event_json(value: MedicalScribeBinaryAudioEvent) -> bytes:
     payload = b""
     payload = value["audio_chunk"]
     return Message(headers=headers, payload=payload).encode()
-
-
-def deserialize_event_json(message: Message) -> MedicalScribeBinaryAudioEvent:
-    headers = message.headers  # noqa: F841
-    payload = message.payload  # noqa: F841
-    out: MedicalScribeBinaryAudioEvent = {}  # type: ignore[typeddict-item]
-    out["audio_chunk"] = payload
-    return out

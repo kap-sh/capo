@@ -16,19 +16,6 @@ class DescribePhoneNumberResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePhoneNumberResponse) -> dict:
-    out: dict = {}
-    if "claimed_phone_number_summary" in value:
-        import capo_connect.types.claimed_phone_number_summary
-
-        out["ClaimedPhoneNumberSummary"] = (
-            capo_connect.types.claimed_phone_number_summary.serialize_json(
-                value["claimed_phone_number_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribePhoneNumberResponse:
     out: DescribePhoneNumberResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClaimedPhoneNumberSummary") is not None:

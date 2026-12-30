@@ -58,36 +58,3 @@ def serialize_json(value: PutConfigurationSetSuppressionOptionsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutConfigurationSetSuppressionOptionsRequest:
-    out: PutConfigurationSetSuppressionOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    if data.get("SuppressionScope") is not None:
-        import capo_sesv2.types.suppression_list_scope
-
-        out["suppression_scope"] = (
-            capo_sesv2.types.suppression_list_scope.deserialize_json(
-                data["SuppressionScope"]
-            )
-        )
-    if data.get("SuppressedReasons") is not None:
-        import capo_sesv2.types.suppression_list_reasons
-
-        out["suppressed_reasons"] = (
-            capo_sesv2.types.suppression_list_reasons.deserialize_json(
-                data["SuppressedReasons"]
-            )
-        )
-    if data.get("ValidationOptions") is not None:
-        import capo_sesv2.types.suppression_validation_options
-
-        out["validation_options"] = (
-            capo_sesv2.types.suppression_validation_options.deserialize_json(
-                data["ValidationOptions"]
-            )
-        )
-    return out

@@ -25,14 +25,3 @@ def serialize_json(value: UpdateLibraryItemMetadataInput) -> dict:
     if "is_verified" in value:
         out["isVerified"] = value["is_verified"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateLibraryItemMetadataInput:
-    out: UpdateLibraryItemMetadataInput = {}  # type: ignore[typeddict-item]
-    if data.get("libraryItemId") is not None:
-        out["library_item_id"] = data["libraryItemId"]
-    else:
-        out["library_item_id"] = ""
-    if data.get("isVerified") is not None:
-        out["is_verified"] = data["isVerified"]
-    return out

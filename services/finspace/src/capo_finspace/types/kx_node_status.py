@@ -9,9 +9,5 @@ KxNodeStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxNodeStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> KxNodeStatus:
     return cast(KxNodeStatus, data)

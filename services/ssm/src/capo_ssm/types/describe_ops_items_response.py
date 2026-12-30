@@ -19,21 +19,6 @@ class DescribeOpsItemsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeOpsItemsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "ops_item_summaries" in value:
-        import capo_ssm.types.ops_item_summaries
-
-        out["OpsItemSummaries"] = (
-            capo_ssm.types.ops_item_summaries.serialize_aws_json_1_1(
-                value["ops_item_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeOpsItemsResponse:
     out: DescribeOpsItemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

@@ -17,19 +17,6 @@ class ListVaultsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVaultsOutput) -> dict:
-    out: dict = {}
-    if "vault_list" in value:
-        import capo_glacier.types.vault_list
-
-        out["VaultList"] = capo_glacier.types.vault_list.serialize_json(
-            value["vault_list"]
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListVaultsOutput:
     out: ListVaultsOutput = {}  # type: ignore[typeddict-item]
     if data.get("VaultList") is not None:

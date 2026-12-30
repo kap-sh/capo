@@ -20,12 +20,3 @@ class GetTableMigrationRequest(TypedDict, closed=True):
 def serialize_json(value: GetTableMigrationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTableMigrationRequest:
-    out: GetTableMigrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("migrationId") is not None:
-        out["migration_id"] = data["migrationId"]
-    if data.get("tableARN") is not None:
-        out["table_arn"] = data["tableARN"]
-    return out

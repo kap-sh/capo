@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.next_token
     import capo_cloudformation.types.stack_status_filter
@@ -33,20 +31,3 @@ def serialize_query(
         capo_cloudformation.types.stack_status_filter.serialize_query(
             value["stack_status_filter"], pairs, f"{key_prefix}StackStatusFilter"
         )
-
-
-def deserialize_query(el: Element) -> ListStacksInput:
-    out: ListStacksInput = {}  # type: ignore[typeddict-item]
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_stack_status_filter = el.find("StackStatusFilter")
-    if child_stack_status_filter is not None:
-        import capo_cloudformation.types.stack_status_filter
-
-        out["stack_status_filter"] = (
-            capo_cloudformation.types.stack_status_filter.deserialize_query(
-                child_stack_status_filter
-            )
-        )
-    return out

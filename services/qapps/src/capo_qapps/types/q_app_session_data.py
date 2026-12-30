@@ -26,25 +26,6 @@ class QAppSessionData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QAppSessionData) -> dict:
-    out: dict = {}
-    out["cardId"] = value["card_id"]
-    if "value" in value:
-        out["value"] = value["value"]
-    import capo_qapps.types.user
-
-    out["user"] = capo_qapps.types.user.serialize_json(value["user"])
-    if "submission_id" in value:
-        out["submissionId"] = value["submission_id"]
-    if "timestamp" in value:
-        import capo_qapps.types.q_apps_timestamp
-
-        out["timestamp"] = capo_qapps.types.q_apps_timestamp.serialize_json(
-            value["timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QAppSessionData:
     out: QAppSessionData = {}  # type: ignore[typeddict-item]
     if data.get("cardId") is not None:

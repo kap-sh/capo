@@ -25,29 +25,6 @@ class LaunchPathSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LaunchPathSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "constraint_summaries" in value:
-        import capo_service_catalog.types.constraint_summaries
-
-        out["ConstraintSummaries"] = (
-            capo_service_catalog.types.constraint_summaries.serialize_aws_json_1_1(
-                value["constraint_summaries"]
-            )
-        )
-    if "tags" in value:
-        import capo_service_catalog.types.tags
-
-        out["Tags"] = capo_service_catalog.types.tags.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LaunchPathSummary:
     out: LaunchPathSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -72,27 +49,6 @@ def deserialize_aws_json_1_1(data: dict) -> LaunchPathSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LaunchPathSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "constraint_summaries" in value:
-        import capo_service_catalog.types.constraint_summaries
-
-        out["ConstraintSummaries"] = (
-            capo_service_catalog.types.constraint_summaries.serialize_cbor(
-                value["constraint_summaries"]
-            )
-        )
-    if "tags" in value:
-        import capo_service_catalog.types.tags
-
-        out["Tags"] = capo_service_catalog.types.tags.serialize_cbor(value["tags"])
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> LaunchPathSummary:
     out: LaunchPathSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

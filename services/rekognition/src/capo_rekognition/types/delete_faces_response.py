@@ -19,27 +19,6 @@ class DeleteFacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFacesResponse) -> dict:
-    out: dict = {}
-    if "deleted_faces" in value:
-        import capo_rekognition.types.face_id_list
-
-        out["DeletedFaces"] = (
-            capo_rekognition.types.face_id_list.serialize_aws_json_1_1(
-                value["deleted_faces"]
-            )
-        )
-    if "unsuccessful_face_deletions" in value:
-        import capo_rekognition.types.unsuccessful_face_deletions_list
-
-        out["UnsuccessfulFaceDeletions"] = (
-            capo_rekognition.types.unsuccessful_face_deletions_list.serialize_aws_json_1_1(
-                value["unsuccessful_face_deletions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteFacesResponse:
     out: DeleteFacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeletedFaces") is not None:

@@ -28,14 +28,3 @@ def serialize_json(value: WorkloadIdentityConfigRequest) -> dict:
     if "provider_arn" in value:
         out["providerArn"] = value["provider_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> WorkloadIdentityConfigRequest:
-    out: WorkloadIdentityConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    if data.get("templateArn") is not None:
-        out["template_arn"] = data["templateArn"]
-    if data.get("providerArn") is not None:
-        out["provider_arn"] = data["providerArn"]
-    return out

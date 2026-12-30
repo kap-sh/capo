@@ -18,16 +18,3 @@ def serialize_cbor(value: ResourceActivitiesFilterList) -> list:
     for item in value:
         out.append(capo_assurance.types.resource_activities_filter.serialize_cbor(item))
     return out
-
-
-def deserialize_cbor(data: list) -> ResourceActivitiesFilterList:
-    import capo_assurance.types.resource_activities_filter
-
-    out: ResourceActivitiesFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_assurance.types.resource_activities_filter.deserialize_cbor(item)
-        )
-    return out

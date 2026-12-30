@@ -31,37 +31,6 @@ class GetApplicationComponentDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApplicationComponentDetailsResponse) -> dict:
-    out: dict = {}
-    if "application_component_detail" in value:
-        import capo_migrationhubstrategy.types.application_component_detail
-
-        out["applicationComponentDetail"] = (
-            capo_migrationhubstrategy.types.application_component_detail.serialize_json(
-                value["application_component_detail"]
-            )
-        )
-    if "associated_applications" in value:
-        import capo_migrationhubstrategy.types.associated_applications
-
-        out["associatedApplications"] = (
-            capo_migrationhubstrategy.types.associated_applications.serialize_json(
-                value["associated_applications"]
-            )
-        )
-    if "more_application_resource" in value:
-        out["moreApplicationResource"] = value["more_application_resource"]
-    if "associated_server_ids" in value:
-        import capo_migrationhubstrategy.types.associated_server_i_ds
-
-        out["associatedServerIds"] = (
-            capo_migrationhubstrategy.types.associated_server_i_ds.serialize_json(
-                value["associated_server_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetApplicationComponentDetailsResponse:
     out: GetApplicationComponentDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationComponentDetail") is not None:

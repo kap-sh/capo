@@ -11,17 +11,6 @@ EvaluationReviewRequestCommentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationReviewRequestCommentList) -> list:
-    import capo_connect.types.evaluation_review_request_comment
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_connect.types.evaluation_review_request_comment.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> EvaluationReviewRequestCommentList:
     import capo_connect.types.evaluation_review_request_comment
 

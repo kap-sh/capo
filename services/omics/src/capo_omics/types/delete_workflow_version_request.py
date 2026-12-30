@@ -20,16 +20,3 @@ class DeleteWorkflowVersionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteWorkflowVersionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteWorkflowVersionRequest:
-    out: DeleteWorkflowVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workflowId") is not None:
-        out["workflow_id"] = data["workflowId"]
-    else:
-        out["workflow_id"] = ""
-    if data.get("versionName") is not None:
-        out["version_name"] = data["versionName"]
-    else:
-        out["version_name"] = ""
-    return out

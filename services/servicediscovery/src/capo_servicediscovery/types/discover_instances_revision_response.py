@@ -14,13 +14,6 @@ class DiscoverInstancesRevisionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiscoverInstancesRevisionResponse) -> dict:
-    out: dict = {}
-    if "instances_revision" in value:
-        out["InstancesRevision"] = value["instances_revision"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DiscoverInstancesRevisionResponse:
     out: DiscoverInstancesRevisionResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstancesRevision") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> DiscoverInstancesRevisionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DiscoverInstancesRevisionResponse) -> dict:
-    out: dict = {}
-    if "instances_revision" in value:
-        out["InstancesRevision"] = value["instances_revision"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DiscoverInstancesRevisionResponse:
     out: DiscoverInstancesRevisionResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstancesRevision") is not None:

@@ -59,34 +59,3 @@ def serialize_json(value: StartCodeInterpreterSessionRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartCodeInterpreterSessionRequest:
-    out: StartCodeInterpreterSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("codeInterpreterIdentifier") is not None:
-        out["code_interpreter_identifier"] = data["codeInterpreterIdentifier"]
-    else:
-        out["code_interpreter_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("sessionTimeoutSeconds") is not None:
-        out["session_timeout_seconds"] = data["sessionTimeoutSeconds"]
-    if data.get("certificates") is not None:
-        import capo_bedrock_agentcore.types.certificates
-
-        out["certificates"] = (
-            capo_bedrock_agentcore.types.certificates.deserialize_json(
-                data["certificates"]
-            )
-        )
-    if data.get("filesystemConfigurations") is not None:
-        import capo_bedrock_agentcore.types.tools_file_system_configurations
-
-        out["filesystem_configurations"] = (
-            capo_bedrock_agentcore.types.tools_file_system_configurations.deserialize_json(
-                data["filesystemConfigurations"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -16,13 +16,6 @@ class RegisteredServiceNowDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredServiceNowDetails) -> dict:
-    out: dict = {}
-    if "instance_url" in value:
-        out["instanceUrl"] = value["instance_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisteredServiceNowDetails:
     out: RegisteredServiceNowDetails = {}  # type: ignore[typeddict-item]
     if data.get("instanceUrl") is not None:

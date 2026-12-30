@@ -23,25 +23,6 @@ class TemplateVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateVersionsResponse) -> dict:
-    out: dict = {}
-    if "item" in value:
-        import capo_pinpoint.types.list_of_template_version_response
-
-        out["Item"] = (
-            capo_pinpoint.types.list_of_template_version_response.serialize_json(
-                value["item"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "request_id" in value:
-        out["RequestID"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> TemplateVersionsResponse:
     out: TemplateVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Item") is not None:

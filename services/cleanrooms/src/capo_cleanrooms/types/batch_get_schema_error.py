@@ -18,14 +18,6 @@ class BatchGetSchemaError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetSchemaError) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["code"] = value["code"]
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetSchemaError:
     out: BatchGetSchemaError = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

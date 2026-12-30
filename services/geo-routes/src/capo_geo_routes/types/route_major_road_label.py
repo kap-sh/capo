@@ -17,23 +17,6 @@ class RouteMajorRoadLabel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMajorRoadLabel) -> dict:
-    out: dict = {}
-    if "road_name" in value:
-        import capo_geo_routes.types.localized_string
-
-        out["RoadName"] = capo_geo_routes.types.localized_string.serialize_json(
-            value["road_name"]
-        )
-    if "route_number" in value:
-        import capo_geo_routes.types.route_number
-
-        out["RouteNumber"] = capo_geo_routes.types.route_number.serialize_json(
-            value["route_number"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteMajorRoadLabel:
     out: RouteMajorRoadLabel = {}  # type: ignore[typeddict-item]
     if data.get("RoadName") is not None:

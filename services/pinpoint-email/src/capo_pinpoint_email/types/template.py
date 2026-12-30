@@ -24,12 +24,3 @@ def serialize_json(value: Template) -> dict:
     if "template_data" in value:
         out["TemplateData"] = value["template_data"]
     return out
-
-
-def deserialize_json(data: dict) -> Template:
-    out: Template = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateArn") is not None:
-        out["template_arn"] = data["TemplateArn"]
-    if data.get("TemplateData") is not None:
-        out["template_data"] = data["TemplateData"]
-    return out

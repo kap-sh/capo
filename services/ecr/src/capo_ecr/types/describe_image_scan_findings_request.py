@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ecr.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ecr.types.image_identifier
     import capo_ecr.types.max_results
@@ -41,27 +39,4 @@ def serialize_aws_json_1_1(value: DescribeImageScanFindingsRequest) -> dict:
         out["nextToken"] = value["next_token"]
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeImageScanFindingsRequest:
-    out: DescribeImageScanFindingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("imageId") is not None:
-        import capo_ecr.types.image_identifier
-
-        out["image_id"] = capo_ecr.types.image_identifier.deserialize_aws_json_1_1(
-            data["imageId"]
-        )
-    else:
-        raise DeserializationError("DescribeImageScanFindingsRequest.image_id required")
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
     return out

@@ -19,14 +19,6 @@ class NewUserAgentDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NewUserAgentDetail) -> dict:
-    out: dict = {}
-    if "user_agent" in value:
-        out["UserAgent"] = value["user_agent"]
-    out["IsNewForEntireAccount"] = value.get("is_new_for_entire_account", False)
-    return out
-
-
 def deserialize_json(data: dict) -> NewUserAgentDetail:
     out: NewUserAgentDetail = {}  # type: ignore[typeddict-item]
     if data.get("UserAgent") is not None:

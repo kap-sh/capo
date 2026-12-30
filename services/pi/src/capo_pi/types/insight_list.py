@@ -9,15 +9,6 @@ InsightList: TypeAlias = list["capo_pi.types.insight.Insight"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InsightList) -> list:
-    import capo_pi.types.insight
-
-    out: list = []
-    for item in value:
-        out.append(capo_pi.types.insight.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> InsightList:
     import capo_pi.types.insight
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> InsightList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InsightList) -> list:
-    import capo_pi.types.insight
-
-    out: list = []
-    for item in value:
-        out.append(capo_pi.types.insight.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> InsightList:
     import capo_pi.types.insight
 

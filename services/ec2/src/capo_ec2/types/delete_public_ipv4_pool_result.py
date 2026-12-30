@@ -16,16 +16,6 @@ class DeletePublicIpv4PoolResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeletePublicIpv4PoolResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "return_value" in value:
-        pairs.append(
-            (f"{key_prefix}ReturnValue", "true" if value["return_value"] else "false")
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeletePublicIpv4PoolResult:
     out: DeletePublicIpv4PoolResult = {}  # type: ignore[typeddict-item]
     child_return_value = el.find("returnValue")

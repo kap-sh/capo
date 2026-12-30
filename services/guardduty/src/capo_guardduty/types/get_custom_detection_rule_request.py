@@ -17,12 +17,3 @@ class GetCustomDetectionRuleRequest(TypedDict, closed=True):
 def serialize_json(value: GetCustomDetectionRuleRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCustomDetectionRuleRequest:
-    out: GetCustomDetectionRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuleId") is not None:
-        out["rule_id"] = data["RuleId"]
-    else:
-        out["rule_id"] = ""
-    return out

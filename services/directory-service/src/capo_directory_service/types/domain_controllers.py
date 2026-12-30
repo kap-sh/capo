@@ -11,17 +11,6 @@ DomainControllers: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainControllers) -> list:
-    import capo_directory_service.types.domain_controller
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_directory_service.types.domain_controller.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DomainControllers:
     import capo_directory_service.types.domain_controller
 
@@ -38,15 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> DomainControllers:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DomainControllers) -> list:
-    import capo_directory_service.types.domain_controller
-
-    out: list = []
-    for item in value:
-        out.append(capo_directory_service.types.domain_controller.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> DomainControllers:
     import capo_directory_service.types.domain_controller
 

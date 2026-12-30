@@ -19,20 +19,6 @@ class ListAppInputSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAppInputSourcesResponse) -> dict:
-    out: dict = {}
-    import capo_resiliencehub.types.app_input_source_list
-
-    out["appInputSources"] = (
-        capo_resiliencehub.types.app_input_source_list.serialize_json(
-            value["app_input_sources"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAppInputSourcesResponse:
     out: ListAppInputSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("appInputSources") is not None:

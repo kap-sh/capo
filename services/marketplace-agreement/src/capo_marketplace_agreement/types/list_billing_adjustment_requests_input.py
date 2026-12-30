@@ -79,45 +79,6 @@ def serialize_aws_json_1_0(value: ListBillingAdjustmentRequestsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListBillingAdjustmentRequestsInput:
-    out: ListBillingAdjustmentRequestsInput = {}  # type: ignore[typeddict-item]
-    if data.get("agreementId") is not None:
-        out["agreement_id"] = data["agreementId"]
-    if data.get("status") is not None:
-        import capo_marketplace_agreement.types.billing_adjustment_status
-
-        out["status"] = (
-            capo_marketplace_agreement.types.billing_adjustment_status.deserialize_aws_json_1_0(
-                data["status"]
-            )
-        )
-    if data.get("createdAfter") is not None:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["created_after"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
-                data["createdAfter"]
-            )
-        )
-    if data.get("createdBefore") is not None:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["created_before"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
-                data["createdBefore"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("catalog") is not None:
-        out["catalog"] = data["catalog"]
-    if data.get("agreementType") is not None:
-        out["agreement_type"] = data["agreementType"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListBillingAdjustmentRequestsInput) -> dict:
     out: dict = {}
@@ -153,43 +114,4 @@ def serialize_cbor(value: ListBillingAdjustmentRequestsInput) -> dict:
         out["agreementType"] = value["agreement_type"]
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListBillingAdjustmentRequestsInput:
-    out: ListBillingAdjustmentRequestsInput = {}  # type: ignore[typeddict-item]
-    if data.get("agreementId") is not None:
-        out["agreement_id"] = data["agreementId"]
-    if data.get("status") is not None:
-        import capo_marketplace_agreement.types.billing_adjustment_status
-
-        out["status"] = (
-            capo_marketplace_agreement.types.billing_adjustment_status.deserialize_cbor(
-                data["status"]
-            )
-        )
-    if data.get("createdAfter") is not None:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["created_after"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_cbor(
-                data["createdAfter"]
-            )
-        )
-    if data.get("createdBefore") is not None:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["created_before"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_cbor(
-                data["createdBefore"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("catalog") is not None:
-        out["catalog"] = data["catalog"]
-    if data.get("agreementType") is not None:
-        out["agreement_type"] = data["agreementType"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

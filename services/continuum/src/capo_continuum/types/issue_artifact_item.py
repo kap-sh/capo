@@ -31,31 +31,6 @@ class IssueArtifactItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IssueArtifactItem) -> dict:
-    out: dict = {}
-    out["artifactId"] = value["artifact_id"]
-    import capo_continuum.types.issue_artifact_type
-
-    out["artifactType"] = capo_continuum.types.issue_artifact_type.serialize_json(
-        value["artifact_type"]
-    )
-    out["mediaType"] = value["media_type"]
-    import capo_continuum.types.issue_artifact_producer_summary
-
-    out["producer"] = (
-        capo_continuum.types.issue_artifact_producer_summary.serialize_json(
-            value["producer"]
-        )
-    )
-    out["contentSizeBytes"] = value["content_size_bytes"]
-    import capo_continuum._protocol.serialize
-
-    out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> IssueArtifactItem:
     out: IssueArtifactItem = {}  # type: ignore[typeddict-item]
     if data.get("artifactId") is not None:

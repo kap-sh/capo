@@ -11,17 +11,6 @@ SocketAddresses: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SocketAddresses) -> list:
-    import capo_global_accelerator.types.socket_address
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_global_accelerator.types.socket_address.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SocketAddresses:
     import capo_global_accelerator.types.socket_address
 

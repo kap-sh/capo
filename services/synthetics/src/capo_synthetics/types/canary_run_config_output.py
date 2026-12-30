@@ -29,19 +29,6 @@ class CanaryRunConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CanaryRunConfigOutput) -> dict:
-    out: dict = {}
-    if "timeout_in_seconds" in value:
-        out["TimeoutInSeconds"] = value["timeout_in_seconds"]
-    if "memory_in_mb" in value:
-        out["MemoryInMB"] = value["memory_in_mb"]
-    if "active_tracing" in value:
-        out["ActiveTracing"] = value["active_tracing"]
-    if "ephemeral_storage" in value:
-        out["EphemeralStorage"] = value["ephemeral_storage"]
-    return out
-
-
 def deserialize_json(data: dict) -> CanaryRunConfigOutput:
     out: CanaryRunConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("TimeoutInSeconds") is not None:

@@ -36,18 +36,3 @@ def serialize_json(value: UpdateAttributeGroupRequest) -> dict:
     if "attributes" in value:
         out["attributes"] = value["attributes"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAttributeGroupRequest:
-    out: UpdateAttributeGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("attributeGroup") is not None:
-        out["attribute_group"] = data["attributeGroup"]
-    else:
-        out["attribute_group"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("attributes") is not None:
-        out["attributes"] = data["attributes"]
-    return out

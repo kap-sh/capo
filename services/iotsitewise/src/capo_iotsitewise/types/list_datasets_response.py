@@ -20,20 +20,6 @@ class ListDatasetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDatasetsResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.dataset_summaries
-
-    out["datasetSummaries"] = capo_iotsitewise.types.dataset_summaries.serialize_json(
-        value["dataset_summaries"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "workspace_name" in value:
-        out["workspaceName"] = value["workspace_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDatasetsResponse:
     out: ListDatasetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetSummaries") is not None:

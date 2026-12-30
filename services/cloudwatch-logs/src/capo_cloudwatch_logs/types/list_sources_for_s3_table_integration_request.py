@@ -29,16 +29,3 @@ def serialize_aws_json_1_1(value: ListSourcesForS3TableIntegrationRequest) -> di
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListSourcesForS3TableIntegrationRequest:
-    out: ListSourcesForS3TableIntegrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("integrationArn") is not None:
-        out["integration_arn"] = data["integrationArn"]
-    else:
-        out["integration_arn"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

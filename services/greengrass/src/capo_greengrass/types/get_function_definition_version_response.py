@@ -27,29 +27,6 @@ class GetFunctionDefinitionVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFunctionDefinitionVersionResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "creation_timestamp" in value:
-        out["CreationTimestamp"] = value["creation_timestamp"]
-    if "definition" in value:
-        import capo_greengrass.types.function_definition_version
-
-        out["Definition"] = (
-            capo_greengrass.types.function_definition_version.serialize_json(
-                value["definition"]
-            )
-        )
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetFunctionDefinitionVersionResponse:
     out: GetFunctionDefinitionVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

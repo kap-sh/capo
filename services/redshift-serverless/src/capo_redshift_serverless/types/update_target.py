@@ -16,15 +16,6 @@ class UpdateTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTarget) -> dict:
-    out: dict = {}
-    if "track_name" in value:
-        out["trackName"] = value["track_name"]
-    if "workgroup_version" in value:
-        out["workgroupVersion"] = value["workgroup_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateTarget:
     out: UpdateTarget = {}  # type: ignore[typeddict-item]
     if data.get("trackName") is not None:

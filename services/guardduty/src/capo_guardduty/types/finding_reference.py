@@ -17,15 +17,6 @@ class FindingReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingReference) -> dict:
-    out: dict = {}
-    if "finding_type" in value:
-        out["findingType"] = value["finding_type"]
-    if "uid" in value:
-        out["uid"] = value["uid"]
-    return out
-
-
 def deserialize_json(data: dict) -> FindingReference:
     out: FindingReference = {}  # type: ignore[typeddict-item]
     if data.get("findingType") is not None:

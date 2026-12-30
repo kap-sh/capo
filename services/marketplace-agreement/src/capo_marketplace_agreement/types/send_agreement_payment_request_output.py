@@ -54,41 +54,6 @@ class SendAgreementPaymentRequestOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendAgreementPaymentRequestOutput) -> dict:
-    out: dict = {}
-    if "payment_request_id" in value:
-        out["paymentRequestId"] = value["payment_request_id"]
-    if "agreement_id" in value:
-        out["agreementId"] = value["agreement_id"]
-    if "status" in value:
-        import capo_marketplace_agreement.types.payment_request_status
-
-        out["status"] = (
-            capo_marketplace_agreement.types.payment_request_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "invoice_description" in value:
-        out["invoiceDescription"] = value["invoice_description"]
-    if "charge_amount" in value:
-        out["chargeAmount"] = value["charge_amount"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "created_at" in value:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["createdAt"] = (
-            capo_marketplace_agreement.types.timestamp.serialize_aws_json_1_0(
-                value["created_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SendAgreementPaymentRequestOutput:
     out: SendAgreementPaymentRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("paymentRequestId") is not None:
@@ -125,39 +90,6 @@ def deserialize_aws_json_1_0(data: dict) -> SendAgreementPaymentRequestOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SendAgreementPaymentRequestOutput) -> dict:
-    out: dict = {}
-    if "payment_request_id" in value:
-        out["paymentRequestId"] = value["payment_request_id"]
-    if "agreement_id" in value:
-        out["agreementId"] = value["agreement_id"]
-    if "status" in value:
-        import capo_marketplace_agreement.types.payment_request_status
-
-        out["status"] = (
-            capo_marketplace_agreement.types.payment_request_status.serialize_cbor(
-                value["status"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "invoice_description" in value:
-        out["invoiceDescription"] = value["invoice_description"]
-    if "charge_amount" in value:
-        out["chargeAmount"] = value["charge_amount"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "created_at" in value:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["createdAt"] = capo_marketplace_agreement.types.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SendAgreementPaymentRequestOutput:
     out: SendAgreementPaymentRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("paymentRequestId") is not None:

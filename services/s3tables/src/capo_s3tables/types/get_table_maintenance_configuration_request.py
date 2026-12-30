@@ -23,20 +23,3 @@ class GetTableMaintenanceConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetTableMaintenanceConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTableMaintenanceConfigurationRequest:
-    out: GetTableMaintenanceConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tableBucketARN") is not None:
-        out["table_bucket_arn"] = data["tableBucketARN"]
-    else:
-        out["table_bucket_arn"] = ""
-    if data.get("namespace") is not None:
-        out["namespace"] = data["namespace"]
-    else:
-        out["namespace"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    return out

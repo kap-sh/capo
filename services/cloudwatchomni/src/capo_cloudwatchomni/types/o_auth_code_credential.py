@@ -13,12 +13,3 @@ def serialize_cbor(value: OAuthCodeCredential) -> dict:
     out: dict = {}
     out["authCode"] = value["auth_code"]
     return out
-
-
-def deserialize_cbor(data: dict) -> OAuthCodeCredential:
-    out: OAuthCodeCredential = {}  # type: ignore[typeddict-item]
-    if data.get("authCode") is not None:
-        out["auth_code"] = data["authCode"]
-    else:
-        out["auth_code"] = ""
-    return out

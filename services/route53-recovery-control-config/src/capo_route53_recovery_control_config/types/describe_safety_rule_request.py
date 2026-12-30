@@ -17,12 +17,3 @@ class DescribeSafetyRuleRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeSafetyRuleRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeSafetyRuleRequest:
-    out: DescribeSafetyRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SafetyRuleArn") is not None:
-        out["safety_rule_arn"] = data["SafetyRuleArn"]
-    else:
-        out["safety_rule_arn"] = ""
-    return out

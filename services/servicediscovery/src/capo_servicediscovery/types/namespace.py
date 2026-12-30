@@ -50,47 +50,6 @@ class Namespace(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Namespace) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "resource_owner" in value:
-        out["ResourceOwner"] = value["resource_owner"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_servicediscovery.types.namespace_type
-
-        out["Type"] = capo_servicediscovery.types.namespace_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "service_count" in value:
-        out["ServiceCount"] = value["service_count"]
-    if "properties" in value:
-        import capo_servicediscovery.types.namespace_properties
-
-        out["Properties"] = (
-            capo_servicediscovery.types.namespace_properties.serialize_aws_json_1_1(
-                value["properties"]
-            )
-        )
-    if "create_date" in value:
-        import capo_servicediscovery.types.timestamp
-
-        out["CreateDate"] = (
-            capo_servicediscovery.types.timestamp.serialize_aws_json_1_1(
-                value["create_date"]
-            )
-        )
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Namespace:
     out: Namespace = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -135,45 +94,6 @@ def deserialize_aws_json_1_1(data: dict) -> Namespace:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Namespace) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "resource_owner" in value:
-        out["ResourceOwner"] = value["resource_owner"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_servicediscovery.types.namespace_type
-
-        out["Type"] = capo_servicediscovery.types.namespace_type.serialize_cbor(
-            value["type"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "service_count" in value:
-        out["ServiceCount"] = value["service_count"]
-    if "properties" in value:
-        import capo_servicediscovery.types.namespace_properties
-
-        out["Properties"] = (
-            capo_servicediscovery.types.namespace_properties.serialize_cbor(
-                value["properties"]
-            )
-        )
-    if "create_date" in value:
-        import capo_servicediscovery.types.timestamp
-
-        out["CreateDate"] = capo_servicediscovery.types.timestamp.serialize_cbor(
-            value["create_date"]
-        )
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Namespace:
     out: Namespace = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

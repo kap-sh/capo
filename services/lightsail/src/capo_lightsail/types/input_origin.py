@@ -59,34 +59,3 @@ def serialize_aws_json_1_1(value: InputOrigin) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InputOrigin:
-    out: InputOrigin = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("regionName") is not None:
-        import capo_lightsail.types.region_name
-
-        out["region_name"] = capo_lightsail.types.region_name.deserialize_aws_json_1_1(
-            data["regionName"]
-        )
-    if data.get("protocolPolicy") is not None:
-        import capo_lightsail.types.origin_protocol_policy_enum
-
-        out["protocol_policy"] = (
-            capo_lightsail.types.origin_protocol_policy_enum.deserialize_aws_json_1_1(
-                data["protocolPolicy"]
-            )
-        )
-    if data.get("responseTimeout") is not None:
-        out["response_timeout"] = data["responseTimeout"]
-    if data.get("ipAddressType") is not None:
-        import capo_lightsail.types.origin_ip_address_type_enum
-
-        out["ip_address_type"] = (
-            capo_lightsail.types.origin_ip_address_type_enum.deserialize_aws_json_1_1(
-                data["ipAddressType"]
-            )
-        )
-    return out

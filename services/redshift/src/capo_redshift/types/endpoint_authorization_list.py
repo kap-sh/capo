@@ -21,22 +21,6 @@ class EndpointAuthorizationList(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: EndpointAuthorizationList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "endpoint_authorization_list" in value:
-        import capo_redshift.types.endpoint_authorizations
-
-        capo_redshift.types.endpoint_authorizations.serialize_query(
-            value["endpoint_authorization_list"],
-            pairs,
-            f"{key_prefix}EndpointAuthorizationList",
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> EndpointAuthorizationList:
     out: EndpointAuthorizationList = {}  # type: ignore[typeddict-item]
     child_endpoint_authorization_list = el.find("EndpointAuthorizationList")

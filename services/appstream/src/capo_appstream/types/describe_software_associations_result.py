@@ -22,23 +22,6 @@ class DescribeSoftwareAssociationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSoftwareAssociationsResult) -> dict:
-    out: dict = {}
-    if "associated_resource" in value:
-        out["AssociatedResource"] = value["associated_resource"]
-    if "software_associations" in value:
-        import capo_appstream.types.software_associations_list
-
-        out["SoftwareAssociations"] = (
-            capo_appstream.types.software_associations_list.serialize_aws_json_1_1(
-                value["software_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeSoftwareAssociationsResult:
     out: DescribeSoftwareAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("AssociatedResource") is not None:
@@ -57,23 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSoftwareAssociationsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeSoftwareAssociationsResult) -> dict:
-    out: dict = {}
-    if "associated_resource" in value:
-        out["AssociatedResource"] = value["associated_resource"]
-    if "software_associations" in value:
-        import capo_appstream.types.software_associations_list
-
-        out["SoftwareAssociations"] = (
-            capo_appstream.types.software_associations_list.serialize_cbor(
-                value["software_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeSoftwareAssociationsResult:
     out: DescribeSoftwareAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("AssociatedResource") is not None:

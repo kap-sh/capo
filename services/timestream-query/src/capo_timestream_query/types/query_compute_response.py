@@ -19,27 +19,6 @@ class QueryComputeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: QueryComputeResponse) -> dict:
-    out: dict = {}
-    if "compute_mode" in value:
-        import capo_timestream_query.types.compute_mode
-
-        out["ComputeMode"] = (
-            capo_timestream_query.types.compute_mode.serialize_aws_json_1_0(
-                value["compute_mode"]
-            )
-        )
-    if "provisioned_capacity" in value:
-        import capo_timestream_query.types.provisioned_capacity_response
-
-        out["ProvisionedCapacity"] = (
-            capo_timestream_query.types.provisioned_capacity_response.serialize_aws_json_1_0(
-                value["provisioned_capacity"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> QueryComputeResponse:
     out: QueryComputeResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComputeMode") is not None:

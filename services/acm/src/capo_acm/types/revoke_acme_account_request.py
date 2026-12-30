@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: RevokeAcmeAccountRequest) -> dict:
     out["AcmeEndpointArn"] = value["acme_endpoint_arn"]
     out["AccountUrl"] = value["account_url"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RevokeAcmeAccountRequest:
-    out: RevokeAcmeAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AcmeEndpointArn") is not None:
-        out["acme_endpoint_arn"] = data["AcmeEndpointArn"]
-    else:
-        out["acme_endpoint_arn"] = ""
-    if data.get("AccountUrl") is not None:
-        out["account_url"] = data["AccountUrl"]
-    else:
-        out["account_url"] = ""
-    return out

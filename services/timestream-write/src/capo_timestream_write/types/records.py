@@ -16,14 +16,3 @@ def serialize_aws_json_1_0(value: Records) -> list:
     for item in value:
         out.append(capo_timestream_write.types.record.serialize_aws_json_1_0(item))
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> Records:
-    import capo_timestream_write.types.record
-
-    out: Records = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_timestream_write.types.record.deserialize_aws_json_1_0(item))
-    return out

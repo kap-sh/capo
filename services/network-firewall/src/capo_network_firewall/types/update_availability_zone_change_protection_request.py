@@ -39,25 +39,6 @@ def serialize_aws_json_1_0(
     return out
 
 
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> UpdateAvailabilityZoneChangeProtectionRequest:
-    out: UpdateAvailabilityZoneChangeProtectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("AvailabilityZoneChangeProtection") is not None:
-        out["availability_zone_change_protection"] = data[
-            "AvailabilityZoneChangeProtection"
-        ]
-    else:
-        out["availability_zone_change_protection"] = False
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateAvailabilityZoneChangeProtectionRequest) -> dict:
     out: dict = {}
@@ -70,21 +51,4 @@ def serialize_cbor(value: UpdateAvailabilityZoneChangeProtectionRequest) -> dict
     out["AvailabilityZoneChangeProtection"] = value[
         "availability_zone_change_protection"
     ]
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateAvailabilityZoneChangeProtectionRequest:
-    out: UpdateAvailabilityZoneChangeProtectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("AvailabilityZoneChangeProtection") is not None:
-        out["availability_zone_change_protection"] = data[
-            "AvailabilityZoneChangeProtection"
-        ]
-    else:
-        out["availability_zone_change_protection"] = False
     return out

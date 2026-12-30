@@ -14,17 +14,6 @@ class UpdateRecordsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecordsResponse) -> dict:
-    out: dict = {}
-    if "records" in value:
-        import capo_cognito_sync.types.record_list
-
-        out["Records"] = capo_cognito_sync.types.record_list.serialize_json(
-            value["records"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateRecordsResponse:
     out: UpdateRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Records") is not None:

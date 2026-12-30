@@ -21,16 +21,3 @@ def serialize_json(value: PutAgentProfilePolicyRequest) -> dict:
     out: dict = {}
     out["policy"] = value["policy"]
     return out
-
-
-def deserialize_json(data: dict) -> PutAgentProfilePolicyRequest:
-    out: PutAgentProfilePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileArn") is not None:
-        out["profile_arn"] = data["profileArn"]
-    else:
-        out["profile_arn"] = ""
-    if data.get("policy") is not None:
-        out["policy"] = data["policy"]
-    else:
-        out["policy"] = ""
-    return out

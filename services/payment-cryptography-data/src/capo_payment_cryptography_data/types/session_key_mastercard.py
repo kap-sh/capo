@@ -38,27 +38,6 @@ def serialize_json(value: SessionKeyMastercard) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SessionKeyMastercard:
-    out: SessionKeyMastercard = {}  # type: ignore[typeddict-item]
-    if data.get("PrimaryAccountNumber") is not None:
-        out["primary_account_number"] = data["PrimaryAccountNumber"]
-    else:
-        out["primary_account_number"] = ""
-    if data.get("PanSequenceNumber") is not None:
-        out["pan_sequence_number"] = data["PanSequenceNumber"]
-    else:
-        out["pan_sequence_number"] = ""
-    if data.get("ApplicationTransactionCounter") is not None:
-        out["application_transaction_counter"] = data["ApplicationTransactionCounter"]
-    else:
-        out["application_transaction_counter"] = ""
-    if data.get("UnpredictableNumber") is not None:
-        out["unpredictable_number"] = data["UnpredictableNumber"]
-    else:
-        out["unpredictable_number"] = ""
-    return out
-
-
 def redact_sensitive(value: SessionKeyMastercard) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:

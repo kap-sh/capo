@@ -35,22 +35,3 @@ def serialize_json(value: UpdateIntegrationInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateIntegrationInput:
-    out: UpdateIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkloadId") is not None:
-        out["workload_id"] = data["WorkloadId"]
-    else:
-        out["workload_id"] = ""
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("IntegratingService") is not None:
-        import capo_wellarchitected.types.integrating_service
-
-        out["integrating_service"] = (
-            capo_wellarchitected.types.integrating_service.deserialize_json(
-                data["IntegratingService"]
-            )
-        )
-    return out

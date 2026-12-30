@@ -19,20 +19,6 @@ class ListDeploymentConfigurationJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDeploymentConfigurationJobsResponse) -> dict:
-    out: dict = {}
-    import capo_marketplace_deployment.types.deployment_configuration_job_summaries
-
-    out["jobs"] = (
-        capo_marketplace_deployment.types.deployment_configuration_job_summaries.serialize_json(
-            value["jobs"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDeploymentConfigurationJobsResponse:
     out: ListDeploymentConfigurationJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobs") is not None:

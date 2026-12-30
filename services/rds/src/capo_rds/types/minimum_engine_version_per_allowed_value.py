@@ -18,20 +18,6 @@ class MinimumEngineVersionPerAllowedValue(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: MinimumEngineVersionPerAllowedValue,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "allowed_value" in value:
-        pairs.append((f"{key_prefix}AllowedValue", str(value["allowed_value"])))
-    if "minimum_engine_version" in value:
-        pairs.append(
-            (f"{key_prefix}MinimumEngineVersion", str(value["minimum_engine_version"]))
-        )
-
-
 def deserialize_query(el: Element) -> MinimumEngineVersionPerAllowedValue:
     out: MinimumEngineVersionPerAllowedValue = {}  # type: ignore[typeddict-item]
     child_allowed_value = el.find("AllowedValue")

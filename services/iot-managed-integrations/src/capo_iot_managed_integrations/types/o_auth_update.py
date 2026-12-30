@@ -31,18 +31,3 @@ def serialize_json(value: OAuthUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> OAuthUpdate:
-    out: OAuthUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("oAuthCompleteRedirectUrl") is not None:
-        out["o_auth_complete_redirect_url"] = data["oAuthCompleteRedirectUrl"]
-    if data.get("proactiveRefreshTokenRenewal") is not None:
-        import capo_iot_managed_integrations.types.proactive_refresh_token_renewal
-
-        out["proactive_refresh_token_renewal"] = (
-            capo_iot_managed_integrations.types.proactive_refresh_token_renewal.deserialize_json(
-                data["proactiveRefreshTokenRenewal"]
-            )
-        )
-    return out

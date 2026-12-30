@@ -17,19 +17,6 @@ class DescribeEventTypesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventTypesResponse) -> dict:
-    out: dict = {}
-    if "event_types" in value:
-        import capo_health.types.event_type_list
-
-        out["eventTypes"] = capo_health.types.event_type_list.serialize_aws_json_1_1(
-            value["event_types"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEventTypesResponse:
     out: DescribeEventTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventTypes") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEventTypesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEventTypesResponse) -> dict:
-    out: dict = {}
-    if "event_types" in value:
-        import capo_health.types.event_type_list
-
-        out["eventTypes"] = capo_health.types.event_type_list.serialize_cbor(
-            value["event_types"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeEventTypesResponse:
     out: DescribeEventTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventTypes") is not None:

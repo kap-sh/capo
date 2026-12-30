@@ -17,12 +17,3 @@ class GetAdminAccountRequest(TypedDict, closed=True):
 def serialize_json(value: GetAdminAccountRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAdminAccountRequest:
-    out: GetAdminAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    return out

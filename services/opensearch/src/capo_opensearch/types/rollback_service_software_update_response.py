@@ -16,19 +16,6 @@ class RollbackServiceSoftwareUpdateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RollbackServiceSoftwareUpdateResponse) -> dict:
-    out: dict = {}
-    if "rollback_service_software_options" in value:
-        import capo_opensearch.types.rollback_service_software_options
-
-        out["RollbackServiceSoftwareOptions"] = (
-            capo_opensearch.types.rollback_service_software_options.serialize_json(
-                value["rollback_service_software_options"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RollbackServiceSoftwareUpdateResponse:
     out: RollbackServiceSoftwareUpdateResponse = {}  # type: ignore[typeddict-item]
     if data.get("RollbackServiceSoftwareOptions") is not None:

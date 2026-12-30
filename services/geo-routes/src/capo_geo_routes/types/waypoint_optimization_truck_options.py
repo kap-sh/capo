@@ -79,57 +79,6 @@ def serialize_json(value: WaypointOptimizationTruckOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WaypointOptimizationTruckOptions:
-    out: WaypointOptimizationTruckOptions = {}  # type: ignore[typeddict-item]
-    if data.get("GrossWeight") is not None:
-        out["gross_weight"] = data["GrossWeight"]
-    else:
-        out["gross_weight"] = 0
-    if data.get("HazardousCargos") is not None:
-        import capo_geo_routes.types.waypoint_optimization_hazardous_cargo_type_list
-
-        out["hazardous_cargos"] = (
-            capo_geo_routes.types.waypoint_optimization_hazardous_cargo_type_list.deserialize_json(
-                data["HazardousCargos"]
-            )
-        )
-    if data.get("Height") is not None:
-        out["height"] = data["Height"]
-    else:
-        out["height"] = 0
-    if data.get("Length") is not None:
-        out["length"] = data["Length"]
-    else:
-        out["length"] = 0
-    if data.get("Trailer") is not None:
-        import capo_geo_routes.types.waypoint_optimization_trailer_options
-
-        out["trailer"] = (
-            capo_geo_routes.types.waypoint_optimization_trailer_options.deserialize_json(
-                data["Trailer"]
-            )
-        )
-    if data.get("TruckType") is not None:
-        import capo_geo_routes.types.waypoint_optimization_truck_type
-
-        out["truck_type"] = (
-            capo_geo_routes.types.waypoint_optimization_truck_type.deserialize_json(
-                data["TruckType"]
-            )
-        )
-    if data.get("TunnelRestrictionCode") is not None:
-        out["tunnel_restriction_code"] = data["TunnelRestrictionCode"]
-    if data.get("WeightPerAxle") is not None:
-        out["weight_per_axle"] = data["WeightPerAxle"]
-    else:
-        out["weight_per_axle"] = 0
-    if data.get("Width") is not None:
-        out["width"] = data["Width"]
-    else:
-        out["width"] = 0
-    return out
-
-
 def redact_sensitive(value: WaypointOptimizationTruckOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "gross_weight" in value:

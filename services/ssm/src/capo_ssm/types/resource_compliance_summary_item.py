@@ -47,55 +47,6 @@ class ResourceComplianceSummaryItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceComplianceSummaryItem) -> dict:
-    out: dict = {}
-    if "compliance_type" in value:
-        out["ComplianceType"] = value["compliance_type"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "status" in value:
-        import capo_ssm.types.compliance_status
-
-        out["Status"] = capo_ssm.types.compliance_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "overall_severity" in value:
-        import capo_ssm.types.compliance_severity
-
-        out["OverallSeverity"] = (
-            capo_ssm.types.compliance_severity.serialize_aws_json_1_1(
-                value["overall_severity"]
-            )
-        )
-    if "execution_summary" in value:
-        import capo_ssm.types.compliance_execution_summary
-
-        out["ExecutionSummary"] = (
-            capo_ssm.types.compliance_execution_summary.serialize_aws_json_1_1(
-                value["execution_summary"]
-            )
-        )
-    if "compliant_summary" in value:
-        import capo_ssm.types.compliant_summary
-
-        out["CompliantSummary"] = (
-            capo_ssm.types.compliant_summary.serialize_aws_json_1_1(
-                value["compliant_summary"]
-            )
-        )
-    if "non_compliant_summary" in value:
-        import capo_ssm.types.non_compliant_summary
-
-        out["NonCompliantSummary"] = (
-            capo_ssm.types.non_compliant_summary.serialize_aws_json_1_1(
-                value["non_compliant_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceComplianceSummaryItem:
     out: ResourceComplianceSummaryItem = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceType") is not None:

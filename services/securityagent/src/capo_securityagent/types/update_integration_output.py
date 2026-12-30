@@ -19,16 +19,6 @@ class UpdateIntegrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIntegrationOutput) -> dict:
-    out: dict = {}
-    out["integrationId"] = value["integration_id"]
-    if "webhook_url" in value:
-        out["webhookUrl"] = value["webhook_url"]
-    if "secret" in value:
-        out["secret"] = value["secret"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateIntegrationOutput:
     out: UpdateIntegrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:

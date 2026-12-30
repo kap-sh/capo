@@ -55,62 +55,6 @@ class Resolver(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resolver) -> dict:
-    out: dict = {}
-    if "type_name" in value:
-        out["typeName"] = value["type_name"]
-    if "field_name" in value:
-        out["fieldName"] = value["field_name"]
-    if "data_source_name" in value:
-        out["dataSourceName"] = value["data_source_name"]
-    if "resolver_arn" in value:
-        out["resolverArn"] = value["resolver_arn"]
-    if "request_mapping_template" in value:
-        out["requestMappingTemplate"] = value["request_mapping_template"]
-    if "response_mapping_template" in value:
-        out["responseMappingTemplate"] = value["response_mapping_template"]
-    if "kind" in value:
-        import capo_appsync.types.resolver_kind
-
-        out["kind"] = capo_appsync.types.resolver_kind.serialize_json(value["kind"])
-    if "pipeline_config" in value:
-        import capo_appsync.types.pipeline_config
-
-        out["pipelineConfig"] = capo_appsync.types.pipeline_config.serialize_json(
-            value["pipeline_config"]
-        )
-    if "sync_config" in value:
-        import capo_appsync.types.sync_config
-
-        out["syncConfig"] = capo_appsync.types.sync_config.serialize_json(
-            value["sync_config"]
-        )
-    if "caching_config" in value:
-        import capo_appsync.types.caching_config
-
-        out["cachingConfig"] = capo_appsync.types.caching_config.serialize_json(
-            value["caching_config"]
-        )
-    out["maxBatchSize"] = value.get("max_batch_size", 0)
-    if "runtime" in value:
-        import capo_appsync.types.app_sync_runtime
-
-        out["runtime"] = capo_appsync.types.app_sync_runtime.serialize_json(
-            value["runtime"]
-        )
-    if "code" in value:
-        out["code"] = value["code"]
-    if "metrics_config" in value:
-        import capo_appsync.types.resolver_level_metrics_config
-
-        out["metricsConfig"] = (
-            capo_appsync.types.resolver_level_metrics_config.serialize_json(
-                value["metrics_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Resolver:
     out: Resolver = {}  # type: ignore[typeddict-item]
     if data.get("typeName") is not None:

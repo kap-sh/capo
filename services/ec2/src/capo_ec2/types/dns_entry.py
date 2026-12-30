@@ -18,16 +18,6 @@ class DnsEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DnsEntry, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "dns_name" in value:
-        pairs.append((f"{key_prefix}DnsName", str(value["dns_name"])))
-    if "hosted_zone_id" in value:
-        pairs.append((f"{key_prefix}HostedZoneId", str(value["hosted_zone_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> DnsEntry:
     out: DnsEntry = {}  # type: ignore[typeddict-item]
     child_dns_name = el.find("dnsName")

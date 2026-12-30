@@ -31,19 +31,6 @@ class EventTypeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventTypeSummary) -> dict:
-    out: dict = {}
-    if "event_type_id" in value:
-        out["EventTypeId"] = value["event_type_id"]
-    if "service_name" in value:
-        out["ServiceName"] = value["service_name"]
-    if "event_type_name" in value:
-        out["EventTypeName"] = value["event_type_name"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> EventTypeSummary:
     out: EventTypeSummary = {}  # type: ignore[typeddict-item]
     if data.get("EventTypeId") is not None:

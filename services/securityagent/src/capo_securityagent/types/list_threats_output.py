@@ -19,19 +19,6 @@ class ListThreatsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListThreatsOutput) -> dict:
-    out: dict = {}
-    if "threats" in value:
-        import capo_securityagent.types.threat_summary_list
-
-        out["threats"] = capo_securityagent.types.threat_summary_list.serialize_json(
-            value["threats"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListThreatsOutput:
     out: ListThreatsOutput = {}  # type: ignore[typeddict-item]
     if data.get("threats") is not None:

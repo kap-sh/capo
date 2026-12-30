@@ -17,15 +17,6 @@ class InvokeActStepResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeActStepResponse) -> dict:
-    out: dict = {}
-    import capo_nova_act.types.calls
-
-    out["calls"] = capo_nova_act.types.calls.serialize_json(value["calls"])
-    out["stepId"] = value["step_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvokeActStepResponse:
     out: InvokeActStepResponse = {}  # type: ignore[typeddict-item]
     if data.get("calls") is not None:

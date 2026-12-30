@@ -55,24 +55,3 @@ def serialize_json(value: PutResourcePermissionStatementInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> PutResourcePermissionStatementInput:
-    out: PutResourcePermissionStatementInput = {}  # type: ignore[typeddict-item]
-    if data.get("sourceVpc") is not None:
-        out["source_vpc"] = data["sourceVpc"]
-    if data.get("signinSourceVpce") is not None:
-        out["signin_source_vpce"] = data["signinSourceVpce"]
-    if data.get("consoleSourceVpce") is not None:
-        out["console_source_vpce"] = data["consoleSourceVpce"]
-    if data.get("vpcSourceIp") is not None:
-        out["vpc_source_ip"] = data["vpcSourceIp"]
-    if data.get("sourceIp") is not None:
-        out["source_ip"] = data["sourceIp"]
-    if data.get("requestedRegion") is not None:
-        out["requested_region"] = data["requestedRegion"]
-    if data.get("excludedPrincipal") is not None:
-        out["excluded_principal"] = data["excludedPrincipal"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

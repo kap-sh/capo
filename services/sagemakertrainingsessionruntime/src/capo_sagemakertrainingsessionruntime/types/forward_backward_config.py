@@ -40,37 +40,6 @@ def serialize_json(value: ForwardBackwardConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ForwardBackwardConfig:
-    out: ForwardBackwardConfig = {}  # type: ignore[typeddict-item]
-    if data.get("lossFnName") is not None:
-        import capo_sagemakertrainingsessionruntime.types.loss_fn_name
-
-        out["loss_fn_name"] = (
-            capo_sagemakertrainingsessionruntime.types.loss_fn_name.deserialize_json(
-                data["lossFnName"]
-            )
-        )
-    else:
-        import typing
-
-        out["loss_fn_name"] = typing.cast(
-            "capo_sagemakertrainingsessionruntime.types.loss_fn_name.LossFnName", ""
-        )
-    if data.get("datumList") is not None:
-        import capo_sagemakertrainingsessionruntime.types.datum_list
-
-        out["datum_list"] = (
-            capo_sagemakertrainingsessionruntime.types.datum_list.deserialize_json(
-                data["datumList"]
-            )
-        )
-    else:
-        out["datum_list"] = []
-    if data.get("lossFnConfig") is not None:
-        out["loss_fn_config"] = data["lossFnConfig"]
-    return out
-
-
 def redact_sensitive(value: ForwardBackwardConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "datum_list" in value:

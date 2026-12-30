@@ -33,41 +33,6 @@ class StartEdgeConfigurationUpdateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartEdgeConfigurationUpdateOutput) -> dict:
-    out: dict = {}
-    if "stream_name" in value:
-        out["StreamName"] = value["stream_name"]
-    if "stream_arn" in value:
-        out["StreamARN"] = value["stream_arn"]
-    if "creation_time" in value:
-        import capo_kinesis_video.types.timestamp
-
-        out["CreationTime"] = capo_kinesis_video.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_kinesis_video.types.timestamp
-
-        out["LastUpdatedTime"] = capo_kinesis_video.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "sync_status" in value:
-        import capo_kinesis_video.types.sync_status
-
-        out["SyncStatus"] = capo_kinesis_video.types.sync_status.serialize_json(
-            value["sync_status"]
-        )
-    if "failed_status_details" in value:
-        out["FailedStatusDetails"] = value["failed_status_details"]
-    if "edge_config" in value:
-        import capo_kinesis_video.types.edge_config
-
-        out["EdgeConfig"] = capo_kinesis_video.types.edge_config.serialize_json(
-            value["edge_config"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartEdgeConfigurationUpdateOutput:
     out: StartEdgeConfigurationUpdateOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamName") is not None:

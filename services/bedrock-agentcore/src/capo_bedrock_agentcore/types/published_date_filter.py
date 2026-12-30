@@ -39,24 +39,3 @@ def serialize_json(value: PublishedDateFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PublishedDateFilter:
-    out: PublishedDateFilter = {}  # type: ignore[typeddict-item]
-    if data.get("publishedAfter") is not None:
-        import capo_bedrock_agentcore.types.date_timestamp
-
-        out["published_after"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
-                data["publishedAfter"]
-            )
-        )
-    if data.get("publishedBefore") is not None:
-        import capo_bedrock_agentcore.types.date_timestamp
-
-        out["published_before"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
-                data["publishedBefore"]
-            )
-        )
-    return out

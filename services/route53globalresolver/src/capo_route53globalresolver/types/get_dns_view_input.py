@@ -17,12 +17,3 @@ class GetDNSViewInput(TypedDict, closed=True):
 def serialize_json(value: GetDNSViewInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDNSViewInput:
-    out: GetDNSViewInput = {}  # type: ignore[typeddict-item]
-    if data.get("dnsViewId") is not None:
-        out["dns_view_id"] = data["dnsViewId"]
-    else:
-        out["dns_view_id"] = ""
-    return out

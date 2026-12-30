@@ -11,9 +11,5 @@ CallbackUrls: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallbackUrls) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> CallbackUrls:
     return [item for item in data if item is not None]

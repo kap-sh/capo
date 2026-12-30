@@ -19,17 +19,6 @@ class MachineImageMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MachineImageMetadata) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_inspector2.types.tag_map
-
-        out["tags"] = capo_inspector2.types.tag_map.serialize_json(value["tags"])
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    return out
-
-
 def deserialize_json(data: dict) -> MachineImageMetadata:
     out: MachineImageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:

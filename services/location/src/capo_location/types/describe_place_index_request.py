@@ -17,12 +17,3 @@ class DescribePlaceIndexRequest(TypedDict, closed=True):
 def serialize_json(value: DescribePlaceIndexRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribePlaceIndexRequest:
-    out: DescribePlaceIndexRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    return out

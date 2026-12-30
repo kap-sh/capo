@@ -22,17 +22,6 @@ class StartImagePipelineExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartImagePipelineExecutionResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    if "image_build_version_arn" in value:
-        out["imageBuildVersionArn"] = value["image_build_version_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartImagePipelineExecutionResponse:
     out: StartImagePipelineExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

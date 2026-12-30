@@ -31,25 +31,6 @@ class FleetMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FleetMember) -> dict:
-    out: dict = {}
-    out["farmId"] = value["farm_id"]
-    out["fleetId"] = value["fleet_id"]
-    out["principalId"] = value["principal_id"]
-    import capo_deadline.types.deadline_principal_type
-
-    out["principalType"] = capo_deadline.types.deadline_principal_type.serialize_json(
-        value["principal_type"]
-    )
-    out["identityStoreId"] = value["identity_store_id"]
-    import capo_deadline.types.membership_level
-
-    out["membershipLevel"] = capo_deadline.types.membership_level.serialize_json(
-        value["membership_level"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> FleetMember:
     out: FleetMember = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:

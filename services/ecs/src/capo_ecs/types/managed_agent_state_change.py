@@ -33,32 +33,3 @@ def serialize_aws_json_1_1(value: ManagedAgentStateChange) -> dict:
     if "reason" in value:
         out["reason"] = value["reason"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ManagedAgentStateChange:
-    out: ManagedAgentStateChange = {}  # type: ignore[typeddict-item]
-    if data.get("containerName") is not None:
-        out["container_name"] = data["containerName"]
-    else:
-        out["container_name"] = ""
-    if data.get("managedAgentName") is not None:
-        import capo_ecs.types.managed_agent_name
-
-        out["managed_agent_name"] = (
-            capo_ecs.types.managed_agent_name.deserialize_aws_json_1_1(
-                data["managedAgentName"]
-            )
-        )
-    else:
-        import typing
-
-        out["managed_agent_name"] = typing.cast(
-            "capo_ecs.types.managed_agent_name.ManagedAgentName", ""
-        )
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    else:
-        out["status"] = ""
-    if data.get("reason") is not None:
-        out["reason"] = data["reason"]
-    return out

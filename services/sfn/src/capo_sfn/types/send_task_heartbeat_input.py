@@ -20,15 +20,6 @@ def serialize_aws_json_1_0(value: SendTaskHeartbeatInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SendTaskHeartbeatInput:
-    out: SendTaskHeartbeatInput = {}  # type: ignore[typeddict-item]
-    if data.get("taskToken") is not None:
-        out["task_token"] = data["taskToken"]
-    else:
-        out["task_token"] = ""
-    return out
-
-
 def redact_sensitive(value: SendTaskHeartbeatInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task_token" in value:

@@ -56,43 +56,6 @@ class NetworkMigrationInsight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkMigrationInsight) -> dict:
-    out: dict = {}
-    if "network_migration_definition_id" in value:
-        out["networkMigrationDefinitionID"] = value["network_migration_definition_id"]
-    if "network_migration_execution_id" in value:
-        out["networkMigrationExecutionID"] = value["network_migration_execution_id"]
-    if "producer_id" in value:
-        out["producerID"] = value["producer_id"]
-    if "producer_type" in value:
-        out["producerType"] = value["producer_type"]
-    if "producer_name" in value:
-        out["producerName"] = value["producer_name"]
-    if "segment_id" in value:
-        out["segmentID"] = value["segment_id"]
-    if "construct_id" in value:
-        out["constructID"] = value["construct_id"]
-    if "insight_id" in value:
-        out["insightID"] = value["insight_id"]
-    if "insight_level" in value:
-        out["insightLevel"] = value["insight_level"]
-    if "insight_type" in value:
-        out["insightType"] = value["insight_type"]
-    if "insight_message" in value:
-        import capo_mgn.types.insight_message
-
-        out["insightMessage"] = capo_mgn.types.insight_message.serialize_json(
-            value["insight_message"]
-        )
-    if "created_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["createdAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkMigrationInsight:
     out: NetworkMigrationInsight = {}  # type: ignore[typeddict-item]
     if data.get("networkMigrationDefinitionID") is not None:

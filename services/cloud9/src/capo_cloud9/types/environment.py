@@ -43,48 +43,6 @@ class Environment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Environment) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_cloud9.types.environment_type
-
-    out["type"] = capo_cloud9.types.environment_type.serialize_aws_json_1_1(
-        value["type"]
-    )
-    if "connection_type" in value:
-        import capo_cloud9.types.connection_type
-
-        out["connectionType"] = (
-            capo_cloud9.types.connection_type.serialize_aws_json_1_1(
-                value["connection_type"]
-            )
-        )
-    out["arn"] = value["arn"]
-    out["ownerArn"] = value["owner_arn"]
-    if "lifecycle" in value:
-        import capo_cloud9.types.environment_lifecycle
-
-        out["lifecycle"] = (
-            capo_cloud9.types.environment_lifecycle.serialize_aws_json_1_1(
-                value["lifecycle"]
-            )
-        )
-    if "managed_credentials_status" in value:
-        import capo_cloud9.types.managed_credentials_status
-
-        out["managedCredentialsStatus"] = (
-            capo_cloud9.types.managed_credentials_status.serialize_aws_json_1_1(
-                value["managed_credentials_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Environment:
     out: Environment = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

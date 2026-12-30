@@ -27,29 +27,6 @@ class AnalysisResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisResult) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "level" in value:
-        import capo_iot_events.types.analysis_result_level
-
-        out["level"] = capo_iot_events.types.analysis_result_level.serialize_json(
-            value["level"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    if "locations" in value:
-        import capo_iot_events.types.analysis_result_locations
-
-        out["locations"] = (
-            capo_iot_events.types.analysis_result_locations.serialize_json(
-                value["locations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AnalysisResult:
     out: AnalysisResult = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

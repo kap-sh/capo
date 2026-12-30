@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_migration_hub.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_migration_hub.types.created_artifact
     import capo_migration_hub.types.dry_run
@@ -42,31 +40,4 @@ def serialize_aws_json_1_1(value: AssociateCreatedArtifactRequest) -> dict:
     )
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssociateCreatedArtifactRequest:
-    out: AssociateCreatedArtifactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProgressUpdateStream") is not None:
-        out["progress_update_stream"] = data["ProgressUpdateStream"]
-    else:
-        out["progress_update_stream"] = ""
-    if data.get("MigrationTaskName") is not None:
-        out["migration_task_name"] = data["MigrationTaskName"]
-    else:
-        out["migration_task_name"] = ""
-    if data.get("CreatedArtifact") is not None:
-        import capo_migration_hub.types.created_artifact
-
-        out["created_artifact"] = (
-            capo_migration_hub.types.created_artifact.deserialize_aws_json_1_1(
-                data["CreatedArtifact"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AssociateCreatedArtifactRequest.created_artifact required"
-        )
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
     return out

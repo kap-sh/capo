@@ -24,20 +24,3 @@ def serialize_json(value: UntagResourceInput) -> dict:
 
     out["TagKeys"] = capo_polly.types.tag_key_list.serialize_json(value["tag_keys"])
     return out
-
-
-def deserialize_json(data: dict) -> UntagResourceInput:
-    out: UntagResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("TagKeys") is not None:
-        import capo_polly.types.tag_key_list
-
-        out["tag_keys"] = capo_polly.types.tag_key_list.deserialize_json(
-            data["TagKeys"]
-        )
-    else:
-        out["tag_keys"] = []
-    return out

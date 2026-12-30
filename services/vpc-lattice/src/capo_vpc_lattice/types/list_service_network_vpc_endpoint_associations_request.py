@@ -25,16 +25,3 @@ class ListServiceNetworkVpcEndpointAssociationsRequest(TypedDict, closed=True):
 def serialize_json(value: ListServiceNetworkVpcEndpointAssociationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListServiceNetworkVpcEndpointAssociationsRequest:
-    out: ListServiceNetworkVpcEndpointAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceNetworkIdentifier") is not None:
-        out["service_network_identifier"] = data["serviceNetworkIdentifier"]
-    else:
-        out["service_network_identifier"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -43,28 +43,3 @@ def serialize_json(value: ListListingAttributesInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListListingAttributesInput:
-    out: ListListingAttributesInput = {}  # type: ignore[typeddict-item]
-    if data.get("locale") is not None:
-        out["locale"] = data["locale"]
-    if data.get("listingId") is not None:
-        out["listing_id"] = data["listingId"]
-    else:
-        out["listing_id"] = ""
-    if data.get("attributeTypes") is not None:
-        import capo_marketplace_discovery.types.listing_attribute_type_list
-
-        out["attribute_types"] = (
-            capo_marketplace_discovery.types.listing_attribute_type_list.deserialize_json(
-                data["attributeTypes"]
-            )
-        )
-    else:
-        out["attribute_types"] = []
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

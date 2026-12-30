@@ -22,30 +22,6 @@ class RepositorySyncAttempt(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RepositorySyncAttempt) -> dict:
-    out: dict = {}
-    import capo_codeconnections.types.timestamp
-
-    out["StartedAt"] = capo_codeconnections.types.timestamp.serialize_aws_json_1_0(
-        value["started_at"]
-    )
-    import capo_codeconnections.types.repository_sync_status
-
-    out["Status"] = (
-        capo_codeconnections.types.repository_sync_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    import capo_codeconnections.types.repository_sync_event_list
-
-    out["Events"] = (
-        capo_codeconnections.types.repository_sync_event_list.serialize_aws_json_1_0(
-            value["events"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RepositorySyncAttempt:
     out: RepositorySyncAttempt = {}  # type: ignore[typeddict-item]
     if data.get("StartedAt") is not None:
@@ -88,28 +64,6 @@ def deserialize_aws_json_1_0(data: dict) -> RepositorySyncAttempt:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RepositorySyncAttempt) -> dict:
-    out: dict = {}
-    import capo_codeconnections.types.timestamp
-
-    out["StartedAt"] = capo_codeconnections.types.timestamp.serialize_cbor(
-        value["started_at"]
-    )
-    import capo_codeconnections.types.repository_sync_status
-
-    out["Status"] = capo_codeconnections.types.repository_sync_status.serialize_cbor(
-        value["status"]
-    )
-    import capo_codeconnections.types.repository_sync_event_list
-
-    out["Events"] = (
-        capo_codeconnections.types.repository_sync_event_list.serialize_cbor(
-            value["events"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RepositorySyncAttempt:
     out: RepositorySyncAttempt = {}  # type: ignore[typeddict-item]
     if data.get("StartedAt") is not None:

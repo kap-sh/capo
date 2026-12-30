@@ -15,16 +15,6 @@ class UpdateRecoveryPlanStepResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecoveryPlanStepResponse) -> dict:
-    out: dict = {}
-    import capo_drs.types.recovery_plan_step
-
-    out["recoveryPlanStep"] = capo_drs.types.recovery_plan_step.serialize_json(
-        value["recovery_plan_step"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateRecoveryPlanStepResponse:
     out: UpdateRecoveryPlanStepResponse = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPlanStep") is not None:

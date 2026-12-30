@@ -14,17 +14,6 @@ class DescribeSolutionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSolutionResponse) -> dict:
-    out: dict = {}
-    if "solution" in value:
-        import capo_personalize.types.solution
-
-        out["solution"] = capo_personalize.types.solution.serialize_aws_json_1_1(
-            value["solution"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeSolutionResponse:
     out: DescribeSolutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("solution") is not None:

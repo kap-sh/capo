@@ -18,12 +18,3 @@ def serialize_json(input_to_serialize: RecommenderContext) -> dict:
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
-
-
-def deserialize_json(data: dict) -> RecommenderContext:
-    out: RecommenderContext = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        out[key] = value
-    return out

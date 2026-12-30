@@ -18,16 +18,6 @@ class DeleteMetricCategoryResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteMetricCategoryResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "metric_category_id" in value:
-        pairs.append(
-            (f"{key_prefix}MetricCategoryId", str(value["metric_category_id"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteMetricCategoryResult:
     out: DeleteMetricCategoryResult = {}  # type: ignore[typeddict-item]
     child_metric_category_id = el.find("metricCategoryId")

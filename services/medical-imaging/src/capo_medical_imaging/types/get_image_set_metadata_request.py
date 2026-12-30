@@ -25,18 +25,3 @@ class GetImageSetMetadataRequest(TypedDict, closed=True):
 def serialize_json(value: GetImageSetMetadataRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetImageSetMetadataRequest:
-    out: GetImageSetMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datastoreId") is not None:
-        out["datastore_id"] = data["datastoreId"]
-    else:
-        out["datastore_id"] = ""
-    if data.get("imageSetId") is not None:
-        out["image_set_id"] = data["imageSetId"]
-    else:
-        out["image_set_id"] = ""
-    if data.get("versionId") is not None:
-        out["version_id"] = data["versionId"]
-    return out

@@ -25,12 +25,3 @@ def serialize_aws_json_1_1(value: DevEndpointCustomLibraries) -> dict:
     if "extra_jars_s3_path" in value:
         out["ExtraJarsS3Path"] = value["extra_jars_s3_path"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DevEndpointCustomLibraries:
-    out: DevEndpointCustomLibraries = {}  # type: ignore[typeddict-item]
-    if data.get("ExtraPythonLibsS3Path") is not None:
-        out["extra_python_libs_s3_path"] = data["ExtraPythonLibsS3Path"]
-    if data.get("ExtraJarsS3Path") is not None:
-        out["extra_jars_s3_path"] = data["ExtraJarsS3Path"]
-    return out

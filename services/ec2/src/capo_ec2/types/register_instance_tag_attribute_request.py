@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.instance_tag_key_set
@@ -40,22 +38,3 @@ def serialize_ec2_query(
         capo_ec2.types.instance_tag_key_set.serialize_ec2_query(
             value["instance_tag_keys"], pairs, f"{key_prefix}InstanceTagKey"
         )
-
-
-def deserialize_ec2_query(el: Element) -> RegisterInstanceTagAttributeRequest:
-    out: RegisterInstanceTagAttributeRequest = {}  # type: ignore[typeddict-item]
-    child_include_all_tags_of_instance = el.find("IncludeAllTagsOfInstance")
-    if child_include_all_tags_of_instance is not None:
-        out["include_all_tags_of_instance"] = (
-            child_include_all_tags_of_instance.text or ""
-        ).lower() == "true"
-    child_instance_tag_keys = el.find("InstanceTagKey")
-    if child_instance_tag_keys is not None:
-        import capo_ec2.types.instance_tag_key_set
-
-        out["instance_tag_keys"] = (
-            capo_ec2.types.instance_tag_key_set.deserialize_ec2_query(
-                child_instance_tag_keys
-            )
-        )
-    return out

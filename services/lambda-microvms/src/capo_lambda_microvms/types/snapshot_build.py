@@ -13,17 +13,6 @@ class SnapshotBuild(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotBuild) -> dict:
-    out: dict = {}
-    if "memory_snapshot_size_in_bytes" in value:
-        out["memorySnapshotSizeInBytes"] = value["memory_snapshot_size_in_bytes"]
-    if "code_install_size_in_bytes" in value:
-        out["codeInstallSizeInBytes"] = value["code_install_size_in_bytes"]
-    if "disk_snapshot_size_in_bytes" in value:
-        out["diskSnapshotSizeInBytes"] = value["disk_snapshot_size_in_bytes"]
-    return out
-
-
 def deserialize_json(data: dict) -> SnapshotBuild:
     out: SnapshotBuild = {}  # type: ignore[typeddict-item]
     if data.get("memorySnapshotSizeInBytes") is not None:

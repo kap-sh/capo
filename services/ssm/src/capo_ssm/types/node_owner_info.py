@@ -24,17 +24,6 @@ class NodeOwnerInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NodeOwnerInfo) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "organizational_unit_id" in value:
-        out["OrganizationalUnitId"] = value["organizational_unit_id"]
-    if "organizational_unit_path" in value:
-        out["OrganizationalUnitPath"] = value["organizational_unit_path"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NodeOwnerInfo:
     out: NodeOwnerInfo = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

@@ -19,12 +19,3 @@ class GetGatewayRequest(TypedDict, closed=True):
 def serialize_json(value: GetGatewayRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetGatewayRequest:
-    out: GetGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayIdentifier") is not None:
-        out["gateway_identifier"] = data["gatewayIdentifier"]
-    else:
-        out["gateway_identifier"] = ""
-    return out

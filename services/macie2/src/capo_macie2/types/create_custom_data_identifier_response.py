@@ -14,13 +14,6 @@ class CreateCustomDataIdentifierResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomDataIdentifierResponse) -> dict:
-    out: dict = {}
-    if "custom_data_identifier_id" in value:
-        out["customDataIdentifierId"] = value["custom_data_identifier_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCustomDataIdentifierResponse:
     out: CreateCustomDataIdentifierResponse = {}  # type: ignore[typeddict-item]
     if data.get("customDataIdentifierId") is not None:

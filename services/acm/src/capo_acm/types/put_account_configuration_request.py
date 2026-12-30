@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: PutAccountConfigurationRequest) -> dict:
         )
     out["IdempotencyToken"] = value["idempotency_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutAccountConfigurationRequest:
-    out: PutAccountConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ExpiryEvents") is not None:
-        import capo_acm.types.expiry_events_configuration
-
-        out["expiry_events"] = (
-            capo_acm.types.expiry_events_configuration.deserialize_aws_json_1_1(
-                data["ExpiryEvents"]
-            )
-        )
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    else:
-        out["idempotency_token"] = ""
-    return out

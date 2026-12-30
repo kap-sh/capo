@@ -19,14 +19,6 @@ class AutomatedReasoningLogicStatement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningLogicStatement) -> dict:
-    out: dict = {}
-    out["logic"] = value["logic"]
-    if "natural_language" in value:
-        out["naturalLanguage"] = value["natural_language"]
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningLogicStatement:
     out: AutomatedReasoningLogicStatement = {}  # type: ignore[typeddict-item]
     if data.get("logic") is not None:

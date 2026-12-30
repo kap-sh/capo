@@ -21,23 +21,6 @@ class StartTelemetryEnrichmentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTelemetryEnrichmentOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_observabilityadmin.types.telemetry_enrichment_status
-
-        out["Status"] = (
-            capo_observabilityadmin.types.telemetry_enrichment_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "aws_resource_explorer_managed_view_arn" in value:
-        out["AwsResourceExplorerManagedViewArn"] = value[
-            "aws_resource_explorer_managed_view_arn"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> StartTelemetryEnrichmentOutput:
     out: StartTelemetryEnrichmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

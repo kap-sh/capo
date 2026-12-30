@@ -45,32 +45,3 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateChannelRequest:
-    out: UpdateChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelArn") is not None:
-        out["channel_arn"] = data["ChannelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("icebergDestinationUpdate") is not None:
-        import capo_kafka.types.iceberg_destination_update
-
-        out["iceberg_destination_update"] = (
-            capo_kafka.types.iceberg_destination_update.deserialize_json(
-                data["icebergDestinationUpdate"]
-            )
-        )
-    if data.get("s3DestinationUpdate") is not None:
-        import capo_kafka.types.s3_destination_update
-
-        out["s3_destination_update"] = (
-            capo_kafka.types.s3_destination_update.deserialize_json(
-                data["s3DestinationUpdate"]
-            )
-        )
-    return out

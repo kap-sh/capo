@@ -16,19 +16,6 @@ class PutRegistryScanningConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRegistryScanningConfigurationResponse) -> dict:
-    out: dict = {}
-    if "registry_scanning_configuration" in value:
-        import capo_ecr.types.registry_scanning_configuration
-
-        out["registryScanningConfiguration"] = (
-            capo_ecr.types.registry_scanning_configuration.serialize_aws_json_1_1(
-                value["registry_scanning_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutRegistryScanningConfigurationResponse:
     out: PutRegistryScanningConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryScanningConfiguration") is not None:

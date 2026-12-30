@@ -26,23 +26,6 @@ class FreeTrialInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FreeTrialInfo) -> dict:
-    out: dict = {}
-    out["type"] = value["type"]
-    import capo_inspector2.types._prelude.timestamp
-
-    out["start"] = capo_inspector2.types._prelude.timestamp.serialize_json(
-        value["start"]
-    )
-    import capo_inspector2.types._prelude.timestamp
-
-    out["end"] = capo_inspector2.types._prelude.timestamp.serialize_json(value["end"])
-    out["status"] = value["status"]
-    if "cloud_provider" in value:
-        out["cloudProvider"] = value["cloud_provider"]
-    return out
-
-
 def deserialize_json(data: dict) -> FreeTrialInfo:
     out: FreeTrialInfo = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

@@ -19,17 +19,6 @@ class ExtensionAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtensionAssociationSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "extension_arn" in value:
-        out["ExtensionArn"] = value["extension_arn"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExtensionAssociationSummary:
     out: ExtensionAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -38,37 +38,6 @@ class EvaluationFormSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormSummary) -> dict:
-    out: dict = {}
-    out["EvaluationFormId"] = value["evaluation_form_id"]
-    out["EvaluationFormArn"] = value["evaluation_form_arn"]
-    out["Title"] = value["title"]
-    import capo_connect.types.timestamp
-
-    out["CreatedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["created_time"]
-    )
-    out["CreatedBy"] = value["created_by"]
-    import capo_connect.types.timestamp
-
-    out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["last_modified_time"]
-    )
-    out["LastModifiedBy"] = value["last_modified_by"]
-    if "last_activated_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastActivatedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_activated_time"]
-        )
-    if "last_activated_by" in value:
-        out["LastActivatedBy"] = value["last_activated_by"]
-    out["LatestVersion"] = value.get("latest_version", 0)
-    if "active_version" in value:
-        out["ActiveVersion"] = value["active_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationFormSummary:
     out: EvaluationFormSummary = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationFormId") is not None:

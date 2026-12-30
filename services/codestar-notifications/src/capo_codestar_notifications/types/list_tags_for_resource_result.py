@@ -14,17 +14,6 @@ class ListTagsForResourceResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTagsForResourceResult) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_codestar_notifications.types.tags
-
-        out["Tags"] = capo_codestar_notifications.types.tags.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListTagsForResourceResult:
     out: ListTagsForResourceResult = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

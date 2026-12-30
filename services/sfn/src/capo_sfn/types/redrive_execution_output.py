@@ -14,16 +14,6 @@ class RedriveExecutionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RedriveExecutionOutput) -> dict:
-    out: dict = {}
-    import capo_sfn.types.timestamp
-
-    out["redriveDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-        value["redrive_date"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RedriveExecutionOutput:
     out: RedriveExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("redriveDate") is not None:

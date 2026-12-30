@@ -11,9 +11,5 @@ AttachedMultiviewChannelList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachedMultiviewChannelList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> AttachedMultiviewChannelList:
     return [item for item in data if item is not None]

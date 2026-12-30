@@ -11,15 +11,6 @@ ExportReadSetDetailList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportReadSetDetailList) -> list:
-    import capo_omics.types.export_read_set_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_omics.types.export_read_set_detail.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ExportReadSetDetailList:
     import capo_omics.types.export_read_set_detail
 

@@ -43,26 +43,3 @@ def serialize_json(value: UpdateAnalyticsWidgetMetadataRequest) -> dict:
             value["status"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAnalyticsWidgetMetadataRequest:
-    out: UpdateAnalyticsWidgetMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("WidgetId") is not None:
-        out["widget_id"] = data["WidgetId"]
-    else:
-        out["widget_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Status") is not None:
-        import capo_connect.types.analytics_widget_status
-
-        out["status"] = capo_connect.types.analytics_widget_status.deserialize_json(
-            data["Status"]
-        )
-    return out

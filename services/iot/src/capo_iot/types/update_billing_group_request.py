@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iot.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot.types.billing_group_name
     import capo_iot.types.billing_group_properties
@@ -35,27 +33,4 @@ def serialize_json(value: UpdateBillingGroupRequest) -> dict:
     )
     if "expected_version" in value:
         out["expectedVersion"] = value["expected_version"]
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateBillingGroupRequest:
-    out: UpdateBillingGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("billingGroupName") is not None:
-        out["billing_group_name"] = data["billingGroupName"]
-    else:
-        out["billing_group_name"] = ""
-    if data.get("billingGroupProperties") is not None:
-        import capo_iot.types.billing_group_properties
-
-        out["billing_group_properties"] = (
-            capo_iot.types.billing_group_properties.deserialize_json(
-                data["billingGroupProperties"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateBillingGroupRequest.billing_group_properties required"
-        )
-    if data.get("expectedVersion") is not None:
-        out["expected_version"] = data["expectedVersion"]
     return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#UserIndexCapacitySortOrder``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The sort order for user index capacity results.</p>"""
 UserIndexCapacitySortOrder: TypeAlias = Literal[
@@ -12,7 +12,3 @@ UserIndexCapacitySortOrder: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: UserIndexCapacitySortOrder) -> str:
     return value
-
-
-def deserialize_json(data: str) -> UserIndexCapacitySortOrder:
-    return cast(UserIndexCapacitySortOrder, data)

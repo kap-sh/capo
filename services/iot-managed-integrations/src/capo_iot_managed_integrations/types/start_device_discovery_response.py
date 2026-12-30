@@ -21,21 +21,6 @@ class StartDeviceDiscoveryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDeviceDiscoveryResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "started_at" in value:
-        import capo_iot_managed_integrations.types.discovery_started_at
-
-        out["StartedAt"] = (
-            capo_iot_managed_integrations.types.discovery_started_at.serialize_json(
-                value["started_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartDeviceDiscoveryResponse:
     out: StartDeviceDiscoveryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

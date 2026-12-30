@@ -9,15 +9,6 @@ LayersList: TypeAlias = list["capo_lambda.types.layers_list_item.LayersListItem"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayersList) -> list:
-    import capo_lambda.types.layers_list_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_lambda.types.layers_list_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> LayersList:
     import capo_lambda.types.layers_list_item
 

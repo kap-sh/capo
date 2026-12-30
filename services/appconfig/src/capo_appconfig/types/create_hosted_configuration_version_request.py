@@ -40,25 +40,6 @@ def serialize_json(value: CreateHostedConfigurationVersionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateHostedConfigurationVersionRequest:
-    out: CreateHostedConfigurationVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("ConfigurationProfileId") is not None:
-        out["configuration_profile_id"] = data["ConfigurationProfileId"]
-    else:
-        out["configuration_profile_id"] = ""
-    if data.get("Content") is not None:
-        import capo_appconfig.types.blob
-
-        out["content"] = capo_appconfig.types.blob.deserialize_json(data["Content"])
-    else:
-        out["content"] = b""
-    return out
-
-
 def redact_sensitive(value: CreateHostedConfigurationVersionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

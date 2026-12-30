@@ -18,14 +18,6 @@ class CreateBudgetActionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBudgetActionResponse) -> dict:
-    out: dict = {}
-    out["AccountId"] = value["account_id"]
-    out["BudgetName"] = value["budget_name"]
-    out["ActionId"] = value["action_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateBudgetActionResponse:
     out: CreateBudgetActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

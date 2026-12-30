@@ -49,44 +49,6 @@ class HarnessEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessEndpoint) -> dict:
-    out: dict = {}
-    out["harnessId"] = value["harness_id"]
-    out["harnessName"] = value["harness_name"]
-    out["endpointName"] = value["endpoint_name"]
-    out["arn"] = value["arn"]
-    import capo_bedrock_agentcore_control.types.harness_endpoint_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.harness_endpoint_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    if "live_version" in value:
-        out["liveVersion"] = value["live_version"]
-    if "target_version" in value:
-        out["targetVersion"] = value["target_version"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> HarnessEndpoint:
     out: HarnessEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("harnessId") is not None:

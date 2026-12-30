@@ -50,51 +50,6 @@ class SchemaSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_cleanrooms.types.schema_type
-
-    out["type"] = capo_cleanrooms.types.schema_type.serialize_json(value["type"])
-    out["creatorAccountId"] = value["creator_account_id"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    out["collaborationId"] = value["collaboration_id"]
-    out["collaborationArn"] = value["collaboration_arn"]
-    import capo_cleanrooms.types.analysis_rule_type_list
-
-    out["analysisRuleTypes"] = (
-        capo_cleanrooms.types.analysis_rule_type_list.serialize_json(
-            value["analysis_rule_types"]
-        )
-    )
-    if "analysis_method" in value:
-        import capo_cleanrooms.types.analysis_method
-
-        out["analysisMethod"] = capo_cleanrooms.types.analysis_method.serialize_json(
-            value["analysis_method"]
-        )
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    if "selected_analysis_methods" in value:
-        import capo_cleanrooms.types.selected_analysis_methods
-
-        out["selectedAnalysisMethods"] = (
-            capo_cleanrooms.types.selected_analysis_methods.serialize_json(
-                value["selected_analysis_methods"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SchemaSummary:
     out: SchemaSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

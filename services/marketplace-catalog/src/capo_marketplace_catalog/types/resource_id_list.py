@@ -11,9 +11,5 @@ ResourceIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceIdList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> ResourceIdList:
     return [item for item in data if item is not None]

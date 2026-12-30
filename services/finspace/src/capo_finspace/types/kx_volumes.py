@@ -9,15 +9,6 @@ KxVolumes: TypeAlias = list["capo_finspace.types.kx_volume.KxVolume"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxVolumes) -> list:
-    import capo_finspace.types.kx_volume
-
-    out: list = []
-    for item in value:
-        out.append(capo_finspace.types.kx_volume.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> KxVolumes:
     import capo_finspace.types.kx_volume
 

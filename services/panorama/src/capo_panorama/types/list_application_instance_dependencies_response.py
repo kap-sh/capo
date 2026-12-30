@@ -17,19 +17,6 @@ class ListApplicationInstanceDependenciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApplicationInstanceDependenciesResponse) -> dict:
-    out: dict = {}
-    if "package_objects" in value:
-        import capo_panorama.types.package_objects
-
-        out["PackageObjects"] = capo_panorama.types.package_objects.serialize_json(
-            value["package_objects"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListApplicationInstanceDependenciesResponse:
     out: ListApplicationInstanceDependenciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("PackageObjects") is not None:

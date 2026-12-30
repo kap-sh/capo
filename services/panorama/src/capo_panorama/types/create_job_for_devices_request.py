@@ -37,28 +37,3 @@ def serialize_json(value: CreateJobForDevicesRequest) -> dict:
         )
     out["JobType"] = value["job_type"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateJobForDevicesRequest:
-    out: CreateJobForDevicesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeviceIds") is not None:
-        import capo_panorama.types.device_id_list
-
-        out["device_ids"] = capo_panorama.types.device_id_list.deserialize_json(
-            data["DeviceIds"]
-        )
-    else:
-        out["device_ids"] = []
-    if data.get("DeviceJobConfig") is not None:
-        import capo_panorama.types.device_job_config
-
-        out["device_job_config"] = (
-            capo_panorama.types.device_job_config.deserialize_json(
-                data["DeviceJobConfig"]
-            )
-        )
-    if data.get("JobType") is not None:
-        out["job_type"] = data["JobType"]
-    else:
-        out["job_type"] = ""
-    return out

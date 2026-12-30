@@ -27,16 +27,3 @@ def serialize_json(value: CommonControlFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CommonControlFilter:
-    out: CommonControlFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Objectives") is not None:
-        import capo_controlcatalog.types.objective_resource_filter_list
-
-        out["objectives"] = (
-            capo_controlcatalog.types.objective_resource_filter_list.deserialize_json(
-                data["Objectives"]
-            )
-        )
-    return out

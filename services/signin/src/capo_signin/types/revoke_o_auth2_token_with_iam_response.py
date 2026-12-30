@@ -8,11 +8,6 @@ class RevokeOAuth2TokenWithIAMResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevokeOAuth2TokenWithIAMResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> RevokeOAuth2TokenWithIAMResponse:
     out: RevokeOAuth2TokenWithIAMResponse = {}  # type: ignore[typeddict-item]
     return out

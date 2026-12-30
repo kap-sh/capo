@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
     import capo_iam.types.thumbprint_list_type
@@ -36,24 +34,3 @@ def serialize_query(
     capo_iam.types.thumbprint_list_type.serialize_query(
         value["thumbprint_list"], pairs, f"{key_prefix}ThumbprintList"
     )
-
-
-def deserialize_query(el: Element) -> UpdateOpenIDConnectProviderThumbprintRequest:
-    out: UpdateOpenIDConnectProviderThumbprintRequest = {}  # type: ignore[typeddict-item]
-    child_open_id_connect_provider_arn = el.find("OpenIDConnectProviderArn")
-    if child_open_id_connect_provider_arn is not None:
-        out["open_id_connect_provider_arn"] = str(
-            child_open_id_connect_provider_arn.text or ""
-        )
-    else:
-        out["open_id_connect_provider_arn"] = ""
-    child_thumbprint_list = el.find("ThumbprintList")
-    if child_thumbprint_list is not None:
-        import capo_iam.types.thumbprint_list_type
-
-        out["thumbprint_list"] = capo_iam.types.thumbprint_list_type.deserialize_query(
-            child_thumbprint_list
-        )
-    else:
-        out["thumbprint_list"] = []
-    return out

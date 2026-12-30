@@ -37,36 +37,3 @@ def serialize_json(value: GetApplianceSizingRecommendationInput) -> dict:
         value["node_type"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> GetApplianceSizingRecommendationInput:
-    out: GetApplianceSizingRecommendationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Workloads") is not None:
-        import capo_backup_external.types.sizing_workload_list
-
-        out["workloads"] = (
-            capo_backup_external.types.sizing_workload_list.deserialize_json(
-                data["Workloads"]
-            )
-        )
-    else:
-        out["workloads"] = []
-    if data.get("ProjectionYears") is not None:
-        out["projection_years"] = data["ProjectionYears"]
-    else:
-        out["projection_years"] = 0
-    if data.get("NodeFaultTolerance") is not None:
-        out["node_fault_tolerance"] = data["NodeFaultTolerance"]
-    if data.get("NodeType") is not None:
-        import capo_backup_external.types.sizing_node_type
-
-        out["node_type"] = capo_backup_external.types.sizing_node_type.deserialize_json(
-            data["NodeType"]
-        )
-    else:
-        import typing
-
-        out["node_type"] = typing.cast(
-            "capo_backup_external.types.sizing_node_type.SizingNodeType", ""
-        )
-    return out

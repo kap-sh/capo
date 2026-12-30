@@ -26,16 +26,3 @@ class ListRoutingControlsRequest(TypedDict, closed=True):
 def serialize_json(value: ListRoutingControlsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListRoutingControlsRequest:
-    out: ListRoutingControlsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ControlPanelArn") is not None:
-        out["control_panel_arn"] = data["ControlPanelArn"]
-    else:
-        out["control_panel_arn"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

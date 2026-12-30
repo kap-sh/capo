@@ -29,18 +29,3 @@ def serialize_aws_json_1_1(value: PurchaseOfferingRequest) -> dict:
     if "offering_promotion_id" in value:
         out["offeringPromotionId"] = value["offering_promotion_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PurchaseOfferingRequest:
-    out: PurchaseOfferingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("offeringId") is not None:
-        out["offering_id"] = data["offeringId"]
-    else:
-        out["offering_id"] = ""
-    if data.get("quantity") is not None:
-        out["quantity"] = data["quantity"]
-    else:
-        out["quantity"] = 0
-    if data.get("offeringPromotionId") is not None:
-        out["offering_promotion_id"] = data["offeringPromotionId"]
-    return out

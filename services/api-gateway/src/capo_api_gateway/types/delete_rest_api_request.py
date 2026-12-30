@@ -17,12 +17,3 @@ class DeleteRestApiRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRestApiRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRestApiRequest:
-    out: DeleteRestApiRequest = {}  # type: ignore[typeddict-item]
-    if data.get("restApiId") is not None:
-        out["rest_api_id"] = data["restApiId"]
-    else:
-        out["rest_api_id"] = ""
-    return out

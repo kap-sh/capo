@@ -38,45 +38,6 @@ class PredictorSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictorSummary) -> dict:
-    out: dict = {}
-    if "predictor_arn" in value:
-        out["PredictorArn"] = value["predictor_arn"]
-    if "predictor_name" in value:
-        out["PredictorName"] = value["predictor_name"]
-    if "dataset_group_arn" in value:
-        out["DatasetGroupArn"] = value["dataset_group_arn"]
-    if "is_auto_predictor" in value:
-        out["IsAutoPredictor"] = value["is_auto_predictor"]
-    if "reference_predictor_summary" in value:
-        import capo_forecast.types.reference_predictor_summary
-
-        out["ReferencePredictorSummary"] = (
-            capo_forecast.types.reference_predictor_summary.serialize_aws_json_1_1(
-                value["reference_predictor_summary"]
-            )
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PredictorSummary:
     out: PredictorSummary = {}  # type: ignore[typeddict-item]
     if data.get("PredictorArn") is not None:

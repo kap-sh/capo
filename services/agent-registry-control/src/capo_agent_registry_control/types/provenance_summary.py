@@ -20,27 +20,6 @@ class ProvenanceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvenanceSummary) -> dict:
-    out: dict = {}
-    import capo_agent_registry_control.types.provenance_relation
-
-    out["relation"] = (
-        capo_agent_registry_control.types.provenance_relation.serialize_json(
-            value["relation"]
-        )
-    )
-    out["sourceId"] = value["source_id"]
-    if "source_type" in value:
-        import capo_agent_registry_control.types.source_type
-
-        out["sourceType"] = (
-            capo_agent_registry_control.types.source_type.serialize_json(
-                value["source_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProvenanceSummary:
     out: ProvenanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("relation") is not None:

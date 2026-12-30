@@ -16,14 +16,3 @@ def serialize_cbor(value: CommentFilterList) -> list:
     for item in value:
         out.append(capo_assurance.types.comment_filter.serialize_cbor(item))
     return out
-
-
-def deserialize_cbor(data: list) -> CommentFilterList:
-    import capo_assurance.types.comment_filter
-
-    out: CommentFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_assurance.types.comment_filter.deserialize_cbor(item))
-    return out

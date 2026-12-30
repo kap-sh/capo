@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DescribeTimeToLiveInput) -> dict:
     out: dict = {}
     out["TableName"] = value["table_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeTimeToLiveInput:
-    out: DescribeTimeToLiveInput = {}  # type: ignore[typeddict-item]
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    return out

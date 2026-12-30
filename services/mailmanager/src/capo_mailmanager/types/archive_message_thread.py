@@ -19,23 +19,6 @@ class ArchiveMessageThread(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ArchiveMessageThread) -> dict:
-    out: dict = {}
-    import capo_mailmanager.types.archive_thread_status
-
-    out["Status"] = capo_mailmanager.types.archive_thread_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    import capo_mailmanager.types.archive_thread_message_list
-
-    out["Messages"] = (
-        capo_mailmanager.types.archive_thread_message_list.serialize_aws_json_1_0(
-            value["messages"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ArchiveMessageThread:
     out: ArchiveMessageThread = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
@@ -66,21 +49,6 @@ def deserialize_aws_json_1_0(data: dict) -> ArchiveMessageThread:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ArchiveMessageThread) -> dict:
-    out: dict = {}
-    import capo_mailmanager.types.archive_thread_status
-
-    out["Status"] = capo_mailmanager.types.archive_thread_status.serialize_cbor(
-        value["status"]
-    )
-    import capo_mailmanager.types.archive_thread_message_list
-
-    out["Messages"] = capo_mailmanager.types.archive_thread_message_list.serialize_cbor(
-        value["messages"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ArchiveMessageThread:
     out: ArchiveMessageThread = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

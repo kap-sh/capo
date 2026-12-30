@@ -23,18 +23,6 @@ class CreatePolicyVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePolicyVersionResponse) -> dict:
-    out: dict = {}
-    if "policy_arn" in value:
-        out["policyArn"] = value["policy_arn"]
-    if "policy_document" in value:
-        out["policyDocument"] = value["policy_document"]
-    if "policy_version_id" in value:
-        out["policyVersionId"] = value["policy_version_id"]
-    out["isDefaultVersion"] = value.get("is_default_version", False)
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePolicyVersionResponse:
     out: CreatePolicyVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:

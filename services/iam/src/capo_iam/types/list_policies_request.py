@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.boolean_type
     import capo_iam.types.marker_type
@@ -57,32 +55,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
     if "max_items" in value:
         pairs.append((f"{key_prefix}MaxItems", str(value["max_items"])))
-
-
-def deserialize_query(el: Element) -> ListPoliciesRequest:
-    out: ListPoliciesRequest = {}  # type: ignore[typeddict-item]
-    child_scope = el.find("Scope")
-    if child_scope is not None:
-        import capo_iam.types.policy_scope_type
-
-        out["scope"] = capo_iam.types.policy_scope_type.deserialize_query(child_scope)
-    child_only_attached = el.find("OnlyAttached")
-    if child_only_attached is not None:
-        out["only_attached"] = (child_only_attached.text or "").lower() == "true"
-    child_path_prefix = el.find("PathPrefix")
-    if child_path_prefix is not None:
-        out["path_prefix"] = str(child_path_prefix.text or "")
-    child_policy_usage_filter = el.find("PolicyUsageFilter")
-    if child_policy_usage_filter is not None:
-        import capo_iam.types.policy_usage_type
-
-        out["policy_usage_filter"] = capo_iam.types.policy_usage_type.deserialize_query(
-            child_policy_usage_filter
-        )
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_max_items = el.find("MaxItems")
-    if child_max_items is not None:
-        out["max_items"] = int(child_max_items.text or "")
-    return out

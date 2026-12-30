@@ -11,15 +11,6 @@ __listOfPackagingGroup: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfPackagingGroup) -> list:
-    import capo_mediapackage_vod.types.packaging_group
-
-    out: list = []
-    for item in value:
-        out.append(capo_mediapackage_vod.types.packaging_group.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfPackagingGroup:
     import capo_mediapackage_vod.types.packaging_group
 

@@ -27,26 +27,6 @@ ModifyCapacityReservationResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyCapacityReservationResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "return" in value:
-        pairs.append((f"{key_prefix}Return", "true" if value["return"] else "false"))
-    if "adjustment_status" in value:
-        import capo_ec2.types.capacity_reservation_adjustment_status
-
-        capo_ec2.types.capacity_reservation_adjustment_status.serialize_ec2_query(
-            value["adjustment_status"], pairs, f"{key_prefix}AdjustmentStatus"
-        )
-    if "adjustment_details" in value:
-        import capo_ec2.types.capacity_reservation_adjustment_details
-
-        capo_ec2.types.capacity_reservation_adjustment_details.serialize_ec2_query(
-            value["adjustment_details"], pairs, f"{key_prefix}AdjustmentDetails"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyCapacityReservationResult:
     out: ModifyCapacityReservationResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")

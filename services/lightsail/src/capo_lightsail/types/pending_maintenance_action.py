@@ -19,21 +19,6 @@ class PendingMaintenanceAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PendingMaintenanceAction) -> dict:
-    out: dict = {}
-    if "action" in value:
-        out["action"] = value["action"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "current_apply_date" in value:
-        import capo_lightsail.types.iso_date
-
-        out["currentApplyDate"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["current_apply_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PendingMaintenanceAction:
     out: PendingMaintenanceAction = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:

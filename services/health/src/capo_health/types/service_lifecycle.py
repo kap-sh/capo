@@ -26,27 +26,6 @@ class ServiceLifecycle(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceLifecycle) -> dict:
-    out: dict = {}
-    if "service" in value:
-        out["service"] = value["service"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "title" in value:
-        out["title"] = value["title"]
-    if "recommended_version" in value:
-        out["recommendedVersion"] = value["recommended_version"]
-    if "lifecycle_events" in value:
-        import capo_health.types.lifecycle_event_list
-
-        out["lifecycleEvents"] = (
-            capo_health.types.lifecycle_event_list.serialize_aws_json_1_1(
-                value["lifecycle_events"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceLifecycle:
     out: ServiceLifecycle = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:
@@ -69,25 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceLifecycle:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceLifecycle) -> dict:
-    out: dict = {}
-    if "service" in value:
-        out["service"] = value["service"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "title" in value:
-        out["title"] = value["title"]
-    if "recommended_version" in value:
-        out["recommendedVersion"] = value["recommended_version"]
-    if "lifecycle_events" in value:
-        import capo_health.types.lifecycle_event_list
-
-        out["lifecycleEvents"] = capo_health.types.lifecycle_event_list.serialize_cbor(
-            value["lifecycle_events"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ServiceLifecycle:
     out: ServiceLifecycle = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:

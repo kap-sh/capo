@@ -19,20 +19,6 @@ class DescribeSnapshotsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeSnapshotsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "snapshots" in value:
-        import capo_ec2.types.snapshot_list
-
-        capo_ec2.types.snapshot_list.serialize_ec2_query(
-            value["snapshots"], pairs, f"{key_prefix}SnapshotSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeSnapshotsResult:
     out: DescribeSnapshotsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")

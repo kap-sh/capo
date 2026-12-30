@@ -26,15 +26,6 @@ def serialize_json(value: AccountDetail) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AccountDetail:
-    out: AccountDetail = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    if data.get("email") is not None:
-        out["email"] = data["email"]
-    return out
-
-
 def redact_sensitive(value: AccountDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:

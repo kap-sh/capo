@@ -18,18 +18,6 @@ class TranslateKeyMaterialOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranslateKeyMaterialOutput) -> dict:
-    out: dict = {}
-    import capo_payment_cryptography_data.types.wrapped_working_key
-
-    out["WrappedKey"] = (
-        capo_payment_cryptography_data.types.wrapped_working_key.serialize_json(
-            value["wrapped_key"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TranslateKeyMaterialOutput:
     out: TranslateKeyMaterialOutput = {}  # type: ignore[typeddict-item]
     if data.get("WrappedKey") is not None:

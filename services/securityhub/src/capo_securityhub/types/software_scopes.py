@@ -27,16 +27,3 @@ def serialize_json(value: SoftwareScopes) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SoftwareScopes:
-    out: SoftwareScopes = {}  # type: ignore[typeddict-item]
-    if data.get("AwsOrganizations") is not None:
-        import capo_securityhub.types.aws_organization_scope_list
-
-        out["aws_organizations"] = (
-            capo_securityhub.types.aws_organization_scope_list.deserialize_json(
-                data["AwsOrganizations"]
-            )
-        )
-    return out

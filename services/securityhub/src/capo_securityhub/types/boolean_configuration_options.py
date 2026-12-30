@@ -14,13 +14,6 @@ class BooleanConfigurationOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BooleanConfigurationOptions) -> dict:
-    out: dict = {}
-    if "default_value" in value:
-        out["DefaultValue"] = value["default_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> BooleanConfigurationOptions:
     out: BooleanConfigurationOptions = {}  # type: ignore[typeddict-item]
     if data.get("DefaultValue") is not None:

@@ -40,34 +40,3 @@ def serialize_aws_json_1_1(value: RotateTunnelAccessTokenRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RotateTunnelAccessTokenRequest:
-    out: RotateTunnelAccessTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tunnelId") is not None:
-        out["tunnel_id"] = data["tunnelId"]
-    else:
-        out["tunnel_id"] = ""
-    if data.get("clientMode") is not None:
-        import capo_iotsecuretunneling.types.client_mode
-
-        out["client_mode"] = (
-            capo_iotsecuretunneling.types.client_mode.deserialize_aws_json_1_1(
-                data["clientMode"]
-            )
-        )
-    else:
-        import typing
-
-        out["client_mode"] = typing.cast(
-            "capo_iotsecuretunneling.types.client_mode.ClientMode", ""
-        )
-    if data.get("destinationConfig") is not None:
-        import capo_iotsecuretunneling.types.destination_config
-
-        out["destination_config"] = (
-            capo_iotsecuretunneling.types.destination_config.deserialize_aws_json_1_1(
-                data["destinationConfig"]
-            )
-        )
-    return out

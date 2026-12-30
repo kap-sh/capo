@@ -14,12 +14,6 @@ class UnreachableNodeFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnreachableNodeFlowValidationDetails) -> dict:
-    out: dict = {}
-    out["node"] = value["node"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnreachableNodeFlowValidationDetails:
     out: UnreachableNodeFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("node") is not None:

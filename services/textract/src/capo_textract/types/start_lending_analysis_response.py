@@ -14,13 +14,6 @@ class StartLendingAnalysisResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartLendingAnalysisResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartLendingAnalysisResponse:
     out: StartLendingAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> StartLendingAnalysisResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartLendingAnalysisResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartLendingAnalysisResponse:
     out: StartLendingAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

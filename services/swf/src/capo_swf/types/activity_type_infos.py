@@ -17,18 +17,6 @@ class ActivityTypeInfos(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ActivityTypeInfos) -> dict:
-    out: dict = {}
-    import capo_swf.types.activity_type_info_list
-
-    out["typeInfos"] = capo_swf.types.activity_type_info_list.serialize_aws_json_1_0(
-        value["type_infos"]
-    )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ActivityTypeInfos:
     out: ActivityTypeInfos = {}  # type: ignore[typeddict-item]
     if data.get("typeInfos") is not None:

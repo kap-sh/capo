@@ -35,45 +35,6 @@ class TestRunPolicySnapshot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestRunPolicySnapshot) -> dict:
-    out: dict = {}
-    if "policy_arn" in value:
-        out["policyArn"] = value["policy_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "availability_slo" in value:
-        import capo_resiliencehubv2.types.availability_slo
-
-        out["availabilitySlo"] = (
-            capo_resiliencehubv2.types.availability_slo.serialize_json(
-                value["availability_slo"]
-            )
-        )
-    if "multi_az" in value:
-        import capo_resiliencehubv2.types.multi_az_targets
-
-        out["multiAz"] = capo_resiliencehubv2.types.multi_az_targets.serialize_json(
-            value["multi_az"]
-        )
-    if "multi_region" in value:
-        import capo_resiliencehubv2.types.multi_region_targets
-
-        out["multiRegion"] = (
-            capo_resiliencehubv2.types.multi_region_targets.serialize_json(
-                value["multi_region"]
-            )
-        )
-    if "data_recovery" in value:
-        import capo_resiliencehubv2.types.data_recovery_targets
-
-        out["dataRecovery"] = (
-            capo_resiliencehubv2.types.data_recovery_targets.serialize_json(
-                value["data_recovery"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TestRunPolicySnapshot:
     out: TestRunPolicySnapshot = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:

@@ -18,12 +18,3 @@ def serialize_json(value: StopSimulationInput) -> dict:
     out: dict = {}
     out["Simulation"] = value["simulation"]
     return out
-
-
-def deserialize_json(data: dict) -> StopSimulationInput:
-    out: StopSimulationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Simulation") is not None:
-        out["simulation"] = data["Simulation"]
-    else:
-        out["simulation"] = ""
-    return out

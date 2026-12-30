@@ -27,41 +27,6 @@ class RouteTurnStepDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTurnStepDetails) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.localized_string_list
-
-    out["Intersection"] = capo_geo_routes.types.localized_string_list.serialize_json(
-        value["intersection"]
-    )
-    if "steering_direction" in value:
-        import capo_geo_routes.types.route_steering_direction
-
-        out["SteeringDirection"] = (
-            capo_geo_routes.types.route_steering_direction.serialize_json(
-                value["steering_direction"]
-            )
-        )
-    out["TurnAngle"] = (
-        "NaN"
-        if value.get("turn_angle", 0) != value.get("turn_angle", 0)
-        else "Infinity"
-        if value.get("turn_angle", 0) == float("inf")
-        else "-Infinity"
-        if value.get("turn_angle", 0) == float("-inf")
-        else value.get("turn_angle", 0)
-    )
-    if "turn_intensity" in value:
-        import capo_geo_routes.types.route_turn_intensity
-
-        out["TurnIntensity"] = (
-            capo_geo_routes.types.route_turn_intensity.serialize_json(
-                value["turn_intensity"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTurnStepDetails:
     out: RouteTurnStepDetails = {}  # type: ignore[typeddict-item]
     if data.get("Intersection") is not None:

@@ -43,49 +43,6 @@ class GetUnfilteredTableMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetUnfilteredTableMetadataResponse) -> dict:
-    out: dict = {}
-    if "table" in value:
-        import capo_glue.types.table
-
-        out["Table"] = capo_glue.types.table.serialize_aws_json_1_1(value["table"])
-    if "authorized_columns" in value:
-        import capo_glue.types.name_string_list
-
-        out["AuthorizedColumns"] = (
-            capo_glue.types.name_string_list.serialize_aws_json_1_1(
-                value["authorized_columns"]
-            )
-        )
-    out["IsRegisteredWithLakeFormation"] = value.get(
-        "is_registered_with_lake_formation", False
-    )
-    if "cell_filters" in value:
-        import capo_glue.types.column_row_filter_list
-
-        out["CellFilters"] = (
-            capo_glue.types.column_row_filter_list.serialize_aws_json_1_1(
-                value["cell_filters"]
-            )
-        )
-    if "query_authorization_id" in value:
-        out["QueryAuthorizationId"] = value["query_authorization_id"]
-    out["IsMultiDialectView"] = value.get("is_multi_dialect_view", False)
-    out["IsMaterializedView"] = value.get("is_materialized_view", False)
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    out["IsProtected"] = value.get("is_protected", False)
-    if "permissions" in value:
-        import capo_glue.types.permission_list
-
-        out["Permissions"] = capo_glue.types.permission_list.serialize_aws_json_1_1(
-            value["permissions"]
-        )
-    if "row_filter" in value:
-        out["RowFilter"] = value["row_filter"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetUnfilteredTableMetadataResponse:
     out: GetUnfilteredTableMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Table") is not None:

@@ -16,16 +16,3 @@ def serialize_json(value: FindingIdentifier) -> dict:
     out["scanName"] = value["scan_name"]
     out["findingId"] = value["finding_id"]
     return out
-
-
-def deserialize_json(data: dict) -> FindingIdentifier:
-    out: FindingIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("scanName") is not None:
-        out["scan_name"] = data["scanName"]
-    else:
-        out["scan_name"] = ""
-    if data.get("findingId") is not None:
-        out["finding_id"] = data["findingId"]
-    else:
-        out["finding_id"] = ""
-    return out

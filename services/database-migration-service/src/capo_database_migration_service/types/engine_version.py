@@ -41,63 +41,6 @@ class EngineVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EngineVersion) -> dict:
-    out: dict = {}
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "lifecycle" in value:
-        out["Lifecycle"] = value["lifecycle"]
-    if "release_status" in value:
-        import capo_database_migration_service.types.release_status_values
-
-        out["ReleaseStatus"] = (
-            capo_database_migration_service.types.release_status_values.serialize_aws_json_1_1(
-                value["release_status"]
-            )
-        )
-    if "launch_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["LaunchDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["launch_date"]
-            )
-        )
-    if "auto_upgrade_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["AutoUpgradeDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["auto_upgrade_date"]
-            )
-        )
-    if "deprecation_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["DeprecationDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["deprecation_date"]
-            )
-        )
-    if "force_upgrade_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["ForceUpgradeDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["force_upgrade_date"]
-            )
-        )
-    if "available_upgrades" in value:
-        import capo_database_migration_service.types.available_upgrades_list
-
-        out["AvailableUpgrades"] = (
-            capo_database_migration_service.types.available_upgrades_list.serialize_aws_json_1_1(
-                value["available_upgrades"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EngineVersion:
     out: EngineVersion = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:

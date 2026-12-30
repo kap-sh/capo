@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.filter_list
@@ -78,45 +76,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
     if "marker" in value:
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
-def deserialize_query(el: Element) -> DescribeReservedDBInstancesMessage:
-    out: DescribeReservedDBInstancesMessage = {}  # type: ignore[typeddict-item]
-    child_reserved_db_instance_id = el.find("ReservedDBInstanceId")
-    if child_reserved_db_instance_id is not None:
-        out["reserved_db_instance_id"] = str(child_reserved_db_instance_id.text or "")
-    child_reserved_db_instances_offering_id = el.find("ReservedDBInstancesOfferingId")
-    if child_reserved_db_instances_offering_id is not None:
-        out["reserved_db_instances_offering_id"] = str(
-            child_reserved_db_instances_offering_id.text or ""
-        )
-    child_db_instance_class = el.find("DBInstanceClass")
-    if child_db_instance_class is not None:
-        out["db_instance_class"] = str(child_db_instance_class.text or "")
-    child_duration = el.find("Duration")
-    if child_duration is not None:
-        out["duration"] = str(child_duration.text or "")
-    child_product_description = el.find("ProductDescription")
-    if child_product_description is not None:
-        out["product_description"] = str(child_product_description.text or "")
-    child_offering_type = el.find("OfferingType")
-    if child_offering_type is not None:
-        out["offering_type"] = str(child_offering_type.text or "")
-    child_multi_az = el.find("MultiAZ")
-    if child_multi_az is not None:
-        out["multi_az"] = (child_multi_az.text or "").lower() == "true"
-    child_lease_id = el.find("LeaseId")
-    if child_lease_id is not None:
-        out["lease_id"] = str(child_lease_id.text or "")
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_rds.types.filter_list
-
-        out["filters"] = capo_rds.types.filter_list.deserialize_query(child_filters)
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

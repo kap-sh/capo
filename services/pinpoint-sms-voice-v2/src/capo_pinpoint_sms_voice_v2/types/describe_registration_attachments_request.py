@@ -50,28 +50,3 @@ def serialize_aws_json_1_0(value: DescribeRegistrationAttachmentsRequest) -> dic
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeRegistrationAttachmentsRequest:
-    out: DescribeRegistrationAttachmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RegistrationAttachmentIds") is not None:
-        import capo_pinpoint_sms_voice_v2.types.registration_attachment_id_list
-
-        out["registration_attachment_ids"] = (
-            capo_pinpoint_sms_voice_v2.types.registration_attachment_id_list.deserialize_aws_json_1_0(
-                data["RegistrationAttachmentIds"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_pinpoint_sms_voice_v2.types.registration_attachment_filter_list
-
-        out["filters"] = (
-            capo_pinpoint_sms_voice_v2.types.registration_attachment_filter_list.deserialize_aws_json_1_0(
-                data["Filters"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

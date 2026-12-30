@@ -23,18 +23,3 @@ def serialize_aws_json_1_0(
     out["exadbVmClusterId"] = value["exadb_vm_cluster_id"]
     out["desiredNodeCount"] = value["desired_node_count"]
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> AssociateVirtualMachinesToExadbVmClusterInput:
-    out: AssociateVirtualMachinesToExadbVmClusterInput = {}  # type: ignore[typeddict-item]
-    if data.get("exadbVmClusterId") is not None:
-        out["exadb_vm_cluster_id"] = data["exadbVmClusterId"]
-    else:
-        out["exadb_vm_cluster_id"] = ""
-    if data.get("desiredNodeCount") is not None:
-        out["desired_node_count"] = data["desiredNodeCount"]
-    else:
-        out["desired_node_count"] = 0
-    return out

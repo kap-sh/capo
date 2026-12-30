@@ -21,21 +21,6 @@ class DisassociateResourceResponseElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateResourceResponseElement) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "error" in value:
-        import capo_billingconductor.types.associate_resource_error
-
-        out["Error"] = (
-            capo_billingconductor.types.associate_resource_error.serialize_json(
-                value["error"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DisassociateResourceResponseElement:
     out: DisassociateResourceResponseElement = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

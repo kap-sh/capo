@@ -13,19 +13,6 @@ class InviteOrganizationToTransferResponsibilityResponse(TypedDict, closed=True)
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: InviteOrganizationToTransferResponsibilityResponse,
-) -> dict:
-    out: dict = {}
-    if "handshake" in value:
-        import capo_organizations.types.handshake
-
-        out["Handshake"] = capo_organizations.types.handshake.serialize_aws_json_1_1(
-            value["handshake"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> InviteOrganizationToTransferResponsibilityResponse:

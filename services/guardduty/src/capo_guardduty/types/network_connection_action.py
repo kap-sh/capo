@@ -41,47 +41,6 @@ class NetworkConnectionAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConnectionAction) -> dict:
-    out: dict = {}
-    if "blocked" in value:
-        out["blocked"] = value["blocked"]
-    if "connection_direction" in value:
-        out["connectionDirection"] = value["connection_direction"]
-    if "local_port_details" in value:
-        import capo_guardduty.types.local_port_details
-
-        out["localPortDetails"] = (
-            capo_guardduty.types.local_port_details.serialize_json(
-                value["local_port_details"]
-            )
-        )
-    if "protocol" in value:
-        out["protocol"] = value["protocol"]
-    if "local_ip_details" in value:
-        import capo_guardduty.types.local_ip_details
-
-        out["localIpDetails"] = capo_guardduty.types.local_ip_details.serialize_json(
-            value["local_ip_details"]
-        )
-    if "local_network_interface" in value:
-        out["localNetworkInterface"] = value["local_network_interface"]
-    if "remote_ip_details" in value:
-        import capo_guardduty.types.remote_ip_details
-
-        out["remoteIpDetails"] = capo_guardduty.types.remote_ip_details.serialize_json(
-            value["remote_ip_details"]
-        )
-    if "remote_port_details" in value:
-        import capo_guardduty.types.remote_port_details
-
-        out["remotePortDetails"] = (
-            capo_guardduty.types.remote_port_details.serialize_json(
-                value["remote_port_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkConnectionAction:
     out: NetworkConnectionAction = {}  # type: ignore[typeddict-item]
     if data.get("blocked") is not None:

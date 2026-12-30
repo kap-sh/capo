@@ -11,17 +11,6 @@ UnusedAccessTypeStatisticsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnusedAccessTypeStatisticsList) -> list:
-    import capo_accessanalyzer.types.unused_access_type_statistics
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_accessanalyzer.types.unused_access_type_statistics.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> UnusedAccessTypeStatisticsList:
     import capo_accessanalyzer.types.unused_access_type_statistics
 

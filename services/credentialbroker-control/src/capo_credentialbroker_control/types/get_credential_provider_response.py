@@ -45,53 +45,6 @@ class GetCredentialProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCredentialProviderResponse) -> dict:
-    out: dict = {}
-    out["credentialProviderArn"] = value["credential_provider_arn"]
-    out["credentialProviderId"] = value["credential_provider_id"]
-    out["credentialProviderPoolId"] = value["credential_provider_pool_id"]
-    out["name"] = value["name"]
-    import capo_credentialbroker_control.types.provider_type
-
-    out["providerType"] = (
-        capo_credentialbroker_control.types.provider_type.serialize_json(
-            value["provider_type"]
-        )
-    )
-    import capo_credentialbroker_control.types.provider_status
-
-    out["status"] = capo_credentialbroker_control.types.provider_status.serialize_json(
-        value["status"]
-    )
-    if "provider_configuration" in value:
-        import capo_credentialbroker_control.types.credential_provider_configuration_output
-
-        out["providerConfiguration"] = (
-            capo_credentialbroker_control.types.credential_provider_configuration_output.serialize_json(
-                value["provider_configuration"]
-            )
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "created_at" in value:
-        import capo_credentialbroker_control.types._prelude.timestamp
-
-        out["createdAt"] = (
-            capo_credentialbroker_control.types._prelude.timestamp.serialize_json(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_credentialbroker_control.types._prelude.timestamp
-
-        out["updatedAt"] = (
-            capo_credentialbroker_control.types._prelude.timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCredentialProviderResponse:
     out: GetCredentialProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("credentialProviderArn") is not None:

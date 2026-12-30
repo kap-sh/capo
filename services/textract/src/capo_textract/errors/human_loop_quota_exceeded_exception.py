@@ -23,21 +23,6 @@ class HumanLoopQuotaExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HumanLoopQuotaExceededException_) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "quota_code" in value:
-        out["QuotaCode"] = value["quota_code"]
-    if "service_code" in value:
-        out["ServiceCode"] = value["service_code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "code" in value:
-        out["Code"] = value["code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> HumanLoopQuotaExceededException_:
     out: HumanLoopQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
@@ -54,21 +39,6 @@ def deserialize_aws_json_1_1(data: dict) -> HumanLoopQuotaExceededException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: HumanLoopQuotaExceededException_) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "quota_code" in value:
-        out["QuotaCode"] = value["quota_code"]
-    if "service_code" in value:
-        out["ServiceCode"] = value["service_code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "code" in value:
-        out["Code"] = value["code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> HumanLoopQuotaExceededException_:
     out: HumanLoopQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:

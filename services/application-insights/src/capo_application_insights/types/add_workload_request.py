@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_application_insights.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_application_insights.types.component_name
     import capo_application_insights.types.resource_group_name
@@ -40,29 +38,6 @@ def serialize_aws_json_1_1(value: AddWorkloadRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AddWorkloadRequest:
-    out: AddWorkloadRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceGroupName") is not None:
-        out["resource_group_name"] = data["ResourceGroupName"]
-    else:
-        out["resource_group_name"] = ""
-    if data.get("ComponentName") is not None:
-        out["component_name"] = data["ComponentName"]
-    else:
-        out["component_name"] = ""
-    if data.get("WorkloadConfiguration") is not None:
-        import capo_application_insights.types.workload_configuration
-
-        out["workload_configuration"] = (
-            capo_application_insights.types.workload_configuration.deserialize_aws_json_1_1(
-                data["WorkloadConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError("AddWorkloadRequest.workload_configuration required")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AddWorkloadRequest) -> dict:
     out: dict = {}
@@ -75,27 +50,4 @@ def serialize_cbor(value: AddWorkloadRequest) -> dict:
             value["workload_configuration"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> AddWorkloadRequest:
-    out: AddWorkloadRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceGroupName") is not None:
-        out["resource_group_name"] = data["ResourceGroupName"]
-    else:
-        out["resource_group_name"] = ""
-    if data.get("ComponentName") is not None:
-        out["component_name"] = data["ComponentName"]
-    else:
-        out["component_name"] = ""
-    if data.get("WorkloadConfiguration") is not None:
-        import capo_application_insights.types.workload_configuration
-
-        out["workload_configuration"] = (
-            capo_application_insights.types.workload_configuration.deserialize_cbor(
-                data["WorkloadConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError("AddWorkloadRequest.workload_configuration required")
     return out

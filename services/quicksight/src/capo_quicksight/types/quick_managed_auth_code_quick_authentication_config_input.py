@@ -22,16 +22,3 @@ def serialize_json(value: QuickManagedAuthCodeQuickAuthenticationConfigInput) ->
         value["redirect_uris"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> QuickManagedAuthCodeQuickAuthenticationConfigInput:
-    out: QuickManagedAuthCodeQuickAuthenticationConfigInput = {}  # type: ignore[typeddict-item]
-    if data.get("RedirectUris") is not None:
-        import capo_quicksight.types.redirect_uri_list
-
-        out["redirect_uris"] = capo_quicksight.types.redirect_uri_list.deserialize_json(
-            data["RedirectUris"]
-        )
-    else:
-        out["redirect_uris"] = []
-    return out

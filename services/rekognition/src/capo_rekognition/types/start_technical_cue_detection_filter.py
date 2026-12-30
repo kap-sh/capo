@@ -38,18 +38,3 @@ def serialize_aws_json_1_1(value: StartTechnicalCueDetectionFilter) -> dict:
             value["black_frame"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartTechnicalCueDetectionFilter:
-    out: StartTechnicalCueDetectionFilter = {}  # type: ignore[typeddict-item]
-    if data.get("MinSegmentConfidence") is not None:
-        out["min_segment_confidence"] = float(data["MinSegmentConfidence"])
-    if data.get("BlackFrame") is not None:
-        import capo_rekognition.types.black_frame
-
-        out["black_frame"] = (
-            capo_rekognition.types.black_frame.deserialize_aws_json_1_1(
-                data["BlackFrame"]
-            )
-        )
-    return out

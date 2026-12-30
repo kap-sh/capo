@@ -41,47 +41,6 @@ class Upload(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Upload) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "created" in value:
-        import capo_device_farm.types.date_time
-
-        out["created"] = capo_device_farm.types.date_time.serialize_aws_json_1_1(
-            value["created"]
-        )
-    if "type" in value:
-        import capo_device_farm.types.upload_type
-
-        out["type"] = capo_device_farm.types.upload_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "status" in value:
-        import capo_device_farm.types.upload_status
-
-        out["status"] = capo_device_farm.types.upload_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "url" in value:
-        out["url"] = value["url"]
-    if "metadata" in value:
-        out["metadata"] = value["metadata"]
-    if "content_type" in value:
-        out["contentType"] = value["content_type"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "category" in value:
-        import capo_device_farm.types.upload_category
-
-        out["category"] = capo_device_farm.types.upload_category.serialize_aws_json_1_1(
-            value["category"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Upload:
     out: Upload = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

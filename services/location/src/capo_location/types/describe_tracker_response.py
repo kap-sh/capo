@@ -45,42 +45,6 @@ class DescribeTrackerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTrackerResponse) -> dict:
-    out: dict = {}
-    out["TrackerName"] = value["tracker_name"]
-    out["TrackerArn"] = value["tracker_arn"]
-    out["Description"] = value["description"]
-    if "pricing_plan" in value:
-        out["PricingPlan"] = value["pricing_plan"]
-    if "pricing_plan_data_source" in value:
-        out["PricingPlanDataSource"] = value["pricing_plan_data_source"]
-    if "tags" in value:
-        import capo_location.types.tag_map
-
-        out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
-    import capo_location.types.timestamp
-
-    out["CreateTime"] = capo_location.types.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_location.types.timestamp
-
-    out["UpdateTime"] = capo_location.types.timestamp.serialize_json(
-        value["update_time"]
-    )
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    if "position_filtering" in value:
-        out["PositionFiltering"] = value["position_filtering"]
-    if "event_bridge_enabled" in value:
-        out["EventBridgeEnabled"] = value["event_bridge_enabled"]
-    if "kms_key_enable_geospatial_queries" in value:
-        out["KmsKeyEnableGeospatialQueries"] = value[
-            "kms_key_enable_geospatial_queries"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeTrackerResponse:
     out: DescribeTrackerResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrackerName") is not None:

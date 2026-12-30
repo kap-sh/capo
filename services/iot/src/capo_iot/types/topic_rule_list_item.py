@@ -26,25 +26,6 @@ class TopicRuleListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicRuleListItem) -> dict:
-    out: dict = {}
-    if "rule_arn" in value:
-        out["ruleArn"] = value["rule_arn"]
-    if "rule_name" in value:
-        out["ruleName"] = value["rule_name"]
-    if "topic_pattern" in value:
-        out["topicPattern"] = value["topic_pattern"]
-    if "created_at" in value:
-        import capo_iot.types.created_at_date
-
-        out["createdAt"] = capo_iot.types.created_at_date.serialize_json(
-            value["created_at"]
-        )
-    if "rule_disabled" in value:
-        out["ruleDisabled"] = value["rule_disabled"]
-    return out
-
-
 def deserialize_json(data: dict) -> TopicRuleListItem:
     out: TopicRuleListItem = {}  # type: ignore[typeddict-item]
     if data.get("ruleArn") is not None:

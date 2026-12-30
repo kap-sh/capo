@@ -30,22 +30,3 @@ def serialize_json(value: CreateWhatsAppMessageTemplateInput) -> dict:
     )
     out["id"] = value["id"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateWhatsAppMessageTemplateInput:
-    out: CreateWhatsAppMessageTemplateInput = {}  # type: ignore[typeddict-item]
-    if data.get("templateDefinition") is not None:
-        import capo_socialmessaging.types.meta_template_definition
-
-        out["template_definition"] = (
-            capo_socialmessaging.types.meta_template_definition.deserialize_json(
-                data["templateDefinition"]
-            )
-        )
-    else:
-        out["template_definition"] = b""
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

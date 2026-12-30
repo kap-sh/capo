@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 import zapros
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_runtime._protocol.eventstream import HeaderValue, Message
+from capo_bedrock_runtime._protocol.eventstream import Message
 from capo_bedrock_runtime.errors import ServiceError
 
 if TYPE_CHECKING:
@@ -27,17 +27,6 @@ class ModelStreamErrorException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelStreamErrorException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "original_status_code" in value:
-        out["originalStatusCode"] = value["original_status_code"]
-    if "original_message" in value:
-        out["originalMessage"] = value["original_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ModelStreamErrorException_:
     out: ModelStreamErrorException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -76,17 +65,6 @@ class ModelStreamErrorException(ServiceError):
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ModelStreamErrorException":
         return cls(deserialize_json(data), message, response=response)
-
-
-def serialize_event_json(value: ModelStreamErrorException_) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "modelStreamErrorException",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> ModelStreamErrorException_:

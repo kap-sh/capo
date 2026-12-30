@@ -16,16 +16,6 @@ class ListSinksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSinksOutput) -> dict:
-    out: dict = {}
-    import capo_oam.types.list_sinks_items
-
-    out["Items"] = capo_oam.types.list_sinks_items.serialize_json(value["items"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSinksOutput:
     out: ListSinksOutput = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

@@ -17,20 +17,6 @@ class ListTransactionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTransactionsOutput) -> dict:
-    out: dict = {}
-    import capo_managedblockchain_query.types.transaction_output_list
-
-    out["transactions"] = (
-        capo_managedblockchain_query.types.transaction_output_list.serialize_json(
-            value["transactions"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTransactionsOutput:
     out: ListTransactionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("transactions") is not None:

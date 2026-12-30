@@ -16,19 +16,6 @@ class DescribeExportOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeExportOutput) -> dict:
-    out: dict = {}
-    if "export_description" in value:
-        import capo_dynamodb.types.export_description
-
-        out["ExportDescription"] = (
-            capo_dynamodb.types.export_description.serialize_aws_json_1_0(
-                value["export_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeExportOutput:
     out: DescribeExportOutput = {}  # type: ignore[typeddict-item]
     if data.get("ExportDescription") is not None:

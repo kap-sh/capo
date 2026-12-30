@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.architecture_values
     import capo_ec2.types.billing_product_list
@@ -145,99 +143,6 @@ def serialize_ec2_query(
         pairs.append(
             (f"{key_prefix}EnaSupport", "true" if value["ena_support"] else "false")
         )
-
-
-def deserialize_ec2_query(el: Element) -> RegisterImageRequest:
-    out: RegisterImageRequest = {}  # type: ignore[typeddict-item]
-    child_image_location = el.find("ImageLocation")
-    if child_image_location is not None:
-        out["image_location"] = str(child_image_location.text or "")
-    child_billing_products = el.find("BillingProduct")
-    if child_billing_products is not None:
-        import capo_ec2.types.billing_product_list
-
-        out["billing_products"] = (
-            capo_ec2.types.billing_product_list.deserialize_ec2_query(
-                child_billing_products
-            )
-        )
-    child_boot_mode = el.find("BootMode")
-    if child_boot_mode is not None:
-        import capo_ec2.types.boot_mode_values
-
-        out["boot_mode"] = capo_ec2.types.boot_mode_values.deserialize_ec2_query(
-            child_boot_mode
-        )
-    child_tpm_support = el.find("TpmSupport")
-    if child_tpm_support is not None:
-        import capo_ec2.types.tpm_support_values
-
-        out["tpm_support"] = capo_ec2.types.tpm_support_values.deserialize_ec2_query(
-            child_tpm_support
-        )
-    child_uefi_data = el.find("UefiData")
-    if child_uefi_data is not None:
-        out["uefi_data"] = str(child_uefi_data.text or "")
-    child_imds_support = el.find("ImdsSupport")
-    if child_imds_support is not None:
-        import capo_ec2.types.imds_support_values
-
-        out["imds_support"] = capo_ec2.types.imds_support_values.deserialize_ec2_query(
-            child_imds_support
-        )
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_name = el.find("name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    child_description = el.find("description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_architecture = el.find("architecture")
-    if child_architecture is not None:
-        import capo_ec2.types.architecture_values
-
-        out["architecture"] = capo_ec2.types.architecture_values.deserialize_ec2_query(
-            child_architecture
-        )
-    child_kernel_id = el.find("kernelId")
-    if child_kernel_id is not None:
-        out["kernel_id"] = str(child_kernel_id.text or "")
-    child_ramdisk_id = el.find("ramdiskId")
-    if child_ramdisk_id is not None:
-        out["ramdisk_id"] = str(child_ramdisk_id.text or "")
-    child_root_device_name = el.find("rootDeviceName")
-    if child_root_device_name is not None:
-        out["root_device_name"] = str(child_root_device_name.text or "")
-    child_block_device_mappings = el.find("BlockDeviceMapping")
-    if child_block_device_mappings is not None:
-        import capo_ec2.types.block_device_mapping_request_list
-
-        out["block_device_mappings"] = (
-            capo_ec2.types.block_device_mapping_request_list.deserialize_ec2_query(
-                child_block_device_mappings
-            )
-        )
-    child_virtualization_type = el.find("virtualizationType")
-    if child_virtualization_type is not None:
-        out["virtualization_type"] = str(child_virtualization_type.text or "")
-    child_sriov_net_support = el.find("sriovNetSupport")
-    if child_sriov_net_support is not None:
-        out["sriov_net_support"] = str(child_sriov_net_support.text or "")
-    child_ena_support = el.find("enaSupport")
-    if child_ena_support is not None:
-        out["ena_support"] = (child_ena_support.text or "").lower() == "true"
-    return out
 
 
 def redact_sensitive(value: RegisterImageRequest) -> dict[str, Any]:

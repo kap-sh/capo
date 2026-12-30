@@ -33,18 +33,3 @@ def serialize_json(value: DescribeJobLogItemsRequest) -> dict:
     if "account_id" in value:
         out["accountID"] = value["account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeJobLogItemsRequest:
-    out: DescribeJobLogItemsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobID") is not None:
-        out["job_id"] = data["jobID"]
-    else:
-        out["job_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("accountID") is not None:
-        out["account_id"] = data["accountID"]
-    return out

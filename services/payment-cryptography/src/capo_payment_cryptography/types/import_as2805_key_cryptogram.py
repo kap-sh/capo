@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_payment_cryptography.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_payment_cryptography.types.as2805_key_variant
     import capo_payment_cryptography.types.key_algorithm
@@ -60,63 +58,6 @@ def serialize_aws_json_1_0(value: ImportAs2805KeyCryptogram) -> dict:
     out["Exportable"] = value["exportable"]
     out["WrappingKeyIdentifier"] = value["wrapping_key_identifier"]
     out["WrappedKeyCryptogram"] = value["wrapped_key_cryptogram"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ImportAs2805KeyCryptogram:
-    out: ImportAs2805KeyCryptogram = {}  # type: ignore[typeddict-item]
-    if data.get("As2805KeyVariant") is not None:
-        import capo_payment_cryptography.types.as2805_key_variant
-
-        out["as2805_key_variant"] = (
-            capo_payment_cryptography.types.as2805_key_variant.deserialize_aws_json_1_0(
-                data["As2805KeyVariant"]
-            )
-        )
-    else:
-        import typing
-
-        out["as2805_key_variant"] = typing.cast(
-            "capo_payment_cryptography.types.as2805_key_variant.As2805KeyVariant", ""
-        )
-    if data.get("KeyModesOfUse") is not None:
-        import capo_payment_cryptography.types.key_modes_of_use
-
-        out["key_modes_of_use"] = (
-            capo_payment_cryptography.types.key_modes_of_use.deserialize_aws_json_1_0(
-                data["KeyModesOfUse"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ImportAs2805KeyCryptogram.key_modes_of_use required"
-        )
-    if data.get("KeyAlgorithm") is not None:
-        import capo_payment_cryptography.types.key_algorithm
-
-        out["key_algorithm"] = (
-            capo_payment_cryptography.types.key_algorithm.deserialize_aws_json_1_0(
-                data["KeyAlgorithm"]
-            )
-        )
-    else:
-        import typing
-
-        out["key_algorithm"] = typing.cast(
-            "capo_payment_cryptography.types.key_algorithm.KeyAlgorithm", ""
-        )
-    if data.get("Exportable") is not None:
-        out["exportable"] = data["Exportable"]
-    else:
-        out["exportable"] = False
-    if data.get("WrappingKeyIdentifier") is not None:
-        out["wrapping_key_identifier"] = data["WrappingKeyIdentifier"]
-    else:
-        out["wrapping_key_identifier"] = ""
-    if data.get("WrappedKeyCryptogram") is not None:
-        out["wrapped_key_cryptogram"] = data["WrappedKeyCryptogram"]
-    else:
-        out["wrapped_key_cryptogram"] = ""
     return out
 
 

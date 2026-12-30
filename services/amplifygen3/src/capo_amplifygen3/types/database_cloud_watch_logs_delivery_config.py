@@ -21,22 +21,6 @@ class DatabaseCloudWatchLogsDeliveryConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseCloudWatchLogsDeliveryConfig) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.database_cloud_watch_logs_delivery_status
-
-    out["Status"] = (
-        capo_amplifygen3.types.database_cloud_watch_logs_delivery_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "sampling_rate" in value:
-        out["SamplingRate"] = value["sampling_rate"]
-    if "log_group_arn" in value:
-        out["LogGroupArn"] = value["log_group_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DatabaseCloudWatchLogsDeliveryConfig:
     out: DatabaseCloudWatchLogsDeliveryConfig = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

@@ -11,15 +11,6 @@ class MetricCountDrop(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricCountDrop) -> dict:
-    out: dict = {}
-    if "zero_count" in value:
-        out["zeroCount"] = value["zero_count"]
-    if "tail_probability" in value:
-        out["tailProbability"] = value["tail_probability"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MetricCountDrop:
     out: MetricCountDrop = {}  # type: ignore[typeddict-item]
     if data.get("zeroCount") is not None:

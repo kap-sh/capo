@@ -48,51 +48,6 @@ class GetBotChannelAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBotChannelAssociationResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "bot_alias" in value:
-        out["botAlias"] = value["bot_alias"]
-    if "bot_name" in value:
-        out["botName"] = value["bot_name"]
-    if "created_date" in value:
-        import capo_lex_model_building_service.types.timestamp
-
-        out["createdDate"] = (
-            capo_lex_model_building_service.types.timestamp.serialize_json(
-                value["created_date"]
-            )
-        )
-    if "type" in value:
-        import capo_lex_model_building_service.types.channel_type
-
-        out["type"] = capo_lex_model_building_service.types.channel_type.serialize_json(
-            value["type"]
-        )
-    if "bot_configuration" in value:
-        import capo_lex_model_building_service.types.channel_configuration_map
-
-        out["botConfiguration"] = (
-            capo_lex_model_building_service.types.channel_configuration_map.serialize_json(
-                value["bot_configuration"]
-            )
-        )
-    if "status" in value:
-        import capo_lex_model_building_service.types.channel_status
-
-        out["status"] = (
-            capo_lex_model_building_service.types.channel_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBotChannelAssociationResponse:
     out: GetBotChannelAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

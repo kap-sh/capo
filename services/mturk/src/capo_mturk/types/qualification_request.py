@@ -27,27 +27,6 @@ class QualificationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QualificationRequest) -> dict:
-    out: dict = {}
-    if "qualification_request_id" in value:
-        out["QualificationRequestId"] = value["qualification_request_id"]
-    if "qualification_type_id" in value:
-        out["QualificationTypeId"] = value["qualification_type_id"]
-    if "worker_id" in value:
-        out["WorkerId"] = value["worker_id"]
-    if "test" in value:
-        out["Test"] = value["test"]
-    if "answer" in value:
-        out["Answer"] = value["answer"]
-    if "submit_time" in value:
-        import capo_mturk.types.timestamp
-
-        out["SubmitTime"] = capo_mturk.types.timestamp.serialize_aws_json_1_1(
-            value["submit_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QualificationRequest:
     out: QualificationRequest = {}  # type: ignore[typeddict-item]
     if data.get("QualificationRequestId") is not None:

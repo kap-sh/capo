@@ -39,26 +39,3 @@ def serialize_json(value: UpdateLayoutRequest) -> dict:
             value["content"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateLayoutRequest:
-    out: UpdateLayoutRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("layoutId") is not None:
-        out["layout_id"] = data["layoutId"]
-    else:
-        out["layout_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("content") is not None:
-        import capo_connectcases.types.layout_content
-
-        out["content"] = capo_connectcases.types.layout_content.deserialize_json(
-            data["content"]
-        )
-    if data.get("identifierType") is not None:
-        out["identifier_type"] = data["identifierType"]
-    return out

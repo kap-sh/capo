@@ -21,16 +21,6 @@ class ServiceCurrentRevisionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceCurrentRevisionSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    out["requestedTaskCount"] = value.get("requested_task_count", 0)
-    out["runningTaskCount"] = value.get("running_task_count", 0)
-    out["pendingTaskCount"] = value.get("pending_task_count", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceCurrentRevisionSummary:
     out: ServiceCurrentRevisionSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

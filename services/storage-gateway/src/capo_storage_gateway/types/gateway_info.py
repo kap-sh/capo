@@ -58,39 +58,6 @@ class GatewayInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayInfo) -> dict:
-    out: dict = {}
-    if "gateway_id" in value:
-        out["GatewayId"] = value["gateway_id"]
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    if "gateway_type" in value:
-        out["GatewayType"] = value["gateway_type"]
-    if "gateway_operational_state" in value:
-        out["GatewayOperationalState"] = value["gateway_operational_state"]
-    if "gateway_name" in value:
-        out["GatewayName"] = value["gateway_name"]
-    if "ec2_instance_id" in value:
-        out["Ec2InstanceId"] = value["ec2_instance_id"]
-    if "ec2_instance_region" in value:
-        out["Ec2InstanceRegion"] = value["ec2_instance_region"]
-    if "host_environment" in value:
-        import capo_storage_gateway.types.host_environment
-
-        out["HostEnvironment"] = (
-            capo_storage_gateway.types.host_environment.serialize_aws_json_1_1(
-                value["host_environment"]
-            )
-        )
-    if "host_environment_id" in value:
-        out["HostEnvironmentId"] = value["host_environment_id"]
-    if "deprecation_date" in value:
-        out["DeprecationDate"] = value["deprecation_date"]
-    if "software_version" in value:
-        out["SoftwareVersion"] = value["software_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GatewayInfo:
     out: GatewayInfo = {}  # type: ignore[typeddict-item]
     if data.get("GatewayId") is not None:

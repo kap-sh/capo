@@ -16,13 +16,6 @@ class CreateAppImageConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAppImageConfigResponse) -> dict:
-    out: dict = {}
-    if "app_image_config_arn" in value:
-        out["AppImageConfigArn"] = value["app_image_config_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateAppImageConfigResponse:
     out: CreateAppImageConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppImageConfigArn") is not None:

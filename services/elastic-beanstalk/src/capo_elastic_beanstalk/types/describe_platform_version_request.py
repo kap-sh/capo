@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.platform_arn
 
@@ -22,11 +20,3 @@ def serialize_query(
     key_prefix = f"{prefix}." if prefix else ""
     if "platform_arn" in value:
         pairs.append((f"{key_prefix}PlatformArn", str(value["platform_arn"])))
-
-
-def deserialize_query(el: Element) -> DescribePlatformVersionRequest:
-    out: DescribePlatformVersionRequest = {}  # type: ignore[typeddict-item]
-    child_platform_arn = el.find("PlatformArn")
-    if child_platform_arn is not None:
-        out["platform_arn"] = str(child_platform_arn.text or "")
-    return out

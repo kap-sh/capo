@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.error_code
@@ -19,14 +19,6 @@ class ErrorDetails(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ErrorDetails, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "error_code" in value:
-        SubElement(el, "ErrorCode").text = str(value["error_code"])
-    if "error_message" in value:
-        SubElement(el, "ErrorMessage").text = str(value["error_message"])
-
-
 def deserialize_xml(el: Element) -> ErrorDetails:
     out: ErrorDetails = {}  # type: ignore[typeddict-item]
     child_error_code = el.find("ErrorCode")

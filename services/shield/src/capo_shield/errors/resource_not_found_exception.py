@@ -19,15 +19,6 @@ class ResourceNotFoundException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceNotFoundException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -38,15 +29,6 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceNotFoundException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceNotFoundException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

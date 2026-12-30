@@ -19,13 +19,6 @@ class CreateLandingZoneOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLandingZoneOutput) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["operationIdentifier"] = value["operation_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateLandingZoneOutput:
     out: CreateLandingZoneOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -34,18 +34,3 @@ def serialize_json(value: PackageGroupAllowedRepository) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PackageGroupAllowedRepository:
-    out: PackageGroupAllowedRepository = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    if data.get("originRestrictionType") is not None:
-        import capo_codeartifact.types.package_group_origin_restriction_type
-
-        out["origin_restriction_type"] = (
-            capo_codeartifact.types.package_group_origin_restriction_type.deserialize_json(
-                data["originRestrictionType"]
-            )
-        )
-    return out

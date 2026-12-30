@@ -11,23 +11,6 @@ class UsageQuantityResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UsageQuantityResult) -> dict:
-    out: dict = {}
-    if "amount" in value:
-        out["amount"] = (
-            "NaN"
-            if value["amount"] != value["amount"]
-            else "Infinity"
-            if value["amount"] == float("inf")
-            else "-Infinity"
-            if value["amount"] == float("-inf")
-            else value["amount"]
-        )
-    if "unit" in value:
-        out["unit"] = value["unit"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UsageQuantityResult:
     out: UsageQuantityResult = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:

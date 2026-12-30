@@ -19,15 +19,6 @@ class AddAttachmentsToSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddAttachmentsToSetResponse) -> dict:
-    out: dict = {}
-    if "attachment_set_id" in value:
-        out["attachmentSetId"] = value["attachment_set_id"]
-    if "expiry_time" in value:
-        out["expiryTime"] = value["expiry_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AddAttachmentsToSetResponse:
     out: AddAttachmentsToSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("attachmentSetId") is not None:

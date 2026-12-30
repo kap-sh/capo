@@ -37,43 +37,6 @@ class SearchPlaceIndexForSuggestionsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchPlaceIndexForSuggestionsSummary) -> dict:
-    out: dict = {}
-    out["Text"] = value["text"]
-    if "bias_position" in value:
-        import capo_location.types.position
-
-        out["BiasPosition"] = capo_location.types.position.serialize_json(
-            value["bias_position"]
-        )
-    if "filter_b_box" in value:
-        import capo_location.types.bounding_box
-
-        out["FilterBBox"] = capo_location.types.bounding_box.serialize_json(
-            value["filter_b_box"]
-        )
-    if "filter_countries" in value:
-        import capo_location.types.country_code_list
-
-        out["FilterCountries"] = capo_location.types.country_code_list.serialize_json(
-            value["filter_countries"]
-        )
-    if "max_results" in value:
-        out["MaxResults"] = value["max_results"]
-    out["DataSource"] = value["data_source"]
-    if "language" in value:
-        out["Language"] = value["language"]
-    if "filter_categories" in value:
-        import capo_location.types.filter_place_category_list
-
-        out["FilterCategories"] = (
-            capo_location.types.filter_place_category_list.serialize_json(
-                value["filter_categories"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SearchPlaceIndexForSuggestionsSummary:
     out: SearchPlaceIndexForSuggestionsSummary = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:

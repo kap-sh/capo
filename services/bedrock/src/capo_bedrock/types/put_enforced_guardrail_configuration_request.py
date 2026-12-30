@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock.types.account_enforced_guardrail_configuration_id
     import capo_bedrock.types.account_enforced_guardrail_inference_input_configuration
@@ -32,23 +30,4 @@ def serialize_json(value: PutEnforcedGuardrailConfigurationRequest) -> dict:
             value["guardrail_inference_config"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> PutEnforcedGuardrailConfigurationRequest:
-    out: PutEnforcedGuardrailConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configId") is not None:
-        out["config_id"] = data["configId"]
-    if data.get("guardrailInferenceConfig") is not None:
-        import capo_bedrock.types.account_enforced_guardrail_inference_input_configuration
-
-        out["guardrail_inference_config"] = (
-            capo_bedrock.types.account_enforced_guardrail_inference_input_configuration.deserialize_json(
-                data["guardrailInferenceConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutEnforcedGuardrailConfigurationRequest.guardrail_inference_config required"
-        )
     return out

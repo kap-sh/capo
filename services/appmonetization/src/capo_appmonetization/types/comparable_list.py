@@ -18,16 +18,5 @@ def serialize_json(value: ComparableList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> ComparableList:
-    import capo_appmonetization.types.comparable
-
-    out: ComparableList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_appmonetization.types.comparable.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: ComparableList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

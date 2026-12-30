@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.integer_optional
     import capo_rds.types.sensitive_string
@@ -56,28 +54,6 @@ def serialize_query(
         capo_rds.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> StartDBInstanceAutomatedBackupsReplicationMessage:
-    out: StartDBInstanceAutomatedBackupsReplicationMessage = {}  # type: ignore[typeddict-item]
-    child_source_db_instance_arn = el.find("SourceDBInstanceArn")
-    if child_source_db_instance_arn is not None:
-        out["source_db_instance_arn"] = str(child_source_db_instance_arn.text or "")
-    child_backup_retention_period = el.find("BackupRetentionPeriod")
-    if child_backup_retention_period is not None:
-        out["backup_retention_period"] = int(child_backup_retention_period.text or "")
-    child_kms_key_id = el.find("KmsKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_pre_signed_url = el.find("PreSignedUrl")
-    if child_pre_signed_url is not None:
-        out["pre_signed_url"] = str(child_pre_signed_url.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    return out
 
 
 def redact_sensitive(

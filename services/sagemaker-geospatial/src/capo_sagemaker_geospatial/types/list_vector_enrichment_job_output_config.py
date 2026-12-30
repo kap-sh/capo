@@ -31,25 +31,6 @@ class ListVectorEnrichmentJobOutputConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVectorEnrichmentJobOutputConfig) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Name"] = value["name"]
-    out["Type"] = value["type"]
-    import capo_sagemaker_geospatial._protocol.serialize
-
-    out["CreationTime"] = capo_sagemaker_geospatial._protocol.serialize.fmt_date_time(
-        value["creation_time"]
-    )
-    out["DurationInSeconds"] = value["duration_in_seconds"]
-    out["Status"] = value["status"]
-    if "tags" in value:
-        import capo_sagemaker_geospatial.types.tags
-
-        out["Tags"] = capo_sagemaker_geospatial.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListVectorEnrichmentJobOutputConfig:
     out: ListVectorEnrichmentJobOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

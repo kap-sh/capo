@@ -42,37 +42,3 @@ def serialize_json(value: CreateDomainNameAccessAssociationRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateDomainNameAccessAssociationRequest:
-    out: CreateDomainNameAccessAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainNameArn") is not None:
-        out["domain_name_arn"] = data["domainNameArn"]
-    else:
-        out["domain_name_arn"] = ""
-    if data.get("accessAssociationSourceType") is not None:
-        import capo_api_gateway.types.access_association_source_type
-
-        out["access_association_source_type"] = (
-            capo_api_gateway.types.access_association_source_type.deserialize_json(
-                data["accessAssociationSourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["access_association_source_type"] = typing.cast(
-            "capo_api_gateway.types.access_association_source_type.AccessAssociationSourceType",
-            "",
-        )
-    if data.get("accessAssociationSource") is not None:
-        out["access_association_source"] = data["accessAssociationSource"]
-    else:
-        out["access_association_source"] = ""
-    if data.get("tags") is not None:
-        import capo_api_gateway.types.map_of_string_to_string
-
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.deserialize_json(
-            data["tags"]
-        )
-    return out

@@ -20,20 +20,6 @@ class PolicyVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyVersion) -> dict:
-    out: dict = {}
-    if "version_id" in value:
-        out["versionId"] = value["version_id"]
-    out["isDefaultVersion"] = value.get("is_default_version", False)
-    if "create_date" in value:
-        import capo_iot.types.date_type
-
-        out["createDate"] = capo_iot.types.date_type.serialize_json(
-            value["create_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyVersion:
     out: PolicyVersion = {}  # type: ignore[typeddict-item]
     if data.get("versionId") is not None:

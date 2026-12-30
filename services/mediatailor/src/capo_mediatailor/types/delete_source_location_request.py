@@ -17,12 +17,3 @@ class DeleteSourceLocationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteSourceLocationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSourceLocationRequest:
-    out: DeleteSourceLocationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceLocationName") is not None:
-        out["source_location_name"] = data["SourceLocationName"]
-    else:
-        out["source_location_name"] = ""
-    return out

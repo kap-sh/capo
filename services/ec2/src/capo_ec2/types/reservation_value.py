@@ -20,25 +20,6 @@ class ReservationValue(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ReservationValue, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "hourly_price" in value:
-        pairs.append((f"{key_prefix}HourlyPrice", str(value["hourly_price"])))
-    if "remaining_total_value" in value:
-        pairs.append(
-            (f"{key_prefix}RemainingTotalValue", str(value["remaining_total_value"]))
-        )
-    if "remaining_upfront_value" in value:
-        pairs.append(
-            (
-                f"{key_prefix}RemainingUpfrontValue",
-                str(value["remaining_upfront_value"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ReservationValue:
     out: ReservationValue = {}  # type: ignore[typeddict-item]
     child_hourly_price = el.find("hourlyPrice")

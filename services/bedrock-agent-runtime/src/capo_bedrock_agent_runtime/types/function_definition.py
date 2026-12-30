@@ -53,33 +53,6 @@ def serialize_json(value: FunctionDefinition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FunctionDefinition:
-    out: FunctionDefinition = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("parameters") is not None:
-        import capo_bedrock_agent_runtime.types.parameter_map
-
-        out["parameters"] = (
-            capo_bedrock_agent_runtime.types.parameter_map.deserialize_json(
-                data["parameters"]
-            )
-        )
-    if data.get("requireConfirmation") is not None:
-        import capo_bedrock_agent_runtime.types.require_confirmation
-
-        out["require_confirmation"] = (
-            capo_bedrock_agent_runtime.types.require_confirmation.deserialize_json(
-                data["requireConfirmation"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: FunctionDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

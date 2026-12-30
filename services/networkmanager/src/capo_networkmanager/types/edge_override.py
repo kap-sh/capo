@@ -19,19 +19,6 @@ class EdgeOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EdgeOverride) -> dict:
-    out: dict = {}
-    if "edge_sets" in value:
-        import capo_networkmanager.types.edge_set_list
-
-        out["EdgeSets"] = capo_networkmanager.types.edge_set_list.serialize_json(
-            value["edge_sets"]
-        )
-    if "use_edge" in value:
-        out["UseEdge"] = value["use_edge"]
-    return out
-
-
 def deserialize_json(data: dict) -> EdgeOverride:
     out: EdgeOverride = {}  # type: ignore[typeddict-item]
     if data.get("EdgeSets") is not None:

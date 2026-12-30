@@ -28,12 +28,3 @@ def serialize_aws_json_1_1(value: ListApplicationsRequest) -> dict:
     if "exclusive_start_application_name" in value:
         out["ExclusiveStartApplicationName"] = value["exclusive_start_application_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListApplicationsRequest:
-    out: ListApplicationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("ExclusiveStartApplicationName") is not None:
-        out["exclusive_start_application_name"] = data["ExclusiveStartApplicationName"]
-    return out

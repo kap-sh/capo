@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_opensearch.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_opensearch.types.application_id
     import capo_opensearch.types.client_token
@@ -32,25 +30,4 @@ def serialize_json(value: StartMigrationRequest) -> dict:
     )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartMigrationRequest:
-    out: StartMigrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("migrationOptions") is not None:
-        import capo_opensearch.types.migration_options
-
-        out["migration_options"] = (
-            capo_opensearch.types.migration_options.deserialize_json(
-                data["migrationOptions"]
-            )
-        )
-    else:
-        raise DeserializationError("StartMigrationRequest.migration_options required")
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

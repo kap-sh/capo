@@ -28,35 +28,6 @@ class UpdateEventActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEventActionResponse) -> dict:
-    out: dict = {}
-    if "action" in value:
-        import capo_dataexchange.types.action
-
-        out["Action"] = capo_dataexchange.types.action.serialize_json(value["action"])
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_dataexchange.types.timestamp
-
-        out["CreatedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "event" in value:
-        import capo_dataexchange.types.event
-
-        out["Event"] = capo_dataexchange.types.event.serialize_json(value["event"])
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "updated_at" in value:
-        import capo_dataexchange.types.timestamp
-
-        out["UpdatedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateEventActionResponse:
     out: UpdateEventActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:

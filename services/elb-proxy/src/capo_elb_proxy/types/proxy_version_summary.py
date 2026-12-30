@@ -17,15 +17,6 @@ class ProxyVersionSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxyVersionSummary) -> dict:
-    out: dict = {}
-    import capo_elb_proxy.types.proxy_type
-
-    out["type"] = capo_elb_proxy.types.proxy_type.serialize_cbor(value["type"])
-    out["version"] = value["version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProxyVersionSummary:
     out: ProxyVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

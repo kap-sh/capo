@@ -46,57 +46,6 @@ class InstanceAccessDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceAccessDetails) -> dict:
-    out: dict = {}
-    if "cert_key" in value:
-        out["certKey"] = value["cert_key"]
-    if "expires_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["expiresAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["expires_at"]
-        )
-    if "ip_address" in value:
-        out["ipAddress"] = value["ip_address"]
-    if "ipv6_addresses" in value:
-        import capo_lightsail.types.ipv6_address_list
-
-        out["ipv6Addresses"] = (
-            capo_lightsail.types.ipv6_address_list.serialize_aws_json_1_1(
-                value["ipv6_addresses"]
-            )
-        )
-    if "password" in value:
-        out["password"] = value["password"]
-    if "password_data" in value:
-        import capo_lightsail.types.password_data
-
-        out["passwordData"] = capo_lightsail.types.password_data.serialize_aws_json_1_1(
-            value["password_data"]
-        )
-    if "private_key" in value:
-        out["privateKey"] = value["private_key"]
-    if "protocol" in value:
-        import capo_lightsail.types.instance_access_protocol
-
-        out["protocol"] = (
-            capo_lightsail.types.instance_access_protocol.serialize_aws_json_1_1(
-                value["protocol"]
-            )
-        )
-    if "instance_name" in value:
-        out["instanceName"] = value["instance_name"]
-    if "username" in value:
-        out["username"] = value["username"]
-    if "host_keys" in value:
-        import capo_lightsail.types.host_keys_list
-
-        out["hostKeys"] = capo_lightsail.types.host_keys_list.serialize_aws_json_1_1(
-            value["host_keys"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceAccessDetails:
     out: InstanceAccessDetails = {}  # type: ignore[typeddict-item]
     if data.get("certKey") is not None:

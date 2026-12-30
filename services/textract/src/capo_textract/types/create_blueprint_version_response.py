@@ -17,13 +17,6 @@ class CreateBlueprintVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBlueprintVersionResponse) -> dict:
-    out: dict = {}
-    out["BlueprintArn"] = value["blueprint_arn"]
-    out["BlueprintVersion"] = value["blueprint_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateBlueprintVersionResponse:
     out: CreateBlueprintVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintArn") is not None:
@@ -38,13 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateBlueprintVersionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateBlueprintVersionResponse) -> dict:
-    out: dict = {}
-    out["BlueprintArn"] = value["blueprint_arn"]
-    out["BlueprintVersion"] = value["blueprint_version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateBlueprintVersionResponse:
     out: CreateBlueprintVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintArn") is not None:

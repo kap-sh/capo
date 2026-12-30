@@ -16,19 +16,6 @@ class CreateInstanceProfileResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateInstanceProfileResult) -> dict:
-    out: dict = {}
-    if "instance_profile" in value:
-        import capo_device_farm.types.instance_profile
-
-        out["instanceProfile"] = (
-            capo_device_farm.types.instance_profile.serialize_aws_json_1_1(
-                value["instance_profile"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateInstanceProfileResult:
     out: CreateInstanceProfileResult = {}  # type: ignore[typeddict-item]
     if data.get("instanceProfile") is not None:

@@ -57,37 +57,6 @@ def serialize_json(value: MicrosoftOauth2ProviderConfigInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MicrosoftOauth2ProviderConfigInput:
-    out: MicrosoftOauth2ProviderConfigInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("clientSecret") is not None:
-        out["client_secret"] = data["clientSecret"]
-    else:
-        out["client_secret"] = ""
-    if data.get("clientSecretConfig") is not None:
-        import capo_bedrock_agentcore_control.types.secret_reference
-
-        out["client_secret_config"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.deserialize_json(
-                data["clientSecretConfig"]
-            )
-        )
-    if data.get("clientSecretSource") is not None:
-        import capo_bedrock_agentcore_control.types.secret_source_type
-
-        out["client_secret_source"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.deserialize_json(
-                data["clientSecretSource"]
-            )
-        )
-    if data.get("tenantId") is not None:
-        out["tenant_id"] = data["tenantId"]
-    return out
-
-
 def redact_sensitive(value: MicrosoftOauth2ProviderConfigInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:

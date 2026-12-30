@@ -17,19 +17,6 @@ class UpdatePortfolioShareOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdatePortfolioShareOutput) -> dict:
-    out: dict = {}
-    if "portfolio_share_token" in value:
-        out["PortfolioShareToken"] = value["portfolio_share_token"]
-    if "status" in value:
-        import capo_service_catalog.types.share_status
-
-        out["Status"] = capo_service_catalog.types.share_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdatePortfolioShareOutput:
     out: UpdatePortfolioShareOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioShareToken") is not None:
@@ -46,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdatePortfolioShareOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdatePortfolioShareOutput) -> dict:
-    out: dict = {}
-    if "portfolio_share_token" in value:
-        out["PortfolioShareToken"] = value["portfolio_share_token"]
-    if "status" in value:
-        import capo_service_catalog.types.share_status
-
-        out["Status"] = capo_service_catalog.types.share_status.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdatePortfolioShareOutput:
     out: UpdatePortfolioShareOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioShareToken") is not None:

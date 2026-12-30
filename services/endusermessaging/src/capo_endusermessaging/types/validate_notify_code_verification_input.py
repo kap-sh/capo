@@ -31,21 +31,6 @@ def serialize_json(value: ValidateNotifyCodeVerificationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ValidateNotifyCodeVerificationInput:
-    out: ValidateNotifyCodeVerificationInput = {}  # type: ignore[typeddict-item]
-    if data.get("destinationIdentity") is not None:
-        out["destination_identity"] = data["destinationIdentity"]
-    else:
-        out["destination_identity"] = ""
-    if data.get("referenceId") is not None:
-        out["reference_id"] = data["referenceId"]
-    if data.get("code") is not None:
-        out["code"] = data["code"]
-    else:
-        out["code"] = ""
-    return out
-
-
 def redact_sensitive(value: ValidateNotifyCodeVerificationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination_identity" in value:

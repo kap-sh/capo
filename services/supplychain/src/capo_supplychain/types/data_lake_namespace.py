@@ -31,26 +31,6 @@ class DataLakeNamespace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeNamespace) -> dict:
-    out: dict = {}
-    out["instanceId"] = value["instance_id"]
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_supplychain.types._prelude.timestamp
-
-    out["createdTime"] = capo_supplychain.types._prelude.timestamp.serialize_json(
-        value["created_time"]
-    )
-    import capo_supplychain.types._prelude.timestamp
-
-    out["lastModifiedTime"] = capo_supplychain.types._prelude.timestamp.serialize_json(
-        value["last_modified_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DataLakeNamespace:
     out: DataLakeNamespace = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:

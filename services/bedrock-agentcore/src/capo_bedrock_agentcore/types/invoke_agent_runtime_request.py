@@ -59,27 +59,6 @@ def serialize_json(value: InvokeAgentRuntimeRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InvokeAgentRuntimeRequest:
-    out: InvokeAgentRuntimeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentRuntimeArn") is not None:
-        out["agent_runtime_arn"] = data["agentRuntimeArn"]
-    else:
-        out["agent_runtime_arn"] = ""
-    if data.get("qualifier") is not None:
-        out["qualifier"] = data["qualifier"]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    if data.get("payload") is not None:
-        import capo_bedrock_agentcore.types.body
-
-        out["payload"] = capo_bedrock_agentcore.types.body.deserialize_json(
-            data["payload"]
-        )
-    else:
-        out["payload"] = b""
-    return out
-
-
 def redact_sensitive(value: InvokeAgentRuntimeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:

@@ -38,30 +38,3 @@ def serialize_aws_json_1_1(value: BatchDeleteDocumentRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteDocumentRequest:
-    out: BatchDeleteDocumentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("DocumentIdList") is not None:
-        import capo_kendra.types.document_id_list
-
-        out["document_id_list"] = (
-            capo_kendra.types.document_id_list.deserialize_aws_json_1_1(
-                data["DocumentIdList"]
-            )
-        )
-    else:
-        out["document_id_list"] = []
-    if data.get("DataSourceSyncJobMetricTarget") is not None:
-        import capo_kendra.types.data_source_sync_job_metric_target
-
-        out["data_source_sync_job_metric_target"] = (
-            capo_kendra.types.data_source_sync_job_metric_target.deserialize_aws_json_1_1(
-                data["DataSourceSyncJobMetricTarget"]
-            )
-        )
-    return out

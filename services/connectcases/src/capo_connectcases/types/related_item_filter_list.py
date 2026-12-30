@@ -22,19 +22,6 @@ def serialize_json(value: RelatedItemFilterList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> RelatedItemFilterList:
-    import capo_connectcases.types.related_item_type_filter
-
-    out: RelatedItemFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connectcases.types.related_item_type_filter.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: RelatedItemFilterList) -> list[Any]:
     import capo_connectcases.types.related_item_type_filter
 

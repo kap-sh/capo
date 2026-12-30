@@ -33,18 +33,3 @@ def serialize_json(value: ListStreamsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListStreamsRequest:
-    out: ListStreamsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filterBy") is not None:
-        import capo_ivs.types.stream_filters
-
-        out["filter_by"] = capo_ivs.types.stream_filters.deserialize_json(
-            data["filterBy"]
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

@@ -16,19 +16,6 @@ class CreateOrganizationalUnitResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateOrganizationalUnitResponse) -> dict:
-    out: dict = {}
-    if "organizational_unit" in value:
-        import capo_organizations.types.organizational_unit
-
-        out["OrganizationalUnit"] = (
-            capo_organizations.types.organizational_unit.serialize_aws_json_1_1(
-                value["organizational_unit"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateOrganizationalUnitResponse:
     out: CreateOrganizationalUnitResponse = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationalUnit") is not None:

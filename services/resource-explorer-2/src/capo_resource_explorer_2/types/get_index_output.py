@@ -35,53 +35,6 @@ class GetIndexOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIndexOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "replicating_from" in value:
-        import capo_resource_explorer_2.types.region_list
-
-        out["ReplicatingFrom"] = (
-            capo_resource_explorer_2.types.region_list.serialize_json(
-                value["replicating_from"]
-            )
-        )
-    if "replicating_to" in value:
-        import capo_resource_explorer_2.types.region_list
-
-        out["ReplicatingTo"] = (
-            capo_resource_explorer_2.types.region_list.serialize_json(
-                value["replicating_to"]
-            )
-        )
-    if "created_at" in value:
-        import capo_resource_explorer_2._protocol.serialize
-
-        out["CreatedAt"] = capo_resource_explorer_2._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_resource_explorer_2._protocol.serialize
-
-        out["LastUpdatedAt"] = (
-            capo_resource_explorer_2._protocol.serialize.fmt_date_time(
-                value["last_updated_at"]
-            )
-        )
-    if "tags" in value:
-        import capo_resource_explorer_2.types.tag_map
-
-        out["Tags"] = capo_resource_explorer_2.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetIndexOutput:
     out: GetIndexOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

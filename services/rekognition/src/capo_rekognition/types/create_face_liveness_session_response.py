@@ -14,12 +14,6 @@ class CreateFaceLivenessSessionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFaceLivenessSessionResponse) -> dict:
-    out: dict = {}
-    out["SessionId"] = value["session_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateFaceLivenessSessionResponse:
     out: CreateFaceLivenessSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:

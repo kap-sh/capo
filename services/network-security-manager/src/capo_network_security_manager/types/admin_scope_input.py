@@ -40,24 +40,3 @@ def serialize_json(value: AdminScopeInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AdminScopeInput:
-    out: AdminScopeInput = {}  # type: ignore[typeddict-item]
-    if data.get("scopeFilter") is not None:
-        import capo_network_security_manager.types.admin_scope_filter_input
-
-        out["scope_filter"] = (
-            capo_network_security_manager.types.admin_scope_filter_input.deserialize_json(
-                data["scopeFilter"]
-            )
-        )
-    if data.get("firewallTypeScope") is not None:
-        import capo_network_security_manager.types.admin_firewall_type_scope
-
-        out["firewall_type_scope"] = (
-            capo_network_security_manager.types.admin_firewall_type_scope.deserialize_json(
-                data["firewallTypeScope"]
-            )
-        )
-    return out

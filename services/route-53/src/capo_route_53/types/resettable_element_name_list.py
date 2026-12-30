@@ -23,15 +23,6 @@ def serialize_xml(value: ResettableElementNameList, parent: Element, tag: str) -
         )
 
 
-def deserialize_xml(el: Element) -> ResettableElementNameList:
-    import capo_route_53.types.resettable_element_name
-
-    out: ResettableElementNameList = []
-    for child in el.findall("ResettableElementName"):
-        out.append(capo_route_53.types.resettable_element_name.deserialize_xml(child))
-    return out
-
-
 def serialize_xml_flat(
     value: ResettableElementNameList, parent: Element, tag: str
 ) -> None:
@@ -40,12 +31,3 @@ def serialize_xml_flat(
         import capo_route_53.types.resettable_element_name
 
         capo_route_53.types.resettable_element_name.serialize_xml(item, parent, tag)
-
-
-def deserialize_xml_flat(parent: Element, tag: str) -> ResettableElementNameList:
-    import capo_route_53.types.resettable_element_name
-
-    out: ResettableElementNameList = []
-    for child in parent.findall(tag):
-        out.append(capo_route_53.types.resettable_element_name.deserialize_xml(child))
-    return out

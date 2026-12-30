@@ -21,24 +21,6 @@ class StopActivityStreamResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: StopActivityStreamResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "kms_key_id" in value:
-        pairs.append((f"{key_prefix}KmsKeyId", str(value["kms_key_id"])))
-    if "kinesis_stream_name" in value:
-        pairs.append(
-            (f"{key_prefix}KinesisStreamName", str(value["kinesis_stream_name"]))
-        )
-    if "status" in value:
-        import capo_rds.types.activity_stream_status
-
-        capo_rds.types.activity_stream_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-
-
 def deserialize_query(el: Element) -> StopActivityStreamResponse:
     out: StopActivityStreamResponse = {}  # type: ignore[typeddict-item]
     child_kms_key_id = el.find("KmsKeyId")

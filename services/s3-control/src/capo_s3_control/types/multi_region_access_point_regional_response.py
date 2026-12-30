@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.async_request_status
@@ -21,16 +21,6 @@ class MultiRegionAccessPointRegionalResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: MultiRegionAccessPointRegionalResponse, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "name" in value:
-        SubElement(el, "Name").text = str(value["name"])
-    if "request_status" in value:
-        SubElement(el, "RequestStatus").text = str(value["request_status"])
-
-
 def deserialize_xml(el: Element) -> MultiRegionAccessPointRegionalResponse:
     out: MultiRegionAccessPointRegionalResponse = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")

@@ -16,19 +16,6 @@ class UpdateProgramManagementAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateProgramManagementAccountResponse) -> dict:
-    out: dict = {}
-    if "program_management_account_detail" in value:
-        import capo_partnercentral_channel.types.update_program_management_account_detail
-
-        out["programManagementAccountDetail"] = (
-            capo_partnercentral_channel.types.update_program_management_account_detail.serialize_aws_json_1_0(
-                value["program_management_account_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateProgramManagementAccountResponse:
     out: UpdateProgramManagementAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("programManagementAccountDetail") is not None:

@@ -18,21 +18,6 @@ class GeneratedQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeneratedQuery) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_bedrock_agent_runtime.types.generated_query_type
-
-        out["type"] = (
-            capo_bedrock_agent_runtime.types.generated_query_type.serialize_json(
-                value["type"]
-            )
-        )
-    if "sql" in value:
-        out["sql"] = value["sql"]
-    return out
-
-
 def deserialize_json(data: dict) -> GeneratedQuery:
     out: GeneratedQuery = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

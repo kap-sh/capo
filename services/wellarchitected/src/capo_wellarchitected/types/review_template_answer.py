@@ -59,63 +59,6 @@ class ReviewTemplateAnswer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReviewTemplateAnswer) -> dict:
-    out: dict = {}
-    if "question_id" in value:
-        out["QuestionId"] = value["question_id"]
-    if "pillar_id" in value:
-        out["PillarId"] = value["pillar_id"]
-    if "question_title" in value:
-        out["QuestionTitle"] = value["question_title"]
-    if "question_description" in value:
-        out["QuestionDescription"] = value["question_description"]
-    if "improvement_plan_url" in value:
-        out["ImprovementPlanUrl"] = value["improvement_plan_url"]
-    if "helpful_resource_url" in value:
-        out["HelpfulResourceUrl"] = value["helpful_resource_url"]
-    if "helpful_resource_display_text" in value:
-        out["HelpfulResourceDisplayText"] = value["helpful_resource_display_text"]
-    if "choices" in value:
-        import capo_wellarchitected.types.choices
-
-        out["Choices"] = capo_wellarchitected.types.choices.serialize_json(
-            value["choices"]
-        )
-    if "selected_choices" in value:
-        import capo_wellarchitected.types.selected_choices
-
-        out["SelectedChoices"] = (
-            capo_wellarchitected.types.selected_choices.serialize_json(
-                value["selected_choices"]
-            )
-        )
-    if "choice_answers" in value:
-        import capo_wellarchitected.types.choice_answers
-
-        out["ChoiceAnswers"] = capo_wellarchitected.types.choice_answers.serialize_json(
-            value["choice_answers"]
-        )
-    if "is_applicable" in value:
-        out["IsApplicable"] = value["is_applicable"]
-    if "answer_status" in value:
-        import capo_wellarchitected.types.review_template_answer_status
-
-        out["AnswerStatus"] = (
-            capo_wellarchitected.types.review_template_answer_status.serialize_json(
-                value["answer_status"]
-            )
-        )
-    if "notes" in value:
-        out["Notes"] = value["notes"]
-    if "reason" in value:
-        import capo_wellarchitected.types.answer_reason
-
-        out["Reason"] = capo_wellarchitected.types.answer_reason.serialize_json(
-            value["reason"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReviewTemplateAnswer:
     out: ReviewTemplateAnswer = {}  # type: ignore[typeddict-item]
     if data.get("QuestionId") is not None:

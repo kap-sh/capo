@@ -16,19 +16,6 @@ class CreateIngestionStreamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIngestionStreamResponse) -> dict:
-    out: dict = {}
-    if "ingestion_stream_detail" in value:
-        import capo_opensearch.types.ingestion_stream_detail
-
-        out["IngestionStreamDetail"] = (
-            capo_opensearch.types.ingestion_stream_detail.serialize_json(
-                value["ingestion_stream_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateIngestionStreamResponse:
     out: CreateIngestionStreamResponse = {}  # type: ignore[typeddict-item]
     if data.get("IngestionStreamDetail") is not None:

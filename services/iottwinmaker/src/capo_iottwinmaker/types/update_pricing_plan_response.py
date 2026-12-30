@@ -20,22 +20,6 @@ class UpdatePricingPlanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePricingPlanResponse) -> dict:
-    out: dict = {}
-    import capo_iottwinmaker.types.pricing_plan
-
-    out["currentPricingPlan"] = capo_iottwinmaker.types.pricing_plan.serialize_json(
-        value["current_pricing_plan"]
-    )
-    if "pending_pricing_plan" in value:
-        import capo_iottwinmaker.types.pricing_plan
-
-        out["pendingPricingPlan"] = capo_iottwinmaker.types.pricing_plan.serialize_json(
-            value["pending_pricing_plan"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdatePricingPlanResponse:
     out: UpdatePricingPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("currentPricingPlan") is not None:

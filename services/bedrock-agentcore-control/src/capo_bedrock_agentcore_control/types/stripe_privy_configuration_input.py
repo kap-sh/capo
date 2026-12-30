@@ -82,59 +82,6 @@ def serialize_json(value: StripePrivyConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StripePrivyConfigurationInput:
-    out: StripePrivyConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("appSecret") is not None:
-        out["app_secret"] = data["appSecret"]
-    else:
-        out["app_secret"] = ""
-    if data.get("appSecretSource") is not None:
-        import capo_bedrock_agentcore_control.types.secret_source_type
-
-        out["app_secret_source"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.deserialize_json(
-                data["appSecretSource"]
-            )
-        )
-    if data.get("appSecretConfig") is not None:
-        import capo_bedrock_agentcore_control.types.secret_reference
-
-        out["app_secret_config"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.deserialize_json(
-                data["appSecretConfig"]
-            )
-        )
-    if data.get("authorizationPrivateKey") is not None:
-        out["authorization_private_key"] = data["authorizationPrivateKey"]
-    else:
-        out["authorization_private_key"] = ""
-    if data.get("authorizationPrivateKeySource") is not None:
-        import capo_bedrock_agentcore_control.types.secret_source_type
-
-        out["authorization_private_key_source"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.deserialize_json(
-                data["authorizationPrivateKeySource"]
-            )
-        )
-    if data.get("authorizationPrivateKeyConfig") is not None:
-        import capo_bedrock_agentcore_control.types.secret_reference
-
-        out["authorization_private_key_config"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.deserialize_json(
-                data["authorizationPrivateKeyConfig"]
-            )
-        )
-    if data.get("authorizationId") is not None:
-        out["authorization_id"] = data["authorizationId"]
-    else:
-        out["authorization_id"] = ""
-    return out
-
-
 def redact_sensitive(value: StripePrivyConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_secret" in value:

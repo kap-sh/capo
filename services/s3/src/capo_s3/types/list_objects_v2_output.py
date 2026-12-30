@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.bucket_name
@@ -51,48 +51,6 @@ class ListObjectsV2Output(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ListObjectsV2Output, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "is_truncated" in value:
-        SubElement(el, "IsTruncated").text = (
-            "true" if value["is_truncated"] else "false"
-        )
-    if "contents" in value:
-        import capo_s3.types.object_list
-
-        capo_s3.types.object_list.serialize_xml_flat(value["contents"], el, "Contents")
-    if "name" in value:
-        SubElement(el, "Name").text = str(value["name"])
-    if "prefix" in value:
-        SubElement(el, "Prefix").text = str(value["prefix"])
-    if "delimiter" in value:
-        SubElement(el, "Delimiter").text = str(value["delimiter"])
-    if "max_keys" in value:
-        SubElement(el, "MaxKeys").text = str(value["max_keys"])
-    if "common_prefixes" in value:
-        import capo_s3.types.common_prefix_list
-
-        capo_s3.types.common_prefix_list.serialize_xml_flat(
-            value["common_prefixes"], el, "CommonPrefixes"
-        )
-    if "encoding_type" in value:
-        import capo_s3.types.encoding_type
-
-        capo_s3.types.encoding_type.serialize_xml(
-            value["encoding_type"], el, "EncodingType"
-        )
-    if "key_count" in value:
-        SubElement(el, "KeyCount").text = str(value["key_count"])
-    if "continuation_token" in value:
-        SubElement(el, "ContinuationToken").text = str(value["continuation_token"])
-    if "next_continuation_token" in value:
-        SubElement(el, "NextContinuationToken").text = str(
-            value["next_continuation_token"]
-        )
-    if "start_after" in value:
-        SubElement(el, "StartAfter").text = str(value["start_after"])
-
-
 def deserialize_xml(el: Element) -> ListObjectsV2Output:
     out: ListObjectsV2Output = {}  # type: ignore[typeddict-item]
     child_is_truncated = el.find("IsTruncated")

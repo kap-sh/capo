@@ -21,21 +21,6 @@ class InvalidSignalsException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvalidSignalsException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "invalid_signals" in value:
-        import capo_iotfleetwise.types.invalid_signals
-
-        out["invalidSignals"] = (
-            capo_iotfleetwise.types.invalid_signals.serialize_aws_json_1_0(
-                value["invalid_signals"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InvalidSignalsException_:
     out: InvalidSignalsException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

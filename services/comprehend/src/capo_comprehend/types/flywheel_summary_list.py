@@ -11,15 +11,6 @@ FlywheelSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlywheelSummaryList) -> list:
-    import capo_comprehend.types.flywheel_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_comprehend.types.flywheel_summary.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> FlywheelSummaryList:
     import capo_comprehend.types.flywheel_summary
 
@@ -34,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> FlywheelSummaryList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FlywheelSummaryList) -> list:
-    import capo_comprehend.types.flywheel_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_comprehend.types.flywheel_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> FlywheelSummaryList:
     import capo_comprehend.types.flywheel_summary
 

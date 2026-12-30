@@ -16,24 +16,6 @@ class CloudAutonomousVmClusterResourceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CloudAutonomousVmClusterResourceDetails) -> dict:
-    out: dict = {}
-    if "cloud_autonomous_vm_cluster_id" in value:
-        out["cloudAutonomousVmClusterId"] = value["cloud_autonomous_vm_cluster_id"]
-    if "unallocated_adb_storage_in_t_bs" in value:
-        out["unallocatedAdbStorageInTBs"] = (
-            "NaN"
-            if value["unallocated_adb_storage_in_t_bs"]
-            != value["unallocated_adb_storage_in_t_bs"]
-            else "Infinity"
-            if value["unallocated_adb_storage_in_t_bs"] == float("inf")
-            else "-Infinity"
-            if value["unallocated_adb_storage_in_t_bs"] == float("-inf")
-            else value["unallocated_adb_storage_in_t_bs"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CloudAutonomousVmClusterResourceDetails:
     out: CloudAutonomousVmClusterResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("cloudAutonomousVmClusterId") is not None:

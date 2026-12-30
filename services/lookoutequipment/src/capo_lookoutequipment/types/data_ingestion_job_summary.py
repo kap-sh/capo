@@ -30,33 +30,6 @@ class DataIngestionJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DataIngestionJobSummary) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "dataset_name" in value:
-        out["DatasetName"] = value["dataset_name"]
-    if "dataset_arn" in value:
-        out["DatasetArn"] = value["dataset_arn"]
-    if "ingestion_input_configuration" in value:
-        import capo_lookoutequipment.types.ingestion_input_configuration
-
-        out["IngestionInputConfiguration"] = (
-            capo_lookoutequipment.types.ingestion_input_configuration.serialize_aws_json_1_0(
-                value["ingestion_input_configuration"]
-            )
-        )
-    if "status" in value:
-        import capo_lookoutequipment.types.ingestion_job_status
-
-        out["Status"] = (
-            capo_lookoutequipment.types.ingestion_job_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DataIngestionJobSummary:
     out: DataIngestionJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

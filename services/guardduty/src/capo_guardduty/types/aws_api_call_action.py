@@ -40,49 +40,6 @@ class AwsApiCallAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsApiCallAction) -> dict:
-    out: dict = {}
-    if "api" in value:
-        out["api"] = value["api"]
-    if "caller_type" in value:
-        out["callerType"] = value["caller_type"]
-    if "domain_details" in value:
-        import capo_guardduty.types.domain_details
-
-        out["domainDetails"] = capo_guardduty.types.domain_details.serialize_json(
-            value["domain_details"]
-        )
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "user_agent" in value:
-        out["userAgent"] = value["user_agent"]
-    if "remote_ip_details" in value:
-        import capo_guardduty.types.remote_ip_details
-
-        out["remoteIpDetails"] = capo_guardduty.types.remote_ip_details.serialize_json(
-            value["remote_ip_details"]
-        )
-    if "service_name" in value:
-        out["serviceName"] = value["service_name"]
-    if "remote_account_details" in value:
-        import capo_guardduty.types.remote_account_details
-
-        out["remoteAccountDetails"] = (
-            capo_guardduty.types.remote_account_details.serialize_json(
-                value["remote_account_details"]
-            )
-        )
-    if "affected_resources" in value:
-        import capo_guardduty.types.affected_resources
-
-        out["affectedResources"] = (
-            capo_guardduty.types.affected_resources.serialize_json(
-                value["affected_resources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AwsApiCallAction:
     out: AwsApiCallAction = {}  # type: ignore[typeddict-item]
     if data.get("api") is not None:

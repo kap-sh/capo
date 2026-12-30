@@ -11,19 +11,6 @@ IntentLevelSlotResolutionTestResultItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentLevelSlotResolutionTestResultItemList) -> list:
-    import capo_lex_models_v2.types.intent_level_slot_resolution_test_result_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_lex_models_v2.types.intent_level_slot_resolution_test_result_item.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> IntentLevelSlotResolutionTestResultItemList:
     import capo_lex_models_v2.types.intent_level_slot_resolution_test_result_item
 

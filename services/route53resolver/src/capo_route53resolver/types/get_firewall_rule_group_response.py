@@ -16,19 +16,6 @@ class GetFirewallRuleGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFirewallRuleGroupResponse) -> dict:
-    out: dict = {}
-    if "firewall_rule_group" in value:
-        import capo_route53resolver.types.firewall_rule_group
-
-        out["FirewallRuleGroup"] = (
-            capo_route53resolver.types.firewall_rule_group.serialize_aws_json_1_1(
-                value["firewall_rule_group"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetFirewallRuleGroupResponse:
     out: GetFirewallRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallRuleGroup") is not None:

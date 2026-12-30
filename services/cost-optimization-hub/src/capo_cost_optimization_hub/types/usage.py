@@ -17,29 +17,6 @@ class Usage(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Usage) -> dict:
-    out: dict = {}
-    if "usage_type" in value:
-        out["usageType"] = value["usage_type"]
-    if "usage_amount" in value:
-        out["usageAmount"] = (
-            "NaN"
-            if value["usage_amount"] != value["usage_amount"]
-            else "Infinity"
-            if value["usage_amount"] == float("inf")
-            else "-Infinity"
-            if value["usage_amount"] == float("-inf")
-            else value["usage_amount"]
-        )
-    if "operation" in value:
-        out["operation"] = value["operation"]
-    if "product_code" in value:
-        out["productCode"] = value["product_code"]
-    if "unit" in value:
-        out["unit"] = value["unit"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Usage:
     out: Usage = {}  # type: ignore[typeddict-item]
     if data.get("usageType") is not None:

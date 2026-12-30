@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import SerializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -75,42 +75,6 @@ def serialize_json(value: HarnessContentBlock) -> dict:
         }
     else:
         raise SerializationError("HarnessContentBlock: no variant present")
-
-
-def deserialize_json(data: dict) -> HarnessContentBlock:
-    if data.get("text") is not None:
-        return {"text": data["text"]}
-    elif data.get("toolUse") is not None:
-        import capo_bedrock_agentcore.types.harness_tool_use_block
-
-        return {
-            "toolUse": capo_bedrock_agentcore.types.harness_tool_use_block.deserialize_json(
-                data["toolUse"]
-            )
-        }
-    elif data.get("toolResult") is not None:
-        import capo_bedrock_agentcore.types.harness_tool_result_block
-
-        return {
-            "toolResult": capo_bedrock_agentcore.types.harness_tool_result_block.deserialize_json(
-                data["toolResult"]
-            )
-        }
-    elif data.get("reasoningContent") is not None:
-        import capo_bedrock_agentcore.types.harness_reasoning_content_block
-
-        return {
-            "reasoningContent": capo_bedrock_agentcore.types.harness_reasoning_content_block.deserialize_json(
-                data["reasoningContent"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("HarnessContentBlock: no recognized variant key")
 
 
 def redact_sensitive(value: HarnessContentBlock) -> dict[str, Any]:

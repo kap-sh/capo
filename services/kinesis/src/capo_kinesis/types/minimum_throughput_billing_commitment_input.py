@@ -24,23 +24,3 @@ def serialize_aws_json_1_1(value: MinimumThroughputBillingCommitmentInput) -> di
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> MinimumThroughputBillingCommitmentInput:
-    out: MinimumThroughputBillingCommitmentInput = {}  # type: ignore[typeddict-item]
-    if data.get("Status") is not None:
-        import capo_kinesis.types.minimum_throughput_billing_commitment_input_status
-
-        out["status"] = (
-            capo_kinesis.types.minimum_throughput_billing_commitment_input_status.deserialize_aws_json_1_1(
-                data["Status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_kinesis.types.minimum_throughput_billing_commitment_input_status.MinimumThroughputBillingCommitmentInputStatus",
-            "",
-        )
-    return out

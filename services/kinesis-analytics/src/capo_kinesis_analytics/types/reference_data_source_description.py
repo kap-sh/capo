@@ -27,28 +27,6 @@ class ReferenceDataSourceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReferenceDataSourceDescription) -> dict:
-    out: dict = {}
-    out["ReferenceId"] = value["reference_id"]
-    out["TableName"] = value["table_name"]
-    import capo_kinesis_analytics.types.s3_reference_data_source_description
-
-    out["S3ReferenceDataSourceDescription"] = (
-        capo_kinesis_analytics.types.s3_reference_data_source_description.serialize_aws_json_1_1(
-            value["s3_reference_data_source_description"]
-        )
-    )
-    if "reference_schema" in value:
-        import capo_kinesis_analytics.types.source_schema
-
-        out["ReferenceSchema"] = (
-            capo_kinesis_analytics.types.source_schema.serialize_aws_json_1_1(
-                value["reference_schema"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReferenceDataSourceDescription:
     out: ReferenceDataSourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("ReferenceId") is not None:

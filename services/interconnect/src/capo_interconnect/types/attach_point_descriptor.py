@@ -18,18 +18,6 @@ class AttachPointDescriptor(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AttachPointDescriptor) -> dict:
-    out: dict = {}
-    import capo_interconnect.types.attach_point_type
-
-    out["type"] = capo_interconnect.types.attach_point_type.serialize_aws_json_1_0(
-        value["type"]
-    )
-    out["identifier"] = value["identifier"]
-    out["name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AttachPointDescriptor:
     out: AttachPointDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
@@ -58,18 +46,6 @@ def deserialize_aws_json_1_0(data: dict) -> AttachPointDescriptor:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AttachPointDescriptor) -> dict:
-    out: dict = {}
-    import capo_interconnect.types.attach_point_type
-
-    out["type"] = capo_interconnect.types.attach_point_type.serialize_cbor(
-        value["type"]
-    )
-    out["identifier"] = value["identifier"]
-    out["name"] = value["name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AttachPointDescriptor:
     out: AttachPointDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

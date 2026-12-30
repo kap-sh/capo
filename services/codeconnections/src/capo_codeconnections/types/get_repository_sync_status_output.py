@@ -18,18 +18,6 @@ class GetRepositorySyncStatusOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRepositorySyncStatusOutput) -> dict:
-    out: dict = {}
-    import capo_codeconnections.types.repository_sync_attempt
-
-    out["LatestSync"] = (
-        capo_codeconnections.types.repository_sync_attempt.serialize_aws_json_1_0(
-            value["latest_sync"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetRepositorySyncStatusOutput:
     out: GetRepositorySyncStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("LatestSync") is not None:
@@ -46,18 +34,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetRepositorySyncStatusOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetRepositorySyncStatusOutput) -> dict:
-    out: dict = {}
-    import capo_codeconnections.types.repository_sync_attempt
-
-    out["LatestSync"] = (
-        capo_codeconnections.types.repository_sync_attempt.serialize_cbor(
-            value["latest_sync"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetRepositorySyncStatusOutput:
     out: GetRepositorySyncStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("LatestSync") is not None:

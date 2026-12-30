@@ -27,20 +27,3 @@ def serialize_aws_json_1_0(
     if "total_vm_storage_size_in_g_bs" in value:
         out["totalVmStorageSizeInGBs"] = value["total_vm_storage_size_in_g_bs"]
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> UpdateExascaleCloudExadataInfrastructureInput:
-    out: UpdateExascaleCloudExadataInfrastructureInput = {}  # type: ignore[typeddict-item]
-    if data.get("cloudExadataInfrastructureId") is not None:
-        out["cloud_exadata_infrastructure_id"] = data["cloudExadataInfrastructureId"]
-    else:
-        out["cloud_exadata_infrastructure_id"] = ""
-    if data.get("totalStorageSizeInGBs") is not None:
-        out["total_storage_size_in_g_bs"] = data["totalStorageSizeInGBs"]
-    else:
-        out["total_storage_size_in_g_bs"] = 0
-    if data.get("totalVmStorageSizeInGBs") is not None:
-        out["total_vm_storage_size_in_g_bs"] = data["totalVmStorageSizeInGBs"]
-    return out

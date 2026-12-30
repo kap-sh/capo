@@ -23,14 +23,3 @@ def serialize_json(value: StartExperimentExperimentOptionsInput) -> dict:
             value["actions_mode"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartExperimentExperimentOptionsInput:
-    out: StartExperimentExperimentOptionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("actionsMode") is not None:
-        import capo_fis.types.actions_mode
-
-        out["actions_mode"] = capo_fis.types.actions_mode.deserialize_json(
-            data["actionsMode"]
-        )
-    return out

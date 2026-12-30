@@ -23,16 +23,3 @@ class ListTemplatesRequest(TypedDict, closed=True):
 def serialize_json(value: ListTemplatesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListTemplatesRequest:
-    out: ListTemplatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("ConnectorArn") is not None:
-        out["connector_arn"] = data["ConnectorArn"]
-    else:
-        out["connector_arn"] = ""
-    return out

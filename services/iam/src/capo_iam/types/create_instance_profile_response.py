@@ -17,17 +17,6 @@ class CreateInstanceProfileResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateInstanceProfileResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.instance_profile
-
-    capo_iam.types.instance_profile.serialize_query(
-        value["instance_profile"], pairs, f"{key_prefix}InstanceProfile"
-    )
-
-
 def deserialize_query(el: Element) -> CreateInstanceProfileResponse:
     out: CreateInstanceProfileResponse = {}  # type: ignore[typeddict-item]
     child_instance_profile = el.find("InstanceProfile")

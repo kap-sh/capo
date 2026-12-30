@@ -44,44 +44,6 @@ class LineageNodeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineageNodeSummary) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_datazone.types.updated_at
-
-        out["updatedAt"] = capo_datazone.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    out["id"] = value["id"]
-    out["typeName"] = value["type_name"]
-    if "type_revision" in value:
-        out["typeRevision"] = value["type_revision"]
-    if "source_identifier" in value:
-        out["sourceIdentifier"] = value["source_identifier"]
-    if "event_timestamp" in value:
-        import capo_datazone.types._prelude.timestamp
-
-        out["eventTimestamp"] = capo_datazone.types._prelude.timestamp.serialize_json(
-            value["event_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LineageNodeSummary:
     out: LineageNodeSummary = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

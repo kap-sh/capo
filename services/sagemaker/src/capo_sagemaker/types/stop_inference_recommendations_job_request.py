@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: StopInferenceRecommendationsJobRequest) -> dic
     if "job_name" in value:
         out["JobName"] = value["job_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopInferenceRecommendationsJobRequest:
-    out: StopInferenceRecommendationsJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    return out

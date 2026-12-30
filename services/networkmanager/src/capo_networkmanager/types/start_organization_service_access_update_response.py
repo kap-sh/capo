@@ -16,19 +16,6 @@ class StartOrganizationServiceAccessUpdateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartOrganizationServiceAccessUpdateResponse) -> dict:
-    out: dict = {}
-    if "organization_status" in value:
-        import capo_networkmanager.types.organization_status
-
-        out["OrganizationStatus"] = (
-            capo_networkmanager.types.organization_status.serialize_json(
-                value["organization_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartOrganizationServiceAccessUpdateResponse:
     out: StartOrganizationServiceAccessUpdateResponse = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationStatus") is not None:

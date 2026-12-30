@@ -11,29 +11,11 @@ Causes: TypeAlias = list["capo_elastic_beanstalk.types.cause.Cause"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Causes, pairs: list[tuple[str, str]], prefix: str) -> None:
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        pairs.append((f"{prefix}.member.{n}", str(item)))
-
-
 def deserialize_query(el: Element) -> Causes:
     out: Causes = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
-
-
-def serialize_query_flat(
-    value: Causes, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        pairs.append((f"{prefix}.{n}", str(item)))
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> Causes:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.mailmanager#RuleSetFilterKey``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RuleSetFilterKey: TypeAlias = Literal["CONTAINS_ACTION_TYPE",]
 
@@ -10,14 +10,6 @@ def serialize_aws_json_1_0(value: RuleSetFilterKey) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> RuleSetFilterKey:
-    return cast(RuleSetFilterKey, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: RuleSetFilterKey) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> RuleSetFilterKey:
-    return cast(RuleSetFilterKey, data)

@@ -23,27 +23,6 @@ class TaskListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskListEntry) -> dict:
-    out: dict = {}
-    if "task_arn" in value:
-        out["TaskArn"] = value["task_arn"]
-    if "status" in value:
-        import capo_datasync.types.task_status
-
-        out["Status"] = capo_datasync.types.task_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "task_mode" in value:
-        import capo_datasync.types.task_mode
-
-        out["TaskMode"] = capo_datasync.types.task_mode.serialize_aws_json_1_1(
-            value["task_mode"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TaskListEntry:
     out: TaskListEntry = {}  # type: ignore[typeddict-item]
     if data.get("TaskArn") is not None:
@@ -66,25 +45,6 @@ def deserialize_aws_json_1_1(data: dict) -> TaskListEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskListEntry) -> dict:
-    out: dict = {}
-    if "task_arn" in value:
-        out["TaskArn"] = value["task_arn"]
-    if "status" in value:
-        import capo_datasync.types.task_status
-
-        out["Status"] = capo_datasync.types.task_status.serialize_cbor(value["status"])
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "task_mode" in value:
-        import capo_datasync.types.task_mode
-
-        out["TaskMode"] = capo_datasync.types.task_mode.serialize_cbor(
-            value["task_mode"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TaskListEntry:
     out: TaskListEntry = {}  # type: ignore[typeddict-item]
     if data.get("TaskArn") is not None:

@@ -35,37 +35,6 @@ class Recipe(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Recipe) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "recipe_arn" in value:
-        out["recipeArn"] = value["recipe_arn"]
-    if "algorithm_arn" in value:
-        out["algorithmArn"] = value["algorithm_arn"]
-    if "feature_transformation_arn" in value:
-        out["featureTransformationArn"] = value["feature_transformation_arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "creation_date_time" in value:
-        import capo_personalize.types.date
-
-        out["creationDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    if "recipe_type" in value:
-        out["recipeType"] = value["recipe_type"]
-    if "last_updated_date_time" in value:
-        import capo_personalize.types.date
-
-        out["lastUpdatedDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["last_updated_date_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Recipe:
     out: Recipe = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

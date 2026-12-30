@@ -45,57 +45,6 @@ class Application(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Application) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "type" in value:
-        import capo_ssm_sap.types.application_type
-
-        out["Type"] = capo_ssm_sap.types.application_type.serialize_json(value["type"])
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "app_registry_arn" in value:
-        out["AppRegistryArn"] = value["app_registry_arn"]
-    if "status" in value:
-        import capo_ssm_sap.types.application_status
-
-        out["Status"] = capo_ssm_sap.types.application_status.serialize_json(
-            value["status"]
-        )
-    if "discovery_status" in value:
-        import capo_ssm_sap.types.application_discovery_status
-
-        out["DiscoveryStatus"] = (
-            capo_ssm_sap.types.application_discovery_status.serialize_json(
-                value["discovery_status"]
-            )
-        )
-    if "components" in value:
-        import capo_ssm_sap.types.component_id_list
-
-        out["Components"] = capo_ssm_sap.types.component_id_list.serialize_json(
-            value["components"]
-        )
-    if "last_updated" in value:
-        import capo_ssm_sap.types._prelude.timestamp
-
-        out["LastUpdated"] = capo_ssm_sap.types._prelude.timestamp.serialize_json(
-            value["last_updated"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "associated_application_arns" in value:
-        import capo_ssm_sap.types.application_arn_list
-
-        out["AssociatedApplicationArns"] = (
-            capo_ssm_sap.types.application_arn_list.serialize_json(
-                value["associated_application_arns"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Application:
     out: Application = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -14,17 +14,6 @@ class GetMeetingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMeetingResponse) -> dict:
-    out: dict = {}
-    if "meeting" in value:
-        import capo_chime_sdk_meetings.types.meeting
-
-        out["Meeting"] = capo_chime_sdk_meetings.types.meeting.serialize_json(
-            value["meeting"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMeetingResponse:
     out: GetMeetingResponse = {}  # type: ignore[typeddict-item]
     if data.get("Meeting") is not None:

@@ -55,39 +55,6 @@ class DescribeUserResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeUserResult) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "realm" in value:
-        out["Realm"] = value["realm"]
-    if "sid" in value:
-        out["SID"] = value["sid"]
-    if "sam_account_name" in value:
-        out["SAMAccountName"] = value["sam_account_name"]
-    if "distinguished_name" in value:
-        out["DistinguishedName"] = value["distinguished_name"]
-    if "user_principal_name" in value:
-        out["UserPrincipalName"] = value["user_principal_name"]
-    if "email_address" in value:
-        out["EmailAddress"] = value["email_address"]
-    if "given_name" in value:
-        out["GivenName"] = value["given_name"]
-    if "surname" in value:
-        out["Surname"] = value["surname"]
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "other_attributes" in value:
-        import capo_directory_service_data.types.attributes
-
-        out["OtherAttributes"] = (
-            capo_directory_service_data.types.attributes.serialize_json(
-                value["other_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeUserResult:
     out: DescribeUserResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

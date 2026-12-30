@@ -59,30 +59,3 @@ def serialize_aws_json_1_1(value: UpdateFeatureMetadataRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateFeatureMetadataRequest:
-    out: UpdateFeatureMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FeatureGroupName") is not None:
-        out["feature_group_name"] = data["FeatureGroupName"]
-    if data.get("FeatureName") is not None:
-        out["feature_name"] = data["FeatureName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ParameterAdditions") is not None:
-        import capo_sagemaker.types.feature_parameter_additions
-
-        out["parameter_additions"] = (
-            capo_sagemaker.types.feature_parameter_additions.deserialize_aws_json_1_1(
-                data["ParameterAdditions"]
-            )
-        )
-    if data.get("ParameterRemovals") is not None:
-        import capo_sagemaker.types.feature_parameter_removals
-
-        out["parameter_removals"] = (
-            capo_sagemaker.types.feature_parameter_removals.deserialize_aws_json_1_1(
-                data["ParameterRemovals"]
-            )
-        )
-    return out

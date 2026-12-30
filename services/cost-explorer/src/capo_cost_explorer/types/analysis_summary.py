@@ -40,41 +40,6 @@ class AnalysisSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnalysisSummary) -> dict:
-    out: dict = {}
-    if "estimated_completion_time" in value:
-        out["EstimatedCompletionTime"] = value["estimated_completion_time"]
-    if "analysis_completion_time" in value:
-        out["AnalysisCompletionTime"] = value["analysis_completion_time"]
-    if "analysis_started_time" in value:
-        out["AnalysisStartedTime"] = value["analysis_started_time"]
-    if "analysis_status" in value:
-        import capo_cost_explorer.types.analysis_status
-
-        out["AnalysisStatus"] = (
-            capo_cost_explorer.types.analysis_status.serialize_aws_json_1_1(
-                value["analysis_status"]
-            )
-        )
-    if "error_code" in value:
-        import capo_cost_explorer.types.error_code
-
-        out["ErrorCode"] = capo_cost_explorer.types.error_code.serialize_aws_json_1_1(
-            value["error_code"]
-        )
-    if "analysis_id" in value:
-        out["AnalysisId"] = value["analysis_id"]
-    if "commitment_purchase_analysis_configuration" in value:
-        import capo_cost_explorer.types.commitment_purchase_analysis_configuration
-
-        out["CommitmentPurchaseAnalysisConfiguration"] = (
-            capo_cost_explorer.types.commitment_purchase_analysis_configuration.serialize_aws_json_1_1(
-                value["commitment_purchase_analysis_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AnalysisSummary:
     out: AnalysisSummary = {}  # type: ignore[typeddict-item]
     if data.get("EstimatedCompletionTime") is not None:

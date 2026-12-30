@@ -27,35 +27,6 @@ class ExpenseDocument(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpenseDocument) -> dict:
-    out: dict = {}
-    if "expense_index" in value:
-        out["ExpenseIndex"] = value["expense_index"]
-    if "summary_fields" in value:
-        import capo_textract.types.expense_field_list
-
-        out["SummaryFields"] = (
-            capo_textract.types.expense_field_list.serialize_aws_json_1_1(
-                value["summary_fields"]
-            )
-        )
-    if "line_item_groups" in value:
-        import capo_textract.types.line_item_group_list
-
-        out["LineItemGroups"] = (
-            capo_textract.types.line_item_group_list.serialize_aws_json_1_1(
-                value["line_item_groups"]
-            )
-        )
-    if "blocks" in value:
-        import capo_textract.types.block_list
-
-        out["Blocks"] = capo_textract.types.block_list.serialize_aws_json_1_1(
-            value["blocks"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExpenseDocument:
     out: ExpenseDocument = {}  # type: ignore[typeddict-item]
     if data.get("ExpenseIndex") is not None:
@@ -86,29 +57,6 @@ def deserialize_aws_json_1_1(data: dict) -> ExpenseDocument:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExpenseDocument) -> dict:
-    out: dict = {}
-    if "expense_index" in value:
-        out["ExpenseIndex"] = value["expense_index"]
-    if "summary_fields" in value:
-        import capo_textract.types.expense_field_list
-
-        out["SummaryFields"] = capo_textract.types.expense_field_list.serialize_cbor(
-            value["summary_fields"]
-        )
-    if "line_item_groups" in value:
-        import capo_textract.types.line_item_group_list
-
-        out["LineItemGroups"] = capo_textract.types.line_item_group_list.serialize_cbor(
-            value["line_item_groups"]
-        )
-    if "blocks" in value:
-        import capo_textract.types.block_list
-
-        out["Blocks"] = capo_textract.types.block_list.serialize_cbor(value["blocks"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExpenseDocument:
     out: ExpenseDocument = {}  # type: ignore[typeddict-item]
     if data.get("ExpenseIndex") is not None:

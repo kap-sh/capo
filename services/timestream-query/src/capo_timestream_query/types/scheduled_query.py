@@ -42,66 +42,6 @@ class ScheduledQuery(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScheduledQuery) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Name"] = value["name"]
-    if "creation_time" in value:
-        import capo_timestream_query.types.time
-
-        out["CreationTime"] = capo_timestream_query.types.time.serialize_aws_json_1_0(
-            value["creation_time"]
-        )
-    import capo_timestream_query.types.scheduled_query_state
-
-    out["State"] = (
-        capo_timestream_query.types.scheduled_query_state.serialize_aws_json_1_0(
-            value["state"]
-        )
-    )
-    if "previous_invocation_time" in value:
-        import capo_timestream_query.types.time
-
-        out["PreviousInvocationTime"] = (
-            capo_timestream_query.types.time.serialize_aws_json_1_0(
-                value["previous_invocation_time"]
-            )
-        )
-    if "next_invocation_time" in value:
-        import capo_timestream_query.types.time
-
-        out["NextInvocationTime"] = (
-            capo_timestream_query.types.time.serialize_aws_json_1_0(
-                value["next_invocation_time"]
-            )
-        )
-    if "error_report_configuration" in value:
-        import capo_timestream_query.types.error_report_configuration
-
-        out["ErrorReportConfiguration"] = (
-            capo_timestream_query.types.error_report_configuration.serialize_aws_json_1_0(
-                value["error_report_configuration"]
-            )
-        )
-    if "target_destination" in value:
-        import capo_timestream_query.types.target_destination
-
-        out["TargetDestination"] = (
-            capo_timestream_query.types.target_destination.serialize_aws_json_1_0(
-                value["target_destination"]
-            )
-        )
-    if "last_run_status" in value:
-        import capo_timestream_query.types.scheduled_query_run_status
-
-        out["LastRunStatus"] = (
-            capo_timestream_query.types.scheduled_query_run_status.serialize_aws_json_1_0(
-                value["last_run_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ScheduledQuery:
     out: ScheduledQuery = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

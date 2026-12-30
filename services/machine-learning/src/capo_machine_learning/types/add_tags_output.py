@@ -19,21 +19,6 @@ class AddTagsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddTagsOutput) -> dict:
-    out: dict = {}
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "resource_type" in value:
-        import capo_machine_learning.types.taggable_resource_type
-
-        out["ResourceType"] = (
-            capo_machine_learning.types.taggable_resource_type.serialize_aws_json_1_1(
-                value["resource_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AddTagsOutput:
     out: AddTagsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:

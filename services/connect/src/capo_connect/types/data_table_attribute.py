@@ -52,50 +52,6 @@ class DataTableAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableAttribute) -> dict:
-    out: dict = {}
-    if "attribute_id" in value:
-        out["AttributeId"] = value["attribute_id"]
-    out["Name"] = value["name"]
-    import capo_connect.types.data_table_attribute_value_type
-
-    out["ValueType"] = (
-        capo_connect.types.data_table_attribute_value_type.serialize_json(
-            value["value_type"]
-        )
-    )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "data_table_id" in value:
-        out["DataTableId"] = value["data_table_id"]
-    if "data_table_arn" in value:
-        out["DataTableArn"] = value["data_table_arn"]
-    out["Primary"] = value.get("primary", False)
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "lock_version" in value:
-        import capo_connect.types.data_table_lock_version
-
-        out["LockVersion"] = capo_connect.types.data_table_lock_version.serialize_json(
-            value["lock_version"]
-        )
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    if "validation" in value:
-        import capo_connect.types.validation
-
-        out["Validation"] = capo_connect.types.validation.serialize_json(
-            value["validation"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataTableAttribute:
     out: DataTableAttribute = {}  # type: ignore[typeddict-item]
     if data.get("AttributeId") is not None:

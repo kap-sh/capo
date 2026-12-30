@@ -24,29 +24,6 @@ class ResourceTagMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceTagMapping) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    if "tags" in value:
-        import capo_resource_groups_tagging_api.types.tag_list
-
-        out["Tags"] = (
-            capo_resource_groups_tagging_api.types.tag_list.serialize_aws_json_1_1(
-                value["tags"]
-            )
-        )
-    if "compliance_details" in value:
-        import capo_resource_groups_tagging_api.types.compliance_details
-
-        out["ComplianceDetails"] = (
-            capo_resource_groups_tagging_api.types.compliance_details.serialize_aws_json_1_1(
-                value["compliance_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceTagMapping:
     out: ResourceTagMapping = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:
@@ -71,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceTagMapping:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceTagMapping) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    if "tags" in value:
-        import capo_resource_groups_tagging_api.types.tag_list
-
-        out["Tags"] = capo_resource_groups_tagging_api.types.tag_list.serialize_cbor(
-            value["tags"]
-        )
-    if "compliance_details" in value:
-        import capo_resource_groups_tagging_api.types.compliance_details
-
-        out["ComplianceDetails"] = (
-            capo_resource_groups_tagging_api.types.compliance_details.serialize_cbor(
-                value["compliance_details"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResourceTagMapping:
     out: ResourceTagMapping = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:

@@ -17,13 +17,6 @@ class CreateUserResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUserResponse) -> dict:
-    out: dict = {}
-    out["ServerId"] = value["server_id"]
-    out["UserName"] = value["user_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateUserResponse:
     out: CreateUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServerId") is not None:

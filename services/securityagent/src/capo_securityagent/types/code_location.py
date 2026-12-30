@@ -15,18 +15,6 @@ class CodeLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeLocation) -> dict:
-    out: dict = {}
-    out["filePath"] = value["file_path"]
-    if "line_start" in value:
-        out["lineStart"] = value["line_start"]
-    if "line_end" in value:
-        out["lineEnd"] = value["line_end"]
-    if "label" in value:
-        out["label"] = value["label"]
-    return out
-
-
 def deserialize_json(data: dict) -> CodeLocation:
     out: CodeLocation = {}  # type: ignore[typeddict-item]
     if data.get("filePath") is not None:

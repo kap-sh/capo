@@ -22,21 +22,6 @@ class DescribeRegistrationSectionDefinitionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRegistrationSectionDefinitionsResult) -> dict:
-    out: dict = {}
-    out["RegistrationType"] = value["registration_type"]
-    import capo_pinpoint_sms_voice_v2.types.registration_section_definition_list
-
-    out["RegistrationSectionDefinitions"] = (
-        capo_pinpoint_sms_voice_v2.types.registration_section_definition_list.serialize_aws_json_1_0(
-            value["registration_section_definitions"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> DescribeRegistrationSectionDefinitionsResult:

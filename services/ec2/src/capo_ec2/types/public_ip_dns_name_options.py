@@ -22,29 +22,6 @@ class PublicIpDnsNameOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PublicIpDnsNameOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "dns_hostname_type" in value:
-        pairs.append((f"{key_prefix}DnsHostnameType", str(value["dns_hostname_type"])))
-    if "public_ipv4_dns_name" in value:
-        pairs.append(
-            (f"{key_prefix}PublicIpv4DnsName", str(value["public_ipv4_dns_name"]))
-        )
-    if "public_ipv6_dns_name" in value:
-        pairs.append(
-            (f"{key_prefix}PublicIpv6DnsName", str(value["public_ipv6_dns_name"]))
-        )
-    if "public_dual_stack_dns_name" in value:
-        pairs.append(
-            (
-                f"{key_prefix}PublicDualStackDnsName",
-                str(value["public_dual_stack_dns_name"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> PublicIpDnsNameOptions:
     out: PublicIpDnsNameOptions = {}  # type: ignore[typeddict-item]
     child_dns_hostname_type = el.find("dnsHostnameType")

@@ -24,30 +24,6 @@ class UpdateDomainConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDomainConfigResponse) -> dict:
-    out: dict = {}
-    import capo_opensearch.types.domain_config
-
-    out["DomainConfig"] = capo_opensearch.types.domain_config.serialize_json(
-        value["domain_config"]
-    )
-    if "dry_run_results" in value:
-        import capo_opensearch.types.dry_run_results
-
-        out["DryRunResults"] = capo_opensearch.types.dry_run_results.serialize_json(
-            value["dry_run_results"]
-        )
-    if "dry_run_progress_status" in value:
-        import capo_opensearch.types.dry_run_progress_status
-
-        out["DryRunProgressStatus"] = (
-            capo_opensearch.types.dry_run_progress_status.serialize_json(
-                value["dry_run_progress_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDomainConfigResponse:
     out: UpdateDomainConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainConfig") is not None:

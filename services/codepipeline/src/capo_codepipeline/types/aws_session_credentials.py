@@ -20,14 +20,6 @@ class AWSSessionCredentials(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AWSSessionCredentials) -> dict:
-    out: dict = {}
-    out["accessKeyId"] = value["access_key_id"]
-    out["secretAccessKey"] = value["secret_access_key"]
-    out["sessionToken"] = value["session_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AWSSessionCredentials:
     out: AWSSessionCredentials = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:
@@ -46,14 +38,6 @@ def deserialize_aws_json_1_1(data: dict) -> AWSSessionCredentials:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AWSSessionCredentials) -> dict:
-    out: dict = {}
-    out["accessKeyId"] = value["access_key_id"]
-    out["secretAccessKey"] = value["secret_access_key"]
-    out["sessionToken"] = value["session_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AWSSessionCredentials:
     out: AWSSessionCredentials = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:

@@ -44,29 +44,6 @@ def serialize_json(value: ListResourcesByConnectorInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ListResourcesByConnectorInput:
-    out: ListResourcesByConnectorInput = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorIdentifier") is not None:
-        out["connector_identifier"] = data["ConnectorIdentifier"]
-    else:
-        out["connector_identifier"] = ""
-    if data.get("Selector") is not None:
-        import capo_observabilityadmin.types.connector_query
-
-        out["selector"] = (
-            capo_observabilityadmin.types.connector_query.deserialize_json(
-                data["Selector"]
-            )
-        )
-    else:
-        out["selector"] = {"$unknown": {"name": ""}}
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 def redact_sensitive(value: ListResourcesByConnectorInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:

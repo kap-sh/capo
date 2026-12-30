@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_neptune._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_neptune.types.boolean_optional
     import capo_neptune.types.filter_list
@@ -59,34 +57,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
     if "marker" in value:
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
-def deserialize_query(el: Element) -> DescribeOrderableDBInstanceOptionsMessage:
-    out: DescribeOrderableDBInstanceOptionsMessage = {}  # type: ignore[typeddict-item]
-    child_engine = el.find("Engine")
-    if child_engine is not None:
-        out["engine"] = str(child_engine.text or "")
-    child_engine_version = el.find("EngineVersion")
-    if child_engine_version is not None:
-        out["engine_version"] = str(child_engine_version.text or "")
-    child_db_instance_class = el.find("DBInstanceClass")
-    if child_db_instance_class is not None:
-        out["db_instance_class"] = str(child_db_instance_class.text or "")
-    child_license_model = el.find("LicenseModel")
-    if child_license_model is not None:
-        out["license_model"] = str(child_license_model.text or "")
-    child_vpc = el.find("Vpc")
-    if child_vpc is not None:
-        out["vpc"] = (child_vpc.text or "").lower() == "true"
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_neptune.types.filter_list
-
-        out["filters"] = capo_neptune.types.filter_list.deserialize_query(child_filters)
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

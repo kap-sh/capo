@@ -9,13 +9,6 @@ class EC2ManagedInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EC2ManagedInstance) -> dict:
-    out: dict = {}
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EC2ManagedInstance:
     out: EC2ManagedInstance = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
@@ -24,13 +17,6 @@ def deserialize_aws_json_1_0(data: dict) -> EC2ManagedInstance:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EC2ManagedInstance) -> dict:
-    out: dict = {}
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> EC2ManagedInstance:
     out: EC2ManagedInstance = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:

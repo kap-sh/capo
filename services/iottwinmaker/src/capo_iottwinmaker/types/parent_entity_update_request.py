@@ -27,14 +27,3 @@ def serialize_json(value: ParentEntityUpdateRequest) -> dict:
     if "parent_entity_id" in value:
         out["parentEntityId"] = value["parent_entity_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ParentEntityUpdateRequest:
-    out: ParentEntityUpdateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("updateType") is not None:
-        out["update_type"] = data["updateType"]
-    else:
-        out["update_type"] = ""
-    if data.get("parentEntityId") is not None:
-        out["parent_entity_id"] = data["parentEntityId"]
-    return out

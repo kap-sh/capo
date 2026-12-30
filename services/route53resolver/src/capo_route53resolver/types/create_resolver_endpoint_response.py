@@ -16,19 +16,6 @@ class CreateResolverEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateResolverEndpointResponse) -> dict:
-    out: dict = {}
-    if "resolver_endpoint" in value:
-        import capo_route53resolver.types.resolver_endpoint
-
-        out["ResolverEndpoint"] = (
-            capo_route53resolver.types.resolver_endpoint.serialize_aws_json_1_1(
-                value["resolver_endpoint"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateResolverEndpointResponse:
     out: CreateResolverEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResolverEndpoint") is not None:

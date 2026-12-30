@@ -20,20 +20,6 @@ class OrganizationTagKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationTagKey) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["key"] = value["key"]
-    out["enabledForEventBridge"] = value.get("enabled_for_event_bridge", False)
-    if "status" in value:
-        import capo_health.types.tag_key_status
-
-        out["status"] = capo_health.types.tag_key_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OrganizationTagKey:
     out: OrganizationTagKey = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
@@ -52,18 +38,6 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationTagKey:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationTagKey) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["key"] = value["key"]
-    out["enabledForEventBridge"] = value.get("enabled_for_event_bridge", False)
-    if "status" in value:
-        import capo_health.types.tag_key_status
-
-        out["status"] = capo_health.types.tag_key_status.serialize_cbor(value["status"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> OrganizationTagKey:
     out: OrganizationTagKey = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

@@ -14,18 +14,6 @@ class ImportOntologyTaskSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportOntologyTaskSummary) -> dict:
-    out: dict = {}
-    import capo_context.types.ontology_reference_summary_list
-
-    out["ontologies"] = (
-        capo_context.types.ontology_reference_summary_list.serialize_cbor(
-            value["ontologies"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ImportOntologyTaskSummary:
     out: ImportOntologyTaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("ontologies") is not None:

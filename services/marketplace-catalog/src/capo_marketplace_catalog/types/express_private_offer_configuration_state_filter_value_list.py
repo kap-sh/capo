@@ -22,20 +22,3 @@ def serialize_json(value: ExpressPrivateOfferConfigurationStateFilterValueList) 
             )
         )
     return out
-
-
-def deserialize_json(
-    data: list,
-) -> ExpressPrivateOfferConfigurationStateFilterValueList:
-    import capo_marketplace_catalog.types.express_private_offer_configuration_state_string
-
-    out: ExpressPrivateOfferConfigurationStateFilterValueList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_marketplace_catalog.types.express_private_offer_configuration_state_string.deserialize_json(
-                item
-            )
-        )
-    return out

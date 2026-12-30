@@ -57,63 +57,6 @@ class RouteAnalysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteAnalysis) -> dict:
-    out: dict = {}
-    if "global_network_id" in value:
-        out["GlobalNetworkId"] = value["global_network_id"]
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    if "route_analysis_id" in value:
-        out["RouteAnalysisId"] = value["route_analysis_id"]
-    if "start_timestamp" in value:
-        import capo_networkmanager.types.date_time
-
-        out["StartTimestamp"] = capo_networkmanager.types.date_time.serialize_json(
-            value["start_timestamp"]
-        )
-    if "status" in value:
-        import capo_networkmanager.types.route_analysis_status
-
-        out["Status"] = capo_networkmanager.types.route_analysis_status.serialize_json(
-            value["status"]
-        )
-    if "source" in value:
-        import capo_networkmanager.types.route_analysis_endpoint_options
-
-        out["Source"] = (
-            capo_networkmanager.types.route_analysis_endpoint_options.serialize_json(
-                value["source"]
-            )
-        )
-    if "destination" in value:
-        import capo_networkmanager.types.route_analysis_endpoint_options
-
-        out["Destination"] = (
-            capo_networkmanager.types.route_analysis_endpoint_options.serialize_json(
-                value["destination"]
-            )
-        )
-    out["IncludeReturnPath"] = value.get("include_return_path", False)
-    out["UseMiddleboxes"] = value.get("use_middleboxes", False)
-    if "forward_path" in value:
-        import capo_networkmanager.types.route_analysis_path
-
-        out["ForwardPath"] = (
-            capo_networkmanager.types.route_analysis_path.serialize_json(
-                value["forward_path"]
-            )
-        )
-    if "return_path" in value:
-        import capo_networkmanager.types.route_analysis_path
-
-        out["ReturnPath"] = (
-            capo_networkmanager.types.route_analysis_path.serialize_json(
-                value["return_path"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteAnalysis:
     out: RouteAnalysis = {}  # type: ignore[typeddict-item]
     if data.get("GlobalNetworkId") is not None:

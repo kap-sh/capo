@@ -44,20 +44,3 @@ def serialize_json(value: UpdateGroupInput) -> dict:
     if "display_name" in value:
         out["DisplayName"] = value["display_name"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateGroupInput:
-    out: UpdateGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("GroupName") is not None:
-        out["group_name"] = data["GroupName"]
-    if data.get("Group") is not None:
-        out["group"] = data["Group"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Criticality") is not None:
-        out["criticality"] = data["Criticality"]
-    if data.get("Owner") is not None:
-        out["owner"] = data["Owner"]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    return out

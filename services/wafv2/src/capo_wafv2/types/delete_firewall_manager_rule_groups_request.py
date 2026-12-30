@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteFirewallManagerRuleGroupsRequest) -> dic
     out["WebACLArn"] = value["web_acl_arn"]
     out["WebACLLockToken"] = value["web_acl_lock_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteFirewallManagerRuleGroupsRequest:
-    out: DeleteFirewallManagerRuleGroupsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WebACLArn") is not None:
-        out["web_acl_arn"] = data["WebACLArn"]
-    else:
-        out["web_acl_arn"] = ""
-    if data.get("WebACLLockToken") is not None:
-        out["web_acl_lock_token"] = data["WebACLLockToken"]
-    else:
-        out["web_acl_lock_token"] = ""
-    return out

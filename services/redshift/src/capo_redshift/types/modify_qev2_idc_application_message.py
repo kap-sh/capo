@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.idc_display_name_string
     import capo_redshift.types.string
@@ -34,14 +32,3 @@ def serialize_query(
         )
     if "idc_display_name" in value:
         pairs.append((f"{key_prefix}IdcDisplayName", str(value["idc_display_name"])))
-
-
-def deserialize_query(el: Element) -> ModifyQev2IdcApplicationMessage:
-    out: ModifyQev2IdcApplicationMessage = {}  # type: ignore[typeddict-item]
-    child_qev2_idc_application_arn = el.find("Qev2IdcApplicationArn")
-    if child_qev2_idc_application_arn is not None:
-        out["qev2_idc_application_arn"] = str(child_qev2_idc_application_arn.text or "")
-    child_idc_display_name = el.find("IdcDisplayName")
-    if child_idc_display_name is not None:
-        out["idc_display_name"] = str(child_idc_display_name.text or "")
-    return out

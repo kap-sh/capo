@@ -28,30 +28,6 @@ class GetKeyspaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetKeyspaceResponse) -> dict:
-    out: dict = {}
-    out["keyspaceName"] = value["keyspace_name"]
-    out["resourceArn"] = value["resource_arn"]
-    out["replicationStrategy"] = value["replication_strategy"]
-    if "replication_regions" in value:
-        import capo_keyspaces.types.region_list
-
-        out["replicationRegions"] = (
-            capo_keyspaces.types.region_list.serialize_aws_json_1_0(
-                value["replication_regions"]
-            )
-        )
-    if "replication_group_statuses" in value:
-        import capo_keyspaces.types.replication_group_status_list
-
-        out["replicationGroupStatuses"] = (
-            capo_keyspaces.types.replication_group_status_list.serialize_aws_json_1_0(
-                value["replication_group_statuses"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetKeyspaceResponse:
     out: GetKeyspaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:
@@ -86,28 +62,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetKeyspaceResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetKeyspaceResponse) -> dict:
-    out: dict = {}
-    out["keyspaceName"] = value["keyspace_name"]
-    out["resourceArn"] = value["resource_arn"]
-    out["replicationStrategy"] = value["replication_strategy"]
-    if "replication_regions" in value:
-        import capo_keyspaces.types.region_list
-
-        out["replicationRegions"] = capo_keyspaces.types.region_list.serialize_cbor(
-            value["replication_regions"]
-        )
-    if "replication_group_statuses" in value:
-        import capo_keyspaces.types.replication_group_status_list
-
-        out["replicationGroupStatuses"] = (
-            capo_keyspaces.types.replication_group_status_list.serialize_cbor(
-                value["replication_group_statuses"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetKeyspaceResponse:
     out: GetKeyspaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:

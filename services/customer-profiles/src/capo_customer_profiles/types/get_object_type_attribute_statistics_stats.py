@@ -25,54 +25,6 @@ class GetObjectTypeAttributeStatisticsStats(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetObjectTypeAttributeStatisticsStats) -> dict:
-    out: dict = {}
-    out["Maximum"] = (
-        "NaN"
-        if value["maximum"] != value["maximum"]
-        else "Infinity"
-        if value["maximum"] == float("inf")
-        else "-Infinity"
-        if value["maximum"] == float("-inf")
-        else value["maximum"]
-    )
-    out["Minimum"] = (
-        "NaN"
-        if value["minimum"] != value["minimum"]
-        else "Infinity"
-        if value["minimum"] == float("inf")
-        else "-Infinity"
-        if value["minimum"] == float("-inf")
-        else value["minimum"]
-    )
-    out["Average"] = (
-        "NaN"
-        if value["average"] != value["average"]
-        else "Infinity"
-        if value["average"] == float("inf")
-        else "-Infinity"
-        if value["average"] == float("-inf")
-        else value["average"]
-    )
-    out["StandardDeviation"] = (
-        "NaN"
-        if value["standard_deviation"] != value["standard_deviation"]
-        else "Infinity"
-        if value["standard_deviation"] == float("inf")
-        else "-Infinity"
-        if value["standard_deviation"] == float("-inf")
-        else value["standard_deviation"]
-    )
-    import capo_customer_profiles.types.get_object_type_attribute_statistics_percentiles
-
-    out["Percentiles"] = (
-        capo_customer_profiles.types.get_object_type_attribute_statistics_percentiles.serialize_json(
-            value["percentiles"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetObjectTypeAttributeStatisticsStats:
     out: GetObjectTypeAttributeStatisticsStats = {}  # type: ignore[typeddict-item]
     if data.get("Maximum") is not None:

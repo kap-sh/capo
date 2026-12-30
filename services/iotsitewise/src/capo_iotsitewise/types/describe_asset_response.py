@@ -54,60 +54,6 @@ class DescribeAssetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAssetResponse) -> dict:
-    out: dict = {}
-    out["assetId"] = value["asset_id"]
-    if "asset_external_id" in value:
-        out["assetExternalId"] = value["asset_external_id"]
-    out["assetArn"] = value["asset_arn"]
-    out["assetName"] = value["asset_name"]
-    out["assetModelId"] = value["asset_model_id"]
-    import capo_iotsitewise.types.asset_properties
-
-    out["assetProperties"] = capo_iotsitewise.types.asset_properties.serialize_json(
-        value["asset_properties"]
-    )
-    import capo_iotsitewise.types.asset_hierarchies
-
-    out["assetHierarchies"] = capo_iotsitewise.types.asset_hierarchies.serialize_json(
-        value["asset_hierarchies"]
-    )
-    if "asset_composite_models" in value:
-        import capo_iotsitewise.types.asset_composite_models
-
-        out["assetCompositeModels"] = (
-            capo_iotsitewise.types.asset_composite_models.serialize_json(
-                value["asset_composite_models"]
-            )
-        )
-    import capo_iotsitewise.types.timestamp
-
-    out["assetCreationDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["asset_creation_date"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["assetLastUpdateDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["asset_last_update_date"]
-    )
-    import capo_iotsitewise.types.asset_status
-
-    out["assetStatus"] = capo_iotsitewise.types.asset_status.serialize_json(
-        value["asset_status"]
-    )
-    if "asset_description" in value:
-        out["assetDescription"] = value["asset_description"]
-    if "asset_composite_model_summaries" in value:
-        import capo_iotsitewise.types.asset_composite_model_summaries
-
-        out["assetCompositeModelSummaries"] = (
-            capo_iotsitewise.types.asset_composite_model_summaries.serialize_json(
-                value["asset_composite_model_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAssetResponse:
     out: DescribeAssetResponse = {}  # type: ignore[typeddict-item]
     if data.get("assetId") is not None:

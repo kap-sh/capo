@@ -28,12 +28,3 @@ def serialize_aws_json_1_0(value: ListServiceInstancesFilter) -> dict:
     if "value" in value:
         out["value"] = value["value"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListServiceInstancesFilter:
-    out: ListServiceInstancesFilter = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    return out

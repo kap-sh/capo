@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_personalize.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_personalize.types.arn
     import capo_personalize.types.metric_attributes
@@ -43,39 +41,4 @@ def serialize_aws_json_1_1(value: CreateMetricAttributionRequest) -> dict:
             value["metrics_output_config"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateMetricAttributionRequest:
-    out: CreateMetricAttributionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("datasetGroupArn") is not None:
-        out["dataset_group_arn"] = data["datasetGroupArn"]
-    else:
-        out["dataset_group_arn"] = ""
-    if data.get("metrics") is not None:
-        import capo_personalize.types.metric_attributes
-
-        out["metrics"] = (
-            capo_personalize.types.metric_attributes.deserialize_aws_json_1_1(
-                data["metrics"]
-            )
-        )
-    else:
-        out["metrics"] = []
-    if data.get("metricsOutputConfig") is not None:
-        import capo_personalize.types.metric_attribution_output
-
-        out["metrics_output_config"] = (
-            capo_personalize.types.metric_attribution_output.deserialize_aws_json_1_1(
-                data["metricsOutputConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateMetricAttributionRequest.metrics_output_config required"
-        )
     return out

@@ -40,48 +40,6 @@ class CampaignSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CampaignSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["connectInstanceId"] = value["connect_instance_id"]
-    import capo_connectcampaignsv2.types.channel_subtype_list
-
-    out["channelSubtypes"] = (
-        capo_connectcampaignsv2.types.channel_subtype_list.serialize_json(
-            value["channel_subtypes"]
-        )
-    )
-    if "type" in value:
-        out["type"] = value["type"]
-    if "schedule" in value:
-        import capo_connectcampaignsv2.types.schedule
-
-        out["schedule"] = capo_connectcampaignsv2.types.schedule.serialize_json(
-            value["schedule"]
-        )
-    if "entry_limits_config" in value:
-        import capo_connectcampaignsv2.types.entry_limits_config
-
-        out["entryLimitsConfig"] = (
-            capo_connectcampaignsv2.types.entry_limits_config.serialize_json(
-                value["entry_limits_config"]
-            )
-        )
-    if "connect_campaign_flow_arn" in value:
-        out["connectCampaignFlowArn"] = value["connect_campaign_flow_arn"]
-    if "last_modified_time" in value:
-        import capo_connectcampaignsv2.types.time_stamp
-
-        out["lastModifiedTime"] = (
-            capo_connectcampaignsv2.types.time_stamp.serialize_json(
-                value["last_modified_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CampaignSummary:
     out: CampaignSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

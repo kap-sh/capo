@@ -11,17 +11,6 @@ SharedDirectories: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SharedDirectories) -> list:
-    import capo_directory_service.types.shared_directory
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_directory_service.types.shared_directory.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SharedDirectories:
     import capo_directory_service.types.shared_directory
 
@@ -36,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> SharedDirectories:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SharedDirectories) -> list:
-    import capo_directory_service.types.shared_directory
-
-    out: list = []
-    for item in value:
-        out.append(capo_directory_service.types.shared_directory.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> SharedDirectories:
     import capo_directory_service.types.shared_directory
 

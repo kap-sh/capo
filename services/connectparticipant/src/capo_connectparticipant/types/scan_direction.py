@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connectparticipant#ScanDirection``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ScanDirection: TypeAlias = Literal[
     "FORWARD",
@@ -11,7 +11,3 @@ ScanDirection: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ScanDirection) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ScanDirection:
-    return cast(ScanDirection, data)

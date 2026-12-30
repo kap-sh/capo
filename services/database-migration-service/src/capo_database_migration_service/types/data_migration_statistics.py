@@ -36,34 +36,6 @@ class DataMigrationStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataMigrationStatistics) -> dict:
-    out: dict = {}
-    out["TablesLoaded"] = value.get("tables_loaded", 0)
-    out["ElapsedTimeMillis"] = value.get("elapsed_time_millis", 0)
-    out["TablesLoading"] = value.get("tables_loading", 0)
-    out["FullLoadPercentage"] = value.get("full_load_percentage", 0)
-    out["CDCLatency"] = value.get("cdc_latency", 0)
-    out["TablesQueued"] = value.get("tables_queued", 0)
-    out["TablesErrored"] = value.get("tables_errored", 0)
-    if "start_time" in value:
-        import capo_database_migration_service.types.iso8601_date_time
-
-        out["StartTime"] = (
-            capo_database_migration_service.types.iso8601_date_time.serialize_aws_json_1_1(
-                value["start_time"]
-            )
-        )
-    if "stop_time" in value:
-        import capo_database_migration_service.types.iso8601_date_time
-
-        out["StopTime"] = (
-            capo_database_migration_service.types.iso8601_date_time.serialize_aws_json_1_1(
-                value["stop_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataMigrationStatistics:
     out: DataMigrationStatistics = {}  # type: ignore[typeddict-item]
     if data.get("TablesLoaded") is not None:

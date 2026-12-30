@@ -21,27 +21,6 @@ class ExportClientVpnClientCertificateRevocationListResult(TypedDict, closed=Tru
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ExportClientVpnClientCertificateRevocationListResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "certificate_revocation_list" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CertificateRevocationList",
-                str(value["certificate_revocation_list"]),
-            )
-        )
-    if "status" in value:
-        import capo_ec2.types.client_certificate_revocation_list_status
-
-        capo_ec2.types.client_certificate_revocation_list_status.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> ExportClientVpnClientCertificateRevocationListResult:

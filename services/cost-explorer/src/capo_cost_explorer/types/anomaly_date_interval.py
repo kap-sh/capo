@@ -22,14 +22,3 @@ def serialize_aws_json_1_1(value: AnomalyDateInterval) -> dict:
     if "end_date" in value:
         out["EndDate"] = value["end_date"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AnomalyDateInterval:
-    out: AnomalyDateInterval = {}  # type: ignore[typeddict-item]
-    if data.get("StartDate") is not None:
-        out["start_date"] = data["StartDate"]
-    else:
-        out["start_date"] = ""
-    if data.get("EndDate") is not None:
-        out["end_date"] = data["EndDate"]
-    return out

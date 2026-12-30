@@ -18,21 +18,6 @@ class AutonomousDatabaseVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AutonomousDatabaseVersionSummary) -> dict:
-    out: dict = {}
-    if "db_workload" in value:
-        import capo_odb.types.db_workload
-
-        out["dbWorkload"] = capo_odb.types.db_workload.serialize_aws_json_1_0(
-            value["db_workload"]
-        )
-    if "details" in value:
-        out["details"] = value["details"]
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseVersionSummary:
     out: AutonomousDatabaseVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("dbWorkload") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.resource_description
@@ -23,14 +23,6 @@ class LinkedService(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: LinkedService, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "service_principal" in value:
-        SubElement(el, "ServicePrincipal").text = str(value["service_principal"])
-    if "description" in value:
-        SubElement(el, "Description").text = str(value["description"])
-
-
 def deserialize_xml(el: Element) -> LinkedService:
     out: LinkedService = {}  # type: ignore[typeddict-item]
     child_service_principal = el.find("ServicePrincipal")

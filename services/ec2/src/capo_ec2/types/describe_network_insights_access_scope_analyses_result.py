@@ -21,24 +21,6 @@ class DescribeNetworkInsightsAccessScopeAnalysesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeNetworkInsightsAccessScopeAnalysesResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "network_insights_access_scope_analyses" in value:
-        import capo_ec2.types.network_insights_access_scope_analysis_list
-
-        capo_ec2.types.network_insights_access_scope_analysis_list.serialize_ec2_query(
-            value["network_insights_access_scope_analyses"],
-            pairs,
-            f"{key_prefix}NetworkInsightsAccessScopeAnalysisSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DescribeNetworkInsightsAccessScopeAnalysesResult:

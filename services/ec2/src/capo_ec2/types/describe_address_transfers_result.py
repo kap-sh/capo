@@ -21,20 +21,6 @@ class DescribeAddressTransfersResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeAddressTransfersResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "address_transfers" in value:
-        import capo_ec2.types.address_transfer_list
-
-        capo_ec2.types.address_transfer_list.serialize_ec2_query(
-            value["address_transfers"], pairs, f"{key_prefix}AddressTransferSet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeAddressTransfersResult:
     out: DescribeAddressTransfersResult = {}  # type: ignore[typeddict-item]
     child_address_transfers = el.find("addressTransferSet")

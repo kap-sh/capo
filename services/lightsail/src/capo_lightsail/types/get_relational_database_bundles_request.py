@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: GetRelationalDatabaseBundlesRequest) -> dict:
     if "include_inactive" in value:
         out["includeInactive"] = value["include_inactive"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseBundlesRequest:
-    out: GetRelationalDatabaseBundlesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("pageToken") is not None:
-        out["page_token"] = data["pageToken"]
-    if data.get("includeInactive") is not None:
-        out["include_inactive"] = data["includeInactive"]
-    return out

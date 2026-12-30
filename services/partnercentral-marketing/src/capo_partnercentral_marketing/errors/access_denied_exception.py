@@ -22,20 +22,6 @@ class AccessDeniedException_(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessDeniedException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    if "reason" in value:
-        import capo_partnercentral_marketing.types.access_denied_exception_reason
-
-        out["Reason"] = (
-            capo_partnercentral_marketing.types.access_denied_exception_reason.serialize_cbor(
-                value["reason"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AccessDeniedException_:
     out: AccessDeniedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

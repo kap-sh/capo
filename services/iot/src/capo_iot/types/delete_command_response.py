@@ -14,11 +14,6 @@ class DeleteCommandResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCommandResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteCommandResponse:
     out: DeleteCommandResponse = {}  # type: ignore[typeddict-item]
     return out

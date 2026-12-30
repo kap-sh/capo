@@ -21,25 +21,6 @@ class GeocodeParsedQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeocodeParsedQuery) -> dict:
-    out: dict = {}
-    if "title" in value:
-        import capo_geo_places.types.parsed_query_component_list
-
-        out["Title"] = capo_geo_places.types.parsed_query_component_list.serialize_json(
-            value["title"]
-        )
-    if "address" in value:
-        import capo_geo_places.types.geocode_parsed_query_address_components
-
-        out["Address"] = (
-            capo_geo_places.types.geocode_parsed_query_address_components.serialize_json(
-                value["address"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GeocodeParsedQuery:
     out: GeocodeParsedQuery = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:

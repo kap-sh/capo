@@ -19,16 +19,3 @@ class AssociateNetworkSettingsRequest(TypedDict, closed=True):
 def serialize_json(value: AssociateNetworkSettingsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> AssociateNetworkSettingsRequest:
-    out: AssociateNetworkSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("portalArn") is not None:
-        out["portal_arn"] = data["portalArn"]
-    else:
-        out["portal_arn"] = ""
-    if data.get("networkSettingsArn") is not None:
-        out["network_settings_arn"] = data["networkSettingsArn"]
-    else:
-        out["network_settings_arn"] = ""
-    return out

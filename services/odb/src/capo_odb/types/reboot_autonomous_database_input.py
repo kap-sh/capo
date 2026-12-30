@@ -22,14 +22,3 @@ def serialize_aws_json_1_0(value: RebootAutonomousDatabaseInput) -> dict:
     if "is_online_reboot" in value:
         out["isOnlineReboot"] = value["is_online_reboot"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RebootAutonomousDatabaseInput:
-    out: RebootAutonomousDatabaseInput = {}  # type: ignore[typeddict-item]
-    if data.get("autonomousDatabaseId") is not None:
-        out["autonomous_database_id"] = data["autonomousDatabaseId"]
-    else:
-        out["autonomous_database_id"] = ""
-    if data.get("isOnlineReboot") is not None:
-        out["is_online_reboot"] = data["isOnlineReboot"]
-    return out

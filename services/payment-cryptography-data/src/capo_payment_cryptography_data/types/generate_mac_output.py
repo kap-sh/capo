@@ -27,16 +27,6 @@ class GenerateMacOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateMacOutput) -> dict:
-    out: dict = {}
-    out["KeyArn"] = value["key_arn"]
-    out["KeyCheckValue"] = value["key_check_value"]
-    out["Mac"] = value["mac"]
-    if "random_value" in value:
-        out["RandomValue"] = value["random_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> GenerateMacOutput:
     out: GenerateMacOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:

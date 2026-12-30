@@ -42,20 +42,3 @@ def serialize_aws_json_1_0(value: ListBusinessPlanAssociationsRequest) -> dict:
     if "association_resource_identifier" in value:
         out["AssociationResourceIdentifier"] = value["association_resource_identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListBusinessPlanAssociationsRequest:
-    out: ListBusinessPlanAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PlanIdentifier") is not None:
-        out["plan_identifier"] = data["PlanIdentifier"]
-    if data.get("AssociationResourceIdentifier") is not None:
-        out["association_resource_identifier"] = data["AssociationResourceIdentifier"]
-    return out

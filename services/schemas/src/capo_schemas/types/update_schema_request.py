@@ -47,26 +47,3 @@ def serialize_json(value: UpdateSchemaRequest) -> dict:
 
         out["Type"] = capo_schemas.types.type.serialize_json(value["type"])
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSchemaRequest:
-    out: UpdateSchemaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientTokenId") is not None:
-        out["client_token_id"] = data["ClientTokenId"]
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RegistryName") is not None:
-        out["registry_name"] = data["RegistryName"]
-    else:
-        out["registry_name"] = ""
-    if data.get("SchemaName") is not None:
-        out["schema_name"] = data["SchemaName"]
-    else:
-        out["schema_name"] = ""
-    if data.get("Type") is not None:
-        import capo_schemas.types.type
-
-        out["type"] = capo_schemas.types.type.deserialize_json(data["Type"])
-    return out

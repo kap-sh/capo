@@ -19,15 +19,6 @@ class AccessPointAlreadyOwnedByYou_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessPointAlreadyOwnedByYou_) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AccessPointAlreadyOwnedByYou_:
     out: AccessPointAlreadyOwnedByYou_ = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

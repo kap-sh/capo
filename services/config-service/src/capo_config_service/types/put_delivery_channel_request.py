@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_config_service.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_config_service.types.delivery_channel
 
@@ -25,21 +23,4 @@ def serialize_aws_json_1_1(value: PutDeliveryChannelRequest) -> dict:
             value["delivery_channel"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutDeliveryChannelRequest:
-    out: PutDeliveryChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeliveryChannel") is not None:
-        import capo_config_service.types.delivery_channel
-
-        out["delivery_channel"] = (
-            capo_config_service.types.delivery_channel.deserialize_aws_json_1_1(
-                data["DeliveryChannel"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutDeliveryChannelRequest.delivery_channel required"
-        )
     return out

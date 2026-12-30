@@ -14,18 +14,6 @@ class ComputeLogprobsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeLogprobsResult) -> dict:
-    out: dict = {}
-    import capo_sagemakertrainingsessionruntime.types.double_list
-
-    out["logprobs"] = (
-        capo_sagemakertrainingsessionruntime.types.double_list.serialize_json(
-            value["logprobs"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ComputeLogprobsResult:
     out: ComputeLogprobsResult = {}  # type: ignore[typeddict-item]
     if data.get("logprobs") is not None:

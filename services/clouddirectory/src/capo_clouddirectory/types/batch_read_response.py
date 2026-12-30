@@ -16,19 +16,6 @@ class BatchReadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchReadResponse) -> dict:
-    out: dict = {}
-    if "responses" in value:
-        import capo_clouddirectory.types.batch_read_operation_response_list
-
-        out["Responses"] = (
-            capo_clouddirectory.types.batch_read_operation_response_list.serialize_json(
-                value["responses"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchReadResponse:
     out: BatchReadResponse = {}  # type: ignore[typeddict-item]
     if data.get("Responses") is not None:

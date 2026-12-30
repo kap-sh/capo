@@ -20,16 +20,3 @@ def serialize_json(value: DestinationConfigurationList) -> list:
             capo_ivs_realtime.types.destination_configuration.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> DestinationConfigurationList:
-    import capo_ivs_realtime.types.destination_configuration
-
-    out: DestinationConfigurationList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_ivs_realtime.types.destination_configuration.deserialize_json(item)
-        )
-    return out

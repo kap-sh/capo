@@ -39,32 +39,6 @@ class ComponentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentSummary) -> dict:
-    out: dict = {}
-    out["componentName"] = value["component_name"]
-    out["componentTypeId"] = value["component_type_id"]
-    if "defined_in" in value:
-        out["definedIn"] = value["defined_in"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "property_groups" in value:
-        import capo_iottwinmaker.types.component_property_group_responses
-
-        out["propertyGroups"] = (
-            capo_iottwinmaker.types.component_property_group_responses.serialize_json(
-                value["property_groups"]
-            )
-        )
-    import capo_iottwinmaker.types.status
-
-    out["status"] = capo_iottwinmaker.types.status.serialize_json(value["status"])
-    if "sync_source" in value:
-        out["syncSource"] = value["sync_source"]
-    if "component_path" in value:
-        out["componentPath"] = value["component_path"]
-    return out
-
-
 def deserialize_json(data: dict) -> ComponentSummary:
     out: ComponentSummary = {}  # type: ignore[typeddict-item]
     if data.get("componentName") is not None:

@@ -38,25 +38,6 @@ def serialize_json(value: WabaPhoneNumberSetupFinalization) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WabaPhoneNumberSetupFinalization:
-    out: WabaPhoneNumberSetupFinalization = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("twoFactorPin") is not None:
-        out["two_factor_pin"] = data["twoFactorPin"]
-    else:
-        out["two_factor_pin"] = ""
-    if data.get("dataLocalizationRegion") is not None:
-        out["data_localization_region"] = data["dataLocalizationRegion"]
-    if data.get("tags") is not None:
-        import capo_socialmessaging.types.tag_list
-
-        out["tags"] = capo_socialmessaging.types.tag_list.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: WabaPhoneNumberSetupFinalization) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "two_factor_pin" in value:

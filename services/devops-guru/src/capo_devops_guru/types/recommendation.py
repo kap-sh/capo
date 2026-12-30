@@ -42,37 +42,6 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Recommendation) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "link" in value:
-        out["Link"] = value["link"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "reason" in value:
-        out["Reason"] = value["reason"]
-    if "related_events" in value:
-        import capo_devops_guru.types.recommendation_related_events
-
-        out["RelatedEvents"] = (
-            capo_devops_guru.types.recommendation_related_events.serialize_json(
-                value["related_events"]
-            )
-        )
-    if "related_anomalies" in value:
-        import capo_devops_guru.types.recommendation_related_anomalies
-
-        out["RelatedAnomalies"] = (
-            capo_devops_guru.types.recommendation_related_anomalies.serialize_json(
-                value["related_anomalies"]
-            )
-        )
-    if "category" in value:
-        out["Category"] = value["category"]
-    return out
-
-
 def deserialize_json(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

@@ -41,24 +41,3 @@ def serialize_aws_json_1_1(value: DescribeImportTaskBatchesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeImportTaskBatchesRequest:
-    out: DescribeImportTaskBatchesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("importId") is not None:
-        out["import_id"] = data["importId"]
-    else:
-        out["import_id"] = ""
-    if data.get("batchImportStatus") is not None:
-        import capo_cloudwatch_logs.types.import_status_list
-
-        out["batch_import_status"] = (
-            capo_cloudwatch_logs.types.import_status_list.deserialize_aws_json_1_1(
-                data["batchImportStatus"]
-            )
-        )
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

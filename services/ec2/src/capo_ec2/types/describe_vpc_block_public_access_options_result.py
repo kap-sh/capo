@@ -18,22 +18,6 @@ class DescribeVpcBlockPublicAccessOptionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeVpcBlockPublicAccessOptionsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpc_block_public_access_options" in value:
-        import capo_ec2.types.vpc_block_public_access_options
-
-        capo_ec2.types.vpc_block_public_access_options.serialize_ec2_query(
-            value["vpc_block_public_access_options"],
-            pairs,
-            f"{key_prefix}VpcBlockPublicAccessOptions",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeVpcBlockPublicAccessOptionsResult:
     out: DescribeVpcBlockPublicAccessOptionsResult = {}  # type: ignore[typeddict-item]
     child_vpc_block_public_access_options = el.find("vpcBlockPublicAccessOptions")

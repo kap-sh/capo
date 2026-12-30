@@ -55,38 +55,3 @@ def serialize_aws_json_1_1(value: CreateCrossAccountAttachmentRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateCrossAccountAttachmentRequest:
-    out: CreateCrossAccountAttachmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Principals") is not None:
-        import capo_global_accelerator.types.principals
-
-        out["principals"] = (
-            capo_global_accelerator.types.principals.deserialize_aws_json_1_1(
-                data["Principals"]
-            )
-        )
-    if data.get("Resources") is not None:
-        import capo_global_accelerator.types.resources
-
-        out["resources"] = (
-            capo_global_accelerator.types.resources.deserialize_aws_json_1_1(
-                data["Resources"]
-            )
-        )
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    else:
-        out["idempotency_token"] = ""
-    if data.get("Tags") is not None:
-        import capo_global_accelerator.types.tags
-
-        out["tags"] = capo_global_accelerator.types.tags.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

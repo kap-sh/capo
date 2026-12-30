@@ -16,16 +16,6 @@ class ModifyPublicIpDnsNameOptionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyPublicIpDnsNameOptionsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "successful" in value:
-        pairs.append(
-            (f"{key_prefix}Successful", "true" if value["successful"] else "false")
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyPublicIpDnsNameOptionsResult:
     out: ModifyPublicIpDnsNameOptionsResult = {}  # type: ignore[typeddict-item]
     child_successful = el.find("successful")

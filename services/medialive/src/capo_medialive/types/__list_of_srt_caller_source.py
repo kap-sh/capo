@@ -11,15 +11,6 @@ __listOfSrtCallerSource: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfSrtCallerSource) -> list:
-    import capo_medialive.types.srt_caller_source
-
-    out: list = []
-    for item in value:
-        out.append(capo_medialive.types.srt_caller_source.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfSrtCallerSource:
     import capo_medialive.types.srt_caller_source
 

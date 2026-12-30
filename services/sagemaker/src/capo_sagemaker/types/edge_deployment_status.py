@@ -33,33 +33,6 @@ class EdgeDeploymentStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EdgeDeploymentStatus) -> dict:
-    out: dict = {}
-    if "stage_status" in value:
-        import capo_sagemaker.types.stage_status
-
-        out["StageStatus"] = capo_sagemaker.types.stage_status.serialize_aws_json_1_1(
-            value["stage_status"]
-        )
-    if "edge_deployment_success_in_stage" in value:
-        out["EdgeDeploymentSuccessInStage"] = value["edge_deployment_success_in_stage"]
-    if "edge_deployment_pending_in_stage" in value:
-        out["EdgeDeploymentPendingInStage"] = value["edge_deployment_pending_in_stage"]
-    if "edge_deployment_failed_in_stage" in value:
-        out["EdgeDeploymentFailedInStage"] = value["edge_deployment_failed_in_stage"]
-    if "edge_deployment_status_message" in value:
-        out["EdgeDeploymentStatusMessage"] = value["edge_deployment_status_message"]
-    if "edge_deployment_stage_start_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["EdgeDeploymentStageStartTime"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-                value["edge_deployment_stage_start_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EdgeDeploymentStatus:
     out: EdgeDeploymentStatus = {}  # type: ignore[typeddict-item]
     if data.get("StageStatus") is not None:

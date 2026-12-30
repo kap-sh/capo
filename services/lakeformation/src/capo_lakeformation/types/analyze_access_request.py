@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lakeformation.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lakeformation.types.analyze_access_group_list
     import capo_lakeformation.types.context_attributes_list
@@ -57,43 +55,4 @@ def serialize_json(value: AnalyzeAccessRequest) -> dict:
     out["Resource"] = capo_lakeformation.types.resource.serialize_json(
         value["resource"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> AnalyzeAccessRequest:
-    out: AnalyzeAccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Principal") is not None:
-        import capo_lakeformation.types.data_lake_principal
-
-        out["principal"] = (
-            capo_lakeformation.types.data_lake_principal.deserialize_json(
-                data["Principal"]
-            )
-        )
-    else:
-        raise DeserializationError("AnalyzeAccessRequest.principal required")
-    if data.get("Groups") is not None:
-        import capo_lakeformation.types.analyze_access_group_list
-
-        out["groups"] = (
-            capo_lakeformation.types.analyze_access_group_list.deserialize_json(
-                data["Groups"]
-            )
-        )
-    if data.get("ContextAttributes") is not None:
-        import capo_lakeformation.types.context_attributes_list
-
-        out["context_attributes"] = (
-            capo_lakeformation.types.context_attributes_list.deserialize_json(
-                data["ContextAttributes"]
-            )
-        )
-    if data.get("Resource") is not None:
-        import capo_lakeformation.types.resource
-
-        out["resource"] = capo_lakeformation.types.resource.deserialize_json(
-            data["Resource"]
-        )
-    else:
-        raise DeserializationError("AnalyzeAccessRequest.resource required")
     return out

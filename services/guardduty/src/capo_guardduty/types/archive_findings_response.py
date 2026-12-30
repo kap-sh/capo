@@ -8,11 +8,6 @@ class ArchiveFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArchiveFindingsResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> ArchiveFindingsResponse:
     out: ArchiveFindingsResponse = {}  # type: ignore[typeddict-item]
     return out

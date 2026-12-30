@@ -55,52 +55,6 @@ class StartBatchEvaluationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartBatchEvaluationResponse) -> dict:
-    out: dict = {}
-    out["batchEvaluationId"] = value["batch_evaluation_id"]
-    out["batchEvaluationArn"] = value["batch_evaluation_arn"]
-    out["batchEvaluationName"] = value["batch_evaluation_name"]
-    if "evaluators" in value:
-        import capo_bedrock_agentcore.types.evaluator_list
-
-        out["evaluators"] = capo_bedrock_agentcore.types.evaluator_list.serialize_json(
-            value["evaluators"]
-        )
-    if "insights" in value:
-        import capo_bedrock_agentcore.types.insight_list
-
-        out["insights"] = capo_bedrock_agentcore.types.insight_list.serialize_json(
-            value["insights"]
-        )
-    import capo_bedrock_agentcore.types.batch_evaluation_status
-
-    out["status"] = capo_bedrock_agentcore.types.batch_evaluation_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock_agentcore._protocol.serialize
-
-    out["createdAt"] = capo_bedrock_agentcore._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "output_config" in value:
-        import capo_bedrock_agentcore.types.output_config
-
-        out["outputConfig"] = capo_bedrock_agentcore.types.output_config.serialize_json(
-            value["output_config"]
-        )
-    if "tags" in value:
-        import capo_bedrock_agentcore.types.tags_map
-
-        out["tags"] = capo_bedrock_agentcore.types.tags_map.serialize_json(
-            value["tags"]
-        )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartBatchEvaluationResponse:
     out: StartBatchEvaluationResponse = {}  # type: ignore[typeddict-item]
     if data.get("batchEvaluationId") is not None:

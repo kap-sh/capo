@@ -16,20 +16,6 @@ class ListCloudVmClustersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListCloudVmClustersOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_odb.types.cloud_vm_cluster_list
-
-    out["cloudVmClusters"] = (
-        capo_odb.types.cloud_vm_cluster_list.serialize_aws_json_1_0(
-            value["cloud_vm_clusters"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListCloudVmClustersOutput:
     out: ListCloudVmClustersOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

@@ -39,55 +39,6 @@ class CloudFormationStackRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudFormationStackRecord) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "location" in value:
-        import capo_lightsail.types.resource_location
-
-        out["location"] = capo_lightsail.types.resource_location.serialize_aws_json_1_1(
-            value["location"]
-        )
-    if "resource_type" in value:
-        import capo_lightsail.types.resource_type
-
-        out["resourceType"] = capo_lightsail.types.resource_type.serialize_aws_json_1_1(
-            value["resource_type"]
-        )
-    if "state" in value:
-        import capo_lightsail.types.record_state
-
-        out["state"] = capo_lightsail.types.record_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "source_info" in value:
-        import capo_lightsail.types.cloud_formation_stack_record_source_info_list
-
-        out["sourceInfo"] = (
-            capo_lightsail.types.cloud_formation_stack_record_source_info_list.serialize_aws_json_1_1(
-                value["source_info"]
-            )
-        )
-    if "destination_info" in value:
-        import capo_lightsail.types.destination_info
-
-        out["destinationInfo"] = (
-            capo_lightsail.types.destination_info.serialize_aws_json_1_1(
-                value["destination_info"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CloudFormationStackRecord:
     out: CloudFormationStackRecord = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

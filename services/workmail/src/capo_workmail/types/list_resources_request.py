@@ -41,24 +41,3 @@ def serialize_aws_json_1_1(value: ListResourcesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListResourcesRequest:
-    out: ListResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Filters") is not None:
-        import capo_workmail.types.list_resources_filters
-
-        out["filters"] = (
-            capo_workmail.types.list_resources_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    return out

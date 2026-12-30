@@ -17,13 +17,6 @@ class GetResourcePolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetResourcePolicyOutput) -> dict:
-    out: dict = {}
-    out["ResourceArn"] = value["resource_arn"]
-    out["Policy"] = value["policy"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetResourcePolicyOutput:
     out: GetResourcePolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

@@ -18,21 +18,6 @@ class InstanceBlockDeviceMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceBlockDeviceMapping) -> dict:
-    out: dict = {}
-    if "device_name" in value:
-        out["deviceName"] = value["device_name"]
-    if "ebs" in value:
-        import capo_snow_device_management.types.ebs_instance_block_device
-
-        out["ebs"] = (
-            capo_snow_device_management.types.ebs_instance_block_device.serialize_json(
-                value["ebs"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InstanceBlockDeviceMapping:
     out: InstanceBlockDeviceMapping = {}  # type: ignore[typeddict-item]
     if data.get("deviceName") is not None:

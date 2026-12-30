@@ -20,12 +20,3 @@ def serialize_aws_json_1_0(value: DescribeAutoScalingConfigurationRequest) -> di
     out: dict = {}
     out["AutoScalingConfigurationArn"] = value["auto_scaling_configuration_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeAutoScalingConfigurationRequest:
-    out: DescribeAutoScalingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AutoScalingConfigurationArn") is not None:
-        out["auto_scaling_configuration_arn"] = data["AutoScalingConfigurationArn"]
-    else:
-        out["auto_scaling_configuration_arn"] = ""
-    return out

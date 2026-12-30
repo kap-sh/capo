@@ -21,27 +21,6 @@ class SnapshotPropertyDifference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotPropertyDifference) -> dict:
-    out: dict = {}
-    if "property_name" in value:
-        import capo_workspaces.types.snapshot_property_name
-
-        out["PropertyName"] = (
-            capo_workspaces.types.snapshot_property_name.serialize_aws_json_1_1(
-                value["property_name"]
-            )
-        )
-    if "details" in value:
-        import capo_workspaces.types.snapshot_property_difference_details
-
-        out["Details"] = (
-            capo_workspaces.types.snapshot_property_difference_details.serialize_aws_json_1_1(
-                value["details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SnapshotPropertyDifference:
     out: SnapshotPropertyDifference = {}  # type: ignore[typeddict-item]
     if data.get("PropertyName") is not None:
@@ -64,27 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotPropertyDifference:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SnapshotPropertyDifference) -> dict:
-    out: dict = {}
-    if "property_name" in value:
-        import capo_workspaces.types.snapshot_property_name
-
-        out["PropertyName"] = (
-            capo_workspaces.types.snapshot_property_name.serialize_cbor(
-                value["property_name"]
-            )
-        )
-    if "details" in value:
-        import capo_workspaces.types.snapshot_property_difference_details
-
-        out["Details"] = (
-            capo_workspaces.types.snapshot_property_difference_details.serialize_cbor(
-                value["details"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SnapshotPropertyDifference:
     out: SnapshotPropertyDifference = {}  # type: ignore[typeddict-item]
     if data.get("PropertyName") is not None:

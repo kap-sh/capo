@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: PutLogGroupDeletionProtectionRequest) -> dict:
     out["logGroupIdentifier"] = value["log_group_identifier"]
     out["deletionProtectionEnabled"] = value["deletion_protection_enabled"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutLogGroupDeletionProtectionRequest:
-    out: PutLogGroupDeletionProtectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupIdentifier") is not None:
-        out["log_group_identifier"] = data["logGroupIdentifier"]
-    else:
-        out["log_group_identifier"] = ""
-    if data.get("deletionProtectionEnabled") is not None:
-        out["deletion_protection_enabled"] = data["deletionProtectionEnabled"]
-    else:
-        out["deletion_protection_enabled"] = False
-    return out

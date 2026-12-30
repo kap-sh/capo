@@ -52,32 +52,3 @@ def serialize_json(value: CreateFacetRequest) -> dict:
             value["facet_style"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateFacetRequest:
-    out: CreateFacetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Attributes") is not None:
-        import capo_clouddirectory.types.facet_attribute_list
-
-        out["attributes"] = (
-            capo_clouddirectory.types.facet_attribute_list.deserialize_json(
-                data["Attributes"]
-            )
-        )
-    if data.get("ObjectType") is not None:
-        import capo_clouddirectory.types.object_type
-
-        out["object_type"] = capo_clouddirectory.types.object_type.deserialize_json(
-            data["ObjectType"]
-        )
-    if data.get("FacetStyle") is not None:
-        import capo_clouddirectory.types.facet_style
-
-        out["facet_style"] = capo_clouddirectory.types.facet_style.deserialize_json(
-            data["FacetStyle"]
-        )
-    return out

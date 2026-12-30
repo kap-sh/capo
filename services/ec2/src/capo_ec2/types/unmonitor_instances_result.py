@@ -18,18 +18,6 @@ class UnmonitorInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: UnmonitorInstancesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_monitorings" in value:
-        import capo_ec2.types.instance_monitoring_list
-
-        capo_ec2.types.instance_monitoring_list.serialize_ec2_query(
-            value["instance_monitorings"], pairs, f"{key_prefix}InstancesSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> UnmonitorInstancesResult:
     out: UnmonitorInstancesResult = {}  # type: ignore[typeddict-item]
     child_instance_monitorings = el.find("instancesSet")

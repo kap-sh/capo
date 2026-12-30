@@ -16,13 +16,6 @@ class CreateTrustedTokenIssuerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTrustedTokenIssuerResponse) -> dict:
-    out: dict = {}
-    if "trusted_token_issuer_arn" in value:
-        out["TrustedTokenIssuerArn"] = value["trusted_token_issuer_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateTrustedTokenIssuerResponse:
     out: CreateTrustedTokenIssuerResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrustedTokenIssuerArn") is not None:

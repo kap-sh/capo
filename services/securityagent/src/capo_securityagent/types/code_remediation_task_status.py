@@ -11,9 +11,5 @@ CodeRemediationTaskStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeRemediationTaskStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CodeRemediationTaskStatus:
     return cast(CodeRemediationTaskStatus, data)

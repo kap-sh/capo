@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_forecast.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_forecast.types.data_destination
     import capo_forecast.types.format
@@ -49,43 +47,6 @@ def serialize_aws_json_1_1(value: CreateWhatIfForecastExportRequest) -> dict:
         out["Tags"] = capo_forecast.types.tags.serialize_aws_json_1_1(value["tags"])
     if "format" in value:
         out["Format"] = value["format"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateWhatIfForecastExportRequest:
-    out: CreateWhatIfForecastExportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WhatIfForecastExportName") is not None:
-        out["what_if_forecast_export_name"] = data["WhatIfForecastExportName"]
-    else:
-        out["what_if_forecast_export_name"] = ""
-    if data.get("WhatIfForecastArns") is not None:
-        import capo_forecast.types.what_if_forecast_arn_list_for_export
-
-        out["what_if_forecast_arns"] = (
-            capo_forecast.types.what_if_forecast_arn_list_for_export.deserialize_aws_json_1_1(
-                data["WhatIfForecastArns"]
-            )
-        )
-    else:
-        out["what_if_forecast_arns"] = []
-    if data.get("Destination") is not None:
-        import capo_forecast.types.data_destination
-
-        out["destination"] = (
-            capo_forecast.types.data_destination.deserialize_aws_json_1_1(
-                data["Destination"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateWhatIfForecastExportRequest.destination required"
-        )
-    if data.get("Tags") is not None:
-        import capo_forecast.types.tags
-
-        out["tags"] = capo_forecast.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("Format") is not None:
-        out["format"] = data["Format"]
     return out
 
 

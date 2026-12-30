@@ -11,8 +11,3 @@ class GetAdministratorAccountRequest(TypedDict, closed=True):
 def serialize_json(value: GetAdministratorAccountRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAdministratorAccountRequest:
-    out: GetAdministratorAccountRequest = {}  # type: ignore[typeddict-item]
-    return out

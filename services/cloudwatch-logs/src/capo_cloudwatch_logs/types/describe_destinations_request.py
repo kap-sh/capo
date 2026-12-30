@@ -31,14 +31,3 @@ def serialize_aws_json_1_1(value: DescribeDestinationsRequest) -> dict:
     if "limit" in value:
         out["limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeDestinationsRequest:
-    out: DescribeDestinationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DestinationNamePrefix") is not None:
-        out["destination_name_prefix"] = data["DestinationNamePrefix"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    return out

@@ -29,39 +29,6 @@ class Check(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Check) -> dict:
-    out: dict = {}
-    import capo_iam_toolbox.types.check_type
-
-    out["checkType"] = capo_iam_toolbox.types.check_type.serialize_json(
-        value["check_type"]
-    )
-    import capo_iam_toolbox.types.check_effect
-
-    out["evaluatedEffect"] = capo_iam_toolbox.types.check_effect.serialize_json(
-        value["evaluated_effect"]
-    )
-    if "target_arn" in value:
-        out["targetArn"] = value["target_arn"]
-    if "relevant_policy_types" in value:
-        import capo_iam_toolbox.types.policy_type_list
-
-        out["relevantPolicyTypes"] = (
-            capo_iam_toolbox.types.policy_type_list.serialize_json(
-                value["relevant_policy_types"]
-            )
-        )
-    if "matched_policies" in value:
-        import capo_iam_toolbox.types.matched_policy_list
-
-        out["matchedPolicies"] = (
-            capo_iam_toolbox.types.matched_policy_list.serialize_json(
-                value["matched_policies"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Check:
     out: Check = {}  # type: ignore[typeddict-item]
     if data.get("checkType") is not None:

@@ -11,7 +11,3 @@ RuleNameList: TypeAlias = list["capo_inspector.types.rule_name.RuleName"]
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: RuleNameList) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_1(data: list) -> RuleNameList:
-    return [item for item in data if item is not None]

@@ -20,20 +20,6 @@ class AtlassianOauth2ProviderConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AtlassianOauth2ProviderConfigOutput) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.oauth2_discovery
-
-    out["oauthDiscovery"] = (
-        capo_bedrock_agentcore_control.types.oauth2_discovery.serialize_json(
-            value["oauth_discovery"]
-        )
-    )
-    if "client_id" in value:
-        out["clientId"] = value["client_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> AtlassianOauth2ProviderConfigOutput:
     out: AtlassianOauth2ProviderConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("oauthDiscovery") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.filter_list
@@ -72,47 +70,3 @@ def serialize_ec2_query(
         capo_ec2.types.filter_list.serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
-
-
-def deserialize_ec2_query(el: Element) -> DescribeSnapshotsRequest:
-    out: DescribeSnapshotsRequest = {}  # type: ignore[typeddict-item]
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_owner_ids = el.find("Owner")
-    if child_owner_ids is not None:
-        import capo_ec2.types.owner_string_list
-
-        out["owner_ids"] = capo_ec2.types.owner_string_list.deserialize_ec2_query(
-            child_owner_ids
-        )
-    child_restorable_by_user_ids = el.find("RestorableBy")
-    if child_restorable_by_user_ids is not None:
-        import capo_ec2.types.restorable_by_string_list
-
-        out["restorable_by_user_ids"] = (
-            capo_ec2.types.restorable_by_string_list.deserialize_ec2_query(
-                child_restorable_by_user_ids
-            )
-        )
-    child_snapshot_ids = el.find("SnapshotId")
-    if child_snapshot_ids is not None:
-        import capo_ec2.types.snapshot_id_string_list
-
-        out["snapshot_ids"] = (
-            capo_ec2.types.snapshot_id_string_list.deserialize_ec2_query(
-                child_snapshot_ids
-            )
-        )
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_filters = el.find("Filter")
-    if child_filters is not None:
-        import capo_ec2.types.filter_list
-
-        out["filters"] = capo_ec2.types.filter_list.deserialize_ec2_query(child_filters)
-    return out

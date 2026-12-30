@@ -17,19 +17,6 @@ class OutputDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputDetail) -> dict:
-    out: dict = {}
-    if "duration_in_ms" in value:
-        out["durationInMs"] = value["duration_in_ms"]
-    if "video_details" in value:
-        import capo_mediaconvert.types.video_detail
-
-        out["videoDetails"] = capo_mediaconvert.types.video_detail.serialize_json(
-            value["video_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OutputDetail:
     out: OutputDetail = {}  # type: ignore[typeddict-item]
     if data.get("durationInMs") is not None:

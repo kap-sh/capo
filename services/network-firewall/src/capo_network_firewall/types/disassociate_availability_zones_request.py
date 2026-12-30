@@ -52,35 +52,6 @@ def serialize_aws_json_1_0(value: DisassociateAvailabilityZonesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DisassociateAvailabilityZonesRequest:
-    out: DisassociateAvailabilityZonesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("AvailabilityZoneMappings") is not None:
-        import capo_network_firewall.types.availability_zone_mappings
-
-        out["availability_zone_mappings"] = (
-            capo_network_firewall.types.availability_zone_mappings.deserialize_aws_json_1_0(
-                data["AvailabilityZoneMappings"]
-            )
-        )
-    else:
-        out["availability_zone_mappings"] = []
-    if data.get("FirewallType") is not None:
-        import capo_network_firewall.types.firewall_type
-
-        out["firewall_type"] = (
-            capo_network_firewall.types.firewall_type.deserialize_aws_json_1_0(
-                data["FirewallType"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DisassociateAvailabilityZonesRequest) -> dict:
     out: dict = {}
@@ -102,34 +73,5 @@ def serialize_cbor(value: DisassociateAvailabilityZonesRequest) -> dict:
 
         out["FirewallType"] = capo_network_firewall.types.firewall_type.serialize_cbor(
             value["firewall_type"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DisassociateAvailabilityZonesRequest:
-    out: DisassociateAvailabilityZonesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("AvailabilityZoneMappings") is not None:
-        import capo_network_firewall.types.availability_zone_mappings
-
-        out["availability_zone_mappings"] = (
-            capo_network_firewall.types.availability_zone_mappings.deserialize_cbor(
-                data["AvailabilityZoneMappings"]
-            )
-        )
-    else:
-        out["availability_zone_mappings"] = []
-    if data.get("FirewallType") is not None:
-        import capo_network_firewall.types.firewall_type
-
-        out["firewall_type"] = (
-            capo_network_firewall.types.firewall_type.deserialize_cbor(
-                data["FirewallType"]
-            )
         )
     return out

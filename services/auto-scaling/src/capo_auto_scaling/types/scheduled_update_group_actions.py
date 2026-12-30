@@ -13,20 +13,6 @@ ScheduledUpdateGroupActions: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ScheduledUpdateGroupActions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_auto_scaling.types.scheduled_update_group_action
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.scheduled_update_group_action.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ScheduledUpdateGroupActions:
     import capo_auto_scaling.types.scheduled_update_group_action
 
@@ -38,20 +24,6 @@ def deserialize_query(el: Element) -> ScheduledUpdateGroupActions:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: ScheduledUpdateGroupActions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_auto_scaling.types.scheduled_update_group_action
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.scheduled_update_group_action.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> ScheduledUpdateGroupActions:

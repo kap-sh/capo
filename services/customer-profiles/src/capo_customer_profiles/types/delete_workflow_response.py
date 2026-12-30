@@ -8,11 +8,6 @@ class DeleteWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteWorkflowResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteWorkflowResponse:
     out: DeleteWorkflowResponse = {}  # type: ignore[typeddict-item]
     return out

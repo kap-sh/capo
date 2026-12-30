@@ -22,15 +22,3 @@ def serialize_xml(value: LifecycleConfiguration, parent: Element, tag: str) -> N
         import capo_s3_control.types.lifecycle_rules
 
         capo_s3_control.types.lifecycle_rules.serialize_xml(value["rules"], el, "Rules")
-
-
-def deserialize_xml(el: Element) -> LifecycleConfiguration:
-    out: LifecycleConfiguration = {}  # type: ignore[typeddict-item]
-    child_rules = el.find("Rules")
-    if child_rules is not None:
-        import capo_s3_control.types.lifecycle_rules
-
-        out["rules"] = capo_s3_control.types.lifecycle_rules.deserialize_xml(
-            child_rules
-        )
-    return out

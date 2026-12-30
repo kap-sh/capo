@@ -28,24 +28,6 @@ class UpdateMonitorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMonitorOutput) -> dict:
-    out: dict = {}
-    out["monitorArn"] = value["monitor_arn"]
-    out["monitorName"] = value["monitor_name"]
-    import capo_networkmonitor.types.monitor_state
-
-    out["state"] = capo_networkmonitor.types.monitor_state.serialize_json(
-        value["state"]
-    )
-    if "aggregation_period" in value:
-        out["aggregationPeriod"] = value["aggregation_period"]
-    if "tags" in value:
-        import capo_networkmonitor.types.tag_map
-
-        out["tags"] = capo_networkmonitor.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateMonitorOutput:
     out: UpdateMonitorOutput = {}  # type: ignore[typeddict-item]
     if data.get("monitorArn") is not None:

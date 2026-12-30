@@ -18,12 +18,3 @@ def serialize_cbor(value: DeleteEventSourceRequest) -> dict:
     out: dict = {}
     out["EventSourceArn"] = value["event_source_arn"]
     return out
-
-
-def deserialize_cbor(data: dict) -> DeleteEventSourceRequest:
-    out: DeleteEventSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventSourceArn") is not None:
-        out["event_source_arn"] = data["EventSourceArn"]
-    else:
-        out["event_source_arn"] = ""
-    return out

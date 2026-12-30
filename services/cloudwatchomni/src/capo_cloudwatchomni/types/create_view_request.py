@@ -40,24 +40,3 @@ def serialize_cbor(value: CreateViewRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_cbor(data: dict) -> CreateViewRequest:
-    out: CreateViewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("definition") is not None:
-        out["definition"] = data["definition"]
-    else:
-        out["definition"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_cloudwatchomni.types.tag_map
-
-        out["tags"] = capo_cloudwatchomni.types.tag_map.deserialize_cbor(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

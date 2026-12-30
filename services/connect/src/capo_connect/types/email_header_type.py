@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#EmailHeaderType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 EmailHeaderType: TypeAlias = Literal[
     "REFERENCES",
@@ -14,7 +14,3 @@ EmailHeaderType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: EmailHeaderType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> EmailHeaderType:
-    return cast(EmailHeaderType, data)

@@ -16,19 +16,6 @@ class CreateAccountAssignmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAccountAssignmentResponse) -> dict:
-    out: dict = {}
-    if "account_assignment_creation_status" in value:
-        import capo_sso_admin.types.account_assignment_operation_status
-
-        out["AccountAssignmentCreationStatus"] = (
-            capo_sso_admin.types.account_assignment_operation_status.serialize_aws_json_1_1(
-                value["account_assignment_creation_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateAccountAssignmentResponse:
     out: CreateAccountAssignmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountAssignmentCreationStatus") is not None:

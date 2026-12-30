@@ -24,21 +24,6 @@ class SearchUsersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchUsersResponse) -> dict:
-    out: dict = {}
-    if "users" in value:
-        import capo_connect.types.user_search_summary_list
-
-        out["Users"] = capo_connect.types.user_search_summary_list.serialize_json(
-            value["users"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "approximate_total_count" in value:
-        out["ApproximateTotalCount"] = value["approximate_total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchUsersResponse:
     out: SearchUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:

@@ -18,17 +18,6 @@ def serialize_aws_json_1_1(value: Filters) -> list:
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> Filters:
-    import capo_identitystore.types.filter
-
-    out: Filters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_identitystore.types.filter.deserialize_aws_json_1_1(item))
-    return out
-
-
 def redact_sensitive(value: Filters) -> list[Any]:
     import capo_identitystore.types.filter
 

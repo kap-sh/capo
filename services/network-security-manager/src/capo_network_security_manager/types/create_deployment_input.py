@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_network_security_manager.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_network_security_manager.types.deployment_configuration
     import capo_network_security_manager.types.deployment_name
@@ -84,58 +82,5 @@ def serialize_json(value: CreateDeploymentInput) -> dict:
 
         out["tags"] = capo_network_security_manager.types.tag_map.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateDeploymentInput:
-    out: CreateDeploymentInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("deploymentName") is not None:
-        out["deployment_name"] = data["deploymentName"]
-    else:
-        out["deployment_name"] = ""
-    if data.get("deploymentDescription") is not None:
-        out["deployment_description"] = data["deploymentDescription"]
-    if data.get("deploymentConfiguration") is not None:
-        import capo_network_security_manager.types.deployment_configuration
-
-        out["deployment_configuration"] = (
-            capo_network_security_manager.types.deployment_configuration.deserialize_json(
-                data["deploymentConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateDeploymentInput.deployment_configuration required"
-        )
-    if data.get("associatedPolicyList") is not None:
-        import capo_network_security_manager.types.policy_reference_list
-
-        out["associated_policy_list"] = (
-            capo_network_security_manager.types.policy_reference_list.deserialize_json(
-                data["associatedPolicyList"]
-            )
-        )
-    else:
-        out["associated_policy_list"] = []
-    if data.get("associatedScopeList") is not None:
-        import capo_network_security_manager.types.scope_reference_list
-
-        out["associated_scope_list"] = (
-            capo_network_security_manager.types.scope_reference_list.deserialize_json(
-                data["associatedScopeList"]
-            )
-        )
-    else:
-        out["associated_scope_list"] = []
-    if data.get("isPublished") is not None:
-        out["is_published"] = data["isPublished"]
-    if data.get("tags") is not None:
-        import capo_network_security_manager.types.tag_map
-
-        out["tags"] = capo_network_security_manager.types.tag_map.deserialize_json(
-            data["tags"]
         )
     return out

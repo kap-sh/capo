@@ -18,13 +18,6 @@ class ResourceDataSyncAlreadyExistsException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceDataSyncAlreadyExistsException_) -> dict:
-    out: dict = {}
-    if "sync_name" in value:
-        out["SyncName"] = value["sync_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncAlreadyExistsException_:
     out: ResourceDataSyncAlreadyExistsException_ = {}  # type: ignore[typeddict-item]
     if data.get("SyncName") is not None:

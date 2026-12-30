@@ -52,30 +52,3 @@ def serialize_json(value: CreateConfigurationRequest) -> dict:
 
         out["tags"] = capo_mq.types.__map_of__string.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateConfigurationRequest:
-    out: CreateConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("authenticationStrategy") is not None:
-        import capo_mq.types.authentication_strategy
-
-        out["authentication_strategy"] = (
-            capo_mq.types.authentication_strategy.deserialize_json(
-                data["authenticationStrategy"]
-            )
-        )
-    if data.get("engineType") is not None:
-        import capo_mq.types.engine_type
-
-        out["engine_type"] = capo_mq.types.engine_type.deserialize_json(
-            data["engineType"]
-        )
-    if data.get("engineVersion") is not None:
-        out["engine_version"] = data["engineVersion"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("tags") is not None:
-        import capo_mq.types.__map_of__string
-
-        out["tags"] = capo_mq.types.__map_of__string.deserialize_json(data["tags"])
-    return out

@@ -38,22 +38,3 @@ def serialize_json(value: UpdateRevealConfigurationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRevealConfigurationRequest:
-    out: UpdateRevealConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configuration") is not None:
-        import capo_macie2.types.reveal_configuration
-
-        out["configuration"] = capo_macie2.types.reveal_configuration.deserialize_json(
-            data["configuration"]
-        )
-    if data.get("retrievalConfiguration") is not None:
-        import capo_macie2.types.update_retrieval_configuration
-
-        out["retrieval_configuration"] = (
-            capo_macie2.types.update_retrieval_configuration.deserialize_json(
-                data["retrievalConfiguration"]
-            )
-        )
-    return out

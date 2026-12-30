@@ -31,30 +31,6 @@ class CreateCustomerAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateCustomerAccountResponse) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Id"] = value["id"]
-    import capo_partnercentral_selling.types.enrichment_status
-
-    out["Status"] = (
-        capo_partnercentral_selling.types.enrichment_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    out["Catalog"] = value["catalog"]
-    if "partner_account_identifier" in value:
-        out["PartnerAccountIdentifier"] = value["partner_account_identifier"]
-    import capo_partnercentral_selling.types.date_time
-
-    out["CreatedDate"] = (
-        capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-            value["created_date"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateCustomerAccountResponse:
     out: CreateCustomerAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

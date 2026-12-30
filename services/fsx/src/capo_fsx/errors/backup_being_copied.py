@@ -18,15 +18,6 @@ class BackupBeingCopied_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BackupBeingCopied_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "backup_id" in value:
-        out["BackupId"] = value["backup_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BackupBeingCopied_:
     out: BackupBeingCopied_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

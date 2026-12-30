@@ -11,15 +11,6 @@ PermissionSetAssignmentList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PermissionSetAssignmentList) -> list:
-    import capo_assurance.types.permission_set_assignment
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.permission_set_assignment.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> PermissionSetAssignmentList:
     import capo_assurance.types.permission_set_assignment
 

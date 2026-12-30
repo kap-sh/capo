@@ -24,17 +24,6 @@ class Timing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Timing) -> dict:
-    out: dict = {}
-    if "submit_time_millis" in value:
-        out["SubmitTimeMillis"] = value["submit_time_millis"]
-    if "start_time_millis" in value:
-        out["StartTimeMillis"] = value["start_time_millis"]
-    if "finish_time_millis" in value:
-        out["FinishTimeMillis"] = value["finish_time_millis"]
-    return out
-
-
 def deserialize_json(data: dict) -> Timing:
     out: Timing = {}  # type: ignore[typeddict-item]
     if data.get("SubmitTimeMillis") is not None:

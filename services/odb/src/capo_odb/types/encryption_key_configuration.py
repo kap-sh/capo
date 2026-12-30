@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_odb.errors import DeserializationError, SerializationError
+from capo_odb.errors import DeserializationError
 from capo_odb.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -40,39 +40,6 @@ EncryptionKeyConfiguration: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EncryptionKeyConfiguration) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"EncryptionKeyConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "awsEncryptionKey" in value:
-        import capo_odb.types.aws_encryption_key_configuration
-
-        return {
-            "awsEncryptionKey": capo_odb.types.aws_encryption_key_configuration.serialize_aws_json_1_0(
-                value["awsEncryptionKey"]
-            )
-        }
-    elif "ociEncryptionKey" in value:
-        import capo_odb.types.oci_encryption_key_configuration
-
-        return {
-            "ociEncryptionKey": capo_odb.types.oci_encryption_key_configuration.serialize_aws_json_1_0(
-                value["ociEncryptionKey"]
-            )
-        }
-    elif "okvEncryptionKey" in value:
-        import capo_odb.types.okv_encryption_key_configuration
-
-        return {
-            "okvEncryptionKey": capo_odb.types.okv_encryption_key_configuration.serialize_aws_json_1_0(
-                value["okvEncryptionKey"]
-            )
-        }
-    else:
-        raise SerializationError("EncryptionKeyConfiguration: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> EncryptionKeyConfiguration:
     if data.get("awsEncryptionKey") is not None:
         import capo_odb.types.aws_encryption_key_configuration

@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: CreateJsonClassifierRequest) -> dict:
     out["Name"] = value["name"]
     out["JsonPath"] = value["json_path"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateJsonClassifierRequest:
-    out: CreateJsonClassifierRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("JsonPath") is not None:
-        out["json_path"] = data["JsonPath"]
-    else:
-        out["json_path"] = ""
-    return out

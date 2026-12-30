@@ -19,21 +19,6 @@ class ListMlflowTrackingServersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMlflowTrackingServersResponse) -> dict:
-    out: dict = {}
-    if "tracking_server_summaries" in value:
-        import capo_sagemaker.types.tracking_server_summary_list
-
-        out["TrackingServerSummaries"] = (
-            capo_sagemaker.types.tracking_server_summary_list.serialize_aws_json_1_1(
-                value["tracking_server_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListMlflowTrackingServersResponse:
     out: ListMlflowTrackingServersResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrackingServerSummaries") is not None:

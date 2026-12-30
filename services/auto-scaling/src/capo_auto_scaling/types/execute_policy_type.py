@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.honor_cooldown
     import capo_auto_scaling.types.metric_scale
@@ -76,23 +74,3 @@ def serialize_query(
                 ),
             )
         )
-
-
-def deserialize_query(el: Element) -> ExecutePolicyType:
-    out: ExecutePolicyType = {}  # type: ignore[typeddict-item]
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_policy_name = el.find("PolicyName")
-    if child_policy_name is not None:
-        out["policy_name"] = str(child_policy_name.text or "")
-    child_honor_cooldown = el.find("HonorCooldown")
-    if child_honor_cooldown is not None:
-        out["honor_cooldown"] = (child_honor_cooldown.text or "").lower() == "true"
-    child_metric_value = el.find("MetricValue")
-    if child_metric_value is not None:
-        out["metric_value"] = float(child_metric_value.text or "")
-    child_breach_threshold = el.find("BreachThreshold")
-    if child_breach_threshold is not None:
-        out["breach_threshold"] = float(child_breach_threshold.text or "")
-    return out

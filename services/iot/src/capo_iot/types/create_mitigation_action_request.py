@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iot.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot.types.mitigation_action_name
     import capo_iot.types.mitigation_action_params
@@ -37,31 +35,4 @@ def serialize_json(value: CreateMitigationActionRequest) -> dict:
         import capo_iot.types.tag_list
 
         out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateMitigationActionRequest:
-    out: CreateMitigationActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("actionName") is not None:
-        out["action_name"] = data["actionName"]
-    else:
-        out["action_name"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("actionParams") is not None:
-        import capo_iot.types.mitigation_action_params
-
-        out["action_params"] = capo_iot.types.mitigation_action_params.deserialize_json(
-            data["actionParams"]
-        )
-    else:
-        raise DeserializationError(
-            "CreateMitigationActionRequest.action_params required"
-        )
-    if data.get("tags") is not None:
-        import capo_iot.types.tag_list
-
-        out["tags"] = capo_iot.types.tag_list.deserialize_json(data["tags"])
     return out

@@ -11,15 +11,6 @@ SupportedWriteOperationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportedWriteOperationList) -> list:
-    import capo_appflow.types.write_operation_type
-
-    out: list = []
-    for item in value:
-        out.append(capo_appflow.types.write_operation_type.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SupportedWriteOperationList:
     import capo_appflow.types.write_operation_type
 

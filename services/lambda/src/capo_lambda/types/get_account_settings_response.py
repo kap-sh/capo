@@ -17,23 +17,6 @@ class GetAccountSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccountSettingsResponse) -> dict:
-    out: dict = {}
-    if "account_limit" in value:
-        import capo_lambda.types.account_limit
-
-        out["AccountLimit"] = capo_lambda.types.account_limit.serialize_json(
-            value["account_limit"]
-        )
-    if "account_usage" in value:
-        import capo_lambda.types.account_usage
-
-        out["AccountUsage"] = capo_lambda.types.account_usage.serialize_json(
-            value["account_usage"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAccountSettingsResponse:
     out: GetAccountSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountLimit") is not None:

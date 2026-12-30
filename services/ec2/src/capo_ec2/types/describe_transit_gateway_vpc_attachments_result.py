@@ -21,24 +21,6 @@ class DescribeTransitGatewayVpcAttachmentsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeTransitGatewayVpcAttachmentsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_vpc_attachments" in value:
-        import capo_ec2.types.transit_gateway_vpc_attachment_list
-
-        capo_ec2.types.transit_gateway_vpc_attachment_list.serialize_ec2_query(
-            value["transit_gateway_vpc_attachments"],
-            pairs,
-            f"{key_prefix}TransitGatewayVpcAttachments",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeTransitGatewayVpcAttachmentsResult:
     out: DescribeTransitGatewayVpcAttachmentsResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_vpc_attachments = el.find("transitGatewayVpcAttachments")

@@ -30,29 +30,6 @@ class QuickConnectContactData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickConnectContactData) -> dict:
-    out: dict = {}
-    if "contact_id" in value:
-        out["ContactId"] = value["contact_id"]
-    if "initiation_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["InitiationTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["initiation_timestamp"]
-        )
-    if "quick_connect_id" in value:
-        out["QuickConnectId"] = value["quick_connect_id"]
-    if "quick_connect_name" in value:
-        out["QuickConnectName"] = value["quick_connect_name"]
-    if "quick_connect_type" in value:
-        import capo_connect.types.quick_connect_type
-
-        out["QuickConnectType"] = capo_connect.types.quick_connect_type.serialize_json(
-            value["quick_connect_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QuickConnectContactData:
     out: QuickConnectContactData = {}  # type: ignore[typeddict-item]
     if data.get("ContactId") is not None:

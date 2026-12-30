@@ -43,24 +43,3 @@ def serialize_aws_json_1_1(value: InventoryAggregator) -> dict:
             value["groups"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InventoryAggregator:
-    out: InventoryAggregator = {}  # type: ignore[typeddict-item]
-    if data.get("Expression") is not None:
-        out["expression"] = data["Expression"]
-    if data.get("Aggregators") is not None:
-        import capo_ssm.types.inventory_aggregator_list
-
-        out["aggregators"] = (
-            capo_ssm.types.inventory_aggregator_list.deserialize_aws_json_1_1(
-                data["Aggregators"]
-            )
-        )
-    if data.get("Groups") is not None:
-        import capo_ssm.types.inventory_group_list
-
-        out["groups"] = capo_ssm.types.inventory_group_list.deserialize_aws_json_1_1(
-            data["Groups"]
-        )
-    return out

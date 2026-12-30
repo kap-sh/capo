@@ -48,60 +48,6 @@ class DatasetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetSummary) -> dict:
-    out: dict = {}
-    out["datasetArn"] = value["dataset_arn"]
-    out["datasetId"] = value["dataset_id"]
-    out["datasetName"] = value["dataset_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agentcore_control.types.dataset_status
-
-    out["status"] = capo_bedrock_agentcore_control.types.dataset_status.serialize_json(
-        value["status"]
-    )
-    if "draft_status" in value:
-        import capo_bedrock_agentcore_control.types.draft_status
-
-        out["draftStatus"] = (
-            capo_bedrock_agentcore_control.types.draft_status.serialize_json(
-                value["draft_status"]
-            )
-        )
-    if "schema_type" in value:
-        import capo_bedrock_agentcore_control.types.dataset_schema_type
-
-        out["schemaType"] = (
-            capo_bedrock_agentcore_control.types.dataset_schema_type.serialize_json(
-                value["schema_type"]
-            )
-        )
-    out["exampleCount"] = value["example_count"]
-    if "example_count_by_field" in value:
-        import capo_bedrock_agentcore_control.types.example_count_by_field
-
-        out["exampleCountByField"] = (
-            capo_bedrock_agentcore_control.types.example_count_by_field.serialize_json(
-                value["example_count_by_field"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DatasetSummary:
     out: DatasetSummary = {}  # type: ignore[typeddict-item]
     if data.get("datasetArn") is not None:

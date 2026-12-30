@@ -35,24 +35,3 @@ def serialize_json(value: CisDateFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CisDateFilter:
-    out: CisDateFilter = {}  # type: ignore[typeddict-item]
-    if data.get("earliestScanStartTime") is not None:
-        import capo_inspector2.types._prelude.timestamp
-
-        out["earliest_scan_start_time"] = (
-            capo_inspector2.types._prelude.timestamp.deserialize_json(
-                data["earliestScanStartTime"]
-            )
-        )
-    if data.get("latestScanStartTime") is not None:
-        import capo_inspector2.types._prelude.timestamp
-
-        out["latest_scan_start_time"] = (
-            capo_inspector2.types._prelude.timestamp.deserialize_json(
-                data["latestScanStartTime"]
-            )
-        )
-    return out

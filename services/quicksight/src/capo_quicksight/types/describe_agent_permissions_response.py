@@ -22,19 +22,6 @@ class DescribeAgentPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAgentPermissionsResponse) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["AgentId"] = value["agent_id"]
-    import capo_quicksight.types.resource_permission_list
-
-    out["Permissions"] = capo_quicksight.types.resource_permission_list.serialize_json(
-        value["permissions"]
-    )
-    out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAgentPermissionsResponse:
     out: DescribeAgentPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -44,43 +44,6 @@ class GetProfileObjectTypeTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProfileObjectTypeTemplateResponse) -> dict:
-    out: dict = {}
-    if "template_id" in value:
-        out["TemplateId"] = value["template_id"]
-    if "source_name" in value:
-        out["SourceName"] = value["source_name"]
-    if "source_object" in value:
-        out["SourceObject"] = value["source_object"]
-    if "default_max_profile_object_count" in value:
-        out["DefaultMaxProfileObjectCount"] = value["default_max_profile_object_count"]
-    if "default_max_profile_object_count_effective_after" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["DefaultMaxProfileObjectCountEffectiveAfter"] = (
-            capo_customer_profiles.types.timestamp.serialize_json(
-                value["default_max_profile_object_count_effective_after"]
-            )
-        )
-    out["StoreOnly"] = value.get("store_only", False)
-    out["AllowProfileCreation"] = value.get("allow_profile_creation", False)
-    if "source_last_updated_timestamp_format" in value:
-        out["SourceLastUpdatedTimestampFormat"] = value[
-            "source_last_updated_timestamp_format"
-        ]
-    if "fields" in value:
-        import capo_customer_profiles.types.field_map
-
-        out["Fields"] = capo_customer_profiles.types.field_map.serialize_json(
-            value["fields"]
-        )
-    if "keys" in value:
-        import capo_customer_profiles.types.key_map
-
-        out["Keys"] = capo_customer_profiles.types.key_map.serialize_json(value["keys"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetProfileObjectTypeTemplateResponse:
     out: GetProfileObjectTypeTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("TemplateId") is not None:

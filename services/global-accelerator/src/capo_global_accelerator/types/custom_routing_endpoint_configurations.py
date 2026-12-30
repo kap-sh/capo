@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: CustomRoutingEndpointConfigurations) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> CustomRoutingEndpointConfigurations:
-    import capo_global_accelerator.types.custom_routing_endpoint_configuration
-
-    out: CustomRoutingEndpointConfigurations = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_global_accelerator.types.custom_routing_endpoint_configuration.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

@@ -24,17 +24,6 @@ WaypointOptimizationConnection = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationConnection) -> dict:
-    out: dict = {}
-    out["Distance"] = value.get("distance", 0)
-    out["From"] = value["from"]
-    out["RestDuration"] = value.get("rest_duration", 0)
-    out["To"] = value["to"]
-    out["TravelDuration"] = value.get("travel_duration", 0)
-    out["WaitDuration"] = value.get("wait_duration", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> WaypointOptimizationConnection:
     out: WaypointOptimizationConnection = {}  # type: ignore[typeddict-item]
     if data.get("Distance") is not None:

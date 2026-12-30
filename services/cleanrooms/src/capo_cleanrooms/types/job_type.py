@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.cleanrooms#JobType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 JobType: TypeAlias = Literal[
     "BATCH",
@@ -12,7 +12,3 @@ JobType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: JobType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> JobType:
-    return cast(JobType, data)

@@ -11,7 +11,3 @@ CountryCodeList: TypeAlias = list["capo_outposts.types.country_code.CountryCode"
 # --- restJson1 ser/de ---
 def serialize_json(value: CountryCodeList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> CountryCodeList:
-    return [item for item in data if item is not None]

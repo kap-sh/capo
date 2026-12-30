@@ -24,25 +24,6 @@ class EbsInstanceBlockDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EbsInstanceBlockDevice) -> dict:
-    out: dict = {}
-    if "attach_time" in value:
-        import capo_snow_device_management.types._prelude.timestamp
-
-        out["attachTime"] = (
-            capo_snow_device_management.types._prelude.timestamp.serialize_json(
-                value["attach_time"]
-            )
-        )
-    if "delete_on_termination" in value:
-        out["deleteOnTermination"] = value["delete_on_termination"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "volume_id" in value:
-        out["volumeId"] = value["volume_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> EbsInstanceBlockDevice:
     out: EbsInstanceBlockDevice = {}  # type: ignore[typeddict-item]
     if data.get("attachTime") is not None:

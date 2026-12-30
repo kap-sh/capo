@@ -20,17 +20,6 @@ class MarkerRecordedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MarkerRecordedEventAttributes) -> dict:
-    out: dict = {}
-    out["markerName"] = value["marker_name"]
-    if "details" in value:
-        out["details"] = value["details"]
-    out["decisionTaskCompletedEventId"] = value.get(
-        "decision_task_completed_event_id", 0
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MarkerRecordedEventAttributes:
     out: MarkerRecordedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("markerName") is not None:

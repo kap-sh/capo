@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_quicksight.errors import DeserializationError, SerializationError
+from capo_quicksight.errors import DeserializationError
 from capo_quicksight.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -24,25 +24,6 @@ QuickAuthenticationConfigurationDetailCreateOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickAuthenticationConfigurationDetailCreateOutput) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"QuickAuthenticationConfigurationDetailCreateOutput: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "QuickManagedPublicAuthCode" in value:
-        import capo_quicksight.types.quick_managed_public_auth_code_quick_authentication_config
-
-        return {
-            "QuickManagedPublicAuthCode": capo_quicksight.types.quick_managed_public_auth_code_quick_authentication_config.serialize_json(
-                value["QuickManagedPublicAuthCode"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "QuickAuthenticationConfigurationDetailCreateOutput: no variant present"
-        )
-
-
 def deserialize_json(data: dict) -> QuickAuthenticationConfigurationDetailCreateOutput:
     if data.get("QuickManagedPublicAuthCode") is not None:
         import capo_quicksight.types.quick_managed_public_auth_code_quick_authentication_config

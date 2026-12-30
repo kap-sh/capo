@@ -16,14 +16,3 @@ def serialize_json(value: __listOfKafkaCluster) -> list:
     for item in value:
         out.append(capo_kafka.types.kafka_cluster.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfKafkaCluster:
-    import capo_kafka.types.kafka_cluster
-
-    out: __listOfKafkaCluster = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_kafka.types.kafka_cluster.deserialize_json(item))
-    return out

@@ -17,15 +17,6 @@ class GetContactPolicyResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContactPolicyResult) -> dict:
-    out: dict = {}
-    if "contact_arn" in value:
-        out["ContactArn"] = value["contact_arn"]
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetContactPolicyResult:
     out: GetContactPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("ContactArn") is not None:

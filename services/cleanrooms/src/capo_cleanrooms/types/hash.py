@@ -9,13 +9,6 @@ class Hash(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Hash) -> dict:
-    out: dict = {}
-    if "sha256" in value:
-        out["sha256"] = value["sha256"]
-    return out
-
-
 def deserialize_json(data: dict) -> Hash:
     out: Hash = {}  # type: ignore[typeddict-item]
     if data.get("sha256") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteHomeRegionControlRequest) -> dict:
     out: dict = {}
     out["ControlId"] = value["control_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteHomeRegionControlRequest:
-    out: DeleteHomeRegionControlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ControlId") is not None:
-        out["control_id"] = data["ControlId"]
-    else:
-        out["control_id"] = ""
-    return out

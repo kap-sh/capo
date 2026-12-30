@@ -48,30 +48,3 @@ def serialize_cbor(value: UpdateDomainInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> UpdateDomainInput:
-    out: UpdateDomainInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("identityProviders") is not None:
-        import capo_cloudwatchomni.types.identity_provider_list
-
-        out["identity_providers"] = (
-            capo_cloudwatchomni.types.identity_provider_list.deserialize_cbor(
-                data["identityProviders"]
-            )
-        )
-    if data.get("identityProviderConfiguration") is not None:
-        import capo_cloudwatchomni.types.identity_provider_configuration
-
-        out["identity_provider_configuration"] = (
-            capo_cloudwatchomni.types.identity_provider_configuration.deserialize_cbor(
-                data["identityProviderConfiguration"]
-            )
-        )
-    return out

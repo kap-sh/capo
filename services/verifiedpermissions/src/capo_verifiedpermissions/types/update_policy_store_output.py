@@ -22,27 +22,6 @@ class UpdatePolicyStoreOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdatePolicyStoreOutput) -> dict:
-    out: dict = {}
-    out["policyStoreId"] = value["policy_store_id"]
-    out["arn"] = value["arn"]
-    import capo_verifiedpermissions.types.timestamp_format
-
-    out["createdDate"] = (
-        capo_verifiedpermissions.types.timestamp_format.serialize_aws_json_1_0(
-            value["created_date"]
-        )
-    )
-    import capo_verifiedpermissions.types.timestamp_format
-
-    out["lastUpdatedDate"] = (
-        capo_verifiedpermissions.types.timestamp_format.serialize_aws_json_1_0(
-            value["last_updated_date"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyStoreOutput:
     out: UpdatePolicyStoreOutput = {}  # type: ignore[typeddict-item]
     if data.get("policyStoreId") is not None:

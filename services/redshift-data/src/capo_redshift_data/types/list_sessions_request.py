@@ -60,24 +60,3 @@ def serialize_aws_json_1_1(value: ListSessionsRequest) -> dict:
     if "database" in value:
         out["Database"] = value["database"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListSessionsRequest:
-    out: ListSessionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("SessionId") is not None:
-        out["session_id"] = data["SessionId"]
-    if data.get("Status") is not None:
-        out["status"] = data["Status"]
-    if data.get("RoleLevel") is not None:
-        out["role_level"] = data["RoleLevel"]
-    if data.get("ClusterIdentifier") is not None:
-        out["cluster_identifier"] = data["ClusterIdentifier"]
-    if data.get("WorkgroupName") is not None:
-        out["workgroup_name"] = data["WorkgroupName"]
-    if data.get("Database") is not None:
-        out["database"] = data["Database"]
-    return out

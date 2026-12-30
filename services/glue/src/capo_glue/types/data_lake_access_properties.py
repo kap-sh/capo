@@ -33,18 +33,3 @@ def serialize_aws_json_1_1(value: DataLakeAccessProperties) -> dict:
     if "catalog_type" in value:
         out["CatalogType"] = value["catalog_type"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DataLakeAccessProperties:
-    out: DataLakeAccessProperties = {}  # type: ignore[typeddict-item]
-    if data.get("DataLakeAccess") is not None:
-        out["data_lake_access"] = data["DataLakeAccess"]
-    else:
-        out["data_lake_access"] = False
-    if data.get("DataTransferRole") is not None:
-        out["data_transfer_role"] = data["DataTransferRole"]
-    if data.get("KmsKey") is not None:
-        out["kms_key"] = data["KmsKey"]
-    if data.get("CatalogType") is not None:
-        out["catalog_type"] = data["CatalogType"]
-    return out

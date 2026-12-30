@@ -29,26 +29,3 @@ def serialize_json(value: UpdateQPersonalizationConfigurationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateQPersonalizationConfigurationRequest:
-    out: UpdateQPersonalizationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("PersonalizationMode") is not None:
-        import capo_quicksight.types.personalization_mode
-
-        out["personalization_mode"] = (
-            capo_quicksight.types.personalization_mode.deserialize_json(
-                data["PersonalizationMode"]
-            )
-        )
-    else:
-        import typing
-
-        out["personalization_mode"] = typing.cast(
-            "capo_quicksight.types.personalization_mode.PersonalizationMode", ""
-        )
-    return out

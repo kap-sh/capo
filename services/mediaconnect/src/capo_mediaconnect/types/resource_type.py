@@ -6,9 +6,5 @@ ResourceType: TypeAlias = Literal["Mbps_Outbound_Bandwidth",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ResourceType:
     return cast(ResourceType, data)

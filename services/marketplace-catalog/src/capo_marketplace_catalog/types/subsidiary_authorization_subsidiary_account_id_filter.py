@@ -27,16 +27,3 @@ def serialize_json(value: SubsidiaryAuthorizationSubsidiaryAccountIdFilter) -> d
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SubsidiaryAuthorizationSubsidiaryAccountIdFilter:
-    out: SubsidiaryAuthorizationSubsidiaryAccountIdFilter = {}  # type: ignore[typeddict-item]
-    if data.get("ValueList") is not None:
-        import capo_marketplace_catalog.types.subsidiary_authorization_subsidiary_account_id_filter_value_list
-
-        out["value_list"] = (
-            capo_marketplace_catalog.types.subsidiary_authorization_subsidiary_account_id_filter_value_list.deserialize_json(
-                data["ValueList"]
-            )
-        )
-    return out

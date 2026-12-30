@@ -16,19 +16,6 @@ class PropertyParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyParameters) -> dict:
-    out: dict = {}
-    if "properties" in value:
-        import capo_bedrock_agent_runtime.types.parameter_list
-
-        out["properties"] = (
-            capo_bedrock_agent_runtime.types.parameter_list.serialize_json(
-                value["properties"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PropertyParameters:
     out: PropertyParameters = {}  # type: ignore[typeddict-item]
     if data.get("properties") is not None:

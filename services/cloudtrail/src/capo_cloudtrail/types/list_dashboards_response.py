@@ -17,19 +17,6 @@ class ListDashboardsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDashboardsResponse) -> dict:
-    out: dict = {}
-    if "dashboards" in value:
-        import capo_cloudtrail.types.dashboards
-
-        out["Dashboards"] = capo_cloudtrail.types.dashboards.serialize_aws_json_1_1(
-            value["dashboards"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListDashboardsResponse:
     out: ListDashboardsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Dashboards") is not None:

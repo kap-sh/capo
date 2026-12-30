@@ -25,20 +25,3 @@ def serialize_json(value: AssociateHostedZoneInput) -> dict:
     out["resourceArn"] = value["resource_arn"]
     out["name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateHostedZoneInput:
-    out: AssociateHostedZoneInput = {}  # type: ignore[typeddict-item]
-    if data.get("hostedZoneId") is not None:
-        out["hosted_zone_id"] = data["hostedZoneId"]
-    else:
-        out["hosted_zone_id"] = ""
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    return out

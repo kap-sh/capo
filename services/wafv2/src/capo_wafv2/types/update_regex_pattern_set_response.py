@@ -14,13 +14,6 @@ class UpdateRegexPatternSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateRegexPatternSetResponse) -> dict:
-    out: dict = {}
-    if "next_lock_token" in value:
-        out["NextLockToken"] = value["next_lock_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateRegexPatternSetResponse:
     out: UpdateRegexPatternSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextLockToken") is not None:

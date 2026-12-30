@@ -36,22 +36,3 @@ def serialize_json(value: UpdateRecoveryPlanStepRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRecoveryPlanStepRequest:
-    out: UpdateRecoveryPlanStepRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recoveryPlanStepArn") is not None:
-        out["recovery_plan_step_arn"] = data["recoveryPlanStepArn"]
-    else:
-        out["recovery_plan_step_arn"] = ""
-    if data.get("stepName") is not None:
-        out["step_name"] = data["stepName"]
-    if data.get("configuration") is not None:
-        import capo_drs.types.recovery_plan_step_configuration
-
-        out["configuration"] = (
-            capo_drs.types.recovery_plan_step_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    return out

@@ -17,12 +17,3 @@ class GetWorkflowRequest(TypedDict, closed=True):
 def serialize_json(value: GetWorkflowRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetWorkflowRequest:
-    out: GetWorkflowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workflowBuildVersionArn") is not None:
-        out["workflow_build_version_arn"] = data["workflowBuildVersionArn"]
-    else:
-        out["workflow_build_version_arn"] = ""
-    return out

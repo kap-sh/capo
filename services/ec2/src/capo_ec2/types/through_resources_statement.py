@@ -18,18 +18,6 @@ class ThroughResourcesStatement(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ThroughResourcesStatement, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "resource_statement" in value:
-        import capo_ec2.types.resource_statement
-
-        capo_ec2.types.resource_statement.serialize_ec2_query(
-            value["resource_statement"], pairs, f"{key_prefix}ResourceStatement"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ThroughResourcesStatement:
     out: ThroughResourcesStatement = {}  # type: ignore[typeddict-item]
     child_resource_statement = el.find("resourceStatement")

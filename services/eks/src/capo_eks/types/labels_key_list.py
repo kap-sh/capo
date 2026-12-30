@@ -11,7 +11,3 @@ labelsKeyList: TypeAlias = list["capo_eks.types.string.String"]
 # --- restJson1 ser/de ---
 def serialize_json(value: labelsKeyList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> labelsKeyList:
-    return [item for item in data if item is not None]

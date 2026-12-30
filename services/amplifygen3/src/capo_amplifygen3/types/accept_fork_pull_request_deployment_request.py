@@ -32,22 +32,3 @@ def serialize_json(value: AcceptForkPullRequestDeploymentRequest) -> dict:
     if "pull_request_number" in value:
         out["PullRequestNumber"] = value["pull_request_number"]
     return out
-
-
-def deserialize_json(data: dict) -> AcceptForkPullRequestDeploymentRequest:
-    out: AcceptForkPullRequestDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppName") is not None:
-        out["app_name"] = data["AppName"]
-    else:
-        out["app_name"] = ""
-    if data.get("EnvironmentName") is not None:
-        out["environment_name"] = data["EnvironmentName"]
-    else:
-        out["environment_name"] = ""
-    if data.get("CommitSha") is not None:
-        out["commit_sha"] = data["CommitSha"]
-    else:
-        out["commit_sha"] = ""
-    if data.get("PullRequestNumber") is not None:
-        out["pull_request_number"] = data["PullRequestNumber"]
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.s3tables#IcebergNullOrder``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 IcebergNullOrder: TypeAlias = Literal[
     "nulls-first",
@@ -11,7 +11,3 @@ IcebergNullOrder: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: IcebergNullOrder) -> str:
     return value
-
-
-def deserialize_json(data: str) -> IcebergNullOrder:
-    return cast(IcebergNullOrder, data)

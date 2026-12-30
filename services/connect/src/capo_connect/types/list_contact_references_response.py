@@ -19,21 +19,6 @@ class ListContactReferencesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListContactReferencesResponse) -> dict:
-    out: dict = {}
-    if "reference_summary_list" in value:
-        import capo_connect.types.reference_summary_list
-
-        out["ReferenceSummaryList"] = (
-            capo_connect.types.reference_summary_list.serialize_json(
-                value["reference_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListContactReferencesResponse:
     out: ListContactReferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReferenceSummaryList") is not None:

@@ -17,19 +17,6 @@ class QueryGraphOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryGraphOutput) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_datazone.types.result_item_list
-
-        out["items"] = capo_datazone.types.result_item_list.serialize_json(
-            value["items"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueryGraphOutput:
     out: QueryGraphOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

@@ -47,56 +47,6 @@ class GetAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccountResponse) -> dict:
-    out: dict = {}
-    out["DedicatedIpAutoWarmupEnabled"] = value.get(
-        "dedicated_ip_auto_warmup_enabled", False
-    )
-    if "enforcement_status" in value:
-        out["EnforcementStatus"] = value["enforcement_status"]
-    out["ProductionAccessEnabled"] = value.get("production_access_enabled", False)
-    if "send_quota" in value:
-        import capo_sesv2.types.send_quota
-
-        out["SendQuota"] = capo_sesv2.types.send_quota.serialize_json(
-            value["send_quota"]
-        )
-    out["SendingEnabled"] = value.get("sending_enabled", False)
-    if "suppression_attributes" in value:
-        import capo_sesv2.types.suppression_attributes
-
-        out["SuppressionAttributes"] = (
-            capo_sesv2.types.suppression_attributes.serialize_json(
-                value["suppression_attributes"]
-            )
-        )
-    if "details" in value:
-        import capo_sesv2.types.account_details
-
-        out["Details"] = capo_sesv2.types.account_details.serialize_json(
-            value["details"]
-        )
-    if "vdm_attributes" in value:
-        import capo_sesv2.types.vdm_attributes
-
-        out["VdmAttributes"] = capo_sesv2.types.vdm_attributes.serialize_json(
-            value["vdm_attributes"]
-        )
-    if "pricing_attributes" in value:
-        import capo_sesv2.types.pricing_attributes
-
-        out["PricingAttributes"] = capo_sesv2.types.pricing_attributes.serialize_json(
-            value["pricing_attributes"]
-        )
-    if "delivery_attributes" in value:
-        import capo_sesv2.types.delivery_attributes
-
-        out["DeliveryAttributes"] = capo_sesv2.types.delivery_attributes.serialize_json(
-            value["delivery_attributes"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAccountResponse:
     out: GetAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("DedicatedIpAutoWarmupEnabled") is not None:

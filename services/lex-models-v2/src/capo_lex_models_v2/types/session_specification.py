@@ -62,63 +62,6 @@ class SessionSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionSpecification) -> dict:
-    out: dict = {}
-    if "bot_alias_id" in value:
-        out["botAliasId"] = value["bot_alias_id"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "locale_id" in value:
-        out["localeId"] = value["locale_id"]
-    if "channel" in value:
-        out["channel"] = value["channel"]
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    if "conversation_start_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["conversationStartTime"] = (
-            capo_lex_models_v2.types.timestamp.serialize_json(
-                value["conversation_start_time"]
-            )
-        )
-    if "conversation_end_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["conversationEndTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["conversation_end_time"]
-        )
-    if "conversation_duration_seconds" in value:
-        out["conversationDurationSeconds"] = value["conversation_duration_seconds"]
-    if "conversation_end_state" in value:
-        import capo_lex_models_v2.types.conversation_end_state
-
-        out["conversationEndState"] = (
-            capo_lex_models_v2.types.conversation_end_state.serialize_json(
-                value["conversation_end_state"]
-            )
-        )
-    if "mode" in value:
-        import capo_lex_models_v2.types.analytics_modality
-
-        out["mode"] = capo_lex_models_v2.types.analytics_modality.serialize_json(
-            value["mode"]
-        )
-    if "number_of_turns" in value:
-        out["numberOfTurns"] = value["number_of_turns"]
-    if "invoked_intent_samples" in value:
-        import capo_lex_models_v2.types.invoked_intent_samples
-
-        out["invokedIntentSamples"] = (
-            capo_lex_models_v2.types.invoked_intent_samples.serialize_json(
-                value["invoked_intent_samples"]
-            )
-        )
-    if "originating_request_id" in value:
-        out["originatingRequestId"] = value["originating_request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SessionSpecification:
     out: SessionSpecification = {}  # type: ignore[typeddict-item]
     if data.get("botAliasId") is not None:

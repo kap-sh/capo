@@ -39,23 +39,6 @@ def serialize_aws_json_1_1(value: DescribeFleetCapacityInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeFleetCapacityInput:
-    out: DescribeFleetCapacityInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetIds") is not None:
-        import capo_gamelift.types.fleet_id_or_arn_list
-
-        out["fleet_ids"] = (
-            capo_gamelift.types.fleet_id_or_arn_list.deserialize_aws_json_1_1(
-                data["FleetIds"]
-            )
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeFleetCapacityInput) -> dict:
     out: dict = {}
@@ -69,19 +52,4 @@ def serialize_cbor(value: DescribeFleetCapacityInput) -> dict:
         out["Limit"] = value["limit"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeFleetCapacityInput:
-    out: DescribeFleetCapacityInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetIds") is not None:
-        import capo_gamelift.types.fleet_id_or_arn_list
-
-        out["fleet_ids"] = capo_gamelift.types.fleet_id_or_arn_list.deserialize_cbor(
-            data["FleetIds"]
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

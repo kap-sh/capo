@@ -50,36 +50,3 @@ def serialize_aws_json_1_1(value: CreateHITTypeRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateHITTypeRequest:
-    out: CreateHITTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AutoApprovalDelayInSeconds") is not None:
-        out["auto_approval_delay_in_seconds"] = data["AutoApprovalDelayInSeconds"]
-    if data.get("AssignmentDurationInSeconds") is not None:
-        out["assignment_duration_in_seconds"] = data["AssignmentDurationInSeconds"]
-    else:
-        out["assignment_duration_in_seconds"] = 0
-    if data.get("Reward") is not None:
-        out["reward"] = data["Reward"]
-    else:
-        out["reward"] = ""
-    if data.get("Title") is not None:
-        out["title"] = data["Title"]
-    else:
-        out["title"] = ""
-    if data.get("Keywords") is not None:
-        out["keywords"] = data["Keywords"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    else:
-        out["description"] = ""
-    if data.get("QualificationRequirements") is not None:
-        import capo_mturk.types.qualification_requirement_list
-
-        out["qualification_requirements"] = (
-            capo_mturk.types.qualification_requirement_list.deserialize_aws_json_1_1(
-                data["QualificationRequirements"]
-            )
-        )
-    return out

@@ -38,31 +38,6 @@ class WorkspaceDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceDescription) -> dict:
-    out: dict = {}
-    out["workspaceId"] = value["workspace_id"]
-    if "alias" in value:
-        out["alias"] = value["alias"]
-    out["arn"] = value["arn"]
-    import capo_amp.types.workspace_status
-
-    out["status"] = capo_amp.types.workspace_status.serialize_json(value["status"])
-    if "prometheus_endpoint" in value:
-        out["prometheusEndpoint"] = value["prometheus_endpoint"]
-    import capo_amp.types._prelude.timestamp
-
-    out["createdAt"] = capo_amp.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "tags" in value:
-        import capo_amp.types.tag_map
-
-        out["tags"] = capo_amp.types.tag_map.serialize_json(value["tags"])
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkspaceDescription:
     out: WorkspaceDescription = {}  # type: ignore[typeddict-item]
     if data.get("workspaceId") is not None:

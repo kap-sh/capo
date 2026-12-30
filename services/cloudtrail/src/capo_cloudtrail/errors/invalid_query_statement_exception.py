@@ -17,13 +17,6 @@ class InvalidQueryStatementException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidQueryStatementException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidQueryStatementException_:
     out: InvalidQueryStatementException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

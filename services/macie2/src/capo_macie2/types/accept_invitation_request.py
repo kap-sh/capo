@@ -27,14 +27,3 @@ def serialize_json(value: AcceptInvitationRequest) -> dict:
     if "master_account" in value:
         out["masterAccount"] = value["master_account"]
     return out
-
-
-def deserialize_json(data: dict) -> AcceptInvitationRequest:
-    out: AcceptInvitationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("administratorAccountId") is not None:
-        out["administrator_account_id"] = data["administratorAccountId"]
-    if data.get("invitationId") is not None:
-        out["invitation_id"] = data["invitationId"]
-    if data.get("masterAccount") is not None:
-        out["master_account"] = data["masterAccount"]
-    return out

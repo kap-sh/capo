@@ -18,21 +18,6 @@ class ListGatewaysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGatewaysResponse) -> dict:
-    out: dict = {}
-    if "gateways" in value:
-        import capo_mediaconnect.types.__list_of_listed_gateway
-
-        out["gateways"] = (
-            capo_mediaconnect.types.__list_of_listed_gateway.serialize_json(
-                value["gateways"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListGatewaysResponse:
     out: ListGatewaysResponse = {}  # type: ignore[typeddict-item]
     if data.get("gateways") is not None:

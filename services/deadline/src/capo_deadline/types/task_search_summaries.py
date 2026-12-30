@@ -11,15 +11,6 @@ TaskSearchSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskSearchSummaries) -> list:
-    import capo_deadline.types.task_search_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_deadline.types.task_search_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TaskSearchSummaries:
     import capo_deadline.types.task_search_summary
 

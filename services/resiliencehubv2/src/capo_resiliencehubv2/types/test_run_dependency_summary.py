@@ -35,39 +35,6 @@ class TestRunDependencySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestRunDependencySummary) -> dict:
-    out: dict = {}
-    if "dependency_id" in value:
-        out["dependencyId"] = value["dependency_id"]
-    out["dependencyName"] = value["dependency_name"]
-    out["dnsName"] = value["dns_name"]
-    import capo_resiliencehubv2.types.dependency_criticality
-
-    out["criticality"] = (
-        capo_resiliencehubv2.types.dependency_criticality.serialize_json(
-            value["criticality"]
-        )
-    )
-    import capo_resiliencehubv2.types.test_run_dependency_source
-
-    out["source"] = (
-        capo_resiliencehubv2.types.test_run_dependency_source.serialize_json(
-            value["source"]
-        )
-    )
-    if "location" in value:
-        out["location"] = value["location"]
-    if "source_regions" in value:
-        import capo_resiliencehubv2.types.region_list
-
-        out["sourceRegions"] = capo_resiliencehubv2.types.region_list.serialize_json(
-            value["source_regions"]
-        )
-    if "provider" in value:
-        out["provider"] = value["provider"]
-    return out
-
-
 def deserialize_json(data: dict) -> TestRunDependencySummary:
     out: TestRunDependencySummary = {}  # type: ignore[typeddict-item]
     if data.get("dependencyId") is not None:

@@ -16,15 +16,6 @@ class FrameRate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameRate) -> dict:
-    out: dict = {}
-    if "denominator" in value:
-        out["denominator"] = value["denominator"]
-    if "numerator" in value:
-        out["numerator"] = value["numerator"]
-    return out
-
-
 def deserialize_json(data: dict) -> FrameRate:
     out: FrameRate = {}  # type: ignore[typeddict-item]
     if data.get("denominator") is not None:

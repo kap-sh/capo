@@ -17,15 +17,6 @@ class PlayerConnectionEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PlayerConnectionEndpoint) -> dict:
-    out: dict = {}
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "port" in value:
-        out["Port"] = value["port"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PlayerConnectionEndpoint:
     out: PlayerConnectionEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("IpAddress") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> PlayerConnectionEndpoint:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PlayerConnectionEndpoint) -> dict:
-    out: dict = {}
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "port" in value:
-        out["Port"] = value["port"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PlayerConnectionEndpoint:
     out: PlayerConnectionEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("IpAddress") is not None:

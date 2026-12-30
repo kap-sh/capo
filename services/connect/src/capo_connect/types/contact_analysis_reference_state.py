@@ -16,15 +16,6 @@ class ContactAnalysisReferenceState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAnalysisReferenceState) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContactAnalysisReferenceState:
     out: ContactAnalysisReferenceState = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

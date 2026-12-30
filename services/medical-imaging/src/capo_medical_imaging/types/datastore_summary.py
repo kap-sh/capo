@@ -28,32 +28,6 @@ class DatastoreSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatastoreSummary) -> dict:
-    out: dict = {}
-    out["datastoreId"] = value["datastore_id"]
-    out["datastoreName"] = value["datastore_name"]
-    import capo_medical_imaging.types.datastore_status
-
-    out["datastoreStatus"] = capo_medical_imaging.types.datastore_status.serialize_json(
-        value["datastore_status"]
-    )
-    if "datastore_arn" in value:
-        out["datastoreArn"] = value["datastore_arn"]
-    if "created_at" in value:
-        import capo_medical_imaging.types.date
-
-        out["createdAt"] = capo_medical_imaging.types.date.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_medical_imaging.types.date
-
-        out["updatedAt"] = capo_medical_imaging.types.date.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DatastoreSummary:
     out: DatastoreSummary = {}  # type: ignore[typeddict-item]
     if data.get("datastoreId") is not None:

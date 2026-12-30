@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.fleet_spot_maintenance_strategies_request
@@ -92,56 +90,3 @@ def serialize_ec2_query(
         )
     if "max_total_price" in value:
         pairs.append((f"{key_prefix}MaxTotalPrice", str(value["max_total_price"])))
-
-
-def deserialize_ec2_query(el: Element) -> SpotOptionsRequest:
-    out: SpotOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_allocation_strategy = el.find("AllocationStrategy")
-    if child_allocation_strategy is not None:
-        import capo_ec2.types.spot_allocation_strategy
-
-        out["allocation_strategy"] = (
-            capo_ec2.types.spot_allocation_strategy.deserialize_ec2_query(
-                child_allocation_strategy
-            )
-        )
-    child_maintenance_strategies = el.find("MaintenanceStrategies")
-    if child_maintenance_strategies is not None:
-        import capo_ec2.types.fleet_spot_maintenance_strategies_request
-
-        out["maintenance_strategies"] = (
-            capo_ec2.types.fleet_spot_maintenance_strategies_request.deserialize_ec2_query(
-                child_maintenance_strategies
-            )
-        )
-    child_instance_interruption_behavior = el.find("InstanceInterruptionBehavior")
-    if child_instance_interruption_behavior is not None:
-        import capo_ec2.types.spot_instance_interruption_behavior
-
-        out["instance_interruption_behavior"] = (
-            capo_ec2.types.spot_instance_interruption_behavior.deserialize_ec2_query(
-                child_instance_interruption_behavior
-            )
-        )
-    child_instance_pools_to_use_count = el.find("InstancePoolsToUseCount")
-    if child_instance_pools_to_use_count is not None:
-        out["instance_pools_to_use_count"] = int(
-            child_instance_pools_to_use_count.text or ""
-        )
-    child_single_instance_type = el.find("SingleInstanceType")
-    if child_single_instance_type is not None:
-        out["single_instance_type"] = (
-            child_single_instance_type.text or ""
-        ).lower() == "true"
-    child_single_availability_zone = el.find("SingleAvailabilityZone")
-    if child_single_availability_zone is not None:
-        out["single_availability_zone"] = (
-            child_single_availability_zone.text or ""
-        ).lower() == "true"
-    child_min_target_capacity = el.find("MinTargetCapacity")
-    if child_min_target_capacity is not None:
-        out["min_target_capacity"] = int(child_min_target_capacity.text or "")
-    child_max_total_price = el.find("MaxTotalPrice")
-    if child_max_total_price is not None:
-        out["max_total_price"] = str(child_max_total_price.text or "")
-    return out

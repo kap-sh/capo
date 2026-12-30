@@ -37,39 +37,6 @@ class DirectQueryDataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DirectQueryDataSource) -> dict:
-    out: dict = {}
-    if "data_source_name" in value:
-        out["DataSourceName"] = value["data_source_name"]
-    if "data_source_type" in value:
-        import capo_opensearch.types.direct_query_data_source_type
-
-        out["DataSourceType"] = (
-            capo_opensearch.types.direct_query_data_source_type.serialize_json(
-                value["data_source_type"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "open_search_arns" in value:
-        import capo_opensearch.types.direct_query_open_search_arn_list
-
-        out["OpenSearchArns"] = (
-            capo_opensearch.types.direct_query_open_search_arn_list.serialize_json(
-                value["open_search_arns"]
-            )
-        )
-    if "data_source_arn" in value:
-        out["DataSourceArn"] = value["data_source_arn"]
-    if "tag_list" in value:
-        import capo_opensearch.types.tag_list
-
-        out["TagList"] = capo_opensearch.types.tag_list.serialize_json(
-            value["tag_list"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DirectQueryDataSource:
     out: DirectQueryDataSource = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceName") is not None:

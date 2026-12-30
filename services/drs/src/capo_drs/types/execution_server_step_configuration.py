@@ -16,16 +16,6 @@ class ExecutionServerStepConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionServerStepConfiguration) -> dict:
-    out: dict = {}
-    import capo_drs.types.recovery_plan_execution_servers
-
-    out["servers"] = capo_drs.types.recovery_plan_execution_servers.serialize_json(
-        value["servers"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionServerStepConfiguration:
     out: ExecutionServerStepConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("servers") is not None:

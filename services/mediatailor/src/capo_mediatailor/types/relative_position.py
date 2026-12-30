@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.mediatailor#RelativePosition``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RelativePosition: TypeAlias = Literal[
     "BEFORE_PROGRAM",
@@ -11,7 +11,3 @@ RelativePosition: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: RelativePosition) -> str:
     return value
-
-
-def deserialize_json(data: str) -> RelativePosition:
-    return cast(RelativePosition, data)

@@ -25,25 +25,6 @@ class Relationship(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Relationship) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        import capo_config_service.types.resource_type
-
-        out["resourceType"] = (
-            capo_config_service.types.resource_type.serialize_aws_json_1_1(
-                value["resource_type"]
-            )
-        )
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "resource_name" in value:
-        out["resourceName"] = value["resource_name"]
-    if "relationship_name" in value:
-        out["relationshipName"] = value["relationship_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Relationship:
     out: Relationship = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

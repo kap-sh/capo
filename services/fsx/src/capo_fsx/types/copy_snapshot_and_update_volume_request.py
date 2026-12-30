@@ -55,30 +55,3 @@ def serialize_aws_json_1_1(value: CopySnapshotAndUpdateVolumeRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CopySnapshotAndUpdateVolumeRequest:
-    out: CopySnapshotAndUpdateVolumeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("VolumeId") is not None:
-        out["volume_id"] = data["VolumeId"]
-    if data.get("SourceSnapshotARN") is not None:
-        out["source_snapshot_arn"] = data["SourceSnapshotARN"]
-    if data.get("CopyStrategy") is not None:
-        import capo_fsx.types.open_zfs_copy_strategy
-
-        out["copy_strategy"] = (
-            capo_fsx.types.open_zfs_copy_strategy.deserialize_aws_json_1_1(
-                data["CopyStrategy"]
-            )
-        )
-    if data.get("Options") is not None:
-        import capo_fsx.types.update_open_zfs_volume_options
-
-        out["options"] = (
-            capo_fsx.types.update_open_zfs_volume_options.deserialize_aws_json_1_1(
-                data["Options"]
-            )
-        )
-    return out

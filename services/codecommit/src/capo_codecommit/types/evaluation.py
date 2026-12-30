@@ -27,29 +27,6 @@ class Evaluation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Evaluation) -> dict:
-    out: dict = {}
-    out["approved"] = value.get("approved", False)
-    out["overridden"] = value.get("overridden", False)
-    if "approval_rules_satisfied" in value:
-        import capo_codecommit.types.approval_rules_satisfied_list
-
-        out["approvalRulesSatisfied"] = (
-            capo_codecommit.types.approval_rules_satisfied_list.serialize_aws_json_1_1(
-                value["approval_rules_satisfied"]
-            )
-        )
-    if "approval_rules_not_satisfied" in value:
-        import capo_codecommit.types.approval_rules_not_satisfied_list
-
-        out["approvalRulesNotSatisfied"] = (
-            capo_codecommit.types.approval_rules_not_satisfied_list.serialize_aws_json_1_1(
-                value["approval_rules_not_satisfied"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Evaluation:
     out: Evaluation = {}  # type: ignore[typeddict-item]
     if data.get("approved") is not None:

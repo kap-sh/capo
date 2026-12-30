@@ -22,17 +22,6 @@ class TaskFailedEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TaskFailedEventDetails) -> dict:
-    out: dict = {}
-    out["resourceType"] = value["resource_type"]
-    out["resource"] = value["resource"]
-    if "error" in value:
-        out["error"] = value["error"]
-    if "cause" in value:
-        out["cause"] = value["cause"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TaskFailedEventDetails:
     out: TaskFailedEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

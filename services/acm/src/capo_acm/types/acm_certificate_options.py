@@ -36,22 +36,3 @@ def serialize_aws_json_1_1(value: AcmCertificateOptions) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AcmCertificateOptions:
-    out: AcmCertificateOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Export") is not None:
-        import capo_acm.types.acm_certificate_export
-
-        out["export"] = capo_acm.types.acm_certificate_export.deserialize_aws_json_1_1(
-            data["Export"]
-        )
-    if data.get("ValidationMethod") is not None:
-        import capo_acm.types.acm_validation_method
-
-        out["validation_method"] = (
-            capo_acm.types.acm_validation_method.deserialize_aws_json_1_1(
-                data["ValidationMethod"]
-            )
-        )
-    return out

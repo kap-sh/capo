@@ -19,21 +19,6 @@ class ListSecretsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSecretsResponse) -> dict:
-    out: dict = {}
-    if "secret_list" in value:
-        import capo_secrets_manager.types.secret_list_type
-
-        out["SecretList"] = (
-            capo_secrets_manager.types.secret_list_type.serialize_aws_json_1_1(
-                value["secret_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSecretsResponse:
     out: ListSecretsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecretList") is not None:

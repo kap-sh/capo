@@ -29,38 +29,6 @@ class TransitGatewayVpcAttachmentOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayVpcAttachmentOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "dns_support" in value:
-        import capo_ec2.types.dns_support_value
-
-        capo_ec2.types.dns_support_value.serialize_ec2_query(
-            value["dns_support"], pairs, f"{key_prefix}DnsSupport"
-        )
-    if "security_group_referencing_support" in value:
-        import capo_ec2.types.security_group_referencing_support_value
-
-        capo_ec2.types.security_group_referencing_support_value.serialize_ec2_query(
-            value["security_group_referencing_support"],
-            pairs,
-            f"{key_prefix}SecurityGroupReferencingSupport",
-        )
-    if "ipv6_support" in value:
-        import capo_ec2.types.ipv6_support_value
-
-        capo_ec2.types.ipv6_support_value.serialize_ec2_query(
-            value["ipv6_support"], pairs, f"{key_prefix}Ipv6Support"
-        )
-    if "appliance_mode_support" in value:
-        import capo_ec2.types.appliance_mode_support_value
-
-        capo_ec2.types.appliance_mode_support_value.serialize_ec2_query(
-            value["appliance_mode_support"], pairs, f"{key_prefix}ApplianceModeSupport"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TransitGatewayVpcAttachmentOptions:
     out: TransitGatewayVpcAttachmentOptions = {}  # type: ignore[typeddict-item]
     child_dns_support = el.find("dnsSupport")

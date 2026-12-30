@@ -38,34 +38,3 @@ def serialize_json(value: StartNotebookExportInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartNotebookExportInput:
-    out: StartNotebookExportInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("notebookIdentifier") is not None:
-        out["notebook_identifier"] = data["notebookIdentifier"]
-    else:
-        out["notebook_identifier"] = ""
-    if data.get("owningProjectIdentifier") is not None:
-        out["owning_project_identifier"] = data["owningProjectIdentifier"]
-    else:
-        out["owning_project_identifier"] = ""
-    if data.get("fileFormat") is not None:
-        import capo_datazone.types.file_format
-
-        out["file_format"] = capo_datazone.types.file_format.deserialize_json(
-            data["fileFormat"]
-        )
-    else:
-        import typing
-
-        out["file_format"] = typing.cast(
-            "capo_datazone.types.file_format.FileFormat", ""
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

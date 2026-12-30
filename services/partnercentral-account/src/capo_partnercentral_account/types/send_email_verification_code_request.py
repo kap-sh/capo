@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: SendEmailVerificationCodeRequest) -> dict:
     out["Catalog"] = value["catalog"]
     out["Email"] = value["email"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SendEmailVerificationCodeRequest:
-    out: SendEmailVerificationCodeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Email") is not None:
-        out["email"] = data["Email"]
-    else:
-        out["email"] = ""
-    return out

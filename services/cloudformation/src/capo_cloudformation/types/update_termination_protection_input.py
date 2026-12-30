@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.enable_termination_protection
     import capo_cloudformation.types.stack_name_or_id
@@ -34,16 +32,3 @@ def serialize_query(
         )
     if "stack_name" in value:
         pairs.append((f"{key_prefix}StackName", str(value["stack_name"])))
-
-
-def deserialize_query(el: Element) -> UpdateTerminationProtectionInput:
-    out: UpdateTerminationProtectionInput = {}  # type: ignore[typeddict-item]
-    child_enable_termination_protection = el.find("EnableTerminationProtection")
-    if child_enable_termination_protection is not None:
-        out["enable_termination_protection"] = (
-            child_enable_termination_protection.text or ""
-        ).lower() == "true"
-    child_stack_name = el.find("StackName")
-    if child_stack_name is not None:
-        out["stack_name"] = str(child_stack_name.text or "")
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lex_models_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lex_models_v2.types.draft_bot_version
     import capo_lex_models_v2.types.encryption_setting
@@ -47,43 +45,6 @@ def serialize_json(value: StartBotRecommendationRequest) -> dict:
         out["encryptionSetting"] = (
             capo_lex_models_v2.types.encryption_setting.serialize_json(
                 value["encryption_setting"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> StartBotRecommendationRequest:
-    out: StartBotRecommendationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("botId") is not None:
-        out["bot_id"] = data["botId"]
-    else:
-        out["bot_id"] = ""
-    if data.get("botVersion") is not None:
-        out["bot_version"] = data["botVersion"]
-    else:
-        out["bot_version"] = ""
-    if data.get("localeId") is not None:
-        out["locale_id"] = data["localeId"]
-    else:
-        out["locale_id"] = ""
-    if data.get("transcriptSourceSetting") is not None:
-        import capo_lex_models_v2.types.transcript_source_setting
-
-        out["transcript_source_setting"] = (
-            capo_lex_models_v2.types.transcript_source_setting.deserialize_json(
-                data["transcriptSourceSetting"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartBotRecommendationRequest.transcript_source_setting required"
-        )
-    if data.get("encryptionSetting") is not None:
-        import capo_lex_models_v2.types.encryption_setting
-
-        out["encryption_setting"] = (
-            capo_lex_models_v2.types.encryption_setting.deserialize_json(
-                data["encryptionSetting"]
             )
         )
     return out

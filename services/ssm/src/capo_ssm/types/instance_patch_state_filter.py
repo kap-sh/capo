@@ -38,37 +38,3 @@ def serialize_aws_json_1_1(value: InstancePatchStateFilter) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InstancePatchStateFilter:
-    out: InstancePatchStateFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    else:
-        out["key"] = ""
-    if data.get("Values") is not None:
-        import capo_ssm.types.instance_patch_state_filter_values
-
-        out["values"] = (
-            capo_ssm.types.instance_patch_state_filter_values.deserialize_aws_json_1_1(
-                data["Values"]
-            )
-        )
-    else:
-        out["values"] = []
-    if data.get("Type") is not None:
-        import capo_ssm.types.instance_patch_state_operator_type
-
-        out["type"] = (
-            capo_ssm.types.instance_patch_state_operator_type.deserialize_aws_json_1_1(
-                data["Type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_ssm.types.instance_patch_state_operator_type.InstancePatchStateOperatorType",
-            "",
-        )
-    return out

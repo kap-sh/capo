@@ -27,16 +27,3 @@ def serialize_json(value: UpdatedSkillMdDefinition) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatedSkillMdDefinition:
-    out: UpdatedSkillMdDefinition = {}  # type: ignore[typeddict-item]
-    if data.get("optionalValue") is not None:
-        import capo_bedrock_agentcore_control.types.skill_md_definition
-
-        out["optional_value"] = (
-            capo_bedrock_agentcore_control.types.skill_md_definition.deserialize_json(
-                data["optionalValue"]
-            )
-        )
-    return out

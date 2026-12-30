@@ -33,20 +33,3 @@ def serialize_aws_json_1_1(value: DeleteTableRequest) -> dict:
     if "transaction_id" in value:
         out["TransactionId"] = value["transaction_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteTableRequest:
-    out: DeleteTableRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("TransactionId") is not None:
-        out["transaction_id"] = data["TransactionId"]
-    return out

@@ -41,20 +41,3 @@ def serialize_json(value: BackendConnectionErrors) -> dict:
     if "other_count" in value:
         out["OtherCount"] = value["other_count"]
     return out
-
-
-def deserialize_json(data: dict) -> BackendConnectionErrors:
-    out: BackendConnectionErrors = {}  # type: ignore[typeddict-item]
-    if data.get("TimeoutCount") is not None:
-        out["timeout_count"] = data["TimeoutCount"]
-    if data.get("ConnectionRefusedCount") is not None:
-        out["connection_refused_count"] = data["ConnectionRefusedCount"]
-    if data.get("HTTPCode4XXCount") is not None:
-        out["http_code4_xx_count"] = data["HTTPCode4XXCount"]
-    if data.get("HTTPCode5XXCount") is not None:
-        out["http_code5_xx_count"] = data["HTTPCode5XXCount"]
-    if data.get("UnknownHostCount") is not None:
-        out["unknown_host_count"] = data["UnknownHostCount"]
-    if data.get("OtherCount") is not None:
-        out["other_count"] = data["OtherCount"]
-    return out

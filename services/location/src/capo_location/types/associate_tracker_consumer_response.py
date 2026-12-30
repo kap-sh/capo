@@ -8,11 +8,6 @@ class AssociateTrackerConsumerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateTrackerConsumerResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateTrackerConsumerResponse:
     out: AssociateTrackerConsumerResponse = {}  # type: ignore[typeddict-item]
     return out

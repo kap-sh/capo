@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_nova_act.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_nova_act.types.client_info
     import capo_nova_act.types.client_token
@@ -44,29 +42,4 @@ def serialize_json(value: CreateWorkflowRunRequest) -> dict:
     out["clientInfo"] = capo_nova_act.types.client_info.serialize_json(
         value["client_info"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateWorkflowRunRequest:
-    out: CreateWorkflowRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workflowDefinitionName") is not None:
-        out["workflow_definition_name"] = data["workflowDefinitionName"]
-    else:
-        out["workflow_definition_name"] = ""
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("logGroupName") is not None:
-        out["log_group_name"] = data["logGroupName"]
-    if data.get("clientInfo") is not None:
-        import capo_nova_act.types.client_info
-
-        out["client_info"] = capo_nova_act.types.client_info.deserialize_json(
-            data["clientInfo"]
-        )
-    else:
-        raise DeserializationError("CreateWorkflowRunRequest.client_info required")
     return out

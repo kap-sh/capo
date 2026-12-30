@@ -11,15 +11,6 @@ TraceResourceARNs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TraceResourceARNs) -> list:
-    import capo_xray.types.resource_arn_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_xray.types.resource_arn_detail.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TraceResourceARNs:
     import capo_xray.types.resource_arn_detail
 

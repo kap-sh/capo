@@ -29,26 +29,6 @@ class RouteTransitArrival(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTransitArrival) -> dict:
-    out: dict = {}
-    if "delay" in value:
-        out["Delay"] = value["delay"]
-    import capo_geo_routes.types.route_transit_place
-
-    out["Place"] = capo_geo_routes.types.route_transit_place.serialize_json(
-        value["place"]
-    )
-    if "status" in value:
-        import capo_geo_routes.types.route_transit_trip_status
-
-        out["Status"] = capo_geo_routes.types.route_transit_trip_status.serialize_json(
-            value["status"]
-        )
-    if "time" in value:
-        out["Time"] = value["time"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTransitArrival:
     out: RouteTransitArrival = {}  # type: ignore[typeddict-item]
     if data.get("Delay") is not None:

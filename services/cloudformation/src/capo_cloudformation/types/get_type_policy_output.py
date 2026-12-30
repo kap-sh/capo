@@ -29,24 +29,6 @@ class GetTypePolicyOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetTypePolicyOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "policy_document" in value:
-        pairs.append((f"{key_prefix}PolicyDocument", str(value["policy_document"])))
-    if "organization_id" in value:
-        pairs.append((f"{key_prefix}OrganizationId", str(value["organization_id"])))
-    if "owner_account_id" in value:
-        pairs.append((f"{key_prefix}OwnerAccountId", str(value["owner_account_id"])))
-    if "updated_at" in value:
-        import capo_cloudformation.types.timestamp
-
-        capo_cloudformation.types.timestamp.serialize_query(
-            value["updated_at"], pairs, f"{key_prefix}UpdatedAt"
-        )
-
-
 def deserialize_query(el: Element) -> GetTypePolicyOutput:
     out: GetTypePolicyOutput = {}  # type: ignore[typeddict-item]
     child_policy_document = el.find("PolicyDocument")

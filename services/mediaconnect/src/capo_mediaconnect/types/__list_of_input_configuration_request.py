@@ -20,16 +20,3 @@ def serialize_json(value: __listOfInputConfigurationRequest) -> list:
             capo_mediaconnect.types.input_configuration_request.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> __listOfInputConfigurationRequest:
-    import capo_mediaconnect.types.input_configuration_request
-
-    out: __listOfInputConfigurationRequest = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_mediaconnect.types.input_configuration_request.deserialize_json(item)
-        )
-    return out

@@ -17,17 +17,6 @@ class ListTagsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "tags" in value:
-        import capo_acm_pca.types.tag_list
-
-        out["Tags"] = capo_acm_pca.types.tag_list.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTagsResponse:
     out: ListTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
@@ -40,17 +29,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListTagsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTagsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "tags" in value:
-        import capo_acm_pca.types.tag_list
-
-        out["Tags"] = capo_acm_pca.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListTagsResponse:
     out: ListTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

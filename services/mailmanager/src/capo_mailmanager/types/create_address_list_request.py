@@ -36,23 +36,6 @@ def serialize_aws_json_1_0(value: CreateAddressListRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateAddressListRequest:
-    out: CreateAddressListRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("AddressListName") is not None:
-        out["address_list_name"] = data["AddressListName"]
-    else:
-        out["address_list_name"] = ""
-    if data.get("Tags") is not None:
-        import capo_mailmanager.types.tag_list
-
-        out["tags"] = capo_mailmanager.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateAddressListRequest) -> dict:
     out: dict = {}
@@ -63,19 +46,4 @@ def serialize_cbor(value: CreateAddressListRequest) -> dict:
         import capo_mailmanager.types.tag_list
 
         out["Tags"] = capo_mailmanager.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateAddressListRequest:
-    out: CreateAddressListRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("AddressListName") is not None:
-        out["address_list_name"] = data["AddressListName"]
-    else:
-        out["address_list_name"] = ""
-    if data.get("Tags") is not None:
-        import capo_mailmanager.types.tag_list
-
-        out["tags"] = capo_mailmanager.types.tag_list.deserialize_cbor(data["Tags"])
     return out

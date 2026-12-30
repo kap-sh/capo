@@ -26,16 +26,6 @@ class FailedConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailedConfiguration) -> dict:
-    out: dict = {}
-    if "configuration_id" in value:
-        out["configurationId"] = value["configuration_id"]
-    out["errorStatusCode"] = value.get("error_status_code", 0)
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FailedConfiguration:
     out: FailedConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("configurationId") is not None:

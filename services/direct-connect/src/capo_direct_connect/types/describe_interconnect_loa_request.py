@@ -38,25 +38,6 @@ def serialize_aws_json_1_1(value: DescribeInterconnectLoaRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeInterconnectLoaRequest:
-    out: DescribeInterconnectLoaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("interconnectId") is not None:
-        out["interconnect_id"] = data["interconnectId"]
-    else:
-        out["interconnect_id"] = ""
-    if data.get("providerName") is not None:
-        out["provider_name"] = data["providerName"]
-    if data.get("loaContentType") is not None:
-        import capo_direct_connect.types.loa_content_type
-
-        out["loa_content_type"] = (
-            capo_direct_connect.types.loa_content_type.deserialize_aws_json_1_1(
-                data["loaContentType"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeInterconnectLoaRequest) -> dict:
     out: dict = {}
@@ -69,25 +50,6 @@ def serialize_cbor(value: DescribeInterconnectLoaRequest) -> dict:
         out["loaContentType"] = (
             capo_direct_connect.types.loa_content_type.serialize_cbor(
                 value["loa_content_type"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeInterconnectLoaRequest:
-    out: DescribeInterconnectLoaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("interconnectId") is not None:
-        out["interconnect_id"] = data["interconnectId"]
-    else:
-        out["interconnect_id"] = ""
-    if data.get("providerName") is not None:
-        out["provider_name"] = data["providerName"]
-    if data.get("loaContentType") is not None:
-        import capo_direct_connect.types.loa_content_type
-
-        out["loa_content_type"] = (
-            capo_direct_connect.types.loa_content_type.deserialize_cbor(
-                data["loaContentType"]
             )
         )
     return out

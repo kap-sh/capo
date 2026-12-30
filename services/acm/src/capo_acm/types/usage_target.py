@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_acm.errors import DeserializationError, SerializationError
+from capo_acm.errors import DeserializationError
 from capo_acm.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -26,25 +26,6 @@ UsageTarget: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UsageTarget) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"UsageTarget: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "Arn" in value:
-        return {"Arn": value["Arn"]}
-    elif "ResourceIdentifier" in value:
-        import capo_acm.types.resource_identifier
-
-        return {
-            "ResourceIdentifier": capo_acm.types.resource_identifier.serialize_aws_json_1_1(
-                value["ResourceIdentifier"]
-            )
-        }
-    else:
-        raise SerializationError("UsageTarget: no variant present")
-
-
 def deserialize_aws_json_1_1(data: dict) -> UsageTarget:
     if data.get("Arn") is not None:
         return {"Arn": data["Arn"]}

@@ -30,32 +30,6 @@ class RouteTollPrice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTollPrice) -> dict:
-    out: dict = {}
-    out["Currency"] = value["currency"]
-    out["Estimate"] = value["estimate"]
-    out["PerDuration"] = value.get("per_duration", 0)
-    out["Range"] = value["range"]
-    if "range_value" in value:
-        import capo_geo_routes.types.route_toll_price_value_range
-
-        out["RangeValue"] = (
-            capo_geo_routes.types.route_toll_price_value_range.serialize_json(
-                value["range_value"]
-            )
-        )
-    out["Value"] = (
-        "NaN"
-        if value["value"] != value["value"]
-        else "Infinity"
-        if value["value"] == float("inf")
-        else "-Infinity"
-        if value["value"] == float("-inf")
-        else value["value"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTollPrice:
     out: RouteTollPrice = {}  # type: ignore[typeddict-item]
     if data.get("Currency") is not None:

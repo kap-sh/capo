@@ -19,25 +19,6 @@ class MultipathResilienceChangeValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultipathResilienceChangeValues) -> dict:
-    out: dict = {}
-    if "mode" in value:
-        import capo_networkmanager.types.multipath_resilience_mode
-
-        out["Mode"] = (
-            capo_networkmanager.types.multipath_resilience_mode.serialize_json(
-                value["mode"]
-            )
-        )
-    if "edge_sets" in value:
-        import capo_networkmanager.types.edge_set_list
-
-        out["EdgeSets"] = capo_networkmanager.types.edge_set_list.serialize_json(
-            value["edge_sets"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MultipathResilienceChangeValues:
     out: MultipathResilienceChangeValues = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:

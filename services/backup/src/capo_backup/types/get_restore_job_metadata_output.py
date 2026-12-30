@@ -17,17 +17,6 @@ class GetRestoreJobMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRestoreJobMetadataOutput) -> dict:
-    out: dict = {}
-    if "restore_job_id" in value:
-        out["RestoreJobId"] = value["restore_job_id"]
-    if "metadata" in value:
-        import capo_backup.types.metadata
-
-        out["Metadata"] = capo_backup.types.metadata.serialize_json(value["metadata"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetRestoreJobMetadataOutput:
     out: GetRestoreJobMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("RestoreJobId") is not None:

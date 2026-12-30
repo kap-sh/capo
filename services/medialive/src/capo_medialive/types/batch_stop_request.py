@@ -33,20 +33,3 @@ def serialize_json(value: BatchStopRequest) -> dict:
             value["multiplex_ids"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchStopRequest:
-    out: BatchStopRequest = {}  # type: ignore[typeddict-item]
-    if data.get("channelIds") is not None:
-        import capo_medialive.types.__list_of__string
-
-        out["channel_ids"] = capo_medialive.types.__list_of__string.deserialize_json(
-            data["channelIds"]
-        )
-    if data.get("multiplexIds") is not None:
-        import capo_medialive.types.__list_of__string
-
-        out["multiplex_ids"] = capo_medialive.types.__list_of__string.deserialize_json(
-            data["multiplexIds"]
-        )
-    return out

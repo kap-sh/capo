@@ -17,12 +17,3 @@ class GetAnnotationImportRequest(TypedDict, closed=True):
 def serialize_json(value: GetAnnotationImportRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAnnotationImportRequest:
-    out: GetAnnotationImportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    return out

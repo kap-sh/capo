@@ -19,20 +19,6 @@ class ResolvedTargets(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResolvedTargets) -> dict:
-    out: dict = {}
-    if "parameter_values" in value:
-        import capo_ssm.types.target_parameter_list
-
-        out["ParameterValues"] = (
-            capo_ssm.types.target_parameter_list.serialize_aws_json_1_1(
-                value["parameter_values"]
-            )
-        )
-    out["Truncated"] = value.get("truncated", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResolvedTargets:
     out: ResolvedTargets = {}  # type: ignore[typeddict-item]
     if data.get("ParameterValues") is not None:

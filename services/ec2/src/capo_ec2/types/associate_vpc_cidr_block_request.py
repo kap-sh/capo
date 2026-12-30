@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.ipam_pool_id
@@ -77,44 +75,3 @@ def serialize_ec2_query(
                 "true" if value["amazon_provided_ipv6_cidr_block"] else "false",
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> AssociateVpcCidrBlockRequest:
-    out: AssociateVpcCidrBlockRequest = {}  # type: ignore[typeddict-item]
-    child_cidr_block = el.find("CidrBlock")
-    if child_cidr_block is not None:
-        out["cidr_block"] = str(child_cidr_block.text or "")
-    child_ipv6_cidr_block_network_border_group = el.find(
-        "Ipv6CidrBlockNetworkBorderGroup"
-    )
-    if child_ipv6_cidr_block_network_border_group is not None:
-        out["ipv6_cidr_block_network_border_group"] = str(
-            child_ipv6_cidr_block_network_border_group.text or ""
-        )
-    child_ipv6_pool = el.find("Ipv6Pool")
-    if child_ipv6_pool is not None:
-        out["ipv6_pool"] = str(child_ipv6_pool.text or "")
-    child_ipv6_cidr_block = el.find("Ipv6CidrBlock")
-    if child_ipv6_cidr_block is not None:
-        out["ipv6_cidr_block"] = str(child_ipv6_cidr_block.text or "")
-    child_ipv4_ipam_pool_id = el.find("Ipv4IpamPoolId")
-    if child_ipv4_ipam_pool_id is not None:
-        out["ipv4_ipam_pool_id"] = str(child_ipv4_ipam_pool_id.text or "")
-    child_ipv4_netmask_length = el.find("Ipv4NetmaskLength")
-    if child_ipv4_netmask_length is not None:
-        out["ipv4_netmask_length"] = int(child_ipv4_netmask_length.text or "")
-    child_ipv6_ipam_pool_id = el.find("Ipv6IpamPoolId")
-    if child_ipv6_ipam_pool_id is not None:
-        out["ipv6_ipam_pool_id"] = str(child_ipv6_ipam_pool_id.text or "")
-    child_ipv6_netmask_length = el.find("Ipv6NetmaskLength")
-    if child_ipv6_netmask_length is not None:
-        out["ipv6_netmask_length"] = int(child_ipv6_netmask_length.text or "")
-    child_vpc_id = el.find("vpcId")
-    if child_vpc_id is not None:
-        out["vpc_id"] = str(child_vpc_id.text or "")
-    child_amazon_provided_ipv6_cidr_block = el.find("amazonProvidedIpv6CidrBlock")
-    if child_amazon_provided_ipv6_cidr_block is not None:
-        out["amazon_provided_ipv6_cidr_block"] = (
-            child_amazon_provided_ipv6_cidr_block.text or ""
-        ).lower() == "true"
-    return out

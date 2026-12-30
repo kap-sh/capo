@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.artifact#FeedbackRating``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FeedbackRating: TypeAlias = Literal[
     "THUMBS_UP",
@@ -11,7 +11,3 @@ FeedbackRating: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: FeedbackRating) -> str:
     return value
-
-
-def deserialize_json(data: str) -> FeedbackRating:
-    return cast(FeedbackRating, data)

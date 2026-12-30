@@ -18,19 +18,6 @@ class PutDashboardOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutDashboardOutput) -> dict:
-    out: dict = {}
-    if "dashboard_validation_messages" in value:
-        import capo_cloudwatch.types.dashboard_validation_messages
-
-        out["DashboardValidationMessages"] = (
-            capo_cloudwatch.types.dashboard_validation_messages.serialize_aws_json_1_0(
-                value["dashboard_validation_messages"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PutDashboardOutput:
     out: PutDashboardOutput = {}  # type: ignore[typeddict-item]
     if data.get("DashboardValidationMessages") is not None:
@@ -45,20 +32,6 @@ def deserialize_aws_json_1_0(data: dict) -> PutDashboardOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PutDashboardOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "dashboard_validation_messages" in value:
-        import capo_cloudwatch.types.dashboard_validation_messages
-
-        capo_cloudwatch.types.dashboard_validation_messages.serialize_query(
-            value["dashboard_validation_messages"],
-            pairs,
-            f"{key_prefix}DashboardValidationMessages",
-        )
-
-
 def deserialize_query(el: Element) -> PutDashboardOutput:
     out: PutDashboardOutput = {}  # type: ignore[typeddict-item]
     child_dashboard_validation_messages = el.find("DashboardValidationMessages")
@@ -74,19 +47,6 @@ def deserialize_query(el: Element) -> PutDashboardOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutDashboardOutput) -> dict:
-    out: dict = {}
-    if "dashboard_validation_messages" in value:
-        import capo_cloudwatch.types.dashboard_validation_messages
-
-        out["DashboardValidationMessages"] = (
-            capo_cloudwatch.types.dashboard_validation_messages.serialize_cbor(
-                value["dashboard_validation_messages"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PutDashboardOutput:
     out: PutDashboardOutput = {}  # type: ignore[typeddict-item]
     if data.get("DashboardValidationMessages") is not None:

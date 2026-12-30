@@ -47,27 +47,6 @@ def serialize_aws_json_1_0(value: CreateEnvironmentTemplateInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateEnvironmentTemplateInput:
-    out: CreateEnvironmentTemplateInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("encryptionKey") is not None:
-        out["encryption_key"] = data["encryptionKey"]
-    if data.get("provisioning") is not None:
-        out["provisioning"] = data["provisioning"]
-    if data.get("tags") is not None:
-        import capo_proton.types.tag_list
-
-        out["tags"] = capo_proton.types.tag_list.deserialize_aws_json_1_0(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateEnvironmentTemplateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:

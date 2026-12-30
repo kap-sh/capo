@@ -17,19 +17,6 @@ class ListIPSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIPSetsResponse) -> dict:
-    out: dict = {}
-    if "ip_set_ids" in value:
-        import capo_guardduty.types.ip_set_ids
-
-        out["ipSetIds"] = capo_guardduty.types.ip_set_ids.serialize_json(
-            value["ip_set_ids"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListIPSetsResponse:
     out: ListIPSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ipSetIds") is not None:

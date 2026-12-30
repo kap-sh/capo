@@ -19,22 +19,6 @@ class AdminNames(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdminNames) -> dict:
-    out: dict = {}
-    import capo_geo_places.types.translation_name_list
-
-    out["Names"] = capo_geo_places.types.translation_name_list.serialize_json(
-        value["names"]
-    )
-    if "preference" in value:
-        import capo_geo_places.types.admin_names_preference
-
-        out["Preference"] = capo_geo_places.types.admin_names_preference.serialize_json(
-            value["preference"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AdminNames:
     out: AdminNames = {}  # type: ignore[typeddict-item]
     if data.get("Names") is not None:

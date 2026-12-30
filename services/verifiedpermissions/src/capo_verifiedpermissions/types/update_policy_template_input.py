@@ -44,27 +44,6 @@ def serialize_aws_json_1_0(value: UpdatePolicyTemplateInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyTemplateInput:
-    out: UpdatePolicyTemplateInput = {}  # type: ignore[typeddict-item]
-    if data.get("policyStoreId") is not None:
-        out["policy_store_id"] = data["policyStoreId"]
-    else:
-        out["policy_store_id"] = ""
-    if data.get("policyTemplateId") is not None:
-        out["policy_template_id"] = data["policyTemplateId"]
-    else:
-        out["policy_template_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("statement") is not None:
-        out["statement"] = data["statement"]
-    else:
-        out["statement"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    return out
-
-
 def redact_sensitive(value: UpdatePolicyTemplateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

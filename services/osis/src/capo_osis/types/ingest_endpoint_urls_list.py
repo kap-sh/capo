@@ -9,9 +9,5 @@ IngestEndpointUrlsList: TypeAlias = list["capo_osis.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestEndpointUrlsList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> IngestEndpointUrlsList:
     return [item for item in data if item is not None]

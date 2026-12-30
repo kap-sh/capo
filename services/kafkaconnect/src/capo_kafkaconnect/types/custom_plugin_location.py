@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_kafkaconnect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kafkaconnect.types.s3_location
 
@@ -23,17 +21,4 @@ def serialize_json(value: CustomPluginLocation) -> dict:
     out["s3Location"] = capo_kafkaconnect.types.s3_location.serialize_json(
         value["s3_location"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CustomPluginLocation:
-    out: CustomPluginLocation = {}  # type: ignore[typeddict-item]
-    if data.get("s3Location") is not None:
-        import capo_kafkaconnect.types.s3_location
-
-        out["s3_location"] = capo_kafkaconnect.types.s3_location.deserialize_json(
-            data["s3Location"]
-        )
-    else:
-        raise DeserializationError("CustomPluginLocation.s3_location required")
     return out

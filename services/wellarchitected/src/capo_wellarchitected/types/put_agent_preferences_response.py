@@ -8,11 +8,6 @@ class PutAgentPreferencesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAgentPreferencesResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PutAgentPreferencesResponse:
     out: PutAgentPreferencesResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -27,17 +27,6 @@ def serialize_json(value: Environment) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Environment:
-    out: Environment = {}  # type: ignore[typeddict-item]
-    if data.get("Variables") is not None:
-        import capo_lambda.types.environment_variables
-
-        out["variables"] = capo_lambda.types.environment_variables.deserialize_json(
-            data["Variables"]
-        )
-    return out
-
-
 def redact_sensitive(value: Environment) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "variables" in value:

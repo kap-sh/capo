@@ -19,12 +19,3 @@ class GetComponentPolicyRequest(TypedDict, closed=True):
 def serialize_json(value: GetComponentPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetComponentPolicyRequest:
-    out: GetComponentPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("componentArn") is not None:
-        out["component_arn"] = data["componentArn"]
-    else:
-        out["component_arn"] = ""
-    return out

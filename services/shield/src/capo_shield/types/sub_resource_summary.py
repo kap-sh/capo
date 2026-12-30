@@ -27,35 +27,6 @@ class SubResourceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubResourceSummary) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_shield.types.sub_resource_type
-
-        out["Type"] = capo_shield.types.sub_resource_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "attack_vectors" in value:
-        import capo_shield.types.summarized_attack_vector_list
-
-        out["AttackVectors"] = (
-            capo_shield.types.summarized_attack_vector_list.serialize_aws_json_1_1(
-                value["attack_vectors"]
-            )
-        )
-    if "counters" in value:
-        import capo_shield.types.summarized_counter_list
-
-        out["Counters"] = (
-            capo_shield.types.summarized_counter_list.serialize_aws_json_1_1(
-                value["counters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SubResourceSummary:
     out: SubResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
@@ -86,31 +57,6 @@ def deserialize_aws_json_1_1(data: dict) -> SubResourceSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SubResourceSummary) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_shield.types.sub_resource_type
-
-        out["Type"] = capo_shield.types.sub_resource_type.serialize_cbor(value["type"])
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "attack_vectors" in value:
-        import capo_shield.types.summarized_attack_vector_list
-
-        out["AttackVectors"] = (
-            capo_shield.types.summarized_attack_vector_list.serialize_cbor(
-                value["attack_vectors"]
-            )
-        )
-    if "counters" in value:
-        import capo_shield.types.summarized_counter_list
-
-        out["Counters"] = capo_shield.types.summarized_counter_list.serialize_cbor(
-            value["counters"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SubResourceSummary:
     out: SubResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

@@ -31,27 +31,6 @@ class DescribeAccountCustomizationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAccountCustomizationResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "aws_account_id" in value:
-        out["AwsAccountId"] = value["aws_account_id"]
-    if "namespace" in value:
-        out["Namespace"] = value["namespace"]
-    if "account_customization" in value:
-        import capo_quicksight.types.account_customization
-
-        out["AccountCustomization"] = (
-            capo_quicksight.types.account_customization.serialize_json(
-                value["account_customization"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAccountCustomizationResponse:
     out: DescribeAccountCustomizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

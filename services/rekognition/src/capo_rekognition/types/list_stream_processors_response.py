@@ -19,21 +19,6 @@ class ListStreamProcessorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListStreamProcessorsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "stream_processors" in value:
-        import capo_rekognition.types.stream_processor_list
-
-        out["StreamProcessors"] = (
-            capo_rekognition.types.stream_processor_list.serialize_aws_json_1_1(
-                value["stream_processors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListStreamProcessorsResponse:
     out: ListStreamProcessorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

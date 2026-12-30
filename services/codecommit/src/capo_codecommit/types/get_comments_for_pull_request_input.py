@@ -42,22 +42,3 @@ def serialize_aws_json_1_1(value: GetCommentsForPullRequestInput) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCommentsForPullRequestInput:
-    out: GetCommentsForPullRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("pullRequestId") is not None:
-        out["pull_request_id"] = data["pullRequestId"]
-    else:
-        out["pull_request_id"] = ""
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    if data.get("beforeCommitId") is not None:
-        out["before_commit_id"] = data["beforeCommitId"]
-    if data.get("afterCommitId") is not None:
-        out["after_commit_id"] = data["afterCommitId"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

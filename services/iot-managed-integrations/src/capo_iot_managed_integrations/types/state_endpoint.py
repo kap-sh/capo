@@ -19,19 +19,6 @@ class StateEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StateEndpoint) -> dict:
-    out: dict = {}
-    out["endpointId"] = value["endpoint_id"]
-    import capo_iot_managed_integrations.types.state_capabilities
-
-    out["capabilities"] = (
-        capo_iot_managed_integrations.types.state_capabilities.serialize_json(
-            value["capabilities"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StateEndpoint:
     out: StateEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("endpointId") is not None:

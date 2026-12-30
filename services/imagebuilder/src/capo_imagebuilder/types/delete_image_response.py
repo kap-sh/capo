@@ -19,15 +19,6 @@ class DeleteImageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteImageResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "image_build_version_arn" in value:
-        out["imageBuildVersionArn"] = value["image_build_version_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteImageResponse:
     out: DeleteImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

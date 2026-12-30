@@ -23,24 +23,6 @@ class DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResult(
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "local_gateway_route_table_virtual_interface_group_associations" in value:
-        import capo_ec2.types.local_gateway_route_table_virtual_interface_group_association_set
-
-        capo_ec2.types.local_gateway_route_table_virtual_interface_group_association_set.serialize_ec2_query(
-            value["local_gateway_route_table_virtual_interface_group_associations"],
-            pairs,
-            f"{key_prefix}LocalGatewayRouteTableVirtualInterfaceGroupAssociationSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResult:

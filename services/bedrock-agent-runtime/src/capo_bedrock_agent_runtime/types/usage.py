@@ -11,15 +11,6 @@ class Usage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Usage) -> dict:
-    out: dict = {}
-    if "input_tokens" in value:
-        out["inputTokens"] = value["input_tokens"]
-    if "output_tokens" in value:
-        out["outputTokens"] = value["output_tokens"]
-    return out
-
-
 def deserialize_json(data: dict) -> Usage:
     out: Usage = {}  # type: ignore[typeddict-item]
     if data.get("inputTokens") is not None:

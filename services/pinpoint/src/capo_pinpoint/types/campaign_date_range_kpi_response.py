@@ -30,37 +30,6 @@ class CampaignDateRangeKpiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CampaignDateRangeKpiResponse) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "campaign_id" in value:
-        out["CampaignId"] = value["campaign_id"]
-    if "end_time" in value:
-        import capo_pinpoint.types.__timestamp_iso8601
-
-        out["EndTime"] = capo_pinpoint.types.__timestamp_iso8601.serialize_json(
-            value["end_time"]
-        )
-    if "kpi_name" in value:
-        out["KpiName"] = value["kpi_name"]
-    if "kpi_result" in value:
-        import capo_pinpoint.types.base_kpi_result
-
-        out["KpiResult"] = capo_pinpoint.types.base_kpi_result.serialize_json(
-            value["kpi_result"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "start_time" in value:
-        import capo_pinpoint.types.__timestamp_iso8601
-
-        out["StartTime"] = capo_pinpoint.types.__timestamp_iso8601.serialize_json(
-            value["start_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CampaignDateRangeKpiResponse:
     out: CampaignDateRangeKpiResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

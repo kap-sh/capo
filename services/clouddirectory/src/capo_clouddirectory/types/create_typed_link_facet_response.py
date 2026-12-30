@@ -8,11 +8,6 @@ class CreateTypedLinkFacetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTypedLinkFacetResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTypedLinkFacetResponse:
     out: CreateTypedLinkFacetResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -19,19 +19,6 @@ class ImageScanStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageScanStatus) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_ecr.types.scan_status
-
-        out["status"] = capo_ecr.types.scan_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImageScanStatus:
     out: ImageScanStatus = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

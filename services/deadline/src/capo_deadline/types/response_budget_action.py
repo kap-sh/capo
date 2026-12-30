@@ -20,25 +20,6 @@ class ResponseBudgetAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseBudgetAction) -> dict:
-    out: dict = {}
-    import capo_deadline.types.budget_action_type
-
-    out["type"] = capo_deadline.types.budget_action_type.serialize_json(value["type"])
-    out["thresholdPercentage"] = (
-        "NaN"
-        if value["threshold_percentage"] != value["threshold_percentage"]
-        else "Infinity"
-        if value["threshold_percentage"] == float("inf")
-        else "-Infinity"
-        if value["threshold_percentage"] == float("-inf")
-        else value["threshold_percentage"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResponseBudgetAction:
     out: ResponseBudgetAction = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

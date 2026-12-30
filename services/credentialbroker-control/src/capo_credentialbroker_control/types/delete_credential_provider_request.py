@@ -24,18 +24,3 @@ def serialize_json(value: DeleteCredentialProviderRequest) -> dict:
     ]
     out["credentialProviderIdentifier"] = value["credential_provider_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCredentialProviderRequest:
-    out: DeleteCredentialProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("credentialProviderPoolIdentifier") is not None:
-        out["credential_provider_pool_identifier"] = data[
-            "credentialProviderPoolIdentifier"
-        ]
-    else:
-        out["credential_provider_pool_identifier"] = ""
-    if data.get("credentialProviderIdentifier") is not None:
-        out["credential_provider_identifier"] = data["credentialProviderIdentifier"]
-    else:
-        out["credential_provider_identifier"] = ""
-    return out

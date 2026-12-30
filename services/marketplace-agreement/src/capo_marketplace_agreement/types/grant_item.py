@@ -19,14 +19,6 @@ class GrantItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GrantItem) -> dict:
-    out: dict = {}
-    if "dimension_key" in value:
-        out["dimensionKey"] = value["dimension_key"]
-    out["maxQuantity"] = value.get("max_quantity", 1)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GrantItem:
     out: GrantItem = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:
@@ -39,14 +31,6 @@ def deserialize_aws_json_1_0(data: dict) -> GrantItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GrantItem) -> dict:
-    out: dict = {}
-    if "dimension_key" in value:
-        out["dimensionKey"] = value["dimension_key"]
-    out["maxQuantity"] = value.get("max_quantity", 1)
-    return out
-
-
 def deserialize_cbor(data: dict) -> GrantItem:
     out: GrantItem = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:

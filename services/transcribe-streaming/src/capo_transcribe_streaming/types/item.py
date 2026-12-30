@@ -33,52 +33,6 @@ class Item(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Item) -> dict:
-    out: dict = {}
-    out["StartTime"] = (
-        "NaN"
-        if value.get("start_time", 0) != value.get("start_time", 0)
-        else "Infinity"
-        if value.get("start_time", 0) == float("inf")
-        else "-Infinity"
-        if value.get("start_time", 0) == float("-inf")
-        else value.get("start_time", 0)
-    )
-    out["EndTime"] = (
-        "NaN"
-        if value.get("end_time", 0) != value.get("end_time", 0)
-        else "Infinity"
-        if value.get("end_time", 0) == float("inf")
-        else "-Infinity"
-        if value.get("end_time", 0) == float("-inf")
-        else value.get("end_time", 0)
-    )
-    if "type" in value:
-        import capo_transcribe_streaming.types.item_type
-
-        out["Type"] = capo_transcribe_streaming.types.item_type.serialize_json(
-            value["type"]
-        )
-    if "content" in value:
-        out["Content"] = value["content"]
-    out["VocabularyFilterMatch"] = value.get("vocabulary_filter_match", False)
-    if "speaker" in value:
-        out["Speaker"] = value["speaker"]
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    if "stable" in value:
-        out["Stable"] = value["stable"]
-    return out
-
-
 def deserialize_json(data: dict) -> Item:
     out: Item = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:

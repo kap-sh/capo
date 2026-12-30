@@ -21,20 +21,6 @@ class ImportAssetsFromS3ResponseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportAssetsFromS3ResponseDetails) -> dict:
-    out: dict = {}
-    import capo_dataexchange.types.list_of_asset_source_entry
-
-    out["AssetSources"] = (
-        capo_dataexchange.types.list_of_asset_source_entry.serialize_json(
-            value["asset_sources"]
-        )
-    )
-    out["DataSetId"] = value["data_set_id"]
-    out["RevisionId"] = value["revision_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImportAssetsFromS3ResponseDetails:
     out: ImportAssetsFromS3ResponseDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssetSources") is not None:

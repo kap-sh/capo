@@ -77,43 +77,6 @@ def serialize_json(value: UpdateFleetRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateFleetRequest:
-    out: UpdateFleetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("fleetId") is not None:
-        out["fleet_id"] = data["fleetId"]
-    else:
-        out["fleet_id"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("minWorkerCount") is not None:
-        out["min_worker_count"] = data["minWorkerCount"]
-    if data.get("maxWorkerCount") is not None:
-        out["max_worker_count"] = data["maxWorkerCount"]
-    if data.get("configuration") is not None:
-        import capo_deadline.types.fleet_configuration
-
-        out["configuration"] = capo_deadline.types.fleet_configuration.deserialize_json(
-            data["configuration"]
-        )
-    if data.get("hostConfiguration") is not None:
-        import capo_deadline.types.host_configuration
-
-        out["host_configuration"] = (
-            capo_deadline.types.host_configuration.deserialize_json(
-                data["hostConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateFleetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

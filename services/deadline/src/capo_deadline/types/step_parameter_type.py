@@ -12,9 +12,5 @@ StepParameterType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepParameterType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> StepParameterType:
     return cast(StepParameterType, data)

@@ -16,12 +16,6 @@ class InvalidPolicyException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidPolicyException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidPolicyException_:
     out: InvalidPolicyException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

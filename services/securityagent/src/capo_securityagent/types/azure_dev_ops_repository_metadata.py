@@ -28,24 +28,6 @@ class AzureDevOpsRepositoryMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureDevOpsRepositoryMetadata) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["providerResourceId"] = value["provider_resource_id"]
-    out["organization"] = value["organization"]
-    if "project" in value:
-        out["project"] = value["project"]
-    if "project_id" in value:
-        out["projectId"] = value["project_id"]
-    if "access_type" in value:
-        import capo_securityagent.types.access_type
-
-        out["accessType"] = capo_securityagent.types.access_type.serialize_json(
-            value["access_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AzureDevOpsRepositoryMetadata:
     out: AzureDevOpsRepositoryMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.pagination_token
@@ -21,19 +21,6 @@ class ListResourceRecordSetChangesResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListResourceRecordSetChangesResponse, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.resource_record_set_changes
-
-    capo_route_53.types.resource_record_set_changes.serialize_xml(
-        value["resource_record_set_changes"], el, "ResourceRecordSetChanges"
-    )
-    if "next_token" in value:
-        SubElement(el, "NextToken").text = str(value["next_token"])
-
-
 def deserialize_xml(el: Element) -> ListResourceRecordSetChangesResponse:
     out: ListResourceRecordSetChangesResponse = {}  # type: ignore[typeddict-item]
     child_resource_record_set_changes = el.find("ResourceRecordSetChanges")

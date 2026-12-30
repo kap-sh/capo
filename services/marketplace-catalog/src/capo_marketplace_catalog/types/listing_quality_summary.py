@@ -19,18 +19,6 @@ class ListingQualitySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingQualitySummary) -> dict:
-    out: dict = {}
-    import capo_marketplace_catalog.types.listing_quality_tier
-
-    out["Tier"] = capo_marketplace_catalog.types.listing_quality_tier.serialize_json(
-        value["tier"]
-    )
-    if "entity_revision" in value:
-        out["EntityRevision"] = value["entity_revision"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListingQualitySummary:
     out: ListingQualitySummary = {}  # type: ignore[typeddict-item]
     if data.get("Tier") is not None:

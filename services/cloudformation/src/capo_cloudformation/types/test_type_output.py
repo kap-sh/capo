@@ -16,14 +16,6 @@ class TestTypeOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TestTypeOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "type_version_arn" in value:
-        pairs.append((f"{key_prefix}TypeVersionArn", str(value["type_version_arn"])))
-
-
 def deserialize_query(el: Element) -> TestTypeOutput:
     out: TestTypeOutput = {}  # type: ignore[typeddict-item]
     child_type_version_arn = el.find("TypeVersionArn")

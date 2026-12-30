@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.change_set_name_or_id
     import capo_cloudformation.types.event_filter
@@ -48,27 +46,3 @@ def serialize_query(
         )
     if "next_token" in value:
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
-def deserialize_query(el: Element) -> DescribeEventsInput:
-    out: DescribeEventsInput = {}  # type: ignore[typeddict-item]
-    child_stack_name = el.find("StackName")
-    if child_stack_name is not None:
-        out["stack_name"] = str(child_stack_name.text or "")
-    child_change_set_name = el.find("ChangeSetName")
-    if child_change_set_name is not None:
-        out["change_set_name"] = str(child_change_set_name.text or "")
-    child_operation_id = el.find("OperationId")
-    if child_operation_id is not None:
-        out["operation_id"] = str(child_operation_id.text or "")
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_cloudformation.types.event_filter
-
-        out["filters"] = capo_cloudformation.types.event_filter.deserialize_query(
-            child_filters
-        )
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    return out

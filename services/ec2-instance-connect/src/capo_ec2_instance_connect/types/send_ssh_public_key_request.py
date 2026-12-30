@@ -33,22 +33,3 @@ def serialize_aws_json_1_1(value: SendSSHPublicKeyRequest) -> dict:
     if "availability_zone" in value:
         out["AvailabilityZone"] = value["availability_zone"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SendSSHPublicKeyRequest:
-    out: SendSSHPublicKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("InstanceOSUser") is not None:
-        out["instance_os_user"] = data["InstanceOSUser"]
-    else:
-        out["instance_os_user"] = ""
-    if data.get("SSHPublicKey") is not None:
-        out["ssh_public_key"] = data["SSHPublicKey"]
-    else:
-        out["ssh_public_key"] = ""
-    if data.get("AvailabilityZone") is not None:
-        out["availability_zone"] = data["AvailabilityZone"]
-    return out

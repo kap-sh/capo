@@ -60,61 +60,6 @@ class GetInvestigationGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInvestigationGroupResponse) -> dict:
-    out: dict = {}
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "created_at" in value:
-        out["createdAt"] = value["created_at"]
-    if "last_modified_by" in value:
-        out["lastModifiedBy"] = value["last_modified_by"]
-    if "last_modified_at" in value:
-        out["lastModifiedAt"] = value["last_modified_at"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "encryption_configuration" in value:
-        import capo_aiops.types.encryption_configuration
-
-        out["encryptionConfiguration"] = (
-            capo_aiops.types.encryption_configuration.serialize_json(
-                value["encryption_configuration"]
-            )
-        )
-    if "retention_in_days" in value:
-        out["retentionInDays"] = value["retention_in_days"]
-    if "chatbot_notification_channel" in value:
-        import capo_aiops.types.chatbot_notification_channel
-
-        out["chatbotNotificationChannel"] = (
-            capo_aiops.types.chatbot_notification_channel.serialize_json(
-                value["chatbot_notification_channel"]
-            )
-        )
-    if "tag_key_boundaries" in value:
-        import capo_aiops.types.tag_key_boundaries
-
-        out["tagKeyBoundaries"] = capo_aiops.types.tag_key_boundaries.serialize_json(
-            value["tag_key_boundaries"]
-        )
-    if "is_cloud_trail_event_history_enabled" in value:
-        out["isCloudTrailEventHistoryEnabled"] = value[
-            "is_cloud_trail_event_history_enabled"
-        ]
-    if "cross_account_configurations" in value:
-        import capo_aiops.types.cross_account_configurations
-
-        out["crossAccountConfigurations"] = (
-            capo_aiops.types.cross_account_configurations.serialize_json(
-                value["cross_account_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetInvestigationGroupResponse:
     out: GetInvestigationGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("createdBy") is not None:

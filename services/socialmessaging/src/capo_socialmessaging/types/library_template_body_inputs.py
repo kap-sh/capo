@@ -49,18 +49,3 @@ def serialize_json(value: LibraryTemplateBodyInputs) -> dict:
     if "code_expiration_minutes" in value:
         out["codeExpirationMinutes"] = value["code_expiration_minutes"]
     return out
-
-
-def deserialize_json(data: dict) -> LibraryTemplateBodyInputs:
-    out: LibraryTemplateBodyInputs = {}  # type: ignore[typeddict-item]
-    if data.get("addContactNumber") is not None:
-        out["add_contact_number"] = data["addContactNumber"]
-    if data.get("addLearnMoreLink") is not None:
-        out["add_learn_more_link"] = data["addLearnMoreLink"]
-    if data.get("addSecurityRecommendation") is not None:
-        out["add_security_recommendation"] = data["addSecurityRecommendation"]
-    if data.get("addTrackPackageLink") is not None:
-        out["add_track_package_link"] = data["addTrackPackageLink"]
-    if data.get("codeExpirationMinutes") is not None:
-        out["code_expiration_minutes"] = data["codeExpirationMinutes"]
-    return out

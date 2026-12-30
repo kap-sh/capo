@@ -20,15 +20,6 @@ class PutPolicyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutPolicyOutput) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["token"] = value["token"]
-    if "policy" in value:
-        out["policy"] = value["policy"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutPolicyOutput:
     out: PutPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

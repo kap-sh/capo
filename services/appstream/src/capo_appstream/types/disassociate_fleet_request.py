@@ -25,15 +25,6 @@ def serialize_aws_json_1_1(value: DisassociateFleetRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DisassociateFleetRequest:
-    out: DisassociateFleetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FleetName") is not None:
-        out["fleet_name"] = data["FleetName"]
-    if data.get("StackName") is not None:
-        out["stack_name"] = data["StackName"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DisassociateFleetRequest) -> dict:
     out: dict = {}
@@ -41,13 +32,4 @@ def serialize_cbor(value: DisassociateFleetRequest) -> dict:
         out["FleetName"] = value["fleet_name"]
     if "stack_name" in value:
         out["StackName"] = value["stack_name"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DisassociateFleetRequest:
-    out: DisassociateFleetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FleetName") is not None:
-        out["fleet_name"] = data["FleetName"]
-    if data.get("StackName") is not None:
-        out["stack_name"] = data["StackName"]
     return out

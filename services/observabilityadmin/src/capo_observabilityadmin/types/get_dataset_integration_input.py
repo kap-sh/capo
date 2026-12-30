@@ -18,12 +18,3 @@ def serialize_json(value: GetDatasetIntegrationInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     return out
-
-
-def deserialize_json(data: dict) -> GetDatasetIntegrationInput:
-    out: GetDatasetIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    return out

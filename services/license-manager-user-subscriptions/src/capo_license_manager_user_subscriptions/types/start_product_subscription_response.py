@@ -16,18 +16,6 @@ class StartProductSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartProductSubscriptionResponse) -> dict:
-    out: dict = {}
-    import capo_license_manager_user_subscriptions.types.product_user_summary
-
-    out["ProductUserSummary"] = (
-        capo_license_manager_user_subscriptions.types.product_user_summary.serialize_json(
-            value["product_user_summary"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StartProductSubscriptionResponse:
     out: StartProductSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProductUserSummary") is not None:

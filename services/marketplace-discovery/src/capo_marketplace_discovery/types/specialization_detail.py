@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_marketplace_discovery.errors import DeserializationError, SerializationError
+from capo_marketplace_discovery.errors import DeserializationError
 from capo_marketplace_discovery.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ SpecializationDetail: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpecializationDetail) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"SpecializationDetail: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "specialization" in value:
-        import capo_marketplace_discovery.types.specialization
-
-        return {
-            "specialization": capo_marketplace_discovery.types.specialization.serialize_json(
-                value["specialization"]
-            )
-        }
-    elif "specializationCategory" in value:
-        import capo_marketplace_discovery.types.specialization_category
-
-        return {
-            "specializationCategory": capo_marketplace_discovery.types.specialization_category.serialize_json(
-                value["specializationCategory"]
-            )
-        }
-    else:
-        raise SerializationError("SpecializationDetail: no variant present")
-
-
 def deserialize_json(data: dict) -> SpecializationDetail:
     if data.get("specialization") is not None:
         import capo_marketplace_discovery.types.specialization

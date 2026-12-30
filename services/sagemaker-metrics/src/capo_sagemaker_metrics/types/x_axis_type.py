@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sagemakermetrics#XAxisType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 XAxisType: TypeAlias = Literal[
     "IterationNumber",
@@ -11,7 +11,3 @@ XAxisType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: XAxisType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> XAxisType:
-    return cast(XAxisType, data)

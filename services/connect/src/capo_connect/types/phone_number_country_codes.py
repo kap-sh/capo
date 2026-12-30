@@ -18,14 +18,3 @@ def serialize_json(value: PhoneNumberCountryCodes) -> list:
     for item in value:
         out.append(capo_connect.types.phone_number_country_code.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> PhoneNumberCountryCodes:
-    import capo_connect.types.phone_number_country_code
-
-    out: PhoneNumberCountryCodes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.phone_number_country_code.deserialize_json(item))
-    return out

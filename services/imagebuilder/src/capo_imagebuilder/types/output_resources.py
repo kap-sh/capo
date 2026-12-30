@@ -17,21 +17,6 @@ class OutputResources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputResources) -> dict:
-    out: dict = {}
-    if "amis" in value:
-        import capo_imagebuilder.types.ami_list
-
-        out["amis"] = capo_imagebuilder.types.ami_list.serialize_json(value["amis"])
-    if "containers" in value:
-        import capo_imagebuilder.types.container_list
-
-        out["containers"] = capo_imagebuilder.types.container_list.serialize_json(
-            value["containers"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OutputResources:
     out: OutputResources = {}  # type: ignore[typeddict-item]
     if data.get("amis") is not None:

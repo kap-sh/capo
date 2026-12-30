@@ -20,25 +20,6 @@ class ReviewInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReviewInformation) -> dict:
-    out: dict = {}
-    if "reviewed_time" in value:
-        import capo_ssm.types.date_time
-
-        out["ReviewedTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["reviewed_time"]
-        )
-    if "status" in value:
-        import capo_ssm.types.review_status
-
-        out["Status"] = capo_ssm.types.review_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "reviewer" in value:
-        out["Reviewer"] = value["reviewer"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReviewInformation:
     out: ReviewInformation = {}  # type: ignore[typeddict-item]
     if data.get("ReviewedTime") is not None:

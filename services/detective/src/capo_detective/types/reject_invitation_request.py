@@ -18,12 +18,3 @@ def serialize_json(value: RejectInvitationRequest) -> dict:
     out: dict = {}
     out["GraphArn"] = value["graph_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> RejectInvitationRequest:
-    out: RejectInvitationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GraphArn") is not None:
-        out["graph_arn"] = data["GraphArn"]
-    else:
-        out["graph_arn"] = ""
-    return out

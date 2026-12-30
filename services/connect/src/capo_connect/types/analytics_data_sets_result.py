@@ -17,15 +17,6 @@ class AnalyticsDataSetsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsDataSetsResult) -> dict:
-    out: dict = {}
-    if "data_set_id" in value:
-        out["DataSetId"] = value["data_set_id"]
-    if "data_set_name" in value:
-        out["DataSetName"] = value["data_set_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> AnalyticsDataSetsResult:
     out: AnalyticsDataSetsResult = {}  # type: ignore[typeddict-item]
     if data.get("DataSetId") is not None:

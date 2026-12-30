@@ -26,20 +26,3 @@ def serialize_json(value: UntagResourceInput) -> dict:
         value["tag_key_list"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UntagResourceInput:
-    out: UntagResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("TagKeyList") is not None:
-        import capo_kinesis_video.types.tag_key_list
-
-        out["tag_key_list"] = capo_kinesis_video.types.tag_key_list.deserialize_json(
-            data["TagKeyList"]
-        )
-    else:
-        out["tag_key_list"] = []
-    return out

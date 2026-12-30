@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: UpdateDatasetRequest) -> dict:
     out["datasetArn"] = value["dataset_arn"]
     out["schemaArn"] = value["schema_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateDatasetRequest:
-    out: UpdateDatasetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datasetArn") is not None:
-        out["dataset_arn"] = data["datasetArn"]
-    else:
-        out["dataset_arn"] = ""
-    if data.get("schemaArn") is not None:
-        out["schema_arn"] = data["schemaArn"]
-    else:
-        out["schema_arn"] = ""
-    return out

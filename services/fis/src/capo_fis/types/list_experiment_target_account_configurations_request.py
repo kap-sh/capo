@@ -20,14 +20,3 @@ class ListExperimentTargetAccountConfigurationsRequest(TypedDict, closed=True):
 def serialize_json(value: ListExperimentTargetAccountConfigurationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListExperimentTargetAccountConfigurationsRequest:
-    out: ListExperimentTargetAccountConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("experimentId") is not None:
-        out["experiment_id"] = data["experimentId"]
-    else:
-        out["experiment_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

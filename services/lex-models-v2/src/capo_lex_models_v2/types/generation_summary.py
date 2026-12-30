@@ -24,33 +24,6 @@ class GenerationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationSummary) -> dict:
-    out: dict = {}
-    if "generation_id" in value:
-        out["generationId"] = value["generation_id"]
-    if "generation_status" in value:
-        import capo_lex_models_v2.types.generation_status
-
-        out["generationStatus"] = (
-            capo_lex_models_v2.types.generation_status.serialize_json(
-                value["generation_status"]
-            )
-        )
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastUpdatedDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["last_updated_date_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GenerationSummary:
     out: GenerationSummary = {}  # type: ignore[typeddict-item]
     if data.get("generationId") is not None:

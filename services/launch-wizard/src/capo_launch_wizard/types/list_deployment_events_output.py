@@ -19,21 +19,6 @@ class ListDeploymentEventsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDeploymentEventsOutput) -> dict:
-    out: dict = {}
-    if "deployment_events" in value:
-        import capo_launch_wizard.types.deployment_event_data_summary_list
-
-        out["deploymentEvents"] = (
-            capo_launch_wizard.types.deployment_event_data_summary_list.serialize_json(
-                value["deployment_events"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDeploymentEventsOutput:
     out: ListDeploymentEventsOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentEvents") is not None:

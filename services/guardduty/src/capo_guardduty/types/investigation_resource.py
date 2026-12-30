@@ -26,29 +26,6 @@ class InvestigationResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationResource) -> dict:
-    out: dict = {}
-    if "uid" in value:
-        out["uid"] = value["uid"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "resource_type" in value:
-        import capo_guardduty.types.investigation_resource_type
-
-        out["resourceType"] = (
-            capo_guardduty.types.investigation_resource_type.serialize_json(
-                value["resource_type"]
-            )
-        )
-    if "data" in value:
-        import capo_guardduty.types.investigation_resource_data
-
-        out["data"] = capo_guardduty.types.investigation_resource_data.serialize_json(
-            value["data"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationResource:
     out: InvestigationResource = {}  # type: ignore[typeddict-item]
     if data.get("uid") is not None:

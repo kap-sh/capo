@@ -27,24 +27,6 @@ class StorageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageConfiguration) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "s3" in value:
-        import capo_ivs_realtime.types.s3_storage_configuration
-
-        out["s3"] = capo_ivs_realtime.types.s3_storage_configuration.serialize_json(
-            value["s3"]
-        )
-    if "tags" in value:
-        import capo_ivs_realtime.types.tags
-
-        out["tags"] = capo_ivs_realtime.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> StorageConfiguration:
     out: StorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

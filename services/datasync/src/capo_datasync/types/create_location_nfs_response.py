@@ -14,13 +14,6 @@ class CreateLocationNfsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLocationNfsResponse) -> dict:
-    out: dict = {}
-    if "location_arn" in value:
-        out["LocationArn"] = value["location_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateLocationNfsResponse:
     out: CreateLocationNfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateLocationNfsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLocationNfsResponse) -> dict:
-    out: dict = {}
-    if "location_arn" in value:
-        out["LocationArn"] = value["location_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateLocationNfsResponse:
     out: CreateLocationNfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:

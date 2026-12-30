@@ -36,41 +36,6 @@ class DescribeAutomationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAutomationJobResponse) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["CreatedAt"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "started_at" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["StartedAt"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["started_at"]
-        )
-    if "ended_at" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["EndedAt"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["ended_at"]
-        )
-    import capo_quicksight.types.automation_job_status
-
-    out["JobStatus"] = capo_quicksight.types.automation_job_status.serialize_json(
-        value["job_status"]
-    )
-    if "input_payload" in value:
-        out["InputPayload"] = value["input_payload"]
-    if "output_payload" in value:
-        out["OutputPayload"] = value["output_payload"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAutomationJobResponse:
     out: DescribeAutomationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

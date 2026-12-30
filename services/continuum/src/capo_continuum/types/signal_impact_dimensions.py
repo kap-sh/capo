@@ -26,35 +26,6 @@ class SignalImpactDimensions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignalImpactDimensions) -> dict:
-    out: dict = {}
-    if "attacker_gains" in value:
-        import capo_continuum.types.signal_attacker_gains_dimension
-
-        out["attackerGains"] = (
-            capo_continuum.types.signal_attacker_gains_dimension.serialize_json(
-                value["attacker_gains"]
-            )
-        )
-    if "blast_radius" in value:
-        import capo_continuum.types.signal_blast_radius_dimension
-
-        out["blastRadius"] = (
-            capo_continuum.types.signal_blast_radius_dimension.serialize_json(
-                value["blast_radius"]
-            )
-        )
-    if "target_value" in value:
-        import capo_continuum.types.signal_target_value_dimension
-
-        out["targetValue"] = (
-            capo_continuum.types.signal_target_value_dimension.serialize_json(
-                value["target_value"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SignalImpactDimensions:
     out: SignalImpactDimensions = {}  # type: ignore[typeddict-item]
     if data.get("attackerGains") is not None:

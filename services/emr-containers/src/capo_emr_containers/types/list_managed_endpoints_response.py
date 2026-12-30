@@ -17,19 +17,6 @@ class ListManagedEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListManagedEndpointsResponse) -> dict:
-    out: dict = {}
-    if "endpoints" in value:
-        import capo_emr_containers.types.endpoints
-
-        out["endpoints"] = capo_emr_containers.types.endpoints.serialize_json(
-            value["endpoints"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListManagedEndpointsResponse:
     out: ListManagedEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("endpoints") is not None:

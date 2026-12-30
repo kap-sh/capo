@@ -20,18 +20,3 @@ def serialize_json(value: MemoryRecordsDeleteInputList) -> list:
             capo_bedrock_agentcore.types.memory_record_delete_input.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> MemoryRecordsDeleteInputList:
-    import capo_bedrock_agentcore.types.memory_record_delete_input
-
-    out: MemoryRecordsDeleteInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agentcore.types.memory_record_delete_input.deserialize_json(
-                item
-            )
-        )
-    return out

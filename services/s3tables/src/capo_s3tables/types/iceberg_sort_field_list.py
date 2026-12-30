@@ -18,14 +18,3 @@ def serialize_json(value: IcebergSortFieldList) -> list:
     for item in value:
         out.append(capo_s3tables.types.iceberg_sort_field.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> IcebergSortFieldList:
-    import capo_s3tables.types.iceberg_sort_field
-
-    out: IcebergSortFieldList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_s3tables.types.iceberg_sort_field.deserialize_json(item))
-    return out

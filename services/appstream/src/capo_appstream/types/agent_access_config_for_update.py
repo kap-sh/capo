@@ -91,51 +91,6 @@ def serialize_aws_json_1_1(value: AgentAccessConfigForUpdate) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AgentAccessConfigForUpdate:
-    out: AgentAccessConfigForUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Settings") is not None:
-        import capo_appstream.types.agent_access_setting_list
-
-        out["settings"] = (
-            capo_appstream.types.agent_access_setting_list.deserialize_aws_json_1_1(
-                data["Settings"]
-            )
-        )
-    if data.get("S3BucketArn") is not None:
-        out["s3_bucket_arn"] = data["S3BucketArn"]
-    if data.get("ScreenshotsUploadEnabled") is not None:
-        out["screenshots_upload_enabled"] = data["ScreenshotsUploadEnabled"]
-    if data.get("ReplaySessionEnabled") is not None:
-        out["replay_session_enabled"] = data["ReplaySessionEnabled"]
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    if data.get("ScreenResolution") is not None:
-        import capo_appstream.types.screen_resolution
-
-        out["screen_resolution"] = (
-            capo_appstream.types.screen_resolution.deserialize_aws_json_1_1(
-                data["ScreenResolution"]
-            )
-        )
-    if data.get("ScreenImageFormat") is not None:
-        import capo_appstream.types.screen_image_format
-
-        out["screen_image_format"] = (
-            capo_appstream.types.screen_image_format.deserialize_aws_json_1_1(
-                data["ScreenImageFormat"]
-            )
-        )
-    if data.get("UserControlMode") is not None:
-        import capo_appstream.types.user_control_mode
-
-        out["user_control_mode"] = (
-            capo_appstream.types.user_control_mode.deserialize_aws_json_1_1(
-                data["UserControlMode"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AgentAccessConfigForUpdate) -> dict:
     out: dict = {}
@@ -172,50 +127,5 @@ def serialize_cbor(value: AgentAccessConfigForUpdate) -> dict:
 
         out["UserControlMode"] = capo_appstream.types.user_control_mode.serialize_cbor(
             value["user_control_mode"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> AgentAccessConfigForUpdate:
-    out: AgentAccessConfigForUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Settings") is not None:
-        import capo_appstream.types.agent_access_setting_list
-
-        out["settings"] = (
-            capo_appstream.types.agent_access_setting_list.deserialize_cbor(
-                data["Settings"]
-            )
-        )
-    if data.get("S3BucketArn") is not None:
-        out["s3_bucket_arn"] = data["S3BucketArn"]
-    if data.get("ScreenshotsUploadEnabled") is not None:
-        out["screenshots_upload_enabled"] = data["ScreenshotsUploadEnabled"]
-    if data.get("ReplaySessionEnabled") is not None:
-        out["replay_session_enabled"] = data["ReplaySessionEnabled"]
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    if data.get("ScreenResolution") is not None:
-        import capo_appstream.types.screen_resolution
-
-        out["screen_resolution"] = (
-            capo_appstream.types.screen_resolution.deserialize_cbor(
-                data["ScreenResolution"]
-            )
-        )
-    if data.get("ScreenImageFormat") is not None:
-        import capo_appstream.types.screen_image_format
-
-        out["screen_image_format"] = (
-            capo_appstream.types.screen_image_format.deserialize_cbor(
-                data["ScreenImageFormat"]
-            )
-        )
-    if data.get("UserControlMode") is not None:
-        import capo_appstream.types.user_control_mode
-
-        out["user_control_mode"] = (
-            capo_appstream.types.user_control_mode.deserialize_cbor(
-                data["UserControlMode"]
-            )
         )
     return out

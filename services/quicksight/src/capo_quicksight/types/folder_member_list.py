@@ -11,15 +11,6 @@ FolderMemberList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FolderMemberList) -> list:
-    import capo_quicksight.types.member_id_arn_pair
-
-    out: list = []
-    for item in value:
-        out.append(capo_quicksight.types.member_id_arn_pair.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FolderMemberList:
     import capo_quicksight.types.member_id_arn_pair
 

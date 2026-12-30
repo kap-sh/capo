@@ -25,25 +25,6 @@ class DisassociateCustomDomainResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisassociateCustomDomainResponse) -> dict:
-    out: dict = {}
-    out["DNSTarget"] = value["dns_target"]
-    out["ServiceArn"] = value["service_arn"]
-    import capo_apprunner.types.custom_domain
-
-    out["CustomDomain"] = capo_apprunner.types.custom_domain.serialize_aws_json_1_0(
-        value["custom_domain"]
-    )
-    import capo_apprunner.types.vpc_dns_target_list
-
-    out["VpcDNSTargets"] = (
-        capo_apprunner.types.vpc_dns_target_list.serialize_aws_json_1_0(
-            value["vpc_dns_targets"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DisassociateCustomDomainResponse:
     out: DisassociateCustomDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("DNSTarget") is not None:

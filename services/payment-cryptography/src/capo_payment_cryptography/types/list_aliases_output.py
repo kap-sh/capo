@@ -17,18 +17,6 @@ class ListAliasesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAliasesOutput) -> dict:
-    out: dict = {}
-    import capo_payment_cryptography.types.aliases
-
-    out["Aliases"] = capo_payment_cryptography.types.aliases.serialize_aws_json_1_0(
-        value["aliases"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAliasesOutput:
     out: ListAliasesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Aliases") is not None:

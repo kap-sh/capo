@@ -30,16 +30,3 @@ def serialize_json(value: UpdateBrandProfileInput) -> dict:
     if "deletion_protection_enabled" in value:
         out["deletionProtectionEnabled"] = value["deletion_protection_enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateBrandProfileInput:
-    out: UpdateBrandProfileInput = {}  # type: ignore[typeddict-item]
-    if data.get("brandProfileId") is not None:
-        out["brand_profile_id"] = data["brandProfileId"]
-    else:
-        out["brand_profile_id"] = ""
-    if data.get("brandProfileName") is not None:
-        out["brand_profile_name"] = data["brandProfileName"]
-    if data.get("deletionProtectionEnabled") is not None:
-        out["deletion_protection_enabled"] = data["deletionProtectionEnabled"]
-    return out

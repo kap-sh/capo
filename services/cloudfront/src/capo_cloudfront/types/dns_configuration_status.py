@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 DnsConfigurationStatus: TypeAlias = Literal[
     "valid-configuration",
@@ -12,16 +12,8 @@ DnsConfigurationStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: DnsConfigurationStatus) -> str:
-    return value
-
-
 def from_xml_text(text: str) -> DnsConfigurationStatus:
     return cast(DnsConfigurationStatus, text)
-
-
-def serialize_xml(value: DnsConfigurationStatus, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
 
 
 def deserialize_xml(el: Element) -> DnsConfigurationStatus:

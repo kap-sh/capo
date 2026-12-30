@@ -25,31 +25,3 @@ class DescribeInstanceStorageConfigRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeInstanceStorageConfigRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeInstanceStorageConfigRequest:
-    out: DescribeInstanceStorageConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("AssociationId") is not None:
-        out["association_id"] = data["AssociationId"]
-    else:
-        out["association_id"] = ""
-    if data.get("ResourceType") is not None:
-        import capo_connect.types.instance_storage_resource_type
-
-        out["resource_type"] = (
-            capo_connect.types.instance_storage_resource_type.deserialize_json(
-                data["ResourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_connect.types.instance_storage_resource_type.InstanceStorageResourceType",
-            "",
-        )
-    return out

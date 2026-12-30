@@ -20,14 +20,6 @@ class AdditionalResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdditionalResource) -> dict:
-    out: dict = {}
-    out["Type"] = value["type"]
-    out["Text"] = value["text"]
-    out["Url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> AdditionalResource:
     out: AdditionalResource = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

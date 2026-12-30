@@ -11,15 +11,6 @@ class ContentDeltaEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentDeltaEvent) -> dict:
-    out: dict = {}
-    if "stdout" in value:
-        out["stdout"] = value["stdout"]
-    if "stderr" in value:
-        out["stderr"] = value["stderr"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContentDeltaEvent:
     out: ContentDeltaEvent = {}  # type: ignore[typeddict-item]
     if data.get("stdout") is not None:

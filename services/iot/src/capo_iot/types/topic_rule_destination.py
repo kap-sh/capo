@@ -45,55 +45,6 @@ class TopicRuleDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicRuleDestination) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        import capo_iot.types.topic_rule_destination_status
-
-        out["status"] = capo_iot.types.topic_rule_destination_status.serialize_json(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_iot.types.created_at_date
-
-        out["createdAt"] = capo_iot.types.created_at_date.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_iot.types.last_updated_at_date
-
-        out["lastUpdatedAt"] = capo_iot.types.last_updated_at_date.serialize_json(
-            value["last_updated_at"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "http_url_properties" in value:
-        import capo_iot.types.http_url_destination_properties
-
-        out["httpUrlProperties"] = (
-            capo_iot.types.http_url_destination_properties.serialize_json(
-                value["http_url_properties"]
-            )
-        )
-    if "vpc_properties" in value:
-        import capo_iot.types.vpc_destination_properties
-
-        out["vpcProperties"] = capo_iot.types.vpc_destination_properties.serialize_json(
-            value["vpc_properties"]
-        )
-    if "influx_db_properties" in value:
-        import capo_iot.types.influx_db_destination_properties
-
-        out["influxDBProperties"] = (
-            capo_iot.types.influx_db_destination_properties.serialize_json(
-                value["influx_db_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TopicRuleDestination:
     out: TopicRuleDestination = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

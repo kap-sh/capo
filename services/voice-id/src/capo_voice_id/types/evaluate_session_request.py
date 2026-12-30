@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: EvaluateSessionRequest) -> dict:
     out["DomainId"] = value["domain_id"]
     out["SessionNameOrId"] = value["session_name_or_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> EvaluateSessionRequest:
-    out: EvaluateSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainId") is not None:
-        out["domain_id"] = data["DomainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("SessionNameOrId") is not None:
-        out["session_name_or_id"] = data["SessionNameOrId"]
-    else:
-        out["session_name_or_id"] = ""
-    return out

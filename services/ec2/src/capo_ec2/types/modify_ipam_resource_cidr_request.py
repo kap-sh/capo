@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.ipam_scope_id
@@ -57,31 +55,3 @@ def serialize_ec2_query(
         pairs.append(
             (f"{key_prefix}Monitored", "true" if value["monitored"] else "false")
         )
-
-
-def deserialize_ec2_query(el: Element) -> ModifyIpamResourceCidrRequest:
-    out: ModifyIpamResourceCidrRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_resource_id = el.find("ResourceId")
-    if child_resource_id is not None:
-        out["resource_id"] = str(child_resource_id.text or "")
-    child_resource_cidr = el.find("ResourceCidr")
-    if child_resource_cidr is not None:
-        out["resource_cidr"] = str(child_resource_cidr.text or "")
-    child_resource_region = el.find("ResourceRegion")
-    if child_resource_region is not None:
-        out["resource_region"] = str(child_resource_region.text or "")
-    child_current_ipam_scope_id = el.find("CurrentIpamScopeId")
-    if child_current_ipam_scope_id is not None:
-        out["current_ipam_scope_id"] = str(child_current_ipam_scope_id.text or "")
-    child_destination_ipam_scope_id = el.find("DestinationIpamScopeId")
-    if child_destination_ipam_scope_id is not None:
-        out["destination_ipam_scope_id"] = str(
-            child_destination_ipam_scope_id.text or ""
-        )
-    child_monitored = el.find("Monitored")
-    if child_monitored is not None:
-        out["monitored"] = (child_monitored.text or "").lower() == "true"
-    return out

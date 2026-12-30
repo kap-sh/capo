@@ -27,16 +27,3 @@ def serialize_json(value: S3LogDelivery) -> dict:
     if "prefix" in value:
         out["prefix"] = value["prefix"]
     return out
-
-
-def deserialize_json(data: dict) -> S3LogDelivery:
-    out: S3LogDelivery = {}  # type: ignore[typeddict-item]
-    if data.get("bucket") is not None:
-        out["bucket"] = data["bucket"]
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    else:
-        out["enabled"] = False
-    if data.get("prefix") is not None:
-        out["prefix"] = data["prefix"]
-    return out

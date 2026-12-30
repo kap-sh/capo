@@ -21,27 +21,6 @@ class DocumentAclMembership(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAclMembership) -> dict:
-    out: dict = {}
-    if "member_relation" in value:
-        import capo_bedrock_agent_runtime.types.document_acl_member_relation
-
-        out["memberRelation"] = (
-            capo_bedrock_agent_runtime.types.document_acl_member_relation.serialize_json(
-                value["member_relation"]
-            )
-        )
-    if "conditions" in value:
-        import capo_bedrock_agent_runtime.types.document_acl_condition_list
-
-        out["conditions"] = (
-            capo_bedrock_agent_runtime.types.document_acl_condition_list.serialize_json(
-                value["conditions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DocumentAclMembership:
     out: DocumentAclMembership = {}  # type: ignore[typeddict-item]
     if data.get("memberRelation") is not None:

@@ -20,16 +20,3 @@ def serialize_json(value: AwsLogSourceConfigurationList) -> list:
             capo_securitylake.types.aws_log_source_configuration.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> AwsLogSourceConfigurationList:
-    import capo_securitylake.types.aws_log_source_configuration
-
-    out: AwsLogSourceConfigurationList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_securitylake.types.aws_log_source_configuration.deserialize_json(item)
-        )
-    return out

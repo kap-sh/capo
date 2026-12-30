@@ -20,16 +20,3 @@ def serialize_aws_json_1_0(value: ReplicaSettingsUpdateList) -> list:
             capo_dynamodb.types.replica_settings_update.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> ReplicaSettingsUpdateList:
-    import capo_dynamodb.types.replica_settings_update
-
-    out: ReplicaSettingsUpdateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_dynamodb.types.replica_settings_update.deserialize_aws_json_1_0(item)
-        )
-    return out

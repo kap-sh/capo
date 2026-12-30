@@ -56,32 +56,3 @@ def serialize_aws_json_1_0(value: DescribeOptedOutNumbersRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeOptedOutNumbersRequest:
-    out: DescribeOptedOutNumbersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OptOutListName") is not None:
-        out["opt_out_list_name"] = data["OptOutListName"]
-    else:
-        out["opt_out_list_name"] = ""
-    if data.get("OptedOutNumbers") is not None:
-        import capo_pinpoint_sms_voice_v2.types.opted_out_number_list
-
-        out["opted_out_numbers"] = (
-            capo_pinpoint_sms_voice_v2.types.opted_out_number_list.deserialize_aws_json_1_0(
-                data["OptedOutNumbers"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_pinpoint_sms_voice_v2.types.opted_out_filter_list
-
-        out["filters"] = (
-            capo_pinpoint_sms_voice_v2.types.opted_out_filter_list.deserialize_aws_json_1_0(
-                data["Filters"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

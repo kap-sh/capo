@@ -41,24 +41,3 @@ def serialize_aws_json_1_0(value: ListSignalCatalogNodesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListSignalCatalogNodesRequest:
-    out: ListSignalCatalogNodesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("signalNodeType") is not None:
-        import capo_iotfleetwise.types.signal_node_type
-
-        out["signal_node_type"] = (
-            capo_iotfleetwise.types.signal_node_type.deserialize_aws_json_1_0(
-                data["signalNodeType"]
-            )
-        )
-    return out

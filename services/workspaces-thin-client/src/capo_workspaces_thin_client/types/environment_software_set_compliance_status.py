@@ -10,9 +10,5 @@ EnvironmentSoftwareSetComplianceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentSoftwareSetComplianceStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EnvironmentSoftwareSetComplianceStatus:
     return cast(EnvironmentSoftwareSetComplianceStatus, data)

@@ -15,19 +15,6 @@ class CreateComputeNodeGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateComputeNodeGroupResponse) -> dict:
-    out: dict = {}
-    if "compute_node_group" in value:
-        import capo_pcs.types.compute_node_group
-
-        out["computeNodeGroup"] = (
-            capo_pcs.types.compute_node_group.serialize_aws_json_1_0(
-                value["compute_node_group"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateComputeNodeGroupResponse:
     out: CreateComputeNodeGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("computeNodeGroup") is not None:

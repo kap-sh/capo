@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cleanrooms.errors import DeserializationError, SerializationError
+from capo_cleanrooms.errors import DeserializationError
 from capo_cleanrooms.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -21,23 +21,6 @@ AnalysisSourceMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisSourceMetadata) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AnalysisSourceMetadata: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "artifacts" in value:
-        import capo_cleanrooms.types.analysis_template_artifact_metadata
-
-        return {
-            "artifacts": capo_cleanrooms.types.analysis_template_artifact_metadata.serialize_json(
-                value["artifacts"]
-            )
-        }
-    else:
-        raise SerializationError("AnalysisSourceMetadata: no variant present")
-
-
 def deserialize_json(data: dict) -> AnalysisSourceMetadata:
     if data.get("artifacts") is not None:
         import capo_cleanrooms.types.analysis_template_artifact_metadata

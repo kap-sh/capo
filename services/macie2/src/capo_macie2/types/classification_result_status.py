@@ -16,15 +16,6 @@ class ClassificationResultStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClassificationResultStatus) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["code"] = value["code"]
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> ClassificationResultStatus:
     out: ClassificationResultStatus = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

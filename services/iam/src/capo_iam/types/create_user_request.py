@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
     import capo_iam.types.path_type
@@ -42,24 +40,3 @@ def serialize_query(
         capo_iam.types.tag_list_type.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreateUserRequest:
-    out: CreateUserRequest = {}  # type: ignore[typeddict-item]
-    child_path = el.find("Path")
-    if child_path is not None:
-        out["path"] = str(child_path.text or "")
-    child_user_name = el.find("UserName")
-    if child_user_name is not None:
-        out["user_name"] = str(child_user_name.text or "")
-    else:
-        out["user_name"] = ""
-    child_permissions_boundary = el.find("PermissionsBoundary")
-    if child_permissions_boundary is not None:
-        out["permissions_boundary"] = str(child_permissions_boundary.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_iam.types.tag_list_type
-
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
-    return out

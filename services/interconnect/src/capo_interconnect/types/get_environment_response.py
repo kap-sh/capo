@@ -16,16 +16,6 @@ class GetEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEnvironmentResponse) -> dict:
-    out: dict = {}
-    import capo_interconnect.types.environment
-
-    out["environment"] = capo_interconnect.types.environment.serialize_aws_json_1_0(
-        value["environment"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetEnvironmentResponse:
     out: GetEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:
@@ -42,16 +32,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetEnvironmentResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEnvironmentResponse) -> dict:
-    out: dict = {}
-    import capo_interconnect.types.environment
-
-    out["environment"] = capo_interconnect.types.environment.serialize_cbor(
-        value["environment"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetEnvironmentResponse:
     out: GetEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:

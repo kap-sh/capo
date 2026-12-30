@@ -21,18 +21,3 @@ def serialize_json(value: DeleteEntitiesInfo) -> dict:
         value["entity_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> DeleteEntitiesInfo:
-    out: DeleteEntitiesInfo = {}  # type: ignore[typeddict-item]
-    if data.get("entityIds") is not None:
-        import capo_bedrock_data_automation.types.entity_id_list
-
-        out["entity_ids"] = (
-            capo_bedrock_data_automation.types.entity_id_list.deserialize_json(
-                data["entityIds"]
-            )
-        )
-    else:
-        out["entity_ids"] = []
-    return out

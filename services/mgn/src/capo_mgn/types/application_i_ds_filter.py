@@ -11,7 +11,3 @@ ApplicationIDsFilter: TypeAlias = list["capo_mgn.types.application_id.Applicatio
 # --- restJson1 ser/de ---
 def serialize_json(value: ApplicationIDsFilter) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ApplicationIDsFilter:
-    return [item for item in data if item is not None]

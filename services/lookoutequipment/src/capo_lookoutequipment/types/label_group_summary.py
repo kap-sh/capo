@@ -26,27 +26,6 @@ class LabelGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LabelGroupSummary) -> dict:
-    out: dict = {}
-    if "label_group_name" in value:
-        out["LabelGroupName"] = value["label_group_name"]
-    if "label_group_arn" in value:
-        out["LabelGroupArn"] = value["label_group_arn"]
-    if "created_at" in value:
-        import capo_lookoutequipment.types.timestamp
-
-        out["CreatedAt"] = capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_lookoutequipment.types.timestamp
-
-        out["UpdatedAt"] = capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LabelGroupSummary:
     out: LabelGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("LabelGroupName") is not None:

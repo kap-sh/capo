@@ -23,23 +23,6 @@ class Job(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Job) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "data" in value:
-        import capo_codepipeline.types.job_data
-
-        out["data"] = capo_codepipeline.types.job_data.serialize_aws_json_1_1(
-            value["data"]
-        )
-    if "nonce" in value:
-        out["nonce"] = value["nonce"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
@@ -58,21 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Job) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "data" in value:
-        import capo_codepipeline.types.job_data
-
-        out["data"] = capo_codepipeline.types.job_data.serialize_cbor(value["data"])
-    if "nonce" in value:
-        out["nonce"] = value["nonce"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

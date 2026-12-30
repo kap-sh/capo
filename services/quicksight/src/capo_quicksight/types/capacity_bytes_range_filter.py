@@ -28,12 +28,3 @@ def serialize_json(value: CapacityBytesRangeFilter) -> dict:
     if "max_bytes" in value:
         out["maxBytes"] = value["max_bytes"]
     return out
-
-
-def deserialize_json(data: dict) -> CapacityBytesRangeFilter:
-    out: CapacityBytesRangeFilter = {}  # type: ignore[typeddict-item]
-    if data.get("minBytes") is not None:
-        out["min_bytes"] = data["minBytes"]
-    if data.get("maxBytes") is not None:
-        out["max_bytes"] = data["maxBytes"]
-    return out

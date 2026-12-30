@@ -17,19 +17,6 @@ class ListAccountRolesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccountRolesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "role_list" in value:
-        import capo_sso.types.role_list_type
-
-        out["roleList"] = capo_sso.types.role_list_type.serialize_json(
-            value["role_list"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListAccountRolesResponse:
     out: ListAccountRolesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

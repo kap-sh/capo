@@ -51,50 +51,6 @@ class InstalledComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstalledComponent) -> dict:
-    out: dict = {}
-    if "component_name" in value:
-        out["componentName"] = value["component_name"]
-    if "component_version" in value:
-        out["componentVersion"] = value["component_version"]
-    if "lifecycle_state" in value:
-        import capo_greengrassv2.types.installed_component_lifecycle_state
-
-        out["lifecycleState"] = (
-            capo_greengrassv2.types.installed_component_lifecycle_state.serialize_json(
-                value["lifecycle_state"]
-            )
-        )
-    if "lifecycle_state_details" in value:
-        out["lifecycleStateDetails"] = value["lifecycle_state_details"]
-    out["isRoot"] = value.get("is_root", False)
-    if "last_status_change_timestamp" in value:
-        import capo_greengrassv2.types.timestamp
-
-        out["lastStatusChangeTimestamp"] = (
-            capo_greengrassv2.types.timestamp.serialize_json(
-                value["last_status_change_timestamp"]
-            )
-        )
-    if "last_reported_timestamp" in value:
-        import capo_greengrassv2.types.timestamp
-
-        out["lastReportedTimestamp"] = capo_greengrassv2.types.timestamp.serialize_json(
-            value["last_reported_timestamp"]
-        )
-    if "last_installation_source" in value:
-        out["lastInstallationSource"] = value["last_installation_source"]
-    if "lifecycle_status_codes" in value:
-        import capo_greengrassv2.types.installed_component_lifecycle_status_code_list
-
-        out["lifecycleStatusCodes"] = (
-            capo_greengrassv2.types.installed_component_lifecycle_status_code_list.serialize_json(
-                value["lifecycle_status_codes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InstalledComponent:
     out: InstalledComponent = {}  # type: ignore[typeddict-item]
     if data.get("componentName") is not None:

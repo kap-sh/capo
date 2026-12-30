@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.string
@@ -59,36 +57,3 @@ def serialize_ec2_query(
         )
     if "client_token" in value:
         pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> CreateVpcEndpointConnectionNotificationRequest:
-    out: CreateVpcEndpointConnectionNotificationRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_service_id = el.find("ServiceId")
-    if child_service_id is not None:
-        out["service_id"] = str(child_service_id.text or "")
-    child_vpc_endpoint_id = el.find("VpcEndpointId")
-    if child_vpc_endpoint_id is not None:
-        out["vpc_endpoint_id"] = str(child_vpc_endpoint_id.text or "")
-    child_connection_notification_arn = el.find("ConnectionNotificationArn")
-    if child_connection_notification_arn is not None:
-        out["connection_notification_arn"] = str(
-            child_connection_notification_arn.text or ""
-        )
-    child_connection_events = el.find("ConnectionEvents")
-    if child_connection_events is not None:
-        import capo_ec2.types.value_string_list
-
-        out["connection_events"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_connection_events
-            )
-        )
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    return out

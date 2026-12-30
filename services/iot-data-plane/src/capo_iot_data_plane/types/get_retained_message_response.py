@@ -28,29 +28,6 @@ class GetRetainedMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRetainedMessageResponse) -> dict:
-    out: dict = {}
-    if "topic" in value:
-        out["topic"] = value["topic"]
-    if "payload" in value:
-        import capo_iot_data_plane.types.payload
-
-        out["payload"] = capo_iot_data_plane.types.payload.serialize_json(
-            value["payload"]
-        )
-    out["qos"] = value.get("qos", 0)
-    out["lastModifiedTime"] = value.get("last_modified_time", 0)
-    if "user_properties" in value:
-        import capo_iot_data_plane.types.user_properties_blob
-
-        out["userProperties"] = (
-            capo_iot_data_plane.types.user_properties_blob.serialize_json(
-                value["user_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRetainedMessageResponse:
     out: GetRetainedMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("topic") is not None:

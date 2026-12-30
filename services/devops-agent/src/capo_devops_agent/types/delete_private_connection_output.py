@@ -17,17 +17,6 @@ class DeletePrivateConnectionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePrivateConnectionOutput) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_devops_agent.types.private_connection_status
-
-    out["status"] = capo_devops_agent.types.private_connection_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeletePrivateConnectionOutput:
     out: DeletePrivateConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

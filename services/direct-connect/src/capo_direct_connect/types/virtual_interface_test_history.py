@@ -41,41 +41,6 @@ class VirtualInterfaceTestHistory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VirtualInterfaceTestHistory) -> dict:
-    out: dict = {}
-    if "test_id" in value:
-        out["testId"] = value["test_id"]
-    if "virtual_interface_id" in value:
-        out["virtualInterfaceId"] = value["virtual_interface_id"]
-    if "bgp_peers" in value:
-        import capo_direct_connect.types.bgp_peer_id_list
-
-        out["bgpPeers"] = (
-            capo_direct_connect.types.bgp_peer_id_list.serialize_aws_json_1_1(
-                value["bgp_peers"]
-            )
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "owner_account" in value:
-        out["ownerAccount"] = value["owner_account"]
-    if "test_duration_in_minutes" in value:
-        out["testDurationInMinutes"] = value["test_duration_in_minutes"]
-    if "start_time" in value:
-        import capo_direct_connect.types.start_time
-
-        out["startTime"] = capo_direct_connect.types.start_time.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_direct_connect.types.end_time
-
-        out["endTime"] = capo_direct_connect.types.end_time.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VirtualInterfaceTestHistory:
     out: VirtualInterfaceTestHistory = {}  # type: ignore[typeddict-item]
     if data.get("testId") is not None:
@@ -114,39 +79,6 @@ def deserialize_aws_json_1_1(data: dict) -> VirtualInterfaceTestHistory:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VirtualInterfaceTestHistory) -> dict:
-    out: dict = {}
-    if "test_id" in value:
-        out["testId"] = value["test_id"]
-    if "virtual_interface_id" in value:
-        out["virtualInterfaceId"] = value["virtual_interface_id"]
-    if "bgp_peers" in value:
-        import capo_direct_connect.types.bgp_peer_id_list
-
-        out["bgpPeers"] = capo_direct_connect.types.bgp_peer_id_list.serialize_cbor(
-            value["bgp_peers"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "owner_account" in value:
-        out["ownerAccount"] = value["owner_account"]
-    if "test_duration_in_minutes" in value:
-        out["testDurationInMinutes"] = value["test_duration_in_minutes"]
-    if "start_time" in value:
-        import capo_direct_connect.types.start_time
-
-        out["startTime"] = capo_direct_connect.types.start_time.serialize_cbor(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_direct_connect.types.end_time
-
-        out["endTime"] = capo_direct_connect.types.end_time.serialize_cbor(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> VirtualInterfaceTestHistory:
     out: VirtualInterfaceTestHistory = {}  # type: ignore[typeddict-item]
     if data.get("testId") is not None:

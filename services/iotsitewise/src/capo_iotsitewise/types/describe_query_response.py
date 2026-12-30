@@ -31,34 +31,6 @@ class DescribeQueryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeQueryResponse) -> dict:
-    out: dict = {}
-    out["queryId"] = value["query_id"]
-    import capo_iotsitewise.types.query_status
-
-    out["status"] = capo_iotsitewise.types.query_status.serialize_json(value["status"])
-    import capo_iotsitewise.types._prelude.timestamp
-
-    out["submittedAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-        value["submitted_at"]
-    )
-    if "completed_at" in value:
-        import capo_iotsitewise.types._prelude.timestamp
-
-        out["completedAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-            value["completed_at"]
-        )
-    if "statistics" in value:
-        import capo_iotsitewise.types.query_statistics
-
-        out["statistics"] = capo_iotsitewise.types.query_statistics.serialize_json(
-            value["statistics"]
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeQueryResponse:
     out: DescribeQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("queryId") is not None:

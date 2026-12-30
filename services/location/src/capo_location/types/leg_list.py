@@ -9,15 +9,6 @@ LegList: TypeAlias = list["capo_location.types.leg.Leg"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LegList) -> list:
-    import capo_location.types.leg
-
-    out: list = []
-    for item in value:
-        out.append(capo_location.types.leg.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> LegList:
     import capo_location.types.leg
 

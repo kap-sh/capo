@@ -19,21 +19,6 @@ class ListJobSchemaVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListJobSchemaVersionsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "job_config_schemas" in value:
-        import capo_sagemaker.types.job_config_schemas
-
-        out["JobConfigSchemas"] = (
-            capo_sagemaker.types.job_config_schemas.serialize_aws_json_1_1(
-                value["job_config_schemas"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListJobSchemaVersionsResponse:
     out: ListJobSchemaVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

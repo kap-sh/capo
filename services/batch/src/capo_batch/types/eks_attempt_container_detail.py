@@ -21,19 +21,6 @@ class EksAttemptContainerDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksAttemptContainerDetail) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "container_id" in value:
-        out["containerID"] = value["container_id"]
-    if "exit_code" in value:
-        out["exitCode"] = value["exit_code"]
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> EksAttemptContainerDetail:
     out: EksAttemptContainerDetail = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

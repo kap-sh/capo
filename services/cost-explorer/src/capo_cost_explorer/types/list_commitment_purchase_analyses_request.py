@@ -52,28 +52,3 @@ def serialize_aws_json_1_1(value: ListCommitmentPurchaseAnalysesRequest) -> dict
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListCommitmentPurchaseAnalysesRequest:
-    out: ListCommitmentPurchaseAnalysesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AnalysisStatus") is not None:
-        import capo_cost_explorer.types.analysis_status
-
-        out["analysis_status"] = (
-            capo_cost_explorer.types.analysis_status.deserialize_aws_json_1_1(
-                data["AnalysisStatus"]
-            )
-        )
-    if data.get("NextPageToken") is not None:
-        out["next_page_token"] = data["NextPageToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("AnalysisIds") is not None:
-        import capo_cost_explorer.types.analysis_ids
-
-        out["analysis_ids"] = (
-            capo_cost_explorer.types.analysis_ids.deserialize_aws_json_1_1(
-                data["AnalysisIds"]
-            )
-        )
-    return out

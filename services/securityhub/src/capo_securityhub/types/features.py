@@ -13,15 +13,6 @@ Features: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: Features) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_securityhub.types.feature_detail
-
-        out[key] = capo_securityhub.types.feature_detail.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> Features:
     out: Features = {}
     for key, value in data.items():

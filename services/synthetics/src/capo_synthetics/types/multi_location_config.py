@@ -25,33 +25,6 @@ class MultiLocationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiLocationConfig) -> dict:
-    out: dict = {}
-    if "location_type" in value:
-        import capo_synthetics.types.location_type
-
-        out["LocationType"] = capo_synthetics.types.location_type.serialize_json(
-            value["location_type"]
-        )
-    if "primary_location" in value:
-        out["PrimaryLocation"] = value["primary_location"]
-    if "replicas" in value:
-        import capo_synthetics.types.replicas
-
-        out["Replicas"] = capo_synthetics.types.replicas.serialize_json(
-            value["replicas"]
-        )
-    if "replication_state" in value:
-        import capo_synthetics.types.replication_state
-
-        out["ReplicationState"] = (
-            capo_synthetics.types.replication_state.serialize_json(
-                value["replication_state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MultiLocationConfig:
     out: MultiLocationConfig = {}  # type: ignore[typeddict-item]
     if data.get("LocationType") is not None:

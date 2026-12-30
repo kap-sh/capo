@@ -16,21 +16,6 @@ class LexBotConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LexBotConfig) -> dict:
-    out: dict = {}
-    if "lex_bot" in value:
-        import capo_connect.types.lex_bot
-
-        out["LexBot"] = capo_connect.types.lex_bot.serialize_json(value["lex_bot"])
-    if "lex_v2_bot" in value:
-        import capo_connect.types.lex_v2_bot
-
-        out["LexV2Bot"] = capo_connect.types.lex_v2_bot.serialize_json(
-            value["lex_v2_bot"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LexBotConfig:
     out: LexBotConfig = {}  # type: ignore[typeddict-item]
     if data.get("LexBot") is not None:

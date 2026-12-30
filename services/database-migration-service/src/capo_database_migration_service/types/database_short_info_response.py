@@ -22,19 +22,6 @@ class DatabaseShortInfoResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseShortInfoResponse) -> dict:
-    out: dict = {}
-    if "database_id" in value:
-        out["DatabaseId"] = value["database_id"]
-    if "database_name" in value:
-        out["DatabaseName"] = value["database_name"]
-    if "database_ip_address" in value:
-        out["DatabaseIpAddress"] = value["database_ip_address"]
-    if "database_engine" in value:
-        out["DatabaseEngine"] = value["database_engine"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatabaseShortInfoResponse:
     out: DatabaseShortInfoResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseId") is not None:

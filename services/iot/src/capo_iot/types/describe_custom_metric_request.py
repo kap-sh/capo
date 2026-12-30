@@ -17,12 +17,3 @@ class DescribeCustomMetricRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeCustomMetricRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeCustomMetricRequest:
-    out: DescribeCustomMetricRequest = {}  # type: ignore[typeddict-item]
-    if data.get("metricName") is not None:
-        out["metric_name"] = data["metricName"]
-    else:
-        out["metric_name"] = ""
-    return out

@@ -67,38 +67,3 @@ def serialize_json(value: CreateEphemerisRequest) -> dict:
 
         out["tags"] = capo_groundstation.types.tags_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateEphemerisRequest:
-    out: CreateEphemerisRequest = {}  # type: ignore[typeddict-item]
-    if data.get("satelliteId") is not None:
-        out["satellite_id"] = data["satelliteId"]
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    if data.get("priority") is not None:
-        out["priority"] = data["priority"]
-    if data.get("expirationTime") is not None:
-        import capo_groundstation.types._prelude.timestamp
-
-        out["expiration_time"] = (
-            capo_groundstation.types._prelude.timestamp.deserialize_json(
-                data["expirationTime"]
-            )
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("ephemeris") is not None:
-        import capo_groundstation.types.ephemeris_data
-
-        out["ephemeris"] = capo_groundstation.types.ephemeris_data.deserialize_json(
-            data["ephemeris"]
-        )
-    if data.get("tags") is not None:
-        import capo_groundstation.types.tags_map
-
-        out["tags"] = capo_groundstation.types.tags_map.deserialize_json(data["tags"])
-    return out

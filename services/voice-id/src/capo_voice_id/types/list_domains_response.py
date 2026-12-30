@@ -19,21 +19,6 @@ class ListDomainsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDomainsResponse) -> dict:
-    out: dict = {}
-    if "domain_summaries" in value:
-        import capo_voice_id.types.domain_summaries
-
-        out["DomainSummaries"] = (
-            capo_voice_id.types.domain_summaries.serialize_aws_json_1_0(
-                value["domain_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListDomainsResponse:
     out: ListDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainSummaries") is not None:

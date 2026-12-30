@@ -24,35 +24,6 @@ class ProtectiveEquipmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProtectiveEquipmentSummary) -> dict:
-    out: dict = {}
-    if "persons_with_required_equipment" in value:
-        import capo_rekognition.types.protective_equipment_person_ids
-
-        out["PersonsWithRequiredEquipment"] = (
-            capo_rekognition.types.protective_equipment_person_ids.serialize_aws_json_1_1(
-                value["persons_with_required_equipment"]
-            )
-        )
-    if "persons_without_required_equipment" in value:
-        import capo_rekognition.types.protective_equipment_person_ids
-
-        out["PersonsWithoutRequiredEquipment"] = (
-            capo_rekognition.types.protective_equipment_person_ids.serialize_aws_json_1_1(
-                value["persons_without_required_equipment"]
-            )
-        )
-    if "persons_indeterminate" in value:
-        import capo_rekognition.types.protective_equipment_person_ids
-
-        out["PersonsIndeterminate"] = (
-            capo_rekognition.types.protective_equipment_person_ids.serialize_aws_json_1_1(
-                value["persons_indeterminate"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProtectiveEquipmentSummary:
     out: ProtectiveEquipmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("PersonsWithRequiredEquipment") is not None:

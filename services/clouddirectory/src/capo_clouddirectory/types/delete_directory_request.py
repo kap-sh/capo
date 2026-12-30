@@ -17,8 +17,3 @@ class DeleteDirectoryRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteDirectoryRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDirectoryRequest:
-    out: DeleteDirectoryRequest = {}  # type: ignore[typeddict-item]
-    return out

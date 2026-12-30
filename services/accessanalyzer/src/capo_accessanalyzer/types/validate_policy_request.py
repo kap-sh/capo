@@ -39,24 +39,3 @@ def serialize_json(value: ValidatePolicyRequest) -> dict:
     if "validate_policy_resource_type" in value:
         out["validatePolicyResourceType"] = value["validate_policy_resource_type"]
     return out
-
-
-def deserialize_json(data: dict) -> ValidatePolicyRequest:
-    out: ValidatePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("locale") is not None:
-        out["locale"] = data["locale"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("policyDocument") is not None:
-        out["policy_document"] = data["policyDocument"]
-    else:
-        out["policy_document"] = ""
-    if data.get("policyType") is not None:
-        out["policy_type"] = data["policyType"]
-    else:
-        out["policy_type"] = ""
-    if data.get("validatePolicyResourceType") is not None:
-        out["validate_policy_resource_type"] = data["validatePolicyResourceType"]
-    return out

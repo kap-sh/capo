@@ -16,16 +16,6 @@ class GetPackageOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetPackageOutput) -> dict:
-    out: dict = {}
-    import capo_coda.types.package_detail
-
-    out["Package"] = capo_coda.types.package_detail.serialize_aws_json_1_0(
-        value["package"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetPackageOutput:
     out: GetPackageOutput = {}  # type: ignore[typeddict-item]
     if data.get("Package") is not None:

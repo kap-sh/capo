@@ -35,45 +35,6 @@ class DataSourceSyncJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceSyncJob) -> dict:
-    out: dict = {}
-    if "execution_id" in value:
-        out["executionId"] = value["execution_id"]
-    if "start_time" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["startTime"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["endTime"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["end_time"]
-        )
-    if "status" in value:
-        import capo_qbusiness.types.data_source_sync_job_status
-
-        out["status"] = capo_qbusiness.types.data_source_sync_job_status.serialize_json(
-            value["status"]
-        )
-    if "error" in value:
-        import capo_qbusiness.types.error_detail
-
-        out["error"] = capo_qbusiness.types.error_detail.serialize_json(value["error"])
-    if "data_source_error_code" in value:
-        out["dataSourceErrorCode"] = value["data_source_error_code"]
-    if "metrics" in value:
-        import capo_qbusiness.types.data_source_sync_job_metrics
-
-        out["metrics"] = (
-            capo_qbusiness.types.data_source_sync_job_metrics.serialize_json(
-                value["metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataSourceSyncJob:
     out: DataSourceSyncJob = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:

@@ -30,31 +30,6 @@ class WorkspaceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceSummary) -> dict:
-    out: dict = {}
-    out["workspaceId"] = value["workspace_id"]
-    out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "linked_services" in value:
-        import capo_iottwinmaker.types.linked_services
-
-        out["linkedServices"] = capo_iottwinmaker.types.linked_services.serialize_json(
-            value["linked_services"]
-        )
-    import capo_iottwinmaker.types.timestamp
-
-    out["creationDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["creation_date_time"]
-    )
-    import capo_iottwinmaker.types.timestamp
-
-    out["updateDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["update_date_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> WorkspaceSummary:
     out: WorkspaceSummary = {}  # type: ignore[typeddict-item]
     if data.get("workspaceId") is not None:

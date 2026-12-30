@@ -11,7 +11,3 @@ EmailAddressList: TypeAlias = list["capo_sesv2.types.email_address.EmailAddress"
 # --- restJson1 ser/de ---
 def serialize_json(value: EmailAddressList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> EmailAddressList:
-    return [item for item in data if item is not None]

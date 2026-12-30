@@ -14,16 +14,6 @@ class ValidateFlowDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidateFlowDefinitionResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent.types.flow_validations
-
-    out["validations"] = capo_bedrock_agent.types.flow_validations.serialize_json(
-        value["validations"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ValidateFlowDefinitionResponse:
     out: ValidateFlowDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("validations") is not None:

@@ -11,15 +11,6 @@ InstanceTypeDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceTypeDetailsList) -> list:
-    import capo_opensearch.types.instance_type_details
-
-    out: list = []
-    for item in value:
-        out.append(capo_opensearch.types.instance_type_details.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> InstanceTypeDetailsList:
     import capo_opensearch.types.instance_type_details
 

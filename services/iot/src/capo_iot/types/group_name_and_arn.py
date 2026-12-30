@@ -17,15 +17,6 @@ class GroupNameAndArn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupNameAndArn) -> dict:
-    out: dict = {}
-    if "group_name" in value:
-        out["groupName"] = value["group_name"]
-    if "group_arn" in value:
-        out["groupArn"] = value["group_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GroupNameAndArn:
     out: GroupNameAndArn = {}  # type: ignore[typeddict-item]
     if data.get("groupName") is not None:

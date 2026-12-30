@@ -14,17 +14,6 @@ class GetLoadBalancerResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLoadBalancerResult) -> dict:
-    out: dict = {}
-    if "load_balancer" in value:
-        import capo_lightsail.types.load_balancer
-
-        out["loadBalancer"] = capo_lightsail.types.load_balancer.serialize_aws_json_1_1(
-            value["load_balancer"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetLoadBalancerResult:
     out: GetLoadBalancerResult = {}  # type: ignore[typeddict-item]
     if data.get("loadBalancer") is not None:

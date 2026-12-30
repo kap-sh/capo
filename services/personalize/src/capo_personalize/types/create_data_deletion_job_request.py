@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_personalize.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_personalize.types.arn
     import capo_personalize.types.data_source
@@ -42,37 +40,6 @@ def serialize_aws_json_1_1(value: CreateDataDeletionJobRequest) -> dict:
         import capo_personalize.types.tags
 
         out["tags"] = capo_personalize.types.tags.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateDataDeletionJobRequest:
-    out: CreateDataDeletionJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobName") is not None:
-        out["job_name"] = data["jobName"]
-    else:
-        out["job_name"] = ""
-    if data.get("datasetGroupArn") is not None:
-        out["dataset_group_arn"] = data["datasetGroupArn"]
-    else:
-        out["dataset_group_arn"] = ""
-    if data.get("dataSource") is not None:
-        import capo_personalize.types.data_source
-
-        out["data_source"] = (
-            capo_personalize.types.data_source.deserialize_aws_json_1_1(
-                data["dataSource"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateDataDeletionJobRequest.data_source required")
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_personalize.types.tags
-
-        out["tags"] = capo_personalize.types.tags.deserialize_aws_json_1_1(data["tags"])
     return out
 
 

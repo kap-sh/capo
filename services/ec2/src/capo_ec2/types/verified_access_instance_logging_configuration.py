@@ -19,27 +19,6 @@ class VerifiedAccessInstanceLoggingConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VerifiedAccessInstanceLoggingConfiguration,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "verified_access_instance_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VerifiedAccessInstanceId",
-                str(value["verified_access_instance_id"]),
-            )
-        )
-    if "access_logs" in value:
-        import capo_ec2.types.verified_access_logs
-
-        capo_ec2.types.verified_access_logs.serialize_ec2_query(
-            value["access_logs"], pairs, f"{key_prefix}AccessLogs"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VerifiedAccessInstanceLoggingConfiguration:
     out: VerifiedAccessInstanceLoggingConfiguration = {}  # type: ignore[typeddict-item]
     child_verified_access_instance_id = el.find("verifiedAccessInstanceId")

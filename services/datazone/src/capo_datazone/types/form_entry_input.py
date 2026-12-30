@@ -26,18 +26,3 @@ def serialize_json(value: FormEntryInput) -> dict:
     if "required" in value:
         out["required"] = value["required"]
     return out
-
-
-def deserialize_json(data: dict) -> FormEntryInput:
-    out: FormEntryInput = {}  # type: ignore[typeddict-item]
-    if data.get("typeIdentifier") is not None:
-        out["type_identifier"] = data["typeIdentifier"]
-    else:
-        out["type_identifier"] = ""
-    if data.get("typeRevision") is not None:
-        out["type_revision"] = data["typeRevision"]
-    else:
-        out["type_revision"] = ""
-    if data.get("required") is not None:
-        out["required"] = data["required"]
-    return out

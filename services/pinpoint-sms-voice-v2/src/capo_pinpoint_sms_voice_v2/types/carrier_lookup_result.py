@@ -46,27 +46,6 @@ class CarrierLookupResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CarrierLookupResult) -> dict:
-    out: dict = {}
-    out["E164PhoneNumber"] = value["e164_phone_number"]
-    if "dialing_country_code" in value:
-        out["DialingCountryCode"] = value["dialing_country_code"]
-    if "iso_country_code" in value:
-        out["IsoCountryCode"] = value["iso_country_code"]
-    if "country" in value:
-        out["Country"] = value["country"]
-    if "mcc" in value:
-        out["MCC"] = value["mcc"]
-    if "mnc" in value:
-        out["MNC"] = value["mnc"]
-    if "carrier" in value:
-        out["Carrier"] = value["carrier"]
-    out["PhoneNumberType"] = value["phone_number_type"]
-    if "original_phone_number" in value:
-        out["OriginalPhoneNumber"] = value["original_phone_number"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CarrierLookupResult:
     out: CarrierLookupResult = {}  # type: ignore[typeddict-item]
     if data.get("E164PhoneNumber") is not None:

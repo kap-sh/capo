@@ -27,31 +27,6 @@ class UpdateContributorInsightsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateContributorInsightsOutput) -> dict:
-    out: dict = {}
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "index_name" in value:
-        out["IndexName"] = value["index_name"]
-    if "contributor_insights_status" in value:
-        import capo_dynamodb.types.contributor_insights_status
-
-        out["ContributorInsightsStatus"] = (
-            capo_dynamodb.types.contributor_insights_status.serialize_aws_json_1_0(
-                value["contributor_insights_status"]
-            )
-        )
-    if "contributor_insights_mode" in value:
-        import capo_dynamodb.types.contributor_insights_mode
-
-        out["ContributorInsightsMode"] = (
-            capo_dynamodb.types.contributor_insights_mode.serialize_aws_json_1_0(
-                value["contributor_insights_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateContributorInsightsOutput:
     out: UpdateContributorInsightsOutput = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:

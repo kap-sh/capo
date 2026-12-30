@@ -35,43 +35,6 @@ class GetMigrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMigrationResponse) -> dict:
-    out: dict = {}
-    if "migration_id" in value:
-        out["migrationId"] = value["migration_id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    if "source" in value:
-        import capo_opensearch.types.migration_source
-
-        out["source"] = capo_opensearch.types.migration_source.serialize_json(
-            value["source"]
-        )
-    out["exportedCount"] = value.get("exported_count", 0)
-    out["importedCount"] = value.get("imported_count", 0)
-    if "error" in value:
-        import capo_opensearch.types.migration_error
-
-        out["error"] = capo_opensearch.types.migration_error.serialize_json(
-            value["error"]
-        )
-    if "created_at" in value:
-        import capo_opensearch.types.update_timestamp
-
-        out["createdAt"] = capo_opensearch.types.update_timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_opensearch.types.update_timestamp
-
-        out["updatedAt"] = capo_opensearch.types.update_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMigrationResponse:
     out: GetMigrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("migrationId") is not None:

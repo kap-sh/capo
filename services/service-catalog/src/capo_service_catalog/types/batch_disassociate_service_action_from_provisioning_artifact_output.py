@@ -18,21 +18,6 @@ class BatchDisassociateServiceActionFromProvisioningArtifactOutput(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: BatchDisassociateServiceActionFromProvisioningArtifactOutput,
-) -> dict:
-    out: dict = {}
-    if "failed_service_action_associations" in value:
-        import capo_service_catalog.types.failed_service_action_associations
-
-        out["FailedServiceActionAssociations"] = (
-            capo_service_catalog.types.failed_service_action_associations.serialize_aws_json_1_1(
-                value["failed_service_action_associations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> BatchDisassociateServiceActionFromProvisioningArtifactOutput:
@@ -49,21 +34,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(
-    value: BatchDisassociateServiceActionFromProvisioningArtifactOutput,
-) -> dict:
-    out: dict = {}
-    if "failed_service_action_associations" in value:
-        import capo_service_catalog.types.failed_service_action_associations
-
-        out["FailedServiceActionAssociations"] = (
-            capo_service_catalog.types.failed_service_action_associations.serialize_cbor(
-                value["failed_service_action_associations"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(
     data: dict,
 ) -> BatchDisassociateServiceActionFromProvisioningArtifactOutput:

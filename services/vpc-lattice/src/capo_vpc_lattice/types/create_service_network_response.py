@@ -26,25 +26,6 @@ class CreateServiceNetworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateServiceNetworkResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "sharing_config" in value:
-        import capo_vpc_lattice.types.sharing_config
-
-        out["sharingConfig"] = capo_vpc_lattice.types.sharing_config.serialize_json(
-            value["sharing_config"]
-        )
-    if "auth_type" in value:
-        out["authType"] = value["auth_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateServiceNetworkResponse:
     out: CreateServiceNetworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

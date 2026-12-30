@@ -18,12 +18,3 @@ def serialize_json(value: HttpUrlDestinationConfiguration) -> dict:
     out: dict = {}
     out["confirmationUrl"] = value["confirmation_url"]
     return out
-
-
-def deserialize_json(data: dict) -> HttpUrlDestinationConfiguration:
-    out: HttpUrlDestinationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("confirmationUrl") is not None:
-        out["confirmation_url"] = data["confirmationUrl"]
-    else:
-        out["confirmation_url"] = ""
-    return out

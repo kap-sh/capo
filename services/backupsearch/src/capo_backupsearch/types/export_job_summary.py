@@ -31,38 +31,6 @@ class ExportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportJobSummary) -> dict:
-    out: dict = {}
-    out["ExportJobIdentifier"] = value["export_job_identifier"]
-    if "export_job_arn" in value:
-        out["ExportJobArn"] = value["export_job_arn"]
-    if "status" in value:
-        import capo_backupsearch.types.export_job_status
-
-        out["Status"] = capo_backupsearch.types.export_job_status.serialize_json(
-            value["status"]
-        )
-    if "creation_time" in value:
-        import capo_backupsearch.types._prelude.timestamp
-
-        out["CreationTime"] = capo_backupsearch.types._prelude.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "completion_time" in value:
-        import capo_backupsearch.types._prelude.timestamp
-
-        out["CompletionTime"] = (
-            capo_backupsearch.types._prelude.timestamp.serialize_json(
-                value["completion_time"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "search_job_arn" in value:
-        out["SearchJobArn"] = value["search_job_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExportJobSummary:
     out: ExportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("ExportJobIdentifier") is not None:

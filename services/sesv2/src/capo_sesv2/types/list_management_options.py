@@ -23,14 +23,3 @@ def serialize_json(value: ListManagementOptions) -> dict:
     if "topic_name" in value:
         out["TopicName"] = value["topic_name"]
     return out
-
-
-def deserialize_json(data: dict) -> ListManagementOptions:
-    out: ListManagementOptions = {}  # type: ignore[typeddict-item]
-    if data.get("ContactListName") is not None:
-        out["contact_list_name"] = data["ContactListName"]
-    else:
-        out["contact_list_name"] = ""
-    if data.get("TopicName") is not None:
-        out["topic_name"] = data["TopicName"]
-    return out

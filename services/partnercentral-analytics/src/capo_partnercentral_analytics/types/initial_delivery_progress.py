@@ -11,15 +11,6 @@ class InitialDeliveryProgress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InitialDeliveryProgress) -> dict:
-    out: dict = {}
-    if "days_delivered" in value:
-        out["daysDelivered"] = value["days_delivered"]
-    if "days_total" in value:
-        out["daysTotal"] = value["days_total"]
-    return out
-
-
 def deserialize_json(data: dict) -> InitialDeliveryProgress:
     out: InitialDeliveryProgress = {}  # type: ignore[typeddict-item]
     if data.get("daysDelivered") is not None:

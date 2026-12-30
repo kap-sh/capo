@@ -18,22 +18,6 @@ class ModifyTransitGatewayMeteringPolicyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyTransitGatewayMeteringPolicyResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_metering_policy" in value:
-        import capo_ec2.types.transit_gateway_metering_policy
-
-        capo_ec2.types.transit_gateway_metering_policy.serialize_ec2_query(
-            value["transit_gateway_metering_policy"],
-            pairs,
-            f"{key_prefix}TransitGatewayMeteringPolicy",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyTransitGatewayMeteringPolicyResult:
     out: ModifyTransitGatewayMeteringPolicyResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_metering_policy = el.find("transitGatewayMeteringPolicy")

@@ -17,19 +17,6 @@ class IncompatibilityMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IncompatibilityMessage) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "type" in value:
-        import capo_device_farm.types.device_attribute
-
-        out["type"] = capo_device_farm.types.device_attribute.serialize_aws_json_1_1(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IncompatibilityMessage:
     out: IncompatibilityMessage = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

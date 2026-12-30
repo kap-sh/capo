@@ -11,17 +11,6 @@ NotificationEventAttachmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationEventAttachmentList) -> list:
-    import capo_notifications.types.notification_event_attachment
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_notifications.types.notification_event_attachment.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> NotificationEventAttachmentList:
     import capo_notifications.types.notification_event_attachment
 

@@ -16,14 +16,6 @@ class CreateEventOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEventOutput) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.event
-
-    out["event"] = capo_bedrock_agentcore.types.event.serialize_json(value["event"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateEventOutput:
     out: CreateEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("event") is not None:

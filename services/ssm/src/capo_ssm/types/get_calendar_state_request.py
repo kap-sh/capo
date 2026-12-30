@@ -29,20 +29,3 @@ def serialize_aws_json_1_1(value: GetCalendarStateRequest) -> dict:
     if "at_time" in value:
         out["AtTime"] = value["at_time"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCalendarStateRequest:
-    out: GetCalendarStateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CalendarNames") is not None:
-        import capo_ssm.types.calendar_name_or_arn_list
-
-        out["calendar_names"] = (
-            capo_ssm.types.calendar_name_or_arn_list.deserialize_aws_json_1_1(
-                data["CalendarNames"]
-            )
-        )
-    else:
-        out["calendar_names"] = []
-    if data.get("AtTime") is not None:
-        out["at_time"] = data["AtTime"]
-    return out

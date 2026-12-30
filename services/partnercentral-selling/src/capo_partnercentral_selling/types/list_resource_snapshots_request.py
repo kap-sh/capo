@@ -69,39 +69,6 @@ def serialize_aws_json_1_0(value: ListResourceSnapshotsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListResourceSnapshotsRequest:
-    out: ListResourceSnapshotsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("EngagementIdentifier") is not None:
-        out["engagement_identifier"] = data["EngagementIdentifier"]
-    else:
-        out["engagement_identifier"] = ""
-    if data.get("ResourceType") is not None:
-        import capo_partnercentral_selling.types.resource_type
-
-        out["resource_type"] = (
-            capo_partnercentral_selling.types.resource_type.deserialize_aws_json_1_0(
-                data["ResourceType"]
-            )
-        )
-    if data.get("ResourceIdentifier") is not None:
-        out["resource_identifier"] = data["ResourceIdentifier"]
-    if data.get("ResourceSnapshotTemplateIdentifier") is not None:
-        out["resource_snapshot_template_identifier"] = data[
-            "ResourceSnapshotTemplateIdentifier"
-        ]
-    if data.get("CreatedBy") is not None:
-        out["created_by"] = data["CreatedBy"]
-    return out
-
-
 def redact_sensitive(value: ListResourceSnapshotsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "created_by" in value:

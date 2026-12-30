@@ -41,47 +41,6 @@ class ListApprovalTeamsResponseApprovalTeam(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApprovalTeamsResponseApprovalTeam) -> dict:
-    out: dict = {}
-    if "creation_time" in value:
-        import capo_mpa.types.iso_timestamp
-
-        out["CreationTime"] = capo_mpa.types.iso_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "approval_strategy" in value:
-        import capo_mpa.types.approval_strategy_response
-
-        out["ApprovalStrategy"] = (
-            capo_mpa.types.approval_strategy_response.serialize_json(
-                value["approval_strategy"]
-            )
-        )
-    if "number_of_approvers" in value:
-        out["NumberOfApprovers"] = value["number_of_approvers"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_mpa.types.approval_team_status
-
-        out["Status"] = capo_mpa.types.approval_team_status.serialize_json(
-            value["status"]
-        )
-    if "status_code" in value:
-        import capo_mpa.types.approval_team_status_code
-
-        out["StatusCode"] = capo_mpa.types.approval_team_status_code.serialize_json(
-            value["status_code"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListApprovalTeamsResponseApprovalTeam:
     out: ListApprovalTeamsResponseApprovalTeam = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:

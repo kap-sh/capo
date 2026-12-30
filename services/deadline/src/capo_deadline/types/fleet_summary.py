@@ -56,51 +56,6 @@ class FleetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FleetSummary) -> dict:
-    out: dict = {}
-    out["fleetId"] = value["fleet_id"]
-    out["farmId"] = value["farm_id"]
-    out["displayName"] = value["display_name"]
-    import capo_deadline.types.fleet_status
-
-    out["status"] = capo_deadline.types.fleet_status.serialize_json(value["status"])
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "auto_scaling_status" in value:
-        import capo_deadline.types.auto_scaling_status
-
-        out["autoScalingStatus"] = (
-            capo_deadline.types.auto_scaling_status.serialize_json(
-                value["auto_scaling_status"]
-            )
-        )
-    if "target_worker_count" in value:
-        out["targetWorkerCount"] = value["target_worker_count"]
-    out["workerCount"] = value["worker_count"]
-    out["minWorkerCount"] = value["min_worker_count"]
-    out["maxWorkerCount"] = value["max_worker_count"]
-    import capo_deadline.types.fleet_configuration
-
-    out["configuration"] = capo_deadline.types.fleet_configuration.serialize_json(
-        value["configuration"]
-    )
-    import capo_deadline.types.created_at
-
-    out["createdAt"] = capo_deadline.types.created_at.serialize_json(
-        value["created_at"]
-    )
-    out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_deadline.types.updated_at
-
-        out["updatedAt"] = capo_deadline.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> FleetSummary:
     out: FleetSummary = {}  # type: ignore[typeddict-item]
     if data.get("fleetId") is not None:

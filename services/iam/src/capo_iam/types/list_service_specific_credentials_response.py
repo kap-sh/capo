@@ -24,30 +24,6 @@ class ListServiceSpecificCredentialsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListServiceSpecificCredentialsResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "service_specific_credentials" in value:
-        import capo_iam.types.service_specific_credentials_list_type
-
-        capo_iam.types.service_specific_credentials_list_type.serialize_query(
-            value["service_specific_credentials"],
-            pairs,
-            f"{key_prefix}ServiceSpecificCredentials",
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    pairs.append(
-        (
-            f"{key_prefix}IsTruncated",
-            "true" if value.get("is_truncated", False) else "false",
-        )
-    )
-
-
 def deserialize_query(el: Element) -> ListServiceSpecificCredentialsResponse:
     out: ListServiceSpecificCredentialsResponse = {}  # type: ignore[typeddict-item]
     child_service_specific_credentials = el.find("ServiceSpecificCredentials")

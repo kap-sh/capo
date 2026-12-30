@@ -80,51 +80,6 @@ class ResaleAuthorizationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResaleAuthorizationSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "product_name" in value:
-        out["ProductName"] = value["product_name"]
-    if "manufacturer_account_id" in value:
-        out["ManufacturerAccountId"] = value["manufacturer_account_id"]
-    if "manufacturer_legal_name" in value:
-        out["ManufacturerLegalName"] = value["manufacturer_legal_name"]
-    if "reseller_account_id" in value:
-        out["ResellerAccountID"] = value["reseller_account_id"]
-    if "reseller_legal_name" in value:
-        out["ResellerLegalName"] = value["reseller_legal_name"]
-    if "status" in value:
-        import capo_marketplace_catalog.types.resale_authorization_status_string
-
-        out["Status"] = (
-            capo_marketplace_catalog.types.resale_authorization_status_string.serialize_json(
-                value["status"]
-            )
-        )
-    if "offer_extended_status" in value:
-        out["OfferExtendedStatus"] = value["offer_extended_status"]
-    if "created_date" in value:
-        out["CreatedDate"] = value["created_date"]
-    if "availability_end_date" in value:
-        out["AvailabilityEndDate"] = value["availability_end_date"]
-    if "reseller_role" in value:
-        import capo_marketplace_catalog.types.resale_authorization_reseller_role_string
-
-        out["ResellerRole"] = (
-            capo_marketplace_catalog.types.resale_authorization_reseller_role_string.serialize_json(
-                value["reseller_role"]
-            )
-        )
-    if "source_authorization" in value:
-        out["SourceAuthorization"] = value["source_authorization"]
-    if "issuer_account_id" in value:
-        out["IssuerAccountId"] = value["issuer_account_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResaleAuthorizationSummary:
     out: ResaleAuthorizationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

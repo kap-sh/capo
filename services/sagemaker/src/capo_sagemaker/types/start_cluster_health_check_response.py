@@ -14,12 +14,6 @@ class StartClusterHealthCheckResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartClusterHealthCheckResponse) -> dict:
-    out: dict = {}
-    out["ClusterArn"] = value["cluster_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartClusterHealthCheckResponse:
     out: StartClusterHealthCheckResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:

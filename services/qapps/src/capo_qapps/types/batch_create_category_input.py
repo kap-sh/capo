@@ -27,18 +27,3 @@ def serialize_json(value: BatchCreateCategoryInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchCreateCategoryInput:
-    out: BatchCreateCategoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("categories") is not None:
-        import capo_qapps.types.batch_create_category_input_category_list
-
-        out["categories"] = (
-            capo_qapps.types.batch_create_category_input_category_list.deserialize_json(
-                data["categories"]
-            )
-        )
-    else:
-        out["categories"] = []
-    return out

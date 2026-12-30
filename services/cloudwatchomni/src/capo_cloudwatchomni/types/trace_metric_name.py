@@ -14,9 +14,5 @@ TraceMetricName: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TraceMetricName) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> TraceMetricName:
     return cast(TraceMetricName, data)

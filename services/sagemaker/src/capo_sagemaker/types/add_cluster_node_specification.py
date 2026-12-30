@@ -52,32 +52,3 @@ def serialize_aws_json_1_1(value: AddClusterNodeSpecification) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AddClusterNodeSpecification:
-    out: AddClusterNodeSpecification = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceGroupName") is not None:
-        out["instance_group_name"] = data["InstanceGroupName"]
-    else:
-        out["instance_group_name"] = ""
-    if data.get("IncrementTargetCountBy") is not None:
-        out["increment_target_count_by"] = data["IncrementTargetCountBy"]
-    else:
-        out["increment_target_count_by"] = 0
-    if data.get("AvailabilityZones") is not None:
-        import capo_sagemaker.types.cluster_availability_zones
-
-        out["availability_zones"] = (
-            capo_sagemaker.types.cluster_availability_zones.deserialize_aws_json_1_1(
-                data["AvailabilityZones"]
-            )
-        )
-    if data.get("InstanceTypes") is not None:
-        import capo_sagemaker.types.cluster_instance_types
-
-        out["instance_types"] = (
-            capo_sagemaker.types.cluster_instance_types.deserialize_aws_json_1_1(
-                data["InstanceTypes"]
-            )
-        )
-    return out

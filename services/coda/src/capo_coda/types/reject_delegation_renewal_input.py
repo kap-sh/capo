@@ -23,14 +23,3 @@ def serialize_aws_json_1_0(value: RejectDelegationRenewalInput) -> dict:
         out["ClientToken"] = value["client_token"]
     out["DelegationArn"] = value["delegation_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RejectDelegationRenewalInput:
-    out: RejectDelegationRenewalInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("DelegationArn") is not None:
-        out["delegation_arn"] = data["DelegationArn"]
-    else:
-        out["delegation_arn"] = ""
-    return out

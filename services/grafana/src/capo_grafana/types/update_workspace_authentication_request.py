@@ -42,33 +42,6 @@ def serialize_json(value: UpdateWorkspaceAuthenticationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateWorkspaceAuthenticationRequest:
-    out: UpdateWorkspaceAuthenticationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("authenticationProviders") is not None:
-        import capo_grafana.types.authentication_providers
-
-        out["authentication_providers"] = (
-            capo_grafana.types.authentication_providers.deserialize_json(
-                data["authenticationProviders"]
-            )
-        )
-    else:
-        out["authentication_providers"] = []
-    if data.get("samlConfiguration") is not None:
-        import capo_grafana.types.saml_configuration
-
-        out["saml_configuration"] = (
-            capo_grafana.types.saml_configuration.deserialize_json(
-                data["samlConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateWorkspaceAuthenticationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "saml_configuration" in value:

@@ -18,12 +18,3 @@ def serialize_json(value: DeleteSupplementalTaxRegistrationRequest) -> dict:
     out: dict = {}
     out["authorityId"] = value["authority_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSupplementalTaxRegistrationRequest:
-    out: DeleteSupplementalTaxRegistrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("authorityId") is not None:
-        out["authority_id"] = data["authorityId"]
-    else:
-        out["authority_id"] = ""
-    return out

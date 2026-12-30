@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 from capo_cloudfront.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -20,18 +20,6 @@ class CachePolicySummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CachePolicySummary, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    import capo_cloudfront.types.cache_policy_type
-
-    capo_cloudfront.types.cache_policy_type.serialize_xml(value["type"], el, "Type")
-    import capo_cloudfront.types.cache_policy
-
-    capo_cloudfront.types.cache_policy.serialize_xml(
-        value["cache_policy"], el, "CachePolicy"
-    )
-
-
 def deserialize_xml(el: Element) -> CachePolicySummary:
     out: CachePolicySummary = {}  # type: ignore[typeddict-item]
     child_type = el.find("Type")

@@ -62,39 +62,6 @@ def serialize_json(value: CreateGatewayRuleRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateGatewayRuleRequest:
-    out: CreateGatewayRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayIdentifier") is not None:
-        out["gateway_identifier"] = data["gatewayIdentifier"]
-    else:
-        out["gateway_identifier"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("priority") is not None:
-        out["priority"] = data["priority"]
-    else:
-        out["priority"] = 0
-    if data.get("conditions") is not None:
-        import capo_bedrock_agentcore_control.types.conditions
-
-        out["conditions"] = (
-            capo_bedrock_agentcore_control.types.conditions.deserialize_json(
-                data["conditions"]
-            )
-        )
-    if data.get("actions") is not None:
-        import capo_bedrock_agentcore_control.types.actions
-
-        out["actions"] = capo_bedrock_agentcore_control.types.actions.deserialize_json(
-            data["actions"]
-        )
-    else:
-        out["actions"] = []
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out
-
-
 def redact_sensitive(value: CreateGatewayRuleRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "actions" in value:

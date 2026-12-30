@@ -27,31 +27,6 @@ class ConfigurationDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationDefinition) -> dict:
-    out: dict = {}
-    out["Type"] = value["type"]
-    import capo_ssm_quicksetup.types.configuration_parameters_map
-
-    out["Parameters"] = (
-        capo_ssm_quicksetup.types.configuration_parameters_map.serialize_json(
-            value["parameters"]
-        )
-    )
-    if "type_version" in value:
-        out["TypeVersion"] = value["type_version"]
-    if "local_deployment_execution_role_name" in value:
-        out["LocalDeploymentExecutionRoleName"] = value[
-            "local_deployment_execution_role_name"
-        ]
-    if "local_deployment_administration_role_arn" in value:
-        out["LocalDeploymentAdministrationRoleArn"] = value[
-            "local_deployment_administration_role_arn"
-        ]
-    if "id" in value:
-        out["Id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationDefinition:
     out: ConfigurationDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

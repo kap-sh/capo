@@ -40,40 +40,6 @@ class AwsEcrContainerImageDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcrContainerImageDetails) -> dict:
-    out: dict = {}
-    out["repositoryName"] = value["repository_name"]
-    if "image_tags" in value:
-        import capo_inspector2.types.image_tag_list
-
-        out["imageTags"] = capo_inspector2.types.image_tag_list.serialize_json(
-            value["image_tags"]
-        )
-    if "pushed_at" in value:
-        import capo_inspector2.types.date_time_timestamp
-
-        out["pushedAt"] = capo_inspector2.types.date_time_timestamp.serialize_json(
-            value["pushed_at"]
-        )
-    if "author" in value:
-        out["author"] = value["author"]
-    if "architecture" in value:
-        out["architecture"] = value["architecture"]
-    out["imageHash"] = value["image_hash"]
-    out["registry"] = value["registry"]
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    if "last_in_use_at" in value:
-        import capo_inspector2.types.date_time_timestamp
-
-        out["lastInUseAt"] = capo_inspector2.types.date_time_timestamp.serialize_json(
-            value["last_in_use_at"]
-        )
-    if "in_use_count" in value:
-        out["inUseCount"] = value["in_use_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> AwsEcrContainerImageDetails:
     out: AwsEcrContainerImageDetails = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:

@@ -16,13 +16,6 @@ class FixedPercentage(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FixedPercentage) -> dict:
-    out: dict = {}
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FixedPercentage:
     out: FixedPercentage = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_0(data: dict) -> FixedPercentage:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FixedPercentage) -> dict:
-    out: dict = {}
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> FixedPercentage:
     out: FixedPercentage = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:

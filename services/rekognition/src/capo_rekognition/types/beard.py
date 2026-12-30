@@ -17,22 +17,6 @@ class Beard(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Beard) -> dict:
-    out: dict = {}
-    out["Value"] = value.get("value", False)
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Beard:
     out: Beard = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

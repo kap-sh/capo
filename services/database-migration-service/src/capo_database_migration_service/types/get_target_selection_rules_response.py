@@ -16,13 +16,6 @@ class GetTargetSelectionRulesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTargetSelectionRulesResponse) -> dict:
-    out: dict = {}
-    if "target_selection_rules" in value:
-        out["TargetSelectionRules"] = value["target_selection_rules"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetTargetSelectionRulesResponse:
     out: GetTargetSelectionRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TargetSelectionRules") is not None:

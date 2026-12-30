@@ -17,21 +17,6 @@ class FargateDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FargateDetails) -> dict:
-    out: dict = {}
-    if "issues" in value:
-        import capo_guardduty.types.issues
-
-        out["issues"] = capo_guardduty.types.issues.serialize_json(value["issues"])
-    if "management_type" in value:
-        import capo_guardduty.types.management_type
-
-        out["managementType"] = capo_guardduty.types.management_type.serialize_json(
-            value["management_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FargateDetails:
     out: FargateDetails = {}  # type: ignore[typeddict-item]
     if data.get("issues") is not None:

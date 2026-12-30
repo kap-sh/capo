@@ -16,13 +16,6 @@ class ExecutionErrorDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionErrorDetails) -> dict:
-    out: dict = {}
-    out["errorCode"] = value["error_code"]
-    out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionErrorDetails:
     out: ExecutionErrorDetails = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:

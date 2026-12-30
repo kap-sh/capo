@@ -37,39 +37,6 @@ class QQueryCard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QQueryCard) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["title"] = value["title"]
-    import capo_qapps.types.dependency_list
-
-    out["dependencies"] = capo_qapps.types.dependency_list.serialize_json(
-        value["dependencies"]
-    )
-    import capo_qapps.types.card_type
-
-    out["type"] = capo_qapps.types.card_type.serialize_json(value["type"])
-    out["prompt"] = value["prompt"]
-    import capo_qapps.types.card_output_source
-
-    out["outputSource"] = capo_qapps.types.card_output_source.serialize_json(
-        value["output_source"]
-    )
-    if "attribute_filter" in value:
-        import capo_qapps.types.attribute_filter
-
-        out["attributeFilter"] = capo_qapps.types.attribute_filter.serialize_json(
-            value["attribute_filter"]
-        )
-    if "memory_references" in value:
-        import capo_qapps.types.memory_reference_list
-
-        out["memoryReferences"] = capo_qapps.types.memory_reference_list.serialize_json(
-            value["memory_references"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QQueryCard:
     out: QQueryCard = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -8,11 +8,6 @@ class CreateControlGroupOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateControlGroupOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateControlGroupOutput:
     out: CreateControlGroupOutput = {}  # type: ignore[typeddict-item]
     return out

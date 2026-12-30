@@ -16,19 +16,6 @@ class UpdateFirewallRuleGroupAssociationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFirewallRuleGroupAssociationResponse) -> dict:
-    out: dict = {}
-    if "firewall_rule_group_association" in value:
-        import capo_route53resolver.types.firewall_rule_group_association
-
-        out["FirewallRuleGroupAssociation"] = (
-            capo_route53resolver.types.firewall_rule_group_association.serialize_aws_json_1_1(
-                value["firewall_rule_group_association"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateFirewallRuleGroupAssociationResponse:
     out: UpdateFirewallRuleGroupAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallRuleGroupAssociation") is not None:

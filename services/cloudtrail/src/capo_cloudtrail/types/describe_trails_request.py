@@ -30,18 +30,3 @@ def serialize_aws_json_1_1(value: DescribeTrailsRequest) -> dict:
     if "include_shadow_trails" in value:
         out["includeShadowTrails"] = value["include_shadow_trails"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeTrailsRequest:
-    out: DescribeTrailsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("trailNameList") is not None:
-        import capo_cloudtrail.types.trail_name_list
-
-        out["trail_name_list"] = (
-            capo_cloudtrail.types.trail_name_list.deserialize_aws_json_1_1(
-                data["trailNameList"]
-            )
-        )
-    if data.get("includeShadowTrails") is not None:
-        out["include_shadow_trails"] = data["includeShadowTrails"]
-    return out

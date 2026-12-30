@@ -17,19 +17,6 @@ class CampaignAssetExportFailureReason(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignAssetExportFailureReason) -> dict:
-    out: dict = {}
-    import capo_partnercentral_marketing.types.campaign_asset_export_failure_code
-
-    out["Code"] = (
-        capo_partnercentral_marketing.types.campaign_asset_export_failure_code.serialize_cbor(
-            value["code"]
-        )
-    )
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CampaignAssetExportFailureReason:
     out: CampaignAssetExportFailureReason = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

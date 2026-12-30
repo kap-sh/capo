@@ -21,21 +21,6 @@ class GetTagValuesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTagValuesOutput) -> dict:
-    out: dict = {}
-    if "pagination_token" in value:
-        out["PaginationToken"] = value["pagination_token"]
-    if "tag_values" in value:
-        import capo_resource_groups_tagging_api.types.tag_values_output_list
-
-        out["TagValues"] = (
-            capo_resource_groups_tagging_api.types.tag_values_output_list.serialize_aws_json_1_1(
-                value["tag_values"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetTagValuesOutput:
     out: GetTagValuesOutput = {}  # type: ignore[typeddict-item]
     if data.get("PaginationToken") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetTagValuesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetTagValuesOutput) -> dict:
-    out: dict = {}
-    if "pagination_token" in value:
-        out["PaginationToken"] = value["pagination_token"]
-    if "tag_values" in value:
-        import capo_resource_groups_tagging_api.types.tag_values_output_list
-
-        out["TagValues"] = (
-            capo_resource_groups_tagging_api.types.tag_values_output_list.serialize_cbor(
-                value["tag_values"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetTagValuesOutput:
     out: GetTagValuesOutput = {}  # type: ignore[typeddict-item]
     if data.get("PaginationToken") is not None:

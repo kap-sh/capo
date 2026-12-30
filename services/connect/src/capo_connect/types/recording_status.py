@@ -9,9 +9,5 @@ RecordingStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordingStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RecordingStatus:
     return cast(RecordingStatus, data)

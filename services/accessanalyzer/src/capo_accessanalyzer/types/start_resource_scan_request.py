@@ -26,18 +26,3 @@ def serialize_json(value: StartResourceScanRequest) -> dict:
     if "resource_owner_account" in value:
         out["resourceOwnerAccount"] = value["resource_owner_account"]
     return out
-
-
-def deserialize_json(data: dict) -> StartResourceScanRequest:
-    out: StartResourceScanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("analyzerArn") is not None:
-        out["analyzer_arn"] = data["analyzerArn"]
-    else:
-        out["analyzer_arn"] = ""
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("resourceOwnerAccount") is not None:
-        out["resource_owner_account"] = data["resourceOwnerAccount"]
-    return out

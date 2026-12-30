@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: PutModelPackageGroupPolicyInput) -> dict:
     if "resource_policy" in value:
         out["ResourcePolicy"] = value["resource_policy"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutModelPackageGroupPolicyInput:
-    out: PutModelPackageGroupPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("ModelPackageGroupName") is not None:
-        out["model_package_group_name"] = data["ModelPackageGroupName"]
-    if data.get("ResourcePolicy") is not None:
-        out["resource_policy"] = data["ResourcePolicy"]
-    return out

@@ -23,23 +23,6 @@ class SearchActionConnectorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchActionConnectorsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "action_connector_summaries" in value:
-        import capo_quicksight.types.action_connector_summary_list
-
-        out["ActionConnectorSummaries"] = (
-            capo_quicksight.types.action_connector_summary_list.serialize_json(
-                value["action_connector_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SearchActionConnectorsResponse:
     out: SearchActionConnectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

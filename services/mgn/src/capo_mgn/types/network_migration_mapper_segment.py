@@ -66,65 +66,6 @@ class NetworkMigrationMapperSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkMigrationMapperSegment) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobID"] = value["job_id"]
-    if "network_migration_execution_id" in value:
-        out["networkMigrationExecutionID"] = value["network_migration_execution_id"]
-    if "network_migration_definition_id" in value:
-        out["networkMigrationDefinitionID"] = value["network_migration_definition_id"]
-    if "segment_id" in value:
-        out["segmentID"] = value["segment_id"]
-    if "segment_type" in value:
-        out["segmentType"] = value["segment_type"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "logical_id" in value:
-        out["logicalID"] = value["logical_id"]
-    if "checksum" in value:
-        import capo_mgn.types.checksum
-
-        out["checksum"] = capo_mgn.types.checksum.serialize_json(value["checksum"])
-    if "output_s3_configuration" in value:
-        import capo_mgn.types.s3_configuration
-
-        out["outputS3Configuration"] = capo_mgn.types.s3_configuration.serialize_json(
-            value["output_s3_configuration"]
-        )
-    if "created_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["createdAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["updatedAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "scope_tags" in value:
-        import capo_mgn.types.scope_tags_map
-
-        out["scopeTags"] = capo_mgn.types.scope_tags_map.serialize_json(
-            value["scope_tags"]
-        )
-    if "target_account" in value:
-        out["targetAccount"] = value["target_account"]
-    if "referenced_segments" in value:
-        import capo_mgn.types.referenced_segments_list
-
-        out["referencedSegments"] = (
-            capo_mgn.types.referenced_segments_list.serialize_json(
-                value["referenced_segments"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkMigrationMapperSegment:
     out: NetworkMigrationMapperSegment = {}  # type: ignore[typeddict-item]
     if data.get("jobID") is not None:

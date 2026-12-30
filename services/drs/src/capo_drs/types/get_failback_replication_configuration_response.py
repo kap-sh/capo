@@ -25,19 +25,6 @@ class GetFailbackReplicationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFailbackReplicationConfigurationResponse) -> dict:
-    out: dict = {}
-    out["recoveryInstanceID"] = value["recovery_instance_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    out["bandwidthThrottling"] = value.get("bandwidth_throttling", 0)
-    if "use_private_ip" in value:
-        out["usePrivateIP"] = value["use_private_ip"]
-    if "internet_protocol" in value:
-        out["internetProtocol"] = value["internet_protocol"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetFailbackReplicationConfigurationResponse:
     out: GetFailbackReplicationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("recoveryInstanceID") is not None:

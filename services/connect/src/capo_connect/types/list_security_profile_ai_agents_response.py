@@ -25,27 +25,6 @@ class ListSecurityProfileAIAgentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSecurityProfileAIAgentsResponse) -> dict:
-    out: dict = {}
-    if "allowed_ai_agents" in value:
-        import capo_connect.types.allowed_ai_agents
-
-        out["AllowedAIAgents"] = capo_connect.types.allowed_ai_agents.serialize_json(
-            value["allowed_ai_agents"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSecurityProfileAIAgentsResponse:
     out: ListSecurityProfileAIAgentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AllowedAIAgents") is not None:

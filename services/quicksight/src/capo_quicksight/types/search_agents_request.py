@@ -32,26 +32,3 @@ def serialize_json(value: SearchAgentsRequest) -> dict:
         value["filters"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> SearchAgentsRequest:
-    out: SearchAgentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("Filters") is not None:
-        import capo_quicksight.types.agent_search_filter_list
-
-        out["filters"] = (
-            capo_quicksight.types.agent_search_filter_list.deserialize_json(
-                data["Filters"]
-            )
-        )
-    else:
-        out["filters"] = []
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

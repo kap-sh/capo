@@ -22,25 +22,6 @@ class NeighborNode(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NeighborNode) -> dict:
-    out: dict = {}
-    out["nodeId"] = value["node_id"]
-    if "properties" in value:
-        import capo_context.types.metadata
-
-        out["properties"] = capo_context.types.metadata.serialize_cbor(
-            value["properties"]
-        )
-    out["depth"] = value["depth"]
-    if "path_edges" in value:
-        import capo_context.types.path_edges_list
-
-        out["pathEdges"] = capo_context.types.path_edges_list.serialize_cbor(
-            value["path_edges"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> NeighborNode:
     out: NeighborNode = {}  # type: ignore[typeddict-item]
     if data.get("nodeId") is not None:

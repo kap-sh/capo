@@ -31,26 +31,3 @@ def serialize_json(value: CreateSecurityRequirementEntry) -> dict:
     if "remediation" in value:
         out["remediation"] = value["remediation"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateSecurityRequirementEntry:
-    out: CreateSecurityRequirementEntry = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    else:
-        out["description"] = ""
-    if data.get("domain") is not None:
-        out["domain"] = data["domain"]
-    else:
-        out["domain"] = ""
-    if data.get("evaluation") is not None:
-        out["evaluation"] = data["evaluation"]
-    else:
-        out["evaluation"] = ""
-    if data.get("remediation") is not None:
-        out["remediation"] = data["remediation"]
-    return out

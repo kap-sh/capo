@@ -16,13 +16,6 @@ class UnsupportedAPIEndpointException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnsupportedAPIEndpointException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UnsupportedAPIEndpointException_:
     out: UnsupportedAPIEndpointException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

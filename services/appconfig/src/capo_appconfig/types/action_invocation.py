@@ -31,25 +31,6 @@ class ActionInvocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionInvocation) -> dict:
-    out: dict = {}
-    if "extension_identifier" in value:
-        out["ExtensionIdentifier"] = value["extension_identifier"]
-    if "action_name" in value:
-        out["ActionName"] = value["action_name"]
-    if "uri" in value:
-        out["Uri"] = value["uri"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "invocation_id" in value:
-        out["InvocationId"] = value["invocation_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ActionInvocation:
     out: ActionInvocation = {}  # type: ignore[typeddict-item]
     if data.get("ExtensionIdentifier") is not None:

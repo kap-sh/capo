@@ -14,13 +14,6 @@ class CreateAlgorithmOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAlgorithmOutput) -> dict:
-    out: dict = {}
-    if "algorithm_arn" in value:
-        out["AlgorithmArn"] = value["algorithm_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateAlgorithmOutput:
     out: CreateAlgorithmOutput = {}  # type: ignore[typeddict-item]
     if data.get("AlgorithmArn") is not None:

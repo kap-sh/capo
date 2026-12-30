@@ -16,19 +16,6 @@ class DescribeCrossAccountAttachmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCrossAccountAttachmentResponse) -> dict:
-    out: dict = {}
-    if "cross_account_attachment" in value:
-        import capo_global_accelerator.types.attachment
-
-        out["CrossAccountAttachment"] = (
-            capo_global_accelerator.types.attachment.serialize_aws_json_1_1(
-                value["cross_account_attachment"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeCrossAccountAttachmentResponse:
     out: DescribeCrossAccountAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("CrossAccountAttachment") is not None:

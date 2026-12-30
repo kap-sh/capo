@@ -51,36 +51,3 @@ def serialize_json(value: UpdateMetricContentRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMetricContentRequest:
-    out: UpdateMetricContentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("MetricId") is not None:
-        out["metric_id"] = data["MetricId"]
-    else:
-        out["metric_id"] = ""
-    if data.get("MetricCalculation") is not None:
-        import capo_connect.types.metric_calculation
-
-        out["metric_calculation"] = (
-            capo_connect.types.metric_calculation.deserialize_json(
-                data["MetricCalculation"]
-            )
-        )
-    if data.get("Unit") is not None:
-        import capo_connect.types.metric_unit
-
-        out["unit"] = capo_connect.types.metric_unit.deserialize_json(data["Unit"])
-    if data.get("PositiveTrendIndicator") is not None:
-        import capo_connect.types.trend_indicator
-
-        out["positive_trend_indicator"] = (
-            capo_connect.types.trend_indicator.deserialize_json(
-                data["PositiveTrendIndicator"]
-            )
-        )
-    return out

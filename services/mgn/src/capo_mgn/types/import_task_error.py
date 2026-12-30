@@ -22,21 +22,6 @@ class ImportTaskError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportTaskError) -> dict:
-    out: dict = {}
-    if "error_date_time" in value:
-        out["errorDateTime"] = value["error_date_time"]
-    if "error_type" in value:
-        out["errorType"] = value["error_type"]
-    if "error_data" in value:
-        import capo_mgn.types.import_error_data
-
-        out["errorData"] = capo_mgn.types.import_error_data.serialize_json(
-            value["error_data"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImportTaskError:
     out: ImportTaskError = {}  # type: ignore[typeddict-item]
     if data.get("errorDateTime") is not None:

@@ -34,53 +34,6 @@ class GuardrailAutomatedReasoningTranslation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailAutomatedReasoningTranslation) -> dict:
-    out: dict = {}
-    if "premises" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list
-
-        out["premises"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list.serialize_json(
-                value["premises"]
-            )
-        )
-    if "claims" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list
-
-        out["claims"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list.serialize_json(
-                value["claims"]
-            )
-        )
-    if "untranslated_premises" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list
-
-        out["untranslatedPremises"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list.serialize_json(
-                value["untranslated_premises"]
-            )
-        )
-    if "untranslated_claims" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list
-
-        out["untranslatedClaims"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list.serialize_json(
-                value["untranslated_claims"]
-            )
-        )
-    if "confidence" in value:
-        out["confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailAutomatedReasoningTranslation:
     out: GuardrailAutomatedReasoningTranslation = {}  # type: ignore[typeddict-item]
     if data.get("premises") is not None:

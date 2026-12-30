@@ -19,27 +19,6 @@ class DataReplicationSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataReplicationSettings) -> dict:
-    out: dict = {}
-    if "data_replication" in value:
-        import capo_workspaces.types.data_replication
-
-        out["DataReplication"] = (
-            capo_workspaces.types.data_replication.serialize_aws_json_1_1(
-                value["data_replication"]
-            )
-        )
-    if "recovery_snapshot_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["RecoverySnapshotTime"] = (
-            capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-                value["recovery_snapshot_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataReplicationSettings:
     out: DataReplicationSettings = {}  # type: ignore[typeddict-item]
     if data.get("DataReplication") is not None:
@@ -62,23 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> DataReplicationSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DataReplicationSettings) -> dict:
-    out: dict = {}
-    if "data_replication" in value:
-        import capo_workspaces.types.data_replication
-
-        out["DataReplication"] = capo_workspaces.types.data_replication.serialize_cbor(
-            value["data_replication"]
-        )
-    if "recovery_snapshot_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["RecoverySnapshotTime"] = capo_workspaces.types.timestamp.serialize_cbor(
-            value["recovery_snapshot_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DataReplicationSettings:
     out: DataReplicationSettings = {}  # type: ignore[typeddict-item]
     if data.get("DataReplication") is not None:

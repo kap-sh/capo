@@ -39,24 +39,3 @@ def serialize_json(value: VpcConfig) -> dict:
     if "vpc_owner_account_id" in value:
         out["vpcOwnerAccountId"] = value["vpc_owner_account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> VpcConfig:
-    out: VpcConfig = {}  # type: ignore[typeddict-item]
-    if data.get("securityGroupIds") is not None:
-        import capo_omics.types.security_group_ids
-
-        out["security_group_ids"] = (
-            capo_omics.types.security_group_ids.deserialize_json(
-                data["securityGroupIds"]
-            )
-        )
-    if data.get("subnetIds") is not None:
-        import capo_omics.types.subnet_ids
-
-        out["subnet_ids"] = capo_omics.types.subnet_ids.deserialize_json(
-            data["subnetIds"]
-        )
-    if data.get("vpcOwnerAccountId") is not None:
-        out["vpc_owner_account_id"] = data["vpcOwnerAccountId"]
-    return out

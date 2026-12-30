@@ -46,62 +46,6 @@ class ManagedResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedResourceSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    import capo_arc_zonal_shift.types.availability_zones
-
-    out["availabilityZones"] = (
-        capo_arc_zonal_shift.types.availability_zones.serialize_json(
-            value["availability_zones"]
-        )
-    )
-    if "applied_weights" in value:
-        import capo_arc_zonal_shift.types.applied_weights
-
-        out["appliedWeights"] = (
-            capo_arc_zonal_shift.types.applied_weights.serialize_json(
-                value["applied_weights"]
-            )
-        )
-    if "zonal_shifts" in value:
-        import capo_arc_zonal_shift.types.zonal_shifts_in_resource
-
-        out["zonalShifts"] = (
-            capo_arc_zonal_shift.types.zonal_shifts_in_resource.serialize_json(
-                value["zonal_shifts"]
-            )
-        )
-    if "autoshifts" in value:
-        import capo_arc_zonal_shift.types.autoshifts_in_resource
-
-        out["autoshifts"] = (
-            capo_arc_zonal_shift.types.autoshifts_in_resource.serialize_json(
-                value["autoshifts"]
-            )
-        )
-    if "zonal_autoshift_status" in value:
-        import capo_arc_zonal_shift.types.zonal_autoshift_status
-
-        out["zonalAutoshiftStatus"] = (
-            capo_arc_zonal_shift.types.zonal_autoshift_status.serialize_json(
-                value["zonal_autoshift_status"]
-            )
-        )
-    if "practice_run_status" in value:
-        import capo_arc_zonal_shift.types.zonal_autoshift_status
-
-        out["practiceRunStatus"] = (
-            capo_arc_zonal_shift.types.zonal_autoshift_status.serialize_json(
-                value["practice_run_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedResourceSummary:
     out: ManagedResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -19,21 +19,6 @@ class ListLeaderboardsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLeaderboardsResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_sagemaker.types.leaderboard_summary_list
-
-        out["Items"] = (
-            capo_sagemaker.types.leaderboard_summary_list.serialize_aws_json_1_1(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListLeaderboardsResponse:
     out: ListLeaderboardsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

@@ -20,16 +20,3 @@ def serialize_json(value: LandingZoneOperationTypes) -> list:
             capo_controltower.types.landing_zone_operation_type.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> LandingZoneOperationTypes:
-    import capo_controltower.types.landing_zone_operation_type
-
-    out: LandingZoneOperationTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_controltower.types.landing_zone_operation_type.deserialize_json(item)
-        )
-    return out

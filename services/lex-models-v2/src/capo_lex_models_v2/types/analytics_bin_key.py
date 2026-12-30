@@ -19,19 +19,6 @@ class AnalyticsBinKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsBinKey) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_lex_models_v2.types.analytics_bin_by_name
-
-        out["name"] = capo_lex_models_v2.types.analytics_bin_by_name.serialize_json(
-            value["name"]
-        )
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> AnalyticsBinKey:
     out: AnalyticsBinKey = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

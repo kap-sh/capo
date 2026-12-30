@@ -26,12 +26,3 @@ def serialize_cbor(value: PutEventsSystemMetadata) -> dict:
     if "deduplication_id" in value:
         out["DeduplicationId"] = value["deduplication_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> PutEventsSystemMetadata:
-    out: PutEventsSystemMetadata = {}  # type: ignore[typeddict-item]
-    if data.get("EventGroupId") is not None:
-        out["event_group_id"] = data["EventGroupId"]
-    if data.get("DeduplicationId") is not None:
-        out["deduplication_id"] = data["DeduplicationId"]
-    return out

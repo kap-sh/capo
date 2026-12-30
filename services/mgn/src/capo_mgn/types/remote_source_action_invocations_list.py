@@ -11,15 +11,6 @@ RemoteSourceActionInvocationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteSourceActionInvocationsList) -> list:
-    import capo_mgn.types.remote_source_action_invocation
-
-    out: list = []
-    for item in value:
-        out.append(capo_mgn.types.remote_source_action_invocation.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RemoteSourceActionInvocationsList:
     import capo_mgn.types.remote_source_action_invocation
 

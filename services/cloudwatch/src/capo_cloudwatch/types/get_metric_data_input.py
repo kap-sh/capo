@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.get_metric_data_max_datapoints
     import capo_cloudwatch.types.label_options
@@ -80,49 +78,6 @@ def serialize_aws_json_1_0(value: GetMetricDataInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetMetricDataInput:
-    out: GetMetricDataInput = {}  # type: ignore[typeddict-item]
-    if data.get("MetricDataQueries") is not None:
-        import capo_cloudwatch.types.metric_data_queries
-
-        out["metric_data_queries"] = (
-            capo_cloudwatch.types.metric_data_queries.deserialize_aws_json_1_0(
-                data["MetricDataQueries"]
-            )
-        )
-    if data.get("StartTime") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["start_time"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["end_time"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
-            data["EndTime"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("ScanBy") is not None:
-        import capo_cloudwatch.types.scan_by
-
-        out["scan_by"] = capo_cloudwatch.types.scan_by.deserialize_aws_json_1_0(
-            data["ScanBy"]
-        )
-    if data.get("MaxDatapoints") is not None:
-        out["max_datapoints"] = data["MaxDatapoints"]
-    if data.get("LabelOptions") is not None:
-        import capo_cloudwatch.types.label_options
-
-        out["label_options"] = (
-            capo_cloudwatch.types.label_options.deserialize_aws_json_1_0(
-                data["LabelOptions"]
-            )
-        )
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: GetMetricDataInput, pairs: list[tuple[str, str]], prefix: str
@@ -164,52 +119,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> GetMetricDataInput:
-    out: GetMetricDataInput = {}  # type: ignore[typeddict-item]
-    child_metric_data_queries = el.find("MetricDataQueries")
-    if child_metric_data_queries is not None:
-        import capo_cloudwatch.types.metric_data_queries
-
-        out["metric_data_queries"] = (
-            capo_cloudwatch.types.metric_data_queries.deserialize_query(
-                child_metric_data_queries
-            )
-        )
-    child_start_time = el.find("StartTime")
-    if child_start_time is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["start_time"] = capo_cloudwatch.types.timestamp.deserialize_query(
-            child_start_time
-        )
-    child_end_time = el.find("EndTime")
-    if child_end_time is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["end_time"] = capo_cloudwatch.types.timestamp.deserialize_query(
-            child_end_time
-        )
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_scan_by = el.find("ScanBy")
-    if child_scan_by is not None:
-        import capo_cloudwatch.types.scan_by
-
-        out["scan_by"] = capo_cloudwatch.types.scan_by.deserialize_query(child_scan_by)
-    child_max_datapoints = el.find("MaxDatapoints")
-    if child_max_datapoints is not None:
-        out["max_datapoints"] = int(child_max_datapoints.text or "")
-    child_label_options = el.find("LabelOptions")
-    if child_label_options is not None:
-        import capo_cloudwatch.types.label_options
-
-        out["label_options"] = capo_cloudwatch.types.label_options.deserialize_query(
-            child_label_options
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetMetricDataInput) -> dict:
     out: dict = {}
@@ -246,44 +155,5 @@ def serialize_cbor(value: GetMetricDataInput) -> dict:
 
         out["LabelOptions"] = capo_cloudwatch.types.label_options.serialize_cbor(
             value["label_options"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetMetricDataInput:
-    out: GetMetricDataInput = {}  # type: ignore[typeddict-item]
-    if data.get("MetricDataQueries") is not None:
-        import capo_cloudwatch.types.metric_data_queries
-
-        out["metric_data_queries"] = (
-            capo_cloudwatch.types.metric_data_queries.deserialize_cbor(
-                data["MetricDataQueries"]
-            )
-        )
-    if data.get("StartTime") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["start_time"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["end_time"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
-            data["EndTime"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("ScanBy") is not None:
-        import capo_cloudwatch.types.scan_by
-
-        out["scan_by"] = capo_cloudwatch.types.scan_by.deserialize_cbor(data["ScanBy"])
-    if data.get("MaxDatapoints") is not None:
-        out["max_datapoints"] = data["MaxDatapoints"]
-    if data.get("LabelOptions") is not None:
-        import capo_cloudwatch.types.label_options
-
-        out["label_options"] = capo_cloudwatch.types.label_options.deserialize_cbor(
-            data["LabelOptions"]
         )
     return out

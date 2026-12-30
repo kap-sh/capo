@@ -21,22 +21,6 @@ class MigrationSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: MigrationSummary, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-    if "migration_endpoint" in value:
-        import capo_elasticache.types.endpoint
-
-        capo_elasticache.types.endpoint.serialize_query(
-            value["migration_endpoint"], pairs, f"{key_prefix}MigrationEndpoint"
-        )
-    if "cutover_mode" in value:
-        pairs.append((f"{key_prefix}CutoverMode", str(value["cutover_mode"])))
-
-
 def deserialize_query(el: Element) -> MigrationSummary:
     out: MigrationSummary = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")

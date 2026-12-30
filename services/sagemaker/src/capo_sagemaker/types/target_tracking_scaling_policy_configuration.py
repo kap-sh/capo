@@ -19,29 +19,6 @@ class TargetTrackingScalingPolicyConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetTrackingScalingPolicyConfiguration) -> dict:
-    out: dict = {}
-    if "metric_specification" in value:
-        import capo_sagemaker.types.metric_specification
-
-        out["MetricSpecification"] = (
-            capo_sagemaker.types.metric_specification.serialize_aws_json_1_1(
-                value["metric_specification"]
-            )
-        )
-    if "target_value" in value:
-        out["TargetValue"] = (
-            "NaN"
-            if value["target_value"] != value["target_value"]
-            else "Infinity"
-            if value["target_value"] == float("inf")
-            else "-Infinity"
-            if value["target_value"] == float("-inf")
-            else value["target_value"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TargetTrackingScalingPolicyConfiguration:
     out: TargetTrackingScalingPolicyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MetricSpecification") is not None:

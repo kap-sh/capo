@@ -28,21 +28,6 @@ def serialize_json(value: ClinicalNoteGenerationSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ClinicalNoteGenerationSettings:
-    out: ClinicalNoteGenerationSettings = {}  # type: ignore[typeddict-item]
-    if data.get("noteTemplateSettings") is not None:
-        import capo_connecthealth.types.note_template_settings
-
-        out["note_template_settings"] = (
-            capo_connecthealth.types.note_template_settings.deserialize_json(
-                data["noteTemplateSettings"]
-            )
-        )
-    else:
-        out["note_template_settings"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: ClinicalNoteGenerationSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "note_template_settings" in value:

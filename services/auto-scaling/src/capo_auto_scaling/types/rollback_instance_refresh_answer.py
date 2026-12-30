@@ -18,16 +18,6 @@ class RollbackInstanceRefreshAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RollbackInstanceRefreshAnswer, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_refresh_id" in value:
-        pairs.append(
-            (f"{key_prefix}InstanceRefreshId", str(value["instance_refresh_id"]))
-        )
-
-
 def deserialize_query(el: Element) -> RollbackInstanceRefreshAnswer:
     out: RollbackInstanceRefreshAnswer = {}  # type: ignore[typeddict-item]
     child_instance_refresh_id = el.find("InstanceRefreshId")

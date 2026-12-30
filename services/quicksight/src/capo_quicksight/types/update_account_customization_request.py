@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_quicksight.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_quicksight.types.account_customization
     import capo_quicksight.types.aws_account_id
@@ -33,27 +31,4 @@ def serialize_json(value: UpdateAccountCustomizationRequest) -> dict:
             value["account_customization"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateAccountCustomizationRequest:
-    out: UpdateAccountCustomizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    if data.get("AccountCustomization") is not None:
-        import capo_quicksight.types.account_customization
-
-        out["account_customization"] = (
-            capo_quicksight.types.account_customization.deserialize_json(
-                data["AccountCustomization"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateAccountCustomizationRequest.account_customization required"
-        )
     return out

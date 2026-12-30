@@ -22,20 +22,6 @@ class GitLabRepositoryMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitLabRepositoryMetadata) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["providerResourceId"] = value["provider_resource_id"]
-    out["namespace"] = value["namespace"]
-    if "access_type" in value:
-        import capo_securityagent.types.access_type
-
-        out["accessType"] = capo_securityagent.types.access_type.serialize_json(
-            value["access_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GitLabRepositoryMetadata:
     out: GitLabRepositoryMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

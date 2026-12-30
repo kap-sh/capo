@@ -18,12 +18,3 @@ def serialize_json(value: RetrieveAndGenerateSessionConfiguration) -> dict:
     out: dict = {}
     out["kmsKeyArn"] = value["kms_key_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> RetrieveAndGenerateSessionConfiguration:
-    out: RetrieveAndGenerateSessionConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    else:
-        out["kms_key_arn"] = ""
-    return out

@@ -11,15 +11,6 @@ MetricDataResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDataResultList) -> list:
-    import capo_sesv2.types.metric_data_result
-
-    out: list = []
-    for item in value:
-        out.append(capo_sesv2.types.metric_data_result.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> MetricDataResultList:
     import capo_sesv2.types.metric_data_result
 

@@ -38,41 +38,6 @@ class ReviewTemplateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReviewTemplateSummary) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "lenses" in value:
-        import capo_wellarchitected.types.review_template_lenses
-
-        out["Lenses"] = (
-            capo_wellarchitected.types.review_template_lenses.serialize_json(
-                value["lenses"]
-            )
-        )
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "updated_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_wellarchitected.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "template_arn" in value:
-        out["TemplateArn"] = value["template_arn"]
-    if "template_name" in value:
-        out["TemplateName"] = value["template_name"]
-    if "update_status" in value:
-        import capo_wellarchitected.types.review_template_update_status
-
-        out["UpdateStatus"] = (
-            capo_wellarchitected.types.review_template_update_status.serialize_json(
-                value["update_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReviewTemplateSummary:
     out: ReviewTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

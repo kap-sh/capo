@@ -20,26 +20,8 @@ def serialize_aws_json_1_1(value: DeleteAgenticPersonaConfigurationRequest) -> d
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteAgenticPersonaConfigurationRequest:
-    out: DeleteAgenticPersonaConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgenticPersonaConfigurationId") is not None:
-        out["agentic_persona_configuration_id"] = data["AgenticPersonaConfigurationId"]
-    else:
-        out["agentic_persona_configuration_id"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeleteAgenticPersonaConfigurationRequest) -> dict:
     out: dict = {}
     out["AgenticPersonaConfigurationId"] = value["agentic_persona_configuration_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeleteAgenticPersonaConfigurationRequest:
-    out: DeleteAgenticPersonaConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgenticPersonaConfigurationId") is not None:
-        out["agentic_persona_configuration_id"] = data["AgenticPersonaConfigurationId"]
-    else:
-        out["agentic_persona_configuration_id"] = ""
     return out

@@ -21,18 +21,6 @@ class ApplicationStatusReason(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ApplicationStatusReason, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "code" in value:
-        pairs.append((f"{key_prefix}Code", str(value["code"])))
-    if "status_code" in value:
-        pairs.append((f"{key_prefix}StatusCode", str(value["status_code"])))
-    if "protocol" in value:
-        pairs.append((f"{key_prefix}Protocol", str(value["protocol"])))
-
-
 def deserialize_ec2_query(el: Element) -> ApplicationStatusReason:
     out: ApplicationStatusReason = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")

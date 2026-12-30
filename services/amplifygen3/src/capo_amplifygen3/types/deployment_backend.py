@@ -22,21 +22,6 @@ class DeploymentBackend(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentBackend) -> dict:
-    out: dict = {}
-    if "migrations_directory" in value:
-        out["MigrationsDirectory"] = value["migrations_directory"]
-    if "auth" in value:
-        out["Auth"] = value["auth"]
-    if "database" in value:
-        import capo_amplifygen3.types.database_config
-
-        out["Database"] = capo_amplifygen3.types.database_config.serialize_json(
-            value["database"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentBackend:
     out: DeploymentBackend = {}  # type: ignore[typeddict-item]
     if data.get("MigrationsDirectory") is not None:

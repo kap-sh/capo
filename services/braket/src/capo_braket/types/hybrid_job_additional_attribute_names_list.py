@@ -13,7 +13,3 @@ HybridJobAdditionalAttributeNamesList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: HybridJobAdditionalAttributeNamesList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> HybridJobAdditionalAttributeNamesList:
-    return [item for item in data if item is not None]

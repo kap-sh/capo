@@ -42,61 +42,6 @@ class RecommendationJobInferenceBenchmark(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommendationJobInferenceBenchmark) -> dict:
-    out: dict = {}
-    if "metrics" in value:
-        import capo_sagemaker.types.recommendation_metrics
-
-        out["Metrics"] = (
-            capo_sagemaker.types.recommendation_metrics.serialize_aws_json_1_1(
-                value["metrics"]
-            )
-        )
-    if "endpoint_metrics" in value:
-        import capo_sagemaker.types.inference_metrics
-
-        out["EndpointMetrics"] = (
-            capo_sagemaker.types.inference_metrics.serialize_aws_json_1_1(
-                value["endpoint_metrics"]
-            )
-        )
-    if "endpoint_configuration" in value:
-        import capo_sagemaker.types.endpoint_output_configuration
-
-        out["EndpointConfiguration"] = (
-            capo_sagemaker.types.endpoint_output_configuration.serialize_aws_json_1_1(
-                value["endpoint_configuration"]
-            )
-        )
-    if "model_configuration" in value:
-        import capo_sagemaker.types.model_configuration
-
-        out["ModelConfiguration"] = (
-            capo_sagemaker.types.model_configuration.serialize_aws_json_1_1(
-                value["model_configuration"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "invocation_end_time" in value:
-        import capo_sagemaker.types.invocation_end_time
-
-        out["InvocationEndTime"] = (
-            capo_sagemaker.types.invocation_end_time.serialize_aws_json_1_1(
-                value["invocation_end_time"]
-            )
-        )
-    if "invocation_start_time" in value:
-        import capo_sagemaker.types.invocation_start_time
-
-        out["InvocationStartTime"] = (
-            capo_sagemaker.types.invocation_start_time.serialize_aws_json_1_1(
-                value["invocation_start_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RecommendationJobInferenceBenchmark:
     out: RecommendationJobInferenceBenchmark = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:

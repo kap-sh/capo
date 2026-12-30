@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: PutEventsRequest) -> dict:
     if "endpoint_id" in value:
         out["EndpointId"] = value["endpoint_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutEventsRequest:
-    out: PutEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Entries") is not None:
-        import capo_eventbridge.types.put_events_request_entry_list
-
-        out["entries"] = (
-            capo_eventbridge.types.put_events_request_entry_list.deserialize_aws_json_1_1(
-                data["Entries"]
-            )
-        )
-    else:
-        out["entries"] = []
-    if data.get("EndpointId") is not None:
-        out["endpoint_id"] = data["EndpointId"]
-    return out

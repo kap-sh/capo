@@ -29,30 +29,6 @@ class CreateLibraryItemOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLibraryItemOutput) -> dict:
-    out: dict = {}
-    out["libraryItemId"] = value["library_item_id"]
-    out["status"] = value["status"]
-    import capo_qapps.types.q_apps_timestamp
-
-    out["createdAt"] = capo_qapps.types.q_apps_timestamp.serialize_json(
-        value["created_at"]
-    )
-    out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_qapps.types.q_apps_timestamp
-
-        out["updatedAt"] = capo_qapps.types.q_apps_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    out["ratingCount"] = value["rating_count"]
-    if "is_verified" in value:
-        out["isVerified"] = value["is_verified"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateLibraryItemOutput:
     out: CreateLibraryItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("libraryItemId") is not None:

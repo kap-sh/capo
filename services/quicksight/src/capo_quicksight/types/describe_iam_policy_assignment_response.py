@@ -22,21 +22,6 @@ class DescribeIAMPolicyAssignmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeIAMPolicyAssignmentResponse) -> dict:
-    out: dict = {}
-    if "iam_policy_assignment" in value:
-        import capo_quicksight.types.iam_policy_assignment
-
-        out["IAMPolicyAssignment"] = (
-            capo_quicksight.types.iam_policy_assignment.serialize_json(
-                value["iam_policy_assignment"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeIAMPolicyAssignmentResponse:
     out: DescribeIAMPolicyAssignmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("IAMPolicyAssignment") is not None:

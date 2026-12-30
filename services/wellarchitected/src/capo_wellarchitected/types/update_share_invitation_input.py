@@ -31,20 +31,3 @@ def serialize_json(value: UpdateShareInvitationInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateShareInvitationInput:
-    out: UpdateShareInvitationInput = {}  # type: ignore[typeddict-item]
-    if data.get("ShareInvitationId") is not None:
-        out["share_invitation_id"] = data["ShareInvitationId"]
-    else:
-        out["share_invitation_id"] = ""
-    if data.get("ShareInvitationAction") is not None:
-        import capo_wellarchitected.types.share_invitation_action
-
-        out["share_invitation_action"] = (
-            capo_wellarchitected.types.share_invitation_action.deserialize_json(
-                data["ShareInvitationAction"]
-            )
-        )
-    return out

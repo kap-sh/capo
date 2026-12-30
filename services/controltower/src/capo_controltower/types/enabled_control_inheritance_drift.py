@@ -14,17 +14,6 @@ class EnabledControlInheritanceDrift(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledControlInheritanceDrift) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_controltower.types.drift_status
-
-        out["status"] = capo_controltower.types.drift_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnabledControlInheritanceDrift:
     out: EnabledControlInheritanceDrift = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

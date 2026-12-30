@@ -14,16 +14,6 @@ class TableLFTagPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableLFTagPolicy) -> dict:
-    out: dict = {}
-    import capo_dataexchange.types.list_of_lf_tags
-
-    out["Expression"] = capo_dataexchange.types.list_of_lf_tags.serialize_json(
-        value["expression"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TableLFTagPolicy:
     out: TableLFTagPolicy = {}  # type: ignore[typeddict-item]
     if data.get("Expression") is not None:

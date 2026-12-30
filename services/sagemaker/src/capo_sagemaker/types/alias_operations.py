@@ -39,24 +39,3 @@ def serialize_aws_json_1_1(value: AliasOperations) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AliasOperations:
-    out: AliasOperations = {}  # type: ignore[typeddict-item]
-    if data.get("Add") is not None:
-        import capo_sagemaker.types.pipeline_version_alias_list
-
-        out["add"] = (
-            capo_sagemaker.types.pipeline_version_alias_list.deserialize_aws_json_1_1(
-                data["Add"]
-            )
-        )
-    if data.get("Remove") is not None:
-        import capo_sagemaker.types.pipeline_version_alias_list
-
-        out["remove"] = (
-            capo_sagemaker.types.pipeline_version_alias_list.deserialize_aws_json_1_1(
-                data["Remove"]
-            )
-        )
-    return out

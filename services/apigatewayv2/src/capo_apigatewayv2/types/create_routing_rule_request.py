@@ -52,32 +52,3 @@ def serialize_json(value: CreateRoutingRuleRequest) -> dict:
     if "priority" in value:
         out["priority"] = value["priority"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateRoutingRuleRequest:
-    out: CreateRoutingRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("actions") is not None:
-        import capo_apigatewayv2.types.__list_of_routing_rule_action
-
-        out["actions"] = (
-            capo_apigatewayv2.types.__list_of_routing_rule_action.deserialize_json(
-                data["actions"]
-            )
-        )
-    if data.get("conditions") is not None:
-        import capo_apigatewayv2.types.__list_of_routing_rule_condition
-
-        out["conditions"] = (
-            capo_apigatewayv2.types.__list_of_routing_rule_condition.deserialize_json(
-                data["conditions"]
-            )
-        )
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("DomainNameId") is not None:
-        out["domain_name_id"] = data["DomainNameId"]
-    if data.get("priority") is not None:
-        out["priority"] = data["priority"]
-    return out

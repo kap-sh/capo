@@ -37,49 +37,6 @@ class ImportSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImportSummary) -> dict:
-    out: dict = {}
-    if "import_arn" in value:
-        out["ImportArn"] = value["import_arn"]
-    if "import_status" in value:
-        import capo_dynamodb.types.import_status
-
-        out["ImportStatus"] = capo_dynamodb.types.import_status.serialize_aws_json_1_0(
-            value["import_status"]
-        )
-    if "table_arn" in value:
-        out["TableArn"] = value["table_arn"]
-    if "s3_bucket_source" in value:
-        import capo_dynamodb.types.s3_bucket_source
-
-        out["S3BucketSource"] = (
-            capo_dynamodb.types.s3_bucket_source.serialize_aws_json_1_0(
-                value["s3_bucket_source"]
-            )
-        )
-    if "cloud_watch_log_group_arn" in value:
-        out["CloudWatchLogGroupArn"] = value["cloud_watch_log_group_arn"]
-    if "input_format" in value:
-        import capo_dynamodb.types.input_format
-
-        out["InputFormat"] = capo_dynamodb.types.input_format.serialize_aws_json_1_0(
-            value["input_format"]
-        )
-    if "start_time" in value:
-        import capo_dynamodb.types.import_start_time
-
-        out["StartTime"] = capo_dynamodb.types.import_start_time.serialize_aws_json_1_0(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_dynamodb.types.import_end_time
-
-        out["EndTime"] = capo_dynamodb.types.import_end_time.serialize_aws_json_1_0(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ImportSummary:
     out: ImportSummary = {}  # type: ignore[typeddict-item]
     if data.get("ImportArn") is not None:

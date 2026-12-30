@@ -20,14 +20,6 @@ class CodeSnippetError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSnippetError) -> dict:
-    out: dict = {}
-    out["findingArn"] = value["finding_arn"]
-    out["errorCode"] = value["error_code"]
-    out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> CodeSnippetError:
     out: CodeSnippetError = {}  # type: ignore[typeddict-item]
     if data.get("findingArn") is not None:

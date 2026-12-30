@@ -18,21 +18,6 @@ class ListGremlinQueriesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGremlinQueriesOutput) -> dict:
-    out: dict = {}
-    if "accepted_query_count" in value:
-        out["acceptedQueryCount"] = value["accepted_query_count"]
-    if "running_query_count" in value:
-        out["runningQueryCount"] = value["running_query_count"]
-    if "queries" in value:
-        import capo_neptunedata.types.gremlin_queries
-
-        out["queries"] = capo_neptunedata.types.gremlin_queries.serialize_json(
-            value["queries"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListGremlinQueriesOutput:
     out: ListGremlinQueriesOutput = {}  # type: ignore[typeddict-item]
     if data.get("acceptedQueryCount") is not None:

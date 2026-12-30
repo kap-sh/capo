@@ -18,21 +18,6 @@ class ListAccessTokensOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccessTokensOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "access_tokens" in value:
-        import capo_route53globalresolver.types.access_tokens
-
-        out["accessTokens"] = (
-            capo_route53globalresolver.types.access_tokens.serialize_json(
-                value["access_tokens"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListAccessTokensOutput:
     out: ListAccessTokensOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

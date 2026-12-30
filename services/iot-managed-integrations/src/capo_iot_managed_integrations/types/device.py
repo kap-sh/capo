@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iot_managed_integrations.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot_managed_integrations.types.capability_schemas
     import capo_iot_managed_integrations.types.connector_device_id
@@ -58,37 +56,6 @@ def serialize_json(value: Device) -> dict:
         )
     if "device_metadata" in value:
         out["DeviceMetadata"] = value["device_metadata"]
-    return out
-
-
-def deserialize_json(data: dict) -> Device:
-    out: Device = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorDeviceId") is not None:
-        out["connector_device_id"] = data["ConnectorDeviceId"]
-    else:
-        out["connector_device_id"] = ""
-    if data.get("ConnectorDeviceName") is not None:
-        out["connector_device_name"] = data["ConnectorDeviceName"]
-    if data.get("CapabilityReport") is not None:
-        import capo_iot_managed_integrations.types.matter_capability_report
-
-        out["capability_report"] = (
-            capo_iot_managed_integrations.types.matter_capability_report.deserialize_json(
-                data["CapabilityReport"]
-            )
-        )
-    else:
-        raise DeserializationError("Device.capability_report required")
-    if data.get("CapabilitySchemas") is not None:
-        import capo_iot_managed_integrations.types.capability_schemas
-
-        out["capability_schemas"] = (
-            capo_iot_managed_integrations.types.capability_schemas.deserialize_json(
-                data["CapabilitySchemas"]
-            )
-        )
-    if data.get("DeviceMetadata") is not None:
-        out["device_metadata"] = data["DeviceMetadata"]
     return out
 
 

@@ -16,13 +16,6 @@ class CreateAppInstanceUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppInstanceUserResponse) -> dict:
-    out: dict = {}
-    if "app_instance_user_arn" in value:
-        out["AppInstanceUserArn"] = value["app_instance_user_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAppInstanceUserResponse:
     out: CreateAppInstanceUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceUserArn") is not None:

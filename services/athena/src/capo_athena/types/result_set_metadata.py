@@ -14,17 +14,6 @@ class ResultSetMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultSetMetadata) -> dict:
-    out: dict = {}
-    if "column_info" in value:
-        import capo_athena.types.column_info_list
-
-        out["ColumnInfo"] = capo_athena.types.column_info_list.serialize_json(
-            value["column_info"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResultSetMetadata:
     out: ResultSetMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ColumnInfo") is not None:

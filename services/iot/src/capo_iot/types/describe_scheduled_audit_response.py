@@ -35,37 +35,6 @@ class DescribeScheduledAuditResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeScheduledAuditResponse) -> dict:
-    out: dict = {}
-    if "frequency" in value:
-        import capo_iot.types.audit_frequency
-
-        out["frequency"] = capo_iot.types.audit_frequency.serialize_json(
-            value["frequency"]
-        )
-    if "day_of_month" in value:
-        out["dayOfMonth"] = value["day_of_month"]
-    if "day_of_week" in value:
-        import capo_iot.types.day_of_week
-
-        out["dayOfWeek"] = capo_iot.types.day_of_week.serialize_json(
-            value["day_of_week"]
-        )
-    if "target_check_names" in value:
-        import capo_iot.types.target_audit_check_names
-
-        out["targetCheckNames"] = (
-            capo_iot.types.target_audit_check_names.serialize_json(
-                value["target_check_names"]
-            )
-        )
-    if "scheduled_audit_name" in value:
-        out["scheduledAuditName"] = value["scheduled_audit_name"]
-    if "scheduled_audit_arn" in value:
-        out["scheduledAuditArn"] = value["scheduled_audit_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeScheduledAuditResponse:
     out: DescribeScheduledAuditResponse = {}  # type: ignore[typeddict-item]
     if data.get("frequency") is not None:

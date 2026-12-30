@@ -39,18 +39,3 @@ def serialize_aws_json_1_1(value: UpdateOutpostResolverRequest) -> dict:
     if "preferred_instance_type" in value:
         out["PreferredInstanceType"] = value["preferred_instance_type"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateOutpostResolverRequest:
-    out: UpdateOutpostResolverRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("InstanceCount") is not None:
-        out["instance_count"] = data["InstanceCount"]
-    if data.get("PreferredInstanceType") is not None:
-        out["preferred_instance_type"] = data["PreferredInstanceType"]
-    return out

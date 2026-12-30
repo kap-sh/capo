@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
@@ -42,26 +41,6 @@ def serialize_json(value: ModifyExtractionConfiguration) -> dict:
         }
     else:
         raise SerializationError("ModifyExtractionConfiguration: no variant present")
-
-
-def deserialize_json(data: dict) -> ModifyExtractionConfiguration:
-    if data.get("customExtractionConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.custom_extraction_configuration_input
-
-        return {
-            "customExtractionConfiguration": capo_bedrock_agentcore_control.types.custom_extraction_configuration_input.deserialize_json(
-                data["customExtractionConfiguration"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "ModifyExtractionConfiguration: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: ModifyExtractionConfiguration) -> dict[str, Any]:

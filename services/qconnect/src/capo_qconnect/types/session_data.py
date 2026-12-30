@@ -47,52 +47,6 @@ class SessionData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionData) -> dict:
-    out: dict = {}
-    out["sessionArn"] = value["session_arn"]
-    out["sessionId"] = value["session_id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "tags" in value:
-        import capo_qconnect.types.tags
-
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
-    if "integration_configuration" in value:
-        import capo_qconnect.types.session_integration_configuration
-
-        out["integrationConfiguration"] = (
-            capo_qconnect.types.session_integration_configuration.serialize_json(
-                value["integration_configuration"]
-            )
-        )
-    if "tag_filter" in value:
-        import capo_qconnect.types.tag_filter
-
-        out["tagFilter"] = capo_qconnect.types.tag_filter.serialize_json(
-            value["tag_filter"]
-        )
-    if "ai_agent_configuration" in value:
-        import capo_qconnect.types.ai_agent_configuration_map
-
-        out["aiAgentConfiguration"] = (
-            capo_qconnect.types.ai_agent_configuration_map.serialize_json(
-                value["ai_agent_configuration"]
-            )
-        )
-    if "origin" in value:
-        out["origin"] = value["origin"]
-    if "orchestrator_configuration_list" in value:
-        import capo_qconnect.types.orchestrator_configuration_list
-
-        out["orchestratorConfigurationList"] = (
-            capo_qconnect.types.orchestrator_configuration_list.serialize_json(
-                value["orchestrator_configuration_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SessionData:
     out: SessionData = {}  # type: ignore[typeddict-item]
     if data.get("sessionArn") is not None:

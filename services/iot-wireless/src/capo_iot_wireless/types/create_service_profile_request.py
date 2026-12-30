@@ -46,24 +46,3 @@ def serialize_json(value: CreateServiceProfileRequest) -> dict:
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateServiceProfileRequest:
-    out: CreateServiceProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("LoRaWAN") is not None:
-        import capo_iot_wireless.types.lo_ra_wan_service_profile
-
-        out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_service_profile.deserialize_json(
-                data["LoRaWAN"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_iot_wireless.types.tag_list
-
-        out["tags"] = capo_iot_wireless.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

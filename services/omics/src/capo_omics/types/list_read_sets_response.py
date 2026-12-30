@@ -17,16 +17,6 @@ class ListReadSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReadSetsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_omics.types.read_set_list
-
-    out["readSets"] = capo_omics.types.read_set_list.serialize_json(value["read_sets"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListReadSetsResponse:
     out: ListReadSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

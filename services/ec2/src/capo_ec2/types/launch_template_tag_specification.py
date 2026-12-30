@@ -19,24 +19,6 @@ class LaunchTemplateTagSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: LaunchTemplateTagSpecification, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "resource_type" in value:
-        import capo_ec2.types.resource_type
-
-        capo_ec2.types.resource_type.serialize_ec2_query(
-            value["resource_type"], pairs, f"{key_prefix}ResourceType"
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> LaunchTemplateTagSpecification:
     out: LaunchTemplateTagSpecification = {}  # type: ignore[typeddict-item]
     child_resource_type = el.find("resourceType")

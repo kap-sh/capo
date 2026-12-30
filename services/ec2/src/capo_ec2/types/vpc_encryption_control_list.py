@@ -13,19 +13,6 @@ VpcEncryptionControlList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VpcEncryptionControlList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.vpc_encryption_control
-
-        capo_ec2.types.vpc_encryption_control.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VpcEncryptionControlList:
     import capo_ec2.types.vpc_encryption_control
 

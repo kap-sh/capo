@@ -46,28 +46,3 @@ def serialize_aws_json_1_0(value: ListAccountActivitiesRequest) -> dict:
             value["language_code"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListAccountActivitiesRequest:
-    out: ListAccountActivitiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filterActivityStatuses") is not None:
-        import capo_freetier.types.filter_activity_statuses
-
-        out["filter_activity_statuses"] = (
-            capo_freetier.types.filter_activity_statuses.deserialize_aws_json_1_0(
-                data["filterActivityStatuses"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("languageCode") is not None:
-        import capo_freetier.types.language_code
-
-        out["language_code"] = (
-            capo_freetier.types.language_code.deserialize_aws_json_1_0(
-                data["languageCode"]
-            )
-        )
-    return out

@@ -9,15 +9,6 @@ RecommendationsList: TypeAlias = list["capo_sesv2.types.recommendation.Recommend
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationsList) -> list:
-    import capo_sesv2.types.recommendation
-
-    out: list = []
-    for item in value:
-        out.append(capo_sesv2.types.recommendation.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RecommendationsList:
     import capo_sesv2.types.recommendation
 

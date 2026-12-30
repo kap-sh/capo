@@ -27,16 +27,3 @@ def serialize_aws_json_1_0(value: PutSellingSystemSettingsRequest) -> dict:
             "resource_snapshot_job_role_identifier"
         ]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PutSellingSystemSettingsRequest:
-    out: PutSellingSystemSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("ResourceSnapshotJobRoleIdentifier") is not None:
-        out["resource_snapshot_job_role_identifier"] = data[
-            "ResourceSnapshotJobRoleIdentifier"
-        ]
-    return out

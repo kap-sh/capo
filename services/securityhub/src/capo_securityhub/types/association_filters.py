@@ -45,26 +45,3 @@ def serialize_json(value: AssociationFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AssociationFilters:
-    out: AssociationFilters = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationPolicyId") is not None:
-        out["configuration_policy_id"] = data["ConfigurationPolicyId"]
-    if data.get("AssociationType") is not None:
-        import capo_securityhub.types.association_type
-
-        out["association_type"] = (
-            capo_securityhub.types.association_type.deserialize_json(
-                data["AssociationType"]
-            )
-        )
-    if data.get("AssociationStatus") is not None:
-        import capo_securityhub.types.configuration_policy_association_status
-
-        out["association_status"] = (
-            capo_securityhub.types.configuration_policy_association_status.deserialize_json(
-                data["AssociationStatus"]
-            )
-        )
-    return out

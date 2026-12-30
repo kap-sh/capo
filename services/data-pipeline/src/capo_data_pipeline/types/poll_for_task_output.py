@@ -14,17 +14,6 @@ class PollForTaskOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PollForTaskOutput) -> dict:
-    out: dict = {}
-    if "task_object" in value:
-        import capo_data_pipeline.types.task_object
-
-        out["taskObject"] = capo_data_pipeline.types.task_object.serialize_aws_json_1_1(
-            value["task_object"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PollForTaskOutput:
     out: PollForTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("taskObject") is not None:

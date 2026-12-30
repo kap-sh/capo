@@ -20,17 +20,6 @@ class RuleGroupMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleGroupMetadata) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "vendor_name" in value:
-        out["VendorName"] = value["vendor_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RuleGroupMetadata:
     out: RuleGroupMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -43,17 +32,6 @@ def deserialize_aws_json_1_0(data: dict) -> RuleGroupMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleGroupMetadata) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "vendor_name" in value:
-        out["VendorName"] = value["vendor_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RuleGroupMetadata:
     out: RuleGroupMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

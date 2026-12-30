@@ -24,22 +24,3 @@ def serialize_aws_json_1_1(value: EntityPersonaConfiguration) -> dict:
 
     out["Persona"] = capo_kendra.types.persona.serialize_aws_json_1_1(value["persona"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EntityPersonaConfiguration:
-    out: EntityPersonaConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("EntityId") is not None:
-        out["entity_id"] = data["EntityId"]
-    else:
-        out["entity_id"] = ""
-    if data.get("Persona") is not None:
-        import capo_kendra.types.persona
-
-        out["persona"] = capo_kendra.types.persona.deserialize_aws_json_1_1(
-            data["Persona"]
-        )
-    else:
-        import typing
-
-        out["persona"] = typing.cast("capo_kendra.types.persona.Persona", "")
-    return out

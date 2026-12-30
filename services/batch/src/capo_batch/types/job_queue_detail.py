@@ -50,63 +50,6 @@ class JobQueueDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobQueueDetail) -> dict:
-    out: dict = {}
-    if "job_queue_name" in value:
-        out["jobQueueName"] = value["job_queue_name"]
-    if "job_queue_arn" in value:
-        out["jobQueueArn"] = value["job_queue_arn"]
-    if "state" in value:
-        import capo_batch.types.jq_state
-
-        out["state"] = capo_batch.types.jq_state.serialize_json(value["state"])
-    if "scheduling_policy_arn" in value:
-        out["schedulingPolicyArn"] = value["scheduling_policy_arn"]
-    if "status" in value:
-        import capo_batch.types.jq_status
-
-        out["status"] = capo_batch.types.jq_status.serialize_json(value["status"])
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "priority" in value:
-        out["priority"] = value["priority"]
-    if "compute_environment_order" in value:
-        import capo_batch.types.compute_environment_orders
-
-        out["computeEnvironmentOrder"] = (
-            capo_batch.types.compute_environment_orders.serialize_json(
-                value["compute_environment_order"]
-            )
-        )
-    if "service_environment_order" in value:
-        import capo_batch.types.service_environment_orders
-
-        out["serviceEnvironmentOrder"] = (
-            capo_batch.types.service_environment_orders.serialize_json(
-                value["service_environment_order"]
-            )
-        )
-    if "job_queue_type" in value:
-        import capo_batch.types.job_queue_type
-
-        out["jobQueueType"] = capo_batch.types.job_queue_type.serialize_json(
-            value["job_queue_type"]
-        )
-    if "tags" in value:
-        import capo_batch.types.tagris_tags_map
-
-        out["tags"] = capo_batch.types.tagris_tags_map.serialize_json(value["tags"])
-    if "job_state_time_limit_actions" in value:
-        import capo_batch.types.job_state_time_limit_actions
-
-        out["jobStateTimeLimitActions"] = (
-            capo_batch.types.job_state_time_limit_actions.serialize_json(
-                value["job_state_time_limit_actions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> JobQueueDetail:
     out: JobQueueDetail = {}  # type: ignore[typeddict-item]
     if data.get("jobQueueName") is not None:

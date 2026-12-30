@@ -11,15 +11,6 @@ ConnectionItemList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionItemList) -> list:
-    import capo_assurance.types.connection_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.connection_item.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ConnectionItemList:
     import capo_assurance.types.connection_item
 

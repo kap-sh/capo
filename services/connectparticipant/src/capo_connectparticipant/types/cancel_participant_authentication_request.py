@@ -21,12 +21,3 @@ def serialize_json(value: CancelParticipantAuthenticationRequest) -> dict:
     out: dict = {}
     out["SessionId"] = value["session_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CancelParticipantAuthenticationRequest:
-    out: CancelParticipantAuthenticationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SessionId") is not None:
-        out["session_id"] = data["SessionId"]
-    else:
-        out["session_id"] = ""
-    return out

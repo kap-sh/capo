@@ -50,63 +50,6 @@ class DataSetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "data_set_id" in value:
-        out["DataSetId"] = value["data_set_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "created_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["LastUpdatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "import_mode" in value:
-        import capo_quicksight.types.data_set_import_mode
-
-        out["ImportMode"] = capo_quicksight.types.data_set_import_mode.serialize_json(
-            value["import_mode"]
-        )
-    if "row_level_permission_data_set" in value:
-        import capo_quicksight.types.row_level_permission_data_set
-
-        out["RowLevelPermissionDataSet"] = (
-            capo_quicksight.types.row_level_permission_data_set.serialize_json(
-                value["row_level_permission_data_set"]
-            )
-        )
-    if "row_level_permission_data_set_map" in value:
-        import capo_quicksight.types.row_level_permission_data_set_map
-
-        out["RowLevelPermissionDataSetMap"] = (
-            capo_quicksight.types.row_level_permission_data_set_map.serialize_json(
-                value["row_level_permission_data_set_map"]
-            )
-        )
-    out["RowLevelPermissionTagConfigurationApplied"] = value.get(
-        "row_level_permission_tag_configuration_applied", False
-    )
-    out["ColumnLevelPermissionRulesApplied"] = value.get(
-        "column_level_permission_rules_applied", False
-    )
-    if "use_as" in value:
-        import capo_quicksight.types.data_set_use_as
-
-        out["UseAs"] = capo_quicksight.types.data_set_use_as.serialize_json(
-            value["use_as"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataSetSummary:
     out: DataSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

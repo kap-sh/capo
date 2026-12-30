@@ -17,15 +17,6 @@ class DeleteChapCredentialsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteChapCredentialsOutput) -> dict:
-    out: dict = {}
-    if "target_arn" in value:
-        out["TargetARN"] = value["target_arn"]
-    if "initiator_name" in value:
-        out["InitiatorName"] = value["initiator_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteChapCredentialsOutput:
     out: DeleteChapCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("TargetARN") is not None:

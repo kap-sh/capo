@@ -44,30 +44,3 @@ def serialize_aws_json_1_0(value: StartFHIRExportJobRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StartFHIRExportJobRequest:
-    out: StartFHIRExportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    if data.get("OutputDataConfig") is not None:
-        import capo_healthlake.types.output_data_config
-
-        out["output_data_config"] = (
-            capo_healthlake.types.output_data_config.deserialize_aws_json_1_0(
-                data["OutputDataConfig"]
-            )
-        )
-    else:
-        out["output_data_config"] = {"$unknown": {"name": ""}}
-    if data.get("DatastoreId") is not None:
-        out["datastore_id"] = data["DatastoreId"]
-    else:
-        out["datastore_id"] = ""
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    else:
-        out["data_access_role_arn"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.metric_widget
     import capo_cloudwatch.types.output_format
@@ -28,15 +26,6 @@ def serialize_aws_json_1_0(value: GetMetricWidgetImageInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetMetricWidgetImageInput:
-    out: GetMetricWidgetImageInput = {}  # type: ignore[typeddict-item]
-    if data.get("MetricWidget") is not None:
-        out["metric_widget"] = data["MetricWidget"]
-    if data.get("OutputFormat") is not None:
-        out["output_format"] = data["OutputFormat"]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: GetMetricWidgetImageInput, pairs: list[tuple[str, str]], prefix: str
@@ -48,17 +37,6 @@ def serialize_query(
         pairs.append((f"{key_prefix}OutputFormat", str(value["output_format"])))
 
 
-def deserialize_query(el: Element) -> GetMetricWidgetImageInput:
-    out: GetMetricWidgetImageInput = {}  # type: ignore[typeddict-item]
-    child_metric_widget = el.find("MetricWidget")
-    if child_metric_widget is not None:
-        out["metric_widget"] = str(child_metric_widget.text or "")
-    child_output_format = el.find("OutputFormat")
-    if child_output_format is not None:
-        out["output_format"] = str(child_output_format.text or "")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetMetricWidgetImageInput) -> dict:
     out: dict = {}
@@ -66,13 +44,4 @@ def serialize_cbor(value: GetMetricWidgetImageInput) -> dict:
         out["MetricWidget"] = value["metric_widget"]
     if "output_format" in value:
         out["OutputFormat"] = value["output_format"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetMetricWidgetImageInput:
-    out: GetMetricWidgetImageInput = {}  # type: ignore[typeddict-item]
-    if data.get("MetricWidget") is not None:
-        out["metric_widget"] = data["MetricWidget"]
-    if data.get("OutputFormat") is not None:
-        out["output_format"] = data["OutputFormat"]
     return out

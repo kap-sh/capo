@@ -23,35 +23,6 @@ class AcmUpdateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcmUpdateSummary) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_acm.types.acm_update_status
-
-        out["Status"] = capo_acm.types.acm_update_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "type" in value:
-        import capo_acm.types.acm_update_type
-
-        out["Type"] = capo_acm.types.acm_update_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "requested_at" in value:
-        import capo_acm.types._prelude.timestamp
-
-        out["RequestedAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-            value["requested_at"]
-        )
-    if "updated_at" in value:
-        import capo_acm.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AcmUpdateSummary:
     out: AcmUpdateSummary = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

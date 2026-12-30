@@ -35,18 +35,3 @@ def serialize_json(value: ListRecommendationsRequest) -> dict:
     if "page_size" in value:
         out["PageSize"] = value["page_size"]
     return out
-
-
-def deserialize_json(data: dict) -> ListRecommendationsRequest:
-    out: ListRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filter") is not None:
-        import capo_sesv2.types.list_recommendations_filter
-
-        out["filter"] = capo_sesv2.types.list_recommendations_filter.deserialize_json(
-            data["Filter"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    return out

@@ -26,27 +26,6 @@ class DataRepositoryTaskStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataRepositoryTaskStatus) -> dict:
-    out: dict = {}
-    if "total_count" in value:
-        out["TotalCount"] = value["total_count"]
-    if "succeeded_count" in value:
-        out["SucceededCount"] = value["succeeded_count"]
-    if "failed_count" in value:
-        out["FailedCount"] = value["failed_count"]
-    if "last_updated_time" in value:
-        import capo_fsx.types.last_updated_time
-
-        out["LastUpdatedTime"] = (
-            capo_fsx.types.last_updated_time.serialize_aws_json_1_1(
-                value["last_updated_time"]
-            )
-        )
-    if "released_capacity" in value:
-        out["ReleasedCapacity"] = value["released_capacity"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataRepositoryTaskStatus:
     out: DataRepositoryTaskStatus = {}  # type: ignore[typeddict-item]
     if data.get("TotalCount") is not None:

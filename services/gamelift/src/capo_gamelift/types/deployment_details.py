@@ -14,13 +14,6 @@ class DeploymentDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentDetails) -> dict:
-    out: dict = {}
-    if "latest_deployment_id" in value:
-        out["LatestDeploymentId"] = value["latest_deployment_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeploymentDetails:
     out: DeploymentDetails = {}  # type: ignore[typeddict-item]
     if data.get("LatestDeploymentId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeploymentDetails) -> dict:
-    out: dict = {}
-    if "latest_deployment_id" in value:
-        out["LatestDeploymentId"] = value["latest_deployment_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeploymentDetails:
     out: DeploymentDetails = {}  # type: ignore[typeddict-item]
     if data.get("LatestDeploymentId") is not None:

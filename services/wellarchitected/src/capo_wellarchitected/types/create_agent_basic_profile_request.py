@@ -21,12 +21,3 @@ def serialize_json(value: CreateAgentBasicProfileRequest) -> dict:
 
         out["tags"] = capo_wellarchitected.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateAgentBasicProfileRequest:
-    out: CreateAgentBasicProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tags") is not None:
-        import capo_wellarchitected.types.tags
-
-        out["tags"] = capo_wellarchitected.types.tags.deserialize_json(data["tags"])
-    return out

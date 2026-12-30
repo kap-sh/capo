@@ -13,17 +13,6 @@ class ClusterConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ClusterConfiguration) -> dict:
-    out: dict = {}
-    if "ingest_query_instances" in value:
-        out["ingestQueryInstances"] = value["ingest_query_instances"]
-    if "query_only_instances" in value:
-        out["queryOnlyInstances"] = value["query_only_instances"]
-    if "dedicated_compactor" in value:
-        out["dedicatedCompactor"] = value["dedicated_compactor"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ClusterConfiguration:
     out: ClusterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ingestQueryInstances") is not None:

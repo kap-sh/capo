@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.call_as
     import capo_cloudformation.types.client_request_token
@@ -59,36 +57,3 @@ def serialize_query(
         capo_cloudformation.types.operation_result_filters.serialize_query(
             value["filters"], pairs, f"{key_prefix}Filters"
         )
-
-
-def deserialize_query(el: Element) -> ListStackSetOperationResultsInput:
-    out: ListStackSetOperationResultsInput = {}  # type: ignore[typeddict-item]
-    child_stack_set_name = el.find("StackSetName")
-    if child_stack_set_name is not None:
-        out["stack_set_name"] = str(child_stack_set_name.text or "")
-    child_operation_id = el.find("OperationId")
-    if child_operation_id is not None:
-        out["operation_id"] = str(child_operation_id.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_call_as = el.find("CallAs")
-    if child_call_as is not None:
-        import capo_cloudformation.types.call_as
-
-        out["call_as"] = capo_cloudformation.types.call_as.deserialize_query(
-            child_call_as
-        )
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_cloudformation.types.operation_result_filters
-
-        out["filters"] = (
-            capo_cloudformation.types.operation_result_filters.deserialize_query(
-                child_filters
-            )
-        )
-    return out

@@ -22,18 +22,3 @@ def serialize_json(value: GuardrailChecksPromptAttackCategoryConfigList) -> list
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> GuardrailChecksPromptAttackCategoryConfigList:
-    import capo_bedrock_runtime.types.guardrail_checks_prompt_attack_category_config
-
-    out: GuardrailChecksPromptAttackCategoryConfigList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_runtime.types.guardrail_checks_prompt_attack_category_config.deserialize_json(
-                item
-            )
-        )
-    return out

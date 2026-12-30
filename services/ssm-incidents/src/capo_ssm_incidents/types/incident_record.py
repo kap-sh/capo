@@ -59,68 +59,6 @@ class IncidentRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncidentRecord) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["title"] = value["title"]
-    if "summary" in value:
-        out["summary"] = value["summary"]
-    out["status"] = value["status"]
-    out["impact"] = value["impact"]
-    import capo_ssm_incidents.types._prelude.timestamp
-
-    out["creationTime"] = capo_ssm_incidents.types._prelude.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    if "resolved_time" in value:
-        import capo_ssm_incidents.types._prelude.timestamp
-
-        out["resolvedTime"] = (
-            capo_ssm_incidents.types._prelude.timestamp.serialize_json(
-                value["resolved_time"]
-            )
-        )
-    import capo_ssm_incidents.types._prelude.timestamp
-
-    out["lastModifiedTime"] = (
-        capo_ssm_incidents.types._prelude.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    )
-    out["lastModifiedBy"] = value["last_modified_by"]
-    if "automation_executions" in value:
-        import capo_ssm_incidents.types.automation_execution_set
-
-        out["automationExecutions"] = (
-            capo_ssm_incidents.types.automation_execution_set.serialize_json(
-                value["automation_executions"]
-            )
-        )
-    import capo_ssm_incidents.types.incident_record_source
-
-    out["incidentRecordSource"] = (
-        capo_ssm_incidents.types.incident_record_source.serialize_json(
-            value["incident_record_source"]
-        )
-    )
-    out["dedupeString"] = value["dedupe_string"]
-    if "chat_channel" in value:
-        import capo_ssm_incidents.types.chat_channel
-
-        out["chatChannel"] = capo_ssm_incidents.types.chat_channel.serialize_json(
-            value["chat_channel"]
-        )
-    if "notification_targets" in value:
-        import capo_ssm_incidents.types.notification_target_set
-
-        out["notificationTargets"] = (
-            capo_ssm_incidents.types.notification_target_set.serialize_json(
-                value["notification_targets"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IncidentRecord:
     out: IncidentRecord = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

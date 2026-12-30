@@ -29,19 +29,6 @@ class AttributeGroupDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeGroupDetails) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> AttributeGroupDetails:
     out: AttributeGroupDetails = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -18,18 +18,6 @@ class ModifyAccountAttributesResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ModifyAccountAttributesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "identity_configuration" in value:
-        import capo_redshift.types.account_identity_configuration
-
-        capo_redshift.types.account_identity_configuration.serialize_query(
-            value["identity_configuration"], pairs, f"{key_prefix}IdentityConfiguration"
-        )
-
-
 def deserialize_query(el: Element) -> ModifyAccountAttributesResult:
     out: ModifyAccountAttributesResult = {}  # type: ignore[typeddict-item]
     child_identity_configuration = el.find("IdentityConfiguration")

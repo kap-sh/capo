@@ -21,20 +21,6 @@ class DescribeServerlessCachesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeServerlessCachesResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "serverless_caches" in value:
-        import capo_elasticache.types.serverless_cache_list
-
-        capo_elasticache.types.serverless_cache_list.serialize_query(
-            value["serverless_caches"], pairs, f"{key_prefix}ServerlessCaches"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeServerlessCachesResponse:
     out: DescribeServerlessCachesResponse = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("NextToken")

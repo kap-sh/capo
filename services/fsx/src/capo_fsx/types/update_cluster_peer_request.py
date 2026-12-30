@@ -39,20 +39,3 @@ def serialize_aws_json_1_1(value: UpdateClusterPeerRequest) -> dict:
             value["peer_addresses"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateClusterPeerRequest:
-    out: UpdateClusterPeerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("ClusterPeerId") is not None:
-        out["cluster_peer_id"] = data["ClusterPeerId"]
-    if data.get("PeerClusterName") is not None:
-        out["peer_cluster_name"] = data["PeerClusterName"]
-    if data.get("PeerAddresses") is not None:
-        import capo_fsx.types.peer_addresses
-
-        out["peer_addresses"] = capo_fsx.types.peer_addresses.deserialize_aws_json_1_1(
-            data["PeerAddresses"]
-        )
-    return out

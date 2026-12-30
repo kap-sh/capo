@@ -69,38 +69,3 @@ def serialize_json(value: UpdateFleetMetricRequest) -> dict:
     if "expected_version" in value:
         out["expectedVersion"] = value["expected_version"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFleetMetricRequest:
-    out: UpdateFleetMetricRequest = {}  # type: ignore[typeddict-item]
-    if data.get("metricName") is not None:
-        out["metric_name"] = data["metricName"]
-    else:
-        out["metric_name"] = ""
-    if data.get("queryString") is not None:
-        out["query_string"] = data["queryString"]
-    if data.get("aggregationType") is not None:
-        import capo_iot.types.aggregation_type
-
-        out["aggregation_type"] = capo_iot.types.aggregation_type.deserialize_json(
-            data["aggregationType"]
-        )
-    if data.get("period") is not None:
-        out["period"] = data["period"]
-    if data.get("aggregationField") is not None:
-        out["aggregation_field"] = data["aggregationField"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("queryVersion") is not None:
-        out["query_version"] = data["queryVersion"]
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("unit") is not None:
-        import capo_iot.types.fleet_metric_unit
-
-        out["unit"] = capo_iot.types.fleet_metric_unit.deserialize_json(data["unit"])
-    if data.get("expectedVersion") is not None:
-        out["expected_version"] = data["expectedVersion"]
-    return out

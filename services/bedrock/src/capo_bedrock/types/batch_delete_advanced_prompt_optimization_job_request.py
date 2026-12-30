@@ -24,18 +24,3 @@ def serialize_json(value: BatchDeleteAdvancedPromptOptimizationJobRequest) -> di
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteAdvancedPromptOptimizationJobRequest:
-    out: BatchDeleteAdvancedPromptOptimizationJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobIdentifiers") is not None:
-        import capo_bedrock.types.advanced_prompt_optimization_job_identifiers
-
-        out["job_identifiers"] = (
-            capo_bedrock.types.advanced_prompt_optimization_job_identifiers.deserialize_json(
-                data["jobIdentifiers"]
-            )
-        )
-    else:
-        out["job_identifiers"] = []
-    return out

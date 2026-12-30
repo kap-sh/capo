@@ -28,12 +28,3 @@ def serialize_aws_json_1_0(value: CreateAirflowUiUrlRequest) -> dict:
     if "session_duration_in_seconds" in value:
         out["SessionDurationInSeconds"] = value["session_duration_in_seconds"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateAirflowUiUrlRequest:
-    out: CreateAirflowUiUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ExpiresInSeconds") is not None:
-        out["expires_in_seconds"] = data["ExpiresInSeconds"]
-    if data.get("SessionDurationInSeconds") is not None:
-        out["session_duration_in_seconds"] = data["SessionDurationInSeconds"]
-    return out

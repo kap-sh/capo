@@ -35,40 +35,6 @@ class ApiCache(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiCache) -> dict:
-    out: dict = {}
-    out["ttl"] = value.get("ttl", 0)
-    if "api_caching_behavior" in value:
-        import capo_appsync.types.api_caching_behavior
-
-        out["apiCachingBehavior"] = (
-            capo_appsync.types.api_caching_behavior.serialize_json(
-                value["api_caching_behavior"]
-            )
-        )
-    out["transitEncryptionEnabled"] = value.get("transit_encryption_enabled", False)
-    out["atRestEncryptionEnabled"] = value.get("at_rest_encryption_enabled", False)
-    if "type" in value:
-        import capo_appsync.types.api_cache_type
-
-        out["type"] = capo_appsync.types.api_cache_type.serialize_json(value["type"])
-    if "status" in value:
-        import capo_appsync.types.api_cache_status
-
-        out["status"] = capo_appsync.types.api_cache_status.serialize_json(
-            value["status"]
-        )
-    if "health_metrics_config" in value:
-        import capo_appsync.types.cache_health_metrics_config
-
-        out["healthMetricsConfig"] = (
-            capo_appsync.types.cache_health_metrics_config.serialize_json(
-                value["health_metrics_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ApiCache:
     out: ApiCache = {}  # type: ignore[typeddict-item]
     if data.get("ttl") is not None:

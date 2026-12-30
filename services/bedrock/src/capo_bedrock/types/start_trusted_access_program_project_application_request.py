@@ -20,16 +20,3 @@ class StartTrustedAccessProgramProjectApplicationRequest(TypedDict, closed=True)
 def serialize_json(value: StartTrustedAccessProgramProjectApplicationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> StartTrustedAccessProgramProjectApplicationRequest:
-    out: StartTrustedAccessProgramProjectApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("programIdentifier") is not None:
-        out["program_identifier"] = data["programIdentifier"]
-    else:
-        out["program_identifier"] = ""
-    if data.get("projectIdentifier") is not None:
-        out["project_identifier"] = data["projectIdentifier"]
-    else:
-        out["project_identifier"] = ""
-    return out

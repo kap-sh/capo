@@ -21,21 +21,6 @@ class VmInstanceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VmInstanceMetadata) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_inspector2.types.tag_map
-
-        out["tags"] = capo_inspector2.types.tag_map.serialize_json(value["tags"])
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    if "inventory_hash" in value:
-        out["inventoryHash"] = value["inventory_hash"]
-    if "vm_image_reference" in value:
-        out["vmImageReference"] = value["vm_image_reference"]
-    return out
-
-
 def deserialize_json(data: dict) -> VmInstanceMetadata:
     out: VmInstanceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:

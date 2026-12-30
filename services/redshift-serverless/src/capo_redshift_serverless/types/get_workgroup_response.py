@@ -16,16 +16,6 @@ class GetWorkgroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetWorkgroupResponse) -> dict:
-    out: dict = {}
-    import capo_redshift_serverless.types.workgroup
-
-    out["workgroup"] = capo_redshift_serverless.types.workgroup.serialize_aws_json_1_1(
-        value["workgroup"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetWorkgroupResponse:
     out: GetWorkgroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("workgroup") is not None:

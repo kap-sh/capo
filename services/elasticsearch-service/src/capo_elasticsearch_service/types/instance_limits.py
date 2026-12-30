@@ -15,19 +15,6 @@ class InstanceLimits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceLimits) -> dict:
-    out: dict = {}
-    if "instance_count_limits" in value:
-        import capo_elasticsearch_service.types.instance_count_limits
-
-        out["InstanceCountLimits"] = (
-            capo_elasticsearch_service.types.instance_count_limits.serialize_json(
-                value["instance_count_limits"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InstanceLimits:
     out: InstanceLimits = {}  # type: ignore[typeddict-item]
     if data.get("InstanceCountLimits") is not None:

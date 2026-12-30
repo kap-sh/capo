@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 from capo_s3_control._protocol.xml import Element, SubElement
-from capo_s3_control.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3_control.types.account_id
@@ -36,26 +35,3 @@ def serialize_xml(
         import capo_s3_control.types.tag_list
 
         capo_s3_control.types.tag_list.serialize_xml(value["tags"], el, "Tags")
-
-
-def deserialize_xml(el: Element) -> CreateStorageLensGroupRequest:
-    out: CreateStorageLensGroupRequest = {}  # type: ignore[typeddict-item]
-    child_storage_lens_group = el.find("StorageLensGroup")
-    if child_storage_lens_group is not None:
-        import capo_s3_control.types.storage_lens_group
-
-        out["storage_lens_group"] = (
-            capo_s3_control.types.storage_lens_group.deserialize_xml(
-                child_storage_lens_group
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateStorageLensGroupRequest.storage_lens_group required"
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_s3_control.types.tag_list
-
-        out["tags"] = capo_s3_control.types.tag_list.deserialize_xml(child_tags)
-    return out

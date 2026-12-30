@@ -50,26 +50,3 @@ def serialize_aws_json_1_1(value: ListServerNeighborsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListServerNeighborsRequest:
-    out: ListServerNeighborsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configurationId") is not None:
-        out["configuration_id"] = data["configurationId"]
-    else:
-        out["configuration_id"] = ""
-    if data.get("portInformationNeeded") is not None:
-        out["port_information_needed"] = data["portInformationNeeded"]
-    if data.get("neighborConfigurationIds") is not None:
-        import capo_application_discovery_service.types.configuration_id_list
-
-        out["neighbor_configuration_ids"] = (
-            capo_application_discovery_service.types.configuration_id_list.deserialize_aws_json_1_1(
-                data["neighborConfigurationIds"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

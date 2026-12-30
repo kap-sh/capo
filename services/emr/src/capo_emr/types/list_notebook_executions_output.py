@@ -19,21 +19,6 @@ class ListNotebookExecutionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListNotebookExecutionsOutput) -> dict:
-    out: dict = {}
-    if "notebook_executions" in value:
-        import capo_emr.types.notebook_execution_summary_list
-
-        out["NotebookExecutions"] = (
-            capo_emr.types.notebook_execution_summary_list.serialize_aws_json_1_1(
-                value["notebook_executions"]
-            )
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListNotebookExecutionsOutput:
     out: ListNotebookExecutionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotebookExecutions") is not None:

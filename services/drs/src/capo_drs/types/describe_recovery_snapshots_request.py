@@ -48,26 +48,3 @@ def serialize_json(value: DescribeRecoverySnapshotsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeRecoverySnapshotsRequest:
-    out: DescribeRecoverySnapshotsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceServerID") is not None:
-        out["source_server_id"] = data["sourceServerID"]
-    else:
-        out["source_server_id"] = ""
-    if data.get("filters") is not None:
-        import capo_drs.types.describe_recovery_snapshots_request_filters
-
-        out["filters"] = (
-            capo_drs.types.describe_recovery_snapshots_request_filters.deserialize_json(
-                data["filters"]
-            )
-        )
-    if data.get("order") is not None:
-        out["order"] = data["order"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

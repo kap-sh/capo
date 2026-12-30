@@ -24,19 +24,6 @@ class TraversedComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TraversedComponent) -> dict:
-    out: dict = {}
-    if "component_id" in value:
-        out["componentId"] = value["component_id"]
-    if "component_type" in value:
-        out["componentType"] = value["component_type"]
-    if "component_arn" in value:
-        out["componentArn"] = value["component_arn"]
-    if "service_name" in value:
-        out["serviceName"] = value["service_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> TraversedComponent:
     out: TraversedComponent = {}  # type: ignore[typeddict-item]
     if data.get("componentId") is not None:

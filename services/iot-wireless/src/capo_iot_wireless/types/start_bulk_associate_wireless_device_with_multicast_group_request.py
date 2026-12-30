@@ -28,20 +28,3 @@ def serialize_json(
 
         out["Tags"] = capo_iot_wireless.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(
-    data: dict,
-) -> StartBulkAssociateWirelessDeviceWithMulticastGroupRequest:
-    out: StartBulkAssociateWirelessDeviceWithMulticastGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("QueryString") is not None:
-        out["query_string"] = data["QueryString"]
-    if data.get("Tags") is not None:
-        import capo_iot_wireless.types.tag_list
-
-        out["tags"] = capo_iot_wireless.types.tag_list.deserialize_json(data["Tags"])
-    return out

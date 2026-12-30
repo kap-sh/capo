@@ -16,19 +16,6 @@ class GetMobileSdkReleaseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMobileSdkReleaseResponse) -> dict:
-    out: dict = {}
-    if "mobile_sdk_release" in value:
-        import capo_wafv2.types.mobile_sdk_release
-
-        out["MobileSdkRelease"] = (
-            capo_wafv2.types.mobile_sdk_release.serialize_aws_json_1_1(
-                value["mobile_sdk_release"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetMobileSdkReleaseResponse:
     out: GetMobileSdkReleaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("MobileSdkRelease") is not None:

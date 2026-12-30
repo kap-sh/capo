@@ -16,19 +16,6 @@ class DescribeResponsibilityTransferResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeResponsibilityTransferResponse) -> dict:
-    out: dict = {}
-    if "responsibility_transfer" in value:
-        import capo_organizations.types.responsibility_transfer
-
-        out["ResponsibilityTransfer"] = (
-            capo_organizations.types.responsibility_transfer.serialize_aws_json_1_1(
-                value["responsibility_transfer"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeResponsibilityTransferResponse:
     out: DescribeResponsibilityTransferResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResponsibilityTransfer") is not None:

@@ -46,29 +46,6 @@ def serialize_json(value: AuthenticationConfigurationPatch) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AuthenticationConfigurationPatch:
-    out: AuthenticationConfigurationPatch = {}  # type: ignore[typeddict-item]
-    if data.get("secretArn") is not None:
-        out["secret_arn"] = data["secretArn"]
-    if data.get("basicAuthenticationCredentials") is not None:
-        import capo_datazone.types.basic_authentication_credentials
-
-        out["basic_authentication_credentials"] = (
-            capo_datazone.types.basic_authentication_credentials.deserialize_json(
-                data["basicAuthenticationCredentials"]
-            )
-        )
-    if data.get("oAuth2Properties") is not None:
-        import capo_datazone.types.o_auth2_properties_patch
-
-        out["o_auth2_properties"] = (
-            capo_datazone.types.o_auth2_properties_patch.deserialize_json(
-                data["oAuth2Properties"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AuthenticationConfigurationPatch) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "basic_authentication_credentials" in value:

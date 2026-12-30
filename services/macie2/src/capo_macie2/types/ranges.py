@@ -9,15 +9,6 @@ Ranges: TypeAlias = list["capo_macie2.types.range.Range"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ranges) -> list:
-    import capo_macie2.types.range
-
-    out: list = []
-    for item in value:
-        out.append(capo_macie2.types.range.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Ranges:
     import capo_macie2.types.range
 

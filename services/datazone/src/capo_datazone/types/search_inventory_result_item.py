@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_datazone.errors import DeserializationError, SerializationError
+from capo_datazone.errors import DeserializationError
 from capo_datazone.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -42,47 +42,6 @@ SearchInventoryResultItem: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchInventoryResultItem) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"SearchInventoryResultItem: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "glossaryItem" in value:
-        import capo_datazone.types.glossary_item
-
-        return {
-            "glossaryItem": capo_datazone.types.glossary_item.serialize_json(
-                value["glossaryItem"]
-            )
-        }
-    elif "glossaryTermItem" in value:
-        import capo_datazone.types.glossary_term_item
-
-        return {
-            "glossaryTermItem": capo_datazone.types.glossary_term_item.serialize_json(
-                value["glossaryTermItem"]
-            )
-        }
-    elif "assetItem" in value:
-        import capo_datazone.types.asset_item
-
-        return {
-            "assetItem": capo_datazone.types.asset_item.serialize_json(
-                value["assetItem"]
-            )
-        }
-    elif "dataProductItem" in value:
-        import capo_datazone.types.data_product_result_item
-
-        return {
-            "dataProductItem": capo_datazone.types.data_product_result_item.serialize_json(
-                value["dataProductItem"]
-            )
-        }
-    else:
-        raise SerializationError("SearchInventoryResultItem: no variant present")
-
-
 def deserialize_json(data: dict) -> SearchInventoryResultItem:
     if data.get("glossaryItem") is not None:
         import capo_datazone.types.glossary_item

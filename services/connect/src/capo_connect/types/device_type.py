@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#DeviceType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DeviceType: TypeAlias = Literal[
     "GCM",
@@ -12,7 +12,3 @@ DeviceType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DeviceType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DeviceType:
-    return cast(DeviceType, data)

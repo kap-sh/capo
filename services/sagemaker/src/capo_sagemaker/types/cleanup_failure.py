@@ -22,23 +22,6 @@ class CleanupFailure(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CleanupFailure) -> dict:
-    out: dict = {}
-    if "step_name" in value:
-        out["StepName"] = value["step_name"]
-    if "error_code" in value:
-        import capo_sagemaker.types.cleanup_failure_error_code
-
-        out["ErrorCode"] = (
-            capo_sagemaker.types.cleanup_failure_error_code.serialize_aws_json_1_1(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CleanupFailure:
     out: CleanupFailure = {}  # type: ignore[typeddict-item]
     if data.get("StepName") is not None:

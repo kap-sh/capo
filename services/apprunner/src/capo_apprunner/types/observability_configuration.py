@@ -42,49 +42,6 @@ class ObservabilityConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ObservabilityConfiguration) -> dict:
-    out: dict = {}
-    if "observability_configuration_arn" in value:
-        out["ObservabilityConfigurationArn"] = value["observability_configuration_arn"]
-    if "observability_configuration_name" in value:
-        out["ObservabilityConfigurationName"] = value[
-            "observability_configuration_name"
-        ]
-    if "trace_configuration" in value:
-        import capo_apprunner.types.trace_configuration
-
-        out["TraceConfiguration"] = (
-            capo_apprunner.types.trace_configuration.serialize_aws_json_1_0(
-                value["trace_configuration"]
-            )
-        )
-    out["ObservabilityConfigurationRevision"] = value.get(
-        "observability_configuration_revision", 0
-    )
-    out["Latest"] = value.get("latest", False)
-    if "status" in value:
-        import capo_apprunner.types.observability_configuration_status
-
-        out["Status"] = (
-            capo_apprunner.types.observability_configuration_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "created_at" in value:
-        import capo_apprunner.types.timestamp
-
-        out["CreatedAt"] = capo_apprunner.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "deleted_at" in value:
-        import capo_apprunner.types.timestamp
-
-        out["DeletedAt"] = capo_apprunner.types.timestamp.serialize_aws_json_1_0(
-            value["deleted_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ObservabilityConfiguration:
     out: ObservabilityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ObservabilityConfigurationArn") is not None:

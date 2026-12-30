@@ -40,37 +40,6 @@ class OrderableReplicationInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrderableReplicationInstance) -> dict:
-    out: dict = {}
-    if "engine_version" in value:
-        out["EngineVersion"] = value["engine_version"]
-    if "replication_instance_class" in value:
-        out["ReplicationInstanceClass"] = value["replication_instance_class"]
-    if "storage_type" in value:
-        out["StorageType"] = value["storage_type"]
-    out["MinAllocatedStorage"] = value.get("min_allocated_storage", 0)
-    out["MaxAllocatedStorage"] = value.get("max_allocated_storage", 0)
-    out["DefaultAllocatedStorage"] = value.get("default_allocated_storage", 0)
-    out["IncludedAllocatedStorage"] = value.get("included_allocated_storage", 0)
-    if "availability_zones" in value:
-        import capo_database_migration_service.types.availability_zones_list
-
-        out["AvailabilityZones"] = (
-            capo_database_migration_service.types.availability_zones_list.serialize_aws_json_1_1(
-                value["availability_zones"]
-            )
-        )
-    if "release_status" in value:
-        import capo_database_migration_service.types.release_status_values
-
-        out["ReleaseStatus"] = (
-            capo_database_migration_service.types.release_status_values.serialize_aws_json_1_1(
-                value["release_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OrderableReplicationInstance:
     out: OrderableReplicationInstance = {}  # type: ignore[typeddict-item]
     if data.get("EngineVersion") is not None:

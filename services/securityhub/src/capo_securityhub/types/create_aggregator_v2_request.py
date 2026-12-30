@@ -42,22 +42,3 @@ def serialize_json(value: CreateAggregatorV2Request) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateAggregatorV2Request:
-    out: CreateAggregatorV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("RegionLinkingMode") is not None:
-        out["region_linking_mode"] = data["RegionLinkingMode"]
-    if data.get("LinkedRegions") is not None:
-        import capo_securityhub.types.string_list
-
-        out["linked_regions"] = capo_securityhub.types.string_list.deserialize_json(
-            data["LinkedRegions"]
-        )
-    if data.get("Tags") is not None:
-        import capo_securityhub.types.tag_map
-
-        out["tags"] = capo_securityhub.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

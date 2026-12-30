@@ -47,49 +47,6 @@ class EnabledControlDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledControlDetails) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "control_identifier" in value:
-        out["controlIdentifier"] = value["control_identifier"]
-    if "target_identifier" in value:
-        out["targetIdentifier"] = value["target_identifier"]
-    if "status_summary" in value:
-        import capo_controltower.types.enablement_status_summary
-
-        out["statusSummary"] = (
-            capo_controltower.types.enablement_status_summary.serialize_json(
-                value["status_summary"]
-            )
-        )
-    if "drift_status_summary" in value:
-        import capo_controltower.types.drift_status_summary
-
-        out["driftStatusSummary"] = (
-            capo_controltower.types.drift_status_summary.serialize_json(
-                value["drift_status_summary"]
-            )
-        )
-    if "parent_identifier" in value:
-        out["parentIdentifier"] = value["parent_identifier"]
-    if "target_regions" in value:
-        import capo_controltower.types.target_regions
-
-        out["targetRegions"] = capo_controltower.types.target_regions.serialize_json(
-            value["target_regions"]
-        )
-    if "parameters" in value:
-        import capo_controltower.types.enabled_control_parameter_summaries
-
-        out["parameters"] = (
-            capo_controltower.types.enabled_control_parameter_summaries.serialize_json(
-                value["parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnabledControlDetails:
     out: EnabledControlDetails = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -18,14 +18,3 @@ def serialize_json(value: BatchGetJobIdentifiers) -> list:
     for item in value:
         out.append(capo_deadline.types.batch_get_job_identifier.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> BatchGetJobIdentifiers:
-    import capo_deadline.types.batch_get_job_identifier
-
-    out: BatchGetJobIdentifiers = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_deadline.types.batch_get_job_identifier.deserialize_json(item))
-    return out

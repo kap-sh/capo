@@ -14,13 +14,6 @@ class CreateMaintenanceWindowResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMaintenanceWindowResult) -> dict:
-    out: dict = {}
-    if "window_id" in value:
-        out["WindowId"] = value["window_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateMaintenanceWindowResult:
     out: CreateMaintenanceWindowResult = {}  # type: ignore[typeddict-item]
     if data.get("WindowId") is not None:

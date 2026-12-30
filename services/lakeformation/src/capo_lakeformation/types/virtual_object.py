@@ -23,14 +23,3 @@ def serialize_json(value: VirtualObject) -> dict:
     if "e_tag" in value:
         out["ETag"] = value["e_tag"]
     return out
-
-
-def deserialize_json(data: dict) -> VirtualObject:
-    out: VirtualObject = {}  # type: ignore[typeddict-item]
-    if data.get("Uri") is not None:
-        out["uri"] = data["Uri"]
-    else:
-        out["uri"] = ""
-    if data.get("ETag") is not None:
-        out["e_tag"] = data["ETag"]
-    return out

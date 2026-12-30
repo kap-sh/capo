@@ -44,24 +44,3 @@ def serialize_json(value: VoiceMessage) -> dict:
     if "voice_id" in value:
         out["VoiceId"] = value["voice_id"]
     return out
-
-
-def deserialize_json(data: dict) -> VoiceMessage:
-    out: VoiceMessage = {}  # type: ignore[typeddict-item]
-    if data.get("Body") is not None:
-        out["body"] = data["Body"]
-    if data.get("LanguageCode") is not None:
-        out["language_code"] = data["LanguageCode"]
-    if data.get("OriginationNumber") is not None:
-        out["origination_number"] = data["OriginationNumber"]
-    if data.get("Substitutions") is not None:
-        import capo_pinpoint.types.map_of_list_of__string
-
-        out["substitutions"] = (
-            capo_pinpoint.types.map_of_list_of__string.deserialize_json(
-                data["Substitutions"]
-            )
-        )
-    if data.get("VoiceId") is not None:
-        out["voice_id"] = data["VoiceId"]
-    return out

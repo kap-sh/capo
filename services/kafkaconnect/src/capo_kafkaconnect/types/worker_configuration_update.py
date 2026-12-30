@@ -22,16 +22,3 @@ def serialize_json(value: WorkerConfigurationUpdate) -> dict:
     out["revision"] = value["revision"]
     out["workerConfigurationArn"] = value["worker_configuration_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> WorkerConfigurationUpdate:
-    out: WorkerConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("revision") is not None:
-        out["revision"] = data["revision"]
-    else:
-        out["revision"] = 0
-    if data.get("workerConfigurationArn") is not None:
-        out["worker_configuration_arn"] = data["workerConfigurationArn"]
-    else:
-        out["worker_configuration_arn"] = ""
-    return out

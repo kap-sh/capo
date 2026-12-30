@@ -11,15 +11,6 @@ AssignedSessionActions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssignedSessionActions) -> list:
-    import capo_deadline.types.assigned_session_action
-
-    out: list = []
-    for item in value:
-        out.append(capo_deadline.types.assigned_session_action.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AssignedSessionActions:
     import capo_deadline.types.assigned_session_action
 

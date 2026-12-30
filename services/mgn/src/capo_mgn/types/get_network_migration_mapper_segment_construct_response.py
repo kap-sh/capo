@@ -16,19 +16,6 @@ class GetNetworkMigrationMapperSegmentConstructResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNetworkMigrationMapperSegmentConstructResponse) -> dict:
-    out: dict = {}
-    if "construct" in value:
-        import capo_mgn.types.network_migration_mapper_segment_construct
-
-        out["construct"] = (
-            capo_mgn.types.network_migration_mapper_segment_construct.serialize_json(
-                value["construct"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetNetworkMigrationMapperSegmentConstructResponse:
     out: GetNetworkMigrationMapperSegmentConstructResponse = {}  # type: ignore[typeddict-item]
     if data.get("construct") is not None:

@@ -11,15 +11,6 @@ class RouteNoticeDetailRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteNoticeDetailRange) -> dict:
-    out: dict = {}
-    if "min" in value:
-        out["Min"] = value["min"]
-    if "max" in value:
-        out["Max"] = value["max"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteNoticeDetailRange:
     out: RouteNoticeDetailRange = {}  # type: ignore[typeddict-item]
     if data.get("Min") is not None:

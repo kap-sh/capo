@@ -17,18 +17,6 @@ class ListExperimentsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListExperimentsOutput) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.experiment_summary_list
-
-    out["items"] = capo_cloudwatchomni.types.experiment_summary_list.serialize_cbor(
-        value["items"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListExperimentsOutput:
     out: ListExperimentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

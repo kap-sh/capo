@@ -11,15 +11,6 @@ RtmpMediaStreamInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtmpMediaStreamInfoList) -> list:
-    import capo_mediaconnect.types.rtmp_media_stream_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_mediaconnect.types.rtmp_media_stream_info.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RtmpMediaStreamInfoList:
     import capo_mediaconnect.types.rtmp_media_stream_info
 

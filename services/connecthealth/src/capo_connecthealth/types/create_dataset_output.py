@@ -27,26 +27,6 @@ class CreateDatasetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDatasetOutput) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["datasetId"] = value["dataset_id"]
-    import capo_connecthealth.types.dataset_type
-
-    out["type"] = capo_connecthealth.types.dataset_type.serialize_json(value["type"])
-    import capo_connecthealth.types.dataset_status
-
-    out["status"] = capo_connecthealth.types.dataset_status.serialize_json(
-        value["status"]
-    )
-    import capo_connecthealth.types._prelude.timestamp
-
-    out["createdAt"] = capo_connecthealth.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDatasetOutput:
     out: CreateDatasetOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

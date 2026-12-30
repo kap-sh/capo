@@ -22,18 +22,6 @@ class CreateDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDatasetResponse) -> dict:
-    out: dict = {}
-    out["datasetId"] = value["dataset_id"]
-    out["datasetArn"] = value["dataset_arn"]
-    import capo_iotsitewise.types.dataset_status
-
-    out["datasetStatus"] = capo_iotsitewise.types.dataset_status.serialize_json(
-        value["dataset_status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDatasetResponse:
     out: CreateDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:

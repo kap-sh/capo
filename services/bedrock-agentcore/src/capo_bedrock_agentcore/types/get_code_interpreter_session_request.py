@@ -19,16 +19,3 @@ class GetCodeInterpreterSessionRequest(TypedDict, closed=True):
 def serialize_json(value: GetCodeInterpreterSessionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCodeInterpreterSessionRequest:
-    out: GetCodeInterpreterSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("codeInterpreterIdentifier") is not None:
-        out["code_interpreter_identifier"] = data["codeInterpreterIdentifier"]
-    else:
-        out["code_interpreter_identifier"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    return out

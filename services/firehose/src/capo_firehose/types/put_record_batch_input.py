@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: PutRecordBatchInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutRecordBatchInput:
-    out: PutRecordBatchInput = {}  # type: ignore[typeddict-item]
-    if data.get("DeliveryStreamName") is not None:
-        out["delivery_stream_name"] = data["DeliveryStreamName"]
-    else:
-        out["delivery_stream_name"] = ""
-    if data.get("Records") is not None:
-        import capo_firehose.types.put_record_batch_request_entry_list
-
-        out["records"] = (
-            capo_firehose.types.put_record_batch_request_entry_list.deserialize_aws_json_1_1(
-                data["Records"]
-            )
-        )
-    else:
-        out["records"] = []
-    return out

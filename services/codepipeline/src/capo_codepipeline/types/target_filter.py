@@ -38,27 +38,6 @@ def serialize_aws_json_1_1(value: TargetFilter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TargetFilter:
-    out: TargetFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_codepipeline.types.target_filter_name
-
-        out["name"] = (
-            capo_codepipeline.types.target_filter_name.deserialize_aws_json_1_1(
-                data["name"]
-            )
-        )
-    if data.get("values") is not None:
-        import capo_codepipeline.types.target_filter_value_list
-
-        out["values"] = (
-            capo_codepipeline.types.target_filter_value_list.deserialize_aws_json_1_1(
-                data["values"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TargetFilter) -> dict:
     out: dict = {}
@@ -73,24 +52,5 @@ def serialize_cbor(value: TargetFilter) -> dict:
 
         out["values"] = capo_codepipeline.types.target_filter_value_list.serialize_cbor(
             value["values"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> TargetFilter:
-    out: TargetFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_codepipeline.types.target_filter_name
-
-        out["name"] = capo_codepipeline.types.target_filter_name.deserialize_cbor(
-            data["name"]
-        )
-    if data.get("values") is not None:
-        import capo_codepipeline.types.target_filter_value_list
-
-        out["values"] = (
-            capo_codepipeline.types.target_filter_value_list.deserialize_cbor(
-                data["values"]
-            )
         )
     return out

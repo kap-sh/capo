@@ -17,15 +17,6 @@ class UsageInstruction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UsageInstruction) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UsageInstruction:
     out: UsageInstruction = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> UsageInstruction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UsageInstruction) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> UsageInstruction:
     out: UsageInstruction = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

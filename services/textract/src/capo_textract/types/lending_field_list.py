@@ -9,15 +9,6 @@ LendingFieldList: TypeAlias = list["capo_textract.types.lending_field.LendingFie
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LendingFieldList) -> list:
-    import capo_textract.types.lending_field
-
-    out: list = []
-    for item in value:
-        out.append(capo_textract.types.lending_field.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> LendingFieldList:
     import capo_textract.types.lending_field
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> LendingFieldList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LendingFieldList) -> list:
-    import capo_textract.types.lending_field
-
-    out: list = []
-    for item in value:
-        out.append(capo_textract.types.lending_field.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> LendingFieldList:
     import capo_textract.types.lending_field
 

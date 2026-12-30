@@ -10,9 +10,5 @@ ClusterAlertState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterAlertState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ClusterAlertState:
     return cast(ClusterAlertState, data)

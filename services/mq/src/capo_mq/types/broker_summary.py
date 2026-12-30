@@ -32,43 +32,6 @@ class BrokerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrokerSummary) -> dict:
-    out: dict = {}
-    if "broker_arn" in value:
-        out["brokerArn"] = value["broker_arn"]
-    if "broker_id" in value:
-        out["brokerId"] = value["broker_id"]
-    if "broker_name" in value:
-        out["brokerName"] = value["broker_name"]
-    if "broker_state" in value:
-        import capo_mq.types.broker_state
-
-        out["brokerState"] = capo_mq.types.broker_state.serialize_json(
-            value["broker_state"]
-        )
-    if "created" in value:
-        import capo_mq.types.__timestamp_iso8601
-
-        out["created"] = capo_mq.types.__timestamp_iso8601.serialize_json(
-            value["created"]
-        )
-    if "deployment_mode" in value:
-        import capo_mq.types.deployment_mode
-
-        out["deploymentMode"] = capo_mq.types.deployment_mode.serialize_json(
-            value["deployment_mode"]
-        )
-    if "engine_type" in value:
-        import capo_mq.types.engine_type
-
-        out["engineType"] = capo_mq.types.engine_type.serialize_json(
-            value["engine_type"]
-        )
-    if "host_instance_type" in value:
-        out["hostInstanceType"] = value["host_instance_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> BrokerSummary:
     out: BrokerSummary = {}  # type: ignore[typeddict-item]
     if data.get("brokerArn") is not None:

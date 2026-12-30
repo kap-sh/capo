@@ -16,15 +16,6 @@ class IpCountry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IpCountry) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["code"] = value["code"]
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> IpCountry:
     out: IpCountry = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

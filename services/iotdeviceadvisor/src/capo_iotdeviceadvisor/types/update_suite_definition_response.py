@@ -34,31 +34,6 @@ class UpdateSuiteDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSuiteDefinitionResponse) -> dict:
-    out: dict = {}
-    if "suite_definition_id" in value:
-        out["suiteDefinitionId"] = value["suite_definition_id"]
-    if "suite_definition_arn" in value:
-        out["suiteDefinitionArn"] = value["suite_definition_arn"]
-    if "suite_definition_name" in value:
-        out["suiteDefinitionName"] = value["suite_definition_name"]
-    if "suite_definition_version" in value:
-        out["suiteDefinitionVersion"] = value["suite_definition_version"]
-    if "created_at" in value:
-        import capo_iotdeviceadvisor.types.timestamp
-
-        out["createdAt"] = capo_iotdeviceadvisor.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_iotdeviceadvisor.types.timestamp
-
-        out["lastUpdatedAt"] = capo_iotdeviceadvisor.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSuiteDefinitionResponse:
     out: UpdateSuiteDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("suiteDefinitionId") is not None:

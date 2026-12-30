@@ -32,18 +32,3 @@ def serialize_json(value: DashConfigurationForPut) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DashConfigurationForPut:
-    out: DashConfigurationForPut = {}  # type: ignore[typeddict-item]
-    if data.get("MpdLocation") is not None:
-        out["mpd_location"] = data["MpdLocation"]
-    if data.get("OriginManifestType") is not None:
-        import capo_mediatailor.types.origin_manifest_type
-
-        out["origin_manifest_type"] = (
-            capo_mediatailor.types.origin_manifest_type.deserialize_json(
-                data["OriginManifestType"]
-            )
-        )
-    return out

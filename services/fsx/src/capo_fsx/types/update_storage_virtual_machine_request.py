@@ -47,25 +47,6 @@ def serialize_aws_json_1_1(value: UpdateStorageVirtualMachineRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateStorageVirtualMachineRequest:
-    out: UpdateStorageVirtualMachineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ActiveDirectoryConfiguration") is not None:
-        import capo_fsx.types.update_svm_active_directory_configuration
-
-        out["active_directory_configuration"] = (
-            capo_fsx.types.update_svm_active_directory_configuration.deserialize_aws_json_1_1(
-                data["ActiveDirectoryConfiguration"]
-            )
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("StorageVirtualMachineId") is not None:
-        out["storage_virtual_machine_id"] = data["StorageVirtualMachineId"]
-    if data.get("SvmAdminPassword") is not None:
-        out["svm_admin_password"] = data["SvmAdminPassword"]
-    return out
-
-
 def redact_sensitive(value: UpdateStorageVirtualMachineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "active_directory_configuration" in value:

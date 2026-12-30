@@ -45,62 +45,6 @@ class Ingestion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ingestion) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    if "ingestion_id" in value:
-        out["IngestionId"] = value["ingestion_id"]
-    import capo_quicksight.types.ingestion_status
-
-    out["IngestionStatus"] = capo_quicksight.types.ingestion_status.serialize_json(
-        value["ingestion_status"]
-    )
-    if "error_info" in value:
-        import capo_quicksight.types.error_info
-
-        out["ErrorInfo"] = capo_quicksight.types.error_info.serialize_json(
-            value["error_info"]
-        )
-    if "row_info" in value:
-        import capo_quicksight.types.row_info
-
-        out["RowInfo"] = capo_quicksight.types.row_info.serialize_json(
-            value["row_info"]
-        )
-    if "queue_info" in value:
-        import capo_quicksight.types.queue_info
-
-        out["QueueInfo"] = capo_quicksight.types.queue_info.serialize_json(
-            value["queue_info"]
-        )
-    import capo_quicksight.types.timestamp
-
-    out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-        value["created_time"]
-    )
-    if "ingestion_time_in_seconds" in value:
-        out["IngestionTimeInSeconds"] = value["ingestion_time_in_seconds"]
-    if "ingestion_size_in_bytes" in value:
-        out["IngestionSizeInBytes"] = value["ingestion_size_in_bytes"]
-    if "request_source" in value:
-        import capo_quicksight.types.ingestion_request_source
-
-        out["RequestSource"] = (
-            capo_quicksight.types.ingestion_request_source.serialize_json(
-                value["request_source"]
-            )
-        )
-    if "request_type" in value:
-        import capo_quicksight.types.ingestion_request_type
-
-        out["RequestType"] = (
-            capo_quicksight.types.ingestion_request_type.serialize_json(
-                value["request_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Ingestion:
     out: Ingestion = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

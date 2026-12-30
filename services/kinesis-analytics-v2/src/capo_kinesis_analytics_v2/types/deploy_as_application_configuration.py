@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_kinesis_analytics_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_analytics_v2.types.s3_content_base_location
 
@@ -27,21 +25,4 @@ def serialize_aws_json_1_1(value: DeployAsApplicationConfiguration) -> dict:
             value["s3_content_location"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeployAsApplicationConfiguration:
-    out: DeployAsApplicationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("S3ContentLocation") is not None:
-        import capo_kinesis_analytics_v2.types.s3_content_base_location
-
-        out["s3_content_location"] = (
-            capo_kinesis_analytics_v2.types.s3_content_base_location.deserialize_aws_json_1_1(
-                data["S3ContentLocation"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "DeployAsApplicationConfiguration.s3_content_location required"
-        )
     return out

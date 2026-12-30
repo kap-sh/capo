@@ -59,36 +59,3 @@ def serialize_json(value: RegisterCACertificateRequest) -> dict:
             value["certificate_mode"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RegisterCACertificateRequest:
-    out: RegisterCACertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("caCertificate") is not None:
-        out["ca_certificate"] = data["caCertificate"]
-    else:
-        out["ca_certificate"] = ""
-    if data.get("verificationCertificate") is not None:
-        out["verification_certificate"] = data["verificationCertificate"]
-    if data.get("setAsActive") is not None:
-        out["set_as_active"] = data["setAsActive"]
-    if data.get("allowAutoRegistration") is not None:
-        out["allow_auto_registration"] = data["allowAutoRegistration"]
-    if data.get("registrationConfig") is not None:
-        import capo_iot.types.registration_config
-
-        out["registration_config"] = (
-            capo_iot.types.registration_config.deserialize_json(
-                data["registrationConfig"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_iot.types.tag_list
-
-        out["tags"] = capo_iot.types.tag_list.deserialize_json(data["tags"])
-    if data.get("certificateMode") is not None:
-        import capo_iot.types.certificate_mode
-
-        out["certificate_mode"] = capo_iot.types.certificate_mode.deserialize_json(
-            data["certificateMode"]
-        )
-    return out

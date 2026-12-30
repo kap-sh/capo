@@ -22,33 +22,6 @@ class ChannelBan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelBan) -> dict:
-    out: dict = {}
-    if "member" in value:
-        import capo_chime_sdk_messaging.types.identity
-
-        out["Member"] = capo_chime_sdk_messaging.types.identity.serialize_json(
-            value["member"]
-        )
-    if "channel_arn" in value:
-        out["ChannelArn"] = value["channel_arn"]
-    if "created_timestamp" in value:
-        import capo_chime_sdk_messaging.types.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "created_by" in value:
-        import capo_chime_sdk_messaging.types.identity
-
-        out["CreatedBy"] = capo_chime_sdk_messaging.types.identity.serialize_json(
-            value["created_by"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelBan:
     out: ChannelBan = {}  # type: ignore[typeddict-item]
     if data.get("Member") is not None:

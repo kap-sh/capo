@@ -64,43 +64,6 @@ def serialize_json(value: UpdatePipelineRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatePipelineRequest:
-    out: UpdatePipelineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("pipelineName") is not None:
-        out["pipeline_name"] = data["pipelineName"]
-    else:
-        out["pipeline_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("environmentVariables") is not None:
-        import capo_iotsitewise.types.environment_variables_map
-
-        out["environment_variables"] = (
-            capo_iotsitewise.types.environment_variables_map.deserialize_json(
-                data["environmentVariables"]
-            )
-        )
-    if data.get("artifactsPersistenceConfiguration") is not None:
-        import capo_iotsitewise.types.artifacts_persistence_configuration
-
-        out["artifacts_persistence_configuration"] = (
-            capo_iotsitewise.types.artifacts_persistence_configuration.deserialize_json(
-                data["artifactsPersistenceConfiguration"]
-            )
-        )
-    if data.get("computations") is not None:
-        import capo_iotsitewise.types.compute_node_list
-
-        out["computations"] = capo_iotsitewise.types.compute_node_list.deserialize_json(
-            data["computations"]
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatePipelineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:

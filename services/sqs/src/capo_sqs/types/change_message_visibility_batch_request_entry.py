@@ -26,18 +26,3 @@ def serialize_aws_json_1_0(value: ChangeMessageVisibilityBatchRequestEntry) -> d
     if "visibility_timeout" in value:
         out["VisibilityTimeout"] = value["visibility_timeout"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ChangeMessageVisibilityBatchRequestEntry:
-    out: ChangeMessageVisibilityBatchRequestEntry = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("ReceiptHandle") is not None:
-        out["receipt_handle"] = data["ReceiptHandle"]
-    else:
-        out["receipt_handle"] = ""
-    if data.get("VisibilityTimeout") is not None:
-        out["visibility_timeout"] = data["VisibilityTimeout"]
-    return out

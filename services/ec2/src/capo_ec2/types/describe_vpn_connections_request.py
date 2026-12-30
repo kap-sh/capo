@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.filter_list
@@ -42,25 +40,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> DescribeVpnConnectionsRequest:
-    out: DescribeVpnConnectionsRequest = {}  # type: ignore[typeddict-item]
-    child_filters = el.find("Filter")
-    if child_filters is not None:
-        import capo_ec2.types.filter_list
-
-        out["filters"] = capo_ec2.types.filter_list.deserialize_ec2_query(child_filters)
-    child_vpn_connection_ids = el.find("VpnConnectionId")
-    if child_vpn_connection_ids is not None:
-        import capo_ec2.types.vpn_connection_id_string_list
-
-        out["vpn_connection_ids"] = (
-            capo_ec2.types.vpn_connection_id_string_list.deserialize_ec2_query(
-                child_vpn_connection_ids
-            )
-        )
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

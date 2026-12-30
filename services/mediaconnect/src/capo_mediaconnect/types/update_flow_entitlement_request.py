@@ -56,38 +56,3 @@ def serialize_json(value: UpdateFlowEntitlementRequest) -> dict:
             value["subscribers"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFlowEntitlementRequest:
-    out: UpdateFlowEntitlementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("encryption") is not None:
-        import capo_mediaconnect.types.update_encryption
-
-        out["encryption"] = capo_mediaconnect.types.update_encryption.deserialize_json(
-            data["encryption"]
-        )
-    if data.get("EntitlementArn") is not None:
-        out["entitlement_arn"] = data["EntitlementArn"]
-    else:
-        out["entitlement_arn"] = ""
-    if data.get("entitlementStatus") is not None:
-        import capo_mediaconnect.types.entitlement_status
-
-        out["entitlement_status"] = (
-            capo_mediaconnect.types.entitlement_status.deserialize_json(
-                data["entitlementStatus"]
-            )
-        )
-    if data.get("FlowArn") is not None:
-        out["flow_arn"] = data["FlowArn"]
-    else:
-        out["flow_arn"] = ""
-    if data.get("subscribers") is not None:
-        import capo_mediaconnect.types.__list_of_string
-
-        out["subscribers"] = capo_mediaconnect.types.__list_of_string.deserialize_json(
-            data["subscribers"]
-        )
-    return out

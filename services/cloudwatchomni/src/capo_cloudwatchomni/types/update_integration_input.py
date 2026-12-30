@@ -54,39 +54,6 @@ def serialize_cbor(value: UpdateIntegrationInput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> UpdateIntegrationInput:
-    out: UpdateIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        import capo_cloudwatchomni.types.integration_identifier
-
-        out["identifier"] = (
-            capo_cloudwatchomni.types.integration_identifier.deserialize_cbor(
-                data["identifier"]
-            )
-        )
-    else:
-        out["identifier"] = {"$unknown": {"name": ""}}
-    if data.get("credential") is not None:
-        import capo_cloudwatchomni.types.integration_credential
-
-        out["credential"] = (
-            capo_cloudwatchomni.types.integration_credential.deserialize_cbor(
-                data["credential"]
-            )
-        )
-    if data.get("integrationAttributes") is not None:
-        import capo_cloudwatchomni.types.string_map
-
-        out["integration_attributes"] = (
-            capo_cloudwatchomni.types.string_map.deserialize_cbor(
-                data["integrationAttributes"]
-            )
-        )
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    return out
-
-
 def redact_sensitive(value: UpdateIntegrationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credential" in value:

@@ -13,14 +13,6 @@ class ValidationException_(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ValidationException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

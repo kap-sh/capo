@@ -17,14 +17,6 @@ class CustomPluginFileDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomPluginFileDescription) -> dict:
-    out: dict = {}
-    if "file_md5" in value:
-        out["fileMd5"] = value["file_md5"]
-    out["fileSize"] = value.get("file_size", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> CustomPluginFileDescription:
     out: CustomPluginFileDescription = {}  # type: ignore[typeddict-item]
     if data.get("fileMd5") is not None:

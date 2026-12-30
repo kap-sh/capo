@@ -16,14 +16,6 @@ class GetPlaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPlaceResponse) -> dict:
-    out: dict = {}
-    import capo_location.types.place
-
-    out["Place"] = capo_location.types.place.serialize_json(value["place"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetPlaceResponse:
     out: GetPlaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Place") is not None:

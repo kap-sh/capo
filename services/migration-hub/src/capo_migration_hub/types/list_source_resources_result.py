@@ -19,21 +19,6 @@ class ListSourceResourcesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSourceResourcesResult) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "source_resource_list" in value:
-        import capo_migration_hub.types.source_resource_list
-
-        out["SourceResourceList"] = (
-            capo_migration_hub.types.source_resource_list.serialize_aws_json_1_1(
-                value["source_resource_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSourceResourcesResult:
     out: ListSourceResourcesResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

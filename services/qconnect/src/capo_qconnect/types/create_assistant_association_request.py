@@ -43,32 +43,3 @@ def serialize_json(value: CreateAssistantAssociationRequest) -> dict:
 
         out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateAssistantAssociationRequest:
-    out: CreateAssistantAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assistantId") is not None:
-        out["assistant_id"] = data["assistantId"]
-    else:
-        out["assistant_id"] = ""
-    if data.get("associationType") is not None:
-        out["association_type"] = data["associationType"]
-    else:
-        out["association_type"] = ""
-    if data.get("association") is not None:
-        import capo_qconnect.types.assistant_association_input_data
-
-        out["association"] = (
-            capo_qconnect.types.assistant_association_input_data.deserialize_json(
-                data["association"]
-            )
-        )
-    else:
-        out["association"] = {"$unknown": {"name": ""}}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_qconnect.types.tags
-
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
-    return out

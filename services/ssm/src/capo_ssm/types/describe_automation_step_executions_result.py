@@ -17,21 +17,6 @@ class DescribeAutomationStepExecutionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAutomationStepExecutionsResult) -> dict:
-    out: dict = {}
-    if "step_executions" in value:
-        import capo_ssm.types.step_execution_list
-
-        out["StepExecutions"] = (
-            capo_ssm.types.step_execution_list.serialize_aws_json_1_1(
-                value["step_executions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAutomationStepExecutionsResult:
     out: DescribeAutomationStepExecutionsResult = {}  # type: ignore[typeddict-item]
     if data.get("StepExecutions") is not None:

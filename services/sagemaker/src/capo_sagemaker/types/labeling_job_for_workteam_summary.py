@@ -37,35 +37,6 @@ class LabelingJobForWorkteamSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelingJobForWorkteamSummary) -> dict:
-    out: dict = {}
-    if "labeling_job_name" in value:
-        out["LabelingJobName"] = value["labeling_job_name"]
-    if "job_reference_code" in value:
-        out["JobReferenceCode"] = value["job_reference_code"]
-    if "work_requester_account_id" in value:
-        out["WorkRequesterAccountId"] = value["work_requester_account_id"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "label_counters" in value:
-        import capo_sagemaker.types.label_counters_for_workteam
-
-        out["LabelCounters"] = (
-            capo_sagemaker.types.label_counters_for_workteam.serialize_aws_json_1_1(
-                value["label_counters"]
-            )
-        )
-    if "number_of_human_workers_per_data_object" in value:
-        out["NumberOfHumanWorkersPerDataObject"] = value[
-            "number_of_human_workers_per_data_object"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LabelingJobForWorkteamSummary:
     out: LabelingJobForWorkteamSummary = {}  # type: ignore[typeddict-item]
     if data.get("LabelingJobName") is not None:

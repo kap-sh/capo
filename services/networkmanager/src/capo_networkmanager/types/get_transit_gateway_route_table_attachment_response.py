@@ -16,19 +16,6 @@ class GetTransitGatewayRouteTableAttachmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTransitGatewayRouteTableAttachmentResponse) -> dict:
-    out: dict = {}
-    if "transit_gateway_route_table_attachment" in value:
-        import capo_networkmanager.types.transit_gateway_route_table_attachment
-
-        out["TransitGatewayRouteTableAttachment"] = (
-            capo_networkmanager.types.transit_gateway_route_table_attachment.serialize_json(
-                value["transit_gateway_route_table_attachment"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTransitGatewayRouteTableAttachmentResponse:
     out: GetTransitGatewayRouteTableAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransitGatewayRouteTableAttachment") is not None:

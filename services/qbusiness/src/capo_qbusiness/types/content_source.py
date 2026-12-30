@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_qbusiness.errors import DeserializationError, SerializationError
+from capo_qbusiness.errors import SerializationError
 from capo_qbusiness.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,21 +34,3 @@ def serialize_json(value: ContentSource) -> dict:
         }
     else:
         raise SerializationError("ContentSource: no variant present")
-
-
-def deserialize_json(data: dict) -> ContentSource:
-    if data.get("retriever") is not None:
-        import capo_qbusiness.types.retriever_content_source
-
-        return {
-            "retriever": capo_qbusiness.types.retriever_content_source.deserialize_json(
-                data["retriever"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ContentSource: no recognized variant key")

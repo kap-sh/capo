@@ -33,45 +33,6 @@ class UpdatedExpressGatewayService(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdatedExpressGatewayService) -> dict:
-    out: dict = {}
-    if "service_arn" in value:
-        out["serviceArn"] = value["service_arn"]
-    if "cluster" in value:
-        out["cluster"] = value["cluster"]
-    if "service_name" in value:
-        out["serviceName"] = value["service_name"]
-    if "status" in value:
-        import capo_ecs.types.express_gateway_service_status
-
-        out["status"] = (
-            capo_ecs.types.express_gateway_service_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "target_configuration" in value:
-        import capo_ecs.types.express_gateway_service_configuration
-
-        out["targetConfiguration"] = (
-            capo_ecs.types.express_gateway_service_configuration.serialize_aws_json_1_1(
-                value["target_configuration"]
-            )
-        )
-    if "created_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["createdAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["updatedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdatedExpressGatewayService:
     out: UpdatedExpressGatewayService = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:

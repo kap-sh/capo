@@ -24,17 +24,6 @@ class StripePrivyTokenResponseOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StripePrivyTokenResponseOutput) -> dict:
-    out: dict = {}
-    if "authorization_signature" in value:
-        out["authorizationSignature"] = value["authorization_signature"]
-    if "request_expiry" in value:
-        out["requestExpiry"] = value["request_expiry"]
-    out["appId"] = value["app_id"]
-    out["basicAuthToken"] = value["basic_auth_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> StripePrivyTokenResponseOutput:
     out: StripePrivyTokenResponseOutput = {}  # type: ignore[typeddict-item]
     if data.get("authorizationSignature") is not None:

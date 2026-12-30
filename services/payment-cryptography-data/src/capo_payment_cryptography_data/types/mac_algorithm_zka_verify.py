@@ -30,29 +30,6 @@ def serialize_json(value: MacAlgorithmZkaVerify) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MacAlgorithmZkaVerify:
-    out: MacAlgorithmZkaVerify = {}  # type: ignore[typeddict-item]
-    if data.get("Algorithm") is not None:
-        import capo_payment_cryptography_data.types.zka_mac_algorithm
-
-        out["algorithm"] = (
-            capo_payment_cryptography_data.types.zka_mac_algorithm.deserialize_json(
-                data["Algorithm"]
-            )
-        )
-    else:
-        import typing
-
-        out["algorithm"] = typing.cast(
-            "capo_payment_cryptography_data.types.zka_mac_algorithm.ZkaMacAlgorithm", ""
-        )
-    if data.get("RandomValue") is not None:
-        out["random_value"] = data["RandomValue"]
-    else:
-        out["random_value"] = ""
-    return out
-
-
 def redact_sensitive(value: MacAlgorithmZkaVerify) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "random_value" in value:

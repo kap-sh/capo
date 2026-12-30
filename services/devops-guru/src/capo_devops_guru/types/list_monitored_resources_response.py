@@ -17,20 +17,6 @@ class ListMonitoredResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMonitoredResourcesResponse) -> dict:
-    out: dict = {}
-    import capo_devops_guru.types.monitored_resource_identifiers
-
-    out["MonitoredResourceIdentifiers"] = (
-        capo_devops_guru.types.monitored_resource_identifiers.serialize_json(
-            value["monitored_resource_identifiers"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListMonitoredResourcesResponse:
     out: ListMonitoredResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("MonitoredResourceIdentifiers") is not None:

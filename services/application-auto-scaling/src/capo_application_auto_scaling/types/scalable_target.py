@@ -52,48 +52,6 @@ class ScalableTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScalableTarget) -> dict:
-    out: dict = {}
-    import capo_application_auto_scaling.types.service_namespace
-
-    out["ServiceNamespace"] = (
-        capo_application_auto_scaling.types.service_namespace.serialize_aws_json_1_1(
-            value["service_namespace"]
-        )
-    )
-    out["ResourceId"] = value["resource_id"]
-    import capo_application_auto_scaling.types.scalable_dimension
-
-    out["ScalableDimension"] = (
-        capo_application_auto_scaling.types.scalable_dimension.serialize_aws_json_1_1(
-            value["scalable_dimension"]
-        )
-    )
-    out["MinCapacity"] = value["min_capacity"]
-    out["MaxCapacity"] = value["max_capacity"]
-    if "predicted_capacity" in value:
-        out["PredictedCapacity"] = value["predicted_capacity"]
-    out["RoleARN"] = value["role_arn"]
-    import capo_application_auto_scaling.types.timestamp_type
-
-    out["CreationTime"] = (
-        capo_application_auto_scaling.types.timestamp_type.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    )
-    if "suspended_state" in value:
-        import capo_application_auto_scaling.types.suspended_state
-
-        out["SuspendedState"] = (
-            capo_application_auto_scaling.types.suspended_state.serialize_aws_json_1_1(
-                value["suspended_state"]
-            )
-        )
-    if "scalable_target_arn" in value:
-        out["ScalableTargetARN"] = value["scalable_target_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScalableTarget:
     out: ScalableTarget = {}  # type: ignore[typeddict-item]
     if data.get("ServiceNamespace") is not None:

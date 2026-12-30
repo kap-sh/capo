@@ -21,16 +21,3 @@ def serialize_json(value: SavedObjectIdentifier) -> dict:
     out["type"] = value["type"]
     out["id"] = value["id"]
     return out
-
-
-def deserialize_json(data: dict) -> SavedObjectIdentifier:
-    out: SavedObjectIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

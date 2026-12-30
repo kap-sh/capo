@@ -11,19 +11,6 @@ KnowledgeBaseRefreshScheduleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseRefreshScheduleList) -> list:
-    import capo_quicksight.types.knowledge_base_refresh_schedule_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_quicksight.types.knowledge_base_refresh_schedule_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> KnowledgeBaseRefreshScheduleList:
     import capo_quicksight.types.knowledge_base_refresh_schedule_summary
 

@@ -11,17 +11,6 @@ RouteSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteSummaries) -> list:
-    import capo_migration_hub_refactor_spaces.types.route_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_migration_hub_refactor_spaces.types.route_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> RouteSummaries:
     import capo_migration_hub_refactor_spaces.types.route_summary
 

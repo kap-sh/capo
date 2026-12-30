@@ -11,19 +11,6 @@ RegistrationAssociationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistrationAssociationSummaryList) -> list:
-    import capo_endusermessaging.types.registration_association_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_endusermessaging.types.registration_association_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> RegistrationAssociationSummaryList:
     import capo_endusermessaging.types.registration_association_summary
 

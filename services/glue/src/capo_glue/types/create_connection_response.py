@@ -16,19 +16,6 @@ class CreateConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateConnectionResponse) -> dict:
-    out: dict = {}
-    if "create_connection_status" in value:
-        import capo_glue.types.connection_status
-
-        out["CreateConnectionStatus"] = (
-            capo_glue.types.connection_status.serialize_aws_json_1_1(
-                value["create_connection_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateConnectionResponse:
     out: CreateConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreateConnectionStatus") is not None:

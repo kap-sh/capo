@@ -44,46 +44,6 @@ class RealTimeContactAnalysisSegmentTranscript(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeContactAnalysisSegmentTranscript) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["ParticipantId"] = value["participant_id"]
-    import capo_connect.types.participant_role
-
-    out["ParticipantRole"] = capo_connect.types.participant_role.serialize_json(
-        value["participant_role"]
-    )
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    out["Content"] = value["content"]
-    if "content_type" in value:
-        out["ContentType"] = value["content_type"]
-    import capo_connect.types.real_time_contact_analysis_time_data
-
-    out["Time"] = (
-        capo_connect.types.real_time_contact_analysis_time_data.serialize_json(
-            value["time"]
-        )
-    )
-    if "redaction" in value:
-        import capo_connect.types.real_time_contact_analysis_transcript_item_redaction
-
-        out["Redaction"] = (
-            capo_connect.types.real_time_contact_analysis_transcript_item_redaction.serialize_json(
-                value["redaction"]
-            )
-        )
-    if "sentiment" in value:
-        import capo_connect.types.real_time_contact_analysis_sentiment_label
-
-        out["Sentiment"] = (
-            capo_connect.types.real_time_contact_analysis_sentiment_label.serialize_json(
-                value["sentiment"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentTranscript:
     out: RealTimeContactAnalysisSegmentTranscript = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

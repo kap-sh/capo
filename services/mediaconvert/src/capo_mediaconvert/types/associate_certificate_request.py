@@ -19,10 +19,3 @@ def serialize_json(value: AssociateCertificateRequest) -> dict:
     if "arn" in value:
         out["arn"] = value["arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateCertificateRequest:
-    out: AssociateCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    return out

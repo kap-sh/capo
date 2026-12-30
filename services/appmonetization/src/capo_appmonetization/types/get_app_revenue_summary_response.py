@@ -38,38 +38,6 @@ class GetAppRevenueSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAppRevenueSummaryResponse) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    out["period"] = value["period"]
-    import capo_appmonetization.types.currency
-
-    out["currency"] = capo_appmonetization.types.currency.serialize_json(
-        value["currency"]
-    )
-    import capo_appmonetization.types.revenue_summary_dimension
-
-    out["groupBy"] = (
-        capo_appmonetization.types.revenue_summary_dimension.serialize_json(
-            value["group_by"]
-        )
-    )
-    out["totalRevenue"] = value["total_revenue"]
-    out["subscriptionRevenue"] = value["subscription_revenue"]
-    out["usageRevenue"] = value["usage_revenue"]
-    import capo_appmonetization.types.revenue_group_list
-
-    out["groups"] = capo_appmonetization.types.revenue_group_list.serialize_json(
-        value["groups"]
-    )
-    import capo_appmonetization.types.timestamp
-
-    out["updatedAt"] = capo_appmonetization.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAppRevenueSummaryResponse:
     out: GetAppRevenueSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

@@ -17,21 +17,6 @@ class GetDetectorsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDetectorsResult) -> dict:
-    out: dict = {}
-    if "detectors" in value:
-        import capo_frauddetector.types.detector_list
-
-        out["detectors"] = (
-            capo_frauddetector.types.detector_list.serialize_aws_json_1_1(
-                value["detectors"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDetectorsResult:
     out: GetDetectorsResult = {}  # type: ignore[typeddict-item]
     if data.get("detectors") is not None:

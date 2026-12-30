@@ -17,15 +17,6 @@ class ServiceInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceInfo) -> dict:
-    out: dict = {}
-    if "service_code" in value:
-        out["ServiceCode"] = value["service_code"]
-    if "service_name" in value:
-        out["ServiceName"] = value["service_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceInfo:
     out: ServiceInfo = {}  # type: ignore[typeddict-item]
     if data.get("ServiceCode") is not None:

@@ -24,35 +24,6 @@ class GetPreferencesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetPreferencesResponse) -> dict:
-    out: dict = {}
-    if "management_account_rate_type_selections" in value:
-        import capo_bcm_pricing_calculator.types.rate_types
-
-        out["managementAccountRateTypeSelections"] = (
-            capo_bcm_pricing_calculator.types.rate_types.serialize_aws_json_1_0(
-                value["management_account_rate_type_selections"]
-            )
-        )
-    if "member_account_rate_type_selections" in value:
-        import capo_bcm_pricing_calculator.types.rate_types
-
-        out["memberAccountRateTypeSelections"] = (
-            capo_bcm_pricing_calculator.types.rate_types.serialize_aws_json_1_0(
-                value["member_account_rate_type_selections"]
-            )
-        )
-    if "standalone_account_rate_type_selections" in value:
-        import capo_bcm_pricing_calculator.types.rate_types
-
-        out["standaloneAccountRateTypeSelections"] = (
-            capo_bcm_pricing_calculator.types.rate_types.serialize_aws_json_1_0(
-                value["standalone_account_rate_type_selections"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetPreferencesResponse:
     out: GetPreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("managementAccountRateTypeSelections") is not None:

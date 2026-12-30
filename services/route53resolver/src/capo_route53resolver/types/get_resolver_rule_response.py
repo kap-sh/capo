@@ -14,19 +14,6 @@ class GetResolverRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResolverRuleResponse) -> dict:
-    out: dict = {}
-    if "resolver_rule" in value:
-        import capo_route53resolver.types.resolver_rule
-
-        out["ResolverRule"] = (
-            capo_route53resolver.types.resolver_rule.serialize_aws_json_1_1(
-                value["resolver_rule"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetResolverRuleResponse:
     out: GetResolverRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResolverRule") is not None:

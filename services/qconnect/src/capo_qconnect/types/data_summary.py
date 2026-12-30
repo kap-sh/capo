@@ -17,19 +17,6 @@ class DataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSummary) -> dict:
-    out: dict = {}
-    import capo_qconnect.types.data_reference
-
-    out["reference"] = capo_qconnect.types.data_reference.serialize_json(
-        value["reference"]
-    )
-    import capo_qconnect.types.data_details
-
-    out["details"] = capo_qconnect.types.data_details.serialize_json(value["details"])
-    return out
-
-
 def deserialize_json(data: dict) -> DataSummary:
     out: DataSummary = {}  # type: ignore[typeddict-item]
     if data.get("reference") is not None:

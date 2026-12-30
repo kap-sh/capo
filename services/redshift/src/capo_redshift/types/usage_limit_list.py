@@ -19,20 +19,6 @@ class UsageLimitList(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: UsageLimitList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "usage_limits" in value:
-        import capo_redshift.types.usage_limits
-
-        capo_redshift.types.usage_limits.serialize_query(
-            value["usage_limits"], pairs, f"{key_prefix}UsageLimits"
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> UsageLimitList:
     out: UsageLimitList = {}  # type: ignore[typeddict-item]
     child_usage_limits = el.find("UsageLimits")

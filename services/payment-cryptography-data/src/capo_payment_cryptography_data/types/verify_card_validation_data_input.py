@@ -40,33 +40,6 @@ def serialize_json(value: VerifyCardValidationDataInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VerifyCardValidationDataInput:
-    out: VerifyCardValidationDataInput = {}  # type: ignore[typeddict-item]
-    if data.get("KeyIdentifier") is not None:
-        out["key_identifier"] = data["KeyIdentifier"]
-    else:
-        out["key_identifier"] = ""
-    if data.get("PrimaryAccountNumber") is not None:
-        out["primary_account_number"] = data["PrimaryAccountNumber"]
-    else:
-        out["primary_account_number"] = ""
-    if data.get("VerificationAttributes") is not None:
-        import capo_payment_cryptography_data.types.card_verification_attributes
-
-        out["verification_attributes"] = (
-            capo_payment_cryptography_data.types.card_verification_attributes.deserialize_json(
-                data["VerificationAttributes"]
-            )
-        )
-    else:
-        out["verification_attributes"] = {"$unknown": {"name": ""}}
-    if data.get("ValidationData") is not None:
-        out["validation_data"] = data["ValidationData"]
-    else:
-        out["validation_data"] = ""
-    return out
-
-
 def redact_sensitive(value: VerifyCardValidationDataInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:

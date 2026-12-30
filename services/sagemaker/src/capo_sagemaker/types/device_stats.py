@@ -16,15 +16,6 @@ class DeviceStats(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceStats) -> dict:
-    out: dict = {}
-    if "connected_device_count" in value:
-        out["ConnectedDeviceCount"] = value["connected_device_count"]
-    if "registered_device_count" in value:
-        out["RegisteredDeviceCount"] = value["registered_device_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeviceStats:
     out: DeviceStats = {}  # type: ignore[typeddict-item]
     if data.get("ConnectedDeviceCount") is not None:

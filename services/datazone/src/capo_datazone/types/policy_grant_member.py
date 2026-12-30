@@ -28,33 +28,6 @@ class PolicyGrantMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyGrantMember) -> dict:
-    out: dict = {}
-    if "principal" in value:
-        import capo_datazone.types.policy_grant_principal
-
-        out["principal"] = capo_datazone.types.policy_grant_principal.serialize_json(
-            value["principal"]
-        )
-    if "detail" in value:
-        import capo_datazone.types.policy_grant_detail
-
-        out["detail"] = capo_datazone.types.policy_grant_detail.serialize_json(
-            value["detail"]
-        )
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "grant_id" in value:
-        out["grantId"] = value["grant_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyGrantMember:
     out: PolicyGrantMember = {}  # type: ignore[typeddict-item]
     if data.get("principal") is not None:

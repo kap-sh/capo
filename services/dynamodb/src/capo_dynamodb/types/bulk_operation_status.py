@@ -13,9 +13,5 @@ BulkOperationStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BulkOperationStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_0(data: str) -> BulkOperationStatus:
     return cast(BulkOperationStatus, data)

@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: DeleteResourceSnapshotJobRequest) -> dict:
     out["Catalog"] = value["catalog"]
     out["ResourceSnapshotJobIdentifier"] = value["resource_snapshot_job_identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteResourceSnapshotJobRequest:
-    out: DeleteResourceSnapshotJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("ResourceSnapshotJobIdentifier") is not None:
-        out["resource_snapshot_job_identifier"] = data["ResourceSnapshotJobIdentifier"]
-    else:
-        out["resource_snapshot_job_identifier"] = ""
-    return out

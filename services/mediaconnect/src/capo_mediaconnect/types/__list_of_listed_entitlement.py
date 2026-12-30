@@ -11,15 +11,6 @@ __listOfListedEntitlement: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfListedEntitlement) -> list:
-    import capo_mediaconnect.types.listed_entitlement
-
-    out: list = []
-    for item in value:
-        out.append(capo_mediaconnect.types.listed_entitlement.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfListedEntitlement:
     import capo_mediaconnect.types.listed_entitlement
 

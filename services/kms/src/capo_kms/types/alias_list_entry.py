@@ -25,29 +25,6 @@ class AliasListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AliasListEntry) -> dict:
-    out: dict = {}
-    if "alias_name" in value:
-        out["AliasName"] = value["alias_name"]
-    if "alias_arn" in value:
-        out["AliasArn"] = value["alias_arn"]
-    if "target_key_id" in value:
-        out["TargetKeyId"] = value["target_key_id"]
-    if "creation_date" in value:
-        import capo_kms.types.date_type
-
-        out["CreationDate"] = capo_kms.types.date_type.serialize_aws_json_1_1(
-            value["creation_date"]
-        )
-    if "last_updated_date" in value:
-        import capo_kms.types.date_type
-
-        out["LastUpdatedDate"] = capo_kms.types.date_type.serialize_aws_json_1_1(
-            value["last_updated_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AliasListEntry:
     out: AliasListEntry = {}  # type: ignore[typeddict-item]
     if data.get("AliasName") is not None:

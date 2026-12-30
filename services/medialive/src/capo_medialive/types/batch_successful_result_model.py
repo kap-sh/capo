@@ -18,17 +18,6 @@ class BatchSuccessfulResultModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchSuccessfulResultModel) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "state" in value:
-        out["state"] = value["state"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchSuccessfulResultModel:
     out: BatchSuccessfulResultModel = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

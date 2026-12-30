@@ -24,27 +24,6 @@ class EventFeedbackType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventFeedbackType) -> dict:
-    out: dict = {}
-    import capo_cognito_identity_provider.types.feedback_value_type
-
-    out["FeedbackValue"] = (
-        capo_cognito_identity_provider.types.feedback_value_type.serialize_aws_json_1_1(
-            value["feedback_value"]
-        )
-    )
-    out["Provider"] = value["provider"]
-    if "feedback_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["FeedbackDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["feedback_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventFeedbackType:
     out: EventFeedbackType = {}  # type: ignore[typeddict-item]
     if data.get("FeedbackValue") is not None:

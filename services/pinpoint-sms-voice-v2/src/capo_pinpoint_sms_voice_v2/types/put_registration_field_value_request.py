@@ -49,28 +49,3 @@ def serialize_aws_json_1_0(value: PutRegistrationFieldValueRequest) -> dict:
     if "registration_attachment_id" in value:
         out["RegistrationAttachmentId"] = value["registration_attachment_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PutRegistrationFieldValueRequest:
-    out: PutRegistrationFieldValueRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RegistrationId") is not None:
-        out["registration_id"] = data["RegistrationId"]
-    else:
-        out["registration_id"] = ""
-    if data.get("FieldPath") is not None:
-        out["field_path"] = data["FieldPath"]
-    else:
-        out["field_path"] = ""
-    if data.get("SelectChoices") is not None:
-        import capo_pinpoint_sms_voice_v2.types.select_choice_list
-
-        out["select_choices"] = (
-            capo_pinpoint_sms_voice_v2.types.select_choice_list.deserialize_aws_json_1_0(
-                data["SelectChoices"]
-            )
-        )
-    if data.get("TextValue") is not None:
-        out["text_value"] = data["TextValue"]
-    if data.get("RegistrationAttachmentId") is not None:
-        out["registration_attachment_id"] = data["RegistrationAttachmentId"]
-    return out

@@ -11,15 +11,6 @@ ActionDefinitions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionDefinitions) -> list:
-    import capo_iotsitewise.types.action_definition
-
-    out: list = []
-    for item in value:
-        out.append(capo_iotsitewise.types.action_definition.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ActionDefinitions:
     import capo_iotsitewise.types.action_definition
 

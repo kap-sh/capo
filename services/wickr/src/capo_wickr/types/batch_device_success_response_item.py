@@ -14,12 +14,6 @@ class BatchDeviceSuccessResponseItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeviceSuccessResponseItem) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDeviceSuccessResponseItem:
     out: BatchDeviceSuccessResponseItem = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

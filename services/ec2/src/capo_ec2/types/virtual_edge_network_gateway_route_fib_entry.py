@@ -31,42 +31,6 @@ class VirtualEdgeNetworkGatewayRouteFibEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VirtualEdgeNetworkGatewayRouteFibEntry,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipv4_destination_cidr_block" in value:
-        pairs.append(
-            (
-                f"{key_prefix}Ipv4DestinationCidrBlock",
-                str(value["ipv4_destination_cidr_block"]),
-            )
-        )
-    if "ipv6_destination_cidr_block" in value:
-        pairs.append(
-            (
-                f"{key_prefix}Ipv6DestinationCidrBlock",
-                str(value["ipv6_destination_cidr_block"]),
-            )
-        )
-    if "target_type" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_route_target_type
-
-        capo_ec2.types.virtual_edge_network_gateway_route_target_type.serialize_ec2_query(
-            value["target_type"], pairs, f"{key_prefix}TargetType"
-        )
-    if "targets" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_route_target_list
-
-        capo_ec2.types.virtual_edge_network_gateway_route_target_list.serialize_ec2_query(
-            value["targets"], pairs, f"{key_prefix}TargetSet"
-        )
-    if "mtu" in value:
-        pairs.append((f"{key_prefix}Mtu", str(value["mtu"])))
-
-
 def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteFibEntry:
     out: VirtualEdgeNetworkGatewayRouteFibEntry = {}  # type: ignore[typeddict-item]
     child_ipv4_destination_cidr_block = el.find("ipv4DestinationCidrBlock")

@@ -24,16 +24,3 @@ def serialize_json(value: UpdateEventActionRequest) -> dict:
 
         out["Action"] = capo_dataexchange.types.action.serialize_json(value["action"])
     return out
-
-
-def deserialize_json(data: dict) -> UpdateEventActionRequest:
-    out: UpdateEventActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Action") is not None:
-        import capo_dataexchange.types.action
-
-        out["action"] = capo_dataexchange.types.action.deserialize_json(data["Action"])
-    if data.get("EventActionId") is not None:
-        out["event_action_id"] = data["EventActionId"]
-    else:
-        out["event_action_id"] = ""
-    return out

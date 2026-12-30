@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 import zapros
 from typing_extensions import TypedDict
 
-from capo_polly._protocol.eventstream import HeaderValue, Message
+from capo_polly._protocol.eventstream import Message
 from capo_polly.errors import ServiceError
 
 if TYPE_CHECKING:
@@ -24,20 +24,6 @@ class ServiceQuotaExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceQuotaExceededException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    import capo_polly.types.quota_code
-
-    out["quotaCode"] = capo_polly.types.quota_code.serialize_json(value["quota_code"])
-    import capo_polly.types.service_code
-
-    out["serviceCode"] = capo_polly.types.service_code.serialize_json(
-        value["service_code"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceQuotaExceededException_:
     out: ServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -96,17 +82,6 @@ class ServiceQuotaExceededException(ServiceError):
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ServiceQuotaExceededException":
         return cls(deserialize_json(data), message, response=response)
-
-
-def serialize_event_json(value: ServiceQuotaExceededException_) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "ServiceQuotaExceededException",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> ServiceQuotaExceededException_:

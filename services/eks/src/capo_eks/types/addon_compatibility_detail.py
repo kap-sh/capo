@@ -17,19 +17,6 @@ class AddonCompatibilityDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddonCompatibilityDetail) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "compatible_versions" in value:
-        import capo_eks.types.string_list
-
-        out["compatibleVersions"] = capo_eks.types.string_list.serialize_json(
-            value["compatible_versions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AddonCompatibilityDetail:
     out: AddonCompatibilityDetail = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

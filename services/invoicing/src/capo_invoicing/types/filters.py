@@ -54,36 +54,3 @@ def serialize_aws_json_1_0(value: Filters) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> Filters:
-    out: Filters = {}  # type: ignore[typeddict-item]
-    if data.get("Names") is not None:
-        import capo_invoicing.types.invoice_unit_names
-
-        out["names"] = capo_invoicing.types.invoice_unit_names.deserialize_aws_json_1_0(
-            data["Names"]
-        )
-    if data.get("InvoiceReceivers") is not None:
-        import capo_invoicing.types.account_id_list
-
-        out["invoice_receivers"] = (
-            capo_invoicing.types.account_id_list.deserialize_aws_json_1_0(
-                data["InvoiceReceivers"]
-            )
-        )
-    if data.get("Accounts") is not None:
-        import capo_invoicing.types.account_id_list
-
-        out["accounts"] = capo_invoicing.types.account_id_list.deserialize_aws_json_1_0(
-            data["Accounts"]
-        )
-    if data.get("BillSourceAccounts") is not None:
-        import capo_invoicing.types.account_id_list
-
-        out["bill_source_accounts"] = (
-            capo_invoicing.types.account_id_list.deserialize_aws_json_1_0(
-                data["BillSourceAccounts"]
-            )
-        )
-    return out

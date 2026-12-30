@@ -30,20 +30,3 @@ def serialize_json(value: DeleteCustomLineItemInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCustomLineItemInput:
-    out: DeleteCustomLineItemInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("BillingPeriodRange") is not None:
-        import capo_billingconductor.types.custom_line_item_billing_period_range
-
-        out["billing_period_range"] = (
-            capo_billingconductor.types.custom_line_item_billing_period_range.deserialize_json(
-                data["BillingPeriodRange"]
-            )
-        )
-    return out

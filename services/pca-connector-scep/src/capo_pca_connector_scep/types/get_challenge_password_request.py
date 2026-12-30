@@ -17,12 +17,3 @@ class GetChallengePasswordRequest(TypedDict, closed=True):
 def serialize_json(value: GetChallengePasswordRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetChallengePasswordRequest:
-    out: GetChallengePasswordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChallengeArn") is not None:
-        out["challenge_arn"] = data["ChallengeArn"]
-    else:
-        out["challenge_arn"] = ""
-    return out

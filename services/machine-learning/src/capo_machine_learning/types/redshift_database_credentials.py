@@ -22,19 +22,6 @@ def serialize_aws_json_1_1(value: RedshiftDatabaseCredentials) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RedshiftDatabaseCredentials:
-    out: RedshiftDatabaseCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    else:
-        out["password"] = ""
-    return out
-
-
 def redact_sensitive(value: RedshiftDatabaseCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:

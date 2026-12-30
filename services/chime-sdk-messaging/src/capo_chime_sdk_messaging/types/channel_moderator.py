@@ -22,33 +22,6 @@ class ChannelModerator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelModerator) -> dict:
-    out: dict = {}
-    if "moderator" in value:
-        import capo_chime_sdk_messaging.types.identity
-
-        out["Moderator"] = capo_chime_sdk_messaging.types.identity.serialize_json(
-            value["moderator"]
-        )
-    if "channel_arn" in value:
-        out["ChannelArn"] = value["channel_arn"]
-    if "created_timestamp" in value:
-        import capo_chime_sdk_messaging.types.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "created_by" in value:
-        import capo_chime_sdk_messaging.types.identity
-
-        out["CreatedBy"] = capo_chime_sdk_messaging.types.identity.serialize_json(
-            value["created_by"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelModerator:
     out: ChannelModerator = {}  # type: ignore[typeddict-item]
     if data.get("Moderator") is not None:

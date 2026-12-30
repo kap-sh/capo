@@ -20,15 +20,6 @@ class MetadataFormSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataFormSummary) -> dict:
-    out: dict = {}
-    if "form_name" in value:
-        out["formName"] = value["form_name"]
-    out["typeName"] = value["type_name"]
-    out["typeRevision"] = value["type_revision"]
-    return out
-
-
 def deserialize_json(data: dict) -> MetadataFormSummary:
     out: MetadataFormSummary = {}  # type: ignore[typeddict-item]
     if data.get("formName") is not None:

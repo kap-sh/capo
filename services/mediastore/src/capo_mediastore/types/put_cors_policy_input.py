@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: PutCorsPolicyInput) -> dict:
         value["cors_policy"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutCorsPolicyInput:
-    out: PutCorsPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("ContainerName") is not None:
-        out["container_name"] = data["ContainerName"]
-    else:
-        out["container_name"] = ""
-    if data.get("CorsPolicy") is not None:
-        import capo_mediastore.types.cors_policy
-
-        out["cors_policy"] = capo_mediastore.types.cors_policy.deserialize_aws_json_1_1(
-            data["CorsPolicy"]
-        )
-    else:
-        out["cors_policy"] = []
-    return out

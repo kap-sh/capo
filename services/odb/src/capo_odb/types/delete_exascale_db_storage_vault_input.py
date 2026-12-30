@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteExascaleDbStorageVaultInput) -> dict:
     out: dict = {}
     out["exascaleDbStorageVaultId"] = value["exascale_db_storage_vault_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteExascaleDbStorageVaultInput:
-    out: DeleteExascaleDbStorageVaultInput = {}  # type: ignore[typeddict-item]
-    if data.get("exascaleDbStorageVaultId") is not None:
-        out["exascale_db_storage_vault_id"] = data["exascaleDbStorageVaultId"]
-    else:
-        out["exascale_db_storage_vault_id"] = ""
-    return out

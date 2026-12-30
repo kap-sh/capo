@@ -14,13 +14,6 @@ class Ec2ImageDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ec2ImageDetails) -> dict:
-    out: dict = {}
-    if "image_arn" in value:
-        out["imageArn"] = value["image_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Ec2ImageDetails:
     out: Ec2ImageDetails = {}  # type: ignore[typeddict-item]
     if data.get("imageArn") is not None:

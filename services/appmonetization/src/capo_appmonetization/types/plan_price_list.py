@@ -18,16 +18,5 @@ def serialize_json(value: PlanPriceList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> PlanPriceList:
-    import capo_appmonetization.types.plan_price
-
-    out: PlanPriceList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_appmonetization.types.plan_price.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: PlanPriceList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

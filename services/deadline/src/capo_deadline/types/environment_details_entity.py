@@ -33,25 +33,6 @@ class EnvironmentDetailsEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentDetailsEntity) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    out["environmentId"] = value["environment_id"]
-    out["schemaVersion"] = value["schema_version"]
-    out["template"] = value["template"]
-    if "extensions" in value:
-        import capo_deadline.types.openjd_extension_name_list
-
-        out["extensions"] = (
-            capo_deadline.types.openjd_extension_name_list.serialize_json(
-                value["extensions"]
-            )
-        )
-    if "resolved_symbol_table" in value:
-        out["resolvedSymbolTable"] = value["resolved_symbol_table"]
-    return out
-
-
 def deserialize_json(data: dict) -> EnvironmentDetailsEntity:
     out: EnvironmentDetailsEntity = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

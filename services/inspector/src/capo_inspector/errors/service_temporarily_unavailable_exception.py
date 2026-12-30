@@ -20,13 +20,6 @@ class ServiceTemporarilyUnavailableException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceTemporarilyUnavailableException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    out["canRetry"] = value["can_retry"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceTemporarilyUnavailableException_:
     out: ServiceTemporarilyUnavailableException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

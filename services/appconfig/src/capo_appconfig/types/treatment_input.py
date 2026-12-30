@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_appconfig.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_appconfig.types.description
     import capo_appconfig.types.flag_value
@@ -40,23 +38,4 @@ def serialize_json(value: TreatmentInput) -> dict:
     out["FlagValue"] = capo_appconfig.types.flag_value.serialize_json(
         value["flag_value"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> TreatmentInput:
-    out: TreatmentInput = {}  # type: ignore[typeddict-item]
-    if data.get("Weight") is not None:
-        out["weight"] = float(data["Weight"])
-    else:
-        out["weight"] = 0
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("FlagValue") is not None:
-        import capo_appconfig.types.flag_value
-
-        out["flag_value"] = capo_appconfig.types.flag_value.deserialize_json(
-            data["FlagValue"]
-        )
-    else:
-        raise DeserializationError("TreatmentInput.flag_value required")
     return out

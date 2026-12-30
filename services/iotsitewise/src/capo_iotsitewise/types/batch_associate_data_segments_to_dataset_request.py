@@ -36,28 +36,3 @@ def serialize_json(value: BatchAssociateDataSegmentsToDatasetRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> BatchAssociateDataSegmentsToDatasetRequest:
-    out: BatchAssociateDataSegmentsToDatasetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    else:
-        out["dataset_id"] = ""
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("associateDataSegmentEntries") is not None:
-        import capo_iotsitewise.types.associate_data_segment_entries
-
-        out["associate_data_segment_entries"] = (
-            capo_iotsitewise.types.associate_data_segment_entries.deserialize_json(
-                data["associateDataSegmentEntries"]
-            )
-        )
-    else:
-        out["associate_data_segment_entries"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

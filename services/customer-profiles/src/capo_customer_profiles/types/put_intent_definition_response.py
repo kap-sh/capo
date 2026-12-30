@@ -31,37 +31,6 @@ class PutIntentDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutIntentDefinitionResponse) -> dict:
-    out: dict = {}
-    out["DomainName"] = value["domain_name"]
-    import capo_customer_profiles.types.intent_domain
-
-    out["IntentDomain"] = capo_customer_profiles.types.intent_domain.serialize_json(
-        value["intent_domain"]
-    )
-    out["IntentDefinitionArn"] = value["intent_definition_arn"]
-    import capo_customer_profiles.types.intent_config_list
-
-    out["Intents"] = capo_customer_profiles.types.intent_config_list.serialize_json(
-        value["intents"]
-    )
-    import capo_customer_profiles.types.timestamp
-
-    out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_customer_profiles.types.timestamp
-
-    out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["last_updated_at"]
-    )
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> PutIntentDefinitionResponse:
     out: PutIntentDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

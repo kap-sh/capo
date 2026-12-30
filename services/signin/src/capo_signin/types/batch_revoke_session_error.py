@@ -18,14 +18,6 @@ class BatchRevokeSessionError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchRevokeSessionError) -> dict:
-    out: dict = {}
-    out["sessionArn"] = value["session_arn"]
-    out["code"] = value["code"]
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchRevokeSessionError:
     out: BatchRevokeSessionError = {}  # type: ignore[typeddict-item]
     if data.get("sessionArn") is not None:

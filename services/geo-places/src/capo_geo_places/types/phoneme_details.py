@@ -21,25 +21,6 @@ class PhonemeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhonemeDetails) -> dict:
-    out: dict = {}
-    if "title" in value:
-        import capo_geo_places.types.phoneme_transcription_list
-
-        out["Title"] = capo_geo_places.types.phoneme_transcription_list.serialize_json(
-            value["title"]
-        )
-    if "address" in value:
-        import capo_geo_places.types.address_component_phonemes
-
-        out["Address"] = (
-            capo_geo_places.types.address_component_phonemes.serialize_json(
-                value["address"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PhonemeDetails:
     out: PhonemeDetails = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:

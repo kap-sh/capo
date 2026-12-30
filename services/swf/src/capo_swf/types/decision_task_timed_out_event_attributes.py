@@ -19,20 +19,6 @@ class DecisionTaskTimedOutEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DecisionTaskTimedOutEventAttributes) -> dict:
-    out: dict = {}
-    import capo_swf.types.decision_task_timeout_type
-
-    out["timeoutType"] = (
-        capo_swf.types.decision_task_timeout_type.serialize_aws_json_1_0(
-            value["timeout_type"]
-        )
-    )
-    out["scheduledEventId"] = value.get("scheduled_event_id", 0)
-    out["startedEventId"] = value.get("started_event_id", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DecisionTaskTimedOutEventAttributes:
     out: DecisionTaskTimedOutEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("timeoutType") is not None:

@@ -44,45 +44,6 @@ class AuthenticationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AuthenticationResult) -> dict:
-    out: dict = {}
-    if "authentication_result_id" in value:
-        out["AuthenticationResultId"] = value["authentication_result_id"]
-    if "audio_aggregation_started_at" in value:
-        import capo_voice_id.types.timestamp
-
-        out["AudioAggregationStartedAt"] = (
-            capo_voice_id.types.timestamp.serialize_aws_json_1_0(
-                value["audio_aggregation_started_at"]
-            )
-        )
-    if "audio_aggregation_ended_at" in value:
-        import capo_voice_id.types.timestamp
-
-        out["AudioAggregationEndedAt"] = (
-            capo_voice_id.types.timestamp.serialize_aws_json_1_0(
-                value["audio_aggregation_ended_at"]
-            )
-        )
-    if "customer_speaker_id" in value:
-        out["CustomerSpeakerId"] = value["customer_speaker_id"]
-    if "generated_speaker_id" in value:
-        out["GeneratedSpeakerId"] = value["generated_speaker_id"]
-    if "decision" in value:
-        out["Decision"] = value["decision"]
-    if "score" in value:
-        out["Score"] = value["score"]
-    if "configuration" in value:
-        import capo_voice_id.types.authentication_configuration
-
-        out["Configuration"] = (
-            capo_voice_id.types.authentication_configuration.serialize_aws_json_1_0(
-                value["configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AuthenticationResult:
     out: AuthenticationResult = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationResultId") is not None:

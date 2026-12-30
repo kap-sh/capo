@@ -50,51 +50,6 @@ class PrincipalOfferSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrincipalOfferSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "release_date" in value:
-        out["ReleaseDate"] = value["release_date"]
-    if "availability_end_date" in value:
-        out["AvailabilityEndDate"] = value["availability_end_date"]
-    if "buyer_accounts" in value:
-        import capo_marketplace_catalog.types.principal_offer_buyer_accounts_list
-
-        out["BuyerAccounts"] = (
-            capo_marketplace_catalog.types.principal_offer_buyer_accounts_list.serialize_json(
-                value["buyer_accounts"]
-            )
-        )
-    if "state" in value:
-        import capo_marketplace_catalog.types.principal_offer_state_string
-
-        out["State"] = (
-            capo_marketplace_catalog.types.principal_offer_state_string.serialize_json(
-                value["state"]
-            )
-        )
-    if "target_agreement_id" in value:
-        out["TargetAgreementId"] = value["target_agreement_id"]
-    if "target_agreement_intent" in value:
-        import capo_marketplace_catalog.types.principal_offer_target_agreement_intent_string
-
-        out["TargetAgreementIntent"] = (
-            capo_marketplace_catalog.types.principal_offer_target_agreement_intent_string.serialize_json(
-                value["target_agreement_intent"]
-            )
-        )
-    if "acceptance_strategy" in value:
-        import capo_marketplace_catalog.types.principal_offer_acceptance_strategy_string
-
-        out["AcceptanceStrategy"] = (
-            capo_marketplace_catalog.types.principal_offer_acceptance_strategy_string.serialize_json(
-                value["acceptance_strategy"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PrincipalOfferSummary:
     out: PrincipalOfferSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

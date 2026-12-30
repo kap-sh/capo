@@ -16,19 +16,6 @@ class ListMessageMoveTasksResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListMessageMoveTasksResult) -> dict:
-    out: dict = {}
-    if "results" in value:
-        import capo_sqs.types.list_message_move_tasks_result_entry_list
-
-        out["Results"] = (
-            capo_sqs.types.list_message_move_tasks_result_entry_list.serialize_aws_json_1_0(
-                value["results"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListMessageMoveTasksResult:
     out: ListMessageMoveTasksResult = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:

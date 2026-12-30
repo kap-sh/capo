@@ -21,27 +21,6 @@ class OrganizationEnrollmentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OrganizationEnrollmentConfiguration) -> dict:
-    out: dict = {}
-    out["targetId"] = value["target_id"]
-    import capo_compute_optimizer_automation.types.organization_target_type
-
-    out["targetType"] = (
-        capo_compute_optimizer_automation.types.organization_target_type.serialize_aws_json_1_0(
-            value["target_type"]
-        )
-    )
-    if "organization_rule_mode" in value:
-        import capo_compute_optimizer_automation.types.organization_rule_mode
-
-        out["organizationRuleMode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.serialize_aws_json_1_0(
-                value["organization_rule_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OrganizationEnrollmentConfiguration:
     out: OrganizationEnrollmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("targetId") is not None:
@@ -75,27 +54,6 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationEnrollmentConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationEnrollmentConfiguration) -> dict:
-    out: dict = {}
-    out["targetId"] = value["target_id"]
-    import capo_compute_optimizer_automation.types.organization_target_type
-
-    out["targetType"] = (
-        capo_compute_optimizer_automation.types.organization_target_type.serialize_cbor(
-            value["target_type"]
-        )
-    )
-    if "organization_rule_mode" in value:
-        import capo_compute_optimizer_automation.types.organization_rule_mode
-
-        out["organizationRuleMode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.serialize_cbor(
-                value["organization_rule_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> OrganizationEnrollmentConfiguration:
     out: OrganizationEnrollmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("targetId") is not None:

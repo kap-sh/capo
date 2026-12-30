@@ -16,17 +16,6 @@ class ListTagsForResourceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTagsForResourceOutput) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        out["statusCode"] = value["status_code"]
-    if "tags" in value:
-        import capo_socialmessaging.types.tag_list
-
-        out["tags"] = capo_socialmessaging.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:

@@ -19,21 +19,6 @@ class TlsInterceptProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TlsInterceptProperties) -> dict:
-    out: dict = {}
-    if "pca_arn" in value:
-        out["PcaArn"] = value["pca_arn"]
-    if "tls_intercept_mode" in value:
-        import capo_network_firewall.types.tls_intercept_mode
-
-        out["TlsInterceptMode"] = (
-            capo_network_firewall.types.tls_intercept_mode.serialize_aws_json_1_0(
-                value["tls_intercept_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TlsInterceptProperties:
     out: TlsInterceptProperties = {}  # type: ignore[typeddict-item]
     if data.get("PcaArn") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> TlsInterceptProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TlsInterceptProperties) -> dict:
-    out: dict = {}
-    if "pca_arn" in value:
-        out["PcaArn"] = value["pca_arn"]
-    if "tls_intercept_mode" in value:
-        import capo_network_firewall.types.tls_intercept_mode
-
-        out["TlsInterceptMode"] = (
-            capo_network_firewall.types.tls_intercept_mode.serialize_cbor(
-                value["tls_intercept_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TlsInterceptProperties:
     out: TlsInterceptProperties = {}  # type: ignore[typeddict-item]
     if data.get("PcaArn") is not None:

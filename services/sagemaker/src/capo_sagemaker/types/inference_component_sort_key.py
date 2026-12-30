@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sagemaker#InferenceComponentSortKey``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 InferenceComponentSortKey: TypeAlias = Literal[
     "Name",
@@ -12,7 +12,3 @@ InferenceComponentSortKey: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: InferenceComponentSortKey) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> InferenceComponentSortKey:
-    return cast(InferenceComponentSortKey, data)

@@ -53,48 +53,6 @@ class GetSpaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetSpaceResponse) -> dict:
-    out: dict = {}
-    out["spaceId"] = value["space_id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    import capo_opensearchmemory.types.space_status
-
-    out["status"] = capo_opensearchmemory.types.space_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    import capo_opensearchmemory.types.timestamp
-
-    out["createdAt"] = capo_opensearchmemory.types.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    if "memory_strategies" in value:
-        import capo_opensearchmemory.types.memory_strategy_list
-
-        out["memoryStrategies"] = (
-            capo_opensearchmemory.types.memory_strategy_list.serialize_aws_json_1_0(
-                value["memory_strategies"]
-            )
-        )
-    if "event_expiry_days" in value:
-        out["eventExpiryDays"] = value["event_expiry_days"]
-    if "memory_expiry_days" in value:
-        out["memoryExpiryDays"] = value["memory_expiry_days"]
-    if "extraction_model_id" in value:
-        out["extractionModelId"] = value["extraction_model_id"]
-    if "encryption_configuration" in value:
-        import capo_opensearchmemory.types.encryption_configuration
-
-        out["encryptionConfiguration"] = (
-            capo_opensearchmemory.types.encryption_configuration.serialize_aws_json_1_0(
-                value["encryption_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetSpaceResponse:
     out: GetSpaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:

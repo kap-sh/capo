@@ -21,21 +21,6 @@ class IdentityVerificationAttributes(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: IdentityVerificationAttributes, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_ses.types.verification_status
-
-    capo_ses.types.verification_status.serialize_query(
-        value["verification_status"], pairs, f"{key_prefix}VerificationStatus"
-    )
-    if "verification_token" in value:
-        pairs.append(
-            (f"{key_prefix}VerificationToken", str(value["verification_token"]))
-        )
-
-
 def deserialize_query(el: Element) -> IdentityVerificationAttributes:
     out: IdentityVerificationAttributes = {}  # type: ignore[typeddict-item]
     child_verification_status = el.find("VerificationStatus")

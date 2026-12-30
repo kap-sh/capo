@@ -33,39 +33,6 @@ class DataQualityRulesetListDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityRulesetListDetails) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_on" in value:
-        import capo_glue.types.timestamp
-
-        out["CreatedOn"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["created_on"]
-        )
-    if "last_modified_on" in value:
-        import capo_glue.types.timestamp
-
-        out["LastModifiedOn"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_on"]
-        )
-    if "target_table" in value:
-        import capo_glue.types.data_quality_target_table
-
-        out["TargetTable"] = (
-            capo_glue.types.data_quality_target_table.serialize_aws_json_1_1(
-                value["target_table"]
-            )
-        )
-    if "recommendation_run_id" in value:
-        out["RecommendationRunId"] = value["recommendation_run_id"]
-    if "rule_count" in value:
-        out["RuleCount"] = value["rule_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataQualityRulesetListDetails:
     out: DataQualityRulesetListDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

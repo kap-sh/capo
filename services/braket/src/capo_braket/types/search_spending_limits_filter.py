@@ -28,24 +28,3 @@ def serialize_json(value: SearchSpendingLimitsFilter) -> dict:
     out["values"] = capo_braket.types.string256_list.serialize_json(value["values"])
     out["operator"] = value["operator"]
     return out
-
-
-def deserialize_json(data: dict) -> SearchSpendingLimitsFilter:
-    out: SearchSpendingLimitsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("values") is not None:
-        import capo_braket.types.string256_list
-
-        out["values"] = capo_braket.types.string256_list.deserialize_json(
-            data["values"]
-        )
-    else:
-        out["values"] = []
-    if data.get("operator") is not None:
-        out["operator"] = data["operator"]
-    else:
-        out["operator"] = ""
-    return out

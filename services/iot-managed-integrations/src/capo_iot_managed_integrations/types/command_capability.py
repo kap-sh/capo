@@ -38,33 +38,6 @@ def serialize_json(value: CommandCapability) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CommandCapability:
-    out: CommandCapability = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    else:
-        out["version"] = ""
-    if data.get("actions") is not None:
-        import capo_iot_managed_integrations.types.capability_actions
-
-        out["actions"] = (
-            capo_iot_managed_integrations.types.capability_actions.deserialize_json(
-                data["actions"]
-            )
-        )
-    else:
-        out["actions"] = []
-    return out
-
-
 def redact_sensitive(value: CommandCapability) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "actions" in value:

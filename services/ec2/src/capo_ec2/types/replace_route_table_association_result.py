@@ -21,22 +21,6 @@ class ReplaceRouteTableAssociationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ReplaceRouteTableAssociationResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "new_association_id" in value:
-        pairs.append(
-            (f"{key_prefix}NewAssociationId", str(value["new_association_id"]))
-        )
-    if "association_state" in value:
-        import capo_ec2.types.route_table_association_state
-
-        capo_ec2.types.route_table_association_state.serialize_ec2_query(
-            value["association_state"], pairs, f"{key_prefix}AssociationState"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ReplaceRouteTableAssociationResult:
     out: ReplaceRouteTableAssociationResult = {}  # type: ignore[typeddict-item]
     child_new_association_id = el.find("newAssociationId")

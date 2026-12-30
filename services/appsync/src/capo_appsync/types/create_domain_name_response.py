@@ -16,17 +16,6 @@ class CreateDomainNameResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainNameResponse) -> dict:
-    out: dict = {}
-    if "domain_name_config" in value:
-        import capo_appsync.types.domain_name_config
-
-        out["domainNameConfig"] = capo_appsync.types.domain_name_config.serialize_json(
-            value["domain_name_config"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDomainNameResponse:
     out: CreateDomainNameResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainNameConfig") is not None:

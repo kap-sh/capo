@@ -66,51 +66,6 @@ class MetaLibraryTemplateDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetaLibraryTemplateDefinition) -> dict:
-    out: dict = {}
-    if "template_name" in value:
-        out["templateName"] = value["template_name"]
-    if "template_language" in value:
-        out["templateLanguage"] = value["template_language"]
-    if "template_category" in value:
-        out["templateCategory"] = value["template_category"]
-    if "template_topic" in value:
-        out["templateTopic"] = value["template_topic"]
-    if "template_use_case" in value:
-        out["templateUseCase"] = value["template_use_case"]
-    if "template_industry" in value:
-        import capo_socialmessaging.types.meta_industries
-
-        out["templateIndustry"] = (
-            capo_socialmessaging.types.meta_industries.serialize_json(
-                value["template_industry"]
-            )
-        )
-    if "template_header" in value:
-        out["templateHeader"] = value["template_header"]
-    if "template_body" in value:
-        out["templateBody"] = value["template_body"]
-    if "template_buttons" in value:
-        import capo_socialmessaging.types.meta_library_template_button_list
-
-        out["templateButtons"] = (
-            capo_socialmessaging.types.meta_library_template_button_list.serialize_json(
-                value["template_buttons"]
-            )
-        )
-    if "template_id" in value:
-        out["templateId"] = value["template_id"]
-    if "template_body_example_params" in value:
-        import capo_socialmessaging.types.meta_template_body_example_params
-
-        out["templateBodyExampleParams"] = (
-            capo_socialmessaging.types.meta_template_body_example_params.serialize_json(
-                value["template_body_example_params"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MetaLibraryTemplateDefinition:
     out: MetaLibraryTemplateDefinition = {}  # type: ignore[typeddict-item]
     if data.get("templateName") is not None:

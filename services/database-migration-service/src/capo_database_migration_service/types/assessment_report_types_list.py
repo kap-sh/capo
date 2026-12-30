@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: AssessmentReportTypesList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> AssessmentReportTypesList:
-    import capo_database_migration_service.types.assessment_report_type
-
-    out: AssessmentReportTypesList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_database_migration_service.types.assessment_report_type.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

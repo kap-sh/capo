@@ -60,34 +60,3 @@ def serialize_json(value: Template) -> dict:
             value["attachments"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> Template:
-    out: Template = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateName") is not None:
-        out["template_name"] = data["TemplateName"]
-    if data.get("TemplateArn") is not None:
-        out["template_arn"] = data["TemplateArn"]
-    if data.get("TemplateContent") is not None:
-        import capo_sesv2.types.email_template_content
-
-        out["template_content"] = (
-            capo_sesv2.types.email_template_content.deserialize_json(
-                data["TemplateContent"]
-            )
-        )
-    if data.get("TemplateData") is not None:
-        out["template_data"] = data["TemplateData"]
-    if data.get("Headers") is not None:
-        import capo_sesv2.types.message_header_list
-
-        out["headers"] = capo_sesv2.types.message_header_list.deserialize_json(
-            data["Headers"]
-        )
-    if data.get("Attachments") is not None:
-        import capo_sesv2.types.attachment_list
-
-        out["attachments"] = capo_sesv2.types.attachment_list.deserialize_json(
-            data["Attachments"]
-        )
-    return out

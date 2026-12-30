@@ -33,34 +33,6 @@ class PlaybackRestrictionPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlaybackRestrictionPolicy) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    import capo_ivs.types.playback_restriction_policy_allowed_country_list
-
-    out["allowedCountries"] = (
-        capo_ivs.types.playback_restriction_policy_allowed_country_list.serialize_json(
-            value["allowed_countries"]
-        )
-    )
-    import capo_ivs.types.playback_restriction_policy_allowed_origin_list
-
-    out["allowedOrigins"] = (
-        capo_ivs.types.playback_restriction_policy_allowed_origin_list.serialize_json(
-            value["allowed_origins"]
-        )
-    )
-    if "enable_strict_origin_enforcement" in value:
-        out["enableStrictOriginEnforcement"] = value["enable_strict_origin_enforcement"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "tags" in value:
-        import capo_ivs.types.tags
-
-        out["tags"] = capo_ivs.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> PlaybackRestrictionPolicy:
     out: PlaybackRestrictionPolicy = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

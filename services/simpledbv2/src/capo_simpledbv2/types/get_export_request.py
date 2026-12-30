@@ -18,12 +18,3 @@ def serialize_json(value: GetExportRequest) -> dict:
     out: dict = {}
     out["exportArn"] = value["export_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> GetExportRequest:
-    out: GetExportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("exportArn") is not None:
-        out["export_arn"] = data["exportArn"]
-    else:
-        out["export_arn"] = ""
-    return out

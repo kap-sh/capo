@@ -40,24 +40,3 @@ def serialize_aws_json_1_1(value: Entity) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> Entity:
-    out: Entity = {}  # type: ignore[typeddict-item]
-    if data.get("keyAttributes") is not None:
-        import capo_cloudwatch_logs.types.entity_key_attributes
-
-        out["key_attributes"] = (
-            capo_cloudwatch_logs.types.entity_key_attributes.deserialize_aws_json_1_1(
-                data["keyAttributes"]
-            )
-        )
-    if data.get("attributes") is not None:
-        import capo_cloudwatch_logs.types.entity_attributes
-
-        out["attributes"] = (
-            capo_cloudwatch_logs.types.entity_attributes.deserialize_aws_json_1_1(
-                data["attributes"]
-            )
-        )
-    return out

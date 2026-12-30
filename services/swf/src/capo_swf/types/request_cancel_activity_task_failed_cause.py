@@ -9,9 +9,5 @@ RequestCancelActivityTaskFailedCause: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RequestCancelActivityTaskFailedCause) -> str:
-    return value
-
-
 def deserialize_aws_json_1_0(data: str) -> RequestCancelActivityTaskFailedCause:
     return cast(RequestCancelActivityTaskFailedCause, data)

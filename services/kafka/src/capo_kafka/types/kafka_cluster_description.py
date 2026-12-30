@@ -39,51 +39,6 @@ class KafkaClusterDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaClusterDescription) -> dict:
-    out: dict = {}
-    if "amazon_msk_cluster" in value:
-        import capo_kafka.types.amazon_msk_cluster
-
-        out["amazonMskCluster"] = capo_kafka.types.amazon_msk_cluster.serialize_json(
-            value["amazon_msk_cluster"]
-        )
-    if "apache_kafka_cluster" in value:
-        import capo_kafka.types.apache_kafka_cluster
-
-        out["apacheKafkaCluster"] = (
-            capo_kafka.types.apache_kafka_cluster.serialize_json(
-                value["apache_kafka_cluster"]
-            )
-        )
-    if "kafka_cluster_alias" in value:
-        out["kafkaClusterAlias"] = value["kafka_cluster_alias"]
-    if "vpc_config" in value:
-        import capo_kafka.types.kafka_cluster_client_vpc_config
-
-        out["vpcConfig"] = (
-            capo_kafka.types.kafka_cluster_client_vpc_config.serialize_json(
-                value["vpc_config"]
-            )
-        )
-    if "client_authentication" in value:
-        import capo_kafka.types.kafka_cluster_client_authentication
-
-        out["clientAuthentication"] = (
-            capo_kafka.types.kafka_cluster_client_authentication.serialize_json(
-                value["client_authentication"]
-            )
-        )
-    if "encryption_in_transit" in value:
-        import capo_kafka.types.kafka_cluster_encryption_in_transit
-
-        out["encryptionInTransit"] = (
-            capo_kafka.types.kafka_cluster_encryption_in_transit.serialize_json(
-                value["encryption_in_transit"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KafkaClusterDescription:
     out: KafkaClusterDescription = {}  # type: ignore[typeddict-item]
     if data.get("amazonMskCluster") is not None:

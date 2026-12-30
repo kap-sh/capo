@@ -17,20 +17,6 @@ class ListKeysOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListKeysOutput) -> dict:
-    out: dict = {}
-    import capo_payment_cryptography.types.key_summary_list
-
-    out["Keys"] = (
-        capo_payment_cryptography.types.key_summary_list.serialize_aws_json_1_0(
-            value["keys"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListKeysOutput:
     out: ListKeysOutput = {}  # type: ignore[typeddict-item]
     if data.get("Keys") is not None:

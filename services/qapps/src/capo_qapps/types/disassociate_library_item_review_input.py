@@ -21,12 +21,3 @@ def serialize_json(value: DisassociateLibraryItemReviewInput) -> dict:
     out: dict = {}
     out["libraryItemId"] = value["library_item_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateLibraryItemReviewInput:
-    out: DisassociateLibraryItemReviewInput = {}  # type: ignore[typeddict-item]
-    if data.get("libraryItemId") is not None:
-        out["library_item_id"] = data["libraryItemId"]
-    else:
-        out["library_item_id"] = ""
-    return out

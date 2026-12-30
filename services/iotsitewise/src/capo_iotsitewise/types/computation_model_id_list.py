@@ -9,9 +9,5 @@ ComputationModelIdList: TypeAlias = list["capo_iotsitewise.types.id.ID"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputationModelIdList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> ComputationModelIdList:
     return [item for item in data if item is not None]

@@ -26,35 +26,6 @@ class Container(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Container) -> dict:
-    out: dict = {}
-    if "bit_rate" in value:
-        out["bitRate"] = value["bit_rate"]
-    if "duration" in value:
-        out["duration"] = (
-            "NaN"
-            if value["duration"] != value["duration"]
-            else "Infinity"
-            if value["duration"] == float("inf")
-            else "-Infinity"
-            if value["duration"] == float("-inf")
-            else value["duration"]
-        )
-    if "format" in value:
-        import capo_mediaconvert.types.format
-
-        out["format"] = capo_mediaconvert.types.format.serialize_json(value["format"])
-    if "start_timecode" in value:
-        out["startTimecode"] = value["start_timecode"]
-    if "tracks" in value:
-        import capo_mediaconvert.types.__list_of_track
-
-        out["tracks"] = capo_mediaconvert.types.__list_of_track.serialize_json(
-            value["tracks"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Container:
     out: Container = {}  # type: ignore[typeddict-item]
     if data.get("bitRate") is not None:

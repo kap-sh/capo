@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_global_accelerator.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_global_accelerator.types.cidr_authorization_context
     import capo_global_accelerator.types.generic_string
@@ -29,25 +27,4 @@ def serialize_aws_json_1_1(value: ProvisionByoipCidrRequest) -> dict:
             value["cidr_authorization_context"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ProvisionByoipCidrRequest:
-    out: ProvisionByoipCidrRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Cidr") is not None:
-        out["cidr"] = data["Cidr"]
-    else:
-        out["cidr"] = ""
-    if data.get("CidrAuthorizationContext") is not None:
-        import capo_global_accelerator.types.cidr_authorization_context
-
-        out["cidr_authorization_context"] = (
-            capo_global_accelerator.types.cidr_authorization_context.deserialize_aws_json_1_1(
-                data["CidrAuthorizationContext"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ProvisionByoipCidrRequest.cidr_authorization_context required"
-        )
     return out

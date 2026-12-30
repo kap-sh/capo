@@ -21,22 +21,6 @@ class DescribeRouteServerEndpointsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeRouteServerEndpointsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "route_server_endpoints" in value:
-        import capo_ec2.types.route_server_endpoints_list
-
-        capo_ec2.types.route_server_endpoints_list.serialize_ec2_query(
-            value["route_server_endpoints"],
-            pairs,
-            f"{key_prefix}RouteServerEndpointSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeRouteServerEndpointsResult:
     out: DescribeRouteServerEndpointsResult = {}  # type: ignore[typeddict-item]
     child_route_server_endpoints = el.find("routeServerEndpointSet")

@@ -17,20 +17,6 @@ class PutScalingPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutScalingPolicyResponse) -> dict:
-    out: dict = {}
-    out["PolicyARN"] = value["policy_arn"]
-    if "alarms" in value:
-        import capo_application_auto_scaling.types.alarms
-
-        out["Alarms"] = (
-            capo_application_auto_scaling.types.alarms.serialize_aws_json_1_1(
-                value["alarms"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutScalingPolicyResponse:
     out: PutScalingPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyARN") is not None:

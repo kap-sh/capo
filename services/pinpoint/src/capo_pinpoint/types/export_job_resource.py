@@ -21,19 +21,6 @@ class ExportJobResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportJobResource) -> dict:
-    out: dict = {}
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "s3_url_prefix" in value:
-        out["S3UrlPrefix"] = value["s3_url_prefix"]
-    if "segment_id" in value:
-        out["SegmentId"] = value["segment_id"]
-    if "segment_version" in value:
-        out["SegmentVersion"] = value["segment_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExportJobResource:
     out: ExportJobResource = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:

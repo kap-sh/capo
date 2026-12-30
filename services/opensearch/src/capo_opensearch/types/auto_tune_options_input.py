@@ -45,26 +45,3 @@ def serialize_json(value: AutoTuneOptionsInput) -> dict:
     if "use_off_peak_window" in value:
         out["UseOffPeakWindow"] = value["use_off_peak_window"]
     return out
-
-
-def deserialize_json(data: dict) -> AutoTuneOptionsInput:
-    out: AutoTuneOptionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("DesiredState") is not None:
-        import capo_opensearch.types.auto_tune_desired_state
-
-        out["desired_state"] = (
-            capo_opensearch.types.auto_tune_desired_state.deserialize_json(
-                data["DesiredState"]
-            )
-        )
-    if data.get("MaintenanceSchedules") is not None:
-        import capo_opensearch.types.auto_tune_maintenance_schedule_list
-
-        out["maintenance_schedules"] = (
-            capo_opensearch.types.auto_tune_maintenance_schedule_list.deserialize_json(
-                data["MaintenanceSchedules"]
-            )
-        )
-    if data.get("UseOffPeakWindow") is not None:
-        out["use_off_peak_window"] = data["UseOffPeakWindow"]
-    return out

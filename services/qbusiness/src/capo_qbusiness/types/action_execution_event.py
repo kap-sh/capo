@@ -35,27 +35,6 @@ def serialize_json(value: ActionExecutionEvent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ActionExecutionEvent:
-    out: ActionExecutionEvent = {}  # type: ignore[typeddict-item]
-    if data.get("pluginId") is not None:
-        out["plugin_id"] = data["pluginId"]
-    else:
-        out["plugin_id"] = ""
-    if data.get("payload") is not None:
-        import capo_qbusiness.types.action_execution_payload
-
-        out["payload"] = capo_qbusiness.types.action_execution_payload.deserialize_json(
-            data["payload"]
-        )
-    else:
-        out["payload"] = {}
-    if data.get("payloadFieldNameSeparator") is not None:
-        out["payload_field_name_separator"] = data["payloadFieldNameSeparator"]
-    else:
-        out["payload_field_name_separator"] = ""
-    return out
-
-
 def serialize_event_json(value: ActionExecutionEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
@@ -65,12 +44,3 @@ def serialize_event_json(value: ActionExecutionEvent) -> bytes:
     payload = b""
     payload = json.dumps(serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()
-
-
-def deserialize_event_json(message: Message) -> ActionExecutionEvent:
-    headers = message.headers  # noqa: F841
-    payload = message.payload  # noqa: F841
-    out: ActionExecutionEvent = {}  # type: ignore[typeddict-item]
-    if payload:
-        out = deserialize_json(json.loads(payload))
-    return out

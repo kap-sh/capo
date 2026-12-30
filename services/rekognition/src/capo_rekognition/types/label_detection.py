@@ -24,24 +24,6 @@ class LabelDetection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelDetection) -> dict:
-    out: dict = {}
-    out["Timestamp"] = value.get("timestamp", 0)
-    if "label" in value:
-        import capo_rekognition.types.label
-
-        out["Label"] = capo_rekognition.types.label.serialize_aws_json_1_1(
-            value["label"]
-        )
-    if "start_timestamp_millis" in value:
-        out["StartTimestampMillis"] = value["start_timestamp_millis"]
-    if "end_timestamp_millis" in value:
-        out["EndTimestampMillis"] = value["end_timestamp_millis"]
-    if "duration_millis" in value:
-        out["DurationMillis"] = value["duration_millis"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LabelDetection:
     out: LabelDetection = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:

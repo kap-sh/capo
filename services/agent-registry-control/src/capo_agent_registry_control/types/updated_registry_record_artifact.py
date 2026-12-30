@@ -29,19 +29,6 @@ def serialize_json(value: UpdatedRegistryRecordArtifact) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatedRegistryRecordArtifact:
-    out: UpdatedRegistryRecordArtifact = {}  # type: ignore[typeddict-item]
-    if data.get("optionalValue") is not None:
-        import capo_agent_registry_control.types.registry_record_artifact_upload
-
-        out["optional_value"] = (
-            capo_agent_registry_control.types.registry_record_artifact_upload.deserialize_json(
-                data["optionalValue"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatedRegistryRecordArtifact) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optional_value" in value:

@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: ApproveAssignmentRequest) -> dict:
     if "override_rejection" in value:
         out["OverrideRejection"] = value["override_rejection"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ApproveAssignmentRequest:
-    out: ApproveAssignmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssignmentId") is not None:
-        out["assignment_id"] = data["AssignmentId"]
-    else:
-        out["assignment_id"] = ""
-    if data.get("RequesterFeedback") is not None:
-        out["requester_feedback"] = data["RequesterFeedback"]
-    if data.get("OverrideRejection") is not None:
-        out["override_rejection"] = data["OverrideRejection"]
-    return out

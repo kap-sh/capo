@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: UpdateDistributionBundleRequest) -> dict:
     if "bundle_id" in value:
         out["bundleId"] = value["bundle_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateDistributionBundleRequest:
-    out: UpdateDistributionBundleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("distributionName") is not None:
-        out["distribution_name"] = data["distributionName"]
-    if data.get("bundleId") is not None:
-        out["bundle_id"] = data["bundleId"]
-    return out

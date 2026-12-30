@@ -18,17 +18,6 @@ def serialize_json(value: ToolSpecs) -> list:
     return out
 
 
-def deserialize_json(data: list) -> ToolSpecs:
-    import capo_nova_act.types.tool_spec
-
-    out: ToolSpecs = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_nova_act.types.tool_spec.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: ToolSpecs) -> list[Any]:
     import capo_nova_act.types.tool_spec
 

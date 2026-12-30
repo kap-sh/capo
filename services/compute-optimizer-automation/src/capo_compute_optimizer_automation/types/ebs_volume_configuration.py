@@ -15,19 +15,6 @@ class EbsVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EbsVolumeConfiguration) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "size_in_gib" in value:
-        out["sizeInGib"] = value["size_in_gib"]
-    if "iops" in value:
-        out["iops"] = value["iops"]
-    if "throughput" in value:
-        out["throughput"] = value["throughput"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EbsVolumeConfiguration:
     out: EbsVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
@@ -42,19 +29,6 @@ def deserialize_aws_json_1_0(data: dict) -> EbsVolumeConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EbsVolumeConfiguration) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "size_in_gib" in value:
-        out["sizeInGib"] = value["size_in_gib"]
-    if "iops" in value:
-        out["iops"] = value["iops"]
-    if "throughput" in value:
-        out["throughput"] = value["throughput"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> EbsVolumeConfiguration:
     out: EbsVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

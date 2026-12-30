@@ -19,28 +19,6 @@ class CallAnalyticsLanguageWithScore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallAnalyticsLanguageWithScore) -> dict:
-    out: dict = {}
-    if "language_code" in value:
-        import capo_transcribe_streaming.types.call_analytics_language_code
-
-        out["LanguageCode"] = (
-            capo_transcribe_streaming.types.call_analytics_language_code.serialize_json(
-                value["language_code"]
-            )
-        )
-    out["Score"] = (
-        "NaN"
-        if value.get("score", 0) != value.get("score", 0)
-        else "Infinity"
-        if value.get("score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("score", 0) == float("-inf")
-        else value.get("score", 0)
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CallAnalyticsLanguageWithScore:
     out: CallAnalyticsLanguageWithScore = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:

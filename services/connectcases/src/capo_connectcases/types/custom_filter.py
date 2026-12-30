@@ -25,14 +25,3 @@ def serialize_json(value: CustomFilter) -> dict:
             value["fields"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CustomFilter:
-    out: CustomFilter = {}  # type: ignore[typeddict-item]
-    if data.get("fields") is not None:
-        import capo_connectcases.types.custom_fields_filter
-
-        out["fields"] = capo_connectcases.types.custom_fields_filter.deserialize_json(
-            data["fields"]
-        )
-    return out

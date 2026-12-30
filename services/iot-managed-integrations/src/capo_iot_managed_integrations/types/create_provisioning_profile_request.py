@@ -65,39 +65,6 @@ def serialize_json(value: CreateProvisioningProfileRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateProvisioningProfileRequest:
-    out: CreateProvisioningProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProvisioningType") is not None:
-        import capo_iot_managed_integrations.types.provisioning_type
-
-        out["provisioning_type"] = (
-            capo_iot_managed_integrations.types.provisioning_type.deserialize_json(
-                data["ProvisioningType"]
-            )
-        )
-    else:
-        import typing
-
-        out["provisioning_type"] = typing.cast(
-            "capo_iot_managed_integrations.types.provisioning_type.ProvisioningType", ""
-        )
-    if data.get("CaCertificate") is not None:
-        out["ca_certificate"] = data["CaCertificate"]
-    if data.get("ClaimCertificate") is not None:
-        out["claim_certificate"] = data["ClaimCertificate"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_iot_managed_integrations.types.tags_map
-
-        out["tags"] = capo_iot_managed_integrations.types.tags_map.deserialize_json(
-            data["Tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateProvisioningProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ca_certificate" in value:

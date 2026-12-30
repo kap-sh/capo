@@ -11,15 +11,6 @@ NetworkMigrationInsightsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkMigrationInsightsList) -> list:
-    import capo_mgn.types.network_migration_insight
-
-    out: list = []
-    for item in value:
-        out.append(capo_mgn.types.network_migration_insight.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> NetworkMigrationInsightsList:
     import capo_mgn.types.network_migration_insight
 

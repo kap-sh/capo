@@ -19,13 +19,6 @@ class OpenIdConnectGroupConfigurationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpenIdConnectGroupConfigurationDetail) -> dict:
-    out: dict = {}
-    out["groupClaim"] = value["group_claim"]
-    out["groupEntityType"] = value["group_entity_type"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpenIdConnectGroupConfigurationDetail:
     out: OpenIdConnectGroupConfigurationDetail = {}  # type: ignore[typeddict-item]
     if data.get("groupClaim") is not None:

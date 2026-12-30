@@ -11,15 +11,6 @@ FrameworkSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FrameworkSummaryList) -> list:
-    import capo_assurance.types.framework_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.framework_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> FrameworkSummaryList:
     import capo_assurance.types.framework_summary
 

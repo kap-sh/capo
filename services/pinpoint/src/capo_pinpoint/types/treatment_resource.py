@@ -42,51 +42,6 @@ class TreatmentResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TreatmentResource) -> dict:
-    out: dict = {}
-    if "custom_delivery_configuration" in value:
-        import capo_pinpoint.types.custom_delivery_configuration
-
-        out["CustomDeliveryConfiguration"] = (
-            capo_pinpoint.types.custom_delivery_configuration.serialize_json(
-                value["custom_delivery_configuration"]
-            )
-        )
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "message_configuration" in value:
-        import capo_pinpoint.types.message_configuration
-
-        out["MessageConfiguration"] = (
-            capo_pinpoint.types.message_configuration.serialize_json(
-                value["message_configuration"]
-            )
-        )
-    if "schedule" in value:
-        import capo_pinpoint.types.schedule
-
-        out["Schedule"] = capo_pinpoint.types.schedule.serialize_json(value["schedule"])
-    if "size_percent" in value:
-        out["SizePercent"] = value["size_percent"]
-    if "state" in value:
-        import capo_pinpoint.types.campaign_state
-
-        out["State"] = capo_pinpoint.types.campaign_state.serialize_json(value["state"])
-    if "template_configuration" in value:
-        import capo_pinpoint.types.template_configuration
-
-        out["TemplateConfiguration"] = (
-            capo_pinpoint.types.template_configuration.serialize_json(
-                value["template_configuration"]
-            )
-        )
-    if "treatment_description" in value:
-        out["TreatmentDescription"] = value["treatment_description"]
-    if "treatment_name" in value:
-        out["TreatmentName"] = value["treatment_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> TreatmentResource:
     out: TreatmentResource = {}  # type: ignore[typeddict-item]
     if data.get("CustomDeliveryConfiguration") is not None:

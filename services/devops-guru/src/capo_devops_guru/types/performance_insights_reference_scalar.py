@@ -16,21 +16,6 @@ class PerformanceInsightsReferenceScalar(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerformanceInsightsReferenceScalar) -> dict:
-    out: dict = {}
-    if "value" in value:
-        out["Value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PerformanceInsightsReferenceScalar:
     out: PerformanceInsightsReferenceScalar = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

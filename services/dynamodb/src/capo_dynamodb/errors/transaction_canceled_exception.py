@@ -21,21 +21,6 @@ class TransactionCanceledException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TransactionCanceledException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "cancellation_reasons" in value:
-        import capo_dynamodb.types.cancellation_reason_list
-
-        out["CancellationReasons"] = (
-            capo_dynamodb.types.cancellation_reason_list.serialize_aws_json_1_0(
-                value["cancellation_reasons"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TransactionCanceledException_:
     out: TransactionCanceledException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

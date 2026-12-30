@@ -24,27 +24,6 @@ class Host(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Host) -> dict:
-    out: dict = {}
-    if "host_name" in value:
-        out["HostName"] = value["host_name"]
-    if "host_ip" in value:
-        out["HostIp"] = value["host_ip"]
-    if "ec2_instance_id" in value:
-        out["EC2InstanceId"] = value["ec2_instance_id"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "host_role" in value:
-        import capo_ssm_sap.types.host_role
-
-        out["HostRole"] = capo_ssm_sap.types.host_role.serialize_json(
-            value["host_role"]
-        )
-    if "os_version" in value:
-        out["OsVersion"] = value["os_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> Host:
     out: Host = {}  # type: ignore[typeddict-item]
     if data.get("HostName") is not None:

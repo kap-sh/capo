@@ -31,41 +31,6 @@ class ConversationLevelTestResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationLevelTestResultItem) -> dict:
-    out: dict = {}
-    out["conversationId"] = value["conversation_id"]
-    import capo_lex_models_v2.types.test_result_match_status
-
-    out["endToEndResult"] = (
-        capo_lex_models_v2.types.test_result_match_status.serialize_json(
-            value["end_to_end_result"]
-        )
-    )
-    if "speech_transcription_result" in value:
-        import capo_lex_models_v2.types.test_result_match_status
-
-        out["speechTranscriptionResult"] = (
-            capo_lex_models_v2.types.test_result_match_status.serialize_json(
-                value["speech_transcription_result"]
-            )
-        )
-    import capo_lex_models_v2.types.conversation_level_intent_classification_results
-
-    out["intentClassificationResults"] = (
-        capo_lex_models_v2.types.conversation_level_intent_classification_results.serialize_json(
-            value["intent_classification_results"]
-        )
-    )
-    import capo_lex_models_v2.types.conversation_level_slot_resolution_results
-
-    out["slotResolutionResults"] = (
-        capo_lex_models_v2.types.conversation_level_slot_resolution_results.serialize_json(
-            value["slot_resolution_results"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ConversationLevelTestResultItem:
     out: ConversationLevelTestResultItem = {}  # type: ignore[typeddict-item]
     if data.get("conversationId") is not None:

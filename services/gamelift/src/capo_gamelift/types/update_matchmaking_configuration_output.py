@@ -16,19 +16,6 @@ class UpdateMatchmakingConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateMatchmakingConfigurationOutput) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_gamelift.types.matchmaking_configuration
-
-        out["Configuration"] = (
-            capo_gamelift.types.matchmaking_configuration.serialize_aws_json_1_1(
-                value["configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateMatchmakingConfigurationOutput:
     out: UpdateMatchmakingConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateMatchmakingConfigurationOutput
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateMatchmakingConfigurationOutput) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_gamelift.types.matchmaking_configuration
-
-        out["Configuration"] = (
-            capo_gamelift.types.matchmaking_configuration.serialize_cbor(
-                value["configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateMatchmakingConfigurationOutput:
     out: UpdateMatchmakingConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:

@@ -24,21 +24,6 @@ class ExportFilesMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportFilesMetadata) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_gameliftstreams.types.export_files_status
-
-        out["Status"] = capo_gameliftstreams.types.export_files_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "output_uri" in value:
-        out["OutputUri"] = value["output_uri"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExportFilesMetadata:
     out: ExportFilesMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

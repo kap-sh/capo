@@ -40,45 +40,6 @@ def serialize_json(value: TranscriptCriteria) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TranscriptCriteria:
-    out: TranscriptCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("ParticipantRole") is not None:
-        import capo_connect.types.participant_role
-
-        out["participant_role"] = capo_connect.types.participant_role.deserialize_json(
-            data["ParticipantRole"]
-        )
-    else:
-        import typing
-
-        out["participant_role"] = typing.cast(
-            "capo_connect.types.participant_role.ParticipantRole", ""
-        )
-    if data.get("SearchText") is not None:
-        import capo_connect.types.search_text_list
-
-        out["search_text"] = capo_connect.types.search_text_list.deserialize_json(
-            data["SearchText"]
-        )
-    else:
-        out["search_text"] = []
-    if data.get("MatchType") is not None:
-        import capo_connect.types.search_contacts_match_type
-
-        out["match_type"] = (
-            capo_connect.types.search_contacts_match_type.deserialize_json(
-                data["MatchType"]
-            )
-        )
-    else:
-        import typing
-
-        out["match_type"] = typing.cast(
-            "capo_connect.types.search_contacts_match_type.SearchContactsMatchType", ""
-        )
-    return out
-
-
 def redact_sensitive(value: TranscriptCriteria) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "search_text" in value:

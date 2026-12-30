@@ -47,50 +47,6 @@ class Event(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Event) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "participant_id" in value:
-        out["participantId"] = value["participant_id"]
-    if "event_time" in value:
-        import capo_ivs_realtime.types.time
-
-        out["eventTime"] = capo_ivs_realtime.types.time.serialize_json(
-            value["event_time"]
-        )
-    if "remote_participant_id" in value:
-        out["remoteParticipantId"] = value["remote_participant_id"]
-    if "error_code" in value:
-        import capo_ivs_realtime.types.event_error_code
-
-        out["errorCode"] = capo_ivs_realtime.types.event_error_code.serialize_json(
-            value["error_code"]
-        )
-    if "destination_stage_arn" in value:
-        out["destinationStageArn"] = value["destination_stage_arn"]
-    if "destination_session_id" in value:
-        out["destinationSessionId"] = value["destination_session_id"]
-    out["replica"] = value.get("replica", False)
-    if "previous_token" in value:
-        import capo_ivs_realtime.types.exchanged_participant_token
-
-        out["previousToken"] = (
-            capo_ivs_realtime.types.exchanged_participant_token.serialize_json(
-                value["previous_token"]
-            )
-        )
-    if "new_token" in value:
-        import capo_ivs_realtime.types.exchanged_participant_token
-
-        out["newToken"] = (
-            capo_ivs_realtime.types.exchanged_participant_token.serialize_json(
-                value["new_token"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

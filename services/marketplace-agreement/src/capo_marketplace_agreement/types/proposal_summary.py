@@ -27,25 +27,6 @@ class ProposalSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProposalSummary) -> dict:
-    out: dict = {}
-    if "resources" in value:
-        import capo_marketplace_agreement.types.resources
-
-        out["resources"] = (
-            capo_marketplace_agreement.types.resources.serialize_aws_json_1_0(
-                value["resources"]
-            )
-        )
-    if "offer_id" in value:
-        out["offerId"] = value["offer_id"]
-    if "offer_set_id" in value:
-        out["offerSetId"] = value["offer_set_id"]
-    if "principal_offer_id" in value:
-        out["principalOfferId"] = value["principal_offer_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ProposalSummary:
     out: ProposalSummary = {}  # type: ignore[typeddict-item]
     if data.get("resources") is not None:
@@ -66,23 +47,6 @@ def deserialize_aws_json_1_0(data: dict) -> ProposalSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProposalSummary) -> dict:
-    out: dict = {}
-    if "resources" in value:
-        import capo_marketplace_agreement.types.resources
-
-        out["resources"] = capo_marketplace_agreement.types.resources.serialize_cbor(
-            value["resources"]
-        )
-    if "offer_id" in value:
-        out["offerId"] = value["offer_id"]
-    if "offer_set_id" in value:
-        out["offerSetId"] = value["offer_set_id"]
-    if "principal_offer_id" in value:
-        out["principalOfferId"] = value["principal_offer_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProposalSummary:
     out: ProposalSummary = {}  # type: ignore[typeddict-item]
     if data.get("resources") is not None:

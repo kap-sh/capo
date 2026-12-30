@@ -17,15 +17,6 @@ class StatusReason(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StatusReason) -> dict:
-    out: dict = {}
-    import capo_context.types.status_reason_code
-
-    out["code"] = capo_context.types.status_reason_code.serialize_cbor(value["code"])
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StatusReason:
     out: StatusReason = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

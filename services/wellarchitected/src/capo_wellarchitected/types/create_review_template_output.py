@@ -14,13 +14,6 @@ class CreateReviewTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateReviewTemplateOutput) -> dict:
-    out: dict = {}
-    if "template_arn" in value:
-        out["TemplateArn"] = value["template_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateReviewTemplateOutput:
     out: CreateReviewTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("TemplateArn") is not None:

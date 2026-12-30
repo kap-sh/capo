@@ -23,22 +23,6 @@ class Subnet(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Subnet, pairs: list[tuple[str, str]], prefix: str) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "subnet_identifier" in value:
-        pairs.append((f"{key_prefix}SubnetIdentifier", str(value["subnet_identifier"])))
-    if "subnet_availability_zone" in value:
-        import capo_docdb.types.availability_zone
-
-        capo_docdb.types.availability_zone.serialize_query(
-            value["subnet_availability_zone"],
-            pairs,
-            f"{key_prefix}SubnetAvailabilityZone",
-        )
-    if "subnet_status" in value:
-        pairs.append((f"{key_prefix}SubnetStatus", str(value["subnet_status"])))
-
-
 def deserialize_query(el: Element) -> Subnet:
     out: Subnet = {}  # type: ignore[typeddict-item]
     child_subnet_identifier = el.find("SubnetIdentifier")

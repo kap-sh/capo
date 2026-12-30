@@ -30,20 +30,3 @@ def serialize_json(value: PutApplicationPolicyRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutApplicationPolicyRequest:
-    out: PutApplicationPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("statements") is not None:
-        import capo_serverlessapplicationrepository.types.__list_of_application_policy_statement
-
-        out["statements"] = (
-            capo_serverlessapplicationrepository.types.__list_of_application_policy_statement.deserialize_json(
-                data["statements"]
-            )
-        )
-    return out

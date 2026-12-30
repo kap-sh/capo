@@ -16,15 +16,6 @@ class UpdateQuotaShareResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQuotaShareResponse) -> dict:
-    out: dict = {}
-    if "quota_share_name" in value:
-        out["quotaShareName"] = value["quota_share_name"]
-    if "quota_share_arn" in value:
-        out["quotaShareArn"] = value["quota_share_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateQuotaShareResponse:
     out: UpdateQuotaShareResponse = {}  # type: ignore[typeddict-item]
     if data.get("quotaShareName") is not None:

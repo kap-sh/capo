@@ -19,21 +19,6 @@ class GetEnrollmentStatusesForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEnrollmentStatusesForOrganizationResponse) -> dict:
-    out: dict = {}
-    if "account_enrollment_statuses" in value:
-        import capo_compute_optimizer.types.account_enrollment_statuses
-
-        out["accountEnrollmentStatuses"] = (
-            capo_compute_optimizer.types.account_enrollment_statuses.serialize_aws_json_1_0(
-                value["account_enrollment_statuses"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> GetEnrollmentStatusesForOrganizationResponse:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEnrollmentStatusesForOrganizationResponse) -> dict:
-    out: dict = {}
-    if "account_enrollment_statuses" in value:
-        import capo_compute_optimizer.types.account_enrollment_statuses
-
-        out["accountEnrollmentStatuses"] = (
-            capo_compute_optimizer.types.account_enrollment_statuses.serialize_cbor(
-                value["account_enrollment_statuses"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetEnrollmentStatusesForOrganizationResponse:
     out: GetEnrollmentStatusesForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountEnrollmentStatuses") is not None:

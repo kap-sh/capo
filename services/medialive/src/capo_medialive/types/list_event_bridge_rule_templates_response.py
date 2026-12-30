@@ -20,21 +20,6 @@ class ListEventBridgeRuleTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEventBridgeRuleTemplatesResponse) -> dict:
-    out: dict = {}
-    if "event_bridge_rule_templates" in value:
-        import capo_medialive.types.__list_of_event_bridge_rule_template_summary
-
-        out["eventBridgeRuleTemplates"] = (
-            capo_medialive.types.__list_of_event_bridge_rule_template_summary.serialize_json(
-                value["event_bridge_rule_templates"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEventBridgeRuleTemplatesResponse:
     out: ListEventBridgeRuleTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventBridgeRuleTemplates") is not None:

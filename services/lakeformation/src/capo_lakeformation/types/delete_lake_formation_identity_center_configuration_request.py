@@ -23,12 +23,3 @@ def serialize_json(
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     return out
-
-
-def deserialize_json(
-    data: dict,
-) -> DeleteLakeFormationIdentityCenterConfigurationRequest:
-    out: DeleteLakeFormationIdentityCenterConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    return out

@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
         value["tags"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SecretId") is not None:
-        out["secret_id"] = data["SecretId"]
-    else:
-        out["secret_id"] = ""
-    if data.get("Tags") is not None:
-        import capo_secrets_manager.types.tag_list_type
-
-        out["tags"] = capo_secrets_manager.types.tag_list_type.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    else:
-        out["tags"] = []
-    return out

@@ -16,16 +16,6 @@ class CreateVpcResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateVpcResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpc" in value:
-        import capo_ec2.types.vpc
-
-        capo_ec2.types.vpc.serialize_ec2_query(value["vpc"], pairs, f"{key_prefix}Vpc")
-
-
 def deserialize_ec2_query(el: Element) -> CreateVpcResult:
     out: CreateVpcResult = {}  # type: ignore[typeddict-item]
     child_vpc = el.find("vpc")

@@ -25,30 +25,6 @@ class FileSystemCapability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileSystemCapability) -> dict:
-    out: dict = {}
-    if "directory" in value:
-        out["directory"] = value["directory"]
-    if "paths" in value:
-        import capo_cloudextensions.types.path_list
-
-        out["paths"] = capo_cloudextensions.types.path_list.serialize_json(
-            value["paths"]
-        )
-    import capo_cloudextensions.types.access_mode_type
-
-    out["accessMode"] = capo_cloudextensions.types.access_mode_type.serialize_json(
-        value["access_mode"]
-    )
-    if "create_mode" in value:
-        import capo_cloudextensions.types.create_mode_type
-
-        out["createMode"] = capo_cloudextensions.types.create_mode_type.serialize_json(
-            value["create_mode"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FileSystemCapability:
     out: FileSystemCapability = {}  # type: ignore[typeddict-item]
     if data.get("directory") is not None:

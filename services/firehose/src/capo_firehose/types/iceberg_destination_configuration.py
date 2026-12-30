@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_firehose.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_firehose.types.boolean_object
     import capo_firehose.types.buffering_hints
@@ -141,103 +139,4 @@ def serialize_aws_json_1_1(value: IcebergDestinationConfiguration) -> dict:
             value["s3_configuration"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> IcebergDestinationConfiguration:
-    out: IcebergDestinationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("DestinationTableConfigurationList") is not None:
-        import capo_firehose.types.destination_table_configuration_list
-
-        out["destination_table_configuration_list"] = (
-            capo_firehose.types.destination_table_configuration_list.deserialize_aws_json_1_1(
-                data["DestinationTableConfigurationList"]
-            )
-        )
-    if data.get("SchemaEvolutionConfiguration") is not None:
-        import capo_firehose.types.schema_evolution_configuration
-
-        out["schema_evolution_configuration"] = (
-            capo_firehose.types.schema_evolution_configuration.deserialize_aws_json_1_1(
-                data["SchemaEvolutionConfiguration"]
-            )
-        )
-    if data.get("TableCreationConfiguration") is not None:
-        import capo_firehose.types.table_creation_configuration
-
-        out["table_creation_configuration"] = (
-            capo_firehose.types.table_creation_configuration.deserialize_aws_json_1_1(
-                data["TableCreationConfiguration"]
-            )
-        )
-    if data.get("BufferingHints") is not None:
-        import capo_firehose.types.buffering_hints
-
-        out["buffering_hints"] = (
-            capo_firehose.types.buffering_hints.deserialize_aws_json_1_1(
-                data["BufferingHints"]
-            )
-        )
-    if data.get("CloudWatchLoggingOptions") is not None:
-        import capo_firehose.types.cloud_watch_logging_options
-
-        out["cloud_watch_logging_options"] = (
-            capo_firehose.types.cloud_watch_logging_options.deserialize_aws_json_1_1(
-                data["CloudWatchLoggingOptions"]
-            )
-        )
-    if data.get("ProcessingConfiguration") is not None:
-        import capo_firehose.types.processing_configuration
-
-        out["processing_configuration"] = (
-            capo_firehose.types.processing_configuration.deserialize_aws_json_1_1(
-                data["ProcessingConfiguration"]
-            )
-        )
-    if data.get("S3BackupMode") is not None:
-        import capo_firehose.types.iceberg_s3_backup_mode
-
-        out["s3_backup_mode"] = (
-            capo_firehose.types.iceberg_s3_backup_mode.deserialize_aws_json_1_1(
-                data["S3BackupMode"]
-            )
-        )
-    if data.get("RetryOptions") is not None:
-        import capo_firehose.types.retry_options
-
-        out["retry_options"] = (
-            capo_firehose.types.retry_options.deserialize_aws_json_1_1(
-                data["RetryOptions"]
-            )
-        )
-    if data.get("RoleARN") is not None:
-        out["role_arn"] = data["RoleARN"]
-    else:
-        out["role_arn"] = ""
-    if data.get("AppendOnly") is not None:
-        out["append_only"] = data["AppendOnly"]
-    if data.get("CatalogConfiguration") is not None:
-        import capo_firehose.types.catalog_configuration
-
-        out["catalog_configuration"] = (
-            capo_firehose.types.catalog_configuration.deserialize_aws_json_1_1(
-                data["CatalogConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "IcebergDestinationConfiguration.catalog_configuration required"
-        )
-    if data.get("S3Configuration") is not None:
-        import capo_firehose.types.s3_destination_configuration
-
-        out["s3_configuration"] = (
-            capo_firehose.types.s3_destination_configuration.deserialize_aws_json_1_1(
-                data["S3Configuration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "IcebergDestinationConfiguration.s3_configuration required"
-        )
     return out

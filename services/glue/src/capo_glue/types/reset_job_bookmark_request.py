@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: ResetJobBookmarkRequest) -> dict:
     if "run_id" in value:
         out["RunId"] = value["run_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ResetJobBookmarkRequest:
-    out: ResetJobBookmarkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    else:
-        out["job_name"] = ""
-    if data.get("RunId") is not None:
-        out["run_id"] = data["RunId"]
-    return out

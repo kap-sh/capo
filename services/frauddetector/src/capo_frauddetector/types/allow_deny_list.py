@@ -28,22 +28,6 @@ class AllowDenyList(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AllowDenyList) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "variable_type" in value:
-        out["variableType"] = value["variable_type"]
-    if "created_time" in value:
-        out["createdTime"] = value["created_time"]
-    if "updated_time" in value:
-        out["updatedTime"] = value["updated_time"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AllowDenyList:
     out: AllowDenyList = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

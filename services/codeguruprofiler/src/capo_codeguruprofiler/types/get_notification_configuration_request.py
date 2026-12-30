@@ -19,12 +19,3 @@ class GetNotificationConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetNotificationConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetNotificationConfigurationRequest:
-    out: GetNotificationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profilingGroupName") is not None:
-        out["profiling_group_name"] = data["profilingGroupName"]
-    else:
-        out["profiling_group_name"] = ""
-    return out

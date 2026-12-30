@@ -31,20 +31,6 @@ class JobExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobExecutionSummary) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    out["queuedAt"] = value.get("queued_at", 0)
-    if "started_at" in value:
-        out["startedAt"] = value["started_at"]
-    out["lastUpdatedAt"] = value.get("last_updated_at", 0)
-    out["versionNumber"] = value.get("version_number", 0)
-    if "execution_number" in value:
-        out["executionNumber"] = value["execution_number"]
-    return out
-
-
 def deserialize_json(data: dict) -> JobExecutionSummary:
     out: JobExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

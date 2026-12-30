@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datazone#ChangeAction``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ChangeAction: TypeAlias = Literal[
     "PUBLISH",
@@ -11,7 +11,3 @@ ChangeAction: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ChangeAction) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ChangeAction:
-    return cast(ChangeAction, data)

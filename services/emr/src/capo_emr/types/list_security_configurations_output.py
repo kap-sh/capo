@@ -19,21 +19,6 @@ class ListSecurityConfigurationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSecurityConfigurationsOutput) -> dict:
-    out: dict = {}
-    if "security_configurations" in value:
-        import capo_emr.types.security_configuration_list
-
-        out["SecurityConfigurations"] = (
-            capo_emr.types.security_configuration_list.serialize_aws_json_1_1(
-                value["security_configurations"]
-            )
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSecurityConfigurationsOutput:
     out: ListSecurityConfigurationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("SecurityConfigurations") is not None:

@@ -26,18 +26,3 @@ def serialize_aws_json_1_1(value: DeleteUserDefinedFunctionRequest) -> dict:
     out["DatabaseName"] = value["database_name"]
     out["FunctionName"] = value["function_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteUserDefinedFunctionRequest:
-    out: DeleteUserDefinedFunctionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    return out

@@ -10,7 +10,3 @@ RawMessageData: TypeAlias = bytes
 # --- restJson1 ser/de ---
 def serialize_json(value: RawMessageData) -> str:
     return base64.b64encode(value).decode("ascii")
-
-
-def deserialize_json(data: str) -> RawMessageData:
-    return base64.b64decode(data)

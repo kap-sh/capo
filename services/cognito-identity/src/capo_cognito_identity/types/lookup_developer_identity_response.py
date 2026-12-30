@@ -22,23 +22,6 @@ class LookupDeveloperIdentityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LookupDeveloperIdentityResponse) -> dict:
-    out: dict = {}
-    if "identity_id" in value:
-        out["IdentityId"] = value["identity_id"]
-    if "developer_user_identifier_list" in value:
-        import capo_cognito_identity.types.developer_user_identifier_list
-
-        out["DeveloperUserIdentifierList"] = (
-            capo_cognito_identity.types.developer_user_identifier_list.serialize_aws_json_1_1(
-                value["developer_user_identifier_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LookupDeveloperIdentityResponse:
     out: LookupDeveloperIdentityResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityId") is not None:

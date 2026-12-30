@@ -25,14 +25,3 @@ def serialize_json(value: Image) -> dict:
 
         out["file"] = capo_iotsitewise.types.image_file.serialize_json(value["file"])
     return out
-
-
-def deserialize_json(data: dict) -> Image:
-    out: Image = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("file") is not None:
-        import capo_iotsitewise.types.image_file
-
-        out["file"] = capo_iotsitewise.types.image_file.deserialize_json(data["file"])
-    return out

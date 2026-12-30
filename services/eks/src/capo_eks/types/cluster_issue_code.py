@@ -26,9 +26,5 @@ ClusterIssueCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterIssueCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ClusterIssueCode:
     return cast(ClusterIssueCode, data)

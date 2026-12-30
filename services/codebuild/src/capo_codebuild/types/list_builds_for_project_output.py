@@ -17,17 +17,6 @@ class ListBuildsForProjectOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListBuildsForProjectOutput) -> dict:
-    out: dict = {}
-    if "ids" in value:
-        import capo_codebuild.types.build_ids
-
-        out["ids"] = capo_codebuild.types.build_ids.serialize_aws_json_1_1(value["ids"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListBuildsForProjectOutput:
     out: ListBuildsForProjectOutput = {}  # type: ignore[typeddict-item]
     if data.get("ids") is not None:
@@ -42,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListBuildsForProjectOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListBuildsForProjectOutput) -> dict:
-    out: dict = {}
-    if "ids" in value:
-        import capo_codebuild.types.build_ids
-
-        out["ids"] = capo_codebuild.types.build_ids.serialize_cbor(value["ids"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListBuildsForProjectOutput:
     out: ListBuildsForProjectOutput = {}  # type: ignore[typeddict-item]
     if data.get("ids") is not None:

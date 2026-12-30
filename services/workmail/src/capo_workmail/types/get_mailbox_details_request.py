@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: GetMailboxDetailsRequest) -> dict:
     out["OrganizationId"] = value["organization_id"]
     out["UserId"] = value["user_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetMailboxDetailsRequest:
-    out: GetMailboxDetailsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    return out

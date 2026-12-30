@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: PauseServiceRequest) -> dict:
     out: dict = {}
     out["ServiceArn"] = value["service_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PauseServiceRequest:
-    out: PauseServiceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceArn") is not None:
-        out["service_arn"] = data["ServiceArn"]
-    else:
-        out["service_arn"] = ""
-    return out

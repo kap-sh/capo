@@ -17,12 +17,3 @@ class DeleteFunctionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteFunctionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteFunctionRequest:
-    out: DeleteFunctionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionId") is not None:
-        out["function_id"] = data["FunctionId"]
-    else:
-        out["function_id"] = ""
-    return out

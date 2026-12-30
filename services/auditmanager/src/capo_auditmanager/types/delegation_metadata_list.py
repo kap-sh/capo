@@ -11,15 +11,6 @@ DelegationMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DelegationMetadataList) -> list:
-    import capo_auditmanager.types.delegation_metadata
-
-    out: list = []
-    for item in value:
-        out.append(capo_auditmanager.types.delegation_metadata.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DelegationMetadataList:
     import capo_auditmanager.types.delegation_metadata
 

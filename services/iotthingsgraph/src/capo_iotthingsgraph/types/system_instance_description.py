@@ -40,49 +40,6 @@ class SystemInstanceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SystemInstanceDescription) -> dict:
-    out: dict = {}
-    if "summary" in value:
-        import capo_iotthingsgraph.types.system_instance_summary
-
-        out["summary"] = (
-            capo_iotthingsgraph.types.system_instance_summary.serialize_aws_json_1_1(
-                value["summary"]
-            )
-        )
-    if "definition" in value:
-        import capo_iotthingsgraph.types.definition_document
-
-        out["definition"] = (
-            capo_iotthingsgraph.types.definition_document.serialize_aws_json_1_1(
-                value["definition"]
-            )
-        )
-    if "s3_bucket_name" in value:
-        out["s3BucketName"] = value["s3_bucket_name"]
-    if "metrics_configuration" in value:
-        import capo_iotthingsgraph.types.metrics_configuration
-
-        out["metricsConfiguration"] = (
-            capo_iotthingsgraph.types.metrics_configuration.serialize_aws_json_1_1(
-                value["metrics_configuration"]
-            )
-        )
-    if "validated_namespace_version" in value:
-        out["validatedNamespaceVersion"] = value["validated_namespace_version"]
-    if "validated_dependency_revisions" in value:
-        import capo_iotthingsgraph.types.dependency_revisions
-
-        out["validatedDependencyRevisions"] = (
-            capo_iotthingsgraph.types.dependency_revisions.serialize_aws_json_1_1(
-                value["validated_dependency_revisions"]
-            )
-        )
-    if "flow_actions_role_arn" in value:
-        out["flowActionsRoleArn"] = value["flow_actions_role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SystemInstanceDescription:
     out: SystemInstanceDescription = {}  # type: ignore[typeddict-item]
     if data.get("summary") is not None:

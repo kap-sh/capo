@@ -14,19 +14,6 @@ class DescribePersistentAppUIOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePersistentAppUIOutput) -> dict:
-    out: dict = {}
-    if "persistent_app_ui" in value:
-        import capo_emr.types.persistent_app_ui
-
-        out["PersistentAppUI"] = (
-            capo_emr.types.persistent_app_ui.serialize_aws_json_1_1(
-                value["persistent_app_ui"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribePersistentAppUIOutput:
     out: DescribePersistentAppUIOutput = {}  # type: ignore[typeddict-item]
     if data.get("PersistentAppUI") is not None:

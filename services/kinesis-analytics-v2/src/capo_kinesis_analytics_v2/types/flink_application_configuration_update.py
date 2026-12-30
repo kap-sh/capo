@@ -53,32 +53,3 @@ def serialize_aws_json_1_1(value: FlinkApplicationConfigurationUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> FlinkApplicationConfigurationUpdate:
-    out: FlinkApplicationConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("CheckpointConfigurationUpdate") is not None:
-        import capo_kinesis_analytics_v2.types.checkpoint_configuration_update
-
-        out["checkpoint_configuration_update"] = (
-            capo_kinesis_analytics_v2.types.checkpoint_configuration_update.deserialize_aws_json_1_1(
-                data["CheckpointConfigurationUpdate"]
-            )
-        )
-    if data.get("MonitoringConfigurationUpdate") is not None:
-        import capo_kinesis_analytics_v2.types.monitoring_configuration_update
-
-        out["monitoring_configuration_update"] = (
-            capo_kinesis_analytics_v2.types.monitoring_configuration_update.deserialize_aws_json_1_1(
-                data["MonitoringConfigurationUpdate"]
-            )
-        )
-    if data.get("ParallelismConfigurationUpdate") is not None:
-        import capo_kinesis_analytics_v2.types.parallelism_configuration_update
-
-        out["parallelism_configuration_update"] = (
-            capo_kinesis_analytics_v2.types.parallelism_configuration_update.deserialize_aws_json_1_1(
-                data["ParallelismConfigurationUpdate"]
-            )
-        )
-    return out

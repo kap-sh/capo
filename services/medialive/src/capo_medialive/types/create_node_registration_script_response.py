@@ -14,13 +14,6 @@ class CreateNodeRegistrationScriptResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNodeRegistrationScriptResponse) -> dict:
-    out: dict = {}
-    if "node_registration_script" in value:
-        out["nodeRegistrationScript"] = value["node_registration_script"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateNodeRegistrationScriptResponse:
     out: CreateNodeRegistrationScriptResponse = {}  # type: ignore[typeddict-item]
     if data.get("nodeRegistrationScript") is not None:

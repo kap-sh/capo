@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.current_metric_sort_criteria_max_one
     import capo_connect.types.current_metrics
@@ -62,47 +60,6 @@ def serialize_json(value: GetCurrentMetricDataRequest) -> dict:
         out["SortCriteria"] = (
             capo_connect.types.current_metric_sort_criteria_max_one.serialize_json(
                 value["sort_criteria"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> GetCurrentMetricDataRequest:
-    out: GetCurrentMetricDataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("Filters") is not None:
-        import capo_connect.types.filters
-
-        out["filters"] = capo_connect.types.filters.deserialize_json(data["Filters"])
-    else:
-        raise DeserializationError("GetCurrentMetricDataRequest.filters required")
-    if data.get("Groupings") is not None:
-        import capo_connect.types.groupings
-
-        out["groupings"] = capo_connect.types.groupings.deserialize_json(
-            data["Groupings"]
-        )
-    if data.get("CurrentMetrics") is not None:
-        import capo_connect.types.current_metrics
-
-        out["current_metrics"] = capo_connect.types.current_metrics.deserialize_json(
-            data["CurrentMetrics"]
-        )
-    else:
-        out["current_metrics"] = []
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("SortCriteria") is not None:
-        import capo_connect.types.current_metric_sort_criteria_max_one
-
-        out["sort_criteria"] = (
-            capo_connect.types.current_metric_sort_criteria_max_one.deserialize_json(
-                data["SortCriteria"]
             )
         )
     return out

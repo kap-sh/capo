@@ -26,27 +26,6 @@ class ConfigurationPolicySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationPolicySummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "updated_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["UpdatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "service_enabled" in value:
-        out["ServiceEnabled"] = value["service_enabled"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationPolicySummary:
     out: ConfigurationPolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

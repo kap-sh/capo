@@ -67,36 +67,3 @@ def serialize_json(value: GetTranscriptRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> GetTranscriptRequest:
-    out: GetTranscriptRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("ScanDirection") is not None:
-        import capo_connectparticipant.types.scan_direction
-
-        out["scan_direction"] = (
-            capo_connectparticipant.types.scan_direction.deserialize_json(
-                data["ScanDirection"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_connectparticipant.types.sort_key
-
-        out["sort_order"] = capo_connectparticipant.types.sort_key.deserialize_json(
-            data["SortOrder"]
-        )
-    if data.get("StartPosition") is not None:
-        import capo_connectparticipant.types.start_position
-
-        out["start_position"] = (
-            capo_connectparticipant.types.start_position.deserialize_json(
-                data["StartPosition"]
-            )
-        )
-    return out

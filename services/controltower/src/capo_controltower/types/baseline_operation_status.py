@@ -10,9 +10,5 @@ BaselineOperationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BaselineOperationStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BaselineOperationStatus:
     return cast(BaselineOperationStatus, data)

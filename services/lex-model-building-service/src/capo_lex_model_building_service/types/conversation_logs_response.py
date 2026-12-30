@@ -21,21 +21,6 @@ class ConversationLogsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationLogsResponse) -> dict:
-    out: dict = {}
-    if "log_settings" in value:
-        import capo_lex_model_building_service.types.log_settings_response_list
-
-        out["logSettings"] = (
-            capo_lex_model_building_service.types.log_settings_response_list.serialize_json(
-                value["log_settings"]
-            )
-        )
-    if "iam_role_arn" in value:
-        out["iamRoleArn"] = value["iam_role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConversationLogsResponse:
     out: ConversationLogsResponse = {}  # type: ignore[typeddict-item]
     if data.get("logSettings") is not None:

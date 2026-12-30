@@ -30,25 +30,6 @@ def serialize_aws_json_1_1(value: DisassociateWorkspaceAgenticContextsRequest) -
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DisassociateWorkspaceAgenticContextsRequest:
-    out: DisassociateWorkspaceAgenticContextsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkspaceId") is not None:
-        out["workspace_id"] = data["WorkspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("AgenticContextIds") is not None:
-        import capo_workspaces.types.workspace_agentic_context_id_list
-
-        out["agentic_context_ids"] = (
-            capo_workspaces.types.workspace_agentic_context_id_list.deserialize_aws_json_1_1(
-                data["AgenticContextIds"]
-            )
-        )
-    else:
-        out["agentic_context_ids"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DisassociateWorkspaceAgenticContextsRequest) -> dict:
     out: dict = {}
@@ -60,23 +41,4 @@ def serialize_cbor(value: DisassociateWorkspaceAgenticContextsRequest) -> dict:
             value["agentic_context_ids"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DisassociateWorkspaceAgenticContextsRequest:
-    out: DisassociateWorkspaceAgenticContextsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkspaceId") is not None:
-        out["workspace_id"] = data["WorkspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("AgenticContextIds") is not None:
-        import capo_workspaces.types.workspace_agentic_context_id_list
-
-        out["agentic_context_ids"] = (
-            capo_workspaces.types.workspace_agentic_context_id_list.deserialize_cbor(
-                data["AgenticContextIds"]
-            )
-        )
-    else:
-        out["agentic_context_ids"] = []
     return out

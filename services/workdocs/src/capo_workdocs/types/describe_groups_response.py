@@ -17,19 +17,6 @@ class DescribeGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeGroupsResponse) -> dict:
-    out: dict = {}
-    if "groups" in value:
-        import capo_workdocs.types.group_metadata_list
-
-        out["Groups"] = capo_workdocs.types.group_metadata_list.serialize_json(
-            value["groups"]
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeGroupsResponse:
     out: DescribeGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Groups") is not None:

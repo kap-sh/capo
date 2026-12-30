@@ -76,51 +76,6 @@ def serialize_json(value: CreateRouteRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateRouteRequest:
-    out: CreateRouteRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EnvironmentIdentifier") is not None:
-        out["environment_identifier"] = data["EnvironmentIdentifier"]
-    else:
-        out["environment_identifier"] = ""
-    if data.get("ApplicationIdentifier") is not None:
-        out["application_identifier"] = data["ApplicationIdentifier"]
-    else:
-        out["application_identifier"] = ""
-    if data.get("ServiceIdentifier") is not None:
-        out["service_identifier"] = data["ServiceIdentifier"]
-    else:
-        out["service_identifier"] = ""
-    if data.get("RouteType") is not None:
-        out["route_type"] = data["RouteType"]
-    else:
-        out["route_type"] = ""
-    if data.get("DefaultRoute") is not None:
-        import capo_migration_hub_refactor_spaces.types.default_route_input
-
-        out["default_route"] = (
-            capo_migration_hub_refactor_spaces.types.default_route_input.deserialize_json(
-                data["DefaultRoute"]
-            )
-        )
-    if data.get("UriPathRoute") is not None:
-        import capo_migration_hub_refactor_spaces.types.uri_path_route_input
-
-        out["uri_path_route"] = (
-            capo_migration_hub_refactor_spaces.types.uri_path_route_input.deserialize_json(
-                data["UriPathRoute"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_migration_hub_refactor_spaces.types.tag_map
-
-        out["tags"] = capo_migration_hub_refactor_spaces.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateRouteRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

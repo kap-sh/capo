@@ -18,12 +18,3 @@ def serialize_json(value: VisaPin) -> dict:
     out: dict = {}
     out["PinVerificationKeyIndex"] = value["pin_verification_key_index"]
     return out
-
-
-def deserialize_json(data: dict) -> VisaPin:
-    out: VisaPin = {}  # type: ignore[typeddict-item]
-    if data.get("PinVerificationKeyIndex") is not None:
-        out["pin_verification_key_index"] = data["PinVerificationKeyIndex"]
-    else:
-        out["pin_verification_key_index"] = 0
-    return out

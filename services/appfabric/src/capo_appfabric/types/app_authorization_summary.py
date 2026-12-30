@@ -30,27 +30,6 @@ class AppAuthorizationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppAuthorizationSummary) -> dict:
-    out: dict = {}
-    out["appAuthorizationArn"] = value["app_authorization_arn"]
-    out["appBundleArn"] = value["app_bundle_arn"]
-    out["app"] = value["app"]
-    import capo_appfabric.types.tenant
-
-    out["tenant"] = capo_appfabric.types.tenant.serialize_json(value["tenant"])
-    import capo_appfabric.types.app_authorization_status
-
-    out["status"] = capo_appfabric.types.app_authorization_status.serialize_json(
-        value["status"]
-    )
-    import capo_appfabric.types.date_time
-
-    out["updatedAt"] = capo_appfabric.types.date_time.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AppAuthorizationSummary:
     out: AppAuthorizationSummary = {}  # type: ignore[typeddict-item]
     if data.get("appAuthorizationArn") is not None:

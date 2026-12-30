@@ -31,26 +31,3 @@ def serialize_aws_json_1_0(value: ExportAs2805KeyCryptogram) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ExportAs2805KeyCryptogram:
-    out: ExportAs2805KeyCryptogram = {}  # type: ignore[typeddict-item]
-    if data.get("WrappingKeyIdentifier") is not None:
-        out["wrapping_key_identifier"] = data["WrappingKeyIdentifier"]
-    else:
-        out["wrapping_key_identifier"] = ""
-    if data.get("As2805KeyVariant") is not None:
-        import capo_payment_cryptography.types.as2805_key_variant
-
-        out["as2805_key_variant"] = (
-            capo_payment_cryptography.types.as2805_key_variant.deserialize_aws_json_1_0(
-                data["As2805KeyVariant"]
-            )
-        )
-    else:
-        import typing
-
-        out["as2805_key_variant"] = typing.cast(
-            "capo_payment_cryptography.types.as2805_key_variant.As2805KeyVariant", ""
-        )
-    return out

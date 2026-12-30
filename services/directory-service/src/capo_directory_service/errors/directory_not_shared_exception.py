@@ -20,15 +20,6 @@ class DirectoryNotSharedException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectoryNotSharedException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DirectoryNotSharedException_:
     out: DirectoryNotSharedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -39,15 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryNotSharedException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DirectoryNotSharedException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DirectoryNotSharedException_:
     out: DirectoryNotSharedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

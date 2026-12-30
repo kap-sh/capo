@@ -42,66 +42,6 @@ class CreatePolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreatePolicyOutput) -> dict:
-    out: dict = {}
-    out["policyStoreId"] = value["policy_store_id"]
-    out["policyId"] = value["policy_id"]
-    import capo_verifiedpermissions.types.policy_type
-
-    out["policyType"] = (
-        capo_verifiedpermissions.types.policy_type.serialize_aws_json_1_0(
-            value["policy_type"]
-        )
-    )
-    if "principal" in value:
-        import capo_verifiedpermissions.types.entity_identifier
-
-        out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
-                value["principal"]
-            )
-        )
-    if "resource" in value:
-        import capo_verifiedpermissions.types.entity_identifier
-
-        out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
-                value["resource"]
-            )
-        )
-    if "actions" in value:
-        import capo_verifiedpermissions.types.action_identifier_list
-
-        out["actions"] = (
-            capo_verifiedpermissions.types.action_identifier_list.serialize_aws_json_1_0(
-                value["actions"]
-            )
-        )
-    import capo_verifiedpermissions.types.timestamp_format
-
-    out["createdDate"] = (
-        capo_verifiedpermissions.types.timestamp_format.serialize_aws_json_1_0(
-            value["created_date"]
-        )
-    )
-    import capo_verifiedpermissions.types.timestamp_format
-
-    out["lastUpdatedDate"] = (
-        capo_verifiedpermissions.types.timestamp_format.serialize_aws_json_1_0(
-            value["last_updated_date"]
-        )
-    )
-    if "effect" in value:
-        import capo_verifiedpermissions.types.policy_effect
-
-        out["effect"] = (
-            capo_verifiedpermissions.types.policy_effect.serialize_aws_json_1_0(
-                value["effect"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreatePolicyOutput:
     out: CreatePolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("policyStoreId") is not None:

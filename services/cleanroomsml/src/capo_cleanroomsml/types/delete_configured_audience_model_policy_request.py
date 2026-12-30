@@ -17,12 +17,3 @@ class DeleteConfiguredAudienceModelPolicyRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteConfiguredAudienceModelPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteConfiguredAudienceModelPolicyRequest:
-    out: DeleteConfiguredAudienceModelPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configuredAudienceModelArn") is not None:
-        out["configured_audience_model_arn"] = data["configuredAudienceModelArn"]
-    else:
-        out["configured_audience_model_arn"] = ""
-    return out

@@ -23,22 +23,6 @@ class BatchResultErrorEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: BatchResultErrorEntry, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}Id", str(value["id"])))
-    pairs.append((f"{key_prefix}Code", str(value["code"])))
-    if "message" in value:
-        pairs.append((f"{key_prefix}Message", str(value["message"])))
-    pairs.append(
-        (
-            f"{key_prefix}SenderFault",
-            "true" if value.get("sender_fault", False) else "false",
-        )
-    )
-
-
 def deserialize_query(el: Element) -> BatchResultErrorEntry:
     out: BatchResultErrorEntry = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

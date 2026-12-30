@@ -21,21 +21,6 @@ class WhatsAppSignupCallbackResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppSignupCallbackResult) -> dict:
-    out: dict = {}
-    if "associate_in_progress_token" in value:
-        out["associateInProgressToken"] = value["associate_in_progress_token"]
-    if "linked_accounts_with_incomplete_setup" in value:
-        import capo_socialmessaging.types.linked_account_with_incomplete_setup
-
-        out["linkedAccountsWithIncompleteSetup"] = (
-            capo_socialmessaging.types.linked_account_with_incomplete_setup.serialize_json(
-                value["linked_accounts_with_incomplete_setup"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WhatsAppSignupCallbackResult:
     out: WhatsAppSignupCallbackResult = {}  # type: ignore[typeddict-item]
     if data.get("associateInProgressToken") is not None:

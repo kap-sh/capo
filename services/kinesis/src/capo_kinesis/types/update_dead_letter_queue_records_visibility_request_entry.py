@@ -26,18 +26,3 @@ def serialize_aws_json_1_1(
     out["ReceiptHandle"] = value["receipt_handle"]
     out["VisibilityTimeoutSeconds"] = value["visibility_timeout_seconds"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> UpdateDeadLetterQueueRecordsVisibilityRequestEntry:
-    out: UpdateDeadLetterQueueRecordsVisibilityRequestEntry = {}  # type: ignore[typeddict-item]
-    if data.get("ReceiptHandle") is not None:
-        out["receipt_handle"] = data["ReceiptHandle"]
-    else:
-        out["receipt_handle"] = ""
-    if data.get("VisibilityTimeoutSeconds") is not None:
-        out["visibility_timeout_seconds"] = data["VisibilityTimeoutSeconds"]
-    else:
-        out["visibility_timeout_seconds"] = 0
-    return out

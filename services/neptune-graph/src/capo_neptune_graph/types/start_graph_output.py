@@ -60,60 +60,6 @@ class StartGraphOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartGraphOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    if "status" in value:
-        import capo_neptune_graph.types.graph_status
-
-        out["status"] = capo_neptune_graph.types.graph_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "create_time" in value:
-        import capo_neptune_graph.types._prelude.timestamp
-
-        out["createTime"] = capo_neptune_graph.types._prelude.timestamp.serialize_json(
-            value["create_time"]
-        )
-    if "provisioned_memory" in value:
-        out["provisionedMemory"] = value["provisioned_memory"]
-    if "compute_configuration" in value:
-        import capo_neptune_graph.types.compute_configuration
-
-        out["computeConfiguration"] = (
-            capo_neptune_graph.types.compute_configuration.serialize_json(
-                value["compute_configuration"]
-            )
-        )
-    if "endpoint" in value:
-        out["endpoint"] = value["endpoint"]
-    if "public_connectivity" in value:
-        out["publicConnectivity"] = value["public_connectivity"]
-    if "vector_search_configuration" in value:
-        import capo_neptune_graph.types.vector_search_configuration
-
-        out["vectorSearchConfiguration"] = (
-            capo_neptune_graph.types.vector_search_configuration.serialize_json(
-                value["vector_search_configuration"]
-            )
-        )
-    if "replica_count" in value:
-        out["replicaCount"] = value["replica_count"]
-    if "kms_key_identifier" in value:
-        out["kmsKeyIdentifier"] = value["kms_key_identifier"]
-    if "source_snapshot_id" in value:
-        out["sourceSnapshotId"] = value["source_snapshot_id"]
-    if "deletion_protection" in value:
-        out["deletionProtection"] = value["deletion_protection"]
-    if "build_number" in value:
-        out["buildNumber"] = value["build_number"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartGraphOutput:
     out: StartGraphOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

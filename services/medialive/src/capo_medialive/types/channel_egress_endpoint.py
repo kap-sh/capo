@@ -14,13 +14,6 @@ class ChannelEgressEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelEgressEndpoint) -> dict:
-    out: dict = {}
-    if "source_ip" in value:
-        out["sourceIp"] = value["source_ip"]
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelEgressEndpoint:
     out: ChannelEgressEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("sourceIp") is not None:

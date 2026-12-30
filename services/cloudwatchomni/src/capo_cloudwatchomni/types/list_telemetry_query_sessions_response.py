@@ -16,18 +16,6 @@ class ListTelemetryQuerySessionsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTelemetryQuerySessionsResponse) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.session_summary_list
-
-    out["sessions"] = capo_cloudwatchomni.types.session_summary_list.serialize_cbor(
-        value["sessions"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListTelemetryQuerySessionsResponse:
     out: ListTelemetryQuerySessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessions") is not None:

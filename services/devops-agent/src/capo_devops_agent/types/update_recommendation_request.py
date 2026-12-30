@@ -41,26 +41,3 @@ def serialize_json(value: UpdateRecommendationRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRecommendationRequest:
-    out: UpdateRecommendationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("recommendationId") is not None:
-        out["recommendation_id"] = data["recommendationId"]
-    else:
-        out["recommendation_id"] = ""
-    if data.get("status") is not None:
-        import capo_devops_agent.types.recommendation_status
-
-        out["status"] = capo_devops_agent.types.recommendation_status.deserialize_json(
-            data["status"]
-        )
-    if data.get("additionalContext") is not None:
-        out["additional_context"] = data["additionalContext"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

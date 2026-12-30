@@ -25,23 +25,6 @@ class WorkflowExecutionSignaledEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkflowExecutionSignaledEventAttributes) -> dict:
-    out: dict = {}
-    out["signalName"] = value["signal_name"]
-    if "input" in value:
-        out["input"] = value["input"]
-    if "external_workflow_execution" in value:
-        import capo_swf.types.workflow_execution
-
-        out["externalWorkflowExecution"] = (
-            capo_swf.types.workflow_execution.serialize_aws_json_1_0(
-                value["external_workflow_execution"]
-            )
-        )
-    out["externalInitiatedEventId"] = value.get("external_initiated_event_id", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionSignaledEventAttributes:
     out: WorkflowExecutionSignaledEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("signalName") is not None:

@@ -33,30 +33,6 @@ class Specialization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Specialization) -> dict:
-    out: dict = {}
-    out["specializationId"] = value["specialization_id"]
-    out["specializationName"] = value["specialization_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_marketplace_discovery.types.specialization_type_list
-
-    out["specializationTypes"] = (
-        capo_marketplace_discovery.types.specialization_type_list.serialize_json(
-            value["specialization_types"]
-        )
-    )
-    if "case_study_ids" in value:
-        import capo_marketplace_discovery.types.case_study_id_list
-
-        out["caseStudyIds"] = (
-            capo_marketplace_discovery.types.case_study_id_list.serialize_json(
-                value["case_study_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Specialization:
     out: Specialization = {}  # type: ignore[typeddict-item]
     if data.get("specializationId") is not None:

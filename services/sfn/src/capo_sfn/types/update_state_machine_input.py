@@ -80,47 +80,6 @@ def serialize_aws_json_1_0(value: UpdateStateMachineInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateStateMachineInput:
-    out: UpdateStateMachineInput = {}  # type: ignore[typeddict-item]
-    if data.get("stateMachineArn") is not None:
-        out["state_machine_arn"] = data["stateMachineArn"]
-    else:
-        out["state_machine_arn"] = ""
-    if data.get("definition") is not None:
-        out["definition"] = data["definition"]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("loggingConfiguration") is not None:
-        import capo_sfn.types.logging_configuration
-
-        out["logging_configuration"] = (
-            capo_sfn.types.logging_configuration.deserialize_aws_json_1_0(
-                data["loggingConfiguration"]
-            )
-        )
-    if data.get("tracingConfiguration") is not None:
-        import capo_sfn.types.tracing_configuration
-
-        out["tracing_configuration"] = (
-            capo_sfn.types.tracing_configuration.deserialize_aws_json_1_0(
-                data["tracingConfiguration"]
-            )
-        )
-    if data.get("publish") is not None:
-        out["publish"] = data["publish"]
-    if data.get("versionDescription") is not None:
-        out["version_description"] = data["versionDescription"]
-    if data.get("encryptionConfiguration") is not None:
-        import capo_sfn.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_sfn.types.encryption_configuration.deserialize_aws_json_1_0(
-                data["encryptionConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateStateMachineInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:

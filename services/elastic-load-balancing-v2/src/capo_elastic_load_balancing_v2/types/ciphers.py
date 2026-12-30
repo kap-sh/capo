@@ -11,18 +11,6 @@ Ciphers: TypeAlias = list["capo_elastic_load_balancing_v2.types.cipher.Cipher"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Ciphers, pairs: list[tuple[str, str]], prefix: str) -> None:
-    import capo_elastic_load_balancing_v2.types.cipher
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing_v2.types.cipher.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> Ciphers:
     import capo_elastic_load_balancing_v2.types.cipher
 
@@ -30,20 +18,6 @@ def deserialize_query(el: Element) -> Ciphers:
     for child in el.findall("member"):
         out.append(capo_elastic_load_balancing_v2.types.cipher.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: Ciphers, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_load_balancing_v2.types.cipher
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing_v2.types.cipher.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> Ciphers:

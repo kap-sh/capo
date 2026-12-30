@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: DisassociateResolverRuleRequest) -> dict:
     out["VPCId"] = value["vpc_id"]
     out["ResolverRuleId"] = value["resolver_rule_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DisassociateResolverRuleRequest:
-    out: DisassociateResolverRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VPCId") is not None:
-        out["vpc_id"] = data["VPCId"]
-    else:
-        out["vpc_id"] = ""
-    if data.get("ResolverRuleId") is not None:
-        out["resolver_rule_id"] = data["ResolverRuleId"]
-    else:
-        out["resolver_rule_id"] = ""
-    return out

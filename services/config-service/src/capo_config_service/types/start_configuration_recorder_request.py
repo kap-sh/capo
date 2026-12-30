@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: StartConfigurationRecorderRequest) -> dict:
     out: dict = {}
     out["ConfigurationRecorderName"] = value["configuration_recorder_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartConfigurationRecorderRequest:
-    out: StartConfigurationRecorderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationRecorderName") is not None:
-        out["configuration_recorder_name"] = data["ConfigurationRecorderName"]
-    else:
-        out["configuration_recorder_name"] = ""
-    return out

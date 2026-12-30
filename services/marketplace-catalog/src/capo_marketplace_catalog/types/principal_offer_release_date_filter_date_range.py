@@ -27,12 +27,3 @@ def serialize_json(value: PrincipalOfferReleaseDateFilterDateRange) -> dict:
     if "before_value" in value:
         out["BeforeValue"] = value["before_value"]
     return out
-
-
-def deserialize_json(data: dict) -> PrincipalOfferReleaseDateFilterDateRange:
-    out: PrincipalOfferReleaseDateFilterDateRange = {}  # type: ignore[typeddict-item]
-    if data.get("AfterValue") is not None:
-        out["after_value"] = data["AfterValue"]
-    if data.get("BeforeValue") is not None:
-        out["before_value"] = data["BeforeValue"]
-    return out

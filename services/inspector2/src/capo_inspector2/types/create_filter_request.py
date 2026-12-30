@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_inspector2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_inspector2.types.filter_action
     import capo_inspector2.types.filter_criteria
@@ -50,33 +48,4 @@ def serialize_json(value: CreateFilterRequest) -> dict:
         out["tags"] = capo_inspector2.types.tag_map.serialize_json(value["tags"])
     if "reason" in value:
         out["reason"] = value["reason"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateFilterRequest:
-    out: CreateFilterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("action") is not None:
-        out["action"] = data["action"]
-    else:
-        out["action"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("filterCriteria") is not None:
-        import capo_inspector2.types.filter_criteria
-
-        out["filter_criteria"] = capo_inspector2.types.filter_criteria.deserialize_json(
-            data["filterCriteria"]
-        )
-    else:
-        raise DeserializationError("CreateFilterRequest.filter_criteria required")
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("tags") is not None:
-        import capo_inspector2.types.tag_map
-
-        out["tags"] = capo_inspector2.types.tag_map.deserialize_json(data["tags"])
-    if data.get("reason") is not None:
-        out["reason"] = data["reason"]
     return out

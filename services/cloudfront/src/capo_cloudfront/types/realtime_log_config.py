@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.end_point_list
@@ -27,21 +27,6 @@ class RealtimeLogConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: RealtimeLogConfig, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "ARN").text = str(value["arn"])
-    SubElement(el, "Name").text = str(value["name"])
-    SubElement(el, "SamplingRate").text = str(value["sampling_rate"])
-    import capo_cloudfront.types.end_point_list
-
-    capo_cloudfront.types.end_point_list.serialize_xml(
-        value["end_points"], el, "EndPoints"
-    )
-    import capo_cloudfront.types.field_list
-
-    capo_cloudfront.types.field_list.serialize_xml(value["fields"], el, "Fields")
-
-
 def deserialize_xml(el: Element) -> RealtimeLogConfig:
     out: RealtimeLogConfig = {}  # type: ignore[typeddict-item]
     child_arn = el.find("ARN")

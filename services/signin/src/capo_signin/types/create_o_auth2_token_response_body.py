@@ -28,21 +28,6 @@ class CreateOAuth2TokenResponseBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOAuth2TokenResponseBody) -> dict:
-    out: dict = {}
-    import capo_signin.types.access_token
-
-    out["accessToken"] = capo_signin.types.access_token.serialize_json(
-        value["access_token"]
-    )
-    out["tokenType"] = value["token_type"]
-    out["expiresIn"] = value["expires_in"]
-    out["refreshToken"] = value["refresh_token"]
-    if "id_token" in value:
-        out["idToken"] = value["id_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateOAuth2TokenResponseBody:
     out: CreateOAuth2TokenResponseBody = {}  # type: ignore[typeddict-item]
     if data.get("accessToken") is not None:

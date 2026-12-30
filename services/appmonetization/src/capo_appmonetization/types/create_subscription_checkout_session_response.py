@@ -14,16 +14,6 @@ class CreateSubscriptionCheckoutSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSubscriptionCheckoutSessionResponse) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.checkout_outcome
-
-    out["outcome"] = capo_appmonetization.types.checkout_outcome.serialize_json(
-        value["outcome"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSubscriptionCheckoutSessionResponse:
     out: CreateSubscriptionCheckoutSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("outcome") is not None:

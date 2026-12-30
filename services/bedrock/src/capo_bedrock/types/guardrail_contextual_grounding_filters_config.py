@@ -24,21 +24,6 @@ def serialize_json(value: GuardrailContextualGroundingFiltersConfig) -> list:
     return out
 
 
-def deserialize_json(data: list) -> GuardrailContextualGroundingFiltersConfig:
-    import capo_bedrock.types.guardrail_contextual_grounding_filter_config
-
-    out: GuardrailContextualGroundingFiltersConfig = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock.types.guardrail_contextual_grounding_filter_config.deserialize_json(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: GuardrailContextualGroundingFiltersConfig) -> list[Any]:
     import capo_bedrock.types.guardrail_contextual_grounding_filter_config
 

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_invoicing.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_invoicing.types.invoice_summaries_filter
     import capo_invoicing.types.invoice_summaries_max_results
@@ -50,31 +48,4 @@ def serialize_aws_json_1_0(value: ListInvoiceSummariesRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListInvoiceSummariesRequest:
-    out: ListInvoiceSummariesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Selector") is not None:
-        import capo_invoicing.types.invoice_summaries_selector
-
-        out["selector"] = (
-            capo_invoicing.types.invoice_summaries_selector.deserialize_aws_json_1_0(
-                data["Selector"]
-            )
-        )
-    else:
-        raise DeserializationError("ListInvoiceSummariesRequest.selector required")
-    if data.get("Filter") is not None:
-        import capo_invoicing.types.invoice_summaries_filter
-
-        out["filter"] = (
-            capo_invoicing.types.invoice_summaries_filter.deserialize_aws_json_1_0(
-                data["Filter"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

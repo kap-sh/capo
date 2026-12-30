@@ -36,33 +36,6 @@ class ResourceServerType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceServerType) -> dict:
-    out: dict = {}
-    if "user_pool_id" in value:
-        out["UserPoolId"] = value["user_pool_id"]
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "scopes" in value:
-        import capo_cognito_identity_provider.types.resource_server_scope_list_type
-
-        out["Scopes"] = (
-            capo_cognito_identity_provider.types.resource_server_scope_list_type.serialize_aws_json_1_1(
-                value["scopes"]
-            )
-        )
-    if "managed_by" in value:
-        import capo_cognito_identity_provider.types.resource_server_managed_by_type
-
-        out["ManagedBy"] = (
-            capo_cognito_identity_provider.types.resource_server_managed_by_type.serialize_aws_json_1_1(
-                value["managed_by"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceServerType:
     out: ResourceServerType = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:

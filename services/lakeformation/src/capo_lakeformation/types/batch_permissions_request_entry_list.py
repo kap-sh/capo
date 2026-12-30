@@ -22,18 +22,3 @@ def serialize_json(value: BatchPermissionsRequestEntryList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> BatchPermissionsRequestEntryList:
-    import capo_lakeformation.types.batch_permissions_request_entry
-
-    out: BatchPermissionsRequestEntryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_lakeformation.types.batch_permissions_request_entry.deserialize_json(
-                item
-            )
-        )
-    return out

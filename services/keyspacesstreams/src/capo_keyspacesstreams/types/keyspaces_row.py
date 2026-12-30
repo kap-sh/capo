@@ -25,35 +25,6 @@ class KeyspacesRow(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KeyspacesRow) -> dict:
-    out: dict = {}
-    if "value_cells" in value:
-        import capo_keyspacesstreams.types.keyspaces_cells
-
-        out["valueCells"] = (
-            capo_keyspacesstreams.types.keyspaces_cells.serialize_aws_json_1_0(
-                value["value_cells"]
-            )
-        )
-    if "static_cells" in value:
-        import capo_keyspacesstreams.types.keyspaces_cells
-
-        out["staticCells"] = (
-            capo_keyspacesstreams.types.keyspaces_cells.serialize_aws_json_1_0(
-                value["static_cells"]
-            )
-        )
-    if "row_metadata" in value:
-        import capo_keyspacesstreams.types.keyspaces_metadata
-
-        out["rowMetadata"] = (
-            capo_keyspacesstreams.types.keyspaces_metadata.serialize_aws_json_1_0(
-                value["row_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> KeyspacesRow:
     out: KeyspacesRow = {}  # type: ignore[typeddict-item]
     if data.get("valueCells") is not None:

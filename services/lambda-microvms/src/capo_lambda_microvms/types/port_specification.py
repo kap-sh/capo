@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_lambda_microvms.errors import DeserializationError, SerializationError
+from capo_lambda_microvms.errors import SerializationError
 from capo_lambda_microvms.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -52,25 +52,3 @@ def serialize_json(value: PortSpecification) -> dict:
         return {"allPorts": {}}
     else:
         raise SerializationError("PortSpecification: no variant present")
-
-
-def deserialize_json(data: dict) -> PortSpecification:
-    if data.get("port") is not None:
-        return {"port": data["port"]}
-    elif data.get("range") is not None:
-        import capo_lambda_microvms.types.port_range
-
-        return {
-            "range": capo_lambda_microvms.types.port_range.deserialize_json(
-                data["range"]
-            )
-        }
-    elif data.get("allPorts") is not None:
-        return {"allPorts": None}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("PortSpecification: no recognized variant key")

@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: DeleteRemediationExceptionsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteRemediationExceptionsRequest:
-    out: DeleteRemediationExceptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigRuleName") is not None:
-        out["config_rule_name"] = data["ConfigRuleName"]
-    else:
-        out["config_rule_name"] = ""
-    if data.get("ResourceKeys") is not None:
-        import capo_config_service.types.remediation_exception_resource_keys
-
-        out["resource_keys"] = (
-            capo_config_service.types.remediation_exception_resource_keys.deserialize_aws_json_1_1(
-                data["ResourceKeys"]
-            )
-        )
-    else:
-        out["resource_keys"] = []
-    return out

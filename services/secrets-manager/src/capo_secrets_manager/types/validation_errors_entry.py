@@ -17,15 +17,6 @@ class ValidationErrorsEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ValidationErrorsEntry) -> dict:
-    out: dict = {}
-    if "check_name" in value:
-        out["CheckName"] = value["check_name"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ValidationErrorsEntry:
     out: ValidationErrorsEntry = {}  # type: ignore[typeddict-item]
     if data.get("CheckName") is not None:

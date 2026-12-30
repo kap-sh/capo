@@ -9,15 +9,6 @@ WebExperiences: TypeAlias = list["capo_qbusiness.types.web_experience.WebExperie
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebExperiences) -> list:
-    import capo_qbusiness.types.web_experience
-
-    out: list = []
-    for item in value:
-        out.append(capo_qbusiness.types.web_experience.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> WebExperiences:
     import capo_qbusiness.types.web_experience
 

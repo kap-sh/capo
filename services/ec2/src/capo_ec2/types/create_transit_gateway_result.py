@@ -16,18 +16,6 @@ class CreateTransitGatewayResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateTransitGatewayResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway" in value:
-        import capo_ec2.types.transit_gateway
-
-        capo_ec2.types.transit_gateway.serialize_ec2_query(
-            value["transit_gateway"], pairs, f"{key_prefix}TransitGateway"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateTransitGatewayResult:
     out: CreateTransitGatewayResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway = el.find("transitGateway")

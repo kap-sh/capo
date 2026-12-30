@@ -42,49 +42,6 @@ class TelemetryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetryConfiguration) -> dict:
-    out: dict = {}
-    if "account_identifier" in value:
-        out["AccountIdentifier"] = value["account_identifier"]
-    if "telemetry_configuration_state" in value:
-        import capo_observabilityadmin.types.telemetry_configuration_state
-
-        out["TelemetryConfigurationState"] = (
-            capo_observabilityadmin.types.telemetry_configuration_state.serialize_json(
-                value["telemetry_configuration_state"]
-            )
-        )
-    if "resource_type" in value:
-        import capo_observabilityadmin.types.resource_type
-
-        out["ResourceType"] = (
-            capo_observabilityadmin.types.resource_type.serialize_json(
-                value["resource_type"]
-            )
-        )
-    if "resource_identifier" in value:
-        out["ResourceIdentifier"] = value["resource_identifier"]
-    if "resource_tags" in value:
-        import capo_observabilityadmin.types.tag_map_output
-
-        out["ResourceTags"] = (
-            capo_observabilityadmin.types.tag_map_output.serialize_json(
-                value["resource_tags"]
-            )
-        )
-    if "last_update_time_stamp" in value:
-        out["LastUpdateTimeStamp"] = value["last_update_time_stamp"]
-    if "telemetry_source_type" in value:
-        import capo_observabilityadmin.types.telemetry_source_type
-
-        out["TelemetrySourceType"] = (
-            capo_observabilityadmin.types.telemetry_source_type.serialize_json(
-                value["telemetry_source_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TelemetryConfiguration:
     out: TelemetryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AccountIdentifier") is not None:

@@ -48,63 +48,6 @@ class Capability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Capability) -> dict:
-    out: dict = {}
-    if "capability_name" in value:
-        out["capabilityName"] = value["capability_name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "cluster_name" in value:
-        out["clusterName"] = value["cluster_name"]
-    if "type" in value:
-        import capo_eks.types.capability_type
-
-        out["type"] = capo_eks.types.capability_type.serialize_json(value["type"])
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "status" in value:
-        import capo_eks.types.capability_status
-
-        out["status"] = capo_eks.types.capability_status.serialize_json(value["status"])
-    if "version" in value:
-        out["version"] = value["version"]
-    if "configuration" in value:
-        import capo_eks.types.capability_configuration_response
-
-        out["configuration"] = (
-            capo_eks.types.capability_configuration_response.serialize_json(
-                value["configuration"]
-            )
-        )
-    if "tags" in value:
-        import capo_eks.types.tag_map
-
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
-    if "health" in value:
-        import capo_eks.types.capability_health
-
-        out["health"] = capo_eks.types.capability_health.serialize_json(value["health"])
-    if "created_at" in value:
-        import capo_eks.types.timestamp
-
-        out["createdAt"] = capo_eks.types.timestamp.serialize_json(value["created_at"])
-    if "modified_at" in value:
-        import capo_eks.types.timestamp
-
-        out["modifiedAt"] = capo_eks.types.timestamp.serialize_json(
-            value["modified_at"]
-        )
-    if "delete_propagation_policy" in value:
-        import capo_eks.types.capability_delete_propagation_policy
-
-        out["deletePropagationPolicy"] = (
-            capo_eks.types.capability_delete_propagation_policy.serialize_json(
-                value["delete_propagation_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Capability:
     out: Capability = {}  # type: ignore[typeddict-item]
     if data.get("capabilityName") is not None:

@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeletePendingAggregationRequestRequest) -> dic
     out["RequesterAccountId"] = value["requester_account_id"]
     out["RequesterAwsRegion"] = value["requester_aws_region"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeletePendingAggregationRequestRequest:
-    out: DeletePendingAggregationRequestRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RequesterAccountId") is not None:
-        out["requester_account_id"] = data["RequesterAccountId"]
-    else:
-        out["requester_account_id"] = ""
-    if data.get("RequesterAwsRegion") is not None:
-        out["requester_aws_region"] = data["RequesterAwsRegion"]
-    else:
-        out["requester_aws_region"] = ""
-    return out

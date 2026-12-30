@@ -24,25 +24,6 @@ class CreateDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDatasetResponse) -> dict:
-    out: dict = {}
-    out["datasetArn"] = value["dataset_arn"]
-    out["datasetId"] = value["dataset_id"]
-    import capo_bedrock_agentcore_control.types.dataset_status
-
-    out["status"] = capo_bedrock_agentcore_control.types.dataset_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDatasetResponse:
     out: CreateDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetArn") is not None:

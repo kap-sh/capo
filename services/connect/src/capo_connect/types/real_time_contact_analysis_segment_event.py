@@ -29,30 +29,6 @@ class RealTimeContactAnalysisSegmentEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeContactAnalysisSegmentEvent) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    if "participant_id" in value:
-        out["ParticipantId"] = value["participant_id"]
-    if "participant_role" in value:
-        import capo_connect.types.participant_role
-
-        out["ParticipantRole"] = capo_connect.types.participant_role.serialize_json(
-            value["participant_role"]
-        )
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    out["EventType"] = value["event_type"]
-    import capo_connect.types.real_time_contact_analysis_time_data
-
-    out["Time"] = (
-        capo_connect.types.real_time_contact_analysis_time_data.serialize_json(
-            value["time"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentEvent:
     out: RealTimeContactAnalysisSegmentEvent = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

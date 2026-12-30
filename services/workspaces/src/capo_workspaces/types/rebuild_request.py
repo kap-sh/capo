@@ -33,23 +33,6 @@ def serialize_aws_json_1_1(value: RebuildRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RebuildRequest:
-    out: RebuildRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkspaceId") is not None:
-        out["workspace_id"] = data["WorkspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("SelectedSnapshotTimestamp") is not None:
-        import capo_workspaces.types.timestamp
-
-        out["selected_snapshot_timestamp"] = (
-            capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
-                data["SelectedSnapshotTimestamp"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: RebuildRequest) -> dict:
     out: dict = {}
@@ -60,23 +43,6 @@ def serialize_cbor(value: RebuildRequest) -> dict:
         out["SelectedSnapshotTimestamp"] = (
             capo_workspaces.types.timestamp.serialize_cbor(
                 value["selected_snapshot_timestamp"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> RebuildRequest:
-    out: RebuildRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkspaceId") is not None:
-        out["workspace_id"] = data["WorkspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("SelectedSnapshotTimestamp") is not None:
-        import capo_workspaces.types.timestamp
-
-        out["selected_snapshot_timestamp"] = (
-            capo_workspaces.types.timestamp.deserialize_cbor(
-                data["SelectedSnapshotTimestamp"]
             )
         )
     return out

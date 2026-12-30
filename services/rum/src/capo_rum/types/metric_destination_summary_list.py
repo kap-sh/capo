@@ -11,15 +11,6 @@ MetricDestinationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDestinationSummaryList) -> list:
-    import capo_rum.types.metric_destination_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_rum.types.metric_destination_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> MetricDestinationSummaryList:
     import capo_rum.types.metric_destination_summary
 

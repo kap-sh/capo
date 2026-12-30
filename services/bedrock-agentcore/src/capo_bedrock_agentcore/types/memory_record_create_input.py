@@ -67,55 +67,6 @@ def serialize_json(value: MemoryRecordCreateInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MemoryRecordCreateInput:
-    out: MemoryRecordCreateInput = {}  # type: ignore[typeddict-item]
-    if data.get("requestIdentifier") is not None:
-        out["request_identifier"] = data["requestIdentifier"]
-    else:
-        out["request_identifier"] = ""
-    if data.get("namespaces") is not None:
-        import capo_bedrock_agentcore.types.namespaces_list
-
-        out["namespaces"] = (
-            capo_bedrock_agentcore.types.namespaces_list.deserialize_json(
-                data["namespaces"]
-            )
-        )
-    else:
-        out["namespaces"] = []
-    if data.get("content") is not None:
-        import capo_bedrock_agentcore.types.memory_content
-
-        out["content"] = capo_bedrock_agentcore.types.memory_content.deserialize_json(
-            data["content"]
-        )
-    else:
-        out["content"] = {"$unknown": {"name": ""}}
-    if data.get("timestamp") is not None:
-        import capo_bedrock_agentcore.types._prelude.timestamp
-
-        out["timestamp"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.deserialize_json(
-                data["timestamp"]
-            )
-        )
-    else:
-        import datetime
-
-        out["timestamp"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("memoryStrategyId") is not None:
-        out["memory_strategy_id"] = data["memoryStrategyId"]
-    if data.get("metadata") is not None:
-        import capo_bedrock_agentcore.types.memory_record_metadata_map
-
-        out["metadata"] = (
-            capo_bedrock_agentcore.types.memory_record_metadata_map.deserialize_json(
-                data["metadata"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: MemoryRecordCreateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

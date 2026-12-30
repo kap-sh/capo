@@ -9,15 +9,6 @@ TimestampList: TypeAlias = list["capo_sesv2.types.timestamp.Timestamp"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimestampList) -> list:
-    import capo_sesv2.types.timestamp
-
-    out: list = []
-    for item in value:
-        out.append(capo_sesv2.types.timestamp.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TimestampList:
     import capo_sesv2.types.timestamp
 

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kinesisvideoarchivedmedia#HLSPlaybackMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 HLSPlaybackMode: TypeAlias = Literal[
     "LIVE",
@@ -12,7 +12,3 @@ HLSPlaybackMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: HLSPlaybackMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> HLSPlaybackMode:
-    return cast(HLSPlaybackMode, data)

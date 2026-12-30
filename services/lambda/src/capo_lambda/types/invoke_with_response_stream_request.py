@@ -45,21 +45,6 @@ def serialize_json(value: InvokeWithResponseStreamRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InvokeWithResponseStreamRequest:
-    out: InvokeWithResponseStreamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("Qualifier") is not None:
-        out["qualifier"] = data["Qualifier"]
-    if data.get("Payload") is not None:
-        import capo_lambda.types.blob
-
-        out["payload"] = capo_lambda.types.blob.deserialize_json(data["Payload"])
-    return out
-
-
 def redact_sensitive(value: InvokeWithResponseStreamRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:

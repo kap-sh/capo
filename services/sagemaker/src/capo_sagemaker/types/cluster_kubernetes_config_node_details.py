@@ -29,43 +29,6 @@ class ClusterKubernetesConfigNodeDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterKubernetesConfigNodeDetails) -> dict:
-    out: dict = {}
-    if "current_labels" in value:
-        import capo_sagemaker.types.cluster_kubernetes_labels
-
-        out["CurrentLabels"] = (
-            capo_sagemaker.types.cluster_kubernetes_labels.serialize_aws_json_1_1(
-                value["current_labels"]
-            )
-        )
-    if "desired_labels" in value:
-        import capo_sagemaker.types.cluster_kubernetes_labels
-
-        out["DesiredLabels"] = (
-            capo_sagemaker.types.cluster_kubernetes_labels.serialize_aws_json_1_1(
-                value["desired_labels"]
-            )
-        )
-    if "current_taints" in value:
-        import capo_sagemaker.types.cluster_kubernetes_taints
-
-        out["CurrentTaints"] = (
-            capo_sagemaker.types.cluster_kubernetes_taints.serialize_aws_json_1_1(
-                value["current_taints"]
-            )
-        )
-    if "desired_taints" in value:
-        import capo_sagemaker.types.cluster_kubernetes_taints
-
-        out["DesiredTaints"] = (
-            capo_sagemaker.types.cluster_kubernetes_taints.serialize_aws_json_1_1(
-                value["desired_taints"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterKubernetesConfigNodeDetails:
     out: ClusterKubernetesConfigNodeDetails = {}  # type: ignore[typeddict-item]
     if data.get("CurrentLabels") is not None:

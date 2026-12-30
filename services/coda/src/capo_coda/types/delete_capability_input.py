@@ -23,14 +23,3 @@ def serialize_aws_json_1_0(value: DeleteCapabilityInput) -> dict:
         out["ClientToken"] = value["client_token"]
     out["CapabilityArn"] = value["capability_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteCapabilityInput:
-    out: DeleteCapabilityInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("CapabilityArn") is not None:
-        out["capability_arn"] = data["CapabilityArn"]
-    else:
-        out["capability_arn"] = ""
-    return out

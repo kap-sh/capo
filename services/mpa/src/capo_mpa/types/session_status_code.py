@@ -11,9 +11,5 @@ SessionStatusCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionStatusCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SessionStatusCode:
     return cast(SessionStatusCode, data)

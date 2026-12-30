@@ -15,22 +15,6 @@ class ServiceQuotaExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceQuotaExceededException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    out["quotaName"] = value["quota_name"]
-    out["quotaValue"] = (
-        "NaN"
-        if value["quota_value"] != value["quota_value"]
-        else "Infinity"
-        if value["quota_value"] == float("inf")
-        else "-Infinity"
-        if value["quota_value"] == float("-inf")
-        else value["quota_value"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceQuotaExceededException_:
     out: ServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

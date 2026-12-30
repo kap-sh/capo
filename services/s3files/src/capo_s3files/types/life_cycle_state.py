@@ -14,9 +14,5 @@ LifeCycleState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifeCycleState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> LifeCycleState:
     return cast(LifeCycleState, data)

@@ -41,25 +41,6 @@ class ContextEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextEntry) -> dict:
-    out: dict = {}
-    if "context_id" in value:
-        out["ContextId"] = value["context_id"]
-    if "context_type" in value:
-        out["ContextType"] = value["context_type"]
-    if "segment_type" in value:
-        out["SegmentType"] = value["segment_type"]
-    if "public_id" in value:
-        out["PublicId"] = value["public_id"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "attachment_type" in value:
-        out["AttachmentType"] = value["attachment_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContextEntry:
     out: ContextEntry = {}  # type: ignore[typeddict-item]
     if data.get("ContextId") is not None:

@@ -32,32 +32,6 @@ class UpdateRevenueAttributionOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateRevenueAttributionOutput) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_partnercentral_revenue_measurement.types._prelude.timestamp
-
-    out["LastModifiedDate"] = (
-        capo_partnercentral_revenue_measurement.types._prelude.timestamp.serialize_cbor(
-            value["last_modified_date"]
-        )
-    )
-    if "latest_revision" in value:
-        out["LatestRevision"] = value["latest_revision"]
-    if "context" in value:
-        import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
-
-        out["Context"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_context.serialize_cbor(
-                value["context"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateRevenueAttributionOutput:
     out: UpdateRevenueAttributionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

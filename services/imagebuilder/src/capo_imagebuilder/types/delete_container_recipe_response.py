@@ -19,15 +19,6 @@ class DeleteContainerRecipeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteContainerRecipeResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "container_recipe_arn" in value:
-        out["containerRecipeArn"] = value["container_recipe_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteContainerRecipeResponse:
     out: DeleteContainerRecipeResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

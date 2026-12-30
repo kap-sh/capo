@@ -13,20 +13,6 @@ ServerlessV2PlatformVersionList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ServerlessV2PlatformVersionList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_docdb.types.serverless_v2_platform_version_info
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_docdb.types.serverless_v2_platform_version_info.serialize_query(
-            item, pairs, f"{prefix}.ServerlessV2PlatformVersionInfo.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ServerlessV2PlatformVersionList:
     import capo_docdb.types.serverless_v2_platform_version_info
 
@@ -38,20 +24,6 @@ def deserialize_query(el: Element) -> ServerlessV2PlatformVersionList:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: ServerlessV2PlatformVersionList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_docdb.types.serverless_v2_platform_version_info
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_docdb.types.serverless_v2_platform_version_info.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

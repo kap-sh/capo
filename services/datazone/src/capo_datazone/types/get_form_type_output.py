@@ -45,45 +45,6 @@ class GetFormTypeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFormTypeOutput) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["name"] = value["name"]
-    out["revision"] = value["revision"]
-    import capo_datazone.types.model
-
-    out["model"] = capo_datazone.types.model.serialize_json(value["model"])
-    if "owning_project_id" in value:
-        out["owningProjectId"] = value["owning_project_id"]
-    if "origin_domain_id" in value:
-        out["originDomainId"] = value["origin_domain_id"]
-    if "origin_project_id" in value:
-        out["originProjectId"] = value["origin_project_id"]
-    if "status" in value:
-        import capo_datazone.types.form_type_status
-
-        out["status"] = capo_datazone.types.form_type_status.serialize_json(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "imports" in value:
-        import capo_datazone.types.import_list
-
-        out["imports"] = capo_datazone.types.import_list.serialize_json(
-            value["imports"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFormTypeOutput:
     out: GetFormTypeOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

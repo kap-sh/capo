@@ -20,19 +20,6 @@ class InputDeviceMediaConnectSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDeviceMediaConnectSettings) -> dict:
-    out: dict = {}
-    if "flow_arn" in value:
-        out["flowArn"] = value["flow_arn"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "secret_arn" in value:
-        out["secretArn"] = value["secret_arn"]
-    if "source_name" in value:
-        out["sourceName"] = value["source_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> InputDeviceMediaConnectSettings:
     out: InputDeviceMediaConnectSettings = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:

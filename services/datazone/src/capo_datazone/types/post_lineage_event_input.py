@@ -28,21 +28,6 @@ def serialize_json(value: PostLineageEventInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PostLineageEventInput:
-    out: PostLineageEventInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("event") is not None:
-        import capo_datazone.types.lineage_event
-
-        out["event"] = capo_datazone.types.lineage_event.deserialize_json(data["event"])
-    else:
-        out["event"] = b""
-    return out
-
-
 def redact_sensitive(value: PostLineageEventInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event" in value:

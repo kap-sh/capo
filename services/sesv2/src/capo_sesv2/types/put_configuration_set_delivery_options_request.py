@@ -53,30 +53,3 @@ def serialize_json(value: PutConfigurationSetDeliveryOptionsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutConfigurationSetDeliveryOptionsRequest:
-    out: PutConfigurationSetDeliveryOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    if data.get("TlsPolicy") is not None:
-        import capo_sesv2.types.tls_policy
-
-        out["tls_policy"] = capo_sesv2.types.tls_policy.deserialize_json(
-            data["TlsPolicy"]
-        )
-    if data.get("SendingPoolName") is not None:
-        out["sending_pool_name"] = data["SendingPoolName"]
-    if data.get("MaxDeliverySeconds") is not None:
-        out["max_delivery_seconds"] = data["MaxDeliverySeconds"]
-    if data.get("SharedPoolDeliveryMode") is not None:
-        import capo_sesv2.types.shared_pool_delivery_mode
-
-        out["shared_pool_delivery_mode"] = (
-            capo_sesv2.types.shared_pool_delivery_mode.deserialize_json(
-                data["SharedPoolDeliveryMode"]
-            )
-        )
-    return out

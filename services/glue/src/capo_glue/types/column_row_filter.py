@@ -19,15 +19,6 @@ class ColumnRowFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ColumnRowFilter) -> dict:
-    out: dict = {}
-    if "column_name" in value:
-        out["ColumnName"] = value["column_name"]
-    if "row_filter_expression" in value:
-        out["RowFilterExpression"] = value["row_filter_expression"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ColumnRowFilter:
     out: ColumnRowFilter = {}  # type: ignore[typeddict-item]
     if data.get("ColumnName") is not None:

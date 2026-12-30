@@ -25,20 +25,3 @@ def serialize_json(value: CreateReplicationConfigurationRequest) -> dict:
         value["destinations"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> CreateReplicationConfigurationRequest:
-    out: CreateReplicationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceFileSystemId") is not None:
-        out["source_file_system_id"] = data["SourceFileSystemId"]
-    else:
-        out["source_file_system_id"] = ""
-    if data.get("Destinations") is not None:
-        import capo_efs.types.destinations_to_create
-
-        out["destinations"] = capo_efs.types.destinations_to_create.deserialize_json(
-            data["Destinations"]
-        )
-    else:
-        out["destinations"] = []
-    return out

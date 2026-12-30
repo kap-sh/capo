@@ -39,20 +39,3 @@ def serialize_json(value: DescribeCanariesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DescribeCanariesRequest:
-    out: DescribeCanariesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Names") is not None:
-        import capo_synthetics.types.describe_canaries_name_filter
-
-        out["names"] = (
-            capo_synthetics.types.describe_canaries_name_filter.deserialize_json(
-                data["Names"]
-            )
-        )
-    return out

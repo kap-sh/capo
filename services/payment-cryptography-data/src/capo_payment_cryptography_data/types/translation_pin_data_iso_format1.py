@@ -11,8 +11,3 @@ class TranslationPinDataIsoFormat1(TypedDict, closed=True):
 def serialize_json(value: TranslationPinDataIsoFormat1) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> TranslationPinDataIsoFormat1:
-    out: TranslationPinDataIsoFormat1 = {}  # type: ignore[typeddict-item]
-    return out

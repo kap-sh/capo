@@ -24,35 +24,6 @@ class AvailableBillingMode(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AvailableBillingMode) -> dict:
-    out: dict = {}
-    if "billing_mode" in value:
-        import capo_direct_connect.types.billing_mode
-
-        out["billingMode"] = (
-            capo_direct_connect.types.billing_mode.serialize_aws_json_1_1(
-                value["billing_mode"]
-            )
-        )
-    if "available_port_speeds" in value:
-        import capo_direct_connect.types.available_port_speeds
-
-        out["availablePortSpeeds"] = (
-            capo_direct_connect.types.available_port_speeds.serialize_aws_json_1_1(
-                value["available_port_speeds"]
-            )
-        )
-    if "included_regions" in value:
-        import capo_direct_connect.types.included_region_list
-
-        out["includedRegions"] = (
-            capo_direct_connect.types.included_region_list.serialize_aws_json_1_1(
-                value["included_regions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AvailableBillingMode:
     out: AvailableBillingMode = {}  # type: ignore[typeddict-item]
     if data.get("billingMode") is not None:
@@ -83,33 +54,6 @@ def deserialize_aws_json_1_1(data: dict) -> AvailableBillingMode:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AvailableBillingMode) -> dict:
-    out: dict = {}
-    if "billing_mode" in value:
-        import capo_direct_connect.types.billing_mode
-
-        out["billingMode"] = capo_direct_connect.types.billing_mode.serialize_cbor(
-            value["billing_mode"]
-        )
-    if "available_port_speeds" in value:
-        import capo_direct_connect.types.available_port_speeds
-
-        out["availablePortSpeeds"] = (
-            capo_direct_connect.types.available_port_speeds.serialize_cbor(
-                value["available_port_speeds"]
-            )
-        )
-    if "included_regions" in value:
-        import capo_direct_connect.types.included_region_list
-
-        out["includedRegions"] = (
-            capo_direct_connect.types.included_region_list.serialize_cbor(
-                value["included_regions"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AvailableBillingMode:
     out: AvailableBillingMode = {}  # type: ignore[typeddict-item]
     if data.get("billingMode") is not None:

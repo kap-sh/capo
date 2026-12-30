@@ -18,18 +18,6 @@ class DescribeOrganizationsAccessOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeOrganizationsAccessOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status" in value:
-        import capo_cloudformation.types.organization_status
-
-        capo_cloudformation.types.organization_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeOrganizationsAccessOutput:
     out: DescribeOrganizationsAccessOutput = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")

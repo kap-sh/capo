@@ -18,22 +18,6 @@ class ModifyTrafficMirrorFilterRuleResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyTrafficMirrorFilterRuleResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "traffic_mirror_filter_rule" in value:
-        import capo_ec2.types.traffic_mirror_filter_rule
-
-        capo_ec2.types.traffic_mirror_filter_rule.serialize_ec2_query(
-            value["traffic_mirror_filter_rule"],
-            pairs,
-            f"{key_prefix}TrafficMirrorFilterRule",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyTrafficMirrorFilterRuleResult:
     out: ModifyTrafficMirrorFilterRuleResult = {}  # type: ignore[typeddict-item]
     child_traffic_mirror_filter_rule = el.find("trafficMirrorFilterRule")

@@ -63,58 +63,6 @@ class GetResourceSnapshotJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetResourceSnapshotJobResponse) -> dict:
-    out: dict = {}
-    out["Catalog"] = value["catalog"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "engagement_id" in value:
-        out["EngagementId"] = value["engagement_id"]
-    if "resource_type" in value:
-        import capo_partnercentral_selling.types.resource_type
-
-        out["ResourceType"] = (
-            capo_partnercentral_selling.types.resource_type.serialize_aws_json_1_0(
-                value["resource_type"]
-            )
-        )
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "resource_snapshot_template_name" in value:
-        out["ResourceSnapshotTemplateName"] = value["resource_snapshot_template_name"]
-    if "created_at" in value:
-        import capo_partnercentral_selling.types.date_time
-
-        out["CreatedAt"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-                value["created_at"]
-            )
-        )
-    if "status" in value:
-        import capo_partnercentral_selling.types.resource_snapshot_job_status
-
-        out["Status"] = (
-            capo_partnercentral_selling.types.resource_snapshot_job_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "last_successful_execution_date" in value:
-        import capo_partnercentral_selling.types.date_time
-
-        out["LastSuccessfulExecutionDate"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-                value["last_successful_execution_date"]
-            )
-        )
-    if "last_failure" in value:
-        out["LastFailure"] = value["last_failure"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetResourceSnapshotJobResponse:
     out: GetResourceSnapshotJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:

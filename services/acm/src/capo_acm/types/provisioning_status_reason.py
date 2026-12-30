@@ -16,18 +16,6 @@ class ProvisioningStatusReason(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisioningStatusReason) -> dict:
-    out: dict = {}
-    import capo_acm.types.provisioning_status_reason_code
-
-    out["Code"] = capo_acm.types.provisioning_status_reason_code.serialize_aws_json_1_1(
-        value["code"]
-    )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProvisioningStatusReason:
     out: ProvisioningStatusReason = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

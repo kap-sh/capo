@@ -24,29 +24,6 @@ class SoftwareAssociations(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SoftwareAssociations) -> dict:
-    out: dict = {}
-    if "software_name" in value:
-        out["SoftwareName"] = value["software_name"]
-    if "status" in value:
-        import capo_appstream.types.software_deployment_status
-
-        out["Status"] = (
-            capo_appstream.types.software_deployment_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "deployment_error" in value:
-        import capo_appstream.types.error_details_list
-
-        out["DeploymentError"] = (
-            capo_appstream.types.error_details_list.serialize_aws_json_1_1(
-                value["deployment_error"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SoftwareAssociations:
     out: SoftwareAssociations = {}  # type: ignore[typeddict-item]
     if data.get("SoftwareName") is not None:
@@ -71,25 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> SoftwareAssociations:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SoftwareAssociations) -> dict:
-    out: dict = {}
-    if "software_name" in value:
-        out["SoftwareName"] = value["software_name"]
-    if "status" in value:
-        import capo_appstream.types.software_deployment_status
-
-        out["Status"] = capo_appstream.types.software_deployment_status.serialize_cbor(
-            value["status"]
-        )
-    if "deployment_error" in value:
-        import capo_appstream.types.error_details_list
-
-        out["DeploymentError"] = capo_appstream.types.error_details_list.serialize_cbor(
-            value["deployment_error"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SoftwareAssociations:
     out: SoftwareAssociations = {}  # type: ignore[typeddict-item]
     if data.get("SoftwareName") is not None:

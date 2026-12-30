@@ -65,37 +65,6 @@ def serialize_json(value: MedicalCodingContext) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MedicalCodingContext:
-    out: MedicalCodingContext = {}  # type: ignore[typeddict-item]
-    if data.get("sex") is not None:
-        import capo_connecthealth.types.sex
-
-        out["sex"] = capo_connecthealth.types.sex.deserialize_json(data["sex"])
-    if data.get("status") is not None:
-        import capo_connecthealth.types.patient_status
-
-        out["status"] = capo_connecthealth.types.patient_status.deserialize_json(
-            data["status"]
-        )
-    if data.get("dateOfBirth") is not None:
-        out["date_of_birth"] = data["dateOfBirth"]
-    if data.get("encounterType") is not None:
-        import capo_connecthealth.types.encounter_type
-
-        out["encounter_type"] = (
-            capo_connecthealth.types.encounter_type.deserialize_json(
-                data["encounterType"]
-            )
-        )
-    if data.get("encounterReason") is not None:
-        out["encounter_reason"] = data["encounterReason"]
-    if data.get("afterHours") is not None:
-        out["after_hours"] = data["afterHours"]
-    if data.get("encounterDate") is not None:
-        out["encounter_date"] = data["encounterDate"]
-    return out
-
-
 def redact_sensitive(value: MedicalCodingContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sex" in value:

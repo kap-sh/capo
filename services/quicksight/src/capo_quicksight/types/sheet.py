@@ -22,21 +22,6 @@ class Sheet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Sheet) -> dict:
-    out: dict = {}
-    if "sheet_id" in value:
-        out["SheetId"] = value["sheet_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "images" in value:
-        import capo_quicksight.types.sheet_image_list
-
-        out["Images"] = capo_quicksight.types.sheet_image_list.serialize_json(
-            value["images"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Sheet:
     out: Sheet = {}  # type: ignore[typeddict-item]
     if data.get("SheetId") is not None:

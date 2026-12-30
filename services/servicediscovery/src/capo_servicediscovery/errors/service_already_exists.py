@@ -26,19 +26,6 @@ class ServiceAlreadyExists_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceAlreadyExists_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    if "service_id" in value:
-        out["ServiceId"] = value["service_id"]
-    if "service_arn" in value:
-        out["ServiceArn"] = value["service_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceAlreadyExists_:
     out: ServiceAlreadyExists_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -53,19 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceAlreadyExists_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceAlreadyExists_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    if "service_id" in value:
-        out["ServiceId"] = value["service_id"]
-    if "service_arn" in value:
-        out["ServiceArn"] = value["service_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ServiceAlreadyExists_:
     out: ServiceAlreadyExists_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

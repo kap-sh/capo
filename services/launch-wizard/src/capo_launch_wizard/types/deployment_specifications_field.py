@@ -25,31 +25,6 @@ class DeploymentSpecificationsField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentSpecificationsField) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "allowed_values" in value:
-        import capo_launch_wizard.types.allowed_values
-
-        out["allowedValues"] = capo_launch_wizard.types.allowed_values.serialize_json(
-            value["allowed_values"]
-        )
-    if "required" in value:
-        out["required"] = value["required"]
-    if "conditionals" in value:
-        import capo_launch_wizard.types.specifications_conditional_data
-
-        out["conditionals"] = (
-            capo_launch_wizard.types.specifications_conditional_data.serialize_json(
-                value["conditionals"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentSpecificationsField:
     out: DeploymentSpecificationsField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

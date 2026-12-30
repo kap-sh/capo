@@ -23,23 +23,6 @@ class AgentCollaboratorInvocationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentCollaboratorInvocationInput) -> dict:
-    out: dict = {}
-    if "agent_collaborator_name" in value:
-        out["agentCollaboratorName"] = value["agent_collaborator_name"]
-    if "agent_collaborator_alias_arn" in value:
-        out["agentCollaboratorAliasArn"] = value["agent_collaborator_alias_arn"]
-    if "input" in value:
-        import capo_bedrock_agent_runtime.types.agent_collaborator_input_payload
-
-        out["input"] = (
-            capo_bedrock_agent_runtime.types.agent_collaborator_input_payload.serialize_json(
-                value["input"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentCollaboratorInvocationInput:
     out: AgentCollaboratorInvocationInput = {}  # type: ignore[typeddict-item]
     if data.get("agentCollaboratorName") is not None:

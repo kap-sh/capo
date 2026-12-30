@@ -16,18 +16,6 @@ class ClientRouteEnforcementResponseOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ClientRouteEnforcementResponseOptions,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "enforced" in value:
-        pairs.append(
-            (f"{key_prefix}Enforced", "true" if value["enforced"] else "false")
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ClientRouteEnforcementResponseOptions:
     out: ClientRouteEnforcementResponseOptions = {}  # type: ignore[typeddict-item]
     child_enforced = el.find("enforced")

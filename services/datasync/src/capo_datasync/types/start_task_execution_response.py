@@ -16,13 +16,6 @@ class StartTaskExecutionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartTaskExecutionResponse) -> dict:
-    out: dict = {}
-    if "task_execution_arn" in value:
-        out["TaskExecutionArn"] = value["task_execution_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartTaskExecutionResponse:
     out: StartTaskExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskExecutionArn") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> StartTaskExecutionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartTaskExecutionResponse) -> dict:
-    out: dict = {}
-    if "task_execution_arn" in value:
-        out["TaskExecutionArn"] = value["task_execution_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartTaskExecutionResponse:
     out: StartTaskExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskExecutionArn") is not None:

@@ -19,20 +19,6 @@ class ListAssociatedEnvironmentsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssociatedEnvironmentsOutput) -> dict:
-    out: dict = {}
-    import capo_continuum.types.associated_environments
-
-    out["associatedEnvironments"] = (
-        capo_continuum.types.associated_environments.serialize_json(
-            value["associated_environments"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAssociatedEnvironmentsOutput:
     out: ListAssociatedEnvironmentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("associatedEnvironments") is not None:

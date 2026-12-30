@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: GetDataQualityModelResultRequest) -> dict:
     out["StatisticId"] = value["statistic_id"]
     out["ProfileId"] = value["profile_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDataQualityModelResultRequest:
-    out: GetDataQualityModelResultRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StatisticId") is not None:
-        out["statistic_id"] = data["StatisticId"]
-    else:
-        out["statistic_id"] = ""
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    else:
-        out["profile_id"] = ""
-    return out

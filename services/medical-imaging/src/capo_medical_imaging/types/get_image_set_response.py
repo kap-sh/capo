@@ -51,69 +51,6 @@ class GetImageSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetImageSetResponse) -> dict:
-    out: dict = {}
-    out["datastoreId"] = value["datastore_id"]
-    out["imageSetId"] = value["image_set_id"]
-    out["versionId"] = value["version_id"]
-    import capo_medical_imaging.types.image_set_state
-
-    out["imageSetState"] = capo_medical_imaging.types.image_set_state.serialize_json(
-        value["image_set_state"]
-    )
-    if "image_set_workflow_status" in value:
-        import capo_medical_imaging.types.image_set_workflow_status
-
-        out["imageSetWorkflowStatus"] = (
-            capo_medical_imaging.types.image_set_workflow_status.serialize_json(
-                value["image_set_workflow_status"]
-            )
-        )
-    if "created_at" in value:
-        import capo_medical_imaging.types.date
-
-        out["createdAt"] = capo_medical_imaging.types.date.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_medical_imaging.types.date
-
-        out["updatedAt"] = capo_medical_imaging.types.date.serialize_json(
-            value["updated_at"]
-        )
-    if "deleted_at" in value:
-        import capo_medical_imaging.types.date
-
-        out["deletedAt"] = capo_medical_imaging.types.date.serialize_json(
-            value["deleted_at"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    if "image_set_arn" in value:
-        out["imageSetArn"] = value["image_set_arn"]
-    if "overrides" in value:
-        import capo_medical_imaging.types.overrides
-
-        out["overrides"] = capo_medical_imaging.types.overrides.serialize_json(
-            value["overrides"]
-        )
-    if "is_primary" in value:
-        out["isPrimary"] = value["is_primary"]
-    if "last_accessed_at" in value:
-        import capo_medical_imaging.types.date
-
-        out["lastAccessedAt"] = capo_medical_imaging.types.date.serialize_json(
-            value["last_accessed_at"]
-        )
-    if "storage_tier" in value:
-        import capo_medical_imaging.types.storage_tier
-
-        out["storageTier"] = capo_medical_imaging.types.storage_tier.serialize_json(
-            value["storage_tier"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetImageSetResponse:
     out: GetImageSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datastoreId") is not None:

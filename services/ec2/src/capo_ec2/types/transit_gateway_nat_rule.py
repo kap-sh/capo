@@ -26,24 +26,6 @@ class TransitGatewayNatRule(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayNatRule, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "rule_number" in value:
-        pairs.append((f"{key_prefix}RuleNumber", str(value["rule_number"])))
-    if "match_source_cidr" in value:
-        pairs.append((f"{key_prefix}MatchSourceCidr", str(value["match_source_cidr"])))
-    if "nat_cidr" in value:
-        pairs.append((f"{key_prefix}NatCidr", str(value["nat_cidr"])))
-    if "state" in value:
-        import capo_ec2.types.transit_gateway_nat_rule_state
-
-        capo_ec2.types.transit_gateway_nat_rule_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TransitGatewayNatRule:
     out: TransitGatewayNatRule = {}  # type: ignore[typeddict-item]
     child_rule_number = el.find("ruleNumber")

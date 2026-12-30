@@ -11,15 +11,6 @@ DefaultVocabularyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultVocabularyList) -> list:
-    import capo_connect.types.default_vocabulary
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.default_vocabulary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DefaultVocabularyList:
     import capo_connect.types.default_vocabulary
 

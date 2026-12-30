@@ -16,18 +16,6 @@ class DescribeBudgetActionHistoriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBudgetActionHistoriesResponse) -> dict:
-    out: dict = {}
-    import capo_budgets.types.action_histories
-
-    out["ActionHistories"] = capo_budgets.types.action_histories.serialize_aws_json_1_1(
-        value["action_histories"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetActionHistoriesResponse:
     out: DescribeBudgetActionHistoriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ActionHistories") is not None:

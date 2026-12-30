@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeliverConfigSnapshotRequest) -> dict:
     out: dict = {}
     out["deliveryChannelName"] = value["delivery_channel_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeliverConfigSnapshotRequest:
-    out: DeliverConfigSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("deliveryChannelName") is not None:
-        out["delivery_channel_name"] = data["deliveryChannelName"]
-    else:
-        out["delivery_channel_name"] = ""
-    return out

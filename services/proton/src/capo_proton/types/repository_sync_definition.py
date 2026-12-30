@@ -20,15 +20,6 @@ class RepositorySyncDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RepositorySyncDefinition) -> dict:
-    out: dict = {}
-    out["target"] = value["target"]
-    out["parent"] = value["parent"]
-    out["branch"] = value["branch"]
-    out["directory"] = value["directory"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RepositorySyncDefinition:
     out: RepositorySyncDefinition = {}  # type: ignore[typeddict-item]
     if data.get("target") is not None:

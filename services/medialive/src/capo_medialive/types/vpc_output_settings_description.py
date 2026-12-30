@@ -26,39 +26,6 @@ class VpcOutputSettingsDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcOutputSettingsDescription) -> dict:
-    out: dict = {}
-    if "availability_zones" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["availabilityZones"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
-                value["availability_zones"]
-            )
-        )
-    if "network_interface_ids" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["networkInterfaceIds"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
-                value["network_interface_ids"]
-            )
-        )
-    if "security_group_ids" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["securityGroupIds"] = capo_medialive.types.__list_of__string.serialize_json(
-            value["security_group_ids"]
-        )
-    if "subnet_ids" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["subnetIds"] = capo_medialive.types.__list_of__string.serialize_json(
-            value["subnet_ids"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VpcOutputSettingsDescription:
     out: VpcOutputSettingsDescription = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZones") is not None:

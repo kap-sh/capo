@@ -45,22 +45,3 @@ def serialize_aws_json_1_1(value: DescribeQueryDefinitionsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeQueryDefinitionsRequest:
-    out: DescribeQueryDefinitionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("queryLanguage") is not None:
-        import capo_cloudwatch_logs.types.query_language
-
-        out["query_language"] = (
-            capo_cloudwatch_logs.types.query_language.deserialize_aws_json_1_1(
-                data["queryLanguage"]
-            )
-        )
-    if data.get("queryDefinitionNamePrefix") is not None:
-        out["query_definition_name_prefix"] = data["queryDefinitionNamePrefix"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -109,65 +109,6 @@ def serialize_json(value: CreateMemoryInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateMemoryInput:
-    out: CreateMemoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("encryptionKeyArn") is not None:
-        out["encryption_key_arn"] = data["encryptionKeyArn"]
-    if data.get("memoryExecutionRoleArn") is not None:
-        out["memory_execution_role_arn"] = data["memoryExecutionRoleArn"]
-    if data.get("eventExpiryDuration") is not None:
-        out["event_expiry_duration"] = data["eventExpiryDuration"]
-    else:
-        out["event_expiry_duration"] = 0
-    if data.get("memoryStrategies") is not None:
-        import capo_bedrock_agentcore_control.types.memory_strategy_input_list
-
-        out["memory_strategies"] = (
-            capo_bedrock_agentcore_control.types.memory_strategy_input_list.deserialize_json(
-                data["memoryStrategies"]
-            )
-        )
-    if data.get("indexedKeys") is not None:
-        import capo_bedrock_agentcore_control.types.indexed_keys_list
-
-        out["indexed_keys"] = (
-            capo_bedrock_agentcore_control.types.indexed_keys_list.deserialize_json(
-                data["indexedKeys"]
-            )
-        )
-    if data.get("namespaceKeys") is not None:
-        import capo_bedrock_agentcore_control.types.namespace_keys_list
-
-        out["namespace_keys"] = (
-            capo_bedrock_agentcore_control.types.namespace_keys_list.deserialize_json(
-                data["namespaceKeys"]
-            )
-        )
-    if data.get("streamDeliveryResources") is not None:
-        import capo_bedrock_agentcore_control.types.stream_delivery_resources
-
-        out["stream_delivery_resources"] = (
-            capo_bedrock_agentcore_control.types.stream_delivery_resources.deserialize_json(
-                data["streamDeliveryResources"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_bedrock_agentcore_control.types.tags_map
-
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateMemoryInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

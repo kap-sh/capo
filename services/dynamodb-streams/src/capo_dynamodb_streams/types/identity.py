@@ -16,15 +16,6 @@ class Identity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Identity) -> dict:
-    out: dict = {}
-    if "principal_id" in value:
-        out["PrincipalId"] = value["principal_id"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Identity:
     out: Identity = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalId") is not None:

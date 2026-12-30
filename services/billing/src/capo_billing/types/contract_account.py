@@ -16,13 +16,6 @@ class ContractAccount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ContractAccount) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    out["isGdn"] = value["is_gdn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ContractAccount:
     out: ContractAccount = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

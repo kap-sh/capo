@@ -29,34 +29,6 @@ class AnomalousLogGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnomalousLogGroup) -> dict:
-    out: dict = {}
-    if "log_group_name" in value:
-        out["LogGroupName"] = value["log_group_name"]
-    if "impact_start_time" in value:
-        import capo_devops_guru.types.timestamp
-
-        out["ImpactStartTime"] = capo_devops_guru.types.timestamp.serialize_json(
-            value["impact_start_time"]
-        )
-    if "impact_end_time" in value:
-        import capo_devops_guru.types.timestamp
-
-        out["ImpactEndTime"] = capo_devops_guru.types.timestamp.serialize_json(
-            value["impact_end_time"]
-        )
-    out["NumberOfLogLinesScanned"] = value.get("number_of_log_lines_scanned", 0)
-    if "log_anomaly_showcases" in value:
-        import capo_devops_guru.types.log_anomaly_showcases
-
-        out["LogAnomalyShowcases"] = (
-            capo_devops_guru.types.log_anomaly_showcases.serialize_json(
-                value["log_anomaly_showcases"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AnomalousLogGroup:
     out: AnomalousLogGroup = {}  # type: ignore[typeddict-item]
     if data.get("LogGroupName") is not None:

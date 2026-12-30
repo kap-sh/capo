@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: StopRecommenderRequest) -> dict:
     out: dict = {}
     out["recommenderArn"] = value["recommender_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopRecommenderRequest:
-    out: StopRecommenderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recommenderArn") is not None:
-        out["recommender_arn"] = data["recommenderArn"]
-    else:
-        out["recommender_arn"] = ""
-    return out

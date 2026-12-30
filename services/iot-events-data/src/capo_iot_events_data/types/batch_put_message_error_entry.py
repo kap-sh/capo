@@ -20,21 +20,6 @@ class BatchPutMessageErrorEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutMessageErrorEntry) -> dict:
-    out: dict = {}
-    if "message_id" in value:
-        out["messageId"] = value["message_id"]
-    if "error_code" in value:
-        import capo_iot_events_data.types.error_code
-
-        out["errorCode"] = capo_iot_events_data.types.error_code.serialize_json(
-            value["error_code"]
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchPutMessageErrorEntry:
     out: BatchPutMessageErrorEntry = {}  # type: ignore[typeddict-item]
     if data.get("messageId") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.route53resolver#FirewallDomainStatusFilter``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FirewallDomainStatusFilter: TypeAlias = Literal[
     "OBSERVED",
@@ -12,7 +12,3 @@ FirewallDomainStatusFilter: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: FirewallDomainStatusFilter) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> FirewallDomainStatusFilter:
-    return cast(FirewallDomainStatusFilter, data)

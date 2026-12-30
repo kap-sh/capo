@@ -25,21 +25,6 @@ class PlaybackKeyPair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlaybackKeyPair) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "fingerprint" in value:
-        out["fingerprint"] = value["fingerprint"]
-    if "tags" in value:
-        import capo_ivs.types.tags
-
-        out["tags"] = capo_ivs.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> PlaybackKeyPair:
     out: PlaybackKeyPair = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

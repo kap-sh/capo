@@ -19,17 +19,6 @@ class RemoteAccountDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteAccountDetails) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "affiliated" in value:
-        out["affiliated"] = value["affiliated"]
-    if "aws_service_name" in value:
-        out["awsServiceName"] = value["aws_service_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> RemoteAccountDetails:
     out: RemoteAccountDetails = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

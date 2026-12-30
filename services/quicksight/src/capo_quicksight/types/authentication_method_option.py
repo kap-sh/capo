@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#AuthenticationMethodOption``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AuthenticationMethodOption: TypeAlias = Literal[
     "IAM_AND_QUICKSIGHT",
@@ -13,7 +13,3 @@ AuthenticationMethodOption: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AuthenticationMethodOption) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AuthenticationMethodOption:
-    return cast(AuthenticationMethodOption, data)

@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: ListLoggingConfigurationsRequest) -> dict:
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListLoggingConfigurationsRequest:
-    out: ListLoggingConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextMarker") is not None:
-        out["next_marker"] = data["NextMarker"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

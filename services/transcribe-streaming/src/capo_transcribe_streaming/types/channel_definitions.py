@@ -20,16 +20,3 @@ def serialize_json(value: ChannelDefinitions) -> list:
             capo_transcribe_streaming.types.channel_definition.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ChannelDefinitions:
-    import capo_transcribe_streaming.types.channel_definition
-
-    out: ChannelDefinitions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_transcribe_streaming.types.channel_definition.deserialize_json(item)
-        )
-    return out

@@ -15,19 +15,6 @@ class GetCampaignDateRangeKpiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCampaignDateRangeKpiResponse) -> dict:
-    out: dict = {}
-    if "campaign_date_range_kpi_response" in value:
-        import capo_pinpoint.types.campaign_date_range_kpi_response
-
-        out["CampaignDateRangeKpiResponse"] = (
-            capo_pinpoint.types.campaign_date_range_kpi_response.serialize_json(
-                value["campaign_date_range_kpi_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCampaignDateRangeKpiResponse:
     out: GetCampaignDateRangeKpiResponse = {}  # type: ignore[typeddict-item]
     if data.get("CampaignDateRangeKpiResponse") is not None:

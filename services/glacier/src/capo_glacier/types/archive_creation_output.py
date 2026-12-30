@@ -18,11 +18,6 @@ class ArchiveCreationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArchiveCreationOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> ArchiveCreationOutput:
     out: ArchiveCreationOutput = {}  # type: ignore[typeddict-item]
     return out

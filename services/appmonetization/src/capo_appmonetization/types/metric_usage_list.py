@@ -9,15 +9,6 @@ MetricUsageList: TypeAlias = list["capo_appmonetization.types.metric_usage.Metri
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricUsageList) -> list:
-    import capo_appmonetization.types.metric_usage
-
-    out: list = []
-    for item in value:
-        out.append(capo_appmonetization.types.metric_usage.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> MetricUsageList:
     import capo_appmonetization.types.metric_usage
 

@@ -32,37 +32,6 @@ class GetFindingsFilterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingsFilterResponse) -> dict:
-    out: dict = {}
-    if "action" in value:
-        import capo_macie2.types.findings_filter_action
-
-        out["action"] = capo_macie2.types.findings_filter_action.serialize_json(
-            value["action"]
-        )
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "finding_criteria" in value:
-        import capo_macie2.types.finding_criteria
-
-        out["findingCriteria"] = capo_macie2.types.finding_criteria.serialize_json(
-            value["finding_criteria"]
-        )
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "position" in value:
-        out["position"] = value["position"]
-    if "tags" in value:
-        import capo_macie2.types.tag_map
-
-        out["tags"] = capo_macie2.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetFindingsFilterResponse:
     out: GetFindingsFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:

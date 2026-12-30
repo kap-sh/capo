@@ -21,15 +21,6 @@ class StartWorkflowRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartWorkflowRunResponse) -> dict:
-    out: dict = {}
-    out["spaceName"] = value["space_name"]
-    out["projectName"] = value["project_name"]
-    out["id"] = value["id"]
-    out["workflowId"] = value["workflow_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartWorkflowRunResponse:
     out: StartWorkflowRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceName") is not None:

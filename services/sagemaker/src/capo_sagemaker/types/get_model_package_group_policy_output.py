@@ -14,13 +14,6 @@ class GetModelPackageGroupPolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetModelPackageGroupPolicyOutput) -> dict:
-    out: dict = {}
-    if "resource_policy" in value:
-        out["ResourcePolicy"] = value["resource_policy"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetModelPackageGroupPolicyOutput:
     out: GetModelPackageGroupPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourcePolicy") is not None:

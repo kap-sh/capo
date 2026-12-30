@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_evs.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_evs.types.client_token
     import capo_evs.types.connectivity_info
@@ -120,91 +118,6 @@ def serialize_aws_json_1_0(value: CreateEnvironmentRequest) -> dict:
         )
     if "site_id" in value:
         out["siteId"] = value["site_id"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateEnvironmentRequest:
-    out: CreateEnvironmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("environmentName") is not None:
-        out["environment_name"] = data["environmentName"]
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("tags") is not None:
-        import capo_evs.types.request_tag_map
-
-        out["tags"] = capo_evs.types.request_tag_map.deserialize_aws_json_1_0(
-            data["tags"]
-        )
-    if data.get("serviceAccessSecurityGroups") is not None:
-        import capo_evs.types.service_access_security_groups
-
-        out["service_access_security_groups"] = (
-            capo_evs.types.service_access_security_groups.deserialize_aws_json_1_0(
-                data["serviceAccessSecurityGroups"]
-            )
-        )
-    if data.get("vpcId") is not None:
-        out["vpc_id"] = data["vpcId"]
-    else:
-        out["vpc_id"] = ""
-    if data.get("serviceAccessSubnetId") is not None:
-        out["service_access_subnet_id"] = data["serviceAccessSubnetId"]
-    else:
-        out["service_access_subnet_id"] = ""
-    if data.get("vcfVersion") is not None:
-        import capo_evs.types.vcf_version
-
-        out["vcf_version"] = capo_evs.types.vcf_version.deserialize_aws_json_1_0(
-            data["vcfVersion"]
-        )
-    else:
-        import typing
-
-        out["vcf_version"] = typing.cast("capo_evs.types.vcf_version.VcfVersion", "")
-    if data.get("termsAccepted") is not None:
-        out["terms_accepted"] = data["termsAccepted"]
-    else:
-        out["terms_accepted"] = False
-    if data.get("initialVlans") is not None:
-        import capo_evs.types.initial_vlans
-
-        out["initial_vlans"] = capo_evs.types.initial_vlans.deserialize_aws_json_1_0(
-            data["initialVlans"]
-        )
-    else:
-        raise DeserializationError("CreateEnvironmentRequest.initial_vlans required")
-    if data.get("connectivityInfo") is not None:
-        import capo_evs.types.connectivity_info
-
-        out["connectivity_info"] = (
-            capo_evs.types.connectivity_info.deserialize_aws_json_1_0(
-                data["connectivityInfo"]
-            )
-        )
-    if data.get("licenseInfo") is not None:
-        import capo_evs.types.license_info_list
-
-        out["license_info"] = capo_evs.types.license_info_list.deserialize_aws_json_1_0(
-            data["licenseInfo"]
-        )
-    if data.get("hosts") is not None:
-        import capo_evs.types.host_info_for_create_list
-
-        out["hosts"] = (
-            capo_evs.types.host_info_for_create_list.deserialize_aws_json_1_0(
-                data["hosts"]
-            )
-        )
-    if data.get("vcfHostnames") is not None:
-        import capo_evs.types.vcf_hostnames
-
-        out["vcf_hostnames"] = capo_evs.types.vcf_hostnames.deserialize_aws_json_1_0(
-            data["vcfHostnames"]
-        )
-    if data.get("siteId") is not None:
-        out["site_id"] = data["siteId"]
     return out
 
 

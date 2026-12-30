@@ -42,58 +42,6 @@ class InstanceTypeSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceTypeSpecification) -> dict:
-    out: dict = {}
-    if "instance_type" in value:
-        out["InstanceType"] = value["instance_type"]
-    if "weighted_capacity" in value:
-        out["WeightedCapacity"] = value["weighted_capacity"]
-    if "bid_price" in value:
-        out["BidPrice"] = value["bid_price"]
-    if "bid_price_as_percentage_of_on_demand_price" in value:
-        out["BidPriceAsPercentageOfOnDemandPrice"] = (
-            "NaN"
-            if value["bid_price_as_percentage_of_on_demand_price"]
-            != value["bid_price_as_percentage_of_on_demand_price"]
-            else "Infinity"
-            if value["bid_price_as_percentage_of_on_demand_price"] == float("inf")
-            else "-Infinity"
-            if value["bid_price_as_percentage_of_on_demand_price"] == float("-inf")
-            else value["bid_price_as_percentage_of_on_demand_price"]
-        )
-    if "configurations" in value:
-        import capo_emr.types.configuration_list
-
-        out["Configurations"] = (
-            capo_emr.types.configuration_list.serialize_aws_json_1_1(
-                value["configurations"]
-            )
-        )
-    if "ebs_block_devices" in value:
-        import capo_emr.types.ebs_block_device_list
-
-        out["EbsBlockDevices"] = (
-            capo_emr.types.ebs_block_device_list.serialize_aws_json_1_1(
-                value["ebs_block_devices"]
-            )
-        )
-    if "ebs_optimized" in value:
-        out["EbsOptimized"] = value["ebs_optimized"]
-    if "custom_ami_id" in value:
-        out["CustomAmiId"] = value["custom_ami_id"]
-    if "priority" in value:
-        out["Priority"] = (
-            "NaN"
-            if value["priority"] != value["priority"]
-            else "Infinity"
-            if value["priority"] == float("inf")
-            else "-Infinity"
-            if value["priority"] == float("-inf")
-            else value["priority"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceTypeSpecification:
     out: InstanceTypeSpecification = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:

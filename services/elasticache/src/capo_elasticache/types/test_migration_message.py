@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.customer_node_endpoint_list
     import capo_elasticache.types.string
@@ -37,20 +35,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}CustomerNodeEndpointList",
         )
-
-
-def deserialize_query(el: Element) -> TestMigrationMessage:
-    out: TestMigrationMessage = {}  # type: ignore[typeddict-item]
-    child_replication_group_id = el.find("ReplicationGroupId")
-    if child_replication_group_id is not None:
-        out["replication_group_id"] = str(child_replication_group_id.text or "")
-    child_customer_node_endpoint_list = el.find("CustomerNodeEndpointList")
-    if child_customer_node_endpoint_list is not None:
-        import capo_elasticache.types.customer_node_endpoint_list
-
-        out["customer_node_endpoint_list"] = (
-            capo_elasticache.types.customer_node_endpoint_list.deserialize_query(
-                child_customer_node_endpoint_list
-            )
-        )
-    return out

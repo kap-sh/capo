@@ -63,45 +63,6 @@ def serialize_json(value: OAuthCredentialProvider) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OAuthCredentialProvider:
-    out: OAuthCredentialProvider = {}  # type: ignore[typeddict-item]
-    if data.get("providerArn") is not None:
-        out["provider_arn"] = data["providerArn"]
-    else:
-        out["provider_arn"] = ""
-    if data.get("scopes") is not None:
-        import capo_bedrock_agentcore.types.o_auth_scopes
-
-        out["scopes"] = capo_bedrock_agentcore.types.o_auth_scopes.deserialize_json(
-            data["scopes"]
-        )
-    else:
-        out["scopes"] = []
-    if data.get("customParameters") is not None:
-        import capo_bedrock_agentcore.types.o_auth_custom_parameters
-
-        out["custom_parameters"] = (
-            capo_bedrock_agentcore.types.o_auth_custom_parameters.deserialize_json(
-                data["customParameters"]
-            )
-        )
-    if data.get("grantType") is not None:
-        import capo_bedrock_agentcore.types.o_auth_grant_type
-
-        out["grant_type"] = (
-            capo_bedrock_agentcore.types.o_auth_grant_type.deserialize_json(
-                data["grantType"]
-            )
-        )
-    else:
-        out["grant_type"] = "CLIENT_CREDENTIALS"
-    if data.get("defaultReturnUrl") is not None:
-        out["default_return_url"] = data["defaultReturnUrl"]
-    if data.get("enableScopeDiscovery") is not None:
-        out["enable_scope_discovery"] = data["enableScopeDiscovery"]
-    return out
-
-
 def redact_sensitive(value: OAuthCredentialProvider) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_parameters" in value:

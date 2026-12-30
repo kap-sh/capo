@@ -21,20 +21,6 @@ class ListStackRefactorActionsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListStackRefactorActionsOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "stack_refactor_actions" in value:
-        import capo_cloudformation.types.stack_refactor_actions
-
-        capo_cloudformation.types.stack_refactor_actions.serialize_query(
-            value["stack_refactor_actions"], pairs, f"{key_prefix}StackRefactorActions"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> ListStackRefactorActionsOutput:
     out: ListStackRefactorActionsOutput = {}  # type: ignore[typeddict-item]
     child_stack_refactor_actions = el.find("StackRefactorActions")

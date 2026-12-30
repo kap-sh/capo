@@ -23,24 +23,6 @@ class PublishBatchResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PublishBatchResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "successful" in value:
-        import capo_sns.types.publish_batch_result_entry_list
-
-        capo_sns.types.publish_batch_result_entry_list.serialize_query(
-            value["successful"], pairs, f"{key_prefix}Successful"
-        )
-    if "failed" in value:
-        import capo_sns.types.batch_result_error_entry_list
-
-        capo_sns.types.batch_result_error_entry_list.serialize_query(
-            value["failed"], pairs, f"{key_prefix}Failed"
-        )
-
-
 def deserialize_query(el: Element) -> PublishBatchResponse:
     out: PublishBatchResponse = {}  # type: ignore[typeddict-item]
     child_successful = el.find("Successful")

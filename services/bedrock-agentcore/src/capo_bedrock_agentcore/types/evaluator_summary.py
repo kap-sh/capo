@@ -24,27 +24,6 @@ class EvaluatorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluatorSummary) -> dict:
-    out: dict = {}
-    if "evaluator_id" in value:
-        out["evaluatorId"] = value["evaluator_id"]
-    if "evaluation_dimension_name" in value:
-        out["evaluationDimensionName"] = value["evaluation_dimension_name"]
-    if "statistics" in value:
-        import capo_bedrock_agentcore.types.evaluator_statistics
-
-        out["statistics"] = (
-            capo_bedrock_agentcore.types.evaluator_statistics.serialize_json(
-                value["statistics"]
-            )
-        )
-    if "total_evaluated" in value:
-        out["totalEvaluated"] = value["total_evaluated"]
-    if "total_failed" in value:
-        out["totalFailed"] = value["total_failed"]
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluatorSummary:
     out: EvaluatorSummary = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorId") is not None:

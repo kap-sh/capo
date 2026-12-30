@@ -35,24 +35,3 @@ def serialize_aws_json_1_1(value: ReplicateSecretToRegionsRequest) -> dict:
     if "force_overwrite_replica_secret" in value:
         out["ForceOverwriteReplicaSecret"] = value["force_overwrite_replica_secret"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ReplicateSecretToRegionsRequest:
-    out: ReplicateSecretToRegionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SecretId") is not None:
-        out["secret_id"] = data["SecretId"]
-    else:
-        out["secret_id"] = ""
-    if data.get("AddReplicaRegions") is not None:
-        import capo_secrets_manager.types.add_replica_region_list_type
-
-        out["add_replica_regions"] = (
-            capo_secrets_manager.types.add_replica_region_list_type.deserialize_aws_json_1_1(
-                data["AddReplicaRegions"]
-            )
-        )
-    else:
-        out["add_replica_regions"] = []
-    if data.get("ForceOverwriteReplicaSecret") is not None:
-        out["force_overwrite_replica_secret"] = data["ForceOverwriteReplicaSecret"]
-    return out

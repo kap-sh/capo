@@ -21,23 +21,6 @@ class CreatePresignedUrlOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePresignedUrlOutput) -> dict:
-    out: dict = {}
-    out["fileId"] = value["file_id"]
-    out["presignedUrl"] = value["presigned_url"]
-    import capo_qapps.types.presigned_url_fields
-
-    out["presignedUrlFields"] = capo_qapps.types.presigned_url_fields.serialize_json(
-        value["presigned_url_fields"]
-    )
-    import capo_qapps.types.q_apps_timestamp
-
-    out["presignedUrlExpiration"] = capo_qapps.types.q_apps_timestamp.serialize_json(
-        value["presigned_url_expiration"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePresignedUrlOutput:
     out: CreatePresignedUrlOutput = {}  # type: ignore[typeddict-item]
     if data.get("fileId") is not None:

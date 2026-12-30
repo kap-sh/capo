@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.greengrassv2#ComponentVisibilityScope``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ComponentVisibilityScope: TypeAlias = Literal[
     "PRIVATE",
@@ -11,7 +11,3 @@ ComponentVisibilityScope: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ComponentVisibilityScope) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ComponentVisibilityScope:
-    return cast(ComponentVisibilityScope, data)

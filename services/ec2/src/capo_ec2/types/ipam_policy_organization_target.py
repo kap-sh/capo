@@ -16,16 +16,6 @@ class IpamPolicyOrganizationTarget(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamPolicyOrganizationTarget, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "organization_target_id" in value:
-        pairs.append(
-            (f"{key_prefix}OrganizationTargetId", str(value["organization_target_id"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> IpamPolicyOrganizationTarget:
     out: IpamPolicyOrganizationTarget = {}  # type: ignore[typeddict-item]
     child_organization_target_id = el.find("organizationTargetId")

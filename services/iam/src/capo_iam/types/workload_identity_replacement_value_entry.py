@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.workload_identity_replacement_value_list_type
 
@@ -27,19 +25,3 @@ def serialize_query(
     capo_iam.types.workload_identity_replacement_value_list_type.serialize_query(
         value["values"], pairs, f"{key_prefix}Values"
     )
-
-
-def deserialize_query(el: Element) -> WorkloadIdentityReplacementValueEntry:
-    out: WorkloadIdentityReplacementValueEntry = {}  # type: ignore[typeddict-item]
-    child_values = el.find("Values")
-    if child_values is not None:
-        import capo_iam.types.workload_identity_replacement_value_list_type
-
-        out["values"] = (
-            capo_iam.types.workload_identity_replacement_value_list_type.deserialize_query(
-                child_values
-            )
-        )
-    else:
-        out["values"] = []
-    return out

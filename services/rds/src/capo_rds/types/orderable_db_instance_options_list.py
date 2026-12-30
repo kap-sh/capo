@@ -13,20 +13,6 @@ OrderableDBInstanceOptionsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: OrderableDBInstanceOptionsList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.orderable_db_instance_option
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.orderable_db_instance_option.serialize_query(
-            item, pairs, f"{prefix}.OrderableDBInstanceOption.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> OrderableDBInstanceOptionsList:
     import capo_rds.types.orderable_db_instance_option
 
@@ -34,20 +20,6 @@ def deserialize_query(el: Element) -> OrderableDBInstanceOptionsList:
     for child in el.findall("OrderableDBInstanceOption"):
         out.append(capo_rds.types.orderable_db_instance_option.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: OrderableDBInstanceOptionsList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.orderable_db_instance_option
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.orderable_db_instance_option.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> OrderableDBInstanceOptionsList:

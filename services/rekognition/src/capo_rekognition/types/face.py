@@ -36,37 +36,6 @@ class Face(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Face) -> dict:
-    out: dict = {}
-    if "face_id" in value:
-        out["FaceId"] = value["face_id"]
-    if "bounding_box" in value:
-        import capo_rekognition.types.bounding_box
-
-        out["BoundingBox"] = capo_rekognition.types.bounding_box.serialize_aws_json_1_1(
-            value["bounding_box"]
-        )
-    if "image_id" in value:
-        out["ImageId"] = value["image_id"]
-    if "external_image_id" in value:
-        out["ExternalImageId"] = value["external_image_id"]
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    if "index_faces_model_version" in value:
-        out["IndexFacesModelVersion"] = value["index_faces_model_version"]
-    if "user_id" in value:
-        out["UserId"] = value["user_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Face:
     out: Face = {}  # type: ignore[typeddict-item]
     if data.get("FaceId") is not None:

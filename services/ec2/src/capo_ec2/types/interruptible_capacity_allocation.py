@@ -34,43 +34,6 @@ class InterruptibleCapacityAllocation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InterruptibleCapacityAllocation, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_count" in value:
-        pairs.append((f"{key_prefix}InstanceCount", str(value["instance_count"])))
-    if "target_instance_count" in value:
-        pairs.append(
-            (f"{key_prefix}TargetInstanceCount", str(value["target_instance_count"]))
-        )
-    if "status" in value:
-        import capo_ec2.types.interruptible_capacity_reservation_allocation_status
-
-        capo_ec2.types.interruptible_capacity_reservation_allocation_status.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "interruptible_capacity_reservation_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}InterruptibleCapacityReservationId",
-                str(value["interruptible_capacity_reservation_id"]),
-            )
-        )
-    if "interruption_type" in value:
-        import capo_ec2.types.interruption_type
-
-        capo_ec2.types.interruption_type.serialize_ec2_query(
-            value["interruption_type"], pairs, f"{key_prefix}InterruptionType"
-        )
-    if "zero_size_preference" in value:
-        import capo_ec2.types.zero_size_preference
-
-        capo_ec2.types.zero_size_preference.serialize_ec2_query(
-            value["zero_size_preference"], pairs, f"{key_prefix}ZeroSizePreference"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> InterruptibleCapacityAllocation:
     out: InterruptibleCapacityAllocation = {}  # type: ignore[typeddict-item]
     child_instance_count = el.find("instanceCount")

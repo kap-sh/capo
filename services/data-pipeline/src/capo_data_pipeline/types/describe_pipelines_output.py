@@ -16,18 +16,6 @@ class DescribePipelinesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePipelinesOutput) -> dict:
-    out: dict = {}
-    import capo_data_pipeline.types.pipeline_description_list
-
-    out["pipelineDescriptionList"] = (
-        capo_data_pipeline.types.pipeline_description_list.serialize_aws_json_1_1(
-            value["pipeline_description_list"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribePipelinesOutput:
     out: DescribePipelinesOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineDescriptionList") is not None:

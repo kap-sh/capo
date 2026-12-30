@@ -72,56 +72,6 @@ class EnvironmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EnvironmentSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_proton.types._prelude.timestamp
-
-    out["createdAt"] = capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_proton.types._prelude.timestamp
-
-    out["lastDeploymentAttemptedAt"] = (
-        capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["last_deployment_attempted_at"]
-        )
-    )
-    import capo_proton.types._prelude.timestamp
-
-    out["lastDeploymentSucceededAt"] = (
-        capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["last_deployment_succeeded_at"]
-        )
-    )
-    out["arn"] = value["arn"]
-    out["templateName"] = value["template_name"]
-    out["templateMajorVersion"] = value["template_major_version"]
-    out["templateMinorVersion"] = value["template_minor_version"]
-    out["deploymentStatus"] = value["deployment_status"]
-    if "deployment_status_message" in value:
-        out["deploymentStatusMessage"] = value["deployment_status_message"]
-    if "proton_service_role_arn" in value:
-        out["protonServiceRoleArn"] = value["proton_service_role_arn"]
-    if "environment_account_connection_id" in value:
-        out["environmentAccountConnectionId"] = value[
-            "environment_account_connection_id"
-        ]
-    if "environment_account_id" in value:
-        out["environmentAccountId"] = value["environment_account_id"]
-    if "provisioning" in value:
-        out["provisioning"] = value["provisioning"]
-    if "component_role_arn" in value:
-        out["componentRoleArn"] = value["component_role_arn"]
-    if "last_attempted_deployment_id" in value:
-        out["lastAttemptedDeploymentId"] = value["last_attempted_deployment_id"]
-    if "last_succeeded_deployment_id" in value:
-        out["lastSucceededDeploymentId"] = value["last_succeeded_deployment_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EnvironmentSummary:
     out: EnvironmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

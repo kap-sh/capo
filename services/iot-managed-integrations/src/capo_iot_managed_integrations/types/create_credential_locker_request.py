@@ -39,21 +39,6 @@ def serialize_json(value: CreateCredentialLockerRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateCredentialLockerRequest:
-    out: CreateCredentialLockerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_iot_managed_integrations.types.tags_map
-
-        out["tags"] = capo_iot_managed_integrations.types.tags_map.deserialize_json(
-            data["Tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateCredentialLockerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

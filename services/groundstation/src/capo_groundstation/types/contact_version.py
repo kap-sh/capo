@@ -34,53 +34,6 @@ class ContactVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactVersion) -> dict:
-    out: dict = {}
-    if "version_id" in value:
-        out["versionId"] = value["version_id"]
-    if "created" in value:
-        import capo_groundstation.types._prelude.timestamp
-
-        out["created"] = capo_groundstation.types._prelude.timestamp.serialize_json(
-            value["created"]
-        )
-    if "activated" in value:
-        import capo_groundstation.types._prelude.timestamp
-
-        out["activated"] = capo_groundstation.types._prelude.timestamp.serialize_json(
-            value["activated"]
-        )
-    if "superseded" in value:
-        import capo_groundstation.types._prelude.timestamp
-
-        out["superseded"] = capo_groundstation.types._prelude.timestamp.serialize_json(
-            value["superseded"]
-        )
-    if "last_updated" in value:
-        import capo_groundstation.types._prelude.timestamp
-
-        out["lastUpdated"] = capo_groundstation.types._prelude.timestamp.serialize_json(
-            value["last_updated"]
-        )
-    if "status" in value:
-        import capo_groundstation.types.version_status
-
-        out["status"] = capo_groundstation.types.version_status.serialize_json(
-            value["status"]
-        )
-    if "failure_codes" in value:
-        import capo_groundstation.types.version_failure_reason_codes
-
-        out["failureCodes"] = (
-            capo_groundstation.types.version_failure_reason_codes.serialize_json(
-                value["failure_codes"]
-            )
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContactVersion:
     out: ContactVersion = {}  # type: ignore[typeddict-item]
     if data.get("versionId") is not None:

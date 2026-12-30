@@ -52,55 +52,6 @@ class CreateKxDataviewResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKxDataviewResponse) -> dict:
-    out: dict = {}
-    if "dataview_name" in value:
-        out["dataviewName"] = value["dataview_name"]
-    if "database_name" in value:
-        out["databaseName"] = value["database_name"]
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    if "az_mode" in value:
-        import capo_finspace.types.kx_az_mode
-
-        out["azMode"] = capo_finspace.types.kx_az_mode.serialize_json(value["az_mode"])
-    if "availability_zone_id" in value:
-        out["availabilityZoneId"] = value["availability_zone_id"]
-    if "changeset_id" in value:
-        out["changesetId"] = value["changeset_id"]
-    if "segment_configurations" in value:
-        import capo_finspace.types.kx_dataview_segment_configuration_list
-
-        out["segmentConfigurations"] = (
-            capo_finspace.types.kx_dataview_segment_configuration_list.serialize_json(
-                value["segment_configurations"]
-            )
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    out["autoUpdate"] = value.get("auto_update", False)
-    out["readWrite"] = value.get("read_write", False)
-    if "created_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["createdTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "last_modified_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["lastModifiedTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["last_modified_timestamp"]
-        )
-    if "status" in value:
-        import capo_finspace.types.kx_dataview_status
-
-        out["status"] = capo_finspace.types.kx_dataview_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateKxDataviewResponse:
     out: CreateKxDataviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataviewName") is not None:

@@ -25,14 +25,3 @@ def serialize_xml(value: ScanRange, parent: Element, tag: str) -> None:
         SubElement(el, "Start").text = str(value["start"])
     if "end" in value:
         SubElement(el, "End").text = str(value["end"])
-
-
-def deserialize_xml(el: Element) -> ScanRange:
-    out: ScanRange = {}  # type: ignore[typeddict-item]
-    child_start = el.find("Start")
-    if child_start is not None:
-        out["start"] = int(child_start.text or "")
-    child_end = el.find("End")
-    if child_end is not None:
-        out["end"] = int(child_end.text or "")
-    return out

@@ -19,19 +19,6 @@ class UpdateConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfigurationResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "latest_revision" in value:
-        import capo_kafka.types.configuration_revision
-
-        out["latestRevision"] = capo_kafka.types.configuration_revision.serialize_json(
-            value["latest_revision"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateConfigurationResponse:
     out: UpdateConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cost_explorer.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cost_explorer.types.commitment_purchase_analysis_configuration
 
@@ -25,21 +23,4 @@ def serialize_aws_json_1_1(value: StartCommitmentPurchaseAnalysisRequest) -> dic
             value["commitment_purchase_analysis_configuration"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartCommitmentPurchaseAnalysisRequest:
-    out: StartCommitmentPurchaseAnalysisRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CommitmentPurchaseAnalysisConfiguration") is not None:
-        import capo_cost_explorer.types.commitment_purchase_analysis_configuration
-
-        out["commitment_purchase_analysis_configuration"] = (
-            capo_cost_explorer.types.commitment_purchase_analysis_configuration.deserialize_aws_json_1_1(
-                data["CommitmentPurchaseAnalysisConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartCommitmentPurchaseAnalysisRequest.commitment_purchase_analysis_configuration required"
-        )
     return out

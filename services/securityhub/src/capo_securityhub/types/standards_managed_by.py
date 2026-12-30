@@ -16,15 +16,6 @@ class StandardsManagedBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardsManagedBy) -> dict:
-    out: dict = {}
-    if "company" in value:
-        out["Company"] = value["company"]
-    if "product" in value:
-        out["Product"] = value["product"]
-    return out
-
-
 def deserialize_json(data: dict) -> StandardsManagedBy:
     out: StandardsManagedBy = {}  # type: ignore[typeddict-item]
     if data.get("Company") is not None:

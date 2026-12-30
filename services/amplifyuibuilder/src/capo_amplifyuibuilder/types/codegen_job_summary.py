@@ -25,26 +25,6 @@ class CodegenJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodegenJobSummary) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    out["environmentName"] = value["environment_name"]
-    out["id"] = value["id"]
-    if "created_at" in value:
-        import capo_amplifyuibuilder._protocol.serialize
-
-        out["createdAt"] = capo_amplifyuibuilder._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "modified_at" in value:
-        import capo_amplifyuibuilder._protocol.serialize
-
-        out["modifiedAt"] = capo_amplifyuibuilder._protocol.serialize.fmt_date_time(
-            value["modified_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CodegenJobSummary:
     out: CodegenJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

@@ -27,16 +27,3 @@ def serialize_json(value: UpdateDataIntegrationRequest) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDataIntegrationRequest:
-    out: UpdateDataIntegrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

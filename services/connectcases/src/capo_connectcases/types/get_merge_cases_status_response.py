@@ -20,20 +20,6 @@ class GetMergeCasesStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMergeCasesStatusResponse) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    if "primary_case_id" in value:
-        out["primaryCaseId"] = value["primary_case_id"]
-    if "secondary_case_ids" in value:
-        import capo_connectcases.types.case_id_list
-
-        out["secondaryCaseIds"] = capo_connectcases.types.case_id_list.serialize_json(
-            value["secondary_case_ids"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMergeCasesStatusResponse:
     out: GetMergeCasesStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

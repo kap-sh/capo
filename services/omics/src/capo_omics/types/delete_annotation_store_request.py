@@ -14,14 +14,3 @@ class DeleteAnnotationStoreRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAnnotationStoreRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAnnotationStoreRequest:
-    out: DeleteAnnotationStoreRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("force") is not None:
-        out["force"] = data["force"]
-    return out

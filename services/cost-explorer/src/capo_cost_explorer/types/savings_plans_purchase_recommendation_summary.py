@@ -52,35 +52,6 @@ class SavingsPlansPurchaseRecommendationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SavingsPlansPurchaseRecommendationSummary) -> dict:
-    out: dict = {}
-    if "estimated_roi" in value:
-        out["EstimatedROI"] = value["estimated_roi"]
-    if "currency_code" in value:
-        out["CurrencyCode"] = value["currency_code"]
-    if "estimated_total_cost" in value:
-        out["EstimatedTotalCost"] = value["estimated_total_cost"]
-    if "current_on_demand_spend" in value:
-        out["CurrentOnDemandSpend"] = value["current_on_demand_spend"]
-    if "estimated_savings_amount" in value:
-        out["EstimatedSavingsAmount"] = value["estimated_savings_amount"]
-    if "total_recommendation_count" in value:
-        out["TotalRecommendationCount"] = value["total_recommendation_count"]
-    if "daily_commitment_to_purchase" in value:
-        out["DailyCommitmentToPurchase"] = value["daily_commitment_to_purchase"]
-    if "hourly_commitment_to_purchase" in value:
-        out["HourlyCommitmentToPurchase"] = value["hourly_commitment_to_purchase"]
-    if "estimated_savings_percentage" in value:
-        out["EstimatedSavingsPercentage"] = value["estimated_savings_percentage"]
-    if "estimated_monthly_savings_amount" in value:
-        out["EstimatedMonthlySavingsAmount"] = value["estimated_monthly_savings_amount"]
-    if "estimated_on_demand_cost_with_current_commitment" in value:
-        out["EstimatedOnDemandCostWithCurrentCommitment"] = value[
-            "estimated_on_demand_cost_with_current_commitment"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseRecommendationSummary:
     out: SavingsPlansPurchaseRecommendationSummary = {}  # type: ignore[typeddict-item]
     if data.get("EstimatedROI") is not None:

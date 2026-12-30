@@ -66,36 +66,3 @@ def serialize_json(value: MetricQuery) -> dict:
     if "end" in value:
         out["End"] = value["end"]
     return out
-
-
-def deserialize_json(data: dict) -> MetricQuery:
-    out: MetricQuery = {}  # type: ignore[typeddict-item]
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    if data.get("MetricStat") is not None:
-        import capo_sagemaker_metrics.types.metric_statistic
-
-        out["metric_stat"] = (
-            capo_sagemaker_metrics.types.metric_statistic.deserialize_json(
-                data["MetricStat"]
-            )
-        )
-    if data.get("Period") is not None:
-        import capo_sagemaker_metrics.types.period
-
-        out["period"] = capo_sagemaker_metrics.types.period.deserialize_json(
-            data["Period"]
-        )
-    if data.get("XAxisType") is not None:
-        import capo_sagemaker_metrics.types.x_axis_type
-
-        out["x_axis_type"] = capo_sagemaker_metrics.types.x_axis_type.deserialize_json(
-            data["XAxisType"]
-        )
-    if data.get("Start") is not None:
-        out["start"] = data["Start"]
-    if data.get("End") is not None:
-        out["end"] = data["End"]
-    return out

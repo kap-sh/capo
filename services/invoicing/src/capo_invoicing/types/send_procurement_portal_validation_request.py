@@ -25,16 +25,3 @@ def serialize_aws_json_1_0(value: SendProcurementPortalValidationRequest) -> dic
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SendProcurementPortalValidationRequest:
-    out: SendProcurementPortalValidationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProcurementPortalPreferenceArn") is not None:
-        out["procurement_portal_preference_arn"] = data[
-            "ProcurementPortalPreferenceArn"
-        ]
-    else:
-        out["procurement_portal_preference_arn"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

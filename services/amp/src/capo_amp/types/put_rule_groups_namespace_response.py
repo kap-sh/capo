@@ -25,22 +25,6 @@ class PutRuleGroupsNamespaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRuleGroupsNamespaceResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    import capo_amp.types.rule_groups_namespace_status
-
-    out["status"] = capo_amp.types.rule_groups_namespace_status.serialize_json(
-        value["status"]
-    )
-    if "tags" in value:
-        import capo_amp.types.tag_map
-
-        out["tags"] = capo_amp.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> PutRuleGroupsNamespaceResponse:
     out: PutRuleGroupsNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.key_pair_ids
@@ -18,18 +18,6 @@ class KGKeyPairIds(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: KGKeyPairIds, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "key_group_id" in value:
-        SubElement(el, "KeyGroupId").text = str(value["key_group_id"])
-    if "key_pair_ids" in value:
-        import capo_cloudfront.types.key_pair_ids
-
-        capo_cloudfront.types.key_pair_ids.serialize_xml(
-            value["key_pair_ids"], el, "KeyPairIds"
-        )
-
-
 def deserialize_xml(el: Element) -> KGKeyPairIds:
     out: KGKeyPairIds = {}  # type: ignore[typeddict-item]
     child_key_group_id = el.find("KeyGroupId")

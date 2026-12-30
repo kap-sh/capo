@@ -29,18 +29,3 @@ def serialize_aws_json_1_1(value: PostCommentReplyInput) -> dict:
         out["clientRequestToken"] = value["client_request_token"]
     out["content"] = value["content"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PostCommentReplyInput:
-    out: PostCommentReplyInput = {}  # type: ignore[typeddict-item]
-    if data.get("inReplyTo") is not None:
-        out["in_reply_to"] = data["inReplyTo"]
-    else:
-        out["in_reply_to"] = ""
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("content") is not None:
-        out["content"] = data["content"]
-    else:
-        out["content"] = ""
-    return out

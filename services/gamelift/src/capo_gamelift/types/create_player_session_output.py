@@ -14,19 +14,6 @@ class CreatePlayerSessionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePlayerSessionOutput) -> dict:
-    out: dict = {}
-    if "player_session" in value:
-        import capo_gamelift.types.player_session
-
-        out["PlayerSession"] = (
-            capo_gamelift.types.player_session.serialize_aws_json_1_1(
-                value["player_session"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreatePlayerSessionOutput:
     out: CreatePlayerSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("PlayerSession") is not None:
@@ -41,17 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreatePlayerSessionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreatePlayerSessionOutput) -> dict:
-    out: dict = {}
-    if "player_session" in value:
-        import capo_gamelift.types.player_session
-
-        out["PlayerSession"] = capo_gamelift.types.player_session.serialize_cbor(
-            value["player_session"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreatePlayerSessionOutput:
     out: CreatePlayerSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("PlayerSession") is not None:

@@ -26,31 +26,6 @@ class UpdateIntegrationResourcePropertyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateIntegrationResourcePropertyResponse) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "resource_property_arn" in value:
-        out["ResourcePropertyArn"] = value["resource_property_arn"]
-    if "source_processing_properties" in value:
-        import capo_glue.types.source_processing_properties
-
-        out["SourceProcessingProperties"] = (
-            capo_glue.types.source_processing_properties.serialize_aws_json_1_1(
-                value["source_processing_properties"]
-            )
-        )
-    if "target_processing_properties" in value:
-        import capo_glue.types.target_processing_properties
-
-        out["TargetProcessingProperties"] = (
-            capo_glue.types.target_processing_properties.serialize_aws_json_1_1(
-                value["target_processing_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateIntegrationResourcePropertyResponse:
     out: UpdateIntegrationResourcePropertyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

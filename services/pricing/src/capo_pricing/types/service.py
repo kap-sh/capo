@@ -19,20 +19,6 @@ class Service(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Service) -> dict:
-    out: dict = {}
-    out["ServiceCode"] = value["service_code"]
-    if "attribute_names" in value:
-        import capo_pricing.types.attribute_name_list
-
-        out["AttributeNames"] = (
-            capo_pricing.types.attribute_name_list.serialize_aws_json_1_1(
-                value["attribute_names"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Service:
     out: Service = {}  # type: ignore[typeddict-item]
     if data.get("ServiceCode") is not None:

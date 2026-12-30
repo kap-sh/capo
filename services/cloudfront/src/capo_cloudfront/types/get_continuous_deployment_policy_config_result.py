@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.continuous_deployment_policy_config
@@ -20,20 +20,6 @@ class GetContinuousDeploymentPolicyConfigResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: GetContinuousDeploymentPolicyConfigResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "continuous_deployment_policy_config" in value:
-        import capo_cloudfront.types.continuous_deployment_policy_config
-
-        capo_cloudfront.types.continuous_deployment_policy_config.serialize_xml(
-            value["continuous_deployment_policy_config"],
-            el,
-            "ContinuousDeploymentPolicyConfig",
-        )
-
-
 def deserialize_xml(el: Element) -> GetContinuousDeploymentPolicyConfigResult:
     out: GetContinuousDeploymentPolicyConfigResult = {}  # type: ignore[typeddict-item]
     child_continuous_deployment_policy_config = el.find(

@@ -17,18 +17,6 @@ class ListStreamSessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStreamSessionsResponse) -> dict:
-    out: dict = {}
-    import capo_ivs.types.stream_session_list
-
-    out["streamSessions"] = capo_ivs.types.stream_session_list.serialize_json(
-        value["stream_sessions"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListStreamSessionsResponse:
     out: ListStreamSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("streamSessions") is not None:

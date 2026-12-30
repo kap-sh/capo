@@ -19,15 +19,6 @@ class StartConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartConnectionResponse) -> dict:
-    out: dict = {}
-    if "connection_id" in value:
-        out["ConnectionId"] = value["connection_id"]
-    if "underlay_ip_address" in value:
-        out["UnderlayIpAddress"] = value["underlay_ip_address"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartConnectionResponse:
     out: StartConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionId") is not None:

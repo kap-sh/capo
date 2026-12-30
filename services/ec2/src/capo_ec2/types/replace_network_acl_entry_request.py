@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.icmp_type_code
@@ -76,50 +74,3 @@ def serialize_ec2_query(
         capo_ec2.types.port_range.serialize_ec2_query(
             value["port_range"], pairs, f"{key_prefix}PortRange"
         )
-
-
-def deserialize_ec2_query(el: Element) -> ReplaceNetworkAclEntryRequest:
-    out: ReplaceNetworkAclEntryRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_network_acl_id = el.find("networkAclId")
-    if child_network_acl_id is not None:
-        out["network_acl_id"] = str(child_network_acl_id.text or "")
-    child_rule_number = el.find("ruleNumber")
-    if child_rule_number is not None:
-        out["rule_number"] = int(child_rule_number.text or "")
-    child_protocol = el.find("protocol")
-    if child_protocol is not None:
-        out["protocol"] = str(child_protocol.text or "")
-    child_rule_action = el.find("ruleAction")
-    if child_rule_action is not None:
-        import capo_ec2.types.rule_action
-
-        out["rule_action"] = capo_ec2.types.rule_action.deserialize_ec2_query(
-            child_rule_action
-        )
-    child_egress = el.find("egress")
-    if child_egress is not None:
-        out["egress"] = (child_egress.text or "").lower() == "true"
-    child_cidr_block = el.find("cidrBlock")
-    if child_cidr_block is not None:
-        out["cidr_block"] = str(child_cidr_block.text or "")
-    child_ipv6_cidr_block = el.find("ipv6CidrBlock")
-    if child_ipv6_cidr_block is not None:
-        out["ipv6_cidr_block"] = str(child_ipv6_cidr_block.text or "")
-    child_icmp_type_code = el.find("Icmp")
-    if child_icmp_type_code is not None:
-        import capo_ec2.types.icmp_type_code
-
-        out["icmp_type_code"] = capo_ec2.types.icmp_type_code.deserialize_ec2_query(
-            child_icmp_type_code
-        )
-    child_port_range = el.find("portRange")
-    if child_port_range is not None:
-        import capo_ec2.types.port_range
-
-        out["port_range"] = capo_ec2.types.port_range.deserialize_ec2_query(
-            child_port_range
-        )
-    return out

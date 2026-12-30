@@ -51,34 +51,3 @@ def serialize_json(value: UpdateMonitoringRequest) -> dict:
             value["logging_info"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMonitoringRequest:
-    out: UpdateMonitoringRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("currentVersion") is not None:
-        out["current_version"] = data["currentVersion"]
-    if data.get("enhancedMonitoring") is not None:
-        import capo_kafka.types.enhanced_monitoring
-
-        out["enhanced_monitoring"] = (
-            capo_kafka.types.enhanced_monitoring.deserialize_json(
-                data["enhancedMonitoring"]
-            )
-        )
-    if data.get("openMonitoring") is not None:
-        import capo_kafka.types.open_monitoring_info
-
-        out["open_monitoring"] = capo_kafka.types.open_monitoring_info.deserialize_json(
-            data["openMonitoring"]
-        )
-    if data.get("loggingInfo") is not None:
-        import capo_kafka.types.logging_info
-
-        out["logging_info"] = capo_kafka.types.logging_info.deserialize_json(
-            data["loggingInfo"]
-        )
-    return out

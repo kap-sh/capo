@@ -39,39 +39,6 @@ class TranscribeAudioMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TranscribeAudioMetadata) -> dict:
-    out: dict = {}
-    if "language_code" in value:
-        import capo_transcribe.types.sync_language_code
-
-        out["LanguageCode"] = (
-            capo_transcribe.types.sync_language_code.serialize_aws_json_1_1(
-                value["language_code"]
-            )
-        )
-    if "language_codes" in value:
-        import capo_transcribe.types.sync_language_code_list
-
-        out["LanguageCodes"] = (
-            capo_transcribe.types.sync_language_code_list.serialize_aws_json_1_1(
-                value["language_codes"]
-            )
-        )
-    if "media_format" in value:
-        import capo_transcribe.types.media_format
-
-        out["MediaFormat"] = capo_transcribe.types.media_format.serialize_aws_json_1_1(
-            value["media_format"]
-        )
-    if "media_sample_rate_hertz" in value:
-        out["MediaSampleRateHertz"] = value["media_sample_rate_hertz"]
-    if "speakers_count" in value:
-        out["SpeakersCount"] = value["speakers_count"]
-    if "number_of_channels" in value:
-        out["NumberOfChannels"] = value["number_of_channels"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TranscribeAudioMetadata:
     out: TranscribeAudioMetadata = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:
@@ -108,37 +75,6 @@ def deserialize_aws_json_1_1(data: dict) -> TranscribeAudioMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TranscribeAudioMetadata) -> dict:
-    out: dict = {}
-    if "language_code" in value:
-        import capo_transcribe.types.sync_language_code
-
-        out["LanguageCode"] = capo_transcribe.types.sync_language_code.serialize_cbor(
-            value["language_code"]
-        )
-    if "language_codes" in value:
-        import capo_transcribe.types.sync_language_code_list
-
-        out["LanguageCodes"] = (
-            capo_transcribe.types.sync_language_code_list.serialize_cbor(
-                value["language_codes"]
-            )
-        )
-    if "media_format" in value:
-        import capo_transcribe.types.media_format
-
-        out["MediaFormat"] = capo_transcribe.types.media_format.serialize_cbor(
-            value["media_format"]
-        )
-    if "media_sample_rate_hertz" in value:
-        out["MediaSampleRateHertz"] = value["media_sample_rate_hertz"]
-    if "speakers_count" in value:
-        out["SpeakersCount"] = value["speakers_count"]
-    if "number_of_channels" in value:
-        out["NumberOfChannels"] = value["number_of_channels"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TranscribeAudioMetadata:
     out: TranscribeAudioMetadata = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:

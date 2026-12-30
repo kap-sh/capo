@@ -25,18 +25,3 @@ def serialize_cbor(value: OAuthClientCredential) -> dict:
     if "provider_id" in value:
         out["providerId"] = value["provider_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> OAuthClientCredential:
-    out: OAuthClientCredential = {}  # type: ignore[typeddict-item]
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("clientSecret") is not None:
-        out["client_secret"] = data["clientSecret"]
-    else:
-        out["client_secret"] = ""
-    if data.get("providerId") is not None:
-        out["provider_id"] = data["providerId"]
-    return out

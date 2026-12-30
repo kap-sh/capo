@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.paymentcryptographydata#PaddingType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PaddingType: TypeAlias = Literal[
     "PKCS1",
@@ -13,7 +13,3 @@ PaddingType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PaddingType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PaddingType:
-    return cast(PaddingType, data)

@@ -34,25 +34,6 @@ class LifeCycle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifeCycle) -> dict:
-    out: dict = {}
-    if "added_to_service_date_time" in value:
-        out["addedToServiceDateTime"] = value["added_to_service_date_time"]
-    if "first_byte_date_time" in value:
-        out["firstByteDateTime"] = value["first_byte_date_time"]
-    if "elapsed_replication_duration" in value:
-        out["elapsedReplicationDuration"] = value["elapsed_replication_duration"]
-    if "last_seen_by_service_date_time" in value:
-        out["lastSeenByServiceDateTime"] = value["last_seen_by_service_date_time"]
-    if "last_launch" in value:
-        import capo_drs.types.life_cycle_last_launch
-
-        out["lastLaunch"] = capo_drs.types.life_cycle_last_launch.serialize_json(
-            value["last_launch"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LifeCycle:
     out: LifeCycle = {}  # type: ignore[typeddict-item]
     if data.get("addedToServiceDateTime") is not None:

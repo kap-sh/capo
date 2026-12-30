@@ -29,37 +29,6 @@ class ConnectPeerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectPeerConfiguration) -> dict:
-    out: dict = {}
-    if "core_network_address" in value:
-        out["CoreNetworkAddress"] = value["core_network_address"]
-    if "peer_address" in value:
-        out["PeerAddress"] = value["peer_address"]
-    if "inside_cidr_blocks" in value:
-        import capo_networkmanager.types.constrained_string_list
-
-        out["InsideCidrBlocks"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
-                value["inside_cidr_blocks"]
-            )
-        )
-    if "protocol" in value:
-        import capo_networkmanager.types.tunnel_protocol
-
-        out["Protocol"] = capo_networkmanager.types.tunnel_protocol.serialize_json(
-            value["protocol"]
-        )
-    if "bgp_configurations" in value:
-        import capo_networkmanager.types.connect_peer_bgp_configuration_list
-
-        out["BgpConfigurations"] = (
-            capo_networkmanager.types.connect_peer_bgp_configuration_list.serialize_json(
-                value["bgp_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectPeerConfiguration:
     out: ConnectPeerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkAddress") is not None:

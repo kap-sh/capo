@@ -27,23 +27,6 @@ class SignUpResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SignUpResponse) -> dict:
-    out: dict = {}
-    out["UserConfirmed"] = value.get("user_confirmed", False)
-    if "code_delivery_details" in value:
-        import capo_cognito_identity_provider.types.code_delivery_details_type
-
-        out["CodeDeliveryDetails"] = (
-            capo_cognito_identity_provider.types.code_delivery_details_type.serialize_aws_json_1_1(
-                value["code_delivery_details"]
-            )
-        )
-    out["UserSub"] = value["user_sub"]
-    if "session" in value:
-        out["Session"] = value["session"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SignUpResponse:
     out: SignUpResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserConfirmed") is not None:

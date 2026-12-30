@@ -27,16 +27,3 @@ def serialize_aws_json_1_0(value: ListQueuesRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListQueuesRequest:
-    out: ListQueuesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterIdentifier") is not None:
-        out["cluster_identifier"] = data["clusterIdentifier"]
-    else:
-        out["cluster_identifier"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

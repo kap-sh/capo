@@ -46,42 +46,6 @@ class NotificationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationOutput) -> dict:
-    out: dict = {}
-    out["identifier"] = value["identifier"]
-    out["domainIdentifier"] = value["domain_identifier"]
-    import capo_datazone.types.notification_type
-
-    out["type"] = capo_datazone.types.notification_type.serialize_json(value["type"])
-    import capo_datazone.types.topic
-
-    out["topic"] = capo_datazone.types.topic.serialize_json(value["topic"])
-    out["title"] = value["title"]
-    out["message"] = value["message"]
-    if "status" in value:
-        import capo_datazone.types.task_status
-
-        out["status"] = capo_datazone.types.task_status.serialize_json(value["status"])
-    out["actionLink"] = value["action_link"]
-    import capo_datazone.types._prelude.timestamp
-
-    out["creationTimestamp"] = capo_datazone.types._prelude.timestamp.serialize_json(
-        value["creation_timestamp"]
-    )
-    import capo_datazone.types._prelude.timestamp
-
-    out["lastUpdatedTimestamp"] = capo_datazone.types._prelude.timestamp.serialize_json(
-        value["last_updated_timestamp"]
-    )
-    if "metadata" in value:
-        import capo_datazone.types.metadata_map
-
-        out["metadata"] = capo_datazone.types.metadata_map.serialize_json(
-            value["metadata"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NotificationOutput:
     out: NotificationOutput = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:

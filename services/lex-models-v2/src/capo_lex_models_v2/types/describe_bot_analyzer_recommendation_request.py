@@ -30,20 +30,3 @@ def serialize_json(value: DescribeBotAnalyzerRecommendationRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeBotAnalyzerRecommendationRequest:
-    out: DescribeBotAnalyzerRecommendationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("botId") is not None:
-        out["bot_id"] = data["botId"]
-    else:
-        out["bot_id"] = ""
-    if data.get("botAnalyzerRequestId") is not None:
-        out["bot_analyzer_request_id"] = data["botAnalyzerRequestId"]
-    else:
-        out["bot_analyzer_request_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

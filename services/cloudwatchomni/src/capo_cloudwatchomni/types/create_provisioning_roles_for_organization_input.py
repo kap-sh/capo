@@ -53,34 +53,3 @@ def serialize_cbor(value: CreateProvisioningRolesForOrganizationInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_cbor(data: dict) -> CreateProvisioningRolesForOrganizationInput:
-    out: CreateProvisioningRolesForOrganizationInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("targetAccountId") is not None:
-        out["target_account_id"] = data["targetAccountId"]
-    else:
-        out["target_account_id"] = ""
-    if data.get("spaceDataAccessRoleConfiguration") is not None:
-        import capo_cloudwatchomni.types.space_data_access_role_configuration
-
-        out["space_data_access_role_configuration"] = (
-            capo_cloudwatchomni.types.space_data_access_role_configuration.deserialize_cbor(
-                data["spaceDataAccessRoleConfiguration"]
-            )
-        )
-    if data.get("agentCoreEvaluationRoleConfiguration") is not None:
-        import capo_cloudwatchomni.types.agent_core_evaluation_role_configuration
-
-        out["agent_core_evaluation_role_configuration"] = (
-            capo_cloudwatchomni.types.agent_core_evaluation_role_configuration.deserialize_cbor(
-                data["agentCoreEvaluationRoleConfiguration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

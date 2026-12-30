@@ -55,34 +55,3 @@ def serialize_json(value: UpdateConfigurationSetRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateConfigurationSetRequest:
-    out: UpdateConfigurationSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    if data.get("MessageSecurityOptions") is not None:
-        import capo_sesv2.types.message_security_options
-
-        out["message_security_options"] = (
-            capo_sesv2.types.message_security_options.deserialize_json(
-                data["MessageSecurityOptions"]
-            )
-        )
-    if data.get("TrackingOptions") is not None:
-        import capo_sesv2.types.tracking_options
-
-        out["tracking_options"] = capo_sesv2.types.tracking_options.deserialize_json(
-            data["TrackingOptions"]
-        )
-    if data.get("ContactListOptions") is not None:
-        import capo_sesv2.types.contact_list_options
-
-        out["contact_list_options"] = (
-            capo_sesv2.types.contact_list_options.deserialize_json(
-                data["ContactListOptions"]
-            )
-        )
-    return out

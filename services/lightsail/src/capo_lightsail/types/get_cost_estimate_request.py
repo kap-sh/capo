@@ -33,32 +33,3 @@ def serialize_aws_json_1_1(value: GetCostEstimateRequest) -> dict:
         value["end_time"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCostEstimateRequest:
-    out: GetCostEstimateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceName") is not None:
-        out["resource_name"] = data["resourceName"]
-    else:
-        out["resource_name"] = ""
-    if data.get("startTime") is not None:
-        import capo_lightsail.types.iso_date
-
-        out["start_time"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
-            data["startTime"]
-        )
-    else:
-        import datetime
-
-        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("endTime") is not None:
-        import capo_lightsail.types.iso_date
-
-        out["end_time"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
-            data["endTime"]
-        )
-    else:
-        import datetime
-
-        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    return out

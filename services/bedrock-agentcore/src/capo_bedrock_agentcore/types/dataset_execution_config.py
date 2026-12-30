@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agentcore.types.agent_invocation_config
     import capo_bedrock_agentcore.types.dataset_source
@@ -35,27 +33,4 @@ def serialize_json(value: DatasetExecutionConfig) -> dict:
             value["agent_invocation"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> DatasetExecutionConfig:
-    out: DatasetExecutionConfig = {}  # type: ignore[typeddict-item]
-    if data.get("dataset") is not None:
-        import capo_bedrock_agentcore.types.dataset_source
-
-        out["dataset"] = capo_bedrock_agentcore.types.dataset_source.deserialize_json(
-            data["dataset"]
-        )
-    else:
-        raise DeserializationError("DatasetExecutionConfig.dataset required")
-    if data.get("agentInvocation") is not None:
-        import capo_bedrock_agentcore.types.agent_invocation_config
-
-        out["agent_invocation"] = (
-            capo_bedrock_agentcore.types.agent_invocation_config.deserialize_json(
-                data["agentInvocation"]
-            )
-        )
-    else:
-        out["agent_invocation"] = {"$unknown": {"name": ""}}
     return out

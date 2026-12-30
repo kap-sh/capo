@@ -15,16 +15,6 @@ class GetAssociationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssociationOutput) -> dict:
-    out: dict = {}
-    import capo_devops_agent.types.association
-
-    out["association"] = capo_devops_agent.types.association.serialize_json(
-        value["association"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAssociationOutput:
     out: GetAssociationOutput = {}  # type: ignore[typeddict-item]
     if data.get("association") is not None:

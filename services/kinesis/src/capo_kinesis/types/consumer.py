@@ -23,25 +23,6 @@ class Consumer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Consumer) -> dict:
-    out: dict = {}
-    out["ConsumerName"] = value["consumer_name"]
-    out["ConsumerARN"] = value["consumer_arn"]
-    import capo_kinesis.types.consumer_status
-
-    out["ConsumerStatus"] = capo_kinesis.types.consumer_status.serialize_aws_json_1_1(
-        value["consumer_status"]
-    )
-    import capo_kinesis.types.timestamp
-
-    out["ConsumerCreationTimestamp"] = (
-        capo_kinesis.types.timestamp.serialize_aws_json_1_1(
-            value["consumer_creation_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Consumer:
     out: Consumer = {}  # type: ignore[typeddict-item]
     if data.get("ConsumerName") is not None:

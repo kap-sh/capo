@@ -33,38 +33,6 @@ class Plan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Plan) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    out["planId"] = value["plan_id"]
-    import capo_appmonetization.types.plan_definition
-
-    out["definition"] = capo_appmonetization.types.plan_definition.serialize_json(
-        value["definition"]
-    )
-    if "stage" in value:
-        import capo_appmonetization.types.plan_stage
-
-        out["stage"] = capo_appmonetization.types.plan_stage.serialize_json(
-            value["stage"]
-        )
-    if "created_at" in value:
-        import capo_appmonetization.types.timestamp
-
-        out["createdAt"] = capo_appmonetization.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_appmonetization.types.timestamp
-
-        out["updatedAt"] = capo_appmonetization.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Plan:
     out: Plan = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

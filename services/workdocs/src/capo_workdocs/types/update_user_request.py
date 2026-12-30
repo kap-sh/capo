@@ -78,43 +78,6 @@ def serialize_json(value: UpdateUserRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateUserRequest:
-    out: UpdateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    if data.get("GivenName") is not None:
-        out["given_name"] = data["GivenName"]
-    if data.get("Surname") is not None:
-        out["surname"] = data["Surname"]
-    if data.get("Type") is not None:
-        import capo_workdocs.types.user_type
-
-        out["type"] = capo_workdocs.types.user_type.deserialize_json(data["Type"])
-    if data.get("StorageRule") is not None:
-        import capo_workdocs.types.storage_rule_type
-
-        out["storage_rule"] = capo_workdocs.types.storage_rule_type.deserialize_json(
-            data["StorageRule"]
-        )
-    if data.get("TimeZoneId") is not None:
-        out["time_zone_id"] = data["TimeZoneId"]
-    if data.get("Locale") is not None:
-        import capo_workdocs.types.locale_type
-
-        out["locale"] = capo_workdocs.types.locale_type.deserialize_json(data["Locale"])
-    if data.get("GrantPoweruserPrivileges") is not None:
-        import capo_workdocs.types.boolean_enum_type
-
-        out["grant_poweruser_privileges"] = (
-            capo_workdocs.types.boolean_enum_type.deserialize_json(
-                data["GrantPoweruserPrivileges"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

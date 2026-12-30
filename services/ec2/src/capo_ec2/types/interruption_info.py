@@ -19,25 +19,6 @@ class InterruptionInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InterruptionInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "source_capacity_reservation_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SourceCapacityReservationId",
-                str(value["source_capacity_reservation_id"]),
-            )
-        )
-    if "interruption_type" in value:
-        import capo_ec2.types.interruption_type
-
-        capo_ec2.types.interruption_type.serialize_ec2_query(
-            value["interruption_type"], pairs, f"{key_prefix}InterruptionType"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> InterruptionInfo:
     out: InterruptionInfo = {}  # type: ignore[typeddict-item]
     child_source_capacity_reservation_id = el.find("sourceCapacityReservationId")

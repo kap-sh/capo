@@ -26,12 +26,3 @@ def serialize_aws_json_1_1(value: DescribeLunaClientRequest) -> dict:
     if "certificate_fingerprint" in value:
         out["CertificateFingerprint"] = value["certificate_fingerprint"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeLunaClientRequest:
-    out: DescribeLunaClientRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientArn") is not None:
-        out["client_arn"] = data["ClientArn"]
-    if data.get("CertificateFingerprint") is not None:
-        out["certificate_fingerprint"] = data["CertificateFingerprint"]
-    return out

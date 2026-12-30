@@ -18,25 +18,6 @@ class MediaAnalysisResults(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MediaAnalysisResults) -> dict:
-    out: dict = {}
-    if "s3_object" in value:
-        import capo_rekognition.types.s3_object
-
-        out["S3Object"] = capo_rekognition.types.s3_object.serialize_aws_json_1_1(
-            value["s3_object"]
-        )
-    if "model_versions" in value:
-        import capo_rekognition.types.media_analysis_model_versions
-
-        out["ModelVersions"] = (
-            capo_rekognition.types.media_analysis_model_versions.serialize_aws_json_1_1(
-                value["model_versions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisResults:
     out: MediaAnalysisResults = {}  # type: ignore[typeddict-item]
     if data.get("S3Object") is not None:

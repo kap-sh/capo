@@ -17,19 +17,6 @@ class ApacheKafkaClusterDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApacheKafkaClusterDescription) -> dict:
-    out: dict = {}
-    if "bootstrap_servers" in value:
-        out["bootstrapServers"] = value["bootstrap_servers"]
-    if "vpc" in value:
-        import capo_kafkaconnect.types.vpc_description
-
-        out["vpc"] = capo_kafkaconnect.types.vpc_description.serialize_json(
-            value["vpc"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ApacheKafkaClusterDescription:
     out: ApacheKafkaClusterDescription = {}  # type: ignore[typeddict-item]
     if data.get("bootstrapServers") is not None:

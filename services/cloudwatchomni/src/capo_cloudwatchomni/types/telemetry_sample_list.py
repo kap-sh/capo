@@ -11,15 +11,6 @@ TelemetrySampleList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TelemetrySampleList) -> list:
-    import capo_cloudwatchomni.types.telemetry_sample
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatchomni.types.telemetry_sample.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> TelemetrySampleList:
     import capo_cloudwatchomni.types.telemetry_sample
 

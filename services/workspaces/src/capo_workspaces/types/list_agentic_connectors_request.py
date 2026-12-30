@@ -39,23 +39,6 @@ def serialize_aws_json_1_1(value: ListAgenticConnectorsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListAgenticConnectorsRequest:
-    out: ListAgenticConnectorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ActivationStatus") is not None:
-        import capo_workspaces.types.agentic_connector_activation_status
-
-        out["activation_status"] = (
-            capo_workspaces.types.agentic_connector_activation_status.deserialize_aws_json_1_1(
-                data["ActivationStatus"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListAgenticConnectorsRequest) -> dict:
     out: dict = {}
@@ -71,21 +54,4 @@ def serialize_cbor(value: ListAgenticConnectorsRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListAgenticConnectorsRequest:
-    out: ListAgenticConnectorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ActivationStatus") is not None:
-        import capo_workspaces.types.agentic_connector_activation_status
-
-        out["activation_status"] = (
-            capo_workspaces.types.agentic_connector_activation_status.deserialize_cbor(
-                data["ActivationStatus"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

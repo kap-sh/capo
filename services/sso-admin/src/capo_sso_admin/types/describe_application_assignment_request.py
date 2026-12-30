@@ -30,30 +30,3 @@ def serialize_aws_json_1_1(value: DescribeApplicationAssignmentRequest) -> dict:
         value["principal_type"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationAssignmentRequest:
-    out: DescribeApplicationAssignmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationArn") is not None:
-        out["application_arn"] = data["ApplicationArn"]
-    else:
-        out["application_arn"] = ""
-    if data.get("PrincipalId") is not None:
-        out["principal_id"] = data["PrincipalId"]
-    else:
-        out["principal_id"] = ""
-    if data.get("PrincipalType") is not None:
-        import capo_sso_admin.types.principal_type
-
-        out["principal_type"] = (
-            capo_sso_admin.types.principal_type.deserialize_aws_json_1_1(
-                data["PrincipalType"]
-            )
-        )
-    else:
-        import typing
-
-        out["principal_type"] = typing.cast(
-            "capo_sso_admin.types.principal_type.PrincipalType", ""
-        )
-    return out

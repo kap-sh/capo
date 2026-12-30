@@ -22,16 +22,3 @@ def serialize_json(value: BatchGetCodeSnippetRequest) -> dict:
         value["finding_arns"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetCodeSnippetRequest:
-    out: BatchGetCodeSnippetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("findingArns") is not None:
-        import capo_inspector2.types.finding_arns
-
-        out["finding_arns"] = capo_inspector2.types.finding_arns.deserialize_json(
-            data["findingArns"]
-        )
-    else:
-        out["finding_arns"] = []
-    return out

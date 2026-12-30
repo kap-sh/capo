@@ -31,25 +31,6 @@ class EC2InstanceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EC2InstanceDetails) -> dict:
-    out: dict = {}
-    if "family" in value:
-        out["Family"] = value["family"]
-    if "instance_type" in value:
-        out["InstanceType"] = value["instance_type"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "platform" in value:
-        out["Platform"] = value["platform"]
-    if "tenancy" in value:
-        out["Tenancy"] = value["tenancy"]
-    out["CurrentGeneration"] = value.get("current_generation", False)
-    out["SizeFlexEligible"] = value.get("size_flex_eligible", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EC2InstanceDetails:
     out: EC2InstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("Family") is not None:

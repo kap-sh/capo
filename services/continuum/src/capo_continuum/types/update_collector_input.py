@@ -37,25 +37,6 @@ def serialize_json(value: UpdateCollectorInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateCollectorInput:
-    out: UpdateCollectorInput = {}  # type: ignore[typeddict-item]
-    if data.get("collectorId") is not None:
-        out["collector_id"] = data["collectorId"]
-    else:
-        out["collector_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("k8ClusterRole") is not None:
-        import capo_continuum.types.kubernetes_cluster_role_update
-
-        out["kubernetes_cluster_role"] = (
-            capo_continuum.types.kubernetes_cluster_role_update.deserialize_json(
-                data["k8ClusterRole"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateCollectorInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kubernetes_cluster_role" in value:

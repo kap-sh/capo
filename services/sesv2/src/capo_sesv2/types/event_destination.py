@@ -43,56 +43,6 @@ class EventDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventDestination) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Enabled"] = value.get("enabled", False)
-    import capo_sesv2.types.event_types
-
-    out["MatchingEventTypes"] = capo_sesv2.types.event_types.serialize_json(
-        value["matching_event_types"]
-    )
-    if "kinesis_firehose_destination" in value:
-        import capo_sesv2.types.kinesis_firehose_destination
-
-        out["KinesisFirehoseDestination"] = (
-            capo_sesv2.types.kinesis_firehose_destination.serialize_json(
-                value["kinesis_firehose_destination"]
-            )
-        )
-    if "cloud_watch_destination" in value:
-        import capo_sesv2.types.cloud_watch_destination
-
-        out["CloudWatchDestination"] = (
-            capo_sesv2.types.cloud_watch_destination.serialize_json(
-                value["cloud_watch_destination"]
-            )
-        )
-    if "sns_destination" in value:
-        import capo_sesv2.types.sns_destination
-
-        out["SnsDestination"] = capo_sesv2.types.sns_destination.serialize_json(
-            value["sns_destination"]
-        )
-    if "event_bridge_destination" in value:
-        import capo_sesv2.types.event_bridge_destination
-
-        out["EventBridgeDestination"] = (
-            capo_sesv2.types.event_bridge_destination.serialize_json(
-                value["event_bridge_destination"]
-            )
-        )
-    if "pinpoint_destination" in value:
-        import capo_sesv2.types.pinpoint_destination
-
-        out["PinpointDestination"] = (
-            capo_sesv2.types.pinpoint_destination.serialize_json(
-                value["pinpoint_destination"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EventDestination:
     out: EventDestination = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_finspace.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_finspace.types.client_token_string
     import capo_finspace.types.code_configuration
@@ -64,49 +62,6 @@ def serialize_json(value: UpdateKxClusterCodeConfigurationRequest) -> dict:
         out["deploymentConfiguration"] = (
             capo_finspace.types.kx_cluster_code_deployment_configuration.serialize_json(
                 value["deployment_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateKxClusterCodeConfigurationRequest:
-    out: UpdateKxClusterCodeConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("code") is not None:
-        import capo_finspace.types.code_configuration
-
-        out["code"] = capo_finspace.types.code_configuration.deserialize_json(
-            data["code"]
-        )
-    else:
-        raise DeserializationError(
-            "UpdateKxClusterCodeConfigurationRequest.code required"
-        )
-    if data.get("initializationScript") is not None:
-        out["initialization_script"] = data["initializationScript"]
-    if data.get("commandLineArguments") is not None:
-        import capo_finspace.types.kx_command_line_arguments
-
-        out["command_line_arguments"] = (
-            capo_finspace.types.kx_command_line_arguments.deserialize_json(
-                data["commandLineArguments"]
-            )
-        )
-    if data.get("deploymentConfiguration") is not None:
-        import capo_finspace.types.kx_cluster_code_deployment_configuration
-
-        out["deployment_configuration"] = (
-            capo_finspace.types.kx_cluster_code_deployment_configuration.deserialize_json(
-                data["deploymentConfiguration"]
             )
         )
     return out

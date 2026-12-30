@@ -17,21 +17,6 @@ class ApprovalRuleOverriddenEventMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApprovalRuleOverriddenEventMetadata) -> dict:
-    out: dict = {}
-    if "revision_id" in value:
-        out["revisionId"] = value["revision_id"]
-    if "override_status" in value:
-        import capo_codecommit.types.override_status
-
-        out["overrideStatus"] = (
-            capo_codecommit.types.override_status.serialize_aws_json_1_1(
-                value["override_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ApprovalRuleOverriddenEventMetadata:
     out: ApprovalRuleOverriddenEventMetadata = {}  # type: ignore[typeddict-item]
     if data.get("revisionId") is not None:

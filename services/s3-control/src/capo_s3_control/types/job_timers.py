@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.job_time_in_state_seconds
@@ -18,14 +18,6 @@ class JobTimers(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: JobTimers, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "elapsed_time_in_active_seconds" in value:
-        SubElement(el, "ElapsedTimeInActiveSeconds").text = str(
-            value["elapsed_time_in_active_seconds"]
-        )
-
-
 def deserialize_xml(el: Element) -> JobTimers:
     out: JobTimers = {}  # type: ignore[typeddict-item]
     child_elapsed_time_in_active_seconds = el.find("ElapsedTimeInActiveSeconds")

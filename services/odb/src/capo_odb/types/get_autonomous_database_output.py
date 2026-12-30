@@ -16,18 +16,6 @@ class GetAutonomousDatabaseOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAutonomousDatabaseOutput) -> dict:
-    out: dict = {}
-    import capo_odb.types.autonomous_database
-
-    out["autonomousDatabase"] = (
-        capo_odb.types.autonomous_database.serialize_aws_json_1_0(
-            value["autonomous_database"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetAutonomousDatabaseOutput:
     out: GetAutonomousDatabaseOutput = {}  # type: ignore[typeddict-item]
     if data.get("autonomousDatabase") is not None:

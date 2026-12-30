@@ -20,8 +20,3 @@ def serialize_xml(
     value: DeleteAccessGrantsInstanceRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> DeleteAccessGrantsInstanceRequest:
-    out: DeleteAccessGrantsInstanceRequest = {}  # type: ignore[typeddict-item]
-    return out

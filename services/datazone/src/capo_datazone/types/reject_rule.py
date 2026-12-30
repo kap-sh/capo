@@ -35,16 +35,3 @@ def serialize_json(value: RejectRule) -> dict:
             else value["threshold"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RejectRule:
-    out: RejectRule = {}  # type: ignore[typeddict-item]
-    if data.get("rule") is not None:
-        import capo_datazone.types.reject_rule_behavior
-
-        out["rule"] = capo_datazone.types.reject_rule_behavior.deserialize_json(
-            data["rule"]
-        )
-    if data.get("threshold") is not None:
-        out["threshold"] = float(data["threshold"])
-    return out

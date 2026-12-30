@@ -43,49 +43,6 @@ class CreateWorkspaceImageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWorkspaceImageResult) -> dict:
-    out: dict = {}
-    if "image_id" in value:
-        out["ImageId"] = value["image_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "operating_system" in value:
-        import capo_workspaces.types.operating_system
-
-        out["OperatingSystem"] = (
-            capo_workspaces.types.operating_system.serialize_aws_json_1_1(
-                value["operating_system"]
-            )
-        )
-    if "state" in value:
-        import capo_workspaces.types.workspace_image_state
-
-        out["State"] = (
-            capo_workspaces.types.workspace_image_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "required_tenancy" in value:
-        import capo_workspaces.types.workspace_image_required_tenancy
-
-        out["RequiredTenancy"] = (
-            capo_workspaces.types.workspace_image_required_tenancy.serialize_aws_json_1_1(
-                value["required_tenancy"]
-            )
-        )
-    if "created" in value:
-        import capo_workspaces.types.timestamp
-
-        out["Created"] = capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-            value["created"]
-        )
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateWorkspaceImageResult:
     out: CreateWorkspaceImageResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:
@@ -130,45 +87,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateWorkspaceImageResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateWorkspaceImageResult) -> dict:
-    out: dict = {}
-    if "image_id" in value:
-        out["ImageId"] = value["image_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "operating_system" in value:
-        import capo_workspaces.types.operating_system
-
-        out["OperatingSystem"] = capo_workspaces.types.operating_system.serialize_cbor(
-            value["operating_system"]
-        )
-    if "state" in value:
-        import capo_workspaces.types.workspace_image_state
-
-        out["State"] = capo_workspaces.types.workspace_image_state.serialize_cbor(
-            value["state"]
-        )
-    if "required_tenancy" in value:
-        import capo_workspaces.types.workspace_image_required_tenancy
-
-        out["RequiredTenancy"] = (
-            capo_workspaces.types.workspace_image_required_tenancy.serialize_cbor(
-                value["required_tenancy"]
-            )
-        )
-    if "created" in value:
-        import capo_workspaces.types.timestamp
-
-        out["Created"] = capo_workspaces.types.timestamp.serialize_cbor(
-            value["created"]
-        )
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateWorkspaceImageResult:
     out: CreateWorkspaceImageResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:

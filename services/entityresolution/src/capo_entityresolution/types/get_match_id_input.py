@@ -31,27 +31,6 @@ def serialize_json(value: GetMatchIdInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetMatchIdInput:
-    out: GetMatchIdInput = {}  # type: ignore[typeddict-item]
-    if data.get("workflowName") is not None:
-        out["workflow_name"] = data["workflowName"]
-    else:
-        out["workflow_name"] = ""
-    if data.get("record") is not None:
-        import capo_entityresolution.types.record_attribute_map
-
-        out["record"] = (
-            capo_entityresolution.types.record_attribute_map.deserialize_json(
-                data["record"]
-            )
-        )
-    else:
-        out["record"] = {}
-    if data.get("applyNormalization") is not None:
-        out["apply_normalization"] = data["applyNormalization"]
-    return out
-
-
 def redact_sensitive(value: GetMatchIdInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "record" in value:

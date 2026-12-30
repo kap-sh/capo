@@ -17,14 +17,3 @@ class DeleteDomainNameAccessAssociationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteDomainNameAccessAssociationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDomainNameAccessAssociationRequest:
-    out: DeleteDomainNameAccessAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainNameAccessAssociationArn") is not None:
-        out["domain_name_access_association_arn"] = data[
-            "domainNameAccessAssociationArn"
-        ]
-    else:
-        out["domain_name_access_association_arn"] = ""
-    return out

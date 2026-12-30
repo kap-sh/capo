@@ -18,21 +18,6 @@ class GrantFlowEntitlementsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrantFlowEntitlementsResponse) -> dict:
-    out: dict = {}
-    if "entitlements" in value:
-        import capo_mediaconnect.types.__list_of_entitlement
-
-        out["entitlements"] = (
-            capo_mediaconnect.types.__list_of_entitlement.serialize_json(
-                value["entitlements"]
-            )
-        )
-    if "flow_arn" in value:
-        out["flowArn"] = value["flow_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GrantFlowEntitlementsResponse:
     out: GrantFlowEntitlementsResponse = {}  # type: ignore[typeddict-item]
     if data.get("entitlements") is not None:

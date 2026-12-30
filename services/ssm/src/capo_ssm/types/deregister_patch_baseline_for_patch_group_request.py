@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeregisterPatchBaselineForPatchGroupRequest) -
     out["BaselineId"] = value["baseline_id"]
     out["PatchGroup"] = value["patch_group"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeregisterPatchBaselineForPatchGroupRequest:
-    out: DeregisterPatchBaselineForPatchGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BaselineId") is not None:
-        out["baseline_id"] = data["BaselineId"]
-    else:
-        out["baseline_id"] = ""
-    if data.get("PatchGroup") is not None:
-        out["patch_group"] = data["PatchGroup"]
-    else:
-        out["patch_group"] = ""
-    return out

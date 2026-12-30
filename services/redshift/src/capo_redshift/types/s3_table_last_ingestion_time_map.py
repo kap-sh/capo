@@ -13,16 +13,6 @@ S3TableLastIngestionTimeMap: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    input_to_serialize: S3TableLastIngestionTimeMap,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    for n, (key, value) in enumerate(input_to_serialize.items(), 1):
-        pairs.append((f"{prefix}.entry.{n}.key", str(key)))
-        pairs.append((f"{prefix}.entry.{n}.value", str(value)))
-
-
 def deserialize_query(el: Element) -> S3TableLastIngestionTimeMap:
     out: S3TableLastIngestionTimeMap = {}
     for entry in el.findall("entry"):
@@ -34,16 +24,6 @@ def deserialize_query(el: Element) -> S3TableLastIngestionTimeMap:
         value = str(value_element.text or "")
         out[key] = value
     return out
-
-
-def serialize_query_flat(
-    input_to_serialize: S3TableLastIngestionTimeMap,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    for n, (key, value) in enumerate(input_to_serialize.items(), 1):
-        pairs.append((f"{prefix}.{n}.key", str(key)))
-        pairs.append((f"{prefix}.{n}.value", str(value)))
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> S3TableLastIngestionTimeMap:

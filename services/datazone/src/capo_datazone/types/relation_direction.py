@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datazone#RelationDirection``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RelationDirection: TypeAlias = Literal[
     "IN",
@@ -11,7 +11,3 @@ RelationDirection: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: RelationDirection) -> str:
     return value
-
-
-def deserialize_json(data: str) -> RelationDirection:
-    return cast(RelationDirection, data)

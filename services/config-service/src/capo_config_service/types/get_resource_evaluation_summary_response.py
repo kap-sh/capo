@@ -42,61 +42,6 @@ class GetResourceEvaluationSummaryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResourceEvaluationSummaryResponse) -> dict:
-    out: dict = {}
-    if "resource_evaluation_id" in value:
-        out["ResourceEvaluationId"] = value["resource_evaluation_id"]
-    if "evaluation_mode" in value:
-        import capo_config_service.types.evaluation_mode
-
-        out["EvaluationMode"] = (
-            capo_config_service.types.evaluation_mode.serialize_aws_json_1_1(
-                value["evaluation_mode"]
-            )
-        )
-    if "evaluation_status" in value:
-        import capo_config_service.types.evaluation_status
-
-        out["EvaluationStatus"] = (
-            capo_config_service.types.evaluation_status.serialize_aws_json_1_1(
-                value["evaluation_status"]
-            )
-        )
-    if "evaluation_start_timestamp" in value:
-        import capo_config_service.types.date
-
-        out["EvaluationStartTimestamp"] = (
-            capo_config_service.types.date.serialize_aws_json_1_1(
-                value["evaluation_start_timestamp"]
-            )
-        )
-    if "compliance" in value:
-        import capo_config_service.types.compliance_type
-
-        out["Compliance"] = (
-            capo_config_service.types.compliance_type.serialize_aws_json_1_1(
-                value["compliance"]
-            )
-        )
-    if "evaluation_context" in value:
-        import capo_config_service.types.evaluation_context
-
-        out["EvaluationContext"] = (
-            capo_config_service.types.evaluation_context.serialize_aws_json_1_1(
-                value["evaluation_context"]
-            )
-        )
-    if "resource_details" in value:
-        import capo_config_service.types.resource_details
-
-        out["ResourceDetails"] = (
-            capo_config_service.types.resource_details.serialize_aws_json_1_1(
-                value["resource_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetResourceEvaluationSummaryResponse:
     out: GetResourceEvaluationSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceEvaluationId") is not None:

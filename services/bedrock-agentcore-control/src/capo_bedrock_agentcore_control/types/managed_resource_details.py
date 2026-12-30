@@ -24,17 +24,6 @@ class ManagedResourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedResourceDetails) -> dict:
-    out: dict = {}
-    if "domain" in value:
-        out["domain"] = value["domain"]
-    if "resource_gateway_arn" in value:
-        out["resourceGatewayArn"] = value["resource_gateway_arn"]
-    if "resource_association_arn" in value:
-        out["resourceAssociationArn"] = value["resource_association_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedResourceDetails:
     out: ManagedResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("domain") is not None:

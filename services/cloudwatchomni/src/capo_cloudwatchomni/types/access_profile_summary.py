@@ -26,24 +26,6 @@ class AccessProfileSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessProfileSummary) -> dict:
-    out: dict = {}
-    out["profileId"] = value["profile_id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "profile_type" in value:
-        import capo_cloudwatchomni.types.access_profile_type
-
-        out["profileType"] = (
-            capo_cloudwatchomni.types.access_profile_type.serialize_cbor(
-                value["profile_type"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AccessProfileSummary:
     out: AccessProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:

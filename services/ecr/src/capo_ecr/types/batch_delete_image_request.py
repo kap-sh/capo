@@ -31,24 +31,3 @@ def serialize_aws_json_1_1(value: BatchDeleteImageRequest) -> dict:
         value["image_ids"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteImageRequest:
-    out: BatchDeleteImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("imageIds") is not None:
-        import capo_ecr.types.image_identifier_list
-
-        out["image_ids"] = (
-            capo_ecr.types.image_identifier_list.deserialize_aws_json_1_1(
-                data["imageIds"]
-            )
-        )
-    else:
-        out["image_ids"] = []
-    return out

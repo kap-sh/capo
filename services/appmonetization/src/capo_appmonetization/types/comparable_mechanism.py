@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.appmonetization#ComparableMechanism``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """How a comparable app charges."""
 ComparableMechanism: TypeAlias = Literal[
@@ -15,7 +15,3 @@ ComparableMechanism: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ComparableMechanism) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ComparableMechanism:
-    return cast(ComparableMechanism, data)

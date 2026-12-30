@@ -29,29 +29,6 @@ class ConfigurationBundleVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationBundleVersionSummary) -> dict:
-    out: dict = {}
-    out["bundleArn"] = value["bundle_arn"]
-    out["bundleId"] = value["bundle_id"]
-    out["versionId"] = value["version_id"]
-    if "lineage_metadata" in value:
-        import capo_bedrock_agentcore_control.types.version_lineage_metadata
-
-        out["lineageMetadata"] = (
-            capo_bedrock_agentcore_control.types.version_lineage_metadata.serialize_json(
-                value["lineage_metadata"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["versionCreatedAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["version_created_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationBundleVersionSummary:
     out: ConfigurationBundleVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("bundleArn") is not None:

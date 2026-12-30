@@ -45,31 +45,6 @@ def serialize_json(value: StartAgentRecommendationGenerationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartAgentRecommendationGenerationRequest:
-    out: StartAgentRecommendationGenerationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileArn") is not None:
-        out["profile_arn"] = data["profileArn"]
-    else:
-        out["profile_arn"] = ""
-    if data.get("types") is not None:
-        import capo_wellarchitected.types.recommendation_types
-
-        out["types"] = capo_wellarchitected.types.recommendation_types.deserialize_json(
-            data["types"]
-        )
-    else:
-        out["types"] = []
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("additionalContext") is not None:
-        out["additional_context"] = data["additionalContext"]
-    if data.get("scope") is not None:
-        import capo_wellarchitected.types.scope
-
-        out["scope"] = capo_wellarchitected.types.scope.deserialize_json(data["scope"])
-    return out
-
-
 def redact_sensitive(
     value: StartAgentRecommendationGenerationRequest,
 ) -> dict[str, Any]:

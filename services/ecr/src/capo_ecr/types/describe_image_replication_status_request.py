@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ecr.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ecr.types.image_identifier
     import capo_ecr.types.registry_id
@@ -31,25 +29,4 @@ def serialize_aws_json_1_1(value: DescribeImageReplicationStatusRequest) -> dict
     )
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeImageReplicationStatusRequest:
-    out: DescribeImageReplicationStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("imageId") is not None:
-        import capo_ecr.types.image_identifier
-
-        out["image_id"] = capo_ecr.types.image_identifier.deserialize_aws_json_1_1(
-            data["imageId"]
-        )
-    else:
-        raise DeserializationError(
-            "DescribeImageReplicationStatusRequest.image_id required"
-        )
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
     return out

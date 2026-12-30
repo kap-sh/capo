@@ -113,59 +113,6 @@ def serialize_aws_json_1_1(value: GameServerContainerDefinitionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GameServerContainerDefinitionInput:
-    out: GameServerContainerDefinitionInput = {}  # type: ignore[typeddict-item]
-    if data.get("ContainerName") is not None:
-        out["container_name"] = data["ContainerName"]
-    if data.get("DependsOn") is not None:
-        import capo_gamelift.types.container_dependency_list
-
-        out["depends_on"] = (
-            capo_gamelift.types.container_dependency_list.deserialize_aws_json_1_1(
-                data["DependsOn"]
-            )
-        )
-    if data.get("MountPoints") is not None:
-        import capo_gamelift.types.container_mount_point_list
-
-        out["mount_points"] = (
-            capo_gamelift.types.container_mount_point_list.deserialize_aws_json_1_1(
-                data["MountPoints"]
-            )
-        )
-    if data.get("EnvironmentOverride") is not None:
-        import capo_gamelift.types.container_environment_list
-
-        out["environment_override"] = (
-            capo_gamelift.types.container_environment_list.deserialize_aws_json_1_1(
-                data["EnvironmentOverride"]
-            )
-        )
-    if data.get("ImageUri") is not None:
-        out["image_uri"] = data["ImageUri"]
-    if data.get("PortConfiguration") is not None:
-        import capo_gamelift.types.container_port_configuration
-
-        out["port_configuration"] = (
-            capo_gamelift.types.container_port_configuration.deserialize_aws_json_1_1(
-                data["PortConfiguration"]
-            )
-        )
-    if data.get("ServerSdkVersion") is not None:
-        out["server_sdk_version"] = data["ServerSdkVersion"]
-    if data.get("LinuxCapabilities") is not None:
-        import capo_gamelift.types.linux_capabilities
-
-        out["linux_capabilities"] = (
-            capo_gamelift.types.linux_capabilities.deserialize_aws_json_1_1(
-                data["LinuxCapabilities"]
-            )
-        )
-    if data.get("Vcpu") is not None:
-        out["vcpu"] = float(data["Vcpu"])
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GameServerContainerDefinitionInput) -> dict:
     out: dict = {}
@@ -215,59 +162,6 @@ def serialize_cbor(value: GameServerContainerDefinitionInput) -> dict:
         )
     if "vcpu" in value:
         out["Vcpu"] = value["vcpu"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GameServerContainerDefinitionInput:
-    out: GameServerContainerDefinitionInput = {}  # type: ignore[typeddict-item]
-    if data.get("ContainerName") is not None:
-        out["container_name"] = data["ContainerName"]
-    if data.get("DependsOn") is not None:
-        import capo_gamelift.types.container_dependency_list
-
-        out["depends_on"] = (
-            capo_gamelift.types.container_dependency_list.deserialize_cbor(
-                data["DependsOn"]
-            )
-        )
-    if data.get("MountPoints") is not None:
-        import capo_gamelift.types.container_mount_point_list
-
-        out["mount_points"] = (
-            capo_gamelift.types.container_mount_point_list.deserialize_cbor(
-                data["MountPoints"]
-            )
-        )
-    if data.get("EnvironmentOverride") is not None:
-        import capo_gamelift.types.container_environment_list
-
-        out["environment_override"] = (
-            capo_gamelift.types.container_environment_list.deserialize_cbor(
-                data["EnvironmentOverride"]
-            )
-        )
-    if data.get("ImageUri") is not None:
-        out["image_uri"] = data["ImageUri"]
-    if data.get("PortConfiguration") is not None:
-        import capo_gamelift.types.container_port_configuration
-
-        out["port_configuration"] = (
-            capo_gamelift.types.container_port_configuration.deserialize_cbor(
-                data["PortConfiguration"]
-            )
-        )
-    if data.get("ServerSdkVersion") is not None:
-        out["server_sdk_version"] = data["ServerSdkVersion"]
-    if data.get("LinuxCapabilities") is not None:
-        import capo_gamelift.types.linux_capabilities
-
-        out["linux_capabilities"] = (
-            capo_gamelift.types.linux_capabilities.deserialize_cbor(
-                data["LinuxCapabilities"]
-            )
-        )
-    if data.get("Vcpu") is not None:
-        out["vcpu"] = float(data["Vcpu"])
     return out
 
 

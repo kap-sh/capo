@@ -53,34 +53,3 @@ def serialize_json(value: UpdateProbeInput) -> dict:
     if "packet_size" in value:
         out["packetSize"] = value["packet_size"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateProbeInput:
-    out: UpdateProbeInput = {}  # type: ignore[typeddict-item]
-    if data.get("monitorName") is not None:
-        out["monitor_name"] = data["monitorName"]
-    else:
-        out["monitor_name"] = ""
-    if data.get("probeId") is not None:
-        out["probe_id"] = data["probeId"]
-    else:
-        out["probe_id"] = ""
-    if data.get("state") is not None:
-        import capo_networkmonitor.types.probe_state
-
-        out["state"] = capo_networkmonitor.types.probe_state.deserialize_json(
-            data["state"]
-        )
-    if data.get("destination") is not None:
-        out["destination"] = data["destination"]
-    if data.get("destinationPort") is not None:
-        out["destination_port"] = data["destinationPort"]
-    if data.get("protocol") is not None:
-        import capo_networkmonitor.types.protocol
-
-        out["protocol"] = capo_networkmonitor.types.protocol.deserialize_json(
-            data["protocol"]
-        )
-    if data.get("packetSize") is not None:
-        out["packet_size"] = data["packetSize"]
-    return out

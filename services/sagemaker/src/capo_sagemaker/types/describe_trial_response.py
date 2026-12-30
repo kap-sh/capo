@@ -44,59 +44,6 @@ class DescribeTrialResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTrialResponse) -> dict:
-    out: dict = {}
-    if "trial_name" in value:
-        out["TrialName"] = value["trial_name"]
-    if "trial_arn" in value:
-        out["TrialArn"] = value["trial_arn"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "experiment_name" in value:
-        out["ExperimentName"] = value["experiment_name"]
-    if "source" in value:
-        import capo_sagemaker.types.trial_source
-
-        out["Source"] = capo_sagemaker.types.trial_source.serialize_aws_json_1_1(
-            value["source"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "created_by" in value:
-        import capo_sagemaker.types.user_context
-
-        out["CreatedBy"] = capo_sagemaker.types.user_context.serialize_aws_json_1_1(
-            value["created_by"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "last_modified_by" in value:
-        import capo_sagemaker.types.user_context
-
-        out["LastModifiedBy"] = (
-            capo_sagemaker.types.user_context.serialize_aws_json_1_1(
-                value["last_modified_by"]
-            )
-        )
-    if "metadata_properties" in value:
-        import capo_sagemaker.types.metadata_properties
-
-        out["MetadataProperties"] = (
-            capo_sagemaker.types.metadata_properties.serialize_aws_json_1_1(
-                value["metadata_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeTrialResponse:
     out: DescribeTrialResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrialName") is not None:

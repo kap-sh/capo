@@ -19,20 +19,6 @@ class DescribeUsersResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeUsersResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "users" in value:
-        import capo_elasticache.types.user_list
-
-        capo_elasticache.types.user_list.serialize_query(
-            value["users"], pairs, f"{key_prefix}Users"
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> DescribeUsersResult:
     out: DescribeUsersResult = {}  # type: ignore[typeddict-item]
     child_users = el.find("Users")

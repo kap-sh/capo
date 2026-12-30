@@ -34,47 +34,6 @@ class CreateKxChangesetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKxChangesetResponse) -> dict:
-    out: dict = {}
-    if "changeset_id" in value:
-        out["changesetId"] = value["changeset_id"]
-    if "database_name" in value:
-        out["databaseName"] = value["database_name"]
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    if "change_requests" in value:
-        import capo_finspace.types.change_requests
-
-        out["changeRequests"] = capo_finspace.types.change_requests.serialize_json(
-            value["change_requests"]
-        )
-    if "created_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["createdTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "last_modified_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["lastModifiedTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["last_modified_timestamp"]
-        )
-    if "status" in value:
-        import capo_finspace.types.changeset_status
-
-        out["status"] = capo_finspace.types.changeset_status.serialize_json(
-            value["status"]
-        )
-    if "error_info" in value:
-        import capo_finspace.types.error_info
-
-        out["errorInfo"] = capo_finspace.types.error_info.serialize_json(
-            value["error_info"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateKxChangesetResponse:
     out: CreateKxChangesetResponse = {}  # type: ignore[typeddict-item]
     if data.get("changesetId") is not None:

@@ -31,16 +31,3 @@ def serialize_json(value: S3PropertiesInput) -> dict:
             "register_s3_access_grant_location"
         ]
     return out
-
-
-def deserialize_json(data: dict) -> S3PropertiesInput:
-    out: S3PropertiesInput = {}  # type: ignore[typeddict-item]
-    if data.get("s3Uri") is not None:
-        out["s3_uri"] = data["s3Uri"]
-    else:
-        out["s3_uri"] = ""
-    if data.get("s3AccessGrantLocationId") is not None:
-        out["s3_access_grant_location_id"] = data["s3AccessGrantLocationId"]
-    if data.get("registerS3AccessGrantLocation") is not None:
-        out["register_s3_access_grant_location"] = data["registerS3AccessGrantLocation"]
-    return out

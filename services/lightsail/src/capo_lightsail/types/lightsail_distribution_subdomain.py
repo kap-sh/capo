@@ -21,23 +21,6 @@ class LightsailDistributionSubdomain(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LightsailDistributionSubdomain) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_lightsail.types.lightsail_distribution_subdomain_state_enum
-
-    out["state"] = (
-        capo_lightsail.types.lightsail_distribution_subdomain_state_enum.serialize_aws_json_1_1(
-            value["state"]
-        )
-    )
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "error_details" in value:
-        out["errorDetails"] = value["error_details"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LightsailDistributionSubdomain:
     out: LightsailDistributionSubdomain = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

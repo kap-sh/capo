@@ -22,17 +22,6 @@ class ExperimentTargetAccountConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentTargetAccountConfiguration) -> dict:
-    out: dict = {}
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentTargetAccountConfiguration:
     out: ExperimentTargetAccountConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:

@@ -18,14 +18,3 @@ def serialize_json(value: SearchResourceTypeList) -> list:
     for item in value:
         out.append(capo_workdocs.types.search_resource_type.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SearchResourceTypeList:
-    import capo_workdocs.types.search_resource_type
-
-    out: SearchResourceTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_workdocs.types.search_resource_type.deserialize_json(item))
-    return out

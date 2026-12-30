@@ -55,52 +55,6 @@ class GetJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetJobResponse) -> dict:
-    out: dict = {}
-    out["Action"] = value["action"]
-    if "action_options" in value:
-        import capo_location.types.job_action_options
-
-        out["ActionOptions"] = capo_location.types.job_action_options.serialize_json(
-            value["action_options"]
-        )
-    import capo_location.types.timestamp
-
-    out["CreatedAt"] = capo_location.types.timestamp.serialize_json(value["created_at"])
-    if "ended_at" in value:
-        import capo_location.types.timestamp
-
-        out["EndedAt"] = capo_location.types.timestamp.serialize_json(value["ended_at"])
-    if "error" in value:
-        import capo_location.types.job_error
-
-        out["Error"] = capo_location.types.job_error.serialize_json(value["error"])
-    out["ExecutionRoleArn"] = value["execution_role_arn"]
-    import capo_location.types.job_input_options
-
-    out["InputOptions"] = capo_location.types.job_input_options.serialize_json(
-        value["input_options"]
-    )
-    out["JobArn"] = value["job_arn"]
-    out["JobId"] = value["job_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    import capo_location.types.job_output_options
-
-    out["OutputOptions"] = capo_location.types.job_output_options.serialize_json(
-        value["output_options"]
-    )
-    out["Status"] = value["status"]
-    import capo_location.types.timestamp
-
-    out["UpdatedAt"] = capo_location.types.timestamp.serialize_json(value["updated_at"])
-    if "tags" in value:
-        import capo_location.types.tag_map
-
-        out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetJobResponse:
     out: GetJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:

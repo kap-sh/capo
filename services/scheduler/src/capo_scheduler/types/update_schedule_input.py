@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_scheduler.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_scheduler.types.action_after_completion
     import capo_scheduler.types.client_token
@@ -95,59 +93,4 @@ def serialize_json(value: UpdateScheduleInput) -> dict:
         out["ClientToken"] = value["client_token"]
     if "action_after_completion" in value:
         out["ActionAfterCompletion"] = value["action_after_completion"]
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateScheduleInput:
-    out: UpdateScheduleInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("GroupName") is not None:
-        out["group_name"] = data["GroupName"]
-    if data.get("ScheduleExpression") is not None:
-        out["schedule_expression"] = data["ScheduleExpression"]
-    else:
-        out["schedule_expression"] = ""
-    if data.get("StartDate") is not None:
-        import capo_scheduler.types.start_date
-
-        out["start_date"] = capo_scheduler.types.start_date.deserialize_json(
-            data["StartDate"]
-        )
-    if data.get("EndDate") is not None:
-        import capo_scheduler.types.end_date
-
-        out["end_date"] = capo_scheduler.types.end_date.deserialize_json(
-            data["EndDate"]
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ScheduleExpressionTimezone") is not None:
-        out["schedule_expression_timezone"] = data["ScheduleExpressionTimezone"]
-    if data.get("State") is not None:
-        out["state"] = data["State"]
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    if data.get("Target") is not None:
-        import capo_scheduler.types.target
-
-        out["target"] = capo_scheduler.types.target.deserialize_json(data["Target"])
-    else:
-        raise DeserializationError("UpdateScheduleInput.target required")
-    if data.get("FlexibleTimeWindow") is not None:
-        import capo_scheduler.types.flexible_time_window
-
-        out["flexible_time_window"] = (
-            capo_scheduler.types.flexible_time_window.deserialize_json(
-                data["FlexibleTimeWindow"]
-            )
-        )
-    else:
-        raise DeserializationError("UpdateScheduleInput.flexible_time_window required")
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ActionAfterCompletion") is not None:
-        out["action_after_completion"] = data["ActionAfterCompletion"]
     return out

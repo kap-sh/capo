@@ -19,18 +19,6 @@ class Metric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Metric) -> dict:
-    out: dict = {}
-    out["frameName"] = value["frame_name"]
-    out["type"] = value["type"]
-    import capo_codeguruprofiler.types.strings
-
-    out["threadStates"] = capo_codeguruprofiler.types.strings.serialize_json(
-        value["thread_states"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Metric:
     out: Metric = {}  # type: ignore[typeddict-item]
     if data.get("frameName") is not None:

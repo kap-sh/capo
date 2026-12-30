@@ -16,13 +16,6 @@ class ResendOneTimePasscodeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResendOneTimePasscodeResponse) -> dict:
-    out: dict = {}
-    if "passcodes_remaining" in value:
-        out["PasscodesRemaining"] = value["passcodes_remaining"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResendOneTimePasscodeResponse:
     out: ResendOneTimePasscodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("PasscodesRemaining") is not None:

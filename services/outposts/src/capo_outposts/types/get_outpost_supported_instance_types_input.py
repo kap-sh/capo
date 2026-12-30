@@ -27,20 +27,3 @@ class GetOutpostSupportedInstanceTypesInput(TypedDict, closed=True):
 def serialize_json(value: GetOutpostSupportedInstanceTypesInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetOutpostSupportedInstanceTypesInput:
-    out: GetOutpostSupportedInstanceTypesInput = {}  # type: ignore[typeddict-item]
-    if data.get("OutpostIdentifier") is not None:
-        out["outpost_identifier"] = data["OutpostIdentifier"]
-    else:
-        out["outpost_identifier"] = ""
-    if data.get("OrderId") is not None:
-        out["order_id"] = data["OrderId"]
-    if data.get("AssetId") is not None:
-        out["asset_id"] = data["AssetId"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

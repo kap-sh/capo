@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agent.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent.types.client_token
     import capo_bedrock_agent.types.data_deletion_policy
@@ -81,59 +79,6 @@ def serialize_json(value: CreateDataSourceRequest) -> dict:
         out["vectorIngestionConfiguration"] = (
             capo_bedrock_agent.types.vector_ingestion_configuration.serialize_json(
                 value["vector_ingestion_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateDataSourceRequest:
-    out: CreateDataSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("dataSourceConfiguration") is not None:
-        import capo_bedrock_agent.types.data_source_configuration
-
-        out["data_source_configuration"] = (
-            capo_bedrock_agent.types.data_source_configuration.deserialize_json(
-                data["dataSourceConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateDataSourceRequest.data_source_configuration required"
-        )
-    if data.get("dataDeletionPolicy") is not None:
-        import capo_bedrock_agent.types.data_deletion_policy
-
-        out["data_deletion_policy"] = (
-            capo_bedrock_agent.types.data_deletion_policy.deserialize_json(
-                data["dataDeletionPolicy"]
-            )
-        )
-    if data.get("serverSideEncryptionConfiguration") is not None:
-        import capo_bedrock_agent.types.server_side_encryption_configuration
-
-        out["server_side_encryption_configuration"] = (
-            capo_bedrock_agent.types.server_side_encryption_configuration.deserialize_json(
-                data["serverSideEncryptionConfiguration"]
-            )
-        )
-    if data.get("vectorIngestionConfiguration") is not None:
-        import capo_bedrock_agent.types.vector_ingestion_configuration
-
-        out["vector_ingestion_configuration"] = (
-            capo_bedrock_agent.types.vector_ingestion_configuration.deserialize_json(
-                data["vectorIngestionConfiguration"]
             )
         )
     return out

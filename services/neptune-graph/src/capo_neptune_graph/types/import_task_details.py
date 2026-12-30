@@ -28,24 +28,6 @@ class ImportTaskDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportTaskDetails) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    import capo_neptune_graph.types._prelude.timestamp
-
-    out["startTime"] = capo_neptune_graph.types._prelude.timestamp.serialize_json(
-        value["start_time"]
-    )
-    out["timeElapsedSeconds"] = value["time_elapsed_seconds"]
-    out["progressPercentage"] = value["progress_percentage"]
-    out["errorCount"] = value["error_count"]
-    if "error_details" in value:
-        out["errorDetails"] = value["error_details"]
-    out["statementCount"] = value["statement_count"]
-    out["dictionaryEntryCount"] = value["dictionary_entry_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImportTaskDetails:
     out: ImportTaskDetails = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

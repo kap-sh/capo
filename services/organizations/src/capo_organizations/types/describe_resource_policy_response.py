@@ -16,19 +16,6 @@ class DescribeResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeResourcePolicyResponse) -> dict:
-    out: dict = {}
-    if "resource_policy" in value:
-        import capo_organizations.types.resource_policy
-
-        out["ResourcePolicy"] = (
-            capo_organizations.types.resource_policy.serialize_aws_json_1_1(
-                value["resource_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeResourcePolicyResponse:
     out: DescribeResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourcePolicy") is not None:

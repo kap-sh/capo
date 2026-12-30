@@ -18,9 +18,5 @@ RelationshipStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelationshipStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RelationshipStatus:
     return cast(RelationshipStatus, data)

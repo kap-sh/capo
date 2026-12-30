@@ -43,49 +43,6 @@ class CheckSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["description"] = value["description"]
-    import capo_trustedadvisor.types.recommendation_pillar_list
-
-    out["pillars"] = (
-        capo_trustedadvisor.types.recommendation_pillar_list.serialize_json(
-            value["pillars"]
-        )
-    )
-    import capo_trustedadvisor.types.recommendation_aws_service_list
-
-    out["awsServices"] = (
-        capo_trustedadvisor.types.recommendation_aws_service_list.serialize_json(
-            value["aws_services"]
-        )
-    )
-    import capo_trustedadvisor.types.recommendation_source
-
-    out["source"] = capo_trustedadvisor.types.recommendation_source.serialize_json(
-        value["source"]
-    )
-    import capo_trustedadvisor.types.string_map
-
-    out["metadata"] = capo_trustedadvisor.types.string_map.serialize_json(
-        value["metadata"]
-    )
-    out["resourceArnQueryable"] = value.get("resource_arn_queryable", False)
-    import capo_trustedadvisor.types.string_list
-
-    out["awsResourceTypes"] = capo_trustedadvisor.types.string_list.serialize_json(
-        value.get("aws_resource_types", [])
-    )
-    if "check_granularity" in value:
-        out["checkGranularity"] = value["check_granularity"]
-    if "recommendation_id" in value:
-        out["recommendationId"] = value["recommendation_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CheckSummary:
     out: CheckSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

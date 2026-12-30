@@ -29,40 +29,6 @@ class EventSearchSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EventSearchSummary) -> dict:
-    out: dict = {}
-    out["eventId"] = value["event_id"]
-    if "score" in value:
-        out["score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    if "system_metadata" in value:
-        import capo_opensearchmemory.types.system_metadata
-
-        out["systemMetadata"] = (
-            capo_opensearchmemory.types.system_metadata.serialize_aws_json_1_0(
-                value["system_metadata"]
-            )
-        )
-    if "metadata" in value:
-        import capo_opensearchmemory.types.metadata_map
-
-        out["metadata"] = (
-            capo_opensearchmemory.types.metadata_map.serialize_aws_json_1_0(
-                value["metadata"]
-            )
-        )
-    if "matched_content" in value:
-        out["matchedContent"] = value["matched_content"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EventSearchSummary:
     out: EventSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:

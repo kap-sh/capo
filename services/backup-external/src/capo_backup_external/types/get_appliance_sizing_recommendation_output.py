@@ -16,18 +16,6 @@ class GetApplianceSizingRecommendationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApplianceSizingRecommendationOutput) -> dict:
-    out: dict = {}
-    import capo_backup_external.types.sizing_projection_list
-
-    out["Projections"] = (
-        capo_backup_external.types.sizing_projection_list.serialize_json(
-            value["projections"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetApplianceSizingRecommendationOutput:
     out: GetApplianceSizingRecommendationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Projections") is not None:

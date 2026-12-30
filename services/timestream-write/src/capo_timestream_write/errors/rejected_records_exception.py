@@ -21,21 +21,6 @@ class RejectedRecordsException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RejectedRecordsException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "rejected_records" in value:
-        import capo_timestream_write.types.rejected_records
-
-        out["RejectedRecords"] = (
-            capo_timestream_write.types.rejected_records.serialize_aws_json_1_0(
-                value["rejected_records"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RejectedRecordsException_:
     out: RejectedRecordsException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

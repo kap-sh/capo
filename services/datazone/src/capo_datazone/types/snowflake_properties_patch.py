@@ -43,27 +43,6 @@ def serialize_json(value: SnowflakePropertiesPatch) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SnowflakePropertiesPatch:
-    out: SnowflakePropertiesPatch = {}  # type: ignore[typeddict-item]
-    if data.get("connectivityPropertiesPatch") is not None:
-        import capo_datazone.types.connectivity_properties_patch
-
-        out["connectivity_properties_patch"] = (
-            capo_datazone.types.connectivity_properties_patch.deserialize_json(
-                data["connectivityPropertiesPatch"]
-            )
-        )
-    if data.get("snowflakeRole") is not None:
-        out["snowflake_role"] = data["snowflakeRole"]
-    if data.get("lineageSync") is not None:
-        import capo_datazone.types.lineage_sync_input
-
-        out["lineage_sync"] = capo_datazone.types.lineage_sync_input.deserialize_json(
-            data["lineageSync"]
-        )
-    return out
-
-
 def redact_sensitive(value: SnowflakePropertiesPatch) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connectivity_properties_patch" in value:

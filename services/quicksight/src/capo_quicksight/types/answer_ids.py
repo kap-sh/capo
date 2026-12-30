@@ -11,7 +11,3 @@ AnswerIds: TypeAlias = list["capo_quicksight.types.answer_id.AnswerId"]
 # --- restJson1 ser/de ---
 def serialize_json(value: AnswerIds) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> AnswerIds:
-    return [item for item in data if item is not None]

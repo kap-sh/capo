@@ -56,59 +56,6 @@ def serialize_json(value: MacAlgorithmEmv) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MacAlgorithmEmv:
-    out: MacAlgorithmEmv = {}  # type: ignore[typeddict-item]
-    if data.get("MajorKeyDerivationMode") is not None:
-        import capo_payment_cryptography_data.types.major_key_derivation_mode
-
-        out["major_key_derivation_mode"] = (
-            capo_payment_cryptography_data.types.major_key_derivation_mode.deserialize_json(
-                data["MajorKeyDerivationMode"]
-            )
-        )
-    else:
-        import typing
-
-        out["major_key_derivation_mode"] = typing.cast(
-            "capo_payment_cryptography_data.types.major_key_derivation_mode.MajorKeyDerivationMode",
-            "",
-        )
-    if data.get("PrimaryAccountNumber") is not None:
-        out["primary_account_number"] = data["PrimaryAccountNumber"]
-    else:
-        out["primary_account_number"] = ""
-    if data.get("PanSequenceNumber") is not None:
-        out["pan_sequence_number"] = data["PanSequenceNumber"]
-    else:
-        out["pan_sequence_number"] = ""
-    if data.get("SessionKeyDerivationMode") is not None:
-        import capo_payment_cryptography_data.types.session_key_derivation_mode
-
-        out["session_key_derivation_mode"] = (
-            capo_payment_cryptography_data.types.session_key_derivation_mode.deserialize_json(
-                data["SessionKeyDerivationMode"]
-            )
-        )
-    else:
-        import typing
-
-        out["session_key_derivation_mode"] = typing.cast(
-            "capo_payment_cryptography_data.types.session_key_derivation_mode.SessionKeyDerivationMode",
-            "",
-        )
-    if data.get("SessionKeyDerivationValue") is not None:
-        import capo_payment_cryptography_data.types.session_key_derivation_value
-
-        out["session_key_derivation_value"] = (
-            capo_payment_cryptography_data.types.session_key_derivation_value.deserialize_json(
-                data["SessionKeyDerivationValue"]
-            )
-        )
-    else:
-        out["session_key_derivation_value"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: MacAlgorithmEmv) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:

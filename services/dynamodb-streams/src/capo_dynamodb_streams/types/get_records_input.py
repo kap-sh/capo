@@ -25,14 +25,3 @@ def serialize_aws_json_1_0(value: GetRecordsInput) -> dict:
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetRecordsInput:
-    out: GetRecordsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ShardIterator") is not None:
-        out["shard_iterator"] = data["ShardIterator"]
-    else:
-        out["shard_iterator"] = ""
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

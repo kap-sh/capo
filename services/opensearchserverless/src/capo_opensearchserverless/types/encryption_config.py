@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: EncryptionConfig) -> dict:
     if "kms_key_arn" in value:
         out["kmsKeyArn"] = value["kms_key_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> EncryptionConfig:
-    out: EncryptionConfig = {}  # type: ignore[typeddict-item]
-    if data.get("aWSOwnedKey") is not None:
-        out["a_ws_owned_key"] = data["aWSOwnedKey"]
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    return out

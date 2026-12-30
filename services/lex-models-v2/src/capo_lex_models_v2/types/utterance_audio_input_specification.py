@@ -16,12 +16,6 @@ class UtteranceAudioInputSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UtteranceAudioInputSpecification) -> dict:
-    out: dict = {}
-    out["audioFileS3Location"] = value["audio_file_s3_location"]
-    return out
-
-
 def deserialize_json(data: dict) -> UtteranceAudioInputSpecification:
     out: UtteranceAudioInputSpecification = {}  # type: ignore[typeddict-item]
     if data.get("audioFileS3Location") is not None:

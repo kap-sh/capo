@@ -21,24 +21,6 @@ class GetCapacityManagerMetricDimensionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetCapacityManagerMetricDimensionsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "metric_dimension_results" in value:
-        import capo_ec2.types.metric_dimension_result_set
-
-        capo_ec2.types.metric_dimension_result_set.serialize_ec2_query(
-            value["metric_dimension_results"],
-            pairs,
-            f"{key_prefix}MetricDimensionResultSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> GetCapacityManagerMetricDimensionsResult:
     out: GetCapacityManagerMetricDimensionsResult = {}  # type: ignore[typeddict-item]
     child_metric_dimension_results = el.find("metricDimensionResultSet")

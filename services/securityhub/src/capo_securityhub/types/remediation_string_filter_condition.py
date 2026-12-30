@@ -19,10 +19,3 @@ def serialize_json(value: RemediationStringFilterCondition) -> dict:
     if "value" in value:
         out["Value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> RemediationStringFilterCondition:
-    out: RemediationStringFilterCondition = {}  # type: ignore[typeddict-item]
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    return out

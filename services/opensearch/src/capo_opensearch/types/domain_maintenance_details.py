@@ -36,43 +36,6 @@ class DomainMaintenanceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainMaintenanceDetails) -> dict:
-    out: dict = {}
-    if "maintenance_id" in value:
-        out["MaintenanceId"] = value["maintenance_id"]
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "action" in value:
-        import capo_opensearch.types.maintenance_type
-
-        out["Action"] = capo_opensearch.types.maintenance_type.serialize_json(
-            value["action"]
-        )
-    if "node_id" in value:
-        out["NodeId"] = value["node_id"]
-    if "status" in value:
-        import capo_opensearch.types.maintenance_status
-
-        out["Status"] = capo_opensearch.types.maintenance_status.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "created_at" in value:
-        import capo_opensearch.types.update_timestamp
-
-        out["CreatedAt"] = capo_opensearch.types.update_timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_opensearch.types.update_timestamp
-
-        out["UpdatedAt"] = capo_opensearch.types.update_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DomainMaintenanceDetails:
     out: DomainMaintenanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("MaintenanceId") is not None:

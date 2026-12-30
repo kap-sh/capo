@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.entityresolution#ProcessingType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ProcessingType: TypeAlias = Literal[
     "CONSISTENT",
@@ -12,7 +12,3 @@ ProcessingType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ProcessingType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ProcessingType:
-    return cast(ProcessingType, data)

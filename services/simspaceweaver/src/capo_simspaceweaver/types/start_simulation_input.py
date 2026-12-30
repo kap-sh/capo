@@ -69,45 +69,6 @@ def serialize_json(value: StartSimulationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartSimulationInput:
-    out: StartSimulationInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("SchemaS3Location") is not None:
-        import capo_simspaceweaver.types.s3_location
-
-        out["schema_s3_location"] = (
-            capo_simspaceweaver.types.s3_location.deserialize_json(
-                data["SchemaS3Location"]
-            )
-        )
-    if data.get("MaximumDuration") is not None:
-        out["maximum_duration"] = data["MaximumDuration"]
-    if data.get("Tags") is not None:
-        import capo_simspaceweaver.types.tag_map
-
-        out["tags"] = capo_simspaceweaver.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("SnapshotS3Location") is not None:
-        import capo_simspaceweaver.types.s3_location
-
-        out["snapshot_s3_location"] = (
-            capo_simspaceweaver.types.s3_location.deserialize_json(
-                data["SnapshotS3Location"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: StartSimulationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:

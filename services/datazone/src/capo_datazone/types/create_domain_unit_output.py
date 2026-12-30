@@ -41,36 +41,6 @@ class CreateDomainUnitOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainUnitOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["domainId"] = value["domain_id"]
-    out["name"] = value["name"]
-    if "parent_domain_unit_id" in value:
-        out["parentDomainUnitId"] = value["parent_domain_unit_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_datazone.types.domain_unit_owners
-
-    out["owners"] = capo_datazone.types.domain_unit_owners.serialize_json(
-        value["owners"]
-    )
-    import capo_datazone.types.domain_unit_ids
-
-    out["ancestorDomainUnitIds"] = capo_datazone.types.domain_unit_ids.serialize_json(
-        value["ancestor_domain_unit_ids"]
-    )
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDomainUnitOutput:
     out: CreateDomainUnitOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

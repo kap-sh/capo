@@ -17,13 +17,6 @@ class CreateTableResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTableResponse) -> dict:
-    out: dict = {}
-    out["tableARN"] = value["table_arn"]
-    out["versionToken"] = value["version_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTableResponse:
     out: CreateTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("tableARN") is not None:

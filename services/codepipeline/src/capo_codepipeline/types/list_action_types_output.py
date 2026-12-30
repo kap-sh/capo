@@ -17,20 +17,6 @@ class ListActionTypesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListActionTypesOutput) -> dict:
-    out: dict = {}
-    import capo_codepipeline.types.action_type_list
-
-    out["actionTypes"] = (
-        capo_codepipeline.types.action_type_list.serialize_aws_json_1_1(
-            value["action_types"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListActionTypesOutput:
     out: ListActionTypesOutput = {}  # type: ignore[typeddict-item]
     if data.get("actionTypes") is not None:
@@ -49,18 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListActionTypesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListActionTypesOutput) -> dict:
-    out: dict = {}
-    import capo_codepipeline.types.action_type_list
-
-    out["actionTypes"] = capo_codepipeline.types.action_type_list.serialize_cbor(
-        value["action_types"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListActionTypesOutput:
     out: ListActionTypesOutput = {}  # type: ignore[typeddict-item]
     if data.get("actionTypes") is not None:

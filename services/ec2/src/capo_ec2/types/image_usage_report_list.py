@@ -13,19 +13,6 @@ ImageUsageReportList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ImageUsageReportList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.image_usage_report
-
-        capo_ec2.types.image_usage_report.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ImageUsageReportList:
     import capo_ec2.types.image_usage_report
 

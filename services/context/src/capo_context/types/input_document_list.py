@@ -18,17 +18,6 @@ def serialize_cbor(value: InputDocumentList) -> list:
     return out
 
 
-def deserialize_cbor(data: list) -> InputDocumentList:
-    import capo_context.types.input_document
-
-    out: InputDocumentList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_context.types.input_document.deserialize_cbor(item))
-    return out
-
-
 def redact_sensitive(value: InputDocumentList) -> list[Any]:
     import capo_context.types.input_document
 

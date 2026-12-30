@@ -16,19 +16,6 @@ class LogAnomalyShowcase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogAnomalyShowcase) -> dict:
-    out: dict = {}
-    if "log_anomaly_classes" in value:
-        import capo_devops_guru.types.log_anomaly_classes
-
-        out["LogAnomalyClasses"] = (
-            capo_devops_guru.types.log_anomaly_classes.serialize_json(
-                value["log_anomaly_classes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LogAnomalyShowcase:
     out: LogAnomalyShowcase = {}  # type: ignore[typeddict-item]
     if data.get("LogAnomalyClasses") is not None:

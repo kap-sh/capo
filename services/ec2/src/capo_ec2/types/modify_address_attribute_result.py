@@ -16,18 +16,6 @@ class ModifyAddressAttributeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyAddressAttributeResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "address" in value:
-        import capo_ec2.types.address_attribute
-
-        capo_ec2.types.address_attribute.serialize_ec2_query(
-            value["address"], pairs, f"{key_prefix}Address"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyAddressAttributeResult:
     out: ModifyAddressAttributeResult = {}  # type: ignore[typeddict-item]
     child_address = el.find("address")

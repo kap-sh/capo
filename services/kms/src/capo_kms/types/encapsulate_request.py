@@ -44,34 +44,3 @@ def serialize_aws_json_1_1(value: EncapsulateRequest) -> dict:
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EncapsulateRequest:
-    out: EncapsulateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    else:
-        out["key_id"] = ""
-    if data.get("EncapsulationAlgorithm") is not None:
-        import capo_kms.types.encapsulation_algorithm_spec
-
-        out["encapsulation_algorithm"] = (
-            capo_kms.types.encapsulation_algorithm_spec.deserialize_aws_json_1_1(
-                data["EncapsulationAlgorithm"]
-            )
-        )
-    else:
-        import typing
-
-        out["encapsulation_algorithm"] = typing.cast(
-            "capo_kms.types.encapsulation_algorithm_spec.EncapsulationAlgorithmSpec", ""
-        )
-    if data.get("GrantTokens") is not None:
-        import capo_kms.types.grant_token_list
-
-        out["grant_tokens"] = capo_kms.types.grant_token_list.deserialize_aws_json_1_1(
-            data["GrantTokens"]
-        )
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out

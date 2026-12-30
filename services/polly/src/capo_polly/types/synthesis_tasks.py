@@ -9,15 +9,6 @@ SynthesisTasks: TypeAlias = list["capo_polly.types.synthesis_task.SynthesisTask"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SynthesisTasks) -> list:
-    import capo_polly.types.synthesis_task
-
-    out: list = []
-    for item in value:
-        out.append(capo_polly.types.synthesis_task.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SynthesisTasks:
     import capo_polly.types.synthesis_task
 

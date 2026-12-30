@@ -39,23 +39,6 @@ def serialize_aws_json_1_1(value: UpdateImagePermissionsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateImagePermissionsRequest:
-    out: UpdateImagePermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("SharedAccountId") is not None:
-        out["shared_account_id"] = data["SharedAccountId"]
-    if data.get("ImagePermissions") is not None:
-        import capo_appstream.types.image_permissions
-
-        out["image_permissions"] = (
-            capo_appstream.types.image_permissions.deserialize_aws_json_1_1(
-                data["ImagePermissions"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateImagePermissionsRequest) -> dict:
     out: dict = {}
@@ -68,22 +51,5 @@ def serialize_cbor(value: UpdateImagePermissionsRequest) -> dict:
 
         out["ImagePermissions"] = capo_appstream.types.image_permissions.serialize_cbor(
             value["image_permissions"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateImagePermissionsRequest:
-    out: UpdateImagePermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("SharedAccountId") is not None:
-        out["shared_account_id"] = data["SharedAccountId"]
-    if data.get("ImagePermissions") is not None:
-        import capo_appstream.types.image_permissions
-
-        out["image_permissions"] = (
-            capo_appstream.types.image_permissions.deserialize_cbor(
-                data["ImagePermissions"]
-            )
         )
     return out

@@ -15,19 +15,6 @@ class GetApnsVoipChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApnsVoipChannelResponse) -> dict:
-    out: dict = {}
-    if "apns_voip_channel_response" in value:
-        import capo_pinpoint.types.apns_voip_channel_response
-
-        out["APNSVoipChannelResponse"] = (
-            capo_pinpoint.types.apns_voip_channel_response.serialize_json(
-                value["apns_voip_channel_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetApnsVoipChannelResponse:
     out: GetApnsVoipChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("APNSVoipChannelResponse") is not None:

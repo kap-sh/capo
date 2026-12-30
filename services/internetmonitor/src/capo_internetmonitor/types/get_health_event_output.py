@@ -45,65 +45,6 @@ class GetHealthEventOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetHealthEventOutput) -> dict:
-    out: dict = {}
-    out["EventArn"] = value["event_arn"]
-    out["EventId"] = value["event_id"]
-    import capo_internetmonitor._protocol.serialize
-
-    out["StartedAt"] = capo_internetmonitor._protocol.serialize.fmt_date_time(
-        value["started_at"]
-    )
-    if "ended_at" in value:
-        import capo_internetmonitor._protocol.serialize
-
-        out["EndedAt"] = capo_internetmonitor._protocol.serialize.fmt_date_time(
-            value["ended_at"]
-        )
-    if "created_at" in value:
-        import capo_internetmonitor._protocol.serialize
-
-        out["CreatedAt"] = capo_internetmonitor._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    import capo_internetmonitor._protocol.serialize
-
-    out["LastUpdatedAt"] = capo_internetmonitor._protocol.serialize.fmt_date_time(
-        value["last_updated_at"]
-    )
-    import capo_internetmonitor.types.impacted_locations_list
-
-    out["ImpactedLocations"] = (
-        capo_internetmonitor.types.impacted_locations_list.serialize_json(
-            value["impacted_locations"]
-        )
-    )
-    out["Status"] = value["status"]
-    if "percent_of_total_traffic_impacted" in value:
-        out["PercentOfTotalTrafficImpacted"] = (
-            "NaN"
-            if value["percent_of_total_traffic_impacted"]
-            != value["percent_of_total_traffic_impacted"]
-            else "Infinity"
-            if value["percent_of_total_traffic_impacted"] == float("inf")
-            else "-Infinity"
-            if value["percent_of_total_traffic_impacted"] == float("-inf")
-            else value["percent_of_total_traffic_impacted"]
-        )
-    out["ImpactType"] = value["impact_type"]
-    out["HealthScoreThreshold"] = (
-        "NaN"
-        if value.get("health_score_threshold", 0)
-        != value.get("health_score_threshold", 0)
-        else "Infinity"
-        if value.get("health_score_threshold", 0) == float("inf")
-        else "-Infinity"
-        if value.get("health_score_threshold", 0) == float("-inf")
-        else value.get("health_score_threshold", 0)
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetHealthEventOutput:
     out: GetHealthEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("EventArn") is not None:

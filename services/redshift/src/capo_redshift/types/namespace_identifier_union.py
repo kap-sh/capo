@@ -4,8 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_redshift._protocol.xml import Element
-from capo_redshift.errors import DeserializationError, SerializationError
+from capo_redshift.errors import SerializationError
 from capo_redshift.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -54,28 +53,3 @@ def serialize_query(
         )
     else:
         raise SerializationError("NamespaceIdentifierUnion: no variant present")
-
-
-def deserialize_query(el: Element) -> NamespaceIdentifierUnion:
-    for child in el:
-        if child.tag == "ServerlessIdentifier":
-            import capo_redshift.types.serverless_identifier
-
-            return {
-                "ServerlessIdentifier": capo_redshift.types.serverless_identifier.deserialize_query(
-                    child
-                )
-            }
-        elif child.tag == "ProvisionedIdentifier":
-            import capo_redshift.types.provisioned_identifier
-
-            return {
-                "ProvisionedIdentifier": capo_redshift.types.provisioned_identifier.deserialize_query(
-                    child
-                )
-            }
-        else:
-            return {"$unknown": {"name": child.tag}}
-    raise DeserializationError(
-        "NamespaceIdentifierUnion: no recognized variant element"
-    )

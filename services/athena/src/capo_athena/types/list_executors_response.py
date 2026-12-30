@@ -24,22 +24,6 @@ class ListExecutorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListExecutorsResponse) -> dict:
-    out: dict = {}
-    out["SessionId"] = value["session_id"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "executors_summary" in value:
-        import capo_athena.types.executors_summary_list
-
-        out["ExecutorsSummary"] = (
-            capo_athena.types.executors_summary_list.serialize_json(
-                value["executors_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListExecutorsResponse:
     out: ListExecutorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:

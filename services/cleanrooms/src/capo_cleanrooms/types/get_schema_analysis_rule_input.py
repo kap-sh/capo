@@ -25,28 +25,3 @@ class GetSchemaAnalysisRuleInput(TypedDict, closed=True):
 def serialize_json(value: GetSchemaAnalysisRuleInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSchemaAnalysisRuleInput:
-    out: GetSchemaAnalysisRuleInput = {}  # type: ignore[typeddict-item]
-    if data.get("collaborationIdentifier") is not None:
-        out["collaboration_identifier"] = data["collaborationIdentifier"]
-    else:
-        out["collaboration_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("type") is not None:
-        import capo_cleanrooms.types.analysis_rule_type
-
-        out["type"] = capo_cleanrooms.types.analysis_rule_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_cleanrooms.types.analysis_rule_type.AnalysisRuleType", ""
-        )
-    return out

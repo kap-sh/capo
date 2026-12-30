@@ -39,53 +39,6 @@ class RightsizingRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RightsizingRecommendation) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "current_instance" in value:
-        import capo_cost_explorer.types.current_instance
-
-        out["CurrentInstance"] = (
-            capo_cost_explorer.types.current_instance.serialize_aws_json_1_1(
-                value["current_instance"]
-            )
-        )
-    if "rightsizing_type" in value:
-        import capo_cost_explorer.types.rightsizing_type
-
-        out["RightsizingType"] = (
-            capo_cost_explorer.types.rightsizing_type.serialize_aws_json_1_1(
-                value["rightsizing_type"]
-            )
-        )
-    if "modify_recommendation_detail" in value:
-        import capo_cost_explorer.types.modify_recommendation_detail
-
-        out["ModifyRecommendationDetail"] = (
-            capo_cost_explorer.types.modify_recommendation_detail.serialize_aws_json_1_1(
-                value["modify_recommendation_detail"]
-            )
-        )
-    if "terminate_recommendation_detail" in value:
-        import capo_cost_explorer.types.terminate_recommendation_detail
-
-        out["TerminateRecommendationDetail"] = (
-            capo_cost_explorer.types.terminate_recommendation_detail.serialize_aws_json_1_1(
-                value["terminate_recommendation_detail"]
-            )
-        )
-    if "finding_reason_codes" in value:
-        import capo_cost_explorer.types.finding_reason_codes
-
-        out["FindingReasonCodes"] = (
-            capo_cost_explorer.types.finding_reason_codes.serialize_aws_json_1_1(
-                value["finding_reason_codes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RightsizingRecommendation:
     out: RightsizingRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

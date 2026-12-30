@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.filter_list
@@ -63,40 +61,3 @@ def serialize_ec2_query(
         capo_ec2.types.slot_start_time_range_request.serialize_ec2_query(
             value["slot_start_time_range"], pairs, f"{key_prefix}SlotStartTimeRange"
         )
-
-
-def deserialize_ec2_query(el: Element) -> DescribeScheduledInstancesRequest:
-    out: DescribeScheduledInstancesRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_filters = el.find("Filter")
-    if child_filters is not None:
-        import capo_ec2.types.filter_list
-
-        out["filters"] = capo_ec2.types.filter_list.deserialize_ec2_query(child_filters)
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_scheduled_instance_ids = el.find("ScheduledInstanceId")
-    if child_scheduled_instance_ids is not None:
-        import capo_ec2.types.scheduled_instance_id_request_set
-
-        out["scheduled_instance_ids"] = (
-            capo_ec2.types.scheduled_instance_id_request_set.deserialize_ec2_query(
-                child_scheduled_instance_ids
-            )
-        )
-    child_slot_start_time_range = el.find("SlotStartTimeRange")
-    if child_slot_start_time_range is not None:
-        import capo_ec2.types.slot_start_time_range_request
-
-        out["slot_start_time_range"] = (
-            capo_ec2.types.slot_start_time_range_request.deserialize_ec2_query(
-                child_slot_start_time_range
-            )
-        )
-    return out

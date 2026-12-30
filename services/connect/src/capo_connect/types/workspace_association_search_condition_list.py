@@ -22,18 +22,3 @@ def serialize_json(value: WorkspaceAssociationSearchConditionList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> WorkspaceAssociationSearchConditionList:
-    import capo_connect.types.workspace_association_search_criteria
-
-    out: WorkspaceAssociationSearchConditionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.workspace_association_search_criteria.deserialize_json(
-                item
-            )
-        )
-    return out

@@ -28,23 +28,6 @@ class GetContactResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContactResult) -> dict:
-    out: dict = {}
-    out["ContactArn"] = value["contact_arn"]
-    out["Alias"] = value["alias"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    import capo_ssm_contacts.types.contact_type
-
-    out["Type"] = capo_ssm_contacts.types.contact_type.serialize_aws_json_1_1(
-        value["type"]
-    )
-    import capo_ssm_contacts.types.plan
-
-    out["Plan"] = capo_ssm_contacts.types.plan.serialize_aws_json_1_1(value["plan"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetContactResult:
     out: GetContactResult = {}  # type: ignore[typeddict-item]
     if data.get("ContactArn") is not None:

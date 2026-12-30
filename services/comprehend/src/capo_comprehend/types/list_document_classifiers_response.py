@@ -19,21 +19,6 @@ class ListDocumentClassifiersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDocumentClassifiersResponse) -> dict:
-    out: dict = {}
-    if "document_classifier_properties_list" in value:
-        import capo_comprehend.types.document_classifier_properties_list
-
-        out["DocumentClassifierPropertiesList"] = (
-            capo_comprehend.types.document_classifier_properties_list.serialize_aws_json_1_1(
-                value["document_classifier_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListDocumentClassifiersResponse:
     out: ListDocumentClassifiersResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassifierPropertiesList") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListDocumentClassifiersResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListDocumentClassifiersResponse) -> dict:
-    out: dict = {}
-    if "document_classifier_properties_list" in value:
-        import capo_comprehend.types.document_classifier_properties_list
-
-        out["DocumentClassifierPropertiesList"] = (
-            capo_comprehend.types.document_classifier_properties_list.serialize_cbor(
-                value["document_classifier_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListDocumentClassifiersResponse:
     out: ListDocumentClassifiersResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassifierPropertiesList") is not None:

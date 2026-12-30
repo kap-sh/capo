@@ -22,14 +22,3 @@ class DeleteProviderDeploymentRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteProviderDeploymentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteProviderDeploymentRequest:
-    out: DeleteProviderDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeploymentId") is not None:
-        out["deployment_id"] = data["DeploymentId"]
-    else:
-        out["deployment_id"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

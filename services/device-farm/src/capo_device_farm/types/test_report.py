@@ -20,23 +20,6 @@ class TestReport(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestReport) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "metrics" in value:
-        import capo_device_farm.types.test_report_metrics
-
-        out["metrics"] = (
-            capo_device_farm.types.test_report_metrics.serialize_aws_json_1_1(
-                value["metrics"]
-            )
-        )
-    if "test_details_url" in value:
-        out["testDetailsUrl"] = value["test_details_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TestReport:
     out: TestReport = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

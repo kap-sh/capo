@@ -36,51 +36,6 @@ class DaemonDeploymentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonDeploymentSummary) -> dict:
-    out: dict = {}
-    if "daemon_deployment_arn" in value:
-        out["daemonDeploymentArn"] = value["daemon_deployment_arn"]
-    if "daemon_arn" in value:
-        out["daemonArn"] = value["daemon_arn"]
-    if "cluster_arn" in value:
-        out["clusterArn"] = value["cluster_arn"]
-    if "status" in value:
-        import capo_ecs.types.daemon_deployment_status
-
-        out["status"] = capo_ecs.types.daemon_deployment_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "target_daemon_revision_arn" in value:
-        out["targetDaemonRevisionArn"] = value["target_daemon_revision_arn"]
-    if "created_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["createdAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "started_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["startedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["started_at"]
-        )
-    if "stopped_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["stoppedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["stopped_at"]
-        )
-    if "finished_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["finishedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["finished_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentSummary:
     out: DaemonDeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("daemonDeploymentArn") is not None:

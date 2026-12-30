@@ -17,13 +17,6 @@ class RequestEntityTooLargeException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestEntityTooLargeException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> RequestEntityTooLargeException_:
     out: RequestEntityTooLargeException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

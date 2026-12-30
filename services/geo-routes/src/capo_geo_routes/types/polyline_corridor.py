@@ -21,16 +21,3 @@ def serialize_json(value: PolylineCorridor) -> dict:
     out["Polyline"] = value["polyline"]
     out["Radius"] = value["radius"]
     return out
-
-
-def deserialize_json(data: dict) -> PolylineCorridor:
-    out: PolylineCorridor = {}  # type: ignore[typeddict-item]
-    if data.get("Polyline") is not None:
-        out["polyline"] = data["Polyline"]
-    else:
-        out["polyline"] = ""
-    if data.get("Radius") is not None:
-        out["radius"] = data["Radius"]
-    else:
-        out["radius"] = 0
-    return out

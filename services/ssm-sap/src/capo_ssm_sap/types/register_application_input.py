@@ -81,63 +81,6 @@ def serialize_json(value: RegisterApplicationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RegisterApplicationInput:
-    out: RegisterApplicationInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("ApplicationType") is not None:
-        import capo_ssm_sap.types.application_type
-
-        out["application_type"] = capo_ssm_sap.types.application_type.deserialize_json(
-            data["ApplicationType"]
-        )
-    else:
-        import typing
-
-        out["application_type"] = typing.cast(
-            "capo_ssm_sap.types.application_type.ApplicationType", ""
-        )
-    if data.get("Instances") is not None:
-        import capo_ssm_sap.types.instance_list
-
-        out["instances"] = capo_ssm_sap.types.instance_list.deserialize_json(
-            data["Instances"]
-        )
-    else:
-        out["instances"] = []
-    if data.get("SapInstanceNumber") is not None:
-        out["sap_instance_number"] = data["SapInstanceNumber"]
-    if data.get("Sid") is not None:
-        out["sid"] = data["Sid"]
-    if data.get("Tags") is not None:
-        import capo_ssm_sap.types.tag_map
-
-        out["tags"] = capo_ssm_sap.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("Credentials") is not None:
-        import capo_ssm_sap.types.application_credential_list
-
-        out["credentials"] = (
-            capo_ssm_sap.types.application_credential_list.deserialize_json(
-                data["Credentials"]
-            )
-        )
-    else:
-        out["credentials"] = []
-    if data.get("DatabaseArn") is not None:
-        out["database_arn"] = data["DatabaseArn"]
-    if data.get("ComponentsInfo") is not None:
-        import capo_ssm_sap.types.component_info_list
-
-        out["components_info"] = (
-            capo_ssm_sap.types.component_info_list.deserialize_json(
-                data["ComponentsInfo"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: RegisterApplicationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:

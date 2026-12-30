@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_continuum.errors import DeserializationError, SerializationError
+from capo_continuum.errors import SerializationError
 from capo_continuum.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -61,38 +61,6 @@ def serialize_json(value: ProviderConfiguration) -> dict:
         return {"s3": capo_continuum.types.s3_configuration.serialize_json(value["s3"])}
     else:
         raise SerializationError("ProviderConfiguration: no variant present")
-
-
-def deserialize_json(data: dict) -> ProviderConfiguration:
-    if data.get("github") is not None:
-        import capo_continuum.types.git_hub_configuration
-
-        return {
-            "github": capo_continuum.types.git_hub_configuration.deserialize_json(
-                data["github"]
-            )
-        }
-    elif data.get("gitlab") is not None:
-        import capo_continuum.types.git_lab_configuration
-
-        return {
-            "gitlab": capo_continuum.types.git_lab_configuration.deserialize_json(
-                data["gitlab"]
-            )
-        }
-    elif data.get("s3") is not None:
-        import capo_continuum.types.s3_configuration
-
-        return {
-            "s3": capo_continuum.types.s3_configuration.deserialize_json(data["s3"])
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ProviderConfiguration: no recognized variant key")
 
 
 def redact_sensitive(value: ProviderConfiguration) -> dict[str, Any]:

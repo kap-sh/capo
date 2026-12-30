@@ -21,10 +21,3 @@ def serialize_json(value: IncrementalPullConfig) -> dict:
     if "datetime_type_field_name" in value:
         out["DatetimeTypeFieldName"] = value["datetime_type_field_name"]
     return out
-
-
-def deserialize_json(data: dict) -> IncrementalPullConfig:
-    out: IncrementalPullConfig = {}  # type: ignore[typeddict-item]
-    if data.get("DatetimeTypeFieldName") is not None:
-        out["datetime_type_field_name"] = data["DatetimeTypeFieldName"]
-    return out

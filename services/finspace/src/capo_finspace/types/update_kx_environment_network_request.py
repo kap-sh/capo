@@ -48,30 +48,3 @@ def serialize_json(value: UpdateKxEnvironmentNetworkRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateKxEnvironmentNetworkRequest:
-    out: UpdateKxEnvironmentNetworkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("transitGatewayConfiguration") is not None:
-        import capo_finspace.types.transit_gateway_configuration
-
-        out["transit_gateway_configuration"] = (
-            capo_finspace.types.transit_gateway_configuration.deserialize_json(
-                data["transitGatewayConfiguration"]
-            )
-        )
-    if data.get("customDNSConfiguration") is not None:
-        import capo_finspace.types.custom_dns_configuration
-
-        out["custom_dns_configuration"] = (
-            capo_finspace.types.custom_dns_configuration.deserialize_json(
-                data["customDNSConfiguration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

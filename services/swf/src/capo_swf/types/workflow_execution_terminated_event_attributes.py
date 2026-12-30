@@ -25,28 +25,6 @@ class WorkflowExecutionTerminatedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkflowExecutionTerminatedEventAttributes) -> dict:
-    out: dict = {}
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    if "details" in value:
-        out["details"] = value["details"]
-    import capo_swf.types.child_policy
-
-    out["childPolicy"] = capo_swf.types.child_policy.serialize_aws_json_1_0(
-        value["child_policy"]
-    )
-    if "cause" in value:
-        import capo_swf.types.workflow_execution_terminated_cause
-
-        out["cause"] = (
-            capo_swf.types.workflow_execution_terminated_cause.serialize_aws_json_1_0(
-                value["cause"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionTerminatedEventAttributes:
     out: WorkflowExecutionTerminatedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:

@@ -27,18 +27,3 @@ def serialize_json(value: UpdatePricingPlanRequest) -> dict:
             value["bundle_names"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePricingPlanRequest:
-    out: UpdatePricingPlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("pricingMode") is not None:
-        out["pricing_mode"] = data["pricingMode"]
-    else:
-        out["pricing_mode"] = ""
-    if data.get("bundleNames") is not None:
-        import capo_iottwinmaker.types.pricing_bundles
-
-        out["bundle_names"] = capo_iottwinmaker.types.pricing_bundles.deserialize_json(
-            data["bundleNames"]
-        )
-    return out

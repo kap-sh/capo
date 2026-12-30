@@ -11,7 +11,3 @@ AgentStatuses: TypeAlias = list["capo_connect.types.agent_status_id.AgentStatusI
 # --- restJson1 ser/de ---
 def serialize_json(value: AgentStatuses) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> AgentStatuses:
-    return [item for item in data if item is not None]

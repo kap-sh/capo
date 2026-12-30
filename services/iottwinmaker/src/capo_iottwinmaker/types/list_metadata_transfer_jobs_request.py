@@ -45,28 +45,3 @@ def serialize_json(value: ListMetadataTransferJobsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListMetadataTransferJobsRequest:
-    out: ListMetadataTransferJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceType") is not None:
-        out["source_type"] = data["sourceType"]
-    else:
-        out["source_type"] = ""
-    if data.get("destinationType") is not None:
-        out["destination_type"] = data["destinationType"]
-    else:
-        out["destination_type"] = ""
-    if data.get("filters") is not None:
-        import capo_iottwinmaker.types.list_metadata_transfer_jobs_filters
-
-        out["filters"] = (
-            capo_iottwinmaker.types.list_metadata_transfer_jobs_filters.deserialize_json(
-                data["filters"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

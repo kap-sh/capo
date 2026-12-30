@@ -37,39 +37,6 @@ class SolutionUpdateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SolutionUpdateSummary) -> dict:
-    out: dict = {}
-    if "solution_update_config" in value:
-        import capo_personalize.types.solution_update_config
-
-        out["solutionUpdateConfig"] = (
-            capo_personalize.types.solution_update_config.serialize_aws_json_1_1(
-                value["solution_update_config"]
-            )
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "perform_auto_training" in value:
-        out["performAutoTraining"] = value["perform_auto_training"]
-    if "perform_incremental_update" in value:
-        out["performIncrementalUpdate"] = value["perform_incremental_update"]
-    if "creation_date_time" in value:
-        import capo_personalize.types.date
-
-        out["creationDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_personalize.types.date
-
-        out["lastUpdatedDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["last_updated_date_time"]
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SolutionUpdateSummary:
     out: SolutionUpdateSummary = {}  # type: ignore[typeddict-item]
     if data.get("solutionUpdateConfig") is not None:

@@ -11,20 +11,6 @@ DoubleRangeList: TypeAlias = list["capo_rds.types.double_range.DoubleRange"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DoubleRangeList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.double_range
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.double_range.serialize_query(
-            item, pairs, f"{prefix}.DoubleRange.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> DoubleRangeList:
     import capo_rds.types.double_range
 
@@ -32,18 +18,6 @@ def deserialize_query(el: Element) -> DoubleRangeList:
     for child in el.findall("DoubleRange"):
         out.append(capo_rds.types.double_range.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: DoubleRangeList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.double_range
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.double_range.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> DoubleRangeList:

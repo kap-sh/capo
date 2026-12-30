@@ -26,28 +26,6 @@ class RequiredActivatedType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RequiredActivatedType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "type_name_alias" in value:
-        pairs.append((f"{key_prefix}TypeNameAlias", str(value["type_name_alias"])))
-    if "original_type_name" in value:
-        pairs.append(
-            (f"{key_prefix}OriginalTypeName", str(value["original_type_name"]))
-        )
-    if "publisher_id" in value:
-        pairs.append((f"{key_prefix}PublisherId", str(value["publisher_id"])))
-    if "supported_major_versions" in value:
-        import capo_cloudformation.types.supported_major_versions
-
-        capo_cloudformation.types.supported_major_versions.serialize_query(
-            value["supported_major_versions"],
-            pairs,
-            f"{key_prefix}SupportedMajorVersions",
-        )
-
-
 def deserialize_query(el: Element) -> RequiredActivatedType:
     out: RequiredActivatedType = {}  # type: ignore[typeddict-item]
     child_type_name_alias = el.find("TypeNameAlias")

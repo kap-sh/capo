@@ -46,32 +46,3 @@ def serialize_json(value: RejectPredictionsInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> RejectPredictionsInput:
-    out: RejectPredictionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("revision") is not None:
-        out["revision"] = data["revision"]
-    if data.get("rejectRule") is not None:
-        import capo_datazone.types.reject_rule
-
-        out["reject_rule"] = capo_datazone.types.reject_rule.deserialize_json(
-            data["rejectRule"]
-        )
-    if data.get("rejectChoices") is not None:
-        import capo_datazone.types.reject_choices
-
-        out["reject_choices"] = capo_datazone.types.reject_choices.deserialize_json(
-            data["rejectChoices"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

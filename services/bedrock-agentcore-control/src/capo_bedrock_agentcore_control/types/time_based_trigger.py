@@ -9,13 +9,6 @@ class TimeBasedTrigger(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeBasedTrigger) -> dict:
-    out: dict = {}
-    if "idle_session_timeout" in value:
-        out["idleSessionTimeout"] = value["idle_session_timeout"]
-    return out
-
-
 def deserialize_json(data: dict) -> TimeBasedTrigger:
     out: TimeBasedTrigger = {}  # type: ignore[typeddict-item]
     if data.get("idleSessionTimeout") is not None:

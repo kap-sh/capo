@@ -19,12 +19,3 @@ class ListClassificationScopesRequest(TypedDict, closed=True):
 def serialize_json(value: ListClassificationScopesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListClassificationScopesRequest:
-    out: ListClassificationScopesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

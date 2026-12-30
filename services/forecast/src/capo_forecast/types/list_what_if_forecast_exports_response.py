@@ -19,21 +19,6 @@ class ListWhatIfForecastExportsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListWhatIfForecastExportsResponse) -> dict:
-    out: dict = {}
-    if "what_if_forecast_exports" in value:
-        import capo_forecast.types.what_if_forecast_exports
-
-        out["WhatIfForecastExports"] = (
-            capo_forecast.types.what_if_forecast_exports.serialize_aws_json_1_1(
-                value["what_if_forecast_exports"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListWhatIfForecastExportsResponse:
     out: ListWhatIfForecastExportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("WhatIfForecastExports") is not None:

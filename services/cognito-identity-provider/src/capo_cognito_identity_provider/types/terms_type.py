@@ -41,50 +41,6 @@ class TermsType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TermsType) -> dict:
-    out: dict = {}
-    out["TermsId"] = value["terms_id"]
-    out["UserPoolId"] = value["user_pool_id"]
-    out["ClientId"] = value.get("client_id", "")
-    out["TermsName"] = value["terms_name"]
-    import capo_cognito_identity_provider.types.terms_source_type
-
-    out["TermsSource"] = (
-        capo_cognito_identity_provider.types.terms_source_type.serialize_aws_json_1_1(
-            value["terms_source"]
-        )
-    )
-    import capo_cognito_identity_provider.types.terms_enforcement_type
-
-    out["Enforcement"] = (
-        capo_cognito_identity_provider.types.terms_enforcement_type.serialize_aws_json_1_1(
-            value["enforcement"]
-        )
-    )
-    import capo_cognito_identity_provider.types.links_type
-
-    out["Links"] = (
-        capo_cognito_identity_provider.types.links_type.serialize_aws_json_1_1(
-            value["links"]
-        )
-    )
-    import capo_cognito_identity_provider.types.date_type
-
-    out["CreationDate"] = (
-        capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-            value["creation_date"]
-        )
-    )
-    import capo_cognito_identity_provider.types.date_type
-
-    out["LastModifiedDate"] = (
-        capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-            value["last_modified_date"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TermsType:
     out: TermsType = {}  # type: ignore[typeddict-item]
     if data.get("TermsId") is not None:

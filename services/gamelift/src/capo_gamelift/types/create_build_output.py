@@ -22,29 +22,6 @@ class CreateBuildOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBuildOutput) -> dict:
-    out: dict = {}
-    if "build" in value:
-        import capo_gamelift.types.build
-
-        out["Build"] = capo_gamelift.types.build.serialize_aws_json_1_1(value["build"])
-    if "upload_credentials" in value:
-        import capo_gamelift.types.aws_credentials
-
-        out["UploadCredentials"] = (
-            capo_gamelift.types.aws_credentials.serialize_aws_json_1_1(
-                value["upload_credentials"]
-            )
-        )
-    if "storage_location" in value:
-        import capo_gamelift.types.s3_location
-
-        out["StorageLocation"] = capo_gamelift.types.s3_location.serialize_aws_json_1_1(
-            value["storage_location"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateBuildOutput:
     out: CreateBuildOutput = {}  # type: ignore[typeddict-item]
     if data.get("Build") is not None:
@@ -71,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateBuildOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateBuildOutput) -> dict:
-    out: dict = {}
-    if "build" in value:
-        import capo_gamelift.types.build
-
-        out["Build"] = capo_gamelift.types.build.serialize_cbor(value["build"])
-    if "upload_credentials" in value:
-        import capo_gamelift.types.aws_credentials
-
-        out["UploadCredentials"] = capo_gamelift.types.aws_credentials.serialize_cbor(
-            value["upload_credentials"]
-        )
-    if "storage_location" in value:
-        import capo_gamelift.types.s3_location
-
-        out["StorageLocation"] = capo_gamelift.types.s3_location.serialize_cbor(
-            value["storage_location"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateBuildOutput:
     out: CreateBuildOutput = {}  # type: ignore[typeddict-item]
     if data.get("Build") is not None:

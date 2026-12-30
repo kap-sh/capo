@@ -9,9 +9,5 @@ SubscriptionEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriptionEventType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SubscriptionEventType:
     return cast(SubscriptionEventType, data)

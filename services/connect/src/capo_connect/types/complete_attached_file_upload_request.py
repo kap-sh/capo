@@ -23,20 +23,3 @@ class CompleteAttachedFileUploadRequest(TypedDict, closed=True):
 def serialize_json(value: CompleteAttachedFileUploadRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CompleteAttachedFileUploadRequest:
-    out: CompleteAttachedFileUploadRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("FileId") is not None:
-        out["file_id"] = data["FileId"]
-    else:
-        out["file_id"] = ""
-    if data.get("AssociatedResourceArn") is not None:
-        out["associated_resource_arn"] = data["AssociatedResourceArn"]
-    else:
-        out["associated_resource_arn"] = ""
-    return out

@@ -24,23 +24,3 @@ def serialize_json(value: KxClusterCodeDeploymentConfiguration) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> KxClusterCodeDeploymentConfiguration:
-    out: KxClusterCodeDeploymentConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("deploymentStrategy") is not None:
-        import capo_finspace.types.kx_cluster_code_deployment_strategy
-
-        out["deployment_strategy"] = (
-            capo_finspace.types.kx_cluster_code_deployment_strategy.deserialize_json(
-                data["deploymentStrategy"]
-            )
-        )
-    else:
-        import typing
-
-        out["deployment_strategy"] = typing.cast(
-            "capo_finspace.types.kx_cluster_code_deployment_strategy.KxClusterCodeDeploymentStrategy",
-            "",
-        )
-    return out

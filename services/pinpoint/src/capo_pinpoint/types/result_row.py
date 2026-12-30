@@ -20,23 +20,6 @@ class ResultRow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultRow) -> dict:
-    out: dict = {}
-    if "grouped_bys" in value:
-        import capo_pinpoint.types.list_of_result_row_value
-
-        out["GroupedBys"] = capo_pinpoint.types.list_of_result_row_value.serialize_json(
-            value["grouped_bys"]
-        )
-    if "values" in value:
-        import capo_pinpoint.types.list_of_result_row_value
-
-        out["Values"] = capo_pinpoint.types.list_of_result_row_value.serialize_json(
-            value["values"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResultRow:
     out: ResultRow = {}  # type: ignore[typeddict-item]
     if data.get("GroupedBys") is not None:

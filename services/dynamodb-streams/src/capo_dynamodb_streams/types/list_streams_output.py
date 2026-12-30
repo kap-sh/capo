@@ -19,19 +19,6 @@ class ListStreamsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListStreamsOutput) -> dict:
-    out: dict = {}
-    if "streams" in value:
-        import capo_dynamodb_streams.types.stream_list
-
-        out["Streams"] = capo_dynamodb_streams.types.stream_list.serialize_aws_json_1_0(
-            value["streams"]
-        )
-    if "last_evaluated_stream_arn" in value:
-        out["LastEvaluatedStreamArn"] = value["last_evaluated_stream_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListStreamsOutput:
     out: ListStreamsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Streams") is not None:

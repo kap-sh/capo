@@ -36,48 +36,6 @@ class GetConfigurationManagerOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfigurationManagerOutput) -> dict:
-    out: dict = {}
-    out["ManagerArn"] = value["manager_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "created_at" in value:
-        import capo_ssm_quicksetup._protocol.serialize
-
-        out["CreatedAt"] = capo_ssm_quicksetup._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "last_modified_at" in value:
-        import capo_ssm_quicksetup._protocol.serialize
-
-        out["LastModifiedAt"] = capo_ssm_quicksetup._protocol.serialize.fmt_date_time(
-            value["last_modified_at"]
-        )
-    if "status_summaries" in value:
-        import capo_ssm_quicksetup.types.status_summaries_list
-
-        out["StatusSummaries"] = (
-            capo_ssm_quicksetup.types.status_summaries_list.serialize_json(
-                value["status_summaries"]
-            )
-        )
-    if "configuration_definitions" in value:
-        import capo_ssm_quicksetup.types.configuration_definitions_list
-
-        out["ConfigurationDefinitions"] = (
-            capo_ssm_quicksetup.types.configuration_definitions_list.serialize_json(
-                value["configuration_definitions"]
-            )
-        )
-    if "tags" in value:
-        import capo_ssm_quicksetup.types.tags_map
-
-        out["Tags"] = capo_ssm_quicksetup.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetConfigurationManagerOutput:
     out: GetConfigurationManagerOutput = {}  # type: ignore[typeddict-item]
     if data.get("ManagerArn") is not None:

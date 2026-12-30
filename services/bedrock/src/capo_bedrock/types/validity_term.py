@@ -9,13 +9,6 @@ class ValidityTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidityTerm) -> dict:
-    out: dict = {}
-    if "agreement_duration" in value:
-        out["agreementDuration"] = value["agreement_duration"]
-    return out
-
-
 def deserialize_json(data: dict) -> ValidityTerm:
     out: ValidityTerm = {}  # type: ignore[typeddict-item]
     if data.get("agreementDuration") is not None:

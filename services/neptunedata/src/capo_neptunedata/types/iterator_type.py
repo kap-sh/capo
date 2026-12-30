@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.neptunedata#IteratorType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 IteratorType: TypeAlias = Literal[
     "AT_SEQUENCE_NUMBER",
@@ -13,7 +13,3 @@ IteratorType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: IteratorType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> IteratorType:
-    return cast(IteratorType, data)

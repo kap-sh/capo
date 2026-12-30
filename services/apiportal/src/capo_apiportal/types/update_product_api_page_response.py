@@ -39,44 +39,6 @@ class UpdateProductApiPageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProductApiPageResponse) -> dict:
-    out: dict = {}
-    out["productApiPageId"] = value["product_api_page_id"]
-    out["productApiPageArn"] = value["product_api_page_arn"]
-    import capo_apiportal.types.api_id
-
-    out["apiId"] = capo_apiportal.types.api_id.serialize_json(value["api_id"])
-    import capo_apiportal.types.api_page_display_content_response
-
-    out["displayContent"] = (
-        capo_apiportal.types.api_page_display_content_response.serialize_json(
-            value["display_content"]
-        )
-    )
-    import capo_apiportal.types.try_it_state
-
-    out["tryItState"] = capo_apiportal.types.try_it_state.serialize_json(
-        value["try_it_state"]
-    )
-    import capo_apiportal.types._prelude.timestamp
-
-    out["updatedAt"] = capo_apiportal.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    import capo_apiportal.types.status
-
-    out["status"] = capo_apiportal.types.status.serialize_json(value["status"])
-    if "status_exception" in value:
-        import capo_apiportal.types.product_api_page_status_exception
-
-        out["statusException"] = (
-            capo_apiportal.types.product_api_page_status_exception.serialize_json(
-                value["status_exception"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateProductApiPageResponse:
     out: UpdateProductApiPageResponse = {}  # type: ignore[typeddict-item]
     if data.get("productApiPageId") is not None:

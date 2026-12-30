@@ -19,21 +19,6 @@ class CreateClusterResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateClusterResult) -> dict:
-    out: dict = {}
-    if "cluster_id" in value:
-        out["ClusterId"] = value["cluster_id"]
-    if "job_list_entries" in value:
-        import capo_snowball.types.job_list_entry_list
-
-        out["JobListEntries"] = (
-            capo_snowball.types.job_list_entry_list.serialize_aws_json_1_1(
-                value["job_list_entries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateClusterResult:
     out: CreateClusterResult = {}  # type: ignore[typeddict-item]
     if data.get("ClusterId") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateClusterResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateClusterResult) -> dict:
-    out: dict = {}
-    if "cluster_id" in value:
-        out["ClusterId"] = value["cluster_id"]
-    if "job_list_entries" in value:
-        import capo_snowball.types.job_list_entry_list
-
-        out["JobListEntries"] = capo_snowball.types.job_list_entry_list.serialize_cbor(
-            value["job_list_entries"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateClusterResult:
     out: CreateClusterResult = {}  # type: ignore[typeddict-item]
     if data.get("ClusterId") is not None:

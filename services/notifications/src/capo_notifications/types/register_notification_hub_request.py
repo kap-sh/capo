@@ -18,12 +18,3 @@ def serialize_json(value: RegisterNotificationHubRequest) -> dict:
     out: dict = {}
     out["notificationHubRegion"] = value["notification_hub_region"]
     return out
-
-
-def deserialize_json(data: dict) -> RegisterNotificationHubRequest:
-    out: RegisterNotificationHubRequest = {}  # type: ignore[typeddict-item]
-    if data.get("notificationHubRegion") is not None:
-        out["notification_hub_region"] = data["notificationHubRegion"]
-    else:
-        out["notification_hub_region"] = ""
-    return out

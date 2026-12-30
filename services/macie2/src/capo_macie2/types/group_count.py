@@ -17,15 +17,6 @@ class GroupCount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupCount) -> dict:
-    out: dict = {}
-    if "count" in value:
-        out["count"] = value["count"]
-    if "group_key" in value:
-        out["groupKey"] = value["group_key"]
-    return out
-
-
 def deserialize_json(data: dict) -> GroupCount:
     out: GroupCount = {}  # type: ignore[typeddict-item]
     if data.get("count") is not None:

@@ -17,16 +17,6 @@ class WorkflowExecutionCanceledEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkflowExecutionCanceledEventAttributes) -> dict:
-    out: dict = {}
-    if "details" in value:
-        out["details"] = value["details"]
-    out["decisionTaskCompletedEventId"] = value.get(
-        "decision_task_completed_event_id", 0
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionCanceledEventAttributes:
     out: WorkflowExecutionCanceledEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("details") is not None:

@@ -44,39 +44,6 @@ class CoreNetworkChangeEventValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreNetworkChangeEventValues) -> dict:
-    out: dict = {}
-    if "edge_location" in value:
-        out["EdgeLocation"] = value["edge_location"]
-    if "peer_edge_location" in value:
-        out["PeerEdgeLocation"] = value["peer_edge_location"]
-    if "routing_policy_direction" in value:
-        import capo_networkmanager.types.routing_policy_direction
-
-        out["RoutingPolicyDirection"] = (
-            capo_networkmanager.types.routing_policy_direction.serialize_json(
-                value["routing_policy_direction"]
-            )
-        )
-    if "segment_name" in value:
-        out["SegmentName"] = value["segment_name"]
-    if "network_function_group_name" in value:
-        out["NetworkFunctionGroupName"] = value["network_function_group_name"]
-    if "attachment_id" in value:
-        out["AttachmentId"] = value["attachment_id"]
-    if "cidr" in value:
-        out["Cidr"] = value["cidr"]
-    if "routing_policy_association_details" in value:
-        import capo_networkmanager.types.routing_policy_association_details_list
-
-        out["RoutingPolicyAssociationDetails"] = (
-            capo_networkmanager.types.routing_policy_association_details_list.serialize_json(
-                value["routing_policy_association_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CoreNetworkChangeEventValues:
     out: CoreNetworkChangeEventValues = {}  # type: ignore[typeddict-item]
     if data.get("EdgeLocation") is not None:

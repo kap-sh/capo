@@ -35,49 +35,6 @@ class DescribeNetworkInterfaceAttributeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeNetworkInterfaceAttributeResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "attachment" in value:
-        import capo_ec2.types.network_interface_attachment
-
-        capo_ec2.types.network_interface_attachment.serialize_ec2_query(
-            value["attachment"], pairs, f"{key_prefix}Attachment"
-        )
-    if "description" in value:
-        import capo_ec2.types.attribute_value
-
-        capo_ec2.types.attribute_value.serialize_ec2_query(
-            value["description"], pairs, f"{key_prefix}Description"
-        )
-    if "groups" in value:
-        import capo_ec2.types.group_identifier_list
-
-        capo_ec2.types.group_identifier_list.serialize_ec2_query(
-            value["groups"], pairs, f"{key_prefix}GroupSet"
-        )
-    if "network_interface_id" in value:
-        pairs.append(
-            (f"{key_prefix}NetworkInterfaceId", str(value["network_interface_id"]))
-        )
-    if "source_dest_check" in value:
-        import capo_ec2.types.attribute_boolean_value
-
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
-            value["source_dest_check"], pairs, f"{key_prefix}SourceDestCheck"
-        )
-    if "associate_public_ip_address" in value:
-        pairs.append(
-            (
-                f"{key_prefix}AssociatePublicIpAddress",
-                "true" if value["associate_public_ip_address"] else "false",
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeNetworkInterfaceAttributeResult:
     out: DescribeNetworkInterfaceAttributeResult = {}  # type: ignore[typeddict-item]
     child_attachment = el.find("attachment")

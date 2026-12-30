@@ -34,15 +34,6 @@ def serialize_json(value: TruckWeight) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TruckWeight:
-    out: TruckWeight = {}  # type: ignore[typeddict-item]
-    if data.get("Total") is not None:
-        out["total"] = float(data["Total"])
-    if data.get("Unit") is not None:
-        out["unit"] = data["Unit"]
-    return out
-
-
 def redact_sensitive(value: TruckWeight) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "total" in value:

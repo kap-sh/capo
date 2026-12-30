@@ -11,19 +11,6 @@ PendingMaintenanceActionDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PendingMaintenanceActionDetailsList) -> list:
-    import capo_docdb_elastic.types.pending_maintenance_action_details
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_docdb_elastic.types.pending_maintenance_action_details.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> PendingMaintenanceActionDetailsList:
     import capo_docdb_elastic.types.pending_maintenance_action_details
 

@@ -16,19 +16,6 @@ class AcceptSharedDirectoryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcceptSharedDirectoryResult) -> dict:
-    out: dict = {}
-    if "shared_directory" in value:
-        import capo_directory_service.types.shared_directory
-
-        out["SharedDirectory"] = (
-            capo_directory_service.types.shared_directory.serialize_aws_json_1_1(
-                value["shared_directory"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AcceptSharedDirectoryResult:
     out: AcceptSharedDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("SharedDirectory") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> AcceptSharedDirectoryResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AcceptSharedDirectoryResult) -> dict:
-    out: dict = {}
-    if "shared_directory" in value:
-        import capo_directory_service.types.shared_directory
-
-        out["SharedDirectory"] = (
-            capo_directory_service.types.shared_directory.serialize_cbor(
-                value["shared_directory"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AcceptSharedDirectoryResult:
     out: AcceptSharedDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("SharedDirectory") is not None:

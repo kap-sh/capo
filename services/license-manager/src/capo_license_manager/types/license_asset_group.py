@@ -48,63 +48,6 @@ class LicenseAssetGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LicenseAssetGroup) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "license_asset_group_configurations" in value:
-        import capo_license_manager.types.license_asset_group_configuration_list
-
-        out["LicenseAssetGroupConfigurations"] = (
-            capo_license_manager.types.license_asset_group_configuration_list.serialize_aws_json_1_1(
-                value["license_asset_group_configurations"]
-            )
-        )
-    import capo_license_manager.types.license_asset_ruleset_arn_list
-
-    out["AssociatedLicenseAssetRulesetARNs"] = (
-        capo_license_manager.types.license_asset_ruleset_arn_list.serialize_aws_json_1_1(
-            value["associated_license_asset_ruleset_ar_ns"]
-        )
-    )
-    if "properties" in value:
-        import capo_license_manager.types.license_asset_group_property_list
-
-        out["Properties"] = (
-            capo_license_manager.types.license_asset_group_property_list.serialize_aws_json_1_1(
-                value["properties"]
-            )
-        )
-    out["LicenseAssetGroupArn"] = value["license_asset_group_arn"]
-    import capo_license_manager.types.license_asset_group_status
-
-    out["Status"] = (
-        capo_license_manager.types.license_asset_group_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "latest_usage_analysis_time" in value:
-        import capo_license_manager.types.date_time
-
-        out["LatestUsageAnalysisTime"] = (
-            capo_license_manager.types.date_time.serialize_aws_json_1_1(
-                value["latest_usage_analysis_time"]
-            )
-        )
-    if "latest_resource_discovery_time" in value:
-        import capo_license_manager.types.date_time
-
-        out["LatestResourceDiscoveryTime"] = (
-            capo_license_manager.types.date_time.serialize_aws_json_1_1(
-                value["latest_resource_discovery_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LicenseAssetGroup:
     out: LicenseAssetGroup = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

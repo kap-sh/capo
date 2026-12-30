@@ -19,20 +19,6 @@ class ListReplicationSetsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReplicationSetsOutput) -> dict:
-    out: dict = {}
-    import capo_ssm_incidents.types.replication_set_arn_list
-
-    out["replicationSetArns"] = (
-        capo_ssm_incidents.types.replication_set_arn_list.serialize_json(
-            value["replication_set_arns"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListReplicationSetsOutput:
     out: ListReplicationSetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("replicationSetArns") is not None:

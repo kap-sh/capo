@@ -50,63 +50,6 @@ class CapacityProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProvider) -> dict:
-    out: dict = {}
-    out["CapacityProviderArn"] = value["capacity_provider_arn"]
-    import capo_lambda.types.capacity_provider_state
-
-    out["State"] = capo_lambda.types.capacity_provider_state.serialize_json(
-        value["state"]
-    )
-    import capo_lambda.types.capacity_provider_vpc_config
-
-    out["VpcConfig"] = capo_lambda.types.capacity_provider_vpc_config.serialize_json(
-        value["vpc_config"]
-    )
-    import capo_lambda.types.capacity_provider_permissions_config
-
-    out["PermissionsConfig"] = (
-        capo_lambda.types.capacity_provider_permissions_config.serialize_json(
-            value["permissions_config"]
-        )
-    )
-    if "instance_requirements" in value:
-        import capo_lambda.types.instance_requirements
-
-        out["InstanceRequirements"] = (
-            capo_lambda.types.instance_requirements.serialize_json(
-                value["instance_requirements"]
-            )
-        )
-    if "capacity_provider_scaling_config" in value:
-        import capo_lambda.types.capacity_provider_scaling_config
-
-        out["CapacityProviderScalingConfig"] = (
-            capo_lambda.types.capacity_provider_scaling_config.serialize_json(
-                value["capacity_provider_scaling_config"]
-            )
-        )
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    if "last_modified" in value:
-        out["LastModified"] = value["last_modified"]
-    if "propagate_tags" in value:
-        import capo_lambda.types.propagate_tags
-
-        out["PropagateTags"] = capo_lambda.types.propagate_tags.serialize_json(
-            value["propagate_tags"]
-        )
-    if "telemetry_config" in value:
-        import capo_lambda.types.capacity_provider_telemetry_config
-
-        out["TelemetryConfig"] = (
-            capo_lambda.types.capacity_provider_telemetry_config.serialize_json(
-                value["telemetry_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CapacityProvider:
     out: CapacityProvider = {}  # type: ignore[typeddict-item]
     if data.get("CapacityProviderArn") is not None:

@@ -20,26 +20,3 @@ class GetGatewayResponseRequest(TypedDict, closed=True):
 def serialize_json(value: GetGatewayResponseRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetGatewayResponseRequest:
-    out: GetGatewayResponseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("restApiId") is not None:
-        out["rest_api_id"] = data["restApiId"]
-    else:
-        out["rest_api_id"] = ""
-    if data.get("responseType") is not None:
-        import capo_api_gateway.types.gateway_response_type
-
-        out["response_type"] = (
-            capo_api_gateway.types.gateway_response_type.deserialize_json(
-                data["responseType"]
-            )
-        )
-    else:
-        import typing
-
-        out["response_type"] = typing.cast(
-            "capo_api_gateway.types.gateway_response_type.GatewayResponseType", ""
-        )
-    return out

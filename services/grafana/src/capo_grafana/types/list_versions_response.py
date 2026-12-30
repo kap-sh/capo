@@ -19,19 +19,6 @@ class ListVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVersionsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "grafana_versions" in value:
-        import capo_grafana.types.grafana_version_list
-
-        out["grafanaVersions"] = capo_grafana.types.grafana_version_list.serialize_json(
-            value["grafana_versions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListVersionsResponse:
     out: ListVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

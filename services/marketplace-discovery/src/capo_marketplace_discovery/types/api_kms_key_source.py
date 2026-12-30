@@ -17,13 +17,6 @@ class ApiKmsKeySource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiKmsKeySource) -> dict:
-    out: dict = {}
-    out["aliasArn"] = value["alias_arn"]
-    out["roleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApiKmsKeySource:
     out: ApiKmsKeySource = {}  # type: ignore[typeddict-item]
     if data.get("aliasArn") is not None:

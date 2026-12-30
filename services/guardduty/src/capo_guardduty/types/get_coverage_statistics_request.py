@@ -43,28 +43,3 @@ def serialize_json(value: GetCoverageStatisticsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> GetCoverageStatisticsRequest:
-    out: GetCoverageStatisticsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("filterCriteria") is not None:
-        import capo_guardduty.types.coverage_filter_criteria
-
-        out["filter_criteria"] = (
-            capo_guardduty.types.coverage_filter_criteria.deserialize_json(
-                data["filterCriteria"]
-            )
-        )
-    if data.get("statisticsType") is not None:
-        import capo_guardduty.types.coverage_statistics_type_list
-
-        out["statistics_type"] = (
-            capo_guardduty.types.coverage_statistics_type_list.deserialize_json(
-                data["statisticsType"]
-            )
-        )
-    return out

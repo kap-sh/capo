@@ -16,13 +16,6 @@ class CreateEndpointConfigOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEndpointConfigOutput) -> dict:
-    out: dict = {}
-    if "endpoint_config_arn" in value:
-        out["EndpointConfigArn"] = value["endpoint_config_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateEndpointConfigOutput:
     out: CreateEndpointConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("EndpointConfigArn") is not None:

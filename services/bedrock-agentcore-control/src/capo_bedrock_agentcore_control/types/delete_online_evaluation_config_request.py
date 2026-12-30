@@ -17,12 +17,3 @@ class DeleteOnlineEvaluationConfigRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteOnlineEvaluationConfigRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteOnlineEvaluationConfigRequest:
-    out: DeleteOnlineEvaluationConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("onlineEvaluationConfigId") is not None:
-        out["online_evaluation_config_id"] = data["onlineEvaluationConfigId"]
-    else:
-        out["online_evaluation_config_id"] = ""
-    return out

@@ -42,37 +42,6 @@ class Wave(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Wave) -> dict:
-    out: dict = {}
-    if "wave_id" in value:
-        out["waveID"] = value["wave_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "is_archived" in value:
-        out["isArchived"] = value["is_archived"]
-    if "wave_aggregated_status" in value:
-        import capo_mgn.types.wave_aggregated_status
-
-        out["waveAggregatedStatus"] = (
-            capo_mgn.types.wave_aggregated_status.serialize_json(
-                value["wave_aggregated_status"]
-            )
-        )
-    if "creation_date_time" in value:
-        out["creationDateTime"] = value["creation_date_time"]
-    if "last_modified_date_time" in value:
-        out["lastModifiedDateTime"] = value["last_modified_date_time"]
-    if "tags" in value:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Wave:
     out: Wave = {}  # type: ignore[typeddict-item]
     if data.get("waveID") is not None:

@@ -21,23 +21,6 @@ class ListQualificationTypesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListQualificationTypesResponse) -> dict:
-    out: dict = {}
-    if "num_results" in value:
-        out["NumResults"] = value["num_results"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "qualification_types" in value:
-        import capo_mturk.types.qualification_type_list
-
-        out["QualificationTypes"] = (
-            capo_mturk.types.qualification_type_list.serialize_aws_json_1_1(
-                value["qualification_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListQualificationTypesResponse:
     out: ListQualificationTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NumResults") is not None:

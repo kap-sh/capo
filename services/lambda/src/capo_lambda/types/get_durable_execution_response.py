@@ -64,66 +64,6 @@ class GetDurableExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDurableExecutionResponse) -> dict:
-    out: dict = {}
-    out["DurableExecutionArn"] = value["durable_execution_arn"]
-    out["DurableExecutionName"] = value["durable_execution_name"]
-    out["FunctionArn"] = value["function_arn"]
-    if "input_payload" in value:
-        out["InputPayload"] = value["input_payload"]
-    if "result" in value:
-        out["Result"] = value["result"]
-    if "error" in value:
-        import capo_lambda.types.error_object
-
-        out["Error"] = capo_lambda.types.error_object.serialize_json(value["error"])
-    import capo_lambda.types.execution_timestamp
-
-    out["StartTimestamp"] = capo_lambda.types.execution_timestamp.serialize_json(
-        value["start_timestamp"]
-    )
-    import capo_lambda.types.execution_status
-
-    out["Status"] = capo_lambda.types.execution_status.serialize_json(value["status"])
-    if "end_timestamp" in value:
-        import capo_lambda.types.execution_timestamp
-
-        out["EndTimestamp"] = capo_lambda.types.execution_timestamp.serialize_json(
-            value["end_timestamp"]
-        )
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "trace_header" in value:
-        import capo_lambda.types.trace_header
-
-        out["TraceHeader"] = capo_lambda.types.trace_header.serialize_json(
-            value["trace_header"]
-        )
-    if "execution_data_included" in value:
-        out["ExecutionDataIncluded"] = value["execution_data_included"]
-    if "durable_config" in value:
-        import capo_lambda.types.durable_config
-
-        out["DurableConfig"] = capo_lambda.types.durable_config.serialize_json(
-            value["durable_config"]
-        )
-    if "pause_details" in value:
-        import capo_lambda.types.pause_details
-
-        out["PauseDetails"] = capo_lambda.types.pause_details.serialize_json(
-            value["pause_details"]
-        )
-    if "expected_execution_timeout_timestamp" in value:
-        import capo_lambda.types.execution_timestamp
-
-        out["ExpectedExecutionTimeoutTimestamp"] = (
-            capo_lambda.types.execution_timestamp.serialize_json(
-                value["expected_execution_timeout_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDurableExecutionResponse:
     out: GetDurableExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("DurableExecutionArn") is not None:

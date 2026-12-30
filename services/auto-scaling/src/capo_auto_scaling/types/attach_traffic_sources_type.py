@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.skip_zonal_shift_validation
     import capo_auto_scaling.types.traffic_sources
@@ -49,25 +47,3 @@ def serialize_query(
                 "true" if value["skip_zonal_shift_validation"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> AttachTrafficSourcesType:
-    out: AttachTrafficSourcesType = {}  # type: ignore[typeddict-item]
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_traffic_sources = el.find("TrafficSources")
-    if child_traffic_sources is not None:
-        import capo_auto_scaling.types.traffic_sources
-
-        out["traffic_sources"] = (
-            capo_auto_scaling.types.traffic_sources.deserialize_query(
-                child_traffic_sources
-            )
-        )
-    child_skip_zonal_shift_validation = el.find("SkipZonalShiftValidation")
-    if child_skip_zonal_shift_validation is not None:
-        out["skip_zonal_shift_validation"] = (
-            child_skip_zonal_shift_validation.text or ""
-        ).lower() == "true"
-    return out

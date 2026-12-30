@@ -17,12 +17,3 @@ class GetBaiduChannelRequest(TypedDict, closed=True):
 def serialize_json(value: GetBaiduChannelRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetBaiduChannelRequest:
-    out: GetBaiduChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    return out

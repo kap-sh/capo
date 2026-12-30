@@ -11,15 +11,6 @@ SchemaStatusDetailList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaStatusDetailList) -> list:
-    import capo_cleanrooms.types.schema_status_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_cleanrooms.types.schema_status_detail.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SchemaStatusDetailList:
     import capo_cleanrooms.types.schema_status_detail
 

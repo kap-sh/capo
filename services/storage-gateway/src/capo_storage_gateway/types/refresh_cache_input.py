@@ -34,22 +34,3 @@ def serialize_aws_json_1_1(value: RefreshCacheInput) -> dict:
     if "recursive" in value:
         out["Recursive"] = value["recursive"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RefreshCacheInput:
-    out: RefreshCacheInput = {}  # type: ignore[typeddict-item]
-    if data.get("FileShareARN") is not None:
-        out["file_share_arn"] = data["FileShareARN"]
-    else:
-        out["file_share_arn"] = ""
-    if data.get("FolderList") is not None:
-        import capo_storage_gateway.types.folder_list
-
-        out["folder_list"] = (
-            capo_storage_gateway.types.folder_list.deserialize_aws_json_1_1(
-                data["FolderList"]
-            )
-        )
-    if data.get("Recursive") is not None:
-        out["recursive"] = data["Recursive"]
-    return out

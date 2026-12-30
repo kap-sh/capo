@@ -18,27 +18,6 @@ class ListAllowedMultiRegionClusterUpdatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAllowedMultiRegionClusterUpdatesResponse) -> dict:
-    out: dict = {}
-    if "scale_up_node_types" in value:
-        import capo_memorydb.types.node_type_list
-
-        out["ScaleUpNodeTypes"] = (
-            capo_memorydb.types.node_type_list.serialize_aws_json_1_1(
-                value["scale_up_node_types"]
-            )
-        )
-    if "scale_down_node_types" in value:
-        import capo_memorydb.types.node_type_list
-
-        out["ScaleDownNodeTypes"] = (
-            capo_memorydb.types.node_type_list.serialize_aws_json_1_1(
-                value["scale_down_node_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListAllowedMultiRegionClusterUpdatesResponse:
@@ -63,23 +42,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAllowedMultiRegionClusterUpdatesResponse) -> dict:
-    out: dict = {}
-    if "scale_up_node_types" in value:
-        import capo_memorydb.types.node_type_list
-
-        out["ScaleUpNodeTypes"] = capo_memorydb.types.node_type_list.serialize_cbor(
-            value["scale_up_node_types"]
-        )
-    if "scale_down_node_types" in value:
-        import capo_memorydb.types.node_type_list
-
-        out["ScaleDownNodeTypes"] = capo_memorydb.types.node_type_list.serialize_cbor(
-            value["scale_down_node_types"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAllowedMultiRegionClusterUpdatesResponse:
     out: ListAllowedMultiRegionClusterUpdatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScaleUpNodeTypes") is not None:

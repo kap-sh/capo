@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DescribeInferenceExperimentRequest) -> dict:
     if "name" in value:
         out["Name"] = value["name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceExperimentRequest:
-    out: DescribeInferenceExperimentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    return out

@@ -40,27 +40,6 @@ def serialize_aws_json_1_1(value: CreateAgentEnforcedPolicyRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateAgentEnforcedPolicyRequest:
-    out: CreateAgentEnforcedPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("PolicyBody") is not None:
-        out["policy_body"] = data["PolicyBody"]
-    else:
-        out["policy_body"] = ""
-    if data.get("Tags") is not None:
-        import capo_workspaces.types.tag_list
-
-        out["tags"] = capo_workspaces.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateAgentEnforcedPolicyRequest) -> dict:
     out: dict = {}
@@ -72,25 +51,6 @@ def serialize_cbor(value: CreateAgentEnforcedPolicyRequest) -> dict:
         import capo_workspaces.types.tag_list
 
         out["Tags"] = capo_workspaces.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateAgentEnforcedPolicyRequest:
-    out: CreateAgentEnforcedPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("PolicyBody") is not None:
-        out["policy_body"] = data["PolicyBody"]
-    else:
-        out["policy_body"] = ""
-    if data.get("Tags") is not None:
-        import capo_workspaces.types.tag_list
-
-        out["tags"] = capo_workspaces.types.tag_list.deserialize_cbor(data["Tags"])
     return out
 
 

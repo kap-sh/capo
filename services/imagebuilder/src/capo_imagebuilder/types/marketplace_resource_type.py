@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.imagebuilder#MarketplaceResourceType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 MarketplaceResourceType: TypeAlias = Literal[
     "COMPONENT_DATA",
@@ -11,7 +11,3 @@ MarketplaceResourceType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: MarketplaceResourceType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> MarketplaceResourceType:
-    return cast(MarketplaceResourceType, data)

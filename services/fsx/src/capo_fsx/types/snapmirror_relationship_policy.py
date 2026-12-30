@@ -19,15 +19,6 @@ class SnapmirrorRelationshipPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapmirrorRelationshipPolicy) -> dict:
-    out: dict = {}
-    if "policy_id" in value:
-        out["PolicyId"] = value["policy_id"]
-    if "policy_name" in value:
-        out["PolicyName"] = value["policy_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SnapmirrorRelationshipPolicy:
     out: SnapmirrorRelationshipPolicy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:

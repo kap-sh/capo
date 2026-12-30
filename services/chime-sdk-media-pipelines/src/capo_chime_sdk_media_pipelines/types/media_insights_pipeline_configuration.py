@@ -49,57 +49,6 @@ class MediaInsightsPipelineConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaInsightsPipelineConfiguration) -> dict:
-    out: dict = {}
-    if "media_insights_pipeline_configuration_name" in value:
-        out["MediaInsightsPipelineConfigurationName"] = value[
-            "media_insights_pipeline_configuration_name"
-        ]
-    if "media_insights_pipeline_configuration_arn" in value:
-        out["MediaInsightsPipelineConfigurationArn"] = value[
-            "media_insights_pipeline_configuration_arn"
-        ]
-    if "resource_access_role_arn" in value:
-        out["ResourceAccessRoleArn"] = value["resource_access_role_arn"]
-    if "real_time_alert_configuration" in value:
-        import capo_chime_sdk_media_pipelines.types.real_time_alert_configuration
-
-        out["RealTimeAlertConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.real_time_alert_configuration.serialize_json(
-                value["real_time_alert_configuration"]
-            )
-        )
-    if "elements" in value:
-        import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements
-
-        out["Elements"] = (
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements.serialize_json(
-                value["elements"]
-            )
-        )
-    if "media_insights_pipeline_configuration_id" in value:
-        out["MediaInsightsPipelineConfigurationId"] = value[
-            "media_insights_pipeline_configuration_id"
-        ]
-    if "created_timestamp" in value:
-        import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "updated_timestamp" in value:
-        import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
-
-        out["UpdatedTimestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.serialize_json(
-                value["updated_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MediaInsightsPipelineConfiguration:
     out: MediaInsightsPipelineConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MediaInsightsPipelineConfigurationName") is not None:

@@ -9,13 +9,6 @@ class ContainerRegistryMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerRegistryMetadata) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContainerRegistryMetadata:
     out: ContainerRegistryMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

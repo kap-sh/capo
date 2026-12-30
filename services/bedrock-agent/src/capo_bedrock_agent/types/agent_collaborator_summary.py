@@ -42,38 +42,6 @@ class AgentCollaboratorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentCollaboratorSummary) -> dict:
-    out: dict = {}
-    out["agentId"] = value["agent_id"]
-    out["agentVersion"] = value["agent_version"]
-    out["collaboratorId"] = value["collaborator_id"]
-    import capo_bedrock_agent.types.agent_descriptor
-
-    out["agentDescriptor"] = capo_bedrock_agent.types.agent_descriptor.serialize_json(
-        value["agent_descriptor"]
-    )
-    out["collaborationInstruction"] = value["collaboration_instruction"]
-    import capo_bedrock_agent.types.relay_conversation_history
-
-    out["relayConversationHistory"] = (
-        capo_bedrock_agent.types.relay_conversation_history.serialize_json(
-            value["relay_conversation_history"]
-        )
-    )
-    out["collaboratorName"] = value["collaborator_name"]
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["lastUpdatedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["last_updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentCollaboratorSummary:
     out: AgentCollaboratorSummary = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:

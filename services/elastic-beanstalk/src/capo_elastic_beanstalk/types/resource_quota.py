@@ -16,14 +16,6 @@ class ResourceQuota(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ResourceQuota, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "maximum" in value:
-        pairs.append((f"{key_prefix}Maximum", str(value["maximum"])))
-
-
 def deserialize_query(el: Element) -> ResourceQuota:
     out: ResourceQuota = {}  # type: ignore[typeddict-item]
     child_maximum = el.find("Maximum")

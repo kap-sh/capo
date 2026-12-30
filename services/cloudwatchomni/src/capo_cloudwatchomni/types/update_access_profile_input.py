@@ -31,20 +31,3 @@ def serialize_cbor(value: UpdateAccessProfileInput) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_cbor(data: dict) -> UpdateAccessProfileInput:
-    out: UpdateAccessProfileInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("profileId") is not None:
-        out["profile_id"] = data["profileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

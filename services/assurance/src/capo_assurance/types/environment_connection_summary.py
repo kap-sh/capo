@@ -37,49 +37,6 @@ class EnvironmentConnectionSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnvironmentConnectionSummary) -> dict:
-    out: dict = {}
-    import capo_assurance.types.connection_type
-
-    out["connectionType"] = capo_assurance.types.connection_type.serialize_cbor(
-        value["connection_type"]
-    )
-    import capo_assurance.types.connection_status
-
-    out["status"] = capo_assurance.types.connection_status.serialize_cbor(
-        value["status"]
-    )
-    if "connection_id" in value:
-        out["connectionId"] = value["connection_id"]
-    if "s3" in value:
-        import capo_assurance.types.s3_connection_details
-
-        out["s3"] = capo_assurance.types.s3_connection_details.serialize_cbor(
-            value["s3"]
-        )
-    if "github" in value:
-        import capo_assurance.types.git_hub_connection_details
-
-        out["github"] = capo_assurance.types.git_hub_connection_details.serialize_cbor(
-            value["github"]
-        )
-    if "sharepoint" in value:
-        import capo_assurance.types.share_point_connection_details
-
-        out["sharepoint"] = (
-            capo_assurance.types.share_point_connection_details.serialize_cbor(
-                value["sharepoint"]
-            )
-        )
-    if "created_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EnvironmentConnectionSummary:
     out: EnvironmentConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("connectionType") is not None:

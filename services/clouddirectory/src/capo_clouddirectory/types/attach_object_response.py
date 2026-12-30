@@ -16,13 +16,6 @@ class AttachObjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachObjectResponse) -> dict:
-    out: dict = {}
-    if "attached_object_identifier" in value:
-        out["AttachedObjectIdentifier"] = value["attached_object_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> AttachObjectResponse:
     out: AttachObjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttachedObjectIdentifier") is not None:

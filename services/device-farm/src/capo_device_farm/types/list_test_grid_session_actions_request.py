@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: ListTestGridSessionActionsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTestGridSessionActionsRequest:
-    out: ListTestGridSessionActionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sessionArn") is not None:
-        out["session_arn"] = data["sessionArn"]
-    else:
-        out["session_arn"] = ""
-    if data.get("maxResult") is not None:
-        out["max_result"] = data["maxResult"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

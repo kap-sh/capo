@@ -11,17 +11,6 @@ ApplianceNodeListMemberList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplianceNodeListMemberList) -> list:
-    import capo_backup_external.types.appliance_node_list_member
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_backup_external.types.appliance_node_list_member.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ApplianceNodeListMemberList:
     import capo_backup_external.types.appliance_node_list_member
 

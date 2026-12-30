@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.max_results
     import capo_cloudformation.types.next_token
@@ -40,23 +38,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
     if "max_results" in value:
         pairs.append((f"{key_prefix}MaxResults", str(value["max_results"])))
-
-
-def deserialize_query(el: Element) -> ListStackRefactorsInput:
-    out: ListStackRefactorsInput = {}  # type: ignore[typeddict-item]
-    child_execution_status_filter = el.find("ExecutionStatusFilter")
-    if child_execution_status_filter is not None:
-        import capo_cloudformation.types.stack_refactor_execution_status_filter
-
-        out["execution_status_filter"] = (
-            capo_cloudformation.types.stack_refactor_execution_status_filter.deserialize_query(
-                child_execution_status_filter
-            )
-        )
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    return out

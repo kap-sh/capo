@@ -107,55 +107,6 @@ def serialize_aws_json_1_1(value: UpdateProvisionedProductInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateProvisionedProductInput:
-    out: UpdateProvisionedProductInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("ProvisionedProductName") is not None:
-        out["provisioned_product_name"] = data["ProvisionedProductName"]
-    if data.get("ProvisionedProductId") is not None:
-        out["provisioned_product_id"] = data["ProvisionedProductId"]
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    if data.get("ProductName") is not None:
-        out["product_name"] = data["ProductName"]
-    if data.get("ProvisioningArtifactId") is not None:
-        out["provisioning_artifact_id"] = data["ProvisioningArtifactId"]
-    if data.get("ProvisioningArtifactName") is not None:
-        out["provisioning_artifact_name"] = data["ProvisioningArtifactName"]
-    if data.get("PathId") is not None:
-        out["path_id"] = data["PathId"]
-    if data.get("PathName") is not None:
-        out["path_name"] = data["PathName"]
-    if data.get("ProvisioningParameters") is not None:
-        import capo_service_catalog.types.update_provisioning_parameters
-
-        out["provisioning_parameters"] = (
-            capo_service_catalog.types.update_provisioning_parameters.deserialize_aws_json_1_1(
-                data["ProvisioningParameters"]
-            )
-        )
-    if data.get("ProvisioningPreferences") is not None:
-        import capo_service_catalog.types.update_provisioning_preferences
-
-        out["provisioning_preferences"] = (
-            capo_service_catalog.types.update_provisioning_preferences.deserialize_aws_json_1_1(
-                data["ProvisioningPreferences"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_service_catalog.types.tags
-
-        out["tags"] = capo_service_catalog.types.tags.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    else:
-        out["update_token"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateProvisionedProductInput) -> dict:
     out: dict = {}
@@ -198,51 +149,4 @@ def serialize_cbor(value: UpdateProvisionedProductInput) -> dict:
 
         out["Tags"] = capo_service_catalog.types.tags.serialize_cbor(value["tags"])
     out["UpdateToken"] = value["update_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateProvisionedProductInput:
-    out: UpdateProvisionedProductInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("ProvisionedProductName") is not None:
-        out["provisioned_product_name"] = data["ProvisionedProductName"]
-    if data.get("ProvisionedProductId") is not None:
-        out["provisioned_product_id"] = data["ProvisionedProductId"]
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    if data.get("ProductName") is not None:
-        out["product_name"] = data["ProductName"]
-    if data.get("ProvisioningArtifactId") is not None:
-        out["provisioning_artifact_id"] = data["ProvisioningArtifactId"]
-    if data.get("ProvisioningArtifactName") is not None:
-        out["provisioning_artifact_name"] = data["ProvisioningArtifactName"]
-    if data.get("PathId") is not None:
-        out["path_id"] = data["PathId"]
-    if data.get("PathName") is not None:
-        out["path_name"] = data["PathName"]
-    if data.get("ProvisioningParameters") is not None:
-        import capo_service_catalog.types.update_provisioning_parameters
-
-        out["provisioning_parameters"] = (
-            capo_service_catalog.types.update_provisioning_parameters.deserialize_cbor(
-                data["ProvisioningParameters"]
-            )
-        )
-    if data.get("ProvisioningPreferences") is not None:
-        import capo_service_catalog.types.update_provisioning_preferences
-
-        out["provisioning_preferences"] = (
-            capo_service_catalog.types.update_provisioning_preferences.deserialize_cbor(
-                data["ProvisioningPreferences"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_service_catalog.types.tags
-
-        out["tags"] = capo_service_catalog.types.tags.deserialize_cbor(data["Tags"])
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    else:
-        out["update_token"] = ""
     return out

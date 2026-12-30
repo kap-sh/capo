@@ -17,12 +17,3 @@ class DeleteVoiceInput(TypedDict, closed=True):
 def serialize_json(value: DeleteVoiceInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteVoiceInput:
-    out: DeleteVoiceInput = {}  # type: ignore[typeddict-item]
-    if data.get("VoiceId") is not None:
-        out["voice_id"] = data["VoiceId"]
-    else:
-        out["voice_id"] = ""
-    return out

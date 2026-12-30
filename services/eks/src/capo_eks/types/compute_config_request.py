@@ -33,18 +33,3 @@ def serialize_json(value: ComputeConfigRequest) -> dict:
     if "node_role_arn" in value:
         out["nodeRoleArn"] = value["node_role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> ComputeConfigRequest:
-    out: ComputeConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    if data.get("nodePools") is not None:
-        import capo_eks.types.string_list
-
-        out["node_pools"] = capo_eks.types.string_list.deserialize_json(
-            data["nodePools"]
-        )
-    if data.get("nodeRoleArn") is not None:
-        out["node_role_arn"] = data["nodeRoleArn"]
-    return out

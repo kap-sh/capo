@@ -53,28 +53,3 @@ def serialize_json(value: CreateExperimentTemplateReportConfigurationInput) -> d
     if "post_experiment_duration" in value:
         out["postExperimentDuration"] = value["post_experiment_duration"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateExperimentTemplateReportConfigurationInput:
-    out: CreateExperimentTemplateReportConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("outputs") is not None:
-        import capo_fis.types.experiment_template_report_configuration_outputs_input
-
-        out["outputs"] = (
-            capo_fis.types.experiment_template_report_configuration_outputs_input.deserialize_json(
-                data["outputs"]
-            )
-        )
-    if data.get("dataSources") is not None:
-        import capo_fis.types.experiment_template_report_configuration_data_sources_input
-
-        out["data_sources"] = (
-            capo_fis.types.experiment_template_report_configuration_data_sources_input.deserialize_json(
-                data["dataSources"]
-            )
-        )
-    if data.get("preExperimentDuration") is not None:
-        out["pre_experiment_duration"] = data["preExperimentDuration"]
-    if data.get("postExperimentDuration") is not None:
-        out["post_experiment_duration"] = data["postExperimentDuration"]
-    return out

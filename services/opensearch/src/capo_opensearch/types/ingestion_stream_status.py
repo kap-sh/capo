@@ -14,9 +14,5 @@ IngestionStreamStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionStreamStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> IngestionStreamStatus:
     return cast(IngestionStreamStatus, data)

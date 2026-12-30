@@ -11,15 +11,6 @@ class GetMatchIdOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMatchIdOutput) -> dict:
-    out: dict = {}
-    if "match_id" in value:
-        out["matchId"] = value["match_id"]
-    if "match_rule" in value:
-        out["matchRule"] = value["match_rule"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetMatchIdOutput:
     out: GetMatchIdOutput = {}  # type: ignore[typeddict-item]
     if data.get("matchId") is not None:

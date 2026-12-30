@@ -33,33 +33,6 @@ class SupportPermitRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportPermitRequest) -> dict:
-    out: dict = {}
-    out["requestArn"] = value["request_arn"]
-    import capo_supportauthz.types.permit
-
-    out["permit"] = capo_supportauthz.types.permit.serialize_json(value["permit"])
-    out["supportCaseDisplayId"] = value["support_case_display_id"]
-    import capo_supportauthz.types.support_permit_request_status
-
-    out["status"] = (
-        capo_supportauthz.types.support_permit_request_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_supportauthz.types._prelude.timestamp
-
-    out["createdAt"] = capo_supportauthz.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_supportauthz.types._prelude.timestamp
-
-    out["updatedAt"] = capo_supportauthz.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SupportPermitRequest:
     out: SupportPermitRequest = {}  # type: ignore[typeddict-item]
     if data.get("requestArn") is not None:

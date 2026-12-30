@@ -35,24 +35,3 @@ def serialize_aws_json_1_1(value: PutPremiumRepositoryProductsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutPremiumRepositoryProductsRequest:
-    out: PutPremiumRepositoryProductsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("marketplaceProducts") is not None:
-        import capo_ecr_public.types.marketplace_product_id_list
-
-        out["marketplace_products"] = (
-            capo_ecr_public.types.marketplace_product_id_list.deserialize_aws_json_1_1(
-                data["marketplaceProducts"]
-            )
-        )
-    else:
-        out["marketplace_products"] = []
-    return out

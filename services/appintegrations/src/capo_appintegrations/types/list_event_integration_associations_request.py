@@ -23,16 +23,3 @@ class ListEventIntegrationAssociationsRequest(TypedDict, closed=True):
 def serialize_json(value: ListEventIntegrationAssociationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListEventIntegrationAssociationsRequest:
-    out: ListEventIntegrationAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventIntegrationName") is not None:
-        out["event_integration_name"] = data["EventIntegrationName"]
-    else:
-        out["event_integration_name"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

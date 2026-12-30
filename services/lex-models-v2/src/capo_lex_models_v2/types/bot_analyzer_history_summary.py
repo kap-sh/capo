@@ -22,25 +22,6 @@ class BotAnalyzerHistorySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotAnalyzerHistorySummary) -> dict:
-    out: dict = {}
-    import capo_lex_models_v2.types.bot_analyzer_status
-
-    out["botAnalyzerStatus"] = (
-        capo_lex_models_v2.types.bot_analyzer_status.serialize_json(
-            value["bot_analyzer_status"]
-        )
-    )
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    out["botAnalyzerRequestId"] = value["bot_analyzer_request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> BotAnalyzerHistorySummary:
     out: BotAnalyzerHistorySummary = {}  # type: ignore[typeddict-item]
     if data.get("botAnalyzerStatus") is not None:

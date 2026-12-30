@@ -37,27 +37,6 @@ def serialize_json(value: IsolineMatchingOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IsolineMatchingOptions:
-    out: IsolineMatchingOptions = {}  # type: ignore[typeddict-item]
-    if data.get("NameHint") is not None:
-        out["name_hint"] = data["NameHint"]
-    if data.get("OnRoadThreshold") is not None:
-        out["on_road_threshold"] = data["OnRoadThreshold"]
-    else:
-        out["on_road_threshold"] = 0
-    if data.get("Radius") is not None:
-        out["radius"] = data["Radius"]
-    else:
-        out["radius"] = 0
-    if data.get("Strategy") is not None:
-        import capo_geo_routes.types.matching_strategy
-
-        out["strategy"] = capo_geo_routes.types.matching_strategy.deserialize_json(
-            data["Strategy"]
-        )
-    return out
-
-
 def redact_sensitive(value: IsolineMatchingOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name_hint" in value:

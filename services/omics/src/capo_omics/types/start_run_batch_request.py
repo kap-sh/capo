@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_omics.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_omics.types.batch_name
     import capo_omics.types.batch_request_id
@@ -47,39 +45,4 @@ def serialize_json(value: StartRunBatchRequest) -> dict:
     out["batchRunSettings"] = capo_omics.types.batch_run_settings.serialize_json(
         value["batch_run_settings"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> StartRunBatchRequest:
-    out: StartRunBatchRequest = {}  # type: ignore[typeddict-item]
-    if data.get("batchName") is not None:
-        out["batch_name"] = data["batchName"]
-    if data.get("requestId") is not None:
-        out["request_id"] = data["requestId"]
-    else:
-        out["request_id"] = ""
-    if data.get("tags") is not None:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
-    if data.get("defaultRunSetting") is not None:
-        import capo_omics.types.default_run_setting
-
-        out["default_run_setting"] = (
-            capo_omics.types.default_run_setting.deserialize_json(
-                data["defaultRunSetting"]
-            )
-        )
-    else:
-        raise DeserializationError("StartRunBatchRequest.default_run_setting required")
-    if data.get("batchRunSettings") is not None:
-        import capo_omics.types.batch_run_settings
-
-        out["batch_run_settings"] = (
-            capo_omics.types.batch_run_settings.deserialize_json(
-                data["batchRunSettings"]
-            )
-        )
-    else:
-        out["batch_run_settings"] = {"$unknown": {"name": ""}}
     return out

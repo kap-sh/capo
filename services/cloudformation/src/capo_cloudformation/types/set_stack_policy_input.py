@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.stack_name
     import capo_cloudformation.types.stack_policy_body
@@ -36,17 +34,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}StackPolicyBody", str(value["stack_policy_body"])))
     if "stack_policy_url" in value:
         pairs.append((f"{key_prefix}StackPolicyURL", str(value["stack_policy_url"])))
-
-
-def deserialize_query(el: Element) -> SetStackPolicyInput:
-    out: SetStackPolicyInput = {}  # type: ignore[typeddict-item]
-    child_stack_name = el.find("StackName")
-    if child_stack_name is not None:
-        out["stack_name"] = str(child_stack_name.text or "")
-    child_stack_policy_body = el.find("StackPolicyBody")
-    if child_stack_policy_body is not None:
-        out["stack_policy_body"] = str(child_stack_policy_body.text or "")
-    child_stack_policy_url = el.find("StackPolicyURL")
-    if child_stack_policy_url is not None:
-        out["stack_policy_url"] = str(child_stack_policy_url.text or "")
-    return out

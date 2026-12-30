@@ -14,19 +14,6 @@ class ListVolumeInitiatorsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListVolumeInitiatorsOutput) -> dict:
-    out: dict = {}
-    if "initiators" in value:
-        import capo_storage_gateway.types.initiators
-
-        out["Initiators"] = (
-            capo_storage_gateway.types.initiators.serialize_aws_json_1_1(
-                value["initiators"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListVolumeInitiatorsOutput:
     out: ListVolumeInitiatorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Initiators") is not None:

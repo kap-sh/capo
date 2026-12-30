@@ -43,59 +43,6 @@ class UpdateSubscriberResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateSubscriberResponse) -> dict:
-    out: dict = {}
-    if "subscriber_arn" in value:
-        out["SubscriberArn"] = value["subscriber_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "event_bus_arn" in value:
-        out["EventBusArn"] = value["event_bus_arn"]
-    if "type" in value:
-        import capo_eventbridgev2.types.ordering_type
-
-        out["Type"] = capo_eventbridgev2.types.ordering_type.serialize_cbor(
-            value["type"]
-        )
-    if "starting_position" in value:
-        import capo_eventbridgev2.types.starting_position
-
-        out["StartingPosition"] = (
-            capo_eventbridgev2.types.starting_position.serialize_cbor(
-                value["starting_position"]
-            )
-        )
-    if "point_in_time_configuration" in value:
-        import capo_eventbridgev2.types.point_in_time_configuration
-
-        out["PointInTimeConfiguration"] = (
-            capo_eventbridgev2.types.point_in_time_configuration.serialize_cbor(
-                value["point_in_time_configuration"]
-            )
-        )
-    if "state" in value:
-        import capo_eventbridgev2.types.subscriber_state
-
-        out["State"] = capo_eventbridgev2.types.subscriber_state.serialize_cbor(
-            value["state"]
-        )
-    if "last_modified_time" in value:
-        import capo_eventbridgev2.types.timestamp
-
-        out["LastModifiedTime"] = capo_eventbridgev2.types.timestamp.serialize_cbor(
-            value["last_modified_time"]
-        )
-    if "subscriber_details" in value:
-        import capo_eventbridgev2.types.subscriber_details
-
-        out["SubscriberDetails"] = (
-            capo_eventbridgev2.types.subscriber_details.serialize_cbor(
-                value["subscriber_details"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateSubscriberResponse:
     out: UpdateSubscriberResponse = {}  # type: ignore[typeddict-item]
     if data.get("SubscriberArn") is not None:

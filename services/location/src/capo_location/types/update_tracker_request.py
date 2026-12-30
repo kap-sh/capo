@@ -50,24 +50,3 @@ def serialize_json(value: UpdateTrackerRequest) -> dict:
             "kms_key_enable_geospatial_queries"
         ]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTrackerRequest:
-    out: UpdateTrackerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrackerName") is not None:
-        out["tracker_name"] = data["TrackerName"]
-    else:
-        out["tracker_name"] = ""
-    if data.get("PricingPlan") is not None:
-        out["pricing_plan"] = data["PricingPlan"]
-    if data.get("PricingPlanDataSource") is not None:
-        out["pricing_plan_data_source"] = data["PricingPlanDataSource"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("PositionFiltering") is not None:
-        out["position_filtering"] = data["PositionFiltering"]
-    if data.get("EventBridgeEnabled") is not None:
-        out["event_bridge_enabled"] = data["EventBridgeEnabled"]
-    if data.get("KmsKeyEnableGeospatialQueries") is not None:
-        out["kms_key_enable_geospatial_queries"] = data["KmsKeyEnableGeospatialQueries"]
-    return out

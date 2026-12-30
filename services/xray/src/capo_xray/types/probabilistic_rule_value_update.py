@@ -26,12 +26,3 @@ def serialize_json(value: ProbabilisticRuleValueUpdate) -> dict:
         else value["desired_sampling_percentage"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> ProbabilisticRuleValueUpdate:
-    out: ProbabilisticRuleValueUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("DesiredSamplingPercentage") is not None:
-        out["desired_sampling_percentage"] = float(data["DesiredSamplingPercentage"])
-    else:
-        out["desired_sampling_percentage"] = 0.0
-    return out

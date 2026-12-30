@@ -51,65 +51,6 @@ class GetEnvironmentBlueprintOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEnvironmentBlueprintOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["provider"] = value["provider"]
-    import capo_datazone.types.provisioning_properties
-
-    out["provisioningProperties"] = (
-        capo_datazone.types.provisioning_properties.serialize_json(
-            value["provisioning_properties"]
-        )
-    )
-    if "deployment_properties" in value:
-        import capo_datazone.types.deployment_properties
-
-        out["deploymentProperties"] = (
-            capo_datazone.types.deployment_properties.serialize_json(
-                value["deployment_properties"]
-            )
-        )
-    if "user_parameters" in value:
-        import capo_datazone.types.custom_parameter_list
-
-        out["userParameters"] = (
-            capo_datazone.types.custom_parameter_list.serialize_json(
-                value["user_parameters"]
-            )
-        )
-    if "glossary_terms" in value:
-        import capo_datazone.types.glossary_terms
-
-        out["glossaryTerms"] = capo_datazone.types.glossary_terms.serialize_json(
-            value["glossary_terms"]
-        )
-    if "blueprint_category" in value:
-        import capo_datazone.types.blueprint_category
-
-        out["blueprintCategory"] = (
-            capo_datazone.types.blueprint_category.serialize_json(
-                value["blueprint_category"]
-            )
-        )
-    if "created_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["createdAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["updatedAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEnvironmentBlueprintOutput:
     out: GetEnvironmentBlueprintOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

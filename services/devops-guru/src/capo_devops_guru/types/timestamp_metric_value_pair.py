@@ -17,27 +17,6 @@ class TimestampMetricValuePair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimestampMetricValuePair) -> dict:
-    out: dict = {}
-    if "timestamp" in value:
-        import capo_devops_guru.types.timestamp
-
-        out["Timestamp"] = capo_devops_guru.types.timestamp.serialize_json(
-            value["timestamp"]
-        )
-    if "metric_value" in value:
-        out["MetricValue"] = (
-            "NaN"
-            if value["metric_value"] != value["metric_value"]
-            else "Infinity"
-            if value["metric_value"] == float("inf")
-            else "-Infinity"
-            if value["metric_value"] == float("-inf")
-            else value["metric_value"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TimestampMetricValuePair:
     out: TimestampMetricValuePair = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:

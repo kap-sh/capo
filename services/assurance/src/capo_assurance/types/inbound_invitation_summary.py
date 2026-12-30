@@ -21,23 +21,6 @@ class InboundInvitationSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InboundInvitationSummary) -> dict:
-    out: dict = {}
-    out["environmentArn"] = value["environment_arn"]
-    import capo_assurance.types.invitation_status
-
-    out["status"] = capo_assurance.types.invitation_status.serialize_cbor(
-        value["status"]
-    )
-    if "expires_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["expiresAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["expires_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> InboundInvitationSummary:
     out: InboundInvitationSummary = {}  # type: ignore[typeddict-item]
     if data.get("environmentArn") is not None:

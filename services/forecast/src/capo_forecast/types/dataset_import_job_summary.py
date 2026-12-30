@@ -34,45 +34,6 @@ class DatasetImportJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetImportJobSummary) -> dict:
-    out: dict = {}
-    if "dataset_import_job_arn" in value:
-        out["DatasetImportJobArn"] = value["dataset_import_job_arn"]
-    if "dataset_import_job_name" in value:
-        out["DatasetImportJobName"] = value["dataset_import_job_name"]
-    if "data_source" in value:
-        import capo_forecast.types.data_source
-
-        out["DataSource"] = capo_forecast.types.data_source.serialize_aws_json_1_1(
-            value["data_source"]
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    if "import_mode" in value:
-        import capo_forecast.types.import_mode
-
-        out["ImportMode"] = capo_forecast.types.import_mode.serialize_aws_json_1_1(
-            value["import_mode"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatasetImportJobSummary:
     out: DatasetImportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("DatasetImportJobArn") is not None:

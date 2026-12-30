@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.checksum
@@ -41,30 +41,6 @@ class GetObjectAttributesOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetObjectAttributesOutput, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "e_tag" in value:
-        SubElement(el, "ETag").text = str(value["e_tag"])
-    if "checksum" in value:
-        import capo_s3.types.checksum
-
-        capo_s3.types.checksum.serialize_xml(value["checksum"], el, "Checksum")
-    if "object_parts" in value:
-        import capo_s3.types.get_object_attributes_parts
-
-        capo_s3.types.get_object_attributes_parts.serialize_xml(
-            value["object_parts"], el, "ObjectParts"
-        )
-    if "storage_class" in value:
-        import capo_s3.types.storage_class
-
-        capo_s3.types.storage_class.serialize_xml(
-            value["storage_class"], el, "StorageClass"
-        )
-    if "object_size" in value:
-        SubElement(el, "ObjectSize").text = str(value["object_size"])
-
-
 def deserialize_xml(el: Element) -> GetObjectAttributesOutput:
     out: GetObjectAttributesOutput = {}  # type: ignore[typeddict-item]
     child_e_tag = el.find("ETag")

@@ -29,22 +29,3 @@ class ListGatewayRoutesInput(TypedDict, closed=True):
 def serialize_json(value: ListGatewayRoutesInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListGatewayRoutesInput:
-    out: ListGatewayRoutesInput = {}  # type: ignore[typeddict-item]
-    if data.get("meshName") is not None:
-        out["mesh_name"] = data["meshName"]
-    else:
-        out["mesh_name"] = ""
-    if data.get("virtualGatewayName") is not None:
-        out["virtual_gateway_name"] = data["virtualGatewayName"]
-    else:
-        out["virtual_gateway_name"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    if data.get("meshOwner") is not None:
-        out["mesh_owner"] = data["meshOwner"]
-    return out

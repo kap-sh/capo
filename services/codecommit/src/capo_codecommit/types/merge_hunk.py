@@ -21,32 +21,6 @@ class MergeHunk(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MergeHunk) -> dict:
-    out: dict = {}
-    out["isConflict"] = value.get("is_conflict", False)
-    if "source" in value:
-        import capo_codecommit.types.merge_hunk_detail
-
-        out["source"] = capo_codecommit.types.merge_hunk_detail.serialize_aws_json_1_1(
-            value["source"]
-        )
-    if "destination" in value:
-        import capo_codecommit.types.merge_hunk_detail
-
-        out["destination"] = (
-            capo_codecommit.types.merge_hunk_detail.serialize_aws_json_1_1(
-                value["destination"]
-            )
-        )
-    if "base" in value:
-        import capo_codecommit.types.merge_hunk_detail
-
-        out["base"] = capo_codecommit.types.merge_hunk_detail.serialize_aws_json_1_1(
-            value["base"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MergeHunk:
     out: MergeHunk = {}  # type: ignore[typeddict-item]
     if data.get("isConflict") is not None:

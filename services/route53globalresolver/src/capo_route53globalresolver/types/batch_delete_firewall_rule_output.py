@@ -16,25 +16,6 @@ class BatchDeleteFirewallRuleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteFirewallRuleOutput) -> dict:
-    out: dict = {}
-    import capo_route53globalresolver.types.batch_delete_firewall_rule_output_items
-
-    out["failures"] = (
-        capo_route53globalresolver.types.batch_delete_firewall_rule_output_items.serialize_json(
-            value["failures"]
-        )
-    )
-    import capo_route53globalresolver.types.batch_delete_firewall_rule_output_items
-
-    out["successes"] = (
-        capo_route53globalresolver.types.batch_delete_firewall_rule_output_items.serialize_json(
-            value["successes"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDeleteFirewallRuleOutput:
     out: BatchDeleteFirewallRuleOutput = {}  # type: ignore[typeddict-item]
     if data.get("failures") is not None:

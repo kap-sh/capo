@@ -50,33 +50,6 @@ def serialize_json(value: RetrievalConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RetrievalConfiguration:
-    out: RetrievalConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeSource") is not None:
-        import capo_qconnect.types.knowledge_source
-
-        out["knowledge_source"] = capo_qconnect.types.knowledge_source.deserialize_json(
-            data["knowledgeSource"]
-        )
-    else:
-        out["knowledge_source"] = {"$unknown": {"name": ""}}
-    if data.get("filter") is not None:
-        import capo_qconnect.types.retrieval_filter_configuration
-
-        out["filter"] = (
-            capo_qconnect.types.retrieval_filter_configuration.deserialize_json(
-                data["filter"]
-            )
-        )
-    if data.get("numberOfResults") is not None:
-        out["number_of_results"] = data["numberOfResults"]
-    if data.get("overrideKnowledgeBaseSearchType") is not None:
-        out["override_knowledge_base_search_type"] = data[
-            "overrideKnowledgeBaseSearchType"
-        ]
-    return out
-
-
 def redact_sensitive(value: RetrievalConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter" in value:

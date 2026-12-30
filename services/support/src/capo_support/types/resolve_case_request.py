@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: ResolveCaseRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ResolveCaseRequest:
-    out: ResolveCaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

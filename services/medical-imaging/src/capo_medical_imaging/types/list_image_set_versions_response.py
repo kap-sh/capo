@@ -19,20 +19,6 @@ class ListImageSetVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImageSetVersionsResponse) -> dict:
-    out: dict = {}
-    import capo_medical_imaging.types.image_set_properties_list
-
-    out["imageSetPropertiesList"] = (
-        capo_medical_imaging.types.image_set_properties_list.serialize_json(
-            value["image_set_properties_list"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListImageSetVersionsResponse:
     out: ListImageSetVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("imageSetPropertiesList") is not None:

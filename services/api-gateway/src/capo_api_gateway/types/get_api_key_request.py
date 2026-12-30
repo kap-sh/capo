@@ -22,14 +22,3 @@ class GetApiKeyRequest(TypedDict, closed=True):
 def serialize_json(value: GetApiKeyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetApiKeyRequest:
-    out: GetApiKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("apiKey") is not None:
-        out["api_key"] = data["apiKey"]
-    else:
-        out["api_key"] = ""
-    if data.get("includeValue") is not None:
-        out["include_value"] = data["includeValue"]
-    return out

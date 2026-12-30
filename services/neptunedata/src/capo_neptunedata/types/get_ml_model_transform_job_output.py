@@ -27,35 +27,6 @@ class GetMLModelTransformJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMLModelTransformJobOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["status"] = value["status"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "base_processing_job" in value:
-        import capo_neptunedata.types.ml_resource_definition
-
-        out["baseProcessingJob"] = (
-            capo_neptunedata.types.ml_resource_definition.serialize_json(
-                value["base_processing_job"]
-            )
-        )
-    if "remote_model_transform_job" in value:
-        import capo_neptunedata.types.ml_resource_definition
-
-        out["remoteModelTransformJob"] = (
-            capo_neptunedata.types.ml_resource_definition.serialize_json(
-                value["remote_model_transform_job"]
-            )
-        )
-    if "models" in value:
-        import capo_neptunedata.types.models
-
-        out["models"] = capo_neptunedata.types.models.serialize_json(value["models"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetMLModelTransformJobOutput:
     out: GetMLModelTransformJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

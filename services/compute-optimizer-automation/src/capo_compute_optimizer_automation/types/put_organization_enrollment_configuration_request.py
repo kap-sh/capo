@@ -50,33 +50,6 @@ def serialize_aws_json_1_0(
     return out
 
 
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> PutOrganizationEnrollmentConfigurationRequest:
-    out: PutOrganizationEnrollmentConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("target") is not None:
-        import capo_compute_optimizer_automation.types.organization_target
-
-        out["target"] = (
-            capo_compute_optimizer_automation.types.organization_target.deserialize_aws_json_1_0(
-                data["target"]
-            )
-        )
-    else:
-        out["target"] = {"$unknown": {"name": ""}}
-    if data.get("organizationRuleMode") is not None:
-        import capo_compute_optimizer_automation.types.organization_rule_mode
-
-        out["organization_rule_mode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.deserialize_aws_json_1_0(
-                data["organizationRuleMode"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PutOrganizationEnrollmentConfigurationRequest) -> dict:
     out: dict = {}
@@ -97,29 +70,4 @@ def serialize_cbor(value: PutOrganizationEnrollmentConfigurationRequest) -> dict
         )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> PutOrganizationEnrollmentConfigurationRequest:
-    out: PutOrganizationEnrollmentConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("target") is not None:
-        import capo_compute_optimizer_automation.types.organization_target
-
-        out["target"] = (
-            capo_compute_optimizer_automation.types.organization_target.deserialize_cbor(
-                data["target"]
-            )
-        )
-    else:
-        out["target"] = {"$unknown": {"name": ""}}
-    if data.get("organizationRuleMode") is not None:
-        import capo_compute_optimizer_automation.types.organization_rule_mode
-
-        out["organization_rule_mode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.deserialize_cbor(
-                data["organizationRuleMode"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

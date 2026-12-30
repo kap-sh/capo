@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.insight_rule_definition
     import capo_cloudwatch.types.insight_rule_name
@@ -51,25 +49,6 @@ def serialize_aws_json_1_0(value: PutInsightRuleInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PutInsightRuleInput:
-    out: PutInsightRuleInput = {}  # type: ignore[typeddict-item]
-    if data.get("RuleName") is not None:
-        out["rule_name"] = data["RuleName"]
-    if data.get("RuleState") is not None:
-        out["rule_state"] = data["RuleState"]
-    if data.get("RuleDefinition") is not None:
-        out["rule_definition"] = data["RuleDefinition"]
-    if data.get("Tags") is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    if data.get("ApplyOnTransformedLogs") is not None:
-        out["apply_on_transformed_logs"] = data["ApplyOnTransformedLogs"]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: PutInsightRuleInput, pairs: list[tuple[str, str]], prefix: str
@@ -96,30 +75,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> PutInsightRuleInput:
-    out: PutInsightRuleInput = {}  # type: ignore[typeddict-item]
-    child_rule_name = el.find("RuleName")
-    if child_rule_name is not None:
-        out["rule_name"] = str(child_rule_name.text or "")
-    child_rule_state = el.find("RuleState")
-    if child_rule_state is not None:
-        out["rule_state"] = str(child_rule_state.text or "")
-    child_rule_definition = el.find("RuleDefinition")
-    if child_rule_definition is not None:
-        out["rule_definition"] = str(child_rule_definition.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_query(child_tags)
-    child_apply_on_transformed_logs = el.find("ApplyOnTransformedLogs")
-    if child_apply_on_transformed_logs is not None:
-        out["apply_on_transformed_logs"] = (
-            child_apply_on_transformed_logs.text or ""
-        ).lower() == "true"
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PutInsightRuleInput) -> dict:
     out: dict = {}
@@ -135,21 +90,4 @@ def serialize_cbor(value: PutInsightRuleInput) -> dict:
         out["Tags"] = capo_cloudwatch.types.tag_list.serialize_cbor(value["tags"])
     if "apply_on_transformed_logs" in value:
         out["ApplyOnTransformedLogs"] = value["apply_on_transformed_logs"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> PutInsightRuleInput:
-    out: PutInsightRuleInput = {}  # type: ignore[typeddict-item]
-    if data.get("RuleName") is not None:
-        out["rule_name"] = data["RuleName"]
-    if data.get("RuleState") is not None:
-        out["rule_state"] = data["RuleState"]
-    if data.get("RuleDefinition") is not None:
-        out["rule_definition"] = data["RuleDefinition"]
-    if data.get("Tags") is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_cbor(data["Tags"])
-    if data.get("ApplyOnTransformedLogs") is not None:
-        out["apply_on_transformed_logs"] = data["ApplyOnTransformedLogs"]
     return out

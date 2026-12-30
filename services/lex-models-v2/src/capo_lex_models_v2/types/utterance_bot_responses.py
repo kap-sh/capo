@@ -11,15 +11,6 @@ UtteranceBotResponses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UtteranceBotResponses) -> list:
-    import capo_lex_models_v2.types.utterance_bot_response
-
-    out: list = []
-    for item in value:
-        out.append(capo_lex_models_v2.types.utterance_bot_response.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> UtteranceBotResponses:
     import capo_lex_models_v2.types.utterance_bot_response
 

@@ -42,51 +42,6 @@ class Trigger(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Trigger) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "workflow_name" in value:
-        out["WorkflowName"] = value["workflow_name"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "type" in value:
-        import capo_glue.types.trigger_type
-
-        out["Type"] = capo_glue.types.trigger_type.serialize_aws_json_1_1(value["type"])
-    if "state" in value:
-        import capo_glue.types.trigger_state
-
-        out["State"] = capo_glue.types.trigger_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "schedule" in value:
-        out["Schedule"] = value["schedule"]
-    if "actions" in value:
-        import capo_glue.types.action_list
-
-        out["Actions"] = capo_glue.types.action_list.serialize_aws_json_1_1(
-            value["actions"]
-        )
-    if "predicate" in value:
-        import capo_glue.types.predicate
-
-        out["Predicate"] = capo_glue.types.predicate.serialize_aws_json_1_1(
-            value["predicate"]
-        )
-    if "event_batching_condition" in value:
-        import capo_glue.types.event_batching_condition
-
-        out["EventBatchingCondition"] = (
-            capo_glue.types.event_batching_condition.serialize_aws_json_1_1(
-                value["event_batching_condition"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Trigger:
     out: Trigger = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

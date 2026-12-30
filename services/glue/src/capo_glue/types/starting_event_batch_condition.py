@@ -16,15 +16,6 @@ class StartingEventBatchCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartingEventBatchCondition) -> dict:
-    out: dict = {}
-    if "batch_size" in value:
-        out["BatchSize"] = value["batch_size"]
-    if "batch_window" in value:
-        out["BatchWindow"] = value["batch_window"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartingEventBatchCondition:
     out: StartingEventBatchCondition = {}  # type: ignore[typeddict-item]
     if data.get("BatchSize") is not None:

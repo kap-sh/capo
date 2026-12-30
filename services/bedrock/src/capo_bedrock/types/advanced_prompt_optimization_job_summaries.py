@@ -11,19 +11,6 @@ AdvancedPromptOptimizationJobSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdvancedPromptOptimizationJobSummaries) -> list:
-    import capo_bedrock.types.advanced_prompt_optimization_job_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock.types.advanced_prompt_optimization_job_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AdvancedPromptOptimizationJobSummaries:
     import capo_bedrock.types.advanced_prompt_optimization_job_summary
 

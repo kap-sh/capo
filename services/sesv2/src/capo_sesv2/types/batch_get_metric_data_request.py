@@ -22,18 +22,3 @@ def serialize_json(value: BatchGetMetricDataRequest) -> dict:
         value["queries"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetMetricDataRequest:
-    out: BatchGetMetricDataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Queries") is not None:
-        import capo_sesv2.types.batch_get_metric_data_queries
-
-        out["queries"] = (
-            capo_sesv2.types.batch_get_metric_data_queries.deserialize_json(
-                data["Queries"]
-            )
-        )
-    else:
-        out["queries"] = []
-    return out

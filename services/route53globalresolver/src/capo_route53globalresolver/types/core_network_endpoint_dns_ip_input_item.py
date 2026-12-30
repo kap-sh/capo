@@ -51,36 +51,3 @@ def serialize_json(value: CoreNetworkEndpointDnsIpInputItem) -> dict:
             value["regions"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CoreNetworkEndpointDnsIpInputItem:
-    out: CoreNetworkEndpointDnsIpInputItem = {}  # type: ignore[typeddict-item]
-    if data.get("ipv4Address") is not None:
-        out["ipv4_address"] = data["ipv4Address"]
-    if data.get("ipv6Address") is not None:
-        out["ipv6_address"] = data["ipv6Address"]
-    if data.get("dnsLabel") is not None:
-        out["dns_label"] = data["dnsLabel"]
-    else:
-        out["dns_label"] = ""
-    if data.get("regionScope") is not None:
-        import capo_route53globalresolver.types.region_scope_type
-
-        out["region_scope"] = (
-            capo_route53globalresolver.types.region_scope_type.deserialize_json(
-                data["regionScope"]
-            )
-        )
-    else:
-        import typing
-
-        out["region_scope"] = typing.cast(
-            "capo_route53globalresolver.types.region_scope_type.RegionScopeType", ""
-        )
-    if data.get("regions") is not None:
-        import capo_route53globalresolver.types.regions
-
-        out["regions"] = capo_route53globalresolver.types.regions.deserialize_json(
-            data["regions"]
-        )
-    return out

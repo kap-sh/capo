@@ -17,15 +17,6 @@ class FailedEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailedEntity) -> dict:
-    out: dict = {}
-    if "entity_id" in value:
-        out["EntityId"] = value["entity_id"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FailedEntity:
     out: FailedEntity = {}  # type: ignore[typeddict-item]
     if data.get("EntityId") is not None:

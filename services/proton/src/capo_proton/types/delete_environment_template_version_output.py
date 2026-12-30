@@ -16,19 +16,6 @@ class DeleteEnvironmentTemplateVersionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteEnvironmentTemplateVersionOutput) -> dict:
-    out: dict = {}
-    if "environment_template_version" in value:
-        import capo_proton.types.environment_template_version
-
-        out["environmentTemplateVersion"] = (
-            capo_proton.types.environment_template_version.serialize_aws_json_1_0(
-                value["environment_template_version"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteEnvironmentTemplateVersionOutput:
     out: DeleteEnvironmentTemplateVersionOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentTemplateVersion") is not None:

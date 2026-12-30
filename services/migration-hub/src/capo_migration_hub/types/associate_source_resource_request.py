@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_migration_hub.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_migration_hub.types.dry_run
     import capo_migration_hub.types.migration_task_name
@@ -42,31 +40,4 @@ def serialize_aws_json_1_1(value: AssociateSourceResourceRequest) -> dict:
     )
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssociateSourceResourceRequest:
-    out: AssociateSourceResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProgressUpdateStream") is not None:
-        out["progress_update_stream"] = data["ProgressUpdateStream"]
-    else:
-        out["progress_update_stream"] = ""
-    if data.get("MigrationTaskName") is not None:
-        out["migration_task_name"] = data["MigrationTaskName"]
-    else:
-        out["migration_task_name"] = ""
-    if data.get("SourceResource") is not None:
-        import capo_migration_hub.types.source_resource
-
-        out["source_resource"] = (
-            capo_migration_hub.types.source_resource.deserialize_aws_json_1_1(
-                data["SourceResource"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AssociateSourceResourceRequest.source_resource required"
-        )
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
     return out

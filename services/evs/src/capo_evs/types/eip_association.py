@@ -20,17 +20,6 @@ class EipAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EipAssociation) -> dict:
-    out: dict = {}
-    if "association_id" in value:
-        out["associationId"] = value["association_id"]
-    if "allocation_id" in value:
-        out["allocationId"] = value["allocation_id"]
-    if "ip_address" in value:
-        out["ipAddress"] = value["ip_address"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EipAssociation:
     out: EipAssociation = {}  # type: ignore[typeddict-item]
     if data.get("associationId") is not None:

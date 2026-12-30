@@ -29,18 +29,3 @@ def serialize_xml(value: AccessControlPolicy, parent: Element, tag: str) -> None
         import capo_s3.types.owner
 
         capo_s3.types.owner.serialize_xml(value["owner"], el, "Owner")
-
-
-def deserialize_xml(el: Element) -> AccessControlPolicy:
-    out: AccessControlPolicy = {}  # type: ignore[typeddict-item]
-    child_grants = el.find("AccessControlList")
-    if child_grants is not None:
-        import capo_s3.types.grants
-
-        out["grants"] = capo_s3.types.grants.deserialize_xml(child_grants)
-    child_owner = el.find("Owner")
-    if child_owner is not None:
-        import capo_s3.types.owner
-
-        out["owner"] = capo_s3.types.owner.deserialize_xml(child_owner)
-    return out

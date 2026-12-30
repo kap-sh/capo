@@ -17,14 +17,6 @@ class SendSerialConsoleSSHPublicKeyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SendSerialConsoleSSHPublicKeyResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    out["Success"] = value.get("success", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SendSerialConsoleSSHPublicKeyResponse:
     out: SendSerialConsoleSSHPublicKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

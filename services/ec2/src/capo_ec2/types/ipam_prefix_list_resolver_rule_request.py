@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.ipam_prefix_list_resolver_rule_condition_request_set
     import capo_ec2.types.ipam_prefix_list_resolver_rule_type
@@ -58,39 +56,3 @@ def serialize_ec2_query(
         capo_ec2.types.ipam_prefix_list_resolver_rule_condition_request_set.serialize_ec2_query(
             value["conditions"], pairs, f"{key_prefix}Condition"
         )
-
-
-def deserialize_ec2_query(el: Element) -> IpamPrefixListResolverRuleRequest:
-    out: IpamPrefixListResolverRuleRequest = {}  # type: ignore[typeddict-item]
-    child_rule_type = el.find("RuleType")
-    if child_rule_type is not None:
-        import capo_ec2.types.ipam_prefix_list_resolver_rule_type
-
-        out["rule_type"] = (
-            capo_ec2.types.ipam_prefix_list_resolver_rule_type.deserialize_ec2_query(
-                child_rule_type
-            )
-        )
-    child_static_cidr = el.find("StaticCidr")
-    if child_static_cidr is not None:
-        out["static_cidr"] = str(child_static_cidr.text or "")
-    child_ipam_scope_id = el.find("IpamScopeId")
-    if child_ipam_scope_id is not None:
-        out["ipam_scope_id"] = str(child_ipam_scope_id.text or "")
-    child_resource_type = el.find("ResourceType")
-    if child_resource_type is not None:
-        import capo_ec2.types.ipam_resource_type
-
-        out["resource_type"] = capo_ec2.types.ipam_resource_type.deserialize_ec2_query(
-            child_resource_type
-        )
-    child_conditions = el.find("Condition")
-    if child_conditions is not None:
-        import capo_ec2.types.ipam_prefix_list_resolver_rule_condition_request_set
-
-        out["conditions"] = (
-            capo_ec2.types.ipam_prefix_list_resolver_rule_condition_request_set.deserialize_ec2_query(
-                child_conditions
-            )
-        )
-    return out

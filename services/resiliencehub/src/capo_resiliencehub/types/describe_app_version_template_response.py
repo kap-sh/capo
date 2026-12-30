@@ -20,14 +20,6 @@ class DescribeAppVersionTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAppVersionTemplateResponse) -> dict:
-    out: dict = {}
-    out["appArn"] = value["app_arn"]
-    out["appVersion"] = value["app_version"]
-    out["appTemplateBody"] = value["app_template_body"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAppVersionTemplateResponse:
     out: DescribeAppVersionTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:

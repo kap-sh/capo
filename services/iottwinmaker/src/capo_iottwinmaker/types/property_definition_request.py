@@ -65,36 +65,3 @@ def serialize_json(value: PropertyDefinitionRequest) -> dict:
     if "display_name" in value:
         out["displayName"] = value["display_name"]
     return out
-
-
-def deserialize_json(data: dict) -> PropertyDefinitionRequest:
-    out: PropertyDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("dataType") is not None:
-        import capo_iottwinmaker.types.data_type
-
-        out["data_type"] = capo_iottwinmaker.types.data_type.deserialize_json(
-            data["dataType"]
-        )
-    if data.get("isRequiredInEntity") is not None:
-        out["is_required_in_entity"] = data["isRequiredInEntity"]
-    if data.get("isExternalId") is not None:
-        out["is_external_id"] = data["isExternalId"]
-    if data.get("isStoredExternally") is not None:
-        out["is_stored_externally"] = data["isStoredExternally"]
-    if data.get("isTimeSeries") is not None:
-        out["is_time_series"] = data["isTimeSeries"]
-    if data.get("defaultValue") is not None:
-        import capo_iottwinmaker.types.data_value
-
-        out["default_value"] = capo_iottwinmaker.types.data_value.deserialize_json(
-            data["defaultValue"]
-        )
-    if data.get("configuration") is not None:
-        import capo_iottwinmaker.types.configuration
-
-        out["configuration"] = capo_iottwinmaker.types.configuration.deserialize_json(
-            data["configuration"]
-        )
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    return out

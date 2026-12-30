@@ -24,21 +24,6 @@ class DnsRequestAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsRequestAction) -> dict:
-    out: dict = {}
-    if "domain" in value:
-        out["domain"] = value["domain"]
-    if "protocol" in value:
-        out["protocol"] = value["protocol"]
-    if "blocked" in value:
-        out["blocked"] = value["blocked"]
-    if "domain_with_suffix" in value:
-        out["domainWithSuffix"] = value["domain_with_suffix"]
-    if "vpc_owner_account_id" in value:
-        out["vpcOwnerAccountId"] = value["vpc_owner_account_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DnsRequestAction:
     out: DnsRequestAction = {}  # type: ignore[typeddict-item]
     if data.get("domain") is not None:

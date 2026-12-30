@@ -17,15 +17,6 @@ class ExplainabilityInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExplainabilityInfo) -> dict:
-    out: dict = {}
-    if "explainability_arn" in value:
-        out["ExplainabilityArn"] = value["explainability_arn"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExplainabilityInfo:
     out: ExplainabilityInfo = {}  # type: ignore[typeddict-item]
     if data.get("ExplainabilityArn") is not None:

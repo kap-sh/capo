@@ -20,19 +20,6 @@ class ActionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionSummary) -> dict:
-    out: dict = {}
-    if "action_identifier" in value:
-        out["actionIdentifier"] = value["action_identifier"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "instruction_example" in value:
-        out["instructionExample"] = value["instruction_example"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> ActionSummary:
     out: ActionSummary = {}  # type: ignore[typeddict-item]
     if data.get("actionIdentifier") is not None:

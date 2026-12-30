@@ -32,33 +32,6 @@ class RefreshSchemasStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RefreshSchemasStatus) -> dict:
-    out: dict = {}
-    if "endpoint_arn" in value:
-        out["EndpointArn"] = value["endpoint_arn"]
-    if "replication_instance_arn" in value:
-        out["ReplicationInstanceArn"] = value["replication_instance_arn"]
-    if "status" in value:
-        import capo_database_migration_service.types.refresh_schemas_status_type_value
-
-        out["Status"] = (
-            capo_database_migration_service.types.refresh_schemas_status_type_value.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "last_refresh_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["LastRefreshDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["last_refresh_date"]
-            )
-        )
-    if "last_failure_message" in value:
-        out["LastFailureMessage"] = value["last_failure_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RefreshSchemasStatus:
     out: RefreshSchemasStatus = {}  # type: ignore[typeddict-item]
     if data.get("EndpointArn") is not None:

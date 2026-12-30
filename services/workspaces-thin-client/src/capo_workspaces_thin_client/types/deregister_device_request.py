@@ -37,22 +37,3 @@ def serialize_json(value: DeregisterDeviceRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DeregisterDeviceRequest:
-    out: DeregisterDeviceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("targetDeviceStatus") is not None:
-        import capo_workspaces_thin_client.types.target_device_status
-
-        out["target_device_status"] = (
-            capo_workspaces_thin_client.types.target_device_status.deserialize_json(
-                data["targetDeviceStatus"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

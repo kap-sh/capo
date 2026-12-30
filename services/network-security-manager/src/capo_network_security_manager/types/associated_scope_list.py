@@ -11,17 +11,6 @@ AssociatedScopeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedScopeList) -> list:
-    import capo_network_security_manager.types.associated_scope
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_network_security_manager.types.associated_scope.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AssociatedScopeList:
     import capo_network_security_manager.types.associated_scope
 

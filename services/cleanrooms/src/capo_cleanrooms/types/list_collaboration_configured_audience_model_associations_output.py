@@ -19,22 +19,6 @@ class ListCollaborationConfiguredAudienceModelAssociationsOutput(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: ListCollaborationConfiguredAudienceModelAssociationsOutput,
-) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.collaboration_configured_audience_model_association_summary_list
-
-    out["collaborationConfiguredAudienceModelAssociationSummaries"] = (
-        capo_cleanrooms.types.collaboration_configured_audience_model_association_summary_list.serialize_json(
-            value["collaboration_configured_audience_model_association_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> ListCollaborationConfiguredAudienceModelAssociationsOutput:

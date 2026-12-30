@@ -19,15 +19,6 @@ class PayloadTooLargeException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PayloadTooLargeException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "request_id" in value:
-        out["RequestID"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> PayloadTooLargeException_:
     out: PayloadTooLargeException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -19,9 +19,5 @@ DetectorFeatureResult: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectorFeatureResult) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DetectorFeatureResult:
     return cast(DetectorFeatureResult, data)

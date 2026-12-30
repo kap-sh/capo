@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: DescribeModelInput) -> dict:
     if "model_name" in value:
         out["ModelName"] = value["model_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeModelInput:
-    out: DescribeModelInput = {}  # type: ignore[typeddict-item]
-    if data.get("ModelName") is not None:
-        out["model_name"] = data["ModelName"]
-    return out

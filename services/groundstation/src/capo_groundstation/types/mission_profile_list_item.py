@@ -25,19 +25,6 @@ class MissionProfileListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MissionProfileListItem) -> dict:
-    out: dict = {}
-    if "mission_profile_id" in value:
-        out["missionProfileId"] = value["mission_profile_id"]
-    if "mission_profile_arn" in value:
-        out["missionProfileArn"] = value["mission_profile_arn"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> MissionProfileListItem:
     out: MissionProfileListItem = {}  # type: ignore[typeddict-item]
     if data.get("missionProfileId") is not None:

@@ -23,15 +23,6 @@ class CreateDirectoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDirectoryResponse) -> dict:
-    out: dict = {}
-    out["DirectoryArn"] = value["directory_arn"]
-    out["Name"] = value["name"]
-    out["ObjectIdentifier"] = value["object_identifier"]
-    out["AppliedSchemaArn"] = value["applied_schema_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDirectoryResponse:
     out: CreateDirectoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryArn") is not None:

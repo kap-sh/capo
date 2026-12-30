@@ -21,25 +21,6 @@ class CancelledSpotInstanceRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CancelledSpotInstanceRequest, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "spot_instance_request_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SpotInstanceRequestId",
-                str(value["spot_instance_request_id"]),
-            )
-        )
-    if "state" in value:
-        import capo_ec2.types.cancel_spot_instance_request_state
-
-        capo_ec2.types.cancel_spot_instance_request_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CancelledSpotInstanceRequest:
     out: CancelledSpotInstanceRequest = {}  # type: ignore[typeddict-item]
     child_spot_instance_request_id = el.find("spotInstanceRequestId")

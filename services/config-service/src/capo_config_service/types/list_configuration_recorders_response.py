@@ -17,20 +17,6 @@ class ListConfigurationRecordersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListConfigurationRecordersResponse) -> dict:
-    out: dict = {}
-    import capo_config_service.types.configuration_recorder_summaries
-
-    out["ConfigurationRecorderSummaries"] = (
-        capo_config_service.types.configuration_recorder_summaries.serialize_aws_json_1_1(
-            value["configuration_recorder_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListConfigurationRecordersResponse:
     out: ListConfigurationRecordersResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationRecorderSummaries") is not None:

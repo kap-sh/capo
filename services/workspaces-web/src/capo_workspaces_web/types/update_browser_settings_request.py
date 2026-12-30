@@ -44,27 +44,6 @@ def serialize_json(value: UpdateBrowserSettingsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateBrowserSettingsRequest:
-    out: UpdateBrowserSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("browserSettingsArn") is not None:
-        out["browser_settings_arn"] = data["browserSettingsArn"]
-    else:
-        out["browser_settings_arn"] = ""
-    if data.get("browserPolicy") is not None:
-        out["browser_policy"] = data["browserPolicy"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("webContentFilteringPolicy") is not None:
-        import capo_workspaces_web.types.web_content_filtering_policy
-
-        out["web_content_filtering_policy"] = (
-            capo_workspaces_web.types.web_content_filtering_policy.deserialize_json(
-                data["webContentFilteringPolicy"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateBrowserSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "browser_policy" in value:

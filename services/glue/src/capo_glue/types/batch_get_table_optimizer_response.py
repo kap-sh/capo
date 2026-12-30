@@ -21,27 +21,6 @@ class BatchGetTableOptimizerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetTableOptimizerResponse) -> dict:
-    out: dict = {}
-    if "table_optimizers" in value:
-        import capo_glue.types.batch_table_optimizers
-
-        out["TableOptimizers"] = (
-            capo_glue.types.batch_table_optimizers.serialize_aws_json_1_1(
-                value["table_optimizers"]
-            )
-        )
-    if "failures" in value:
-        import capo_glue.types.batch_get_table_optimizer_errors
-
-        out["Failures"] = (
-            capo_glue.types.batch_get_table_optimizer_errors.serialize_aws_json_1_1(
-                value["failures"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetTableOptimizerResponse:
     out: BatchGetTableOptimizerResponse = {}  # type: ignore[typeddict-item]
     if data.get("TableOptimizers") is not None:

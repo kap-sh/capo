@@ -43,54 +43,6 @@ class PublicRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublicRecord) -> dict:
-    out: dict = {}
-    import capo_agent_discovery.types.identifier
-
-    out["identifier"] = capo_agent_discovery.types.identifier.serialize_json(
-        value["identifier"]
-    )
-    out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_agent_discovery.types.record_type
-
-    out["recordType"] = capo_agent_discovery.types.record_type.serialize_json(
-        value["record_type"]
-    )
-    if "domain" in value:
-        out["domain"] = value["domain"]
-    if "descriptors" in value:
-        import capo_agent_discovery.types.descriptor_map
-
-        out["descriptors"] = capo_agent_discovery.types.descriptor_map.serialize_json(
-            value["descriptors"]
-        )
-    if "trust_manifests" in value:
-        import capo_agent_discovery.types.trust_manifest_list
-
-        out["trustManifests"] = (
-            capo_agent_discovery.types.trust_manifest_list.serialize_json(
-                value["trust_manifests"]
-            )
-        )
-    if "record_version" in value:
-        out["recordVersion"] = value["record_version"]
-    if "created_at" in value:
-        import capo_agent_discovery.types._prelude.timestamp
-
-        out["createdAt"] = capo_agent_discovery.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_agent_discovery.types._prelude.timestamp
-
-        out["updatedAt"] = capo_agent_discovery.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PublicRecord:
     out: PublicRecord = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:

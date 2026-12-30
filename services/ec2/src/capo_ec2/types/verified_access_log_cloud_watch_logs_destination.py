@@ -24,24 +24,6 @@ class VerifiedAccessLogCloudWatchLogsDestination(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VerifiedAccessLogCloudWatchLogsDestination,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "enabled" in value:
-        pairs.append((f"{key_prefix}Enabled", "true" if value["enabled"] else "false"))
-    if "delivery_status" in value:
-        import capo_ec2.types.verified_access_log_delivery_status
-
-        capo_ec2.types.verified_access_log_delivery_status.serialize_ec2_query(
-            value["delivery_status"], pairs, f"{key_prefix}DeliveryStatus"
-        )
-    if "log_group" in value:
-        pairs.append((f"{key_prefix}LogGroup", str(value["log_group"])))
-
-
 def deserialize_ec2_query(el: Element) -> VerifiedAccessLogCloudWatchLogsDestination:
     out: VerifiedAccessLogCloudWatchLogsDestination = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("enabled")

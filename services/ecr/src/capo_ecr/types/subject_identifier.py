@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: SubjectIdentifier) -> dict:
     out: dict = {}
     out["imageDigest"] = value["image_digest"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SubjectIdentifier:
-    out: SubjectIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("imageDigest") is not None:
-        out["image_digest"] = data["imageDigest"]
-    else:
-        out["image_digest"] = ""
-    return out

@@ -16,18 +16,6 @@ class ExportThemesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportThemesResponse) -> dict:
-    out: dict = {}
-    import capo_amplifyuibuilder.types.theme_list
-
-    out["entities"] = capo_amplifyuibuilder.types.theme_list.serialize_json(
-        value["entities"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExportThemesResponse:
     out: ExportThemesResponse = {}  # type: ignore[typeddict-item]
     if data.get("entities") is not None:

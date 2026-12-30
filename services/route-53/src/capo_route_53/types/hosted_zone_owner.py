@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.aws_account_id
@@ -21,14 +21,6 @@ class HostedZoneOwner(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: HostedZoneOwner, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "owning_account" in value:
-        SubElement(el, "OwningAccount").text = str(value["owning_account"])
-    if "owning_service" in value:
-        SubElement(el, "OwningService").text = str(value["owning_service"])
-
-
 def deserialize_xml(el: Element) -> HostedZoneOwner:
     out: HostedZoneOwner = {}  # type: ignore[typeddict-item]
     child_owning_account = el.find("OwningAccount")

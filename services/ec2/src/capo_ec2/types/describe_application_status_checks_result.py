@@ -21,24 +21,6 @@ class DescribeApplicationStatusChecksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeApplicationStatusChecksResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "application_status_checks" in value:
-        import capo_ec2.types.application_status_check_response_set
-
-        capo_ec2.types.application_status_check_response_set.serialize_ec2_query(
-            value["application_status_checks"],
-            pairs,
-            f"{key_prefix}ApplicationStatusCheckSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeApplicationStatusChecksResult:
     out: DescribeApplicationStatusChecksResult = {}  # type: ignore[typeddict-item]
     child_application_status_checks = el.find("applicationStatusCheckSet")

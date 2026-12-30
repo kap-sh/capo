@@ -48,26 +48,3 @@ def serialize_aws_json_1_1(value: GetBlobDifferencesInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetBlobDifferencesInput:
-    out: GetBlobDifferencesInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("afterBlobId") is not None:
-        out["after_blob_id"] = data["afterBlobId"]
-    else:
-        out["after_blob_id"] = ""
-    if data.get("beforeBlobId") is not None:
-        out["before_blob_id"] = data["beforeBlobId"]
-    if data.get("contextLines") is not None:
-        out["context_lines"] = data["contextLines"]
-    if data.get("ignoreWhitespace") is not None:
-        out["ignore_whitespace"] = data["ignoreWhitespace"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

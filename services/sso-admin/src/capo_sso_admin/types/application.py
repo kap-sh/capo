@@ -48,47 +48,6 @@ class Application(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Application) -> dict:
-    out: dict = {}
-    if "application_arn" in value:
-        out["ApplicationArn"] = value["application_arn"]
-    if "application_provider_arn" in value:
-        out["ApplicationProviderArn"] = value["application_provider_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "application_account" in value:
-        out["ApplicationAccount"] = value["application_account"]
-    if "instance_arn" in value:
-        out["InstanceArn"] = value["instance_arn"]
-    if "identity_store_arn" in value:
-        out["IdentityStoreArn"] = value["identity_store_arn"]
-    if "status" in value:
-        import capo_sso_admin.types.application_status
-
-        out["Status"] = capo_sso_admin.types.application_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "portal_options" in value:
-        import capo_sso_admin.types.portal_options
-
-        out["PortalOptions"] = (
-            capo_sso_admin.types.portal_options.serialize_aws_json_1_1(
-                value["portal_options"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_date" in value:
-        import capo_sso_admin.types.date
-
-        out["CreatedDate"] = capo_sso_admin.types.date.serialize_aws_json_1_1(
-            value["created_date"]
-        )
-    if "created_from" in value:
-        out["CreatedFrom"] = value["created_from"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Application:
     out: Application = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationArn") is not None:

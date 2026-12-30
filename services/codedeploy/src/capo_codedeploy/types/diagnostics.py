@@ -25,25 +25,6 @@ class Diagnostics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Diagnostics) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        import capo_codedeploy.types.lifecycle_error_code
-
-        out["errorCode"] = (
-            capo_codedeploy.types.lifecycle_error_code.serialize_aws_json_1_1(
-                value["error_code"]
-            )
-        )
-    if "script_name" in value:
-        out["scriptName"] = value["script_name"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "log_tail" in value:
-        out["logTail"] = value["log_tail"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Diagnostics:
     out: Diagnostics = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:
@@ -64,23 +45,6 @@ def deserialize_aws_json_1_1(data: dict) -> Diagnostics:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Diagnostics) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        import capo_codedeploy.types.lifecycle_error_code
-
-        out["errorCode"] = capo_codedeploy.types.lifecycle_error_code.serialize_cbor(
-            value["error_code"]
-        )
-    if "script_name" in value:
-        out["scriptName"] = value["script_name"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "log_tail" in value:
-        out["logTail"] = value["log_tail"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Diagnostics:
     out: Diagnostics = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:

@@ -23,29 +23,6 @@ class KnowledgeBaseIngestionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseIngestionSummary) -> dict:
-    out: dict = {}
-    out["IngestionId"] = value["ingestion_id"]
-    import capo_quicksight.types.kb_ingestion_status
-
-    out["IngestionStatus"] = capo_quicksight.types.kb_ingestion_status.serialize_json(
-        value["ingestion_status"]
-    )
-    if "start_time" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["StartTime"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["EndTime"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KnowledgeBaseIngestionSummary:
     out: KnowledgeBaseIngestionSummary = {}  # type: ignore[typeddict-item]
     if data.get("IngestionId") is not None:

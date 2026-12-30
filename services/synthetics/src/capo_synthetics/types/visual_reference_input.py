@@ -38,26 +38,3 @@ def serialize_json(value: VisualReferenceInput) -> dict:
             value["browser_type"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> VisualReferenceInput:
-    out: VisualReferenceInput = {}  # type: ignore[typeddict-item]
-    if data.get("BaseScreenshots") is not None:
-        import capo_synthetics.types.base_screenshots
-
-        out["base_screenshots"] = (
-            capo_synthetics.types.base_screenshots.deserialize_json(
-                data["BaseScreenshots"]
-            )
-        )
-    if data.get("BaseCanaryRunId") is not None:
-        out["base_canary_run_id"] = data["BaseCanaryRunId"]
-    else:
-        out["base_canary_run_id"] = ""
-    if data.get("BrowserType") is not None:
-        import capo_synthetics.types.browser_type
-
-        out["browser_type"] = capo_synthetics.types.browser_type.deserialize_json(
-            data["BrowserType"]
-        )
-    return out

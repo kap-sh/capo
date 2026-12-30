@@ -33,39 +33,6 @@ class CampaignSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CampaignSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "signal_catalog_arn" in value:
-        out["signalCatalogArn"] = value["signal_catalog_arn"]
-    if "target_arn" in value:
-        out["targetArn"] = value["target_arn"]
-    if "status" in value:
-        import capo_iotfleetwise.types.campaign_status
-
-        out["status"] = capo_iotfleetwise.types.campaign_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    import capo_iotfleetwise.types.timestamp
-
-    out["creationTime"] = capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-        value["creation_time"]
-    )
-    import capo_iotfleetwise.types.timestamp
-
-    out["lastModificationTime"] = (
-        capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-            value["last_modification_time"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CampaignSummary:
     out: CampaignSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

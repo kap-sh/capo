@@ -8,11 +8,6 @@ class DisassociateOrganizationalUnitResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateOrganizationalUnitResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DisassociateOrganizationalUnitResponse:
     out: DisassociateOrganizationalUnitResponse = {}  # type: ignore[typeddict-item]
     return out

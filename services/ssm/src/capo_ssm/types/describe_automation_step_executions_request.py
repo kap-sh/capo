@@ -48,26 +48,3 @@ def serialize_aws_json_1_1(value: DescribeAutomationStepExecutionsRequest) -> di
     if "reverse_order" in value:
         out["ReverseOrder"] = value["reverse_order"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeAutomationStepExecutionsRequest:
-    out: DescribeAutomationStepExecutionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AutomationExecutionId") is not None:
-        out["automation_execution_id"] = data["AutomationExecutionId"]
-    else:
-        out["automation_execution_id"] = ""
-    if data.get("Filters") is not None:
-        import capo_ssm.types.step_execution_filter_list
-
-        out["filters"] = (
-            capo_ssm.types.step_execution_filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("ReverseOrder") is not None:
-        out["reverse_order"] = data["ReverseOrder"]
-    return out

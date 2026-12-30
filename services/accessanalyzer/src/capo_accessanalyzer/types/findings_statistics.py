@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_accessanalyzer.errors import DeserializationError, SerializationError
+from capo_accessanalyzer.errors import DeserializationError
 from capo_accessanalyzer.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,39 +34,6 @@ FindingsStatistics: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingsStatistics) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"FindingsStatistics: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "externalAccessFindingsStatistics" in value:
-        import capo_accessanalyzer.types.external_access_findings_statistics
-
-        return {
-            "externalAccessFindingsStatistics": capo_accessanalyzer.types.external_access_findings_statistics.serialize_json(
-                value["externalAccessFindingsStatistics"]
-            )
-        }
-    elif "internalAccessFindingsStatistics" in value:
-        import capo_accessanalyzer.types.internal_access_findings_statistics
-
-        return {
-            "internalAccessFindingsStatistics": capo_accessanalyzer.types.internal_access_findings_statistics.serialize_json(
-                value["internalAccessFindingsStatistics"]
-            )
-        }
-    elif "unusedAccessFindingsStatistics" in value:
-        import capo_accessanalyzer.types.unused_access_findings_statistics
-
-        return {
-            "unusedAccessFindingsStatistics": capo_accessanalyzer.types.unused_access_findings_statistics.serialize_json(
-                value["unusedAccessFindingsStatistics"]
-            )
-        }
-    else:
-        raise SerializationError("FindingsStatistics: no variant present")
-
-
 def deserialize_json(data: dict) -> FindingsStatistics:
     if data.get("externalAccessFindingsStatistics") is not None:
         import capo_accessanalyzer.types.external_access_findings_statistics

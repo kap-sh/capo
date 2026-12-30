@@ -19,12 +19,3 @@ class DeleteCollaborationInput(TypedDict, closed=True):
 def serialize_json(value: DeleteCollaborationInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCollaborationInput:
-    out: DeleteCollaborationInput = {}  # type: ignore[typeddict-item]
-    if data.get("collaborationIdentifier") is not None:
-        out["collaboration_identifier"] = data["collaborationIdentifier"]
-    else:
-        out["collaboration_identifier"] = ""
-    return out

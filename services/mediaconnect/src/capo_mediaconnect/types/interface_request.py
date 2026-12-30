@@ -14,10 +14,3 @@ def serialize_json(value: InterfaceRequest) -> dict:
     if "name" in value:
         out["name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> InterfaceRequest:
-    out: InterfaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    return out

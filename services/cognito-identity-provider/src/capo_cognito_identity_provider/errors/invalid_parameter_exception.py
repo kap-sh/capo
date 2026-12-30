@@ -24,15 +24,6 @@ class InvalidParameterException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidParameterException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "reason_code" in value:
-        out["reasonCode"] = value["reason_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidParameterException_:
     out: InvalidParameterException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

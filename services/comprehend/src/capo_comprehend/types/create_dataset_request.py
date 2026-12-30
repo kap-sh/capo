@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_comprehend.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_comprehend.types.client_request_token_string
     import capo_comprehend.types.comprehend_arn_name
@@ -68,47 +66,6 @@ def serialize_aws_json_1_1(value: CreateDatasetRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateDatasetRequest:
-    out: CreateDatasetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FlywheelArn") is not None:
-        out["flywheel_arn"] = data["FlywheelArn"]
-    else:
-        out["flywheel_arn"] = ""
-    if data.get("DatasetName") is not None:
-        out["dataset_name"] = data["DatasetName"]
-    else:
-        out["dataset_name"] = ""
-    if data.get("DatasetType") is not None:
-        import capo_comprehend.types.dataset_type
-
-        out["dataset_type"] = (
-            capo_comprehend.types.dataset_type.deserialize_aws_json_1_1(
-                data["DatasetType"]
-            )
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("InputDataConfig") is not None:
-        import capo_comprehend.types.dataset_input_data_config
-
-        out["input_data_config"] = (
-            capo_comprehend.types.dataset_input_data_config.deserialize_aws_json_1_1(
-                data["InputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateDatasetRequest.input_data_config required")
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Tags") is not None:
-        import capo_comprehend.types.tag_list
-
-        out["tags"] = capo_comprehend.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateDatasetRequest) -> dict:
     out: dict = {}
@@ -135,41 +92,4 @@ def serialize_cbor(value: CreateDatasetRequest) -> dict:
         import capo_comprehend.types.tag_list
 
         out["Tags"] = capo_comprehend.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateDatasetRequest:
-    out: CreateDatasetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FlywheelArn") is not None:
-        out["flywheel_arn"] = data["FlywheelArn"]
-    else:
-        out["flywheel_arn"] = ""
-    if data.get("DatasetName") is not None:
-        out["dataset_name"] = data["DatasetName"]
-    else:
-        out["dataset_name"] = ""
-    if data.get("DatasetType") is not None:
-        import capo_comprehend.types.dataset_type
-
-        out["dataset_type"] = capo_comprehend.types.dataset_type.deserialize_cbor(
-            data["DatasetType"]
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("InputDataConfig") is not None:
-        import capo_comprehend.types.dataset_input_data_config
-
-        out["input_data_config"] = (
-            capo_comprehend.types.dataset_input_data_config.deserialize_cbor(
-                data["InputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateDatasetRequest.input_data_config required")
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Tags") is not None:
-        import capo_comprehend.types.tag_list
-
-        out["tags"] = capo_comprehend.types.tag_list.deserialize_cbor(data["Tags"])
     return out

@@ -27,35 +27,6 @@ class GetSchemaOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetSchemaOutput) -> dict:
-    out: dict = {}
-    out["policyStoreId"] = value["policy_store_id"]
-    out["schema"] = value["schema"]
-    import capo_verifiedpermissions.types.timestamp_format
-
-    out["createdDate"] = (
-        capo_verifiedpermissions.types.timestamp_format.serialize_aws_json_1_0(
-            value["created_date"]
-        )
-    )
-    import capo_verifiedpermissions.types.timestamp_format
-
-    out["lastUpdatedDate"] = (
-        capo_verifiedpermissions.types.timestamp_format.serialize_aws_json_1_0(
-            value["last_updated_date"]
-        )
-    )
-    if "namespaces" in value:
-        import capo_verifiedpermissions.types.namespace_list
-
-        out["namespaces"] = (
-            capo_verifiedpermissions.types.namespace_list.serialize_aws_json_1_0(
-                value["namespaces"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetSchemaOutput:
     out: GetSchemaOutput = {}  # type: ignore[typeddict-item]
     if data.get("policyStoreId") is not None:

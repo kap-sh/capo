@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.workspacesinstances#CpuCreditsEnum``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 CpuCreditsEnum: TypeAlias = Literal[
     "standard",
@@ -13,14 +13,6 @@ def serialize_aws_json_1_0(value: CpuCreditsEnum) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> CpuCreditsEnum:
-    return cast(CpuCreditsEnum, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CpuCreditsEnum) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> CpuCreditsEnum:
-    return cast(CpuCreditsEnum, data)

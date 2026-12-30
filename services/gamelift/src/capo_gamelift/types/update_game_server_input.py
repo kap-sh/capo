@@ -59,33 +59,6 @@ def serialize_aws_json_1_1(value: UpdateGameServerInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateGameServerInput:
-    out: UpdateGameServerInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameServerGroupName") is not None:
-        out["game_server_group_name"] = data["GameServerGroupName"]
-    if data.get("GameServerId") is not None:
-        out["game_server_id"] = data["GameServerId"]
-    if data.get("GameServerData") is not None:
-        out["game_server_data"] = data["GameServerData"]
-    if data.get("UtilizationStatus") is not None:
-        import capo_gamelift.types.game_server_utilization_status
-
-        out["utilization_status"] = (
-            capo_gamelift.types.game_server_utilization_status.deserialize_aws_json_1_1(
-                data["UtilizationStatus"]
-            )
-        )
-    if data.get("HealthCheck") is not None:
-        import capo_gamelift.types.game_server_health_check
-
-        out["health_check"] = (
-            capo_gamelift.types.game_server_health_check.deserialize_aws_json_1_1(
-                data["HealthCheck"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateGameServerInput) -> dict:
     out: dict = {}
@@ -109,33 +82,6 @@ def serialize_cbor(value: UpdateGameServerInput) -> dict:
         out["HealthCheck"] = (
             capo_gamelift.types.game_server_health_check.serialize_cbor(
                 value["health_check"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateGameServerInput:
-    out: UpdateGameServerInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameServerGroupName") is not None:
-        out["game_server_group_name"] = data["GameServerGroupName"]
-    if data.get("GameServerId") is not None:
-        out["game_server_id"] = data["GameServerId"]
-    if data.get("GameServerData") is not None:
-        out["game_server_data"] = data["GameServerData"]
-    if data.get("UtilizationStatus") is not None:
-        import capo_gamelift.types.game_server_utilization_status
-
-        out["utilization_status"] = (
-            capo_gamelift.types.game_server_utilization_status.deserialize_cbor(
-                data["UtilizationStatus"]
-            )
-        )
-    if data.get("HealthCheck") is not None:
-        import capo_gamelift.types.game_server_health_check
-
-        out["health_check"] = (
-            capo_gamelift.types.game_server_health_check.deserialize_cbor(
-                data["HealthCheck"]
             )
         )
     return out

@@ -33,41 +33,6 @@ class SchemaConversionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaConversionRequest) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "request_identifier" in value:
-        out["RequestIdentifier"] = value["request_identifier"]
-    if "migration_project_arn" in value:
-        out["MigrationProjectArn"] = value["migration_project_arn"]
-    if "error" in value:
-        import capo_database_migration_service.types.error_details
-
-        out["Error"] = (
-            capo_database_migration_service.types.error_details.serialize_aws_json_1_1(
-                value["error"]
-            )
-        )
-    if "export_sql_details" in value:
-        import capo_database_migration_service.types.export_sql_details
-
-        out["ExportSqlDetails"] = (
-            capo_database_migration_service.types.export_sql_details.serialize_aws_json_1_1(
-                value["export_sql_details"]
-            )
-        )
-    if "progress" in value:
-        import capo_database_migration_service.types.progress
-
-        out["Progress"] = (
-            capo_database_migration_service.types.progress.serialize_aws_json_1_1(
-                value["progress"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SchemaConversionRequest:
     out: SchemaConversionRequest = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

@@ -10,14 +10,6 @@ class PutWorkloadIdentityTemplateAttestationPolicyResponse(TypedDict, closed=Tru
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PutWorkloadIdentityTemplateAttestationPolicyResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    pass
-
-
 def deserialize_query(
     el: Element,
 ) -> PutWorkloadIdentityTemplateAttestationPolicyResponse:

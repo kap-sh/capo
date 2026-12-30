@@ -20,21 +20,6 @@ class GetWorkUnitsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkUnitsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    out["QueryId"] = value["query_id"]
-    import capo_lakeformation.types.work_unit_range_list
-
-    out["WorkUnitRanges"] = (
-        capo_lakeformation.types.work_unit_range_list.serialize_json(
-            value["work_unit_ranges"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetWorkUnitsResponse:
     out: GetWorkUnitsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

@@ -18,12 +18,3 @@ def serialize_json(value: CostTrackingConfiguration) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> CostTrackingConfiguration:
-    out: CostTrackingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    return out

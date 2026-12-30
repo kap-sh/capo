@@ -18,14 +18,3 @@ def serialize_json(value: DocumentIdentifiers) -> list:
     for item in value:
         out.append(capo_bedrock_agent.types.document_identifier.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> DocumentIdentifiers:
-    import capo_bedrock_agent.types.document_identifier
-
-    out: DocumentIdentifiers = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_bedrock_agent.types.document_identifier.deserialize_json(item))
-    return out

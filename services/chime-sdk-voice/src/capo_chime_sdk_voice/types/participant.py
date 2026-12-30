@@ -20,15 +20,6 @@ class Participant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Participant) -> dict:
-    out: dict = {}
-    if "phone_number" in value:
-        out["PhoneNumber"] = value["phone_number"]
-    if "proxy_phone_number" in value:
-        out["ProxyPhoneNumber"] = value["proxy_phone_number"]
-    return out
-
-
 def deserialize_json(data: dict) -> Participant:
     out: Participant = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumber") is not None:

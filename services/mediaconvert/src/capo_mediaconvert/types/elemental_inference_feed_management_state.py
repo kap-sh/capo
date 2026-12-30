@@ -12,9 +12,5 @@ ElementalInferenceFeedManagementState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ElementalInferenceFeedManagementState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ElementalInferenceFeedManagementState:
     return cast(ElementalInferenceFeedManagementState, data)

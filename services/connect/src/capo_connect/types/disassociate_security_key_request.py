@@ -23,18 +23,3 @@ class DisassociateSecurityKeyRequest(TypedDict, closed=True):
 def serialize_json(value: DisassociateSecurityKeyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateSecurityKeyRequest:
-    out: DisassociateSecurityKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("AssociationId") is not None:
-        out["association_id"] = data["AssociationId"]
-    else:
-        out["association_id"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

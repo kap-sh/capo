@@ -23,25 +23,6 @@ class SdkType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SdkType) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "friendly_name" in value:
-        out["friendlyName"] = value["friendly_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "configuration_properties" in value:
-        import capo_api_gateway.types.list_of_sdk_configuration_property
-
-        out["configurationProperties"] = (
-            capo_api_gateway.types.list_of_sdk_configuration_property.serialize_json(
-                value["configuration_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SdkType:
     out: SdkType = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

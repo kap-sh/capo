@@ -9,15 +9,6 @@ AdminAccounts: TypeAlias = list["capo_securityhub.types.admin_account.AdminAccou
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdminAccounts) -> list:
-    import capo_securityhub.types.admin_account
-
-    out: list = []
-    for item in value:
-        out.append(capo_securityhub.types.admin_account.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AdminAccounts:
     import capo_securityhub.types.admin_account
 

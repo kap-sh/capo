@@ -20,12 +20,3 @@ def serialize_json(value: DnsSetupTracking) -> dict:
     out: dict = {}
     out["SubdomainPrefix"] = value["subdomain_prefix"]
     return out
-
-
-def deserialize_json(data: dict) -> DnsSetupTracking:
-    out: DnsSetupTracking = {}  # type: ignore[typeddict-item]
-    if data.get("SubdomainPrefix") is not None:
-        out["subdomain_prefix"] = data["SubdomainPrefix"]
-    else:
-        out["subdomain_prefix"] = ""
-    return out

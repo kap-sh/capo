@@ -20,14 +20,6 @@ class BatchCreateCampaignAssetError(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchCreateCampaignAssetError) -> dict:
-    out: dict = {}
-    out["SourceAssetTemplateId"] = value["source_asset_template_id"]
-    out["Code"] = value["code"]
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchCreateCampaignAssetError:
     out: BatchCreateCampaignAssetError = {}  # type: ignore[typeddict-item]
     if data.get("SourceAssetTemplateId") is not None:

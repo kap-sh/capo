@@ -23,24 +23,6 @@ class AnomalyDetection(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AnomalyDetection, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "result" in value:
-        import capo_elastic_load_balancing_v2.types.anomaly_result_enum
-
-        capo_elastic_load_balancing_v2.types.anomaly_result_enum.serialize_query(
-            value["result"], pairs, f"{key_prefix}Result"
-        )
-    if "mitigation_in_effect" in value:
-        import capo_elastic_load_balancing_v2.types.mitigation_in_effect_enum
-
-        capo_elastic_load_balancing_v2.types.mitigation_in_effect_enum.serialize_query(
-            value["mitigation_in_effect"], pairs, f"{key_prefix}MitigationInEffect"
-        )
-
-
 def deserialize_query(el: Element) -> AnomalyDetection:
     out: AnomalyDetection = {}  # type: ignore[typeddict-item]
     child_result = el.find("Result")

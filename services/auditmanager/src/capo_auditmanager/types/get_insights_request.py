@@ -11,8 +11,3 @@ class GetInsightsRequest(TypedDict, closed=True):
 def serialize_json(value: GetInsightsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetInsightsRequest:
-    out: GetInsightsRequest = {}  # type: ignore[typeddict-item]
-    return out

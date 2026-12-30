@@ -14,10 +14,3 @@ def serialize_json(value: SaveStateConfig) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> SaveStateConfig:
-    out: SaveStateConfig = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

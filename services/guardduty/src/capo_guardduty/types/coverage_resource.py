@@ -33,39 +33,6 @@ class CoverageResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoverageResource) -> dict:
-    out: dict = {}
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "detector_id" in value:
-        out["detectorId"] = value["detector_id"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "resource_details" in value:
-        import capo_guardduty.types.coverage_resource_details
-
-        out["resourceDetails"] = (
-            capo_guardduty.types.coverage_resource_details.serialize_json(
-                value["resource_details"]
-            )
-        )
-    if "coverage_status" in value:
-        import capo_guardduty.types.coverage_status
-
-        out["coverageStatus"] = capo_guardduty.types.coverage_status.serialize_json(
-            value["coverage_status"]
-        )
-    if "issue" in value:
-        out["issue"] = value["issue"]
-    if "updated_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["updatedAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CoverageResource:
     out: CoverageResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:

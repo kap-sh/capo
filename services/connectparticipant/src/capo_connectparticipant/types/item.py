@@ -56,55 +56,6 @@ class Item(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Item) -> dict:
-    out: dict = {}
-    if "absolute_time" in value:
-        out["AbsoluteTime"] = value["absolute_time"]
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "content_type" in value:
-        out["ContentType"] = value["content_type"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "type" in value:
-        import capo_connectparticipant.types.chat_item_type
-
-        out["Type"] = capo_connectparticipant.types.chat_item_type.serialize_json(
-            value["type"]
-        )
-    if "participant_id" in value:
-        out["ParticipantId"] = value["participant_id"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "participant_role" in value:
-        import capo_connectparticipant.types.participant_role
-
-        out["ParticipantRole"] = (
-            capo_connectparticipant.types.participant_role.serialize_json(
-                value["participant_role"]
-            )
-        )
-    if "attachments" in value:
-        import capo_connectparticipant.types.attachments
-
-        out["Attachments"] = capo_connectparticipant.types.attachments.serialize_json(
-            value["attachments"]
-        )
-    if "message_metadata" in value:
-        import capo_connectparticipant.types.message_metadata
-
-        out["MessageMetadata"] = (
-            capo_connectparticipant.types.message_metadata.serialize_json(
-                value["message_metadata"]
-            )
-        )
-    if "related_contact_id" in value:
-        out["RelatedContactId"] = value["related_contact_id"]
-    if "contact_id" in value:
-        out["ContactId"] = value["contact_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> Item:
     out: Item = {}  # type: ignore[typeddict-item]
     if data.get("AbsoluteTime") is not None:

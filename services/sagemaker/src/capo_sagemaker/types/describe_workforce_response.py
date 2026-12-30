@@ -14,17 +14,6 @@ class DescribeWorkforceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkforceResponse) -> dict:
-    out: dict = {}
-    if "workforce" in value:
-        import capo_sagemaker.types.workforce
-
-        out["Workforce"] = capo_sagemaker.types.workforce.serialize_aws_json_1_1(
-            value["workforce"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeWorkforceResponse:
     out: DescribeWorkforceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Workforce") is not None:

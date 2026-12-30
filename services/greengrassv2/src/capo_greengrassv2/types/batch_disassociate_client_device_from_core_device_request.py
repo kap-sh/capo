@@ -30,20 +30,3 @@ def serialize_json(value: BatchDisassociateClientDeviceFromCoreDeviceRequest) ->
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDisassociateClientDeviceFromCoreDeviceRequest:
-    out: BatchDisassociateClientDeviceFromCoreDeviceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("entries") is not None:
-        import capo_greengrassv2.types.disassociate_client_device_from_core_device_entry_list
-
-        out["entries"] = (
-            capo_greengrassv2.types.disassociate_client_device_from_core_device_entry_list.deserialize_json(
-                data["entries"]
-            )
-        )
-    if data.get("coreDeviceThingName") is not None:
-        out["core_device_thing_name"] = data["coreDeviceThingName"]
-    else:
-        out["core_device_thing_name"] = ""
-    return out

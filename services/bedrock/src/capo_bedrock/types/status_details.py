@@ -24,31 +24,6 @@ class StatusDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatusDetails) -> dict:
-    out: dict = {}
-    if "validation_details" in value:
-        import capo_bedrock.types.validation_details
-
-        out["validationDetails"] = capo_bedrock.types.validation_details.serialize_json(
-            value["validation_details"]
-        )
-    if "data_processing_details" in value:
-        import capo_bedrock.types.data_processing_details
-
-        out["dataProcessingDetails"] = (
-            capo_bedrock.types.data_processing_details.serialize_json(
-                value["data_processing_details"]
-            )
-        )
-    if "training_details" in value:
-        import capo_bedrock.types.training_details
-
-        out["trainingDetails"] = capo_bedrock.types.training_details.serialize_json(
-            value["training_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StatusDetails:
     out: StatusDetails = {}  # type: ignore[typeddict-item]
     if data.get("validationDetails") is not None:

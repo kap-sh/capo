@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: CreateKeyPairRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateKeyPairRequest:
-    out: CreateKeyPairRequest = {}  # type: ignore[typeddict-item]
-    if data.get("keyPairName") is not None:
-        out["key_pair_name"] = data["keyPairName"]
-    else:
-        out["key_pair_name"] = ""
-    if data.get("tags") is not None:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out

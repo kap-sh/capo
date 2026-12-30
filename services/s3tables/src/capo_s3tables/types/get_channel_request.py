@@ -20,14 +20,3 @@ class GetChannelRequest(TypedDict, closed=True):
 def serialize_json(value: GetChannelRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetChannelRequest:
-    out: GetChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tableARN") is not None:
-        out["table_arn"] = data["tableARN"]
-    else:
-        out["table_arn"] = ""
-    if data.get("channelId") is not None:
-        out["channel_id"] = data["channelId"]
-    return out

@@ -49,45 +49,6 @@ class ScalingPlanResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScalingPlanResource) -> dict:
-    out: dict = {}
-    out["ScalingPlanName"] = value["scaling_plan_name"]
-    out["ScalingPlanVersion"] = value["scaling_plan_version"]
-    import capo_auto_scaling_plans.types.service_namespace
-
-    out["ServiceNamespace"] = (
-        capo_auto_scaling_plans.types.service_namespace.serialize_aws_json_1_1(
-            value["service_namespace"]
-        )
-    )
-    out["ResourceId"] = value["resource_id"]
-    import capo_auto_scaling_plans.types.scalable_dimension
-
-    out["ScalableDimension"] = (
-        capo_auto_scaling_plans.types.scalable_dimension.serialize_aws_json_1_1(
-            value["scalable_dimension"]
-        )
-    )
-    if "scaling_policies" in value:
-        import capo_auto_scaling_plans.types.scaling_policies
-
-        out["ScalingPolicies"] = (
-            capo_auto_scaling_plans.types.scaling_policies.serialize_aws_json_1_1(
-                value["scaling_policies"]
-            )
-        )
-    import capo_auto_scaling_plans.types.scaling_status_code
-
-    out["ScalingStatusCode"] = (
-        capo_auto_scaling_plans.types.scaling_status_code.serialize_aws_json_1_1(
-            value["scaling_status_code"]
-        )
-    )
-    if "scaling_status_message" in value:
-        out["ScalingStatusMessage"] = value["scaling_status_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScalingPlanResource:
     out: ScalingPlanResource = {}  # type: ignore[typeddict-item]
     if data.get("ScalingPlanName") is not None:

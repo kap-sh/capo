@@ -11,15 +11,6 @@ ImageRecipeSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageRecipeSummaryList) -> list:
-    import capo_imagebuilder.types.image_recipe_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_imagebuilder.types.image_recipe_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ImageRecipeSummaryList:
     import capo_imagebuilder.types.image_recipe_summary
 

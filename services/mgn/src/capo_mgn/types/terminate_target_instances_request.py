@@ -38,27 +38,6 @@ def serialize_json(value: TerminateTargetInstancesRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TerminateTargetInstancesRequest:
-    out: TerminateTargetInstancesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceServerIDs") is not None:
-        import capo_mgn.types.terminate_target_instances_request_source_server_i_ds
-
-        out["source_server_i_ds"] = (
-            capo_mgn.types.terminate_target_instances_request_source_server_i_ds.deserialize_json(
-                data["sourceServerIDs"]
-            )
-        )
-    else:
-        out["source_server_i_ds"] = []
-    if data.get("tags") is not None:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
-    if data.get("accountID") is not None:
-        out["account_id"] = data["accountID"]
-    return out
-
-
 def redact_sensitive(value: TerminateTargetInstancesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

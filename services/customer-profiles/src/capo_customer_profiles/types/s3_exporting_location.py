@@ -19,15 +19,6 @@ class S3ExportingLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ExportingLocation) -> dict:
-    out: dict = {}
-    if "s3_bucket_name" in value:
-        out["S3BucketName"] = value["s3_bucket_name"]
-    if "s3_key_name" in value:
-        out["S3KeyName"] = value["s3_key_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3ExportingLocation:
     out: S3ExportingLocation = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketName") is not None:

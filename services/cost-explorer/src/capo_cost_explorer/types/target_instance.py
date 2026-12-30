@@ -40,42 +40,6 @@ class TargetInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetInstance) -> dict:
-    out: dict = {}
-    if "estimated_monthly_cost" in value:
-        out["EstimatedMonthlyCost"] = value["estimated_monthly_cost"]
-    if "estimated_monthly_savings" in value:
-        out["EstimatedMonthlySavings"] = value["estimated_monthly_savings"]
-    if "currency_code" in value:
-        out["CurrencyCode"] = value["currency_code"]
-    out["DefaultTargetInstance"] = value.get("default_target_instance", False)
-    if "resource_details" in value:
-        import capo_cost_explorer.types.resource_details
-
-        out["ResourceDetails"] = (
-            capo_cost_explorer.types.resource_details.serialize_aws_json_1_1(
-                value["resource_details"]
-            )
-        )
-    if "expected_resource_utilization" in value:
-        import capo_cost_explorer.types.resource_utilization
-
-        out["ExpectedResourceUtilization"] = (
-            capo_cost_explorer.types.resource_utilization.serialize_aws_json_1_1(
-                value["expected_resource_utilization"]
-            )
-        )
-    if "platform_differences" in value:
-        import capo_cost_explorer.types.platform_differences
-
-        out["PlatformDifferences"] = (
-            capo_cost_explorer.types.platform_differences.serialize_aws_json_1_1(
-                value["platform_differences"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TargetInstance:
     out: TargetInstance = {}  # type: ignore[typeddict-item]
     if data.get("EstimatedMonthlyCost") is not None:

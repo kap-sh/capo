@@ -23,14 +23,3 @@ def serialize_aws_json_1_0(value: DescribeContributorInsightsInput) -> dict:
     if "index_name" in value:
         out["IndexName"] = value["index_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeContributorInsightsInput:
-    out: DescribeContributorInsightsInput = {}  # type: ignore[typeddict-item]
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    return out

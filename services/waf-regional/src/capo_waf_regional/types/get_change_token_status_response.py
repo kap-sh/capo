@@ -16,19 +16,6 @@ class GetChangeTokenStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetChangeTokenStatusResponse) -> dict:
-    out: dict = {}
-    if "change_token_status" in value:
-        import capo_waf_regional.types.change_token_status
-
-        out["ChangeTokenStatus"] = (
-            capo_waf_regional.types.change_token_status.serialize_aws_json_1_1(
-                value["change_token_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetChangeTokenStatusResponse:
     out: GetChangeTokenStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeTokenStatus") is not None:

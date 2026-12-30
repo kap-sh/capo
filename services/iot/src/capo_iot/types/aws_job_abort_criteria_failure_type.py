@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iot#AwsJobAbortCriteriaFailureType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AwsJobAbortCriteriaFailureType: TypeAlias = Literal[
     "FAILED",
@@ -13,7 +13,3 @@ AwsJobAbortCriteriaFailureType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AwsJobAbortCriteriaFailureType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AwsJobAbortCriteriaFailureType:
-    return cast(AwsJobAbortCriteriaFailureType, data)

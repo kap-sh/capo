@@ -14,13 +14,6 @@ class GetInvitationsCountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInvitationsCountResponse) -> dict:
-    out: dict = {}
-    if "invitations_count" in value:
-        out["InvitationsCount"] = value["invitations_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetInvitationsCountResponse:
     out: GetInvitationsCountResponse = {}  # type: ignore[typeddict-item]
     if data.get("InvitationsCount") is not None:

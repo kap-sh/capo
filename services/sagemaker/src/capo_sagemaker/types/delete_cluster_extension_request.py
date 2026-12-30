@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: DeleteClusterExtensionRequest) -> dict:
     if "extension_arn" in value:
         out["ExtensionArn"] = value["extension_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteClusterExtensionRequest:
-    out: DeleteClusterExtensionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    if data.get("ExtensionArn") is not None:
-        out["extension_arn"] = data["ExtensionArn"]
-    return out

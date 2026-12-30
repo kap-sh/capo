@@ -17,12 +17,3 @@ class DeletePortalRequest(TypedDict, closed=True):
 def serialize_json(value: DeletePortalRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeletePortalRequest:
-    out: DeletePortalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PortalId") is not None:
-        out["portal_id"] = data["PortalId"]
-    else:
-        out["portal_id"] = ""
-    return out

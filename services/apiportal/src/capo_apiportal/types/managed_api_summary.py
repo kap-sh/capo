@@ -28,28 +28,6 @@ class ManagedApiSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedApiSummary) -> dict:
-    out: dict = {}
-    out["managedApiId"] = value["managed_api_id"]
-    out["managedApiArn"] = value["managed_api_arn"]
-    import capo_apiportal.types.api_signature
-
-    out["apiSignature"] = capo_apiportal.types.api_signature.serialize_json(
-        value["api_signature"]
-    )
-    import capo_apiportal.types._prelude.timestamp
-
-    out["createdAt"] = capo_apiportal.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_apiportal.types._prelude.timestamp
-
-    out["updatedAt"] = capo_apiportal.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedApiSummary:
     out: ManagedApiSummary = {}  # type: ignore[typeddict-item]
     if data.get("managedApiId") is not None:

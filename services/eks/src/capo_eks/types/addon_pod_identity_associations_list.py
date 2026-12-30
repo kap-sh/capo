@@ -18,16 +18,3 @@ def serialize_json(value: AddonPodIdentityAssociationsList) -> list:
     for item in value:
         out.append(capo_eks.types.addon_pod_identity_associations.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> AddonPodIdentityAssociationsList:
-    import capo_eks.types.addon_pod_identity_associations
-
-    out: AddonPodIdentityAssociationsList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_eks.types.addon_pod_identity_associations.deserialize_json(item)
-        )
-    return out

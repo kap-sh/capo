@@ -74,61 +74,6 @@ class RecoveryInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryInstance) -> dict:
-    out: dict = {}
-    if "ec2_instance_id" in value:
-        out["ec2InstanceID"] = value["ec2_instance_id"]
-    if "ec2_instance_state" in value:
-        out["ec2InstanceState"] = value["ec2_instance_state"]
-    if "job_id" in value:
-        out["jobID"] = value["job_id"]
-    if "recovery_instance_id" in value:
-        out["recoveryInstanceID"] = value["recovery_instance_id"]
-    if "source_server_id" in value:
-        out["sourceServerID"] = value["source_server_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "tags" in value:
-        import capo_drs.types.tags_map
-
-        out["tags"] = capo_drs.types.tags_map.serialize_json(value["tags"])
-    if "failback" in value:
-        import capo_drs.types.recovery_instance_failback
-
-        out["failback"] = capo_drs.types.recovery_instance_failback.serialize_json(
-            value["failback"]
-        )
-    if "data_replication_info" in value:
-        import capo_drs.types.recovery_instance_data_replication_info
-
-        out["dataReplicationInfo"] = (
-            capo_drs.types.recovery_instance_data_replication_info.serialize_json(
-                value["data_replication_info"]
-            )
-        )
-    if "recovery_instance_properties" in value:
-        import capo_drs.types.recovery_instance_properties
-
-        out["recoveryInstanceProperties"] = (
-            capo_drs.types.recovery_instance_properties.serialize_json(
-                value["recovery_instance_properties"]
-            )
-        )
-    if "point_in_time_snapshot_date_time" in value:
-        out["pointInTimeSnapshotDateTime"] = value["point_in_time_snapshot_date_time"]
-    if "is_drill" in value:
-        out["isDrill"] = value["is_drill"]
-    if "origin_environment" in value:
-        out["originEnvironment"] = value["origin_environment"]
-    if "origin_availability_zone" in value:
-        out["originAvailabilityZone"] = value["origin_availability_zone"]
-    if "agent_version" in value:
-        out["agentVersion"] = value["agent_version"]
-    if "source_outpost_arn" in value:
-        out["sourceOutpostArn"] = value["source_outpost_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecoveryInstance:
     out: RecoveryInstance = {}  # type: ignore[typeddict-item]
     if data.get("ec2InstanceID") is not None:

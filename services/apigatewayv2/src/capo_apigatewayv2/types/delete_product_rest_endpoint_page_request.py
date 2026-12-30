@@ -19,16 +19,3 @@ class DeleteProductRestEndpointPageRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteProductRestEndpointPageRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteProductRestEndpointPageRequest:
-    out: DeleteProductRestEndpointPageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PortalProductId") is not None:
-        out["portal_product_id"] = data["PortalProductId"]
-    else:
-        out["portal_product_id"] = ""
-    if data.get("ProductRestEndpointPageId") is not None:
-        out["product_rest_endpoint_page_id"] = data["ProductRestEndpointPageId"]
-    else:
-        out["product_rest_endpoint_page_id"] = ""
-    return out

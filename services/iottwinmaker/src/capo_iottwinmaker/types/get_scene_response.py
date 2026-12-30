@@ -48,55 +48,6 @@ class GetSceneResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSceneResponse) -> dict:
-    out: dict = {}
-    out["workspaceId"] = value["workspace_id"]
-    out["sceneId"] = value["scene_id"]
-    out["contentLocation"] = value["content_location"]
-    out["arn"] = value["arn"]
-    import capo_iottwinmaker.types.timestamp
-
-    out["creationDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["creation_date_time"]
-    )
-    import capo_iottwinmaker.types.timestamp
-
-    out["updateDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["update_date_time"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "capabilities" in value:
-        import capo_iottwinmaker.types.scene_capabilities
-
-        out["capabilities"] = capo_iottwinmaker.types.scene_capabilities.serialize_json(
-            value["capabilities"]
-        )
-    if "scene_metadata" in value:
-        import capo_iottwinmaker.types.scene_metadata_map
-
-        out["sceneMetadata"] = (
-            capo_iottwinmaker.types.scene_metadata_map.serialize_json(
-                value["scene_metadata"]
-            )
-        )
-    if "generated_scene_metadata" in value:
-        import capo_iottwinmaker.types.generated_scene_metadata_map
-
-        out["generatedSceneMetadata"] = (
-            capo_iottwinmaker.types.generated_scene_metadata_map.serialize_json(
-                value["generated_scene_metadata"]
-            )
-        )
-    if "error" in value:
-        import capo_iottwinmaker.types.scene_error
-
-        out["error"] = capo_iottwinmaker.types.scene_error.serialize_json(
-            value["error"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSceneResponse:
     out: GetSceneResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspaceId") is not None:

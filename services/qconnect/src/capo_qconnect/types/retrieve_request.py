@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_qconnect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_qconnect.types.non_empty_sensitive_string
     import capo_qconnect.types.retrieval_configuration
@@ -36,29 +34,6 @@ def serialize_json(value: RetrieveRequest) -> dict:
         )
     )
     out["retrievalQuery"] = value["retrieval_query"]
-    return out
-
-
-def deserialize_json(data: dict) -> RetrieveRequest:
-    out: RetrieveRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assistantId") is not None:
-        out["assistant_id"] = data["assistantId"]
-    else:
-        out["assistant_id"] = ""
-    if data.get("retrievalConfiguration") is not None:
-        import capo_qconnect.types.retrieval_configuration
-
-        out["retrieval_configuration"] = (
-            capo_qconnect.types.retrieval_configuration.deserialize_json(
-                data["retrievalConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError("RetrieveRequest.retrieval_configuration required")
-    if data.get("retrievalQuery") is not None:
-        out["retrieval_query"] = data["retrievalQuery"]
-    else:
-        out["retrieval_query"] = ""
     return out
 
 

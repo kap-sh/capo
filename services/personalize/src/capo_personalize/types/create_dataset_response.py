@@ -14,13 +14,6 @@ class CreateDatasetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDatasetResponse) -> dict:
-    out: dict = {}
-    if "dataset_arn" in value:
-        out["datasetArn"] = value["dataset_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateDatasetResponse:
     out: CreateDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetArn") is not None:

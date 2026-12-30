@@ -22,14 +22,3 @@ def serialize_json(value: Ec2Configuration) -> dict:
     if "activate_vm_scanner" in value:
         out["activateVMScanner"] = value["activate_vm_scanner"]
     return out
-
-
-def deserialize_json(data: dict) -> Ec2Configuration:
-    out: Ec2Configuration = {}  # type: ignore[typeddict-item]
-    if data.get("scanMode") is not None:
-        out["scan_mode"] = data["scanMode"]
-    else:
-        out["scan_mode"] = ""
-    if data.get("activateVMScanner") is not None:
-        out["activate_vm_scanner"] = data["activateVMScanner"]
-    return out

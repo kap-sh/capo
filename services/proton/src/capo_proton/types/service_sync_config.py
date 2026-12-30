@@ -26,16 +26,6 @@ class ServiceSyncConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServiceSyncConfig) -> dict:
-    out: dict = {}
-    out["serviceName"] = value["service_name"]
-    out["repositoryProvider"] = value["repository_provider"]
-    out["repositoryName"] = value["repository_name"]
-    out["branch"] = value["branch"]
-    out["filePath"] = value["file_path"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ServiceSyncConfig:
     out: ServiceSyncConfig = {}  # type: ignore[typeddict-item]
     if data.get("serviceName") is not None:

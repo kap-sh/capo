@@ -21,27 +21,6 @@ class ReviewReport(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReviewReport) -> dict:
-    out: dict = {}
-    if "review_results" in value:
-        import capo_mturk.types.review_result_detail_list
-
-        out["ReviewResults"] = (
-            capo_mturk.types.review_result_detail_list.serialize_aws_json_1_1(
-                value["review_results"]
-            )
-        )
-    if "review_actions" in value:
-        import capo_mturk.types.review_action_detail_list
-
-        out["ReviewActions"] = (
-            capo_mturk.types.review_action_detail_list.serialize_aws_json_1_1(
-                value["review_actions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReviewReport:
     out: ReviewReport = {}  # type: ignore[typeddict-item]
     if data.get("ReviewResults") is not None:

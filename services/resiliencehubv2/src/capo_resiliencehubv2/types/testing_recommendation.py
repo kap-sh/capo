@@ -16,19 +16,6 @@ class TestingRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestingRecommendation) -> dict:
-    out: dict = {}
-    if "suggested_changes" in value:
-        import capo_resiliencehubv2.types.suggested_changes_list
-
-        out["suggestedChanges"] = (
-            capo_resiliencehubv2.types.suggested_changes_list.serialize_json(
-                value["suggested_changes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TestingRecommendation:
     out: TestingRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("suggestedChanges") is not None:

@@ -22,16 +22,3 @@ class DeleteRuntimeAliasRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRuntimeAliasRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRuntimeAliasRequest:
-    out: DeleteRuntimeAliasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuntimeName") is not None:
-        out["runtime_name"] = data["RuntimeName"]
-    else:
-        out["runtime_name"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    return out

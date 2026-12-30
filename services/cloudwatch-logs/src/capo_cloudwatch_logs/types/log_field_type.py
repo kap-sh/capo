@@ -20,29 +20,6 @@ class LogFieldType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogFieldType) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "element" in value:
-        import capo_cloudwatch_logs.types.log_field_type
-
-        out["element"] = (
-            capo_cloudwatch_logs.types.log_field_type.serialize_aws_json_1_1(
-                value["element"]
-            )
-        )
-    if "fields" in value:
-        import capo_cloudwatch_logs.types.log_fields_list
-
-        out["fields"] = (
-            capo_cloudwatch_logs.types.log_fields_list.serialize_aws_json_1_1(
-                value["fields"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LogFieldType:
     out: LogFieldType = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

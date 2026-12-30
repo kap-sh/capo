@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.resource_arn
     import capo_elastic_beanstalk.types.tag_key_list
@@ -39,29 +37,3 @@ def serialize_query(
         capo_elastic_beanstalk.types.tag_key_list.serialize_query(
             value["tags_to_remove"], pairs, f"{key_prefix}TagsToRemove"
         )
-
-
-def deserialize_query(el: Element) -> UpdateTagsForResourceMessage:
-    out: UpdateTagsForResourceMessage = {}  # type: ignore[typeddict-item]
-    child_resource_arn = el.find("ResourceArn")
-    if child_resource_arn is not None:
-        out["resource_arn"] = str(child_resource_arn.text or "")
-    else:
-        out["resource_arn"] = ""
-    child_tags_to_add = el.find("TagsToAdd")
-    if child_tags_to_add is not None:
-        import capo_elastic_beanstalk.types.tag_list
-
-        out["tags_to_add"] = capo_elastic_beanstalk.types.tag_list.deserialize_query(
-            child_tags_to_add
-        )
-    child_tags_to_remove = el.find("TagsToRemove")
-    if child_tags_to_remove is not None:
-        import capo_elastic_beanstalk.types.tag_key_list
-
-        out["tags_to_remove"] = (
-            capo_elastic_beanstalk.types.tag_key_list.deserialize_query(
-                child_tags_to_remove
-            )
-        )
-    return out

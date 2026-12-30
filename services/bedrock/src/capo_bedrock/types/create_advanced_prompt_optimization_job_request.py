@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock.types.advanced_prompt_optimization_input_config
     import capo_bedrock.types.advanced_prompt_optimization_job_description
@@ -71,57 +69,4 @@ def serialize_json(value: CreateAdvancedPromptOptimizationJobRequest) -> dict:
     out["modelConfigurations"] = capo_bedrock.types.model_configurations.serialize_json(
         value["model_configurations"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateAdvancedPromptOptimizationJobRequest:
-    out: CreateAdvancedPromptOptimizationJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobName") is not None:
-        out["job_name"] = data["jobName"]
-    else:
-        out["job_name"] = ""
-    if data.get("jobDescription") is not None:
-        out["job_description"] = data["jobDescription"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("inputConfig") is not None:
-        import capo_bedrock.types.advanced_prompt_optimization_input_config
-
-        out["input_config"] = (
-            capo_bedrock.types.advanced_prompt_optimization_input_config.deserialize_json(
-                data["inputConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateAdvancedPromptOptimizationJobRequest.input_config required"
-        )
-    if data.get("outputConfig") is not None:
-        import capo_bedrock.types.advanced_prompt_optimization_output_config
-
-        out["output_config"] = (
-            capo_bedrock.types.advanced_prompt_optimization_output_config.deserialize_json(
-                data["outputConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateAdvancedPromptOptimizationJobRequest.output_config required"
-        )
-    if data.get("encryptionKeyArn") is not None:
-        out["encryption_key_arn"] = data["encryptionKeyArn"]
-    if data.get("tags") is not None:
-        import capo_bedrock.types.tag_list
-
-        out["tags"] = capo_bedrock.types.tag_list.deserialize_json(data["tags"])
-    if data.get("modelConfigurations") is not None:
-        import capo_bedrock.types.model_configurations
-
-        out["model_configurations"] = (
-            capo_bedrock.types.model_configurations.deserialize_json(
-                data["modelConfigurations"]
-            )
-        )
-    else:
-        out["model_configurations"] = []
     return out

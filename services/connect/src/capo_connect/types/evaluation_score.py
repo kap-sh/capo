@@ -34,42 +34,6 @@ class EvaluationScore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationScore) -> dict:
-    out: dict = {}
-    out["Percentage"] = (
-        "NaN"
-        if value.get("percentage", 0) != value.get("percentage", 0)
-        else "Infinity"
-        if value.get("percentage", 0) == float("inf")
-        else "-Infinity"
-        if value.get("percentage", 0) == float("-inf")
-        else value.get("percentage", 0)
-    )
-    out["NotApplicable"] = value.get("not_applicable", False)
-    out["AutomaticFail"] = value.get("automatic_fail", False)
-    if "applied_weight" in value:
-        out["AppliedWeight"] = (
-            "NaN"
-            if value["applied_weight"] != value["applied_weight"]
-            else "Infinity"
-            if value["applied_weight"] == float("inf")
-            else "-Infinity"
-            if value["applied_weight"] == float("-inf")
-            else value["applied_weight"]
-        )
-    out["EarnedPoints"] = value.get("earned_points", 0)
-    out["MaxBasePoint"] = value.get("max_base_point", 0)
-    if "performance_category" in value:
-        import capo_connect.types.performance_category_name
-
-        out["PerformanceCategory"] = (
-            capo_connect.types.performance_category_name.serialize_json(
-                value["performance_category"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationScore:
     out: EvaluationScore = {}  # type: ignore[typeddict-item]
     if data.get("Percentage") is not None:

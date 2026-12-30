@@ -37,28 +37,6 @@ class UpdateBrandProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrandProfileOutput) -> dict:
-    out: dict = {}
-    out["brandProfileId"] = value["brand_profile_id"]
-    out["brandProfileArn"] = value["brand_profile_arn"]
-    out["brandProfileName"] = value["brand_profile_name"]
-    import capo_endusermessaging.types.status
-
-    out["status"] = capo_endusermessaging.types.status.serialize_json(value["status"])
-    out["deletionProtectionEnabled"] = value["deletion_protection_enabled"]
-    import capo_endusermessaging.types._prelude.timestamp
-
-    out["createdAt"] = capo_endusermessaging.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_endusermessaging.types._prelude.timestamp
-
-    out["updatedAt"] = capo_endusermessaging.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateBrandProfileOutput:
     out: UpdateBrandProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("brandProfileId") is not None:

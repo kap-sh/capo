@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.detect_labels_feature_list
     import capo_rekognition.types.detect_labels_settings
@@ -63,39 +61,6 @@ def serialize_aws_json_1_1(value: DetectLabelsRequest) -> dict:
         out["Settings"] = (
             capo_rekognition.types.detect_labels_settings.serialize_aws_json_1_1(
                 value["settings"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DetectLabelsRequest:
-    out: DetectLabelsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Image") is not None:
-        import capo_rekognition.types.image
-
-        out["image"] = capo_rekognition.types.image.deserialize_aws_json_1_1(
-            data["Image"]
-        )
-    else:
-        raise DeserializationError("DetectLabelsRequest.image required")
-    if data.get("MaxLabels") is not None:
-        out["max_labels"] = data["MaxLabels"]
-    if data.get("MinConfidence") is not None:
-        out["min_confidence"] = float(data["MinConfidence"])
-    if data.get("Features") is not None:
-        import capo_rekognition.types.detect_labels_feature_list
-
-        out["features"] = (
-            capo_rekognition.types.detect_labels_feature_list.deserialize_aws_json_1_1(
-                data["Features"]
-            )
-        )
-    if data.get("Settings") is not None:
-        import capo_rekognition.types.detect_labels_settings
-
-        out["settings"] = (
-            capo_rekognition.types.detect_labels_settings.deserialize_aws_json_1_1(
-                data["Settings"]
             )
         )
     return out

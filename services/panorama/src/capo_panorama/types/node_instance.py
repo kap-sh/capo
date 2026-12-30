@@ -36,23 +36,6 @@ class NodeInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeInstance) -> dict:
-    out: dict = {}
-    out["NodeInstanceId"] = value["node_instance_id"]
-    if "node_id" in value:
-        out["NodeId"] = value["node_id"]
-    if "package_name" in value:
-        out["PackageName"] = value["package_name"]
-    if "package_version" in value:
-        out["PackageVersion"] = value["package_version"]
-    if "package_patch_version" in value:
-        out["PackagePatchVersion"] = value["package_patch_version"]
-    if "node_name" in value:
-        out["NodeName"] = value["node_name"]
-    out["CurrentStatus"] = value["current_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> NodeInstance:
     out: NodeInstance = {}  # type: ignore[typeddict-item]
     if data.get("NodeInstanceId") is not None:

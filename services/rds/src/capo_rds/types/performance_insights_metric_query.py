@@ -21,20 +21,6 @@ class PerformanceInsightsMetricQuery(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PerformanceInsightsMetricQuery, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "group_by" in value:
-        import capo_rds.types.performance_insights_metric_dimension_group
-
-        capo_rds.types.performance_insights_metric_dimension_group.serialize_query(
-            value["group_by"], pairs, f"{key_prefix}GroupBy"
-        )
-    if "metric" in value:
-        pairs.append((f"{key_prefix}Metric", str(value["metric"])))
-
-
 def deserialize_query(el: Element) -> PerformanceInsightsMetricQuery:
     out: PerformanceInsightsMetricQuery = {}  # type: ignore[typeddict-item]
     child_group_by = el.find("GroupBy")

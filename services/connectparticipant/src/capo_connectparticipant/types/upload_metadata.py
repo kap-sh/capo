@@ -24,23 +24,6 @@ class UploadMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UploadMetadata) -> dict:
-    out: dict = {}
-    if "url" in value:
-        out["Url"] = value["url"]
-    if "url_expiry" in value:
-        out["UrlExpiry"] = value["url_expiry"]
-    if "headers_to_include" in value:
-        import capo_connectparticipant.types.url_metadata_signed_headers
-
-        out["HeadersToInclude"] = (
-            capo_connectparticipant.types.url_metadata_signed_headers.serialize_json(
-                value["headers_to_include"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UploadMetadata:
     out: UploadMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:

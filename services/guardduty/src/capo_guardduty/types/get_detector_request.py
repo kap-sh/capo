@@ -17,12 +17,3 @@ class GetDetectorRequest(TypedDict, closed=True):
 def serialize_json(value: GetDetectorRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDetectorRequest:
-    out: GetDetectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    return out

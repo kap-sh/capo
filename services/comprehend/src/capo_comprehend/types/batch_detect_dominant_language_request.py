@@ -28,21 +28,6 @@ def serialize_aws_json_1_1(value: BatchDetectDominantLanguageRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchDetectDominantLanguageRequest:
-    out: BatchDetectDominantLanguageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TextList") is not None:
-        import capo_comprehend.types.customer_input_string_list
-
-        out["text_list"] = (
-            capo_comprehend.types.customer_input_string_list.deserialize_aws_json_1_1(
-                data["TextList"]
-            )
-        )
-    else:
-        out["text_list"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: BatchDetectDominantLanguageRequest) -> dict:
     out: dict = {}
@@ -51,21 +36,6 @@ def serialize_cbor(value: BatchDetectDominantLanguageRequest) -> dict:
     out["TextList"] = capo_comprehend.types.customer_input_string_list.serialize_cbor(
         value["text_list"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> BatchDetectDominantLanguageRequest:
-    out: BatchDetectDominantLanguageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TextList") is not None:
-        import capo_comprehend.types.customer_input_string_list
-
-        out["text_list"] = (
-            capo_comprehend.types.customer_input_string_list.deserialize_cbor(
-                data["TextList"]
-            )
-        )
-    else:
-        out["text_list"] = []
     return out
 
 

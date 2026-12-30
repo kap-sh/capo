@@ -14,12 +14,6 @@ class MissingNodeConfigurationFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MissingNodeConfigurationFlowValidationDetails) -> dict:
-    out: dict = {}
-    out["node"] = value["node"]
-    return out
-
-
 def deserialize_json(data: dict) -> MissingNodeConfigurationFlowValidationDetails:
     out: MissingNodeConfigurationFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("node") is not None:

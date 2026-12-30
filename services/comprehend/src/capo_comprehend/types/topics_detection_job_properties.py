@@ -53,65 +53,6 @@ class TopicsDetectionJobProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TopicsDetectionJobProperties) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "job_arn" in value:
-        out["JobArn"] = value["job_arn"]
-    if "job_name" in value:
-        out["JobName"] = value["job_name"]
-    if "job_status" in value:
-        import capo_comprehend.types.job_status
-
-        out["JobStatus"] = capo_comprehend.types.job_status.serialize_aws_json_1_1(
-            value["job_status"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "submit_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["SubmitTime"] = capo_comprehend.types.timestamp.serialize_aws_json_1_1(
-            value["submit_time"]
-        )
-    if "end_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["EndTime"] = capo_comprehend.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "input_data_config" in value:
-        import capo_comprehend.types.input_data_config
-
-        out["InputDataConfig"] = (
-            capo_comprehend.types.input_data_config.serialize_aws_json_1_1(
-                value["input_data_config"]
-            )
-        )
-    if "output_data_config" in value:
-        import capo_comprehend.types.output_data_config
-
-        out["OutputDataConfig"] = (
-            capo_comprehend.types.output_data_config.serialize_aws_json_1_1(
-                value["output_data_config"]
-            )
-        )
-    if "number_of_topics" in value:
-        out["NumberOfTopics"] = value["number_of_topics"]
-    if "data_access_role_arn" in value:
-        out["DataAccessRoleArn"] = value["data_access_role_arn"]
-    if "volume_kms_key_id" in value:
-        out["VolumeKmsKeyId"] = value["volume_kms_key_id"]
-    if "vpc_config" in value:
-        import capo_comprehend.types.vpc_config
-
-        out["VpcConfig"] = capo_comprehend.types.vpc_config.serialize_aws_json_1_1(
-            value["vpc_config"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TopicsDetectionJobProperties:
     out: TopicsDetectionJobProperties = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
@@ -172,63 +113,6 @@ def deserialize_aws_json_1_1(data: dict) -> TopicsDetectionJobProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TopicsDetectionJobProperties) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "job_arn" in value:
-        out["JobArn"] = value["job_arn"]
-    if "job_name" in value:
-        out["JobName"] = value["job_name"]
-    if "job_status" in value:
-        import capo_comprehend.types.job_status
-
-        out["JobStatus"] = capo_comprehend.types.job_status.serialize_cbor(
-            value["job_status"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "submit_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["SubmitTime"] = capo_comprehend.types.timestamp.serialize_cbor(
-            value["submit_time"]
-        )
-    if "end_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["EndTime"] = capo_comprehend.types.timestamp.serialize_cbor(
-            value["end_time"]
-        )
-    if "input_data_config" in value:
-        import capo_comprehend.types.input_data_config
-
-        out["InputDataConfig"] = capo_comprehend.types.input_data_config.serialize_cbor(
-            value["input_data_config"]
-        )
-    if "output_data_config" in value:
-        import capo_comprehend.types.output_data_config
-
-        out["OutputDataConfig"] = (
-            capo_comprehend.types.output_data_config.serialize_cbor(
-                value["output_data_config"]
-            )
-        )
-    if "number_of_topics" in value:
-        out["NumberOfTopics"] = value["number_of_topics"]
-    if "data_access_role_arn" in value:
-        out["DataAccessRoleArn"] = value["data_access_role_arn"]
-    if "volume_kms_key_id" in value:
-        out["VolumeKmsKeyId"] = value["volume_kms_key_id"]
-    if "vpc_config" in value:
-        import capo_comprehend.types.vpc_config
-
-        out["VpcConfig"] = capo_comprehend.types.vpc_config.serialize_cbor(
-            value["vpc_config"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TopicsDetectionJobProperties:
     out: TopicsDetectionJobProperties = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

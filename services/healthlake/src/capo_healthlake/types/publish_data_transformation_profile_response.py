@@ -31,30 +31,6 @@ class PublishDataTransformationProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PublishDataTransformationProfileResponse) -> dict:
-    out: dict = {}
-    out["ProfileId"] = value["profile_id"]
-    out["Version"] = value["version"]
-    import capo_healthlake.types.source_format
-
-    out["SourceFormat"] = capo_healthlake.types.source_format.serialize_aws_json_1_0(
-        value["source_format"]
-    )
-    import capo_healthlake.types.target_format
-
-    out["TargetFormat"] = capo_healthlake.types.target_format.serialize_aws_json_1_0(
-        value["target_format"]
-    )
-    if "profile_name" in value:
-        out["ProfileName"] = value["profile_name"]
-    import capo_healthlake.types.date_time
-
-    out["LastUpdatedAt"] = capo_healthlake.types.date_time.serialize_aws_json_1_0(
-        value["last_updated_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PublishDataTransformationProfileResponse:
     out: PublishDataTransformationProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:

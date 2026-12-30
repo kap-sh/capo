@@ -19,21 +19,6 @@ class ListIpRoutesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListIpRoutesResult) -> dict:
-    out: dict = {}
-    if "ip_routes_info" in value:
-        import capo_directory_service.types.ip_routes_info
-
-        out["IpRoutesInfo"] = (
-            capo_directory_service.types.ip_routes_info.serialize_aws_json_1_1(
-                value["ip_routes_info"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListIpRoutesResult:
     out: ListIpRoutesResult = {}  # type: ignore[typeddict-item]
     if data.get("IpRoutesInfo") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListIpRoutesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListIpRoutesResult) -> dict:
-    out: dict = {}
-    if "ip_routes_info" in value:
-        import capo_directory_service.types.ip_routes_info
-
-        out["IpRoutesInfo"] = (
-            capo_directory_service.types.ip_routes_info.serialize_cbor(
-                value["ip_routes_info"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListIpRoutesResult:
     out: ListIpRoutesResult = {}  # type: ignore[typeddict-item]
     if data.get("IpRoutesInfo") is not None:

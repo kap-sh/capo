@@ -19,27 +19,6 @@ class MetricInterval(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricInterval) -> dict:
-    out: dict = {}
-    if "interval" in value:
-        import capo_connect.types.interval_period
-
-        out["Interval"] = capo_connect.types.interval_period.serialize_json(
-            value["interval"]
-        )
-    if "start_time" in value:
-        import capo_connect.types.timestamp
-
-        out["StartTime"] = capo_connect.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_connect.types.timestamp
-
-        out["EndTime"] = capo_connect.types.timestamp.serialize_json(value["end_time"])
-    return out
-
-
 def deserialize_json(data: dict) -> MetricInterval:
     out: MetricInterval = {}  # type: ignore[typeddict-item]
     if data.get("Interval") is not None:

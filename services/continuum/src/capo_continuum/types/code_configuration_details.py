@@ -29,39 +29,6 @@ class CodeConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeConfigurationDetails) -> dict:
-    out: dict = {}
-    if "collector_details" in value:
-        import capo_continuum.types.collector_details
-
-        out["collectorDetails"] = capo_continuum.types.collector_details.serialize_json(
-            value["collector_details"]
-        )
-    if "source_configuration" in value:
-        import capo_continuum.types.environment_source_configuration
-
-        out["sourceConfiguration"] = (
-            capo_continuum.types.environment_source_configuration.serialize_json(
-                value["source_configuration"]
-            )
-        )
-    if "environment_configuration" in value:
-        import capo_continuum.types.environment_configuration
-
-        out["environmentConfiguration"] = (
-            capo_continuum.types.environment_configuration.serialize_json(
-                value["environment_configuration"]
-            )
-        )
-    if "latest_scan" in value:
-        import capo_continuum.types.code_scan_summary
-
-        out["latestScan"] = capo_continuum.types.code_scan_summary.serialize_json(
-            value["latest_scan"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CodeConfigurationDetails:
     out: CodeConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("collectorDetails") is not None:

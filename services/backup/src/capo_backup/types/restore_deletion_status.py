@@ -10,9 +10,5 @@ RestoreDeletionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestoreDeletionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RestoreDeletionStatus:
     return cast(RestoreDeletionStatus, data)

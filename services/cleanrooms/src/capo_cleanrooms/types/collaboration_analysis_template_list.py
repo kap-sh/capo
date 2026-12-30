@@ -11,17 +11,6 @@ CollaborationAnalysisTemplateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CollaborationAnalysisTemplateList) -> list:
-    import capo_cleanrooms.types.collaboration_analysis_template
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cleanrooms.types.collaboration_analysis_template.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> CollaborationAnalysisTemplateList:
     import capo_cleanrooms.types.collaboration_analysis_template
 

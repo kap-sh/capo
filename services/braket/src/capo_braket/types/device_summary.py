@@ -24,16 +24,6 @@ class DeviceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceSummary) -> dict:
-    out: dict = {}
-    out["deviceArn"] = value["device_arn"]
-    out["deviceName"] = value["device_name"]
-    out["providerName"] = value["provider_name"]
-    out["deviceType"] = value["device_type"]
-    out["deviceStatus"] = value["device_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeviceSummary:
     out: DeviceSummary = {}  # type: ignore[typeddict-item]
     if data.get("deviceArn") is not None:

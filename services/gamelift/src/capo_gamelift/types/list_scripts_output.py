@@ -17,19 +17,6 @@ class ListScriptsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListScriptsOutput) -> dict:
-    out: dict = {}
-    if "scripts" in value:
-        import capo_gamelift.types.script_list
-
-        out["Scripts"] = capo_gamelift.types.script_list.serialize_aws_json_1_1(
-            value["scripts"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListScriptsOutput:
     out: ListScriptsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Scripts") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListScriptsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListScriptsOutput) -> dict:
-    out: dict = {}
-    if "scripts" in value:
-        import capo_gamelift.types.script_list
-
-        out["Scripts"] = capo_gamelift.types.script_list.serialize_cbor(
-            value["scripts"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListScriptsOutput:
     out: ListScriptsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Scripts") is not None:

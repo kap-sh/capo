@@ -16,16 +16,6 @@ class CreatePullRequestOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePullRequestOutput) -> dict:
-    out: dict = {}
-    import capo_codecommit.types.pull_request
-
-    out["pullRequest"] = capo_codecommit.types.pull_request.serialize_aws_json_1_1(
-        value["pull_request"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreatePullRequestOutput:
     out: CreatePullRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("pullRequest") is not None:

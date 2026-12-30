@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteSizeConstraintSetRequest) -> dict:
     out["SizeConstraintSetId"] = value["size_constraint_set_id"]
     out["ChangeToken"] = value["change_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteSizeConstraintSetRequest:
-    out: DeleteSizeConstraintSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SizeConstraintSetId") is not None:
-        out["size_constraint_set_id"] = data["SizeConstraintSetId"]
-    else:
-        out["size_constraint_set_id"] = ""
-    if data.get("ChangeToken") is not None:
-        out["change_token"] = data["ChangeToken"]
-    else:
-        out["change_token"] = ""
-    return out

@@ -26,12 +26,3 @@ def serialize_json(value: ListTransactionsSort) -> dict:
     if "sort_order" in value:
         out["sortOrder"] = value["sort_order"]
     return out
-
-
-def deserialize_json(data: dict) -> ListTransactionsSort:
-    out: ListTransactionsSort = {}  # type: ignore[typeddict-item]
-    if data.get("sortBy") is not None:
-        out["sort_by"] = data["sortBy"]
-    if data.get("sortOrder") is not None:
-        out["sort_order"] = data["sortOrder"]
-    return out

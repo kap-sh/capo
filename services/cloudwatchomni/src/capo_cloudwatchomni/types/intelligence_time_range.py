@@ -31,20 +31,3 @@ def serialize_cbor(value: IntelligenceTimeRange) -> dict:
             value["end"]
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> IntelligenceTimeRange:
-    out: IntelligenceTimeRange = {}  # type: ignore[typeddict-item]
-    if data.get("start") is not None:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["start"] = capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
-            data["start"]
-        )
-    if data.get("end") is not None:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["end"] = capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
-            data["end"]
-        )
-    return out

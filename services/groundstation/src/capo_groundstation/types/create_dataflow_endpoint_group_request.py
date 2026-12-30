@@ -50,28 +50,3 @@ def serialize_json(value: CreateDataflowEndpointGroupRequest) -> dict:
             "contact_post_pass_duration_seconds"
         ]
     return out
-
-
-def deserialize_json(data: dict) -> CreateDataflowEndpointGroupRequest:
-    out: CreateDataflowEndpointGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("endpointDetails") is not None:
-        import capo_groundstation.types.endpoint_details_list
-
-        out["endpoint_details"] = (
-            capo_groundstation.types.endpoint_details_list.deserialize_json(
-                data["endpointDetails"]
-            )
-        )
-    else:
-        out["endpoint_details"] = []
-    if data.get("tags") is not None:
-        import capo_groundstation.types.tags_map
-
-        out["tags"] = capo_groundstation.types.tags_map.deserialize_json(data["tags"])
-    if data.get("contactPrePassDurationSeconds") is not None:
-        out["contact_pre_pass_duration_seconds"] = data["contactPrePassDurationSeconds"]
-    if data.get("contactPostPassDurationSeconds") is not None:
-        out["contact_post_pass_duration_seconds"] = data[
-            "contactPostPassDurationSeconds"
-        ]
-    return out

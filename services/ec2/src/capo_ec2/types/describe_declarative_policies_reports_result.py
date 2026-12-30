@@ -21,22 +21,6 @@ class DescribeDeclarativePoliciesReportsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeDeclarativePoliciesReportsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "reports" in value:
-        import capo_ec2.types.declarative_policies_report_list
-
-        capo_ec2.types.declarative_policies_report_list.serialize_ec2_query(
-            value["reports"], pairs, f"{key_prefix}ReportSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeDeclarativePoliciesReportsResult:
     out: DescribeDeclarativePoliciesReportsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")

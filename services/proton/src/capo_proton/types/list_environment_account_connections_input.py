@@ -46,26 +46,3 @@ def serialize_aws_json_1_0(value: ListEnvironmentAccountConnectionsInput) -> dic
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentAccountConnectionsInput:
-    out: ListEnvironmentAccountConnectionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("requestedBy") is not None:
-        out["requested_by"] = data["requestedBy"]
-    else:
-        out["requested_by"] = ""
-    if data.get("environmentName") is not None:
-        out["environment_name"] = data["environmentName"]
-    if data.get("statuses") is not None:
-        import capo_proton.types.environment_account_connection_status_list
-
-        out["statuses"] = (
-            capo_proton.types.environment_account_connection_status_list.deserialize_aws_json_1_0(
-                data["statuses"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

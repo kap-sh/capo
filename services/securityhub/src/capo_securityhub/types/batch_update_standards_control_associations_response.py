@@ -16,19 +16,6 @@ class BatchUpdateStandardsControlAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateStandardsControlAssociationsResponse) -> dict:
-    out: dict = {}
-    if "unprocessed_association_updates" in value:
-        import capo_securityhub.types.unprocessed_standards_control_association_updates
-
-        out["UnprocessedAssociationUpdates"] = (
-            capo_securityhub.types.unprocessed_standards_control_association_updates.serialize_json(
-                value["unprocessed_association_updates"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchUpdateStandardsControlAssociationsResponse:
     out: BatchUpdateStandardsControlAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("UnprocessedAssociationUpdates") is not None:

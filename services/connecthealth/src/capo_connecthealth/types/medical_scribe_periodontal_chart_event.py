@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connecthealth._protocol.eventstream import HeaderValue, Message
+from capo_connecthealth._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_connecthealth.types.periodontal_review_list
@@ -24,25 +24,6 @@ class MedicalScribePeriodontalChartEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribePeriodontalChartEvent) -> dict:
-    out: dict = {}
-    out["snapshotVersion"] = value["snapshot_version"]
-    import capo_connecthealth.types.periodontal_tooth_list
-
-    out["teeth"] = capo_connecthealth.types.periodontal_tooth_list.serialize_json(
-        value["teeth"]
-    )
-    if "review_items" in value:
-        import capo_connecthealth.types.periodontal_review_list
-
-        out["reviewItems"] = (
-            capo_connecthealth.types.periodontal_review_list.serialize_json(
-                value["review_items"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MedicalScribePeriodontalChartEvent:
     out: MedicalScribePeriodontalChartEvent = {}  # type: ignore[typeddict-item]
     if data.get("snapshotVersion") is not None:
@@ -66,17 +47,6 @@ def deserialize_json(data: dict) -> MedicalScribePeriodontalChartEvent:
             )
         )
     return out
-
-
-def serialize_event_json(value: MedicalScribePeriodontalChartEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "periodontalChartEvent",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> MedicalScribePeriodontalChartEvent:

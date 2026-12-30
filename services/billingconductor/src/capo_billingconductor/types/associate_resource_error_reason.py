@@ -12,9 +12,5 @@ AssociateResourceErrorReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateResourceErrorReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AssociateResourceErrorReason:
     return cast(AssociateResourceErrorReason, data)

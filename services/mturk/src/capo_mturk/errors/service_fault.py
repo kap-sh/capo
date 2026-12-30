@@ -18,15 +18,6 @@ class ServiceFault_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceFault_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "turk_error_code" in value:
-        out["TurkErrorCode"] = value["turk_error_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceFault_:
     out: ServiceFault_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

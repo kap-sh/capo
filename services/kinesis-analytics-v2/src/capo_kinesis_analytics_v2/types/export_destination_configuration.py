@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis_analytics_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_analytics_v2.types.role_arn
     import capo_kinesis_analytics_v2.types.s3_prefix_location
@@ -56,48 +54,4 @@ def serialize_aws_json_1_1(value: ExportDestinationConfiguration) -> dict:
             value["destination_s3_prefix_location"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ExportDestinationConfiguration:
-    out: ExportDestinationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("DestinationType") is not None:
-        import capo_kinesis_analytics_v2.types.storage_location_type
-
-        out["destination_type"] = (
-            capo_kinesis_analytics_v2.types.storage_location_type.deserialize_aws_json_1_1(
-                data["DestinationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["destination_type"] = typing.cast(
-            "capo_kinesis_analytics_v2.types.storage_location_type.StorageLocationType",
-            "",
-        )
-    if data.get("ExportRoleArn") is not None:
-        out["export_role_arn"] = data["ExportRoleArn"]
-    else:
-        out["export_role_arn"] = ""
-    if data.get("DestinationEncryptionConfiguration") is not None:
-        import capo_kinesis_analytics_v2.types.snapshot_encryption_configuration
-
-        out["destination_encryption_configuration"] = (
-            capo_kinesis_analytics_v2.types.snapshot_encryption_configuration.deserialize_aws_json_1_1(
-                data["DestinationEncryptionConfiguration"]
-            )
-        )
-    if data.get("DestinationS3PrefixLocation") is not None:
-        import capo_kinesis_analytics_v2.types.s3_prefix_location
-
-        out["destination_s3_prefix_location"] = (
-            capo_kinesis_analytics_v2.types.s3_prefix_location.deserialize_aws_json_1_1(
-                data["DestinationS3PrefixLocation"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ExportDestinationConfiguration.destination_s3_prefix_location required"
-        )
     return out

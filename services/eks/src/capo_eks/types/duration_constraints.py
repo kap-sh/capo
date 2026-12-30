@@ -16,15 +16,6 @@ class DurationConstraints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DurationConstraints) -> dict:
-    out: dict = {}
-    if "min" in value:
-        out["min"] = value["min"]
-    if "max" in value:
-        out["max"] = value["max"]
-    return out
-
-
 def deserialize_json(data: dict) -> DurationConstraints:
     out: DurationConstraints = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:

@@ -22,23 +22,6 @@ class GetAssetTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAssetTypeResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "forms" in value:
-        import capo_glue.types.asset_type_form_output_map
-
-        out["Forms"] = (
-            capo_glue.types.asset_type_form_output_map.serialize_aws_json_1_1(
-                value["forms"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAssetTypeResponse:
     out: GetAssetTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

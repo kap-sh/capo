@@ -19,21 +19,6 @@ class ListModelManifestsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListModelManifestsResponse) -> dict:
-    out: dict = {}
-    if "summaries" in value:
-        import capo_iotfleetwise.types.model_manifest_summaries
-
-        out["summaries"] = (
-            capo_iotfleetwise.types.model_manifest_summaries.serialize_aws_json_1_0(
-                value["summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListModelManifestsResponse:
     out: ListModelManifestsResponse = {}  # type: ignore[typeddict-item]
     if data.get("summaries") is not None:

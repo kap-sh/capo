@@ -48,53 +48,6 @@ class DescribeEdgeDeploymentPlanResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEdgeDeploymentPlanResponse) -> dict:
-    out: dict = {}
-    if "edge_deployment_plan_arn" in value:
-        out["EdgeDeploymentPlanArn"] = value["edge_deployment_plan_arn"]
-    if "edge_deployment_plan_name" in value:
-        out["EdgeDeploymentPlanName"] = value["edge_deployment_plan_name"]
-    if "model_configs" in value:
-        import capo_sagemaker.types.edge_deployment_model_configs
-
-        out["ModelConfigs"] = (
-            capo_sagemaker.types.edge_deployment_model_configs.serialize_aws_json_1_1(
-                value["model_configs"]
-            )
-        )
-    if "device_fleet_name" in value:
-        out["DeviceFleetName"] = value["device_fleet_name"]
-    if "edge_deployment_success" in value:
-        out["EdgeDeploymentSuccess"] = value["edge_deployment_success"]
-    if "edge_deployment_pending" in value:
-        out["EdgeDeploymentPending"] = value["edge_deployment_pending"]
-    if "edge_deployment_failed" in value:
-        out["EdgeDeploymentFailed"] = value["edge_deployment_failed"]
-    if "stages" in value:
-        import capo_sagemaker.types.deployment_stage_status_summaries
-
-        out["Stages"] = (
-            capo_sagemaker.types.deployment_stage_status_summaries.serialize_aws_json_1_1(
-                value["stages"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEdgeDeploymentPlanResponse:
     out: DescribeEdgeDeploymentPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("EdgeDeploymentPlanArn") is not None:

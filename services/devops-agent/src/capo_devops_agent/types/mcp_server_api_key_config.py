@@ -26,23 +26,6 @@ def serialize_json(value: MCPServerAPIKeyConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MCPServerAPIKeyConfig:
-    out: MCPServerAPIKeyConfig = {}  # type: ignore[typeddict-item]
-    if data.get("apiKeyName") is not None:
-        out["api_key_name"] = data["apiKeyName"]
-    else:
-        out["api_key_name"] = ""
-    if data.get("apiKeyValue") is not None:
-        out["api_key_value"] = data["apiKeyValue"]
-    else:
-        out["api_key_value"] = ""
-    if data.get("apiKeyHeader") is not None:
-        out["api_key_header"] = data["apiKeyHeader"]
-    else:
-        out["api_key_header"] = ""
-    return out
-
-
 def redact_sensitive(value: MCPServerAPIKeyConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key_value" in value:

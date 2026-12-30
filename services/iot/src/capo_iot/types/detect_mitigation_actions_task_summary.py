@@ -51,67 +51,6 @@ class DetectMitigationActionsTaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectMitigationActionsTaskSummary) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "task_status" in value:
-        import capo_iot.types.detect_mitigation_actions_task_status
-
-        out["taskStatus"] = (
-            capo_iot.types.detect_mitigation_actions_task_status.serialize_json(
-                value["task_status"]
-            )
-        )
-    if "task_start_time" in value:
-        import capo_iot.types.timestamp
-
-        out["taskStartTime"] = capo_iot.types.timestamp.serialize_json(
-            value["task_start_time"]
-        )
-    if "task_end_time" in value:
-        import capo_iot.types.timestamp
-
-        out["taskEndTime"] = capo_iot.types.timestamp.serialize_json(
-            value["task_end_time"]
-        )
-    if "target" in value:
-        import capo_iot.types.detect_mitigation_actions_task_target
-
-        out["target"] = (
-            capo_iot.types.detect_mitigation_actions_task_target.serialize_json(
-                value["target"]
-            )
-        )
-    if "violation_event_occurrence_range" in value:
-        import capo_iot.types.violation_event_occurrence_range
-
-        out["violationEventOccurrenceRange"] = (
-            capo_iot.types.violation_event_occurrence_range.serialize_json(
-                value["violation_event_occurrence_range"]
-            )
-        )
-    out["onlyActiveViolationsIncluded"] = value.get(
-        "only_active_violations_included", False
-    )
-    out["suppressedAlertsIncluded"] = value.get("suppressed_alerts_included", False)
-    if "actions_definition" in value:
-        import capo_iot.types.mitigation_action_list
-
-        out["actionsDefinition"] = capo_iot.types.mitigation_action_list.serialize_json(
-            value["actions_definition"]
-        )
-    if "task_statistics" in value:
-        import capo_iot.types.detect_mitigation_actions_task_statistics
-
-        out["taskStatistics"] = (
-            capo_iot.types.detect_mitigation_actions_task_statistics.serialize_json(
-                value["task_statistics"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DetectMitigationActionsTaskSummary:
     out: DetectMitigationActionsTaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

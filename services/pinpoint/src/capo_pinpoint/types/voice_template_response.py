@@ -38,41 +38,6 @@ class VoiceTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceTemplateResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "body" in value:
-        out["Body"] = value["body"]
-    if "creation_date" in value:
-        out["CreationDate"] = value["creation_date"]
-    if "default_substitutions" in value:
-        out["DefaultSubstitutions"] = value["default_substitutions"]
-    if "language_code" in value:
-        out["LanguageCode"] = value["language_code"]
-    if "last_modified_date" in value:
-        out["LastModifiedDate"] = value["last_modified_date"]
-    if "tags" in value:
-        import capo_pinpoint.types.map_of__string
-
-        out["tags"] = capo_pinpoint.types.map_of__string.serialize_json(value["tags"])
-    if "template_description" in value:
-        out["TemplateDescription"] = value["template_description"]
-    if "template_name" in value:
-        out["TemplateName"] = value["template_name"]
-    if "template_type" in value:
-        import capo_pinpoint.types.template_type
-
-        out["TemplateType"] = capo_pinpoint.types.template_type.serialize_json(
-            value["template_type"]
-        )
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "voice_id" in value:
-        out["VoiceId"] = value["voice_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> VoiceTemplateResponse:
     out: VoiceTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

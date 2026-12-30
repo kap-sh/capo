@@ -31,39 +31,6 @@ class DescribeManagedRuleGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeManagedRuleGroupResponse) -> dict:
-    out: dict = {}
-    if "version_name" in value:
-        out["VersionName"] = value["version_name"]
-    if "sns_topic_arn" in value:
-        out["SnsTopicArn"] = value["sns_topic_arn"]
-    if "capacity" in value:
-        out["Capacity"] = value["capacity"]
-    if "rules" in value:
-        import capo_wafv2.types.rule_summaries
-
-        out["Rules"] = capo_wafv2.types.rule_summaries.serialize_aws_json_1_1(
-            value["rules"]
-        )
-    if "label_namespace" in value:
-        out["LabelNamespace"] = value["label_namespace"]
-    if "available_labels" in value:
-        import capo_wafv2.types.label_summaries
-
-        out["AvailableLabels"] = (
-            capo_wafv2.types.label_summaries.serialize_aws_json_1_1(
-                value["available_labels"]
-            )
-        )
-    if "consumed_labels" in value:
-        import capo_wafv2.types.label_summaries
-
-        out["ConsumedLabels"] = capo_wafv2.types.label_summaries.serialize_aws_json_1_1(
-            value["consumed_labels"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeManagedRuleGroupResponse:
     out: DescribeManagedRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("VersionName") is not None:

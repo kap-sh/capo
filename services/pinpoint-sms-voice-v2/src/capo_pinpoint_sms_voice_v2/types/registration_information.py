@@ -45,35 +45,6 @@ class RegistrationInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegistrationInformation) -> dict:
-    out: dict = {}
-    out["RegistrationArn"] = value["registration_arn"]
-    out["RegistrationId"] = value["registration_id"]
-    out["RegistrationType"] = value["registration_type"]
-    out["RegistrationStatus"] = value["registration_status"]
-    out["CurrentVersionNumber"] = value["current_version_number"]
-    if "approved_version_number" in value:
-        out["ApprovedVersionNumber"] = value["approved_version_number"]
-    if "latest_denied_version_number" in value:
-        out["LatestDeniedVersionNumber"] = value["latest_denied_version_number"]
-    if "additional_attributes" in value:
-        import capo_pinpoint_sms_voice_v2.types.string_map
-
-        out["AdditionalAttributes"] = (
-            capo_pinpoint_sms_voice_v2.types.string_map.serialize_aws_json_1_0(
-                value["additional_attributes"]
-            )
-        )
-    import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = (
-        capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RegistrationInformation:
     out: RegistrationInformation = {}  # type: ignore[typeddict-item]
     if data.get("RegistrationArn") is not None:

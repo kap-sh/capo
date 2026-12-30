@@ -17,12 +17,3 @@ class GetDedicatedIpRequest(TypedDict, closed=True):
 def serialize_json(value: GetDedicatedIpRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDedicatedIpRequest:
-    out: GetDedicatedIpRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Ip") is not None:
-        out["ip"] = data["Ip"]
-    else:
-        out["ip"] = ""
-    return out

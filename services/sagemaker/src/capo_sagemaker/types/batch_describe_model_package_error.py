@@ -16,15 +16,6 @@ class BatchDescribeModelPackageError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDescribeModelPackageError) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_response" in value:
-        out["ErrorResponse"] = value["error_response"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageError:
     out: BatchDescribeModelPackageError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

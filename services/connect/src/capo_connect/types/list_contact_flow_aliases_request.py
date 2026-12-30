@@ -26,20 +26,3 @@ class ListContactFlowAliasesRequest(TypedDict, closed=True):
 def serialize_json(value: ListContactFlowAliasesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListContactFlowAliasesRequest:
-    out: ListContactFlowAliasesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactFlowId") is not None:
-        out["contact_flow_id"] = data["ContactFlowId"]
-    else:
-        out["contact_flow_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

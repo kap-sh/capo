@@ -24,29 +24,6 @@ class GetEC2InstanceRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEC2InstanceRecommendationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "instance_recommendations" in value:
-        import capo_compute_optimizer.types.instance_recommendations
-
-        out["instanceRecommendations"] = (
-            capo_compute_optimizer.types.instance_recommendations.serialize_aws_json_1_0(
-                value["instance_recommendations"]
-            )
-        )
-    if "errors" in value:
-        import capo_compute_optimizer.types.get_recommendation_errors
-
-        out["errors"] = (
-            capo_compute_optimizer.types.get_recommendation_errors.serialize_aws_json_1_0(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetEC2InstanceRecommendationsResponse:
     out: GetEC2InstanceRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
@@ -71,29 +48,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetEC2InstanceRecommendationsRespons
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEC2InstanceRecommendationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "instance_recommendations" in value:
-        import capo_compute_optimizer.types.instance_recommendations
-
-        out["instanceRecommendations"] = (
-            capo_compute_optimizer.types.instance_recommendations.serialize_cbor(
-                value["instance_recommendations"]
-            )
-        )
-    if "errors" in value:
-        import capo_compute_optimizer.types.get_recommendation_errors
-
-        out["errors"] = (
-            capo_compute_optimizer.types.get_recommendation_errors.serialize_cbor(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetEC2InstanceRecommendationsResponse:
     out: GetEC2InstanceRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

@@ -37,27 +37,6 @@ def serialize_json(value: CreatePrivateConnectionInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreatePrivateConnectionInput:
-    out: CreatePrivateConnectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("privateConnectionName") is not None:
-        out["private_connection_name"] = data["privateConnectionName"]
-    else:
-        out["private_connection_name"] = ""
-    if data.get("mode") is not None:
-        import capo_securityagent.types.private_connection_mode
-
-        out["mode"] = capo_securityagent.types.private_connection_mode.deserialize_json(
-            data["mode"]
-        )
-    else:
-        out["mode"] = {"$unknown": {"name": ""}}
-    if data.get("tags") is not None:
-        import capo_securityagent.types.tag_map
-
-        out["tags"] = capo_securityagent.types.tag_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreatePrivateConnectionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "mode" in value:

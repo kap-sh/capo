@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_partnercentral_selling.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_partnercentral_selling.types.catalog_identifier
     import capo_partnercentral_selling.types.customer_account_arn_or_identifier
@@ -52,45 +50,6 @@ def serialize_aws_json_1_0(value: UpdateCustomerAccountRequest) -> dict:
             value["last_modified_date"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateCustomerAccountRequest:
-    out: UpdateCustomerAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("Account") is not None:
-        import capo_partnercentral_selling.types.customer_account_data
-
-        out["account"] = (
-            capo_partnercentral_selling.types.customer_account_data.deserialize_aws_json_1_0(
-                data["Account"]
-            )
-        )
-    else:
-        raise DeserializationError("UpdateCustomerAccountRequest.account required")
-    if data.get("PartnerAccountIdentifier") is not None:
-        out["partner_account_identifier"] = data["PartnerAccountIdentifier"]
-    if data.get("LastModifiedDate") is not None:
-        import capo_partnercentral_selling.types.date_time
-
-        out["last_modified_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
-                data["LastModifiedDate"]
-            )
-        )
-    else:
-        import datetime
-
-        out["last_modified_date"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
     return out
 
 

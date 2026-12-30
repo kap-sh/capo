@@ -51,26 +51,3 @@ def serialize_json(value: ImportJobRequest) -> dict:
     if "segment_name" in value:
         out["SegmentName"] = value["segment_name"]
     return out
-
-
-def deserialize_json(data: dict) -> ImportJobRequest:
-    out: ImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DefineSegment") is not None:
-        out["define_segment"] = data["DefineSegment"]
-    if data.get("ExternalId") is not None:
-        out["external_id"] = data["ExternalId"]
-    if data.get("Format") is not None:
-        import capo_pinpoint.types.format
-
-        out["format"] = capo_pinpoint.types.format.deserialize_json(data["Format"])
-    if data.get("RegisterEndpoints") is not None:
-        out["register_endpoints"] = data["RegisterEndpoints"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("S3Url") is not None:
-        out["s3_url"] = data["S3Url"]
-    if data.get("SegmentId") is not None:
-        out["segment_id"] = data["SegmentId"]
-    if data.get("SegmentName") is not None:
-        out["segment_name"] = data["SegmentName"]
-    return out

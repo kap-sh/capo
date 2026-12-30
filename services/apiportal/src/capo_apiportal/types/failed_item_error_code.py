@@ -10,9 +10,5 @@ FailedItemErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedItemErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FailedItemErrorCode:
     return cast(FailedItemErrorCode, data)

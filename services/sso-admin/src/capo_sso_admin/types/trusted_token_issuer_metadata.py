@@ -26,23 +26,6 @@ class TrustedTokenIssuerMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrustedTokenIssuerMetadata) -> dict:
-    out: dict = {}
-    if "trusted_token_issuer_arn" in value:
-        out["TrustedTokenIssuerArn"] = value["trusted_token_issuer_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "trusted_token_issuer_type" in value:
-        import capo_sso_admin.types.trusted_token_issuer_type
-
-        out["TrustedTokenIssuerType"] = (
-            capo_sso_admin.types.trusted_token_issuer_type.serialize_aws_json_1_1(
-                value["trusted_token_issuer_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrustedTokenIssuerMetadata:
     out: TrustedTokenIssuerMetadata = {}  # type: ignore[typeddict-item]
     if data.get("TrustedTokenIssuerArn") is not None:

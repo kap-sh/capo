@@ -60,58 +60,6 @@ class SavingsPlanOffering(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SavingsPlanOffering) -> dict:
-    out: dict = {}
-    if "offering_id" in value:
-        out["offeringId"] = value["offering_id"]
-    if "product_types" in value:
-        import capo_savingsplans.types.savings_plan_product_type_list
-
-        out["productTypes"] = (
-            capo_savingsplans.types.savings_plan_product_type_list.serialize_json(
-                value["product_types"]
-            )
-        )
-    if "plan_type" in value:
-        import capo_savingsplans.types.savings_plan_type
-
-        out["planType"] = capo_savingsplans.types.savings_plan_type.serialize_json(
-            value["plan_type"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "payment_option" in value:
-        import capo_savingsplans.types.savings_plan_payment_option
-
-        out["paymentOption"] = (
-            capo_savingsplans.types.savings_plan_payment_option.serialize_json(
-                value["payment_option"]
-            )
-        )
-    out["durationSeconds"] = value.get("duration_seconds", 0)
-    if "currency" in value:
-        import capo_savingsplans.types.currency_code
-
-        out["currency"] = capo_savingsplans.types.currency_code.serialize_json(
-            value["currency"]
-        )
-    if "service_code" in value:
-        out["serviceCode"] = value["service_code"]
-    if "usage_type" in value:
-        out["usageType"] = value["usage_type"]
-    if "operation" in value:
-        out["operation"] = value["operation"]
-    if "properties" in value:
-        import capo_savingsplans.types.savings_plan_offering_property_list
-
-        out["properties"] = (
-            capo_savingsplans.types.savings_plan_offering_property_list.serialize_json(
-                value["properties"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SavingsPlanOffering:
     out: SavingsPlanOffering = {}  # type: ignore[typeddict-item]
     if data.get("offeringId") is not None:

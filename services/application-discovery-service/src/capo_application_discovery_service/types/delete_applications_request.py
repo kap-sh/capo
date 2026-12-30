@@ -24,18 +24,3 @@ def serialize_aws_json_1_1(value: DeleteApplicationsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteApplicationsRequest:
-    out: DeleteApplicationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configurationIds") is not None:
-        import capo_application_discovery_service.types.application_ids_list
-
-        out["configuration_ids"] = (
-            capo_application_discovery_service.types.application_ids_list.deserialize_aws_json_1_1(
-                data["configurationIds"]
-            )
-        )
-    else:
-        out["configuration_ids"] = []
-    return out

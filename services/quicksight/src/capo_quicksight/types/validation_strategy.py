@@ -22,20 +22,3 @@ def serialize_json(value: ValidationStrategy) -> dict:
         value["mode"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> ValidationStrategy:
-    out: ValidationStrategy = {}  # type: ignore[typeddict-item]
-    if data.get("Mode") is not None:
-        import capo_quicksight.types.validation_strategy_mode
-
-        out["mode"] = capo_quicksight.types.validation_strategy_mode.deserialize_json(
-            data["Mode"]
-        )
-    else:
-        import typing
-
-        out["mode"] = typing.cast(
-            "capo_quicksight.types.validation_strategy_mode.ValidationStrategyMode", ""
-        )
-    return out

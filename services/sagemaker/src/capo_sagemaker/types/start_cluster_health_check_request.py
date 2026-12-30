@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: StartClusterHealthCheckRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartClusterHealthCheckRequest:
-    out: StartClusterHealthCheckRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterName") is not None:
-        out["cluster_name"] = data["ClusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("DeepHealthCheckConfigurations") is not None:
-        import capo_sagemaker.types.deep_health_check_configurations
-
-        out["deep_health_check_configurations"] = (
-            capo_sagemaker.types.deep_health_check_configurations.deserialize_aws_json_1_1(
-                data["DeepHealthCheckConfigurations"]
-            )
-        )
-    else:
-        out["deep_health_check_configurations"] = []
-    return out

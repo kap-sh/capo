@@ -11,14 +11,6 @@ class ProblemDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProblemDetails) -> dict:
-    out: dict = {}
-    out["detail"] = value["detail"]
-    if "title" in value:
-        out["title"] = value["title"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProblemDetails:
     out: ProblemDetails = {}  # type: ignore[typeddict-item]
     if data.get("detail") is not None:

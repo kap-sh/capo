@@ -14,15 +14,6 @@ class UpdateUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserResponse) -> dict:
-    out: dict = {}
-    if "user" in value:
-        import capo_workdocs.types.user
-
-        out["User"] = capo_workdocs.types.user.serialize_json(value["user"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateUserResponse:
     out: UpdateUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("User") is not None:

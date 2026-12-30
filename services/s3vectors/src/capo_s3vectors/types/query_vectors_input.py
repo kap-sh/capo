@@ -87,49 +87,6 @@ def serialize_json(value: QueryVectorsInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> QueryVectorsInput:
-    out: QueryVectorsInput = {}  # type: ignore[typeddict-item]
-    if data.get("vectorBucketName") is not None:
-        out["vector_bucket_name"] = data["vectorBucketName"]
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    if data.get("indexArn") is not None:
-        out["index_arn"] = data["indexArn"]
-    if data.get("topK") is not None:
-        out["top_k"] = data["topK"]
-    else:
-        out["top_k"] = 0
-    if data.get("queryVector") is not None:
-        import capo_s3vectors.types.vector_data
-
-        out["query_vector"] = capo_s3vectors.types.vector_data.deserialize_json(
-            data["queryVector"]
-        )
-    if data.get("filter") is not None:
-        out["filter"] = data["filter"]
-    if data.get("queryMode") is not None:
-        import capo_s3vectors.types.index_mode
-
-        out["query_mode"] = capo_s3vectors.types.index_mode.deserialize_json(
-            data["queryMode"]
-        )
-    if data.get("returnMetadata") is not None:
-        out["return_metadata"] = data["returnMetadata"]
-    if data.get("returnDistance") is not None:
-        out["return_distance"] = data["returnDistance"]
-    if data.get("queryTexts") is not None:
-        import capo_s3vectors.types.query_text_list
-
-        out["query_texts"] = capo_s3vectors.types.query_text_list.deserialize_json(
-            data["queryTexts"]
-        )
-    if data.get("returnScores") is not None:
-        out["return_scores"] = data["returnScores"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 def redact_sensitive(value: QueryVectorsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_texts" in value:

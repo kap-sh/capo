@@ -29,31 +29,6 @@ class InvestigationScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationScope) -> dict:
-    out: dict = {}
-    if "investigation_type" in value:
-        import capo_guardduty.types.investigation_type
-
-        out["investigationType"] = (
-            capo_guardduty.types.investigation_type.serialize_json(
-                value["investigation_type"]
-            )
-        )
-    if "finding_id" in value:
-        out["findingId"] = value["finding_id"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "admin_account_id" in value:
-        out["adminAccountId"] = value["admin_account_id"]
-    if "query_time_window" in value:
-        import capo_guardduty.types.query_time_window
-
-        out["queryTimeWindow"] = capo_guardduty.types.query_time_window.serialize_json(
-            value["query_time_window"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationScope:
     out: InvestigationScope = {}  # type: ignore[typeddict-item]
     if data.get("investigationType") is not None:

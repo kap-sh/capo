@@ -14,12 +14,6 @@ class SendDataIntegrationEventResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendDataIntegrationEventResponse) -> dict:
-    out: dict = {}
-    out["eventId"] = value["event_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SendDataIntegrationEventResponse:
     out: SendDataIntegrationEventResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:

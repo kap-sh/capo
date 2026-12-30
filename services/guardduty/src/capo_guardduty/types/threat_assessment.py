@@ -17,19 +17,6 @@ class ThreatAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreatAssessment) -> dict:
-    out: dict = {}
-    if "attack_progression" in value:
-        import capo_guardduty.types.attack_phases
-
-        out["attackProgression"] = capo_guardduty.types.attack_phases.serialize_json(
-            value["attack_progression"]
-        )
-    if "threat_actor_profile" in value:
-        out["threatActorProfile"] = value["threat_actor_profile"]
-    return out
-
-
 def deserialize_json(data: dict) -> ThreatAssessment:
     out: ThreatAssessment = {}  # type: ignore[typeddict-item]
     if data.get("attackProgression") is not None:

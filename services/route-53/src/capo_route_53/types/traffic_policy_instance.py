@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.dns_name
@@ -44,23 +44,6 @@ class TrafficPolicyInstance(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: TrafficPolicyInstance, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Id").text = str(value["id"])
-    SubElement(el, "HostedZoneId").text = str(value["hosted_zone_id"])
-    SubElement(el, "Name").text = str(value["name"])
-    SubElement(el, "TTL").text = str(value["ttl"])
-    SubElement(el, "State").text = str(value["state"])
-    SubElement(el, "Message").text = str(value["message"])
-    SubElement(el, "TrafficPolicyId").text = str(value["traffic_policy_id"])
-    SubElement(el, "TrafficPolicyVersion").text = str(value["traffic_policy_version"])
-    import capo_route_53.types.rr_type
-
-    capo_route_53.types.rr_type.serialize_xml(
-        value["traffic_policy_type"], el, "TrafficPolicyType"
-    )
-
-
 def deserialize_xml(el: Element) -> TrafficPolicyInstance:
     out: TrafficPolicyInstance = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

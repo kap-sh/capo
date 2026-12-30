@@ -35,14 +35,3 @@ def serialize_json(value: GatingRuleUpdate) -> dict:
     if "wait_period_ms" in value:
         out["WaitPeriodMs"] = value["wait_period_ms"]
     return out
-
-
-def deserialize_json(data: dict) -> GatingRuleUpdate:
-    out: GatingRuleUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("SafetyRuleArn") is not None:
-        out["safety_rule_arn"] = data["SafetyRuleArn"]
-    if data.get("WaitPeriodMs") is not None:
-        out["wait_period_ms"] = data["WaitPeriodMs"]
-    return out

@@ -40,47 +40,6 @@ class PerformanceInsightsMetricsDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerformanceInsightsMetricsDetail) -> dict:
-    out: dict = {}
-    if "metric_display_name" in value:
-        out["MetricDisplayName"] = value["metric_display_name"]
-    if "unit" in value:
-        out["Unit"] = value["unit"]
-    if "metric_query" in value:
-        import capo_devops_guru.types.performance_insights_metric_query
-
-        out["MetricQuery"] = (
-            capo_devops_guru.types.performance_insights_metric_query.serialize_json(
-                value["metric_query"]
-            )
-        )
-    if "reference_data" in value:
-        import capo_devops_guru.types.performance_insights_reference_data_list
-
-        out["ReferenceData"] = (
-            capo_devops_guru.types.performance_insights_reference_data_list.serialize_json(
-                value["reference_data"]
-            )
-        )
-    if "stats_at_anomaly" in value:
-        import capo_devops_guru.types.performance_insights_stats
-
-        out["StatsAtAnomaly"] = (
-            capo_devops_guru.types.performance_insights_stats.serialize_json(
-                value["stats_at_anomaly"]
-            )
-        )
-    if "stats_at_baseline" in value:
-        import capo_devops_guru.types.performance_insights_stats
-
-        out["StatsAtBaseline"] = (
-            capo_devops_guru.types.performance_insights_stats.serialize_json(
-                value["stats_at_baseline"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PerformanceInsightsMetricsDetail:
     out: PerformanceInsightsMetricsDetail = {}  # type: ignore[typeddict-item]
     if data.get("MetricDisplayName") is not None:

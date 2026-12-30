@@ -11,17 +11,6 @@ LakeFormationOptInsInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LakeFormationOptInsInfoList) -> list:
-    import capo_lakeformation.types.lake_formation_opt_ins_info
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_lakeformation.types.lake_formation_opt_ins_info.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> LakeFormationOptInsInfoList:
     import capo_lakeformation.types.lake_formation_opt_ins_info
 

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.paymentcryptographydata#SessionKeyDerivationMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SessionKeyDerivationMode: TypeAlias = Literal[
     "EMV_COMMON_SESSION_KEY",
@@ -15,7 +15,3 @@ SessionKeyDerivationMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SessionKeyDerivationMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SessionKeyDerivationMode:
-    return cast(SessionKeyDerivationMode, data)

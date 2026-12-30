@@ -21,15 +21,6 @@ class RecommendationRelatedEventResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationRelatedEventResource) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationRelatedEventResource:
     out: RecommendationRelatedEventResource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

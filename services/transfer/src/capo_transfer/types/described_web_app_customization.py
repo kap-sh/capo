@@ -28,29 +28,6 @@ class DescribedWebAppCustomization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribedWebAppCustomization) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["WebAppId"] = value["web_app_id"]
-    if "title" in value:
-        out["Title"] = value["title"]
-    if "logo_file" in value:
-        import capo_transfer.types.web_app_logo_file
-
-        out["LogoFile"] = capo_transfer.types.web_app_logo_file.serialize_aws_json_1_1(
-            value["logo_file"]
-        )
-    if "favicon_file" in value:
-        import capo_transfer.types.web_app_favicon_file
-
-        out["FaviconFile"] = (
-            capo_transfer.types.web_app_favicon_file.serialize_aws_json_1_1(
-                value["favicon_file"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribedWebAppCustomization:
     out: DescribedWebAppCustomization = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

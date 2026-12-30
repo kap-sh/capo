@@ -22,27 +22,6 @@ class GetSensitiveDataOccurrencesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSensitiveDataOccurrencesResponse) -> dict:
-    out: dict = {}
-    if "error" in value:
-        out["error"] = value["error"]
-    if "sensitive_data_occurrences" in value:
-        import capo_macie2.types.sensitive_data_occurrences
-
-        out["sensitiveDataOccurrences"] = (
-            capo_macie2.types.sensitive_data_occurrences.serialize_json(
-                value["sensitive_data_occurrences"]
-            )
-        )
-    if "status" in value:
-        import capo_macie2.types.reveal_request_status
-
-        out["status"] = capo_macie2.types.reveal_request_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSensitiveDataOccurrencesResponse:
     out: GetSensitiveDataOccurrencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:

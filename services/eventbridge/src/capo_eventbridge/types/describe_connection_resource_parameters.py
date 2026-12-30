@@ -21,13 +21,6 @@ class DescribeConnectionResourceParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConnectionResourceParameters) -> dict:
-    out: dict = {}
-    out["ResourceConfigurationArn"] = value["resource_configuration_arn"]
-    out["ResourceAssociationArn"] = value["resource_association_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionResourceParameters:
     out: DescribeConnectionResourceParameters = {}  # type: ignore[typeddict-item]
     if data.get("ResourceConfigurationArn") is not None:

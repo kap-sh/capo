@@ -43,39 +43,6 @@ class DescribeContainerGroupPortMappingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeContainerGroupPortMappingsOutput) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "container_group_definition_arn" in value:
-        out["ContainerGroupDefinitionArn"] = value["container_group_definition_arn"]
-    if "container_group_type" in value:
-        import capo_gamelift.types.container_group_type
-
-        out["ContainerGroupType"] = (
-            capo_gamelift.types.container_group_type.serialize_aws_json_1_1(
-                value["container_group_type"]
-            )
-        )
-    if "compute_name" in value:
-        out["ComputeName"] = value["compute_name"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "container_group_port_mappings" in value:
-        import capo_gamelift.types.container_group_port_mapping_list
-
-        out["ContainerGroupPortMappings"] = (
-            capo_gamelift.types.container_group_port_mapping_list.serialize_aws_json_1_1(
-                value["container_group_port_mappings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeContainerGroupPortMappingsOutput:
     out: DescribeContainerGroupPortMappingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
@@ -110,39 +77,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeContainerGroupPortMappingsOu
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeContainerGroupPortMappingsOutput) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "container_group_definition_arn" in value:
-        out["ContainerGroupDefinitionArn"] = value["container_group_definition_arn"]
-    if "container_group_type" in value:
-        import capo_gamelift.types.container_group_type
-
-        out["ContainerGroupType"] = (
-            capo_gamelift.types.container_group_type.serialize_cbor(
-                value["container_group_type"]
-            )
-        )
-    if "compute_name" in value:
-        out["ComputeName"] = value["compute_name"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "container_group_port_mappings" in value:
-        import capo_gamelift.types.container_group_port_mapping_list
-
-        out["ContainerGroupPortMappings"] = (
-            capo_gamelift.types.container_group_port_mapping_list.serialize_cbor(
-                value["container_group_port_mappings"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeContainerGroupPortMappingsOutput:
     out: DescribeContainerGroupPortMappingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:

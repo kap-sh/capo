@@ -30,26 +30,6 @@ class SubmitRegistryRecordForApprovalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubmitRegistryRecordForApprovalResponse) -> dict:
-    out: dict = {}
-    out["registryArn"] = value["registry_arn"]
-    out["recordArn"] = value["record_arn"]
-    out["recordId"] = value["record_id"]
-    import capo_agent_registry_control.types.registry_record_status
-
-    out["status"] = (
-        capo_agent_registry_control.types.registry_record_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_agent_registry_control.types.date_timestamp
-
-    out["updatedAt"] = capo_agent_registry_control.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SubmitRegistryRecordForApprovalResponse:
     out: SubmitRegistryRecordForApprovalResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryArn") is not None:

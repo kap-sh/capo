@@ -17,20 +17,6 @@ class ListAccessControlConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAccessControlConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_kendra.types.access_control_configuration_summary_list
-
-    out["AccessControlConfigurations"] = (
-        capo_kendra.types.access_control_configuration_summary_list.serialize_aws_json_1_1(
-            value["access_control_configurations"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAccessControlConfigurationsResponse:
     out: ListAccessControlConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

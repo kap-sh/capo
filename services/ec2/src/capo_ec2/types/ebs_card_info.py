@@ -42,64 +42,6 @@ class EbsCardInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: EbsCardInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ebs_card_index" in value:
-        pairs.append((f"{key_prefix}EbsCardIndex", str(value["ebs_card_index"])))
-    if "baseline_bandwidth_in_mbps" in value:
-        pairs.append(
-            (
-                f"{key_prefix}BaselineBandwidthInMbps",
-                str(value["baseline_bandwidth_in_mbps"]),
-            )
-        )
-    if "baseline_throughput_in_m_bps" in value:
-        pairs.append(
-            (
-                f"{key_prefix}BaselineThroughputInMBps",
-                (
-                    "NaN"
-                    if value["baseline_throughput_in_m_bps"]
-                    != value["baseline_throughput_in_m_bps"]
-                    else "Infinity"
-                    if value["baseline_throughput_in_m_bps"] == float("inf")
-                    else "-Infinity"
-                    if value["baseline_throughput_in_m_bps"] == float("-inf")
-                    else str(value["baseline_throughput_in_m_bps"])
-                ),
-            )
-        )
-    if "baseline_iops" in value:
-        pairs.append((f"{key_prefix}BaselineIops", str(value["baseline_iops"])))
-    if "maximum_bandwidth_in_mbps" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaximumBandwidthInMbps",
-                str(value["maximum_bandwidth_in_mbps"]),
-            )
-        )
-    if "maximum_throughput_in_m_bps" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaximumThroughputInMBps",
-                (
-                    "NaN"
-                    if value["maximum_throughput_in_m_bps"]
-                    != value["maximum_throughput_in_m_bps"]
-                    else "Infinity"
-                    if value["maximum_throughput_in_m_bps"] == float("inf")
-                    else "-Infinity"
-                    if value["maximum_throughput_in_m_bps"] == float("-inf")
-                    else str(value["maximum_throughput_in_m_bps"])
-                ),
-            )
-        )
-    if "maximum_iops" in value:
-        pairs.append((f"{key_prefix}MaximumIops", str(value["maximum_iops"])))
-
-
 def deserialize_ec2_query(el: Element) -> EbsCardInfo:
     out: EbsCardInfo = {}  # type: ignore[typeddict-item]
     child_ebs_card_index = el.find("ebsCardIndex")

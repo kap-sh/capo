@@ -19,21 +19,6 @@ class DescribeGlobalNetworksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeGlobalNetworksResponse) -> dict:
-    out: dict = {}
-    if "global_networks" in value:
-        import capo_networkmanager.types.global_network_list
-
-        out["GlobalNetworks"] = (
-            capo_networkmanager.types.global_network_list.serialize_json(
-                value["global_networks"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeGlobalNetworksResponse:
     out: DescribeGlobalNetworksResponse = {}  # type: ignore[typeddict-item]
     if data.get("GlobalNetworks") is not None:

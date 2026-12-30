@@ -23,25 +23,6 @@ class CertificateValidationRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CertificateValidationRecord) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "status" in value:
-        import capo_apprunner.types.certificate_validation_record_status
-
-        out["Status"] = (
-            capo_apprunner.types.certificate_validation_record_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CertificateValidationRecord:
     out: CertificateValidationRecord = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

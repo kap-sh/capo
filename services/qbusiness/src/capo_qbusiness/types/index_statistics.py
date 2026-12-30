@@ -16,19 +16,6 @@ class IndexStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IndexStatistics) -> dict:
-    out: dict = {}
-    if "text_document_statistics" in value:
-        import capo_qbusiness.types.text_document_statistics
-
-        out["textDocumentStatistics"] = (
-            capo_qbusiness.types.text_document_statistics.serialize_json(
-                value["text_document_statistics"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IndexStatistics:
     out: IndexStatistics = {}  # type: ignore[typeddict-item]
     if data.get("textDocumentStatistics") is not None:

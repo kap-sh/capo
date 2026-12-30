@@ -12,9 +12,5 @@ GroupStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GroupStatus:
     return cast(GroupStatus, data)

@@ -29,22 +29,3 @@ def serialize_json(value: ApplyPendingMaintenanceActionInput) -> dict:
     if "apply_on" in value:
         out["applyOn"] = value["apply_on"]
     return out
-
-
-def deserialize_json(data: dict) -> ApplyPendingMaintenanceActionInput:
-    out: ApplyPendingMaintenanceActionInput = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("applyAction") is not None:
-        out["apply_action"] = data["applyAction"]
-    else:
-        out["apply_action"] = ""
-    if data.get("optInType") is not None:
-        out["opt_in_type"] = data["optInType"]
-    else:
-        out["opt_in_type"] = ""
-    if data.get("applyOn") is not None:
-        out["apply_on"] = data["applyOn"]
-    return out

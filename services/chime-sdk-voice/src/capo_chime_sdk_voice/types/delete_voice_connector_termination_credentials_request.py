@@ -27,25 +27,6 @@ def serialize_json(value: DeleteVoiceConnectorTerminationCredentialsRequest) -> 
     return out
 
 
-def deserialize_json(data: dict) -> DeleteVoiceConnectorTerminationCredentialsRequest:
-    out: DeleteVoiceConnectorTerminationCredentialsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VoiceConnectorId") is not None:
-        out["voice_connector_id"] = data["VoiceConnectorId"]
-    else:
-        out["voice_connector_id"] = ""
-    if data.get("Usernames") is not None:
-        import capo_chime_sdk_voice.types.sensitive_string_list
-
-        out["usernames"] = (
-            capo_chime_sdk_voice.types.sensitive_string_list.deserialize_json(
-                data["Usernames"]
-            )
-        )
-    else:
-        out["usernames"] = []
-    return out
-
-
 def redact_sensitive(
     value: DeleteVoiceConnectorTerminationCredentialsRequest,
 ) -> dict[str, Any]:

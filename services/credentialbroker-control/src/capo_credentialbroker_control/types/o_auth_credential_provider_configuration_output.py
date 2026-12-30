@@ -51,62 +51,6 @@ class OAuthCredentialProviderConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuthCredentialProviderConfigurationOutput) -> dict:
-    out: dict = {}
-    import capo_credentialbroker_control.types.allowed_grant_types
-
-    out["allowedGrantTypes"] = (
-        capo_credentialbroker_control.types.allowed_grant_types.serialize_json(
-            value["allowed_grant_types"]
-        )
-    )
-    if "vendor_configuration_output" in value:
-        import capo_credentialbroker_control.types.o_auth_vendor_configuration_output
-
-        out["vendorConfigurationOutput"] = (
-            capo_credentialbroker_control.types.o_auth_vendor_configuration_output.serialize_json(
-                value["vendor_configuration_output"]
-            )
-        )
-    if "encryption_configuration" in value:
-        import capo_credentialbroker_control.types.encryption_configuration
-
-        out["encryptionConfiguration"] = (
-            capo_credentialbroker_control.types.encryption_configuration.serialize_json(
-                value["encryption_configuration"]
-            )
-        )
-    if "encryption_source" in value:
-        import capo_credentialbroker_control.types.encryption_source
-
-        out["encryptionSource"] = (
-            capo_credentialbroker_control.types.encryption_source.serialize_json(
-                value["encryption_source"]
-            )
-        )
-    if "identity_center_application_arn" in value:
-        out["identityCenterApplicationArn"] = value["identity_center_application_arn"]
-    if "idc_instance_arn" in value:
-        out["idcInstanceArn"] = value["idc_instance_arn"]
-    if "allowed_session_binding_urls" in value:
-        import capo_credentialbroker_control.types.allowed_session_binding_urls
-
-        out["allowedSessionBindingUrls"] = (
-            capo_credentialbroker_control.types.allowed_session_binding_urls.serialize_json(
-                value["allowed_session_binding_urls"]
-            )
-        )
-    if "callback_urls" in value:
-        import capo_credentialbroker_control.types.callback_urls
-
-        out["callbackUrls"] = (
-            capo_credentialbroker_control.types.callback_urls.serialize_json(
-                value["callback_urls"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OAuthCredentialProviderConfigurationOutput:
     out: OAuthCredentialProviderConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("allowedGrantTypes") is not None:

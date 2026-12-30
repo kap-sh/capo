@@ -19,10 +19,3 @@ def serialize_cbor(value: GitHubConnectionConfig) -> dict:
     if "account" in value:
         out["account"] = value["account"]
     return out
-
-
-def deserialize_cbor(data: dict) -> GitHubConnectionConfig:
-    out: GitHubConnectionConfig = {}  # type: ignore[typeddict-item]
-    if data.get("account") is not None:
-        out["account"] = data["account"]
-    return out

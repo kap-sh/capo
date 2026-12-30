@@ -16,13 +16,6 @@ class UpdateModelPackageOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateModelPackageOutput) -> dict:
-    out: dict = {}
-    if "model_package_arn" in value:
-        out["ModelPackageArn"] = value["model_package_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateModelPackageOutput:
     out: UpdateModelPackageOutput = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageArn") is not None:

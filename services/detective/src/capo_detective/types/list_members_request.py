@@ -30,16 +30,3 @@ def serialize_json(value: ListMembersRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListMembersRequest:
-    out: ListMembersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GraphArn") is not None:
-        out["graph_arn"] = data["GraphArn"]
-    else:
-        out["graph_arn"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

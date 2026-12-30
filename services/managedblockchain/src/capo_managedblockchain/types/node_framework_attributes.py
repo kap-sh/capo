@@ -21,27 +21,6 @@ class NodeFrameworkAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeFrameworkAttributes) -> dict:
-    out: dict = {}
-    if "fabric" in value:
-        import capo_managedblockchain.types.node_fabric_attributes
-
-        out["Fabric"] = (
-            capo_managedblockchain.types.node_fabric_attributes.serialize_json(
-                value["fabric"]
-            )
-        )
-    if "ethereum" in value:
-        import capo_managedblockchain.types.node_ethereum_attributes
-
-        out["Ethereum"] = (
-            capo_managedblockchain.types.node_ethereum_attributes.serialize_json(
-                value["ethereum"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NodeFrameworkAttributes:
     out: NodeFrameworkAttributes = {}  # type: ignore[typeddict-item]
     if data.get("Fabric") is not None:

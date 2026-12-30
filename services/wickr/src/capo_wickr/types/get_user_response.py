@@ -37,36 +37,6 @@ class GetUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetUserResponse) -> dict:
-    out: dict = {}
-    out["userId"] = value["user_id"]
-    if "first_name" in value:
-        out["firstName"] = value["first_name"]
-    if "last_name" in value:
-        out["lastName"] = value["last_name"]
-    if "username" in value:
-        out["username"] = value["username"]
-    if "is_admin" in value:
-        out["isAdmin"] = value["is_admin"]
-    if "suspended" in value:
-        out["suspended"] = value["suspended"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "last_activity" in value:
-        out["lastActivity"] = value["last_activity"]
-    if "last_login" in value:
-        out["lastLogin"] = value["last_login"]
-    if "security_group_ids" in value:
-        import capo_wickr.types.security_group_id_list
-
-        out["securityGroupIds"] = (
-            capo_wickr.types.security_group_id_list.serialize_json(
-                value["security_group_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetUserResponse:
     out: GetUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:

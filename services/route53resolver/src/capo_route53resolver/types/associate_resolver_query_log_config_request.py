@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: AssociateResolverQueryLogConfigRequest) -> dic
     out["ResolverQueryLogConfigId"] = value["resolver_query_log_config_id"]
     out["ResourceId"] = value["resource_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssociateResolverQueryLogConfigRequest:
-    out: AssociateResolverQueryLogConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResolverQueryLogConfigId") is not None:
-        out["resolver_query_log_config_id"] = data["ResolverQueryLogConfigId"]
-    else:
-        out["resolver_query_log_config_id"] = ""
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    return out

@@ -20,14 +20,3 @@ def serialize_json(value: ValidateSecurityProfileBehaviorsRequest) -> dict:
 
     out["behaviors"] = capo_iot.types.behaviors.serialize_json(value["behaviors"])
     return out
-
-
-def deserialize_json(data: dict) -> ValidateSecurityProfileBehaviorsRequest:
-    out: ValidateSecurityProfileBehaviorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("behaviors") is not None:
-        import capo_iot.types.behaviors
-
-        out["behaviors"] = capo_iot.types.behaviors.deserialize_json(data["behaviors"])
-    else:
-        out["behaviors"] = []
-    return out

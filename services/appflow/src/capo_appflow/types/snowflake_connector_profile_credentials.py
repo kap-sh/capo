@@ -30,19 +30,6 @@ def serialize_json(value: SnowflakeConnectorProfileCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SnowflakeConnectorProfileCredentials:
-    out: SnowflakeConnectorProfileCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("username") is not None:
-        out["username"] = data["username"]
-    else:
-        out["username"] = ""
-    if data.get("password") is not None:
-        out["password"] = data["password"]
-    if data.get("privateKey") is not None:
-        out["private_key"] = data["privateKey"]
-    return out
-
-
 def redact_sensitive(value: SnowflakeConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:

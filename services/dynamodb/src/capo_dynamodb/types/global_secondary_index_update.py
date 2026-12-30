@@ -53,32 +53,3 @@ def serialize_aws_json_1_0(value: GlobalSecondaryIndexUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GlobalSecondaryIndexUpdate:
-    out: GlobalSecondaryIndexUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Update") is not None:
-        import capo_dynamodb.types.update_global_secondary_index_action
-
-        out["update"] = (
-            capo_dynamodb.types.update_global_secondary_index_action.deserialize_aws_json_1_0(
-                data["Update"]
-            )
-        )
-    if data.get("Create") is not None:
-        import capo_dynamodb.types.create_global_secondary_index_action
-
-        out["create"] = (
-            capo_dynamodb.types.create_global_secondary_index_action.deserialize_aws_json_1_0(
-                data["Create"]
-            )
-        )
-    if data.get("Delete") is not None:
-        import capo_dynamodb.types.delete_global_secondary_index_action
-
-        out["delete"] = (
-            capo_dynamodb.types.delete_global_secondary_index_action.deserialize_aws_json_1_0(
-                data["Delete"]
-            )
-        )
-    return out

@@ -16,19 +16,6 @@ class DescribeClusterOperationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeClusterOperationResponse) -> dict:
-    out: dict = {}
-    if "cluster_operation_info" in value:
-        import capo_kafka.types.cluster_operation_info
-
-        out["clusterOperationInfo"] = (
-            capo_kafka.types.cluster_operation_info.serialize_json(
-                value["cluster_operation_info"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeClusterOperationResponse:
     out: DescribeClusterOperationResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusterOperationInfo") is not None:

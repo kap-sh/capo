@@ -11,15 +11,6 @@ DeviceQueueInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceQueueInfoList) -> list:
-    import capo_braket.types.device_queue_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_braket.types.device_queue_info.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DeviceQueueInfoList:
     import capo_braket.types.device_queue_info
 

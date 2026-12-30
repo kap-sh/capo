@@ -22,20 +22,3 @@ def serialize_aws_json_1_1(value: UpdateQueueRecordsVisibilityRequestEntryList) 
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: list,
-) -> UpdateQueueRecordsVisibilityRequestEntryList:
-    import capo_kinesis.types.update_queue_records_visibility_request_entry
-
-    out: UpdateQueueRecordsVisibilityRequestEntryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_kinesis.types.update_queue_records_visibility_request_entry.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

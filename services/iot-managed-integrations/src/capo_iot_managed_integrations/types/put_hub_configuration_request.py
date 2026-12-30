@@ -20,14 +20,3 @@ def serialize_json(value: PutHubConfigurationRequest) -> dict:
         "hub_token_timer_expiry_setting_in_seconds"
     ]
     return out
-
-
-def deserialize_json(data: dict) -> PutHubConfigurationRequest:
-    out: PutHubConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HubTokenTimerExpirySettingInSeconds") is not None:
-        out["hub_token_timer_expiry_setting_in_seconds"] = data[
-            "HubTokenTimerExpirySettingInSeconds"
-        ]
-    else:
-        out["hub_token_timer_expiry_setting_in_seconds"] = 0
-    return out

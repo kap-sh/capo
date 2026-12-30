@@ -18,14 +18,3 @@ def serialize_json(value: CisSessionMessages) -> list:
     for item in value:
         out.append(capo_inspector2.types.cis_session_message.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> CisSessionMessages:
-    import capo_inspector2.types.cis_session_message
-
-    out: CisSessionMessages = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_inspector2.types.cis_session_message.deserialize_json(item))
-    return out

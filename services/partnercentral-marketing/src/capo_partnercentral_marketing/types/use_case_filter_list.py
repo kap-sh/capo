@@ -13,7 +13,3 @@ UseCaseFilterList: TypeAlias = list[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UseCaseFilterList) -> list:
     return list(value)
-
-
-def deserialize_cbor(data: list) -> UseCaseFilterList:
-    return [item for item in data if item is not None]

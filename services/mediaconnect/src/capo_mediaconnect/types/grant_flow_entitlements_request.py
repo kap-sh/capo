@@ -30,20 +30,3 @@ def serialize_json(value: GrantFlowEntitlementsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> GrantFlowEntitlementsRequest:
-    out: GrantFlowEntitlementsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("entitlements") is not None:
-        import capo_mediaconnect.types.__list_of_grant_entitlement_request
-
-        out["entitlements"] = (
-            capo_mediaconnect.types.__list_of_grant_entitlement_request.deserialize_json(
-                data["entitlements"]
-            )
-        )
-    if data.get("FlowArn") is not None:
-        out["flow_arn"] = data["FlowArn"]
-    else:
-        out["flow_arn"] = ""
-    return out

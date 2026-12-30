@@ -18,14 +18,3 @@ def serialize_json(value: VariantImportItemSources) -> list:
     for item in value:
         out.append(capo_omics.types.variant_import_item_source.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> VariantImportItemSources:
-    import capo_omics.types.variant_import_item_source
-
-    out: VariantImportItemSources = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_omics.types.variant_import_item_source.deserialize_json(item))
-    return out

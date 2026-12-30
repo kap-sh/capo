@@ -14,12 +14,6 @@ class PutProcurementPortalPreferenceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutProcurementPortalPreferenceResponse) -> dict:
-    out: dict = {}
-    out["ProcurementPortalPreferenceArn"] = value["procurement_portal_preference_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PutProcurementPortalPreferenceResponse:
     out: PutProcurementPortalPreferenceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProcurementPortalPreferenceArn") is not None:

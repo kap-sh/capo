@@ -49,49 +49,6 @@ class Blueprint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Blueprint) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_on" in value:
-        import capo_glue.types.timestamp_value
-
-        out["CreatedOn"] = capo_glue.types.timestamp_value.serialize_aws_json_1_1(
-            value["created_on"]
-        )
-    if "last_modified_on" in value:
-        import capo_glue.types.timestamp_value
-
-        out["LastModifiedOn"] = capo_glue.types.timestamp_value.serialize_aws_json_1_1(
-            value["last_modified_on"]
-        )
-    if "parameter_spec" in value:
-        out["ParameterSpec"] = value["parameter_spec"]
-    if "blueprint_location" in value:
-        out["BlueprintLocation"] = value["blueprint_location"]
-    if "blueprint_service_location" in value:
-        out["BlueprintServiceLocation"] = value["blueprint_service_location"]
-    if "status" in value:
-        import capo_glue.types.blueprint_status
-
-        out["Status"] = capo_glue.types.blueprint_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "last_active_definition" in value:
-        import capo_glue.types.last_active_definition
-
-        out["LastActiveDefinition"] = (
-            capo_glue.types.last_active_definition.serialize_aws_json_1_1(
-                value["last_active_definition"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Blueprint:
     out: Blueprint = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -16,18 +16,6 @@ class CopyVolumesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CopyVolumesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "volumes" in value:
-        import capo_ec2.types.volume_list
-
-        capo_ec2.types.volume_list.serialize_ec2_query(
-            value["volumes"], pairs, f"{key_prefix}VolumeSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CopyVolumesResult:
     out: CopyVolumesResult = {}  # type: ignore[typeddict-item]
     child_volumes = el.find("volumeSet")

@@ -52,49 +52,6 @@ def serialize_aws_json_1_0(value: CreateConnectionInvitationRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateConnectionInvitationRequest:
-    out: CreateConnectionInvitationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("ConnectionType") is not None:
-        import capo_partnercentral_account.types.connection_type
-
-        out["connection_type"] = (
-            capo_partnercentral_account.types.connection_type.deserialize_aws_json_1_0(
-                data["ConnectionType"]
-            )
-        )
-    else:
-        import typing
-
-        out["connection_type"] = typing.cast(
-            "capo_partnercentral_account.types.connection_type.ConnectionType", ""
-        )
-    if data.get("Email") is not None:
-        out["email"] = data["Email"]
-    else:
-        out["email"] = ""
-    if data.get("Message") is not None:
-        out["message"] = data["Message"]
-    else:
-        out["message"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ReceiverIdentifier") is not None:
-        out["receiver_identifier"] = data["ReceiverIdentifier"]
-    else:
-        out["receiver_identifier"] = ""
-    return out
-
-
 def redact_sensitive(value: CreateConnectionInvitationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

@@ -16,13 +16,6 @@ class CancelLifecycleExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelLifecycleExecutionResponse) -> dict:
-    out: dict = {}
-    if "lifecycle_execution_id" in value:
-        out["lifecycleExecutionId"] = value["lifecycle_execution_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CancelLifecycleExecutionResponse:
     out: CancelLifecycleExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("lifecycleExecutionId") is not None:

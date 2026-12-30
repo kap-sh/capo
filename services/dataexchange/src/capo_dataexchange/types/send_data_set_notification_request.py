@@ -53,32 +53,3 @@ def serialize_json(value: SendDataSetNotificationRequest) -> dict:
         )
     out["Type"] = value["type"]
     return out
-
-
-def deserialize_json(data: dict) -> SendDataSetNotificationRequest:
-    out: SendDataSetNotificationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Scope") is not None:
-        import capo_dataexchange.types.scope_details
-
-        out["scope"] = capo_dataexchange.types.scope_details.deserialize_json(
-            data["Scope"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Comment") is not None:
-        out["comment"] = data["Comment"]
-    if data.get("DataSetId") is not None:
-        out["data_set_id"] = data["DataSetId"]
-    else:
-        out["data_set_id"] = ""
-    if data.get("Details") is not None:
-        import capo_dataexchange.types.notification_details
-
-        out["details"] = capo_dataexchange.types.notification_details.deserialize_json(
-            data["Details"]
-        )
-    if data.get("Type") is not None:
-        out["type"] = data["Type"]
-    else:
-        out["type"] = ""
-    return out

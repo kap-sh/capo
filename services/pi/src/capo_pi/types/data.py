@@ -16,19 +16,6 @@ class Data(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Data) -> dict:
-    out: dict = {}
-    if "performance_insights_metric" in value:
-        import capo_pi.types.performance_insights_metric
-
-        out["PerformanceInsightsMetric"] = (
-            capo_pi.types.performance_insights_metric.serialize_aws_json_1_1(
-                value["performance_insights_metric"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Data:
     out: Data = {}  # type: ignore[typeddict-item]
     if data.get("PerformanceInsightsMetric") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> Data:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Data) -> dict:
-    out: dict = {}
-    if "performance_insights_metric" in value:
-        import capo_pi.types.performance_insights_metric
-
-        out["PerformanceInsightsMetric"] = (
-            capo_pi.types.performance_insights_metric.serialize_cbor(
-                value["performance_insights_metric"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Data:
     out: Data = {}  # type: ignore[typeddict-item]
     if data.get("PerformanceInsightsMetric") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.image_id
@@ -126,86 +124,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}SubnetId", str(value["subnet_id"])))
     if "user_data" in value:
         pairs.append((f"{key_prefix}UserData", str(value["user_data"])))
-
-
-def deserialize_ec2_query(el: Element) -> ScheduledInstancesLaunchSpecification:
-    out: ScheduledInstancesLaunchSpecification = {}  # type: ignore[typeddict-item]
-    child_block_device_mappings = el.find("BlockDeviceMapping")
-    if child_block_device_mappings is not None:
-        import capo_ec2.types.scheduled_instances_block_device_mapping_set
-
-        out["block_device_mappings"] = (
-            capo_ec2.types.scheduled_instances_block_device_mapping_set.deserialize_ec2_query(
-                child_block_device_mappings
-            )
-        )
-    child_ebs_optimized = el.find("EbsOptimized")
-    if child_ebs_optimized is not None:
-        out["ebs_optimized"] = (child_ebs_optimized.text or "").lower() == "true"
-    child_iam_instance_profile = el.find("IamInstanceProfile")
-    if child_iam_instance_profile is not None:
-        import capo_ec2.types.scheduled_instances_iam_instance_profile
-
-        out["iam_instance_profile"] = (
-            capo_ec2.types.scheduled_instances_iam_instance_profile.deserialize_ec2_query(
-                child_iam_instance_profile
-            )
-        )
-    child_image_id = el.find("ImageId")
-    if child_image_id is not None:
-        out["image_id"] = str(child_image_id.text or "")
-    child_instance_type = el.find("InstanceType")
-    if child_instance_type is not None:
-        out["instance_type"] = str(child_instance_type.text or "")
-    child_kernel_id = el.find("KernelId")
-    if child_kernel_id is not None:
-        out["kernel_id"] = str(child_kernel_id.text or "")
-    child_key_name = el.find("KeyName")
-    if child_key_name is not None:
-        out["key_name"] = str(child_key_name.text or "")
-    child_monitoring = el.find("Monitoring")
-    if child_monitoring is not None:
-        import capo_ec2.types.scheduled_instances_monitoring
-
-        out["monitoring"] = (
-            capo_ec2.types.scheduled_instances_monitoring.deserialize_ec2_query(
-                child_monitoring
-            )
-        )
-    child_network_interfaces = el.find("NetworkInterface")
-    if child_network_interfaces is not None:
-        import capo_ec2.types.scheduled_instances_network_interface_set
-
-        out["network_interfaces"] = (
-            capo_ec2.types.scheduled_instances_network_interface_set.deserialize_ec2_query(
-                child_network_interfaces
-            )
-        )
-    child_placement = el.find("Placement")
-    if child_placement is not None:
-        import capo_ec2.types.scheduled_instances_placement
-
-        out["placement"] = (
-            capo_ec2.types.scheduled_instances_placement.deserialize_ec2_query(
-                child_placement
-            )
-        )
-    child_ramdisk_id = el.find("RamdiskId")
-    if child_ramdisk_id is not None:
-        out["ramdisk_id"] = str(child_ramdisk_id.text or "")
-    child_security_group_ids = el.find("SecurityGroupId")
-    if child_security_group_ids is not None:
-        import capo_ec2.types.scheduled_instances_security_group_id_set
-
-        out["security_group_ids"] = (
-            capo_ec2.types.scheduled_instances_security_group_id_set.deserialize_ec2_query(
-                child_security_group_ids
-            )
-        )
-    child_subnet_id = el.find("SubnetId")
-    if child_subnet_id is not None:
-        out["subnet_id"] = str(child_subnet_id.text or "")
-    child_user_data = el.find("UserData")
-    if child_user_data is not None:
-        out["user_data"] = str(child_user_data.text or "")
-    return out

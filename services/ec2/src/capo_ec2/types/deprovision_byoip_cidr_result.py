@@ -16,18 +16,6 @@ class DeprovisionByoipCidrResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeprovisionByoipCidrResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "byoip_cidr" in value:
-        import capo_ec2.types.byoip_cidr
-
-        capo_ec2.types.byoip_cidr.serialize_ec2_query(
-            value["byoip_cidr"], pairs, f"{key_prefix}ByoipCidr"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeprovisionByoipCidrResult:
     out: DeprovisionByoipCidrResult = {}  # type: ignore[typeddict-item]
     child_byoip_cidr = el.find("byoipCidr")

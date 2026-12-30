@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.cognitoidentityprovider#AuthFlowType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AuthFlowType: TypeAlias = Literal[
     "USER_SRP_AUTH",
@@ -17,7 +17,3 @@ AuthFlowType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: AuthFlowType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> AuthFlowType:
-    return cast(AuthFlowType, data)

@@ -11,15 +11,6 @@ AffectedPackageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AffectedPackageList) -> list:
-    import capo_continuum.types.affected_package
-
-    out: list = []
-    for item in value:
-        out.append(capo_continuum.types.affected_package.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AffectedPackageList:
     import capo_continuum.types.affected_package
 

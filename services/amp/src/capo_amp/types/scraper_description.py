@@ -57,58 +57,6 @@ class ScraperDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScraperDescription) -> dict:
-    out: dict = {}
-    if "alias" in value:
-        out["alias"] = value["alias"]
-    out["scraperId"] = value["scraper_id"]
-    out["arn"] = value["arn"]
-    out["roleArn"] = value["role_arn"]
-    import capo_amp.types.scraper_status
-
-    out["status"] = capo_amp.types.scraper_status.serialize_json(value["status"])
-    import capo_amp.types._prelude.timestamp
-
-    out["createdAt"] = capo_amp.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_amp.types._prelude.timestamp
-
-    out["lastModifiedAt"] = capo_amp.types._prelude.timestamp.serialize_json(
-        value["last_modified_at"]
-    )
-    if "tags" in value:
-        import capo_amp.types.tag_map
-
-        out["tags"] = capo_amp.types.tag_map.serialize_json(value["tags"])
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    import capo_amp.types.scrape_configuration
-
-    out["scrapeConfiguration"] = capo_amp.types.scrape_configuration.serialize_json(
-        value["scrape_configuration"]
-    )
-    import capo_amp.types.source
-
-    out["source"] = capo_amp.types.source.serialize_json(value["source"])
-    import capo_amp.types.destination
-
-    out["destination"] = capo_amp.types.destination.serialize_json(value["destination"])
-    if "role_configuration" in value:
-        import capo_amp.types.role_configuration
-
-        out["roleConfiguration"] = capo_amp.types.role_configuration.serialize_json(
-            value["role_configuration"]
-        )
-    if "exporters" in value:
-        import capo_amp.types.exporter_list
-
-        out["exporters"] = capo_amp.types.exporter_list.serialize_json(
-            value["exporters"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScraperDescription:
     out: ScraperDescription = {}  # type: ignore[typeddict-item]
     if data.get("alias") is not None:

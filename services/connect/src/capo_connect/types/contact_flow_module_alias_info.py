@@ -40,31 +40,6 @@ class ContactFlowModuleAliasInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactFlowModuleAliasInfo) -> dict:
-    out: dict = {}
-    if "contact_flow_module_id" in value:
-        out["ContactFlowModuleId"] = value["contact_flow_module_id"]
-    if "contact_flow_module_arn" in value:
-        out["ContactFlowModuleArn"] = value["contact_flow_module_arn"]
-    if "alias_id" in value:
-        out["AliasId"] = value["alias_id"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ContactFlowModuleAliasInfo:
     out: ContactFlowModuleAliasInfo = {}  # type: ignore[typeddict-item]
     if data.get("ContactFlowModuleId") is not None:

@@ -38,23 +38,6 @@ class EnvironmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["environmentArn"] = value["environment_arn"]
-    out["environmentId"] = value["environment_id"]
-    out["instanceType"] = value["instance_type"]
-    out["status"] = value["status"]
-    out["engineType"] = value["engine_type"]
-    out["engineVersion"] = value["engine_version"]
-    import capo_m2.types.timestamp
-
-    out["creationTime"] = capo_m2.types.timestamp.serialize_json(value["creation_time"])
-    if "network_type" in value:
-        out["networkType"] = value["network_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> EnvironmentSummary:
     out: EnvironmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

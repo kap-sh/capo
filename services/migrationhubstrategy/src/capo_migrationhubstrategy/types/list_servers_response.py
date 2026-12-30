@@ -19,21 +19,6 @@ class ListServersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServersResponse) -> dict:
-    out: dict = {}
-    if "server_infos" in value:
-        import capo_migrationhubstrategy.types.server_details
-
-        out["serverInfos"] = (
-            capo_migrationhubstrategy.types.server_details.serialize_json(
-                value["server_infos"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListServersResponse:
     out: ListServersResponse = {}  # type: ignore[typeddict-item]
     if data.get("serverInfos") is not None:

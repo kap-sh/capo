@@ -18,41 +18,6 @@ class DoubleConfigurationOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DoubleConfigurationOptions) -> dict:
-    out: dict = {}
-    if "default_value" in value:
-        out["DefaultValue"] = (
-            "NaN"
-            if value["default_value"] != value["default_value"]
-            else "Infinity"
-            if value["default_value"] == float("inf")
-            else "-Infinity"
-            if value["default_value"] == float("-inf")
-            else value["default_value"]
-        )
-    if "min" in value:
-        out["Min"] = (
-            "NaN"
-            if value["min"] != value["min"]
-            else "Infinity"
-            if value["min"] == float("inf")
-            else "-Infinity"
-            if value["min"] == float("-inf")
-            else value["min"]
-        )
-    if "max" in value:
-        out["Max"] = (
-            "NaN"
-            if value["max"] != value["max"]
-            else "Infinity"
-            if value["max"] == float("inf")
-            else "-Infinity"
-            if value["max"] == float("-inf")
-            else value["max"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DoubleConfigurationOptions:
     out: DoubleConfigurationOptions = {}  # type: ignore[typeddict-item]
     if data.get("DefaultValue") is not None:

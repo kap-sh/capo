@@ -9,15 +9,6 @@ SourceServersList: TypeAlias = list["capo_drs.types.source_server.SourceServer"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceServersList) -> list:
-    import capo_drs.types.source_server
-
-    out: list = []
-    for item in value:
-        out.append(capo_drs.types.source_server.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SourceServersList:
     import capo_drs.types.source_server
 

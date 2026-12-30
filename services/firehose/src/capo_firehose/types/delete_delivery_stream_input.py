@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: DeleteDeliveryStreamInput) -> dict:
     if "allow_force_delete" in value:
         out["AllowForceDelete"] = value["allow_force_delete"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteDeliveryStreamInput:
-    out: DeleteDeliveryStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("DeliveryStreamName") is not None:
-        out["delivery_stream_name"] = data["DeliveryStreamName"]
-    else:
-        out["delivery_stream_name"] = ""
-    if data.get("AllowForceDelete") is not None:
-        out["allow_force_delete"] = data["AllowForceDelete"]
-    return out

@@ -9,9 +9,5 @@ DnsTokenList: TypeAlias = list["capo_sesv2.types.dns_token.DnsToken"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsTokenList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> DnsTokenList:
     return [item for item in data if item is not None]

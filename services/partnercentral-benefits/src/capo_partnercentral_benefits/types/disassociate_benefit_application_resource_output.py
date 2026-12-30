@@ -20,17 +20,6 @@ class DisassociateBenefitApplicationResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisassociateBenefitApplicationResourceOutput) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "revision" in value:
-        out["Revision"] = value["revision"]
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> DisassociateBenefitApplicationResourceOutput:

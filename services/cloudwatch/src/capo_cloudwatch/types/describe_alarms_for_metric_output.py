@@ -16,19 +16,6 @@ class DescribeAlarmsForMetricOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeAlarmsForMetricOutput) -> dict:
-    out: dict = {}
-    if "metric_alarms" in value:
-        import capo_cloudwatch.types.metric_alarms
-
-        out["MetricAlarms"] = (
-            capo_cloudwatch.types.metric_alarms.serialize_aws_json_1_0(
-                value["metric_alarms"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmsForMetricOutput:
     out: DescribeAlarmsForMetricOutput = {}  # type: ignore[typeddict-item]
     if data.get("MetricAlarms") is not None:
@@ -43,18 +30,6 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmsForMetricOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeAlarmsForMetricOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "metric_alarms" in value:
-        import capo_cloudwatch.types.metric_alarms
-
-        capo_cloudwatch.types.metric_alarms.serialize_query(
-            value["metric_alarms"], pairs, f"{key_prefix}MetricAlarms"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeAlarmsForMetricOutput:
     out: DescribeAlarmsForMetricOutput = {}  # type: ignore[typeddict-item]
     child_metric_alarms = el.find("MetricAlarms")
@@ -68,17 +43,6 @@ def deserialize_query(el: Element) -> DescribeAlarmsForMetricOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAlarmsForMetricOutput) -> dict:
-    out: dict = {}
-    if "metric_alarms" in value:
-        import capo_cloudwatch.types.metric_alarms
-
-        out["MetricAlarms"] = capo_cloudwatch.types.metric_alarms.serialize_cbor(
-            value["metric_alarms"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeAlarmsForMetricOutput:
     out: DescribeAlarmsForMetricOutput = {}  # type: ignore[typeddict-item]
     if data.get("MetricAlarms") is not None:

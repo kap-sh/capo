@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.log_destination_type
     import capo_redshift.types.log_type_list
@@ -67,39 +65,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}S3TableGranularity", str(value["s3_table_granularity"]))
         )
-
-
-def deserialize_query(el: Element) -> EnableLoggingMessage:
-    out: EnableLoggingMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_bucket_name = el.find("BucketName")
-    if child_bucket_name is not None:
-        out["bucket_name"] = str(child_bucket_name.text or "")
-    child_s3_key_prefix = el.find("S3KeyPrefix")
-    if child_s3_key_prefix is not None:
-        out["s3_key_prefix"] = str(child_s3_key_prefix.text or "")
-    child_log_destination_type = el.find("LogDestinationType")
-    if child_log_destination_type is not None:
-        import capo_redshift.types.log_destination_type
-
-        out["log_destination_type"] = (
-            capo_redshift.types.log_destination_type.deserialize_query(
-                child_log_destination_type
-            )
-        )
-    child_log_exports = el.find("LogExports")
-    if child_log_exports is not None:
-        import capo_redshift.types.log_type_list
-
-        out["log_exports"] = capo_redshift.types.log_type_list.deserialize_query(
-            child_log_exports
-        )
-    child_s3_table_kms_key_id = el.find("S3TableKmsKeyId")
-    if child_s3_table_kms_key_id is not None:
-        out["s3_table_kms_key_id"] = str(child_s3_table_kms_key_id.text or "")
-    child_s3_table_granularity = el.find("S3TableGranularity")
-    if child_s3_table_granularity is not None:
-        out["s3_table_granularity"] = str(child_s3_table_granularity.text or "")
-    return out

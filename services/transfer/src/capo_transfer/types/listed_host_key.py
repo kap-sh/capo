@@ -41,36 +41,6 @@ class ListedHostKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListedHostKey) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    if "host_key_id" in value:
-        out["HostKeyId"] = value["host_key_id"]
-    if "fingerprint" in value:
-        out["Fingerprint"] = value["fingerprint"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "date_imported" in value:
-        import capo_transfer.types.date_imported
-
-        out["DateImported"] = capo_transfer.types.date_imported.serialize_aws_json_1_1(
-            value["date_imported"]
-        )
-    if "storage_type" in value:
-        import capo_transfer.types.host_key_storage_type
-
-        out["StorageType"] = (
-            capo_transfer.types.host_key_storage_type.serialize_aws_json_1_1(
-                value["storage_type"]
-            )
-        )
-    if "secret_id" in value:
-        out["SecretId"] = value["secret_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListedHostKey:
     out: ListedHostKey = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

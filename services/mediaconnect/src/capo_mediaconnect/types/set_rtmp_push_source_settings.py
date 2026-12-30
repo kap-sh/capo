@@ -27,16 +27,3 @@ def serialize_json(value: SetRtmpPushSourceSettings) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SetRtmpPushSourceSettings:
-    out: SetRtmpPushSourceSettings = {}  # type: ignore[typeddict-item]
-    if data.get("namingConfiguration") is not None:
-        import capo_mediaconnect.types.rtmp_push_naming_configuration
-
-        out["naming_configuration"] = (
-            capo_mediaconnect.types.rtmp_push_naming_configuration.deserialize_json(
-                data["namingConfiguration"]
-            )
-        )
-    return out

@@ -19,21 +19,6 @@ class ListConnectionTypesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListConnectionTypesResponse) -> dict:
-    out: dict = {}
-    if "connection_types" in value:
-        import capo_glue.types.connection_type_list
-
-        out["ConnectionTypes"] = (
-            capo_glue.types.connection_type_list.serialize_aws_json_1_1(
-                value["connection_types"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListConnectionTypesResponse:
     out: ListConnectionTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionTypes") is not None:

@@ -19,16 +19,6 @@ class InspectorServiceAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InspectorServiceAttributes) -> dict:
-    out: dict = {}
-    out["schemaVersion"] = value.get("schema_version", 0)
-    if "assessment_run_arn" in value:
-        out["assessmentRunArn"] = value["assessment_run_arn"]
-    if "rules_package_arn" in value:
-        out["rulesPackageArn"] = value["rules_package_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InspectorServiceAttributes:
     out: InspectorServiceAttributes = {}  # type: ignore[typeddict-item]
     if data.get("schemaVersion") is not None:

@@ -32,39 +32,6 @@ class PutEventConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutEventConfigurationResponse) -> dict:
-    out: dict = {}
-    if "trail_arn" in value:
-        out["TrailARN"] = value["trail_arn"]
-    if "event_data_store_arn" in value:
-        out["EventDataStoreArn"] = value["event_data_store_arn"]
-    if "max_event_size" in value:
-        import capo_cloudtrail.types.max_event_size
-
-        out["MaxEventSize"] = (
-            capo_cloudtrail.types.max_event_size.serialize_aws_json_1_1(
-                value["max_event_size"]
-            )
-        )
-    if "context_key_selectors" in value:
-        import capo_cloudtrail.types.context_key_selectors
-
-        out["ContextKeySelectors"] = (
-            capo_cloudtrail.types.context_key_selectors.serialize_aws_json_1_1(
-                value["context_key_selectors"]
-            )
-        )
-    if "aggregation_configurations" in value:
-        import capo_cloudtrail.types.aggregation_configurations
-
-        out["AggregationConfigurations"] = (
-            capo_cloudtrail.types.aggregation_configurations.serialize_aws_json_1_1(
-                value["aggregation_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutEventConfigurationResponse:
     out: PutEventConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrailARN") is not None:

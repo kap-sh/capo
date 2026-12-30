@@ -42,47 +42,6 @@ class VpcEncryptionControl(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VpcEncryptionControl, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpc_id" in value:
-        pairs.append((f"{key_prefix}VpcId", str(value["vpc_id"])))
-    if "vpc_encryption_control_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VpcEncryptionControlId",
-                str(value["vpc_encryption_control_id"]),
-            )
-        )
-    if "mode" in value:
-        import capo_ec2.types.vpc_encryption_control_mode
-
-        capo_ec2.types.vpc_encryption_control_mode.serialize_ec2_query(
-            value["mode"], pairs, f"{key_prefix}Mode"
-        )
-    if "state" in value:
-        import capo_ec2.types.vpc_encryption_control_state
-
-        capo_ec2.types.vpc_encryption_control_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "state_message" in value:
-        pairs.append((f"{key_prefix}StateMessage", str(value["state_message"])))
-    if "resource_exclusions" in value:
-        import capo_ec2.types.vpc_encryption_control_exclusions
-
-        capo_ec2.types.vpc_encryption_control_exclusions.serialize_ec2_query(
-            value["resource_exclusions"], pairs, f"{key_prefix}ResourceExclusions"
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VpcEncryptionControl:
     out: VpcEncryptionControl = {}  # type: ignore[typeddict-item]
     child_vpc_id = el.find("vpcId")

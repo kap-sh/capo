@@ -21,25 +21,6 @@ class NetworkFirewallUnexpectedGatewayRoutesViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: NetworkFirewallUnexpectedGatewayRoutesViolation,
-) -> dict:
-    out: dict = {}
-    if "gateway_id" in value:
-        out["GatewayId"] = value["gateway_id"]
-    if "violating_routes" in value:
-        import capo_fms.types.routes
-
-        out["ViolatingRoutes"] = capo_fms.types.routes.serialize_aws_json_1_1(
-            value["violating_routes"]
-        )
-    if "route_table_id" in value:
-        out["RouteTableId"] = value["route_table_id"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> NetworkFirewallUnexpectedGatewayRoutesViolation:
@@ -60,23 +41,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NetworkFirewallUnexpectedGatewayRoutesViolation) -> dict:
-    out: dict = {}
-    if "gateway_id" in value:
-        out["GatewayId"] = value["gateway_id"]
-    if "violating_routes" in value:
-        import capo_fms.types.routes
-
-        out["ViolatingRoutes"] = capo_fms.types.routes.serialize_cbor(
-            value["violating_routes"]
-        )
-    if "route_table_id" in value:
-        out["RouteTableId"] = value["route_table_id"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> NetworkFirewallUnexpectedGatewayRoutesViolation:
     out: NetworkFirewallUnexpectedGatewayRoutesViolation = {}  # type: ignore[typeddict-item]
     if data.get("GatewayId") is not None:

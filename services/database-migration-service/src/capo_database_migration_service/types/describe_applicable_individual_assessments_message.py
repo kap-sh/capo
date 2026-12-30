@@ -71,32 +71,3 @@ def serialize_aws_json_1_1(
     if "marker" in value:
         out["Marker"] = value["marker"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DescribeApplicableIndividualAssessmentsMessage:
-    out: DescribeApplicableIndividualAssessmentsMessage = {}  # type: ignore[typeddict-item]
-    if data.get("ReplicationTaskArn") is not None:
-        out["replication_task_arn"] = data["ReplicationTaskArn"]
-    if data.get("ReplicationInstanceArn") is not None:
-        out["replication_instance_arn"] = data["ReplicationInstanceArn"]
-    if data.get("ReplicationConfigArn") is not None:
-        out["replication_config_arn"] = data["ReplicationConfigArn"]
-    if data.get("SourceEngineName") is not None:
-        out["source_engine_name"] = data["SourceEngineName"]
-    if data.get("TargetEngineName") is not None:
-        out["target_engine_name"] = data["TargetEngineName"]
-    if data.get("MigrationType") is not None:
-        import capo_database_migration_service.types.migration_type_value
-
-        out["migration_type"] = (
-            capo_database_migration_service.types.migration_type_value.deserialize_aws_json_1_1(
-                data["MigrationType"]
-            )
-        )
-    if data.get("MaxRecords") is not None:
-        out["max_records"] = data["MaxRecords"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out

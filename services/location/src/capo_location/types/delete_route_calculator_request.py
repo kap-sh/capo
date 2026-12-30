@@ -17,12 +17,3 @@ class DeleteRouteCalculatorRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRouteCalculatorRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRouteCalculatorRequest:
-    out: DeleteRouteCalculatorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CalculatorName") is not None:
-        out["calculator_name"] = data["CalculatorName"]
-    else:
-        out["calculator_name"] = ""
-    return out

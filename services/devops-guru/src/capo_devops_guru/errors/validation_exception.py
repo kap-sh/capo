@@ -26,28 +26,6 @@ class ValidationException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    if "reason" in value:
-        import capo_devops_guru.types.validation_exception_reason
-
-        out["Reason"] = (
-            capo_devops_guru.types.validation_exception_reason.serialize_json(
-                value["reason"]
-            )
-        )
-    if "fields" in value:
-        import capo_devops_guru.types.validation_exception_fields
-
-        out["Fields"] = (
-            capo_devops_guru.types.validation_exception_fields.serialize_json(
-                value["fields"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -10,12 +10,6 @@ class DeleteAccessPointOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeleteAccessPointOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pass
-
-
 def deserialize_query(el: Element) -> DeleteAccessPointOutput:
     out: DeleteAccessPointOutput = {}  # type: ignore[typeddict-item]
     return out

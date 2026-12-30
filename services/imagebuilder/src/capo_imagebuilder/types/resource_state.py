@@ -23,14 +23,3 @@ def serialize_json(value: ResourceState) -> dict:
             value["status"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ResourceState:
-    out: ResourceState = {}  # type: ignore[typeddict-item]
-    if data.get("status") is not None:
-        import capo_imagebuilder.types.resource_status
-
-        out["status"] = capo_imagebuilder.types.resource_status.deserialize_json(
-            data["status"]
-        )
-    return out

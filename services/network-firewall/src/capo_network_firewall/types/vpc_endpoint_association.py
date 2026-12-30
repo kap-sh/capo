@@ -34,31 +34,6 @@ class VpcEndpointAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VpcEndpointAssociation) -> dict:
-    out: dict = {}
-    if "vpc_endpoint_association_id" in value:
-        out["VpcEndpointAssociationId"] = value["vpc_endpoint_association_id"]
-    out["VpcEndpointAssociationArn"] = value["vpc_endpoint_association_arn"]
-    out["FirewallArn"] = value["firewall_arn"]
-    out["VpcId"] = value["vpc_id"]
-    import capo_network_firewall.types.subnet_mapping
-
-    out["SubnetMapping"] = (
-        capo_network_firewall.types.subnet_mapping.serialize_aws_json_1_0(
-            value["subnet_mapping"]
-        )
-    )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "tags" in value:
-        import capo_network_firewall.types.tag_list
-
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VpcEndpointAssociation:
     out: VpcEndpointAssociation = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointAssociationId") is not None:
@@ -97,27 +72,6 @@ def deserialize_aws_json_1_0(data: dict) -> VpcEndpointAssociation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VpcEndpointAssociation) -> dict:
-    out: dict = {}
-    if "vpc_endpoint_association_id" in value:
-        out["VpcEndpointAssociationId"] = value["vpc_endpoint_association_id"]
-    out["VpcEndpointAssociationArn"] = value["vpc_endpoint_association_arn"]
-    out["FirewallArn"] = value["firewall_arn"]
-    out["VpcId"] = value["vpc_id"]
-    import capo_network_firewall.types.subnet_mapping
-
-    out["SubnetMapping"] = capo_network_firewall.types.subnet_mapping.serialize_cbor(
-        value["subnet_mapping"]
-    )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "tags" in value:
-        import capo_network_firewall.types.tag_list
-
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> VpcEndpointAssociation:
     out: VpcEndpointAssociation = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointAssociationId") is not None:

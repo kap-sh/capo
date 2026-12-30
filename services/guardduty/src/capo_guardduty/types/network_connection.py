@@ -14,17 +14,6 @@ class NetworkConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConnection) -> dict:
-    out: dict = {}
-    if "direction" in value:
-        import capo_guardduty.types.network_direction
-
-        out["direction"] = capo_guardduty.types.network_direction.serialize_json(
-            value["direction"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkConnection:
     out: NetworkConnection = {}  # type: ignore[typeddict-item]
     if data.get("direction") is not None:

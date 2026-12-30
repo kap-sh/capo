@@ -21,21 +21,6 @@ class ListFragmentsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFragmentsOutput) -> dict:
-    out: dict = {}
-    if "fragments" in value:
-        import capo_kinesis_video_archived_media.types.fragment_list
-
-        out["Fragments"] = (
-            capo_kinesis_video_archived_media.types.fragment_list.serialize_json(
-                value["fragments"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFragmentsOutput:
     out: ListFragmentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Fragments") is not None:

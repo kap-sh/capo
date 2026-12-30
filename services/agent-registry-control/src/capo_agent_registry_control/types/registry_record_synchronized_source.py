@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_agent_registry_control.errors import DeserializationError, SerializationError
+from capo_agent_registry_control.errors import DeserializationError
 from capo_agent_registry_control.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ RegistryRecordSynchronizedSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordSynchronizedSource) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"RegistryRecordSynchronizedSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "s3" in value:
-        import capo_agent_registry_control.types.s3_synchronized_source
-
-        return {
-            "s3": capo_agent_registry_control.types.s3_synchronized_source.serialize_json(
-                value["s3"]
-            )
-        }
-    elif "gitHub" in value:
-        import capo_agent_registry_control.types.git_hub_synchronized_source
-
-        return {
-            "gitHub": capo_agent_registry_control.types.git_hub_synchronized_source.serialize_json(
-                value["gitHub"]
-            )
-        }
-    else:
-        raise SerializationError("RegistryRecordSynchronizedSource: no variant present")
-
-
 def deserialize_json(data: dict) -> RegistryRecordSynchronizedSource:
     if data.get("s3") is not None:
         import capo_agent_registry_control.types.s3_synchronized_source

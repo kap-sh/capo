@@ -42,30 +42,6 @@ class ColumnMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnMetadata) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    out["type"] = value.get("type", 0)
-    if "type_name" in value:
-        out["typeName"] = value["type_name"]
-    if "label" in value:
-        out["label"] = value["label"]
-    if "schema_name" in value:
-        out["schemaName"] = value["schema_name"]
-    if "table_name" in value:
-        out["tableName"] = value["table_name"]
-    out["isAutoIncrement"] = value.get("is_auto_increment", False)
-    out["isSigned"] = value.get("is_signed", False)
-    out["isCurrency"] = value.get("is_currency", False)
-    out["isCaseSensitive"] = value.get("is_case_sensitive", False)
-    out["nullable"] = value.get("nullable", 0)
-    out["precision"] = value.get("precision", 0)
-    out["scale"] = value.get("scale", 0)
-    out["arrayBaseColumnType"] = value.get("array_base_column_type", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> ColumnMetadata:
     out: ColumnMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

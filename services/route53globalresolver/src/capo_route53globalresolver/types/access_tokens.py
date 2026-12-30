@@ -11,17 +11,6 @@ AccessTokens: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessTokens) -> list:
-    import capo_route53globalresolver.types.access_token_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_route53globalresolver.types.access_token_item.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AccessTokens:
     import capo_route53globalresolver.types.access_token_item
 

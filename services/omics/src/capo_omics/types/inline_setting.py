@@ -59,30 +59,3 @@ def serialize_json(value: InlineSetting) -> dict:
     if "parameters_uri" in value:
         out["parametersUri"] = value["parameters_uri"]
     return out
-
-
-def deserialize_json(data: dict) -> InlineSetting:
-    out: InlineSetting = {}  # type: ignore[typeddict-item]
-    if data.get("runSettingId") is not None:
-        out["run_setting_id"] = data["runSettingId"]
-    else:
-        out["run_setting_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("outputUri") is not None:
-        out["output_uri"] = data["outputUri"]
-    if data.get("priority") is not None:
-        out["priority"] = data["priority"]
-    if data.get("parameters") is not None:
-        out["parameters"] = data["parameters"]
-    if data.get("outputBucketOwnerId") is not None:
-        out["output_bucket_owner_id"] = data["outputBucketOwnerId"]
-    if data.get("runTags") is not None:
-        import capo_omics.types.tag_map
-
-        out["run_tags"] = capo_omics.types.tag_map.deserialize_json(data["runTags"])
-    if data.get("engineSettings") is not None:
-        out["engine_settings"] = data["engineSettings"]
-    if data.get("parametersUri") is not None:
-        out["parameters_uri"] = data["parametersUri"]
-    return out

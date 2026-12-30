@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: DesiredWeightAndCapacityList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> DesiredWeightAndCapacityList:
-    import capo_sagemaker.types.desired_weight_and_capacity
-
-    out: DesiredWeightAndCapacityList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_sagemaker.types.desired_weight_and_capacity.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

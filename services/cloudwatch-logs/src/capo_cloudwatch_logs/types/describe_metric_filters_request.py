@@ -48,20 +48,3 @@ def serialize_aws_json_1_1(value: DescribeMetricFiltersRequest) -> dict:
     if "metric_namespace" in value:
         out["metricNamespace"] = value["metric_namespace"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeMetricFiltersRequest:
-    out: DescribeMetricFiltersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupName") is not None:
-        out["log_group_name"] = data["logGroupName"]
-    if data.get("filterNamePrefix") is not None:
-        out["filter_name_prefix"] = data["filterNamePrefix"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    if data.get("metricName") is not None:
-        out["metric_name"] = data["metricName"]
-    if data.get("metricNamespace") is not None:
-        out["metric_namespace"] = data["metricNamespace"]
-    return out

@@ -23,14 +23,3 @@ def serialize_json(value: DeleteSignalingChannelInput) -> dict:
     if "current_version" in value:
         out["CurrentVersion"] = value["current_version"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSignalingChannelInput:
-    out: DeleteSignalingChannelInput = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelARN") is not None:
-        out["channel_arn"] = data["ChannelARN"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("CurrentVersion") is not None:
-        out["current_version"] = data["CurrentVersion"]
-    return out

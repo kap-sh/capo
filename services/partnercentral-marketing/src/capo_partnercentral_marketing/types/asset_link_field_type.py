@@ -19,20 +19,6 @@ class AssetLinkFieldType(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssetLinkFieldType) -> dict:
-    out: dict = {}
-    import capo_partnercentral_marketing.types.campaign_asset_category
-
-    out["Category"] = (
-        capo_partnercentral_marketing.types.campaign_asset_category.serialize_cbor(
-            value["category"]
-        )
-    )
-    if "label_field_id" in value:
-        out["LabelFieldId"] = value["label_field_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AssetLinkFieldType:
     out: AssetLinkFieldType = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:

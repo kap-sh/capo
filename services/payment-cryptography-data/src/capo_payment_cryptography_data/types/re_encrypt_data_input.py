@@ -70,59 +70,6 @@ def serialize_json(value: ReEncryptDataInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ReEncryptDataInput:
-    out: ReEncryptDataInput = {}  # type: ignore[typeddict-item]
-    if data.get("IncomingKeyIdentifier") is not None:
-        out["incoming_key_identifier"] = data["IncomingKeyIdentifier"]
-    else:
-        out["incoming_key_identifier"] = ""
-    if data.get("OutgoingKeyIdentifier") is not None:
-        out["outgoing_key_identifier"] = data["OutgoingKeyIdentifier"]
-    else:
-        out["outgoing_key_identifier"] = ""
-    if data.get("CipherText") is not None:
-        out["cipher_text"] = data["CipherText"]
-    else:
-        out["cipher_text"] = ""
-    if data.get("IncomingEncryptionAttributes") is not None:
-        import capo_payment_cryptography_data.types.re_encryption_attributes
-
-        out["incoming_encryption_attributes"] = (
-            capo_payment_cryptography_data.types.re_encryption_attributes.deserialize_json(
-                data["IncomingEncryptionAttributes"]
-            )
-        )
-    else:
-        out["incoming_encryption_attributes"] = {"$unknown": {"name": ""}}
-    if data.get("OutgoingEncryptionAttributes") is not None:
-        import capo_payment_cryptography_data.types.re_encryption_attributes
-
-        out["outgoing_encryption_attributes"] = (
-            capo_payment_cryptography_data.types.re_encryption_attributes.deserialize_json(
-                data["OutgoingEncryptionAttributes"]
-            )
-        )
-    else:
-        out["outgoing_encryption_attributes"] = {"$unknown": {"name": ""}}
-    if data.get("IncomingWrappedKey") is not None:
-        import capo_payment_cryptography_data.types.wrapped_key
-
-        out["incoming_wrapped_key"] = (
-            capo_payment_cryptography_data.types.wrapped_key.deserialize_json(
-                data["IncomingWrappedKey"]
-            )
-        )
-    if data.get("OutgoingWrappedKey") is not None:
-        import capo_payment_cryptography_data.types.wrapped_key
-
-        out["outgoing_wrapped_key"] = (
-            capo_payment_cryptography_data.types.wrapped_key.deserialize_json(
-                data["OutgoingWrappedKey"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ReEncryptDataInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cipher_text" in value:

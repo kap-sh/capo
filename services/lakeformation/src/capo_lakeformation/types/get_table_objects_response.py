@@ -19,21 +19,6 @@ class GetTableObjectsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableObjectsResponse) -> dict:
-    out: dict = {}
-    if "objects" in value:
-        import capo_lakeformation.types.partitioned_table_objects_list
-
-        out["Objects"] = (
-            capo_lakeformation.types.partitioned_table_objects_list.serialize_json(
-                value["objects"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetTableObjectsResponse:
     out: GetTableObjectsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Objects") is not None:

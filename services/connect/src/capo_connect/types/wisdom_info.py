@@ -17,19 +17,6 @@ class WisdomInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WisdomInfo) -> dict:
-    out: dict = {}
-    if "session_arn" in value:
-        out["SessionArn"] = value["session_arn"]
-    if "ai_agents" in value:
-        import capo_connect.types.ai_agents
-
-        out["AiAgents"] = capo_connect.types.ai_agents.serialize_json(
-            value["ai_agents"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WisdomInfo:
     out: WisdomInfo = {}  # type: ignore[typeddict-item]
     if data.get("SessionArn") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_partnercentral_selling.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_partnercentral_selling.types.aws_submission
     import capo_partnercentral_selling.types.catalog_identifier
@@ -47,42 +45,5 @@ def serialize_aws_json_1_0(value: StartEngagementFromOpportunityTaskRequest) -> 
 
         out["Tags"] = capo_partnercentral_selling.types.tag_list.serialize_aws_json_1_0(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StartEngagementFromOpportunityTaskRequest:
-    out: StartEngagementFromOpportunityTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("AwsSubmission") is not None:
-        import capo_partnercentral_selling.types.aws_submission
-
-        out["aws_submission"] = (
-            capo_partnercentral_selling.types.aws_submission.deserialize_aws_json_1_0(
-                data["AwsSubmission"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartEngagementFromOpportunityTaskRequest.aws_submission required"
-        )
-    if data.get("Tags") is not None:
-        import capo_partnercentral_selling.types.tag_list
-
-        out["tags"] = (
-            capo_partnercentral_selling.types.tag_list.deserialize_aws_json_1_0(
-                data["Tags"]
-            )
         )
     return out

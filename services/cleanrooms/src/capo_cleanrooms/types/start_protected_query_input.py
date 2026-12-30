@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cleanrooms.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cleanrooms.types.account_id
     import capo_cleanrooms.types.compute_configuration
@@ -67,47 +65,6 @@ def serialize_json(value: StartProtectedQueryInput) -> dict:
         )
     if "query_compute_payer_account_id" in value:
         out["queryComputePayerAccountId"] = value["query_compute_payer_account_id"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartProtectedQueryInput:
-    out: StartProtectedQueryInput = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("sqlParameters") is not None:
-        import capo_cleanrooms.types.protected_query_sql_parameters
-
-        out["sql_parameters"] = (
-            capo_cleanrooms.types.protected_query_sql_parameters.deserialize_json(
-                data["sqlParameters"]
-            )
-        )
-    else:
-        raise DeserializationError("StartProtectedQueryInput.sql_parameters required")
-    if data.get("resultConfiguration") is not None:
-        import capo_cleanrooms.types.protected_query_result_configuration
-
-        out["result_configuration"] = (
-            capo_cleanrooms.types.protected_query_result_configuration.deserialize_json(
-                data["resultConfiguration"]
-            )
-        )
-    if data.get("computeConfiguration") is not None:
-        import capo_cleanrooms.types.compute_configuration
-
-        out["compute_configuration"] = (
-            capo_cleanrooms.types.compute_configuration.deserialize_json(
-                data["computeConfiguration"]
-            )
-        )
-    if data.get("queryComputePayerAccountId") is not None:
-        out["query_compute_payer_account_id"] = data["queryComputePayerAccountId"]
     return out
 
 

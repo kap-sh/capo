@@ -58,34 +58,3 @@ def serialize_aws_json_1_1(value: CreatePullThroughCacheRuleRequest) -> dict:
     if "upstream_repository_prefix" in value:
         out["upstreamRepositoryPrefix"] = value["upstream_repository_prefix"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreatePullThroughCacheRuleRequest:
-    out: CreatePullThroughCacheRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ecrRepositoryPrefix") is not None:
-        out["ecr_repository_prefix"] = data["ecrRepositoryPrefix"]
-    else:
-        out["ecr_repository_prefix"] = ""
-    if data.get("upstreamRegistryUrl") is not None:
-        out["upstream_registry_url"] = data["upstreamRegistryUrl"]
-    else:
-        out["upstream_registry_url"] = ""
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("upstreamRegistry") is not None:
-        import capo_ecr.types.upstream_registry
-
-        out["upstream_registry"] = (
-            capo_ecr.types.upstream_registry.deserialize_aws_json_1_1(
-                data["upstreamRegistry"]
-            )
-        )
-    if data.get("credentialArn") is not None:
-        out["credential_arn"] = data["credentialArn"]
-    if data.get("customRoleArn") is not None:
-        out["custom_role_arn"] = data["customRoleArn"]
-    if data.get("upstreamRoleArn") is not None:
-        out["upstream_role_arn"] = data["upstreamRoleArn"]
-    if data.get("upstreamRepositoryPrefix") is not None:
-        out["upstream_repository_prefix"] = data["upstreamRepositoryPrefix"]
-    return out

@@ -11,17 +11,6 @@ ProductList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProductList) -> list:
-    import capo_marketplace_discovery.types.discount_product
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_discovery.types.discount_product.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ProductList:
     import capo_marketplace_discovery.types.discount_product
 

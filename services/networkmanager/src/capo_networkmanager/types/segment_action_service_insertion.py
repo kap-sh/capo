@@ -9,9 +9,5 @@ SegmentActionServiceInsertion: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentActionServiceInsertion) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SegmentActionServiceInsertion:
     return cast(SegmentActionServiceInsertion, data)

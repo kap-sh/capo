@@ -59,37 +59,6 @@ def serialize_aws_json_1_0(value: KeyBlockHeaders) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> KeyBlockHeaders:
-    out: KeyBlockHeaders = {}  # type: ignore[typeddict-item]
-    if data.get("KeyModesOfUse") is not None:
-        import capo_payment_cryptography.types.key_modes_of_use
-
-        out["key_modes_of_use"] = (
-            capo_payment_cryptography.types.key_modes_of_use.deserialize_aws_json_1_0(
-                data["KeyModesOfUse"]
-            )
-        )
-    if data.get("KeyExportability") is not None:
-        import capo_payment_cryptography.types.key_exportability
-
-        out["key_exportability"] = (
-            capo_payment_cryptography.types.key_exportability.deserialize_aws_json_1_0(
-                data["KeyExportability"]
-            )
-        )
-    if data.get("KeyVersion") is not None:
-        out["key_version"] = data["KeyVersion"]
-    if data.get("OptionalBlocks") is not None:
-        import capo_payment_cryptography.types.optional_blocks
-
-        out["optional_blocks"] = (
-            capo_payment_cryptography.types.optional_blocks.deserialize_aws_json_1_0(
-                data["OptionalBlocks"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: KeyBlockHeaders) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optional_blocks" in value:

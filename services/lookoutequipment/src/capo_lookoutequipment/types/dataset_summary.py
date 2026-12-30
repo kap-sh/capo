@@ -23,29 +23,6 @@ class DatasetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DatasetSummary) -> dict:
-    out: dict = {}
-    if "dataset_name" in value:
-        out["DatasetName"] = value["dataset_name"]
-    if "dataset_arn" in value:
-        out["DatasetArn"] = value["dataset_arn"]
-    if "status" in value:
-        import capo_lookoutequipment.types.dataset_status
-
-        out["Status"] = (
-            capo_lookoutequipment.types.dataset_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "created_at" in value:
-        import capo_lookoutequipment.types.timestamp
-
-        out["CreatedAt"] = capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DatasetSummary:
     out: DatasetSummary = {}  # type: ignore[typeddict-item]
     if data.get("DatasetName") is not None:

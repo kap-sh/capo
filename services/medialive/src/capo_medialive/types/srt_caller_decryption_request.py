@@ -28,16 +28,3 @@ def serialize_json(value: SrtCallerDecryptionRequest) -> dict:
     if "passphrase_secret_arn" in value:
         out["passphraseSecretArn"] = value["passphrase_secret_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> SrtCallerDecryptionRequest:
-    out: SrtCallerDecryptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("algorithm") is not None:
-        import capo_medialive.types.algorithm
-
-        out["algorithm"] = capo_medialive.types.algorithm.deserialize_json(
-            data["algorithm"]
-        )
-    if data.get("passphraseSecretArn") is not None:
-        out["passphrase_secret_arn"] = data["passphraseSecretArn"]
-    return out

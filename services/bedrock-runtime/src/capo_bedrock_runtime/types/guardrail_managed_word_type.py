@@ -6,9 +6,5 @@ GuardrailManagedWordType: TypeAlias = Literal["PROFANITY",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailManagedWordType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GuardrailManagedWordType:
     return cast(GuardrailManagedWordType, data)

@@ -31,22 +31,3 @@ def serialize_aws_json_1_1(value: CreateSchemaRequest) -> dict:
             value["domain"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateSchemaRequest:
-    out: CreateSchemaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("schema") is not None:
-        out["schema"] = data["schema"]
-    else:
-        out["schema"] = ""
-    if data.get("domain") is not None:
-        import capo_personalize.types.domain
-
-        out["domain"] = capo_personalize.types.domain.deserialize_aws_json_1_1(
-            data["domain"]
-        )
-    return out

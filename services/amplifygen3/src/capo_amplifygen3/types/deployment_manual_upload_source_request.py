@@ -26,24 +26,3 @@ def serialize_json(value: DeploymentManualUploadSourceRequest) -> dict:
         value["source_type"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> DeploymentManualUploadSourceRequest:
-    out: DeploymentManualUploadSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceUploadId") is not None:
-        out["source_upload_id"] = data["SourceUploadId"]
-    else:
-        out["source_upload_id"] = ""
-    if data.get("SourceType") is not None:
-        import capo_amplifygen3.types.source_type
-
-        out["source_type"] = capo_amplifygen3.types.source_type.deserialize_json(
-            data["SourceType"]
-        )
-    else:
-        import typing
-
-        out["source_type"] = typing.cast(
-            "capo_amplifygen3.types.source_type.SourceType", ""
-        )
-    return out

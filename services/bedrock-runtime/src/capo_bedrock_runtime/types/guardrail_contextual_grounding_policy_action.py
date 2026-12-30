@@ -9,9 +9,5 @@ GuardrailContextualGroundingPolicyAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContextualGroundingPolicyAction) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GuardrailContextualGroundingPolicyAction:
     return cast(GuardrailContextualGroundingPolicyAction, data)

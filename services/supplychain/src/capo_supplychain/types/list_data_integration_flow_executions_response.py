@@ -19,20 +19,6 @@ class ListDataIntegrationFlowExecutionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataIntegrationFlowExecutionsResponse) -> dict:
-    out: dict = {}
-    import capo_supplychain.types.data_integration_flow_execution_list
-
-    out["flowExecutions"] = (
-        capo_supplychain.types.data_integration_flow_execution_list.serialize_json(
-            value["flow_executions"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDataIntegrationFlowExecutionsResponse:
     out: ListDataIntegrationFlowExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowExecutions") is not None:

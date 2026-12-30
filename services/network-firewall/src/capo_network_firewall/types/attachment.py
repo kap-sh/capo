@@ -30,27 +30,6 @@ class Attachment(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Attachment) -> dict:
-    out: dict = {}
-    if "subnet_id" in value:
-        out["SubnetId"] = value["subnet_id"]
-    if "endpoint_id" in value:
-        out["EndpointId"] = value["endpoint_id"]
-    if "status" in value:
-        import capo_network_firewall.types.attachment_status
-
-        out["Status"] = (
-            capo_network_firewall.types.attachment_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "dns_name" in value:
-        out["DnsName"] = value["dns_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Attachment:
     out: Attachment = {}  # type: ignore[typeddict-item]
     if data.get("SubnetId") is not None:
@@ -73,25 +52,6 @@ def deserialize_aws_json_1_0(data: dict) -> Attachment:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Attachment) -> dict:
-    out: dict = {}
-    if "subnet_id" in value:
-        out["SubnetId"] = value["subnet_id"]
-    if "endpoint_id" in value:
-        out["EndpointId"] = value["endpoint_id"]
-    if "status" in value:
-        import capo_network_firewall.types.attachment_status
-
-        out["Status"] = capo_network_firewall.types.attachment_status.serialize_cbor(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "dns_name" in value:
-        out["DnsName"] = value["dns_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Attachment:
     out: Attachment = {}  # type: ignore[typeddict-item]
     if data.get("SubnetId") is not None:

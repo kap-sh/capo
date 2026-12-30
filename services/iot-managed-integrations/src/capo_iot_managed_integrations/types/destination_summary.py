@@ -36,27 +36,6 @@ class DestinationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationSummary) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "delivery_destination_arn" in value:
-        out["DeliveryDestinationArn"] = value["delivery_destination_arn"]
-    if "delivery_destination_type" in value:
-        import capo_iot_managed_integrations.types.delivery_destination_type
-
-        out["DeliveryDestinationType"] = (
-            capo_iot_managed_integrations.types.delivery_destination_type.serialize_json(
-                value["delivery_destination_type"]
-            )
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DestinationSummary:
     out: DestinationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

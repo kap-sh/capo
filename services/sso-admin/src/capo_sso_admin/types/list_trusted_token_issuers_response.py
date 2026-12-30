@@ -19,21 +19,6 @@ class ListTrustedTokenIssuersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTrustedTokenIssuersResponse) -> dict:
-    out: dict = {}
-    if "trusted_token_issuers" in value:
-        import capo_sso_admin.types.trusted_token_issuer_list
-
-        out["TrustedTokenIssuers"] = (
-            capo_sso_admin.types.trusted_token_issuer_list.serialize_aws_json_1_1(
-                value["trusted_token_issuers"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTrustedTokenIssuersResponse:
     out: ListTrustedTokenIssuersResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrustedTokenIssuers") is not None:

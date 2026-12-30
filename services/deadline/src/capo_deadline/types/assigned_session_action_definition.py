@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_deadline.errors import DeserializationError, SerializationError
+from capo_deadline.errors import DeserializationError
 from capo_deadline.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -42,47 +42,6 @@ AssignedSessionActionDefinition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssignedSessionActionDefinition) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AssignedSessionActionDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "envEnter" in value:
-        import capo_deadline.types.assigned_environment_enter_session_action_definition
-
-        return {
-            "envEnter": capo_deadline.types.assigned_environment_enter_session_action_definition.serialize_json(
-                value["envEnter"]
-            )
-        }
-    elif "envExit" in value:
-        import capo_deadline.types.assigned_environment_exit_session_action_definition
-
-        return {
-            "envExit": capo_deadline.types.assigned_environment_exit_session_action_definition.serialize_json(
-                value["envExit"]
-            )
-        }
-    elif "taskRun" in value:
-        import capo_deadline.types.assigned_task_run_session_action_definition
-
-        return {
-            "taskRun": capo_deadline.types.assigned_task_run_session_action_definition.serialize_json(
-                value["taskRun"]
-            )
-        }
-    elif "syncInputJobAttachments" in value:
-        import capo_deadline.types.assigned_sync_input_job_attachments_session_action_definition
-
-        return {
-            "syncInputJobAttachments": capo_deadline.types.assigned_sync_input_job_attachments_session_action_definition.serialize_json(
-                value["syncInputJobAttachments"]
-            )
-        }
-    else:
-        raise SerializationError("AssignedSessionActionDefinition: no variant present")
-
-
 def deserialize_json(data: dict) -> AssignedSessionActionDefinition:
     if data.get("envEnter") is not None:
         import capo_deadline.types.assigned_environment_enter_session_action_definition

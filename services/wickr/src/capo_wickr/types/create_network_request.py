@@ -46,35 +46,6 @@ def serialize_json(value: CreateNetworkRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateNetworkRequest:
-    out: CreateNetworkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkName") is not None:
-        out["network_name"] = data["networkName"]
-    else:
-        out["network_name"] = ""
-    if data.get("accessLevel") is not None:
-        import capo_wickr.types.access_level
-
-        out["access_level"] = capo_wickr.types.access_level.deserialize_json(
-            data["accessLevel"]
-        )
-    else:
-        import typing
-
-        out["access_level"] = typing.cast(
-            "capo_wickr.types.access_level.AccessLevel", ""
-        )
-    if data.get("enablePremiumFreeTrial") is not None:
-        out["enable_premium_free_trial"] = data["enablePremiumFreeTrial"]
-    if data.get("encryptionKeyArn") is not None:
-        out["encryption_key_arn"] = data["encryptionKeyArn"]
-    if data.get("tags") is not None:
-        import capo_wickr.types.network_tags
-
-        out["tags"] = capo_wickr.types.network_tags.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateNetworkRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:

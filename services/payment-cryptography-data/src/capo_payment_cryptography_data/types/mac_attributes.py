@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_payment_cryptography_data.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_payment_cryptography_data.types._unknown import UnknownUnionMember
@@ -128,72 +127,6 @@ def serialize_json(value: MacAttributes) -> dict:
         }
     else:
         raise SerializationError("MacAttributes: no variant present")
-
-
-def deserialize_json(data: dict) -> MacAttributes:
-    if data.get("Algorithm") is not None:
-        import capo_payment_cryptography_data.types.mac_algorithm
-
-        return {
-            "Algorithm": capo_payment_cryptography_data.types.mac_algorithm.deserialize_json(
-                data["Algorithm"]
-            )
-        }
-    elif data.get("EmvMac") is not None:
-        import capo_payment_cryptography_data.types.mac_algorithm_emv
-
-        return {
-            "EmvMac": capo_payment_cryptography_data.types.mac_algorithm_emv.deserialize_json(
-                data["EmvMac"]
-            )
-        }
-    elif data.get("DukptIso9797Algorithm1") is not None:
-        import capo_payment_cryptography_data.types.mac_algorithm_dukpt
-
-        return {
-            "DukptIso9797Algorithm1": capo_payment_cryptography_data.types.mac_algorithm_dukpt.deserialize_json(
-                data["DukptIso9797Algorithm1"]
-            )
-        }
-    elif data.get("DukptIso9797Algorithm3") is not None:
-        import capo_payment_cryptography_data.types.mac_algorithm_dukpt
-
-        return {
-            "DukptIso9797Algorithm3": capo_payment_cryptography_data.types.mac_algorithm_dukpt.deserialize_json(
-                data["DukptIso9797Algorithm3"]
-            )
-        }
-    elif data.get("DukptCmac") is not None:
-        import capo_payment_cryptography_data.types.mac_algorithm_dukpt
-
-        return {
-            "DukptCmac": capo_payment_cryptography_data.types.mac_algorithm_dukpt.deserialize_json(
-                data["DukptCmac"]
-            )
-        }
-    elif data.get("ZkaGenerate") is not None:
-        import capo_payment_cryptography_data.types.mac_algorithm_zka_generate
-
-        return {
-            "ZkaGenerate": capo_payment_cryptography_data.types.mac_algorithm_zka_generate.deserialize_json(
-                data["ZkaGenerate"]
-            )
-        }
-    elif data.get("ZkaVerify") is not None:
-        import capo_payment_cryptography_data.types.mac_algorithm_zka_verify
-
-        return {
-            "ZkaVerify": capo_payment_cryptography_data.types.mac_algorithm_zka_verify.deserialize_json(
-                data["ZkaVerify"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("MacAttributes: no recognized variant key")
 
 
 def redact_sensitive(value: MacAttributes) -> dict[str, Any]:

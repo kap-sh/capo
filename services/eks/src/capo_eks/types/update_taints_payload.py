@@ -31,20 +31,3 @@ def serialize_json(value: UpdateTaintsPayload) -> dict:
             value["remove_taints"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTaintsPayload:
-    out: UpdateTaintsPayload = {}  # type: ignore[typeddict-item]
-    if data.get("addOrUpdateTaints") is not None:
-        import capo_eks.types.taints_list
-
-        out["add_or_update_taints"] = capo_eks.types.taints_list.deserialize_json(
-            data["addOrUpdateTaints"]
-        )
-    if data.get("removeTaints") is not None:
-        import capo_eks.types.taints_list
-
-        out["remove_taints"] = capo_eks.types.taints_list.deserialize_json(
-            data["removeTaints"]
-        )
-    return out

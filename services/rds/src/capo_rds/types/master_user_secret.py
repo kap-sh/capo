@@ -20,18 +20,6 @@ class MasterUserSecret(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: MasterUserSecret, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "secret_arn" in value:
-        pairs.append((f"{key_prefix}SecretArn", str(value["secret_arn"])))
-    if "secret_status" in value:
-        pairs.append((f"{key_prefix}SecretStatus", str(value["secret_status"])))
-    if "kms_key_id" in value:
-        pairs.append((f"{key_prefix}KmsKeyId", str(value["kms_key_id"])))
-
-
 def deserialize_query(el: Element) -> MasterUserSecret:
     out: MasterUserSecret = {}  # type: ignore[typeddict-item]
     child_secret_arn = el.find("SecretArn")

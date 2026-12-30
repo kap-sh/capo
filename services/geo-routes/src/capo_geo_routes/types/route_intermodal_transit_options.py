@@ -54,35 +54,6 @@ def serialize_json(value: RouteIntermodalTransitOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RouteIntermodalTransitOptions:
-    out: RouteIntermodalTransitOptions = {}  # type: ignore[typeddict-item]
-    if data.get("AllowedModes") is not None:
-        import capo_geo_routes.types.route_transit_mode_list
-
-        out["allowed_modes"] = (
-            capo_geo_routes.types.route_transit_mode_list.deserialize_json(
-                data["AllowedModes"]
-            )
-        )
-    if data.get("EnabledFor") is not None:
-        import capo_geo_routes.types.route_intermodal_enabled_legs_list
-
-        out["enabled_for"] = (
-            capo_geo_routes.types.route_intermodal_enabled_legs_list.deserialize_json(
-                data["EnabledFor"]
-            )
-        )
-    if data.get("ExcludedModes") is not None:
-        import capo_geo_routes.types.route_transit_mode_list
-
-        out["excluded_modes"] = (
-            capo_geo_routes.types.route_transit_mode_list.deserialize_json(
-                data["ExcludedModes"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: RouteIntermodalTransitOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "allowed_modes" in value:

@@ -16,19 +16,6 @@ class AssociateLinkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateLinkResponse) -> dict:
-    out: dict = {}
-    if "link_association" in value:
-        import capo_networkmanager.types.link_association
-
-        out["LinkAssociation"] = (
-            capo_networkmanager.types.link_association.serialize_json(
-                value["link_association"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateLinkResponse:
     out: AssociateLinkResponse = {}  # type: ignore[typeddict-item]
     if data.get("LinkAssociation") is not None:

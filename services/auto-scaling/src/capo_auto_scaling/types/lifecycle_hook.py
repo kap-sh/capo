@@ -55,43 +55,6 @@ class LifecycleHook(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: LifecycleHook, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "lifecycle_hook_name" in value:
-        pairs.append(
-            (f"{key_prefix}LifecycleHookName", str(value["lifecycle_hook_name"]))
-        )
-    if "auto_scaling_group_name" in value:
-        pairs.append(
-            (f"{key_prefix}AutoScalingGroupName", str(value["auto_scaling_group_name"]))
-        )
-    if "lifecycle_transition" in value:
-        pairs.append(
-            (f"{key_prefix}LifecycleTransition", str(value["lifecycle_transition"]))
-        )
-    if "notification_target_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}NotificationTargetARN",
-                str(value["notification_target_arn"]),
-            )
-        )
-    if "role_arn" in value:
-        pairs.append((f"{key_prefix}RoleARN", str(value["role_arn"])))
-    if "notification_metadata" in value:
-        pairs.append(
-            (f"{key_prefix}NotificationMetadata", str(value["notification_metadata"]))
-        )
-    if "heartbeat_timeout" in value:
-        pairs.append((f"{key_prefix}HeartbeatTimeout", str(value["heartbeat_timeout"])))
-    if "global_timeout" in value:
-        pairs.append((f"{key_prefix}GlobalTimeout", str(value["global_timeout"])))
-    if "default_result" in value:
-        pairs.append((f"{key_prefix}DefaultResult", str(value["default_result"])))
-
-
 def deserialize_query(el: Element) -> LifecycleHook:
     out: LifecycleHook = {}  # type: ignore[typeddict-item]
     child_lifecycle_hook_name = el.find("LifecycleHookName")

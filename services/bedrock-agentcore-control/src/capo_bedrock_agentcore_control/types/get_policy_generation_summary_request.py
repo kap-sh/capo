@@ -19,16 +19,3 @@ class GetPolicyGenerationSummaryRequest(TypedDict, closed=True):
 def serialize_json(value: GetPolicyGenerationSummaryRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetPolicyGenerationSummaryRequest:
-    out: GetPolicyGenerationSummaryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyGenerationId") is not None:
-        out["policy_generation_id"] = data["policyGenerationId"]
-    else:
-        out["policy_generation_id"] = ""
-    if data.get("policyEngineId") is not None:
-        out["policy_engine_id"] = data["policyEngineId"]
-    else:
-        out["policy_engine_id"] = ""
-    return out

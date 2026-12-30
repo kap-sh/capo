@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_context.errors import DeserializationError, SerializationError
+from capo_context.errors import SerializationError
 from capo_context.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -130,73 +130,3 @@ def serialize_cbor(value: SearchFilter) -> dict:
         }
     else:
         raise SerializationError("SearchFilter: no variant present")
-
-
-def deserialize_cbor(data: dict) -> SearchFilter:
-    if data.get("equalTo") is not None:
-        import capo_context.types.filter_attribute
-
-        return {
-            "equalTo": capo_context.types.filter_attribute.deserialize_cbor(
-                data["equalTo"]
-            )
-        }
-    elif data.get("notEqualTo") is not None:
-        import capo_context.types.filter_attribute
-
-        return {
-            "notEqualTo": capo_context.types.filter_attribute.deserialize_cbor(
-                data["notEqualTo"]
-            )
-        }
-    elif data.get("greaterThan") is not None:
-        import capo_context.types.filter_attribute
-
-        return {
-            "greaterThan": capo_context.types.filter_attribute.deserialize_cbor(
-                data["greaterThan"]
-            )
-        }
-    elif data.get("greaterThanOrEqualTo") is not None:
-        import capo_context.types.filter_attribute
-
-        return {
-            "greaterThanOrEqualTo": capo_context.types.filter_attribute.deserialize_cbor(
-                data["greaterThanOrEqualTo"]
-            )
-        }
-    elif data.get("lessThan") is not None:
-        import capo_context.types.filter_attribute
-
-        return {
-            "lessThan": capo_context.types.filter_attribute.deserialize_cbor(
-                data["lessThan"]
-            )
-        }
-    elif data.get("lessThanOrEqualTo") is not None:
-        import capo_context.types.filter_attribute
-
-        return {
-            "lessThanOrEqualTo": capo_context.types.filter_attribute.deserialize_cbor(
-                data["lessThanOrEqualTo"]
-            )
-        }
-    elif data.get("in") is not None:
-        import capo_context.types.filter_attribute
-
-        return {"in": capo_context.types.filter_attribute.deserialize_cbor(data["in"])}
-    elif data.get("andAll") is not None:
-        import capo_context.types.search_filter_list
-
-        return {
-            "andAll": capo_context.types.search_filter_list.deserialize_cbor(
-                data["andAll"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("SearchFilter: no recognized variant key")

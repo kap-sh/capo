@@ -32,40 +32,6 @@ class ManagedMicrovmImageVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedMicrovmImageVersion) -> dict:
-    out: dict = {}
-    out["imageArn"] = value["image_arn"]
-    out["imageVersion"] = value["image_version"]
-    if "status" in value:
-        import capo_lambda_microvms.types.managed_microvm_image_version_status
-
-        out["status"] = (
-            capo_lambda_microvms.types.managed_microvm_image_version_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "supported_cpu_configurations" in value:
-        import capo_lambda_microvms.types.cpu_configuration_list
-
-        out["supportedCpuConfigurations"] = (
-            capo_lambda_microvms.types.cpu_configuration_list.serialize_json(
-                value["supported_cpu_configurations"]
-            )
-        )
-    import capo_lambda_microvms.types._prelude.timestamp
-
-    out["createdAt"] = capo_lambda_microvms.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_lambda_microvms.types._prelude.timestamp
-
-        out["updatedAt"] = capo_lambda_microvms.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedMicrovmImageVersion:
     out: ManagedMicrovmImageVersion = {}  # type: ignore[typeddict-item]
     if data.get("imageArn") is not None:

@@ -19,21 +19,6 @@ class ListThingGroupsForThingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListThingGroupsForThingResponse) -> dict:
-    out: dict = {}
-    if "thing_groups" in value:
-        import capo_iot.types.thing_group_name_and_arn_list
-
-        out["thingGroups"] = (
-            capo_iot.types.thing_group_name_and_arn_list.serialize_json(
-                value["thing_groups"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListThingGroupsForThingResponse:
     out: ListThingGroupsForThingResponse = {}  # type: ignore[typeddict-item]
     if data.get("thingGroups") is not None:

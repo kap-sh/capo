@@ -26,31 +26,6 @@ class GetDataSourceIntrospectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataSourceIntrospectionResponse) -> dict:
-    out: dict = {}
-    if "introspection_id" in value:
-        out["introspectionId"] = value["introspection_id"]
-    if "introspection_status" in value:
-        import capo_appsync.types.data_source_introspection_status
-
-        out["introspectionStatus"] = (
-            capo_appsync.types.data_source_introspection_status.serialize_json(
-                value["introspection_status"]
-            )
-        )
-    if "introspection_status_detail" in value:
-        out["introspectionStatusDetail"] = value["introspection_status_detail"]
-    if "introspection_result" in value:
-        import capo_appsync.types.data_source_introspection_result
-
-        out["introspectionResult"] = (
-            capo_appsync.types.data_source_introspection_result.serialize_json(
-                value["introspection_result"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataSourceIntrospectionResponse:
     out: GetDataSourceIntrospectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("introspectionId") is not None:

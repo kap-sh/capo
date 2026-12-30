@@ -17,19 +17,6 @@ class TextWithHighlights(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TextWithHighlights) -> dict:
-    out: dict = {}
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "highlights" in value:
-        import capo_kendra.types.highlight_list
-
-        out["Highlights"] = capo_kendra.types.highlight_list.serialize_aws_json_1_1(
-            value["highlights"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TextWithHighlights:
     out: TextWithHighlights = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:

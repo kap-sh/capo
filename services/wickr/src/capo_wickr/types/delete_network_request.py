@@ -22,15 +22,6 @@ def serialize_json(value: DeleteNetworkRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeleteNetworkRequest:
-    out: DeleteNetworkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    else:
-        out["network_id"] = ""
-    return out
-
-
 def redact_sensitive(value: DeleteNetworkRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:

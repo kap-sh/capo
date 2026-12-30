@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.boolean_optional
     import capo_redshift.types.string
@@ -44,22 +42,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}ConsumerArn", str(value["consumer_arn"])))
     if "consumer_region" in value:
         pairs.append((f"{key_prefix}ConsumerRegion", str(value["consumer_region"])))
-
-
-def deserialize_query(el: Element) -> DisassociateDataShareConsumerMessage:
-    out: DisassociateDataShareConsumerMessage = {}  # type: ignore[typeddict-item]
-    child_data_share_arn = el.find("DataShareArn")
-    if child_data_share_arn is not None:
-        out["data_share_arn"] = str(child_data_share_arn.text or "")
-    child_disassociate_entire_account = el.find("DisassociateEntireAccount")
-    if child_disassociate_entire_account is not None:
-        out["disassociate_entire_account"] = (
-            child_disassociate_entire_account.text or ""
-        ).lower() == "true"
-    child_consumer_arn = el.find("ConsumerArn")
-    if child_consumer_arn is not None:
-        out["consumer_arn"] = str(child_consumer_arn.text or "")
-    child_consumer_region = el.find("ConsumerRegion")
-    if child_consumer_region is not None:
-        out["consumer_region"] = str(child_consumer_region.text or "")
-    return out

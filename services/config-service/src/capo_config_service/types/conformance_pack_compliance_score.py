@@ -24,23 +24,6 @@ class ConformancePackComplianceScore(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConformancePackComplianceScore) -> dict:
-    out: dict = {}
-    if "score" in value:
-        out["Score"] = value["score"]
-    if "conformance_pack_name" in value:
-        out["ConformancePackName"] = value["conformance_pack_name"]
-    if "last_updated_time" in value:
-        import capo_config_service.types.last_updated_time
-
-        out["LastUpdatedTime"] = (
-            capo_config_service.types.last_updated_time.serialize_aws_json_1_1(
-                value["last_updated_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConformancePackComplianceScore:
     out: ConformancePackComplianceScore = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:

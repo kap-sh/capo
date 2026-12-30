@@ -19,21 +19,6 @@ class CreateWhatsAppFlowOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWhatsAppFlowOutput) -> dict:
-    out: dict = {}
-    if "flow_id" in value:
-        out["flowId"] = value["flow_id"]
-    if "validation_errors" in value:
-        import capo_socialmessaging.types.validation_error_list
-
-        out["validationErrors"] = (
-            capo_socialmessaging.types.validation_error_list.serialize_json(
-                value["validation_errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateWhatsAppFlowOutput:
     out: CreateWhatsAppFlowOutput = {}  # type: ignore[typeddict-item]
     if data.get("flowId") is not None:

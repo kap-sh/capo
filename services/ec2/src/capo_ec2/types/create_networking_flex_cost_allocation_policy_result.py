@@ -28,30 +28,6 @@ class CreateNetworkingFlexCostAllocationPolicyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateNetworkingFlexCostAllocationPolicyResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "fca_policy_id" in value:
-        pairs.append((f"{key_prefix}FcaPolicyId", str(value["fca_policy_id"])))
-    if "fca_policy_arn" in value:
-        pairs.append((f"{key_prefix}FcaPolicyArn", str(value["fca_policy_arn"])))
-    if "created_at" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["created_at"], pairs, f"{key_prefix}CreatedAt"
-        )
-    if "expected_effective_at" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["expected_effective_at"], pairs, f"{key_prefix}ExpectedEffectiveAt"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> CreateNetworkingFlexCostAllocationPolicyResult:

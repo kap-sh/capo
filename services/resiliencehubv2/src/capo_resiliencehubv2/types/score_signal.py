@@ -26,38 +26,6 @@ class ScoreSignal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScoreSignal) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.score_signal_name
-
-    out["name"] = capo_resiliencehubv2.types.score_signal_name.serialize_json(
-        value["name"]
-    )
-    out["weight"] = value["weight"]
-    import capo_resiliencehubv2.types.score_signal_status
-
-    out["status"] = capo_resiliencehubv2.types.score_signal_status.serialize_json(
-        value["status"]
-    )
-    if "sub_score" in value:
-        out["subScore"] = (
-            "NaN"
-            if value["sub_score"] != value["sub_score"]
-            else "Infinity"
-            if value["sub_score"] == float("inf")
-            else "-Infinity"
-            if value["sub_score"] == float("-inf")
-            else value["sub_score"]
-        )
-    if "details" in value:
-        import capo_resiliencehubv2.types.score_signal_details
-
-        out["details"] = capo_resiliencehubv2.types.score_signal_details.serialize_json(
-            value["details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScoreSignal:
     out: ScoreSignal = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

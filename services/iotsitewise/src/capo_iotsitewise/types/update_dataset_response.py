@@ -20,21 +20,6 @@ class UpdateDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDatasetResponse) -> dict:
-    out: dict = {}
-    if "dataset_id" in value:
-        out["datasetId"] = value["dataset_id"]
-    if "dataset_arn" in value:
-        out["datasetArn"] = value["dataset_arn"]
-    if "dataset_status" in value:
-        import capo_iotsitewise.types.dataset_status
-
-        out["datasetStatus"] = capo_iotsitewise.types.dataset_status.serialize_json(
-            value["dataset_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDatasetResponse:
     out: UpdateDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:

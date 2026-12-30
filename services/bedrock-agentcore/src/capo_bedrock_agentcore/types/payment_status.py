@@ -7,9 +7,5 @@ PaymentStatus: TypeAlias = Literal["PROOF_GENERATED",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PaymentStatus:
     return cast(PaymentStatus, data)

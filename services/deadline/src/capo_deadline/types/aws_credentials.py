@@ -23,19 +23,6 @@ class AwsCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCredentials) -> dict:
-    out: dict = {}
-    out["accessKeyId"] = value["access_key_id"]
-    out["secretAccessKey"] = value["secret_access_key"]
-    out["sessionToken"] = value["session_token"]
-    import capo_deadline._protocol.serialize
-
-    out["expiration"] = capo_deadline._protocol.serialize.fmt_date_time(
-        value["expiration"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AwsCredentials:
     out: AwsCredentials = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:

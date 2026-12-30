@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.neptunedata#Mode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Mode: TypeAlias = Literal[
     "RESUME",
@@ -12,7 +12,3 @@ Mode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Mode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Mode:
-    return cast(Mode, data)

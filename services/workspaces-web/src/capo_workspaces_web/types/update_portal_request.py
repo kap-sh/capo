@@ -50,25 +50,6 @@ def serialize_json(value: UpdatePortalRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatePortalRequest:
-    out: UpdatePortalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("portalArn") is not None:
-        out["portal_arn"] = data["portalArn"]
-    else:
-        out["portal_arn"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("authenticationType") is not None:
-        out["authentication_type"] = data["authenticationType"]
-    if data.get("instanceType") is not None:
-        out["instance_type"] = data["instanceType"]
-    if data.get("maxConcurrentSessions") is not None:
-        out["max_concurrent_sessions"] = data["maxConcurrentSessions"]
-    if data.get("portalCustomDomain") is not None:
-        out["portal_custom_domain"] = data["portalCustomDomain"]
-    return out
-
-
 def redact_sensitive(value: UpdatePortalRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:

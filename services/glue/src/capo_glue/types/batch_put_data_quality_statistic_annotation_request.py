@@ -33,22 +33,3 @@ def serialize_aws_json_1_1(
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> BatchPutDataQualityStatisticAnnotationRequest:
-    out: BatchPutDataQualityStatisticAnnotationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InclusionAnnotations") is not None:
-        import capo_glue.types.inclusion_annotation_list
-
-        out["inclusion_annotations"] = (
-            capo_glue.types.inclusion_annotation_list.deserialize_aws_json_1_1(
-                data["InclusionAnnotations"]
-            )
-        )
-    else:
-        out["inclusion_annotations"] = []
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

@@ -19,25 +19,6 @@ class Conflict(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Conflict) -> dict:
-    out: dict = {}
-    if "conflict_metadata" in value:
-        import capo_codecommit.types.conflict_metadata
-
-        out["conflictMetadata"] = (
-            capo_codecommit.types.conflict_metadata.serialize_aws_json_1_1(
-                value["conflict_metadata"]
-            )
-        )
-    if "merge_hunks" in value:
-        import capo_codecommit.types.merge_hunks
-
-        out["mergeHunks"] = capo_codecommit.types.merge_hunks.serialize_aws_json_1_1(
-            value["merge_hunks"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Conflict:
     out: Conflict = {}  # type: ignore[typeddict-item]
     if data.get("conflictMetadata") is not None:

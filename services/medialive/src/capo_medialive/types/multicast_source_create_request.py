@@ -31,16 +31,3 @@ def serialize_json(value: MulticastSourceCreateRequest) -> dict:
     if "secondary_url" in value:
         out["secondaryUrl"] = value["secondary_url"]
     return out
-
-
-def deserialize_json(data: dict) -> MulticastSourceCreateRequest:
-    out: MulticastSourceCreateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceIp") is not None:
-        out["source_ip"] = data["sourceIp"]
-    if data.get("url") is not None:
-        out["url"] = data["url"]
-    if data.get("secondarySourceIp") is not None:
-        out["secondary_source_ip"] = data["secondarySourceIp"]
-    if data.get("secondaryUrl") is not None:
-        out["secondary_url"] = data["secondaryUrl"]
-    return out

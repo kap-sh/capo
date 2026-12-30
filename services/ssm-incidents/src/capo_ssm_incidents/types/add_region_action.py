@@ -23,14 +23,3 @@ def serialize_json(value: AddRegionAction) -> dict:
     if "sse_kms_key_id" in value:
         out["sseKmsKeyId"] = value["sse_kms_key_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AddRegionAction:
-    out: AddRegionAction = {}  # type: ignore[typeddict-item]
-    if data.get("regionName") is not None:
-        out["region_name"] = data["regionName"]
-    else:
-        out["region_name"] = ""
-    if data.get("sseKmsKeyId") is not None:
-        out["sse_kms_key_id"] = data["sseKmsKeyId"]
-    return out

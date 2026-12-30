@@ -28,28 +28,6 @@ class UpdateSupplyChainPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSupplyChainPolicyResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_continuum.types.supply_chain_policy
-
-    out["policy"] = capo_continuum.types.supply_chain_policy.serialize_json(
-        value["policy"]
-    )
-    import capo_continuum._protocol.serialize
-
-    out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_continuum._protocol.serialize
-
-    out["updatedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSupplyChainPolicyResponse:
     out: UpdateSupplyChainPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

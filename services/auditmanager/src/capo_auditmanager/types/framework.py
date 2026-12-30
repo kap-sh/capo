@@ -60,57 +60,6 @@ class Framework(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Framework) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        import capo_auditmanager.types.framework_type
-
-        out["type"] = capo_auditmanager.types.framework_type.serialize_json(
-            value["type"]
-        )
-    if "compliance_type" in value:
-        out["complianceType"] = value["compliance_type"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "logo" in value:
-        out["logo"] = value["logo"]
-    if "control_sources" in value:
-        out["controlSources"] = value["control_sources"]
-    if "control_sets" in value:
-        import capo_auditmanager.types.control_sets
-
-        out["controlSets"] = capo_auditmanager.types.control_sets.serialize_json(
-            value["control_sets"]
-        )
-    if "created_at" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["createdAt"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["lastUpdatedAt"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "last_updated_by" in value:
-        out["lastUpdatedBy"] = value["last_updated_by"]
-    if "tags" in value:
-        import capo_auditmanager.types.tag_map
-
-        out["tags"] = capo_auditmanager.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Framework:
     out: Framework = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

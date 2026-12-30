@@ -29,29 +29,6 @@ class CreateFunctionUrlConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFunctionUrlConfigResponse) -> dict:
-    out: dict = {}
-    out["FunctionUrl"] = value["function_url"]
-    out["FunctionArn"] = value["function_arn"]
-    import capo_lambda.types.function_url_auth_type
-
-    out["AuthType"] = capo_lambda.types.function_url_auth_type.serialize_json(
-        value["auth_type"]
-    )
-    if "cors" in value:
-        import capo_lambda.types.cors
-
-        out["Cors"] = capo_lambda.types.cors.serialize_json(value["cors"])
-    out["CreationTime"] = value["creation_time"]
-    if "invoke_mode" in value:
-        import capo_lambda.types.invoke_mode
-
-        out["InvokeMode"] = capo_lambda.types.invoke_mode.serialize_json(
-            value["invoke_mode"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateFunctionUrlConfigResponse:
     out: CreateFunctionUrlConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("FunctionUrl") is not None:

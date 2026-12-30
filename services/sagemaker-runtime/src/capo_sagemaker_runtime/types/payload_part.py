@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sagemaker_runtime._protocol.eventstream import HeaderValue, Message
+from capo_sagemaker_runtime._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_sagemaker_runtime.types.part_blob
@@ -16,25 +16,9 @@ class PayloadPart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PayloadPart) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PayloadPart:
     out: PayloadPart = {}  # type: ignore[typeddict-item]
     return out
-
-
-def serialize_event_json(value: PayloadPart) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "PayloadPart",
-        ":content-type": "application/octet-stream",
-    }
-    payload = b""
-    payload = value["bytes"]
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> PayloadPart:

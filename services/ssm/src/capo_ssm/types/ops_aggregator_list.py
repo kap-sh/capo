@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: OpsAggregatorList) -> list:
     for item in value:
         out.append(capo_ssm.types.ops_aggregator.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> OpsAggregatorList:
-    import capo_ssm.types.ops_aggregator
-
-    out: OpsAggregatorList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_ssm.types.ops_aggregator.deserialize_aws_json_1_1(item))
-    return out

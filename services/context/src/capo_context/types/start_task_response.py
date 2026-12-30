@@ -56,61 +56,6 @@ class StartTaskResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartTaskResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["agentContextId"] = value["agent_context_id"]
-    import capo_context.types.task_type
-
-    out["type"] = capo_context.types.task_type.serialize_cbor(value["type"])
-    import capo_context.types.task_status
-
-    out["status"] = capo_context.types.task_status.serialize_cbor(value["status"])
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_context.types._prelude.timestamp
-
-    out["createdAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_context.types._prelude.timestamp
-
-    out["updatedAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    if "status_reason_code" in value:
-        import capo_context.types.task_status_reason_code
-
-        out["statusReasonCode"] = (
-            capo_context.types.task_status_reason_code.serialize_cbor(
-                value["status_reason_code"]
-            )
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "statistics" in value:
-        import capo_context.types.task_statistics
-
-        out["statistics"] = capo_context.types.task_statistics.serialize_cbor(
-            value["statistics"]
-        )
-    import capo_context.types.task_input_configuration_summary
-
-    out["inputConfiguration"] = (
-        capo_context.types.task_input_configuration_summary.serialize_cbor(
-            value["input_configuration"]
-        )
-    )
-    if "outputs" in value:
-        import capo_context.types.task_output_list
-
-        out["outputs"] = capo_context.types.task_output_list.serialize_cbor(
-            value["outputs"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartTaskResponse:
     out: StartTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

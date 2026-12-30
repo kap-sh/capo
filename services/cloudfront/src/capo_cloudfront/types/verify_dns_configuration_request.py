@@ -25,16 +25,3 @@ def serialize_xml(
     if "domain" in value:
         SubElement(el, "Domain").text = str(value["domain"])
     SubElement(el, "Identifier").text = str(value["identifier"])
-
-
-def deserialize_xml(el: Element) -> VerifyDnsConfigurationRequest:
-    out: VerifyDnsConfigurationRequest = {}  # type: ignore[typeddict-item]
-    child_domain = el.find("Domain")
-    if child_domain is not None:
-        out["domain"] = str(child_domain.text or "")
-    child_identifier = el.find("Identifier")
-    if child_identifier is not None:
-        out["identifier"] = str(child_identifier.text or "")
-    else:
-        out["identifier"] = ""
-    return out

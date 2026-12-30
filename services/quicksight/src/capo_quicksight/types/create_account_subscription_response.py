@@ -20,19 +20,6 @@ class CreateAccountSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccountSubscriptionResponse) -> dict:
-    out: dict = {}
-    if "signup_response" in value:
-        import capo_quicksight.types.signup_response
-
-        out["SignupResponse"] = capo_quicksight.types.signup_response.serialize_json(
-            value["signup_response"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAccountSubscriptionResponse:
     out: CreateAccountSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("SignupResponse") is not None:

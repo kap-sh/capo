@@ -22,17 +22,6 @@ class CfnStackDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CfnStackDetail) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CfnStackDetail:
     out: CfnStackDetail = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

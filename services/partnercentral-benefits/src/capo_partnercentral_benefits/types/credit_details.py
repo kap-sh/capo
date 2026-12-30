@@ -21,32 +21,6 @@ class CreditDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreditDetails) -> dict:
-    out: dict = {}
-    import capo_partnercentral_benefits.types.monetary_value
-
-    out["AllocatedAmount"] = (
-        capo_partnercentral_benefits.types.monetary_value.serialize_aws_json_1_0(
-            value["allocated_amount"]
-        )
-    )
-    import capo_partnercentral_benefits.types.monetary_value
-
-    out["IssuedAmount"] = (
-        capo_partnercentral_benefits.types.monetary_value.serialize_aws_json_1_0(
-            value["issued_amount"]
-        )
-    )
-    import capo_partnercentral_benefits.types.credit_codes
-
-    out["Codes"] = (
-        capo_partnercentral_benefits.types.credit_codes.serialize_aws_json_1_0(
-            value["codes"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreditDetails:
     out: CreditDetails = {}  # type: ignore[typeddict-item]
     if data.get("AllocatedAmount") is not None:

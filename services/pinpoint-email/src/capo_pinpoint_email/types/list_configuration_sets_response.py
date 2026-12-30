@@ -19,21 +19,6 @@ class ListConfigurationSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConfigurationSetsResponse) -> dict:
-    out: dict = {}
-    if "configuration_sets" in value:
-        import capo_pinpoint_email.types.configuration_set_name_list
-
-        out["ConfigurationSets"] = (
-            capo_pinpoint_email.types.configuration_set_name_list.serialize_json(
-                value["configuration_sets"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListConfigurationSetsResponse:
     out: ListConfigurationSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSets") is not None:

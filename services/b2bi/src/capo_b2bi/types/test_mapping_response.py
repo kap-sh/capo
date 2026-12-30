@@ -9,12 +9,6 @@ class TestMappingResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TestMappingResponse) -> dict:
-    out: dict = {}
-    out["mappedFileContent"] = value["mapped_file_content"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TestMappingResponse:
     out: TestMappingResponse = {}  # type: ignore[typeddict-item]
     if data.get("mappedFileContent") is not None:

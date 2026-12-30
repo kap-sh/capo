@@ -22,16 +22,3 @@ def serialize_json(value: ChatMessage) -> dict:
     out["ContentType"] = value["content_type"]
     out["Content"] = value["content"]
     return out
-
-
-def deserialize_json(data: dict) -> ChatMessage:
-    out: ChatMessage = {}  # type: ignore[typeddict-item]
-    if data.get("ContentType") is not None:
-        out["content_type"] = data["ContentType"]
-    else:
-        out["content_type"] = ""
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    else:
-        out["content"] = ""
-    return out

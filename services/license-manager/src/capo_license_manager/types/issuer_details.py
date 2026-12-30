@@ -18,17 +18,6 @@ class IssuerDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IssuerDetails) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "sign_key" in value:
-        out["SignKey"] = value["sign_key"]
-    if "key_fingerprint" in value:
-        out["KeyFingerprint"] = value["key_fingerprint"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IssuerDetails:
     out: IssuerDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

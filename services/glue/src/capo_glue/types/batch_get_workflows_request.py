@@ -25,18 +25,3 @@ def serialize_aws_json_1_1(value: BatchGetWorkflowsRequest) -> dict:
     if "include_graph" in value:
         out["IncludeGraph"] = value["include_graph"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchGetWorkflowsRequest:
-    out: BatchGetWorkflowsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Names") is not None:
-        import capo_glue.types.workflow_names
-
-        out["names"] = capo_glue.types.workflow_names.deserialize_aws_json_1_1(
-            data["Names"]
-        )
-    else:
-        out["names"] = []
-    if data.get("IncludeGraph") is not None:
-        out["include_graph"] = data["IncludeGraph"]
-    return out

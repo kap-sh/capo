@@ -14,18 +14,6 @@ class AwsServiceCapability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsServiceCapability) -> dict:
-    out: dict = {}
-    import capo_cloudextensions.types.map_service_to_operation_list
-
-    out["services"] = (
-        capo_cloudextensions.types.map_service_to_operation_list.serialize_json(
-            value["services"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AwsServiceCapability:
     out: AwsServiceCapability = {}  # type: ignore[typeddict-item]
     if data.get("services") is not None:

@@ -9,9 +9,5 @@ AutomatedReasoningPolicyAnnotationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyAnnotationStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AutomatedReasoningPolicyAnnotationStatus:
     return cast(AutomatedReasoningPolicyAnnotationStatus, data)

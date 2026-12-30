@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: TagDeliveryStreamInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TagDeliveryStreamInput:
-    out: TagDeliveryStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("DeliveryStreamName") is not None:
-        out["delivery_stream_name"] = data["DeliveryStreamName"]
-    else:
-        out["delivery_stream_name"] = ""
-    if data.get("Tags") is not None:
-        import capo_firehose.types.tag_delivery_stream_input_tag_list
-
-        out["tags"] = (
-            capo_firehose.types.tag_delivery_stream_input_tag_list.deserialize_aws_json_1_1(
-                data["Tags"]
-            )
-        )
-    else:
-        out["tags"] = []
-    return out

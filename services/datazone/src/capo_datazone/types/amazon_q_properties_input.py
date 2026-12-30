@@ -21,16 +21,3 @@ def serialize_json(value: AmazonQPropertiesInput) -> dict:
     if "auth_mode" in value:
         out["authMode"] = value["auth_mode"]
     return out
-
-
-def deserialize_json(data: dict) -> AmazonQPropertiesInput:
-    out: AmazonQPropertiesInput = {}  # type: ignore[typeddict-item]
-    if data.get("isEnabled") is not None:
-        out["is_enabled"] = data["isEnabled"]
-    else:
-        out["is_enabled"] = False
-    if data.get("profileArn") is not None:
-        out["profile_arn"] = data["profileArn"]
-    if data.get("authMode") is not None:
-        out["auth_mode"] = data["authMode"]
-    return out

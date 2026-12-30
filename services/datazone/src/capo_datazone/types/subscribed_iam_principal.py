@@ -14,13 +14,6 @@ class SubscribedIamPrincipal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscribedIamPrincipal) -> dict:
-    out: dict = {}
-    if "principal_arn" in value:
-        out["principalArn"] = value["principal_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> SubscribedIamPrincipal:
     out: SubscribedIamPrincipal = {}  # type: ignore[typeddict-item]
     if data.get("principalArn") is not None:

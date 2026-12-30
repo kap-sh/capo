@@ -14,17 +14,6 @@ class GetDiskSnapshotResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDiskSnapshotResult) -> dict:
-    out: dict = {}
-    if "disk_snapshot" in value:
-        import capo_lightsail.types.disk_snapshot
-
-        out["diskSnapshot"] = capo_lightsail.types.disk_snapshot.serialize_aws_json_1_1(
-            value["disk_snapshot"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDiskSnapshotResult:
     out: GetDiskSnapshotResult = {}  # type: ignore[typeddict-item]
     if data.get("diskSnapshot") is not None:

@@ -34,24 +34,3 @@ def serialize_json(value: PutPolicyAssignmentRequest) -> dict:
     if "revision" in value:
         out["Revision"] = value["revision"]
     return out
-
-
-def deserialize_json(data: dict) -> PutPolicyAssignmentRequest:
-    out: PutPolicyAssignmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("PolicyArn") is not None:
-        out["policy_arn"] = data["PolicyArn"]
-    else:
-        out["policy_arn"] = ""
-    if data.get("PrincipalArn") is not None:
-        out["principal_arn"] = data["PrincipalArn"]
-    else:
-        out["principal_arn"] = ""
-    if data.get("ExistingPolicyArn") is not None:
-        out["existing_policy_arn"] = data["ExistingPolicyArn"]
-    if data.get("Revision") is not None:
-        out["revision"] = data["Revision"]
-    return out

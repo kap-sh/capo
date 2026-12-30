@@ -21,25 +21,6 @@ class BatchGetQueryExecutionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetQueryExecutionOutput) -> dict:
-    out: dict = {}
-    if "query_executions" in value:
-        import capo_athena.types.query_execution_list
-
-        out["QueryExecutions"] = capo_athena.types.query_execution_list.serialize_json(
-            value["query_executions"]
-        )
-    if "unprocessed_query_execution_ids" in value:
-        import capo_athena.types.unprocessed_query_execution_id_list
-
-        out["UnprocessedQueryExecutionIds"] = (
-            capo_athena.types.unprocessed_query_execution_id_list.serialize_json(
-                value["unprocessed_query_execution_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetQueryExecutionOutput:
     out: BatchGetQueryExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("QueryExecutions") is not None:

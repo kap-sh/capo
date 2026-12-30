@@ -14,13 +14,6 @@ class RelatedFindingGroupDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedFindingGroupDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RelatedFindingGroupDetail:
     out: RelatedFindingGroupDetail = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -29,21 +29,6 @@ class DescribeGatewayCapabilityConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeGatewayCapabilityConfigurationResponse) -> dict:
-    out: dict = {}
-    out["gatewayId"] = value["gateway_id"]
-    out["capabilityNamespace"] = value["capability_namespace"]
-    out["capabilityConfiguration"] = value["capability_configuration"]
-    import capo_iotsitewise.types.capability_sync_status
-
-    out["capabilitySyncStatus"] = (
-        capo_iotsitewise.types.capability_sync_status.serialize_json(
-            value["capability_sync_status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeGatewayCapabilityConfigurationResponse:
     out: DescribeGatewayCapabilityConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:

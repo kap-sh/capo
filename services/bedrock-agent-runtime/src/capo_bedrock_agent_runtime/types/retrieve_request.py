@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent_runtime.types.guardrail_configuration
     import capo_bedrock_agent_runtime.types.knowledge_base_identifier
@@ -72,51 +70,6 @@ def serialize_json(value: RetrieveRequest) -> dict:
         out["userContext"] = (
             capo_bedrock_agent_runtime.types.user_context.serialize_json(
                 value["user_context"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> RetrieveRequest:
-    out: RetrieveRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("retrievalQuery") is not None:
-        import capo_bedrock_agent_runtime.types.knowledge_base_query
-
-        out["retrieval_query"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_query.deserialize_json(
-                data["retrievalQuery"]
-            )
-        )
-    else:
-        raise DeserializationError("RetrieveRequest.retrieval_query required")
-    if data.get("retrievalConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration
-
-        out["retrieval_configuration"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration.deserialize_json(
-                data["retrievalConfiguration"]
-            )
-        )
-    if data.get("guardrailConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.guardrail_configuration
-
-        out["guardrail_configuration"] = (
-            capo_bedrock_agent_runtime.types.guardrail_configuration.deserialize_json(
-                data["guardrailConfiguration"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("userContext") is not None:
-        import capo_bedrock_agent_runtime.types.user_context
-
-        out["user_context"] = (
-            capo_bedrock_agent_runtime.types.user_context.deserialize_json(
-                data["userContext"]
             )
         )
     return out

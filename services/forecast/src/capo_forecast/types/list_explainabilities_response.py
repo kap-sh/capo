@@ -19,21 +19,6 @@ class ListExplainabilitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListExplainabilitiesResponse) -> dict:
-    out: dict = {}
-    if "explainabilities" in value:
-        import capo_forecast.types.explainabilities
-
-        out["Explainabilities"] = (
-            capo_forecast.types.explainabilities.serialize_aws_json_1_1(
-                value["explainabilities"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListExplainabilitiesResponse:
     out: ListExplainabilitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Explainabilities") is not None:

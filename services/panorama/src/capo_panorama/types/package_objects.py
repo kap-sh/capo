@@ -9,15 +9,6 @@ PackageObjects: TypeAlias = list["capo_panorama.types.package_object.PackageObje
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageObjects) -> list:
-    import capo_panorama.types.package_object
-
-    out: list = []
-    for item in value:
-        out.append(capo_panorama.types.package_object.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PackageObjects:
     import capo_panorama.types.package_object
 

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_swf.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_swf.types.arn
     import capo_swf.types.child_policy
@@ -86,53 +84,4 @@ def serialize_aws_json_1_0(value: StartWorkflowExecutionInput) -> dict:
         )
     if "lambda_role" in value:
         out["lambdaRole"] = value["lambda_role"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StartWorkflowExecutionInput:
-    out: StartWorkflowExecutionInput = {}  # type: ignore[typeddict-item]
-    if data.get("domain") is not None:
-        out["domain"] = data["domain"]
-    else:
-        out["domain"] = ""
-    if data.get("workflowId") is not None:
-        out["workflow_id"] = data["workflowId"]
-    else:
-        out["workflow_id"] = ""
-    if data.get("workflowType") is not None:
-        import capo_swf.types.workflow_type
-
-        out["workflow_type"] = capo_swf.types.workflow_type.deserialize_aws_json_1_0(
-            data["workflowType"]
-        )
-    else:
-        raise DeserializationError("StartWorkflowExecutionInput.workflow_type required")
-    if data.get("taskList") is not None:
-        import capo_swf.types.task_list
-
-        out["task_list"] = capo_swf.types.task_list.deserialize_aws_json_1_0(
-            data["taskList"]
-        )
-    if data.get("taskPriority") is not None:
-        out["task_priority"] = data["taskPriority"]
-    if data.get("input") is not None:
-        out["input"] = data["input"]
-    if data.get("executionStartToCloseTimeout") is not None:
-        out["execution_start_to_close_timeout"] = data["executionStartToCloseTimeout"]
-    if data.get("tagList") is not None:
-        import capo_swf.types.tag_list
-
-        out["tag_list"] = capo_swf.types.tag_list.deserialize_aws_json_1_0(
-            data["tagList"]
-        )
-    if data.get("taskStartToCloseTimeout") is not None:
-        out["task_start_to_close_timeout"] = data["taskStartToCloseTimeout"]
-    if data.get("childPolicy") is not None:
-        import capo_swf.types.child_policy
-
-        out["child_policy"] = capo_swf.types.child_policy.deserialize_aws_json_1_0(
-            data["childPolicy"]
-        )
-    if data.get("lambdaRole") is not None:
-        out["lambda_role"] = data["lambdaRole"]
     return out

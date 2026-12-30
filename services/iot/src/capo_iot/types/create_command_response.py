@@ -17,15 +17,6 @@ class CreateCommandResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCommandResponse) -> dict:
-    out: dict = {}
-    if "command_id" in value:
-        out["commandId"] = value["command_id"]
-    if "command_arn" in value:
-        out["commandArn"] = value["command_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCommandResponse:
     out: CreateCommandResponse = {}  # type: ignore[typeddict-item]
     if data.get("commandId") is not None:

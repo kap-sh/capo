@@ -16,19 +16,6 @@ class CreateDataRepositoryAssociationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDataRepositoryAssociationResponse) -> dict:
-    out: dict = {}
-    if "association" in value:
-        import capo_fsx.types.data_repository_association
-
-        out["Association"] = (
-            capo_fsx.types.data_repository_association.serialize_aws_json_1_1(
-                value["association"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateDataRepositoryAssociationResponse:
     out: CreateDataRepositoryAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Association") is not None:

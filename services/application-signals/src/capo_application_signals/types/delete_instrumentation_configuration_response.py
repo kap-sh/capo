@@ -14,18 +14,6 @@ class DeleteInstrumentationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteInstrumentationConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_application_signals.types.dynamic_instrumentation_deletion_status
-
-    out["DeletionStatus"] = (
-        capo_application_signals.types.dynamic_instrumentation_deletion_status.serialize_json(
-            value["deletion_status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteInstrumentationConfigurationResponse:
     out: DeleteInstrumentationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeletionStatus") is not None:

@@ -24,27 +24,6 @@ class GetEc2DeepInspectionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEc2DeepInspectionConfigurationResponse) -> dict:
-    out: dict = {}
-    if "package_paths" in value:
-        import capo_inspector2.types.path_list
-
-        out["packagePaths"] = capo_inspector2.types.path_list.serialize_json(
-            value["package_paths"]
-        )
-    if "org_package_paths" in value:
-        import capo_inspector2.types.path_list
-
-        out["orgPackagePaths"] = capo_inspector2.types.path_list.serialize_json(
-            value["org_package_paths"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetEc2DeepInspectionConfigurationResponse:
     out: GetEc2DeepInspectionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("packagePaths") is not None:

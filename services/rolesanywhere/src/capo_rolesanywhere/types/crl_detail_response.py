@@ -16,14 +16,6 @@ class CrlDetailResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrlDetailResponse) -> dict:
-    out: dict = {}
-    import capo_rolesanywhere.types.crl_detail
-
-    out["crl"] = capo_rolesanywhere.types.crl_detail.serialize_json(value["crl"])
-    return out
-
-
 def deserialize_json(data: dict) -> CrlDetailResponse:
     out: CrlDetailResponse = {}  # type: ignore[typeddict-item]
     if data.get("crl") is not None:

@@ -25,19 +25,6 @@ class DeleteSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSessionResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "bot_alias_id" in value:
-        out["botAliasId"] = value["bot_alias_id"]
-    if "locale_id" in value:
-        out["localeId"] = value["locale_id"]
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteSessionResponse:
     out: DeleteSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

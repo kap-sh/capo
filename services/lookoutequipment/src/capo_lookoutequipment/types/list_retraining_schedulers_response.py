@@ -19,21 +19,6 @@ class ListRetrainingSchedulersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRetrainingSchedulersResponse) -> dict:
-    out: dict = {}
-    if "retraining_scheduler_summaries" in value:
-        import capo_lookoutequipment.types.retraining_scheduler_summaries
-
-        out["RetrainingSchedulerSummaries"] = (
-            capo_lookoutequipment.types.retraining_scheduler_summaries.serialize_aws_json_1_0(
-                value["retraining_scheduler_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListRetrainingSchedulersResponse:
     out: ListRetrainingSchedulersResponse = {}  # type: ignore[typeddict-item]
     if data.get("RetrainingSchedulerSummaries") is not None:

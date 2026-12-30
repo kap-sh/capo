@@ -40,45 +40,6 @@ class Dataset(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Dataset) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "dataset_arn" in value:
-        out["datasetArn"] = value["dataset_arn"]
-    if "dataset_group_arn" in value:
-        out["datasetGroupArn"] = value["dataset_group_arn"]
-    if "dataset_type" in value:
-        out["datasetType"] = value["dataset_type"]
-    if "schema_arn" in value:
-        out["schemaArn"] = value["schema_arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "creation_date_time" in value:
-        import capo_personalize.types.date
-
-        out["creationDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_personalize.types.date
-
-        out["lastUpdatedDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["last_updated_date_time"]
-        )
-    if "latest_dataset_update" in value:
-        import capo_personalize.types.dataset_update_summary
-
-        out["latestDatasetUpdate"] = (
-            capo_personalize.types.dataset_update_summary.serialize_aws_json_1_1(
-                value["latest_dataset_update"]
-            )
-        )
-    if "tracking_id" in value:
-        out["trackingId"] = value["tracking_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Dataset:
     out: Dataset = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

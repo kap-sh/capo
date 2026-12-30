@@ -34,32 +34,3 @@ def serialize_json(value: StringListFilterExpression) -> dict:
         value["values"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> StringListFilterExpression:
-    out: StringListFilterExpression = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("operator") is not None:
-        import capo_deadline.types.comparison_operator
-
-        out["operator"] = capo_deadline.types.comparison_operator.deserialize_json(
-            data["operator"]
-        )
-    else:
-        import typing
-
-        out["operator"] = typing.cast(
-            "capo_deadline.types.comparison_operator.ComparisonOperator", ""
-        )
-    if data.get("values") is not None:
-        import capo_deadline.types.string_filter_list
-
-        out["values"] = capo_deadline.types.string_filter_list.deserialize_json(
-            data["values"]
-        )
-    else:
-        out["values"] = []
-    return out

@@ -22,29 +22,6 @@ class StartWorkflowRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartWorkflowRunResponse) -> dict:
-    out: dict = {}
-    if "run_id" in value:
-        out["RunId"] = value["run_id"]
-    if "status" in value:
-        import capo_mwaa_serverless.types.workflow_run_status
-
-        out["Status"] = (
-            capo_mwaa_serverless.types.workflow_run_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "started_at" in value:
-        import capo_mwaa_serverless.types.timestamp_value
-
-        out["StartedAt"] = (
-            capo_mwaa_serverless.types.timestamp_value.serialize_aws_json_1_0(
-                value["started_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartWorkflowRunResponse:
     out: StartWorkflowRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("RunId") is not None:

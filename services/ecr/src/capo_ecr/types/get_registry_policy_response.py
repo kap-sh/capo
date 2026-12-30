@@ -17,15 +17,6 @@ class GetRegistryPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRegistryPolicyResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "policy_text" in value:
-        out["policyText"] = value["policy_text"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRegistryPolicyResponse:
     out: GetRegistryPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

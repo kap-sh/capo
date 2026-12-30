@@ -25,49 +25,6 @@ class EstimateByTime(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EstimateByTime) -> dict:
-    out: dict = {}
-    if "usage_cost" in value:
-        out["usageCost"] = (
-            "NaN"
-            if value["usage_cost"] != value["usage_cost"]
-            else "Infinity"
-            if value["usage_cost"] == float("inf")
-            else "-Infinity"
-            if value["usage_cost"] == float("-inf")
-            else value["usage_cost"]
-        )
-    if "pricing_unit" in value:
-        import capo_lightsail.types.pricing_unit
-
-        out["pricingUnit"] = capo_lightsail.types.pricing_unit.serialize_aws_json_1_1(
-            value["pricing_unit"]
-        )
-    if "unit" in value:
-        out["unit"] = (
-            "NaN"
-            if value["unit"] != value["unit"]
-            else "Infinity"
-            if value["unit"] == float("inf")
-            else "-Infinity"
-            if value["unit"] == float("-inf")
-            else value["unit"]
-        )
-    if "currency" in value:
-        import capo_lightsail.types.currency
-
-        out["currency"] = capo_lightsail.types.currency.serialize_aws_json_1_1(
-            value["currency"]
-        )
-    if "time_period" in value:
-        import capo_lightsail.types.time_period
-
-        out["timePeriod"] = capo_lightsail.types.time_period.serialize_aws_json_1_1(
-            value["time_period"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EstimateByTime:
     out: EstimateByTime = {}  # type: ignore[typeddict-item]
     if data.get("usageCost") is not None:

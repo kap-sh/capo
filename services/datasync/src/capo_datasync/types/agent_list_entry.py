@@ -23,27 +23,6 @@ class AgentListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentListEntry) -> dict:
-    out: dict = {}
-    if "agent_arn" in value:
-        out["AgentArn"] = value["agent_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_datasync.types.agent_status
-
-        out["Status"] = capo_datasync.types.agent_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "platform" in value:
-        import capo_datasync.types.platform
-
-        out["Platform"] = capo_datasync.types.platform.serialize_aws_json_1_1(
-            value["platform"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgentListEntry:
     out: AgentListEntry = {}  # type: ignore[typeddict-item]
     if data.get("AgentArn") is not None:
@@ -66,23 +45,6 @@ def deserialize_aws_json_1_1(data: dict) -> AgentListEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentListEntry) -> dict:
-    out: dict = {}
-    if "agent_arn" in value:
-        out["AgentArn"] = value["agent_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_datasync.types.agent_status
-
-        out["Status"] = capo_datasync.types.agent_status.serialize_cbor(value["status"])
-    if "platform" in value:
-        import capo_datasync.types.platform
-
-        out["Platform"] = capo_datasync.types.platform.serialize_cbor(value["platform"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgentListEntry:
     out: AgentListEntry = {}  # type: ignore[typeddict-item]
     if data.get("AgentArn") is not None:

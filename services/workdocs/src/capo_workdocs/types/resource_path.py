@@ -16,19 +16,6 @@ class ResourcePath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcePath) -> dict:
-    out: dict = {}
-    if "components" in value:
-        import capo_workdocs.types.resource_path_component_list
-
-        out["Components"] = (
-            capo_workdocs.types.resource_path_component_list.serialize_json(
-                value["components"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourcePath:
     out: ResourcePath = {}  # type: ignore[typeddict-item]
     if data.get("Components") is not None:

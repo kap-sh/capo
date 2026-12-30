@@ -16,16 +16,3 @@ def serialize_json(value: Timespec) -> dict:
     out["seconds"] = value["seconds"]
     out["nanoseconds"] = value.get("nanoseconds", 0)
     return out
-
-
-def deserialize_json(data: dict) -> Timespec:
-    out: Timespec = {}  # type: ignore[typeddict-item]
-    if data.get("seconds") is not None:
-        out["seconds"] = data["seconds"]
-    else:
-        out["seconds"] = 0
-    if data.get("nanoseconds") is not None:
-        out["nanoseconds"] = data["nanoseconds"]
-    else:
-        out["nanoseconds"] = 0
-    return out

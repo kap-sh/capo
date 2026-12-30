@@ -44,36 +44,3 @@ def serialize_xml(value: CreateTrustStoreRequest, parent: Element, tag: str) -> 
         import capo_cloudfront.types.tags
 
         capo_cloudfront.types.tags.serialize_xml(value["tags"], el, "Tags")
-
-
-def deserialize_xml(el: Element) -> CreateTrustStoreRequest:
-    out: CreateTrustStoreRequest = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    else:
-        out["name"] = ""
-    child_ca_certificates_bundle_source = el.find("CaCertificatesBundleSource")
-    if child_ca_certificates_bundle_source is not None:
-        import capo_cloudfront.types.ca_certificates_bundle_source
-
-        out["ca_certificates_bundle_source"] = (
-            capo_cloudfront.types.ca_certificates_bundle_source.deserialize_xml(
-                child_ca_certificates_bundle_source
-            )
-        )
-    else:
-        out["ca_certificates_bundle_source"] = {"$unknown": {"name": ""}}
-    child_use_client_certificate_ocsp_endpoint = el.find(
-        "UseClientCertificateOCSPEndpoint"
-    )
-    if child_use_client_certificate_ocsp_endpoint is not None:
-        out["use_client_certificate_ocsp_endpoint"] = (
-            child_use_client_certificate_ocsp_endpoint.text or ""
-        ).lower() == "true"
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_cloudfront.types.tags
-
-        out["tags"] = capo_cloudfront.types.tags.deserialize_xml(child_tags)
-    return out

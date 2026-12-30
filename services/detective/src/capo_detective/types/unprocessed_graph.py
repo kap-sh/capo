@@ -17,15 +17,6 @@ class UnprocessedGraph(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessedGraph) -> dict:
-    out: dict = {}
-    if "graph_arn" in value:
-        out["GraphArn"] = value["graph_arn"]
-    if "reason" in value:
-        out["Reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnprocessedGraph:
     out: UnprocessedGraph = {}  # type: ignore[typeddict-item]
     if data.get("GraphArn") is not None:

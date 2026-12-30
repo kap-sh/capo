@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock.errors import DeserializationError, SerializationError
+from capo_bedrock.errors import DeserializationError
 from capo_bedrock.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -40,41 +40,6 @@ AutomatedReasoningPolicyDefinitionElement: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyDefinitionElement) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AutomatedReasoningPolicyDefinitionElement: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "policyDefinitionVariable" in value:
-        import capo_bedrock.types.automated_reasoning_policy_definition_variable
-
-        return {
-            "policyDefinitionVariable": capo_bedrock.types.automated_reasoning_policy_definition_variable.serialize_json(
-                value["policyDefinitionVariable"]
-            )
-        }
-    elif "policyDefinitionType" in value:
-        import capo_bedrock.types.automated_reasoning_policy_definition_type
-
-        return {
-            "policyDefinitionType": capo_bedrock.types.automated_reasoning_policy_definition_type.serialize_json(
-                value["policyDefinitionType"]
-            )
-        }
-    elif "policyDefinitionRule" in value:
-        import capo_bedrock.types.automated_reasoning_policy_definition_rule
-
-        return {
-            "policyDefinitionRule": capo_bedrock.types.automated_reasoning_policy_definition_rule.serialize_json(
-                value["policyDefinitionRule"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "AutomatedReasoningPolicyDefinitionElement: no variant present"
-        )
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionElement:
     if data.get("policyDefinitionVariable") is not None:
         import capo_bedrock.types.automated_reasoning_policy_definition_variable

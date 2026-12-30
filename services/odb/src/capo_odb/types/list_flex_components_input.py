@@ -22,14 +22,3 @@ def serialize_aws_json_1_0(value: ListFlexComponentsInput) -> dict:
     if "shape" in value:
         out["shape"] = value["shape"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListFlexComponentsInput:
-    out: ListFlexComponentsInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("shape") is not None:
-        out["shape"] = data["shape"]
-    return out

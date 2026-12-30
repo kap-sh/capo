@@ -29,31 +29,6 @@ class GetCaptureDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCaptureDataResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.capture_blob
-
-    out["data"] = capo_iotsitewise.types.capture_blob.serialize_json(value["data"])
-    import capo_iotsitewise.types.time_in_nanos
-
-    out["startTime"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
-        value["start_time"]
-    )
-    import capo_iotsitewise.types.time_in_nanos
-
-    out["endTime"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
-        value["end_time"]
-    )
-    import capo_iotsitewise.types.video_data_type
-
-    out["dataType"] = capo_iotsitewise.types.video_data_type.serialize_json(
-        value["data_type"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetCaptureDataResponse:
     out: GetCaptureDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("data") is not None:

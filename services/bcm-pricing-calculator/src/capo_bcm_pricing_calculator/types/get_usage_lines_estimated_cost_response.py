@@ -31,53 +31,6 @@ class GetUsageLinesEstimatedCostResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetUsageLinesEstimatedCostResponse) -> dict:
-    out: dict = {}
-    if "rate_type" in value:
-        import capo_bcm_pricing_calculator.types.rate_type
-
-        out["rateType"] = (
-            capo_bcm_pricing_calculator.types.rate_type.serialize_aws_json_1_0(
-                value["rate_type"]
-            )
-        )
-    if "total_cost" in value:
-        out["totalCost"] = (
-            "NaN"
-            if value["total_cost"] != value["total_cost"]
-            else "Infinity"
-            if value["total_cost"] == float("inf")
-            else "-Infinity"
-            if value["total_cost"] == float("-inf")
-            else value["total_cost"]
-        )
-    if "currency" in value:
-        import capo_bcm_pricing_calculator.types.currency_code
-
-        out["currency"] = (
-            capo_bcm_pricing_calculator.types.currency_code.serialize_aws_json_1_0(
-                value["currency"]
-            )
-        )
-    if "line_items" in value:
-        import capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_line_item_list
-
-        out["lineItems"] = (
-            capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_line_item_list.serialize_aws_json_1_0(
-                value["line_items"]
-            )
-        )
-    if "errors" in value:
-        import capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_errors
-
-        out["errors"] = (
-            capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_errors.serialize_aws_json_1_0(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetUsageLinesEstimatedCostResponse:
     out: GetUsageLinesEstimatedCostResponse = {}  # type: ignore[typeddict-item]
     if data.get("rateType") is not None:

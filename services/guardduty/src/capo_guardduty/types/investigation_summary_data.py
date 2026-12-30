@@ -40,51 +40,6 @@ class InvestigationSummaryData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationSummaryData) -> dict:
-    out: dict = {}
-    if "finding_type" in value:
-        out["findingType"] = value["finding_type"]
-    if "threat_assessment" in value:
-        import capo_guardduty.types.threat_assessment
-
-        out["threatAssessment"] = capo_guardduty.types.threat_assessment.serialize_json(
-            value["threat_assessment"]
-        )
-    if "countermeasures" in value:
-        import capo_guardduty.types.countermeasures
-
-        out["countermeasures"] = capo_guardduty.types.countermeasures.serialize_json(
-            value["countermeasures"]
-        )
-    if "account_analysis" in value:
-        import capo_guardduty.types.account_analysis
-
-        out["accountAnalysis"] = capo_guardduty.types.account_analysis.serialize_json(
-            value["account_analysis"]
-        )
-    if "organization_analysis" in value:
-        import capo_guardduty.types.organization_analysis
-
-        out["organizationAnalysis"] = (
-            capo_guardduty.types.organization_analysis.serialize_json(
-                value["organization_analysis"]
-            )
-        )
-    if "key_observations" in value:
-        import capo_guardduty.types.key_observations
-
-        out["keyObservations"] = capo_guardduty.types.key_observations.serialize_json(
-            value["key_observations"]
-        )
-    if "recommendations" in value:
-        import capo_guardduty.types.recommendations
-
-        out["recommendations"] = capo_guardduty.types.recommendations.serialize_json(
-            value["recommendations"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationSummaryData:
     out: InvestigationSummaryData = {}  # type: ignore[typeddict-item]
     if data.get("findingType") is not None:

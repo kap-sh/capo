@@ -24,17 +24,6 @@ class ReservationPurchaseRecommendationMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReservationPurchaseRecommendationMetadata) -> dict:
-    out: dict = {}
-    if "recommendation_id" in value:
-        out["RecommendationId"] = value["recommendation_id"]
-    if "generation_timestamp" in value:
-        out["GenerationTimestamp"] = value["generation_timestamp"]
-    if "additional_metadata" in value:
-        out["AdditionalMetadata"] = value["additional_metadata"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReservationPurchaseRecommendationMetadata:
     out: ReservationPurchaseRecommendationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationId") is not None:

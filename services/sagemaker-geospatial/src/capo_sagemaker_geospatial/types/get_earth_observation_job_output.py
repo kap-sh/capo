@@ -65,66 +65,6 @@ class GetEarthObservationJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEarthObservationJobOutput) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Name"] = value["name"]
-    import capo_sagemaker_geospatial._protocol.serialize
-
-    out["CreationTime"] = capo_sagemaker_geospatial._protocol.serialize.fmt_date_time(
-        value["creation_time"]
-    )
-    out["DurationInSeconds"] = value["duration_in_seconds"]
-    out["Status"] = value["status"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    import capo_sagemaker_geospatial.types.input_config_output
-
-    out["InputConfig"] = (
-        capo_sagemaker_geospatial.types.input_config_output.serialize_json(
-            value["input_config"]
-        )
-    )
-    import capo_sagemaker_geospatial.types.job_config_input
-
-    out["JobConfig"] = capo_sagemaker_geospatial.types.job_config_input.serialize_json(
-        value["job_config"]
-    )
-    if "output_bands" in value:
-        import capo_sagemaker_geospatial.types.earth_observation_job_output_bands
-
-        out["OutputBands"] = (
-            capo_sagemaker_geospatial.types.earth_observation_job_output_bands.serialize_json(
-                value["output_bands"]
-            )
-        )
-    if "execution_role_arn" in value:
-        out["ExecutionRoleArn"] = value["execution_role_arn"]
-    if "error_details" in value:
-        import capo_sagemaker_geospatial.types.earth_observation_job_error_details
-
-        out["ErrorDetails"] = (
-            capo_sagemaker_geospatial.types.earth_observation_job_error_details.serialize_json(
-                value["error_details"]
-            )
-        )
-    if "export_status" in value:
-        out["ExportStatus"] = value["export_status"]
-    if "export_error_details" in value:
-        import capo_sagemaker_geospatial.types.export_error_details
-
-        out["ExportErrorDetails"] = (
-            capo_sagemaker_geospatial.types.export_error_details.serialize_json(
-                value["export_error_details"]
-            )
-        )
-    if "tags" in value:
-        import capo_sagemaker_geospatial.types.tags
-
-        out["Tags"] = capo_sagemaker_geospatial.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetEarthObservationJobOutput:
     out: GetEarthObservationJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

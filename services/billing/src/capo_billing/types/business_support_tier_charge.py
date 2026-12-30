@@ -24,31 +24,6 @@ class BusinessSupportTierCharge(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BusinessSupportTierCharge) -> dict:
-    out: dict = {}
-    out["tierDescription"] = value["tier_description"]
-    out["tierRate"] = value["tier_rate"]
-    out["usageSlice"] = value["usage_slice"]
-    out["tierCharge"] = value["tier_charge"]
-    if "charge_period_start_date" in value:
-        import capo_billing.types._prelude.timestamp
-
-        out["chargePeriodStartDate"] = (
-            capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["charge_period_start_date"]
-            )
-        )
-    if "charge_period_end_date" in value:
-        import capo_billing.types._prelude.timestamp
-
-        out["chargePeriodEndDate"] = (
-            capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["charge_period_end_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BusinessSupportTierCharge:
     out: BusinessSupportTierCharge = {}  # type: ignore[typeddict-item]
     if data.get("tierDescription") is not None:

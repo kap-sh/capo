@@ -20,16 +20,5 @@ def serialize_json(value: BillableActionList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> BillableActionList:
-    import capo_appmonetization.types.billable_action
-
-    out: BillableActionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_appmonetization.types.billable_action.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: BillableActionList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

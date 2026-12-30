@@ -19,13 +19,6 @@ class UserNotConfirmedException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserNotConfirmedException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UserNotConfirmedException_:
     out: UserNotConfirmedException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

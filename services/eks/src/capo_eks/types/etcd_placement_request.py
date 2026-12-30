@@ -23,14 +23,3 @@ def serialize_json(value: EtcdPlacementRequest) -> dict:
             value["spread_level"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> EtcdPlacementRequest:
-    out: EtcdPlacementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("spreadLevel") is not None:
-        import capo_eks.types.spread_level
-
-        out["spread_level"] = capo_eks.types.spread_level.deserialize_json(
-            data["spreadLevel"]
-        )
-    return out

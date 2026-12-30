@@ -31,14 +31,3 @@ def serialize_aws_json_1_0(value: ListContributorInsightsInput) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListContributorInsightsInput:
-    out: ListContributorInsightsInput = {}  # type: ignore[typeddict-item]
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

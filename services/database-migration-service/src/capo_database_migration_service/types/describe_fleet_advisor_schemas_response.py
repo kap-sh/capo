@@ -19,21 +19,6 @@ class DescribeFleetAdvisorSchemasResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFleetAdvisorSchemasResponse) -> dict:
-    out: dict = {}
-    if "fleet_advisor_schemas" in value:
-        import capo_database_migration_service.types.fleet_advisor_schema_list
-
-        out["FleetAdvisorSchemas"] = (
-            capo_database_migration_service.types.fleet_advisor_schema_list.serialize_aws_json_1_1(
-                value["fleet_advisor_schemas"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeFleetAdvisorSchemasResponse:
     out: DescribeFleetAdvisorSchemasResponse = {}  # type: ignore[typeddict-item]
     if data.get("FleetAdvisorSchemas") is not None:

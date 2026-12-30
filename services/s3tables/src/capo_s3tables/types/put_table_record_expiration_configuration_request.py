@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_s3tables.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_s3tables.types.table_arn
     import capo_s3tables.types.table_record_expiration_configuration_value
@@ -28,25 +26,4 @@ def serialize_json(value: PutTableRecordExpirationConfigurationRequest) -> dict:
             value["value"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> PutTableRecordExpirationConfigurationRequest:
-    out: PutTableRecordExpirationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tableArn") is not None:
-        out["table_arn"] = data["tableArn"]
-    else:
-        out["table_arn"] = ""
-    if data.get("value") is not None:
-        import capo_s3tables.types.table_record_expiration_configuration_value
-
-        out["value"] = (
-            capo_s3tables.types.table_record_expiration_configuration_value.deserialize_json(
-                data["value"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutTableRecordExpirationConfigurationRequest.value required"
-        )
     return out

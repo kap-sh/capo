@@ -14,13 +14,6 @@ class RegionStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegionStatus) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["Status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegionStatus:
     out: RegionStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

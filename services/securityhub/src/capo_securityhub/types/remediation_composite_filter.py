@@ -27,16 +27,3 @@ def serialize_json(value: RemediationCompositeFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> RemediationCompositeFilter:
-    out: RemediationCompositeFilter = {}  # type: ignore[typeddict-item]
-    if data.get("StringFilters") is not None:
-        import capo_securityhub.types.remediation_string_filter_list
-
-        out["string_filters"] = (
-            capo_securityhub.types.remediation_string_filter_list.deserialize_json(
-                data["StringFilters"]
-            )
-        )
-    return out

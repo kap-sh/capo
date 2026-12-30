@@ -28,24 +28,3 @@ def serialize_aws_json_1_0(value: PutEncryptionConfigurationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PutEncryptionConfigurationRequest:
-    out: PutEncryptionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("encryptionType") is not None:
-        import capo_iotfleetwise.types.encryption_type
-
-        out["encryption_type"] = (
-            capo_iotfleetwise.types.encryption_type.deserialize_aws_json_1_0(
-                data["encryptionType"]
-            )
-        )
-    else:
-        import typing
-
-        out["encryption_type"] = typing.cast(
-            "capo_iotfleetwise.types.encryption_type.EncryptionType", ""
-        )
-    return out

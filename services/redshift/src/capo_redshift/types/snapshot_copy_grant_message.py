@@ -21,20 +21,6 @@ class SnapshotCopyGrantMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SnapshotCopyGrantMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "snapshot_copy_grants" in value:
-        import capo_redshift.types.snapshot_copy_grant_list
-
-        capo_redshift.types.snapshot_copy_grant_list.serialize_query(
-            value["snapshot_copy_grants"], pairs, f"{key_prefix}SnapshotCopyGrants"
-        )
-
-
 def deserialize_query(el: Element) -> SnapshotCopyGrantMessage:
     out: SnapshotCopyGrantMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

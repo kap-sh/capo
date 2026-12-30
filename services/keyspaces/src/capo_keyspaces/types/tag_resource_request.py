@@ -26,23 +26,6 @@ def serialize_aws_json_1_0(value: TagResourceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_keyspaces.types.tag_list
-
-        out["tags"] = capo_keyspaces.types.tag_list.deserialize_aws_json_1_0(
-            data["tags"]
-        )
-    else:
-        out["tags"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TagResourceRequest) -> dict:
     out: dict = {}
@@ -50,19 +33,4 @@ def serialize_cbor(value: TagResourceRequest) -> dict:
     import capo_keyspaces.types.tag_list
 
     out["tags"] = capo_keyspaces.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_keyspaces.types.tag_list
-
-        out["tags"] = capo_keyspaces.types.tag_list.deserialize_cbor(data["tags"])
-    else:
-        out["tags"] = []
     return out

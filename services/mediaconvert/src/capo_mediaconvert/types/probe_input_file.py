@@ -19,10 +19,3 @@ def serialize_json(value: ProbeInputFile) -> dict:
     if "file_url" in value:
         out["fileUrl"] = value["file_url"]
     return out
-
-
-def deserialize_json(data: dict) -> ProbeInputFile:
-    out: ProbeInputFile = {}  # type: ignore[typeddict-item]
-    if data.get("fileUrl") is not None:
-        out["file_url"] = data["fileUrl"]
-    return out

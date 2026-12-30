@@ -30,28 +30,3 @@ def serialize_json(value: Condition) -> dict:
     if "value" in value:
         out["value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> Condition:
-    out: Condition = {}  # type: ignore[typeddict-item]
-    if data.get("field") is not None:
-        out["field"] = data["field"]
-    else:
-        out["field"] = ""
-    if data.get("operator") is not None:
-        import capo_resiliencehub.types.condition_operator_type
-
-        out["operator"] = (
-            capo_resiliencehub.types.condition_operator_type.deserialize_json(
-                data["operator"]
-            )
-        )
-    else:
-        import typing
-
-        out["operator"] = typing.cast(
-            "capo_resiliencehub.types.condition_operator_type.ConditionOperatorType", ""
-        )
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    return out

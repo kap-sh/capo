@@ -13,14 +13,6 @@ class ExampleCountByField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExampleCountByField) -> dict:
-    out: dict = {}
-    out["turns"] = value["turns"]
-    out["input"] = value["input"]
-    out["actorProfile"] = value["actor_profile"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExampleCountByField:
     out: ExampleCountByField = {}  # type: ignore[typeddict-item]
     if data.get("turns") is not None:

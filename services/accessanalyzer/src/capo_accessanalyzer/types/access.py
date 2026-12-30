@@ -30,24 +30,3 @@ def serialize_json(value: Access) -> dict:
         value.get("resources", [])
     )
     return out
-
-
-def deserialize_json(data: dict) -> Access:
-    out: Access = {}  # type: ignore[typeddict-item]
-    if data.get("actions") is not None:
-        import capo_accessanalyzer.types.actions_list
-
-        out["actions"] = capo_accessanalyzer.types.actions_list.deserialize_json(
-            data["actions"]
-        )
-    else:
-        out["actions"] = []
-    if data.get("resources") is not None:
-        import capo_accessanalyzer.types.resources_list
-
-        out["resources"] = capo_accessanalyzer.types.resources_list.deserialize_json(
-            data["resources"]
-        )
-    else:
-        out["resources"] = []
-    return out

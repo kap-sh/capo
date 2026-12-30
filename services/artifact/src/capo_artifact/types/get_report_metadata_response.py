@@ -14,17 +14,6 @@ class GetReportMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetReportMetadataResponse) -> dict:
-    out: dict = {}
-    if "report_details" in value:
-        import capo_artifact.types.report_detail
-
-        out["reportDetails"] = capo_artifact.types.report_detail.serialize_json(
-            value["report_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetReportMetadataResponse:
     out: GetReportMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportDetails") is not None:

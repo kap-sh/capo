@@ -17,12 +17,3 @@ class GetResourceDashboardRequest(TypedDict, closed=True):
 def serialize_json(value: GetResourceDashboardRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetResourceDashboardRequest:
-    out: GetResourceDashboardRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    else:
-        out["resource_arn"] = ""
-    return out

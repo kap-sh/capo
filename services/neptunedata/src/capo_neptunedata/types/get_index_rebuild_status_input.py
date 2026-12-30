@@ -12,12 +12,3 @@ class GetIndexRebuildStatusInput(TypedDict, closed=True):
 def serialize_json(value: GetIndexRebuildStatusInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetIndexRebuildStatusInput:
-    out: GetIndexRebuildStatusInput = {}  # type: ignore[typeddict-item]
-    if data.get("rebuildId") is not None:
-        out["rebuild_id"] = data["rebuildId"]
-    else:
-        out["rebuild_id"] = ""
-    return out

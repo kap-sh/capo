@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: SSESpecification) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SSESpecification:
-    out: SSESpecification = {}  # type: ignore[typeddict-item]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    else:
-        out["enabled"] = False
-    return out

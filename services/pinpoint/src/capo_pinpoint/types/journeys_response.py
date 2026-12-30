@@ -19,19 +19,6 @@ class JourneysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JourneysResponse) -> dict:
-    out: dict = {}
-    if "item" in value:
-        import capo_pinpoint.types.list_of_journey_response
-
-        out["Item"] = capo_pinpoint.types.list_of_journey_response.serialize_json(
-            value["item"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> JourneysResponse:
     out: JourneysResponse = {}  # type: ignore[typeddict-item]
     if data.get("Item") is not None:

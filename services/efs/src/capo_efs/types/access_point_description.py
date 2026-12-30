@@ -41,43 +41,6 @@ class AccessPointDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessPointDescription) -> dict:
-    out: dict = {}
-    if "client_token" in value:
-        out["ClientToken"] = value["client_token"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "tags" in value:
-        import capo_efs.types.tags
-
-        out["Tags"] = capo_efs.types.tags.serialize_json(value["tags"])
-    if "access_point_id" in value:
-        out["AccessPointId"] = value["access_point_id"]
-    if "access_point_arn" in value:
-        out["AccessPointArn"] = value["access_point_arn"]
-    if "file_system_id" in value:
-        out["FileSystemId"] = value["file_system_id"]
-    if "posix_user" in value:
-        import capo_efs.types.posix_user
-
-        out["PosixUser"] = capo_efs.types.posix_user.serialize_json(value["posix_user"])
-    if "root_directory" in value:
-        import capo_efs.types.root_directory
-
-        out["RootDirectory"] = capo_efs.types.root_directory.serialize_json(
-            value["root_directory"]
-        )
-    if "owner_id" in value:
-        out["OwnerId"] = value["owner_id"]
-    if "life_cycle_state" in value:
-        import capo_efs.types.life_cycle_state
-
-        out["LifeCycleState"] = capo_efs.types.life_cycle_state.serialize_json(
-            value["life_cycle_state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccessPointDescription:
     out: AccessPointDescription = {}  # type: ignore[typeddict-item]
     if data.get("ClientToken") is not None:

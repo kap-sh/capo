@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: RetrieveTapeRecoveryPointInput) -> dict:
     out["TapeARN"] = value["tape_arn"]
     out["GatewayARN"] = value["gateway_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RetrieveTapeRecoveryPointInput:
-    out: RetrieveTapeRecoveryPointInput = {}  # type: ignore[typeddict-item]
-    if data.get("TapeARN") is not None:
-        out["tape_arn"] = data["TapeARN"]
-    else:
-        out["tape_arn"] = ""
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    return out

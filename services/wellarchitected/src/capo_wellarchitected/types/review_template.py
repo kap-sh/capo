@@ -53,57 +53,6 @@ class ReviewTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReviewTemplate) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "lenses" in value:
-        import capo_wellarchitected.types.review_template_lenses
-
-        out["Lenses"] = (
-            capo_wellarchitected.types.review_template_lenses.serialize_json(
-                value["lenses"]
-            )
-        )
-    if "notes" in value:
-        out["Notes"] = value["notes"]
-    if "question_counts" in value:
-        import capo_wellarchitected.types.question_counts
-
-        out["QuestionCounts"] = (
-            capo_wellarchitected.types.question_counts.serialize_json(
-                value["question_counts"]
-            )
-        )
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "updated_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_wellarchitected.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "template_arn" in value:
-        out["TemplateArn"] = value["template_arn"]
-    if "template_name" in value:
-        out["TemplateName"] = value["template_name"]
-    if "tags" in value:
-        import capo_wellarchitected.types.tag_map
-
-        out["Tags"] = capo_wellarchitected.types.tag_map.serialize_json(value["tags"])
-    if "update_status" in value:
-        import capo_wellarchitected.types.review_template_update_status
-
-        out["UpdateStatus"] = (
-            capo_wellarchitected.types.review_template_update_status.serialize_json(
-                value["update_status"]
-            )
-        )
-    if "share_invitation_id" in value:
-        out["ShareInvitationId"] = value["share_invitation_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReviewTemplate:
     out: ReviewTemplate = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

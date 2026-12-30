@@ -20,21 +20,6 @@ class Bounce(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Bounce) -> dict:
-    out: dict = {}
-    if "bounce_type" in value:
-        import capo_sesv2.types.bounce_type
-
-        out["BounceType"] = capo_sesv2.types.bounce_type.serialize_json(
-            value["bounce_type"]
-        )
-    if "bounce_sub_type" in value:
-        out["BounceSubType"] = value["bounce_sub_type"]
-    if "diagnostic_code" in value:
-        out["DiagnosticCode"] = value["diagnostic_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> Bounce:
     out: Bounce = {}  # type: ignore[typeddict-item]
     if data.get("BounceType") is not None:

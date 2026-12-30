@@ -53,34 +53,3 @@ def serialize_aws_json_1_1(value: SearchInventoryInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SearchInventoryInput:
-    out: SearchInventoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("Filter") is not None:
-        import capo_acm.types.inventory_filter_statement
-
-        out["filter"] = (
-            capo_acm.types.inventory_filter_statement.deserialize_aws_json_1_1(
-                data["Filter"]
-            )
-        )
-    if data.get("SortBy") is not None:
-        import capo_acm.types.sort_field
-
-        out["sort_by"] = capo_acm.types.sort_field.deserialize_aws_json_1_1(
-            data["SortBy"]
-        )
-    if data.get("SortOrder") is not None:
-        import capo_acm.types.inventory_sort_order
-
-        out["sort_order"] = (
-            capo_acm.types.inventory_sort_order.deserialize_aws_json_1_1(
-                data["SortOrder"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

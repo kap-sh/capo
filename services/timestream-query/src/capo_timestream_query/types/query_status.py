@@ -19,22 +19,6 @@ class QueryStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: QueryStatus) -> dict:
-    out: dict = {}
-    out["ProgressPercentage"] = (
-        "NaN"
-        if value.get("progress_percentage", 0) != value.get("progress_percentage", 0)
-        else "Infinity"
-        if value.get("progress_percentage", 0) == float("inf")
-        else "-Infinity"
-        if value.get("progress_percentage", 0) == float("-inf")
-        else value.get("progress_percentage", 0)
-    )
-    out["CumulativeBytesScanned"] = value.get("cumulative_bytes_scanned", 0)
-    out["CumulativeBytesMetered"] = value.get("cumulative_bytes_metered", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> QueryStatus:
     out: QueryStatus = {}  # type: ignore[typeddict-item]
     if data.get("ProgressPercentage") is not None:

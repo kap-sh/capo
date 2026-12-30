@@ -33,29 +33,6 @@ class NetworkMigrationDeployedStackDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkMigrationDeployedStackDetails) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["status"] = value["status"]
-    if "stack_physical_id" in value:
-        out["stackPhysicalID"] = value["stack_physical_id"]
-    if "stack_logical_id" in value:
-        out["stackLogicalID"] = value["stack_logical_id"]
-    if "segment_id" in value:
-        out["segmentID"] = value["segment_id"]
-    if "target_account" in value:
-        out["targetAccount"] = value["target_account"]
-    if "failed_resources" in value:
-        import capo_mgn.types.network_migration_failed_resources_list
-
-        out["failedResources"] = (
-            capo_mgn.types.network_migration_failed_resources_list.serialize_json(
-                value["failed_resources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkMigrationDeployedStackDetails:
     out: NetworkMigrationDeployedStackDetails = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

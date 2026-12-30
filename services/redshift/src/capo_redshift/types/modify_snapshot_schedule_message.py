@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.schedule_definition_list
     import capo_redshift.types.string
@@ -35,20 +33,3 @@ def serialize_query(
         capo_redshift.types.schedule_definition_list.serialize_query(
             value["schedule_definitions"], pairs, f"{key_prefix}ScheduleDefinitions"
         )
-
-
-def deserialize_query(el: Element) -> ModifySnapshotScheduleMessage:
-    out: ModifySnapshotScheduleMessage = {}  # type: ignore[typeddict-item]
-    child_schedule_identifier = el.find("ScheduleIdentifier")
-    if child_schedule_identifier is not None:
-        out["schedule_identifier"] = str(child_schedule_identifier.text or "")
-    child_schedule_definitions = el.find("ScheduleDefinitions")
-    if child_schedule_definitions is not None:
-        import capo_redshift.types.schedule_definition_list
-
-        out["schedule_definitions"] = (
-            capo_redshift.types.schedule_definition_list.deserialize_query(
-                child_schedule_definitions
-            )
-        )
-    return out

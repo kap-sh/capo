@@ -16,19 +16,6 @@ class GetAccountConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAccountConfigurationResponse) -> dict:
-    out: dict = {}
-    if "expiry_events" in value:
-        import capo_acm.types.expiry_events_configuration
-
-        out["ExpiryEvents"] = (
-            capo_acm.types.expiry_events_configuration.serialize_aws_json_1_1(
-                value["expiry_events"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAccountConfigurationResponse:
     out: GetAccountConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExpiryEvents") is not None:

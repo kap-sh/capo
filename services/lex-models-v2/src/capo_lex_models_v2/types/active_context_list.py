@@ -11,15 +11,6 @@ ActiveContextList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActiveContextList) -> list:
-    import capo_lex_models_v2.types.active_context
-
-    out: list = []
-    for item in value:
-        out.append(capo_lex_models_v2.types.active_context.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ActiveContextList:
     import capo_lex_models_v2.types.active_context
 

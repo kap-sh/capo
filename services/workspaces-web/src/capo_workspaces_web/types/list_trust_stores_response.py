@@ -21,21 +21,6 @@ class ListTrustStoresResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTrustStoresResponse) -> dict:
-    out: dict = {}
-    if "trust_stores" in value:
-        import capo_workspaces_web.types.trust_store_summary_list
-
-        out["trustStores"] = (
-            capo_workspaces_web.types.trust_store_summary_list.serialize_json(
-                value["trust_stores"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTrustStoresResponse:
     out: ListTrustStoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("trustStores") is not None:

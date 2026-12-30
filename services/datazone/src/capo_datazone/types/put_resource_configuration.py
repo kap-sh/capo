@@ -35,28 +35,3 @@ def serialize_json(value: PutResourceConfiguration) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutResourceConfiguration:
-    out: PutResourceConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("region") is not None:
-        out["region"] = data["region"]
-    else:
-        out["region"] = ""
-    if data.get("parameters") is not None:
-        import capo_datazone.types.resource_configuration_parameter_map
-
-        out["parameters"] = (
-            capo_datazone.types.resource_configuration_parameter_map.deserialize_json(
-                data["parameters"]
-            )
-        )
-    else:
-        out["parameters"] = {}
-    return out

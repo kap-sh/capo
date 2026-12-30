@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_sagemaker.errors import DeserializationError, SerializationError
+from capo_sagemaker.errors import DeserializationError
 from capo_sagemaker.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -52,63 +52,6 @@ EventMetadata: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventMetadata) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"EventMetadata: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "Cluster" in value:
-        import capo_sagemaker.types.cluster_metadata
-
-        return {
-            "Cluster": capo_sagemaker.types.cluster_metadata.serialize_aws_json_1_1(
-                value["Cluster"]
-            )
-        }
-    elif "InstanceGroup" in value:
-        import capo_sagemaker.types.instance_group_metadata
-
-        return {
-            "InstanceGroup": capo_sagemaker.types.instance_group_metadata.serialize_aws_json_1_1(
-                value["InstanceGroup"]
-            )
-        }
-    elif "InstanceGroupScaling" in value:
-        import capo_sagemaker.types.instance_group_scaling_metadata
-
-        return {
-            "InstanceGroupScaling": capo_sagemaker.types.instance_group_scaling_metadata.serialize_aws_json_1_1(
-                value["InstanceGroupScaling"]
-            )
-        }
-    elif "Instance" in value:
-        import capo_sagemaker.types.instance_metadata
-
-        return {
-            "Instance": capo_sagemaker.types.instance_metadata.serialize_aws_json_1_1(
-                value["Instance"]
-            )
-        }
-    elif "DatabaseConfiguration" in value:
-        import capo_sagemaker.types.database_configuration_metadata
-
-        return {
-            "DatabaseConfiguration": capo_sagemaker.types.database_configuration_metadata.serialize_aws_json_1_1(
-                value["DatabaseConfiguration"]
-            )
-        }
-    elif "SlurmHealth" in value:
-        import capo_sagemaker.types.slurm_health_metadata
-
-        return {
-            "SlurmHealth": capo_sagemaker.types.slurm_health_metadata.serialize_aws_json_1_1(
-                value["SlurmHealth"]
-            )
-        }
-    else:
-        raise SerializationError("EventMetadata: no variant present")
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventMetadata:
     if data.get("Cluster") is not None:
         import capo_sagemaker.types.cluster_metadata

@@ -11,9 +11,5 @@ ChangeProgressStageStatuses: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChangeProgressStageStatuses) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ChangeProgressStageStatuses:
     return cast(ChangeProgressStageStatuses, data)

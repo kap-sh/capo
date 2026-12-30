@@ -17,12 +17,3 @@ class GetMLConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetMLConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMLConfigurationRequest:
-    out: GetMLConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    return out

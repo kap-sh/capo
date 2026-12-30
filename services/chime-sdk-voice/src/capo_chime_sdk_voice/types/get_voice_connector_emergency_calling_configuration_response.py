@@ -16,21 +16,6 @@ class GetVoiceConnectorEmergencyCallingConfigurationResponse(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: GetVoiceConnectorEmergencyCallingConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    if "emergency_calling_configuration" in value:
-        import capo_chime_sdk_voice.types.emergency_calling_configuration
-
-        out["EmergencyCallingConfiguration"] = (
-            capo_chime_sdk_voice.types.emergency_calling_configuration.serialize_json(
-                value["emergency_calling_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> GetVoiceConnectorEmergencyCallingConfigurationResponse:

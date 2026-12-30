@@ -30,20 +30,3 @@ def serialize_json(value: ListThreatModelJobTasksInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListThreatModelJobTasksInput:
-    out: ListThreatModelJobTasksInput = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("threatModelJobId") is not None:
-        out["threat_model_job_id"] = data["threatModelJobId"]
-    else:
-        out["threat_model_job_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

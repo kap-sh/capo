@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: CreateSnapmirrorDestination) -> dict:
     if "volume_id" in value:
         out["VolumeId"] = value["volume_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateSnapmirrorDestination:
-    out: CreateSnapmirrorDestination = {}  # type: ignore[typeddict-item]
-    if data.get("VolumeId") is not None:
-        out["volume_id"] = data["VolumeId"]
-    return out

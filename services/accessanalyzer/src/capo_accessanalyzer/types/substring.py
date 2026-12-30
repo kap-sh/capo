@@ -11,13 +11,6 @@ class Substring(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Substring) -> dict:
-    out: dict = {}
-    out["start"] = value["start"]
-    out["length"] = value["length"]
-    return out
-
-
 def deserialize_json(data: dict) -> Substring:
     out: Substring = {}  # type: ignore[typeddict-item]
     if data.get("start") is not None:

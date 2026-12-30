@@ -41,23 +41,6 @@ def serialize_aws_json_1_1(value: UpdateModelCardRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateModelCardRequest:
-    out: UpdateModelCardRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelCardName") is not None:
-        out["model_card_name"] = data["ModelCardName"]
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    if data.get("ModelCardStatus") is not None:
-        import capo_sagemaker.types.model_card_status
-
-        out["model_card_status"] = (
-            capo_sagemaker.types.model_card_status.deserialize_aws_json_1_1(
-                data["ModelCardStatus"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateModelCardRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

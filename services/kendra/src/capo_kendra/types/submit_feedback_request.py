@@ -48,32 +48,3 @@ def serialize_aws_json_1_1(value: SubmitFeedbackRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SubmitFeedbackRequest:
-    out: SubmitFeedbackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("QueryId") is not None:
-        out["query_id"] = data["QueryId"]
-    else:
-        out["query_id"] = ""
-    if data.get("ClickFeedbackItems") is not None:
-        import capo_kendra.types.click_feedback_list
-
-        out["click_feedback_items"] = (
-            capo_kendra.types.click_feedback_list.deserialize_aws_json_1_1(
-                data["ClickFeedbackItems"]
-            )
-        )
-    if data.get("RelevanceFeedbackItems") is not None:
-        import capo_kendra.types.relevance_feedback_list
-
-        out["relevance_feedback_items"] = (
-            capo_kendra.types.relevance_feedback_list.deserialize_aws_json_1_1(
-                data["RelevanceFeedbackItems"]
-            )
-        )
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iot_events_data.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot_events_data.types.detector_model_name
     import capo_iot_events_data.types.detector_state_definition
@@ -40,29 +38,4 @@ def serialize_json(value: UpdateDetectorRequest) -> dict:
     out["state"] = capo_iot_events_data.types.detector_state_definition.serialize_json(
         value["state"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateDetectorRequest:
-    out: UpdateDetectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("messageId") is not None:
-        out["message_id"] = data["messageId"]
-    else:
-        out["message_id"] = ""
-    if data.get("detectorModelName") is not None:
-        out["detector_model_name"] = data["detectorModelName"]
-    else:
-        out["detector_model_name"] = ""
-    if data.get("keyValue") is not None:
-        out["key_value"] = data["keyValue"]
-    if data.get("state") is not None:
-        import capo_iot_events_data.types.detector_state_definition
-
-        out["state"] = (
-            capo_iot_events_data.types.detector_state_definition.deserialize_json(
-                data["state"]
-            )
-        )
-    else:
-        raise DeserializationError("UpdateDetectorRequest.state required")
     return out

@@ -31,34 +31,6 @@ class GroupingResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupingResource) -> dict:
-    out: dict = {}
-    out["resourceName"] = value["resource_name"]
-    out["resourceType"] = value["resource_type"]
-    import capo_resiliencehub.types.physical_resource_id
-
-    out["physicalResourceId"] = (
-        capo_resiliencehub.types.physical_resource_id.serialize_json(
-            value["physical_resource_id"]
-        )
-    )
-    import capo_resiliencehub.types.logical_resource_id
-
-    out["logicalResourceId"] = (
-        capo_resiliencehub.types.logical_resource_id.serialize_json(
-            value["logical_resource_id"]
-        )
-    )
-    import capo_resiliencehub.types.string255_list
-
-    out["sourceAppComponentIds"] = (
-        capo_resiliencehub.types.string255_list.serialize_json(
-            value["source_app_component_ids"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GroupingResource:
     out: GroupingResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceName") is not None:

@@ -52,37 +52,6 @@ def serialize_json(value: SearchDiscoverableRegistryRecordsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SearchDiscoverableRegistryRecordsRequest:
-    out: SearchDiscoverableRegistryRecordsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("searchQuery") is not None:
-        out["search_query"] = data["searchQuery"]
-    else:
-        out["search_query"] = ""
-    if data.get("registryIds") is not None:
-        import capo_agent_registry.types.registry_id_list
-
-        out["registry_ids"] = (
-            capo_agent_registry.types.registry_id_list.deserialize_json(
-                data["registryIds"]
-            )
-        )
-    else:
-        out["registry_ids"] = []
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filters") is not None:
-        out["filters"] = data["filters"]
-    if data.get("searchType") is not None:
-        import capo_agent_registry.types.search_type
-
-        out["search_type"] = capo_agent_registry.types.search_type.deserialize_json(
-            data["searchType"]
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 def redact_sensitive(value: SearchDiscoverableRegistryRecordsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "search_query" in value:

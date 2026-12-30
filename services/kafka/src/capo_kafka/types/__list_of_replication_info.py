@@ -18,14 +18,3 @@ def serialize_json(value: __listOfReplicationInfo) -> list:
     for item in value:
         out.append(capo_kafka.types.replication_info.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfReplicationInfo:
-    import capo_kafka.types.replication_info
-
-    out: __listOfReplicationInfo = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_kafka.types.replication_info.deserialize_json(item))
-    return out

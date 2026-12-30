@@ -25,26 +25,6 @@ class ConfigurableUpfrontPricingTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurableUpfrontPricingTerm) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_marketplace_discovery.types.term_type
-
-    out["type"] = capo_marketplace_discovery.types.term_type.serialize_json(
-        value["type"]
-    )
-    out["currencyCode"] = value["currency_code"]
-    if "rate_cards" in value:
-        import capo_marketplace_discovery.types.configurable_upfront_rate_card_list
-
-        out["rateCards"] = (
-            capo_marketplace_discovery.types.configurable_upfront_rate_card_list.serialize_json(
-                value["rate_cards"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurableUpfrontPricingTerm:
     out: ConfigurableUpfrontPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

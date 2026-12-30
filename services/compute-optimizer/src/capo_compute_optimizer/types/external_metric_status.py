@@ -21,21 +21,6 @@ class ExternalMetricStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExternalMetricStatus) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        import capo_compute_optimizer.types.external_metric_status_code
-
-        out["statusCode"] = (
-            capo_compute_optimizer.types.external_metric_status_code.serialize_aws_json_1_0(
-                value["status_code"]
-            )
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ExternalMetricStatus:
     out: ExternalMetricStatus = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> ExternalMetricStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExternalMetricStatus) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        import capo_compute_optimizer.types.external_metric_status_code
-
-        out["statusCode"] = (
-            capo_compute_optimizer.types.external_metric_status_code.serialize_cbor(
-                value["status_code"]
-            )
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExternalMetricStatus:
     out: ExternalMetricStatus = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:

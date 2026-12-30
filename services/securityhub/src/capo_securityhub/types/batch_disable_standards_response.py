@@ -16,19 +16,6 @@ class BatchDisableStandardsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDisableStandardsResponse) -> dict:
-    out: dict = {}
-    if "standards_subscriptions" in value:
-        import capo_securityhub.types.standards_subscriptions
-
-        out["StandardsSubscriptions"] = (
-            capo_securityhub.types.standards_subscriptions.serialize_json(
-                value["standards_subscriptions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDisableStandardsResponse:
     out: BatchDisableStandardsResponse = {}  # type: ignore[typeddict-item]
     if data.get("StandardsSubscriptions") is not None:

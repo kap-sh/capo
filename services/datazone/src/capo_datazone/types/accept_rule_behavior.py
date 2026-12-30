@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datazone#AcceptRuleBehavior``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AcceptRuleBehavior: TypeAlias = Literal[
     "ALL",
@@ -11,7 +11,3 @@ AcceptRuleBehavior: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AcceptRuleBehavior) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AcceptRuleBehavior:
-    return cast(AcceptRuleBehavior, data)

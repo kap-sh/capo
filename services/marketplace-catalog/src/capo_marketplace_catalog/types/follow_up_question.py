@@ -19,13 +19,6 @@ class FollowUpQuestion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FollowUpQuestion) -> dict:
-    out: dict = {}
-    out["Question"] = value["question"]
-    out["Justification"] = value["justification"]
-    return out
-
-
 def deserialize_json(data: dict) -> FollowUpQuestion:
     out: FollowUpQuestion = {}  # type: ignore[typeddict-item]
     if data.get("Question") is not None:

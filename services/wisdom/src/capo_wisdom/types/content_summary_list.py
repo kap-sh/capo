@@ -9,15 +9,6 @@ ContentSummaryList: TypeAlias = list["capo_wisdom.types.content_summary.ContentS
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentSummaryList) -> list:
-    import capo_wisdom.types.content_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_wisdom.types.content_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ContentSummaryList:
     import capo_wisdom.types.content_summary
 

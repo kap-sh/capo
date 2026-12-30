@@ -23,18 +23,6 @@ class AthenaError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AthenaError) -> dict:
-    out: dict = {}
-    if "error_category" in value:
-        out["ErrorCategory"] = value["error_category"]
-    if "error_type" in value:
-        out["ErrorType"] = value["error_type"]
-    out["Retryable"] = value.get("retryable", False)
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> AthenaError:
     out: AthenaError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCategory") is not None:

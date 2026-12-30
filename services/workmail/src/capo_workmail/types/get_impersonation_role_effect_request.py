@@ -28,20 +28,3 @@ def serialize_aws_json_1_1(value: GetImpersonationRoleEffectRequest) -> dict:
     out["ImpersonationRoleId"] = value["impersonation_role_id"]
     out["TargetUser"] = value["target_user"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetImpersonationRoleEffectRequest:
-    out: GetImpersonationRoleEffectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("ImpersonationRoleId") is not None:
-        out["impersonation_role_id"] = data["ImpersonationRoleId"]
-    else:
-        out["impersonation_role_id"] = ""
-    if data.get("TargetUser") is not None:
-        out["target_user"] = data["TargetUser"]
-    else:
-        out["target_user"] = ""
-    return out

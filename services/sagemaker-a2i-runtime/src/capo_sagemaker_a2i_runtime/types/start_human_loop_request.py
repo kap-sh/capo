@@ -54,28 +54,3 @@ def serialize_json(value: StartHumanLoopRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartHumanLoopRequest:
-    out: StartHumanLoopRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HumanLoopName") is not None:
-        out["human_loop_name"] = data["HumanLoopName"]
-    if data.get("FlowDefinitionArn") is not None:
-        out["flow_definition_arn"] = data["FlowDefinitionArn"]
-    if data.get("HumanLoopInput") is not None:
-        import capo_sagemaker_a2i_runtime.types.human_loop_input
-
-        out["human_loop_input"] = (
-            capo_sagemaker_a2i_runtime.types.human_loop_input.deserialize_json(
-                data["HumanLoopInput"]
-            )
-        )
-    if data.get("DataAttributes") is not None:
-        import capo_sagemaker_a2i_runtime.types.human_loop_data_attributes
-
-        out["data_attributes"] = (
-            capo_sagemaker_a2i_runtime.types.human_loop_data_attributes.deserialize_json(
-                data["DataAttributes"]
-            )
-        )
-    return out

@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DisassociateContractRequest) -> dict:
     out: dict = {}
     out["contractArn"] = value["contract_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DisassociateContractRequest:
-    out: DisassociateContractRequest = {}  # type: ignore[typeddict-item]
-    if data.get("contractArn") is not None:
-        out["contract_arn"] = data["contractArn"]
-    else:
-        out["contract_arn"] = ""
-    return out

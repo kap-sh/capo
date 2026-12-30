@@ -18,21 +18,6 @@ class DeleteCapacityManagerDataExportResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteCapacityManagerDataExportResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "capacity_manager_data_export_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CapacityManagerDataExportId",
-                str(value["capacity_manager_data_export_id"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteCapacityManagerDataExportResult:
     out: DeleteCapacityManagerDataExportResult = {}  # type: ignore[typeddict-item]
     child_capacity_manager_data_export_id = el.find("capacityManagerDataExportId")

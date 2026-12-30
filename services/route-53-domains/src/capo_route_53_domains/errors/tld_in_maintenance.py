@@ -20,15 +20,6 @@ class TLDInMaintenance_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TLDInMaintenance_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "tld" in value:
-        out["tld"] = value["tld"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TLDInMaintenance_:
     out: TLDInMaintenance_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -39,15 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> TLDInMaintenance_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TLDInMaintenance_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "tld" in value:
-        out["tld"] = value["tld"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TLDInMaintenance_:
     out: TLDInMaintenance_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

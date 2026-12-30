@@ -8,11 +8,6 @@ class UpdateIndexResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateIndexResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateIndexResponse:
     out: UpdateIndexResponse = {}  # type: ignore[typeddict-item]
     return out

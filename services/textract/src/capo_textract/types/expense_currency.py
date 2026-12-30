@@ -17,23 +17,6 @@ class ExpenseCurrency(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpenseCurrency) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExpenseCurrency:
     out: ExpenseCurrency = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
@@ -44,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> ExpenseCurrency:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExpenseCurrency) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "confidence" in value:
-        out["Confidence"] = value["confidence"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExpenseCurrency:
     out: ExpenseCurrency = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

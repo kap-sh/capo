@@ -18,9 +18,5 @@ SignalMapMonitorDeploymentStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignalMapMonitorDeploymentStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SignalMapMonitorDeploymentStatus:
     return cast(SignalMapMonitorDeploymentStatus, data)

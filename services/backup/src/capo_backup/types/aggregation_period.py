@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.backup#AggregationPeriod``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AggregationPeriod: TypeAlias = Literal[
     "ONE_DAY",
@@ -12,7 +12,3 @@ AggregationPeriod: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AggregationPeriod) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AggregationPeriod:
-    return cast(AggregationPeriod, data)

@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: OverrideList) -> list:
             capo_ssm_contacts.types.preview_override.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> OverrideList:
-    import capo_ssm_contacts.types.preview_override
-
-    out: OverrideList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_ssm_contacts.types.preview_override.deserialize_aws_json_1_1(item)
-        )
-    return out

@@ -22,19 +22,6 @@ class StepParameterChunks(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepParameterChunks) -> dict:
-    out: dict = {}
-    out["defaultTaskCount"] = value["default_task_count"]
-    if "target_runtime_seconds" in value:
-        out["targetRuntimeSeconds"] = value["target_runtime_seconds"]
-    import capo_deadline.types.range_constraint
-
-    out["rangeConstraint"] = capo_deadline.types.range_constraint.serialize_json(
-        value["range_constraint"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StepParameterChunks:
     out: StepParameterChunks = {}  # type: ignore[typeddict-item]
     if data.get("defaultTaskCount") is not None:

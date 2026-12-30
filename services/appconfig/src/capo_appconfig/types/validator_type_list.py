@@ -9,15 +9,6 @@ ValidatorTypeList: TypeAlias = list["capo_appconfig.types.validator_type.Validat
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidatorTypeList) -> list:
-    import capo_appconfig.types.validator_type
-
-    out: list = []
-    for item in value:
-        out.append(capo_appconfig.types.validator_type.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ValidatorTypeList:
     import capo_appconfig.types.validator_type
 

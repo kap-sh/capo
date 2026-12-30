@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.serve_signature
@@ -21,14 +21,6 @@ class DNSSECStatus(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DNSSECStatus, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "serve_signature" in value:
-        SubElement(el, "ServeSignature").text = str(value["serve_signature"])
-    if "status_message" in value:
-        SubElement(el, "StatusMessage").text = str(value["status_message"])
-
-
 def deserialize_xml(el: Element) -> DNSSECStatus:
     out: DNSSECStatus = {}  # type: ignore[typeddict-item]
     child_serve_signature = el.find("ServeSignature")

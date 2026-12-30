@@ -9,9 +9,5 @@ EvaluationFormVersionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormVersionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EvaluationFormVersionStatus:
     return cast(EvaluationFormVersionStatus, data)

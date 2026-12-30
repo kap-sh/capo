@@ -29,30 +29,6 @@ class BatchDescribeMergeConflictsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDescribeMergeConflictsOutput) -> dict:
-    out: dict = {}
-    import capo_codecommit.types.conflicts
-
-    out["conflicts"] = capo_codecommit.types.conflicts.serialize_aws_json_1_1(
-        value["conflicts"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "errors" in value:
-        import capo_codecommit.types.batch_describe_merge_conflicts_errors
-
-        out["errors"] = (
-            capo_codecommit.types.batch_describe_merge_conflicts_errors.serialize_aws_json_1_1(
-                value["errors"]
-            )
-        )
-    out["destinationCommitId"] = value["destination_commit_id"]
-    out["sourceCommitId"] = value["source_commit_id"]
-    if "base_commit_id" in value:
-        out["baseCommitId"] = value["base_commit_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDescribeMergeConflictsOutput:
     out: BatchDescribeMergeConflictsOutput = {}  # type: ignore[typeddict-item]
     if data.get("conflicts") is not None:

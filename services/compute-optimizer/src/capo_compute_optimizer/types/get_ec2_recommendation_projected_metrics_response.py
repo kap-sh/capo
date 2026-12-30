@@ -16,19 +16,6 @@ class GetEC2RecommendationProjectedMetricsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEC2RecommendationProjectedMetricsResponse) -> dict:
-    out: dict = {}
-    if "recommended_option_projected_metrics" in value:
-        import capo_compute_optimizer.types.recommended_option_projected_metrics
-
-        out["recommendedOptionProjectedMetrics"] = (
-            capo_compute_optimizer.types.recommended_option_projected_metrics.serialize_aws_json_1_0(
-                value["recommended_option_projected_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> GetEC2RecommendationProjectedMetricsResponse:
@@ -45,19 +32,6 @@ def deserialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEC2RecommendationProjectedMetricsResponse) -> dict:
-    out: dict = {}
-    if "recommended_option_projected_metrics" in value:
-        import capo_compute_optimizer.types.recommended_option_projected_metrics
-
-        out["recommendedOptionProjectedMetrics"] = (
-            capo_compute_optimizer.types.recommended_option_projected_metrics.serialize_cbor(
-                value["recommended_option_projected_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetEC2RecommendationProjectedMetricsResponse:
     out: GetEC2RecommendationProjectedMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendedOptionProjectedMetrics") is not None:

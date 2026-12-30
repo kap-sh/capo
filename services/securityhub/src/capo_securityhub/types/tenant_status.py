@@ -12,9 +12,5 @@ TenantStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TenantStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TenantStatus:
     return cast(TenantStatus, data)

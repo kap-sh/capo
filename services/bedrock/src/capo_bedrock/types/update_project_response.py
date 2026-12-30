@@ -33,31 +33,6 @@ class UpdateProjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProjectResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    import capo_bedrock.types.project_status
-
-    out["status"] = capo_bedrock.types.project_status.serialize_json(value["status"])
-    import capo_bedrock.types.timestamp
-
-    out["createdAt"] = capo_bedrock.types.timestamp.serialize_json(value["created_at"])
-    if "archived_at" in value:
-        import capo_bedrock.types.timestamp
-
-        out["archivedAt"] = capo_bedrock.types.timestamp.serialize_json(
-            value["archived_at"]
-        )
-    import capo_bedrock.types.project_data_retention
-
-    out["dataRetention"] = capo_bedrock.types.project_data_retention.serialize_json(
-        value["data_retention"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateProjectResponse:
     out: UpdateProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

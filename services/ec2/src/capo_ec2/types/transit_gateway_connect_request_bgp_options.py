@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.long
 
@@ -24,11 +22,3 @@ def serialize_ec2_query(
     key_prefix = f"{prefix}." if prefix else ""
     if "peer_asn" in value:
         pairs.append((f"{key_prefix}PeerAsn", str(value["peer_asn"])))
-
-
-def deserialize_ec2_query(el: Element) -> TransitGatewayConnectRequestBgpOptions:
-    out: TransitGatewayConnectRequestBgpOptions = {}  # type: ignore[typeddict-item]
-    child_peer_asn = el.find("PeerAsn")
-    if child_peer_asn is not None:
-        out["peer_asn"] = int(child_peer_asn.text or "")
-    return out

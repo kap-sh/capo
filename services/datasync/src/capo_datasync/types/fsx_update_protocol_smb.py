@@ -67,41 +67,6 @@ def serialize_aws_json_1_1(value: FsxUpdateProtocolSmb) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FsxUpdateProtocolSmb:
-    out: FsxUpdateProtocolSmb = {}  # type: ignore[typeddict-item]
-    if data.get("Domain") is not None:
-        out["domain"] = data["Domain"]
-    if data.get("MountOptions") is not None:
-        import capo_datasync.types.smb_mount_options
-
-        out["mount_options"] = (
-            capo_datasync.types.smb_mount_options.deserialize_aws_json_1_1(
-                data["MountOptions"]
-            )
-        )
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    if data.get("User") is not None:
-        out["user"] = data["User"]
-    if data.get("CmkSecretConfig") is not None:
-        import capo_datasync.types.cmk_secret_config
-
-        out["cmk_secret_config"] = (
-            capo_datasync.types.cmk_secret_config.deserialize_aws_json_1_1(
-                data["CmkSecretConfig"]
-            )
-        )
-    if data.get("CustomSecretConfig") is not None:
-        import capo_datasync.types.custom_secret_config
-
-        out["custom_secret_config"] = (
-            capo_datasync.types.custom_secret_config.deserialize_aws_json_1_1(
-                data["CustomSecretConfig"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: FsxUpdateProtocolSmb) -> dict:
     out: dict = {}
@@ -129,39 +94,6 @@ def serialize_cbor(value: FsxUpdateProtocolSmb) -> dict:
         out["CustomSecretConfig"] = (
             capo_datasync.types.custom_secret_config.serialize_cbor(
                 value["custom_secret_config"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> FsxUpdateProtocolSmb:
-    out: FsxUpdateProtocolSmb = {}  # type: ignore[typeddict-item]
-    if data.get("Domain") is not None:
-        out["domain"] = data["Domain"]
-    if data.get("MountOptions") is not None:
-        import capo_datasync.types.smb_mount_options
-
-        out["mount_options"] = capo_datasync.types.smb_mount_options.deserialize_cbor(
-            data["MountOptions"]
-        )
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    if data.get("User") is not None:
-        out["user"] = data["User"]
-    if data.get("CmkSecretConfig") is not None:
-        import capo_datasync.types.cmk_secret_config
-
-        out["cmk_secret_config"] = (
-            capo_datasync.types.cmk_secret_config.deserialize_cbor(
-                data["CmkSecretConfig"]
-            )
-        )
-    if data.get("CustomSecretConfig") is not None:
-        import capo_datasync.types.custom_secret_config
-
-        out["custom_secret_config"] = (
-            capo_datasync.types.custom_secret_config.deserialize_cbor(
-                data["CustomSecretConfig"]
             )
         )
     return out

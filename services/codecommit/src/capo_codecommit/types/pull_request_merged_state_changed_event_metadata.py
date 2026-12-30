@@ -22,23 +22,6 @@ class PullRequestMergedStateChangedEventMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PullRequestMergedStateChangedEventMetadata) -> dict:
-    out: dict = {}
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "destination_reference" in value:
-        out["destinationReference"] = value["destination_reference"]
-    if "merge_metadata" in value:
-        import capo_codecommit.types.merge_metadata
-
-        out["mergeMetadata"] = (
-            capo_codecommit.types.merge_metadata.serialize_aws_json_1_1(
-                value["merge_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PullRequestMergedStateChangedEventMetadata:
     out: PullRequestMergedStateChangedEventMetadata = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:

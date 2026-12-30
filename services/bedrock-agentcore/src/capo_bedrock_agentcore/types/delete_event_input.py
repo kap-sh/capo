@@ -26,24 +26,3 @@ class DeleteEventInput(TypedDict, closed=True):
 def serialize_json(value: DeleteEventInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteEventInput:
-    out: DeleteEventInput = {}  # type: ignore[typeddict-item]
-    if data.get("memoryId") is not None:
-        out["memory_id"] = data["memoryId"]
-    else:
-        out["memory_id"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("eventId") is not None:
-        out["event_id"] = data["eventId"]
-    else:
-        out["event_id"] = ""
-    if data.get("actorId") is not None:
-        out["actor_id"] = data["actorId"]
-    else:
-        out["actor_id"] = ""
-    return out

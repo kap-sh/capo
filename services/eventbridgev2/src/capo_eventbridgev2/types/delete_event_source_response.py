@@ -8,11 +8,6 @@ class DeleteEventSourceResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteEventSourceResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteEventSourceResponse:
     out: DeleteEventSourceResponse = {}  # type: ignore[typeddict-item]
     return out

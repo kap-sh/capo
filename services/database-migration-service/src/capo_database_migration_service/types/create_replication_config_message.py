@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_database_migration_service.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_database_migration_service.types.compute_config
     import capo_database_migration_service.types.migration_type_value
@@ -77,68 +75,6 @@ def serialize_aws_json_1_1(value: CreateReplicationConfigMessage) -> dict:
         out["Tags"] = (
             capo_database_migration_service.types.tag_list.serialize_aws_json_1_1(
                 value["tags"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateReplicationConfigMessage:
-    out: CreateReplicationConfigMessage = {}  # type: ignore[typeddict-item]
-    if data.get("ReplicationConfigIdentifier") is not None:
-        out["replication_config_identifier"] = data["ReplicationConfigIdentifier"]
-    else:
-        out["replication_config_identifier"] = ""
-    if data.get("SourceEndpointArn") is not None:
-        out["source_endpoint_arn"] = data["SourceEndpointArn"]
-    else:
-        out["source_endpoint_arn"] = ""
-    if data.get("TargetEndpointArn") is not None:
-        out["target_endpoint_arn"] = data["TargetEndpointArn"]
-    else:
-        out["target_endpoint_arn"] = ""
-    if data.get("ComputeConfig") is not None:
-        import capo_database_migration_service.types.compute_config
-
-        out["compute_config"] = (
-            capo_database_migration_service.types.compute_config.deserialize_aws_json_1_1(
-                data["ComputeConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateReplicationConfigMessage.compute_config required"
-        )
-    if data.get("ReplicationType") is not None:
-        import capo_database_migration_service.types.migration_type_value
-
-        out["replication_type"] = (
-            capo_database_migration_service.types.migration_type_value.deserialize_aws_json_1_1(
-                data["ReplicationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["replication_type"] = typing.cast(
-            "capo_database_migration_service.types.migration_type_value.MigrationTypeValue",
-            "",
-        )
-    if data.get("TableMappings") is not None:
-        out["table_mappings"] = data["TableMappings"]
-    else:
-        out["table_mappings"] = ""
-    if data.get("ReplicationSettings") is not None:
-        out["replication_settings"] = data["ReplicationSettings"]
-    if data.get("SupplementalSettings") is not None:
-        out["supplemental_settings"] = data["SupplementalSettings"]
-    if data.get("ResourceIdentifier") is not None:
-        out["resource_identifier"] = data["ResourceIdentifier"]
-    if data.get("Tags") is not None:
-        import capo_database_migration_service.types.tag_list
-
-        out["tags"] = (
-            capo_database_migration_service.types.tag_list.deserialize_aws_json_1_1(
-                data["Tags"]
             )
         )
     return out

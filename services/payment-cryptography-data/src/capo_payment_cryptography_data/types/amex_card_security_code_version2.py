@@ -28,19 +28,6 @@ def serialize_json(value: AmexCardSecurityCodeVersion2) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AmexCardSecurityCodeVersion2:
-    out: AmexCardSecurityCodeVersion2 = {}  # type: ignore[typeddict-item]
-    if data.get("CardExpiryDate") is not None:
-        out["card_expiry_date"] = data["CardExpiryDate"]
-    else:
-        out["card_expiry_date"] = ""
-    if data.get("ServiceCode") is not None:
-        out["service_code"] = data["ServiceCode"]
-    else:
-        out["service_code"] = ""
-    return out
-
-
 def redact_sensitive(value: AmexCardSecurityCodeVersion2) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "card_expiry_date" in value:

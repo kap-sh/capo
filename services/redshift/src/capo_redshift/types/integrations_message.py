@@ -19,20 +19,6 @@ class IntegrationsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: IntegrationsMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "integrations" in value:
-        import capo_redshift.types.integration_list
-
-        capo_redshift.types.integration_list.serialize_query(
-            value["integrations"], pairs, f"{key_prefix}Integrations"
-        )
-
-
 def deserialize_query(el: Element) -> IntegrationsMessage:
     out: IntegrationsMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

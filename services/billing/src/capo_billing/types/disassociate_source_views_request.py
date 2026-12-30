@@ -30,22 +30,3 @@ def serialize_aws_json_1_0(value: DisassociateSourceViewsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DisassociateSourceViewsRequest:
-    out: DisassociateSourceViewsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("sourceViews") is not None:
-        import capo_billing.types.billing_view_source_views_list
-
-        out["source_views"] = (
-            capo_billing.types.billing_view_source_views_list.deserialize_aws_json_1_0(
-                data["sourceViews"]
-            )
-        )
-    else:
-        out["source_views"] = []
-    return out

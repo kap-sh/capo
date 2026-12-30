@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.client_token
     import capo_connect.types.contact_id
@@ -40,31 +38,4 @@ def serialize_json(value: CreateParticipantRequest) -> dict:
             value["participant_details"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateParticipantRequest:
-    out: CreateParticipantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ParticipantDetails") is not None:
-        import capo_connect.types.participant_details_to_add
-
-        out["participant_details"] = (
-            capo_connect.types.participant_details_to_add.deserialize_json(
-                data["ParticipantDetails"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateParticipantRequest.participant_details required"
-        )
     return out

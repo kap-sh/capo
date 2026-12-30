@@ -19,17 +19,6 @@ class ResourceNotReadyException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceNotReadyException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "logref" in value:
-        out["Logref"] = value["logref"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceNotReadyException_:
     out: ResourceNotReadyException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

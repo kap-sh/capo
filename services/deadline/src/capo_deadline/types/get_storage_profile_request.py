@@ -20,16 +20,3 @@ class GetStorageProfileRequest(TypedDict, closed=True):
 def serialize_json(value: GetStorageProfileRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetStorageProfileRequest:
-    out: GetStorageProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("storageProfileId") is not None:
-        out["storage_profile_id"] = data["storageProfileId"]
-    else:
-        out["storage_profile_id"] = ""
-    return out

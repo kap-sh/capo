@@ -18,12 +18,3 @@ def serialize_json(value: ExportReadSet) -> dict:
     out: dict = {}
     out["readSetId"] = value["read_set_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ExportReadSet:
-    out: ExportReadSet = {}  # type: ignore[typeddict-item]
-    if data.get("readSetId") is not None:
-        out["read_set_id"] = data["readSetId"]
-    else:
-        out["read_set_id"] = ""
-    return out

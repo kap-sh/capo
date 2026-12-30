@@ -23,24 +23,6 @@ class BlockDeviceMappingResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: BlockDeviceMappingResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "device_name" in value:
-        pairs.append((f"{key_prefix}DeviceName", str(value["device_name"])))
-    if "virtual_name" in value:
-        pairs.append((f"{key_prefix}VirtualName", str(value["virtual_name"])))
-    if "ebs" in value:
-        import capo_ec2.types.ebs_block_device_response
-
-        capo_ec2.types.ebs_block_device_response.serialize_ec2_query(
-            value["ebs"], pairs, f"{key_prefix}Ebs"
-        )
-    if "no_device" in value:
-        pairs.append((f"{key_prefix}NoDevice", str(value["no_device"])))
-
-
 def deserialize_ec2_query(el: Element) -> BlockDeviceMappingResponse:
     out: BlockDeviceMappingResponse = {}  # type: ignore[typeddict-item]
     child_device_name = el.find("deviceName")

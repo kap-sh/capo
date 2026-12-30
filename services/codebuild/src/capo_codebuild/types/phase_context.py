@@ -16,15 +16,6 @@ class PhaseContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PhaseContext) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        out["statusCode"] = value["status_code"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PhaseContext:
     out: PhaseContext = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:
@@ -35,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> PhaseContext:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PhaseContext) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        out["statusCode"] = value["status_code"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PhaseContext:
     out: PhaseContext = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:

@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: NotifyConfigurationFilterList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> NotifyConfigurationFilterList:
-    import capo_pinpoint_sms_voice_v2.types.notify_configuration_filter
-
-    out: NotifyConfigurationFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_pinpoint_sms_voice_v2.types.notify_configuration_filter.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

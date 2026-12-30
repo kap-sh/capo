@@ -37,55 +37,6 @@ class ECSManagedResources(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ECSManagedResources) -> dict:
-    out: dict = {}
-    if "ingress_paths" in value:
-        import capo_ecs.types.managed_ingress_paths
-
-        out["ingressPaths"] = (
-            capo_ecs.types.managed_ingress_paths.serialize_aws_json_1_1(
-                value["ingress_paths"]
-            )
-        )
-    if "auto_scaling" in value:
-        import capo_ecs.types.managed_auto_scaling
-
-        out["autoScaling"] = capo_ecs.types.managed_auto_scaling.serialize_aws_json_1_1(
-            value["auto_scaling"]
-        )
-    if "metric_alarms" in value:
-        import capo_ecs.types.managed_metric_alarms
-
-        out["metricAlarms"] = (
-            capo_ecs.types.managed_metric_alarms.serialize_aws_json_1_1(
-                value["metric_alarms"]
-            )
-        )
-    if "service_security_groups" in value:
-        import capo_ecs.types.managed_security_groups
-
-        out["serviceSecurityGroups"] = (
-            capo_ecs.types.managed_security_groups.serialize_aws_json_1_1(
-                value["service_security_groups"]
-            )
-        )
-    if "log_groups" in value:
-        import capo_ecs.types.managed_log_groups
-
-        out["logGroups"] = capo_ecs.types.managed_log_groups.serialize_aws_json_1_1(
-            value["log_groups"]
-        )
-    if "gateway_connections" in value:
-        import capo_ecs.types.gateway_connection_list
-
-        out["gatewayConnections"] = (
-            capo_ecs.types.gateway_connection_list.serialize_aws_json_1_1(
-                value["gateway_connections"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ECSManagedResources:
     out: ECSManagedResources = {}  # type: ignore[typeddict-item]
     if data.get("ingressPaths") is not None:

@@ -21,16 +21,3 @@ def serialize_aws_json_1_0(value: GetServiceInstanceInput) -> dict:
     out["name"] = value["name"]
     out["serviceName"] = value["service_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetServiceInstanceInput:
-    out: GetServiceInstanceInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("serviceName") is not None:
-        out["service_name"] = data["serviceName"]
-    else:
-        out["service_name"] = ""
-    return out

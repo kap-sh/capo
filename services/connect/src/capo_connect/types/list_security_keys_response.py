@@ -17,19 +17,6 @@ class ListSecurityKeysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSecurityKeysResponse) -> dict:
-    out: dict = {}
-    if "security_keys" in value:
-        import capo_connect.types.security_keys_list
-
-        out["SecurityKeys"] = capo_connect.types.security_keys_list.serialize_json(
-            value["security_keys"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSecurityKeysResponse:
     out: ListSecurityKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecurityKeys") is not None:

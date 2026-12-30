@@ -57,34 +57,3 @@ def serialize_aws_json_1_1(value: GetLifecyclePolicyPreviewRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetLifecyclePolicyPreviewRequest:
-    out: GetLifecyclePolicyPreviewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("imageIds") is not None:
-        import capo_ecr.types.image_identifier_list
-
-        out["image_ids"] = (
-            capo_ecr.types.image_identifier_list.deserialize_aws_json_1_1(
-                data["imageIds"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filter") is not None:
-        import capo_ecr.types.lifecycle_policy_preview_filter
-
-        out["filter"] = (
-            capo_ecr.types.lifecycle_policy_preview_filter.deserialize_aws_json_1_1(
-                data["filter"]
-            )
-        )
-    return out

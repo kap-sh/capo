@@ -16,14 +16,6 @@ class CreatePlanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePlanResponse) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.plan
-
-    out["plan"] = capo_appmonetization.types.plan.serialize_json(value["plan"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePlanResponse:
     out: CreatePlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("plan") is not None:

@@ -11,19 +11,6 @@ VpnStaticRouteList: TypeAlias = list["capo_ec2.types.vpn_static_route.VpnStaticR
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VpnStaticRouteList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.vpn_static_route
-
-        capo_ec2.types.vpn_static_route.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VpnStaticRouteList:
     import capo_ec2.types.vpn_static_route
 

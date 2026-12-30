@@ -11,15 +11,6 @@ OAuth2CustomPropertiesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuth2CustomPropertiesList) -> list:
-    import capo_appflow.types.o_auth2_custom_parameter
-
-    out: list = []
-    for item in value:
-        out.append(capo_appflow.types.o_auth2_custom_parameter.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> OAuth2CustomPropertiesList:
     import capo_appflow.types.o_auth2_custom_parameter
 

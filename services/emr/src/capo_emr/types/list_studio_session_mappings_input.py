@@ -33,18 +33,3 @@ def serialize_aws_json_1_1(value: ListStudioSessionMappingsInput) -> dict:
     if "marker" in value:
         out["Marker"] = value["marker"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListStudioSessionMappingsInput:
-    out: ListStudioSessionMappingsInput = {}  # type: ignore[typeddict-item]
-    if data.get("StudioId") is not None:
-        out["studio_id"] = data["StudioId"]
-    if data.get("IdentityType") is not None:
-        import capo_emr.types.identity_type
-
-        out["identity_type"] = capo_emr.types.identity_type.deserialize_aws_json_1_1(
-            data["IdentityType"]
-        )
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out

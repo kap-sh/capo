@@ -33,49 +33,6 @@ class GetDataAutomationStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDataAutomationStatusResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_bedrock_data_automation_runtime.types.automation_job_status
-
-        out["status"] = (
-            capo_bedrock_data_automation_runtime.types.automation_job_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "error_type" in value:
-        out["errorType"] = value["error_type"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "output_configuration" in value:
-        import capo_bedrock_data_automation_runtime.types.output_configuration
-
-        out["outputConfiguration"] = (
-            capo_bedrock_data_automation_runtime.types.output_configuration.serialize_aws_json_1_1(
-                value["output_configuration"]
-            )
-        )
-    if "job_submission_time" in value:
-        import capo_bedrock_data_automation_runtime._protocol.serialize
-
-        out["jobSubmissionTime"] = (
-            capo_bedrock_data_automation_runtime._protocol.serialize.fmt_date_time(
-                value["job_submission_time"]
-            )
-        )
-    if "job_completion_time" in value:
-        import capo_bedrock_data_automation_runtime._protocol.serialize
-
-        out["jobCompletionTime"] = (
-            capo_bedrock_data_automation_runtime._protocol.serialize.fmt_date_time(
-                value["job_completion_time"]
-            )
-        )
-    if "job_duration_in_seconds" in value:
-        out["jobDurationInSeconds"] = value["job_duration_in_seconds"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDataAutomationStatusResponse:
     out: GetDataAutomationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

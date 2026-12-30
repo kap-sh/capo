@@ -20,23 +20,6 @@ class IndexingRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IndexingRule) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "modified_at" in value:
-        import capo_xray.types.timestamp
-
-        out["ModifiedAt"] = capo_xray.types.timestamp.serialize_json(
-            value["modified_at"]
-        )
-    if "rule" in value:
-        import capo_xray.types.indexing_rule_value
-
-        out["Rule"] = capo_xray.types.indexing_rule_value.serialize_json(value["rule"])
-    return out
-
-
 def deserialize_json(data: dict) -> IndexingRule:
     out: IndexingRule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -20,12 +20,3 @@ def serialize_json(value: DeleteCodeSecurityScanConfigurationRequest) -> dict:
     out: dict = {}
     out["scanConfigurationArn"] = value["scan_configuration_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCodeSecurityScanConfigurationRequest:
-    out: DeleteCodeSecurityScanConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scanConfigurationArn") is not None:
-        out["scan_configuration_arn"] = data["scanConfigurationArn"]
-    else:
-        out["scan_configuration_arn"] = ""
-    return out

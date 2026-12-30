@@ -34,49 +34,6 @@ class ExpenseField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpenseField) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_textract.types.expense_type
-
-        out["Type"] = capo_textract.types.expense_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "label_detection" in value:
-        import capo_textract.types.expense_detection
-
-        out["LabelDetection"] = (
-            capo_textract.types.expense_detection.serialize_aws_json_1_1(
-                value["label_detection"]
-            )
-        )
-    if "value_detection" in value:
-        import capo_textract.types.expense_detection
-
-        out["ValueDetection"] = (
-            capo_textract.types.expense_detection.serialize_aws_json_1_1(
-                value["value_detection"]
-            )
-        )
-    if "page_number" in value:
-        out["PageNumber"] = value["page_number"]
-    if "currency" in value:
-        import capo_textract.types.expense_currency
-
-        out["Currency"] = capo_textract.types.expense_currency.serialize_aws_json_1_1(
-            value["currency"]
-        )
-    if "group_properties" in value:
-        import capo_textract.types.expense_group_property_list
-
-        out["GroupProperties"] = (
-            capo_textract.types.expense_group_property_list.serialize_aws_json_1_1(
-                value["group_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExpenseField:
     out: ExpenseField = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
@@ -121,43 +78,6 @@ def deserialize_aws_json_1_1(data: dict) -> ExpenseField:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExpenseField) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_textract.types.expense_type
-
-        out["Type"] = capo_textract.types.expense_type.serialize_cbor(value["type"])
-    if "label_detection" in value:
-        import capo_textract.types.expense_detection
-
-        out["LabelDetection"] = capo_textract.types.expense_detection.serialize_cbor(
-            value["label_detection"]
-        )
-    if "value_detection" in value:
-        import capo_textract.types.expense_detection
-
-        out["ValueDetection"] = capo_textract.types.expense_detection.serialize_cbor(
-            value["value_detection"]
-        )
-    if "page_number" in value:
-        out["PageNumber"] = value["page_number"]
-    if "currency" in value:
-        import capo_textract.types.expense_currency
-
-        out["Currency"] = capo_textract.types.expense_currency.serialize_cbor(
-            value["currency"]
-        )
-    if "group_properties" in value:
-        import capo_textract.types.expense_group_property_list
-
-        out["GroupProperties"] = (
-            capo_textract.types.expense_group_property_list.serialize_cbor(
-                value["group_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExpenseField:
     out: ExpenseField = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

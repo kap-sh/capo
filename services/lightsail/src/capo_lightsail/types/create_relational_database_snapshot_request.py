@@ -30,24 +30,3 @@ def serialize_aws_json_1_1(value: CreateRelationalDatabaseSnapshotRequest) -> di
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateRelationalDatabaseSnapshotRequest:
-    out: CreateRelationalDatabaseSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("relationalDatabaseName") is not None:
-        out["relational_database_name"] = data["relationalDatabaseName"]
-    else:
-        out["relational_database_name"] = ""
-    if data.get("relationalDatabaseSnapshotName") is not None:
-        out["relational_database_snapshot_name"] = data[
-            "relationalDatabaseSnapshotName"
-        ]
-    else:
-        out["relational_database_snapshot_name"] = ""
-    if data.get("tags") is not None:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out

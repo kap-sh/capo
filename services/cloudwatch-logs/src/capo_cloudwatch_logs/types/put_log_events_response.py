@@ -26,29 +26,6 @@ class PutLogEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutLogEventsResponse) -> dict:
-    out: dict = {}
-    if "next_sequence_token" in value:
-        out["nextSequenceToken"] = value["next_sequence_token"]
-    if "rejected_log_events_info" in value:
-        import capo_cloudwatch_logs.types.rejected_log_events_info
-
-        out["rejectedLogEventsInfo"] = (
-            capo_cloudwatch_logs.types.rejected_log_events_info.serialize_aws_json_1_1(
-                value["rejected_log_events_info"]
-            )
-        )
-    if "rejected_entity_info" in value:
-        import capo_cloudwatch_logs.types.rejected_entity_info
-
-        out["rejectedEntityInfo"] = (
-            capo_cloudwatch_logs.types.rejected_entity_info.serialize_aws_json_1_1(
-                value["rejected_entity_info"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutLogEventsResponse:
     out: PutLogEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextSequenceToken") is not None:

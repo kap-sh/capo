@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentruntime#AgenticRetrieveRerankingConfigurationType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The type of reranking configuration.</p>"""
 AgenticRetrieveRerankingConfigurationType: TypeAlias = Literal[
@@ -11,7 +11,3 @@ AgenticRetrieveRerankingConfigurationType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AgenticRetrieveRerankingConfigurationType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AgenticRetrieveRerankingConfigurationType:
-    return cast(AgenticRetrieveRerankingConfigurationType, data)

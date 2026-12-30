@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_budgets.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_budgets.types.account_id
     import capo_budgets.types.budget_name
@@ -38,41 +36,4 @@ def serialize_aws_json_1_1(value: UpdateNotificationRequest) -> dict:
     out["NewNotification"] = capo_budgets.types.notification.serialize_aws_json_1_1(
         value["new_notification"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateNotificationRequest:
-    out: UpdateNotificationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("BudgetName") is not None:
-        out["budget_name"] = data["BudgetName"]
-    else:
-        out["budget_name"] = ""
-    if data.get("OldNotification") is not None:
-        import capo_budgets.types.notification
-
-        out["old_notification"] = (
-            capo_budgets.types.notification.deserialize_aws_json_1_1(
-                data["OldNotification"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateNotificationRequest.old_notification required"
-        )
-    if data.get("NewNotification") is not None:
-        import capo_budgets.types.notification
-
-        out["new_notification"] = (
-            capo_budgets.types.notification.deserialize_aws_json_1_1(
-                data["NewNotification"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateNotificationRequest.new_notification required"
-        )
     return out

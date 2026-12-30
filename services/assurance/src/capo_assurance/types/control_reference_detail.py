@@ -20,20 +20,6 @@ class ControlReferenceDetail(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ControlReferenceDetail) -> dict:
-    out: dict = {}
-    out["framework"] = value["framework"]
-    out["frameworkVersion"] = value["framework_version"]
-    out["controlId"] = value["control_id"]
-    if "link_source" in value:
-        import capo_assurance.types.link_source
-
-        out["linkSource"] = capo_assurance.types.link_source.serialize_cbor(
-            value["link_source"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ControlReferenceDetail:
     out: ControlReferenceDetail = {}  # type: ignore[typeddict-item]
     if data.get("framework") is not None:

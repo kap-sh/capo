@@ -29,17 +29,6 @@ def serialize_json(value: KubernetesClusterRoleConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KubernetesClusterRoleConfiguration:
-    out: KubernetesClusterRoleConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("externalId") is not None:
-        out["external_id"] = data["externalId"]
-    return out
-
-
 def redact_sensitive(value: KubernetesClusterRoleConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "external_id" in value:

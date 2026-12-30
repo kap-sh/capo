@@ -21,27 +21,6 @@ class S3Access(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: S3Access) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_odb.types.managed_resource_status
-
-        out["status"] = capo_odb.types.managed_resource_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    if "ipv4_addresses" in value:
-        import capo_odb.types.string_list
-
-        out["ipv4Addresses"] = capo_odb.types.string_list.serialize_aws_json_1_0(
-            value["ipv4_addresses"]
-        )
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "s3_policy_document" in value:
-        out["s3PolicyDocument"] = value["s3_policy_document"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> S3Access:
     out: S3Access = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

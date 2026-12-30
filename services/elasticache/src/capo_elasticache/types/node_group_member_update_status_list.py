@@ -13,20 +13,6 @@ NodeGroupMemberUpdateStatusList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: NodeGroupMemberUpdateStatusList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.node_group_member_update_status
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.node_group_member_update_status.serialize_query(
-            item, pairs, f"{prefix}.NodeGroupMemberUpdateStatus.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> NodeGroupMemberUpdateStatusList:
     import capo_elasticache.types.node_group_member_update_status
 
@@ -38,20 +24,6 @@ def deserialize_query(el: Element) -> NodeGroupMemberUpdateStatusList:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: NodeGroupMemberUpdateStatusList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.node_group_member_update_status
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.node_group_member_update_status.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

@@ -16,17 +16,6 @@ class GetTargetResourceTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTargetResourceTypeResponse) -> dict:
-    out: dict = {}
-    if "target_resource_type" in value:
-        import capo_fis.types.target_resource_type
-
-        out["targetResourceType"] = capo_fis.types.target_resource_type.serialize_json(
-            value["target_resource_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTargetResourceTypeResponse:
     out: GetTargetResourceTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("targetResourceType") is not None:

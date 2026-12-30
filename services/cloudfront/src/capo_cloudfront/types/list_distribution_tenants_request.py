@@ -37,23 +37,3 @@ def serialize_xml(
         SubElement(el, "Marker").text = str(value["marker"])
     if "max_items" in value:
         SubElement(el, "MaxItems").text = str(value["max_items"])
-
-
-def deserialize_xml(el: Element) -> ListDistributionTenantsRequest:
-    out: ListDistributionTenantsRequest = {}  # type: ignore[typeddict-item]
-    child_association_filter = el.find("AssociationFilter")
-    if child_association_filter is not None:
-        import capo_cloudfront.types.distribution_tenant_association_filter
-
-        out["association_filter"] = (
-            capo_cloudfront.types.distribution_tenant_association_filter.deserialize_xml(
-                child_association_filter
-            )
-        )
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_max_items = el.find("MaxItems")
-    if child_max_items is not None:
-        out["max_items"] = int(child_max_items.text or "")
-    return out

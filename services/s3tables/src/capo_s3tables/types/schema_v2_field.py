@@ -26,26 +26,3 @@ def serialize_json(value: SchemaV2Field) -> dict:
     if "doc" in value:
         out["doc"] = value["doc"]
     return out
-
-
-def deserialize_json(data: dict) -> SchemaV2Field:
-    out: SchemaV2Field = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = 0
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = None
-    if data.get("required") is not None:
-        out["required"] = data["required"]
-    else:
-        out["required"] = False
-    if data.get("doc") is not None:
-        out["doc"] = data["doc"]
-    return out

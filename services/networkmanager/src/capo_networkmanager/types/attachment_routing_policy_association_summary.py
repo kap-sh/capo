@@ -28,31 +28,6 @@ class AttachmentRoutingPolicyAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachmentRoutingPolicyAssociationSummary) -> dict:
-    out: dict = {}
-    if "attachment_id" in value:
-        out["AttachmentId"] = value["attachment_id"]
-    if "pending_routing_policies" in value:
-        import capo_networkmanager.types.constrained_string_list
-
-        out["PendingRoutingPolicies"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
-                value["pending_routing_policies"]
-            )
-        )
-    if "associated_routing_policies" in value:
-        import capo_networkmanager.types.constrained_string_list
-
-        out["AssociatedRoutingPolicies"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
-                value["associated_routing_policies"]
-            )
-        )
-    if "routing_policy_label" in value:
-        out["RoutingPolicyLabel"] = value["routing_policy_label"]
-    return out
-
-
 def deserialize_json(data: dict) -> AttachmentRoutingPolicyAssociationSummary:
     out: AttachmentRoutingPolicyAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("AttachmentId") is not None:

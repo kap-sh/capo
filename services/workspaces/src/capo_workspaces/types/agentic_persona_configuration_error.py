@@ -22,20 +22,6 @@ class AgenticPersonaConfigurationError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgenticPersonaConfigurationError) -> dict:
-    out: dict = {}
-    out["AgenticPersonaConfigurationId"] = value["agentic_persona_configuration_id"]
-    import capo_workspaces.types.agentic_persona_configuration_error_code
-
-    out["ErrorCode"] = (
-        capo_workspaces.types.agentic_persona_configuration_error_code.serialize_aws_json_1_1(
-            value["error_code"]
-        )
-    )
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfigurationError:
     out: AgenticPersonaConfigurationError = {}  # type: ignore[typeddict-item]
     if data.get("AgenticPersonaConfigurationId") is not None:
@@ -65,20 +51,6 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfigurationError:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticPersonaConfigurationError) -> dict:
-    out: dict = {}
-    out["AgenticPersonaConfigurationId"] = value["agentic_persona_configuration_id"]
-    import capo_workspaces.types.agentic_persona_configuration_error_code
-
-    out["ErrorCode"] = (
-        capo_workspaces.types.agentic_persona_configuration_error_code.serialize_cbor(
-            value["error_code"]
-        )
-    )
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgenticPersonaConfigurationError:
     out: AgenticPersonaConfigurationError = {}  # type: ignore[typeddict-item]
     if data.get("AgenticPersonaConfigurationId") is not None:

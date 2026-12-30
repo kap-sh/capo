@@ -25,18 +25,3 @@ def serialize_json(value: TransferCertificateRequest) -> dict:
     if "transfer_message" in value:
         out["transferMessage"] = value["transfer_message"]
     return out
-
-
-def deserialize_json(data: dict) -> TransferCertificateRequest:
-    out: TransferCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("certificateId") is not None:
-        out["certificate_id"] = data["certificateId"]
-    else:
-        out["certificate_id"] = ""
-    if data.get("targetAwsAccount") is not None:
-        out["target_aws_account"] = data["targetAwsAccount"]
-    else:
-        out["target_aws_account"] = ""
-    if data.get("transferMessage") is not None:
-        out["transfer_message"] = data["transferMessage"]
-    return out

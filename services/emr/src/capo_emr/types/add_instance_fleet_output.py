@@ -20,17 +20,6 @@ class AddInstanceFleetOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddInstanceFleetOutput) -> dict:
-    out: dict = {}
-    if "cluster_id" in value:
-        out["ClusterId"] = value["cluster_id"]
-    if "instance_fleet_id" in value:
-        out["InstanceFleetId"] = value["instance_fleet_id"]
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AddInstanceFleetOutput:
     out: AddInstanceFleetOutput = {}  # type: ignore[typeddict-item]
     if data.get("ClusterId") is not None:

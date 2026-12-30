@@ -19,18 +19,6 @@ class ListExecutionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListExecutionsOutput) -> dict:
-    out: dict = {}
-    import capo_sfn.types.execution_list
-
-    out["executions"] = capo_sfn.types.execution_list.serialize_aws_json_1_0(
-        value["executions"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListExecutionsOutput:
     out: ListExecutionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("executions") is not None:

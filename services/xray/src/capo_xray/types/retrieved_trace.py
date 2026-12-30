@@ -20,27 +20,6 @@ class RetrievedTrace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievedTrace) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "duration" in value:
-        out["Duration"] = (
-            "NaN"
-            if value["duration"] != value["duration"]
-            else "Infinity"
-            if value["duration"] == float("inf")
-            else "-Infinity"
-            if value["duration"] == float("-inf")
-            else value["duration"]
-        )
-    if "spans" in value:
-        import capo_xray.types.span_list
-
-        out["Spans"] = capo_xray.types.span_list.serialize_json(value["spans"])
-    return out
-
-
 def deserialize_json(data: dict) -> RetrievedTrace:
     out: RetrievedTrace = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

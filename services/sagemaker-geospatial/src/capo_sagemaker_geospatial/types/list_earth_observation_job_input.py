@@ -41,21 +41,6 @@ def serialize_json(value: ListEarthObservationJobInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ListEarthObservationJobInput:
-    out: ListEarthObservationJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("StatusEquals") is not None:
-        out["status_equals"] = data["StatusEquals"]
-    if data.get("SortOrder") is not None:
-        out["sort_order"] = data["SortOrder"]
-    if data.get("SortBy") is not None:
-        out["sort_by"] = data["SortBy"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out
-
-
 def redact_sensitive(value: ListEarthObservationJobInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:

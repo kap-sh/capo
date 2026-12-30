@@ -34,29 +34,3 @@ def serialize_aws_json_1_1(value: InventoryFilter) -> dict:
     if "value" in value:
         out["Value"] = value["value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InventoryFilter:
-    out: InventoryFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Condition") is not None:
-        import capo_license_manager.types.inventory_filter_condition
-
-        out["condition"] = (
-            capo_license_manager.types.inventory_filter_condition.deserialize_aws_json_1_1(
-                data["Condition"]
-            )
-        )
-    else:
-        import typing
-
-        out["condition"] = typing.cast(
-            "capo_license_manager.types.inventory_filter_condition.InventoryFilterCondition",
-            "",
-        )
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    return out

@@ -35,24 +35,3 @@ def serialize_aws_json_1_0(value: UpdateKinesisStreamingDestinationInput) -> dic
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateKinesisStreamingDestinationInput:
-    out: UpdateKinesisStreamingDestinationInput = {}  # type: ignore[typeddict-item]
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("StreamArn") is not None:
-        out["stream_arn"] = data["StreamArn"]
-    else:
-        out["stream_arn"] = ""
-    if data.get("UpdateKinesisStreamingConfiguration") is not None:
-        import capo_dynamodb.types.update_kinesis_streaming_configuration
-
-        out["update_kinesis_streaming_configuration"] = (
-            capo_dynamodb.types.update_kinesis_streaming_configuration.deserialize_aws_json_1_0(
-                data["UpdateKinesisStreamingConfiguration"]
-            )
-        )
-    return out

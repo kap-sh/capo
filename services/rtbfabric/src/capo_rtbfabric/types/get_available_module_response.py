@@ -37,33 +37,6 @@ class GetAvailableModuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAvailableModuleResponse) -> dict:
-    out: dict = {}
-    out["moduleId"] = value["module_id"]
-    out["moduleArn"] = value["module_arn"]
-    out["moduleName"] = value["module_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_rtbfabric.types.subscription_type
-
-    out["subscriptionType"] = capo_rtbfabric.types.subscription_type.serialize_json(
-        value["subscription_type"]
-    )
-    import capo_rtbfabric.types.subscription_status
-
-    out["subscriptionStatus"] = capo_rtbfabric.types.subscription_status.serialize_json(
-        value["subscription_status"]
-    )
-    if "marketplace_product_id" in value:
-        out["marketplaceProductId"] = value["marketplace_product_id"]
-    import capo_rtbfabric.types._prelude.timestamp
-
-    out["createdAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAvailableModuleResponse:
     out: GetAvailableModuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("moduleId") is not None:

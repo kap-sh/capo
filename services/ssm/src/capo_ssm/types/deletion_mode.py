@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ssm#DeletionMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DeletionMode: TypeAlias = Literal[
     "RemoveSharing",
@@ -11,7 +11,3 @@ DeletionMode: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: DeletionMode) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> DeletionMode:
-    return cast(DeletionMode, data)

@@ -19,21 +19,6 @@ class RegistrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistrationOutput) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "result" in value:
-        out["result"] = value["result"]
-    if "status" in value:
-        import capo_appflow.types.execution_status
-
-        out["status"] = capo_appflow.types.execution_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RegistrationOutput:
     out: RegistrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

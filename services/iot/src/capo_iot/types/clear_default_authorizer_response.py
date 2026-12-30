@@ -8,11 +8,6 @@ class ClearDefaultAuthorizerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClearDefaultAuthorizerResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> ClearDefaultAuthorizerResponse:
     out: ClearDefaultAuthorizerResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -29,20 +29,3 @@ def serialize_json(value: ExecuteGremlinProfileQueryInput) -> dict:
     if "index_ops" in value:
         out["profile.indexOps"] = value["index_ops"]
     return out
-
-
-def deserialize_json(data: dict) -> ExecuteGremlinProfileQueryInput:
-    out: ExecuteGremlinProfileQueryInput = {}  # type: ignore[typeddict-item]
-    if data.get("gremlin") is not None:
-        out["gremlin_query"] = data["gremlin"]
-    else:
-        out["gremlin_query"] = ""
-    if data.get("profile.results") is not None:
-        out["results"] = data["profile.results"]
-    if data.get("profile.chop") is not None:
-        out["chop"] = data["profile.chop"]
-    if data.get("profile.serializer") is not None:
-        out["serializer"] = data["profile.serializer"]
-    if data.get("profile.indexOps") is not None:
-        out["index_ops"] = data["profile.indexOps"]
-    return out

@@ -30,20 +30,3 @@ class ListDataLakeDatasetsRequest(TypedDict, closed=True):
 def serialize_json(value: ListDataLakeDatasetsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListDataLakeDatasetsRequest:
-    out: ListDataLakeDatasetsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instanceId") is not None:
-        out["instance_id"] = data["instanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("namespace") is not None:
-        out["namespace"] = data["namespace"]
-    else:
-        out["namespace"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

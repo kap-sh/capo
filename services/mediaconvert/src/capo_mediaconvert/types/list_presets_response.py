@@ -17,19 +17,6 @@ class ListPresetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPresetsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "presets" in value:
-        import capo_mediaconvert.types.__list_of_preset
-
-        out["presets"] = capo_mediaconvert.types.__list_of_preset.serialize_json(
-            value["presets"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListPresetsResponse:
     out: ListPresetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

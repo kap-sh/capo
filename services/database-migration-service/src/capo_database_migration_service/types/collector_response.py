@@ -53,55 +53,6 @@ class CollectorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CollectorResponse) -> dict:
-    out: dict = {}
-    if "collector_referenced_id" in value:
-        out["CollectorReferencedId"] = value["collector_referenced_id"]
-    if "collector_name" in value:
-        out["CollectorName"] = value["collector_name"]
-    if "collector_version" in value:
-        out["CollectorVersion"] = value["collector_version"]
-    if "version_status" in value:
-        import capo_database_migration_service.types.version_status
-
-        out["VersionStatus"] = (
-            capo_database_migration_service.types.version_status.serialize_aws_json_1_1(
-                value["version_status"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "s3_bucket_name" in value:
-        out["S3BucketName"] = value["s3_bucket_name"]
-    if "service_access_role_arn" in value:
-        out["ServiceAccessRoleArn"] = value["service_access_role_arn"]
-    if "collector_health_check" in value:
-        import capo_database_migration_service.types.collector_health_check
-
-        out["CollectorHealthCheck"] = (
-            capo_database_migration_service.types.collector_health_check.serialize_aws_json_1_1(
-                value["collector_health_check"]
-            )
-        )
-    if "last_data_received" in value:
-        out["LastDataReceived"] = value["last_data_received"]
-    if "registered_date" in value:
-        out["RegisteredDate"] = value["registered_date"]
-    if "created_date" in value:
-        out["CreatedDate"] = value["created_date"]
-    if "modified_date" in value:
-        out["ModifiedDate"] = value["modified_date"]
-    if "inventory_data" in value:
-        import capo_database_migration_service.types.inventory_data
-
-        out["InventoryData"] = (
-            capo_database_migration_service.types.inventory_data.serialize_aws_json_1_1(
-                value["inventory_data"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CollectorResponse:
     out: CollectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("CollectorReferencedId") is not None:

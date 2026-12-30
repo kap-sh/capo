@@ -16,9 +16,5 @@ BatchEvaluationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchEvaluationStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BatchEvaluationStatus:
     return cast(BatchEvaluationStatus, data)

@@ -15,20 +15,6 @@ class RestoreDBClusterGroupToPointInTimeResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RestoreDBClusterGroupToPointInTimeResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster_group" in value:
-        import capo_rds.types.db_cluster_group
-
-        capo_rds.types.db_cluster_group.serialize_query(
-            value["db_cluster_group"], pairs, f"{key_prefix}DBClusterGroup"
-        )
-
-
 def deserialize_query(el: Element) -> RestoreDBClusterGroupToPointInTimeResult:
     out: RestoreDBClusterGroupToPointInTimeResult = {}  # type: ignore[typeddict-item]
     child_db_cluster_group = el.find("DBClusterGroup")

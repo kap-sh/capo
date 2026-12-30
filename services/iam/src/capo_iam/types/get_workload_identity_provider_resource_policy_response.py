@@ -19,16 +19,6 @@ class GetWorkloadIdentityProviderResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetWorkloadIdentityProviderResourcePolicyResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-    pairs.append((f"{key_prefix}PolicyDocument", str(value["policy_document"])))
-
-
 def deserialize_query(el: Element) -> GetWorkloadIdentityProviderResourcePolicyResponse:
     out: GetWorkloadIdentityProviderResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")

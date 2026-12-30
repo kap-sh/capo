@@ -40,22 +40,3 @@ def serialize_json(value: InputDestinationRequest) -> dict:
     if "static_ip_address" in value:
         out["staticIpAddress"] = value["static_ip_address"]
     return out
-
-
-def deserialize_json(data: dict) -> InputDestinationRequest:
-    out: InputDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("streamName") is not None:
-        out["stream_name"] = data["streamName"]
-    if data.get("network") is not None:
-        out["network"] = data["network"]
-    if data.get("networkRoutes") is not None:
-        import capo_medialive.types.__list_of_input_request_destination_route
-
-        out["network_routes"] = (
-            capo_medialive.types.__list_of_input_request_destination_route.deserialize_json(
-                data["networkRoutes"]
-            )
-        )
-    if data.get("staticIpAddress") is not None:
-        out["static_ip_address"] = data["staticIpAddress"]
-    return out

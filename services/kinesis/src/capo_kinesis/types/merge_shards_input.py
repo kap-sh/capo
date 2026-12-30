@@ -36,22 +36,3 @@ def serialize_aws_json_1_1(value: MergeShardsInput) -> dict:
     if "stream_id" in value:
         out["StreamId"] = value["stream_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> MergeShardsInput:
-    out: MergeShardsInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("ShardToMerge") is not None:
-        out["shard_to_merge"] = data["ShardToMerge"]
-    else:
-        out["shard_to_merge"] = ""
-    if data.get("AdjacentShardToMerge") is not None:
-        out["adjacent_shard_to_merge"] = data["AdjacentShardToMerge"]
-    else:
-        out["adjacent_shard_to_merge"] = ""
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    return out

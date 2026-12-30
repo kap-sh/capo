@@ -30,32 +30,6 @@ class InquirySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InquirySummary) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["id"] = value["id"]
-    import capo_artifact.types.inquiry_status
-
-    out["status"] = capo_artifact.types.inquiry_status.serialize_json(value["status"])
-    import capo_artifact.types.inquiry_status_message
-
-    out["statusMessage"] = capo_artifact.types.inquiry_status_message.serialize_json(
-        value["status_message"]
-    )
-    import capo_artifact.types.input_source
-
-    out["inputSource"] = capo_artifact.types.input_source.serialize_json(
-        value["input_source"]
-    )
-    import capo_artifact.types.timestamp_attribute
-
-    out["createdAt"] = capo_artifact.types.timestamp_attribute.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> InquirySummary:
     out: InquirySummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

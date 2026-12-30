@@ -17,15 +17,6 @@ class CreateActivationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateActivationResult) -> dict:
-    out: dict = {}
-    if "activation_id" in value:
-        out["ActivationId"] = value["activation_id"]
-    if "activation_code" in value:
-        out["ActivationCode"] = value["activation_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateActivationResult:
     out: CreateActivationResult = {}  # type: ignore[typeddict-item]
     if data.get("ActivationId") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.appconfig#DeletionProtectionCheck``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DeletionProtectionCheck: TypeAlias = Literal[
     "ACCOUNT_DEFAULT",
@@ -12,7 +12,3 @@ DeletionProtectionCheck: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DeletionProtectionCheck) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DeletionProtectionCheck:
-    return cast(DeletionProtectionCheck, data)

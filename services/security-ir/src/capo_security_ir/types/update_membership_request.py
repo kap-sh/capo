@@ -65,43 +65,6 @@ def serialize_json(value: UpdateMembershipRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateMembershipRequest:
-    out: UpdateMembershipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("membershipId") is not None:
-        out["membership_id"] = data["membershipId"]
-    else:
-        out["membership_id"] = ""
-    if data.get("membershipName") is not None:
-        out["membership_name"] = data["membershipName"]
-    if data.get("incidentResponseTeam") is not None:
-        import capo_security_ir.types.incident_response_team
-
-        out["incident_response_team"] = (
-            capo_security_ir.types.incident_response_team.deserialize_json(
-                data["incidentResponseTeam"]
-            )
-        )
-    if data.get("optInFeatures") is not None:
-        import capo_security_ir.types.opt_in_features
-
-        out["opt_in_features"] = (
-            capo_security_ir.types.opt_in_features.deserialize_json(
-                data["optInFeatures"]
-            )
-        )
-    if data.get("membershipAccountsConfigurationsUpdate") is not None:
-        import capo_security_ir.types.membership_accounts_configurations_update
-
-        out["membership_accounts_configurations_update"] = (
-            capo_security_ir.types.membership_accounts_configurations_update.deserialize_json(
-                data["membershipAccountsConfigurationsUpdate"]
-            )
-        )
-    if data.get("undoMembershipCancellation") is not None:
-        out["undo_membership_cancellation"] = data["undoMembershipCancellation"]
-    return out
-
-
 def redact_sensitive(value: UpdateMembershipRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "membership_name" in value:

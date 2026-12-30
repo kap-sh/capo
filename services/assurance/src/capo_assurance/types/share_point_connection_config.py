@@ -25,18 +25,3 @@ def serialize_cbor(value: SharePointConnectionConfig) -> dict:
 
     out["sites"] = capo_assurance.types.site_url_list.serialize_cbor(value["sites"])
     return out
-
-
-def deserialize_cbor(data: dict) -> SharePointConnectionConfig:
-    out: SharePointConnectionConfig = {}  # type: ignore[typeddict-item]
-    if data.get("tenantId") is not None:
-        out["tenant_id"] = data["tenantId"]
-    if data.get("sites") is not None:
-        import capo_assurance.types.site_url_list
-
-        out["sites"] = capo_assurance.types.site_url_list.deserialize_cbor(
-            data["sites"]
-        )
-    else:
-        out["sites"] = []
-    return out

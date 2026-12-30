@@ -11,15 +11,6 @@ ListedAgreements: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListedAgreements) -> list:
-    import capo_transfer.types.listed_agreement
-
-    out: list = []
-    for item in value:
-        out.append(capo_transfer.types.listed_agreement.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ListedAgreements:
     import capo_transfer.types.listed_agreement
 

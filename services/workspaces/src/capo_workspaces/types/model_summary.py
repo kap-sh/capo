@@ -17,13 +17,6 @@ class ModelSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelSummary) -> dict:
-    out: dict = {}
-    out["ModelId"] = value["model_id"]
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModelSummary:
     out: ModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelId") is not None:
@@ -38,13 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ModelSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModelSummary) -> dict:
-    out: dict = {}
-    out["ModelId"] = value["model_id"]
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ModelSummary:
     out: ModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelId") is not None:

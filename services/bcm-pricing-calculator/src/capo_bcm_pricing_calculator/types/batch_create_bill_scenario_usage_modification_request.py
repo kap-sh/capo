@@ -37,26 +37,3 @@ def serialize_aws_json_1_0(
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> BatchCreateBillScenarioUsageModificationRequest:
-    out: BatchCreateBillScenarioUsageModificationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("billScenarioId") is not None:
-        out["bill_scenario_id"] = data["billScenarioId"]
-    else:
-        out["bill_scenario_id"] = ""
-    if data.get("usageModifications") is not None:
-        import capo_bcm_pricing_calculator.types.batch_create_bill_scenario_usage_modification_entries
-
-        out["usage_modifications"] = (
-            capo_bcm_pricing_calculator.types.batch_create_bill_scenario_usage_modification_entries.deserialize_aws_json_1_0(
-                data["usageModifications"]
-            )
-        )
-    else:
-        out["usage_modifications"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

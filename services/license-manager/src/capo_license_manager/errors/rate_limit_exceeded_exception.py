@@ -16,13 +16,6 @@ class RateLimitExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RateLimitExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RateLimitExceededException_:
     out: RateLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

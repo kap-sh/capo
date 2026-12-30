@@ -72,49 +72,6 @@ def serialize_json(value: CreateAssetRevisionInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateAssetRevisionInput:
-    out: CreateAssetRevisionInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("typeRevision") is not None:
-        out["type_revision"] = data["typeRevision"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("glossaryTerms") is not None:
-        import capo_datazone.types.glossary_terms
-
-        out["glossary_terms"] = capo_datazone.types.glossary_terms.deserialize_json(
-            data["glossaryTerms"]
-        )
-    if data.get("formsInput") is not None:
-        import capo_datazone.types.form_input_list
-
-        out["forms_input"] = capo_datazone.types.form_input_list.deserialize_json(
-            data["formsInput"]
-        )
-    if data.get("predictionConfiguration") is not None:
-        import capo_datazone.types.prediction_configuration
-
-        out["prediction_configuration"] = (
-            capo_datazone.types.prediction_configuration.deserialize_json(
-                data["predictionConfiguration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateAssetRevisionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

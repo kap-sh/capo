@@ -24,21 +24,6 @@ def serialize_json(value: HarnessSystemPrompt) -> list:
     return out
 
 
-def deserialize_json(data: list) -> HarnessSystemPrompt:
-    import capo_bedrock_agentcore.types.harness_system_content_block
-
-    out: HarnessSystemPrompt = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agentcore.types.harness_system_content_block.deserialize_json(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: HarnessSystemPrompt) -> list[Any]:
     import capo_bedrock_agentcore.types.harness_system_content_block
 

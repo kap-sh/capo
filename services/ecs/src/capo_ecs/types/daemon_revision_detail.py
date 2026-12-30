@@ -24,23 +24,6 @@ class DaemonRevisionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonRevisionDetail) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "capacity_providers" in value:
-        import capo_ecs.types.daemon_capacity_provider_list
-
-        out["capacityProviders"] = (
-            capo_ecs.types.daemon_capacity_provider_list.serialize_aws_json_1_1(
-                value["capacity_providers"]
-            )
-        )
-    out["totalRunningCount"] = value.get("total_running_count", 0)
-    out["totalWithoutDaemonCount"] = value.get("total_without_daemon_count", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DaemonRevisionDetail:
     out: DaemonRevisionDetail = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

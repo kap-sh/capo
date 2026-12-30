@@ -13,19 +13,6 @@ IpamAddressHistoryRecordSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamAddressHistoryRecordSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.ipam_address_history_record
-
-        capo_ec2.types.ipam_address_history_record.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> IpamAddressHistoryRecordSet:
     import capo_ec2.types.ipam_address_history_record
 

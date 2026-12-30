@@ -11,15 +11,6 @@ TimeSeriesServiceStatisticsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeSeriesServiceStatisticsList) -> list:
-    import capo_xray.types.time_series_service_statistics
-
-    out: list = []
-    for item in value:
-        out.append(capo_xray.types.time_series_service_statistics.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TimeSeriesServiceStatisticsList:
     import capo_xray.types.time_series_service_statistics
 

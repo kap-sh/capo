@@ -13,21 +13,6 @@ CapacityReservationFleetCancellationStateSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CapacityReservationFleetCancellationStateSet,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.capacity_reservation_fleet_cancellation_state
-
-        capo_ec2.types.capacity_reservation_fleet_cancellation_state.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CapacityReservationFleetCancellationStateSet:
     import capo_ec2.types.capacity_reservation_fleet_cancellation_state
 

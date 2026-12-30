@@ -13,17 +13,6 @@ class MigrationStats(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationStats) -> dict:
-    out: dict = {}
-    if "objects_migrated" in value:
-        out["objectsMigrated"] = value["objects_migrated"]
-    if "objects_failed_migration" in value:
-        out["objectsFailedMigration"] = value["objects_failed_migration"]
-    if "objects_pending_migration" in value:
-        out["objectsPendingMigration"] = value["objects_pending_migration"]
-    return out
-
-
 def deserialize_json(data: dict) -> MigrationStats:
     out: MigrationStats = {}  # type: ignore[typeddict-item]
     if data.get("objectsMigrated") is not None:

@@ -17,18 +17,6 @@ class ListAgentContextsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAgentContextsResponse) -> dict:
-    out: dict = {}
-    import capo_wellarchitected.types.context_summaries
-
-    out["items"] = capo_wellarchitected.types.context_summaries.serialize_json(
-        value["items"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAgentContextsResponse:
     out: ListAgentContextsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

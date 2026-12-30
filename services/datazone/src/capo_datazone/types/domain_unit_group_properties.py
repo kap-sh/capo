@@ -9,13 +9,6 @@ class DomainUnitGroupProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainUnitGroupProperties) -> dict:
-    out: dict = {}
-    if "group_id" in value:
-        out["groupId"] = value["group_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DomainUnitGroupProperties:
     out: DomainUnitGroupProperties = {}  # type: ignore[typeddict-item]
     if data.get("groupId") is not None:

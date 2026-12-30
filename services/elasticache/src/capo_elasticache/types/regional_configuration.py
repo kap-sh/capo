@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.resharding_configuration_list
     import capo_elasticache.types.string
@@ -46,23 +44,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}ReshardingConfiguration",
         )
-
-
-def deserialize_query(el: Element) -> RegionalConfiguration:
-    out: RegionalConfiguration = {}  # type: ignore[typeddict-item]
-    child_replication_group_id = el.find("ReplicationGroupId")
-    if child_replication_group_id is not None:
-        out["replication_group_id"] = str(child_replication_group_id.text or "")
-    child_replication_group_region = el.find("ReplicationGroupRegion")
-    if child_replication_group_region is not None:
-        out["replication_group_region"] = str(child_replication_group_region.text or "")
-    child_resharding_configuration = el.find("ReshardingConfiguration")
-    if child_resharding_configuration is not None:
-        import capo_elasticache.types.resharding_configuration_list
-
-        out["resharding_configuration"] = (
-            capo_elasticache.types.resharding_configuration_list.deserialize_query(
-                child_resharding_configuration
-            )
-        )
-    return out

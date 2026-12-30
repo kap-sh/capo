@@ -29,32 +29,6 @@ class Ec2InstanceAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ec2InstanceAggregationResponse) -> dict:
-    out: dict = {}
-    out["instanceId"] = value["instance_id"]
-    if "ami" in value:
-        out["ami"] = value["ami"]
-    if "operating_system" in value:
-        out["operatingSystem"] = value["operating_system"]
-    if "instance_tags" in value:
-        import capo_inspector2.types.tag_map
-
-        out["instanceTags"] = capo_inspector2.types.tag_map.serialize_json(
-            value["instance_tags"]
-        )
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "severity_counts" in value:
-        import capo_inspector2.types.severity_counts
-
-        out["severityCounts"] = capo_inspector2.types.severity_counts.serialize_json(
-            value["severity_counts"]
-        )
-    if "network_findings" in value:
-        out["networkFindings"] = value["network_findings"]
-    return out
-
-
 def deserialize_json(data: dict) -> Ec2InstanceAggregationResponse:
     out: Ec2InstanceAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:

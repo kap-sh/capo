@@ -17,18 +17,6 @@ class ListPlanViolationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPlanViolationsResponse) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.plan_violation_list
-
-    out["Violations"] = capo_amplifygen3.types.plan_violation_list.serialize_json(
-        value["violations"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPlanViolationsResponse:
     out: ListPlanViolationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Violations") is not None:

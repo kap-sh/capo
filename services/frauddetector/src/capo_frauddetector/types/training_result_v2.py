@@ -29,43 +29,6 @@ class TrainingResultV2(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingResultV2) -> dict:
-    out: dict = {}
-    if "data_validation_metrics" in value:
-        import capo_frauddetector.types.data_validation_metrics
-
-        out["dataValidationMetrics"] = (
-            capo_frauddetector.types.data_validation_metrics.serialize_aws_json_1_1(
-                value["data_validation_metrics"]
-            )
-        )
-    if "training_metrics_v2" in value:
-        import capo_frauddetector.types.training_metrics_v2
-
-        out["trainingMetricsV2"] = (
-            capo_frauddetector.types.training_metrics_v2.serialize_aws_json_1_1(
-                value["training_metrics_v2"]
-            )
-        )
-    if "variable_importance_metrics" in value:
-        import capo_frauddetector.types.variable_importance_metrics
-
-        out["variableImportanceMetrics"] = (
-            capo_frauddetector.types.variable_importance_metrics.serialize_aws_json_1_1(
-                value["variable_importance_metrics"]
-            )
-        )
-    if "aggregated_variables_importance_metrics" in value:
-        import capo_frauddetector.types.aggregated_variables_importance_metrics
-
-        out["aggregatedVariablesImportanceMetrics"] = (
-            capo_frauddetector.types.aggregated_variables_importance_metrics.serialize_aws_json_1_1(
-                value["aggregated_variables_importance_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrainingResultV2:
     out: TrainingResultV2 = {}  # type: ignore[typeddict-item]
     if data.get("dataValidationMetrics") is not None:

@@ -19,20 +19,6 @@ class ListPolicyTemplatesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListPolicyTemplatesOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_verifiedpermissions.types.policy_templates_list
-
-    out["policyTemplates"] = (
-        capo_verifiedpermissions.types.policy_templates_list.serialize_aws_json_1_0(
-            value["policy_templates"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListPolicyTemplatesOutput:
     out: ListPolicyTemplatesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

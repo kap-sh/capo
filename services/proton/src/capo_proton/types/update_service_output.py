@@ -16,14 +16,6 @@ class UpdateServiceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateServiceOutput) -> dict:
-    out: dict = {}
-    import capo_proton.types.service
-
-    out["service"] = capo_proton.types.service.serialize_aws_json_1_0(value["service"])
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateServiceOutput:
     out: UpdateServiceOutput = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.xray#TimeRangeType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TimeRangeType: TypeAlias = Literal[
     "TraceId",
@@ -12,7 +12,3 @@ TimeRangeType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TimeRangeType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TimeRangeType:
-    return cast(TimeRangeType, data)

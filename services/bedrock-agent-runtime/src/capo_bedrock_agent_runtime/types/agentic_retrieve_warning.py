@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_agent_runtime.errors import DeserializationError
 from capo_bedrock_agent_runtime.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ AgenticRetrieveWarning: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveWarning) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AgenticRetrieveWarning: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "message" in value:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_warning_message
-
-        return {
-            "message": capo_bedrock_agent_runtime.types.agentic_retrieve_warning_message.serialize_json(
-                value["message"]
-            )
-        }
-    elif "guardrail" in value:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_guardrail_warning
-
-        return {
-            "guardrail": capo_bedrock_agent_runtime.types.agentic_retrieve_guardrail_warning.serialize_json(
-                value["guardrail"]
-            )
-        }
-    else:
-        raise SerializationError("AgenticRetrieveWarning: no variant present")
-
-
 def deserialize_json(data: dict) -> AgenticRetrieveWarning:
     if data.get("message") is not None:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_warning_message

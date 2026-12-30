@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.integer
@@ -79,53 +77,3 @@ def serialize_ec2_query(
         capo_ec2.types.placement_strategy.serialize_ec2_query(
             value["strategy"], pairs, f"{key_prefix}Strategy"
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreatePlacementGroupRequest:
-    out: CreatePlacementGroupRequest = {}  # type: ignore[typeddict-item]
-    child_partition_count = el.find("PartitionCount")
-    if child_partition_count is not None:
-        out["partition_count"] = int(child_partition_count.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_spread_level = el.find("SpreadLevel")
-    if child_spread_level is not None:
-        import capo_ec2.types.spread_level
-
-        out["spread_level"] = capo_ec2.types.spread_level.deserialize_ec2_query(
-            child_spread_level
-        )
-    child_linked_group_id = el.find("LinkedGroupId")
-    if child_linked_group_id is not None:
-        out["linked_group_id"] = str(child_linked_group_id.text or "")
-    child_operator = el.find("Operator")
-    if child_operator is not None:
-        import capo_ec2.types.operator_request
-
-        out["operator"] = capo_ec2.types.operator_request.deserialize_ec2_query(
-            child_operator
-        )
-    child_parent_group_id = el.find("ParentGroupId")
-    if child_parent_group_id is not None:
-        out["parent_group_id"] = str(child_parent_group_id.text or "")
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_group_name = el.find("groupName")
-    if child_group_name is not None:
-        out["group_name"] = str(child_group_name.text or "")
-    child_strategy = el.find("strategy")
-    if child_strategy is not None:
-        import capo_ec2.types.placement_strategy
-
-        out["strategy"] = capo_ec2.types.placement_strategy.deserialize_ec2_query(
-            child_strategy
-        )
-    return out

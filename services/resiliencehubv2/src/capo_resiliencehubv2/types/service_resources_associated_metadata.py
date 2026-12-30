@@ -18,21 +18,6 @@ class ServiceResourcesAssociatedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceResourcesAssociatedMetadata) -> dict:
-    out: dict = {}
-    if "resource_count" in value:
-        out["resourceCount"] = value["resource_count"]
-    if "resource_types" in value:
-        import capo_resiliencehubv2.types.resource_type_list
-
-        out["resourceTypes"] = (
-            capo_resiliencehubv2.types.resource_type_list.serialize_json(
-                value["resource_types"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceResourcesAssociatedMetadata:
     out: ServiceResourcesAssociatedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("resourceCount") is not None:

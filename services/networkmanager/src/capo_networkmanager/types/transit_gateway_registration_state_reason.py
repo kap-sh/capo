@@ -21,21 +21,6 @@ class TransitGatewayRegistrationStateReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransitGatewayRegistrationStateReason) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_networkmanager.types.transit_gateway_registration_state
-
-        out["Code"] = (
-            capo_networkmanager.types.transit_gateway_registration_state.serialize_json(
-                value["code"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> TransitGatewayRegistrationStateReason:
     out: TransitGatewayRegistrationStateReason = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

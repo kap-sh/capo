@@ -21,19 +21,6 @@ class RemediationParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationParameter) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "required" in value:
-        out["Required"] = value["required"]
-    return out
-
-
 def deserialize_json(data: dict) -> RemediationParameter:
     out: RemediationParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -17,20 +17,6 @@ class ListExecutionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListExecutionsResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.execution_summaries
-
-    out["executionSummaries"] = (
-        capo_iotsitewise.types.execution_summaries.serialize_json(
-            value["execution_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListExecutionsResponse:
     out: ListExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionSummaries") is not None:

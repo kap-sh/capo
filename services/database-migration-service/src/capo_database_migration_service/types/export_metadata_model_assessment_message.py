@@ -39,26 +39,3 @@ def serialize_aws_json_1_1(value: ExportMetadataModelAssessmentMessage) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ExportMetadataModelAssessmentMessage:
-    out: ExportMetadataModelAssessmentMessage = {}  # type: ignore[typeddict-item]
-    if data.get("MigrationProjectIdentifier") is not None:
-        out["migration_project_identifier"] = data["MigrationProjectIdentifier"]
-    else:
-        out["migration_project_identifier"] = ""
-    if data.get("SelectionRules") is not None:
-        out["selection_rules"] = data["SelectionRules"]
-    else:
-        out["selection_rules"] = ""
-    if data.get("FileName") is not None:
-        out["file_name"] = data["FileName"]
-    if data.get("AssessmentReportTypes") is not None:
-        import capo_database_migration_service.types.assessment_report_types_list
-
-        out["assessment_report_types"] = (
-            capo_database_migration_service.types.assessment_report_types_list.deserialize_aws_json_1_1(
-                data["AssessmentReportTypes"]
-            )
-        )
-    return out

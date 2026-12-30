@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentcore#OAuthGrantType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 OAuthGrantType: TypeAlias = Literal[
     "CLIENT_CREDENTIALS",
@@ -12,7 +12,3 @@ OAuthGrantType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: OAuthGrantType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> OAuthGrantType:
-    return cast(OAuthGrantType, data)

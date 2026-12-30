@@ -30,45 +30,6 @@ class SnaplockConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnaplockConfiguration) -> dict:
-    out: dict = {}
-    if "audit_log_volume" in value:
-        out["AuditLogVolume"] = value["audit_log_volume"]
-    if "autocommit_period" in value:
-        import capo_fsx.types.autocommit_period
-
-        out["AutocommitPeriod"] = (
-            capo_fsx.types.autocommit_period.serialize_aws_json_1_1(
-                value["autocommit_period"]
-            )
-        )
-    if "privileged_delete" in value:
-        import capo_fsx.types.privileged_delete
-
-        out["PrivilegedDelete"] = (
-            capo_fsx.types.privileged_delete.serialize_aws_json_1_1(
-                value["privileged_delete"]
-            )
-        )
-    if "retention_period" in value:
-        import capo_fsx.types.snaplock_retention_period
-
-        out["RetentionPeriod"] = (
-            capo_fsx.types.snaplock_retention_period.serialize_aws_json_1_1(
-                value["retention_period"]
-            )
-        )
-    if "snaplock_type" in value:
-        import capo_fsx.types.snaplock_type
-
-        out["SnaplockType"] = capo_fsx.types.snaplock_type.serialize_aws_json_1_1(
-            value["snaplock_type"]
-        )
-    if "volume_append_mode_enabled" in value:
-        out["VolumeAppendModeEnabled"] = value["volume_append_mode_enabled"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SnaplockConfiguration:
     out: SnaplockConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AuditLogVolume") is not None:

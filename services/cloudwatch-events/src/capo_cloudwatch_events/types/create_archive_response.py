@@ -25,31 +25,6 @@ class CreateArchiveResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateArchiveResponse) -> dict:
-    out: dict = {}
-    if "archive_arn" in value:
-        out["ArchiveArn"] = value["archive_arn"]
-    if "state" in value:
-        import capo_cloudwatch_events.types.archive_state
-
-        out["State"] = (
-            capo_cloudwatch_events.types.archive_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "creation_time" in value:
-        import capo_cloudwatch_events.types.timestamp
-
-        out["CreationTime"] = (
-            capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
-                value["creation_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateArchiveResponse:
     out: CreateArchiveResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArchiveArn") is not None:

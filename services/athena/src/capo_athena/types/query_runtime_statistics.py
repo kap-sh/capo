@@ -22,31 +22,6 @@ class QueryRuntimeStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryRuntimeStatistics) -> dict:
-    out: dict = {}
-    if "timeline" in value:
-        import capo_athena.types.query_runtime_statistics_timeline
-
-        out["Timeline"] = (
-            capo_athena.types.query_runtime_statistics_timeline.serialize_json(
-                value["timeline"]
-            )
-        )
-    if "rows" in value:
-        import capo_athena.types.query_runtime_statistics_rows
-
-        out["Rows"] = capo_athena.types.query_runtime_statistics_rows.serialize_json(
-            value["rows"]
-        )
-    if "output_stage" in value:
-        import capo_athena.types.query_stage
-
-        out["OutputStage"] = capo_athena.types.query_stage.serialize_json(
-            value["output_stage"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QueryRuntimeStatistics:
     out: QueryRuntimeStatistics = {}  # type: ignore[typeddict-item]
     if data.get("Timeline") is not None:

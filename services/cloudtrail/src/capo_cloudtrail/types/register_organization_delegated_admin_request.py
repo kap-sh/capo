@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: RegisterOrganizationDelegatedAdminRequest) -> 
     out: dict = {}
     out["MemberAccountId"] = value["member_account_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RegisterOrganizationDelegatedAdminRequest:
-    out: RegisterOrganizationDelegatedAdminRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MemberAccountId") is not None:
-        out["member_account_id"] = data["MemberAccountId"]
-    else:
-        out["member_account_id"] = ""
-    return out

@@ -11,17 +11,6 @@ ServiceDependencies: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceDependencies) -> list:
-    import capo_application_signals.types.service_dependency
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_application_signals.types.service_dependency.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ServiceDependencies:
     import capo_application_signals.types.service_dependency
 

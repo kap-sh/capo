@@ -49,28 +49,3 @@ def serialize_json(value: AssociatePublisherRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociatePublisherRequest:
-    out: AssociatePublisherRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recordArn") is not None:
-        out["record_arn"] = data["recordArn"]
-    else:
-        out["record_arn"] = ""
-    if data.get("publisherArn") is not None:
-        out["publisher_arn"] = data["publisherArn"]
-    else:
-        out["publisher_arn"] = ""
-    if data.get("subdomain") is not None:
-        out["subdomain"] = data["subdomain"]
-    if data.get("categories") is not None:
-        import capo_agent_registry_control.types.category_list
-
-        out["categories"] = (
-            capo_agent_registry_control.types.category_list.deserialize_json(
-                data["categories"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

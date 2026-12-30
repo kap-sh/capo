@@ -26,21 +26,6 @@ def serialize_aws_json_1_1(value: BatchGetAgenticContextMetadataRequest) -> dict
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticContextMetadataRequest:
-    out: BatchGetAgenticContextMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgenticContextIds") is not None:
-        import capo_workspaces.types.agentic_context_lookup_id_list
-
-        out["agentic_context_ids"] = (
-            capo_workspaces.types.agentic_context_lookup_id_list.deserialize_aws_json_1_1(
-                data["AgenticContextIds"]
-            )
-        )
-    else:
-        out["agentic_context_ids"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: BatchGetAgenticContextMetadataRequest) -> dict:
     out: dict = {}
@@ -51,19 +36,4 @@ def serialize_cbor(value: BatchGetAgenticContextMetadataRequest) -> dict:
             value["agentic_context_ids"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> BatchGetAgenticContextMetadataRequest:
-    out: BatchGetAgenticContextMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgenticContextIds") is not None:
-        import capo_workspaces.types.agentic_context_lookup_id_list
-
-        out["agentic_context_ids"] = (
-            capo_workspaces.types.agentic_context_lookup_id_list.deserialize_cbor(
-                data["AgenticContextIds"]
-            )
-        )
-    else:
-        out["agentic_context_ids"] = []
     return out

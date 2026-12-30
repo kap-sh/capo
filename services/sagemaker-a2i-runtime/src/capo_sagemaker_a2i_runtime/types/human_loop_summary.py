@@ -34,31 +34,6 @@ class HumanLoopSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HumanLoopSummary) -> dict:
-    out: dict = {}
-    if "human_loop_name" in value:
-        out["HumanLoopName"] = value["human_loop_name"]
-    if "human_loop_status" in value:
-        import capo_sagemaker_a2i_runtime.types.human_loop_status
-
-        out["HumanLoopStatus"] = (
-            capo_sagemaker_a2i_runtime.types.human_loop_status.serialize_json(
-                value["human_loop_status"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker_a2i_runtime.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker_a2i_runtime.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "flow_definition_arn" in value:
-        out["FlowDefinitionArn"] = value["flow_definition_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> HumanLoopSummary:
     out: HumanLoopSummary = {}  # type: ignore[typeddict-item]
     if data.get("HumanLoopName") is not None:

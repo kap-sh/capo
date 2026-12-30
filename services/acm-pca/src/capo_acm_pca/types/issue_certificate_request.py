@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_acm_pca.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_acm_pca.types.api_passthrough
     import capo_acm_pca.types.arn
@@ -89,71 +87,6 @@ def serialize_aws_json_1_1(value: IssueCertificateRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IssueCertificateRequest:
-    out: IssueCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApiPassthrough") is not None:
-        import capo_acm_pca.types.api_passthrough
-
-        out["api_passthrough"] = (
-            capo_acm_pca.types.api_passthrough.deserialize_aws_json_1_1(
-                data["ApiPassthrough"]
-            )
-        )
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
-    if data.get("Csr") is not None:
-        import capo_acm_pca.types.csr_blob
-
-        out["csr"] = capo_acm_pca.types.csr_blob.deserialize_aws_json_1_1(data["Csr"])
-    else:
-        out["csr"] = b""
-    if data.get("SigningAlgorithm") is not None:
-        import capo_acm_pca.types.signing_algorithm
-
-        out["signing_algorithm"] = (
-            capo_acm_pca.types.signing_algorithm.deserialize_aws_json_1_1(
-                data["SigningAlgorithm"]
-            )
-        )
-    else:
-        import typing
-
-        out["signing_algorithm"] = typing.cast(
-            "capo_acm_pca.types.signing_algorithm.SigningAlgorithm", ""
-        )
-    if data.get("TemplateArn") is not None:
-        out["template_arn"] = data["TemplateArn"]
-    if data.get("Validity") is not None:
-        import capo_acm_pca.types.validity
-
-        out["validity"] = capo_acm_pca.types.validity.deserialize_aws_json_1_1(
-            data["Validity"]
-        )
-    else:
-        raise DeserializationError("IssueCertificateRequest.validity required")
-    if data.get("ValidityNotBefore") is not None:
-        import capo_acm_pca.types.validity
-
-        out["validity_not_before"] = (
-            capo_acm_pca.types.validity.deserialize_aws_json_1_1(
-                data["ValidityNotBefore"]
-            )
-        )
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    if data.get("ReturnValues") is not None:
-        import capo_acm_pca.types.issue_certificate_return_value
-
-        out["return_values"] = (
-            capo_acm_pca.types.issue_certificate_return_value.deserialize_aws_json_1_1(
-                data["ReturnValues"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: IssueCertificateRequest) -> dict:
     out: dict = {}
@@ -191,65 +124,6 @@ def serialize_cbor(value: IssueCertificateRequest) -> dict:
         out["ReturnValues"] = (
             capo_acm_pca.types.issue_certificate_return_value.serialize_cbor(
                 value["return_values"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> IssueCertificateRequest:
-    out: IssueCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApiPassthrough") is not None:
-        import capo_acm_pca.types.api_passthrough
-
-        out["api_passthrough"] = capo_acm_pca.types.api_passthrough.deserialize_cbor(
-            data["ApiPassthrough"]
-        )
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
-    if data.get("Csr") is not None:
-        import capo_acm_pca.types.csr_blob
-
-        out["csr"] = capo_acm_pca.types.csr_blob.deserialize_cbor(data["Csr"])
-    else:
-        out["csr"] = b""
-    if data.get("SigningAlgorithm") is not None:
-        import capo_acm_pca.types.signing_algorithm
-
-        out["signing_algorithm"] = (
-            capo_acm_pca.types.signing_algorithm.deserialize_cbor(
-                data["SigningAlgorithm"]
-            )
-        )
-    else:
-        import typing
-
-        out["signing_algorithm"] = typing.cast(
-            "capo_acm_pca.types.signing_algorithm.SigningAlgorithm", ""
-        )
-    if data.get("TemplateArn") is not None:
-        out["template_arn"] = data["TemplateArn"]
-    if data.get("Validity") is not None:
-        import capo_acm_pca.types.validity
-
-        out["validity"] = capo_acm_pca.types.validity.deserialize_cbor(data["Validity"])
-    else:
-        raise DeserializationError("IssueCertificateRequest.validity required")
-    if data.get("ValidityNotBefore") is not None:
-        import capo_acm_pca.types.validity
-
-        out["validity_not_before"] = capo_acm_pca.types.validity.deserialize_cbor(
-            data["ValidityNotBefore"]
-        )
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    if data.get("ReturnValues") is not None:
-        import capo_acm_pca.types.issue_certificate_return_value
-
-        out["return_values"] = (
-            capo_acm_pca.types.issue_certificate_return_value.deserialize_cbor(
-                data["ReturnValues"]
             )
         )
     return out

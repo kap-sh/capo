@@ -17,23 +17,6 @@ class TimeOffValidationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeOffValidationResult) -> dict:
-    out: dict = {}
-    import capo_connectscheduling.types.time_off_validation_severity
-
-    out["Severity"] = (
-        capo_connectscheduling.types.time_off_validation_severity.serialize_json(
-            value["severity"]
-        )
-    )
-    import capo_connectscheduling.types.time_off_validation_code
-
-    out["Code"] = capo_connectscheduling.types.time_off_validation_code.serialize_json(
-        value["code"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TimeOffValidationResult:
     out: TimeOffValidationResult = {}  # type: ignore[typeddict-item]
     if data.get("Severity") is not None:

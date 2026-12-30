@@ -21,23 +21,6 @@ class CompareDomainConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompareDomainConfigurationResponse) -> dict:
-    out: dict = {}
-    if "source_domain_arn" in value:
-        out["SourceDomainArn"] = value["source_domain_arn"]
-    if "target_domain_arn" in value:
-        out["TargetDomainArn"] = value["target_domain_arn"]
-    if "categories" in value:
-        import capo_opensearch.types.compare_domain_configuration_category_map
-
-        out["Categories"] = (
-            capo_opensearch.types.compare_domain_configuration_category_map.serialize_json(
-                value["categories"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CompareDomainConfigurationResponse:
     out: CompareDomainConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("SourceDomainArn") is not None:

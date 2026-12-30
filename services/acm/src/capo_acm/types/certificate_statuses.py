@@ -18,14 +18,3 @@ def serialize_aws_json_1_1(value: CertificateStatuses) -> list:
     for item in value:
         out.append(capo_acm.types.certificate_status.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> CertificateStatuses:
-    import capo_acm.types.certificate_status
-
-    out: CertificateStatuses = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_acm.types.certificate_status.deserialize_aws_json_1_1(item))
-    return out

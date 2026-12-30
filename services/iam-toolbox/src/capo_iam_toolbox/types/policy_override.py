@@ -21,16 +21,3 @@ def serialize_json(value: PolicyOverride) -> dict:
     out["policyUri"] = value["policy_uri"]
     out["policyDocument"] = value["policy_document"]
     return out
-
-
-def deserialize_json(data: dict) -> PolicyOverride:
-    out: PolicyOverride = {}  # type: ignore[typeddict-item]
-    if data.get("policyUri") is not None:
-        out["policy_uri"] = data["policyUri"]
-    else:
-        out["policy_uri"] = ""
-    if data.get("policyDocument") is not None:
-        out["policy_document"] = data["policyDocument"]
-    else:
-        out["policy_document"] = None
-    return out

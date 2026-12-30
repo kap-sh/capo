@@ -43,41 +43,6 @@ class StartSnapshotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSnapshotResponse) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "snapshot_id" in value:
-        out["SnapshotId"] = value["snapshot_id"]
-    if "owner_id" in value:
-        out["OwnerId"] = value["owner_id"]
-    if "status" in value:
-        import capo_ebs.types.status
-
-        out["Status"] = capo_ebs.types.status.serialize_json(value["status"])
-    if "start_time" in value:
-        import capo_ebs.types.time_stamp
-
-        out["StartTime"] = capo_ebs.types.time_stamp.serialize_json(value["start_time"])
-    if "volume_size" in value:
-        out["VolumeSize"] = value["volume_size"]
-    if "block_size" in value:
-        out["BlockSize"] = value["block_size"]
-    if "tags" in value:
-        import capo_ebs.types.tags
-
-        out["Tags"] = capo_ebs.types.tags.serialize_json(value["tags"])
-    if "parent_snapshot_id" in value:
-        out["ParentSnapshotId"] = value["parent_snapshot_id"]
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    if "sse_type" in value:
-        import capo_ebs.types.sse_type
-
-        out["SseType"] = capo_ebs.types.sse_type.serialize_json(value["sse_type"])
-    return out
-
-
 def deserialize_json(data: dict) -> StartSnapshotResponse:
     out: StartSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

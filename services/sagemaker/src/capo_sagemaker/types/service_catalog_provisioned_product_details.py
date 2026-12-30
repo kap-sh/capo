@@ -21,17 +21,6 @@ class ServiceCatalogProvisionedProductDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceCatalogProvisionedProductDetails) -> dict:
-    out: dict = {}
-    if "provisioned_product_id" in value:
-        out["ProvisionedProductId"] = value["provisioned_product_id"]
-    if "provisioned_product_status_message" in value:
-        out["ProvisionedProductStatusMessage"] = value[
-            "provisioned_product_status_message"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceCatalogProvisionedProductDetails:
     out: ServiceCatalogProvisionedProductDetails = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProductId") is not None:

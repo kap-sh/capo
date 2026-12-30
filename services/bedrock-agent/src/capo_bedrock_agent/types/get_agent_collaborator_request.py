@@ -22,20 +22,3 @@ class GetAgentCollaboratorRequest(TypedDict, closed=True):
 def serialize_json(value: GetAgentCollaboratorRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAgentCollaboratorRequest:
-    out: GetAgentCollaboratorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentId") is not None:
-        out["agent_id"] = data["agentId"]
-    else:
-        out["agent_id"] = ""
-    if data.get("agentVersion") is not None:
-        out["agent_version"] = data["agentVersion"]
-    else:
-        out["agent_version"] = ""
-    if data.get("collaboratorId") is not None:
-        out["collaborator_id"] = data["collaboratorId"]
-    else:
-        out["collaborator_id"] = ""
-    return out

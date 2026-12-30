@@ -31,43 +31,6 @@ class IntermediateTableInheritedConstraints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntermediateTableInheritedConstraints) -> dict:
-    out: dict = {}
-    if "additional_analyses" in value:
-        import capo_cleanrooms.types.inherited_additional_analyses
-
-        out["additionalAnalyses"] = (
-            capo_cleanrooms.types.inherited_additional_analyses.serialize_json(
-                value["additional_analyses"]
-            )
-        )
-    if "allowed_additional_analyses" in value:
-        import capo_cleanrooms.types.inherited_allowed_additional_analyses
-
-        out["allowedAdditionalAnalyses"] = (
-            capo_cleanrooms.types.inherited_allowed_additional_analyses.serialize_json(
-                value["allowed_additional_analyses"]
-            )
-        )
-    if "allowed_result_receivers" in value:
-        import capo_cleanrooms.types.inherited_allowed_result_receivers
-
-        out["allowedResultReceivers"] = (
-            capo_cleanrooms.types.inherited_allowed_result_receivers.serialize_json(
-                value["allowed_result_receivers"]
-            )
-        )
-    if "disallowed_output_columns" in value:
-        import capo_cleanrooms.types.inherited_disallowed_output_columns
-
-        out["disallowedOutputColumns"] = (
-            capo_cleanrooms.types.inherited_disallowed_output_columns.serialize_json(
-                value["disallowed_output_columns"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IntermediateTableInheritedConstraints:
     out: IntermediateTableInheritedConstraints = {}  # type: ignore[typeddict-item]
     if data.get("additionalAnalyses") is not None:

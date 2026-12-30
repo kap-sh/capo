@@ -18,12 +18,3 @@ def serialize_json(value: CancelRecoveryPlanExecutionRequest) -> dict:
     out: dict = {}
     out["recoveryPlanExecutionArn"] = value["recovery_plan_execution_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> CancelRecoveryPlanExecutionRequest:
-    out: CancelRecoveryPlanExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recoveryPlanExecutionArn") is not None:
-        out["recovery_plan_execution_arn"] = data["recoveryPlanExecutionArn"]
-    else:
-        out["recovery_plan_execution_arn"] = ""
-    return out

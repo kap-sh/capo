@@ -24,19 +24,6 @@ class StartContentUploadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartContentUploadResponse) -> dict:
-    out: dict = {}
-    out["uploadId"] = value["upload_id"]
-    out["url"] = value["url"]
-    out["urlExpiry"] = value["url_expiry"].timestamp()
-    import capo_qconnect.types.headers
-
-    out["headersToInclude"] = capo_qconnect.types.headers.serialize_json(
-        value["headers_to_include"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StartContentUploadResponse:
     out: StartContentUploadResponse = {}  # type: ignore[typeddict-item]
     if data.get("uploadId") is not None:

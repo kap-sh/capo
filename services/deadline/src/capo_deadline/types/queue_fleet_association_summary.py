@@ -34,32 +34,6 @@ class QueueFleetAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueFleetAssociationSummary) -> dict:
-    out: dict = {}
-    out["queueId"] = value["queue_id"]
-    out["fleetId"] = value["fleet_id"]
-    import capo_deadline.types.queue_fleet_association_status
-
-    out["status"] = capo_deadline.types.queue_fleet_association_status.serialize_json(
-        value["status"]
-    )
-    import capo_deadline.types.created_at
-
-    out["createdAt"] = capo_deadline.types.created_at.serialize_json(
-        value["created_at"]
-    )
-    out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_deadline.types.updated_at
-
-        out["updatedAt"] = capo_deadline.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueueFleetAssociationSummary:
     out: QueueFleetAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("queueId") is not None:

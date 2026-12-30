@@ -36,33 +36,6 @@ class OfferSetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OfferSetSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "state" in value:
-        import capo_marketplace_catalog.types.offer_set_state_string
-
-        out["State"] = (
-            capo_marketplace_catalog.types.offer_set_state_string.serialize_json(
-                value["state"]
-            )
-        )
-    if "release_date" in value:
-        out["ReleaseDate"] = value["release_date"]
-    if "associated_offer_ids" in value:
-        import capo_marketplace_catalog.types.offer_set_associated_offer_ids_list
-
-        out["AssociatedOfferIds"] = (
-            capo_marketplace_catalog.types.offer_set_associated_offer_ids_list.serialize_json(
-                value["associated_offer_ids"]
-            )
-        )
-    if "solution_id" in value:
-        out["SolutionId"] = value["solution_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> OfferSetSummary:
     out: OfferSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

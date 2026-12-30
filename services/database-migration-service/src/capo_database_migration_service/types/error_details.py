@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_database_migration_service.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_database_migration_service.types._unknown import UnknownUnionMember
 
@@ -22,23 +21,6 @@ ErrorDetails: TypeAlias = ErrorDetailsDefaultErrorDetailsMember | UnknownUnionMe
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ErrorDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ErrorDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "defaultErrorDetails" in value:
-        import capo_database_migration_service.types.default_error_details
-
-        return {
-            "defaultErrorDetails": capo_database_migration_service.types.default_error_details.serialize_aws_json_1_1(
-                value["defaultErrorDetails"]
-            )
-        }
-    else:
-        raise SerializationError("ErrorDetails: no variant present")
-
-
 def deserialize_aws_json_1_1(data: dict) -> ErrorDetails:
     if data.get("defaultErrorDetails") is not None:
         import capo_database_migration_service.types.default_error_details

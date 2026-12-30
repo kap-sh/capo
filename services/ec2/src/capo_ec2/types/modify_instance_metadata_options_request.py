@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.http_tokens_state
@@ -81,53 +79,3 @@ def serialize_ec2_query(
         capo_ec2.types.instance_metadata_tags_state.serialize_ec2_query(
             value["instance_metadata_tags"], pairs, f"{key_prefix}InstanceMetadataTags"
         )
-
-
-def deserialize_ec2_query(el: Element) -> ModifyInstanceMetadataOptionsRequest:
-    out: ModifyInstanceMetadataOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_instance_id = el.find("InstanceId")
-    if child_instance_id is not None:
-        out["instance_id"] = str(child_instance_id.text or "")
-    child_http_tokens = el.find("HttpTokens")
-    if child_http_tokens is not None:
-        import capo_ec2.types.http_tokens_state
-
-        out["http_tokens"] = capo_ec2.types.http_tokens_state.deserialize_ec2_query(
-            child_http_tokens
-        )
-    child_http_put_response_hop_limit = el.find("HttpPutResponseHopLimit")
-    if child_http_put_response_hop_limit is not None:
-        out["http_put_response_hop_limit"] = int(
-            child_http_put_response_hop_limit.text or ""
-        )
-    child_http_endpoint = el.find("HttpEndpoint")
-    if child_http_endpoint is not None:
-        import capo_ec2.types.instance_metadata_endpoint_state
-
-        out["http_endpoint"] = (
-            capo_ec2.types.instance_metadata_endpoint_state.deserialize_ec2_query(
-                child_http_endpoint
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_http_protocol_ipv6 = el.find("HttpProtocolIpv6")
-    if child_http_protocol_ipv6 is not None:
-        import capo_ec2.types.instance_metadata_protocol_state
-
-        out["http_protocol_ipv6"] = (
-            capo_ec2.types.instance_metadata_protocol_state.deserialize_ec2_query(
-                child_http_protocol_ipv6
-            )
-        )
-    child_instance_metadata_tags = el.find("InstanceMetadataTags")
-    if child_instance_metadata_tags is not None:
-        import capo_ec2.types.instance_metadata_tags_state
-
-        out["instance_metadata_tags"] = (
-            capo_ec2.types.instance_metadata_tags_state.deserialize_ec2_query(
-                child_instance_metadata_tags
-            )
-        )
-    return out

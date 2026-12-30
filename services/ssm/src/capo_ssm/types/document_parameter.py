@@ -27,23 +27,6 @@ class DocumentParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentParameter) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_ssm.types.document_parameter_type
-
-        out["Type"] = capo_ssm.types.document_parameter_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "default_value" in value:
-        out["DefaultValue"] = value["default_value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DocumentParameter:
     out: DocumentParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

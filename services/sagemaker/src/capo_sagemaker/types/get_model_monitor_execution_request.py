@@ -30,16 +30,3 @@ def serialize_aws_json_1_1(value: GetModelMonitorExecutionRequest) -> dict:
             value["scheduled_at"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetModelMonitorExecutionRequest:
-    out: GetModelMonitorExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelMonitorConfigNameOrArn") is not None:
-        out["model_monitor_config_name_or_arn"] = data["ModelMonitorConfigNameOrArn"]
-    if data.get("ScheduledAt") is not None:
-        import capo_sagemaker.types.timestamp
-
-        out["scheduled_at"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
-            data["ScheduledAt"]
-        )
-    return out

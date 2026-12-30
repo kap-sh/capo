@@ -17,19 +17,6 @@ class ListFargateProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFargateProfilesResponse) -> dict:
-    out: dict = {}
-    if "fargate_profile_names" in value:
-        import capo_eks.types.string_list
-
-        out["fargateProfileNames"] = capo_eks.types.string_list.serialize_json(
-            value["fargate_profile_names"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFargateProfilesResponse:
     out: ListFargateProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("fargateProfileNames") is not None:

@@ -50,49 +50,6 @@ class ShareInvitationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShareInvitationSummary) -> dict:
-    out: dict = {}
-    if "share_invitation_id" in value:
-        out["ShareInvitationId"] = value["share_invitation_id"]
-    if "shared_by" in value:
-        out["SharedBy"] = value["shared_by"]
-    if "shared_with" in value:
-        out["SharedWith"] = value["shared_with"]
-    if "permission_type" in value:
-        import capo_wellarchitected.types.permission_type
-
-        out["PermissionType"] = (
-            capo_wellarchitected.types.permission_type.serialize_json(
-                value["permission_type"]
-            )
-        )
-    if "share_resource_type" in value:
-        import capo_wellarchitected.types.share_resource_type
-
-        out["ShareResourceType"] = (
-            capo_wellarchitected.types.share_resource_type.serialize_json(
-                value["share_resource_type"]
-            )
-        )
-    if "workload_name" in value:
-        out["WorkloadName"] = value["workload_name"]
-    if "workload_id" in value:
-        out["WorkloadId"] = value["workload_id"]
-    if "lens_name" in value:
-        out["LensName"] = value["lens_name"]
-    if "lens_arn" in value:
-        out["LensArn"] = value["lens_arn"]
-    if "profile_name" in value:
-        out["ProfileName"] = value["profile_name"]
-    if "profile_arn" in value:
-        out["ProfileArn"] = value["profile_arn"]
-    if "template_name" in value:
-        out["TemplateName"] = value["template_name"]
-    if "template_arn" in value:
-        out["TemplateArn"] = value["template_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ShareInvitationSummary:
     out: ShareInvitationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ShareInvitationId") is not None:

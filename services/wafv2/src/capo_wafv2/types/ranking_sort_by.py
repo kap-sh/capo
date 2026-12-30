@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.wafv2#RankingSortBy``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RankingSortBy: TypeAlias = Literal[
     "REVENUE",
@@ -12,7 +12,3 @@ RankingSortBy: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: RankingSortBy) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> RankingSortBy:
-    return cast(RankingSortBy, data)

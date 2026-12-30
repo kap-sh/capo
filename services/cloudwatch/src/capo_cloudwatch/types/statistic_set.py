@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.datapoint_value
 
@@ -64,19 +62,6 @@ def serialize_aws_json_1_0(value: StatisticSet) -> dict:
             if value["maximum"] == float("-inf")
             else value["maximum"]
         )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StatisticSet:
-    out: StatisticSet = {}  # type: ignore[typeddict-item]
-    if data.get("SampleCount") is not None:
-        out["sample_count"] = float(data["SampleCount"])
-    if data.get("Sum") is not None:
-        out["sum"] = float(data["Sum"])
-    if data.get("Minimum") is not None:
-        out["minimum"] = float(data["Minimum"])
-    if data.get("Maximum") is not None:
-        out["maximum"] = float(data["Maximum"])
     return out
 
 
@@ -147,23 +132,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> StatisticSet:
-    out: StatisticSet = {}  # type: ignore[typeddict-item]
-    child_sample_count = el.find("SampleCount")
-    if child_sample_count is not None:
-        out["sample_count"] = float(child_sample_count.text or "")
-    child_sum = el.find("Sum")
-    if child_sum is not None:
-        out["sum"] = float(child_sum.text or "")
-    child_minimum = el.find("Minimum")
-    if child_minimum is not None:
-        out["minimum"] = float(child_minimum.text or "")
-    child_maximum = el.find("Maximum")
-    if child_maximum is not None:
-        out["maximum"] = float(child_maximum.text or "")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StatisticSet) -> dict:
     out: dict = {}
@@ -175,17 +143,4 @@ def serialize_cbor(value: StatisticSet) -> dict:
         out["Minimum"] = value["minimum"]
     if "maximum" in value:
         out["Maximum"] = value["maximum"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> StatisticSet:
-    out: StatisticSet = {}  # type: ignore[typeddict-item]
-    if data.get("SampleCount") is not None:
-        out["sample_count"] = float(data["SampleCount"])
-    if data.get("Sum") is not None:
-        out["sum"] = float(data["Sum"])
-    if data.get("Minimum") is not None:
-        out["minimum"] = float(data["Minimum"])
-    if data.get("Maximum") is not None:
-        out["maximum"] = float(data["Maximum"])
     return out

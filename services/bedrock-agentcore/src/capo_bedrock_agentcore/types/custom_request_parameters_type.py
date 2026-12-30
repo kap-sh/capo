@@ -20,14 +20,5 @@ def serialize_json(input_to_serialize: CustomRequestParametersType) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomRequestParametersType:
-    out: CustomRequestParametersType = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        out[key] = value
-    return out
-
-
 def redact_sensitive(value: CustomRequestParametersType) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

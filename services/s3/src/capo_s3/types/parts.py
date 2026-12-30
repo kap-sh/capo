@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.part
@@ -11,14 +11,6 @@ Parts: TypeAlias = list["capo_s3.types.part.Part"]
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Parts, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    for item in value:
-        import capo_s3.types.part
-
-        capo_s3.types.part.serialize_xml(item, el, "member")
-
-
 def deserialize_xml(el: Element) -> Parts:
     import capo_s3.types.part
 
@@ -26,14 +18,6 @@ def deserialize_xml(el: Element) -> Parts:
     for child in el.findall("member"):
         out.append(capo_s3.types.part.deserialize_xml(child))
     return out
-
-
-def serialize_xml_flat(value: Parts, parent: Element, tag: str) -> None:
-    """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
-    for item in value:
-        import capo_s3.types.part
-
-        capo_s3.types.part.serialize_xml(item, parent, tag)
 
 
 def deserialize_xml_flat(parent: Element, tag: str) -> Parts:

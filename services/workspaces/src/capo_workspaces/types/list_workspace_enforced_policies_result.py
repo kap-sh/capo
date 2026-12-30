@@ -17,20 +17,6 @@ class ListWorkspaceEnforcedPoliciesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListWorkspaceEnforcedPoliciesResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.workspace_enforced_policy_list_summary_page
-
-    out["PolicySummaries"] = (
-        capo_workspaces.types.workspace_enforced_policy_list_summary_page.serialize_aws_json_1_1(
-            value["policy_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListWorkspaceEnforcedPoliciesResult:
     out: ListWorkspaceEnforcedPoliciesResult = {}  # type: ignore[typeddict-item]
     if data.get("PolicySummaries") is not None:
@@ -49,20 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListWorkspaceEnforcedPoliciesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListWorkspaceEnforcedPoliciesResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.workspace_enforced_policy_list_summary_page
-
-    out["PolicySummaries"] = (
-        capo_workspaces.types.workspace_enforced_policy_list_summary_page.serialize_cbor(
-            value["policy_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListWorkspaceEnforcedPoliciesResult:
     out: ListWorkspaceEnforcedPoliciesResult = {}  # type: ignore[typeddict-item]
     if data.get("PolicySummaries") is not None:

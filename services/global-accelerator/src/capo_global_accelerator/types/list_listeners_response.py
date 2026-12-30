@@ -19,21 +19,6 @@ class ListListenersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListListenersResponse) -> dict:
-    out: dict = {}
-    if "listeners" in value:
-        import capo_global_accelerator.types.listeners
-
-        out["Listeners"] = (
-            capo_global_accelerator.types.listeners.serialize_aws_json_1_1(
-                value["listeners"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListListenersResponse:
     out: ListListenersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Listeners") is not None:

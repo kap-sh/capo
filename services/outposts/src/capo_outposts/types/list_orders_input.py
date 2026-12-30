@@ -23,14 +23,3 @@ class ListOrdersInput(TypedDict, closed=True):
 def serialize_json(value: ListOrdersInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListOrdersInput:
-    out: ListOrdersInput = {}  # type: ignore[typeddict-item]
-    if data.get("OutpostIdentifierFilter") is not None:
-        out["outpost_identifier_filter"] = data["OutpostIdentifierFilter"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

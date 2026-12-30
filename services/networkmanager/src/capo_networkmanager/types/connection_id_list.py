@@ -13,7 +13,3 @@ ConnectionIdList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: ConnectionIdList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ConnectionIdList:
-    return [item for item in data if item is not None]

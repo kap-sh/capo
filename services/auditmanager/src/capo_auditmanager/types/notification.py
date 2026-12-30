@@ -37,31 +37,6 @@ class Notification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Notification) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "assessment_id" in value:
-        out["assessmentId"] = value["assessment_id"]
-    if "assessment_name" in value:
-        out["assessmentName"] = value["assessment_name"]
-    if "control_set_id" in value:
-        out["controlSetId"] = value["control_set_id"]
-    if "control_set_name" in value:
-        out["controlSetName"] = value["control_set_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "event_time" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["eventTime"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["event_time"]
-        )
-    if "source" in value:
-        out["source"] = value["source"]
-    return out
-
-
 def deserialize_json(data: dict) -> Notification:
     out: Notification = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

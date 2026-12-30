@@ -21,21 +21,6 @@ class ListPointInTimeRecoveriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPointInTimeRecoveriesResponse) -> dict:
-    out: dict = {}
-    if "restorations" in value:
-        import capo_cognito_identity_provider.types.restoration_list_type
-
-        out["Restorations"] = (
-            capo_cognito_identity_provider.types.restoration_list_type.serialize_aws_json_1_1(
-                value["restorations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPointInTimeRecoveriesResponse:
     out: ListPointInTimeRecoveriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Restorations") is not None:

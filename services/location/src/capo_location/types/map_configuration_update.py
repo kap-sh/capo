@@ -32,19 +32,6 @@ def serialize_json(value: MapConfigurationUpdate) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MapConfigurationUpdate:
-    out: MapConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("PoliticalView") is not None:
-        out["political_view"] = data["PoliticalView"]
-    if data.get("CustomLayers") is not None:
-        import capo_location.types.custom_layer_list
-
-        out["custom_layers"] = capo_location.types.custom_layer_list.deserialize_json(
-            data["CustomLayers"]
-        )
-    return out
-
-
 def redact_sensitive(value: MapConfigurationUpdate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "political_view" in value:

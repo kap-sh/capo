@@ -22,17 +22,6 @@ class DeleteResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteResourcePolicyResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "policy_name" in value:
-        out["PolicyName"] = value["policy_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteResourcePolicyResponse:
     out: DeleteResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:

@@ -38,24 +38,3 @@ def serialize_json(value: UpdatePipeSourceRabbitMQBrokerParameters) -> dict:
             "maximum_batching_window_in_seconds"
         ]
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePipeSourceRabbitMQBrokerParameters:
-    out: UpdatePipeSourceRabbitMQBrokerParameters = {}  # type: ignore[typeddict-item]
-    if data.get("Credentials") is not None:
-        import capo_pipes.types.mq_broker_access_credentials
-
-        out["credentials"] = (
-            capo_pipes.types.mq_broker_access_credentials.deserialize_json(
-                data["Credentials"]
-            )
-        )
-    else:
-        out["credentials"] = {"$unknown": {"name": ""}}
-    if data.get("BatchSize") is not None:
-        out["batch_size"] = data["BatchSize"]
-    if data.get("MaximumBatchingWindowInSeconds") is not None:
-        out["maximum_batching_window_in_seconds"] = data[
-            "MaximumBatchingWindowInSeconds"
-        ]
-    return out

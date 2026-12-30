@@ -46,37 +46,6 @@ def serialize_json(value: DecryptDataInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DecryptDataInput:
-    out: DecryptDataInput = {}  # type: ignore[typeddict-item]
-    if data.get("KeyIdentifier") is not None:
-        out["key_identifier"] = data["KeyIdentifier"]
-    else:
-        out["key_identifier"] = ""
-    if data.get("CipherText") is not None:
-        out["cipher_text"] = data["CipherText"]
-    else:
-        out["cipher_text"] = ""
-    if data.get("DecryptionAttributes") is not None:
-        import capo_payment_cryptography_data.types.encryption_decryption_attributes
-
-        out["decryption_attributes"] = (
-            capo_payment_cryptography_data.types.encryption_decryption_attributes.deserialize_json(
-                data["DecryptionAttributes"]
-            )
-        )
-    else:
-        out["decryption_attributes"] = {"$unknown": {"name": ""}}
-    if data.get("WrappedKey") is not None:
-        import capo_payment_cryptography_data.types.wrapped_key
-
-        out["wrapped_key"] = (
-            capo_payment_cryptography_data.types.wrapped_key.deserialize_json(
-                data["WrappedKey"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: DecryptDataInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cipher_text" in value:

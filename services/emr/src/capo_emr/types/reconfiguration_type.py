@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.emr#ReconfigurationType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ReconfigurationType: TypeAlias = Literal[
     "OVERWRITE",
@@ -11,7 +11,3 @@ ReconfigurationType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ReconfigurationType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ReconfigurationType:
-    return cast(ReconfigurationType, data)

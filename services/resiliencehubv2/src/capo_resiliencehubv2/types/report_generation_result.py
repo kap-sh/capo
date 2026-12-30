@@ -36,41 +36,6 @@ class ReportGenerationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportGenerationResult) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.report_type
-
-    out["reportType"] = capo_resiliencehubv2.types.report_type.serialize_json(
-        value["report_type"]
-    )
-    import capo_resiliencehubv2.types.report_generation_status
-
-    out["status"] = capo_resiliencehubv2.types.report_generation_status.serialize_json(
-        value["status"]
-    )
-    if "service_arn" in value:
-        out["serviceArn"] = value["service_arn"]
-    if "assessment_id" in value:
-        out["assessmentId"] = value["assessment_id"]
-    if "test_run_id" in value:
-        out["testRunId"] = value["test_run_id"]
-    if "test_template_arn" in value:
-        out["testTemplateArn"] = value["test_template_arn"]
-    if "created_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["createdAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "report_output" in value:
-        import capo_resiliencehubv2.types.report_output
-
-        out["reportOutput"] = capo_resiliencehubv2.types.report_output.serialize_json(
-            value["report_output"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReportGenerationResult:
     out: ReportGenerationResult = {}  # type: ignore[typeddict-item]
     if data.get("reportType") is not None:

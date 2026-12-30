@@ -85,53 +85,6 @@ def serialize_json(value: UpdateBackendAuthOAuthConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateBackendAuthOAuthConfig:
-    out: UpdateBackendAuthOAuthConfig = {}  # type: ignore[typeddict-item]
-    if data.get("domainPrefix") is not None:
-        out["domain_prefix"] = data["domainPrefix"]
-    if data.get("oAuthGrantType") is not None:
-        import capo_amplifybackend.types.o_auth_grant_type
-
-        out["o_auth_grant_type"] = (
-            capo_amplifybackend.types.o_auth_grant_type.deserialize_json(
-                data["oAuthGrantType"]
-            )
-        )
-    if data.get("oAuthScopes") is not None:
-        import capo_amplifybackend.types.list_of_o_auth_scopes_element
-
-        out["o_auth_scopes"] = (
-            capo_amplifybackend.types.list_of_o_auth_scopes_element.deserialize_json(
-                data["oAuthScopes"]
-            )
-        )
-    if data.get("redirectSignInURIs") is not None:
-        import capo_amplifybackend.types.list_of__string
-
-        out["redirect_sign_in_ur_is"] = (
-            capo_amplifybackend.types.list_of__string.deserialize_json(
-                data["redirectSignInURIs"]
-            )
-        )
-    if data.get("redirectSignOutURIs") is not None:
-        import capo_amplifybackend.types.list_of__string
-
-        out["redirect_sign_out_ur_is"] = (
-            capo_amplifybackend.types.list_of__string.deserialize_json(
-                data["redirectSignOutURIs"]
-            )
-        )
-    if data.get("socialProviderSettings") is not None:
-        import capo_amplifybackend.types.social_provider_settings
-
-        out["social_provider_settings"] = (
-            capo_amplifybackend.types.social_provider_settings.deserialize_json(
-                data["socialProviderSettings"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateBackendAuthOAuthConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "social_provider_settings" in value:

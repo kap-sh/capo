@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.cognitosync#Platform``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Platform: TypeAlias = Literal[
     "APNS",
@@ -13,7 +13,3 @@ Platform: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Platform) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Platform:
-    return cast(Platform, data)

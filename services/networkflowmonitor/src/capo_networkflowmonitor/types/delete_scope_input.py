@@ -17,12 +17,3 @@ class DeleteScopeInput(TypedDict, closed=True):
 def serialize_json(value: DeleteScopeInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteScopeInput:
-    out: DeleteScopeInput = {}  # type: ignore[typeddict-item]
-    if data.get("scopeId") is not None:
-        out["scope_id"] = data["scopeId"]
-    else:
-        out["scope_id"] = ""
-    return out

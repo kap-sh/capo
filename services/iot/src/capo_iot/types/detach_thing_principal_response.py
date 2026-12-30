@@ -8,11 +8,6 @@ class DetachThingPrincipalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetachThingPrincipalResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DetachThingPrincipalResponse:
     out: DetachThingPrincipalResponse = {}  # type: ignore[typeddict-item]
     return out

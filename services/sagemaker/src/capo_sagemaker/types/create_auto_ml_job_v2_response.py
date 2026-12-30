@@ -14,13 +14,6 @@ class CreateAutoMLJobV2Response(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAutoMLJobV2Response) -> dict:
-    out: dict = {}
-    if "auto_ml_job_arn" in value:
-        out["AutoMLJobArn"] = value["auto_ml_job_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateAutoMLJobV2Response:
     out: CreateAutoMLJobV2Response = {}  # type: ignore[typeddict-item]
     if data.get("AutoMLJobArn") is not None:

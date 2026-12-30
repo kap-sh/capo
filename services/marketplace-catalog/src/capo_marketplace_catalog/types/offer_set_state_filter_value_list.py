@@ -20,16 +20,3 @@ def serialize_json(value: OfferSetStateFilterValueList) -> list:
             capo_marketplace_catalog.types.offer_set_state_string.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> OfferSetStateFilterValueList:
-    import capo_marketplace_catalog.types.offer_set_state_string
-
-    out: OfferSetStateFilterValueList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_marketplace_catalog.types.offer_set_state_string.deserialize_json(item)
-        )
-    return out

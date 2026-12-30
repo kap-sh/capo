@@ -23,16 +23,3 @@ def serialize_json(value: AssociateOrganizationalUnitRequest) -> dict:
     out: dict = {}
     out["notificationConfigurationArn"] = value["notification_configuration_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateOrganizationalUnitRequest:
-    out: AssociateOrganizationalUnitRequest = {}  # type: ignore[typeddict-item]
-    if data.get("organizationalUnitId") is not None:
-        out["organizational_unit_id"] = data["organizationalUnitId"]
-    else:
-        out["organizational_unit_id"] = ""
-    if data.get("notificationConfigurationArn") is not None:
-        out["notification_configuration_arn"] = data["notificationConfigurationArn"]
-    else:
-        out["notification_configuration_arn"] = ""
-    return out

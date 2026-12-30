@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_mediatailor.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_mediatailor.types.__list_of_ad_break
     import capo_mediatailor.types.__list_of_audience_media
@@ -60,50 +58,5 @@ def serialize_json(value: UpdateProgramRequest) -> dict:
 
         out["Scte35Markers"] = capo_mediatailor.types.scte35_markers.serialize_json(
             value["scte35_markers"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateProgramRequest:
-    out: UpdateProgramRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AdBreaks") is not None:
-        import capo_mediatailor.types.__list_of_ad_break
-
-        out["ad_breaks"] = capo_mediatailor.types.__list_of_ad_break.deserialize_json(
-            data["AdBreaks"]
-        )
-    if data.get("ChannelName") is not None:
-        out["channel_name"] = data["ChannelName"]
-    else:
-        out["channel_name"] = ""
-    if data.get("ProgramName") is not None:
-        out["program_name"] = data["ProgramName"]
-    else:
-        out["program_name"] = ""
-    if data.get("ScheduleConfiguration") is not None:
-        import capo_mediatailor.types.update_program_schedule_configuration
-
-        out["schedule_configuration"] = (
-            capo_mediatailor.types.update_program_schedule_configuration.deserialize_json(
-                data["ScheduleConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateProgramRequest.schedule_configuration required"
-        )
-    if data.get("AudienceMedia") is not None:
-        import capo_mediatailor.types.__list_of_audience_media
-
-        out["audience_media"] = (
-            capo_mediatailor.types.__list_of_audience_media.deserialize_json(
-                data["AudienceMedia"]
-            )
-        )
-    if data.get("Scte35Markers") is not None:
-        import capo_mediatailor.types.scte35_markers
-
-        out["scte35_markers"] = capo_mediatailor.types.scte35_markers.deserialize_json(
-            data["Scte35Markers"]
         )
     return out

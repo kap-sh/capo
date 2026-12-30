@@ -11,15 +11,6 @@ BatchGetCaseRuleErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetCaseRuleErrorList) -> list:
-    import capo_connectcases.types.case_rule_error
-
-    out: list = []
-    for item in value:
-        out.append(capo_connectcases.types.case_rule_error.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> BatchGetCaseRuleErrorList:
     import capo_connectcases.types.case_rule_error
 

@@ -11,19 +11,6 @@ ListObjectTypeAttributesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListObjectTypeAttributesList) -> list:
-    import capo_customer_profiles.types.list_object_type_attribute_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_customer_profiles.types.list_object_type_attribute_item.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ListObjectTypeAttributesList:
     import capo_customer_profiles.types.list_object_type_attribute_item
 

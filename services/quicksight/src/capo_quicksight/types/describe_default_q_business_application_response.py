@@ -19,15 +19,6 @@ class DescribeDefaultQBusinessApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDefaultQBusinessApplicationResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDefaultQBusinessApplicationResponse:
     out: DescribeDefaultQBusinessApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

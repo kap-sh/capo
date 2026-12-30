@@ -41,32 +41,3 @@ def serialize_json(value: EvaluateDataTableValuesRequest) -> dict:
     if "time_zone" in value:
         out["TimeZone"] = value["time_zone"]
     return out
-
-
-def deserialize_json(data: dict) -> EvaluateDataTableValuesRequest:
-    out: EvaluateDataTableValuesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("DataTableId") is not None:
-        out["data_table_id"] = data["DataTableId"]
-    else:
-        out["data_table_id"] = ""
-    if data.get("Values") is not None:
-        import capo_connect.types.data_table_value_evaluation_set_list
-
-        out["values"] = (
-            capo_connect.types.data_table_value_evaluation_set_list.deserialize_json(
-                data["Values"]
-            )
-        )
-    else:
-        out["values"] = []
-    if data.get("TimeZone") is not None:
-        out["time_zone"] = data["TimeZone"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

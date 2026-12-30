@@ -19,10 +19,3 @@ def serialize_json(value: SpecialRouterSettings) -> dict:
     if "router_arn" in value:
         out["routerArn"] = value["router_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> SpecialRouterSettings:
-    out: SpecialRouterSettings = {}  # type: ignore[typeddict-item]
-    if data.get("routerArn") is not None:
-        out["router_arn"] = data["routerArn"]
-    return out

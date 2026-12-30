@@ -35,28 +35,3 @@ def serialize_aws_json_1_1(value: CreateUploadRequest) -> dict:
     if "content_type" in value:
         out["contentType"] = value["content_type"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateUploadRequest:
-    out: CreateUploadRequest = {}  # type: ignore[typeddict-item]
-    if data.get("projectArn") is not None:
-        out["project_arn"] = data["projectArn"]
-    else:
-        out["project_arn"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("type") is not None:
-        import capo_device_farm.types.upload_type
-
-        out["type"] = capo_device_farm.types.upload_type.deserialize_aws_json_1_1(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_device_farm.types.upload_type.UploadType", "")
-    if data.get("contentType") is not None:
-        out["content_type"] = data["contentType"]
-    return out

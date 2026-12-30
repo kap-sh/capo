@@ -10,9 +10,5 @@ AccessDeniedReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessDeniedReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AccessDeniedReason:
     return cast(AccessDeniedReason, data)

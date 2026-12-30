@@ -19,19 +19,6 @@ class DescribeRecoveryInstancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRecoveryInstancesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "items" in value:
-        import capo_drs.types.describe_recovery_instances_items
-
-        out["items"] = capo_drs.types.describe_recovery_instances_items.serialize_json(
-            value["items"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeRecoveryInstancesResponse:
     out: DescribeRecoveryInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

@@ -26,25 +26,6 @@ class CreateScanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateScanResponse) -> dict:
-    out: dict = {}
-    out["scanName"] = value["scan_name"]
-    out["runId"] = value["run_id"]
-    import capo_codeguru_security.types.resource_id
-
-    out["resourceId"] = capo_codeguru_security.types.resource_id.serialize_json(
-        value["resource_id"]
-    )
-    import capo_codeguru_security.types.scan_state
-
-    out["scanState"] = capo_codeguru_security.types.scan_state.serialize_json(
-        value["scan_state"]
-    )
-    if "scan_name_arn" in value:
-        out["scanNameArn"] = value["scan_name_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateScanResponse:
     out: CreateScanResponse = {}  # type: ignore[typeddict-item]
     if data.get("scanName") is not None:

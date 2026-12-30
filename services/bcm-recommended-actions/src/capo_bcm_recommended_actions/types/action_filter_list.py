@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: ActionFilterList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> ActionFilterList:
-    import capo_bcm_recommended_actions.types.action_filter
-
-    out: ActionFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bcm_recommended_actions.types.action_filter.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

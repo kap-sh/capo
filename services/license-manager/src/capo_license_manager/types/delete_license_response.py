@@ -21,21 +21,6 @@ class DeleteLicenseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteLicenseResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_license_manager.types.license_deletion_status
-
-        out["Status"] = (
-            capo_license_manager.types.license_deletion_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "deletion_date" in value:
-        out["DeletionDate"] = value["deletion_date"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteLicenseResponse:
     out: DeleteLicenseResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

@@ -57,32 +57,3 @@ def serialize_json(value: UpdateMetricRequest) -> dict:
             value["definition"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMetricRequest:
-    out: UpdateMetricRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("metricId") is not None:
-        out["metric_id"] = data["metricId"]
-    else:
-        out["metric_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("eventType") is not None:
-        out["event_type"] = data["eventType"]
-    if data.get("unitName") is not None:
-        out["unit_name"] = data["unitName"]
-    if data.get("definition") is not None:
-        import capo_appmonetization.types.metric_definition
-
-        out["definition"] = (
-            capo_appmonetization.types.metric_definition.deserialize_json(
-                data["definition"]
-            )
-        )
-    return out

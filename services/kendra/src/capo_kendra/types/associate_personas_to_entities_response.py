@@ -16,19 +16,6 @@ class AssociatePersonasToEntitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociatePersonasToEntitiesResponse) -> dict:
-    out: dict = {}
-    if "failed_entity_list" in value:
-        import capo_kendra.types.failed_entity_list
-
-        out["FailedEntityList"] = (
-            capo_kendra.types.failed_entity_list.serialize_aws_json_1_1(
-                value["failed_entity_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociatePersonasToEntitiesResponse:
     out: AssociatePersonasToEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedEntityList") is not None:

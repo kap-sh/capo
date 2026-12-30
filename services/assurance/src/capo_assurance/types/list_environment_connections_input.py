@@ -39,22 +39,3 @@ def serialize_cbor(value: ListEnvironmentConnectionsInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_cbor(data: dict) -> ListEnvironmentConnectionsInput:
-    out: ListEnvironmentConnectionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("filters") is not None:
-        import capo_assurance.types.connection_filter_list
-
-        out["filters"] = capo_assurance.types.connection_filter_list.deserialize_cbor(
-            data["filters"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -21,18 +21,3 @@ def serialize_json(value: UpdateCustomModelDeploymentRequest) -> dict:
     out: dict = {}
     out["modelArn"] = value["model_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCustomModelDeploymentRequest:
-    out: UpdateCustomModelDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("modelArn") is not None:
-        out["model_arn"] = data["modelArn"]
-    else:
-        out["model_arn"] = ""
-    if data.get("customModelDeploymentIdentifier") is not None:
-        out["custom_model_deployment_identifier"] = data[
-            "customModelDeploymentIdentifier"
-        ]
-    else:
-        out["custom_model_deployment_identifier"] = ""
-    return out

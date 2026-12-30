@@ -19,19 +19,6 @@ class UnprocessableException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessableException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    import capo_neptune_graph.types.unprocessable_exception_reason
-
-    out["reason"] = (
-        capo_neptune_graph.types.unprocessable_exception_reason.serialize_json(
-            value["reason"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UnprocessableException_:
     out: UnprocessableException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

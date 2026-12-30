@@ -36,39 +36,6 @@ class Event(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Event) -> dict:
-    out: dict = {}
-    out["memoryId"] = value["memory_id"]
-    out["actorId"] = value["actor_id"]
-    out["sessionId"] = value["session_id"]
-    out["eventId"] = value["event_id"]
-    import capo_bedrock_agentcore.types._prelude.timestamp
-
-    out["eventTimestamp"] = (
-        capo_bedrock_agentcore.types._prelude.timestamp.serialize_json(
-            value["event_timestamp"]
-        )
-    )
-    import capo_bedrock_agentcore.types.payload_type_list
-
-    out["payload"] = capo_bedrock_agentcore.types.payload_type_list.serialize_json(
-        value["payload"]
-    )
-    if "branch" in value:
-        import capo_bedrock_agentcore.types.branch
-
-        out["branch"] = capo_bedrock_agentcore.types.branch.serialize_json(
-            value["branch"]
-        )
-    if "metadata" in value:
-        import capo_bedrock_agentcore.types.metadata_map
-
-        out["metadata"] = capo_bedrock_agentcore.types.metadata_map.serialize_json(
-            value["metadata"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("memoryId") is not None:

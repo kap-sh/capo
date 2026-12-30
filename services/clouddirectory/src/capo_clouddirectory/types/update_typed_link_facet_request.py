@@ -43,32 +43,3 @@ def serialize_json(value: UpdateTypedLinkFacetRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTypedLinkFacetRequest:
-    out: UpdateTypedLinkFacetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("AttributeUpdates") is not None:
-        import capo_clouddirectory.types.typed_link_facet_attribute_update_list
-
-        out["attribute_updates"] = (
-            capo_clouddirectory.types.typed_link_facet_attribute_update_list.deserialize_json(
-                data["AttributeUpdates"]
-            )
-        )
-    else:
-        out["attribute_updates"] = []
-    if data.get("IdentityAttributeOrder") is not None:
-        import capo_clouddirectory.types.attribute_name_list
-
-        out["identity_attribute_order"] = (
-            capo_clouddirectory.types.attribute_name_list.deserialize_json(
-                data["IdentityAttributeOrder"]
-            )
-        )
-    else:
-        out["identity_attribute_order"] = []
-    return out

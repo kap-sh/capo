@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: SuppressionPeriod) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SuppressionPeriod:
-    out: SuppressionPeriod = {}  # type: ignore[typeddict-item]
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    else:
-        out["value"] = 0
-    if data.get("suppressionUnit") is not None:
-        import capo_cloudwatch_logs.types.suppression_unit
-
-        out["suppression_unit"] = (
-            capo_cloudwatch_logs.types.suppression_unit.deserialize_aws_json_1_1(
-                data["suppressionUnit"]
-            )
-        )
-    return out

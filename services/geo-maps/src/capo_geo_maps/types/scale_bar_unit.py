@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.geomaps#ScaleBarUnit``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ScaleBarUnit: TypeAlias = Literal[
     "Kilometers",
@@ -13,7 +13,3 @@ ScaleBarUnit: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ScaleBarUnit) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ScaleBarUnit:
-    return cast(ScaleBarUnit, data)

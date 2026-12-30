@@ -16,14 +16,6 @@ class ExportTransitGatewayRoutesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ExportTransitGatewayRoutesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "s3_location" in value:
-        pairs.append((f"{key_prefix}S3Location", str(value["s3_location"])))
-
-
 def deserialize_ec2_query(el: Element) -> ExportTransitGatewayRoutesResult:
     out: ExportTransitGatewayRoutesResult = {}  # type: ignore[typeddict-item]
     child_s3_location = el.find("s3Location")

@@ -55,39 +55,6 @@ def serialize_aws_json_1_1(value: CreateForecastRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateForecastRequest:
-    out: CreateForecastRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ForecastName") is not None:
-        out["forecast_name"] = data["ForecastName"]
-    else:
-        out["forecast_name"] = ""
-    if data.get("PredictorArn") is not None:
-        out["predictor_arn"] = data["PredictorArn"]
-    else:
-        out["predictor_arn"] = ""
-    if data.get("ForecastTypes") is not None:
-        import capo_forecast.types.forecast_types
-
-        out["forecast_types"] = (
-            capo_forecast.types.forecast_types.deserialize_aws_json_1_1(
-                data["ForecastTypes"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_forecast.types.tags
-
-        out["tags"] = capo_forecast.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("TimeSeriesSelector") is not None:
-        import capo_forecast.types.time_series_selector
-
-        out["time_series_selector"] = (
-            capo_forecast.types.time_series_selector.deserialize_aws_json_1_1(
-                data["TimeSeriesSelector"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateForecastRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

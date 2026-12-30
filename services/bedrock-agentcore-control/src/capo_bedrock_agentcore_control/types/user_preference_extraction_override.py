@@ -16,13 +16,6 @@ class UserPreferenceExtractionOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserPreferenceExtractionOverride) -> dict:
-    out: dict = {}
-    out["appendToPrompt"] = value["append_to_prompt"]
-    out["modelId"] = value["model_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UserPreferenceExtractionOverride:
     out: UserPreferenceExtractionOverride = {}  # type: ignore[typeddict-item]
     if data.get("appendToPrompt") is not None:

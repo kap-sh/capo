@@ -23,14 +23,3 @@ def serialize_json(value: StorageConfigRequest) -> dict:
             value["block_storage"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StorageConfigRequest:
-    out: StorageConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("blockStorage") is not None:
-        import capo_eks.types.block_storage
-
-        out["block_storage"] = capo_eks.types.block_storage.deserialize_json(
-            data["blockStorage"]
-        )
-    return out

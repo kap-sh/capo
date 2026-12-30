@@ -16,19 +16,6 @@ class BatchGetUserAccessTasksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetUserAccessTasksResponse) -> dict:
-    out: dict = {}
-    if "user_access_results_list" in value:
-        import capo_appfabric.types.user_access_results_list
-
-        out["userAccessResultsList"] = (
-            capo_appfabric.types.user_access_results_list.serialize_json(
-                value["user_access_results_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetUserAccessTasksResponse:
     out: BatchGetUserAccessTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("userAccessResultsList") is not None:

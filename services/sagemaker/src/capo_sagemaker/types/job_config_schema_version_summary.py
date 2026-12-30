@@ -16,13 +16,6 @@ class JobConfigSchemaVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobConfigSchemaVersionSummary) -> dict:
-    out: dict = {}
-    if "job_config_schema_version" in value:
-        out["JobConfigSchemaVersion"] = value["job_config_schema_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> JobConfigSchemaVersionSummary:
     out: JobConfigSchemaVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobConfigSchemaVersion") is not None:

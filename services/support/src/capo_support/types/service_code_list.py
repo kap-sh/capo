@@ -11,7 +11,3 @@ ServiceCodeList: TypeAlias = list["capo_support.types.service_code2.ServiceCode2
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ServiceCodeList) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_1(data: list) -> ServiceCodeList:
-    return [item for item in data if item is not None]

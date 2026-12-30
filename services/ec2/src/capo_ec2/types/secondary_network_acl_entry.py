@@ -50,53 +50,6 @@ class SecondaryNetworkAclEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SecondaryNetworkAclEntry, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "secondary_network_acl_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SecondaryNetworkAclId",
-                str(value["secondary_network_acl_id"]),
-            )
-        )
-    if "rule_number" in value:
-        pairs.append((f"{key_prefix}RuleNumber", str(value["rule_number"])))
-    if "protocol" in value:
-        pairs.append((f"{key_prefix}Protocol", str(value["protocol"])))
-    if "port_range" in value:
-        import capo_ec2.types.secondary_network_acl_entry_port_range
-
-        capo_ec2.types.secondary_network_acl_entry_port_range.serialize_ec2_query(
-            value["port_range"], pairs, f"{key_prefix}PortRange"
-        )
-    if "icmp_type_code" in value:
-        import capo_ec2.types.secondary_network_acl_entry_icmp_type_code
-
-        capo_ec2.types.secondary_network_acl_entry_icmp_type_code.serialize_ec2_query(
-            value["icmp_type_code"], pairs, f"{key_prefix}IcmpTypeCode"
-        )
-    if "ipv4_cidr_block" in value:
-        pairs.append((f"{key_prefix}Ipv4CidrBlock", str(value["ipv4_cidr_block"])))
-    if "ipv6_cidr_block" in value:
-        pairs.append((f"{key_prefix}Ipv6CidrBlock", str(value["ipv6_cidr_block"])))
-    if "direction" in value:
-        import capo_ec2.types.secondary_network_acl_entry_direction
-
-        capo_ec2.types.secondary_network_acl_entry_direction.serialize_ec2_query(
-            value["direction"], pairs, f"{key_prefix}Direction"
-        )
-    if "action" in value:
-        import capo_ec2.types.secondary_network_acl_entry_action
-
-        capo_ec2.types.secondary_network_acl_entry_action.serialize_ec2_query(
-            value["action"], pairs, f"{key_prefix}Action"
-        )
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> SecondaryNetworkAclEntry:
     out: SecondaryNetworkAclEntry = {}  # type: ignore[typeddict-item]
     child_secondary_network_acl_id = el.find("secondaryNetworkAclId")

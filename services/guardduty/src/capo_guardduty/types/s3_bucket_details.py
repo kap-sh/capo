@@ -11,15 +11,6 @@ S3BucketDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3BucketDetails) -> list:
-    import capo_guardduty.types.s3_bucket_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_guardduty.types.s3_bucket_detail.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> S3BucketDetails:
     import capo_guardduty.types.s3_bucket_detail
 

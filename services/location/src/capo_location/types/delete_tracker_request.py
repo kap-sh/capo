@@ -17,12 +17,3 @@ class DeleteTrackerRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteTrackerRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTrackerRequest:
-    out: DeleteTrackerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrackerName") is not None:
-        out["tracker_name"] = data["TrackerName"]
-    else:
-        out["tracker_name"] = ""
-    return out

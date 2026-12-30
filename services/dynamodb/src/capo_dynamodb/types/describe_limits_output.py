@@ -28,19 +28,6 @@ class DescribeLimitsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeLimitsOutput) -> dict:
-    out: dict = {}
-    if "account_max_read_capacity_units" in value:
-        out["AccountMaxReadCapacityUnits"] = value["account_max_read_capacity_units"]
-    if "account_max_write_capacity_units" in value:
-        out["AccountMaxWriteCapacityUnits"] = value["account_max_write_capacity_units"]
-    if "table_max_read_capacity_units" in value:
-        out["TableMaxReadCapacityUnits"] = value["table_max_read_capacity_units"]
-    if "table_max_write_capacity_units" in value:
-        out["TableMaxWriteCapacityUnits"] = value["table_max_write_capacity_units"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeLimitsOutput:
     out: DescribeLimitsOutput = {}  # type: ignore[typeddict-item]
     if data.get("AccountMaxReadCapacityUnits") is not None:

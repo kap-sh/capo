@@ -25,21 +25,6 @@ class GetBlobDifferencesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBlobDifferencesOutput) -> dict:
-    out: dict = {}
-    import capo_codecommit.types.diff_hunk_list
-
-    out["hunks"] = capo_codecommit.types.diff_hunk_list.serialize_aws_json_1_1(
-        value["hunks"]
-    )
-    out["isBinary"] = value["is_binary"]
-    out["beforeBlobSize"] = value.get("before_blob_size", 0)
-    out["afterBlobSize"] = value.get("after_blob_size", 0)
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetBlobDifferencesOutput:
     out: GetBlobDifferencesOutput = {}  # type: ignore[typeddict-item]
     if data.get("hunks") is not None:

@@ -9,15 +9,6 @@ QualificationList: TypeAlias = list["capo_mturk.types.qualification.Qualificatio
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QualificationList) -> list:
-    import capo_mturk.types.qualification
-
-    out: list = []
-    for item in value:
-        out.append(capo_mturk.types.qualification.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> QualificationList:
     import capo_mturk.types.qualification
 

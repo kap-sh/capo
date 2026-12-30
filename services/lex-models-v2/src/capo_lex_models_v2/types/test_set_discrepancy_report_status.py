@@ -10,9 +10,5 @@ TestSetDiscrepancyReportStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSetDiscrepancyReportStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TestSetDiscrepancyReportStatus:
     return cast(TestSetDiscrepancyReportStatus, data)

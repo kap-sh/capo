@@ -33,41 +33,6 @@ class ACL(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ACL) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "user_names" in value:
-        import capo_memorydb.types.user_name_list
-
-        out["UserNames"] = capo_memorydb.types.user_name_list.serialize_aws_json_1_1(
-            value["user_names"]
-        )
-    if "minimum_engine_version" in value:
-        out["MinimumEngineVersion"] = value["minimum_engine_version"]
-    if "pending_changes" in value:
-        import capo_memorydb.types.acl_pending_changes
-
-        out["PendingChanges"] = (
-            capo_memorydb.types.acl_pending_changes.serialize_aws_json_1_1(
-                value["pending_changes"]
-            )
-        )
-    if "clusters" in value:
-        import capo_memorydb.types.acl_cluster_name_list
-
-        out["Clusters"] = (
-            capo_memorydb.types.acl_cluster_name_list.serialize_aws_json_1_1(
-                value["clusters"]
-            )
-        )
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ACL:
     out: ACL = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -104,37 +69,6 @@ def deserialize_aws_json_1_1(data: dict) -> ACL:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ACL) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "user_names" in value:
-        import capo_memorydb.types.user_name_list
-
-        out["UserNames"] = capo_memorydb.types.user_name_list.serialize_cbor(
-            value["user_names"]
-        )
-    if "minimum_engine_version" in value:
-        out["MinimumEngineVersion"] = value["minimum_engine_version"]
-    if "pending_changes" in value:
-        import capo_memorydb.types.acl_pending_changes
-
-        out["PendingChanges"] = capo_memorydb.types.acl_pending_changes.serialize_cbor(
-            value["pending_changes"]
-        )
-    if "clusters" in value:
-        import capo_memorydb.types.acl_cluster_name_list
-
-        out["Clusters"] = capo_memorydb.types.acl_cluster_name_list.serialize_cbor(
-            value["clusters"]
-        )
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ACL:
     out: ACL = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -15,19 +15,6 @@ class GetMilestoneOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMilestoneOutput) -> dict:
-    out: dict = {}
-    if "workload_id" in value:
-        out["WorkloadId"] = value["workload_id"]
-    if "milestone" in value:
-        import capo_wellarchitected.types.milestone
-
-        out["Milestone"] = capo_wellarchitected.types.milestone.serialize_json(
-            value["milestone"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMilestoneOutput:
     out: GetMilestoneOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:

@@ -55,25 +55,6 @@ def serialize_json(value: CreateFarmRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateFarmRequest:
-    out: CreateFarmRequest = {}  # type: ignore[typeddict-item]
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    else:
-        out["display_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("costScaleFactor") is not None:
-        out["cost_scale_factor"] = float(data["costScaleFactor"])
-    if data.get("tags") is not None:
-        import capo_deadline.types.tags
-
-        out["tags"] = capo_deadline.types.tags.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateFarmRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

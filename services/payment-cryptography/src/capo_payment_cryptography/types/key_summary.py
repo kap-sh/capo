@@ -36,37 +36,6 @@ class KeySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KeySummary) -> dict:
-    out: dict = {}
-    out["KeyArn"] = value["key_arn"]
-    import capo_payment_cryptography.types.key_state
-
-    out["KeyState"] = capo_payment_cryptography.types.key_state.serialize_aws_json_1_0(
-        value["key_state"]
-    )
-    import capo_payment_cryptography.types.key_attributes
-
-    out["KeyAttributes"] = (
-        capo_payment_cryptography.types.key_attributes.serialize_aws_json_1_0(
-            value["key_attributes"]
-        )
-    )
-    out["KeyCheckValue"] = value["key_check_value"]
-    out["Exportable"] = value["exportable"]
-    out["Enabled"] = value["enabled"]
-    if "multi_region_key_type" in value:
-        import capo_payment_cryptography.types.multi_region_key_type
-
-        out["MultiRegionKeyType"] = (
-            capo_payment_cryptography.types.multi_region_key_type.serialize_aws_json_1_0(
-                value["multi_region_key_type"]
-            )
-        )
-    if "primary_region" in value:
-        out["PrimaryRegion"] = value["primary_region"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> KeySummary:
     out: KeySummary = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:

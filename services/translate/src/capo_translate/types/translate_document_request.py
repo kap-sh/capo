@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_translate.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_translate.types.document
     import capo_translate.types.language_code_string
@@ -59,43 +57,6 @@ def serialize_aws_json_1_1(value: TranslateDocumentRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TranslateDocumentRequest:
-    out: TranslateDocumentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Document") is not None:
-        import capo_translate.types.document
-
-        out["document"] = capo_translate.types.document.deserialize_aws_json_1_1(
-            data["Document"]
-        )
-    else:
-        raise DeserializationError("TranslateDocumentRequest.document required")
-    if data.get("TerminologyNames") is not None:
-        import capo_translate.types.resource_name_list
-
-        out["terminology_names"] = (
-            capo_translate.types.resource_name_list.deserialize_aws_json_1_1(
-                data["TerminologyNames"]
-            )
-        )
-    if data.get("SourceLanguageCode") is not None:
-        out["source_language_code"] = data["SourceLanguageCode"]
-    else:
-        out["source_language_code"] = ""
-    if data.get("TargetLanguageCode") is not None:
-        out["target_language_code"] = data["TargetLanguageCode"]
-    else:
-        out["target_language_code"] = ""
-    if data.get("Settings") is not None:
-        import capo_translate.types.translation_settings
-
-        out["settings"] = (
-            capo_translate.types.translation_settings.deserialize_aws_json_1_1(
-                data["Settings"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TranslateDocumentRequest) -> dict:
     out: dict = {}
@@ -117,41 +78,6 @@ def serialize_cbor(value: TranslateDocumentRequest) -> dict:
 
         out["Settings"] = capo_translate.types.translation_settings.serialize_cbor(
             value["settings"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> TranslateDocumentRequest:
-    out: TranslateDocumentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Document") is not None:
-        import capo_translate.types.document
-
-        out["document"] = capo_translate.types.document.deserialize_cbor(
-            data["Document"]
-        )
-    else:
-        raise DeserializationError("TranslateDocumentRequest.document required")
-    if data.get("TerminologyNames") is not None:
-        import capo_translate.types.resource_name_list
-
-        out["terminology_names"] = (
-            capo_translate.types.resource_name_list.deserialize_cbor(
-                data["TerminologyNames"]
-            )
-        )
-    if data.get("SourceLanguageCode") is not None:
-        out["source_language_code"] = data["SourceLanguageCode"]
-    else:
-        out["source_language_code"] = ""
-    if data.get("TargetLanguageCode") is not None:
-        out["target_language_code"] = data["TargetLanguageCode"]
-    else:
-        out["target_language_code"] = ""
-    if data.get("Settings") is not None:
-        import capo_translate.types.translation_settings
-
-        out["settings"] = capo_translate.types.translation_settings.deserialize_cbor(
-            data["Settings"]
         )
     return out
 

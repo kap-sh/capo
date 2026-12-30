@@ -21,20 +21,6 @@ class ListTemplatesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListTemplatesResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "templates_metadata" in value:
-        import capo_ses.types.template_metadata_list
-
-        capo_ses.types.template_metadata_list.serialize_query(
-            value["templates_metadata"], pairs, f"{key_prefix}TemplatesMetadata"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> ListTemplatesResponse:
     out: ListTemplatesResponse = {}  # type: ignore[typeddict-item]
     child_templates_metadata = el.find("TemplatesMetadata")

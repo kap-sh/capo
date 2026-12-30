@@ -11,17 +11,6 @@ VpcEndpointList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcEndpointList) -> list:
-    import capo_redshift_serverless.types.vpc_endpoint
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_redshift_serverless.types.vpc_endpoint.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> VpcEndpointList:
     import capo_redshift_serverless.types.vpc_endpoint
 

@@ -18,14 +18,3 @@ def serialize_json(value: __listOfSetSourceRequest) -> list:
     for item in value:
         out.append(capo_mediaconnect.types.set_source_request.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfSetSourceRequest:
-    import capo_mediaconnect.types.set_source_request
-
-    out: __listOfSetSourceRequest = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_mediaconnect.types.set_source_request.deserialize_json(item))
-    return out

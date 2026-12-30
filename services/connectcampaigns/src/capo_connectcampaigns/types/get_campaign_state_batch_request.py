@@ -21,18 +21,3 @@ def serialize_json(value: GetCampaignStateBatchRequest) -> dict:
         value["campaign_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> GetCampaignStateBatchRequest:
-    out: GetCampaignStateBatchRequest = {}  # type: ignore[typeddict-item]
-    if data.get("campaignIds") is not None:
-        import capo_connectcampaigns.types.campaign_id_list
-
-        out["campaign_ids"] = (
-            capo_connectcampaigns.types.campaign_id_list.deserialize_json(
-                data["campaignIds"]
-            )
-        )
-    else:
-        out["campaign_ids"] = []
-    return out

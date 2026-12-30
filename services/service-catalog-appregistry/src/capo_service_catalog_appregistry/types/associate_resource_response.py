@@ -22,21 +22,6 @@ class AssociateResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateResourceResponse) -> dict:
-    out: dict = {}
-    if "application_arn" in value:
-        out["applicationArn"] = value["application_arn"]
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    if "options" in value:
-        import capo_service_catalog_appregistry.types.options
-
-        out["options"] = capo_service_catalog_appregistry.types.options.serialize_json(
-            value["options"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateResourceResponse:
     out: AssociateResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationArn") is not None:

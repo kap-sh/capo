@@ -8,11 +8,6 @@ class AssociateResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateResourceResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateResourceResponse:
     out: AssociateResourceResponse = {}  # type: ignore[typeddict-item]
     return out

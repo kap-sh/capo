@@ -17,20 +17,6 @@ class ListDeploymentsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDeploymentsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_network_security_manager.types.deployment_summary_list
-
-    out["deployments"] = (
-        capo_network_security_manager.types.deployment_summary_list.serialize_json(
-            value["deployments"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListDeploymentsOutput:
     out: ListDeploymentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

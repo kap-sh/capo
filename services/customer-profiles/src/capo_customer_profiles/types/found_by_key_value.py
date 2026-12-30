@@ -19,19 +19,6 @@ class FoundByKeyValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FoundByKeyValue) -> dict:
-    out: dict = {}
-    if "key_name" in value:
-        out["KeyName"] = value["key_name"]
-    if "values" in value:
-        import capo_customer_profiles.types.request_value_list
-
-        out["Values"] = capo_customer_profiles.types.request_value_list.serialize_json(
-            value["values"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FoundByKeyValue:
     out: FoundByKeyValue = {}  # type: ignore[typeddict-item]
     if data.get("KeyName") is not None:

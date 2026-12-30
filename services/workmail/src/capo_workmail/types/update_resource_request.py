@@ -63,39 +63,6 @@ def serialize_aws_json_1_1(value: UpdateResourceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateResourceRequest:
-    out: UpdateResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("BookingOptions") is not None:
-        import capo_workmail.types.booking_options
-
-        out["booking_options"] = (
-            capo_workmail.types.booking_options.deserialize_aws_json_1_1(
-                data["BookingOptions"]
-            )
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Type") is not None:
-        import capo_workmail.types.resource_type
-
-        out["type"] = capo_workmail.types.resource_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    if data.get("HiddenFromGlobalAddressList") is not None:
-        out["hidden_from_global_address_list"] = data["HiddenFromGlobalAddressList"]
-    return out
-
-
 def redact_sensitive(value: UpdateResourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

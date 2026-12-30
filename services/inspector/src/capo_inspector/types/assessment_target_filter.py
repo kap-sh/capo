@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: AssessmentTargetFilter) -> dict:
     if "assessment_target_name_pattern" in value:
         out["assessmentTargetNamePattern"] = value["assessment_target_name_pattern"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssessmentTargetFilter:
-    out: AssessmentTargetFilter = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentTargetNamePattern") is not None:
-        out["assessment_target_name_pattern"] = data["assessmentTargetNamePattern"]
-    return out

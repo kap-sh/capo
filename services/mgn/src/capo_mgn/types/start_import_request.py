@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_mgn.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_mgn.types.client_idempotency_token
     import capo_mgn.types.s3_bucket_source
@@ -37,25 +35,6 @@ def serialize_json(value: StartImportRequest) -> dict:
         import capo_mgn.types.tags_map
 
         out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> StartImportRequest:
-    out: StartImportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("s3BucketSource") is not None:
-        import capo_mgn.types.s3_bucket_source
-
-        out["s3_bucket_source"] = capo_mgn.types.s3_bucket_source.deserialize_json(
-            data["s3BucketSource"]
-        )
-    else:
-        raise DeserializationError("StartImportRequest.s3_bucket_source required")
-    if data.get("tags") is not None:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
     return out
 
 

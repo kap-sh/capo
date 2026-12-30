@@ -20,12 +20,3 @@ def serialize_aws_json_1_0(value: StopKeyUsageInput) -> dict:
     out: dict = {}
     out["KeyIdentifier"] = value["key_identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StopKeyUsageInput:
-    out: StopKeyUsageInput = {}  # type: ignore[typeddict-item]
-    if data.get("KeyIdentifier") is not None:
-        out["key_identifier"] = data["KeyIdentifier"]
-    else:
-        out["key_identifier"] = ""
-    return out

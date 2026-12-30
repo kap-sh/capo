@@ -19,21 +19,6 @@ class DescribeOrganizationConfigRulesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeOrganizationConfigRulesResponse) -> dict:
-    out: dict = {}
-    if "organization_config_rules" in value:
-        import capo_config_service.types.organization_config_rules
-
-        out["OrganizationConfigRules"] = (
-            capo_config_service.types.organization_config_rules.serialize_aws_json_1_1(
-                value["organization_config_rules"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeOrganizationConfigRulesResponse:
     out: DescribeOrganizationConfigRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationConfigRules") is not None:

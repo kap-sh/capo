@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.description
     import capo_cloudformation.types.enable_stack_creation
@@ -56,34 +54,3 @@ def serialize_query(
         capo_cloudformation.types.stack_definitions.serialize_query(
             value["stack_definitions"], pairs, f"{key_prefix}StackDefinitions"
         )
-
-
-def deserialize_query(el: Element) -> CreateStackRefactorInput:
-    out: CreateStackRefactorInput = {}  # type: ignore[typeddict-item]
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_enable_stack_creation = el.find("EnableStackCreation")
-    if child_enable_stack_creation is not None:
-        out["enable_stack_creation"] = (
-            child_enable_stack_creation.text or ""
-        ).lower() == "true"
-    child_resource_mappings = el.find("ResourceMappings")
-    if child_resource_mappings is not None:
-        import capo_cloudformation.types.resource_mappings
-
-        out["resource_mappings"] = (
-            capo_cloudformation.types.resource_mappings.deserialize_query(
-                child_resource_mappings
-            )
-        )
-    child_stack_definitions = el.find("StackDefinitions")
-    if child_stack_definitions is not None:
-        import capo_cloudformation.types.stack_definitions
-
-        out["stack_definitions"] = (
-            capo_cloudformation.types.stack_definitions.deserialize_query(
-                child_stack_definitions
-            )
-        )
-    return out

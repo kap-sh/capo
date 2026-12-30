@@ -8,11 +8,6 @@ class DisassociateCreatedArtifactResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateCreatedArtifactResult) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DisassociateCreatedArtifactResult:
     out: DisassociateCreatedArtifactResult = {}  # type: ignore[typeddict-item]
     return out

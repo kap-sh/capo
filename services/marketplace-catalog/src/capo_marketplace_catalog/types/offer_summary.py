@@ -75,65 +75,6 @@ class OfferSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OfferSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "resale_authorization_id" in value:
-        out["ResaleAuthorizationId"] = value["resale_authorization_id"]
-    if "subsidiary_authorization_id" in value:
-        out["SubsidiaryAuthorizationId"] = value["subsidiary_authorization_id"]
-    if "release_date" in value:
-        out["ReleaseDate"] = value["release_date"]
-    if "availability_end_date" in value:
-        out["AvailabilityEndDate"] = value["availability_end_date"]
-    if "buyer_accounts" in value:
-        import capo_marketplace_catalog.types.offer_buyer_accounts_list
-
-        out["BuyerAccounts"] = (
-            capo_marketplace_catalog.types.offer_buyer_accounts_list.serialize_json(
-                value["buyer_accounts"]
-            )
-        )
-    if "state" in value:
-        import capo_marketplace_catalog.types.offer_state_string
-
-        out["State"] = capo_marketplace_catalog.types.offer_state_string.serialize_json(
-            value["state"]
-        )
-    if "targeting" in value:
-        import capo_marketplace_catalog.types.offer_targeting_list
-
-        out["Targeting"] = (
-            capo_marketplace_catalog.types.offer_targeting_list.serialize_json(
-                value["targeting"]
-            )
-        )
-    if "offer_set_id" in value:
-        out["OfferSetId"] = value["offer_set_id"]
-    if "target_agreement_id" in value:
-        out["TargetAgreementId"] = value["target_agreement_id"]
-    if "target_agreement_intent" in value:
-        import capo_marketplace_catalog.types.offer_target_agreement_intent_string
-
-        out["TargetAgreementIntent"] = (
-            capo_marketplace_catalog.types.offer_target_agreement_intent_string.serialize_json(
-                value["target_agreement_intent"]
-            )
-        )
-    if "created_by_source" in value:
-        import capo_marketplace_catalog.types.offer_created_by_source_string
-
-        out["CreatedBySource"] = (
-            capo_marketplace_catalog.types.offer_created_by_source_string.serialize_json(
-                value["created_by_source"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OfferSummary:
     out: OfferSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

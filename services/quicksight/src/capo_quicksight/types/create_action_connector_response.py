@@ -24,23 +24,6 @@ class CreateActionConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateActionConnectorResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "creation_status" in value:
-        import capo_quicksight.types.resource_status
-
-        out["CreationStatus"] = capo_quicksight.types.resource_status.serialize_json(
-            value["creation_status"]
-        )
-    if "action_connector_id" in value:
-        out["ActionConnectorId"] = value["action_connector_id"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateActionConnectorResponse:
     out: CreateActionConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

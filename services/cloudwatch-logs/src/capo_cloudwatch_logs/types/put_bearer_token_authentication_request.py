@@ -26,18 +26,3 @@ def serialize_aws_json_1_1(value: PutBearerTokenAuthenticationRequest) -> dict:
         "bearer_token_authentication_enabled"
     ]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutBearerTokenAuthenticationRequest:
-    out: PutBearerTokenAuthenticationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupIdentifier") is not None:
-        out["log_group_identifier"] = data["logGroupIdentifier"]
-    else:
-        out["log_group_identifier"] = ""
-    if data.get("bearerTokenAuthenticationEnabled") is not None:
-        out["bearer_token_authentication_enabled"] = data[
-            "bearerTokenAuthenticationEnabled"
-        ]
-    else:
-        out["bearer_token_authentication_enabled"] = False
-    return out

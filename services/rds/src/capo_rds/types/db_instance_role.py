@@ -20,18 +20,6 @@ class DBInstanceRole(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBInstanceRole, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "role_arn" in value:
-        pairs.append((f"{key_prefix}RoleArn", str(value["role_arn"])))
-    if "feature_name" in value:
-        pairs.append((f"{key_prefix}FeatureName", str(value["feature_name"])))
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-
-
 def deserialize_query(el: Element) -> DBInstanceRole:
     out: DBInstanceRole = {}  # type: ignore[typeddict-item]
     child_role_arn = el.find("RoleArn")

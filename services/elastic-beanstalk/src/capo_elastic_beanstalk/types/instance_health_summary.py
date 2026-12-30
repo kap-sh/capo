@@ -40,28 +40,6 @@ class InstanceHealthSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: InstanceHealthSummary, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "no_data" in value:
-        pairs.append((f"{key_prefix}NoData", str(value["no_data"])))
-    if "unknown" in value:
-        pairs.append((f"{key_prefix}Unknown", str(value["unknown"])))
-    if "pending" in value:
-        pairs.append((f"{key_prefix}Pending", str(value["pending"])))
-    if "ok" in value:
-        pairs.append((f"{key_prefix}Ok", str(value["ok"])))
-    if "info" in value:
-        pairs.append((f"{key_prefix}Info", str(value["info"])))
-    if "warning" in value:
-        pairs.append((f"{key_prefix}Warning", str(value["warning"])))
-    if "degraded" in value:
-        pairs.append((f"{key_prefix}Degraded", str(value["degraded"])))
-    if "severe" in value:
-        pairs.append((f"{key_prefix}Severe", str(value["severe"])))
-
-
 def deserialize_query(el: Element) -> InstanceHealthSummary:
     out: InstanceHealthSummary = {}  # type: ignore[typeddict-item]
     child_no_data = el.find("NoData")

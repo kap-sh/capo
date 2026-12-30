@@ -10,9 +10,5 @@ DnsSetupRecordsOutcome: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsSetupRecordsOutcome) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DnsSetupRecordsOutcome:
     return cast(DnsSetupRecordsOutcome, data)

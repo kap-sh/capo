@@ -28,16 +28,3 @@ def serialize_json(value: ControlPlanePlacementRequest) -> dict:
             value["spread_level"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ControlPlanePlacementRequest:
-    out: ControlPlanePlacementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("groupName") is not None:
-        out["group_name"] = data["groupName"]
-    if data.get("spreadLevel") is not None:
-        import capo_eks.types.spread_level
-
-        out["spread_level"] = capo_eks.types.spread_level.deserialize_json(
-            data["spreadLevel"]
-        )
-    return out

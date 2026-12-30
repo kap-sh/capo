@@ -44,44 +44,6 @@ class ExtractionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractionDefinition) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["ExtractionDefinitionId"] = value["extraction_definition_id"]
-    out["ExtractionDefinitionArn"] = value["extraction_definition_arn"]
-    import capo_connect.types.extraction_configuration
-
-    out["ExtractionConfiguration"] = (
-        capo_connect.types.extraction_configuration.serialize_json(
-            value["extraction_configuration"]
-        )
-    )
-    if "display" in value:
-        import capo_connect.types.extraction_definition_display
-
-        out["Display"] = (
-            capo_connect.types.extraction_definition_display.serialize_json(
-                value["display"]
-            )
-        )
-    import capo_connect.types.timestamp
-
-    out["CreatedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["created_time"]
-    )
-    import capo_connect.types.timestamp
-
-    out["LastUpdatedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["last_updated_time"]
-    )
-    out["LastUpdatedBy"] = value["last_updated_by"]
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ExtractionDefinition:
     out: ExtractionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -43,36 +43,3 @@ def serialize_aws_json_1_1(value: CreatePolicyRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreatePolicyRequest:
-    out: CreatePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    else:
-        out["content"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    else:
-        out["description"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Type") is not None:
-        import capo_organizations.types.policy_type
-
-        out["type"] = capo_organizations.types.policy_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_organizations.types.policy_type.PolicyType", "")
-    if data.get("Tags") is not None:
-        import capo_organizations.types.tags
-
-        out["tags"] = capo_organizations.types.tags.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

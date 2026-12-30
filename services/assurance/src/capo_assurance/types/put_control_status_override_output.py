@@ -14,17 +14,6 @@ class PutControlStatusOverrideOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutControlStatusOverrideOutput) -> dict:
-    out: dict = {}
-    if "status_override" in value:
-        import capo_assurance.types.status_override
-
-        out["statusOverride"] = capo_assurance.types.status_override.serialize_cbor(
-            value["status_override"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PutControlStatusOverrideOutput:
     out: PutControlStatusOverrideOutput = {}  # type: ignore[typeddict-item]
     if data.get("statusOverride") is not None:

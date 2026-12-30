@@ -16,19 +16,6 @@ class GetDataProtectionSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataProtectionSettingsResponse) -> dict:
-    out: dict = {}
-    if "data_protection_settings" in value:
-        import capo_workspaces_web.types.data_protection_settings
-
-        out["dataProtectionSettings"] = (
-            capo_workspaces_web.types.data_protection_settings.serialize_json(
-                value["data_protection_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataProtectionSettingsResponse:
     out: GetDataProtectionSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataProtectionSettings") is not None:

@@ -38,24 +38,3 @@ def serialize_json(value: ListAnnotationImportJobsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListAnnotationImportJobsRequest:
-    out: ListAnnotationImportJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("ids") is not None:
-        import capo_omics.types.id_list
-
-        out["ids"] = capo_omics.types.id_list.deserialize_json(data["ids"])
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("filter") is not None:
-        import capo_omics.types.list_annotation_import_jobs_filter
-
-        out["filter"] = (
-            capo_omics.types.list_annotation_import_jobs_filter.deserialize_json(
-                data["filter"]
-            )
-        )
-    return out

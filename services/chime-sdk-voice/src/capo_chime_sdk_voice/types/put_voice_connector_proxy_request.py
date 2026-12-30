@@ -45,33 +45,6 @@ def serialize_json(value: PutVoiceConnectorProxyRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutVoiceConnectorProxyRequest:
-    out: PutVoiceConnectorProxyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VoiceConnectorId") is not None:
-        out["voice_connector_id"] = data["VoiceConnectorId"]
-    else:
-        out["voice_connector_id"] = ""
-    if data.get("DefaultSessionExpiryMinutes") is not None:
-        out["default_session_expiry_minutes"] = data["DefaultSessionExpiryMinutes"]
-    else:
-        out["default_session_expiry_minutes"] = 0
-    if data.get("PhoneNumberPoolCountries") is not None:
-        import capo_chime_sdk_voice.types.country_list
-
-        out["phone_number_pool_countries"] = (
-            capo_chime_sdk_voice.types.country_list.deserialize_json(
-                data["PhoneNumberPoolCountries"]
-            )
-        )
-    else:
-        out["phone_number_pool_countries"] = []
-    if data.get("FallBackPhoneNumber") is not None:
-        out["fall_back_phone_number"] = data["FallBackPhoneNumber"]
-    if data.get("Disabled") is not None:
-        out["disabled"] = data["Disabled"]
-    return out
-
-
 def redact_sensitive(value: PutVoiceConnectorProxyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fall_back_phone_number" in value:

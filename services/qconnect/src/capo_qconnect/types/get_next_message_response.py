@@ -35,35 +35,6 @@ class GetNextMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNextMessageResponse) -> dict:
-    out: dict = {}
-    out["type"] = value["type"]
-    import capo_qconnect.types.message_output
-
-    out["response"] = capo_qconnect.types.message_output.serialize_json(
-        value["response"]
-    )
-    out["requestMessageId"] = value["request_message_id"]
-    import capo_qconnect.types.conversation_state
-
-    out["conversationState"] = capo_qconnect.types.conversation_state.serialize_json(
-        value["conversation_state"]
-    )
-    if "next_message_token" in value:
-        out["nextMessageToken"] = value["next_message_token"]
-    if "conversation_session_data" in value:
-        import capo_qconnect.types.runtime_session_data_list
-
-        out["conversationSessionData"] = (
-            capo_qconnect.types.runtime_session_data_list.serialize_json(
-                value["conversation_session_data"]
-            )
-        )
-    if "chunked_response_terminated" in value:
-        out["chunkedResponseTerminated"] = value["chunked_response_terminated"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetNextMessageResponse:
     out: GetNextMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

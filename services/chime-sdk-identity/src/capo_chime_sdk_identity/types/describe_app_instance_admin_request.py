@@ -19,16 +19,3 @@ class DescribeAppInstanceAdminRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeAppInstanceAdminRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeAppInstanceAdminRequest:
-    out: DescribeAppInstanceAdminRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppInstanceAdminArn") is not None:
-        out["app_instance_admin_arn"] = data["AppInstanceAdminArn"]
-    else:
-        out["app_instance_admin_arn"] = ""
-    if data.get("AppInstanceArn") is not None:
-        out["app_instance_arn"] = data["AppInstanceArn"]
-    else:
-        out["app_instance_arn"] = ""
-    return out

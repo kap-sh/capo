@@ -17,18 +17,6 @@ class ListServersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListServersResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_transfer.types.listed_servers
-
-    out["Servers"] = capo_transfer.types.listed_servers.serialize_aws_json_1_1(
-        value["servers"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListServersResponse:
     out: ListServersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

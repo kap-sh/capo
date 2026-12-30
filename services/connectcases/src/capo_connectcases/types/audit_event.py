@@ -38,41 +38,6 @@ class AuditEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditEvent) -> dict:
-    out: dict = {}
-    out["eventId"] = value["event_id"]
-    out["type"] = value["type"]
-    if "related_item_type" in value:
-        out["relatedItemType"] = value["related_item_type"]
-    import capo_connectcases.types.audit_event_date_time
-
-    out["performedTime"] = capo_connectcases.types.audit_event_date_time.serialize_json(
-        value["performed_time"]
-    )
-    import capo_connectcases.types.audit_event_field_list
-
-    out["fields"] = capo_connectcases.types.audit_event_field_list.serialize_json(
-        value["fields"]
-    )
-    if "performed_by" in value:
-        import capo_connectcases.types.audit_event_performed_by
-
-        out["performedBy"] = (
-            capo_connectcases.types.audit_event_performed_by.serialize_json(
-                value["performed_by"]
-            )
-        )
-    if "merge_metadata" in value:
-        import capo_connectcases.types.audit_merge_metadata
-
-        out["mergeMetadata"] = (
-            capo_connectcases.types.audit_merge_metadata.serialize_json(
-                value["merge_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AuditEvent:
     out: AuditEvent = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:

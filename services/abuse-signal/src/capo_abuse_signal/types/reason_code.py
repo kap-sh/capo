@@ -13,9 +13,5 @@ ReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReasonCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ReasonCode:
     return cast(ReasonCode, data)

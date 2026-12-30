@@ -16,13 +16,6 @@ class PodGcControllerConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PodGcControllerConfigResponse) -> dict:
-    out: dict = {}
-    if "terminated_pod_gc_threshold" in value:
-        out["terminatedPodGcThreshold"] = value["terminated_pod_gc_threshold"]
-    return out
-
-
 def deserialize_json(data: dict) -> PodGcControllerConfigResponse:
     out: PodGcControllerConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("terminatedPodGcThreshold") is not None:

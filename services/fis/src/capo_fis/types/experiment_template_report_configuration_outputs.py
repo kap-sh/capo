@@ -16,19 +16,6 @@ class ExperimentTemplateReportConfigurationOutputs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentTemplateReportConfigurationOutputs) -> dict:
-    out: dict = {}
-    if "s3_configuration" in value:
-        import capo_fis.types.report_configuration_s3_output
-
-        out["s3Configuration"] = (
-            capo_fis.types.report_configuration_s3_output.serialize_json(
-                value["s3_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentTemplateReportConfigurationOutputs:
     out: ExperimentTemplateReportConfigurationOutputs = {}  # type: ignore[typeddict-item]
     if data.get("s3Configuration") is not None:

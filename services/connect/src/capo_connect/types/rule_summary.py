@@ -39,47 +39,6 @@ class RuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleSummary) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["RuleId"] = value["rule_id"]
-    out["RuleArn"] = value["rule_arn"]
-    import capo_connect.types.event_source_name
-
-    out["EventSourceName"] = capo_connect.types.event_source_name.serialize_json(
-        value["event_source_name"]
-    )
-    import capo_connect.types.rule_publish_status
-
-    out["PublishStatus"] = capo_connect.types.rule_publish_status.serialize_json(
-        value["publish_status"]
-    )
-    if "rule_capability_tiers" in value:
-        import capo_connect.types.rule_capability_tiers
-
-        out["RuleCapabilityTiers"] = (
-            capo_connect.types.rule_capability_tiers.serialize_json(
-                value["rule_capability_tiers"]
-            )
-        )
-    import capo_connect.types.action_summaries
-
-    out["ActionSummaries"] = capo_connect.types.action_summaries.serialize_json(
-        value["action_summaries"]
-    )
-    import capo_connect.types.timestamp
-
-    out["CreatedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["created_time"]
-    )
-    import capo_connect.types.timestamp
-
-    out["LastUpdatedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["last_updated_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RuleSummary:
     out: RuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

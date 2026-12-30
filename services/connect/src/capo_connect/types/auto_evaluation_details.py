@@ -19,20 +19,6 @@ class AutoEvaluationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoEvaluationDetails) -> dict:
-    out: dict = {}
-    out["AutoEvaluationEnabled"] = value.get("auto_evaluation_enabled", False)
-    if "auto_evaluation_status" in value:
-        import capo_connect.types.auto_evaluation_status
-
-        out["AutoEvaluationStatus"] = (
-            capo_connect.types.auto_evaluation_status.serialize_json(
-                value["auto_evaluation_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AutoEvaluationDetails:
     out: AutoEvaluationDetails = {}  # type: ignore[typeddict-item]
     if data.get("AutoEvaluationEnabled") is not None:

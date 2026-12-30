@@ -20,16 +20,3 @@ class GetKxClusterRequest(TypedDict, closed=True):
 def serialize_json(value: GetKxClusterRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetKxClusterRequest:
-    out: GetKxClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    return out

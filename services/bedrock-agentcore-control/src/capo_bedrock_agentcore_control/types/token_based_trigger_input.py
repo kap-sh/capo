@@ -13,12 +13,3 @@ def serialize_json(value: TokenBasedTriggerInput) -> dict:
     out: dict = {}
     out["tokenCount"] = value.get("token_count", 5000)
     return out
-
-
-def deserialize_json(data: dict) -> TokenBasedTriggerInput:
-    out: TokenBasedTriggerInput = {}  # type: ignore[typeddict-item]
-    if data.get("tokenCount") is not None:
-        out["token_count"] = data["tokenCount"]
-    else:
-        out["token_count"] = 5000
-    return out

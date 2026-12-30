@@ -11,17 +11,6 @@ EntitledImageTagDetailList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntitledImageTagDetailList) -> list:
-    import capo_ecr_public.types.entitled_image_tag_detail
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_ecr_public.types.entitled_image_tag_detail.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> EntitledImageTagDetailList:
     import capo_ecr_public.types.entitled_image_tag_detail
 

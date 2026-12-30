@@ -51,36 +51,3 @@ def serialize_aws_json_1_1(value: PutFileEntry) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutFileEntry:
-    out: PutFileEntry = {}  # type: ignore[typeddict-item]
-    if data.get("filePath") is not None:
-        out["file_path"] = data["filePath"]
-    else:
-        out["file_path"] = ""
-    if data.get("fileMode") is not None:
-        import capo_codecommit.types.file_mode_type_enum
-
-        out["file_mode"] = (
-            capo_codecommit.types.file_mode_type_enum.deserialize_aws_json_1_1(
-                data["fileMode"]
-            )
-        )
-    if data.get("fileContent") is not None:
-        import capo_codecommit.types.file_content
-
-        out["file_content"] = (
-            capo_codecommit.types.file_content.deserialize_aws_json_1_1(
-                data["fileContent"]
-            )
-        )
-    if data.get("sourceFile") is not None:
-        import capo_codecommit.types.source_file_specifier
-
-        out["source_file"] = (
-            capo_codecommit.types.source_file_specifier.deserialize_aws_json_1_1(
-                data["sourceFile"]
-            )
-        )
-    return out

@@ -11,15 +11,6 @@ ChimeWebhookConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChimeWebhookConfigurationList) -> list:
-    import capo_chatbot.types.chime_webhook_configuration
-
-    out: list = []
-    for item in value:
-        out.append(capo_chatbot.types.chime_webhook_configuration.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ChimeWebhookConfigurationList:
     import capo_chatbot.types.chime_webhook_configuration
 

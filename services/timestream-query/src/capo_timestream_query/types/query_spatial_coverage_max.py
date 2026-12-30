@@ -24,30 +24,6 @@ class QuerySpatialCoverageMax(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: QuerySpatialCoverageMax) -> dict:
-    out: dict = {}
-    out["Value"] = (
-        "NaN"
-        if value.get("value", 0) != value.get("value", 0)
-        else "Infinity"
-        if value.get("value", 0) == float("inf")
-        else "-Infinity"
-        if value.get("value", 0) == float("-inf")
-        else value.get("value", 0)
-    )
-    if "table_arn" in value:
-        out["TableArn"] = value["table_arn"]
-    if "partition_key" in value:
-        import capo_timestream_query.types.partition_key_list
-
-        out["PartitionKey"] = (
-            capo_timestream_query.types.partition_key_list.serialize_aws_json_1_0(
-                value["partition_key"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> QuerySpatialCoverageMax:
     out: QuerySpatialCoverageMax = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

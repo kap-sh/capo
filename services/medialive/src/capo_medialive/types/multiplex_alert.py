@@ -32,39 +32,6 @@ class MultiplexAlert(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexAlert) -> dict:
-    out: dict = {}
-    if "alert_type" in value:
-        out["alertType"] = value["alert_type"]
-    if "cleared_timestamp" in value:
-        import capo_medialive.types.__timestamp_iso8601
-
-        out["clearedTimestamp"] = (
-            capo_medialive.types.__timestamp_iso8601.serialize_json(
-                value["cleared_timestamp"]
-            )
-        )
-    if "id" in value:
-        out["id"] = value["id"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "pipeline_id" in value:
-        out["pipelineId"] = value["pipeline_id"]
-    if "set_timestamp" in value:
-        import capo_medialive.types.__timestamp_iso8601
-
-        out["setTimestamp"] = capo_medialive.types.__timestamp_iso8601.serialize_json(
-            value["set_timestamp"]
-        )
-    if "state" in value:
-        import capo_medialive.types.multiplex_alert_state
-
-        out["state"] = capo_medialive.types.multiplex_alert_state.serialize_json(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MultiplexAlert:
     out: MultiplexAlert = {}  # type: ignore[typeddict-item]
     if data.get("alertType") is not None:

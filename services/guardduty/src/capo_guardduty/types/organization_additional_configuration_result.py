@@ -19,25 +19,6 @@ class OrganizationAdditionalConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationAdditionalConfigurationResult) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_guardduty.types.org_feature_additional_configuration
-
-        out["name"] = (
-            capo_guardduty.types.org_feature_additional_configuration.serialize_json(
-                value["name"]
-            )
-        )
-    if "auto_enable" in value:
-        import capo_guardduty.types.org_feature_status
-
-        out["autoEnable"] = capo_guardduty.types.org_feature_status.serialize_json(
-            value["auto_enable"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OrganizationAdditionalConfigurationResult:
     out: OrganizationAdditionalConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

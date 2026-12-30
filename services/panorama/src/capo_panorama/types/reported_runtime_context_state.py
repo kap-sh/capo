@@ -25,19 +25,6 @@ class ReportedRuntimeContextState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportedRuntimeContextState) -> dict:
-    out: dict = {}
-    out["DesiredState"] = value["desired_state"]
-    out["RuntimeContextName"] = value["runtime_context_name"]
-    out["DeviceReportedStatus"] = value["device_reported_status"]
-    import capo_panorama.types.time_stamp
-
-    out["DeviceReportedTime"] = capo_panorama.types.time_stamp.serialize_json(
-        value["device_reported_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ReportedRuntimeContextState:
     out: ReportedRuntimeContextState = {}  # type: ignore[typeddict-item]
     if data.get("DesiredState") is not None:

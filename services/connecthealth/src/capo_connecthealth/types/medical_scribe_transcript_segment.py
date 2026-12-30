@@ -25,39 +25,6 @@ class MedicalScribeTranscriptSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribeTranscriptSegment) -> dict:
-    out: dict = {}
-    if "segment_id" in value:
-        out["segmentId"] = value["segment_id"]
-    if "audio_begin_offset" in value:
-        out["audioBeginOffset"] = (
-            "NaN"
-            if value["audio_begin_offset"] != value["audio_begin_offset"]
-            else "Infinity"
-            if value["audio_begin_offset"] == float("inf")
-            else "-Infinity"
-            if value["audio_begin_offset"] == float("-inf")
-            else value["audio_begin_offset"]
-        )
-    if "audio_end_offset" in value:
-        out["audioEndOffset"] = (
-            "NaN"
-            if value["audio_end_offset"] != value["audio_end_offset"]
-            else "Infinity"
-            if value["audio_end_offset"] == float("inf")
-            else "-Infinity"
-            if value["audio_end_offset"] == float("-inf")
-            else value["audio_end_offset"]
-        )
-    if "is_partial" in value:
-        out["isPartial"] = value["is_partial"]
-    if "channel_id" in value:
-        out["channelId"] = value["channel_id"]
-    if "content" in value:
-        out["content"] = value["content"]
-    return out
-
-
 def deserialize_json(data: dict) -> MedicalScribeTranscriptSegment:
     out: MedicalScribeTranscriptSegment = {}  # type: ignore[typeddict-item]
     if data.get("segmentId") is not None:

@@ -18,14 +18,6 @@ class UseCase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UseCase) -> dict:
-    out: dict = {}
-    out["description"] = value["description"]
-    out["displayName"] = value["display_name"]
-    out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> UseCase:
     out: UseCase = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:

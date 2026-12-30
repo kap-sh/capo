@@ -29,41 +29,6 @@ class GetDataExportConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataExportConfigurationOutput) -> dict:
-    out: dict = {}
-    if "is_export_enabled" in value:
-        out["isExportEnabled"] = value["is_export_enabled"]
-    if "status" in value:
-        import capo_datazone.types.configuration_status
-
-        out["status"] = capo_datazone.types.configuration_status.serialize_json(
-            value["status"]
-        )
-    if "encryption_configuration" in value:
-        import capo_datazone.types.encryption_configuration
-
-        out["encryptionConfiguration"] = (
-            capo_datazone.types.encryption_configuration.serialize_json(
-                value["encryption_configuration"]
-            )
-        )
-    if "s3_table_bucket_arn" in value:
-        out["s3TableBucketArn"] = value["s3_table_bucket_arn"]
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_datazone.types.updated_at
-
-        out["updatedAt"] = capo_datazone.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataExportConfigurationOutput:
     out: GetDataExportConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("isExportEnabled") is not None:

@@ -34,32 +34,6 @@ class OmniDashboard(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OmniDashboard) -> dict:
-    out: dict = {}
-    out["dashboardId"] = value["dashboard_id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["body"] = value["body"]
-    out["createdBy"] = value["created_by"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "tags" in value:
-        import capo_cloudwatchomni.types.tag_map
-
-        out["tags"] = capo_cloudwatchomni.types.tag_map.serialize_cbor(value["tags"])
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> OmniDashboard:
     out: OmniDashboard = {}  # type: ignore[typeddict-item]
     if data.get("dashboardId") is not None:

@@ -20,17 +20,6 @@ class CreateGlossaryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGlossaryResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateGlossaryResponse:
     out: CreateGlossaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

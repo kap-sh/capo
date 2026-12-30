@@ -16,19 +16,6 @@ class WorkflowMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowMetrics) -> dict:
-    out: dict = {}
-    if "appflow_integration" in value:
-        import capo_customer_profiles.types.appflow_integration_workflow_metrics
-
-        out["AppflowIntegration"] = (
-            capo_customer_profiles.types.appflow_integration_workflow_metrics.serialize_json(
-                value["appflow_integration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WorkflowMetrics:
     out: WorkflowMetrics = {}  # type: ignore[typeddict-item]
     if data.get("AppflowIntegration") is not None:

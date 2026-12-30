@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.filter_list
     import capo_rds.types.string
@@ -31,16 +29,3 @@ def serialize_query(
         capo_rds.types.filter_list.serialize_query(
             value["filters"], pairs, f"{key_prefix}Filters"
         )
-
-
-def deserialize_query(el: Element) -> ListTagsForResourceMessage:
-    out: ListTagsForResourceMessage = {}  # type: ignore[typeddict-item]
-    child_resource_name = el.find("ResourceName")
-    if child_resource_name is not None:
-        out["resource_name"] = str(child_resource_name.text or "")
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_rds.types.filter_list
-
-        out["filters"] = capo_rds.types.filter_list.deserialize_query(child_filters)
-    return out

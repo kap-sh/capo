@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cleanroomsml.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cleanroomsml.types.configured_model_algorithm_association_arn_list
     import capo_cleanroomsml.types.input_channel
@@ -73,57 +71,6 @@ def serialize_json(value: CreateMLInputChannelRequest) -> dict:
         out["payerConfiguration"] = (
             capo_cleanroomsml.types.payer_configuration.serialize_json(
                 value["payer_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateMLInputChannelRequest:
-    out: CreateMLInputChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("configuredModelAlgorithmAssociations") is not None:
-        import capo_cleanroomsml.types.configured_model_algorithm_association_arn_list
-
-        out["configured_model_algorithm_associations"] = (
-            capo_cleanroomsml.types.configured_model_algorithm_association_arn_list.deserialize_json(
-                data["configuredModelAlgorithmAssociations"]
-            )
-        )
-    else:
-        out["configured_model_algorithm_associations"] = []
-    if data.get("inputChannel") is not None:
-        import capo_cleanroomsml.types.input_channel
-
-        out["input_channel"] = capo_cleanroomsml.types.input_channel.deserialize_json(
-            data["inputChannel"]
-        )
-    else:
-        raise DeserializationError("CreateMLInputChannelRequest.input_channel required")
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("retentionInDays") is not None:
-        out["retention_in_days"] = data["retentionInDays"]
-    else:
-        out["retention_in_days"] = 0
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("tags") is not None:
-        import capo_cleanroomsml.types.tag_map
-
-        out["tags"] = capo_cleanroomsml.types.tag_map.deserialize_json(data["tags"])
-    if data.get("payerConfiguration") is not None:
-        import capo_cleanroomsml.types.payer_configuration
-
-        out["payer_configuration"] = (
-            capo_cleanroomsml.types.payer_configuration.deserialize_json(
-                data["payerConfiguration"]
             )
         )
     return out

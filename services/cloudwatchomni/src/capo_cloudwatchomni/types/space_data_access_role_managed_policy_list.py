@@ -22,18 +22,3 @@ def serialize_cbor(value: SpaceDataAccessRoleManagedPolicyList) -> list:
             )
         )
     return out
-
-
-def deserialize_cbor(data: list) -> SpaceDataAccessRoleManagedPolicyList:
-    import capo_cloudwatchomni.types.space_data_access_role_managed_policy
-
-    out: SpaceDataAccessRoleManagedPolicyList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cloudwatchomni.types.space_data_access_role_managed_policy.deserialize_cbor(
-                item
-            )
-        )
-    return out

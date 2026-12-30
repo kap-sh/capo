@@ -50,36 +50,3 @@ def serialize_json(value: UpdateKxDataviewRequest) -> dict:
         )
     out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateKxDataviewRequest:
-    out: UpdateKxDataviewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("databaseName") is not None:
-        out["database_name"] = data["databaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("dataviewName") is not None:
-        out["dataview_name"] = data["dataviewName"]
-    else:
-        out["dataview_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("changesetId") is not None:
-        out["changeset_id"] = data["changesetId"]
-    if data.get("segmentConfigurations") is not None:
-        import capo_finspace.types.kx_dataview_segment_configuration_list
-
-        out["segment_configurations"] = (
-            capo_finspace.types.kx_dataview_segment_configuration_list.deserialize_json(
-                data["segmentConfigurations"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    return out

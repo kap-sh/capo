@@ -14,17 +14,6 @@ class DescribeTunnelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTunnelResponse) -> dict:
-    out: dict = {}
-    if "tunnel" in value:
-        import capo_iotsecuretunneling.types.tunnel
-
-        out["tunnel"] = capo_iotsecuretunneling.types.tunnel.serialize_aws_json_1_1(
-            value["tunnel"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeTunnelResponse:
     out: DescribeTunnelResponse = {}  # type: ignore[typeddict-item]
     if data.get("tunnel") is not None:

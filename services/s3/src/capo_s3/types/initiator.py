@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.display_name
@@ -19,14 +19,6 @@ class Initiator(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Initiator, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "id" in value:
-        SubElement(el, "ID").text = str(value["id"])
-    if "display_name" in value:
-        SubElement(el, "DisplayName").text = str(value["display_name"])
-
-
 def deserialize_xml(el: Element) -> Initiator:
     out: Initiator = {}  # type: ignore[typeddict-item]
     child_id = el.find("ID")

@@ -3,7 +3,7 @@
 import zapros
 from typing_extensions import TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 from capo_s3_control.errors import ServiceError
 
 
@@ -12,10 +12,6 @@ class BucketAlreadyExists_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: BucketAlreadyExists_, parent: Element, tag: str) -> None:
-    SubElement(parent, tag)
-
-
 def deserialize_xml(el: Element) -> BucketAlreadyExists_:
     out: BucketAlreadyExists_ = {}  # type: ignore[typeddict-item]
     return out

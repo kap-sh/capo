@@ -29,21 +29,6 @@ def serialize_json(value: GitHubAuthorizationConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GitHubAuthorizationConfiguration:
-    out: GitHubAuthorizationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("authorizationCode") is not None:
-        out["authorization_code"] = data["authorizationCode"]
-    else:
-        out["authorization_code"] = ""
-    if data.get("state") is not None:
-        out["state"] = data["state"]
-    else:
-        out["state"] = ""
-    if data.get("redirectUrl") is not None:
-        out["redirect_url"] = data["redirectUrl"]
-    return out
-
-
 def redact_sensitive(value: GitHubAuthorizationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_code" in value:

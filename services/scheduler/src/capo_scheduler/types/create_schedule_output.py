@@ -14,12 +14,6 @@ class CreateScheduleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateScheduleOutput) -> dict:
-    out: dict = {}
-    out["ScheduleArn"] = value["schedule_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateScheduleOutput:
     out: CreateScheduleOutput = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleArn") is not None:

@@ -16,15 +16,6 @@ class AssessmentTargetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentTargetSummary) -> dict:
-    out: dict = {}
-    if "entity_id" in value:
-        out["EntityId"] = value["entity_id"]
-    if "change_set_id" in value:
-        out["ChangeSetId"] = value["change_set_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentTargetSummary:
     out: AssessmentTargetSummary = {}  # type: ignore[typeddict-item]
     if data.get("EntityId") is not None:

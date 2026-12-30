@@ -9,12 +9,6 @@ class GuardrailChecksPromptAttackUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailChecksPromptAttackUsage) -> dict:
-    out: dict = {}
-    out["textUnits"] = value["text_units"]
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailChecksPromptAttackUsage:
     out: GuardrailChecksPromptAttackUsage = {}  # type: ignore[typeddict-item]
     if data.get("textUnits") is not None:

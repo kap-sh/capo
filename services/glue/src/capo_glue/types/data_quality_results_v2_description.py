@@ -42,53 +42,6 @@ class DataQualityResultsV2Description(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityResultsV2Description) -> dict:
-    out: dict = {}
-    if "result_id" in value:
-        out["ResultId"] = value["result_id"]
-    if "evaluation_run_mode" in value:
-        import capo_glue.types.data_quality_evaluation_run_mode
-
-        out["EvaluationRunMode"] = (
-            capo_glue.types.data_quality_evaluation_run_mode.serialize_aws_json_1_1(
-                value["evaluation_run_mode"]
-            )
-        )
-    if "data_quality_evaluation_config" in value:
-        out["DataQualityEvaluationConfig"] = value["data_quality_evaluation_config"]
-    if "data_source" in value:
-        import capo_glue.types.data_source
-
-        out["DataSource"] = capo_glue.types.data_source.serialize_aws_json_1_1(
-            value["data_source"]
-        )
-    if "result_published_on" in value:
-        import capo_glue.types.timestamp
-
-        out["ResultPublishedOn"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["result_published_on"]
-        )
-    if "dimensions" in value:
-        import capo_glue.types.publish_data_quality_result_dimensions
-
-        out["Dimensions"] = (
-            capo_glue.types.publish_data_quality_result_dimensions.serialize_aws_json_1_1(
-                value["dimensions"]
-            )
-        )
-    if "evaluation_context" in value:
-        out["EvaluationContext"] = value["evaluation_context"]
-    if "descriptors" in value:
-        import capo_glue.types.publish_data_quality_result_descriptors
-
-        out["Descriptors"] = (
-            capo_glue.types.publish_data_quality_result_descriptors.serialize_aws_json_1_1(
-                value["descriptors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataQualityResultsV2Description:
     out: DataQualityResultsV2Description = {}  # type: ignore[typeddict-item]
     if data.get("ResultId") is not None:

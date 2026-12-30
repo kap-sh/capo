@@ -45,33 +45,6 @@ def serialize_aws_json_1_0(value: StartAgreementApprovalsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StartAgreementApprovalsInput:
-    out: StartAgreementApprovalsInput = {}  # type: ignore[typeddict-item]
-    if data.get("agreementRequestId") is not None:
-        out["agreement_request_id"] = data["agreementRequestId"]
-    else:
-        out["agreement_request_id"] = ""
-    if data.get("planInputs") is not None:
-        import capo_marketplace_agreement.types.agreement_approval_plan_inputs
-
-        out["plan_inputs"] = (
-            capo_marketplace_agreement.types.agreement_approval_plan_inputs.deserialize_aws_json_1_0(
-                data["planInputs"]
-            )
-        )
-    else:
-        out["plan_inputs"] = []
-    if data.get("purchaseOrders") is not None:
-        import capo_marketplace_agreement.types.agreement_approval_purchase_orders
-
-        out["purchase_orders"] = (
-            capo_marketplace_agreement.types.agreement_approval_purchase_orders.deserialize_aws_json_1_0(
-                data["purchaseOrders"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StartAgreementApprovalsInput) -> dict:
     out: dict = {}
@@ -89,33 +62,6 @@ def serialize_cbor(value: StartAgreementApprovalsInput) -> dict:
         out["purchaseOrders"] = (
             capo_marketplace_agreement.types.agreement_approval_purchase_orders.serialize_cbor(
                 value["purchase_orders"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> StartAgreementApprovalsInput:
-    out: StartAgreementApprovalsInput = {}  # type: ignore[typeddict-item]
-    if data.get("agreementRequestId") is not None:
-        out["agreement_request_id"] = data["agreementRequestId"]
-    else:
-        out["agreement_request_id"] = ""
-    if data.get("planInputs") is not None:
-        import capo_marketplace_agreement.types.agreement_approval_plan_inputs
-
-        out["plan_inputs"] = (
-            capo_marketplace_agreement.types.agreement_approval_plan_inputs.deserialize_cbor(
-                data["planInputs"]
-            )
-        )
-    else:
-        out["plan_inputs"] = []
-    if data.get("purchaseOrders") is not None:
-        import capo_marketplace_agreement.types.agreement_approval_purchase_orders
-
-        out["purchase_orders"] = (
-            capo_marketplace_agreement.types.agreement_approval_purchase_orders.deserialize_cbor(
-                data["purchaseOrders"]
             )
         )
     return out

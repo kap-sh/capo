@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.deleted_objects
@@ -21,20 +21,6 @@ class DeleteObjectsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DeleteObjectsOutput, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "deleted" in value:
-        import capo_s3.types.deleted_objects
-
-        capo_s3.types.deleted_objects.serialize_xml_flat(
-            value["deleted"], el, "Deleted"
-        )
-    if "errors" in value:
-        import capo_s3.types.errors
-
-        capo_s3.types.errors.serialize_xml_flat(value["errors"], el, "Error")
-
-
 def deserialize_xml(el: Element) -> DeleteObjectsOutput:
     out: DeleteObjectsOutput = {}  # type: ignore[typeddict-item]
     if el.find("Deleted") is not None:

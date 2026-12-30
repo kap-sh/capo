@@ -20,16 +20,3 @@ class ArchivePlanRequest(TypedDict, closed=True):
 def serialize_json(value: ArchivePlanRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ArchivePlanRequest:
-    out: ArchivePlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("planId") is not None:
-        out["plan_id"] = data["planId"]
-    else:
-        out["plan_id"] = ""
-    return out

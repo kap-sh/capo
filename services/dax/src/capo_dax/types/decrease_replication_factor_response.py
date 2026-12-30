@@ -14,15 +14,6 @@ class DecreaseReplicationFactorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DecreaseReplicationFactorResponse) -> dict:
-    out: dict = {}
-    if "cluster" in value:
-        import capo_dax.types.cluster
-
-        out["Cluster"] = capo_dax.types.cluster.serialize_aws_json_1_1(value["cluster"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DecreaseReplicationFactorResponse:
     out: DecreaseReplicationFactorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Cluster") is not None:

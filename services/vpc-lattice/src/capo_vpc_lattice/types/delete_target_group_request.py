@@ -19,12 +19,3 @@ class DeleteTargetGroupRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteTargetGroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTargetGroupRequest:
-    out: DeleteTargetGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("targetGroupIdentifier") is not None:
-        out["target_group_identifier"] = data["targetGroupIdentifier"]
-    else:
-        out["target_group_identifier"] = ""
-    return out

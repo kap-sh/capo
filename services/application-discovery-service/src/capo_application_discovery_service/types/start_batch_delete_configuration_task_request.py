@@ -34,33 +34,3 @@ def serialize_aws_json_1_1(value: StartBatchDeleteConfigurationTaskRequest) -> d
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartBatchDeleteConfigurationTaskRequest:
-    out: StartBatchDeleteConfigurationTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configurationType") is not None:
-        import capo_application_discovery_service.types.deletion_configuration_item_type
-
-        out["configuration_type"] = (
-            capo_application_discovery_service.types.deletion_configuration_item_type.deserialize_aws_json_1_1(
-                data["configurationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["configuration_type"] = typing.cast(
-            "capo_application_discovery_service.types.deletion_configuration_item_type.DeletionConfigurationItemType",
-            "",
-        )
-    if data.get("configurationIds") is not None:
-        import capo_application_discovery_service.types.configuration_id_list
-
-        out["configuration_ids"] = (
-            capo_application_discovery_service.types.configuration_id_list.deserialize_aws_json_1_1(
-                data["configurationIds"]
-            )
-        )
-    else:
-        out["configuration_ids"] = []
-    return out

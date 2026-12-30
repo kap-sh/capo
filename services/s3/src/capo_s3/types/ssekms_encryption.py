@@ -28,21 +28,6 @@ def serialize_xml(value: SSEKMSEncryption, parent: Element, tag: str) -> None:
         )
 
 
-def deserialize_xml(el: Element) -> SSEKMSEncryption:
-    out: SSEKMSEncryption = {}  # type: ignore[typeddict-item]
-    child_kms_key_arn = el.find("KMSKeyArn")
-    if child_kms_key_arn is not None:
-        out["kms_key_arn"] = str(child_kms_key_arn.text or "")
-    else:
-        out["kms_key_arn"] = ""
-    child_bucket_key_enabled = el.find("BucketKeyEnabled")
-    if child_bucket_key_enabled is not None:
-        out["bucket_key_enabled"] = (
-            child_bucket_key_enabled.text or ""
-        ).lower() == "true"
-    return out
-
-
 def redact_sensitive(value: SSEKMSEncryption) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kms_key_arn" in value:

@@ -45,28 +45,3 @@ def serialize_json(value: UpdateFailoverConfig) -> dict:
 
         out["state"] = capo_mediaconnect.types.state.serialize_json(value["state"])
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFailoverConfig:
-    out: UpdateFailoverConfig = {}  # type: ignore[typeddict-item]
-    if data.get("failoverMode") is not None:
-        import capo_mediaconnect.types.failover_mode
-
-        out["failover_mode"] = capo_mediaconnect.types.failover_mode.deserialize_json(
-            data["failoverMode"]
-        )
-    if data.get("recoveryWindow") is not None:
-        out["recovery_window"] = data["recoveryWindow"]
-    if data.get("sourcePriority") is not None:
-        import capo_mediaconnect.types.source_priority
-
-        out["source_priority"] = (
-            capo_mediaconnect.types.source_priority.deserialize_json(
-                data["sourcePriority"]
-            )
-        )
-    if data.get("state") is not None:
-        import capo_mediaconnect.types.state
-
-        out["state"] = capo_mediaconnect.types.state.deserialize_json(data["state"])
-    return out

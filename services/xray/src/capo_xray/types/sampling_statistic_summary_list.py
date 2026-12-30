@@ -11,15 +11,6 @@ SamplingStatisticSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamplingStatisticSummaryList) -> list:
-    import capo_xray.types.sampling_statistic_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_xray.types.sampling_statistic_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SamplingStatisticSummaryList:
     import capo_xray.types.sampling_statistic_summary
 

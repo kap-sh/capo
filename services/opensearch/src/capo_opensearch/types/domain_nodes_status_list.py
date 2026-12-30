@@ -11,15 +11,6 @@ DomainNodesStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainNodesStatusList) -> list:
-    import capo_opensearch.types.domain_nodes_status
-
-    out: list = []
-    for item in value:
-        out.append(capo_opensearch.types.domain_nodes_status.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DomainNodesStatusList:
     import capo_opensearch.types.domain_nodes_status
 

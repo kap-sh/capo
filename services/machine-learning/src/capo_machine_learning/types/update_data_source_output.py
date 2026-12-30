@@ -14,13 +14,6 @@ class UpdateDataSourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDataSourceOutput) -> dict:
-    out: dict = {}
-    if "data_source_id" in value:
-        out["DataSourceId"] = value["data_source_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateDataSourceOutput:
     out: UpdateDataSourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceId") is not None:

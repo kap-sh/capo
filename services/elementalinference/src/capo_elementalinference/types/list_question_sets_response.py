@@ -18,20 +18,6 @@ class ListQuestionSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQuestionSetsResponse) -> dict:
-    out: dict = {}
-    import capo_elementalinference.types.question_set_summary_list
-
-    out["questionSets"] = (
-        capo_elementalinference.types.question_set_summary_list.serialize_json(
-            value["question_sets"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListQuestionSetsResponse:
     out: ListQuestionSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("questionSets") is not None:

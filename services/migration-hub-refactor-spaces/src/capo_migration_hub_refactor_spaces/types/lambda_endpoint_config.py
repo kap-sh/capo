@@ -14,13 +14,6 @@ class LambdaEndpointConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaEndpointConfig) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> LambdaEndpointConfig:
     out: LambdaEndpointConfig = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

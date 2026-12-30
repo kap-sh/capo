@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: DisassociateProtectConfigurationRequest) -> di
     out["ProtectConfigurationId"] = value["protect_configuration_id"]
     out["ConfigurationSetName"] = value["configuration_set_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DisassociateProtectConfigurationRequest:
-    out: DisassociateProtectConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProtectConfigurationId") is not None:
-        out["protect_configuration_id"] = data["ProtectConfigurationId"]
-    else:
-        out["protect_configuration_id"] = ""
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    return out

@@ -18,15 +18,6 @@ class CollectorShortInfoResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CollectorShortInfoResponse) -> dict:
-    out: dict = {}
-    if "collector_referenced_id" in value:
-        out["CollectorReferencedId"] = value["collector_referenced_id"]
-    if "collector_name" in value:
-        out["CollectorName"] = value["collector_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CollectorShortInfoResponse:
     out: CollectorShortInfoResponse = {}  # type: ignore[typeddict-item]
     if data.get("CollectorReferencedId") is not None:

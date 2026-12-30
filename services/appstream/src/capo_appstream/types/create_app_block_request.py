@@ -85,53 +85,6 @@ def serialize_aws_json_1_1(value: CreateAppBlockRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateAppBlockRequest:
-    out: CreateAppBlockRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("SourceS3Location") is not None:
-        import capo_appstream.types.s3_location
-
-        out["source_s3_location"] = (
-            capo_appstream.types.s3_location.deserialize_aws_json_1_1(
-                data["SourceS3Location"]
-            )
-        )
-    if data.get("SetupScriptDetails") is not None:
-        import capo_appstream.types.script_details
-
-        out["setup_script_details"] = (
-            capo_appstream.types.script_details.deserialize_aws_json_1_1(
-                data["SetupScriptDetails"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_appstream.types.tags
-
-        out["tags"] = capo_appstream.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("PostSetupScriptDetails") is not None:
-        import capo_appstream.types.script_details
-
-        out["post_setup_script_details"] = (
-            capo_appstream.types.script_details.deserialize_aws_json_1_1(
-                data["PostSetupScriptDetails"]
-            )
-        )
-    if data.get("PackagingType") is not None:
-        import capo_appstream.types.packaging_type
-
-        out["packaging_type"] = (
-            capo_appstream.types.packaging_type.deserialize_aws_json_1_1(
-                data["PackagingType"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateAppBlockRequest) -> dict:
     out: dict = {}
@@ -170,48 +123,5 @@ def serialize_cbor(value: CreateAppBlockRequest) -> dict:
 
         out["PackagingType"] = capo_appstream.types.packaging_type.serialize_cbor(
             value["packaging_type"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateAppBlockRequest:
-    out: CreateAppBlockRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("SourceS3Location") is not None:
-        import capo_appstream.types.s3_location
-
-        out["source_s3_location"] = capo_appstream.types.s3_location.deserialize_cbor(
-            data["SourceS3Location"]
-        )
-    if data.get("SetupScriptDetails") is not None:
-        import capo_appstream.types.script_details
-
-        out["setup_script_details"] = (
-            capo_appstream.types.script_details.deserialize_cbor(
-                data["SetupScriptDetails"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_appstream.types.tags
-
-        out["tags"] = capo_appstream.types.tags.deserialize_cbor(data["Tags"])
-    if data.get("PostSetupScriptDetails") is not None:
-        import capo_appstream.types.script_details
-
-        out["post_setup_script_details"] = (
-            capo_appstream.types.script_details.deserialize_cbor(
-                data["PostSetupScriptDetails"]
-            )
-        )
-    if data.get("PackagingType") is not None:
-        import capo_appstream.types.packaging_type
-
-        out["packaging_type"] = capo_appstream.types.packaging_type.deserialize_cbor(
-            data["PackagingType"]
         )
     return out

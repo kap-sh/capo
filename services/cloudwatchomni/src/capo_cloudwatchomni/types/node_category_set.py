@@ -18,14 +18,3 @@ def serialize_cbor(value: NodeCategorySet) -> list:
     for item in value:
         out.append(capo_cloudwatchomni.types.node_category.serialize_cbor(item))
     return out
-
-
-def deserialize_cbor(data: list) -> NodeCategorySet:
-    import capo_cloudwatchomni.types.node_category
-
-    out: NodeCategorySet = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_cloudwatchomni.types.node_category.deserialize_cbor(item))
-    return out

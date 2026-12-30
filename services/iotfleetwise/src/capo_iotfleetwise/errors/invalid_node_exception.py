@@ -21,21 +21,6 @@ class InvalidNodeException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvalidNodeException_) -> dict:
-    out: dict = {}
-    if "invalid_nodes" in value:
-        import capo_iotfleetwise.types.nodes
-
-        out["invalidNodes"] = capo_iotfleetwise.types.nodes.serialize_aws_json_1_0(
-            value["invalid_nodes"]
-        )
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InvalidNodeException_:
     out: InvalidNodeException_ = {}  # type: ignore[typeddict-item]
     if data.get("invalidNodes") is not None:

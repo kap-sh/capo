@@ -11,15 +11,6 @@ RuleGroupsNamespaceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupsNamespaceSummaryList) -> list:
-    import capo_amp.types.rule_groups_namespace_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_amp.types.rule_groups_namespace_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RuleGroupsNamespaceSummaryList:
     import capo_amp.types.rule_groups_namespace_summary
 

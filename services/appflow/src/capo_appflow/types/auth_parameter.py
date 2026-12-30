@@ -30,27 +30,6 @@ class AuthParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthParameter) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["key"] = value["key"]
-    out["isRequired"] = value.get("is_required", False)
-    if "label" in value:
-        out["label"] = value["label"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["isSensitiveField"] = value.get("is_sensitive_field", False)
-    if "connector_supplied_values" in value:
-        import capo_appflow.types.connector_supplied_value_list
-
-        out["connectorSuppliedValues"] = (
-            capo_appflow.types.connector_supplied_value_list.serialize_json(
-                value["connector_supplied_values"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AuthParameter:
     out: AuthParameter = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

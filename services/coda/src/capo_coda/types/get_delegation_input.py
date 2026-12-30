@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetDelegationInput) -> dict:
     out: dict = {}
     out["DelegationArn"] = value["delegation_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetDelegationInput:
-    out: GetDelegationInput = {}  # type: ignore[typeddict-item]
-    if data.get("DelegationArn") is not None:
-        out["delegation_arn"] = data["DelegationArn"]
-    else:
-        out["delegation_arn"] = ""
-    return out

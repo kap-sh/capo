@@ -17,23 +17,6 @@ class GetAdminScopeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAdminScopeResponse) -> dict:
-    out: dict = {}
-    if "admin_scope" in value:
-        import capo_fms.types.admin_scope
-
-        out["AdminScope"] = capo_fms.types.admin_scope.serialize_aws_json_1_1(
-            value["admin_scope"]
-        )
-    if "status" in value:
-        import capo_fms.types.organization_status
-
-        out["Status"] = capo_fms.types.organization_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAdminScopeResponse:
     out: GetAdminScopeResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminScope") is not None:
@@ -52,23 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetAdminScopeResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAdminScopeResponse) -> dict:
-    out: dict = {}
-    if "admin_scope" in value:
-        import capo_fms.types.admin_scope
-
-        out["AdminScope"] = capo_fms.types.admin_scope.serialize_cbor(
-            value["admin_scope"]
-        )
-    if "status" in value:
-        import capo_fms.types.organization_status
-
-        out["Status"] = capo_fms.types.organization_status.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAdminScopeResponse:
     out: GetAdminScopeResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminScope") is not None:

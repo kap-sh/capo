@@ -27,22 +27,3 @@ def serialize_json(value: JiraProjectResource) -> dict:
     if "project_name" in value:
         out["projectName"] = value["project_name"]
     return out
-
-
-def deserialize_json(data: dict) -> JiraProjectResource:
-    out: JiraProjectResource = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("projectKey") is not None:
-        out["project_key"] = data["projectKey"]
-    else:
-        out["project_key"] = ""
-    if data.get("projectId") is not None:
-        out["project_id"] = data["projectId"]
-    else:
-        out["project_id"] = ""
-    if data.get("projectName") is not None:
-        out["project_name"] = data["projectName"]
-    return out

@@ -25,29 +25,6 @@ class InvalidRequestException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidRequestException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "required_parameters" in value:
-        import capo_dlm.types.parameter_list
-
-        out["RequiredParameters"] = capo_dlm.types.parameter_list.serialize_json(
-            value["required_parameters"]
-        )
-    if "mutually_exclusive_parameters" in value:
-        import capo_dlm.types.parameter_list
-
-        out["MutuallyExclusiveParameters"] = (
-            capo_dlm.types.parameter_list.serialize_json(
-                value["mutually_exclusive_parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidRequestException_:
     out: InvalidRequestException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

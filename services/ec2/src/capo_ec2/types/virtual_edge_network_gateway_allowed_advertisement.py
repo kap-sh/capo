@@ -40,43 +40,6 @@ class VirtualEdgeNetworkGatewayAllowedAdvertisement(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VirtualEdgeNetworkGatewayAllowedAdvertisement,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "virtual_edge_network_gateway_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VirtualEdgeNetworkGatewayId",
-                str(value["virtual_edge_network_gateway_id"]),
-            )
-        )
-    if "ipam_pool_id" in value:
-        pairs.append((f"{key_prefix}IpamPoolId", str(value["ipam_pool_id"])))
-    if "ipv4_cidr_block" in value:
-        pairs.append((f"{key_prefix}Ipv4CidrBlock", str(value["ipv4_cidr_block"])))
-    if "ipv6_cidr_block" in value:
-        pairs.append((f"{key_prefix}Ipv6CidrBlock", str(value["ipv6_cidr_block"])))
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-    if "state" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_state
-
-        capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "state_reason" in value:
-        pairs.append((f"{key_prefix}StateReason", str(value["state_reason"])))
-    if "types" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type_list
-
-        capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type_list.serialize_ec2_query(
-            value["types"], pairs, f"{key_prefix}TypeSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayAllowedAdvertisement:
     out: VirtualEdgeNetworkGatewayAllowedAdvertisement = {}  # type: ignore[typeddict-item]
     child_virtual_edge_network_gateway_id = el.find("virtualEdgeNetworkGatewayId")

@@ -21,17 +21,6 @@ class DescribeInboundConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeInboundConnectorResponse) -> dict:
-    out: dict = {}
-    out["RequestId"] = value["request_id"]
-    import capo_quicksight.types.inbound_connector
-
-    out["InboundConnector"] = capo_quicksight.types.inbound_connector.serialize_json(
-        value["inbound_connector"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeInboundConnectorResponse:
     out: DescribeInboundConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

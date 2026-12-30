@@ -33,23 +33,6 @@ def serialize_json(value: HarnessAgentCoreGatewayConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HarnessAgentCoreGatewayConfig:
-    out: HarnessAgentCoreGatewayConfig = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayArn") is not None:
-        out["gateway_arn"] = data["gatewayArn"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("outboundAuth") is not None:
-        import capo_bedrock_agentcore.types.harness_gateway_outbound_auth
-
-        out["outbound_auth"] = (
-            capo_bedrock_agentcore.types.harness_gateway_outbound_auth.deserialize_json(
-                data["outboundAuth"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: HarnessAgentCoreGatewayConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "outbound_auth" in value:

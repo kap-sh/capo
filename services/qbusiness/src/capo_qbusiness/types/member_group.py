@@ -25,18 +25,3 @@ def serialize_json(value: MemberGroup) -> dict:
 
         out["type"] = capo_qbusiness.types.membership_type.serialize_json(value["type"])
     return out
-
-
-def deserialize_json(data: dict) -> MemberGroup:
-    out: MemberGroup = {}  # type: ignore[typeddict-item]
-    if data.get("groupName") is not None:
-        out["group_name"] = data["groupName"]
-    else:
-        out["group_name"] = ""
-    if data.get("type") is not None:
-        import capo_qbusiness.types.membership_type
-
-        out["type"] = capo_qbusiness.types.membership_type.deserialize_json(
-            data["type"]
-        )
-    return out

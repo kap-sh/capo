@@ -17,12 +17,3 @@ class DeleteRecommenderConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRecommenderConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRecommenderConfigurationRequest:
-    out: DeleteRecommenderConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RecommenderId") is not None:
-        out["recommender_id"] = data["RecommenderId"]
-    else:
-        out["recommender_id"] = ""
-    return out

@@ -21,27 +21,6 @@ class ProviderIntermediateDataAccessConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderIntermediateDataAccessConfiguration) -> dict:
-    out: dict = {}
-    if "aws_account_ids" in value:
-        import capo_entityresolution.types.aws_account_id_list
-
-        out["awsAccountIds"] = (
-            capo_entityresolution.types.aws_account_id_list.serialize_json(
-                value["aws_account_ids"]
-            )
-        )
-    if "required_bucket_actions" in value:
-        import capo_entityresolution.types.required_bucket_actions_list
-
-        out["requiredBucketActions"] = (
-            capo_entityresolution.types.required_bucket_actions_list.serialize_json(
-                value["required_bucket_actions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProviderIntermediateDataAccessConfiguration:
     out: ProviderIntermediateDataAccessConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("awsAccountIds") is not None:

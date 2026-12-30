@@ -41,30 +41,3 @@ def serialize_json(value: CreateSpendingLimitRequest) -> dict:
 
         out["tags"] = capo_braket.types.tags_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateSpendingLimitRequest:
-    out: CreateSpendingLimitRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("deviceArn") is not None:
-        out["device_arn"] = data["deviceArn"]
-    else:
-        out["device_arn"] = ""
-    if data.get("spendingLimit") is not None:
-        out["spending_limit"] = data["spendingLimit"]
-    else:
-        out["spending_limit"] = ""
-    if data.get("timePeriod") is not None:
-        import capo_braket.types.time_period
-
-        out["time_period"] = capo_braket.types.time_period.deserialize_json(
-            data["timePeriod"]
-        )
-    if data.get("tags") is not None:
-        import capo_braket.types.tags_map
-
-        out["tags"] = capo_braket.types.tags_map.deserialize_json(data["tags"])
-    return out

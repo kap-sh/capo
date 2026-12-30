@@ -21,25 +21,6 @@ class MailboxValidation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MailboxValidation) -> dict:
-    out: dict = {}
-    if "is_valid" in value:
-        import capo_sesv2.types.email_address_insights_verdict
-
-        out["IsValid"] = capo_sesv2.types.email_address_insights_verdict.serialize_json(
-            value["is_valid"]
-        )
-    if "evaluations" in value:
-        import capo_sesv2.types.email_address_insights_mailbox_evaluations
-
-        out["Evaluations"] = (
-            capo_sesv2.types.email_address_insights_mailbox_evaluations.serialize_json(
-                value["evaluations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MailboxValidation:
     out: MailboxValidation = {}  # type: ignore[typeddict-item]
     if data.get("IsValid") is not None:

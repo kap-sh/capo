@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.boxed_integer
@@ -76,42 +74,3 @@ def serialize_ec2_query(
         capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type_list.serialize_ec2_query(
             value["types"], pairs, f"{key_prefix}Type"
         )
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest:
-    out: CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest = {}  # type: ignore[typeddict-item]
-    child_virtual_edge_network_gateway_id = el.find("VirtualEdgeNetworkGatewayId")
-    if child_virtual_edge_network_gateway_id is not None:
-        out["virtual_edge_network_gateway_id"] = str(
-            child_virtual_edge_network_gateway_id.text or ""
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_ipam_pool_id = el.find("IpamPoolId")
-    if child_ipam_pool_id is not None:
-        out["ipam_pool_id"] = str(child_ipam_pool_id.text or "")
-    child_ipv4_cidr_block = el.find("Ipv4CidrBlock")
-    if child_ipv4_cidr_block is not None:
-        out["ipv4_cidr_block"] = str(child_ipv4_cidr_block.text or "")
-    child_ipv4_netmask_length = el.find("Ipv4NetmaskLength")
-    if child_ipv4_netmask_length is not None:
-        out["ipv4_netmask_length"] = int(child_ipv4_netmask_length.text or "")
-    child_ipv6_cidr_block = el.find("Ipv6CidrBlock")
-    if child_ipv6_cidr_block is not None:
-        out["ipv6_cidr_block"] = str(child_ipv6_cidr_block.text or "")
-    child_ipv6_netmask_length = el.find("Ipv6NetmaskLength")
-    if child_ipv6_netmask_length is not None:
-        out["ipv6_netmask_length"] = int(child_ipv6_netmask_length.text or "")
-    child_types = el.find("Type")
-    if child_types is not None:
-        import capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type_list
-
-        out["types"] = (
-            capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type_list.deserialize_ec2_query(
-                child_types
-            )
-        )
-    return out

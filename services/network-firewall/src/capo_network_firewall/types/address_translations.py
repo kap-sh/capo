@@ -21,27 +21,6 @@ class AddressTranslations(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AddressTranslations) -> dict:
-    out: dict = {}
-    if "public_i_pv6_addresses" in value:
-        import capo_network_firewall.types.public_i_pv6_addresses
-
-        out["PublicIPv6Addresses"] = (
-            capo_network_firewall.types.public_i_pv6_addresses.serialize_aws_json_1_0(
-                value["public_i_pv6_addresses"]
-            )
-        )
-    if "public_i_pv4_addresses" in value:
-        import capo_network_firewall.types.public_i_pv4_addresses
-
-        out["PublicIPv4Addresses"] = (
-            capo_network_firewall.types.public_i_pv4_addresses.serialize_aws_json_1_0(
-                value["public_i_pv4_addresses"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AddressTranslations:
     out: AddressTranslations = {}  # type: ignore[typeddict-item]
     if data.get("PublicIPv6Addresses") is not None:
@@ -64,27 +43,6 @@ def deserialize_aws_json_1_0(data: dict) -> AddressTranslations:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AddressTranslations) -> dict:
-    out: dict = {}
-    if "public_i_pv6_addresses" in value:
-        import capo_network_firewall.types.public_i_pv6_addresses
-
-        out["PublicIPv6Addresses"] = (
-            capo_network_firewall.types.public_i_pv6_addresses.serialize_cbor(
-                value["public_i_pv6_addresses"]
-            )
-        )
-    if "public_i_pv4_addresses" in value:
-        import capo_network_firewall.types.public_i_pv4_addresses
-
-        out["PublicIPv4Addresses"] = (
-            capo_network_firewall.types.public_i_pv4_addresses.serialize_cbor(
-                value["public_i_pv4_addresses"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AddressTranslations:
     out: AddressTranslations = {}  # type: ignore[typeddict-item]
     if data.get("PublicIPv6Addresses") is not None:

@@ -17,15 +17,6 @@ class Tag(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Tag) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["key"] = value["key"]
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Tag:
     out: Tag = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_0(data: dict) -> Tag:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Tag) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["key"] = value["key"]
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Tag:
     out: Tag = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

@@ -37,41 +37,6 @@ class StaticIp(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StaticIp) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "support_code" in value:
-        out["supportCode"] = value["support_code"]
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "location" in value:
-        import capo_lightsail.types.resource_location
-
-        out["location"] = capo_lightsail.types.resource_location.serialize_aws_json_1_1(
-            value["location"]
-        )
-    if "resource_type" in value:
-        import capo_lightsail.types.resource_type
-
-        out["resourceType"] = capo_lightsail.types.resource_type.serialize_aws_json_1_1(
-            value["resource_type"]
-        )
-    if "ip_address" in value:
-        out["ipAddress"] = value["ip_address"]
-    if "attached_to" in value:
-        out["attachedTo"] = value["attached_to"]
-    if "is_attached" in value:
-        out["isAttached"] = value["is_attached"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StaticIp:
     out: StaticIp = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

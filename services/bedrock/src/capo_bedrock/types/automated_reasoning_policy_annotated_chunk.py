@@ -16,20 +16,6 @@ class AutomatedReasoningPolicyAnnotatedChunk(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyAnnotatedChunk) -> dict:
-    out: dict = {}
-    if "page_number" in value:
-        out["pageNumber"] = value["page_number"]
-    import capo_bedrock.types.automated_reasoning_policy_annotated_content_list
-
-    out["content"] = (
-        capo_bedrock.types.automated_reasoning_policy_annotated_content_list.serialize_json(
-            value["content"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotatedChunk:
     out: AutomatedReasoningPolicyAnnotatedChunk = {}  # type: ignore[typeddict-item]
     if data.get("pageNumber") is not None:

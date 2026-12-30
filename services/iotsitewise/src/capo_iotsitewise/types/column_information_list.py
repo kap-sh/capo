@@ -11,15 +11,6 @@ ColumnInformationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnInformationList) -> list:
-    import capo_iotsitewise.types.column_information
-
-    out: list = []
-    for item in value:
-        out.append(capo_iotsitewise.types.column_information.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ColumnInformationList:
     import capo_iotsitewise.types.column_information
 

@@ -13,12 +13,3 @@ def serialize_json(value: CanaryEntity) -> dict:
     out: dict = {}
     out["CanaryName"] = value["canary_name"]
     return out
-
-
-def deserialize_json(data: dict) -> CanaryEntity:
-    out: CanaryEntity = {}  # type: ignore[typeddict-item]
-    if data.get("CanaryName") is not None:
-        out["canary_name"] = data["CanaryName"]
-    else:
-        out["canary_name"] = ""
-    return out

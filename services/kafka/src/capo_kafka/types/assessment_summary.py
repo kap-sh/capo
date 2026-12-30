@@ -24,29 +24,6 @@ class AssessmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentSummary) -> dict:
-    out: dict = {}
-    if "by_category" in value:
-        import capo_kafka.types.__map_of__integer
-
-        out["byCategory"] = capo_kafka.types.__map_of__integer.serialize_json(
-            value["by_category"]
-        )
-    if "by_severity" in value:
-        import capo_kafka.types.__map_of__integer
-
-        out["bySeverity"] = capo_kafka.types.__map_of__integer.serialize_json(
-            value["by_severity"]
-        )
-    if "findings_capped" in value:
-        out["findingsCapped"] = value["findings_capped"]
-    if "has_blocking_findings" in value:
-        out["hasBlockingFindings"] = value["has_blocking_findings"]
-    if "total_findings" in value:
-        out["totalFindings"] = value["total_findings"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentSummary:
     out: AssessmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("byCategory") is not None:

@@ -17,20 +17,6 @@ class SearchCustomerAccountsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SearchCustomerAccountsResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_selling.types.customer_account_summary_list
-
-    out["CustomerAccountSummaries"] = (
-        capo_partnercentral_selling.types.customer_account_summary_list.serialize_aws_json_1_0(
-            value["customer_account_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SearchCustomerAccountsResponse:
     out: SearchCustomerAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CustomerAccountSummaries") is not None:

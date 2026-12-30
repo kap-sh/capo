@@ -17,21 +17,6 @@ class RunTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunTaskResponse) -> dict:
-    out: dict = {}
-    if "tasks" in value:
-        import capo_ecs.types.tasks
-
-        out["tasks"] = capo_ecs.types.tasks.serialize_aws_json_1_1(value["tasks"])
-    if "failures" in value:
-        import capo_ecs.types.failures
-
-        out["failures"] = capo_ecs.types.failures.serialize_aws_json_1_1(
-            value["failures"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RunTaskResponse:
     out: RunTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("tasks") is not None:

@@ -51,26 +51,3 @@ def serialize_aws_json_1_0(value: ListInferenceSchedulersRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListInferenceSchedulersRequest:
-    out: ListInferenceSchedulersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("InferenceSchedulerNameBeginsWith") is not None:
-        out["inference_scheduler_name_begins_with"] = data[
-            "InferenceSchedulerNameBeginsWith"
-        ]
-    if data.get("ModelName") is not None:
-        out["model_name"] = data["ModelName"]
-    if data.get("Status") is not None:
-        import capo_lookoutequipment.types.inference_scheduler_status
-
-        out["status"] = (
-            capo_lookoutequipment.types.inference_scheduler_status.deserialize_aws_json_1_0(
-                data["Status"]
-            )
-        )
-    return out

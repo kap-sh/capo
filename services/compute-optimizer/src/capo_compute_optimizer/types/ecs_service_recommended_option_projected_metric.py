@@ -22,21 +22,6 @@ class ECSServiceRecommendedOptionProjectedMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ECSServiceRecommendedOptionProjectedMetric) -> dict:
-    out: dict = {}
-    out["recommendedCpuUnits"] = value.get("recommended_cpu_units", 0)
-    out["recommendedMemorySize"] = value.get("recommended_memory_size", 0)
-    if "projected_metrics" in value:
-        import capo_compute_optimizer.types.ecs_service_projected_metrics
-
-        out["projectedMetrics"] = (
-            capo_compute_optimizer.types.ecs_service_projected_metrics.serialize_aws_json_1_0(
-                value["projected_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ECSServiceRecommendedOptionProjectedMetric:
     out: ECSServiceRecommendedOptionProjectedMetric = {}  # type: ignore[typeddict-item]
     if data.get("recommendedCpuUnits") is not None:
@@ -59,21 +44,6 @@ def deserialize_aws_json_1_0(data: dict) -> ECSServiceRecommendedOptionProjected
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ECSServiceRecommendedOptionProjectedMetric) -> dict:
-    out: dict = {}
-    out["recommendedCpuUnits"] = value.get("recommended_cpu_units", 0)
-    out["recommendedMemorySize"] = value.get("recommended_memory_size", 0)
-    if "projected_metrics" in value:
-        import capo_compute_optimizer.types.ecs_service_projected_metrics
-
-        out["projectedMetrics"] = (
-            capo_compute_optimizer.types.ecs_service_projected_metrics.serialize_cbor(
-                value["projected_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ECSServiceRecommendedOptionProjectedMetric:
     out: ECSServiceRecommendedOptionProjectedMetric = {}  # type: ignore[typeddict-item]
     if data.get("recommendedCpuUnits") is not None:

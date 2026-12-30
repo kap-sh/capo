@@ -21,27 +21,6 @@ class DeletePackageVersionsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePackageVersionsResult) -> dict:
-    out: dict = {}
-    if "successful_versions" in value:
-        import capo_codeartifact.types.successful_package_version_info_map
-
-        out["successfulVersions"] = (
-            capo_codeartifact.types.successful_package_version_info_map.serialize_json(
-                value["successful_versions"]
-            )
-        )
-    if "failed_versions" in value:
-        import capo_codeartifact.types.package_version_error_map
-
-        out["failedVersions"] = (
-            capo_codeartifact.types.package_version_error_map.serialize_json(
-                value["failed_versions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeletePackageVersionsResult:
     out: DeletePackageVersionsResult = {}  # type: ignore[typeddict-item]
     if data.get("successfulVersions") is not None:

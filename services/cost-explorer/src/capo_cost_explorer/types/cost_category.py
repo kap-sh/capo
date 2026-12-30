@@ -42,48 +42,6 @@ class CostCategory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CostCategory) -> dict:
-    out: dict = {}
-    out["CostCategoryArn"] = value["cost_category_arn"]
-    out["EffectiveStart"] = value["effective_start"]
-    if "effective_end" in value:
-        out["EffectiveEnd"] = value["effective_end"]
-    out["Name"] = value["name"]
-    import capo_cost_explorer.types.cost_category_rule_version
-
-    out["RuleVersion"] = (
-        capo_cost_explorer.types.cost_category_rule_version.serialize_aws_json_1_1(
-            value["rule_version"]
-        )
-    )
-    import capo_cost_explorer.types.cost_category_rules_list
-
-    out["Rules"] = (
-        capo_cost_explorer.types.cost_category_rules_list.serialize_aws_json_1_1(
-            value["rules"]
-        )
-    )
-    if "split_charge_rules" in value:
-        import capo_cost_explorer.types.cost_category_split_charge_rules_list
-
-        out["SplitChargeRules"] = (
-            capo_cost_explorer.types.cost_category_split_charge_rules_list.serialize_aws_json_1_1(
-                value["split_charge_rules"]
-            )
-        )
-    if "processing_status" in value:
-        import capo_cost_explorer.types.cost_category_processing_status_list
-
-        out["ProcessingStatus"] = (
-            capo_cost_explorer.types.cost_category_processing_status_list.serialize_aws_json_1_1(
-                value["processing_status"]
-            )
-        )
-    if "default_value" in value:
-        out["DefaultValue"] = value["default_value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CostCategory:
     out: CostCategory = {}  # type: ignore[typeddict-item]
     if data.get("CostCategoryArn") is not None:

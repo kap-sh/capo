@@ -19,21 +19,6 @@ class GetVerifiedAccessGroupPolicyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetVerifiedAccessGroupPolicyResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "policy_enabled" in value:
-        pairs.append(
-            (
-                f"{key_prefix}PolicyEnabled",
-                "true" if value["policy_enabled"] else "false",
-            )
-        )
-    if "policy_document" in value:
-        pairs.append((f"{key_prefix}PolicyDocument", str(value["policy_document"])))
-
-
 def deserialize_ec2_query(el: Element) -> GetVerifiedAccessGroupPolicyResult:
     out: GetVerifiedAccessGroupPolicyResult = {}  # type: ignore[typeddict-item]
     child_policy_enabled = el.find("policyEnabled")

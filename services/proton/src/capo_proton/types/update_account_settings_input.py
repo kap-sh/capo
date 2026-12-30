@@ -46,24 +46,3 @@ def serialize_aws_json_1_0(value: UpdateAccountSettingsInput) -> dict:
     if "pipeline_codebuild_role_arn" in value:
         out["pipelineCodebuildRoleArn"] = value["pipeline_codebuild_role_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateAccountSettingsInput:
-    out: UpdateAccountSettingsInput = {}  # type: ignore[typeddict-item]
-    if data.get("pipelineServiceRoleArn") is not None:
-        out["pipeline_service_role_arn"] = data["pipelineServiceRoleArn"]
-    if data.get("pipelineProvisioningRepository") is not None:
-        import capo_proton.types.repository_branch_input
-
-        out["pipeline_provisioning_repository"] = (
-            capo_proton.types.repository_branch_input.deserialize_aws_json_1_0(
-                data["pipelineProvisioningRepository"]
-            )
-        )
-    if data.get("deletePipelineProvisioningRepository") is not None:
-        out["delete_pipeline_provisioning_repository"] = data[
-            "deletePipelineProvisioningRepository"
-        ]
-    if data.get("pipelineCodebuildRoleArn") is not None:
-        out["pipeline_codebuild_role_arn"] = data["pipelineCodebuildRoleArn"]
-    return out

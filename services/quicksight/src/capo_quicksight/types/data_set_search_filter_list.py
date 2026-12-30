@@ -18,14 +18,3 @@ def serialize_json(value: DataSetSearchFilterList) -> list:
     for item in value:
         out.append(capo_quicksight.types.data_set_search_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> DataSetSearchFilterList:
-    import capo_quicksight.types.data_set_search_filter
-
-    out: DataSetSearchFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_quicksight.types.data_set_search_filter.deserialize_json(item))
-    return out

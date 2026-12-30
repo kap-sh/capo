@@ -32,36 +32,6 @@ class UpdateAgentInsightStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentInsightStoreResponse) -> dict:
-    out: dict = {}
-    out["agentInsightStoreArn"] = value["agent_insight_store_arn"]
-    out["agentInsightStoreId"] = value["agent_insight_store_id"]
-    import capo_bedrock_agentcore_control.types.agent_insight_store_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.agent_insight_store_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.agent_insight_store_enablement_status
-
-    out["enablementStatus"] = (
-        capo_bedrock_agentcore_control.types.agent_insight_store_enablement_status.serialize_json(
-            value["enablement_status"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAgentInsightStoreResponse:
     out: UpdateAgentInsightStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentInsightStoreArn") is not None:

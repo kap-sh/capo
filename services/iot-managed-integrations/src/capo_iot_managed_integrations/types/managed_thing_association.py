@@ -26,23 +26,6 @@ class ManagedThingAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedThingAssociation) -> dict:
-    out: dict = {}
-    if "managed_thing_id" in value:
-        out["ManagedThingId"] = value["managed_thing_id"]
-    if "account_association_id" in value:
-        out["AccountAssociationId"] = value["account_association_id"]
-    if "managed_thing_association_status" in value:
-        import capo_iot_managed_integrations.types.managed_thing_association_status
-
-        out["ManagedThingAssociationStatus"] = (
-            capo_iot_managed_integrations.types.managed_thing_association_status.serialize_json(
-                value["managed_thing_association_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedThingAssociation:
     out: ManagedThingAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ManagedThingId") is not None:

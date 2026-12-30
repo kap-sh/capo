@@ -19,21 +19,6 @@ class ListConnectorOperationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConnectorOperationsResponse) -> dict:
-    out: dict = {}
-    if "connector_operations" in value:
-        import capo_kafkaconnect.types.__list_of_connector_operation_summary
-
-        out["connectorOperations"] = (
-            capo_kafkaconnect.types.__list_of_connector_operation_summary.serialize_json(
-                value["connector_operations"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListConnectorOperationsResponse:
     out: ListConnectorOperationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectorOperations") is not None:

@@ -25,27 +25,6 @@ class CreateKeyPairResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateKeyPairResult) -> dict:
-    out: dict = {}
-    if "key_pair" in value:
-        import capo_lightsail.types.key_pair
-
-        out["keyPair"] = capo_lightsail.types.key_pair.serialize_aws_json_1_1(
-            value["key_pair"]
-        )
-    if "public_key_base64" in value:
-        out["publicKeyBase64"] = value["public_key_base64"]
-    if "private_key_base64" in value:
-        out["privateKeyBase64"] = value["private_key_base64"]
-    if "operation" in value:
-        import capo_lightsail.types.operation
-
-        out["operation"] = capo_lightsail.types.operation.serialize_aws_json_1_1(
-            value["operation"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateKeyPairResult:
     out: CreateKeyPairResult = {}  # type: ignore[typeddict-item]
     if data.get("keyPair") is not None:

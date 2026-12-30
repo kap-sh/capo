@@ -41,41 +41,6 @@ class GetSigningPlatformResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSigningPlatformResponse) -> dict:
-    out: dict = {}
-    if "platform_id" in value:
-        out["platformId"] = value["platform_id"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "partner" in value:
-        out["partner"] = value["partner"]
-    if "target" in value:
-        out["target"] = value["target"]
-    if "category" in value:
-        import capo_signer.types.category
-
-        out["category"] = capo_signer.types.category.serialize_json(value["category"])
-    if "signing_configuration" in value:
-        import capo_signer.types.signing_configuration
-
-        out["signingConfiguration"] = (
-            capo_signer.types.signing_configuration.serialize_json(
-                value["signing_configuration"]
-            )
-        )
-    if "signing_image_format" in value:
-        import capo_signer.types.signing_image_format
-
-        out["signingImageFormat"] = (
-            capo_signer.types.signing_image_format.serialize_json(
-                value["signing_image_format"]
-            )
-        )
-    out["maxSizeInMB"] = value.get("max_size_in_mb", 0)
-    out["revocationSupported"] = value.get("revocation_supported", False)
-    return out
-
-
 def deserialize_json(data: dict) -> GetSigningPlatformResponse:
     out: GetSigningPlatformResponse = {}  # type: ignore[typeddict-item]
     if data.get("platformId") is not None:

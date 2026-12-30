@@ -15,19 +15,6 @@ class PhoneNumberValidateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberValidateResponse) -> dict:
-    out: dict = {}
-    if "number_validate_response" in value:
-        import capo_pinpoint.types.number_validate_response
-
-        out["NumberValidateResponse"] = (
-            capo_pinpoint.types.number_validate_response.serialize_json(
-                value["number_validate_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PhoneNumberValidateResponse:
     out: PhoneNumberValidateResponse = {}  # type: ignore[typeddict-item]
     if data.get("NumberValidateResponse") is not None:

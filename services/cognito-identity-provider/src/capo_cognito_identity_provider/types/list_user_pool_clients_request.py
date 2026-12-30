@@ -47,24 +47,3 @@ def serialize_aws_json_1_1(value: ListUserPoolClientsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListUserPoolClientsRequest:
-    out: ListUserPoolClientsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("ClientType") is not None:
-        import capo_cognito_identity_provider.types.client_type_type
-
-        out["client_type"] = (
-            capo_cognito_identity_provider.types.client_type_type.deserialize_aws_json_1_1(
-                data["ClientType"]
-            )
-        )
-    return out

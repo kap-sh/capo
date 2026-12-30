@@ -43,18 +43,3 @@ def serialize_json(value: ListRoomsRequest) -> dict:
             "logging_configuration_identifier"
         ]
     return out
-
-
-def deserialize_json(data: dict) -> ListRoomsRequest:
-    out: ListRoomsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("messageReviewHandlerUri") is not None:
-        out["message_review_handler_uri"] = data["messageReviewHandlerUri"]
-    if data.get("loggingConfigurationIdentifier") is not None:
-        out["logging_configuration_identifier"] = data["loggingConfigurationIdentifier"]
-    return out

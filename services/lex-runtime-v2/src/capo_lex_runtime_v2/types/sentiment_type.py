@@ -11,9 +11,5 @@ SentimentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SentimentType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SentimentType:
     return cast(SentimentType, data)

@@ -31,34 +31,6 @@ class EventSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventSummary) -> dict:
-    out: dict = {}
-    out["incidentRecordArn"] = value["incident_record_arn"]
-    out["eventId"] = value["event_id"]
-    import capo_ssm_incidents.types._prelude.timestamp
-
-    out["eventTime"] = capo_ssm_incidents.types._prelude.timestamp.serialize_json(
-        value["event_time"]
-    )
-    import capo_ssm_incidents.types._prelude.timestamp
-
-    out["eventUpdatedTime"] = (
-        capo_ssm_incidents.types._prelude.timestamp.serialize_json(
-            value["event_updated_time"]
-        )
-    )
-    out["eventType"] = value["event_type"]
-    if "event_references" in value:
-        import capo_ssm_incidents.types.event_reference_list
-
-        out["eventReferences"] = (
-            capo_ssm_incidents.types.event_reference_list.serialize_json(
-                value["event_references"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EventSummary:
     out: EventSummary = {}  # type: ignore[typeddict-item]
     if data.get("incidentRecordArn") is not None:

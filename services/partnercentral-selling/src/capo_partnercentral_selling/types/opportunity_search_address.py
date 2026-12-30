@@ -16,19 +16,6 @@ class OpportunitySearchAddress(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunitySearchAddress) -> dict:
-    out: dict = {}
-    if "country_code" in value:
-        import capo_partnercentral_selling.types.country_code
-
-        out["CountryCode"] = (
-            capo_partnercentral_selling.types.country_code.serialize_aws_json_1_0(
-                value["country_code"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchAddress:
     out: OpportunitySearchAddress = {}  # type: ignore[typeddict-item]
     if data.get("CountryCode") is not None:

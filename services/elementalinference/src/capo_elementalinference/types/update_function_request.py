@@ -66,37 +66,6 @@ def serialize_json(value: UpdateFunctionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateFunctionRequest:
-    out: UpdateFunctionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("target") is not None:
-        import capo_elementalinference.types.function_target
-
-        out["target"] = capo_elementalinference.types.function_target.deserialize_json(
-            data["target"]
-        )
-    if data.get("requestExpression") is not None:
-        out["request_expression"] = data["requestExpression"]
-    if data.get("responseExpression") is not None:
-        out["response_expression"] = data["responseExpression"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("eventBridgeDelivery") is not None:
-        import capo_elementalinference.types.event_bridge_delivery_mode
-
-        out["event_bridge_delivery"] = (
-            capo_elementalinference.types.event_bridge_delivery_mode.deserialize_json(
-                data["eventBridgeDelivery"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateFunctionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "request_expression" in value:

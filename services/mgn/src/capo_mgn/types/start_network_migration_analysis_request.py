@@ -26,16 +26,3 @@ def serialize_json(value: StartNetworkMigrationAnalysisRequest) -> dict:
     out["networkMigrationExecutionID"] = value["network_migration_execution_id"]
     out["networkMigrationDefinitionID"] = value["network_migration_definition_id"]
     return out
-
-
-def deserialize_json(data: dict) -> StartNetworkMigrationAnalysisRequest:
-    out: StartNetworkMigrationAnalysisRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkMigrationExecutionID") is not None:
-        out["network_migration_execution_id"] = data["networkMigrationExecutionID"]
-    else:
-        out["network_migration_execution_id"] = ""
-    if data.get("networkMigrationDefinitionID") is not None:
-        out["network_migration_definition_id"] = data["networkMigrationDefinitionID"]
-    else:
-        out["network_migration_definition_id"] = ""
-    return out

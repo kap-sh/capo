@@ -17,19 +17,6 @@ class GetAlarmsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAlarmsResult) -> dict:
-    out: dict = {}
-    if "alarms" in value:
-        import capo_lightsail.types.alarms_list
-
-        out["alarms"] = capo_lightsail.types.alarms_list.serialize_aws_json_1_1(
-            value["alarms"]
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAlarmsResult:
     out: GetAlarmsResult = {}  # type: ignore[typeddict-item]
     if data.get("alarms") is not None:

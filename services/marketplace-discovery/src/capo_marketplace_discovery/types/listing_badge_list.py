@@ -11,15 +11,6 @@ ListingBadgeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingBadgeList) -> list:
-    import capo_marketplace_discovery.types.listing_badge
-
-    out: list = []
-    for item in value:
-        out.append(capo_marketplace_discovery.types.listing_badge.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListingBadgeList:
     import capo_marketplace_discovery.types.listing_badge
 

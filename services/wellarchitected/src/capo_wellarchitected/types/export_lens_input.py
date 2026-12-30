@@ -19,14 +19,3 @@ class ExportLensInput(TypedDict, closed=True):
 def serialize_json(value: ExportLensInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ExportLensInput:
-    out: ExportLensInput = {}  # type: ignore[typeddict-item]
-    if data.get("LensAlias") is not None:
-        out["lens_alias"] = data["LensAlias"]
-    else:
-        out["lens_alias"] = ""
-    if data.get("LensVersion") is not None:
-        out["lens_version"] = data["LensVersion"]
-    return out

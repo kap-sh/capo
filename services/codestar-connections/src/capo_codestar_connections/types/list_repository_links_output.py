@@ -21,20 +21,6 @@ class ListRepositoryLinksOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRepositoryLinksOutput) -> dict:
-    out: dict = {}
-    import capo_codestar_connections.types.repository_link_list
-
-    out["RepositoryLinks"] = (
-        capo_codestar_connections.types.repository_link_list.serialize_aws_json_1_0(
-            value["repository_links"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListRepositoryLinksOutput:
     out: ListRepositoryLinksOutput = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryLinks") is not None:

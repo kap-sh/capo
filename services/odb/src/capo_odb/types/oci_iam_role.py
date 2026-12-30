@@ -22,29 +22,6 @@ class OciIamRole(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OciIamRole) -> dict:
-    out: dict = {}
-    if "iam_role_arn" in value:
-        out["iamRoleArn"] = value["iam_role_arn"]
-    if "aws_integration" in value:
-        import capo_odb.types.oci_aws_integration
-
-        out["awsIntegration"] = (
-            capo_odb.types.oci_aws_integration.serialize_aws_json_1_0(
-                value["aws_integration"]
-            )
-        )
-    if "status" in value:
-        import capo_odb.types.oci_iam_role_status
-
-        out["status"] = capo_odb.types.oci_iam_role_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OciIamRole:
     out: OciIamRole = {}  # type: ignore[typeddict-item]
     if data.get("iamRoleArn") is not None:

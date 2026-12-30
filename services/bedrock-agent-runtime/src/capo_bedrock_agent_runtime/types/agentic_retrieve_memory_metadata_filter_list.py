@@ -22,18 +22,3 @@ def serialize_json(value: AgenticRetrieveMemoryMetadataFilterList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> AgenticRetrieveMemoryMetadataFilterList:
-    import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter
-
-    out: AgenticRetrieveMemoryMetadataFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter.deserialize_json(
-                item
-            )
-        )
-    return out

@@ -37,30 +37,3 @@ def serialize_aws_json_1_0(value: Condition) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> Condition:
-    out: Condition = {}  # type: ignore[typeddict-item]
-    if data.get("AttributeValueList") is not None:
-        import capo_dynamodb.types.attribute_value_list
-
-        out["attribute_value_list"] = (
-            capo_dynamodb.types.attribute_value_list.deserialize_aws_json_1_0(
-                data["AttributeValueList"]
-            )
-        )
-    if data.get("ComparisonOperator") is not None:
-        import capo_dynamodb.types.comparison_operator
-
-        out["comparison_operator"] = (
-            capo_dynamodb.types.comparison_operator.deserialize_aws_json_1_0(
-                data["ComparisonOperator"]
-            )
-        )
-    else:
-        import typing
-
-        out["comparison_operator"] = typing.cast(
-            "capo_dynamodb.types.comparison_operator.ComparisonOperator", ""
-        )
-    return out

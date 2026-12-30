@@ -16,15 +16,6 @@ class ServiceRevisionLoadBalancer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceRevisionLoadBalancer) -> dict:
-    out: dict = {}
-    if "target_group_arn" in value:
-        out["targetGroupArn"] = value["target_group_arn"]
-    if "production_listener_rule" in value:
-        out["productionListenerRule"] = value["production_listener_rule"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceRevisionLoadBalancer:
     out: ServiceRevisionLoadBalancer = {}  # type: ignore[typeddict-item]
     if data.get("targetGroupArn") is not None:

@@ -17,28 +17,6 @@ class AggregatedLogOddsMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregatedLogOddsMetric) -> dict:
-    out: dict = {}
-    import capo_frauddetector.types.list_of_strings
-
-    out["variableNames"] = (
-        capo_frauddetector.types.list_of_strings.serialize_aws_json_1_1(
-            value["variable_names"]
-        )
-    )
-    out["aggregatedVariablesImportance"] = (
-        "NaN"
-        if value["aggregated_variables_importance"]
-        != value["aggregated_variables_importance"]
-        else "Infinity"
-        if value["aggregated_variables_importance"] == float("inf")
-        else "-Infinity"
-        if value["aggregated_variables_importance"] == float("-inf")
-        else value["aggregated_variables_importance"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AggregatedLogOddsMetric:
     out: AggregatedLogOddsMetric = {}  # type: ignore[typeddict-item]
     if data.get("variableNames") is not None:

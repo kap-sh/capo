@@ -24,29 +24,6 @@ class OpportunitySearchProject(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunitySearchProject) -> dict:
-    out: dict = {}
-    if "title" in value:
-        out["Title"] = value["title"]
-    if "apn_programs" in value:
-        import capo_partnercentral_selling.types.apn_programs
-
-        out["ApnPrograms"] = (
-            capo_partnercentral_selling.types.apn_programs.serialize_aws_json_1_0(
-                value["apn_programs"]
-            )
-        )
-    if "expected_customer_spend" in value:
-        import capo_partnercentral_selling.types.opportunity_search_expected_customer_spend_list
-
-        out["ExpectedCustomerSpend"] = (
-            capo_partnercentral_selling.types.opportunity_search_expected_customer_spend_list.serialize_aws_json_1_0(
-                value["expected_customer_spend"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchProject:
     out: OpportunitySearchProject = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:

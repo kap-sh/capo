@@ -17,15 +17,6 @@ class DeleteEventsByEventTypeResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteEventsByEventTypeResult) -> dict:
-    out: dict = {}
-    if "event_type_name" in value:
-        out["eventTypeName"] = value["event_type_name"]
-    if "events_deletion_status" in value:
-        out["eventsDeletionStatus"] = value["events_deletion_status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteEventsByEventTypeResult:
     out: DeleteEventsByEventTypeResult = {}  # type: ignore[typeddict-item]
     if data.get("eventTypeName") is not None:

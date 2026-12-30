@@ -31,20 +31,3 @@ def serialize_json(value: RecommendationDiversityConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> RecommendationDiversityConfig:
-    out: RecommendationDiversityConfig = {}  # type: ignore[typeddict-item]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    else:
-        out["enabled"] = False
-    if data.get("Values") is not None:
-        import capo_customer_profiles.types.diversity_values_map
-
-        out["values"] = (
-            capo_customer_profiles.types.diversity_values_map.deserialize_json(
-                data["Values"]
-            )
-        )
-    return out

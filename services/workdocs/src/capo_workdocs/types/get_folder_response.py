@@ -19,23 +19,6 @@ class GetFolderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFolderResponse) -> dict:
-    out: dict = {}
-    if "metadata" in value:
-        import capo_workdocs.types.folder_metadata
-
-        out["Metadata"] = capo_workdocs.types.folder_metadata.serialize_json(
-            value["metadata"]
-        )
-    if "custom_metadata" in value:
-        import capo_workdocs.types.custom_metadata_map
-
-        out["CustomMetadata"] = capo_workdocs.types.custom_metadata_map.serialize_json(
-            value["custom_metadata"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFolderResponse:
     out: GetFolderResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metadata") is not None:

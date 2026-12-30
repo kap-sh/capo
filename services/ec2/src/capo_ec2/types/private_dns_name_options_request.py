@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.hostname_type
@@ -45,27 +43,3 @@ def serialize_ec2_query(
                 "true" if value["enable_resource_name_dns_aaaa_record"] else "false",
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> PrivateDnsNameOptionsRequest:
-    out: PrivateDnsNameOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_hostname_type = el.find("HostnameType")
-    if child_hostname_type is not None:
-        import capo_ec2.types.hostname_type
-
-        out["hostname_type"] = capo_ec2.types.hostname_type.deserialize_ec2_query(
-            child_hostname_type
-        )
-    child_enable_resource_name_dns_a_record = el.find("EnableResourceNameDnsARecord")
-    if child_enable_resource_name_dns_a_record is not None:
-        out["enable_resource_name_dns_a_record"] = (
-            child_enable_resource_name_dns_a_record.text or ""
-        ).lower() == "true"
-    child_enable_resource_name_dns_aaaa_record = el.find(
-        "EnableResourceNameDnsAAAARecord"
-    )
-    if child_enable_resource_name_dns_aaaa_record is not None:
-        out["enable_resource_name_dns_aaaa_record"] = (
-            child_enable_resource_name_dns_aaaa_record.text or ""
-        ).lower() == "true"
-    return out

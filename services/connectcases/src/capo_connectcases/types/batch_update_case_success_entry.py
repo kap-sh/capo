@@ -16,16 +16,6 @@ class BatchUpdateCaseSuccessEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateCaseSuccessEntry) -> dict:
-    out: dict = {}
-    import capo_connectcases.types.case_identifier
-
-    out["caseIdentifier"] = capo_connectcases.types.case_identifier.serialize_json(
-        value["case_identifier"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchUpdateCaseSuccessEntry:
     out: BatchUpdateCaseSuccessEntry = {}  # type: ignore[typeddict-item]
     if data.get("caseIdentifier") is not None:

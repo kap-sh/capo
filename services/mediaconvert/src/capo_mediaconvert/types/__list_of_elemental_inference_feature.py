@@ -11,17 +11,6 @@ __listOfElementalInferenceFeature: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfElementalInferenceFeature) -> list:
-    import capo_mediaconvert.types.elemental_inference_feature
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_mediaconvert.types.elemental_inference_feature.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> __listOfElementalInferenceFeature:
     import capo_mediaconvert.types.elemental_inference_feature
 

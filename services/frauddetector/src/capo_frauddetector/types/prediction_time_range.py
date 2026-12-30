@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: PredictionTimeRange) -> dict:
     out["startTime"] = value["start_time"]
     out["endTime"] = value["end_time"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PredictionTimeRange:
-    out: PredictionTimeRange = {}  # type: ignore[typeddict-item]
-    if data.get("startTime") is not None:
-        out["start_time"] = data["startTime"]
-    else:
-        out["start_time"] = ""
-    if data.get("endTime") is not None:
-        out["end_time"] = data["endTime"]
-    else:
-        out["end_time"] = ""
-    return out

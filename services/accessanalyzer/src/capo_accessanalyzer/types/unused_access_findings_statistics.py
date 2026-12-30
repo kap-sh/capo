@@ -27,33 +27,6 @@ class UnusedAccessFindingsStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnusedAccessFindingsStatistics) -> dict:
-    out: dict = {}
-    if "unused_access_type_statistics" in value:
-        import capo_accessanalyzer.types.unused_access_type_statistics_list
-
-        out["unusedAccessTypeStatistics"] = (
-            capo_accessanalyzer.types.unused_access_type_statistics_list.serialize_json(
-                value["unused_access_type_statistics"]
-            )
-        )
-    if "top_accounts" in value:
-        import capo_accessanalyzer.types.account_aggregations
-
-        out["topAccounts"] = (
-            capo_accessanalyzer.types.account_aggregations.serialize_json(
-                value["top_accounts"]
-            )
-        )
-    if "total_active_findings" in value:
-        out["totalActiveFindings"] = value["total_active_findings"]
-    if "total_archived_findings" in value:
-        out["totalArchivedFindings"] = value["total_archived_findings"]
-    if "total_resolved_findings" in value:
-        out["totalResolvedFindings"] = value["total_resolved_findings"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnusedAccessFindingsStatistics:
     out: UnusedAccessFindingsStatistics = {}  # type: ignore[typeddict-item]
     if data.get("unusedAccessTypeStatistics") is not None:

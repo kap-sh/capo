@@ -56,33 +56,6 @@ def serialize_aws_json_1_1(value: CreatePublicDnsNamespaceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreatePublicDnsNamespaceRequest:
-    out: CreatePublicDnsNamespaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("CreatorRequestId") is not None:
-        out["creator_request_id"] = data["CreatorRequestId"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_servicediscovery.types.tag_list
-
-        out["tags"] = capo_servicediscovery.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("Properties") is not None:
-        import capo_servicediscovery.types.public_dns_namespace_properties
-
-        out["properties"] = (
-            capo_servicediscovery.types.public_dns_namespace_properties.deserialize_aws_json_1_1(
-                data["Properties"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreatePublicDnsNamespaceRequest) -> dict:
     out: dict = {}
@@ -101,33 +74,6 @@ def serialize_cbor(value: CreatePublicDnsNamespaceRequest) -> dict:
         out["Properties"] = (
             capo_servicediscovery.types.public_dns_namespace_properties.serialize_cbor(
                 value["properties"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreatePublicDnsNamespaceRequest:
-    out: CreatePublicDnsNamespaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("CreatorRequestId") is not None:
-        out["creator_request_id"] = data["CreatorRequestId"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_servicediscovery.types.tag_list
-
-        out["tags"] = capo_servicediscovery.types.tag_list.deserialize_cbor(
-            data["Tags"]
-        )
-    if data.get("Properties") is not None:
-        import capo_servicediscovery.types.public_dns_namespace_properties
-
-        out["properties"] = (
-            capo_servicediscovery.types.public_dns_namespace_properties.deserialize_cbor(
-                data["Properties"]
             )
         )
     return out

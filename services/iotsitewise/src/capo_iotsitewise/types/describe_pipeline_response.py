@@ -49,53 +49,6 @@ class DescribePipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePipelineResponse) -> dict:
-    out: dict = {}
-    out["pipelineName"] = value["pipeline_name"]
-    out["workspaceName"] = value["workspace_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["pipelineArn"] = value["pipeline_arn"]
-    out["version"] = value["version"]
-    if "environment_variables" in value:
-        import capo_iotsitewise.types.environment_variables_map
-
-        out["environmentVariables"] = (
-            capo_iotsitewise.types.environment_variables_map.serialize_json(
-                value["environment_variables"]
-            )
-        )
-    if "artifacts_persistence_configuration" in value:
-        import capo_iotsitewise.types.artifacts_persistence_configuration
-
-        out["artifactsPersistenceConfiguration"] = (
-            capo_iotsitewise.types.artifacts_persistence_configuration.serialize_json(
-                value["artifacts_persistence_configuration"]
-            )
-        )
-    import capo_iotsitewise.types.compute_node_list
-
-    out["computations"] = capo_iotsitewise.types.compute_node_list.serialize_json(
-        value["computations"]
-    )
-    import capo_iotsitewise.types.resource_status
-
-    out["status"] = capo_iotsitewise.types.resource_status.serialize_json(
-        value["status"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["createdAt"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["updatedAt"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribePipelineResponse:
     out: DescribePipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("pipelineName") is not None:

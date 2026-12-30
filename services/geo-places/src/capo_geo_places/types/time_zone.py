@@ -19,15 +19,6 @@ class TimeZone(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeZone) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    if "offset" in value:
-        out["Offset"] = value["offset"]
-    out["OffsetSeconds"] = value.get("offset_seconds", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> TimeZone:
     out: TimeZone = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

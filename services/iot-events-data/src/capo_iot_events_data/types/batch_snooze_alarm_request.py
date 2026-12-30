@@ -24,18 +24,3 @@ def serialize_json(value: BatchSnoozeAlarmRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchSnoozeAlarmRequest:
-    out: BatchSnoozeAlarmRequest = {}  # type: ignore[typeddict-item]
-    if data.get("snoozeActionRequests") is not None:
-        import capo_iot_events_data.types.snooze_alarm_action_requests
-
-        out["snooze_action_requests"] = (
-            capo_iot_events_data.types.snooze_alarm_action_requests.deserialize_json(
-                data["snoozeActionRequests"]
-            )
-        )
-    else:
-        out["snooze_action_requests"] = []
-    return out

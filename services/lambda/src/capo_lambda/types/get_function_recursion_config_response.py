@@ -14,17 +14,6 @@ class GetFunctionRecursionConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFunctionRecursionConfigResponse) -> dict:
-    out: dict = {}
-    if "recursive_loop" in value:
-        import capo_lambda.types.recursive_loop
-
-        out["RecursiveLoop"] = capo_lambda.types.recursive_loop.serialize_json(
-            value["recursive_loop"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFunctionRecursionConfigResponse:
     out: GetFunctionRecursionConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("RecursiveLoop") is not None:

@@ -19,19 +19,6 @@ class SuccessfulPackageVersionInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuccessfulPackageVersionInfo) -> dict:
-    out: dict = {}
-    if "revision" in value:
-        out["revision"] = value["revision"]
-    if "status" in value:
-        import capo_codeartifact.types.package_version_status
-
-        out["status"] = capo_codeartifact.types.package_version_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SuccessfulPackageVersionInfo:
     out: SuccessfulPackageVersionInfo = {}  # type: ignore[typeddict-item]
     if data.get("revision") is not None:

@@ -30,20 +30,6 @@ class DakCertificateMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DakCertificateMetadata) -> dict:
-    out: dict = {}
-    out["CertificateId"] = value["certificate_id"]
-    if "max_allowed_signature" in value:
-        out["MaxAllowedSignature"] = value["max_allowed_signature"]
-    if "factory_support" in value:
-        out["FactorySupport"] = value["factory_support"]
-    if "ap_id" in value:
-        out["ApId"] = value["ap_id"]
-    if "device_type_id" in value:
-        out["DeviceTypeId"] = value["device_type_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DakCertificateMetadata:
     out: DakCertificateMetadata = {}  # type: ignore[typeddict-item]
     if data.get("CertificateId") is not None:

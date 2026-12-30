@@ -66,45 +66,6 @@ def serialize_json(value: CreateVoiceConnectorRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateVoiceConnectorRequest:
-    out: CreateVoiceConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("AwsRegion") is not None:
-        import capo_chime_sdk_voice.types.voice_connector_aws_region
-
-        out["aws_region"] = (
-            capo_chime_sdk_voice.types.voice_connector_aws_region.deserialize_json(
-                data["AwsRegion"]
-            )
-        )
-    if data.get("RequireEncryption") is not None:
-        out["require_encryption"] = data["RequireEncryption"]
-    else:
-        out["require_encryption"] = False
-    if data.get("Tags") is not None:
-        import capo_chime_sdk_voice.types.tag_list
-
-        out["tags"] = capo_chime_sdk_voice.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("IntegrationType") is not None:
-        import capo_chime_sdk_voice.types.voice_connector_integration_type
-
-        out["integration_type"] = (
-            capo_chime_sdk_voice.types.voice_connector_integration_type.deserialize_json(
-                data["IntegrationType"]
-            )
-        )
-    if data.get("NetworkType") is not None:
-        import capo_chime_sdk_voice.types.network_type
-
-        out["network_type"] = capo_chime_sdk_voice.types.network_type.deserialize_json(
-            data["NetworkType"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateVoiceConnectorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

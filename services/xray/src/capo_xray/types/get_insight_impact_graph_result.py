@@ -31,43 +31,6 @@ class GetInsightImpactGraphResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInsightImpactGraphResult) -> dict:
-    out: dict = {}
-    if "insight_id" in value:
-        out["InsightId"] = value["insight_id"]
-    if "start_time" in value:
-        import capo_xray.types.timestamp
-
-        out["StartTime"] = capo_xray.types.timestamp.serialize_json(value["start_time"])
-    if "end_time" in value:
-        import capo_xray.types.timestamp
-
-        out["EndTime"] = capo_xray.types.timestamp.serialize_json(value["end_time"])
-    if "service_graph_start_time" in value:
-        import capo_xray.types.timestamp
-
-        out["ServiceGraphStartTime"] = capo_xray.types.timestamp.serialize_json(
-            value["service_graph_start_time"]
-        )
-    if "service_graph_end_time" in value:
-        import capo_xray.types.timestamp
-
-        out["ServiceGraphEndTime"] = capo_xray.types.timestamp.serialize_json(
-            value["service_graph_end_time"]
-        )
-    if "services" in value:
-        import capo_xray.types.insight_impact_graph_service_list
-
-        out["Services"] = (
-            capo_xray.types.insight_impact_graph_service_list.serialize_json(
-                value["services"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetInsightImpactGraphResult:
     out: GetInsightImpactGraphResult = {}  # type: ignore[typeddict-item]
     if data.get("InsightId") is not None:

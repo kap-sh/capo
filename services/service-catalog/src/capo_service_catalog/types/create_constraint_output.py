@@ -24,27 +24,6 @@ class CreateConstraintOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateConstraintOutput) -> dict:
-    out: dict = {}
-    if "constraint_detail" in value:
-        import capo_service_catalog.types.constraint_detail
-
-        out["ConstraintDetail"] = (
-            capo_service_catalog.types.constraint_detail.serialize_aws_json_1_1(
-                value["constraint_detail"]
-            )
-        )
-    if "constraint_parameters" in value:
-        out["ConstraintParameters"] = value["constraint_parameters"]
-    if "status" in value:
-        import capo_service_catalog.types.status
-
-        out["Status"] = capo_service_catalog.types.status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateConstraintOutput:
     out: CreateConstraintOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConstraintDetail") is not None:
@@ -67,27 +46,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateConstraintOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateConstraintOutput) -> dict:
-    out: dict = {}
-    if "constraint_detail" in value:
-        import capo_service_catalog.types.constraint_detail
-
-        out["ConstraintDetail"] = (
-            capo_service_catalog.types.constraint_detail.serialize_cbor(
-                value["constraint_detail"]
-            )
-        )
-    if "constraint_parameters" in value:
-        out["ConstraintParameters"] = value["constraint_parameters"]
-    if "status" in value:
-        import capo_service_catalog.types.status
-
-        out["Status"] = capo_service_catalog.types.status.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateConstraintOutput:
     out: CreateConstraintOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConstraintDetail") is not None:

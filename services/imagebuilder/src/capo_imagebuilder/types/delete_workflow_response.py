@@ -16,13 +16,6 @@ class DeleteWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteWorkflowResponse) -> dict:
-    out: dict = {}
-    if "workflow_build_version_arn" in value:
-        out["workflowBuildVersionArn"] = value["workflow_build_version_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteWorkflowResponse:
     out: DeleteWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("workflowBuildVersionArn") is not None:

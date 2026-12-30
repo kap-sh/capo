@@ -62,34 +62,3 @@ def serialize_json(value: CreateStreamInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateStreamInput:
-    out: CreateStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("DeviceName") is not None:
-        out["device_name"] = data["DeviceName"]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    else:
-        out["stream_name"] = ""
-    if data.get("MediaType") is not None:
-        out["media_type"] = data["MediaType"]
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    if data.get("DataRetentionInHours") is not None:
-        out["data_retention_in_hours"] = data["DataRetentionInHours"]
-    if data.get("Tags") is not None:
-        import capo_kinesis_video.types.resource_tags
-
-        out["tags"] = capo_kinesis_video.types.resource_tags.deserialize_json(
-            data["Tags"]
-        )
-    if data.get("StreamStorageConfiguration") is not None:
-        import capo_kinesis_video.types.stream_storage_configuration
-
-        out["stream_storage_configuration"] = (
-            capo_kinesis_video.types.stream_storage_configuration.deserialize_json(
-                data["StreamStorageConfiguration"]
-            )
-        )
-    return out

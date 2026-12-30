@@ -13,22 +13,6 @@ PackageGroupOriginRestrictions: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: PackageGroupOriginRestrictions) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_codeartifact.types.package_group_origin_restriction
-        import capo_codeartifact.types.package_group_origin_restriction_type
-
-        out[
-            capo_codeartifact.types.package_group_origin_restriction_type.serialize_json(
-                key
-            )
-        ] = capo_codeartifact.types.package_group_origin_restriction.serialize_json(
-            value
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PackageGroupOriginRestrictions:
     out: PackageGroupOriginRestrictions = {}
     for key, value in data.items():

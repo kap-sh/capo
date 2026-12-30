@@ -14,9 +14,5 @@ ConfigurationBundleStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationBundleStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ConfigurationBundleStatus:
     return cast(ConfigurationBundleStatus, data)

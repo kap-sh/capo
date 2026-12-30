@@ -36,28 +36,6 @@ class ControlGroupSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ControlGroupSummary) -> dict:
-    out: dict = {}
-    import capo_assurance.types.control_type
-
-    out["type"] = capo_assurance.types.control_type.serialize_cbor(value["type"])
-    out["controlId"] = value["control_id"]
-    if "framework" in value:
-        out["framework"] = value["framework"]
-    if "framework_version" in value:
-        out["frameworkVersion"] = value["framework_version"]
-    out["title"] = value["title"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        import capo_assurance.types.release_status
-
-        out["status"] = capo_assurance.types.release_status.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ControlGroupSummary:
     out: ControlGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

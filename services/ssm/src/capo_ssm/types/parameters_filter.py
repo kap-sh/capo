@@ -30,30 +30,3 @@ def serialize_aws_json_1_1(value: ParametersFilter) -> dict:
         value["values"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ParametersFilter:
-    out: ParametersFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        import capo_ssm.types.parameters_filter_key
-
-        out["key"] = capo_ssm.types.parameters_filter_key.deserialize_aws_json_1_1(
-            data["Key"]
-        )
-    else:
-        import typing
-
-        out["key"] = typing.cast(
-            "capo_ssm.types.parameters_filter_key.ParametersFilterKey", ""
-        )
-    if data.get("Values") is not None:
-        import capo_ssm.types.parameters_filter_value_list
-
-        out["values"] = (
-            capo_ssm.types.parameters_filter_value_list.deserialize_aws_json_1_1(
-                data["Values"]
-            )
-        )
-    else:
-        out["values"] = []
-    return out

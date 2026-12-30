@@ -19,18 +19,6 @@ class AttachNetworkInterfaceResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AttachNetworkInterfaceResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "attachment_id" in value:
-        pairs.append((f"{key_prefix}AttachmentId", str(value["attachment_id"])))
-    if "network_card_index" in value:
-        pairs.append(
-            (f"{key_prefix}NetworkCardIndex", str(value["network_card_index"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AttachNetworkInterfaceResult:
     out: AttachNetworkInterfaceResult = {}  # type: ignore[typeddict-item]
     child_attachment_id = el.find("attachmentId")

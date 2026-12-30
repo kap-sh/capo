@@ -17,20 +17,6 @@ class GetAccountBalanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAccountBalanceResponse) -> dict:
-    out: dict = {}
-    import capo_payments.types.account_balance_list
-
-    out["accountBalances"] = (
-        capo_payments.types.account_balance_list.serialize_aws_json_1_0(
-            value["account_balances"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetAccountBalanceResponse:
     out: GetAccountBalanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountBalances") is not None:

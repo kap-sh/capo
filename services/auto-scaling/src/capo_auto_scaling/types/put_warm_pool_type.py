@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.instance_reuse_policy
     import capo_auto_scaling.types.max_group_prepared_capacity
@@ -63,35 +61,3 @@ def serialize_query(
         capo_auto_scaling.types.instance_reuse_policy.serialize_query(
             value["instance_reuse_policy"], pairs, f"{key_prefix}InstanceReusePolicy"
         )
-
-
-def deserialize_query(el: Element) -> PutWarmPoolType:
-    out: PutWarmPoolType = {}  # type: ignore[typeddict-item]
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_max_group_prepared_capacity = el.find("MaxGroupPreparedCapacity")
-    if child_max_group_prepared_capacity is not None:
-        out["max_group_prepared_capacity"] = int(
-            child_max_group_prepared_capacity.text or ""
-        )
-    child_min_size = el.find("MinSize")
-    if child_min_size is not None:
-        out["min_size"] = int(child_min_size.text or "")
-    child_pool_state = el.find("PoolState")
-    if child_pool_state is not None:
-        import capo_auto_scaling.types.warm_pool_state
-
-        out["pool_state"] = capo_auto_scaling.types.warm_pool_state.deserialize_query(
-            child_pool_state
-        )
-    child_instance_reuse_policy = el.find("InstanceReusePolicy")
-    if child_instance_reuse_policy is not None:
-        import capo_auto_scaling.types.instance_reuse_policy
-
-        out["instance_reuse_policy"] = (
-            capo_auto_scaling.types.instance_reuse_policy.deserialize_query(
-                child_instance_reuse_policy
-            )
-        )
-    return out

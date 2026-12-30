@@ -14,15 +14,6 @@ class DisassociateFileSystemAliasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateFileSystemAliasesResponse) -> dict:
-    out: dict = {}
-    if "aliases" in value:
-        import capo_fsx.types.aliases
-
-        out["Aliases"] = capo_fsx.types.aliases.serialize_aws_json_1_1(value["aliases"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DisassociateFileSystemAliasesResponse:
     out: DisassociateFileSystemAliasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Aliases") is not None:

@@ -44,28 +44,3 @@ def serialize_aws_json_1_1(value: DescribeSnapshotPoliciesRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeSnapshotPoliciesRequest:
-    out: DescribeSnapshotPoliciesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SnapshotPolicyIds") is not None:
-        import capo_fsx.types.snapshot_policy_ids
-
-        out["snapshot_policy_ids"] = (
-            capo_fsx.types.snapshot_policy_ids.deserialize_aws_json_1_1(
-                data["SnapshotPolicyIds"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_fsx.types.snapshot_policy_filters
-
-        out["filters"] = (
-            capo_fsx.types.snapshot_policy_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

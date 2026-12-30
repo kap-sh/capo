@@ -20,17 +20,6 @@ class CreateThingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateThingGroupResponse) -> dict:
-    out: dict = {}
-    if "thing_group_name" in value:
-        out["thingGroupName"] = value["thing_group_name"]
-    if "thing_group_arn" in value:
-        out["thingGroupArn"] = value["thing_group_arn"]
-    if "thing_group_id" in value:
-        out["thingGroupId"] = value["thing_group_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateThingGroupResponse:
     out: CreateThingGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("thingGroupName") is not None:

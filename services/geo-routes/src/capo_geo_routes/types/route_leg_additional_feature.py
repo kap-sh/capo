@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.georoutes#RouteLegAdditionalFeature``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RouteLegAdditionalFeature: TypeAlias = Literal[
     "Elevation",
@@ -21,7 +21,3 @@ RouteLegAdditionalFeature: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: RouteLegAdditionalFeature) -> str:
     return value
-
-
-def deserialize_json(data: str) -> RouteLegAdditionalFeature:
-    return cast(RouteLegAdditionalFeature, data)

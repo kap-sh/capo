@@ -14,9 +14,5 @@ ResourceDiscoveryErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceDiscoveryErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ResourceDiscoveryErrorCode:
     return cast(ResourceDiscoveryErrorCode, data)

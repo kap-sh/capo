@@ -24,27 +24,6 @@ class UpdateIdentitySourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateIdentitySourceOutput) -> dict:
-    out: dict = {}
-    import capo_verifiedpermissions.types.timestamp_format
-
-    out["createdDate"] = (
-        capo_verifiedpermissions.types.timestamp_format.serialize_aws_json_1_0(
-            value["created_date"]
-        )
-    )
-    out["identitySourceId"] = value["identity_source_id"]
-    import capo_verifiedpermissions.types.timestamp_format
-
-    out["lastUpdatedDate"] = (
-        capo_verifiedpermissions.types.timestamp_format.serialize_aws_json_1_0(
-            value["last_updated_date"]
-        )
-    )
-    out["policyStoreId"] = value["policy_store_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateIdentitySourceOutput:
     out: UpdateIdentitySourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("createdDate") is not None:

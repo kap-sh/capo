@@ -29,39 +29,6 @@ class Interpretation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Interpretation) -> dict:
-    out: dict = {}
-    if "nlu_confidence" in value:
-        import capo_lex_runtime_v2.types.confidence_score
-
-        out["nluConfidence"] = (
-            capo_lex_runtime_v2.types.confidence_score.serialize_json(
-                value["nlu_confidence"]
-            )
-        )
-    if "sentiment_response" in value:
-        import capo_lex_runtime_v2.types.sentiment_response
-
-        out["sentimentResponse"] = (
-            capo_lex_runtime_v2.types.sentiment_response.serialize_json(
-                value["sentiment_response"]
-            )
-        )
-    if "intent" in value:
-        import capo_lex_runtime_v2.types.intent
-
-        out["intent"] = capo_lex_runtime_v2.types.intent.serialize_json(value["intent"])
-    if "interpretation_source" in value:
-        import capo_lex_runtime_v2.types.interpretation_source
-
-        out["interpretationSource"] = (
-            capo_lex_runtime_v2.types.interpretation_source.serialize_json(
-                value["interpretation_source"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Interpretation:
     out: Interpretation = {}  # type: ignore[typeddict-item]
     if data.get("nluConfidence") is not None:

@@ -19,10 +19,3 @@ def serialize_json(value: GetPrimaryEmailRequest) -> dict:
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetPrimaryEmailRequest:
-    out: GetPrimaryEmailRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    return out

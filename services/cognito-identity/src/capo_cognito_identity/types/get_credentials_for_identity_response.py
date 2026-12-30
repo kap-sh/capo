@@ -17,21 +17,6 @@ class GetCredentialsForIdentityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCredentialsForIdentityResponse) -> dict:
-    out: dict = {}
-    if "identity_id" in value:
-        out["IdentityId"] = value["identity_id"]
-    if "credentials" in value:
-        import capo_cognito_identity.types.credentials
-
-        out["Credentials"] = (
-            capo_cognito_identity.types.credentials.serialize_aws_json_1_1(
-                value["credentials"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCredentialsForIdentityResponse:
     out: GetCredentialsForIdentityResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityId") is not None:

@@ -22,16 +22,3 @@ class CancelAutomatedReasoningPolicyBuildWorkflowRequest(TypedDict, closed=True)
 def serialize_json(value: CancelAutomatedReasoningPolicyBuildWorkflowRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CancelAutomatedReasoningPolicyBuildWorkflowRequest:
-    out: CancelAutomatedReasoningPolicyBuildWorkflowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyArn") is not None:
-        out["policy_arn"] = data["policyArn"]
-    else:
-        out["policy_arn"] = ""
-    if data.get("buildWorkflowId") is not None:
-        out["build_workflow_id"] = data["buildWorkflowId"]
-    else:
-        out["build_workflow_id"] = ""
-    return out

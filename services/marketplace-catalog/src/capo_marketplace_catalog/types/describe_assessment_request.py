@@ -36,20 +36,3 @@ def serialize_json(value: DescribeAssessmentRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeAssessmentRequest:
-    out: DescribeAssessmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("AssessmentIdentifier") is not None:
-        out["assessment_identifier"] = data["AssessmentIdentifier"]
-    else:
-        out["assessment_identifier"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

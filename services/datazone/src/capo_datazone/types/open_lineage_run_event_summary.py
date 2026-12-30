@@ -26,35 +26,6 @@ class OpenLineageRunEventSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenLineageRunEventSummary) -> dict:
-    out: dict = {}
-    if "event_type" in value:
-        import capo_datazone.types.open_lineage_run_state
-
-        out["eventType"] = capo_datazone.types.open_lineage_run_state.serialize_json(
-            value["event_type"]
-        )
-    if "run_id" in value:
-        out["runId"] = value["run_id"]
-    if "job" in value:
-        import capo_datazone.types.name_identifier
-
-        out["job"] = capo_datazone.types.name_identifier.serialize_json(value["job"])
-    if "inputs" in value:
-        import capo_datazone.types.name_identifiers
-
-        out["inputs"] = capo_datazone.types.name_identifiers.serialize_json(
-            value["inputs"]
-        )
-    if "outputs" in value:
-        import capo_datazone.types.name_identifiers
-
-        out["outputs"] = capo_datazone.types.name_identifiers.serialize_json(
-            value["outputs"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OpenLineageRunEventSummary:
     out: OpenLineageRunEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("eventType") is not None:

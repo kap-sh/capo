@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_agent_registry_control.errors import DeserializationError, SerializationError
+from capo_agent_registry_control.errors import SerializationError
 from capo_agent_registry_control.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -52,34 +52,6 @@ def serialize_json(value: RecordVisibilityConfigurationUpdate) -> dict:
     else:
         raise SerializationError(
             "RecordVisibilityConfigurationUpdate: no variant present"
-        )
-
-
-def deserialize_json(data: dict) -> RecordVisibilityConfigurationUpdate:
-    if data.get("put") is not None:
-        import capo_agent_registry_control.types.record_visibility_configuration_put
-
-        return {
-            "put": capo_agent_registry_control.types.record_visibility_configuration_put.deserialize_json(
-                data["put"]
-            )
-        }
-    elif data.get("delete") is not None:
-        import capo_agent_registry_control.types.record_visibility_configuration_delete
-
-        return {
-            "delete": capo_agent_registry_control.types.record_visibility_configuration_delete.deserialize_json(
-                data["delete"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "RecordVisibilityConfigurationUpdate: no recognized variant key"
         )
 
 

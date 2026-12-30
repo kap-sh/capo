@@ -23,14 +23,3 @@ def serialize_json(value: TemplateActionsRequestFilters) -> dict:
             value["action_i_ds"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> TemplateActionsRequestFilters:
-    out: TemplateActionsRequestFilters = {}  # type: ignore[typeddict-item]
-    if data.get("actionIDs") is not None:
-        import capo_mgn.types.action_i_ds
-
-        out["action_i_ds"] = capo_mgn.types.action_i_ds.deserialize_json(
-            data["actionIDs"]
-        )
-    return out

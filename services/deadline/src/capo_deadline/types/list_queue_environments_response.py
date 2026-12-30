@@ -19,20 +19,6 @@ class ListQueueEnvironmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQueueEnvironmentsResponse) -> dict:
-    out: dict = {}
-    import capo_deadline.types.queue_environment_summaries
-
-    out["environments"] = (
-        capo_deadline.types.queue_environment_summaries.serialize_json(
-            value["environments"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListQueueEnvironmentsResponse:
     out: ListQueueEnvironmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("environments") is not None:

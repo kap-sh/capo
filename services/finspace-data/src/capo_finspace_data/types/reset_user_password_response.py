@@ -17,15 +17,6 @@ class ResetUserPasswordResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetUserPasswordResponse) -> dict:
-    out: dict = {}
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    if "temporary_password" in value:
-        out["temporaryPassword"] = value["temporary_password"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResetUserPasswordResponse:
     out: ResetUserPasswordResponse = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:

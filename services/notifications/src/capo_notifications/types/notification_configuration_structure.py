@@ -36,24 +36,6 @@ class NotificationConfigurationStructure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationConfigurationStructure) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["description"] = value["description"]
-    out["status"] = value["status"]
-    import capo_notifications.types.creation_time
-
-    out["creationTime"] = capo_notifications.types.creation_time.serialize_json(
-        value["creation_time"]
-    )
-    if "aggregation_duration" in value:
-        out["aggregationDuration"] = value["aggregation_duration"]
-    if "subtype" in value:
-        out["subtype"] = value["subtype"]
-    return out
-
-
 def deserialize_json(data: dict) -> NotificationConfigurationStructure:
     out: NotificationConfigurationStructure = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

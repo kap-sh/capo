@@ -19,16 +19,3 @@ class DisassociateSourceGraphqlApiRequest(TypedDict, closed=True):
 def serialize_json(value: DisassociateSourceGraphqlApiRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateSourceGraphqlApiRequest:
-    out: DisassociateSourceGraphqlApiRequest = {}  # type: ignore[typeddict-item]
-    if data.get("mergedApiIdentifier") is not None:
-        out["merged_api_identifier"] = data["mergedApiIdentifier"]
-    else:
-        out["merged_api_identifier"] = ""
-    if data.get("associationId") is not None:
-        out["association_id"] = data["associationId"]
-    else:
-        out["association_id"] = ""
-    return out

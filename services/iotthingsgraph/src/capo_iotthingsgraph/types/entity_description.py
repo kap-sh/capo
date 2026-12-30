@@ -28,35 +28,6 @@ class EntityDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityDescription) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "type" in value:
-        import capo_iotthingsgraph.types.entity_type
-
-        out["type"] = capo_iotthingsgraph.types.entity_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "created_at" in value:
-        import capo_iotthingsgraph.types.timestamp
-
-        out["createdAt"] = capo_iotthingsgraph.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "definition" in value:
-        import capo_iotthingsgraph.types.definition_document
-
-        out["definition"] = (
-            capo_iotthingsgraph.types.definition_document.serialize_aws_json_1_1(
-                value["definition"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EntityDescription:
     out: EntityDescription = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

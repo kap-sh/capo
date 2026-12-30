@@ -19,10 +19,3 @@ def serialize_json(value: AddonNamespaceConfigRequest) -> dict:
     if "namespace" in value:
         out["namespace"] = value["namespace"]
     return out
-
-
-def deserialize_json(data: dict) -> AddonNamespaceConfigRequest:
-    out: AddonNamespaceConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("namespace") is not None:
-        out["namespace"] = data["namespace"]
-    return out

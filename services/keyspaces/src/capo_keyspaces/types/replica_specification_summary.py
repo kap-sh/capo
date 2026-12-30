@@ -26,31 +26,6 @@ class ReplicaSpecificationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicaSpecificationSummary) -> dict:
-    out: dict = {}
-    if "region" in value:
-        out["region"] = value["region"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "capacity_specification" in value:
-        import capo_keyspaces.types.capacity_specification_summary
-
-        out["capacitySpecification"] = (
-            capo_keyspaces.types.capacity_specification_summary.serialize_aws_json_1_0(
-                value["capacity_specification"]
-            )
-        )
-    if "warm_throughput_specification" in value:
-        import capo_keyspaces.types.warm_throughput_specification_summary
-
-        out["warmThroughputSpecification"] = (
-            capo_keyspaces.types.warm_throughput_specification_summary.serialize_aws_json_1_0(
-                value["warm_throughput_specification"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ReplicaSpecificationSummary:
     out: ReplicaSpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
@@ -77,31 +52,6 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaSpecificationSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReplicaSpecificationSummary) -> dict:
-    out: dict = {}
-    if "region" in value:
-        out["region"] = value["region"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "capacity_specification" in value:
-        import capo_keyspaces.types.capacity_specification_summary
-
-        out["capacitySpecification"] = (
-            capo_keyspaces.types.capacity_specification_summary.serialize_cbor(
-                value["capacity_specification"]
-            )
-        )
-    if "warm_throughput_specification" in value:
-        import capo_keyspaces.types.warm_throughput_specification_summary
-
-        out["warmThroughputSpecification"] = (
-            capo_keyspaces.types.warm_throughput_specification_summary.serialize_cbor(
-                value["warm_throughput_specification"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ReplicaSpecificationSummary:
     out: ReplicaSpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:

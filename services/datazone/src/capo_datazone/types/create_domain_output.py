@@ -45,50 +45,6 @@ class CreateDomainOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    if "root_domain_unit_id" in value:
-        out["rootDomainUnitId"] = value["root_domain_unit_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "single_sign_on" in value:
-        import capo_datazone.types.single_sign_on
-
-        out["singleSignOn"] = capo_datazone.types.single_sign_on.serialize_json(
-            value["single_sign_on"]
-        )
-    if "domain_execution_role" in value:
-        out["domainExecutionRole"] = value["domain_execution_role"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "kms_key_identifier" in value:
-        out["kmsKeyIdentifier"] = value["kms_key_identifier"]
-    if "status" in value:
-        import capo_datazone.types.domain_status
-
-        out["status"] = capo_datazone.types.domain_status.serialize_json(
-            value["status"]
-        )
-    if "portal_url" in value:
-        out["portalUrl"] = value["portal_url"]
-    if "tags" in value:
-        import capo_datazone.types.tags
-
-        out["tags"] = capo_datazone.types.tags.serialize_json(value["tags"])
-    if "domain_version" in value:
-        import capo_datazone.types.domain_version
-
-        out["domainVersion"] = capo_datazone.types.domain_version.serialize_json(
-            value["domain_version"]
-        )
-    if "service_role" in value:
-        out["serviceRole"] = value["service_role"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDomainOutput:
     out: CreateDomainOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

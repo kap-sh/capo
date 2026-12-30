@@ -31,34 +31,6 @@ class CisCheckAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisCheckAggregation) -> dict:
-    out: dict = {}
-    out["scanArn"] = value["scan_arn"]
-    if "check_id" in value:
-        out["checkId"] = value["check_id"]
-    if "title" in value:
-        out["title"] = value["title"]
-    if "check_description" in value:
-        out["checkDescription"] = value["check_description"]
-    if "level" in value:
-        import capo_inspector2.types.cis_security_level
-
-        out["level"] = capo_inspector2.types.cis_security_level.serialize_json(
-            value["level"]
-        )
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "status_counts" in value:
-        import capo_inspector2.types.status_counts
-
-        out["statusCounts"] = capo_inspector2.types.status_counts.serialize_json(
-            value["status_counts"]
-        )
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    return out
-
-
 def deserialize_json(data: dict) -> CisCheckAggregation:
     out: CisCheckAggregation = {}  # type: ignore[typeddict-item]
     if data.get("scanArn") is not None:

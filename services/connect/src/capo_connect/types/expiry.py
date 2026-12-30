@@ -19,19 +19,6 @@ class Expiry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Expiry) -> dict:
-    out: dict = {}
-    if "duration_in_seconds" in value:
-        out["DurationInSeconds"] = value["duration_in_seconds"]
-    if "expiry_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["ExpiryTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["expiry_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Expiry:
     out: Expiry = {}  # type: ignore[typeddict-item]
     if data.get("DurationInSeconds") is not None:

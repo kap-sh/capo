@@ -34,34 +34,6 @@ class GetRasterDataCollectionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRasterDataCollectionOutput) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Arn"] = value["arn"]
-    out["Type"] = value["type"]
-    out["Description"] = value["description"]
-    out["DescriptionPageUrl"] = value["description_page_url"]
-    import capo_sagemaker_geospatial.types.filter_list
-
-    out["SupportedFilters"] = (
-        capo_sagemaker_geospatial.types.filter_list.serialize_json(
-            value["supported_filters"]
-        )
-    )
-    import capo_sagemaker_geospatial.types.image_source_band_list
-
-    out["ImageSourceBands"] = (
-        capo_sagemaker_geospatial.types.image_source_band_list.serialize_json(
-            value["image_source_bands"]
-        )
-    )
-    if "tags" in value:
-        import capo_sagemaker_geospatial.types.tags
-
-        out["Tags"] = capo_sagemaker_geospatial.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetRasterDataCollectionOutput:
     out: GetRasterDataCollectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

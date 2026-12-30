@@ -9,15 +9,6 @@ class DeleteProgress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteProgress) -> dict:
-    out: dict = {}
-    if "successfully_deleted_project_count" in value:
-        out["successfullyDeletedProjectCount"] = value[
-            "successfully_deleted_project_count"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteProgress:
     out: DeleteProgress = {}  # type: ignore[typeddict-item]
     if data.get("successfullyDeletedProjectCount") is not None:

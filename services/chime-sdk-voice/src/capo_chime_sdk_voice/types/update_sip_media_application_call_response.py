@@ -16,19 +16,6 @@ class UpdateSipMediaApplicationCallResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSipMediaApplicationCallResponse) -> dict:
-    out: dict = {}
-    if "sip_media_application_call" in value:
-        import capo_chime_sdk_voice.types.sip_media_application_call
-
-        out["SipMediaApplicationCall"] = (
-            capo_chime_sdk_voice.types.sip_media_application_call.serialize_json(
-                value["sip_media_application_call"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSipMediaApplicationCallResponse:
     out: UpdateSipMediaApplicationCallResponse = {}  # type: ignore[typeddict-item]
     if data.get("SipMediaApplicationCall") is not None:

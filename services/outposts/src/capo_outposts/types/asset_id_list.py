@@ -11,7 +11,3 @@ AssetIdList: TypeAlias = list["capo_outposts.types.asset_id.AssetId"]
 # --- restJson1 ser/de ---
 def serialize_json(value: AssetIdList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> AssetIdList:
-    return [item for item in data if item is not None]

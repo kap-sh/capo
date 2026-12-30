@@ -22,9 +22,5 @@ HarnessStopReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessStopReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> HarnessStopReason:
     return cast(HarnessStopReason, data)

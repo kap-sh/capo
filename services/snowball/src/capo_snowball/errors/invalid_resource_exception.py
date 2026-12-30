@@ -18,15 +18,6 @@ class InvalidResourceException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidResourceException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidResourceException_:
     out: InvalidResourceException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -37,15 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidResourceException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvalidResourceException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InvalidResourceException_:
     out: InvalidResourceException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

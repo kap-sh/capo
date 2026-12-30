@@ -24,33 +24,6 @@ class PutItemOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutItemOutput) -> dict:
-    out: dict = {}
-    if "attributes" in value:
-        import capo_dynamodb.types.attribute_map
-
-        out["Attributes"] = capo_dynamodb.types.attribute_map.serialize_aws_json_1_0(
-            value["attributes"]
-        )
-    if "consumed_capacity" in value:
-        import capo_dynamodb.types.consumed_capacity
-
-        out["ConsumedCapacity"] = (
-            capo_dynamodb.types.consumed_capacity.serialize_aws_json_1_0(
-                value["consumed_capacity"]
-            )
-        )
-    if "item_collection_metrics" in value:
-        import capo_dynamodb.types.item_collection_metrics
-
-        out["ItemCollectionMetrics"] = (
-            capo_dynamodb.types.item_collection_metrics.serialize_aws_json_1_0(
-                value["item_collection_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PutItemOutput:
     out: PutItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:

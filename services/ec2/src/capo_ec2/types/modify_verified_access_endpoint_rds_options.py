@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.modify_verified_access_endpoint_subnet_id_list
     import capo_ec2.types.string
@@ -42,23 +40,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Port", str(value["port"])))
     if "rds_endpoint" in value:
         pairs.append((f"{key_prefix}RdsEndpoint", str(value["rds_endpoint"])))
-
-
-def deserialize_ec2_query(el: Element) -> ModifyVerifiedAccessEndpointRdsOptions:
-    out: ModifyVerifiedAccessEndpointRdsOptions = {}  # type: ignore[typeddict-item]
-    child_subnet_ids = el.find("SubnetId")
-    if child_subnet_ids is not None:
-        import capo_ec2.types.modify_verified_access_endpoint_subnet_id_list
-
-        out["subnet_ids"] = (
-            capo_ec2.types.modify_verified_access_endpoint_subnet_id_list.deserialize_ec2_query(
-                child_subnet_ids
-            )
-        )
-    child_port = el.find("Port")
-    if child_port is not None:
-        out["port"] = int(child_port.text or "")
-    child_rds_endpoint = el.find("RdsEndpoint")
-    if child_rds_endpoint is not None:
-        out["rds_endpoint"] = str(child_rds_endpoint.text or "")
-    return out

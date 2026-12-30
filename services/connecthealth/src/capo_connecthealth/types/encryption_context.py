@@ -17,18 +17,6 @@ class EncryptionContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionContext) -> dict:
-    out: dict = {}
-    import capo_connecthealth.types.encryption_type
-
-    out["encryptionType"] = capo_connecthealth.types.encryption_type.serialize_json(
-        value["encryption_type"]
-    )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> EncryptionContext:
     out: EncryptionContext = {}  # type: ignore[typeddict-item]
     if data.get("encryptionType") is not None:

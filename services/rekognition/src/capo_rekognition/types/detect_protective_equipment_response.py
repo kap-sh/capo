@@ -26,31 +26,6 @@ class DetectProtectiveEquipmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectProtectiveEquipmentResponse) -> dict:
-    out: dict = {}
-    if "protective_equipment_model_version" in value:
-        out["ProtectiveEquipmentModelVersion"] = value[
-            "protective_equipment_model_version"
-        ]
-    if "persons" in value:
-        import capo_rekognition.types.protective_equipment_persons
-
-        out["Persons"] = (
-            capo_rekognition.types.protective_equipment_persons.serialize_aws_json_1_1(
-                value["persons"]
-            )
-        )
-    if "summary" in value:
-        import capo_rekognition.types.protective_equipment_summary
-
-        out["Summary"] = (
-            capo_rekognition.types.protective_equipment_summary.serialize_aws_json_1_1(
-                value["summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DetectProtectiveEquipmentResponse:
     out: DetectProtectiveEquipmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProtectiveEquipmentModelVersion") is not None:

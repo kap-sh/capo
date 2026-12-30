@@ -16,13 +16,6 @@ class CreatePromptRouterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePromptRouterResponse) -> dict:
-    out: dict = {}
-    if "prompt_router_arn" in value:
-        out["promptRouterArn"] = value["prompt_router_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePromptRouterResponse:
     out: CreatePromptRouterResponse = {}  # type: ignore[typeddict-item]
     if data.get("promptRouterArn") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_quicksight.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_quicksight.types.idp_client_secret_input
     import capo_quicksight.types.o_auth_application_client_id
@@ -35,31 +33,4 @@ def serialize_json(
     out["ClientSecret"] = capo_quicksight.types.idp_client_secret_input.serialize_json(
         value["client_secret"]
     )
-    return out
-
-
-def deserialize_json(
-    data: dict,
-) -> ExternalIdpConfidentialAuthCodeAuthorizingConfigInput:
-    out: ExternalIdpConfidentialAuthCodeAuthorizingConfigInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("IssuerUrl") is not None:
-        out["issuer_url"] = data["IssuerUrl"]
-    else:
-        out["issuer_url"] = ""
-    if data.get("ClientSecret") is not None:
-        import capo_quicksight.types.idp_client_secret_input
-
-        out["client_secret"] = (
-            capo_quicksight.types.idp_client_secret_input.deserialize_json(
-                data["ClientSecret"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ExternalIdpConfidentialAuthCodeAuthorizingConfigInput.client_secret required"
-        )
     return out

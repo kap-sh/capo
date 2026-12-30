@@ -13,17 +13,6 @@ AlarmHistoryItems: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AlarmHistoryItems) -> list:
-    import capo_cloudwatch.types.alarm_history_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudwatch.types.alarm_history_item.serialize_aws_json_1_0(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> AlarmHistoryItems:
     import capo_cloudwatch.types.alarm_history_item
 
@@ -38,20 +27,6 @@ def deserialize_aws_json_1_0(data: list) -> AlarmHistoryItems:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AlarmHistoryItems, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudwatch.types.alarm_history_item
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.alarm_history_item.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> AlarmHistoryItems:
     import capo_cloudwatch.types.alarm_history_item
 
@@ -59,20 +34,6 @@ def deserialize_query(el: Element) -> AlarmHistoryItems:
     for child in el.findall("member"):
         out.append(capo_cloudwatch.types.alarm_history_item.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: AlarmHistoryItems, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudwatch.types.alarm_history_item
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.alarm_history_item.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> AlarmHistoryItems:
@@ -85,15 +46,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> AlarmHistoryItems:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlarmHistoryItems) -> list:
-    import capo_cloudwatch.types.alarm_history_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch.types.alarm_history_item.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> AlarmHistoryItems:
     import capo_cloudwatch.types.alarm_history_item
 

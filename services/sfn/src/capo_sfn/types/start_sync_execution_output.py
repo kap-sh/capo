@@ -51,63 +51,6 @@ class StartSyncExecutionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartSyncExecutionOutput) -> dict:
-    out: dict = {}
-    out["executionArn"] = value["execution_arn"]
-    if "state_machine_arn" in value:
-        out["stateMachineArn"] = value["state_machine_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    import capo_sfn.types.timestamp
-
-    out["startDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-        value["start_date"]
-    )
-    import capo_sfn.types.timestamp
-
-    out["stopDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-        value["stop_date"]
-    )
-    import capo_sfn.types.sync_execution_status
-
-    out["status"] = capo_sfn.types.sync_execution_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    if "error" in value:
-        out["error"] = value["error"]
-    if "cause" in value:
-        out["cause"] = value["cause"]
-    if "input" in value:
-        out["input"] = value["input"]
-    if "input_details" in value:
-        import capo_sfn.types.cloud_watch_events_execution_data_details
-
-        out["inputDetails"] = (
-            capo_sfn.types.cloud_watch_events_execution_data_details.serialize_aws_json_1_0(
-                value["input_details"]
-            )
-        )
-    if "output" in value:
-        out["output"] = value["output"]
-    if "output_details" in value:
-        import capo_sfn.types.cloud_watch_events_execution_data_details
-
-        out["outputDetails"] = (
-            capo_sfn.types.cloud_watch_events_execution_data_details.serialize_aws_json_1_0(
-                value["output_details"]
-            )
-        )
-    if "trace_header" in value:
-        out["traceHeader"] = value["trace_header"]
-    if "billing_details" in value:
-        import capo_sfn.types.billing_details
-
-        out["billingDetails"] = capo_sfn.types.billing_details.serialize_aws_json_1_0(
-            value["billing_details"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartSyncExecutionOutput:
     out: StartSyncExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("executionArn") is not None:

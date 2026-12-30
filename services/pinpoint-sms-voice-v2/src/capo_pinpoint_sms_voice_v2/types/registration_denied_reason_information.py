@@ -17,19 +17,6 @@ class RegistrationDeniedReasonInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegistrationDeniedReasonInformation) -> dict:
-    out: dict = {}
-    out["Reason"] = value["reason"]
-    out["ShortDescription"] = value["short_description"]
-    if "long_description" in value:
-        out["LongDescription"] = value["long_description"]
-    if "documentation_title" in value:
-        out["DocumentationTitle"] = value["documentation_title"]
-    if "documentation_link" in value:
-        out["DocumentationLink"] = value["documentation_link"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RegistrationDeniedReasonInformation:
     out: RegistrationDeniedReasonInformation = {}  # type: ignore[typeddict-item]
     if data.get("Reason") is not None:

@@ -22,16 +22,3 @@ def serialize_json(value: AssociateChannelFlowRequest) -> dict:
     out: dict = {}
     out["ChannelFlowArn"] = value["channel_flow_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateChannelFlowRequest:
-    out: AssociateChannelFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelArn") is not None:
-        out["channel_arn"] = data["ChannelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("ChannelFlowArn") is not None:
-        out["channel_flow_arn"] = data["ChannelFlowArn"]
-    else:
-        out["channel_flow_arn"] = ""
-    return out

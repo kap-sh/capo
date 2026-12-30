@@ -53,56 +53,6 @@ class BackupVaultListMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackupVaultListMember) -> dict:
-    out: dict = {}
-    if "backup_vault_name" in value:
-        out["BackupVaultName"] = value["backup_vault_name"]
-    if "backup_vault_arn" in value:
-        out["BackupVaultArn"] = value["backup_vault_arn"]
-    if "vault_type" in value:
-        import capo_backup.types.vault_type
-
-        out["VaultType"] = capo_backup.types.vault_type.serialize_json(
-            value["vault_type"]
-        )
-    if "vault_state" in value:
-        import capo_backup.types.vault_state
-
-        out["VaultState"] = capo_backup.types.vault_state.serialize_json(
-            value["vault_state"]
-        )
-    if "creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "encryption_key_arn" in value:
-        out["EncryptionKeyArn"] = value["encryption_key_arn"]
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    out["NumberOfRecoveryPoints"] = value.get("number_of_recovery_points", 0)
-    if "locked" in value:
-        out["Locked"] = value["locked"]
-    if "min_retention_days" in value:
-        out["MinRetentionDays"] = value["min_retention_days"]
-    if "max_retention_days" in value:
-        out["MaxRetentionDays"] = value["max_retention_days"]
-    if "lock_date" in value:
-        import capo_backup.types.timestamp
-
-        out["LockDate"] = capo_backup.types.timestamp.serialize_json(value["lock_date"])
-    if "encryption_key_type" in value:
-        import capo_backup.types.encryption_key_type
-
-        out["EncryptionKeyType"] = capo_backup.types.encryption_key_type.serialize_json(
-            value["encryption_key_type"]
-        )
-    if "appliance_arn" in value:
-        out["ApplianceArn"] = value["appliance_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> BackupVaultListMember:
     out: BackupVaultListMember = {}  # type: ignore[typeddict-item]
     if data.get("BackupVaultName") is not None:

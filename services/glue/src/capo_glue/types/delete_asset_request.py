@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteAssetRequest) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAssetRequest:
-    out: DeleteAssetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.endpoint_network_type
     import capo_rds.types.routing_endpoint_configuration_parameter_map
@@ -61,40 +59,3 @@ def serialize_query(
         capo_rds.types.routing_endpoint_configuration_parameter_map.serialize_query(
             value["parameters"], pairs, f"{key_prefix}Parameters"
         )
-
-
-def deserialize_query(el: Element) -> RoutingEndpointConfiguration:
-    out: RoutingEndpointConfiguration = {}  # type: ignore[typeddict-item]
-    child_vpc_subnet_ids = el.find("VpcSubnetIds")
-    if child_vpc_subnet_ids is not None:
-        import capo_rds.types.subnet_identifier_list
-
-        out["vpc_subnet_ids"] = capo_rds.types.subnet_identifier_list.deserialize_query(
-            child_vpc_subnet_ids
-        )
-    child_vpc_security_group_ids = el.find("VpcSecurityGroupIds")
-    if child_vpc_security_group_ids is not None:
-        import capo_rds.types.vpc_security_group_id_list
-
-        out["vpc_security_group_ids"] = (
-            capo_rds.types.vpc_security_group_id_list.deserialize_query(
-                child_vpc_security_group_ids
-            )
-        )
-    child_network_type = el.find("NetworkType")
-    if child_network_type is not None:
-        import capo_rds.types.endpoint_network_type
-
-        out["network_type"] = capo_rds.types.endpoint_network_type.deserialize_query(
-            child_network_type
-        )
-    child_parameters = el.find("Parameters")
-    if child_parameters is not None:
-        import capo_rds.types.routing_endpoint_configuration_parameter_map
-
-        out["parameters"] = (
-            capo_rds.types.routing_endpoint_configuration_parameter_map.deserialize_query(
-                child_parameters
-            )
-        )
-    return out

@@ -25,16 +25,3 @@ def serialize_json(value: CreateStreamKeyRequest) -> dict:
 
         out["tags"] = capo_ivs.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateStreamKeyRequest:
-    out: CreateStreamKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("channelArn") is not None:
-        out["channel_arn"] = data["channelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_ivs.types.tags
-
-        out["tags"] = capo_ivs.types.tags.deserialize_json(data["tags"])
-    return out

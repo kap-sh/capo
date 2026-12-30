@@ -20,18 +20,3 @@ def serialize_json(value: ReverseGeocodeFilterPlaceTypeList) -> list:
             capo_geo_places.types.reverse_geocode_filter_place_type.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ReverseGeocodeFilterPlaceTypeList:
-    import capo_geo_places.types.reverse_geocode_filter_place_type
-
-    out: ReverseGeocodeFilterPlaceTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_places.types.reverse_geocode_filter_place_type.deserialize_json(
-                item
-            )
-        )
-    return out

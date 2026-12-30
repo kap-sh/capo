@@ -20,14 +20,6 @@ class StartSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSessionResponse) -> dict:
-    out: dict = {}
-    out["applicationId"] = value["application_id"]
-    out["sessionId"] = value["session_id"]
-    out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartSessionResponse:
     out: StartSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

@@ -19,21 +19,6 @@ class SourceConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceConfig) -> dict:
-    out: dict = {}
-    if "apply_to_all_regions" in value:
-        out["ApplyToAllRegions"] = value["apply_to_all_regions"]
-    if "advanced_event_selectors" in value:
-        import capo_cloudtrail.types.advanced_event_selectors
-
-        out["AdvancedEventSelectors"] = (
-            capo_cloudtrail.types.advanced_event_selectors.serialize_aws_json_1_1(
-                value["advanced_event_selectors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SourceConfig:
     out: SourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("ApplyToAllRegions") is not None:

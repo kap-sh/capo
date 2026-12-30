@@ -74,47 +74,6 @@ def serialize_json(value: AuthenticationConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AuthenticationConfigurationInput:
-    out: AuthenticationConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("authenticationType") is not None:
-        import capo_datazone.types.authentication_type
-
-        out["authentication_type"] = (
-            capo_datazone.types.authentication_type.deserialize_json(
-                data["authenticationType"]
-            )
-        )
-    if data.get("oAuth2Properties") is not None:
-        import capo_datazone.types.o_auth2_properties
-
-        out["o_auth2_properties"] = (
-            capo_datazone.types.o_auth2_properties.deserialize_json(
-                data["oAuth2Properties"]
-            )
-        )
-    if data.get("secretArn") is not None:
-        out["secret_arn"] = data["secretArn"]
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("basicAuthenticationCredentials") is not None:
-        import capo_datazone.types.basic_authentication_credentials
-
-        out["basic_authentication_credentials"] = (
-            capo_datazone.types.basic_authentication_credentials.deserialize_json(
-                data["basicAuthenticationCredentials"]
-            )
-        )
-    if data.get("customAuthenticationCredentials") is not None:
-        import capo_datazone.types.credential_map
-
-        out["custom_authentication_credentials"] = (
-            capo_datazone.types.credential_map.deserialize_json(
-                data["customAuthenticationCredentials"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AuthenticationConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "o_auth2_properties" in value:

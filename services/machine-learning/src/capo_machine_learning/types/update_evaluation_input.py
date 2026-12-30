@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: UpdateEvaluationInput) -> dict:
     out["EvaluationId"] = value["evaluation_id"]
     out["EvaluationName"] = value["evaluation_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateEvaluationInput:
-    out: UpdateEvaluationInput = {}  # type: ignore[typeddict-item]
-    if data.get("EvaluationId") is not None:
-        out["evaluation_id"] = data["EvaluationId"]
-    else:
-        out["evaluation_id"] = ""
-    if data.get("EvaluationName") is not None:
-        out["evaluation_name"] = data["EvaluationName"]
-    else:
-        out["evaluation_name"] = ""
-    return out

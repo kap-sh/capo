@@ -17,13 +17,6 @@ class CreateLimitsProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLimitsProfileResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["profileId"] = value["profile_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateLimitsProfileResponse:
     out: CreateLimitsProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

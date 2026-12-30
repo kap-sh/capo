@@ -111,57 +111,6 @@ def serialize_aws_json_1_1(value: CreateContainerGroupDefinitionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateContainerGroupDefinitionInput:
-    out: CreateContainerGroupDefinitionInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("ContainerGroupType") is not None:
-        import capo_gamelift.types.container_group_type
-
-        out["container_group_type"] = (
-            capo_gamelift.types.container_group_type.deserialize_aws_json_1_1(
-                data["ContainerGroupType"]
-            )
-        )
-    if data.get("TotalMemoryLimitMebibytes") is not None:
-        out["total_memory_limit_mebibytes"] = data["TotalMemoryLimitMebibytes"]
-    if data.get("TotalVcpuLimit") is not None:
-        out["total_vcpu_limit"] = float(data["TotalVcpuLimit"])
-    if data.get("GameServerContainerDefinition") is not None:
-        import capo_gamelift.types.game_server_container_definition_input
-
-        out["game_server_container_definition"] = (
-            capo_gamelift.types.game_server_container_definition_input.deserialize_aws_json_1_1(
-                data["GameServerContainerDefinition"]
-            )
-        )
-    if data.get("SupportContainerDefinitions") is not None:
-        import capo_gamelift.types.support_container_definition_input_list
-
-        out["support_container_definitions"] = (
-            capo_gamelift.types.support_container_definition_input_list.deserialize_aws_json_1_1(
-                data["SupportContainerDefinitions"]
-            )
-        )
-    if data.get("OperatingSystem") is not None:
-        import capo_gamelift.types.container_operating_system
-
-        out["operating_system"] = (
-            capo_gamelift.types.container_operating_system.deserialize_aws_json_1_1(
-                data["OperatingSystem"]
-            )
-        )
-    if data.get("VersionDescription") is not None:
-        out["version_description"] = data["VersionDescription"]
-    if data.get("Tags") is not None:
-        import capo_gamelift.types.tag_list
-
-        out["tags"] = capo_gamelift.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateContainerGroupDefinitionInput) -> dict:
     out: dict = {}
@@ -209,55 +158,6 @@ def serialize_cbor(value: CreateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.tag_list
 
         out["Tags"] = capo_gamelift.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateContainerGroupDefinitionInput:
-    out: CreateContainerGroupDefinitionInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("ContainerGroupType") is not None:
-        import capo_gamelift.types.container_group_type
-
-        out["container_group_type"] = (
-            capo_gamelift.types.container_group_type.deserialize_cbor(
-                data["ContainerGroupType"]
-            )
-        )
-    if data.get("TotalMemoryLimitMebibytes") is not None:
-        out["total_memory_limit_mebibytes"] = data["TotalMemoryLimitMebibytes"]
-    if data.get("TotalVcpuLimit") is not None:
-        out["total_vcpu_limit"] = float(data["TotalVcpuLimit"])
-    if data.get("GameServerContainerDefinition") is not None:
-        import capo_gamelift.types.game_server_container_definition_input
-
-        out["game_server_container_definition"] = (
-            capo_gamelift.types.game_server_container_definition_input.deserialize_cbor(
-                data["GameServerContainerDefinition"]
-            )
-        )
-    if data.get("SupportContainerDefinitions") is not None:
-        import capo_gamelift.types.support_container_definition_input_list
-
-        out["support_container_definitions"] = (
-            capo_gamelift.types.support_container_definition_input_list.deserialize_cbor(
-                data["SupportContainerDefinitions"]
-            )
-        )
-    if data.get("OperatingSystem") is not None:
-        import capo_gamelift.types.container_operating_system
-
-        out["operating_system"] = (
-            capo_gamelift.types.container_operating_system.deserialize_cbor(
-                data["OperatingSystem"]
-            )
-        )
-    if data.get("VersionDescription") is not None:
-        out["version_description"] = data["VersionDescription"]
-    if data.get("Tags") is not None:
-        import capo_gamelift.types.tag_list
-
-        out["tags"] = capo_gamelift.types.tag_list.deserialize_cbor(data["Tags"])
     return out
 
 

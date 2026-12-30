@@ -14,13 +14,6 @@ class CreateDataDeletionJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDataDeletionJobResponse) -> dict:
-    out: dict = {}
-    if "data_deletion_job_arn" in value:
-        out["dataDeletionJobArn"] = value["data_deletion_job_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateDataDeletionJobResponse:
     out: CreateDataDeletionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataDeletionJobArn") is not None:

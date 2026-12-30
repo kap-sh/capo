@@ -44,25 +44,6 @@ class GuardrailUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailUsage) -> dict:
-    out: dict = {}
-    out["topicPolicyUnits"] = value["topic_policy_units"]
-    out["contentPolicyUnits"] = value["content_policy_units"]
-    out["wordPolicyUnits"] = value["word_policy_units"]
-    out["sensitiveInformationPolicyUnits"] = value["sensitive_information_policy_units"]
-    out["sensitiveInformationPolicyFreeUnits"] = value[
-        "sensitive_information_policy_free_units"
-    ]
-    out["contextualGroundingPolicyUnits"] = value["contextual_grounding_policy_units"]
-    if "content_policy_image_units" in value:
-        out["contentPolicyImageUnits"] = value["content_policy_image_units"]
-    if "automated_reasoning_policy_units" in value:
-        out["automatedReasoningPolicyUnits"] = value["automated_reasoning_policy_units"]
-    if "automated_reasoning_policies" in value:
-        out["automatedReasoningPolicies"] = value["automated_reasoning_policies"]
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailUsage:
     out: GuardrailUsage = {}  # type: ignore[typeddict-item]
     if data.get("topicPolicyUnits") is not None:

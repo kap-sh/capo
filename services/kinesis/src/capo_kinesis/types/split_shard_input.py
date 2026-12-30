@@ -37,22 +37,3 @@ def serialize_aws_json_1_1(value: SplitShardInput) -> dict:
     if "stream_id" in value:
         out["StreamId"] = value["stream_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SplitShardInput:
-    out: SplitShardInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("ShardToSplit") is not None:
-        out["shard_to_split"] = data["ShardToSplit"]
-    else:
-        out["shard_to_split"] = ""
-    if data.get("NewStartingHashKey") is not None:
-        out["new_starting_hash_key"] = data["NewStartingHashKey"]
-    else:
-        out["new_starting_hash_key"] = ""
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    return out

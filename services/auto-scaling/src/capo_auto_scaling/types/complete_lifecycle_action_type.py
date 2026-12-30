@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.ascii_string_max_len255
     import capo_auto_scaling.types.lifecycle_action_result
@@ -63,23 +61,3 @@ def serialize_query(
         )
     if "instance_id" in value:
         pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-
-
-def deserialize_query(el: Element) -> CompleteLifecycleActionType:
-    out: CompleteLifecycleActionType = {}  # type: ignore[typeddict-item]
-    child_lifecycle_hook_name = el.find("LifecycleHookName")
-    if child_lifecycle_hook_name is not None:
-        out["lifecycle_hook_name"] = str(child_lifecycle_hook_name.text or "")
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_lifecycle_action_token = el.find("LifecycleActionToken")
-    if child_lifecycle_action_token is not None:
-        out["lifecycle_action_token"] = str(child_lifecycle_action_token.text or "")
-    child_lifecycle_action_result = el.find("LifecycleActionResult")
-    if child_lifecycle_action_result is not None:
-        out["lifecycle_action_result"] = str(child_lifecycle_action_result.text or "")
-    child_instance_id = el.find("InstanceId")
-    if child_instance_id is not None:
-        out["instance_id"] = str(child_instance_id.text or "")
-    return out

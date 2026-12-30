@@ -16,18 +16,6 @@ class DescribeConnectionConnectivityParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConnectionConnectivityParameters) -> dict:
-    out: dict = {}
-    import capo_eventbridge.types.describe_connection_resource_parameters
-
-    out["ResourceParameters"] = (
-        capo_eventbridge.types.describe_connection_resource_parameters.serialize_aws_json_1_1(
-            value["resource_parameters"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionConnectivityParameters:
     out: DescribeConnectionConnectivityParameters = {}  # type: ignore[typeddict-item]
     if data.get("ResourceParameters") is not None:

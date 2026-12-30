@@ -33,23 +33,6 @@ def serialize_json(value: ReplicateInstanceRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ReplicateInstanceRequest:
-    out: ReplicateInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ReplicaRegion") is not None:
-        out["replica_region"] = data["ReplicaRegion"]
-    else:
-        out["replica_region"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ReplicaAlias") is not None:
-        out["replica_alias"] = data["ReplicaAlias"]
-    return out
-
-
 def redact_sensitive(value: ReplicateInstanceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "replica_alias" in value:

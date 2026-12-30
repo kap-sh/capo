@@ -20,17 +20,6 @@ class BatchGetCommitsError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetCommitsError) -> dict:
-    out: dict = {}
-    if "commit_id" in value:
-        out["commitId"] = value["commit_id"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetCommitsError:
     out: BatchGetCommitsError = {}  # type: ignore[typeddict-item]
     if data.get("commitId") is not None:

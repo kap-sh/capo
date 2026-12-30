@@ -22,25 +22,6 @@ class Status(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Status) -> dict:
-    out: dict = {}
-    if "document_id" in value:
-        out["DocumentId"] = value["document_id"]
-    if "document_status" in value:
-        import capo_kendra.types.document_status
-
-        out["DocumentStatus"] = (
-            capo_kendra.types.document_status.serialize_aws_json_1_1(
-                value["document_status"]
-            )
-        )
-    if "failure_code" in value:
-        out["FailureCode"] = value["failure_code"]
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Status:
     out: Status = {}  # type: ignore[typeddict-item]
     if data.get("DocumentId") is not None:

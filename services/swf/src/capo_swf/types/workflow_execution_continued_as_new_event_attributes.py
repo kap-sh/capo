@@ -49,48 +49,6 @@ class WorkflowExecutionContinuedAsNewEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: WorkflowExecutionContinuedAsNewEventAttributes,
-) -> dict:
-    out: dict = {}
-    if "input" in value:
-        out["input"] = value["input"]
-    out["decisionTaskCompletedEventId"] = value.get(
-        "decision_task_completed_event_id", 0
-    )
-    out["newExecutionRunId"] = value["new_execution_run_id"]
-    if "execution_start_to_close_timeout" in value:
-        out["executionStartToCloseTimeout"] = value["execution_start_to_close_timeout"]
-    import capo_swf.types.task_list
-
-    out["taskList"] = capo_swf.types.task_list.serialize_aws_json_1_0(
-        value["task_list"]
-    )
-    if "task_priority" in value:
-        out["taskPriority"] = value["task_priority"]
-    if "task_start_to_close_timeout" in value:
-        out["taskStartToCloseTimeout"] = value["task_start_to_close_timeout"]
-    import capo_swf.types.child_policy
-
-    out["childPolicy"] = capo_swf.types.child_policy.serialize_aws_json_1_0(
-        value["child_policy"]
-    )
-    if "tag_list" in value:
-        import capo_swf.types.tag_list
-
-        out["tagList"] = capo_swf.types.tag_list.serialize_aws_json_1_0(
-            value["tag_list"]
-        )
-    import capo_swf.types.workflow_type
-
-    out["workflowType"] = capo_swf.types.workflow_type.serialize_aws_json_1_0(
-        value["workflow_type"]
-    )
-    if "lambda_role" in value:
-        out["lambdaRole"] = value["lambda_role"]
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> WorkflowExecutionContinuedAsNewEventAttributes:

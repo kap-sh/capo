@@ -21,20 +21,6 @@ class CreateS3DataAccessFromS3BucketResponseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateS3DataAccessFromS3BucketResponseDetails) -> dict:
-    out: dict = {}
-    import capo_dataexchange.types.s3_data_access_asset_source_entry
-
-    out["AssetSource"] = (
-        capo_dataexchange.types.s3_data_access_asset_source_entry.serialize_json(
-            value["asset_source"]
-        )
-    )
-    out["DataSetId"] = value["data_set_id"]
-    out["RevisionId"] = value["revision_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateS3DataAccessFromS3BucketResponseDetails:
     out: CreateS3DataAccessFromS3BucketResponseDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssetSource") is not None:

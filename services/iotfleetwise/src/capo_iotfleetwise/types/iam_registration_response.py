@@ -22,21 +22,6 @@ class IamRegistrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IamRegistrationResponse) -> dict:
-    out: dict = {}
-    out["roleArn"] = value["role_arn"]
-    import capo_iotfleetwise.types.registration_status
-
-    out["registrationStatus"] = (
-        capo_iotfleetwise.types.registration_status.serialize_aws_json_1_0(
-            value["registration_status"]
-        )
-    )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> IamRegistrationResponse:
     out: IamRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:

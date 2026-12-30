@@ -8,11 +8,6 @@ class ExpireSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExpireSessionResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> ExpireSessionResponse:
     out: ExpireSessionResponse = {}  # type: ignore[typeddict-item]
     return out

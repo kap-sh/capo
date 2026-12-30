@@ -11,8 +11,3 @@ class GetServiceRoleForAccountRequest(TypedDict, closed=True):
 def serialize_json(value: GetServiceRoleForAccountRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetServiceRoleForAccountRequest:
-    out: GetServiceRoleForAccountRequest = {}  # type: ignore[typeddict-item]
-    return out

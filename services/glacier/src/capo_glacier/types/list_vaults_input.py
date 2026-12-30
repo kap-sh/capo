@@ -21,16 +21,3 @@ class ListVaultsInput(TypedDict, closed=True):
 def serialize_json(value: ListVaultsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListVaultsInput:
-    out: ListVaultsInput = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("marker") is not None:
-        out["marker"] = data["marker"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    return out

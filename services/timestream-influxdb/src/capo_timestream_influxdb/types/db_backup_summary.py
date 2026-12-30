@@ -51,59 +51,6 @@ class DbBackupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DbBackupSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    if "status" in value:
-        import capo_timestream_influxdb.types.db_backup_status
-
-        out["status"] = (
-            capo_timestream_influxdb.types.db_backup_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "created_at" in value:
-        import capo_timestream_influxdb._protocol.serialize
-
-        out["createdAt"] = capo_timestream_influxdb._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "expires_after" in value:
-        out["expiresAfter"] = value["expires_after"]
-    if "db_resource_id" in value:
-        out["dbResourceId"] = value["db_resource_id"]
-    if "type" in value:
-        import capo_timestream_influxdb.types.db_backup_type
-
-        out["type"] = (
-            capo_timestream_influxdb.types.db_backup_type.serialize_aws_json_1_0(
-                value["type"]
-            )
-        )
-    if "engine_type" in value:
-        import capo_timestream_influxdb.types.engine_type
-
-        out["engineType"] = (
-            capo_timestream_influxdb.types.engine_type.serialize_aws_json_1_0(
-                value["engine_type"]
-            )
-        )
-    if "deployment_type" in value:
-        import capo_timestream_influxdb.types.resource_deployment_type
-
-        out["deploymentType"] = (
-            capo_timestream_influxdb.types.resource_deployment_type.serialize_aws_json_1_0(
-                value["deployment_type"]
-            )
-        )
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DbBackupSummary:
     out: DbBackupSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

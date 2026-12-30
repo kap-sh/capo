@@ -16,27 +16,6 @@ class ScalarReferenceDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ScalarReferenceDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "value" in value:
-        pairs.append(
-            (
-                f"{key_prefix}Value",
-                (
-                    "NaN"
-                    if value["value"] != value["value"]
-                    else "Infinity"
-                    if value["value"] == float("inf")
-                    else "-Infinity"
-                    if value["value"] == float("-inf")
-                    else str(value["value"])
-                ),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> ScalarReferenceDetails:
     out: ScalarReferenceDetails = {}  # type: ignore[typeddict-item]
     child_value = el.find("Value")

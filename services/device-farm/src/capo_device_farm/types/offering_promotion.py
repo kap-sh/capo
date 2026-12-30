@@ -19,15 +19,6 @@ class OfferingPromotion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OfferingPromotion) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OfferingPromotion:
     out: OfferingPromotion = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

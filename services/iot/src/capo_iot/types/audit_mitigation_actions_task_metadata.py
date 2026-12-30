@@ -24,25 +24,6 @@ class AuditMitigationActionsTaskMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditMitigationActionsTaskMetadata) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "start_time" in value:
-        import capo_iot.types.timestamp
-
-        out["startTime"] = capo_iot.types.timestamp.serialize_json(value["start_time"])
-    if "task_status" in value:
-        import capo_iot.types.audit_mitigation_actions_task_status
-
-        out["taskStatus"] = (
-            capo_iot.types.audit_mitigation_actions_task_status.serialize_json(
-                value["task_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AuditMitigationActionsTaskMetadata:
     out: AuditMitigationActionsTaskMetadata = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

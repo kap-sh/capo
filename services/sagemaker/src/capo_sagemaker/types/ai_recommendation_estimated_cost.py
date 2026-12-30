@@ -30,47 +30,6 @@ class AIRecommendationEstimatedCost(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationEstimatedCost) -> dict:
-    out: dict = {}
-    if "hourly_price" in value:
-        out["HourlyPrice"] = (
-            "NaN"
-            if value["hourly_price"] != value["hourly_price"]
-            else "Infinity"
-            if value["hourly_price"] == float("inf")
-            else "-Infinity"
-            if value["hourly_price"] == float("-inf")
-            else value["hourly_price"]
-        )
-    if "cost_per_million_tokens" in value:
-        out["CostPerMillionTokens"] = (
-            "NaN"
-            if value["cost_per_million_tokens"] != value["cost_per_million_tokens"]
-            else "Infinity"
-            if value["cost_per_million_tokens"] == float("inf")
-            else "-Infinity"
-            if value["cost_per_million_tokens"] == float("-inf")
-            else value["cost_per_million_tokens"]
-        )
-    if "currency" in value:
-        import capo_sagemaker.types.ai_recommendation_currency
-
-        out["Currency"] = (
-            capo_sagemaker.types.ai_recommendation_currency.serialize_aws_json_1_1(
-                value["currency"]
-            )
-        )
-    if "price_source" in value:
-        import capo_sagemaker.types.ai_recommendation_price_source
-
-        out["PriceSource"] = (
-            capo_sagemaker.types.ai_recommendation_price_source.serialize_aws_json_1_1(
-                value["price_source"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AIRecommendationEstimatedCost:
     out: AIRecommendationEstimatedCost = {}  # type: ignore[typeddict-item]
     if data.get("HourlyPrice") is not None:

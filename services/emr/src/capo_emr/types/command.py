@@ -19,19 +19,6 @@ class Command(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Command) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "script_path" in value:
-        out["ScriptPath"] = value["script_path"]
-    if "args" in value:
-        import capo_emr.types.string_list
-
-        out["Args"] = capo_emr.types.string_list.serialize_aws_json_1_1(value["args"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Command:
     out: Command = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

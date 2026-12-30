@@ -42,32 +42,3 @@ def serialize_aws_json_1_0(value: HostInfoForCreate) -> dict:
     if "dedicated_host_id" in value:
         out["dedicatedHostId"] = value["dedicated_host_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> HostInfoForCreate:
-    out: HostInfoForCreate = {}  # type: ignore[typeddict-item]
-    if data.get("hostName") is not None:
-        out["host_name"] = data["hostName"]
-    else:
-        out["host_name"] = ""
-    if data.get("keyName") is not None:
-        out["key_name"] = data["keyName"]
-    else:
-        out["key_name"] = ""
-    if data.get("instanceType") is not None:
-        import capo_evs.types.instance_type
-
-        out["instance_type"] = capo_evs.types.instance_type.deserialize_aws_json_1_0(
-            data["instanceType"]
-        )
-    else:
-        import typing
-
-        out["instance_type"] = typing.cast(
-            "capo_evs.types.instance_type.InstanceType", ""
-        )
-    if data.get("placementGroupId") is not None:
-        out["placement_group_id"] = data["placementGroupId"]
-    if data.get("dedicatedHostId") is not None:
-        out["dedicated_host_id"] = data["dedicatedHostId"]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lakeformation.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lakeformation.types.catalog_id_string
     import capo_lakeformation.types.condition
@@ -64,53 +62,6 @@ def serialize_json(value: RevokePermissionsRequest) -> dict:
         out["PermissionsWithGrantOption"] = (
             capo_lakeformation.types.permission_list.serialize_json(
                 value["permissions_with_grant_option"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> RevokePermissionsRequest:
-    out: RevokePermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("Principal") is not None:
-        import capo_lakeformation.types.data_lake_principal
-
-        out["principal"] = (
-            capo_lakeformation.types.data_lake_principal.deserialize_json(
-                data["Principal"]
-            )
-        )
-    else:
-        raise DeserializationError("RevokePermissionsRequest.principal required")
-    if data.get("Resource") is not None:
-        import capo_lakeformation.types.resource
-
-        out["resource"] = capo_lakeformation.types.resource.deserialize_json(
-            data["Resource"]
-        )
-    else:
-        raise DeserializationError("RevokePermissionsRequest.resource required")
-    if data.get("Permissions") is not None:
-        import capo_lakeformation.types.permission_list
-
-        out["permissions"] = capo_lakeformation.types.permission_list.deserialize_json(
-            data["Permissions"]
-        )
-    else:
-        out["permissions"] = []
-    if data.get("Condition") is not None:
-        import capo_lakeformation.types.condition
-
-        out["condition"] = capo_lakeformation.types.condition.deserialize_json(
-            data["Condition"]
-        )
-    if data.get("PermissionsWithGrantOption") is not None:
-        import capo_lakeformation.types.permission_list
-
-        out["permissions_with_grant_option"] = (
-            capo_lakeformation.types.permission_list.deserialize_json(
-                data["PermissionsWithGrantOption"]
             )
         )
     return out

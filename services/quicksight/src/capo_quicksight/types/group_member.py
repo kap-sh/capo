@@ -17,15 +17,6 @@ class GroupMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupMember) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "member_name" in value:
-        out["MemberName"] = value["member_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> GroupMember:
     out: GroupMember = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

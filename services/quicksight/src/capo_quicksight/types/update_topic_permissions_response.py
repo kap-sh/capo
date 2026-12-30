@@ -28,25 +28,6 @@ class UpdateTopicPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTopicPermissionsResponse) -> dict:
-    out: dict = {}
-    if "topic_id" in value:
-        out["TopicId"] = value["topic_id"]
-    if "topic_arn" in value:
-        out["TopicArn"] = value["topic_arn"]
-    if "permissions" in value:
-        import capo_quicksight.types.resource_permission_list
-
-        out["Permissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
-                value["permissions"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateTopicPermissionsResponse:
     out: UpdateTopicPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TopicId") is not None:

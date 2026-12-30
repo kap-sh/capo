@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteAnomalyMonitorRequest) -> dict:
     out: dict = {}
     out["MonitorArn"] = value["monitor_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAnomalyMonitorRequest:
-    out: DeleteAnomalyMonitorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MonitorArn") is not None:
-        out["monitor_arn"] = data["MonitorArn"]
-    else:
-        out["monitor_arn"] = ""
-    return out

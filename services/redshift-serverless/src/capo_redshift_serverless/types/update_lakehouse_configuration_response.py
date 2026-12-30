@@ -22,19 +22,6 @@ class UpdateLakehouseConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLakehouseConfigurationResponse) -> dict:
-    out: dict = {}
-    if "namespace_name" in value:
-        out["namespaceName"] = value["namespace_name"]
-    if "lakehouse_idc_application_arn" in value:
-        out["lakehouseIdcApplicationArn"] = value["lakehouse_idc_application_arn"]
-    if "lakehouse_registration_status" in value:
-        out["lakehouseRegistrationStatus"] = value["lakehouse_registration_status"]
-    if "catalog_arn" in value:
-        out["catalogArn"] = value["catalog_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateLakehouseConfigurationResponse:
     out: UpdateLakehouseConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("namespaceName") is not None:

@@ -17,23 +17,6 @@ class RescoreResultItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RescoreResultItem) -> dict:
-    out: dict = {}
-    if "document_id" in value:
-        out["DocumentId"] = value["document_id"]
-    if "score" in value:
-        out["Score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RescoreResultItem:
     out: RescoreResultItem = {}  # type: ignore[typeddict-item]
     if data.get("DocumentId") is not None:
@@ -44,15 +27,6 @@ def deserialize_aws_json_1_0(data: dict) -> RescoreResultItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RescoreResultItem) -> dict:
-    out: dict = {}
-    if "document_id" in value:
-        out["DocumentId"] = value["document_id"]
-    if "score" in value:
-        out["Score"] = value["score"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RescoreResultItem:
     out: RescoreResultItem = {}  # type: ignore[typeddict-item]
     if data.get("DocumentId") is not None:

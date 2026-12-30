@@ -17,20 +17,6 @@ class ListPropertiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPropertiesResponse) -> dict:
-    out: dict = {}
-    import capo_iottwinmaker.types.property_summaries
-
-    out["propertySummaries"] = (
-        capo_iottwinmaker.types.property_summaries.serialize_json(
-            value["property_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPropertiesResponse:
     out: ListPropertiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("propertySummaries") is not None:

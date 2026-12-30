@@ -30,35 +30,6 @@ class AssociateNetworkScopePrincipalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateNetworkScopePrincipalResponse) -> dict:
-    out: dict = {}
-    out["NetworkScopeId"] = value["network_scope_id"]
-    out["Principal"] = value["principal"]
-    import capo_networkmanager.types.network_scope_region_list
-
-    out["PrincipalRegions"] = (
-        capo_networkmanager.types.network_scope_region_list.serialize_json(
-            value["principal_regions"]
-        )
-    )
-    import capo_networkmanager.types.network_scope_principal_state
-
-    out["State"] = (
-        capo_networkmanager.types.network_scope_principal_state.serialize_json(
-            value["state"]
-        )
-    )
-    if "state_reason" in value:
-        import capo_networkmanager.types.network_scope_principal_state_reason
-
-        out["StateReason"] = (
-            capo_networkmanager.types.network_scope_principal_state_reason.serialize_json(
-                value["state_reason"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateNetworkScopePrincipalResponse:
     out: AssociateNetworkScopePrincipalResponse = {}  # type: ignore[typeddict-item]
     if data.get("NetworkScopeId") is not None:

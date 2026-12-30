@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 import zapros
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch_logs._protocol.eventstream import HeaderValue, Message
+from capo_cloudwatch_logs._protocol.eventstream import Message
 from capo_cloudwatch_logs.errors import ServiceError
 
 if TYPE_CHECKING:
@@ -18,13 +18,6 @@ class InternalStreamingException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InternalStreamingException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InternalStreamingException_:
     out: InternalStreamingException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -59,17 +52,6 @@ class InternalStreamingException(ServiceError):
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InternalStreamingException":
         return cls(deserialize_aws_json_1_1(data), message, response=response)
-
-
-def serialize_event_aws_json_1_1(value: InternalStreamingException_) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "InternalStreamingException",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_aws_json_1_1(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_aws_json_1_1(message: Message) -> InternalStreamingException_:

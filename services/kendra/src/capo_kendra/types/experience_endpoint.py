@@ -17,19 +17,6 @@ class ExperienceEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExperienceEndpoint) -> dict:
-    out: dict = {}
-    if "endpoint_type" in value:
-        import capo_kendra.types.endpoint_type
-
-        out["EndpointType"] = capo_kendra.types.endpoint_type.serialize_aws_json_1_1(
-            value["endpoint_type"]
-        )
-    if "endpoint" in value:
-        out["Endpoint"] = value["endpoint"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExperienceEndpoint:
     out: ExperienceEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("EndpointType") is not None:

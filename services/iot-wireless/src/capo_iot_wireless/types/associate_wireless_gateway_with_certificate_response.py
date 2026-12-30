@@ -16,13 +16,6 @@ class AssociateWirelessGatewayWithCertificateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateWirelessGatewayWithCertificateResponse) -> dict:
-    out: dict = {}
-    if "iot_certificate_id" in value:
-        out["IotCertificateId"] = value["iot_certificate_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateWirelessGatewayWithCertificateResponse:
     out: AssociateWirelessGatewayWithCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("IotCertificateId") is not None:

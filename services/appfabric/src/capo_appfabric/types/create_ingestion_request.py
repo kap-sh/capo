@@ -45,38 +45,3 @@ def serialize_json(value: CreateIngestionRequest) -> dict:
 
         out["tags"] = capo_appfabric.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateIngestionRequest:
-    out: CreateIngestionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appBundleIdentifier") is not None:
-        out["app_bundle_identifier"] = data["appBundleIdentifier"]
-    else:
-        out["app_bundle_identifier"] = ""
-    if data.get("app") is not None:
-        out["app"] = data["app"]
-    else:
-        out["app"] = ""
-    if data.get("tenantId") is not None:
-        out["tenant_id"] = data["tenantId"]
-    else:
-        out["tenant_id"] = ""
-    if data.get("ingestionType") is not None:
-        import capo_appfabric.types.ingestion_type
-
-        out["ingestion_type"] = capo_appfabric.types.ingestion_type.deserialize_json(
-            data["ingestionType"]
-        )
-    else:
-        import typing
-
-        out["ingestion_type"] = typing.cast(
-            "capo_appfabric.types.ingestion_type.IngestionType", ""
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_appfabric.types.tag_list
-
-        out["tags"] = capo_appfabric.types.tag_list.deserialize_json(data["tags"])
-    return out

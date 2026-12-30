@@ -27,17 +27,6 @@ class ParticipantReplica(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantReplica) -> dict:
-    out: dict = {}
-    out["sourceStageArn"] = value["source_stage_arn"]
-    out["participantId"] = value["participant_id"]
-    out["sourceSessionId"] = value["source_session_id"]
-    out["destinationStageArn"] = value["destination_stage_arn"]
-    out["destinationSessionId"] = value["destination_session_id"]
-    out["replicationState"] = value["replication_state"]
-    return out
-
-
 def deserialize_json(data: dict) -> ParticipantReplica:
     out: ParticipantReplica = {}  # type: ignore[typeddict-item]
     if data.get("sourceStageArn") is not None:

@@ -23,28 +23,6 @@ class TestParsingResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TestParsingResponse) -> dict:
-    out: dict = {}
-    out["parsedFileContent"] = value["parsed_file_content"]
-    if "parsed_split_file_contents" in value:
-        import capo_b2bi.types.parsed_split_file_contents_list
-
-        out["parsedSplitFileContents"] = (
-            capo_b2bi.types.parsed_split_file_contents_list.serialize_aws_json_1_0(
-                value["parsed_split_file_contents"]
-            )
-        )
-    if "validation_messages" in value:
-        import capo_b2bi.types.validation_messages
-
-        out["validationMessages"] = (
-            capo_b2bi.types.validation_messages.serialize_aws_json_1_0(
-                value["validation_messages"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TestParsingResponse:
     out: TestParsingResponse = {}  # type: ignore[typeddict-item]
     if data.get("parsedFileContent") is not None:

@@ -31,35 +31,6 @@ class RouteTransitIntermediateStop(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTransitIntermediateStop) -> dict:
-    out: dict = {}
-    if "attributes" in value:
-        import capo_geo_routes.types.route_transit_intermediate_stop_attribute_list
-
-        out["Attributes"] = (
-            capo_geo_routes.types.route_transit_intermediate_stop_attribute_list.serialize_json(
-                value["attributes"]
-            )
-        )
-    import capo_geo_routes.types.route_transit_departure
-
-    out["Departure"] = capo_geo_routes.types.route_transit_departure.serialize_json(
-        value["departure"]
-    )
-    out["Duration"] = value["duration"]
-    if "geometry_offset" in value:
-        out["GeometryOffset"] = value["geometry_offset"]
-    if "transport" in value:
-        import capo_geo_routes.types.route_transit_transport_mode_details
-
-        out["Transport"] = (
-            capo_geo_routes.types.route_transit_transport_mode_details.serialize_json(
-                value["transport"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTransitIntermediateStop:
     out: RouteTransitIntermediateStop = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:

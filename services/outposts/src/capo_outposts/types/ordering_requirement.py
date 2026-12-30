@@ -24,27 +24,6 @@ class OrderingRequirement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrderingRequirement) -> dict:
-    out: dict = {}
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "ordering_requirement_type" in value:
-        import capo_outposts.types.ordering_requirement_type
-
-        out["OrderingRequirementType"] = (
-            capo_outposts.types.ordering_requirement_type.serialize_json(
-                value["ordering_requirement_type"]
-            )
-        )
-    if "status" in value:
-        import capo_outposts.types.ordering_requirement_status
-
-        out["Status"] = capo_outposts.types.ordering_requirement_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OrderingRequirement:
     out: OrderingRequirement = {}  # type: ignore[typeddict-item]
     if data.get("StatusMessage") is not None:

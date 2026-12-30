@@ -22,21 +22,6 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resource) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "detail_url" in value:
-        out["detailUrl"] = value["detail_url"]
-    if "tags" in value:
-        import capo_notifications.types.tags
-
-        out["tags"] = capo_notifications.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

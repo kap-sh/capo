@@ -22,16 +22,3 @@ def serialize_cbor(value: DeleteOmniDashboardInput) -> dict:
     out["spaceId"] = value["space_id"]
     out["dashboardId"] = value["dashboard_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> DeleteOmniDashboardInput:
-    out: DeleteOmniDashboardInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("dashboardId") is not None:
-        out["dashboard_id"] = data["dashboardId"]
-    else:
-        out["dashboard_id"] = ""
-    return out

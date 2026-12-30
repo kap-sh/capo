@@ -24,12 +24,3 @@ def serialize_json(value: Principal) -> dict:
     if "arn" in value:
         out["arn"] = value["arn"]
     return out
-
-
-def deserialize_json(data: dict) -> Principal:
-    out: Principal = {}  # type: ignore[typeddict-item]
-    if data.get("service") is not None:
-        out["service"] = data["service"]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    return out

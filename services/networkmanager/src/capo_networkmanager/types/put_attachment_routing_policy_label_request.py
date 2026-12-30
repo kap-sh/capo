@@ -33,22 +33,3 @@ def serialize_json(value: PutAttachmentRoutingPolicyLabelRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> PutAttachmentRoutingPolicyLabelRequest:
-    out: PutAttachmentRoutingPolicyLabelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CoreNetworkId") is not None:
-        out["core_network_id"] = data["CoreNetworkId"]
-    else:
-        out["core_network_id"] = ""
-    if data.get("AttachmentId") is not None:
-        out["attachment_id"] = data["AttachmentId"]
-    else:
-        out["attachment_id"] = ""
-    if data.get("RoutingPolicyLabel") is not None:
-        out["routing_policy_label"] = data["RoutingPolicyLabel"]
-    else:
-        out["routing_policy_label"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

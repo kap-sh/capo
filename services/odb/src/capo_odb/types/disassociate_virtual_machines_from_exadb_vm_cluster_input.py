@@ -28,22 +28,3 @@ def serialize_aws_json_1_0(
         value["db_node_ids"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> DisassociateVirtualMachinesFromExadbVmClusterInput:
-    out: DisassociateVirtualMachinesFromExadbVmClusterInput = {}  # type: ignore[typeddict-item]
-    if data.get("exadbVmClusterId") is not None:
-        out["exadb_vm_cluster_id"] = data["exadbVmClusterId"]
-    else:
-        out["exadb_vm_cluster_id"] = ""
-    if data.get("dbNodeIds") is not None:
-        import capo_odb.types.resource_id_list
-
-        out["db_node_ids"] = capo_odb.types.resource_id_list.deserialize_aws_json_1_0(
-            data["dbNodeIds"]
-        )
-    else:
-        out["db_node_ids"] = []
-    return out

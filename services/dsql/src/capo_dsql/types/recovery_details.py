@@ -22,26 +22,6 @@ class RecoveryDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryDetails) -> dict:
-    out: dict = {}
-    if "earliest_recoverable_time" in value:
-        import capo_dsql.types._prelude.timestamp
-
-        out["earliestRecoverableTime"] = (
-            capo_dsql.types._prelude.timestamp.serialize_json(
-                value["earliest_recoverable_time"]
-            )
-        )
-    out["recoveryPeriodInDays"] = value["recovery_period_in_days"]
-    if "recoverable_until" in value:
-        import capo_dsql.types._prelude.timestamp
-
-        out["recoverableUntil"] = capo_dsql.types._prelude.timestamp.serialize_json(
-            value["recoverable_until"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecoveryDetails:
     out: RecoveryDetails = {}  # type: ignore[typeddict-item]
     if data.get("earliestRecoverableTime") is not None:

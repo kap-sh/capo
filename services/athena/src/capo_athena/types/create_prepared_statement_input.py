@@ -30,22 +30,3 @@ def serialize_json(value: CreatePreparedStatementInput) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> CreatePreparedStatementInput:
-    out: CreatePreparedStatementInput = {}  # type: ignore[typeddict-item]
-    if data.get("StatementName") is not None:
-        out["statement_name"] = data["StatementName"]
-    else:
-        out["statement_name"] = ""
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
-    if data.get("QueryStatement") is not None:
-        out["query_statement"] = data["QueryStatement"]
-    else:
-        out["query_statement"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

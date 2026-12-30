@@ -19,16 +19,3 @@ class GetInAppMessagesRequest(TypedDict, closed=True):
 def serialize_json(value: GetInAppMessagesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetInAppMessagesRequest:
-    out: GetInAppMessagesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("EndpointId") is not None:
-        out["endpoint_id"] = data["EndpointId"]
-    else:
-        out["endpoint_id"] = ""
-    return out

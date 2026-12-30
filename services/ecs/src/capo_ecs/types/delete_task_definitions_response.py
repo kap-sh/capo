@@ -19,25 +19,6 @@ class DeleteTaskDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTaskDefinitionsResponse) -> dict:
-    out: dict = {}
-    if "task_definitions" in value:
-        import capo_ecs.types.task_definition_list
-
-        out["taskDefinitions"] = (
-            capo_ecs.types.task_definition_list.serialize_aws_json_1_1(
-                value["task_definitions"]
-            )
-        )
-    if "failures" in value:
-        import capo_ecs.types.failures
-
-        out["failures"] = capo_ecs.types.failures.serialize_aws_json_1_1(
-            value["failures"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteTaskDefinitionsResponse:
     out: DeleteTaskDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskDefinitions") is not None:

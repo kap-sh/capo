@@ -20,16 +20,3 @@ class DeleteComponentTypeRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteComponentTypeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteComponentTypeRequest:
-    out: DeleteComponentTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("componentTypeId") is not None:
-        out["component_type_id"] = data["componentTypeId"]
-    else:
-        out["component_type_id"] = ""
-    return out

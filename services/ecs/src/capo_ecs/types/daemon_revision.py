@@ -40,47 +40,6 @@ class DaemonRevision(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonRevision) -> dict:
-    out: dict = {}
-    if "daemon_revision_arn" in value:
-        out["daemonRevisionArn"] = value["daemon_revision_arn"]
-    if "cluster_arn" in value:
-        out["clusterArn"] = value["cluster_arn"]
-    if "daemon_arn" in value:
-        out["daemonArn"] = value["daemon_arn"]
-    if "daemon_task_definition_arn" in value:
-        out["daemonTaskDefinitionArn"] = value["daemon_task_definition_arn"]
-    if "created_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["createdAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "container_images" in value:
-        import capo_ecs.types.daemon_container_images
-
-        out["containerImages"] = (
-            capo_ecs.types.daemon_container_images.serialize_aws_json_1_1(
-                value["container_images"]
-            )
-        )
-    if "propagate_tags" in value:
-        import capo_ecs.types.daemon_propagate_tags
-
-        out["propagateTags"] = (
-            capo_ecs.types.daemon_propagate_tags.serialize_aws_json_1_1(
-                value["propagate_tags"]
-            )
-        )
-    if "enable_ecs_managed_tags" in value:
-        out["enableECSManagedTags"] = value["enable_ecs_managed_tags"]
-    if "enable_execute_command" in value:
-        out["enableExecuteCommand"] = value["enable_execute_command"]
-    if "critical" in value:
-        out["critical"] = value["critical"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DaemonRevision:
     out: DaemonRevision = {}  # type: ignore[typeddict-item]
     if data.get("daemonRevisionArn") is not None:

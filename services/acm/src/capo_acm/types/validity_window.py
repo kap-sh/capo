@@ -16,21 +16,6 @@ class ValidityWindow(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ValidityWindow) -> dict:
-    out: dict = {}
-    import capo_acm.types._prelude.timestamp
-
-    out["NotBefore"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-        value["not_before"]
-    )
-    import capo_acm.types._prelude.timestamp
-
-    out["NotAfter"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-        value["not_after"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ValidityWindow:
     out: ValidityWindow = {}  # type: ignore[typeddict-item]
     if data.get("NotBefore") is not None:

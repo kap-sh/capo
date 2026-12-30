@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_waf_regional.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_waf_regional.types.logging_configuration
 
@@ -27,21 +25,4 @@ def serialize_aws_json_1_1(value: PutLoggingConfigurationRequest) -> dict:
             value["logging_configuration"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutLoggingConfigurationRequest:
-    out: PutLoggingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LoggingConfiguration") is not None:
-        import capo_waf_regional.types.logging_configuration
-
-        out["logging_configuration"] = (
-            capo_waf_regional.types.logging_configuration.deserialize_aws_json_1_1(
-                data["LoggingConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutLoggingConfigurationRequest.logging_configuration required"
-        )
     return out

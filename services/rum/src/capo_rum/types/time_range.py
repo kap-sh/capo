@@ -21,16 +21,3 @@ def serialize_json(value: TimeRange) -> dict:
     out["After"] = value.get("after", 0)
     out["Before"] = value.get("before", 0)
     return out
-
-
-def deserialize_json(data: dict) -> TimeRange:
-    out: TimeRange = {}  # type: ignore[typeddict-item]
-    if data.get("After") is not None:
-        out["after"] = data["After"]
-    else:
-        out["after"] = 0
-    if data.get("Before") is not None:
-        out["before"] = data["Before"]
-    else:
-        out["before"] = 0
-    return out

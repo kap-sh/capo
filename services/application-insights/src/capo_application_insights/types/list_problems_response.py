@@ -29,25 +29,6 @@ class ListProblemsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListProblemsResponse) -> dict:
-    out: dict = {}
-    if "problem_list" in value:
-        import capo_application_insights.types.problem_list
-
-        out["ProblemList"] = (
-            capo_application_insights.types.problem_list.serialize_aws_json_1_1(
-                value["problem_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "resource_group_name" in value:
-        out["ResourceGroupName"] = value["resource_group_name"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListProblemsResponse:
     out: ListProblemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProblemList") is not None:
@@ -68,25 +49,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListProblemsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListProblemsResponse) -> dict:
-    out: dict = {}
-    if "problem_list" in value:
-        import capo_application_insights.types.problem_list
-
-        out["ProblemList"] = (
-            capo_application_insights.types.problem_list.serialize_cbor(
-                value["problem_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "resource_group_name" in value:
-        out["ResourceGroupName"] = value["resource_group_name"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListProblemsResponse:
     out: ListProblemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProblemList") is not None:

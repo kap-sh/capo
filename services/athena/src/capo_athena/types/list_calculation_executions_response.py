@@ -19,19 +19,6 @@ class ListCalculationExecutionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCalculationExecutionsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "calculations" in value:
-        import capo_athena.types.calculations_list
-
-        out["Calculations"] = capo_athena.types.calculations_list.serialize_json(
-            value["calculations"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListCalculationExecutionsResponse:
     out: ListCalculationExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

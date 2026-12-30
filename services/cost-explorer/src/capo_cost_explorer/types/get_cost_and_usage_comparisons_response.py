@@ -26,29 +26,6 @@ class GetCostAndUsageComparisonsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCostAndUsageComparisonsResponse) -> dict:
-    out: dict = {}
-    if "cost_and_usage_comparisons" in value:
-        import capo_cost_explorer.types.cost_and_usage_comparisons
-
-        out["CostAndUsageComparisons"] = (
-            capo_cost_explorer.types.cost_and_usage_comparisons.serialize_aws_json_1_1(
-                value["cost_and_usage_comparisons"]
-            )
-        )
-    if "total_cost_and_usage" in value:
-        import capo_cost_explorer.types.comparison_metrics
-
-        out["TotalCostAndUsage"] = (
-            capo_cost_explorer.types.comparison_metrics.serialize_aws_json_1_1(
-                value["total_cost_and_usage"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCostAndUsageComparisonsResponse:
     out: GetCostAndUsageComparisonsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CostAndUsageComparisons") is not None:

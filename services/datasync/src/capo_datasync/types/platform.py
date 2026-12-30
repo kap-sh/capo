@@ -14,13 +14,6 @@ class Platform(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Platform) -> dict:
-    out: dict = {}
-    if "version" in value:
-        out["Version"] = value["version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Platform:
     out: Platform = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> Platform:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Platform) -> dict:
-    out: dict = {}
-    if "version" in value:
-        out["Version"] = value["version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Platform:
     out: Platform = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:

@@ -30,27 +30,3 @@ def serialize_json(value: DukptAttributes) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> DukptAttributes:
-    out: DukptAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("KeySerialNumber") is not None:
-        out["key_serial_number"] = data["KeySerialNumber"]
-    else:
-        out["key_serial_number"] = ""
-    if data.get("DukptDerivationType") is not None:
-        import capo_payment_cryptography_data.types.dukpt_derivation_type
-
-        out["dukpt_derivation_type"] = (
-            capo_payment_cryptography_data.types.dukpt_derivation_type.deserialize_json(
-                data["DukptDerivationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["dukpt_derivation_type"] = typing.cast(
-            "capo_payment_cryptography_data.types.dukpt_derivation_type.DukptDerivationType",
-            "",
-        )
-    return out

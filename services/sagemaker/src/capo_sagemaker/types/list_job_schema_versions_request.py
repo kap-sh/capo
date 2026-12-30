@@ -33,20 +33,3 @@ def serialize_aws_json_1_1(value: ListJobSchemaVersionsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListJobSchemaVersionsRequest:
-    out: ListJobSchemaVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobCategory") is not None:
-        import capo_sagemaker.types.job_category
-
-        out["job_category"] = (
-            capo_sagemaker.types.job_category.deserialize_aws_json_1_1(
-                data["JobCategory"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

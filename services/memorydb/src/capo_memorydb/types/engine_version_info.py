@@ -20,19 +20,6 @@ class EngineVersionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EngineVersionInfo) -> dict:
-    out: dict = {}
-    if "engine" in value:
-        out["Engine"] = value["engine"]
-    if "engine_version" in value:
-        out["EngineVersion"] = value["engine_version"]
-    if "engine_patch_version" in value:
-        out["EnginePatchVersion"] = value["engine_patch_version"]
-    if "parameter_group_family" in value:
-        out["ParameterGroupFamily"] = value["parameter_group_family"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EngineVersionInfo:
     out: EngineVersionInfo = {}  # type: ignore[typeddict-item]
     if data.get("Engine") is not None:
@@ -47,19 +34,6 @@ def deserialize_aws_json_1_1(data: dict) -> EngineVersionInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EngineVersionInfo) -> dict:
-    out: dict = {}
-    if "engine" in value:
-        out["Engine"] = value["engine"]
-    if "engine_version" in value:
-        out["EngineVersion"] = value["engine_version"]
-    if "engine_patch_version" in value:
-        out["EnginePatchVersion"] = value["engine_patch_version"]
-    if "parameter_group_family" in value:
-        out["ParameterGroupFamily"] = value["parameter_group_family"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> EngineVersionInfo:
     out: EngineVersionInfo = {}  # type: ignore[typeddict-item]
     if data.get("Engine") is not None:

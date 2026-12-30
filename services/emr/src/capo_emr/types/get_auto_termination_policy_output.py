@@ -16,19 +16,6 @@ class GetAutoTerminationPolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAutoTerminationPolicyOutput) -> dict:
-    out: dict = {}
-    if "auto_termination_policy" in value:
-        import capo_emr.types.auto_termination_policy
-
-        out["AutoTerminationPolicy"] = (
-            capo_emr.types.auto_termination_policy.serialize_aws_json_1_1(
-                value["auto_termination_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAutoTerminationPolicyOutput:
     out: GetAutoTerminationPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("AutoTerminationPolicy") is not None:

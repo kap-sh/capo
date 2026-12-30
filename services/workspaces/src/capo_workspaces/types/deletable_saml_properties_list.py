@@ -22,19 +22,6 @@ def serialize_aws_json_1_1(value: DeletableSamlPropertiesList) -> list:
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DeletableSamlPropertiesList:
-    import capo_workspaces.types.deletable_saml_property
-
-    out: DeletableSamlPropertiesList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_workspaces.types.deletable_saml_property.deserialize_aws_json_1_1(item)
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeletableSamlPropertiesList) -> list:
     import capo_workspaces.types.deletable_saml_property
@@ -42,15 +29,4 @@ def serialize_cbor(value: DeletableSamlPropertiesList) -> list:
     out: list = []
     for item in value:
         out.append(capo_workspaces.types.deletable_saml_property.serialize_cbor(item))
-    return out
-
-
-def deserialize_cbor(data: list) -> DeletableSamlPropertiesList:
-    import capo_workspaces.types.deletable_saml_property
-
-    out: DeletableSamlPropertiesList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_workspaces.types.deletable_saml_property.deserialize_cbor(item))
     return out

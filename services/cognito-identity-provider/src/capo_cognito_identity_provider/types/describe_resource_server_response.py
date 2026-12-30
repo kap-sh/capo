@@ -18,18 +18,6 @@ class DescribeResourceServerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeResourceServerResponse) -> dict:
-    out: dict = {}
-    import capo_cognito_identity_provider.types.resource_server_type
-
-    out["ResourceServer"] = (
-        capo_cognito_identity_provider.types.resource_server_type.serialize_aws_json_1_1(
-            value["resource_server"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeResourceServerResponse:
     out: DescribeResourceServerResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceServer") is not None:

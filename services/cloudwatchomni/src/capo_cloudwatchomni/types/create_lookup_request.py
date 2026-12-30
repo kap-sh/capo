@@ -54,29 +54,6 @@ def serialize_cbor(value: CreateLookupRequest) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> CreateLookupRequest:
-    out: CreateLookupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("body") is not None:
-        out["body"] = data["body"]
-    if data.get("queryId") is not None:
-        out["query_id"] = data["queryId"]
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("tags") is not None:
-        import capo_cloudwatchomni.types.tag_map
-
-        out["tags"] = capo_cloudwatchomni.types.tag_map.deserialize_cbor(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateLookupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:

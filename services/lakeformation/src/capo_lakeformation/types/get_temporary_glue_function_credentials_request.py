@@ -29,18 +29,3 @@ def serialize_json(value: GetTemporaryGlueFunctionCredentialsRequest) -> dict:
             value["audit_context"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> GetTemporaryGlueFunctionCredentialsRequest:
-    out: GetTemporaryGlueFunctionCredentialsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserDefinedFunctionArn") is not None:
-        out["user_defined_function_arn"] = data["UserDefinedFunctionArn"]
-    else:
-        out["user_defined_function_arn"] = ""
-    if data.get("AuditContext") is not None:
-        import capo_lakeformation.types.audit_context
-
-        out["audit_context"] = capo_lakeformation.types.audit_context.deserialize_json(
-            data["AuditContext"]
-        )
-    return out

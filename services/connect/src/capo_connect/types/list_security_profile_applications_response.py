@@ -23,27 +23,6 @@ class ListSecurityProfileApplicationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSecurityProfileApplicationsResponse) -> dict:
-    out: dict = {}
-    if "applications" in value:
-        import capo_connect.types.applications
-
-        out["Applications"] = capo_connect.types.applications.serialize_json(
-            value["applications"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSecurityProfileApplicationsResponse:
     out: ListSecurityProfileApplicationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Applications") is not None:

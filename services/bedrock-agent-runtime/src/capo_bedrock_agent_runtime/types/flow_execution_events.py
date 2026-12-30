@@ -11,17 +11,6 @@ FlowExecutionEvents: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowExecutionEvents) -> list:
-    import capo_bedrock_agent_runtime.types.flow_execution_event
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_agent_runtime.types.flow_execution_event.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> FlowExecutionEvents:
     import capo_bedrock_agent_runtime.types.flow_execution_event
 

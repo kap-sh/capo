@@ -17,18 +17,6 @@ class EntityTypeInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityTypeInfo) -> dict:
-    out: dict = {}
-    import capo_bedrock_data_automation.types.entity_type
-
-    out["entityType"] = capo_bedrock_data_automation.types.entity_type.serialize_json(
-        value["entity_type"]
-    )
-    if "entity_metadata" in value:
-        out["entityMetadata"] = value["entity_metadata"]
-    return out
-
-
 def deserialize_json(data: dict) -> EntityTypeInfo:
     out: EntityTypeInfo = {}  # type: ignore[typeddict-item]
     if data.get("entityType") is not None:

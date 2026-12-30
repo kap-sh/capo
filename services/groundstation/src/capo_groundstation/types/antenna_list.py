@@ -11,15 +11,6 @@ AntennaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AntennaList) -> list:
-    import capo_groundstation.types.antenna_list_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_groundstation.types.antenna_list_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AntennaList:
     import capo_groundstation.types.antenna_list_item
 

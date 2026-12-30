@@ -26,12 +26,3 @@ def serialize_aws_json_1_1(value: RegistryId) -> dict:
     if "registry_arn" in value:
         out["RegistryArn"] = value["registry_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RegistryId:
-    out: RegistryId = {}  # type: ignore[typeddict-item]
-    if data.get("RegistryName") is not None:
-        out["registry_name"] = data["RegistryName"]
-    if data.get("RegistryArn") is not None:
-        out["registry_arn"] = data["RegistryArn"]
-    return out

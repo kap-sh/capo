@@ -21,24 +21,6 @@ class DescribeTrafficMirrorSessionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeTrafficMirrorSessionsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "traffic_mirror_sessions" in value:
-        import capo_ec2.types.traffic_mirror_session_set
-
-        capo_ec2.types.traffic_mirror_session_set.serialize_ec2_query(
-            value["traffic_mirror_sessions"],
-            pairs,
-            f"{key_prefix}TrafficMirrorSessionSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeTrafficMirrorSessionsResult:
     out: DescribeTrafficMirrorSessionsResult = {}  # type: ignore[typeddict-item]
     child_traffic_mirror_sessions = el.find("trafficMirrorSessionSet")

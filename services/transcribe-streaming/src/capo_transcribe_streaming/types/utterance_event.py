@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_transcribe_streaming._protocol.eventstream import HeaderValue, Message
+from capo_transcribe_streaming._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_transcribe_streaming.types.boolean
@@ -60,74 +60,6 @@ class UtteranceEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UtteranceEvent) -> dict:
-    out: dict = {}
-    if "utterance_id" in value:
-        out["UtteranceId"] = value["utterance_id"]
-    out["IsPartial"] = value.get("is_partial", False)
-    if "participant_role" in value:
-        import capo_transcribe_streaming.types.participant_role
-
-        out["ParticipantRole"] = (
-            capo_transcribe_streaming.types.participant_role.serialize_json(
-                value["participant_role"]
-            )
-        )
-    if "begin_offset_millis" in value:
-        out["BeginOffsetMillis"] = value["begin_offset_millis"]
-    if "end_offset_millis" in value:
-        out["EndOffsetMillis"] = value["end_offset_millis"]
-    if "transcript" in value:
-        out["Transcript"] = value["transcript"]
-    if "items" in value:
-        import capo_transcribe_streaming.types.call_analytics_item_list
-
-        out["Items"] = (
-            capo_transcribe_streaming.types.call_analytics_item_list.serialize_json(
-                value["items"]
-            )
-        )
-    if "entities" in value:
-        import capo_transcribe_streaming.types.call_analytics_entity_list
-
-        out["Entities"] = (
-            capo_transcribe_streaming.types.call_analytics_entity_list.serialize_json(
-                value["entities"]
-            )
-        )
-    if "sentiment" in value:
-        import capo_transcribe_streaming.types.sentiment
-
-        out["Sentiment"] = capo_transcribe_streaming.types.sentiment.serialize_json(
-            value["sentiment"]
-        )
-    if "issues_detected" in value:
-        import capo_transcribe_streaming.types.issues_detected
-
-        out["IssuesDetected"] = (
-            capo_transcribe_streaming.types.issues_detected.serialize_json(
-                value["issues_detected"]
-            )
-        )
-    if "language_code" in value:
-        import capo_transcribe_streaming.types.call_analytics_language_code
-
-        out["LanguageCode"] = (
-            capo_transcribe_streaming.types.call_analytics_language_code.serialize_json(
-                value["language_code"]
-            )
-        )
-    if "language_identification" in value:
-        import capo_transcribe_streaming.types.call_analytics_language_identification
-
-        out["LanguageIdentification"] = (
-            capo_transcribe_streaming.types.call_analytics_language_identification.serialize_json(
-                value["language_identification"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UtteranceEvent:
     out: UtteranceEvent = {}  # type: ignore[typeddict-item]
     if data.get("UtteranceId") is not None:
@@ -197,17 +129,6 @@ def deserialize_json(data: dict) -> UtteranceEvent:
             )
         )
     return out
-
-
-def serialize_event_json(value: UtteranceEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "UtteranceEvent",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> UtteranceEvent:

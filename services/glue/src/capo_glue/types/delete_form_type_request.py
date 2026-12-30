@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteFormTypeRequest) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteFormTypeRequest:
-    out: DeleteFormTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    return out

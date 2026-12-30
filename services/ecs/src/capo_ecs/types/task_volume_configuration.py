@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: TaskVolumeConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TaskVolumeConfiguration:
-    out: TaskVolumeConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("managedEBSVolume") is not None:
-        import capo_ecs.types.task_managed_ebs_volume_configuration
-
-        out["managed_ebs_volume"] = (
-            capo_ecs.types.task_managed_ebs_volume_configuration.deserialize_aws_json_1_1(
-                data["managedEBSVolume"]
-            )
-        )
-    return out

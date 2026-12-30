@@ -43,51 +43,6 @@ class SourceApiAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceApiAssociation) -> dict:
-    out: dict = {}
-    if "association_id" in value:
-        out["associationId"] = value["association_id"]
-    if "association_arn" in value:
-        out["associationArn"] = value["association_arn"]
-    if "source_api_id" in value:
-        out["sourceApiId"] = value["source_api_id"]
-    if "source_api_arn" in value:
-        out["sourceApiArn"] = value["source_api_arn"]
-    if "merged_api_arn" in value:
-        out["mergedApiArn"] = value["merged_api_arn"]
-    if "merged_api_id" in value:
-        out["mergedApiId"] = value["merged_api_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "source_api_association_config" in value:
-        import capo_appsync.types.source_api_association_config
-
-        out["sourceApiAssociationConfig"] = (
-            capo_appsync.types.source_api_association_config.serialize_json(
-                value["source_api_association_config"]
-            )
-        )
-    if "source_api_association_status" in value:
-        import capo_appsync.types.source_api_association_status
-
-        out["sourceApiAssociationStatus"] = (
-            capo_appsync.types.source_api_association_status.serialize_json(
-                value["source_api_association_status"]
-            )
-        )
-    if "source_api_association_status_detail" in value:
-        out["sourceApiAssociationStatusDetail"] = value[
-            "source_api_association_status_detail"
-        ]
-    if "last_successful_merge_date" in value:
-        import capo_appsync.types.date
-
-        out["lastSuccessfulMergeDate"] = capo_appsync.types.date.serialize_json(
-            value["last_successful_merge_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SourceApiAssociation:
     out: SourceApiAssociation = {}  # type: ignore[typeddict-item]
     if data.get("associationId") is not None:

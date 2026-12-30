@@ -24,21 +24,6 @@ class CreateBillingPortalSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBillingPortalSessionResponse) -> dict:
-    out: dict = {}
-    out["billingPortalUrl"] = value["billing_portal_url"]
-    if "session_token" in value:
-        out["sessionToken"] = value["session_token"]
-    import capo_appmonetization.types.timestamp
-
-    out["expiresAt"] = capo_appmonetization.types.timestamp.serialize_json(
-        value["expires_at"]
-    )
-    if "manage_token" in value:
-        out["manageToken"] = value["manage_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateBillingPortalSessionResponse:
     out: CreateBillingPortalSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("billingPortalUrl") is not None:

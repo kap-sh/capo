@@ -23,20 +23,6 @@ class SourceApplicationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceApplicationDescription) -> dict:
-    out: dict = {}
-    out["ApplicationName"] = value["application_name"]
-    import capo_kinesis_analytics_v2.types.timestamp
-
-    out["ApplicationCreationTimestamp"] = (
-        capo_kinesis_analytics_v2.types.timestamp.serialize_aws_json_1_1(
-            value["application_creation_timestamp"]
-        )
-    )
-    out["ApplicationVersionId"] = value["application_version_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SourceApplicationDescription:
     out: SourceApplicationDescription = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationName") is not None:

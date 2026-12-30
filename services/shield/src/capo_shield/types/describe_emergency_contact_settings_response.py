@@ -16,19 +16,6 @@ class DescribeEmergencyContactSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEmergencyContactSettingsResponse) -> dict:
-    out: dict = {}
-    if "emergency_contact_list" in value:
-        import capo_shield.types.emergency_contact_list
-
-        out["EmergencyContactList"] = (
-            capo_shield.types.emergency_contact_list.serialize_aws_json_1_1(
-                value["emergency_contact_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEmergencyContactSettingsResponse:
     out: DescribeEmergencyContactSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EmergencyContactList") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEmergencyContactSettingsResp
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEmergencyContactSettingsResponse) -> dict:
-    out: dict = {}
-    if "emergency_contact_list" in value:
-        import capo_shield.types.emergency_contact_list
-
-        out["EmergencyContactList"] = (
-            capo_shield.types.emergency_contact_list.serialize_cbor(
-                value["emergency_contact_list"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeEmergencyContactSettingsResponse:
     out: DescribeEmergencyContactSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EmergencyContactList") is not None:

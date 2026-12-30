@@ -16,18 +16,6 @@ class ListMountTargetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMountTargetsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_s3files.types.mount_targets
-
-    out["mountTargets"] = capo_s3files.types.mount_targets.serialize_json(
-        value["mount_targets"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListMountTargetsResponse:
     out: ListMountTargetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

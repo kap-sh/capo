@@ -26,18 +26,3 @@ def serialize_aws_json_1_1(value: GetInventoryInsightsInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetInventoryInsightsInput:
-    out: GetInventoryInsightsInput = {}  # type: ignore[typeddict-item]
-    if data.get("RequestedAggregates") is not None:
-        import capo_acm.types.inventory_aggregate_request_list
-
-        out["requested_aggregates"] = (
-            capo_acm.types.inventory_aggregate_request_list.deserialize_aws_json_1_1(
-                data["RequestedAggregates"]
-            )
-        )
-    else:
-        out["requested_aggregates"] = []
-    return out

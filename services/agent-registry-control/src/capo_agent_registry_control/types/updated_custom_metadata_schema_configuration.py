@@ -29,19 +29,6 @@ def serialize_json(value: UpdatedCustomMetadataSchemaConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatedCustomMetadataSchemaConfiguration:
-    out: UpdatedCustomMetadataSchemaConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("optionalValue") is not None:
-        import capo_agent_registry_control.types.custom_metadata_schema_configuration
-
-        out["optional_value"] = (
-            capo_agent_registry_control.types.custom_metadata_schema_configuration.deserialize_json(
-                data["optionalValue"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatedCustomMetadataSchemaConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optional_value" in value:

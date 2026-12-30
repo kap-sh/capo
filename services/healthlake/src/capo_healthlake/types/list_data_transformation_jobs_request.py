@@ -63,38 +63,3 @@ def serialize_aws_json_1_0(value: ListDataTransformationJobsRequest) -> dict:
             value["submitted_before"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListDataTransformationJobsRequest:
-    out: ListDataTransformationJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("JobStatus") is not None:
-        import capo_healthlake.types.transformation_job_status
-
-        out["job_status"] = (
-            capo_healthlake.types.transformation_job_status.deserialize_aws_json_1_0(
-                data["JobStatus"]
-            )
-        )
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    if data.get("SubmittedAfter") is not None:
-        import capo_healthlake.types.date_time
-
-        out["submitted_after"] = (
-            capo_healthlake.types.date_time.deserialize_aws_json_1_0(
-                data["SubmittedAfter"]
-            )
-        )
-    if data.get("SubmittedBefore") is not None:
-        import capo_healthlake.types.date_time
-
-        out["submitted_before"] = (
-            capo_healthlake.types.date_time.deserialize_aws_json_1_0(
-                data["SubmittedBefore"]
-            )
-        )
-    return out

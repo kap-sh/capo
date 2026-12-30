@@ -65,38 +65,3 @@ def serialize_json(value: HierarchyStructureUpdate) -> dict:
             value["level_five"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> HierarchyStructureUpdate:
-    out: HierarchyStructureUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("LevelOne") is not None:
-        import capo_connect.types.hierarchy_level_update
-
-        out["level_one"] = capo_connect.types.hierarchy_level_update.deserialize_json(
-            data["LevelOne"]
-        )
-    if data.get("LevelTwo") is not None:
-        import capo_connect.types.hierarchy_level_update
-
-        out["level_two"] = capo_connect.types.hierarchy_level_update.deserialize_json(
-            data["LevelTwo"]
-        )
-    if data.get("LevelThree") is not None:
-        import capo_connect.types.hierarchy_level_update
-
-        out["level_three"] = capo_connect.types.hierarchy_level_update.deserialize_json(
-            data["LevelThree"]
-        )
-    if data.get("LevelFour") is not None:
-        import capo_connect.types.hierarchy_level_update
-
-        out["level_four"] = capo_connect.types.hierarchy_level_update.deserialize_json(
-            data["LevelFour"]
-        )
-    if data.get("LevelFive") is not None:
-        import capo_connect.types.hierarchy_level_update
-
-        out["level_five"] = capo_connect.types.hierarchy_level_update.deserialize_json(
-            data["LevelFive"]
-        )
-    return out

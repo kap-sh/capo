@@ -17,19 +17,6 @@ class DashboardDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DashboardDetail) -> dict:
-    out: dict = {}
-    if "dashboard_arn" in value:
-        out["DashboardArn"] = value["dashboard_arn"]
-    if "type" in value:
-        import capo_cloudtrail.types.dashboard_type
-
-        out["Type"] = capo_cloudtrail.types.dashboard_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DashboardDetail:
     out: DashboardDetail = {}  # type: ignore[typeddict-item]
     if data.get("DashboardArn") is not None:

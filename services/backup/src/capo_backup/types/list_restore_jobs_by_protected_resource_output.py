@@ -17,19 +17,6 @@ class ListRestoreJobsByProtectedResourceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRestoreJobsByProtectedResourceOutput) -> dict:
-    out: dict = {}
-    if "restore_jobs" in value:
-        import capo_backup.types.restore_jobs_list
-
-        out["RestoreJobs"] = capo_backup.types.restore_jobs_list.serialize_json(
-            value["restore_jobs"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRestoreJobsByProtectedResourceOutput:
     out: ListRestoreJobsByProtectedResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("RestoreJobs") is not None:

@@ -39,31 +39,6 @@ class VpcPeeringConnection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcPeeringConnection) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "ip_v4_cidr_block" in value:
-        out["IpV4CidrBlock"] = value["ip_v4_cidr_block"]
-    if "vpc_peering_connection_id" in value:
-        out["VpcPeeringConnectionId"] = value["vpc_peering_connection_id"]
-    if "status" in value:
-        import capo_gamelift.types.vpc_peering_connection_status
-
-        out["Status"] = (
-            capo_gamelift.types.vpc_peering_connection_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "peer_vpc_id" in value:
-        out["PeerVpcId"] = value["peer_vpc_id"]
-    if "game_lift_vpc_id" in value:
-        out["GameLiftVpcId"] = value["game_lift_vpc_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VpcPeeringConnection:
     out: VpcPeeringConnection = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
@@ -90,31 +65,6 @@ def deserialize_aws_json_1_1(data: dict) -> VpcPeeringConnection:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VpcPeeringConnection) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "ip_v4_cidr_block" in value:
-        out["IpV4CidrBlock"] = value["ip_v4_cidr_block"]
-    if "vpc_peering_connection_id" in value:
-        out["VpcPeeringConnectionId"] = value["vpc_peering_connection_id"]
-    if "status" in value:
-        import capo_gamelift.types.vpc_peering_connection_status
-
-        out["Status"] = (
-            capo_gamelift.types.vpc_peering_connection_status.serialize_cbor(
-                value["status"]
-            )
-        )
-    if "peer_vpc_id" in value:
-        out["PeerVpcId"] = value["peer_vpc_id"]
-    if "game_lift_vpc_id" in value:
-        out["GameLiftVpcId"] = value["game_lift_vpc_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> VpcPeeringConnection:
     out: VpcPeeringConnection = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:

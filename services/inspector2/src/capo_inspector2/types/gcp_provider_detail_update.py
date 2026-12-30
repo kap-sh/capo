@@ -40,24 +40,3 @@ def serialize_json(value: GcpProviderDetailUpdate) -> dict:
     if "auto_install_vm_scanner" in value:
         out["autoInstallVMScanner"] = value["auto_install_vm_scanner"]
     return out
-
-
-def deserialize_json(data: dict) -> GcpProviderDetailUpdate:
-    out: GcpProviderDetailUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("gcpRegions") is not None:
-        import capo_inspector2.types.gcp_region_list
-
-        out["gcp_regions"] = capo_inspector2.types.gcp_region_list.deserialize_json(
-            data["gcpRegions"]
-        )
-    if data.get("scopeConfiguration") is not None:
-        import capo_inspector2.types.gcp_scope_configuration_input
-
-        out["scope_configuration"] = (
-            capo_inspector2.types.gcp_scope_configuration_input.deserialize_json(
-                data["scopeConfiguration"]
-            )
-        )
-    if data.get("autoInstallVMScanner") is not None:
-        out["auto_install_vm_scanner"] = data["autoInstallVMScanner"]
-    return out

@@ -15,19 +15,6 @@ class GetOdbPeeringConnectionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetOdbPeeringConnectionOutput) -> dict:
-    out: dict = {}
-    if "odb_peering_connection" in value:
-        import capo_odb.types.odb_peering_connection
-
-        out["odbPeeringConnection"] = (
-            capo_odb.types.odb_peering_connection.serialize_aws_json_1_0(
-                value["odb_peering_connection"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetOdbPeeringConnectionOutput:
     out: GetOdbPeeringConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("odbPeeringConnection") is not None:

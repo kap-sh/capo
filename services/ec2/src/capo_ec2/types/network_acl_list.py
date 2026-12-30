@@ -11,17 +11,6 @@ NetworkAclList: TypeAlias = list["capo_ec2.types.network_acl.NetworkAcl"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: NetworkAclList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.network_acl
-
-        capo_ec2.types.network_acl.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> NetworkAclList:
     import capo_ec2.types.network_acl
 

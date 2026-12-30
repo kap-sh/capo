@@ -17,17 +17,6 @@ class GetTraceGraphResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTraceGraphResult) -> dict:
-    out: dict = {}
-    if "services" in value:
-        import capo_xray.types.service_list
-
-        out["Services"] = capo_xray.types.service_list.serialize_json(value["services"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetTraceGraphResult:
     out: GetTraceGraphResult = {}  # type: ignore[typeddict-item]
     if data.get("Services") is not None:

@@ -22,20 +22,6 @@ class Highlight(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Highlight) -> dict:
-    out: dict = {}
-    out["BeginOffset"] = value["begin_offset"]
-    out["EndOffset"] = value["end_offset"]
-    out["TopAnswer"] = value.get("top_answer", False)
-    if "type" in value:
-        import capo_kendra.types.highlight_type
-
-        out["Type"] = capo_kendra.types.highlight_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Highlight:
     out: Highlight = {}  # type: ignore[typeddict-item]
     if data.get("BeginOffset") is not None:

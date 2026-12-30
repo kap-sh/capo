@@ -47,67 +47,6 @@ class Webhook(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Webhook) -> dict:
-    out: dict = {}
-    if "url" in value:
-        out["url"] = value["url"]
-    if "payload_url" in value:
-        out["payloadUrl"] = value["payload_url"]
-    if "secret" in value:
-        out["secret"] = value["secret"]
-    if "branch_filter" in value:
-        out["branchFilter"] = value["branch_filter"]
-    if "filter_groups" in value:
-        import capo_codebuild.types.filter_groups
-
-        out["filterGroups"] = capo_codebuild.types.filter_groups.serialize_aws_json_1_1(
-            value["filter_groups"]
-        )
-    if "build_type" in value:
-        import capo_codebuild.types.webhook_build_type
-
-        out["buildType"] = (
-            capo_codebuild.types.webhook_build_type.serialize_aws_json_1_1(
-                value["build_type"]
-            )
-        )
-    if "manual_creation" in value:
-        out["manualCreation"] = value["manual_creation"]
-    if "last_modified_secret" in value:
-        import capo_codebuild.types.timestamp
-
-        out["lastModifiedSecret"] = (
-            capo_codebuild.types.timestamp.serialize_aws_json_1_1(
-                value["last_modified_secret"]
-            )
-        )
-    if "scope_configuration" in value:
-        import capo_codebuild.types.scope_configuration
-
-        out["scopeConfiguration"] = (
-            capo_codebuild.types.scope_configuration.serialize_aws_json_1_1(
-                value["scope_configuration"]
-            )
-        )
-    if "status" in value:
-        import capo_codebuild.types.webhook_status
-
-        out["status"] = capo_codebuild.types.webhook_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "pull_request_build_policy" in value:
-        import capo_codebuild.types.pull_request_build_policy
-
-        out["pullRequestBuildPolicy"] = (
-            capo_codebuild.types.pull_request_build_policy.serialize_aws_json_1_1(
-                value["pull_request_build_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Webhook:
     out: Webhook = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
@@ -172,63 +111,6 @@ def deserialize_aws_json_1_1(data: dict) -> Webhook:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Webhook) -> dict:
-    out: dict = {}
-    if "url" in value:
-        out["url"] = value["url"]
-    if "payload_url" in value:
-        out["payloadUrl"] = value["payload_url"]
-    if "secret" in value:
-        out["secret"] = value["secret"]
-    if "branch_filter" in value:
-        out["branchFilter"] = value["branch_filter"]
-    if "filter_groups" in value:
-        import capo_codebuild.types.filter_groups
-
-        out["filterGroups"] = capo_codebuild.types.filter_groups.serialize_cbor(
-            value["filter_groups"]
-        )
-    if "build_type" in value:
-        import capo_codebuild.types.webhook_build_type
-
-        out["buildType"] = capo_codebuild.types.webhook_build_type.serialize_cbor(
-            value["build_type"]
-        )
-    if "manual_creation" in value:
-        out["manualCreation"] = value["manual_creation"]
-    if "last_modified_secret" in value:
-        import capo_codebuild.types.timestamp
-
-        out["lastModifiedSecret"] = capo_codebuild.types.timestamp.serialize_cbor(
-            value["last_modified_secret"]
-        )
-    if "scope_configuration" in value:
-        import capo_codebuild.types.scope_configuration
-
-        out["scopeConfiguration"] = (
-            capo_codebuild.types.scope_configuration.serialize_cbor(
-                value["scope_configuration"]
-            )
-        )
-    if "status" in value:
-        import capo_codebuild.types.webhook_status
-
-        out["status"] = capo_codebuild.types.webhook_status.serialize_cbor(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "pull_request_build_policy" in value:
-        import capo_codebuild.types.pull_request_build_policy
-
-        out["pullRequestBuildPolicy"] = (
-            capo_codebuild.types.pull_request_build_policy.serialize_cbor(
-                value["pull_request_build_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Webhook:
     out: Webhook = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:

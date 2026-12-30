@@ -20,21 +20,6 @@ class DescribeSecurityConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSecurityConfigurationOutput) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "security_configuration" in value:
-        out["SecurityConfiguration"] = value["security_configuration"]
-    if "creation_date_time" in value:
-        import capo_emr.types.date
-
-        out["CreationDateTime"] = capo_emr.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeSecurityConfigurationOutput:
     out: DescribeSecurityConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

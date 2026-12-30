@@ -9,9 +9,5 @@ MetricValueList: TypeAlias = list["capo_sesv2.types.counter.Counter"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricValueList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> MetricValueList:
     return [item for item in data if item is not None]

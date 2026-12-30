@@ -30,29 +30,6 @@ class ReceiverAddress(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReceiverAddress) -> dict:
-    out: dict = {}
-    if "address_line1" in value:
-        out["AddressLine1"] = value["address_line1"]
-    if "address_line2" in value:
-        out["AddressLine2"] = value["address_line2"]
-    if "address_line3" in value:
-        out["AddressLine3"] = value["address_line3"]
-    if "district_or_county" in value:
-        out["DistrictOrCounty"] = value["district_or_county"]
-    if "city" in value:
-        out["City"] = value["city"]
-    if "state_or_region" in value:
-        out["StateOrRegion"] = value["state_or_region"]
-    if "country_code" in value:
-        out["CountryCode"] = value["country_code"]
-    if "company_name" in value:
-        out["CompanyName"] = value["company_name"]
-    if "postal_code" in value:
-        out["PostalCode"] = value["postal_code"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ReceiverAddress:
     out: ReceiverAddress = {}  # type: ignore[typeddict-item]
     if data.get("AddressLine1") is not None:

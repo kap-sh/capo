@@ -23,13 +23,6 @@ def serialize_json(value: RouteVehicleLicensePlate) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RouteVehicleLicensePlate:
-    out: RouteVehicleLicensePlate = {}  # type: ignore[typeddict-item]
-    if data.get("LastCharacter") is not None:
-        out["last_character"] = data["LastCharacter"]
-    return out
-
-
 def redact_sensitive(value: RouteVehicleLicensePlate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "last_character" in value:

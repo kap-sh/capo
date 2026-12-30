@@ -34,43 +34,6 @@ class DescribeClusterSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeClusterSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "channel_ids" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["channelIds"] = capo_medialive.types.__list_of__string.serialize_json(
-            value["channel_ids"]
-        )
-    if "cluster_type" in value:
-        import capo_medialive.types.cluster_type
-
-        out["clusterType"] = capo_medialive.types.cluster_type.serialize_json(
-            value["cluster_type"]
-        )
-    if "id" in value:
-        out["id"] = value["id"]
-    if "instance_role_arn" in value:
-        out["instanceRoleArn"] = value["instance_role_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "network_settings" in value:
-        import capo_medialive.types.cluster_network_settings
-
-        out["networkSettings"] = (
-            capo_medialive.types.cluster_network_settings.serialize_json(
-                value["network_settings"]
-            )
-        )
-    if "state" in value:
-        import capo_medialive.types.cluster_state
-
-        out["state"] = capo_medialive.types.cluster_state.serialize_json(value["state"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeClusterSummary:
     out: DescribeClusterSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

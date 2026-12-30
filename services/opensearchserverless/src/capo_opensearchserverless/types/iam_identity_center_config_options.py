@@ -35,23 +35,6 @@ class IamIdentityCenterConfigOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IamIdentityCenterConfigOptions) -> dict:
-    out: dict = {}
-    if "instance_arn" in value:
-        out["instanceArn"] = value["instance_arn"]
-    if "application_arn" in value:
-        out["applicationArn"] = value["application_arn"]
-    if "application_name" in value:
-        out["applicationName"] = value["application_name"]
-    if "application_description" in value:
-        out["applicationDescription"] = value["application_description"]
-    if "user_attribute" in value:
-        out["userAttribute"] = value["user_attribute"]
-    if "group_attribute" in value:
-        out["groupAttribute"] = value["group_attribute"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> IamIdentityCenterConfigOptions:
     out: IamIdentityCenterConfigOptions = {}  # type: ignore[typeddict-item]
     if data.get("instanceArn") is not None:

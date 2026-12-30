@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cleanrooms.errors import DeserializationError, SerializationError
+from capo_cleanrooms.errors import DeserializationError
 from capo_cleanrooms.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -42,47 +42,6 @@ AnalysisRulePolicyV1: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisRulePolicyV1) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AnalysisRulePolicyV1: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "list" in value:
-        import capo_cleanrooms.types.analysis_rule_list
-
-        return {
-            "list": capo_cleanrooms.types.analysis_rule_list.serialize_json(
-                value["list"]
-            )
-        }
-    elif "aggregation" in value:
-        import capo_cleanrooms.types.analysis_rule_aggregation
-
-        return {
-            "aggregation": capo_cleanrooms.types.analysis_rule_aggregation.serialize_json(
-                value["aggregation"]
-            )
-        }
-    elif "custom" in value:
-        import capo_cleanrooms.types.analysis_rule_custom
-
-        return {
-            "custom": capo_cleanrooms.types.analysis_rule_custom.serialize_json(
-                value["custom"]
-            )
-        }
-    elif "idMappingTable" in value:
-        import capo_cleanrooms.types.analysis_rule_id_mapping_table
-
-        return {
-            "idMappingTable": capo_cleanrooms.types.analysis_rule_id_mapping_table.serialize_json(
-                value["idMappingTable"]
-            )
-        }
-    else:
-        raise SerializationError("AnalysisRulePolicyV1: no variant present")
-
-
 def deserialize_json(data: dict) -> AnalysisRulePolicyV1:
     if data.get("list") is not None:
         import capo_cleanrooms.types.analysis_rule_list

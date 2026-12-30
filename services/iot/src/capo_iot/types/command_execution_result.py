@@ -26,21 +26,6 @@ class CommandExecutionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandExecutionResult) -> dict:
-    out: dict = {}
-    if "s" in value:
-        out["S"] = value["s"]
-    if "b" in value:
-        out["B"] = value["b"]
-    if "bin" in value:
-        import capo_iot.types.binary_command_execution_result
-
-        out["BIN"] = capo_iot.types.binary_command_execution_result.serialize_json(
-            value["bin"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CommandExecutionResult:
     out: CommandExecutionResult = {}  # type: ignore[typeddict-item]
     if data.get("S") is not None:

@@ -16,15 +16,6 @@ class IDCConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IDCConfig) -> dict:
-    out: dict = {}
-    if "instance_arn" in value:
-        out["InstanceArn"] = value["instance_arn"]
-    if "application_arn" in value:
-        out["ApplicationArn"] = value["application_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IDCConfig:
     out: IDCConfig = {}  # type: ignore[typeddict-item]
     if data.get("InstanceArn") is not None:
@@ -35,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> IDCConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IDCConfig) -> dict:
-    out: dict = {}
-    if "instance_arn" in value:
-        out["InstanceArn"] = value["instance_arn"]
-    if "application_arn" in value:
-        out["ApplicationArn"] = value["application_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> IDCConfig:
     out: IDCConfig = {}  # type: ignore[typeddict-item]
     if data.get("InstanceArn") is not None:

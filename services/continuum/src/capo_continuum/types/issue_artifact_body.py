@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_continuum.errors import DeserializationError, SerializationError
+from capo_continuum.errors import DeserializationError
 from capo_continuum.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -52,45 +52,6 @@ IssueArtifactBody: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IssueArtifactBody) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"IssueArtifactBody: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "validationEvidence" in value:
-        import capo_continuum.types.validation_evidence_body
-
-        return {
-            "validationEvidence": capo_continuum.types.validation_evidence_body.serialize_json(
-                value["validationEvidence"]
-            )
-        }
-    elif "prevalidationSignals" in value:
-        import capo_continuum.types.prevalidation_signals_body
-
-        return {
-            "prevalidationSignals": capo_continuum.types.prevalidation_signals_body.serialize_json(
-                value["prevalidationSignals"]
-            )
-        }
-    elif "remediationProposal" in value:
-        import capo_continuum.types.remediation_proposal_body
-
-        return {
-            "remediationProposal": capo_continuum.types.remediation_proposal_body.serialize_json(
-                value["remediationProposal"]
-            )
-        }
-    elif "patch" in value:
-        import capo_continuum.types.patch_body
-
-        return {"patch": capo_continuum.types.patch_body.serialize_json(value["patch"])}
-    elif "raw" in value:
-        return {"raw": value["raw"]}
-    else:
-        raise SerializationError("IssueArtifactBody: no variant present")
-
-
 def deserialize_json(data: dict) -> IssueArtifactBody:
     if data.get("validationEvidence") is not None:
         import capo_continuum.types.validation_evidence_body

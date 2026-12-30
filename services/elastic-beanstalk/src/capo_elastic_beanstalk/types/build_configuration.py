@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.boxed_int
     import capo_elastic_beanstalk.types.compute_type
@@ -49,33 +47,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}TimeoutInMinutes", str(value["timeout_in_minutes"]))
         )
-
-
-def deserialize_query(el: Element) -> BuildConfiguration:
-    out: BuildConfiguration = {}  # type: ignore[typeddict-item]
-    child_artifact_name = el.find("ArtifactName")
-    if child_artifact_name is not None:
-        out["artifact_name"] = str(child_artifact_name.text or "")
-    child_code_build_service_role = el.find("CodeBuildServiceRole")
-    if child_code_build_service_role is not None:
-        out["code_build_service_role"] = str(child_code_build_service_role.text or "")
-    else:
-        out["code_build_service_role"] = ""
-    child_compute_type = el.find("ComputeType")
-    if child_compute_type is not None:
-        import capo_elastic_beanstalk.types.compute_type
-
-        out["compute_type"] = (
-            capo_elastic_beanstalk.types.compute_type.deserialize_query(
-                child_compute_type
-            )
-        )
-    child_image = el.find("Image")
-    if child_image is not None:
-        out["image"] = str(child_image.text or "")
-    else:
-        out["image"] = ""
-    child_timeout_in_minutes = el.find("TimeoutInMinutes")
-    if child_timeout_in_minutes is not None:
-        out["timeout_in_minutes"] = int(child_timeout_in_minutes.text or "")
-    return out

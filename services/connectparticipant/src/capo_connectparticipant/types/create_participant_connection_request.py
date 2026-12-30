@@ -35,18 +35,3 @@ def serialize_json(value: CreateParticipantConnectionRequest) -> dict:
     if "connect_participant" in value:
         out["ConnectParticipant"] = value["connect_participant"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateParticipantConnectionRequest:
-    out: CreateParticipantConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_connectparticipant.types.connection_type_list
-
-        out["type"] = (
-            capo_connectparticipant.types.connection_type_list.deserialize_json(
-                data["Type"]
-            )
-        )
-    if data.get("ConnectParticipant") is not None:
-        out["connect_participant"] = data["ConnectParticipant"]
-    return out

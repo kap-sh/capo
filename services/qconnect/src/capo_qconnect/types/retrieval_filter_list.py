@@ -22,19 +22,6 @@ def serialize_json(value: RetrievalFilterList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> RetrievalFilterList:
-    import capo_qconnect.types.retrieval_filter_configuration
-
-    out: RetrievalFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_qconnect.types.retrieval_filter_configuration.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: RetrievalFilterList) -> list[Any]:
     import capo_qconnect.types.retrieval_filter_configuration
 

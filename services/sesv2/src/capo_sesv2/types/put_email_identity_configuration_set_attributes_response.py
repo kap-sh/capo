@@ -8,11 +8,6 @@ class PutEmailIdentityConfigurationSetAttributesResponse(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEmailIdentityConfigurationSetAttributesResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PutEmailIdentityConfigurationSetAttributesResponse:
     out: PutEmailIdentityConfigurationSetAttributesResponse = {}  # type: ignore[typeddict-item]
     return out

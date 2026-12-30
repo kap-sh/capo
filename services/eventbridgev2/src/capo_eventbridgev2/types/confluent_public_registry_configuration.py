@@ -18,12 +18,3 @@ def serialize_cbor(value: ConfluentPublicRegistryConfiguration) -> dict:
     out: dict = {}
     out["ConnectionArn"] = value["connection_arn"]
     return out
-
-
-def deserialize_cbor(data: dict) -> ConfluentPublicRegistryConfiguration:
-    out: ConfluentPublicRegistryConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectionArn") is not None:
-        out["connection_arn"] = data["ConnectionArn"]
-    else:
-        out["connection_arn"] = ""
-    return out

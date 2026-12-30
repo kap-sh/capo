@@ -19,21 +19,6 @@ class ListSecurityControlDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSecurityControlDefinitionsResponse) -> dict:
-    out: dict = {}
-    if "security_control_definitions" in value:
-        import capo_securityhub.types.security_control_definitions
-
-        out["SecurityControlDefinitions"] = (
-            capo_securityhub.types.security_control_definitions.serialize_json(
-                value["security_control_definitions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSecurityControlDefinitionsResponse:
     out: ListSecurityControlDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecurityControlDefinitions") is not None:

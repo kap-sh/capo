@@ -20,18 +20,6 @@ class CreateBulkImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBulkImportJobResponse) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    out["jobName"] = value["job_name"]
-    import capo_iotsitewise.types.job_status
-
-    out["jobStatus"] = capo_iotsitewise.types.job_status.serialize_json(
-        value["job_status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateBulkImportJobResponse:
     out: CreateBulkImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

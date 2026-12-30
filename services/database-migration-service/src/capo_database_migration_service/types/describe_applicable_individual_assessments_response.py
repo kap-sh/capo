@@ -19,23 +19,6 @@ class DescribeApplicableIndividualAssessmentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeApplicableIndividualAssessmentsResponse,
-) -> dict:
-    out: dict = {}
-    if "individual_assessment_names" in value:
-        import capo_database_migration_service.types.individual_assessment_name_list
-
-        out["IndividualAssessmentNames"] = (
-            capo_database_migration_service.types.individual_assessment_name_list.serialize_aws_json_1_1(
-                value["individual_assessment_names"]
-            )
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeApplicableIndividualAssessmentsResponse:

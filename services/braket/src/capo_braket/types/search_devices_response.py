@@ -16,18 +16,6 @@ class SearchDevicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchDevicesResponse) -> dict:
-    out: dict = {}
-    import capo_braket.types.device_summary_list
-
-    out["devices"] = capo_braket.types.device_summary_list.serialize_json(
-        value["devices"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchDevicesResponse:
     out: SearchDevicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("devices") is not None:

@@ -22,17 +22,6 @@ class GenerateQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GenerateQueryResponse) -> dict:
-    out: dict = {}
-    if "query_statement" in value:
-        out["QueryStatement"] = value["query_statement"]
-    if "query_alias" in value:
-        out["QueryAlias"] = value["query_alias"]
-    if "event_data_store_owner_account_id" in value:
-        out["EventDataStoreOwnerAccountId"] = value["event_data_store_owner_account_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GenerateQueryResponse:
     out: GenerateQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("QueryStatement") is not None:

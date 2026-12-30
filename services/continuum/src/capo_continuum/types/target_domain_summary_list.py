@@ -11,15 +11,6 @@ TargetDomainSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetDomainSummaryList) -> list:
-    import capo_continuum.types.target_domain_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_continuum.types.target_domain_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TargetDomainSummaryList:
     import capo_continuum.types.target_domain_summary
 

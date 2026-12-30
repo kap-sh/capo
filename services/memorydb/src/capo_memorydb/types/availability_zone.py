@@ -14,13 +14,6 @@ class AvailabilityZone(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AvailabilityZone) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AvailabilityZone:
     out: AvailabilityZone = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> AvailabilityZone:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AvailabilityZone) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AvailabilityZone:
     out: AvailabilityZone = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

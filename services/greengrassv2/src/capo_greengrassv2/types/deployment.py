@@ -43,36 +43,6 @@ class Deployment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Deployment) -> dict:
-    out: dict = {}
-    if "target_arn" in value:
-        out["targetArn"] = value["target_arn"]
-    if "revision_id" in value:
-        out["revisionId"] = value["revision_id"]
-    if "deployment_id" in value:
-        out["deploymentId"] = value["deployment_id"]
-    if "deployment_name" in value:
-        out["deploymentName"] = value["deployment_name"]
-    if "creation_timestamp" in value:
-        import capo_greengrassv2.types.timestamp
-
-        out["creationTimestamp"] = capo_greengrassv2.types.timestamp.serialize_json(
-            value["creation_timestamp"]
-        )
-    if "deployment_status" in value:
-        import capo_greengrassv2.types.deployment_status
-
-        out["deploymentStatus"] = (
-            capo_greengrassv2.types.deployment_status.serialize_json(
-                value["deployment_status"]
-            )
-        )
-    out["isLatestForTarget"] = value.get("is_latest_for_target", False)
-    if "parent_target_arn" in value:
-        out["parentTargetArn"] = value["parent_target_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Deployment:
     out: Deployment = {}  # type: ignore[typeddict-item]
     if data.get("targetArn") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.opensearch#ScheduleAt``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ScheduleAt: TypeAlias = Literal[
     "NOW",
@@ -12,7 +12,3 @@ ScheduleAt: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ScheduleAt) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ScheduleAt:
-    return cast(ScheduleAt, data)

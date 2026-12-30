@@ -19,16 +19,3 @@ class StopQueryMonitorTopContributorsInput(TypedDict, closed=True):
 def serialize_json(value: StopQueryMonitorTopContributorsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> StopQueryMonitorTopContributorsInput:
-    out: StopQueryMonitorTopContributorsInput = {}  # type: ignore[typeddict-item]
-    if data.get("monitorName") is not None:
-        out["monitor_name"] = data["monitorName"]
-    else:
-        out["monitor_name"] = ""
-    if data.get("queryId") is not None:
-        out["query_id"] = data["queryId"]
-    else:
-        out["query_id"] = ""
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.conversion_task_id
@@ -36,17 +34,3 @@ def serialize_ec2_query(
         )
     if "reason_message" in value:
         pairs.append((f"{key_prefix}ReasonMessage", str(value["reason_message"])))
-
-
-def deserialize_ec2_query(el: Element) -> CancelConversionRequest:
-    out: CancelConversionRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_conversion_task_id = el.find("conversionTaskId")
-    if child_conversion_task_id is not None:
-        out["conversion_task_id"] = str(child_conversion_task_id.text or "")
-    child_reason_message = el.find("reasonMessage")
-    if child_reason_message is not None:
-        out["reason_message"] = str(child_reason_message.text or "")
-    return out

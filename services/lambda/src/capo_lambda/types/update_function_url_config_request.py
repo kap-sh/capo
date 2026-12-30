@@ -51,30 +51,3 @@ def serialize_json(value: UpdateFunctionUrlConfigRequest) -> dict:
             value["invoke_mode"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFunctionUrlConfigRequest:
-    out: UpdateFunctionUrlConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("Qualifier") is not None:
-        out["qualifier"] = data["Qualifier"]
-    if data.get("AuthType") is not None:
-        import capo_lambda.types.function_url_auth_type
-
-        out["auth_type"] = capo_lambda.types.function_url_auth_type.deserialize_json(
-            data["AuthType"]
-        )
-    if data.get("Cors") is not None:
-        import capo_lambda.types.cors
-
-        out["cors"] = capo_lambda.types.cors.deserialize_json(data["Cors"])
-    if data.get("InvokeMode") is not None:
-        import capo_lambda.types.invoke_mode
-
-        out["invoke_mode"] = capo_lambda.types.invoke_mode.deserialize_json(
-            data["InvokeMode"]
-        )
-    return out

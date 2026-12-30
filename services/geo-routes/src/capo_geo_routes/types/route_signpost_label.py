@@ -17,23 +17,6 @@ class RouteSignpostLabel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteSignpostLabel) -> dict:
-    out: dict = {}
-    if "route_number" in value:
-        import capo_geo_routes.types.route_number
-
-        out["RouteNumber"] = capo_geo_routes.types.route_number.serialize_json(
-            value["route_number"]
-        )
-    if "text" in value:
-        import capo_geo_routes.types.localized_string
-
-        out["Text"] = capo_geo_routes.types.localized_string.serialize_json(
-            value["text"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteSignpostLabel:
     out: RouteSignpostLabel = {}  # type: ignore[typeddict-item]
     if data.get("RouteNumber") is not None:

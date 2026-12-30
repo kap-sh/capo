@@ -19,21 +19,6 @@ class DescribeConnectionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConnectionsResponse) -> dict:
-    out: dict = {}
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    if "connections" in value:
-        import capo_database_migration_service.types.connection_list
-
-        out["Connections"] = (
-            capo_database_migration_service.types.connection_list.serialize_aws_json_1_1(
-                value["connections"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionsResponse:
     out: DescribeConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:

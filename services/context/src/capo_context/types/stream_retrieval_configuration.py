@@ -14,10 +14,3 @@ def serialize_cbor(value: StreamRetrievalConfiguration) -> dict:
     if "max_iterations" in value:
         out["maxIterations"] = value["max_iterations"]
     return out
-
-
-def deserialize_cbor(data: dict) -> StreamRetrievalConfiguration:
-    out: StreamRetrievalConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("maxIterations") is not None:
-        out["max_iterations"] = data["maxIterations"]
-    return out

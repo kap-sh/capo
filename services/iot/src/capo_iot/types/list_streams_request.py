@@ -23,14 +23,3 @@ class ListStreamsRequest(TypedDict, closed=True):
 def serialize_json(value: ListStreamsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListStreamsRequest:
-    out: ListStreamsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("ascendingOrder") is not None:
-        out["ascending_order"] = data["ascendingOrder"]
-    return out

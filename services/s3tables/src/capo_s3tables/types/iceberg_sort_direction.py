@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.s3tables#IcebergSortDirection``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 IcebergSortDirection: TypeAlias = Literal[
     "asc",
@@ -11,7 +11,3 @@ IcebergSortDirection: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: IcebergSortDirection) -> str:
     return value
-
-
-def deserialize_json(data: str) -> IcebergSortDirection:
-    return cast(IcebergSortDirection, data)

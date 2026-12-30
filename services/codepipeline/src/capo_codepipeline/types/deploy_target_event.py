@@ -26,35 +26,6 @@ class DeployTargetEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeployTargetEvent) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "start_time" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["startTime"] = capo_codepipeline.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["endTime"] = capo_codepipeline.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "context" in value:
-        import capo_codepipeline.types.deploy_target_event_context
-
-        out["context"] = (
-            capo_codepipeline.types.deploy_target_event_context.serialize_aws_json_1_1(
-                value["context"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeployTargetEvent:
     out: DeployTargetEvent = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
@@ -85,35 +56,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeployTargetEvent:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeployTargetEvent) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "start_time" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["startTime"] = capo_codepipeline.types.timestamp.serialize_cbor(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["endTime"] = capo_codepipeline.types.timestamp.serialize_cbor(
-            value["end_time"]
-        )
-    if "context" in value:
-        import capo_codepipeline.types.deploy_target_event_context
-
-        out["context"] = (
-            capo_codepipeline.types.deploy_target_event_context.serialize_cbor(
-                value["context"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeployTargetEvent:
     out: DeployTargetEvent = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

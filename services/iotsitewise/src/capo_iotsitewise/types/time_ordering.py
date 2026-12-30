@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotsitewise#TimeOrdering``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TimeOrdering: TypeAlias = Literal[
     "ASCENDING",
@@ -11,7 +11,3 @@ TimeOrdering: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TimeOrdering) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TimeOrdering:
-    return cast(TimeOrdering, data)

@@ -14,17 +14,6 @@ class CreateRoomMembershipResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRoomMembershipResponse) -> dict:
-    out: dict = {}
-    if "room_membership" in value:
-        import capo_chime.types.room_membership
-
-        out["RoomMembership"] = capo_chime.types.room_membership.serialize_json(
-            value["room_membership"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateRoomMembershipResponse:
     out: CreateRoomMembershipResponse = {}  # type: ignore[typeddict-item]
     if data.get("RoomMembership") is not None:

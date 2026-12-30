@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_codeguru_reviewer.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_codeguru_reviewer.types.association_arn
     import capo_codeguru_reviewer.types.client_request_token
@@ -40,27 +38,4 @@ def serialize_json(value: CreateCodeReviewRequest) -> dict:
     )
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateCodeReviewRequest:
-    out: CreateCodeReviewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("RepositoryAssociationArn") is not None:
-        out["repository_association_arn"] = data["RepositoryAssociationArn"]
-    else:
-        out["repository_association_arn"] = ""
-    if data.get("Type") is not None:
-        import capo_codeguru_reviewer.types.code_review_type
-
-        out["type"] = capo_codeguru_reviewer.types.code_review_type.deserialize_json(
-            data["Type"]
-        )
-    else:
-        raise DeserializationError("CreateCodeReviewRequest.type required")
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
     return out

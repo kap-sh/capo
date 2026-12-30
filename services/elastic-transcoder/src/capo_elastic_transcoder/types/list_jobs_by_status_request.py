@@ -23,16 +23,3 @@ class ListJobsByStatusRequest(TypedDict, closed=True):
 def serialize_json(value: ListJobsByStatusRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListJobsByStatusRequest:
-    out: ListJobsByStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Status") is not None:
-        out["status"] = data["Status"]
-    else:
-        out["status"] = ""
-    if data.get("Ascending") is not None:
-        out["ascending"] = data["Ascending"]
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    return out

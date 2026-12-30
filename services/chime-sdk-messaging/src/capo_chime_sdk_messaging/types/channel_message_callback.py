@@ -70,39 +70,6 @@ def serialize_json(value: ChannelMessageCallback) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ChannelMessageCallback:
-    out: ChannelMessageCallback = {}  # type: ignore[typeddict-item]
-    if data.get("MessageId") is not None:
-        out["message_id"] = data["MessageId"]
-    else:
-        out["message_id"] = ""
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    if data.get("Metadata") is not None:
-        out["metadata"] = data["Metadata"]
-    if data.get("PushNotification") is not None:
-        import capo_chime_sdk_messaging.types.push_notification_configuration
-
-        out["push_notification"] = (
-            capo_chime_sdk_messaging.types.push_notification_configuration.deserialize_json(
-                data["PushNotification"]
-            )
-        )
-    if data.get("MessageAttributes") is not None:
-        import capo_chime_sdk_messaging.types.message_attribute_map
-
-        out["message_attributes"] = (
-            capo_chime_sdk_messaging.types.message_attribute_map.deserialize_json(
-                data["MessageAttributes"]
-            )
-        )
-    if data.get("SubChannelId") is not None:
-        out["sub_channel_id"] = data["SubChannelId"]
-    if data.get("ContentType") is not None:
-        out["content_type"] = data["ContentType"]
-    return out
-
-
 def redact_sensitive(value: ChannelMessageCallback) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

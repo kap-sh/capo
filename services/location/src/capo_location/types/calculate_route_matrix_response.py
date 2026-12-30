@@ -30,37 +30,6 @@ class CalculateRouteMatrixResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculateRouteMatrixResponse) -> dict:
-    out: dict = {}
-    import capo_location.types.route_matrix
-
-    out["RouteMatrix"] = capo_location.types.route_matrix.serialize_json(
-        value["route_matrix"]
-    )
-    if "snapped_departure_positions" in value:
-        import capo_location.types.position_list
-
-        out["SnappedDeparturePositions"] = (
-            capo_location.types.position_list.serialize_json(
-                value["snapped_departure_positions"]
-            )
-        )
-    if "snapped_destination_positions" in value:
-        import capo_location.types.position_list
-
-        out["SnappedDestinationPositions"] = (
-            capo_location.types.position_list.serialize_json(
-                value["snapped_destination_positions"]
-            )
-        )
-    import capo_location.types.calculate_route_matrix_summary
-
-    out["Summary"] = capo_location.types.calculate_route_matrix_summary.serialize_json(
-        value["summary"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CalculateRouteMatrixResponse:
     out: CalculateRouteMatrixResponse = {}  # type: ignore[typeddict-item]
     if data.get("RouteMatrix") is not None:

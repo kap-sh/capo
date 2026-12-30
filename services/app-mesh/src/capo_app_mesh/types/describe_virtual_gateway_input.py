@@ -22,18 +22,3 @@ class DescribeVirtualGatewayInput(TypedDict, closed=True):
 def serialize_json(value: DescribeVirtualGatewayInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeVirtualGatewayInput:
-    out: DescribeVirtualGatewayInput = {}  # type: ignore[typeddict-item]
-    if data.get("virtualGatewayName") is not None:
-        out["virtual_gateway_name"] = data["virtualGatewayName"]
-    else:
-        out["virtual_gateway_name"] = ""
-    if data.get("meshName") is not None:
-        out["mesh_name"] = data["meshName"]
-    else:
-        out["mesh_name"] = ""
-    if data.get("meshOwner") is not None:
-        out["mesh_owner"] = data["meshOwner"]
-    return out

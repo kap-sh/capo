@@ -39,38 +39,6 @@ class ListRecordsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecordsResponse) -> dict:
-    out: dict = {}
-    if "records" in value:
-        import capo_cognito_sync.types.record_list
-
-        out["Records"] = capo_cognito_sync.types.record_list.serialize_json(
-            value["records"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    out["Count"] = value.get("count", 0)
-    if "dataset_sync_count" in value:
-        out["DatasetSyncCount"] = value["dataset_sync_count"]
-    if "last_modified_by" in value:
-        out["LastModifiedBy"] = value["last_modified_by"]
-    if "merged_dataset_names" in value:
-        import capo_cognito_sync.types.merged_dataset_name_list
-
-        out["MergedDatasetNames"] = (
-            capo_cognito_sync.types.merged_dataset_name_list.serialize_json(
-                value["merged_dataset_names"]
-            )
-        )
-    out["DatasetExists"] = value.get("dataset_exists", False)
-    out["DatasetDeletedAfterRequestedSyncCount"] = value.get(
-        "dataset_deleted_after_requested_sync_count", False
-    )
-    if "sync_session_token" in value:
-        out["SyncSessionToken"] = value["sync_session_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRecordsResponse:
     out: ListRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Records") is not None:

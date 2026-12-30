@@ -20,23 +20,6 @@ class ListedGatewayInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListedGatewayInstance) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["gatewayArn"] = value["gateway_arn"]
-    if "gateway_instance_arn" in value:
-        out["gatewayInstanceArn"] = value["gateway_instance_arn"]
-    if "instance_id" in value:
-        out["instanceId"] = value["instance_id"]
-    if "instance_state" in value:
-        import capo_mediaconnect.types.instance_state
-
-        out["instanceState"] = capo_mediaconnect.types.instance_state.serialize_json(
-            value["instance_state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListedGatewayInstance:
     out: ListedGatewayInstance = {}  # type: ignore[typeddict-item]
     if data.get("gatewayArn") is not None:

@@ -10,9 +10,5 @@ CancellationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancellationStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CancellationStatus:
     return cast(CancellationStatus, data)

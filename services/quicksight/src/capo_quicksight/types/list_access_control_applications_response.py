@@ -21,21 +21,6 @@ class ListAccessControlApplicationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccessControlApplicationsResponse) -> dict:
-    out: dict = {}
-    out["RequestId"] = value["request_id"]
-    import capo_quicksight.types.access_control_application_summary_list
-
-    out["AccessControlApplications"] = (
-        capo_quicksight.types.access_control_application_summary_list.serialize_json(
-            value["access_control_applications"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAccessControlApplicationsResponse:
     out: ListAccessControlApplicationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

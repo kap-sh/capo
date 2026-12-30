@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_forecast.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_forecast.types.dataset_type
     import capo_forecast.types.domain
@@ -64,59 +62,6 @@ def serialize_aws_json_1_1(value: CreateDatasetRequest) -> dict:
         import capo_forecast.types.tags
 
         out["Tags"] = capo_forecast.types.tags.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateDatasetRequest:
-    out: CreateDatasetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatasetName") is not None:
-        out["dataset_name"] = data["DatasetName"]
-    else:
-        out["dataset_name"] = ""
-    if data.get("Domain") is not None:
-        import capo_forecast.types.domain
-
-        out["domain"] = capo_forecast.types.domain.deserialize_aws_json_1_1(
-            data["Domain"]
-        )
-    else:
-        import typing
-
-        out["domain"] = typing.cast("capo_forecast.types.domain.Domain", "")
-    if data.get("DatasetType") is not None:
-        import capo_forecast.types.dataset_type
-
-        out["dataset_type"] = capo_forecast.types.dataset_type.deserialize_aws_json_1_1(
-            data["DatasetType"]
-        )
-    else:
-        import typing
-
-        out["dataset_type"] = typing.cast(
-            "capo_forecast.types.dataset_type.DatasetType", ""
-        )
-    if data.get("DataFrequency") is not None:
-        out["data_frequency"] = data["DataFrequency"]
-    if data.get("Schema") is not None:
-        import capo_forecast.types.schema
-
-        out["schema"] = capo_forecast.types.schema.deserialize_aws_json_1_1(
-            data["Schema"]
-        )
-    else:
-        raise DeserializationError("CreateDatasetRequest.schema required")
-    if data.get("EncryptionConfig") is not None:
-        import capo_forecast.types.encryption_config
-
-        out["encryption_config"] = (
-            capo_forecast.types.encryption_config.deserialize_aws_json_1_1(
-                data["EncryptionConfig"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_forecast.types.tags
-
-        out["tags"] = capo_forecast.types.tags.deserialize_aws_json_1_1(data["Tags"])
     return out
 
 

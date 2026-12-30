@@ -14,17 +14,6 @@ class GetGrantResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetGrantResponse) -> dict:
-    out: dict = {}
-    if "grant" in value:
-        import capo_license_manager.types.grant
-
-        out["Grant"] = capo_license_manager.types.grant.serialize_aws_json_1_1(
-            value["grant"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetGrantResponse:
     out: GetGrantResponse = {}  # type: ignore[typeddict-item]
     if data.get("Grant") is not None:

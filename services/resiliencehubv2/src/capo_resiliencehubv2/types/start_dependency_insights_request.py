@@ -21,14 +21,3 @@ def serialize_json(value: StartDependencyInsightsRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartDependencyInsightsRequest:
-    out: StartDependencyInsightsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

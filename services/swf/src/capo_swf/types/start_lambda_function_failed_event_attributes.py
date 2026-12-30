@@ -22,22 +22,6 @@ class StartLambdaFunctionFailedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartLambdaFunctionFailedEventAttributes) -> dict:
-    out: dict = {}
-    out["scheduledEventId"] = value.get("scheduled_event_id", 0)
-    if "cause" in value:
-        import capo_swf.types.start_lambda_function_failed_cause
-
-        out["cause"] = (
-            capo_swf.types.start_lambda_function_failed_cause.serialize_aws_json_1_0(
-                value["cause"]
-            )
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartLambdaFunctionFailedEventAttributes:
     out: StartLambdaFunctionFailedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("scheduledEventId") is not None:

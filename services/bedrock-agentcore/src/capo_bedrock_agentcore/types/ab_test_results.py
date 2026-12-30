@@ -20,26 +20,6 @@ class ABTestResults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ABTestResults) -> dict:
-    out: dict = {}
-    if "analysis_timestamp" in value:
-        import capo_bedrock_agentcore.types._prelude.timestamp
-
-        out["analysisTimestamp"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.serialize_json(
-                value["analysis_timestamp"]
-            )
-        )
-    import capo_bedrock_agentcore.types.evaluator_metric_list
-
-    out["evaluatorMetrics"] = (
-        capo_bedrock_agentcore.types.evaluator_metric_list.serialize_json(
-            value["evaluator_metrics"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ABTestResults:
     out: ABTestResults = {}  # type: ignore[typeddict-item]
     if data.get("analysisTimestamp") is not None:

@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: DeleteTagsInput) -> dict:
             value["tag_keys"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteTagsInput:
-    out: DeleteTagsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    if data.get("TagKeys") is not None:
-        import capo_sagemaker.types.tag_key_list
-
-        out["tag_keys"] = capo_sagemaker.types.tag_key_list.deserialize_aws_json_1_1(
-            data["TagKeys"]
-        )
-    return out

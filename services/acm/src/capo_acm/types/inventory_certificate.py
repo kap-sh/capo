@@ -44,54 +44,6 @@ class InventoryCertificate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryCertificate) -> dict:
-    out: dict = {}
-    out["Identifier"] = value["identifier"]
-    import capo_acm.types.material_type
-
-    out["MaterialType"] = capo_acm.types.material_type.serialize_aws_json_1_1(
-        value["material_type"]
-    )
-    import capo_acm.types.validity_window
-
-    out["Validity"] = capo_acm.types.validity_window.serialize_aws_json_1_1(
-        value["validity"]
-    )
-    import capo_acm.types.inventory_certificate_identity
-
-    out["Identity"] = (
-        capo_acm.types.inventory_certificate_identity.serialize_aws_json_1_1(
-            value["identity"]
-        )
-    )
-    out["UsageCount"] = value["usage_count"]
-    if "finding_counts" in value:
-        import capo_acm.types.finding_counts
-
-        out["FindingCounts"] = capo_acm.types.finding_counts.serialize_aws_json_1_1(
-            value["finding_counts"]
-        )
-    if "x509_details" in value:
-        import capo_acm.types.inventory_x509_details
-
-        out["X509Details"] = (
-            capo_acm.types.inventory_x509_details.serialize_aws_json_1_1(
-                value["x509_details"]
-            )
-        )
-    if "highest_finding_severity" in value:
-        import capo_acm.types.certificate_health_severity
-
-        out["HighestFindingSeverity"] = (
-            capo_acm.types.certificate_health_severity.serialize_aws_json_1_1(
-                value["highest_finding_severity"]
-            )
-        )
-    if "related_resource_count" in value:
-        out["RelatedResourceCount"] = value["related_resource_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InventoryCertificate:
     out: InventoryCertificate = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:

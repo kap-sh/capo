@@ -29,34 +29,6 @@ class InstanceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceSummary) -> dict:
-    out: dict = {}
-    out["InstanceId"] = value["instance_id"]
-    out["Status"] = value["status"]
-    import capo_license_manager_user_subscriptions.types.string_list
-
-    out["Products"] = (
-        capo_license_manager_user_subscriptions.types.string_list.serialize_json(
-            value["products"]
-        )
-    )
-    if "last_status_check_date" in value:
-        out["LastStatusCheckDate"] = value["last_status_check_date"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    if "identity_provider" in value:
-        import capo_license_manager_user_subscriptions.types.identity_provider
-
-        out["IdentityProvider"] = (
-            capo_license_manager_user_subscriptions.types.identity_provider.serialize_json(
-                value["identity_provider"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InstanceSummary:
     out: InstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:

@@ -17,17 +17,6 @@ class ListAliasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAliasesResponse) -> dict:
-    out: dict = {}
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    if "aliases" in value:
-        import capo_lambda.types.alias_list
-
-        out["Aliases"] = capo_lambda.types.alias_list.serialize_json(value["aliases"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListAliasesResponse:
     out: ListAliasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:

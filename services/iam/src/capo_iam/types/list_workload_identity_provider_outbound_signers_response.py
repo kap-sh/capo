@@ -22,27 +22,6 @@ class ListWorkloadIdentityProviderOutboundSignersResponse(TypedDict, closed=True
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListWorkloadIdentityProviderOutboundSignersResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.workload_identity_outbound_signer_summary_list_type
-
-    capo_iam.types.workload_identity_outbound_signer_summary_list_type.serialize_query(
-        value["outbound_signers"], pairs, f"{key_prefix}OutboundSigners"
-    )
-    pairs.append(
-        (
-            f"{key_prefix}IsTruncated",
-            "true" if value.get("is_truncated", False) else "false",
-        )
-    )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(
     el: Element,
 ) -> ListWorkloadIdentityProviderOutboundSignersResponse:

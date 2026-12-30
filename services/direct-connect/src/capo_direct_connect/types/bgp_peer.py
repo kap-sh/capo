@@ -52,48 +52,6 @@ class BGPPeer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BGPPeer) -> dict:
-    out: dict = {}
-    if "bgp_peer_id" in value:
-        out["bgpPeerId"] = value["bgp_peer_id"]
-    out["asn"] = value.get("asn", 0)
-    if "asn_long" in value:
-        out["asnLong"] = value["asn_long"]
-    if "auth_key" in value:
-        out["authKey"] = value["auth_key"]
-    if "address_family" in value:
-        import capo_direct_connect.types.address_family
-
-        out["addressFamily"] = (
-            capo_direct_connect.types.address_family.serialize_aws_json_1_1(
-                value["address_family"]
-            )
-        )
-    if "amazon_address" in value:
-        out["amazonAddress"] = value["amazon_address"]
-    if "customer_address" in value:
-        out["customerAddress"] = value["customer_address"]
-    if "bgp_peer_state" in value:
-        import capo_direct_connect.types.bgp_peer_state
-
-        out["bgpPeerState"] = (
-            capo_direct_connect.types.bgp_peer_state.serialize_aws_json_1_1(
-                value["bgp_peer_state"]
-            )
-        )
-    if "bgp_status" in value:
-        import capo_direct_connect.types.bgp_status
-
-        out["bgpStatus"] = capo_direct_connect.types.bgp_status.serialize_aws_json_1_1(
-            value["bgp_status"]
-        )
-    if "aws_device_v2" in value:
-        out["awsDeviceV2"] = value["aws_device_v2"]
-    if "aws_logical_device_id" in value:
-        out["awsLogicalDeviceId"] = value["aws_logical_device_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BGPPeer:
     out: BGPPeer = {}  # type: ignore[typeddict-item]
     if data.get("bgpPeerId") is not None:
@@ -142,44 +100,6 @@ def deserialize_aws_json_1_1(data: dict) -> BGPPeer:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BGPPeer) -> dict:
-    out: dict = {}
-    if "bgp_peer_id" in value:
-        out["bgpPeerId"] = value["bgp_peer_id"]
-    out["asn"] = value.get("asn", 0)
-    if "asn_long" in value:
-        out["asnLong"] = value["asn_long"]
-    if "auth_key" in value:
-        out["authKey"] = value["auth_key"]
-    if "address_family" in value:
-        import capo_direct_connect.types.address_family
-
-        out["addressFamily"] = capo_direct_connect.types.address_family.serialize_cbor(
-            value["address_family"]
-        )
-    if "amazon_address" in value:
-        out["amazonAddress"] = value["amazon_address"]
-    if "customer_address" in value:
-        out["customerAddress"] = value["customer_address"]
-    if "bgp_peer_state" in value:
-        import capo_direct_connect.types.bgp_peer_state
-
-        out["bgpPeerState"] = capo_direct_connect.types.bgp_peer_state.serialize_cbor(
-            value["bgp_peer_state"]
-        )
-    if "bgp_status" in value:
-        import capo_direct_connect.types.bgp_status
-
-        out["bgpStatus"] = capo_direct_connect.types.bgp_status.serialize_cbor(
-            value["bgp_status"]
-        )
-    if "aws_device_v2" in value:
-        out["awsDeviceV2"] = value["aws_device_v2"]
-    if "aws_logical_device_id" in value:
-        out["awsLogicalDeviceId"] = value["aws_logical_device_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> BGPPeer:
     out: BGPPeer = {}  # type: ignore[typeddict-item]
     if data.get("bgpPeerId") is not None:

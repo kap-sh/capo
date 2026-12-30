@@ -80,53 +80,6 @@ def serialize_json(value: SearchPlaceIndexForTextRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SearchPlaceIndexForTextRequest:
-    out: SearchPlaceIndexForTextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    else:
-        out["text"] = ""
-    if data.get("BiasPosition") is not None:
-        import capo_location.types.position
-
-        out["bias_position"] = capo_location.types.position.deserialize_json(
-            data["BiasPosition"]
-        )
-    if data.get("FilterBBox") is not None:
-        import capo_location.types.bounding_box
-
-        out["filter_b_box"] = capo_location.types.bounding_box.deserialize_json(
-            data["FilterBBox"]
-        )
-    if data.get("FilterCountries") is not None:
-        import capo_location.types.country_code_list
-
-        out["filter_countries"] = (
-            capo_location.types.country_code_list.deserialize_json(
-                data["FilterCountries"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Language") is not None:
-        out["language"] = data["Language"]
-    if data.get("FilterCategories") is not None:
-        import capo_location.types.filter_place_category_list
-
-        out["filter_categories"] = (
-            capo_location.types.filter_place_category_list.deserialize_json(
-                data["FilterCategories"]
-            )
-        )
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    return out
-
-
 def redact_sensitive(value: SearchPlaceIndexForTextRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:

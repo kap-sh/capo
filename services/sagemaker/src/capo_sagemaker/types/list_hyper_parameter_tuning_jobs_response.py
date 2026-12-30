@@ -19,21 +19,6 @@ class ListHyperParameterTuningJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListHyperParameterTuningJobsResponse) -> dict:
-    out: dict = {}
-    if "hyper_parameter_tuning_job_summaries" in value:
-        import capo_sagemaker.types.hyper_parameter_tuning_job_summaries
-
-        out["HyperParameterTuningJobSummaries"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_summaries.serialize_aws_json_1_1(
-                value["hyper_parameter_tuning_job_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListHyperParameterTuningJobsResponse:
     out: ListHyperParameterTuningJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("HyperParameterTuningJobSummaries") is not None:

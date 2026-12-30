@@ -64,61 +64,6 @@ class ReportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "state" in value:
-        import capo_artifact.types.published_state
-
-        out["state"] = capo_artifact.types.published_state.serialize_json(
-            value["state"]
-        )
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "upload_state" in value:
-        import capo_artifact.types.upload_state
-
-        out["uploadState"] = capo_artifact.types.upload_state.serialize_json(
-            value["upload_state"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "period_start" in value:
-        import capo_artifact.types.timestamp_attribute
-
-        out["periodStart"] = capo_artifact.types.timestamp_attribute.serialize_json(
-            value["period_start"]
-        )
-    if "period_end" in value:
-        import capo_artifact.types.timestamp_attribute
-
-        out["periodEnd"] = capo_artifact.types.timestamp_attribute.serialize_json(
-            value["period_end"]
-        )
-    if "series" in value:
-        out["series"] = value["series"]
-    if "category" in value:
-        out["category"] = value["category"]
-    if "company_name" in value:
-        out["companyName"] = value["company_name"]
-    if "product_name" in value:
-        out["productName"] = value["product_name"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "acceptance_type" in value:
-        import capo_artifact.types.acceptance_type
-
-        out["acceptanceType"] = capo_artifact.types.acceptance_type.serialize_json(
-            value["acceptance_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReportSummary:
     out: ReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

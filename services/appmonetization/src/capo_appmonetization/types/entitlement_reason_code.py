@@ -21,9 +21,5 @@ EntitlementReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntitlementReasonCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EntitlementReasonCode:
     return cast(EntitlementReasonCode, data)

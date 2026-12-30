@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: PrivateRegistryAccessRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PrivateRegistryAccessRequest:
-    out: PrivateRegistryAccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ecrImagePullerRole") is not None:
-        import capo_lightsail.types.container_service_ecr_image_puller_role_request
-
-        out["ecr_image_puller_role"] = (
-            capo_lightsail.types.container_service_ecr_image_puller_role_request.deserialize_aws_json_1_1(
-                data["ecrImagePullerRole"]
-            )
-        )
-    return out

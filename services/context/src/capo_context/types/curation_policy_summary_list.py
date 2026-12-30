@@ -11,15 +11,6 @@ CurationPolicySummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CurationPolicySummaryList) -> list:
-    import capo_context.types.curation_policy_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_context.types.curation_policy_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> CurationPolicySummaryList:
     import capo_context.types.curation_policy_summary
 

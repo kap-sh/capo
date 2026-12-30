@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent_runtime.types.knowledge_base_id
     import capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration
@@ -31,27 +29,6 @@ def serialize_json(value: KnowledgeBaseConfiguration) -> dict:
             value["retrieval_configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> KnowledgeBaseConfiguration:
-    out: KnowledgeBaseConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("retrievalConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration
-
-        out["retrieval_configuration"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration.deserialize_json(
-                data["retrievalConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "KnowledgeBaseConfiguration.retrieval_configuration required"
-        )
     return out
 
 

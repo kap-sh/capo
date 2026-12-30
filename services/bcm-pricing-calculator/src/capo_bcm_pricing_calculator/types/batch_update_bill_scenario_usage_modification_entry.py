@@ -36,24 +36,3 @@ def serialize_aws_json_1_0(
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> BatchUpdateBillScenarioUsageModificationEntry:
-    out: BatchUpdateBillScenarioUsageModificationEntry = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("group") is not None:
-        out["group"] = data["group"]
-    if data.get("amounts") is not None:
-        import capo_bcm_pricing_calculator.types.usage_amounts
-
-        out["amounts"] = (
-            capo_bcm_pricing_calculator.types.usage_amounts.deserialize_aws_json_1_0(
-                data["amounts"]
-            )
-        )
-    return out

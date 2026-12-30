@@ -22,20 +22,3 @@ def serialize_json(value: MetricGroupRequest) -> dict:
         value["metric_group"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> MetricGroupRequest:
-    out: MetricGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("metricGroup") is not None:
-        import capo_dsql.types.metric_group
-
-        out["metric_group"] = capo_dsql.types.metric_group.deserialize_json(
-            data["metricGroup"]
-        )
-    else:
-        import typing
-
-        out["metric_group"] = typing.cast(
-            "capo_dsql.types.metric_group.MetricGroup", ""
-        )
-    return out

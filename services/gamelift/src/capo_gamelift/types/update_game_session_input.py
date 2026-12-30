@@ -72,41 +72,6 @@ def serialize_aws_json_1_1(value: UpdateGameSessionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateGameSessionInput:
-    out: UpdateGameSessionInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameSessionId") is not None:
-        out["game_session_id"] = data["GameSessionId"]
-    if data.get("MaximumPlayerSessionCount") is not None:
-        out["maximum_player_session_count"] = data["MaximumPlayerSessionCount"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("PlayerSessionCreationPolicy") is not None:
-        import capo_gamelift.types.player_session_creation_policy
-
-        out["player_session_creation_policy"] = (
-            capo_gamelift.types.player_session_creation_policy.deserialize_aws_json_1_1(
-                data["PlayerSessionCreationPolicy"]
-            )
-        )
-    if data.get("ProtectionPolicy") is not None:
-        import capo_gamelift.types.protection_policy
-
-        out["protection_policy"] = (
-            capo_gamelift.types.protection_policy.deserialize_aws_json_1_1(
-                data["ProtectionPolicy"]
-            )
-        )
-    if data.get("GameProperties") is not None:
-        import capo_gamelift.types.game_property_list
-
-        out["game_properties"] = (
-            capo_gamelift.types.game_property_list.deserialize_aws_json_1_1(
-                data["GameProperties"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateGameSessionInput) -> dict:
     out: dict = {}
@@ -135,41 +100,6 @@ def serialize_cbor(value: UpdateGameSessionInput) -> dict:
 
         out["GameProperties"] = capo_gamelift.types.game_property_list.serialize_cbor(
             value["game_properties"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateGameSessionInput:
-    out: UpdateGameSessionInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameSessionId") is not None:
-        out["game_session_id"] = data["GameSessionId"]
-    if data.get("MaximumPlayerSessionCount") is not None:
-        out["maximum_player_session_count"] = data["MaximumPlayerSessionCount"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("PlayerSessionCreationPolicy") is not None:
-        import capo_gamelift.types.player_session_creation_policy
-
-        out["player_session_creation_policy"] = (
-            capo_gamelift.types.player_session_creation_policy.deserialize_cbor(
-                data["PlayerSessionCreationPolicy"]
-            )
-        )
-    if data.get("ProtectionPolicy") is not None:
-        import capo_gamelift.types.protection_policy
-
-        out["protection_policy"] = (
-            capo_gamelift.types.protection_policy.deserialize_cbor(
-                data["ProtectionPolicy"]
-            )
-        )
-    if data.get("GameProperties") is not None:
-        import capo_gamelift.types.game_property_list
-
-        out["game_properties"] = (
-            capo_gamelift.types.game_property_list.deserialize_cbor(
-                data["GameProperties"]
-            )
         )
     return out
 

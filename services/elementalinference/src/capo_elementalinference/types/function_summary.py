@@ -36,35 +36,6 @@ class FunctionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionSummary) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_elementalinference.types.function_status
-
-    out["status"] = capo_elementalinference.types.function_status.serialize_json(
-        value["status"]
-    )
-    if "target" in value:
-        import capo_elementalinference.types.function_target
-
-        out["target"] = capo_elementalinference.types.function_target.serialize_json(
-            value["target"]
-        )
-    if "context_types" in value:
-        import capo_elementalinference.types.context_type_list
-
-        out["contextTypes"] = (
-            capo_elementalinference.types.context_type_list.serialize_json(
-                value["context_types"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FunctionSummary:
     out: FunctionSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

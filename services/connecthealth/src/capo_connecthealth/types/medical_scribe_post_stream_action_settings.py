@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connecthealth.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connecthealth.types.clinical_note_generation_settings
     import capo_connecthealth.types.medical_code_generation_settings
@@ -40,35 +38,6 @@ def serialize_json(value: MedicalScribePostStreamActionSettings) -> dict:
         out["medicalCodeGenerationSettings"] = (
             capo_connecthealth.types.medical_code_generation_settings.serialize_json(
                 value["medical_code_generation_settings"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> MedicalScribePostStreamActionSettings:
-    out: MedicalScribePostStreamActionSettings = {}  # type: ignore[typeddict-item]
-    if data.get("outputS3Uri") is not None:
-        out["output_s3_uri"] = data["outputS3Uri"]
-    else:
-        out["output_s3_uri"] = ""
-    if data.get("clinicalNoteGenerationSettings") is not None:
-        import capo_connecthealth.types.clinical_note_generation_settings
-
-        out["clinical_note_generation_settings"] = (
-            capo_connecthealth.types.clinical_note_generation_settings.deserialize_json(
-                data["clinicalNoteGenerationSettings"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "MedicalScribePostStreamActionSettings.clinical_note_generation_settings required"
-        )
-    if data.get("medicalCodeGenerationSettings") is not None:
-        import capo_connecthealth.types.medical_code_generation_settings
-
-        out["medical_code_generation_settings"] = (
-            capo_connecthealth.types.medical_code_generation_settings.deserialize_json(
-                data["medicalCodeGenerationSettings"]
             )
         )
     return out

@@ -17,13 +17,6 @@ class InvalidInsightSelectorsException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidInsightSelectorsException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidInsightSelectorsException_:
     out: InvalidInsightSelectorsException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

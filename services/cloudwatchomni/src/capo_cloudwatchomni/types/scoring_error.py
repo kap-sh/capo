@@ -22,20 +22,3 @@ def serialize_cbor(value: ScoringError) -> dict:
         value["code"]
     )
     return out
-
-
-def deserialize_cbor(data: dict) -> ScoringError:
-    out: ScoringError = {}  # type: ignore[typeddict-item]
-    if data.get("code") is not None:
-        import capo_cloudwatchomni.types.scoring_error_code
-
-        out["code"] = capo_cloudwatchomni.types.scoring_error_code.deserialize_cbor(
-            data["code"]
-        )
-    else:
-        import typing
-
-        out["code"] = typing.cast(
-            "capo_cloudwatchomni.types.scoring_error_code.ScoringErrorCode", ""
-        )
-    return out

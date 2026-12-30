@@ -9,13 +9,6 @@ class AccessDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccessDetails) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AccessDetails:
     out: AccessDetails = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

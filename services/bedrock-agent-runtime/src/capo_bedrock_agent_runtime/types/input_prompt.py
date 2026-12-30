@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_agent_runtime.errors import SerializationError
 from capo_bedrock_agent_runtime.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,24 +34,6 @@ def serialize_json(value: InputPrompt) -> dict:
         }
     else:
         raise SerializationError("InputPrompt: no variant present")
-
-
-def deserialize_json(data: dict) -> InputPrompt:
-    if data.get("textPrompt") is not None:
-        import capo_bedrock_agent_runtime.types.text_prompt
-
-        return {
-            "textPrompt": capo_bedrock_agent_runtime.types.text_prompt.deserialize_json(
-                data["textPrompt"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("InputPrompt: no recognized variant key")
 
 
 def redact_sensitive(value: InputPrompt) -> dict[str, Any]:

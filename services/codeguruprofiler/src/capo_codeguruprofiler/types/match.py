@@ -13,25 +13,6 @@ class Match(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Match) -> dict:
-    out: dict = {}
-    if "target_frames_index" in value:
-        out["targetFramesIndex"] = value["target_frames_index"]
-    if "frame_address" in value:
-        out["frameAddress"] = value["frame_address"]
-    if "threshold_breach_value" in value:
-        out["thresholdBreachValue"] = (
-            "NaN"
-            if value["threshold_breach_value"] != value["threshold_breach_value"]
-            else "Infinity"
-            if value["threshold_breach_value"] == float("inf")
-            else "-Infinity"
-            if value["threshold_breach_value"] == float("-inf")
-            else value["threshold_breach_value"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Match:
     out: Match = {}  # type: ignore[typeddict-item]
     if data.get("targetFramesIndex") is not None:

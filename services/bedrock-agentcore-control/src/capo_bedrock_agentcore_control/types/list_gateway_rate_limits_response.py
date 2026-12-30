@@ -21,20 +21,6 @@ class ListGatewayRateLimitsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGatewayRateLimitsResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.gateway_rate_limits
-
-    out["rateLimits"] = (
-        capo_bedrock_agentcore_control.types.gateway_rate_limits.serialize_json(
-            value["rate_limits"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListGatewayRateLimitsResponse:
     out: ListGatewayRateLimitsResponse = {}  # type: ignore[typeddict-item]
     if data.get("rateLimits") is not None:

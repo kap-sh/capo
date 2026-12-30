@@ -27,24 +27,6 @@ class BatchDeleteFirewallRuleResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteFirewallRuleResult) -> dict:
-    out: dict = {}
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        import capo_route53globalresolver.types.cr_resource_status
-
-        out["status"] = (
-            capo_route53globalresolver.types.cr_resource_status.serialize_json(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDeleteFirewallRuleResult:
     out: BatchDeleteFirewallRuleResult = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:

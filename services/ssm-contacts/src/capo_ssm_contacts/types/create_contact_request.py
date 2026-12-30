@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ssm_contacts.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ssm_contacts.types.contact_alias
     import capo_ssm_contacts.types.contact_name
@@ -54,43 +52,4 @@ def serialize_aws_json_1_1(value: CreateContactRequest) -> dict:
         )
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateContactRequest:
-    out: CreateContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Alias") is not None:
-        out["alias"] = data["Alias"]
-    else:
-        out["alias"] = ""
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("Type") is not None:
-        import capo_ssm_contacts.types.contact_type
-
-        out["type"] = capo_ssm_contacts.types.contact_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_ssm_contacts.types.contact_type.ContactType", ""
-        )
-    if data.get("Plan") is not None:
-        import capo_ssm_contacts.types.plan
-
-        out["plan"] = capo_ssm_contacts.types.plan.deserialize_aws_json_1_1(
-            data["Plan"]
-        )
-    else:
-        raise DeserializationError("CreateContactRequest.plan required")
-    if data.get("Tags") is not None:
-        import capo_ssm_contacts.types.tags_list
-
-        out["tags"] = capo_ssm_contacts.types.tags_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
     return out

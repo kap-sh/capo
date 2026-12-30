@@ -80,51 +80,6 @@ def serialize_json(value: UpdateKnowledgeBaseRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateKnowledgeBaseRequest:
-    out: UpdateKnowledgeBaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("KnowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["KnowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("KnowledgeBaseConfiguration") is not None:
-        import capo_quicksight.types.knowledge_base_configuration
-
-        out["knowledge_base_configuration"] = (
-            capo_quicksight.types.knowledge_base_configuration.deserialize_json(
-                data["KnowledgeBaseConfiguration"]
-            )
-        )
-    if data.get("MediaExtractionConfiguration") is not None:
-        import capo_quicksight.types.media_extraction_configuration
-
-        out["media_extraction_configuration"] = (
-            capo_quicksight.types.media_extraction_configuration.deserialize_json(
-                data["MediaExtractionConfiguration"]
-            )
-        )
-    if data.get("IsEmailNotificationOptedForIngestionFailures") is not None:
-        out["is_email_notification_opted_for_ingestion_failures"] = data[
-            "IsEmailNotificationOptedForIngestionFailures"
-        ]
-    if data.get("AccessControlConfiguration") is not None:
-        import capo_quicksight.types.access_control_configuration
-
-        out["access_control_configuration"] = (
-            capo_quicksight.types.access_control_configuration.deserialize_json(
-                data["AccessControlConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateKnowledgeBaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "knowledge_base_configuration" in value:

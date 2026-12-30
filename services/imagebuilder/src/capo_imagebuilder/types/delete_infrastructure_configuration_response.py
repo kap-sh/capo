@@ -19,17 +19,6 @@ class DeleteInfrastructureConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteInfrastructureConfigurationResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "infrastructure_configuration_arn" in value:
-        out["infrastructureConfigurationArn"] = value[
-            "infrastructure_configuration_arn"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteInfrastructureConfigurationResponse:
     out: DeleteInfrastructureConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

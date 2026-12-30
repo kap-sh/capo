@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.boolean
     import capo_elasticache.types.global_node_group_id_list
@@ -69,39 +67,3 @@ def serialize_query(
                 "true" if value["apply_immediately"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> DecreaseNodeGroupsInGlobalReplicationGroupMessage:
-    out: DecreaseNodeGroupsInGlobalReplicationGroupMessage = {}  # type: ignore[typeddict-item]
-    child_global_replication_group_id = el.find("GlobalReplicationGroupId")
-    if child_global_replication_group_id is not None:
-        out["global_replication_group_id"] = str(
-            child_global_replication_group_id.text or ""
-        )
-    child_node_group_count = el.find("NodeGroupCount")
-    if child_node_group_count is not None:
-        out["node_group_count"] = int(child_node_group_count.text or "")
-    child_global_node_groups_to_remove = el.find("GlobalNodeGroupsToRemove")
-    if child_global_node_groups_to_remove is not None:
-        import capo_elasticache.types.global_node_group_id_list
-
-        out["global_node_groups_to_remove"] = (
-            capo_elasticache.types.global_node_group_id_list.deserialize_query(
-                child_global_node_groups_to_remove
-            )
-        )
-    child_global_node_groups_to_retain = el.find("GlobalNodeGroupsToRetain")
-    if child_global_node_groups_to_retain is not None:
-        import capo_elasticache.types.global_node_group_id_list
-
-        out["global_node_groups_to_retain"] = (
-            capo_elasticache.types.global_node_group_id_list.deserialize_query(
-                child_global_node_groups_to_retain
-            )
-        )
-    child_apply_immediately = el.find("ApplyImmediately")
-    if child_apply_immediately is not None:
-        out["apply_immediately"] = (
-            child_apply_immediately.text or ""
-        ).lower() == "true"
-    return out

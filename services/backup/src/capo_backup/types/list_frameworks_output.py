@@ -17,19 +17,6 @@ class ListFrameworksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFrameworksOutput) -> dict:
-    out: dict = {}
-    if "frameworks" in value:
-        import capo_backup.types.framework_list
-
-        out["Frameworks"] = capo_backup.types.framework_list.serialize_json(
-            value["frameworks"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFrameworksOutput:
     out: ListFrameworksOutput = {}  # type: ignore[typeddict-item]
     if data.get("Frameworks") is not None:

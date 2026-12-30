@@ -21,27 +21,6 @@ class GetAssociatedPackageGroupResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssociatedPackageGroupResult) -> dict:
-    out: dict = {}
-    if "package_group" in value:
-        import capo_codeartifact.types.package_group_description
-
-        out["packageGroup"] = (
-            capo_codeartifact.types.package_group_description.serialize_json(
-                value["package_group"]
-            )
-        )
-    if "association_type" in value:
-        import capo_codeartifact.types.package_group_association_type
-
-        out["associationType"] = (
-            capo_codeartifact.types.package_group_association_type.serialize_json(
-                value["association_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAssociatedPackageGroupResult:
     out: GetAssociatedPackageGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("packageGroup") is not None:

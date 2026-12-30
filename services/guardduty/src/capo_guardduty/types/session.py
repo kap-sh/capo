@@ -22,27 +22,6 @@ class Session(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Session) -> dict:
-    out: dict = {}
-    if "uid" in value:
-        out["uid"] = value["uid"]
-    if "mfa_status" in value:
-        import capo_guardduty.types.mfa_status
-
-        out["mfaStatus"] = capo_guardduty.types.mfa_status.serialize_json(
-            value["mfa_status"]
-        )
-    if "created_time" in value:
-        import capo_guardduty.types.timestamp
-
-        out["createdTime"] = capo_guardduty.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "issuer" in value:
-        out["issuer"] = value["issuer"]
-    return out
-
-
 def deserialize_json(data: dict) -> Session:
     out: Session = {}  # type: ignore[typeddict-item]
     if data.get("uid") is not None:

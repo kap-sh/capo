@@ -9,9 +9,5 @@ CategoryEnumList: TypeAlias = list["capo_ssm.types.category.Category"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CategoryEnumList) -> list:
-    return list(value)
-
-
 def deserialize_aws_json_1_1(data: list) -> CategoryEnumList:
     return [item for item in data if item is not None]

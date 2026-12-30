@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_devops_agent._protocol.eventstream import HeaderValue, Message
+from capo_devops_agent._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_devops_agent.types.send_message_content_block_delta
@@ -23,23 +23,6 @@ class SendMessageContentBlockDeltaEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendMessageContentBlockDeltaEvent) -> dict:
-    out: dict = {}
-    if "index" in value:
-        out["index"] = value["index"]
-    if "delta" in value:
-        import capo_devops_agent.types.send_message_content_block_delta
-
-        out["delta"] = (
-            capo_devops_agent.types.send_message_content_block_delta.serialize_json(
-                value["delta"]
-            )
-        )
-    if "sequence_number" in value:
-        out["sequenceNumber"] = value["sequence_number"]
-    return out
-
-
 def deserialize_json(data: dict) -> SendMessageContentBlockDeltaEvent:
     out: SendMessageContentBlockDeltaEvent = {}  # type: ignore[typeddict-item]
     if data.get("index") is not None:
@@ -55,17 +38,6 @@ def deserialize_json(data: dict) -> SendMessageContentBlockDeltaEvent:
     if data.get("sequenceNumber") is not None:
         out["sequence_number"] = data["sequenceNumber"]
     return out
-
-
-def serialize_event_json(value: SendMessageContentBlockDeltaEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "contentBlockDelta",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> SendMessageContentBlockDeltaEvent:

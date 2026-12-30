@@ -29,20 +29,3 @@ def serialize_xml(
     SubElement(el, "CloudWatchLogsLogGroupArn").text = str(
         value["cloud_watch_logs_log_group_arn"]
     )
-
-
-def deserialize_xml(el: Element) -> CreateQueryLoggingConfigRequest:
-    out: CreateQueryLoggingConfigRequest = {}  # type: ignore[typeddict-item]
-    child_hosted_zone_id = el.find("HostedZoneId")
-    if child_hosted_zone_id is not None:
-        out["hosted_zone_id"] = str(child_hosted_zone_id.text or "")
-    else:
-        out["hosted_zone_id"] = ""
-    child_cloud_watch_logs_log_group_arn = el.find("CloudWatchLogsLogGroupArn")
-    if child_cloud_watch_logs_log_group_arn is not None:
-        out["cloud_watch_logs_log_group_arn"] = str(
-            child_cloud_watch_logs_log_group_arn.text or ""
-        )
-    else:
-        out["cloud_watch_logs_log_group_arn"] = ""
-    return out

@@ -24,21 +24,6 @@ class AppflowIntegrationWorkflowAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppflowIntegrationWorkflowAttributes) -> dict:
-    out: dict = {}
-    import capo_customer_profiles.types.source_connector_type
-
-    out["SourceConnectorType"] = (
-        capo_customer_profiles.types.source_connector_type.serialize_json(
-            value["source_connector_type"]
-        )
-    )
-    out["ConnectorProfileName"] = value["connector_profile_name"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AppflowIntegrationWorkflowAttributes:
     out: AppflowIntegrationWorkflowAttributes = {}  # type: ignore[typeddict-item]
     if data.get("SourceConnectorType") is not None:

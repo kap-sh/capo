@@ -24,35 +24,6 @@ class MonitoringConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringConfigurationDescription) -> dict:
-    out: dict = {}
-    if "configuration_type" in value:
-        import capo_kinesis_analytics_v2.types.configuration_type
-
-        out["ConfigurationType"] = (
-            capo_kinesis_analytics_v2.types.configuration_type.serialize_aws_json_1_1(
-                value["configuration_type"]
-            )
-        )
-    if "metrics_level" in value:
-        import capo_kinesis_analytics_v2.types.metrics_level
-
-        out["MetricsLevel"] = (
-            capo_kinesis_analytics_v2.types.metrics_level.serialize_aws_json_1_1(
-                value["metrics_level"]
-            )
-        )
-    if "log_level" in value:
-        import capo_kinesis_analytics_v2.types.log_level
-
-        out["LogLevel"] = (
-            capo_kinesis_analytics_v2.types.log_level.serialize_aws_json_1_1(
-                value["log_level"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MonitoringConfigurationDescription:
     out: MonitoringConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationType") is not None:

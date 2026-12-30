@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: GetExecutionRequest) -> dict:
     out["ExportArn"] = value["export_arn"]
     out["ExecutionId"] = value["execution_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetExecutionRequest:
-    out: GetExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ExportArn") is not None:
-        out["export_arn"] = data["ExportArn"]
-    else:
-        out["export_arn"] = ""
-    if data.get("ExecutionId") is not None:
-        out["execution_id"] = data["ExecutionId"]
-    else:
-        out["execution_id"] = ""
-    return out

@@ -28,24 +28,6 @@ class FunctionRevisionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionRevisionSummary) -> dict:
-    out: dict = {}
-    out["revisionArn"] = value["revision_arn"]
-    out["revisionId"] = value["revision_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_lambda_web.types.revision_state
-
-    out["state"] = capo_lambda_web.types.revision_state.serialize_json(value["state"])
-    out["stateReason"] = value["state_reason"]
-    import capo_lambda_web.types.date_time
-
-    out["createdAt"] = capo_lambda_web.types.date_time.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> FunctionRevisionSummary:
     out: FunctionRevisionSummary = {}  # type: ignore[typeddict-item]
     if data.get("revisionArn") is not None:

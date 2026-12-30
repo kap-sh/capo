@@ -39,32 +39,3 @@ def serialize_json(value: ListEntitySecurityProfilesRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListEntitySecurityProfilesRequest:
-    out: ListEntitySecurityProfilesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("EntityType") is not None:
-        import capo_connect.types.entity_type
-
-        out["entity_type"] = capo_connect.types.entity_type.deserialize_json(
-            data["EntityType"]
-        )
-    else:
-        import typing
-
-        out["entity_type"] = typing.cast(
-            "capo_connect.types.entity_type.EntityType", ""
-        )
-    if data.get("EntityArn") is not None:
-        out["entity_arn"] = data["EntityArn"]
-    else:
-        out["entity_arn"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

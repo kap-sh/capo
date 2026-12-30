@@ -23,29 +23,6 @@ class AnalyzeIDResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnalyzeIDResponse) -> dict:
-    out: dict = {}
-    if "identity_documents" in value:
-        import capo_textract.types.identity_document_list
-
-        out["IdentityDocuments"] = (
-            capo_textract.types.identity_document_list.serialize_aws_json_1_1(
-                value["identity_documents"]
-            )
-        )
-    if "document_metadata" in value:
-        import capo_textract.types.document_metadata
-
-        out["DocumentMetadata"] = (
-            capo_textract.types.document_metadata.serialize_aws_json_1_1(
-                value["document_metadata"]
-            )
-        )
-    if "analyze_id_model_version" in value:
-        out["AnalyzeIDModelVersion"] = value["analyze_id_model_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AnalyzeIDResponse:
     out: AnalyzeIDResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityDocuments") is not None:
@@ -70,27 +47,6 @@ def deserialize_aws_json_1_1(data: dict) -> AnalyzeIDResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AnalyzeIDResponse) -> dict:
-    out: dict = {}
-    if "identity_documents" in value:
-        import capo_textract.types.identity_document_list
-
-        out["IdentityDocuments"] = (
-            capo_textract.types.identity_document_list.serialize_cbor(
-                value["identity_documents"]
-            )
-        )
-    if "document_metadata" in value:
-        import capo_textract.types.document_metadata
-
-        out["DocumentMetadata"] = capo_textract.types.document_metadata.serialize_cbor(
-            value["document_metadata"]
-        )
-    if "analyze_id_model_version" in value:
-        out["AnalyzeIDModelVersion"] = value["analyze_id_model_version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AnalyzeIDResponse:
     out: AnalyzeIDResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityDocuments") is not None:

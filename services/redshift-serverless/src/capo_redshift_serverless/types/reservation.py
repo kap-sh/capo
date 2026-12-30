@@ -38,38 +38,6 @@ class Reservation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Reservation) -> dict:
-    out: dict = {}
-    if "reservation_id" in value:
-        out["reservationId"] = value["reservation_id"]
-    if "reservation_arn" in value:
-        out["reservationArn"] = value["reservation_arn"]
-    if "start_date" in value:
-        import capo_redshift_serverless._protocol.serialize
-
-        out["startDate"] = capo_redshift_serverless._protocol.serialize.fmt_date_time(
-            value["start_date"]
-        )
-    if "end_date" in value:
-        import capo_redshift_serverless._protocol.serialize
-
-        out["endDate"] = capo_redshift_serverless._protocol.serialize.fmt_date_time(
-            value["end_date"]
-        )
-    out["capacity"] = value.get("capacity", 0)
-    if "offering" in value:
-        import capo_redshift_serverless.types.reservation_offering
-
-        out["offering"] = (
-            capo_redshift_serverless.types.reservation_offering.serialize_aws_json_1_1(
-                value["offering"]
-            )
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Reservation:
     out: Reservation = {}  # type: ignore[typeddict-item]
     if data.get("reservationId") is not None:

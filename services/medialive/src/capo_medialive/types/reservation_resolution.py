@@ -12,9 +12,5 @@ ReservationResolution: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReservationResolution) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ReservationResolution:
     return cast(ReservationResolution, data)

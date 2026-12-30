@@ -32,25 +32,6 @@ class CreateComponentVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateComponentVersionResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    out["componentName"] = value["component_name"]
-    out["componentVersion"] = value["component_version"]
-    import capo_greengrassv2.types.timestamp
-
-    out["creationTimestamp"] = capo_greengrassv2.types.timestamp.serialize_json(
-        value["creation_timestamp"]
-    )
-    import capo_greengrassv2.types.cloud_component_status
-
-    out["status"] = capo_greengrassv2.types.cloud_component_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateComponentVersionResponse:
     out: CreateComponentVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

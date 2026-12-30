@@ -17,23 +17,6 @@ class CreateBucketResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBucketResult) -> dict:
-    out: dict = {}
-    if "bucket" in value:
-        import capo_lightsail.types.bucket
-
-        out["bucket"] = capo_lightsail.types.bucket.serialize_aws_json_1_1(
-            value["bucket"]
-        )
-    if "operations" in value:
-        import capo_lightsail.types.operation_list
-
-        out["operations"] = capo_lightsail.types.operation_list.serialize_aws_json_1_1(
-            value["operations"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateBucketResult:
     out: CreateBucketResult = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:

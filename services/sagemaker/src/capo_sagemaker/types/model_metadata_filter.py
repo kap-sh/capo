@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: ModelMetadataFilter) -> dict:
     if "value" in value:
         out["Value"] = value["value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ModelMetadataFilter:
-    out: ModelMetadataFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        import capo_sagemaker.types.model_metadata_filter_type
-
-        out["name"] = (
-            capo_sagemaker.types.model_metadata_filter_type.deserialize_aws_json_1_1(
-                data["Name"]
-            )
-        )
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    return out

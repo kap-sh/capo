@@ -14,12 +14,6 @@ class StartOpportunityBulkJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartOpportunityBulkJobResponse) -> dict:
-    out: dict = {}
-    out["JobId"] = value["job_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartOpportunityBulkJobResponse:
     out: StartOpportunityBulkJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

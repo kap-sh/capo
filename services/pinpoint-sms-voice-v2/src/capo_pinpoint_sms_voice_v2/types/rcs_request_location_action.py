@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: RcsRequestLocationAction) -> dict:
     out["Text"] = value["text"]
     out["PostbackData"] = value["postback_data"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RcsRequestLocationAction:
-    out: RcsRequestLocationAction = {}  # type: ignore[typeddict-item]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    else:
-        out["text"] = ""
-    if data.get("PostbackData") is not None:
-        out["postback_data"] = data["PostbackData"]
-    else:
-        out["postback_data"] = ""
-    return out

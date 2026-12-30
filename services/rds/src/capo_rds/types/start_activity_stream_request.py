@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.activity_stream_mode
     import capo_rds.types.boolean_optional
@@ -56,31 +54,3 @@ def serialize_query(
                 "true" if value["engine_native_audit_fields_included"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> StartActivityStreamRequest:
-    out: StartActivityStreamRequest = {}  # type: ignore[typeddict-item]
-    child_resource_arn = el.find("ResourceArn")
-    if child_resource_arn is not None:
-        out["resource_arn"] = str(child_resource_arn.text or "")
-    child_mode = el.find("Mode")
-    if child_mode is not None:
-        import capo_rds.types.activity_stream_mode
-
-        out["mode"] = capo_rds.types.activity_stream_mode.deserialize_query(child_mode)
-    child_kms_key_id = el.find("KmsKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_apply_immediately = el.find("ApplyImmediately")
-    if child_apply_immediately is not None:
-        out["apply_immediately"] = (
-            child_apply_immediately.text or ""
-        ).lower() == "true"
-    child_engine_native_audit_fields_included = el.find(
-        "EngineNativeAuditFieldsIncluded"
-    )
-    if child_engine_native_audit_fields_included is not None:
-        out["engine_native_audit_fields_included"] = (
-            child_engine_native_audit_fields_included.text or ""
-        ).lower() == "true"
-    return out

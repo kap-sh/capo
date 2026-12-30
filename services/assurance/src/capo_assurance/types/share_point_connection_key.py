@@ -18,12 +18,3 @@ def serialize_cbor(value: SharePointConnectionKey) -> dict:
     out: dict = {}
     out["tenantId"] = value["tenant_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> SharePointConnectionKey:
-    out: SharePointConnectionKey = {}  # type: ignore[typeddict-item]
-    if data.get("tenantId") is not None:
-        out["tenant_id"] = data["tenantId"]
-    else:
-        out["tenant_id"] = ""
-    return out

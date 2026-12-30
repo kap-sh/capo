@@ -19,14 +19,6 @@ class AnalyzedResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyzedResourceSummary) -> dict:
-    out: dict = {}
-    out["resourceArn"] = value["resource_arn"]
-    out["resourceOwnerAccount"] = value["resource_owner_account"]
-    out["resourceType"] = value["resource_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> AnalyzedResourceSummary:
     out: AnalyzedResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:

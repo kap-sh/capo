@@ -41,49 +41,6 @@ class PremiumRepository(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PremiumRepository) -> dict:
-    out: dict = {}
-    if "repository_arn" in value:
-        out["repositoryArn"] = value["repository_arn"]
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "repository_uri" in value:
-        out["repositoryUri"] = value["repository_uri"]
-    if "created_at" in value:
-        import capo_ecr_public.types.creation_timestamp
-
-        out["createdAt"] = (
-            capo_ecr_public.types.creation_timestamp.serialize_aws_json_1_1(
-                value["created_at"]
-            )
-        )
-    if "marketplace_products" in value:
-        import capo_ecr_public.types.marketplace_product_id_list
-
-        out["marketplaceProducts"] = (
-            capo_ecr_public.types.marketplace_product_id_list.serialize_aws_json_1_1(
-                value["marketplace_products"]
-            )
-        )
-    if "associated_repositories" in value:
-        import capo_ecr_public.types.associated_repository_list
-
-        out["associatedRepositories"] = (
-            capo_ecr_public.types.associated_repository_list.serialize_aws_json_1_1(
-                value["associated_repositories"]
-            )
-        )
-    if "state" in value:
-        import capo_ecr_public.types.repository_state
-
-        out["state"] = capo_ecr_public.types.repository_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PremiumRepository:
     out: PremiumRepository = {}  # type: ignore[typeddict-item]
     if data.get("repositoryArn") is not None:

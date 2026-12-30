@@ -37,27 +37,6 @@ class UpdateRuntimeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRuntimeResponse) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "license_info" in value:
-        out["LicenseInfo"] = value["license_info"]
-    if "release_lifecycle" in value:
-        import capo_lambda_core.types.runtime_release_lifecycle
-
-        out["ReleaseLifecycle"] = (
-            capo_lambda_core.types.runtime_release_lifecycle.serialize_json(
-                value["release_lifecycle"]
-            )
-        )
-    out["Created"] = value["created"]
-    out["LastModified"] = value["last_modified"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateRuntimeResponse:
     out: UpdateRuntimeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

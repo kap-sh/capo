@@ -18,21 +18,6 @@ class ListInstancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInstancesResponse) -> dict:
-    out: dict = {}
-    if "instance_summaries" in value:
-        import capo_license_manager_user_subscriptions.types.instance_summary_list
-
-        out["InstanceSummaries"] = (
-            capo_license_manager_user_subscriptions.types.instance_summary_list.serialize_json(
-                value["instance_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListInstancesResponse:
     out: ListInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceSummaries") is not None:

@@ -32,16 +32,3 @@ def serialize_aws_json_1_1(value: ListProjectPoliciesRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListProjectPoliciesRequest:
-    out: ListProjectPoliciesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProjectArn") is not None:
-        out["project_arn"] = data["ProjectArn"]
-    else:
-        out["project_arn"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

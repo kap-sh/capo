@@ -17,15 +17,6 @@ class GetUserResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetUserResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.user
-
-    capo_iam.types.user.serialize_query(value["user"], pairs, f"{key_prefix}User")
-
-
 def deserialize_query(el: Element) -> GetUserResponse:
     out: GetUserResponse = {}  # type: ignore[typeddict-item]
     child_user = el.find("User")

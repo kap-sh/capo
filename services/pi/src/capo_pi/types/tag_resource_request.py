@@ -34,31 +34,6 @@ def serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceType") is not None:
-        import capo_pi.types.service_type
-
-        out["service_type"] = capo_pi.types.service_type.deserialize_aws_json_1_1(
-            data["ServiceType"]
-        )
-    else:
-        import typing
-
-        out["service_type"] = typing.cast("capo_pi.types.service_type.ServiceType", "")
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_pi.types.tag_list
-
-        out["tags"] = capo_pi.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    else:
-        out["tags"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TagResourceRequest) -> dict:
     out: dict = {}
@@ -71,29 +46,4 @@ def serialize_cbor(value: TagResourceRequest) -> dict:
     import capo_pi.types.tag_list
 
     out["Tags"] = capo_pi.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceType") is not None:
-        import capo_pi.types.service_type
-
-        out["service_type"] = capo_pi.types.service_type.deserialize_cbor(
-            data["ServiceType"]
-        )
-    else:
-        import typing
-
-        out["service_type"] = typing.cast("capo_pi.types.service_type.ServiceType", "")
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_pi.types.tag_list
-
-        out["tags"] = capo_pi.types.tag_list.deserialize_cbor(data["Tags"])
-    else:
-        out["tags"] = []
     return out

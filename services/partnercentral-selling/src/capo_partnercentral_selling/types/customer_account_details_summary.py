@@ -14,12 +14,6 @@ class CustomerAccountDetailsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomerAccountDetailsSummary) -> dict:
-    out: dict = {}
-    out["CompanyName"] = value["company_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CustomerAccountDetailsSummary:
     out: CustomerAccountDetailsSummary = {}  # type: ignore[typeddict-item]
     if data.get("CompanyName") is not None:

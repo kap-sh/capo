@@ -56,36 +56,3 @@ def serialize_json(value: CreateDnsSetupUrlRequest) -> dict:
 
         out["Bimi"] = capo_sesv2.types.dns_setup_bimi.serialize_json(value["bimi"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateDnsSetupUrlRequest:
-    out: CreateDnsSetupUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EmailIdentity") is not None:
-        out["email_identity"] = data["EmailIdentity"]
-    else:
-        out["email_identity"] = ""
-    if data.get("Dkim") is not None:
-        import capo_sesv2.types.dns_setup_dkim
-
-        out["dkim"] = capo_sesv2.types.dns_setup_dkim.deserialize_json(data["Dkim"])
-    if data.get("MailFrom") is not None:
-        import capo_sesv2.types.dns_setup_mail_from
-
-        out["mail_from"] = capo_sesv2.types.dns_setup_mail_from.deserialize_json(
-            data["MailFrom"]
-        )
-    if data.get("Dmarc") is not None:
-        import capo_sesv2.types.dns_setup_dmarc
-
-        out["dmarc"] = capo_sesv2.types.dns_setup_dmarc.deserialize_json(data["Dmarc"])
-    if data.get("Tracking") is not None:
-        import capo_sesv2.types.dns_setup_tracking
-
-        out["tracking"] = capo_sesv2.types.dns_setup_tracking.deserialize_json(
-            data["Tracking"]
-        )
-    if data.get("Bimi") is not None:
-        import capo_sesv2.types.dns_setup_bimi
-
-        out["bimi"] = capo_sesv2.types.dns_setup_bimi.deserialize_json(data["Bimi"])
-    return out

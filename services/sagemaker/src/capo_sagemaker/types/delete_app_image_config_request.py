@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DeleteAppImageConfigRequest) -> dict:
     if "app_image_config_name" in value:
         out["AppImageConfigName"] = value["app_image_config_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAppImageConfigRequest:
-    out: DeleteAppImageConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppImageConfigName") is not None:
-        out["app_image_config_name"] = data["AppImageConfigName"]
-    return out

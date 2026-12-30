@@ -19,20 +19,6 @@ class DescribeDhcpOptionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeDhcpOptionsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "dhcp_options" in value:
-        import capo_ec2.types.dhcp_options_list
-
-        capo_ec2.types.dhcp_options_list.serialize_ec2_query(
-            value["dhcp_options"], pairs, f"{key_prefix}DhcpOptionsSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeDhcpOptionsResult:
     out: DescribeDhcpOptionsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")

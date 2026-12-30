@@ -50,35 +50,6 @@ def serialize_json(value: SearchUsersRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SearchUsersRequest:
-    out: SearchUsersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("Realm") is not None:
-        out["realm"] = data["Realm"]
-    if data.get("SearchString") is not None:
-        out["search_string"] = data["SearchString"]
-    else:
-        out["search_string"] = ""
-    if data.get("SearchAttributes") is not None:
-        import capo_directory_service_data.types.ldap_display_name_list
-
-        out["search_attributes"] = (
-            capo_directory_service_data.types.ldap_display_name_list.deserialize_json(
-                data["SearchAttributes"]
-            )
-        )
-    else:
-        out["search_attributes"] = []
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out
-
-
 def redact_sensitive(value: SearchUsersRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "search_string" in value:

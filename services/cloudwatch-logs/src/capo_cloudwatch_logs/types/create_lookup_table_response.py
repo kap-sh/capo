@@ -17,15 +17,6 @@ class CreateLookupTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLookupTableResponse) -> dict:
-    out: dict = {}
-    if "lookup_table_arn" in value:
-        out["lookupTableArn"] = value["lookup_table_arn"]
-    if "created_at" in value:
-        out["createdAt"] = value["created_at"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateLookupTableResponse:
     out: CreateLookupTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("lookupTableArn") is not None:

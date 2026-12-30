@@ -23,23 +23,6 @@ class RateCardItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RateCardItem) -> dict:
-    out: dict = {}
-    if "dimension_key" in value:
-        out["dimensionKey"] = value["dimension_key"]
-    if "price" in value:
-        out["price"] = value["price"]
-    if "regional_prices" in value:
-        import capo_marketplace_agreement.types.regional_price_list
-
-        out["regionalPrices"] = (
-            capo_marketplace_agreement.types.regional_price_list.serialize_aws_json_1_0(
-                value["regional_prices"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RateCardItem:
     out: RateCardItem = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:
@@ -58,23 +41,6 @@ def deserialize_aws_json_1_0(data: dict) -> RateCardItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RateCardItem) -> dict:
-    out: dict = {}
-    if "dimension_key" in value:
-        out["dimensionKey"] = value["dimension_key"]
-    if "price" in value:
-        out["price"] = value["price"]
-    if "regional_prices" in value:
-        import capo_marketplace_agreement.types.regional_price_list
-
-        out["regionalPrices"] = (
-            capo_marketplace_agreement.types.regional_price_list.serialize_cbor(
-                value["regional_prices"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RateCardItem:
     out: RateCardItem = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:

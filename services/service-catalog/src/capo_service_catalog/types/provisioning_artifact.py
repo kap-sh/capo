@@ -34,33 +34,6 @@ class ProvisioningArtifact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisioningArtifact) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_time" in value:
-        import capo_service_catalog.types.provisioning_artifact_created_time
-
-        out["CreatedTime"] = (
-            capo_service_catalog.types.provisioning_artifact_created_time.serialize_aws_json_1_1(
-                value["created_time"]
-            )
-        )
-    if "guidance" in value:
-        import capo_service_catalog.types.provisioning_artifact_guidance
-
-        out["Guidance"] = (
-            capo_service_catalog.types.provisioning_artifact_guidance.serialize_aws_json_1_1(
-                value["guidance"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifact:
     out: ProvisioningArtifact = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -89,33 +62,6 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifact:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProvisioningArtifact) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_time" in value:
-        import capo_service_catalog.types.provisioning_artifact_created_time
-
-        out["CreatedTime"] = (
-            capo_service_catalog.types.provisioning_artifact_created_time.serialize_cbor(
-                value["created_time"]
-            )
-        )
-    if "guidance" in value:
-        import capo_service_catalog.types.provisioning_artifact_guidance
-
-        out["Guidance"] = (
-            capo_service_catalog.types.provisioning_artifact_guidance.serialize_cbor(
-                value["guidance"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProvisioningArtifact:
     out: ProvisioningArtifact = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

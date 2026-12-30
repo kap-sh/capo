@@ -22,26 +22,8 @@ def serialize_aws_json_1_0(value: PointInTimeRecovery) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PointInTimeRecovery:
-    out: PointInTimeRecovery = {}  # type: ignore[typeddict-item]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    else:
-        out["status"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PointInTimeRecovery) -> dict:
     out: dict = {}
     out["status"] = value["status"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> PointInTimeRecovery:
-    out: PointInTimeRecovery = {}  # type: ignore[typeddict-item]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    else:
-        out["status"] = ""
     return out

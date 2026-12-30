@@ -56,30 +56,3 @@ def serialize_json(value: ListTelemetryRulesForOrganizationInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListTelemetryRulesForOrganizationInput:
-    out: ListTelemetryRulesForOrganizationInput = {}  # type: ignore[typeddict-item]
-    if data.get("RuleNamePrefix") is not None:
-        out["rule_name_prefix"] = data["RuleNamePrefix"]
-    if data.get("SourceAccountIds") is not None:
-        import capo_observabilityadmin.types.account_identifiers
-
-        out["source_account_ids"] = (
-            capo_observabilityadmin.types.account_identifiers.deserialize_json(
-                data["SourceAccountIds"]
-            )
-        )
-    if data.get("SourceOrganizationUnitIds") is not None:
-        import capo_observabilityadmin.types.organization_unit_identifiers
-
-        out["source_organization_unit_ids"] = (
-            capo_observabilityadmin.types.organization_unit_identifiers.deserialize_json(
-                data["SourceOrganizationUnitIds"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

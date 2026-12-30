@@ -14,13 +14,6 @@ class AssociatedFace(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociatedFace) -> dict:
-    out: dict = {}
-    if "face_id" in value:
-        out["FaceId"] = value["face_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociatedFace:
     out: AssociatedFace = {}  # type: ignore[typeddict-item]
     if data.get("FaceId") is not None:

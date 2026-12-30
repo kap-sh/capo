@@ -14,17 +14,6 @@ class GetGeoMatchSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetGeoMatchSetResponse) -> dict:
-    out: dict = {}
-    if "geo_match_set" in value:
-        import capo_waf.types.geo_match_set
-
-        out["GeoMatchSet"] = capo_waf.types.geo_match_set.serialize_aws_json_1_1(
-            value["geo_match_set"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetGeoMatchSetResponse:
     out: GetGeoMatchSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("GeoMatchSet") is not None:

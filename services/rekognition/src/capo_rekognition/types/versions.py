@@ -23,12 +23,3 @@ def serialize_aws_json_1_1(value: Versions) -> dict:
     if "maximum" in value:
         out["Maximum"] = value["maximum"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> Versions:
-    out: Versions = {}  # type: ignore[typeddict-item]
-    if data.get("Minimum") is not None:
-        out["minimum"] = data["Minimum"]
-    if data.get("Maximum") is not None:
-        out["maximum"] = data["Maximum"]
-    return out

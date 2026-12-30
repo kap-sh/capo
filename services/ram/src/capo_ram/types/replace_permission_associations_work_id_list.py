@@ -13,7 +13,3 @@ ReplacePermissionAssociationsWorkIdList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: ReplacePermissionAssociationsWorkIdList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ReplacePermissionAssociationsWorkIdList:
-    return [item for item in data if item is not None]

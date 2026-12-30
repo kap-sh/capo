@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_docdb._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_docdb.types.boolean
     import capo_docdb.types.boolean_optional
@@ -124,62 +122,3 @@ def serialize_query(
                 "true" if value["certificate_rotation_restart"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> ModifyDBInstanceMessage:
-    out: ModifyDBInstanceMessage = {}  # type: ignore[typeddict-item]
-    child_db_instance_identifier = el.find("DBInstanceIdentifier")
-    if child_db_instance_identifier is not None:
-        out["db_instance_identifier"] = str(child_db_instance_identifier.text or "")
-    child_db_instance_class = el.find("DBInstanceClass")
-    if child_db_instance_class is not None:
-        out["db_instance_class"] = str(child_db_instance_class.text or "")
-    child_apply_immediately = el.find("ApplyImmediately")
-    if child_apply_immediately is not None:
-        out["apply_immediately"] = (
-            child_apply_immediately.text or ""
-        ).lower() == "true"
-    child_preferred_maintenance_window = el.find("PreferredMaintenanceWindow")
-    if child_preferred_maintenance_window is not None:
-        out["preferred_maintenance_window"] = str(
-            child_preferred_maintenance_window.text or ""
-        )
-    child_auto_minor_version_upgrade = el.find("AutoMinorVersionUpgrade")
-    if child_auto_minor_version_upgrade is not None:
-        out["auto_minor_version_upgrade"] = (
-            child_auto_minor_version_upgrade.text or ""
-        ).lower() == "true"
-    child_new_db_instance_identifier = el.find("NewDBInstanceIdentifier")
-    if child_new_db_instance_identifier is not None:
-        out["new_db_instance_identifier"] = str(
-            child_new_db_instance_identifier.text or ""
-        )
-    child_ca_certificate_identifier = el.find("CACertificateIdentifier")
-    if child_ca_certificate_identifier is not None:
-        out["ca_certificate_identifier"] = str(
-            child_ca_certificate_identifier.text or ""
-        )
-    child_copy_tags_to_snapshot = el.find("CopyTagsToSnapshot")
-    if child_copy_tags_to_snapshot is not None:
-        out["copy_tags_to_snapshot"] = (
-            child_copy_tags_to_snapshot.text or ""
-        ).lower() == "true"
-    child_promotion_tier = el.find("PromotionTier")
-    if child_promotion_tier is not None:
-        out["promotion_tier"] = int(child_promotion_tier.text or "")
-    child_enable_performance_insights = el.find("EnablePerformanceInsights")
-    if child_enable_performance_insights is not None:
-        out["enable_performance_insights"] = (
-            child_enable_performance_insights.text or ""
-        ).lower() == "true"
-    child_performance_insights_kms_key_id = el.find("PerformanceInsightsKMSKeyId")
-    if child_performance_insights_kms_key_id is not None:
-        out["performance_insights_kms_key_id"] = str(
-            child_performance_insights_kms_key_id.text or ""
-        )
-    child_certificate_rotation_restart = el.find("CertificateRotationRestart")
-    if child_certificate_rotation_restart is not None:
-        out["certificate_rotation_restart"] = (
-            child_certificate_rotation_restart.text or ""
-        ).lower() == "true"
-    return out

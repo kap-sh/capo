@@ -22,19 +22,6 @@ def serialize_json(value: CommandEndpoints) -> list:
     return out
 
 
-def deserialize_json(data: list) -> CommandEndpoints:
-    import capo_iot_managed_integrations.types.command_endpoint
-
-    out: CommandEndpoints = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_iot_managed_integrations.types.command_endpoint.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: CommandEndpoints) -> list[Any]:
     import capo_iot_managed_integrations.types.command_endpoint
 

@@ -34,29 +34,6 @@ class UpdatePullThroughCacheRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdatePullThroughCacheRuleResponse) -> dict:
-    out: dict = {}
-    if "ecr_repository_prefix" in value:
-        out["ecrRepositoryPrefix"] = value["ecr_repository_prefix"]
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "updated_at" in value:
-        import capo_ecr.types.updated_timestamp
-
-        out["updatedAt"] = capo_ecr.types.updated_timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    if "credential_arn" in value:
-        out["credentialArn"] = value["credential_arn"]
-    if "custom_role_arn" in value:
-        out["customRoleArn"] = value["custom_role_arn"]
-    if "upstream_role_arn" in value:
-        out["upstreamRoleArn"] = value["upstream_role_arn"]
-    if "upstream_repository_prefix" in value:
-        out["upstreamRepositoryPrefix"] = value["upstream_repository_prefix"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdatePullThroughCacheRuleResponse:
     out: UpdatePullThroughCacheRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ecrRepositoryPrefix") is not None:

@@ -13,17 +13,6 @@ class ModifyClusterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyClusterResponse) -> dict:
-    out: dict = {}
-    if "cluster" in value:
-        import capo_cloudhsm_v2.types.cluster
-
-        out["Cluster"] = capo_cloudhsm_v2.types.cluster.serialize_aws_json_1_1(
-            value["cluster"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModifyClusterResponse:
     out: ModifyClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("Cluster") is not None:
@@ -36,15 +25,6 @@ def deserialize_aws_json_1_1(data: dict) -> ModifyClusterResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifyClusterResponse) -> dict:
-    out: dict = {}
-    if "cluster" in value:
-        import capo_cloudhsm_v2.types.cluster
-
-        out["Cluster"] = capo_cloudhsm_v2.types.cluster.serialize_cbor(value["cluster"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> ModifyClusterResponse:
     out: ModifyClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("Cluster") is not None:

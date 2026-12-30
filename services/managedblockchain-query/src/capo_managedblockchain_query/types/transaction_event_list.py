@@ -11,17 +11,6 @@ TransactionEventList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransactionEventList) -> list:
-    import capo_managedblockchain_query.types.transaction_event
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_managedblockchain_query.types.transaction_event.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> TransactionEventList:
     import capo_managedblockchain_query.types.transaction_event
 

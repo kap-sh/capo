@@ -20,18 +20,3 @@ def serialize_json(value: StartReadSetImportJobSourceList) -> list:
             capo_omics.types.start_read_set_import_job_source_item.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> StartReadSetImportJobSourceList:
-    import capo_omics.types.start_read_set_import_job_source_item
-
-    out: StartReadSetImportJobSourceList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_omics.types.start_read_set_import_job_source_item.deserialize_json(
-                item
-            )
-        )
-    return out

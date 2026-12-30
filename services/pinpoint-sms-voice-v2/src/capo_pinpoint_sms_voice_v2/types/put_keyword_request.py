@@ -35,22 +35,3 @@ def serialize_aws_json_1_0(value: PutKeywordRequest) -> dict:
     if "keyword_action" in value:
         out["KeywordAction"] = value["keyword_action"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PutKeywordRequest:
-    out: PutKeywordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OriginationIdentity") is not None:
-        out["origination_identity"] = data["OriginationIdentity"]
-    else:
-        out["origination_identity"] = ""
-    if data.get("Keyword") is not None:
-        out["keyword"] = data["Keyword"]
-    else:
-        out["keyword"] = ""
-    if data.get("KeywordMessage") is not None:
-        out["keyword_message"] = data["KeywordMessage"]
-    else:
-        out["keyword_message"] = ""
-    if data.get("KeywordAction") is not None:
-        out["keyword_action"] = data["KeywordAction"]
-    return out

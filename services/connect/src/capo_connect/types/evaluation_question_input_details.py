@@ -16,19 +16,6 @@ class EvaluationQuestionInputDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationQuestionInputDetails) -> dict:
-    out: dict = {}
-    if "transcript_type" in value:
-        import capo_connect.types.evaluation_transcript_type
-
-        out["TranscriptType"] = (
-            capo_connect.types.evaluation_transcript_type.serialize_json(
-                value["transcript_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationQuestionInputDetails:
     out: EvaluationQuestionInputDetails = {}  # type: ignore[typeddict-item]
     if data.get("TranscriptType") is not None:

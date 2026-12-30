@@ -52,39 +52,6 @@ def serialize_json(value: CreateMediaConcatenationPipelineRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateMediaConcatenationPipelineRequest:
-    out: CreateMediaConcatenationPipelineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Sources") is not None:
-        import capo_chime_sdk_media_pipelines.types.concatenation_source_list
-
-        out["sources"] = (
-            capo_chime_sdk_media_pipelines.types.concatenation_source_list.deserialize_json(
-                data["Sources"]
-            )
-        )
-    else:
-        out["sources"] = []
-    if data.get("Sinks") is not None:
-        import capo_chime_sdk_media_pipelines.types.concatenation_sink_list
-
-        out["sinks"] = (
-            capo_chime_sdk_media_pipelines.types.concatenation_sink_list.deserialize_json(
-                data["Sinks"]
-            )
-        )
-    else:
-        out["sinks"] = []
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Tags") is not None:
-        import capo_chime_sdk_media_pipelines.types.tag_list
-
-        out["tags"] = capo_chime_sdk_media_pipelines.types.tag_list.deserialize_json(
-            data["Tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateMediaConcatenationPipelineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sources" in value:

@@ -16,19 +16,6 @@ class PutEventsConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEventsConfigurationResponse) -> dict:
-    out: dict = {}
-    if "events_configuration" in value:
-        import capo_chime.types.events_configuration
-
-        out["EventsConfiguration"] = (
-            capo_chime.types.events_configuration.serialize_json(
-                value["events_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PutEventsConfigurationResponse:
     out: PutEventsConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventsConfiguration") is not None:

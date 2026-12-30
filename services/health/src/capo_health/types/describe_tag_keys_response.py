@@ -14,17 +14,6 @@ class DescribeTagKeysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTagKeysResponse) -> dict:
-    out: dict = {}
-    if "keys" in value:
-        import capo_health.types.resource_tag_key_list
-
-        out["keys"] = capo_health.types.resource_tag_key_list.serialize_aws_json_1_1(
-            value["keys"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeTagKeysResponse:
     out: DescribeTagKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("keys") is not None:
@@ -37,17 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTagKeysResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeTagKeysResponse) -> dict:
-    out: dict = {}
-    if "keys" in value:
-        import capo_health.types.resource_tag_key_list
-
-        out["keys"] = capo_health.types.resource_tag_key_list.serialize_cbor(
-            value["keys"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeTagKeysResponse:
     out: DescribeTagKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("keys") is not None:

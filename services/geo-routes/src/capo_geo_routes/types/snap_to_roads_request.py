@@ -73,49 +73,6 @@ def serialize_json(value: SnapToRoadsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SnapToRoadsRequest:
-    out: SnapToRoadsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    if data.get("SnappedGeometryFormat") is not None:
-        import capo_geo_routes.types.geometry_format
-
-        out["snapped_geometry_format"] = (
-            capo_geo_routes.types.geometry_format.deserialize_json(
-                data["SnappedGeometryFormat"]
-            )
-        )
-    if data.get("SnapRadius") is not None:
-        out["snap_radius"] = data["SnapRadius"]
-    if data.get("TracePoints") is not None:
-        import capo_geo_routes.types.road_snap_trace_point_list
-
-        out["trace_points"] = (
-            capo_geo_routes.types.road_snap_trace_point_list.deserialize_json(
-                data["TracePoints"]
-            )
-        )
-    else:
-        out["trace_points"] = []
-    if data.get("TravelMode") is not None:
-        import capo_geo_routes.types.road_snap_travel_mode
-
-        out["travel_mode"] = (
-            capo_geo_routes.types.road_snap_travel_mode.deserialize_json(
-                data["TravelMode"]
-            )
-        )
-    if data.get("TravelModeOptions") is not None:
-        import capo_geo_routes.types.road_snap_travel_mode_options
-
-        out["travel_mode_options"] = (
-            capo_geo_routes.types.road_snap_travel_mode_options.deserialize_json(
-                data["TravelModeOptions"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: SnapToRoadsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key" in value:

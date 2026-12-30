@@ -24,31 +24,6 @@ class DescribeReleaseLabelOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeReleaseLabelOutput) -> dict:
-    out: dict = {}
-    if "release_label" in value:
-        out["ReleaseLabel"] = value["release_label"]
-    if "applications" in value:
-        import capo_emr.types.simplified_application_list
-
-        out["Applications"] = (
-            capo_emr.types.simplified_application_list.serialize_aws_json_1_1(
-                value["applications"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "available_os_releases" in value:
-        import capo_emr.types.os_release_list
-
-        out["AvailableOSReleases"] = (
-            capo_emr.types.os_release_list.serialize_aws_json_1_1(
-                value["available_os_releases"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeReleaseLabelOutput:
     out: DescribeReleaseLabelOutput = {}  # type: ignore[typeddict-item]
     if data.get("ReleaseLabel") is not None:

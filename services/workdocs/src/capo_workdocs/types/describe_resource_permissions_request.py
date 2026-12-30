@@ -33,21 +33,6 @@ def serialize_json(value: DescribeResourcePermissionsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DescribeResourcePermissionsRequest:
-    out: DescribeResourcePermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("PrincipalId") is not None:
-        out["principal_id"] = data["PrincipalId"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out
-
-
 def redact_sensitive(value: DescribeResourcePermissionsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

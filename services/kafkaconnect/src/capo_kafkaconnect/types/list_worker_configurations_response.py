@@ -19,21 +19,6 @@ class ListWorkerConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkerConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "worker_configurations" in value:
-        import capo_kafkaconnect.types.__list_of_worker_configuration_summary
-
-        out["workerConfigurations"] = (
-            capo_kafkaconnect.types.__list_of_worker_configuration_summary.serialize_json(
-                value["worker_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListWorkerConfigurationsResponse:
     out: ListWorkerConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

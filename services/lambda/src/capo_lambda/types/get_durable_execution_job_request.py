@@ -20,16 +20,3 @@ class GetDurableExecutionJobRequest(TypedDict, closed=True):
 def serialize_json(value: GetDurableExecutionJobRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDurableExecutionJobRequest:
-    out: GetDurableExecutionJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("JobId") is not None:
-        out["job_id"] = data["JobId"]
-    else:
-        out["job_id"] = ""
-    return out

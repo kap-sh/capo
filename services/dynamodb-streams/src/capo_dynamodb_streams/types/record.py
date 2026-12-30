@@ -29,43 +29,6 @@ class Record(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Record) -> dict:
-    out: dict = {}
-    if "event_id" in value:
-        out["eventID"] = value["event_id"]
-    if "event_name" in value:
-        import capo_dynamodb_streams.types.operation_type
-
-        out["eventName"] = (
-            capo_dynamodb_streams.types.operation_type.serialize_aws_json_1_0(
-                value["event_name"]
-            )
-        )
-    if "event_version" in value:
-        out["eventVersion"] = value["event_version"]
-    if "event_source" in value:
-        out["eventSource"] = value["event_source"]
-    if "aws_region" in value:
-        out["awsRegion"] = value["aws_region"]
-    if "dynamodb" in value:
-        import capo_dynamodb_streams.types.stream_record
-
-        out["dynamodb"] = (
-            capo_dynamodb_streams.types.stream_record.serialize_aws_json_1_0(
-                value["dynamodb"]
-            )
-        )
-    if "user_identity" in value:
-        import capo_dynamodb_streams.types.identity
-
-        out["userIdentity"] = (
-            capo_dynamodb_streams.types.identity.serialize_aws_json_1_0(
-                value["user_identity"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Record:
     out: Record = {}  # type: ignore[typeddict-item]
     if data.get("eventID") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_supplychain.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_supplychain.types.data_integration_flow_name
     import capo_supplychain.types.data_integration_flow_source_list
@@ -58,55 +56,6 @@ def serialize_json(value: CreateDataIntegrationFlowRequest) -> dict:
         import capo_supplychain.types.tag_map
 
         out["tags"] = capo_supplychain.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateDataIntegrationFlowRequest:
-    out: CreateDataIntegrationFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instanceId") is not None:
-        out["instance_id"] = data["instanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("sources") is not None:
-        import capo_supplychain.types.data_integration_flow_source_list
-
-        out["sources"] = (
-            capo_supplychain.types.data_integration_flow_source_list.deserialize_json(
-                data["sources"]
-            )
-        )
-    else:
-        out["sources"] = []
-    if data.get("transformation") is not None:
-        import capo_supplychain.types.data_integration_flow_transformation
-
-        out["transformation"] = (
-            capo_supplychain.types.data_integration_flow_transformation.deserialize_json(
-                data["transformation"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateDataIntegrationFlowRequest.transformation required"
-        )
-    if data.get("target") is not None:
-        import capo_supplychain.types.data_integration_flow_target
-
-        out["target"] = (
-            capo_supplychain.types.data_integration_flow_target.deserialize_json(
-                data["target"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateDataIntegrationFlowRequest.target required")
-    if data.get("tags") is not None:
-        import capo_supplychain.types.tag_map
-
-        out["tags"] = capo_supplychain.types.tag_map.deserialize_json(data["tags"])
     return out
 
 

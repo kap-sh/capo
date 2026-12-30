@@ -22,18 +22,3 @@ def serialize_json(value: SaaSProductVisibilityFilterValueList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> SaaSProductVisibilityFilterValueList:
-    import capo_marketplace_catalog.types.saa_s_product_visibility_string
-
-    out: SaaSProductVisibilityFilterValueList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_marketplace_catalog.types.saa_s_product_visibility_string.deserialize_json(
-                item
-            )
-        )
-    return out

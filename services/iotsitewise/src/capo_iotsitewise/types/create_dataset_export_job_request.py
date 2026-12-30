@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iotsitewise.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iotsitewise.types.client_token
     import capo_iotsitewise.types.dataset_export_job_name_input
@@ -54,41 +52,4 @@ def serialize_json(value: CreateDatasetExportJobRequest) -> dict:
             value["error_report_location"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateDatasetExportJobRequest:
-    out: CreateDatasetExportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("destinationS3Uri") is not None:
-        out["destination_s3_uri"] = data["destinationS3Uri"]
-    else:
-        out["destination_s3_uri"] = ""
-    if data.get("input") is not None:
-        import capo_iotsitewise.types.processing_input
-
-        out["input"] = capo_iotsitewise.types.processing_input.deserialize_json(
-            data["input"]
-        )
-    else:
-        out["input"] = {"$unknown": {"name": ""}}
-    if data.get("jobName") is not None:
-        out["job_name"] = data["jobName"]
-    if data.get("errorReportLocation") is not None:
-        import capo_iotsitewise.types.export_error_report_location
-
-        out["error_report_location"] = (
-            capo_iotsitewise.types.export_error_report_location.deserialize_json(
-                data["errorReportLocation"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateDatasetExportJobRequest.error_report_location required"
-        )
     return out

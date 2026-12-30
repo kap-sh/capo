@@ -16,20 +16,6 @@ class ListPoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPoliciesResponse) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.policy_summary_list
-
-    out["policySummaries"] = (
-        capo_resiliencehubv2.types.policy_summary_list.serialize_json(
-            value["policy_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPoliciesResponse:
     out: ListPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("policySummaries") is not None:

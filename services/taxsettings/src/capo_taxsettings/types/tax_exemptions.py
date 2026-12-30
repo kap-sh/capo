@@ -9,15 +9,6 @@ TaxExemptions: TypeAlias = list["capo_taxsettings.types.tax_exemption.TaxExempti
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaxExemptions) -> list:
-    import capo_taxsettings.types.tax_exemption
-
-    out: list = []
-    for item in value:
-        out.append(capo_taxsettings.types.tax_exemption.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TaxExemptions:
     import capo_taxsettings.types.tax_exemption
 

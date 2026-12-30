@@ -17,12 +17,3 @@ class ListGroupCertificateAuthoritiesRequest(TypedDict, closed=True):
 def serialize_json(value: ListGroupCertificateAuthoritiesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListGroupCertificateAuthoritiesRequest:
-    out: ListGroupCertificateAuthoritiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GroupId") is not None:
-        out["group_id"] = data["GroupId"]
-    else:
-        out["group_id"] = ""
-    return out

@@ -45,22 +45,3 @@ def serialize_aws_json_1_1(value: DescribeAppRequest) -> dict:
     if "app_name" in value:
         out["AppName"] = value["app_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeAppRequest:
-    out: DescribeAppRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainId") is not None:
-        out["domain_id"] = data["DomainId"]
-    if data.get("UserProfileName") is not None:
-        out["user_profile_name"] = data["UserProfileName"]
-    if data.get("SpaceName") is not None:
-        out["space_name"] = data["SpaceName"]
-    if data.get("AppType") is not None:
-        import capo_sagemaker.types.app_type
-
-        out["app_type"] = capo_sagemaker.types.app_type.deserialize_aws_json_1_1(
-            data["AppType"]
-        )
-    if data.get("AppName") is not None:
-        out["app_name"] = data["AppName"]
-    return out

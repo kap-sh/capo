@@ -21,27 +21,6 @@ class ServiceActionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceActionDetail) -> dict:
-    out: dict = {}
-    if "service_action_summary" in value:
-        import capo_service_catalog.types.service_action_summary
-
-        out["ServiceActionSummary"] = (
-            capo_service_catalog.types.service_action_summary.serialize_aws_json_1_1(
-                value["service_action_summary"]
-            )
-        )
-    if "definition" in value:
-        import capo_service_catalog.types.service_action_definition_map
-
-        out["Definition"] = (
-            capo_service_catalog.types.service_action_definition_map.serialize_aws_json_1_1(
-                value["definition"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceActionDetail:
     out: ServiceActionDetail = {}  # type: ignore[typeddict-item]
     if data.get("ServiceActionSummary") is not None:
@@ -64,27 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceActionDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceActionDetail) -> dict:
-    out: dict = {}
-    if "service_action_summary" in value:
-        import capo_service_catalog.types.service_action_summary
-
-        out["ServiceActionSummary"] = (
-            capo_service_catalog.types.service_action_summary.serialize_cbor(
-                value["service_action_summary"]
-            )
-        )
-    if "definition" in value:
-        import capo_service_catalog.types.service_action_definition_map
-
-        out["Definition"] = (
-            capo_service_catalog.types.service_action_definition_map.serialize_cbor(
-                value["definition"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ServiceActionDetail:
     out: ServiceActionDetail = {}  # type: ignore[typeddict-item]
     if data.get("ServiceActionSummary") is not None:

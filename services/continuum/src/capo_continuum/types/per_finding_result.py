@@ -33,47 +33,6 @@ class PerFindingResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerFindingResult) -> dict:
-    out: dict = {}
-    out["findingId"] = value["finding_id"]
-    import capo_continuum.types.exploitability_verdict
-
-    out["exploitable"] = capo_continuum.types.exploitability_verdict.serialize_json(
-        value["exploitable"]
-    )
-    if "confidence" in value:
-        out["confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    if "flow_verdicts" in value:
-        import capo_continuum.types.flow_verdicts
-
-        out["flowVerdicts"] = capo_continuum.types.flow_verdicts.serialize_json(
-            value["flow_verdicts"]
-        )
-    if "reasoning_chain" in value:
-        import capo_continuum.types.reasoning_steps
-
-        out["reasoningChain"] = capo_continuum.types.reasoning_steps.serialize_json(
-            value["reasoning_chain"]
-        )
-    if "exploit_artifact" in value:
-        import capo_continuum.types.validation_exploit_artifact
-
-        out["exploitArtifact"] = (
-            capo_continuum.types.validation_exploit_artifact.serialize_json(
-                value["exploit_artifact"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PerFindingResult:
     out: PerFindingResult = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:

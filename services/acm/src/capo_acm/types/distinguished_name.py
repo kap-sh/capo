@@ -50,55 +50,6 @@ class DistinguishedName(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DistinguishedName) -> dict:
-    out: dict = {}
-    if "common_name" in value:
-        out["CommonName"] = value["common_name"]
-    if "domain_components" in value:
-        import capo_acm.types.domain_component_list
-
-        out["DomainComponents"] = (
-            capo_acm.types.domain_component_list.serialize_aws_json_1_1(
-                value["domain_components"]
-            )
-        )
-    if "country" in value:
-        out["Country"] = value["country"]
-    if "custom_attributes" in value:
-        import capo_acm.types.custom_attribute_list
-
-        out["CustomAttributes"] = (
-            capo_acm.types.custom_attribute_list.serialize_aws_json_1_1(
-                value["custom_attributes"]
-            )
-        )
-    if "distinguished_name_qualifier" in value:
-        out["DistinguishedNameQualifier"] = value["distinguished_name_qualifier"]
-    if "generation_qualifier" in value:
-        out["GenerationQualifier"] = value["generation_qualifier"]
-    if "given_name" in value:
-        out["GivenName"] = value["given_name"]
-    if "initials" in value:
-        out["Initials"] = value["initials"]
-    if "locality" in value:
-        out["Locality"] = value["locality"]
-    if "organization" in value:
-        out["Organization"] = value["organization"]
-    if "organizational_unit" in value:
-        out["OrganizationalUnit"] = value["organizational_unit"]
-    if "pseudonym" in value:
-        out["Pseudonym"] = value["pseudonym"]
-    if "serial_number" in value:
-        out["SerialNumber"] = value["serial_number"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "surname" in value:
-        out["Surname"] = value["surname"]
-    if "title" in value:
-        out["Title"] = value["title"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DistinguishedName:
     out: DistinguishedName = {}  # type: ignore[typeddict-item]
     if data.get("CommonName") is not None:

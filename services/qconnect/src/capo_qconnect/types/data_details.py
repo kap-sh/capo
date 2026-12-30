@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_qconnect.errors import DeserializationError, SerializationError
+from capo_qconnect.errors import DeserializationError
 from capo_qconnect.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -102,119 +102,6 @@ DataDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"DataDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "contentData" in value:
-        import capo_qconnect.types.content_data_details
-
-        return {
-            "contentData": capo_qconnect.types.content_data_details.serialize_json(
-                value["contentData"]
-            )
-        }
-    elif "generativeData" in value:
-        import capo_qconnect.types.generative_data_details
-
-        return {
-            "generativeData": capo_qconnect.types.generative_data_details.serialize_json(
-                value["generativeData"]
-            )
-        }
-    elif "intentDetectedData" in value:
-        import capo_qconnect.types.intent_detected_data_details
-
-        return {
-            "intentDetectedData": capo_qconnect.types.intent_detected_data_details.serialize_json(
-                value["intentDetectedData"]
-            )
-        }
-    elif "sourceContentData" in value:
-        import capo_qconnect.types.source_content_data_details
-
-        return {
-            "sourceContentData": capo_qconnect.types.source_content_data_details.serialize_json(
-                value["sourceContentData"]
-            )
-        }
-    elif "generativeChunkData" in value:
-        import capo_qconnect.types.generative_chunk_data_details
-
-        return {
-            "generativeChunkData": capo_qconnect.types.generative_chunk_data_details.serialize_json(
-                value["generativeChunkData"]
-            )
-        }
-    elif "emailResponseChunkData" in value:
-        import capo_qconnect.types.email_response_chunk_data_details
-
-        return {
-            "emailResponseChunkData": capo_qconnect.types.email_response_chunk_data_details.serialize_json(
-                value["emailResponseChunkData"]
-            )
-        }
-    elif "emailOverviewChunkData" in value:
-        import capo_qconnect.types.email_overview_chunk_data_details
-
-        return {
-            "emailOverviewChunkData": capo_qconnect.types.email_overview_chunk_data_details.serialize_json(
-                value["emailOverviewChunkData"]
-            )
-        }
-    elif "emailGenerativeAnswerChunkData" in value:
-        import capo_qconnect.types.email_generative_answer_chunk_data_details
-
-        return {
-            "emailGenerativeAnswerChunkData": capo_qconnect.types.email_generative_answer_chunk_data_details.serialize_json(
-                value["emailGenerativeAnswerChunkData"]
-            )
-        }
-    elif "caseSummarizationChunkData" in value:
-        import capo_qconnect.types.case_summarization_chunk_data_details
-
-        return {
-            "caseSummarizationChunkData": capo_qconnect.types.case_summarization_chunk_data_details.serialize_json(
-                value["caseSummarizationChunkData"]
-            )
-        }
-    elif "suggestedMessageData" in value:
-        import capo_qconnect.types.suggested_message_data_details
-
-        return {
-            "suggestedMessageData": capo_qconnect.types.suggested_message_data_details.serialize_json(
-                value["suggestedMessageData"]
-            )
-        }
-    elif "notesData" in value:
-        import capo_qconnect.types.notes_data_details
-
-        return {
-            "notesData": capo_qconnect.types.notes_data_details.serialize_json(
-                value["notesData"]
-            )
-        }
-    elif "notesChunkData" in value:
-        import capo_qconnect.types.notes_chunk_data_details
-
-        return {
-            "notesChunkData": capo_qconnect.types.notes_chunk_data_details.serialize_json(
-                value["notesChunkData"]
-            )
-        }
-    elif "proactiveRecommendationData" in value:
-        import capo_qconnect.types.proactive_recommendation_data_details
-
-        return {
-            "proactiveRecommendationData": capo_qconnect.types.proactive_recommendation_data_details.serialize_json(
-                value["proactiveRecommendationData"]
-            )
-        }
-    else:
-        raise SerializationError("DataDetails: no variant present")
-
-
 def deserialize_json(data: dict) -> DataDetails:
     if data.get("contentData") is not None:
         import capo_qconnect.types.content_data_details

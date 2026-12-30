@@ -18,16 +18,3 @@ def serialize_json(value: RuleAttributeOrConditionList) -> list:
     for item in value:
         out.append(capo_connect.types.rule_attribute_and_condition.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> RuleAttributeOrConditionList:
-    import capo_connect.types.rule_attribute_and_condition
-
-    out: RuleAttributeOrConditionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.rule_attribute_and_condition.deserialize_json(item)
-        )
-    return out

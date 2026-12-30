@@ -21,24 +21,6 @@ class Integration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: Integration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "integration_type" in value:
-        import capo_elasticache.types.integration_type
-
-        capo_elasticache.types.integration_type.serialize_query(
-            value["integration_type"], pairs, f"{key_prefix}IntegrationType"
-        )
-    if "status" in value:
-        import capo_elasticache.types.integration_status
-
-        capo_elasticache.types.integration_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-
-
 def deserialize_query(el: Element) -> Integration:
     out: Integration = {}  # type: ignore[typeddict-item]
     child_integration_type = el.find("IntegrationType")

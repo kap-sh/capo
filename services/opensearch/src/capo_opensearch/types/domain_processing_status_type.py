@@ -14,9 +14,5 @@ DomainProcessingStatusType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainProcessingStatusType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DomainProcessingStatusType:
     return cast(DomainProcessingStatusType, data)

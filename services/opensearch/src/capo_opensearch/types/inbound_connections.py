@@ -11,15 +11,6 @@ InboundConnections: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InboundConnections) -> list:
-    import capo_opensearch.types.inbound_connection
-
-    out: list = []
-    for item in value:
-        out.append(capo_opensearch.types.inbound_connection.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> InboundConnections:
     import capo_opensearch.types.inbound_connection
 

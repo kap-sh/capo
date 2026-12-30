@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: StartWorkflowRunRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartWorkflowRunRequest:
-    out: StartWorkflowRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("RunProperties") is not None:
-        import capo_glue.types.workflow_run_properties
-
-        out["run_properties"] = (
-            capo_glue.types.workflow_run_properties.deserialize_aws_json_1_1(
-                data["RunProperties"]
-            )
-        )
-    return out

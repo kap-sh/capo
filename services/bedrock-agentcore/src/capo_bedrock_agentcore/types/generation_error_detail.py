@@ -28,25 +28,6 @@ class GenerationErrorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationErrorDetail) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "count" in value:
-        out["count"] = value["count"]
-    if "session_ids" in value:
-        import capo_bedrock_agentcore.types.generation_error_session_id_list
-
-        out["sessionIds"] = (
-            capo_bedrock_agentcore.types.generation_error_session_id_list.serialize_json(
-                value["session_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GenerationErrorDetail:
     out: GenerationErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:

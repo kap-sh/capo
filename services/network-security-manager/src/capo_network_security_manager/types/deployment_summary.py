@@ -42,35 +42,6 @@ class DeploymentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentSummary) -> dict:
-    out: dict = {}
-    out["deploymentId"] = value["deployment_id"]
-    out["deploymentArn"] = value["deployment_arn"]
-    if "deployment_name" in value:
-        out["deploymentName"] = value["deployment_name"]
-    if "status" in value:
-        import capo_network_security_manager.types.entity_status
-
-        out["status"] = (
-            capo_network_security_manager.types.entity_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "version" in value:
-        out["version"] = value["version"]
-    if "has_published_version" in value:
-        out["hasPublishedVersion"] = value["has_published_version"]
-    if "updated_at" in value:
-        import capo_network_security_manager.types.date_timestamp
-
-        out["updatedAt"] = (
-            capo_network_security_manager.types.date_timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentSummary:
     out: DeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:

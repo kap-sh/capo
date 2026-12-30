@@ -21,12 +21,3 @@ def serialize_json(value: ReadReceiptConfig) -> dict:
 
         out["status"] = capo_wickr.types.status.serialize_json(value["status"])
     return out
-
-
-def deserialize_json(data: dict) -> ReadReceiptConfig:
-    out: ReadReceiptConfig = {}  # type: ignore[typeddict-item]
-    if data.get("status") is not None:
-        import capo_wickr.types.status
-
-        out["status"] = capo_wickr.types.status.deserialize_json(data["status"])
-    return out

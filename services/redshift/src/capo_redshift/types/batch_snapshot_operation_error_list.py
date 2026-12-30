@@ -13,20 +13,6 @@ BatchSnapshotOperationErrorList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: BatchSnapshotOperationErrorList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.snapshot_error_message
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.snapshot_error_message.serialize_query(
-            item, pairs, f"{prefix}.SnapshotErrorMessage.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> BatchSnapshotOperationErrorList:
     import capo_redshift.types.snapshot_error_message
 
@@ -34,20 +20,6 @@ def deserialize_query(el: Element) -> BatchSnapshotOperationErrorList:
     for child in el.findall("SnapshotErrorMessage"):
         out.append(capo_redshift.types.snapshot_error_message.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: BatchSnapshotOperationErrorList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.snapshot_error_message
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.snapshot_error_message.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

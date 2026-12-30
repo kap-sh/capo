@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: DeleteCodeRepositoryInput) -> dict:
     if "code_repository_name" in value:
         out["CodeRepositoryName"] = value["code_repository_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteCodeRepositoryInput:
-    out: DeleteCodeRepositoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("CodeRepositoryName") is not None:
-        out["code_repository_name"] = data["CodeRepositoryName"]
-    return out

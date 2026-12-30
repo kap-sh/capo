@@ -14,13 +14,6 @@ class IpPool(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IpPool) -> dict:
-    out: dict = {}
-    if "cidr" in value:
-        out["cidr"] = value["cidr"]
-    return out
-
-
 def deserialize_json(data: dict) -> IpPool:
     out: IpPool = {}  # type: ignore[typeddict-item]
     if data.get("cidr") is not None:

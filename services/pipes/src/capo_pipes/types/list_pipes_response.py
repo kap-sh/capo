@@ -17,17 +17,6 @@ class ListPipesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPipesResponse) -> dict:
-    out: dict = {}
-    if "pipes" in value:
-        import capo_pipes.types.pipe_list
-
-        out["Pipes"] = capo_pipes.types.pipe_list.serialize_json(value["pipes"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPipesResponse:
     out: ListPipesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Pipes") is not None:

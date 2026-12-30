@@ -17,15 +17,6 @@ class FailureDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FailureDetails) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        out["StatusCode"] = value["status_code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FailureDetails:
     out: FailureDetails = {}  # type: ignore[typeddict-item]
     if data.get("StatusCode") is not None:

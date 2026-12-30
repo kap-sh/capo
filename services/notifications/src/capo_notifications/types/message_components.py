@@ -31,25 +31,6 @@ class MessageComponents(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageComponents) -> dict:
-    out: dict = {}
-    if "headline" in value:
-        out["headline"] = value["headline"]
-    if "paragraph_summary" in value:
-        out["paragraphSummary"] = value["paragraph_summary"]
-    if "complete_description" in value:
-        out["completeDescription"] = value["complete_description"]
-    if "markup_description" in value:
-        out["markupDescription"] = value["markup_description"]
-    if "dimensions" in value:
-        import capo_notifications.types.dimensions
-
-        out["dimensions"] = capo_notifications.types.dimensions.serialize_json(
-            value["dimensions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MessageComponents:
     out: MessageComponents = {}  # type: ignore[typeddict-item]
     if data.get("headline") is not None:

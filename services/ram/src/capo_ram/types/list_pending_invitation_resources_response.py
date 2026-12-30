@@ -17,19 +17,6 @@ class ListPendingInvitationResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPendingInvitationResourcesResponse) -> dict:
-    out: dict = {}
-    if "resources" in value:
-        import capo_ram.types.resource_list
-
-        out["resources"] = capo_ram.types.resource_list.serialize_json(
-            value["resources"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPendingInvitationResourcesResponse:
     out: ListPendingInvitationResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("resources") is not None:

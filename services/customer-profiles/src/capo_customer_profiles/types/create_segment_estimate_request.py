@@ -39,25 +39,6 @@ def serialize_json(value: CreateSegmentEstimateRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateSegmentEstimateRequest:
-    out: CreateSegmentEstimateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("SegmentQuery") is not None:
-        import capo_customer_profiles.types.segment_group_structure
-
-        out["segment_query"] = (
-            capo_customer_profiles.types.segment_group_structure.deserialize_json(
-                data["SegmentQuery"]
-            )
-        )
-    if data.get("SegmentSqlQuery") is not None:
-        out["segment_sql_query"] = data["SegmentSqlQuery"]
-    return out
-
-
 def redact_sensitive(value: CreateSegmentEstimateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "segment_query" in value:

@@ -11,17 +11,6 @@ ScheduledRunsPreview: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduledRunsPreview) -> list:
-    import capo_backup.types.scheduled_plan_execution_member
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_backup.types.scheduled_plan_execution_member.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ScheduledRunsPreview:
     import capo_backup.types.scheduled_plan_execution_member
 

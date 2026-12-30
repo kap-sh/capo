@@ -76,51 +76,6 @@ def serialize_aws_json_1_1(value: CreateWebhookInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateWebhookInput:
-    out: CreateWebhookInput = {}  # type: ignore[typeddict-item]
-    if data.get("projectName") is not None:
-        out["project_name"] = data["projectName"]
-    else:
-        out["project_name"] = ""
-    if data.get("branchFilter") is not None:
-        out["branch_filter"] = data["branchFilter"]
-    if data.get("filterGroups") is not None:
-        import capo_codebuild.types.filter_groups
-
-        out["filter_groups"] = (
-            capo_codebuild.types.filter_groups.deserialize_aws_json_1_1(
-                data["filterGroups"]
-            )
-        )
-    if data.get("buildType") is not None:
-        import capo_codebuild.types.webhook_build_type
-
-        out["build_type"] = (
-            capo_codebuild.types.webhook_build_type.deserialize_aws_json_1_1(
-                data["buildType"]
-            )
-        )
-    if data.get("manualCreation") is not None:
-        out["manual_creation"] = data["manualCreation"]
-    if data.get("scopeConfiguration") is not None:
-        import capo_codebuild.types.scope_configuration
-
-        out["scope_configuration"] = (
-            capo_codebuild.types.scope_configuration.deserialize_aws_json_1_1(
-                data["scopeConfiguration"]
-            )
-        )
-    if data.get("pullRequestBuildPolicy") is not None:
-        import capo_codebuild.types.pull_request_build_policy
-
-        out["pull_request_build_policy"] = (
-            capo_codebuild.types.pull_request_build_policy.deserialize_aws_json_1_1(
-                data["pullRequestBuildPolicy"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateWebhookInput) -> dict:
     out: dict = {}
@@ -155,47 +110,6 @@ def serialize_cbor(value: CreateWebhookInput) -> dict:
         out["pullRequestBuildPolicy"] = (
             capo_codebuild.types.pull_request_build_policy.serialize_cbor(
                 value["pull_request_build_policy"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateWebhookInput:
-    out: CreateWebhookInput = {}  # type: ignore[typeddict-item]
-    if data.get("projectName") is not None:
-        out["project_name"] = data["projectName"]
-    else:
-        out["project_name"] = ""
-    if data.get("branchFilter") is not None:
-        out["branch_filter"] = data["branchFilter"]
-    if data.get("filterGroups") is not None:
-        import capo_codebuild.types.filter_groups
-
-        out["filter_groups"] = capo_codebuild.types.filter_groups.deserialize_cbor(
-            data["filterGroups"]
-        )
-    if data.get("buildType") is not None:
-        import capo_codebuild.types.webhook_build_type
-
-        out["build_type"] = capo_codebuild.types.webhook_build_type.deserialize_cbor(
-            data["buildType"]
-        )
-    if data.get("manualCreation") is not None:
-        out["manual_creation"] = data["manualCreation"]
-    if data.get("scopeConfiguration") is not None:
-        import capo_codebuild.types.scope_configuration
-
-        out["scope_configuration"] = (
-            capo_codebuild.types.scope_configuration.deserialize_cbor(
-                data["scopeConfiguration"]
-            )
-        )
-    if data.get("pullRequestBuildPolicy") is not None:
-        import capo_codebuild.types.pull_request_build_policy
-
-        out["pull_request_build_policy"] = (
-            capo_codebuild.types.pull_request_build_policy.deserialize_cbor(
-                data["pullRequestBuildPolicy"]
             )
         )
     return out

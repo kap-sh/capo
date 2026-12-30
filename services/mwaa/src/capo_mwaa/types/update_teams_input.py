@@ -30,18 +30,3 @@ def serialize_json(value: UpdateTeamsInput) -> dict:
 
         out["Remove"] = capo_mwaa.types.team_name_list.serialize_json(value["remove"])
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTeamsInput:
-    out: UpdateTeamsInput = {}  # type: ignore[typeddict-item]
-    if data.get("AddOrUpdate") is not None:
-        import capo_mwaa.types.team_map
-
-        out["add_or_update"] = capo_mwaa.types.team_map.deserialize_json(
-            data["AddOrUpdate"]
-        )
-    if data.get("Remove") is not None:
-        import capo_mwaa.types.team_name_list
-
-        out["remove"] = capo_mwaa.types.team_name_list.deserialize_json(data["Remove"])
-    return out

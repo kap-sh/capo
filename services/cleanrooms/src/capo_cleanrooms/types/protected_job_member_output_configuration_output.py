@@ -14,12 +14,6 @@ class ProtectedJobMemberOutputConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedJobMemberOutputConfigurationOutput) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProtectedJobMemberOutputConfigurationOutput:
     out: ProtectedJobMemberOutputConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

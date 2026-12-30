@@ -34,42 +34,6 @@ class InputSourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputSourceSummary) -> dict:
-    out: dict = {}
-    out["inputSourceId"] = value["input_source_id"]
-    if "type" in value:
-        import capo_resiliencehubv2.types.input_source_type
-
-        out["type"] = capo_resiliencehubv2.types.input_source_type.serialize_json(
-            value["type"]
-        )
-    if "resource_tags" in value:
-        import capo_resiliencehubv2.types.resource_tag_list
-
-        out["resourceTags"] = (
-            capo_resiliencehubv2.types.resource_tag_list.serialize_json(
-                value["resource_tags"]
-            )
-        )
-    if "cfn_stack_arn" in value:
-        out["cfnStackArn"] = value["cfn_stack_arn"]
-    if "tf_state_file_url" in value:
-        out["tfStateFileUrl"] = value["tf_state_file_url"]
-    if "eks" in value:
-        import capo_resiliencehubv2.types.eks_source
-
-        out["eks"] = capo_resiliencehubv2.types.eks_source.serialize_json(value["eks"])
-    if "design_file_s3_url" in value:
-        out["designFileS3Url"] = value["design_file_s3_url"]
-    if "created_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["createdAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InputSourceSummary:
     out: InputSourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("inputSourceId") is not None:

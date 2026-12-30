@@ -17,12 +17,3 @@ class GetFeedPolicyRequest(TypedDict, closed=True):
 def serialize_json(value: GetFeedPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetFeedPolicyRequest:
-    out: GetFeedPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

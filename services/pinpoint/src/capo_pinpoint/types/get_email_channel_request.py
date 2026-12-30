@@ -17,12 +17,3 @@ class GetEmailChannelRequest(TypedDict, closed=True):
 def serialize_json(value: GetEmailChannelRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetEmailChannelRequest:
-    out: GetEmailChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    return out

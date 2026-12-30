@@ -17,19 +17,6 @@ class ListInvoiceUnitsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListInvoiceUnitsResponse) -> dict:
-    out: dict = {}
-    if "invoice_units" in value:
-        import capo_invoicing.types.invoice_units
-
-        out["InvoiceUnits"] = capo_invoicing.types.invoice_units.serialize_aws_json_1_0(
-            value["invoice_units"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListInvoiceUnitsResponse:
     out: ListInvoiceUnitsResponse = {}  # type: ignore[typeddict-item]
     if data.get("InvoiceUnits") is not None:

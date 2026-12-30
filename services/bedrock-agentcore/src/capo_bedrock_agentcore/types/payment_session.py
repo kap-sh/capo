@@ -39,39 +39,6 @@ class PaymentSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentSession) -> dict:
-    out: dict = {}
-    out["paymentSessionId"] = value["payment_session_id"]
-    out["paymentManagerArn"] = value["payment_manager_arn"]
-    if "limits" in value:
-        import capo_bedrock_agentcore.types.session_limits
-
-        out["limits"] = capo_bedrock_agentcore.types.session_limits.serialize_json(
-            value["limits"]
-        )
-    out["userId"] = value["user_id"]
-    out["expiryTimeInMinutes"] = value["expiry_time_in_minutes"]
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "available_limits" in value:
-        import capo_bedrock_agentcore.types.available_limits
-
-        out["availableLimits"] = (
-            capo_bedrock_agentcore.types.available_limits.serialize_json(
-                value["available_limits"]
-            )
-        )
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PaymentSession:
     out: PaymentSession = {}  # type: ignore[typeddict-item]
     if data.get("paymentSessionId") is not None:

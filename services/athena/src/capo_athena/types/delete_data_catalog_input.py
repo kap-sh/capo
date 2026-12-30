@@ -20,14 +20,3 @@ class DeleteDataCatalogInput(TypedDict, closed=True):
 def serialize_json(value: DeleteDataCatalogInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDataCatalogInput:
-    out: DeleteDataCatalogInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("DeleteCatalogOnly") is not None:
-        out["delete_catalog_only"] = data["DeleteCatalogOnly"]
-    return out

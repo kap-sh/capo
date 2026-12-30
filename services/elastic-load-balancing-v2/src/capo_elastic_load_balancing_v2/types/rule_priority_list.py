@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_elastic_load_balancing_v2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.rule_priority_pair
 
@@ -27,19 +25,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> RulePriorityList:
-    import capo_elastic_load_balancing_v2.types.rule_priority_pair
-
-    out: RulePriorityList = []
-    for child in el.findall("member"):
-        out.append(
-            capo_elastic_load_balancing_v2.types.rule_priority_pair.deserialize_query(
-                child
-            )
-        )
-    return out
-
-
 def serialize_query_flat(
     value: RulePriorityList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
@@ -52,16 +37,3 @@ def serialize_query_flat(
         capo_elastic_load_balancing_v2.types.rule_priority_pair.serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
-
-
-def deserialize_query_flat(parent: Element, tag: str) -> RulePriorityList:
-    import capo_elastic_load_balancing_v2.types.rule_priority_pair
-
-    out: RulePriorityList = []
-    for child in parent.findall(tag):
-        out.append(
-            capo_elastic_load_balancing_v2.types.rule_priority_pair.deserialize_query(
-                child
-            )
-        )
-    return out

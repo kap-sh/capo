@@ -50,57 +50,6 @@ class Host(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Host) -> dict:
-    out: dict = {}
-    if "host_name" in value:
-        out["hostName"] = value["host_name"]
-    if "ip_address" in value:
-        out["ipAddress"] = value["ip_address"]
-    if "key_name" in value:
-        out["keyName"] = value["key_name"]
-    if "instance_type" in value:
-        import capo_evs.types.instance_type
-
-        out["instanceType"] = capo_evs.types.instance_type.serialize_aws_json_1_0(
-            value["instance_type"]
-        )
-    if "placement_group_id" in value:
-        out["placementGroupId"] = value["placement_group_id"]
-    if "dedicated_host_id" in value:
-        out["dedicatedHostId"] = value["dedicated_host_id"]
-    if "created_at" in value:
-        import capo_evs.types._prelude.timestamp
-
-        out["createdAt"] = capo_evs.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "modified_at" in value:
-        import capo_evs.types._prelude.timestamp
-
-        out["modifiedAt"] = capo_evs.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["modified_at"]
-        )
-    if "host_state" in value:
-        import capo_evs.types.host_state
-
-        out["hostState"] = capo_evs.types.host_state.serialize_aws_json_1_0(
-            value["host_state"]
-        )
-    if "state_details" in value:
-        out["stateDetails"] = value["state_details"]
-    if "ec2_instance_id" in value:
-        out["ec2InstanceId"] = value["ec2_instance_id"]
-    if "network_interfaces" in value:
-        import capo_evs.types.network_interface_list
-
-        out["networkInterfaces"] = (
-            capo_evs.types.network_interface_list.serialize_aws_json_1_0(
-                value["network_interfaces"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Host:
     out: Host = {}  # type: ignore[typeddict-item]
     if data.get("hostName") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.catalog_id_string
     import capo_glue.types.database_input
@@ -32,23 +30,4 @@ def serialize_aws_json_1_1(value: UpdateDatabaseRequest) -> dict:
     out["DatabaseInput"] = capo_glue.types.database_input.serialize_aws_json_1_1(
         value["database_input"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateDatabaseRequest:
-    out: UpdateDatabaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("DatabaseInput") is not None:
-        import capo_glue.types.database_input
-
-        out["database_input"] = capo_glue.types.database_input.deserialize_aws_json_1_1(
-            data["DatabaseInput"]
-        )
-    else:
-        raise DeserializationError("UpdateDatabaseRequest.database_input required")
     return out

@@ -24,21 +24,6 @@ class AIWorkloadConfigSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIWorkloadConfigSummary) -> dict:
-    out: dict = {}
-    if "ai_workload_config_name" in value:
-        out["AIWorkloadConfigName"] = value["ai_workload_config_name"]
-    if "ai_workload_config_arn" in value:
-        out["AIWorkloadConfigArn"] = value["ai_workload_config_arn"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AIWorkloadConfigSummary:
     out: AIWorkloadConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("AIWorkloadConfigName") is not None:

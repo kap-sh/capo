@@ -46,41 +46,6 @@ ExportTask = TypedDict(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportTask) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "task_name" in value:
-        out["taskName"] = value["task_name"]
-    if "log_group_name" in value:
-        out["logGroupName"] = value["log_group_name"]
-    if "from" in value:
-        out["from"] = value["from"]
-    if "to" in value:
-        out["to"] = value["to"]
-    if "destination" in value:
-        out["destination"] = value["destination"]
-    if "destination_prefix" in value:
-        out["destinationPrefix"] = value["destination_prefix"]
-    if "status" in value:
-        import capo_cloudwatch_logs.types.export_task_status
-
-        out["status"] = (
-            capo_cloudwatch_logs.types.export_task_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "execution_info" in value:
-        import capo_cloudwatch_logs.types.export_task_execution_info
-
-        out["executionInfo"] = (
-            capo_cloudwatch_logs.types.export_task_execution_info.serialize_aws_json_1_1(
-                value["execution_info"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExportTask:
     out: ExportTask = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

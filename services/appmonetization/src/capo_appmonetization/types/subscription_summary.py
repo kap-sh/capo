@@ -28,31 +28,6 @@ class SubscriptionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriptionSummary) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    out["userId"] = value["user_id"]
-    if "plan_id" in value:
-        out["planId"] = value["plan_id"]
-    import capo_appmonetization.types.timestamp
-
-    out["effectiveAt"] = capo_appmonetization.types.timestamp.serialize_json(
-        value["effective_at"]
-    )
-    import capo_appmonetization.types.timestamp
-
-    out["billingAnchorDate"] = capo_appmonetization.types.timestamp.serialize_json(
-        value["billing_anchor_date"]
-    )
-    if "billing_cycle" in value:
-        import capo_appmonetization.types.billing_cycle
-
-        out["billingCycle"] = capo_appmonetization.types.billing_cycle.serialize_json(
-            value["billing_cycle"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SubscriptionSummary:
     out: SubscriptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

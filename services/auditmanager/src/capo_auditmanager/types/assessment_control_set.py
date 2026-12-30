@@ -36,39 +36,6 @@ class AssessmentControlSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentControlSet) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        import capo_auditmanager.types.control_set_status
-
-        out["status"] = capo_auditmanager.types.control_set_status.serialize_json(
-            value["status"]
-        )
-    if "roles" in value:
-        import capo_auditmanager.types.roles
-
-        out["roles"] = capo_auditmanager.types.roles.serialize_json(value["roles"])
-    if "controls" in value:
-        import capo_auditmanager.types.assessment_controls
-
-        out["controls"] = capo_auditmanager.types.assessment_controls.serialize_json(
-            value["controls"]
-        )
-    if "delegations" in value:
-        import capo_auditmanager.types.delegations
-
-        out["delegations"] = capo_auditmanager.types.delegations.serialize_json(
-            value["delegations"]
-        )
-    out["systemEvidenceCount"] = value.get("system_evidence_count", 0)
-    out["manualEvidenceCount"] = value.get("manual_evidence_count", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentControlSet:
     out: AssessmentControlSet = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

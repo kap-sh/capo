@@ -26,16 +26,3 @@ def serialize_json(value: ListTrackerConsumersRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListTrackerConsumersRequest:
-    out: ListTrackerConsumersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrackerName") is not None:
-        out["tracker_name"] = data["TrackerName"]
-    else:
-        out["tracker_name"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

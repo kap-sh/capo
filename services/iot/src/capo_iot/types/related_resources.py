@@ -9,15 +9,6 @@ RelatedResources: TypeAlias = list["capo_iot.types.related_resource.RelatedResou
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedResources) -> list:
-    import capo_iot.types.related_resource
-
-    out: list = []
-    for item in value:
-        out.append(capo_iot.types.related_resource.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RelatedResources:
     import capo_iot.types.related_resource
 

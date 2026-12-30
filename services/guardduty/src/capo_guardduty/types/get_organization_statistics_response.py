@@ -16,19 +16,6 @@ class GetOrganizationStatisticsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOrganizationStatisticsResponse) -> dict:
-    out: dict = {}
-    if "organization_details" in value:
-        import capo_guardduty.types.organization_details
-
-        out["organizationDetails"] = (
-            capo_guardduty.types.organization_details.serialize_json(
-                value["organization_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetOrganizationStatisticsResponse:
     out: GetOrganizationStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("organizationDetails") is not None:

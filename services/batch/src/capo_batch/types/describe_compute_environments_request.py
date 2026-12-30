@@ -33,18 +33,3 @@ def serialize_json(value: DescribeComputeEnvironmentsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeComputeEnvironmentsRequest:
-    out: DescribeComputeEnvironmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("computeEnvironments") is not None:
-        import capo_batch.types.string_list
-
-        out["compute_environments"] = capo_batch.types.string_list.deserialize_json(
-            data["computeEnvironments"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

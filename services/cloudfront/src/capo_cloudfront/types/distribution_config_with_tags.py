@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import TypedDict
 
 from capo_cloudfront._protocol.xml import Element, SubElement
-from capo_cloudfront.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.distribution_config
@@ -30,31 +29,6 @@ def serialize_xml(value: DistributionConfigWithTags, parent: Element, tag: str) 
     import capo_cloudfront.types.tags
 
     capo_cloudfront.types.tags.serialize_xml(value["tags"], el, "Tags")
-
-
-def deserialize_xml(el: Element) -> DistributionConfigWithTags:
-    out: DistributionConfigWithTags = {}  # type: ignore[typeddict-item]
-    child_distribution_config = el.find("DistributionConfig")
-    if child_distribution_config is not None:
-        import capo_cloudfront.types.distribution_config
-
-        out["distribution_config"] = (
-            capo_cloudfront.types.distribution_config.deserialize_xml(
-                child_distribution_config
-            )
-        )
-    else:
-        raise DeserializationError(
-            "DistributionConfigWithTags.distribution_config required"
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_cloudfront.types.tags
-
-        out["tags"] = capo_cloudfront.types.tags.deserialize_xml(child_tags)
-    else:
-        raise DeserializationError("DistributionConfigWithTags.tags required")
-    return out
 
 
 def redact_sensitive(value: DistributionConfigWithTags) -> dict[str, Any]:

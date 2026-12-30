@@ -38,27 +38,6 @@ def serialize_json(value: UpdateDatasetExamplesRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateDatasetExamplesRequest:
-    out: UpdateDatasetExamplesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    else:
-        out["dataset_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("examples") is not None:
-        import capo_bedrock_agentcore_control.types.dataset_example_list
-
-        out["examples"] = (
-            capo_bedrock_agentcore_control.types.dataset_example_list.deserialize_json(
-                data["examples"]
-            )
-        )
-    else:
-        out["examples"] = []
-    return out
-
-
 def redact_sensitive(value: UpdateDatasetExamplesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "examples" in value:

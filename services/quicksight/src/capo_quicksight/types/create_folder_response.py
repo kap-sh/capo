@@ -25,17 +25,6 @@ class CreateFolderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFolderResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "folder_id" in value:
-        out["FolderId"] = value["folder_id"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateFolderResponse:
     out: CreateFolderResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

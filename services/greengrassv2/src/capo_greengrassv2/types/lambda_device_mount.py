@@ -38,22 +38,3 @@ def serialize_json(value: LambdaDeviceMount) -> dict:
     if "add_group_owner" in value:
         out["addGroupOwner"] = value["add_group_owner"]
     return out
-
-
-def deserialize_json(data: dict) -> LambdaDeviceMount:
-    out: LambdaDeviceMount = {}  # type: ignore[typeddict-item]
-    if data.get("path") is not None:
-        out["path"] = data["path"]
-    else:
-        out["path"] = ""
-    if data.get("permission") is not None:
-        import capo_greengrassv2.types.lambda_filesystem_permission
-
-        out["permission"] = (
-            capo_greengrassv2.types.lambda_filesystem_permission.deserialize_json(
-                data["permission"]
-            )
-        )
-    if data.get("addGroupOwner") is not None:
-        out["add_group_owner"] = data["addGroupOwner"]
-    return out

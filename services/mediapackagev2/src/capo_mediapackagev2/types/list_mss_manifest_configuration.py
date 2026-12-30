@@ -16,14 +16,6 @@ class ListMssManifestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMssManifestConfiguration) -> dict:
-    out: dict = {}
-    out["ManifestName"] = value["manifest_name"]
-    if "url" in value:
-        out["Url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListMssManifestConfiguration:
     out: ListMssManifestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ManifestName") is not None:

@@ -14,17 +14,6 @@ class PurchaseOfferingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PurchaseOfferingResponse) -> dict:
-    out: dict = {}
-    if "reservation" in value:
-        import capo_mediaconnect.types.reservation
-
-        out["reservation"] = capo_mediaconnect.types.reservation.serialize_json(
-            value["reservation"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PurchaseOfferingResponse:
     out: PurchaseOfferingResponse = {}  # type: ignore[typeddict-item]
     if data.get("reservation") is not None:

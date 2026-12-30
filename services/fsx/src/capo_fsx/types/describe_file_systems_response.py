@@ -17,19 +17,6 @@ class DescribeFileSystemsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFileSystemsResponse) -> dict:
-    out: dict = {}
-    if "file_systems" in value:
-        import capo_fsx.types.file_systems
-
-        out["FileSystems"] = capo_fsx.types.file_systems.serialize_aws_json_1_1(
-            value["file_systems"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeFileSystemsResponse:
     out: DescribeFileSystemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileSystems") is not None:

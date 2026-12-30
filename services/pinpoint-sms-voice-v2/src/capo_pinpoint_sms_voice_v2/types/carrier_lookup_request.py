@@ -22,14 +22,3 @@ def serialize_aws_json_1_0(value: CarrierLookupRequest) -> dict:
     if "enable_cleansing" in value:
         out["EnableCleansing"] = value["enable_cleansing"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CarrierLookupRequest:
-    out: CarrierLookupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PhoneNumber") is not None:
-        out["phone_number"] = data["PhoneNumber"]
-    else:
-        out["phone_number"] = ""
-    if data.get("EnableCleansing") is not None:
-        out["enable_cleansing"] = data["EnableCleansing"]
-    return out

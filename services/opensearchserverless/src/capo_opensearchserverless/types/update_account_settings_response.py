@@ -16,19 +16,6 @@ class UpdateAccountSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateAccountSettingsResponse) -> dict:
-    out: dict = {}
-    if "account_settings_detail" in value:
-        import capo_opensearchserverless.types.account_settings_detail
-
-        out["accountSettingsDetail"] = (
-            capo_opensearchserverless.types.account_settings_detail.serialize_aws_json_1_0(
-                value["account_settings_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateAccountSettingsResponse:
     out: UpdateAccountSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountSettingsDetail") is not None:

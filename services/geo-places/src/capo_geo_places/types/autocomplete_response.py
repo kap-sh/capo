@@ -18,19 +18,6 @@ class AutocompleteResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutocompleteResponse) -> dict:
-    out: dict = {}
-    if "result_items" in value:
-        import capo_geo_places.types.autocomplete_result_item_list
-
-        out["ResultItems"] = (
-            capo_geo_places.types.autocomplete_result_item_list.serialize_json(
-                value["result_items"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AutocompleteResponse:
     out: AutocompleteResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultItems") is not None:

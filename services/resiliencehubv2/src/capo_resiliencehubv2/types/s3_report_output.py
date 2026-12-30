@@ -9,12 +9,6 @@ class S3ReportOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ReportOutput) -> dict:
-    out: dict = {}
-    out["s3ObjectKey"] = value["s3_object_key"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3ReportOutput:
     out: S3ReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("s3ObjectKey") is not None:

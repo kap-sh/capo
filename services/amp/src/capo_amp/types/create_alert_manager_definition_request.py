@@ -30,22 +30,3 @@ def serialize_json(value: CreateAlertManagerDefinitionRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateAlertManagerDefinitionRequest:
-    out: CreateAlertManagerDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("data") is not None:
-        import capo_amp.types.alert_manager_definition_data
-
-        out["data"] = capo_amp.types.alert_manager_definition_data.deserialize_json(
-            data["data"]
-        )
-    else:
-        out["data"] = b""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

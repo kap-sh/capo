@@ -19,21 +19,6 @@ class StartAttachmentUploadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAttachmentUploadResponse) -> dict:
-    out: dict = {}
-    if "attachment_id" in value:
-        out["AttachmentId"] = value["attachment_id"]
-    if "upload_metadata" in value:
-        import capo_connectparticipant.types.upload_metadata
-
-        out["UploadMetadata"] = (
-            capo_connectparticipant.types.upload_metadata.serialize_json(
-                value["upload_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartAttachmentUploadResponse:
     out: StartAttachmentUploadResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttachmentId") is not None:

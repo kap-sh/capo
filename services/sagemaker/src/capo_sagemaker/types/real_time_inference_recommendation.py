@@ -22,29 +22,6 @@ class RealTimeInferenceRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RealTimeInferenceRecommendation) -> dict:
-    out: dict = {}
-    if "recommendation_id" in value:
-        out["RecommendationId"] = value["recommendation_id"]
-    if "instance_type" in value:
-        import capo_sagemaker.types.production_variant_instance_type
-
-        out["InstanceType"] = (
-            capo_sagemaker.types.production_variant_instance_type.serialize_aws_json_1_1(
-                value["instance_type"]
-            )
-        )
-    if "environment" in value:
-        import capo_sagemaker.types.environment_map
-
-        out["Environment"] = (
-            capo_sagemaker.types.environment_map.serialize_aws_json_1_1(
-                value["environment"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RealTimeInferenceRecommendation:
     out: RealTimeInferenceRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationId") is not None:

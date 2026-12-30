@@ -39,27 +39,6 @@ def serialize_aws_json_1_0(value: DisassociateSubnetsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DisassociateSubnetsRequest:
-    out: DisassociateSubnetsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("SubnetIds") is not None:
-        import capo_network_firewall.types.az_subnets
-
-        out["subnet_ids"] = (
-            capo_network_firewall.types.az_subnets.deserialize_aws_json_1_0(
-                data["SubnetIds"]
-            )
-        )
-    else:
-        out["subnet_ids"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DisassociateSubnetsRequest) -> dict:
     out: dict = {}
@@ -74,23 +53,4 @@ def serialize_cbor(value: DisassociateSubnetsRequest) -> dict:
     out["SubnetIds"] = capo_network_firewall.types.az_subnets.serialize_cbor(
         value["subnet_ids"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DisassociateSubnetsRequest:
-    out: DisassociateSubnetsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("SubnetIds") is not None:
-        import capo_network_firewall.types.az_subnets
-
-        out["subnet_ids"] = capo_network_firewall.types.az_subnets.deserialize_cbor(
-            data["SubnetIds"]
-        )
-    else:
-        out["subnet_ids"] = []
     return out

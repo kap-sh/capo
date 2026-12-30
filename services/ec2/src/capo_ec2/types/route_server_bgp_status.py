@@ -16,18 +16,6 @@ class RouteServerBgpStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: RouteServerBgpStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status" in value:
-        import capo_ec2.types.route_server_bgp_state
-
-        capo_ec2.types.route_server_bgp_state.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> RouteServerBgpStatus:
     out: RouteServerBgpStatus = {}  # type: ignore[typeddict-item]
     child_status = el.find("status")

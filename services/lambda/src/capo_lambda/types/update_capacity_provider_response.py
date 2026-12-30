@@ -16,16 +16,6 @@ class UpdateCapacityProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCapacityProviderResponse) -> dict:
-    out: dict = {}
-    import capo_lambda.types.capacity_provider
-
-    out["CapacityProvider"] = capo_lambda.types.capacity_provider.serialize_json(
-        value["capacity_provider"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateCapacityProviderResponse:
     out: UpdateCapacityProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("CapacityProvider") is not None:

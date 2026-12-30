@@ -29,18 +29,6 @@ class AdminAccountSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdminAccountSummary) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    if "priority" in value:
-        out["priority"] = value["priority"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "email" in value:
-        out["email"] = value["email"]
-    return out
-
-
 def deserialize_json(data: dict) -> AdminAccountSummary:
     out: AdminAccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

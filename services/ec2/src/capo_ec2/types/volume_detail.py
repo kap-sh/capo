@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.long
 
@@ -22,11 +20,3 @@ def serialize_ec2_query(
     key_prefix = f"{prefix}." if prefix else ""
     if "size" in value:
         pairs.append((f"{key_prefix}Size", str(value["size"])))
-
-
-def deserialize_ec2_query(el: Element) -> VolumeDetail:
-    out: VolumeDetail = {}  # type: ignore[typeddict-item]
-    child_size = el.find("size")
-    if child_size is not None:
-        out["size"] = int(child_size.text or "")
-    return out

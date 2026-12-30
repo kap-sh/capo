@@ -35,43 +35,6 @@ class InstanceMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceMetadata) -> dict:
-    out: dict = {}
-    if "customer_eni" in value:
-        out["CustomerEni"] = value["customer_eni"]
-    if "additional_enis" in value:
-        import capo_sagemaker.types.additional_enis
-
-        out["AdditionalEnis"] = (
-            capo_sagemaker.types.additional_enis.serialize_aws_json_1_1(
-                value["additional_enis"]
-            )
-        )
-    if "instance_requirements_eni_configurations" in value:
-        import capo_sagemaker.types.instance_requirements_eni_configurations
-
-        out["InstanceRequirementsEniConfigurations"] = (
-            capo_sagemaker.types.instance_requirements_eni_configurations.serialize_aws_json_1_1(
-                value["instance_requirements_eni_configurations"]
-            )
-        )
-    if "capacity_reservation" in value:
-        import capo_sagemaker.types.capacity_reservation
-
-        out["CapacityReservation"] = (
-            capo_sagemaker.types.capacity_reservation.serialize_aws_json_1_1(
-                value["capacity_reservation"]
-            )
-        )
-    if "failure_message" in value:
-        out["FailureMessage"] = value["failure_message"]
-    if "lcs_execution_state" in value:
-        out["LcsExecutionState"] = value["lcs_execution_state"]
-    if "node_logical_id" in value:
-        out["NodeLogicalId"] = value["node_logical_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceMetadata:
     out: InstanceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("CustomerEni") is not None:

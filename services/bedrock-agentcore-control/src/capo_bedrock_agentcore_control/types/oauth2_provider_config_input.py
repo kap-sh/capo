@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
@@ -162,90 +161,6 @@ def serialize_json(value: Oauth2ProviderConfigInput) -> dict:
         }
     else:
         raise SerializationError("Oauth2ProviderConfigInput: no variant present")
-
-
-def deserialize_json(data: dict) -> Oauth2ProviderConfigInput:
-    if data.get("customOauth2ProviderConfig") is not None:
-        import capo_bedrock_agentcore_control.types.custom_oauth2_provider_config_input
-
-        return {
-            "customOauth2ProviderConfig": capo_bedrock_agentcore_control.types.custom_oauth2_provider_config_input.deserialize_json(
-                data["customOauth2ProviderConfig"]
-            )
-        }
-    elif data.get("googleOauth2ProviderConfig") is not None:
-        import capo_bedrock_agentcore_control.types.google_oauth2_provider_config_input
-
-        return {
-            "googleOauth2ProviderConfig": capo_bedrock_agentcore_control.types.google_oauth2_provider_config_input.deserialize_json(
-                data["googleOauth2ProviderConfig"]
-            )
-        }
-    elif data.get("githubOauth2ProviderConfig") is not None:
-        import capo_bedrock_agentcore_control.types.github_oauth2_provider_config_input
-
-        return {
-            "githubOauth2ProviderConfig": capo_bedrock_agentcore_control.types.github_oauth2_provider_config_input.deserialize_json(
-                data["githubOauth2ProviderConfig"]
-            )
-        }
-    elif data.get("slackOauth2ProviderConfig") is not None:
-        import capo_bedrock_agentcore_control.types.slack_oauth2_provider_config_input
-
-        return {
-            "slackOauth2ProviderConfig": capo_bedrock_agentcore_control.types.slack_oauth2_provider_config_input.deserialize_json(
-                data["slackOauth2ProviderConfig"]
-            )
-        }
-    elif data.get("salesforceOauth2ProviderConfig") is not None:
-        import capo_bedrock_agentcore_control.types.salesforce_oauth2_provider_config_input
-
-        return {
-            "salesforceOauth2ProviderConfig": capo_bedrock_agentcore_control.types.salesforce_oauth2_provider_config_input.deserialize_json(
-                data["salesforceOauth2ProviderConfig"]
-            )
-        }
-    elif data.get("microsoftOauth2ProviderConfig") is not None:
-        import capo_bedrock_agentcore_control.types.microsoft_oauth2_provider_config_input
-
-        return {
-            "microsoftOauth2ProviderConfig": capo_bedrock_agentcore_control.types.microsoft_oauth2_provider_config_input.deserialize_json(
-                data["microsoftOauth2ProviderConfig"]
-            )
-        }
-    elif data.get("atlassianOauth2ProviderConfig") is not None:
-        import capo_bedrock_agentcore_control.types.atlassian_oauth2_provider_config_input
-
-        return {
-            "atlassianOauth2ProviderConfig": capo_bedrock_agentcore_control.types.atlassian_oauth2_provider_config_input.deserialize_json(
-                data["atlassianOauth2ProviderConfig"]
-            )
-        }
-    elif data.get("linkedinOauth2ProviderConfig") is not None:
-        import capo_bedrock_agentcore_control.types.linkedin_oauth2_provider_config_input
-
-        return {
-            "linkedinOauth2ProviderConfig": capo_bedrock_agentcore_control.types.linkedin_oauth2_provider_config_input.deserialize_json(
-                data["linkedinOauth2ProviderConfig"]
-            )
-        }
-    elif data.get("includedOauth2ProviderConfig") is not None:
-        import capo_bedrock_agentcore_control.types.included_oauth2_provider_config_input
-
-        return {
-            "includedOauth2ProviderConfig": capo_bedrock_agentcore_control.types.included_oauth2_provider_config_input.deserialize_json(
-                data["includedOauth2ProviderConfig"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "Oauth2ProviderConfigInput: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: Oauth2ProviderConfigInput) -> dict[str, Any]:

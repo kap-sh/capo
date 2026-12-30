@@ -26,28 +26,6 @@ class TokenBalance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TokenBalance) -> dict:
-    out: dict = {}
-    out["amount"] = value["amount"]
-    out["decimals"] = value["decimals"]
-    import capo_bedrock_agentcore.types.instrument_balance_token
-
-    out["token"] = capo_bedrock_agentcore.types.instrument_balance_token.serialize_json(
-        value["token"]
-    )
-    import capo_bedrock_agentcore.types.crypto_wallet_network
-
-    out["network"] = capo_bedrock_agentcore.types.crypto_wallet_network.serialize_json(
-        value["network"]
-    )
-    import capo_bedrock_agentcore.types.blockchain_chain_id
-
-    out["chain"] = capo_bedrock_agentcore.types.blockchain_chain_id.serialize_json(
-        value["chain"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TokenBalance:
     out: TokenBalance = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:

@@ -36,35 +36,6 @@ class AccountPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountPolicy) -> dict:
-    out: dict = {}
-    if "policy_name" in value:
-        out["policyName"] = value["policy_name"]
-    if "policy_document" in value:
-        out["policyDocument"] = value["policy_document"]
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    if "policy_type" in value:
-        import capo_cloudwatch_logs.types.policy_type
-
-        out["policyType"] = (
-            capo_cloudwatch_logs.types.policy_type.serialize_aws_json_1_1(
-                value["policy_type"]
-            )
-        )
-    if "scope" in value:
-        import capo_cloudwatch_logs.types.scope
-
-        out["scope"] = capo_cloudwatch_logs.types.scope.serialize_aws_json_1_1(
-            value["scope"]
-        )
-    if "selection_criteria" in value:
-        out["selectionCriteria"] = value["selection_criteria"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AccountPolicy:
     out: AccountPolicy = {}  # type: ignore[typeddict-item]
     if data.get("policyName") is not None:

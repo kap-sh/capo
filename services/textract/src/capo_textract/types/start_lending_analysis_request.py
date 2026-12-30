@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_textract.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_textract.types.client_request_token
     import capo_textract.types.document_location
@@ -64,45 +62,6 @@ def serialize_aws_json_1_1(value: StartLendingAnalysisRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StartLendingAnalysisRequest:
-    out: StartLendingAnalysisRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentLocation") is not None:
-        import capo_textract.types.document_location
-
-        out["document_location"] = (
-            capo_textract.types.document_location.deserialize_aws_json_1_1(
-                data["DocumentLocation"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartLendingAnalysisRequest.document_location required"
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("JobTag") is not None:
-        out["job_tag"] = data["JobTag"]
-    if data.get("NotificationChannel") is not None:
-        import capo_textract.types.notification_channel
-
-        out["notification_channel"] = (
-            capo_textract.types.notification_channel.deserialize_aws_json_1_1(
-                data["NotificationChannel"]
-            )
-        )
-    if data.get("OutputConfig") is not None:
-        import capo_textract.types.output_config
-
-        out["output_config"] = (
-            capo_textract.types.output_config.deserialize_aws_json_1_1(
-                data["OutputConfig"]
-            )
-        )
-    if data.get("KMSKeyId") is not None:
-        out["kms_key_id"] = data["KMSKeyId"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StartLendingAnalysisRequest) -> dict:
     out: dict = {}
@@ -131,41 +90,4 @@ def serialize_cbor(value: StartLendingAnalysisRequest) -> dict:
         )
     if "kms_key_id" in value:
         out["KMSKeyId"] = value["kms_key_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> StartLendingAnalysisRequest:
-    out: StartLendingAnalysisRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentLocation") is not None:
-        import capo_textract.types.document_location
-
-        out["document_location"] = (
-            capo_textract.types.document_location.deserialize_cbor(
-                data["DocumentLocation"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartLendingAnalysisRequest.document_location required"
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("JobTag") is not None:
-        out["job_tag"] = data["JobTag"]
-    if data.get("NotificationChannel") is not None:
-        import capo_textract.types.notification_channel
-
-        out["notification_channel"] = (
-            capo_textract.types.notification_channel.deserialize_cbor(
-                data["NotificationChannel"]
-            )
-        )
-    if data.get("OutputConfig") is not None:
-        import capo_textract.types.output_config
-
-        out["output_config"] = capo_textract.types.output_config.deserialize_cbor(
-            data["OutputConfig"]
-        )
-    if data.get("KMSKeyId") is not None:
-        out["kms_key_id"] = data["KMSKeyId"]
     return out

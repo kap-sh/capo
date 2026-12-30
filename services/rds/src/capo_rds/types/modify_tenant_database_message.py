@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.sensitive_string
@@ -71,38 +69,6 @@ def serialize_query(
                 str(value["master_user_secret_kms_key_id"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> ModifyTenantDatabaseMessage:
-    out: ModifyTenantDatabaseMessage = {}  # type: ignore[typeddict-item]
-    child_db_instance_identifier = el.find("DBInstanceIdentifier")
-    if child_db_instance_identifier is not None:
-        out["db_instance_identifier"] = str(child_db_instance_identifier.text or "")
-    child_tenant_db_name = el.find("TenantDBName")
-    if child_tenant_db_name is not None:
-        out["tenant_db_name"] = str(child_tenant_db_name.text or "")
-    child_master_user_password = el.find("MasterUserPassword")
-    if child_master_user_password is not None:
-        out["master_user_password"] = str(child_master_user_password.text or "")
-    child_new_tenant_db_name = el.find("NewTenantDBName")
-    if child_new_tenant_db_name is not None:
-        out["new_tenant_db_name"] = str(child_new_tenant_db_name.text or "")
-    child_manage_master_user_password = el.find("ManageMasterUserPassword")
-    if child_manage_master_user_password is not None:
-        out["manage_master_user_password"] = (
-            child_manage_master_user_password.text or ""
-        ).lower() == "true"
-    child_rotate_master_user_password = el.find("RotateMasterUserPassword")
-    if child_rotate_master_user_password is not None:
-        out["rotate_master_user_password"] = (
-            child_rotate_master_user_password.text or ""
-        ).lower() == "true"
-    child_master_user_secret_kms_key_id = el.find("MasterUserSecretKmsKeyId")
-    if child_master_user_secret_kms_key_id is not None:
-        out["master_user_secret_kms_key_id"] = str(
-            child_master_user_secret_kms_key_id.text or ""
-        )
-    return out
 
 
 def redact_sensitive(value: ModifyTenantDatabaseMessage) -> dict[str, Any]:

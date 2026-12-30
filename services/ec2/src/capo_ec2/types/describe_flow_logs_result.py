@@ -19,20 +19,6 @@ class DescribeFlowLogsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeFlowLogsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "flow_logs" in value:
-        import capo_ec2.types.flow_log_set
-
-        capo_ec2.types.flow_log_set.serialize_ec2_query(
-            value["flow_logs"], pairs, f"{key_prefix}FlowLogSet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeFlowLogsResult:
     out: DescribeFlowLogsResult = {}  # type: ignore[typeddict-item]
     child_flow_logs = el.find("flowLogSet")

@@ -20,18 +20,3 @@ def serialize_json(value: ParticipantTokenConfigurations) -> list:
             capo_ivs_realtime.types.participant_token_configuration.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ParticipantTokenConfigurations:
-    import capo_ivs_realtime.types.participant_token_configuration
-
-    out: ParticipantTokenConfigurations = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_ivs_realtime.types.participant_token_configuration.deserialize_json(
-                item
-            )
-        )
-    return out

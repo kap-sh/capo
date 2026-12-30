@@ -31,20 +31,3 @@ def serialize_json(value: UpdateWorkloadIdentityRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateWorkloadIdentityRequest:
-    out: UpdateWorkloadIdentityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("allowedResourceOauth2ReturnUrls") is not None:
-        import capo_bedrock_agentcore_control.types.resource_oauth2_return_url_list_type
-
-        out["allowed_resource_oauth2_return_urls"] = (
-            capo_bedrock_agentcore_control.types.resource_oauth2_return_url_list_type.deserialize_json(
-                data["allowedResourceOauth2ReturnUrls"]
-            )
-        )
-    return out

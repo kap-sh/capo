@@ -45,34 +45,6 @@ class User(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: User) -> dict:
-    out: dict = {}
-    if "sid" in value:
-        out["SID"] = value["sid"]
-    out["SAMAccountName"] = value["sam_account_name"]
-    if "distinguished_name" in value:
-        out["DistinguishedName"] = value["distinguished_name"]
-    if "user_principal_name" in value:
-        out["UserPrincipalName"] = value["user_principal_name"]
-    if "email_address" in value:
-        out["EmailAddress"] = value["email_address"]
-    if "given_name" in value:
-        out["GivenName"] = value["given_name"]
-    if "surname" in value:
-        out["Surname"] = value["surname"]
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "other_attributes" in value:
-        import capo_directory_service_data.types.attributes
-
-        out["OtherAttributes"] = (
-            capo_directory_service_data.types.attributes.serialize_json(
-                value["other_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("SID") is not None:

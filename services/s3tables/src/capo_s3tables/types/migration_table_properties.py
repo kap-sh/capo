@@ -36,34 +36,3 @@ def serialize_json(value: MigrationTableProperties) -> dict:
     )
     out["dictionaryEncoding"] = value.get("dictionary_encoding", True)
     return out
-
-
-def deserialize_json(data: dict) -> MigrationTableProperties:
-    out: MigrationTableProperties = {}  # type: ignore[typeddict-item]
-    if data.get("writeFormat") is not None:
-        import capo_s3tables.types.data_file_format
-
-        out["write_format"] = capo_s3tables.types.data_file_format.deserialize_json(
-            data["writeFormat"]
-        )
-    else:
-        out["write_format"] = "parquet"
-    if data.get("icebergFormatVersion") is not None:
-        out["iceberg_format_version"] = data["icebergFormatVersion"]
-    else:
-        out["iceberg_format_version"] = 2
-    if data.get("compressionCodec") is not None:
-        import capo_s3tables.types.compression_codec
-
-        out["compression_codec"] = (
-            capo_s3tables.types.compression_codec.deserialize_json(
-                data["compressionCodec"]
-            )
-        )
-    else:
-        out["compression_codec"] = "zstd"
-    if data.get("dictionaryEncoding") is not None:
-        out["dictionary_encoding"] = data["dictionaryEncoding"]
-    else:
-        out["dictionary_encoding"] = True
-    return out

@@ -19,18 +19,6 @@ class SloReportError(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloReportError) -> dict:
-    out: dict = {}
-    out["sloId"] = value["slo_id"]
-    import capo_cloudwatchomni.types.slo_report_error_code
-
-    out["errorCode"] = capo_cloudwatchomni.types.slo_report_error_code.serialize_cbor(
-        value["error_code"]
-    )
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SloReportError:
     out: SloReportError = {}  # type: ignore[typeddict-item]
     if data.get("sloId") is not None:

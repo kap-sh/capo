@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.securityagent#WebhookAction``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The action to perform on an integration's webhook.</p>"""
 WebhookAction: TypeAlias = Literal[
@@ -12,7 +12,3 @@ WebhookAction: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: WebhookAction) -> str:
     return value
-
-
-def deserialize_json(data: str) -> WebhookAction:
-    return cast(WebhookAction, data)

@@ -41,57 +41,6 @@ class DataAutomationLibraryIngestionJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAutomationLibraryIngestionJob) -> dict:
-    out: dict = {}
-    out["jobArn"] = value["job_arn"]
-    import capo_bedrock_data_automation.types.date_timestamp
-
-    out["creationTime"] = (
-        capo_bedrock_data_automation.types.date_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    )
-    import capo_bedrock_data_automation.types.entity_type
-
-    out["entityType"] = capo_bedrock_data_automation.types.entity_type.serialize_json(
-        value["entity_type"]
-    )
-    import capo_bedrock_data_automation.types.library_ingestion_job_operation_type
-
-    out["operationType"] = (
-        capo_bedrock_data_automation.types.library_ingestion_job_operation_type.serialize_json(
-            value["operation_type"]
-        )
-    )
-    import capo_bedrock_data_automation.types.library_ingestion_job_status
-
-    out["jobStatus"] = (
-        capo_bedrock_data_automation.types.library_ingestion_job_status.serialize_json(
-            value["job_status"]
-        )
-    )
-    import capo_bedrock_data_automation.types.output_configuration
-
-    out["outputConfiguration"] = (
-        capo_bedrock_data_automation.types.output_configuration.serialize_json(
-            value["output_configuration"]
-        )
-    )
-    if "completion_time" in value:
-        import capo_bedrock_data_automation.types.date_timestamp
-
-        out["completionTime"] = (
-            capo_bedrock_data_automation.types.date_timestamp.serialize_json(
-                value["completion_time"]
-            )
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "error_type" in value:
-        out["errorType"] = value["error_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataAutomationLibraryIngestionJob:
     out: DataAutomationLibraryIngestionJob = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:

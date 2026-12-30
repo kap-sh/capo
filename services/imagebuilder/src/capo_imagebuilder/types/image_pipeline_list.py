@@ -11,15 +11,6 @@ ImagePipelineList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImagePipelineList) -> list:
-    import capo_imagebuilder.types.image_pipeline
-
-    out: list = []
-    for item in value:
-        out.append(capo_imagebuilder.types.image_pipeline.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ImagePipelineList:
     import capo_imagebuilder.types.image_pipeline
 

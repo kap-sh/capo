@@ -25,19 +25,6 @@ class LicenseServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LicenseServer) -> dict:
-    out: dict = {}
-    if "provisioning_status" in value:
-        out["ProvisioningStatus"] = value["provisioning_status"]
-    if "health_status" in value:
-        out["HealthStatus"] = value["health_status"]
-    if "ipv4_address" in value:
-        out["Ipv4Address"] = value["ipv4_address"]
-    if "ipv6_address" in value:
-        out["Ipv6Address"] = value["ipv6_address"]
-    return out
-
-
 def deserialize_json(data: dict) -> LicenseServer:
     out: LicenseServer = {}  # type: ignore[typeddict-item]
     if data.get("ProvisioningStatus") is not None:

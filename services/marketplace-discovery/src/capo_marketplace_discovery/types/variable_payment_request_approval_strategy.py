@@ -11,9 +11,5 @@ VariablePaymentRequestApprovalStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VariablePaymentRequestApprovalStrategy) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> VariablePaymentRequestApprovalStrategy:
     return cast(VariablePaymentRequestApprovalStrategy, data)

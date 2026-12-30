@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lex_models_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lex_models_v2.types.id
     import capo_lex_models_v2.types.import_export_file_password
@@ -44,41 +42,6 @@ def serialize_json(value: StartImportRequest) -> dict:
     )
     if "file_password" in value:
         out["filePassword"] = value["file_password"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartImportRequest:
-    out: StartImportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("importId") is not None:
-        out["import_id"] = data["importId"]
-    else:
-        out["import_id"] = ""
-    if data.get("resourceSpecification") is not None:
-        import capo_lex_models_v2.types.import_resource_specification
-
-        out["resource_specification"] = (
-            capo_lex_models_v2.types.import_resource_specification.deserialize_json(
-                data["resourceSpecification"]
-            )
-        )
-    else:
-        raise DeserializationError("StartImportRequest.resource_specification required")
-    if data.get("mergeStrategy") is not None:
-        import capo_lex_models_v2.types.merge_strategy
-
-        out["merge_strategy"] = (
-            capo_lex_models_v2.types.merge_strategy.deserialize_json(
-                data["mergeStrategy"]
-            )
-        )
-    else:
-        import typing
-
-        out["merge_strategy"] = typing.cast(
-            "capo_lex_models_v2.types.merge_strategy.MergeStrategy", ""
-        )
-    if data.get("filePassword") is not None:
-        out["file_password"] = data["filePassword"]
     return out
 
 

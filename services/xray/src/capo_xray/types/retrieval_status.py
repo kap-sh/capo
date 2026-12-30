@@ -13,9 +13,5 @@ RetrievalStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RetrievalStatus:
     return cast(RetrievalStatus, data)

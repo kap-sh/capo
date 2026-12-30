@@ -13,20 +13,6 @@ PlatformBranchSummaryList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PlatformBranchSummaryList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_beanstalk.types.platform_branch_summary
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.platform_branch_summary.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> PlatformBranchSummaryList:
     import capo_elastic_beanstalk.types.platform_branch_summary
 
@@ -38,20 +24,6 @@ def deserialize_query(el: Element) -> PlatformBranchSummaryList:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: PlatformBranchSummaryList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_beanstalk.types.platform_branch_summary
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.platform_branch_summary.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> PlatformBranchSummaryList:

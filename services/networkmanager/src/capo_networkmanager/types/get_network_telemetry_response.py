@@ -19,21 +19,6 @@ class GetNetworkTelemetryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNetworkTelemetryResponse) -> dict:
-    out: dict = {}
-    if "network_telemetry" in value:
-        import capo_networkmanager.types.network_telemetry_list
-
-        out["NetworkTelemetry"] = (
-            capo_networkmanager.types.network_telemetry_list.serialize_json(
-                value["network_telemetry"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetNetworkTelemetryResponse:
     out: GetNetworkTelemetryResponse = {}  # type: ignore[typeddict-item]
     if data.get("NetworkTelemetry") is not None:

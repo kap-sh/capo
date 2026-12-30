@@ -20,27 +20,6 @@ class MemoryDbReservedInstances(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MemoryDbReservedInstances) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_cost_optimization_hub.types.memory_db_reserved_instances_configuration
-
-        out["configuration"] = (
-            capo_cost_optimization_hub.types.memory_db_reserved_instances_configuration.serialize_aws_json_1_0(
-                value["configuration"]
-            )
-        )
-    if "cost_calculation" in value:
-        import capo_cost_optimization_hub.types.reserved_instances_cost_calculation
-
-        out["costCalculation"] = (
-            capo_cost_optimization_hub.types.reserved_instances_cost_calculation.serialize_aws_json_1_0(
-                value["cost_calculation"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MemoryDbReservedInstances:
     out: MemoryDbReservedInstances = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:

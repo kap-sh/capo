@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.finspacedata#locationType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 locationType: TypeAlias = Literal[
     "INGESTION",
@@ -11,7 +11,3 @@ locationType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: locationType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> locationType:
-    return cast(locationType, data)

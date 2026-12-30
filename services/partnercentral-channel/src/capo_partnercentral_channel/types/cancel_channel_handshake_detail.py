@@ -24,23 +24,6 @@ class CancelChannelHandshakeDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelChannelHandshakeDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        import capo_partnercentral_channel.types.handshake_status
-
-        out["status"] = (
-            capo_partnercentral_channel.types.handshake_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CancelChannelHandshakeDetail:
     out: CancelChannelHandshakeDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

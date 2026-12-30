@@ -17,14 +17,3 @@ def serialize_json(value: CustomModelTransformParameters) -> dict:
     if "transform_entry_point_script" in value:
         out["transformEntryPointScript"] = value["transform_entry_point_script"]
     return out
-
-
-def deserialize_json(data: dict) -> CustomModelTransformParameters:
-    out: CustomModelTransformParameters = {}  # type: ignore[typeddict-item]
-    if data.get("sourceS3DirectoryPath") is not None:
-        out["source_s3_directory_path"] = data["sourceS3DirectoryPath"]
-    else:
-        out["source_s3_directory_path"] = ""
-    if data.get("transformEntryPointScript") is not None:
-        out["transform_entry_point_script"] = data["transformEntryPointScript"]
-    return out

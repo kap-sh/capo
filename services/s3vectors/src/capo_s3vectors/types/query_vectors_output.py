@@ -22,24 +22,6 @@ class QueryVectorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryVectorsOutput) -> dict:
-    out: dict = {}
-    import capo_s3vectors.types.query_vectors_output_list
-
-    out["vectors"] = capo_s3vectors.types.query_vectors_output_list.serialize_json(
-        value["vectors"]
-    )
-    if "distance_metric" in value:
-        import capo_s3vectors.types.distance_metric
-
-        out["distanceMetric"] = capo_s3vectors.types.distance_metric.serialize_json(
-            value["distance_metric"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueryVectorsOutput:
     out: QueryVectorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("vectors") is not None:

@@ -19,21 +19,6 @@ class InstanceGroupStateChangeReason(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceGroupStateChangeReason) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_emr.types.instance_group_state_change_reason_code
-
-        out["Code"] = (
-            capo_emr.types.instance_group_state_change_reason_code.serialize_aws_json_1_1(
-                value["code"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceGroupStateChangeReason:
     out: InstanceGroupStateChangeReason = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

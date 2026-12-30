@@ -24,20 +24,3 @@ def serialize_json(value: FailoverReplicationRequest) -> dict:
     out["PeerDomainArn"] = value["peer_domain_arn"]
     out["AllowDataLoss"] = value["allow_data_loss"]
     return out
-
-
-def deserialize_json(data: dict) -> FailoverReplicationRequest:
-    out: FailoverReplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("PeerDomainArn") is not None:
-        out["peer_domain_arn"] = data["PeerDomainArn"]
-    else:
-        out["peer_domain_arn"] = ""
-    if data.get("AllowDataLoss") is not None:
-        out["allow_data_loss"] = data["AllowDataLoss"]
-    else:
-        out["allow_data_loss"] = False
-    return out

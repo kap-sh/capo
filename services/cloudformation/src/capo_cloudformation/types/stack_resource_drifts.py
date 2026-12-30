@@ -13,20 +13,6 @@ StackResourceDrifts: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: StackResourceDrifts, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudformation.types.stack_resource_drift
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudformation.types.stack_resource_drift.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> StackResourceDrifts:
     import capo_cloudformation.types.stack_resource_drift
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> StackResourceDrifts:
             capo_cloudformation.types.stack_resource_drift.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: StackResourceDrifts, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudformation.types.stack_resource_drift
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudformation.types.stack_resource_drift.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> StackResourceDrifts:

@@ -17,15 +17,6 @@ class RelationalDatabaseEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RelationalDatabaseEndpoint) -> dict:
-    out: dict = {}
-    if "port" in value:
-        out["port"] = value["port"]
-    if "address" in value:
-        out["address"] = value["address"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RelationalDatabaseEndpoint:
     out: RelationalDatabaseEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("port") is not None:

@@ -51,33 +51,6 @@ def serialize_aws_json_1_1(value: CreateCampaignRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateCampaignRequest:
-    out: CreateCampaignRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("solutionVersionArn") is not None:
-        out["solution_version_arn"] = data["solutionVersionArn"]
-    else:
-        out["solution_version_arn"] = ""
-    if data.get("minProvisionedTPS") is not None:
-        out["min_provisioned_tps"] = data["minProvisionedTPS"]
-    if data.get("campaignConfig") is not None:
-        import capo_personalize.types.campaign_config
-
-        out["campaign_config"] = (
-            capo_personalize.types.campaign_config.deserialize_aws_json_1_1(
-                data["campaignConfig"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_personalize.types.tags
-
-        out["tags"] = capo_personalize.types.tags.deserialize_aws_json_1_1(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateCampaignRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

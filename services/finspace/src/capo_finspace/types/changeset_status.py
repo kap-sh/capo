@@ -11,9 +11,5 @@ ChangesetStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChangesetStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ChangesetStatus:
     return cast(ChangesetStatus, data)

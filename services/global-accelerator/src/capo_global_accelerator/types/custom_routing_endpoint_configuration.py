@@ -27,12 +27,3 @@ def serialize_aws_json_1_1(value: CustomRoutingEndpointConfiguration) -> dict:
     if "attachment_arn" in value:
         out["AttachmentArn"] = value["attachment_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CustomRoutingEndpointConfiguration:
-    out: CustomRoutingEndpointConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointId") is not None:
-        out["endpoint_id"] = data["EndpointId"]
-    if data.get("AttachmentArn") is not None:
-        out["attachment_arn"] = data["AttachmentArn"]
-    return out

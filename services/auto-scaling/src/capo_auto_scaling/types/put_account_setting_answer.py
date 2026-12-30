@@ -10,12 +10,6 @@ class PutAccountSettingAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PutAccountSettingAnswer, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pass
-
-
 def deserialize_query(el: Element) -> PutAccountSettingAnswer:
     out: PutAccountSettingAnswer = {}  # type: ignore[typeddict-item]
     return out

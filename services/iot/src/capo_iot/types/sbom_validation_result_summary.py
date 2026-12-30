@@ -29,27 +29,6 @@ class SbomValidationResultSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SbomValidationResultSummary) -> dict:
-    out: dict = {}
-    if "file_name" in value:
-        out["fileName"] = value["file_name"]
-    if "validation_result" in value:
-        import capo_iot.types.sbom_validation_result
-
-        out["validationResult"] = capo_iot.types.sbom_validation_result.serialize_json(
-            value["validation_result"]
-        )
-    if "error_code" in value:
-        import capo_iot.types.sbom_validation_error_code
-
-        out["errorCode"] = capo_iot.types.sbom_validation_error_code.serialize_json(
-            value["error_code"]
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> SbomValidationResultSummary:
     out: SbomValidationResultSummary = {}  # type: ignore[typeddict-item]
     if data.get("fileName") is not None:

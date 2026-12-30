@@ -9,15 +9,6 @@ QueryInfoList: TypeAlias = list["capo_cloudwatch_logs.types.query_info.QueryInfo
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryInfoList) -> list:
-    import capo_cloudwatch_logs.types.query_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch_logs.types.query_info.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> QueryInfoList:
     import capo_cloudwatch_logs.types.query_info
 

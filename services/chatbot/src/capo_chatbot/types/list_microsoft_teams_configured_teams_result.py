@@ -19,21 +19,6 @@ class ListMicrosoftTeamsConfiguredTeamsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMicrosoftTeamsConfiguredTeamsResult) -> dict:
-    out: dict = {}
-    if "configured_teams" in value:
-        import capo_chatbot.types.configured_teams_list
-
-        out["ConfiguredTeams"] = (
-            capo_chatbot.types.configured_teams_list.serialize_json(
-                value["configured_teams"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListMicrosoftTeamsConfiguredTeamsResult:
     out: ListMicrosoftTeamsConfiguredTeamsResult = {}  # type: ignore[typeddict-item]
     if data.get("ConfiguredTeams") is not None:

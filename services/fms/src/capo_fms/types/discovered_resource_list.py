@@ -11,15 +11,6 @@ DiscoveredResourceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiscoveredResourceList) -> list:
-    import capo_fms.types.discovered_resource
-
-    out: list = []
-    for item in value:
-        out.append(capo_fms.types.discovered_resource.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DiscoveredResourceList:
     import capo_fms.types.discovered_resource
 
@@ -32,15 +23,6 @@ def deserialize_aws_json_1_1(data: list) -> DiscoveredResourceList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DiscoveredResourceList) -> list:
-    import capo_fms.types.discovered_resource
-
-    out: list = []
-    for item in value:
-        out.append(capo_fms.types.discovered_resource.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> DiscoveredResourceList:
     import capo_fms.types.discovered_resource
 

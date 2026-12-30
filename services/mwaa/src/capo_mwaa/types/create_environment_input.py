@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_mwaa.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_mwaa.types.airflow_configuration_options
     import capo_mwaa.types.airflow_version
@@ -183,105 +181,6 @@ def serialize_json(value: CreateEnvironmentInput) -> dict:
         import capo_mwaa.types.team_map
 
         out["Teams"] = capo_mwaa.types.team_map.serialize_json(value["teams"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateEnvironmentInput:
-    out: CreateEnvironmentInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ExecutionRoleArn") is not None:
-        out["execution_role_arn"] = data["ExecutionRoleArn"]
-    else:
-        out["execution_role_arn"] = ""
-    if data.get("SourceBucketArn") is not None:
-        out["source_bucket_arn"] = data["SourceBucketArn"]
-    else:
-        out["source_bucket_arn"] = ""
-    if data.get("DagS3Path") is not None:
-        out["dag_s3_path"] = data["DagS3Path"]
-    else:
-        out["dag_s3_path"] = ""
-    if data.get("NetworkConfiguration") is not None:
-        import capo_mwaa.types.network_configuration
-
-        out["network_configuration"] = (
-            capo_mwaa.types.network_configuration.deserialize_json(
-                data["NetworkConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateEnvironmentInput.network_configuration required"
-        )
-    if data.get("PluginsS3Path") is not None:
-        out["plugins_s3_path"] = data["PluginsS3Path"]
-    if data.get("PluginsS3ObjectVersion") is not None:
-        out["plugins_s3_object_version"] = data["PluginsS3ObjectVersion"]
-    if data.get("RequirementsS3Path") is not None:
-        out["requirements_s3_path"] = data["RequirementsS3Path"]
-    if data.get("RequirementsS3ObjectVersion") is not None:
-        out["requirements_s3_object_version"] = data["RequirementsS3ObjectVersion"]
-    if data.get("StartupScriptS3Path") is not None:
-        out["startup_script_s3_path"] = data["StartupScriptS3Path"]
-    if data.get("StartupScriptS3ObjectVersion") is not None:
-        out["startup_script_s3_object_version"] = data["StartupScriptS3ObjectVersion"]
-    if data.get("AirflowConfigurationOptions") is not None:
-        import capo_mwaa.types.airflow_configuration_options
-
-        out["airflow_configuration_options"] = (
-            capo_mwaa.types.airflow_configuration_options.deserialize_json(
-                data["AirflowConfigurationOptions"]
-            )
-        )
-    if data.get("EnvironmentClass") is not None:
-        out["environment_class"] = data["EnvironmentClass"]
-    if data.get("MaxWorkers") is not None:
-        out["max_workers"] = data["MaxWorkers"]
-    if data.get("KmsKey") is not None:
-        out["kms_key"] = data["KmsKey"]
-    if data.get("AirflowVersion") is not None:
-        out["airflow_version"] = data["AirflowVersion"]
-    if data.get("LoggingConfiguration") is not None:
-        import capo_mwaa.types.logging_configuration_input
-
-        out["logging_configuration"] = (
-            capo_mwaa.types.logging_configuration_input.deserialize_json(
-                data["LoggingConfiguration"]
-            )
-        )
-    if data.get("WeeklyMaintenanceWindowStart") is not None:
-        out["weekly_maintenance_window_start"] = data["WeeklyMaintenanceWindowStart"]
-    if data.get("Tags") is not None:
-        import capo_mwaa.types.tag_map
-
-        out["tags"] = capo_mwaa.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("WebserverAccessMode") is not None:
-        out["webserver_access_mode"] = data["WebserverAccessMode"]
-    if data.get("MinWorkers") is not None:
-        out["min_workers"] = data["MinWorkers"]
-    if data.get("Schedulers") is not None:
-        out["schedulers"] = data["Schedulers"]
-    if data.get("EndpointManagement") is not None:
-        out["endpoint_management"] = data["EndpointManagement"]
-    if data.get("MinWebservers") is not None:
-        out["min_webservers"] = data["MinWebservers"]
-    if data.get("MaxWebservers") is not None:
-        out["max_webservers"] = data["MaxWebservers"]
-    if data.get("IdentityCenterConfiguration") is not None:
-        import capo_mwaa.types.identity_center_configuration
-
-        out["identity_center_configuration"] = (
-            capo_mwaa.types.identity_center_configuration.deserialize_json(
-                data["IdentityCenterConfiguration"]
-            )
-        )
-    if data.get("Teams") is not None:
-        import capo_mwaa.types.team_map
-
-        out["teams"] = capo_mwaa.types.team_map.deserialize_json(data["Teams"])
     return out
 
 

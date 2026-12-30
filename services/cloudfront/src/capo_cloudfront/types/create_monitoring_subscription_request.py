@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import TypedDict
 
 from capo_cloudfront._protocol.xml import Element, SubElement
-from capo_cloudfront.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.monitoring_subscription
@@ -31,26 +30,3 @@ def serialize_xml(
     capo_cloudfront.types.monitoring_subscription.serialize_xml(
         value["monitoring_subscription"], el, "MonitoringSubscription"
     )
-
-
-def deserialize_xml(el: Element) -> CreateMonitoringSubscriptionRequest:
-    out: CreateMonitoringSubscriptionRequest = {}  # type: ignore[typeddict-item]
-    child_distribution_id = el.find("DistributionId")
-    if child_distribution_id is not None:
-        out["distribution_id"] = str(child_distribution_id.text or "")
-    else:
-        out["distribution_id"] = ""
-    child_monitoring_subscription = el.find("MonitoringSubscription")
-    if child_monitoring_subscription is not None:
-        import capo_cloudfront.types.monitoring_subscription
-
-        out["monitoring_subscription"] = (
-            capo_cloudfront.types.monitoring_subscription.deserialize_xml(
-                child_monitoring_subscription
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateMonitoringSubscriptionRequest.monitoring_subscription required"
-        )
-    return out

@@ -26,29 +26,6 @@ class GetBuiltinIntentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBuiltinIntentResponse) -> dict:
-    out: dict = {}
-    if "signature" in value:
-        out["signature"] = value["signature"]
-    if "supported_locales" in value:
-        import capo_lex_model_building_service.types.locale_list
-
-        out["supportedLocales"] = (
-            capo_lex_model_building_service.types.locale_list.serialize_json(
-                value["supported_locales"]
-            )
-        )
-    if "slots" in value:
-        import capo_lex_model_building_service.types.builtin_intent_slot_list
-
-        out["slots"] = (
-            capo_lex_model_building_service.types.builtin_intent_slot_list.serialize_json(
-                value["slots"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetBuiltinIntentResponse:
     out: GetBuiltinIntentResponse = {}  # type: ignore[typeddict-item]
     if data.get("signature") is not None:

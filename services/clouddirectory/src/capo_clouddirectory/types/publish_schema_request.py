@@ -30,16 +30,3 @@ def serialize_json(value: PublishSchemaRequest) -> dict:
     if "name" in value:
         out["Name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> PublishSchemaRequest:
-    out: PublishSchemaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    else:
-        out["version"] = ""
-    if data.get("MinorVersion") is not None:
-        out["minor_version"] = data["MinorVersion"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    return out

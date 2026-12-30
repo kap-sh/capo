@@ -14,17 +14,6 @@ class GetPerformanceAnalysisReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPerformanceAnalysisReportResponse) -> dict:
-    out: dict = {}
-    if "analysis_report" in value:
-        import capo_pi.types.analysis_report
-
-        out["AnalysisReport"] = capo_pi.types.analysis_report.serialize_aws_json_1_1(
-            value["analysis_report"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetPerformanceAnalysisReportResponse:
     out: GetPerformanceAnalysisReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReport") is not None:
@@ -37,17 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetPerformanceAnalysisReportResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPerformanceAnalysisReportResponse) -> dict:
-    out: dict = {}
-    if "analysis_report" in value:
-        import capo_pi.types.analysis_report
-
-        out["AnalysisReport"] = capo_pi.types.analysis_report.serialize_cbor(
-            value["analysis_report"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetPerformanceAnalysisReportResponse:
     out: GetPerformanceAnalysisReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReport") is not None:

@@ -31,22 +31,3 @@ def serialize_xml(
     capo_s3_control.types.route_list.serialize_xml(
         value["route_updates"], el, "RouteUpdates"
     )
-
-
-def deserialize_xml(el: Element) -> SubmitMultiRegionAccessPointRoutesRequest:
-    out: SubmitMultiRegionAccessPointRoutesRequest = {}  # type: ignore[typeddict-item]
-    child_mrap = el.find("Mrap")
-    if child_mrap is not None:
-        out["mrap"] = str(child_mrap.text or "")
-    else:
-        out["mrap"] = ""
-    child_route_updates = el.find("RouteUpdates")
-    if child_route_updates is not None:
-        import capo_s3_control.types.route_list
-
-        out["route_updates"] = capo_s3_control.types.route_list.deserialize_xml(
-            child_route_updates
-        )
-    else:
-        out["route_updates"] = []
-    return out

@@ -10,9 +10,5 @@ VendorGuidance: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VendorGuidance) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> VendorGuidance:
     return cast(VendorGuidance, data)

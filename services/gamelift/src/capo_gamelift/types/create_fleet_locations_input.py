@@ -34,21 +34,6 @@ def serialize_aws_json_1_1(value: CreateFleetLocationsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateFleetLocationsInput:
-    out: CreateFleetLocationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("Locations") is not None:
-        import capo_gamelift.types.location_configuration_list
-
-        out["locations"] = (
-            capo_gamelift.types.location_configuration_list.deserialize_aws_json_1_1(
-                data["Locations"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateFleetLocationsInput) -> dict:
     out: dict = {}
@@ -60,21 +45,6 @@ def serialize_cbor(value: CreateFleetLocationsInput) -> dict:
         out["Locations"] = (
             capo_gamelift.types.location_configuration_list.serialize_cbor(
                 value["locations"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateFleetLocationsInput:
-    out: CreateFleetLocationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("Locations") is not None:
-        import capo_gamelift.types.location_configuration_list
-
-        out["locations"] = (
-            capo_gamelift.types.location_configuration_list.deserialize_cbor(
-                data["Locations"]
             )
         )
     return out

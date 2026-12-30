@@ -17,17 +17,6 @@ class SearchResourceTagsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResourceTagsResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_connect.types.tags_list
-
-        out["Tags"] = capo_connect.types.tags_list.serialize_json(value["tags"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchResourceTagsResponse:
     out: SearchResourceTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

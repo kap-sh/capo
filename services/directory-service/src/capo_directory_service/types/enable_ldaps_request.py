@@ -28,27 +28,6 @@ def serialize_aws_json_1_1(value: EnableLDAPSRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EnableLDAPSRequest:
-    out: EnableLDAPSRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("Type") is not None:
-        import capo_directory_service.types.ldaps_type
-
-        out["type"] = capo_directory_service.types.ldaps_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_directory_service.types.ldaps_type.LDAPSType", ""
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: EnableLDAPSRequest) -> dict:
     out: dict = {}
@@ -56,25 +35,4 @@ def serialize_cbor(value: EnableLDAPSRequest) -> dict:
     import capo_directory_service.types.ldaps_type
 
     out["Type"] = capo_directory_service.types.ldaps_type.serialize_cbor(value["type"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> EnableLDAPSRequest:
-    out: EnableLDAPSRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("Type") is not None:
-        import capo_directory_service.types.ldaps_type
-
-        out["type"] = capo_directory_service.types.ldaps_type.deserialize_cbor(
-            data["Type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_directory_service.types.ldaps_type.LDAPSType", ""
-        )
     return out

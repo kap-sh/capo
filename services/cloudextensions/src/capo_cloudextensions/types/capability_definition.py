@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cloudextensions.errors import DeserializationError, SerializationError
+from capo_cloudextensions.errors import DeserializationError
 from capo_cloudextensions.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,39 +34,6 @@ CapabilityDefinition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityDefinition) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"CapabilityDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "filesystem" in value:
-        import capo_cloudextensions.types.file_system_capability
-
-        return {
-            "filesystem": capo_cloudextensions.types.file_system_capability.serialize_json(
-                value["filesystem"]
-            )
-        }
-    elif "aws" in value:
-        import capo_cloudextensions.types.aws_service_capability
-
-        return {
-            "aws": capo_cloudextensions.types.aws_service_capability.serialize_json(
-                value["aws"]
-            )
-        }
-    elif "exec" in value:
-        import capo_cloudextensions.types.exec_capability
-
-        return {
-            "exec": capo_cloudextensions.types.exec_capability.serialize_json(
-                value["exec"]
-            )
-        }
-    else:
-        raise SerializationError("CapabilityDefinition: no variant present")
-
-
 def deserialize_json(data: dict) -> CapabilityDefinition:
     if data.get("filesystem") is not None:
         import capo_cloudextensions.types.file_system_capability

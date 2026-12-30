@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_m2.errors import DeserializationError, SerializationError
+from capo_m2.errors import DeserializationError
 from capo_m2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -32,31 +32,6 @@ BatchJobDefinition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchJobDefinition) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"BatchJobDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "fileBatchJobDefinition" in value:
-        import capo_m2.types.file_batch_job_definition
-
-        return {
-            "fileBatchJobDefinition": capo_m2.types.file_batch_job_definition.serialize_json(
-                value["fileBatchJobDefinition"]
-            )
-        }
-    elif "scriptBatchJobDefinition" in value:
-        import capo_m2.types.script_batch_job_definition
-
-        return {
-            "scriptBatchJobDefinition": capo_m2.types.script_batch_job_definition.serialize_json(
-                value["scriptBatchJobDefinition"]
-            )
-        }
-    else:
-        raise SerializationError("BatchJobDefinition: no variant present")
-
-
 def deserialize_json(data: dict) -> BatchJobDefinition:
     if data.get("fileBatchJobDefinition") is not None:
         import capo_m2.types.file_batch_job_definition

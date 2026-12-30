@@ -9,15 +9,6 @@ HashList: TypeAlias = list["capo_cleanrooms.types.hash.Hash"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HashList) -> list:
-    import capo_cleanrooms.types.hash
-
-    out: list = []
-    for item in value:
-        out.append(capo_cleanrooms.types.hash.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> HashList:
     import capo_cleanrooms.types.hash
 

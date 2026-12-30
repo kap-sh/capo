@@ -33,39 +33,6 @@ class AccountDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountDetails) -> dict:
-    out: dict = {}
-    if "mail_type" in value:
-        import capo_sesv2.types.mail_type
-
-        out["MailType"] = capo_sesv2.types.mail_type.serialize_json(value["mail_type"])
-    if "website_url" in value:
-        out["WebsiteURL"] = value["website_url"]
-    if "contact_language" in value:
-        import capo_sesv2.types.contact_language
-
-        out["ContactLanguage"] = capo_sesv2.types.contact_language.serialize_json(
-            value["contact_language"]
-        )
-    if "use_case_description" in value:
-        out["UseCaseDescription"] = value["use_case_description"]
-    if "additional_contact_email_addresses" in value:
-        import capo_sesv2.types.additional_contact_email_addresses
-
-        out["AdditionalContactEmailAddresses"] = (
-            capo_sesv2.types.additional_contact_email_addresses.serialize_json(
-                value["additional_contact_email_addresses"]
-            )
-        )
-    if "review_details" in value:
-        import capo_sesv2.types.review_details
-
-        out["ReviewDetails"] = capo_sesv2.types.review_details.serialize_json(
-            value["review_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccountDetails:
     out: AccountDetails = {}  # type: ignore[typeddict-item]
     if data.get("MailType") is not None:

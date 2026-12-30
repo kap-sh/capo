@@ -14,9 +14,5 @@ NaturalLanguageQueryGenerationCurrentState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NaturalLanguageQueryGenerationCurrentState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> NaturalLanguageQueryGenerationCurrentState:
     return cast(NaturalLanguageQueryGenerationCurrentState, data)

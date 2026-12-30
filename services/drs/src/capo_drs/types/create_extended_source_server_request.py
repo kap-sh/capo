@@ -27,19 +27,6 @@ def serialize_json(value: CreateExtendedSourceServerRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateExtendedSourceServerRequest:
-    out: CreateExtendedSourceServerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceServerArn") is not None:
-        out["source_server_arn"] = data["sourceServerArn"]
-    else:
-        out["source_server_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_drs.types.tags_map
-
-        out["tags"] = capo_drs.types.tags_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateExtendedSourceServerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

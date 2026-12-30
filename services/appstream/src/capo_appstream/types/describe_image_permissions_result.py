@@ -22,23 +22,6 @@ class DescribeImagePermissionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeImagePermissionsResult) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "shared_image_permissions_list" in value:
-        import capo_appstream.types.shared_image_permissions_list
-
-        out["SharedImagePermissionsList"] = (
-            capo_appstream.types.shared_image_permissions_list.serialize_aws_json_1_1(
-                value["shared_image_permissions_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeImagePermissionsResult:
     out: DescribeImagePermissionsResult = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -57,23 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImagePermissionsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeImagePermissionsResult) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "shared_image_permissions_list" in value:
-        import capo_appstream.types.shared_image_permissions_list
-
-        out["SharedImagePermissionsList"] = (
-            capo_appstream.types.shared_image_permissions_list.serialize_cbor(
-                value["shared_image_permissions_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeImagePermissionsResult:
     out: DescribeImagePermissionsResult = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

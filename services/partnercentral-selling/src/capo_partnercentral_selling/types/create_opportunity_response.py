@@ -21,22 +21,6 @@ class CreateOpportunityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateOpportunityResponse) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    if "partner_opportunity_identifier" in value:
-        out["PartnerOpportunityIdentifier"] = value["partner_opportunity_identifier"]
-    if "last_modified_date" in value:
-        import capo_partnercentral_selling.types.date_time
-
-        out["LastModifiedDate"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-                value["last_modified_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateOpportunityResponse:
     out: CreateOpportunityResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

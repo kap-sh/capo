@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: BatchDeleteImportDataRequest) -> dict:
     if "delete_history" in value:
         out["deleteHistory"] = value["delete_history"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteImportDataRequest:
-    out: BatchDeleteImportDataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("importTaskIds") is not None:
-        import capo_application_discovery_service.types.to_delete_identifier_list
-
-        out["import_task_ids"] = (
-            capo_application_discovery_service.types.to_delete_identifier_list.deserialize_aws_json_1_1(
-                data["importTaskIds"]
-            )
-        )
-    else:
-        out["import_task_ids"] = []
-    if data.get("deleteHistory") is not None:
-        out["delete_history"] = data["deleteHistory"]
-    return out

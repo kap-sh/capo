@@ -25,22 +25,6 @@ class EncoderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncoderConfiguration) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "video" in value:
-        import capo_ivs_realtime.types.video
-
-        out["video"] = capo_ivs_realtime.types.video.serialize_json(value["video"])
-    if "tags" in value:
-        import capo_ivs_realtime.types.tags
-
-        out["tags"] = capo_ivs_realtime.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> EncoderConfiguration:
     out: EncoderConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

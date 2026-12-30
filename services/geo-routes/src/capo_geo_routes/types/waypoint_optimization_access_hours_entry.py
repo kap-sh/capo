@@ -28,27 +28,6 @@ def serialize_json(value: WaypointOptimizationAccessHoursEntry) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WaypointOptimizationAccessHoursEntry:
-    out: WaypointOptimizationAccessHoursEntry = {}  # type: ignore[typeddict-item]
-    if data.get("DayOfWeek") is not None:
-        import capo_geo_routes.types.day_of_week
-
-        out["day_of_week"] = capo_geo_routes.types.day_of_week.deserialize_json(
-            data["DayOfWeek"]
-        )
-    else:
-        import typing
-
-        out["day_of_week"] = typing.cast(
-            "capo_geo_routes.types.day_of_week.DayOfWeek", ""
-        )
-    if data.get("TimeOfDay") is not None:
-        out["time_of_day"] = data["TimeOfDay"]
-    else:
-        out["time_of_day"] = ""
-    return out
-
-
 def redact_sensitive(value: WaypointOptimizationAccessHoursEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "day_of_week" in value:

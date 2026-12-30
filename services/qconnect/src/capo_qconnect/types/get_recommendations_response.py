@@ -19,24 +19,6 @@ class GetRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecommendationsResponse) -> dict:
-    out: dict = {}
-    import capo_qconnect.types.recommendation_list
-
-    out["recommendations"] = capo_qconnect.types.recommendation_list.serialize_json(
-        value["recommendations"]
-    )
-    if "triggers" in value:
-        import capo_qconnect.types.recommendation_trigger_list
-
-        out["triggers"] = (
-            capo_qconnect.types.recommendation_trigger_list.serialize_json(
-                value["triggers"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRecommendationsResponse:
     out: GetRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendations") is not None:

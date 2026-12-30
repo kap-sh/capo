@@ -70,58 +70,6 @@ class ReplicationTaskAssessmentRun(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationTaskAssessmentRun) -> dict:
-    out: dict = {}
-    if "replication_task_assessment_run_arn" in value:
-        out["ReplicationTaskAssessmentRunArn"] = value[
-            "replication_task_assessment_run_arn"
-        ]
-    if "replication_task_arn" in value:
-        out["ReplicationTaskArn"] = value["replication_task_arn"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "replication_task_assessment_run_creation_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["ReplicationTaskAssessmentRunCreationDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["replication_task_assessment_run_creation_date"]
-            )
-        )
-    if "assessment_progress" in value:
-        import capo_database_migration_service.types.replication_task_assessment_run_progress
-
-        out["AssessmentProgress"] = (
-            capo_database_migration_service.types.replication_task_assessment_run_progress.serialize_aws_json_1_1(
-                value["assessment_progress"]
-            )
-        )
-    if "last_failure_message" in value:
-        out["LastFailureMessage"] = value["last_failure_message"]
-    if "service_access_role_arn" in value:
-        out["ServiceAccessRoleArn"] = value["service_access_role_arn"]
-    if "result_location_bucket" in value:
-        out["ResultLocationBucket"] = value["result_location_bucket"]
-    if "result_location_folder" in value:
-        out["ResultLocationFolder"] = value["result_location_folder"]
-    if "result_encryption_mode" in value:
-        out["ResultEncryptionMode"] = value["result_encryption_mode"]
-    if "result_kms_key_arn" in value:
-        out["ResultKmsKeyArn"] = value["result_kms_key_arn"]
-    if "assessment_run_name" in value:
-        out["AssessmentRunName"] = value["assessment_run_name"]
-    out["IsLatestTaskAssessmentRun"] = value.get("is_latest_task_assessment_run", False)
-    if "result_statistic" in value:
-        import capo_database_migration_service.types.replication_task_assessment_run_result_statistic
-
-        out["ResultStatistic"] = (
-            capo_database_migration_service.types.replication_task_assessment_run_result_statistic.serialize_aws_json_1_1(
-                value["result_statistic"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicationTaskAssessmentRun:
     out: ReplicationTaskAssessmentRun = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationTaskAssessmentRunArn") is not None:

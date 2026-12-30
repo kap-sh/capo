@@ -26,23 +26,6 @@ def serialize_cbor(value: Message) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Message:
-    out: Message = {}  # type: ignore[typeddict-item]
-    if data.get("role") is not None:
-        import capo_context.types.message_role
-
-        out["role"] = capo_context.types.message_role.deserialize_cbor(data["role"])
-    else:
-        import typing
-
-        out["role"] = typing.cast("capo_context.types.message_role.MessageRole", "")
-    if data.get("content") is not None:
-        out["content"] = data["content"]
-    else:
-        out["content"] = ""
-    return out
-
-
 def redact_sensitive(value: Message) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

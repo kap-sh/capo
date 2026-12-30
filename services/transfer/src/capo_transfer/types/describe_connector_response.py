@@ -16,16 +16,6 @@ class DescribeConnectorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConnectorResponse) -> dict:
-    out: dict = {}
-    import capo_transfer.types.described_connector
-
-    out["Connector"] = capo_transfer.types.described_connector.serialize_aws_json_1_1(
-        value["connector"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeConnectorResponse:
     out: DescribeConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connector") is not None:

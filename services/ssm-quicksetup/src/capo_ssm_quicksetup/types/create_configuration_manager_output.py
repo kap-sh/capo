@@ -9,12 +9,6 @@ class CreateConfigurationManagerOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfigurationManagerOutput) -> dict:
-    out: dict = {}
-    out["ManagerArn"] = value["manager_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateConfigurationManagerOutput:
     out: CreateConfigurationManagerOutput = {}  # type: ignore[typeddict-item]
     if data.get("ManagerArn") is not None:

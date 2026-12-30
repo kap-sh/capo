@@ -16,19 +16,6 @@ class ProvisionPermissionSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisionPermissionSetResponse) -> dict:
-    out: dict = {}
-    if "permission_set_provisioning_status" in value:
-        import capo_sso_admin.types.permission_set_provisioning_status
-
-        out["PermissionSetProvisioningStatus"] = (
-            capo_sso_admin.types.permission_set_provisioning_status.serialize_aws_json_1_1(
-                value["permission_set_provisioning_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProvisionPermissionSetResponse:
     out: ProvisionPermissionSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("PermissionSetProvisioningStatus") is not None:

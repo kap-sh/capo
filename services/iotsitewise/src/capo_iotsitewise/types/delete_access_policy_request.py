@@ -20,14 +20,3 @@ class DeleteAccessPolicyRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAccessPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAccessPolicyRequest:
-    out: DeleteAccessPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accessPolicyId") is not None:
-        out["access_policy_id"] = data["accessPolicyId"]
-    else:
-        out["access_policy_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: OrderByElement) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> OrderByElement:
-    out: OrderByElement = {}  # type: ignore[typeddict-item]
-    if data.get("fieldName") is not None:
-        out["field_name"] = data["fieldName"]
-    else:
-        out["field_name"] = ""
-    if data.get("sortOrder") is not None:
-        import capo_application_discovery_service.types.order_string
-
-        out["sort_order"] = (
-            capo_application_discovery_service.types.order_string.deserialize_aws_json_1_1(
-                data["sortOrder"]
-            )
-        )
-    return out

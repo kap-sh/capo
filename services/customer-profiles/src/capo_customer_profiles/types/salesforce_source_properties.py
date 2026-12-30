@@ -25,20 +25,3 @@ def serialize_json(value: SalesforceSourceProperties) -> dict:
     out["EnableDynamicFieldUpdate"] = value.get("enable_dynamic_field_update", False)
     out["IncludeDeletedRecords"] = value.get("include_deleted_records", False)
     return out
-
-
-def deserialize_json(data: dict) -> SalesforceSourceProperties:
-    out: SalesforceSourceProperties = {}  # type: ignore[typeddict-item]
-    if data.get("Object") is not None:
-        out["object"] = data["Object"]
-    else:
-        out["object"] = ""
-    if data.get("EnableDynamicFieldUpdate") is not None:
-        out["enable_dynamic_field_update"] = data["EnableDynamicFieldUpdate"]
-    else:
-        out["enable_dynamic_field_update"] = False
-    if data.get("IncludeDeletedRecords") is not None:
-        out["include_deleted_records"] = data["IncludeDeletedRecords"]
-    else:
-        out["include_deleted_records"] = False
-    return out

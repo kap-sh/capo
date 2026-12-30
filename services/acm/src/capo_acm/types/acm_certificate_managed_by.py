@@ -7,9 +7,5 @@ AcmCertificateManagedBy: TypeAlias = Literal["CLOUDFRONT",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcmCertificateManagedBy) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> AcmCertificateManagedBy:
     return cast(AcmCertificateManagedBy, data)

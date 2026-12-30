@@ -19,27 +19,6 @@ class DescribeCustomerMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCustomerMetadataResponse) -> dict:
-    out: dict = {}
-    if "agreements" in value:
-        import capo_direct_connect.types.agreement_list
-
-        out["agreements"] = (
-            capo_direct_connect.types.agreement_list.serialize_aws_json_1_1(
-                value["agreements"]
-            )
-        )
-    if "nni_partner_type" in value:
-        import capo_direct_connect.types.nni_partner_type
-
-        out["nniPartnerType"] = (
-            capo_direct_connect.types.nni_partner_type.serialize_aws_json_1_1(
-                value["nni_partner_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeCustomerMetadataResponse:
     out: DescribeCustomerMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("agreements") is not None:
@@ -62,25 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCustomerMetadataResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeCustomerMetadataResponse) -> dict:
-    out: dict = {}
-    if "agreements" in value:
-        import capo_direct_connect.types.agreement_list
-
-        out["agreements"] = capo_direct_connect.types.agreement_list.serialize_cbor(
-            value["agreements"]
-        )
-    if "nni_partner_type" in value:
-        import capo_direct_connect.types.nni_partner_type
-
-        out["nniPartnerType"] = (
-            capo_direct_connect.types.nni_partner_type.serialize_cbor(
-                value["nni_partner_type"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeCustomerMetadataResponse:
     out: DescribeCustomerMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("agreements") is not None:

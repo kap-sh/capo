@@ -22,19 +22,6 @@ class ParsedQueryComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParsedQueryComponent) -> dict:
-    out: dict = {}
-    if "start_index" in value:
-        out["StartIndex"] = value["start_index"]
-    if "end_index" in value:
-        out["EndIndex"] = value["end_index"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "query_component" in value:
-        out["QueryComponent"] = value["query_component"]
-    return out
-
-
 def deserialize_json(data: dict) -> ParsedQueryComponent:
     out: ParsedQueryComponent = {}  # type: ignore[typeddict-item]
     if data.get("StartIndex") is not None:

@@ -27,29 +27,6 @@ class GetTelemetryEvaluationStatusOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTelemetryEvaluationStatusOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_observabilityadmin.types.status
-
-        out["Status"] = capo_observabilityadmin.types.status.serialize_json(
-            value["status"]
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "home_region" in value:
-        out["HomeRegion"] = value["home_region"]
-    if "region_statuses" in value:
-        import capo_observabilityadmin.types.region_statuses
-
-        out["RegionStatuses"] = (
-            capo_observabilityadmin.types.region_statuses.serialize_json(
-                value["region_statuses"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTelemetryEvaluationStatusOutput:
     out: GetTelemetryEvaluationStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

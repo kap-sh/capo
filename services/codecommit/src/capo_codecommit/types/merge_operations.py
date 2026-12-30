@@ -16,25 +16,6 @@ class MergeOperations(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MergeOperations) -> dict:
-    out: dict = {}
-    if "source" in value:
-        import capo_codecommit.types.change_type_enum
-
-        out["source"] = capo_codecommit.types.change_type_enum.serialize_aws_json_1_1(
-            value["source"]
-        )
-    if "destination" in value:
-        import capo_codecommit.types.change_type_enum
-
-        out["destination"] = (
-            capo_codecommit.types.change_type_enum.serialize_aws_json_1_1(
-                value["destination"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MergeOperations:
     out: MergeOperations = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:

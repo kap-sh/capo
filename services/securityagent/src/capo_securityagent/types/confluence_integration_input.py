@@ -32,24 +32,3 @@ def serialize_json(value: ConfluenceIntegrationInput) -> dict:
     out["state"] = value["state"]
     out["siteUrl"] = value["site_url"]
     return out
-
-
-def deserialize_json(data: dict) -> ConfluenceIntegrationInput:
-    out: ConfluenceIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("installationId") is not None:
-        out["installation_id"] = data["installationId"]
-    else:
-        out["installation_id"] = ""
-    if data.get("code") is not None:
-        out["code"] = data["code"]
-    else:
-        out["code"] = ""
-    if data.get("state") is not None:
-        out["state"] = data["state"]
-    else:
-        out["state"] = ""
-    if data.get("siteUrl") is not None:
-        out["site_url"] = data["siteUrl"]
-    else:
-        out["site_url"] = ""
-    return out

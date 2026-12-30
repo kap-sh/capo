@@ -16,13 +16,6 @@ class StartExecutionPreviewResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartExecutionPreviewResponse) -> dict:
-    out: dict = {}
-    if "execution_preview_id" in value:
-        out["ExecutionPreviewId"] = value["execution_preview_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartExecutionPreviewResponse:
     out: StartExecutionPreviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionPreviewId") is not None:

@@ -21,15 +21,6 @@ class GetInvestigationGroupPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInvestigationGroupPolicyResponse) -> dict:
-    out: dict = {}
-    if "investigation_group_arn" in value:
-        out["investigationGroupArn"] = value["investigation_group_arn"]
-    if "policy" in value:
-        out["policy"] = value["policy"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetInvestigationGroupPolicyResponse:
     out: GetInvestigationGroupPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("investigationGroupArn") is not None:

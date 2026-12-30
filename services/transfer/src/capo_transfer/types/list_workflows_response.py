@@ -17,18 +17,6 @@ class ListWorkflowsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListWorkflowsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_transfer.types.listed_workflows
-
-    out["Workflows"] = capo_transfer.types.listed_workflows.serialize_aws_json_1_1(
-        value["workflows"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListWorkflowsResponse:
     out: ListWorkflowsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

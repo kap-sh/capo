@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.filter_list
     import capo_rds.types.integer_optional
@@ -46,25 +44,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
     if "marker" in value:
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
-def deserialize_query(el: Element) -> DescribeOptionGroupOptionsMessage:
-    out: DescribeOptionGroupOptionsMessage = {}  # type: ignore[typeddict-item]
-    child_engine_name = el.find("EngineName")
-    if child_engine_name is not None:
-        out["engine_name"] = str(child_engine_name.text or "")
-    child_major_engine_version = el.find("MajorEngineVersion")
-    if child_major_engine_version is not None:
-        out["major_engine_version"] = str(child_major_engine_version.text or "")
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_rds.types.filter_list
-
-        out["filters"] = capo_rds.types.filter_list.deserialize_query(child_filters)
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

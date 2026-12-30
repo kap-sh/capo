@@ -20,26 +20,8 @@ def serialize_aws_json_1_0(value: GetVirtualMachineInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetVirtualMachineInput:
-    out: GetVirtualMachineInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetVirtualMachineInput) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetVirtualMachineInput:
-    out: GetVirtualMachineInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
     return out

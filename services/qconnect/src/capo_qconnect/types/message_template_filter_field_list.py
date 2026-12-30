@@ -20,16 +20,3 @@ def serialize_json(value: MessageTemplateFilterFieldList) -> list:
             capo_qconnect.types.message_template_filter_field.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> MessageTemplateFilterFieldList:
-    import capo_qconnect.types.message_template_filter_field
-
-    out: MessageTemplateFilterFieldList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_qconnect.types.message_template_filter_field.deserialize_json(item)
-        )
-    return out

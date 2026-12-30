@@ -20,17 +20,6 @@ class DiscoveredResource(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DiscoveredResource) -> dict:
-    out: dict = {}
-    out["resourceIdentifier"] = value["resource_identifier"]
-    out["resourceType"] = value["resource_type"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "region" in value:
-        out["region"] = value["region"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DiscoveredResource:
     out: DiscoveredResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceIdentifier") is not None:

@@ -27,16 +27,3 @@ def serialize_json(value: UpdatedApprovalConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatedApprovalConfiguration:
-    out: UpdatedApprovalConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("optionalValue") is not None:
-        import capo_bedrock_agentcore_control.types.approval_configuration
-
-        out["optional_value"] = (
-            capo_bedrock_agentcore_control.types.approval_configuration.deserialize_json(
-                data["optionalValue"]
-            )
-        )
-    return out

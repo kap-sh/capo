@@ -17,12 +17,3 @@ class GetApplianceInput(TypedDict, closed=True):
 def serialize_json(value: GetApplianceInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetApplianceInput:
-    out: GetApplianceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplianceArn") is not None:
-        out["appliance_arn"] = data["ApplianceArn"]
-    else:
-        out["appliance_arn"] = ""
-    return out

@@ -40,24 +40,3 @@ def serialize_json(value: GenerationIdentifiers) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> GenerationIdentifiers:
-    out: GenerationIdentifiers = {}  # type: ignore[typeddict-item]
-    if data.get("sessionIds") is not None:
-        import capo_bedrock_agentcore.types.generation_session_id_list
-
-        out["session_ids"] = (
-            capo_bedrock_agentcore.types.generation_session_id_list.deserialize_json(
-                data["sessionIds"]
-            )
-        )
-    if data.get("traceIds") is not None:
-        import capo_bedrock_agentcore.types.generation_trace_id_list
-
-        out["trace_ids"] = (
-            capo_bedrock_agentcore.types.generation_trace_id_list.deserialize_json(
-                data["traceIds"]
-            )
-        )
-    return out

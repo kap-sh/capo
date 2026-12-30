@@ -40,32 +40,3 @@ def serialize_json(value: CreateLiveSourceRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateLiveSourceRequest:
-    out: CreateLiveSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HttpPackageConfigurations") is not None:
-        import capo_mediatailor.types.http_package_configurations
-
-        out["http_package_configurations"] = (
-            capo_mediatailor.types.http_package_configurations.deserialize_json(
-                data["HttpPackageConfigurations"]
-            )
-        )
-    else:
-        out["http_package_configurations"] = []
-    if data.get("LiveSourceName") is not None:
-        out["live_source_name"] = data["LiveSourceName"]
-    else:
-        out["live_source_name"] = ""
-    if data.get("SourceLocationName") is not None:
-        out["source_location_name"] = data["SourceLocationName"]
-    else:
-        out["source_location_name"] = ""
-    if data.get("tags") is not None:
-        import capo_mediatailor.types.__map_of__string
-
-        out["tags"] = capo_mediatailor.types.__map_of__string.deserialize_json(
-            data["tags"]
-        )
-    return out

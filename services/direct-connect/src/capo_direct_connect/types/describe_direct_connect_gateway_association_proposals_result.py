@@ -21,23 +21,6 @@ class DescribeDirectConnectGatewayAssociationProposalsResult(TypedDict, closed=T
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeDirectConnectGatewayAssociationProposalsResult,
-) -> dict:
-    out: dict = {}
-    if "direct_connect_gateway_association_proposals" in value:
-        import capo_direct_connect.types.direct_connect_gateway_association_proposal_list
-
-        out["directConnectGatewayAssociationProposals"] = (
-            capo_direct_connect.types.direct_connect_gateway_association_proposal_list.serialize_aws_json_1_1(
-                value["direct_connect_gateway_association_proposals"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeDirectConnectGatewayAssociationProposalsResult:
@@ -56,23 +39,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(
-    value: DescribeDirectConnectGatewayAssociationProposalsResult,
-) -> dict:
-    out: dict = {}
-    if "direct_connect_gateway_association_proposals" in value:
-        import capo_direct_connect.types.direct_connect_gateway_association_proposal_list
-
-        out["directConnectGatewayAssociationProposals"] = (
-            capo_direct_connect.types.direct_connect_gateway_association_proposal_list.serialize_cbor(
-                value["direct_connect_gateway_association_proposals"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(
     data: dict,
 ) -> DescribeDirectConnectGatewayAssociationProposalsResult:

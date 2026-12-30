@@ -16,14 +16,6 @@ class CreateEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateEndpointResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "endpoint_arn" in value:
-        pairs.append((f"{key_prefix}EndpointArn", str(value["endpoint_arn"])))
-
-
 def deserialize_query(el: Element) -> CreateEndpointResponse:
     out: CreateEndpointResponse = {}  # type: ignore[typeddict-item]
     child_endpoint_arn = el.find("EndpointArn")

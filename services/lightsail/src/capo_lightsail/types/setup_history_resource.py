@@ -25,33 +25,6 @@ class SetupHistoryResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetupHistoryResource) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "location" in value:
-        import capo_lightsail.types.resource_location
-
-        out["location"] = capo_lightsail.types.resource_location.serialize_aws_json_1_1(
-            value["location"]
-        )
-    if "resource_type" in value:
-        import capo_lightsail.types.resource_type
-
-        out["resourceType"] = capo_lightsail.types.resource_type.serialize_aws_json_1_1(
-            value["resource_type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SetupHistoryResource:
     out: SetupHistoryResource = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

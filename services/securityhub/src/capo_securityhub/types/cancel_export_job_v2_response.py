@@ -17,19 +17,6 @@ class CancelExportJobV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelExportJobV2Response) -> dict:
-    out: dict = {}
-    if "export_job_id" in value:
-        out["ExportJobId"] = value["export_job_id"]
-    if "status" in value:
-        import capo_securityhub.types.export_status
-
-        out["Status"] = capo_securityhub.types.export_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CancelExportJobV2Response:
     out: CancelExportJobV2Response = {}  # type: ignore[typeddict-item]
     if data.get("ExportJobId") is not None:

@@ -13,15 +13,6 @@ class GetTagsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTagsResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_apigatewayv2.types.tags
-
-        out["tags"] = capo_apigatewayv2.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetTagsResponse:
     out: GetTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:

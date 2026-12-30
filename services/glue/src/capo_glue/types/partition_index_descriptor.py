@@ -23,28 +23,6 @@ class PartitionIndexDescriptor(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartitionIndexDescriptor) -> dict:
-    out: dict = {}
-    out["IndexName"] = value["index_name"]
-    import capo_glue.types.key_schema_element_list
-
-    out["Keys"] = capo_glue.types.key_schema_element_list.serialize_aws_json_1_1(
-        value["keys"]
-    )
-    import capo_glue.types.partition_index_status
-
-    out["IndexStatus"] = capo_glue.types.partition_index_status.serialize_aws_json_1_1(
-        value["index_status"]
-    )
-    if "backfill_errors" in value:
-        import capo_glue.types.backfill_errors
-
-        out["BackfillErrors"] = capo_glue.types.backfill_errors.serialize_aws_json_1_1(
-            value["backfill_errors"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PartitionIndexDescriptor:
     out: PartitionIndexDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:

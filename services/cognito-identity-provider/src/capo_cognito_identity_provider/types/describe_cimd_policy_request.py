@@ -26,16 +26,3 @@ def serialize_aws_json_1_1(value: DescribeCIMDPolicyRequest) -> dict:
     out["UserPoolId"] = value["user_pool_id"]
     out["CIMDPolicyId"] = value["cimd_policy_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeCIMDPolicyRequest:
-    out: DescribeCIMDPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("CIMDPolicyId") is not None:
-        out["cimd_policy_id"] = data["CIMDPolicyId"]
-    else:
-        out["cimd_policy_id"] = ""
-    return out

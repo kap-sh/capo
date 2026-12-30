@@ -22,14 +22,3 @@ def serialize_aws_json_1_0(value: GetRecordsInput) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetRecordsInput:
-    out: GetRecordsInput = {}  # type: ignore[typeddict-item]
-    if data.get("shardIterator") is not None:
-        out["shard_iterator"] = data["shardIterator"]
-    else:
-        out["shard_iterator"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

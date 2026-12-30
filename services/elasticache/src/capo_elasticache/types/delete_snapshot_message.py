@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.string
 
@@ -22,11 +20,3 @@ def serialize_query(
     key_prefix = f"{prefix}." if prefix else ""
     if "snapshot_name" in value:
         pairs.append((f"{key_prefix}SnapshotName", str(value["snapshot_name"])))
-
-
-def deserialize_query(el: Element) -> DeleteSnapshotMessage:
-    out: DeleteSnapshotMessage = {}  # type: ignore[typeddict-item]
-    child_snapshot_name = el.find("SnapshotName")
-    if child_snapshot_name is not None:
-        out["snapshot_name"] = str(child_snapshot_name.text or "")
-    return out

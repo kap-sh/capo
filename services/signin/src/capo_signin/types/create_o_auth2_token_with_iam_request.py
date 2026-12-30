@@ -24,16 +24,3 @@ def serialize_json(value: CreateOAuth2TokenWithIAMRequest) -> dict:
     out["grant_type"] = value["grant_type"]
     out["resource"] = value["resource"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateOAuth2TokenWithIAMRequest:
-    out: CreateOAuth2TokenWithIAMRequest = {}  # type: ignore[typeddict-item]
-    if data.get("grant_type") is not None:
-        out["grant_type"] = data["grant_type"]
-    else:
-        out["grant_type"] = ""
-    if data.get("resource") is not None:
-        out["resource"] = data["resource"]
-    else:
-        out["resource"] = ""
-    return out

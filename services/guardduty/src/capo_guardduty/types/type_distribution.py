@@ -23,27 +23,6 @@ class TypeDistribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TypeDistribution) -> dict:
-    out: dict = {}
-    if "finding_type" in value:
-        out["findingType"] = value["finding_type"]
-    if "count" in value:
-        out["count"] = value["count"]
-    if "percentage" in value:
-        out["percentage"] = (
-            "NaN"
-            if value["percentage"] != value["percentage"]
-            else "Infinity"
-            if value["percentage"] == float("inf")
-            else "-Infinity"
-            if value["percentage"] == float("-inf")
-            else value["percentage"]
-        )
-    if "dominant_severity" in value:
-        out["dominantSeverity"] = value["dominant_severity"]
-    return out
-
-
 def deserialize_json(data: dict) -> TypeDistribution:
     out: TypeDistribution = {}  # type: ignore[typeddict-item]
     if data.get("findingType") is not None:

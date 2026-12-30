@@ -36,31 +36,3 @@ def serialize_json(value: UpdateProtectedJobInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateProtectedJobInput:
-    out: UpdateProtectedJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("protectedJobIdentifier") is not None:
-        out["protected_job_identifier"] = data["protectedJobIdentifier"]
-    else:
-        out["protected_job_identifier"] = ""
-    if data.get("targetStatus") is not None:
-        import capo_cleanrooms.types.target_protected_job_status
-
-        out["target_status"] = (
-            capo_cleanrooms.types.target_protected_job_status.deserialize_json(
-                data["targetStatus"]
-            )
-        )
-    else:
-        import typing
-
-        out["target_status"] = typing.cast(
-            "capo_cleanrooms.types.target_protected_job_status.TargetProtectedJobStatus",
-            "",
-        )
-    return out

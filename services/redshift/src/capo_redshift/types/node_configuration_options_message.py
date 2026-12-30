@@ -21,22 +21,6 @@ class NodeConfigurationOptionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: NodeConfigurationOptionsMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "node_configuration_option_list" in value:
-        import capo_redshift.types.node_configuration_option_list
-
-        capo_redshift.types.node_configuration_option_list.serialize_query(
-            value["node_configuration_option_list"],
-            pairs,
-            f"{key_prefix}NodeConfigurationOptionList",
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> NodeConfigurationOptionsMessage:
     out: NodeConfigurationOptionsMessage = {}  # type: ignore[typeddict-item]
     child_node_configuration_option_list = el.find("NodeConfigurationOptionList")

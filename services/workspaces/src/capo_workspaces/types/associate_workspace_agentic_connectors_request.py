@@ -30,25 +30,6 @@ def serialize_aws_json_1_1(value: AssociateWorkspaceAgenticConnectorsRequest) ->
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AssociateWorkspaceAgenticConnectorsRequest:
-    out: AssociateWorkspaceAgenticConnectorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkspaceId") is not None:
-        out["workspace_id"] = data["WorkspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("AgenticConnectorIds") is not None:
-        import capo_workspaces.types.workspace_agentic_connector_id_list
-
-        out["agentic_connector_ids"] = (
-            capo_workspaces.types.workspace_agentic_connector_id_list.deserialize_aws_json_1_1(
-                data["AgenticConnectorIds"]
-            )
-        )
-    else:
-        out["agentic_connector_ids"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AssociateWorkspaceAgenticConnectorsRequest) -> dict:
     out: dict = {}
@@ -60,23 +41,4 @@ def serialize_cbor(value: AssociateWorkspaceAgenticConnectorsRequest) -> dict:
             value["agentic_connector_ids"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> AssociateWorkspaceAgenticConnectorsRequest:
-    out: AssociateWorkspaceAgenticConnectorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkspaceId") is not None:
-        out["workspace_id"] = data["WorkspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("AgenticConnectorIds") is not None:
-        import capo_workspaces.types.workspace_agentic_connector_id_list
-
-        out["agentic_connector_ids"] = (
-            capo_workspaces.types.workspace_agentic_connector_id_list.deserialize_cbor(
-                data["AgenticConnectorIds"]
-            )
-        )
-    else:
-        out["agentic_connector_ids"] = []
     return out

@@ -38,51 +38,6 @@ class ListedCertificate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListedCertificate) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "certificate_id" in value:
-        out["CertificateId"] = value["certificate_id"]
-    if "usage" in value:
-        import capo_transfer.types.certificate_usage_type
-
-        out["Usage"] = (
-            capo_transfer.types.certificate_usage_type.serialize_aws_json_1_1(
-                value["usage"]
-            )
-        )
-    if "status" in value:
-        import capo_transfer.types.certificate_status_type
-
-        out["Status"] = (
-            capo_transfer.types.certificate_status_type.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "active_date" in value:
-        import capo_transfer.types.cert_date
-
-        out["ActiveDate"] = capo_transfer.types.cert_date.serialize_aws_json_1_1(
-            value["active_date"]
-        )
-    if "inactive_date" in value:
-        import capo_transfer.types.cert_date
-
-        out["InactiveDate"] = capo_transfer.types.cert_date.serialize_aws_json_1_1(
-            value["inactive_date"]
-        )
-    if "type" in value:
-        import capo_transfer.types.certificate_type
-
-        out["Type"] = capo_transfer.types.certificate_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListedCertificate:
     out: ListedCertificate = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

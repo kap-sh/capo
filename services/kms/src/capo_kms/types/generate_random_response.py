@@ -19,25 +19,6 @@ class GenerateRandomResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GenerateRandomResponse) -> dict:
-    out: dict = {}
-    if "plaintext" in value:
-        import capo_kms.types.plaintext_type
-
-        out["Plaintext"] = capo_kms.types.plaintext_type.serialize_aws_json_1_1(
-            value["plaintext"]
-        )
-    if "ciphertext_for_recipient" in value:
-        import capo_kms.types.ciphertext_type
-
-        out["CiphertextForRecipient"] = (
-            capo_kms.types.ciphertext_type.serialize_aws_json_1_1(
-                value["ciphertext_for_recipient"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GenerateRandomResponse:
     out: GenerateRandomResponse = {}  # type: ignore[typeddict-item]
     if data.get("Plaintext") is not None:

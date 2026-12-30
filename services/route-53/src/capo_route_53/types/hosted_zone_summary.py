@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 from capo_route_53.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -23,15 +23,6 @@ class HostedZoneSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: HostedZoneSummary, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "HostedZoneId").text = str(value["hosted_zone_id"])
-    SubElement(el, "Name").text = str(value["name"])
-    import capo_route_53.types.hosted_zone_owner
-
-    capo_route_53.types.hosted_zone_owner.serialize_xml(value["owner"], el, "Owner")
-
-
 def deserialize_xml(el: Element) -> HostedZoneSummary:
     out: HostedZoneSummary = {}  # type: ignore[typeddict-item]
     child_hosted_zone_id = el.find("HostedZoneId")

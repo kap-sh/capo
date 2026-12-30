@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_imagebuilder.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_imagebuilder.types.boolean
     import capo_imagebuilder.types.client_token
@@ -87,74 +85,4 @@ def serialize_json(value: CreateLifecyclePolicyRequest) -> dict:
     out["clientToken"] = value["client_token"]
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateLifecyclePolicyRequest:
-    out: CreateLifecyclePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("status") is not None:
-        import capo_imagebuilder.types.lifecycle_policy_status
-
-        out["status"] = (
-            capo_imagebuilder.types.lifecycle_policy_status.deserialize_json(
-                data["status"]
-            )
-        )
-    if data.get("executionRole") is not None:
-        out["execution_role"] = data["executionRole"]
-    else:
-        out["execution_role"] = ""
-    if data.get("resourceType") is not None:
-        import capo_imagebuilder.types.lifecycle_policy_resource_type
-
-        out["resource_type"] = (
-            capo_imagebuilder.types.lifecycle_policy_resource_type.deserialize_json(
-                data["resourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_imagebuilder.types.lifecycle_policy_resource_type.LifecyclePolicyResourceType",
-            "",
-        )
-    if data.get("policyDetails") is not None:
-        import capo_imagebuilder.types.lifecycle_policy_details
-
-        out["policy_details"] = (
-            capo_imagebuilder.types.lifecycle_policy_details.deserialize_json(
-                data["policyDetails"]
-            )
-        )
-    else:
-        out["policy_details"] = []
-    if data.get("resourceSelection") is not None:
-        import capo_imagebuilder.types.lifecycle_policy_resource_selection
-
-        out["resource_selection"] = (
-            capo_imagebuilder.types.lifecycle_policy_resource_selection.deserialize_json(
-                data["resourceSelection"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateLifecyclePolicyRequest.resource_selection required"
-        )
-    if data.get("tags") is not None:
-        import capo_imagebuilder.types.tag_map
-
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
     return out

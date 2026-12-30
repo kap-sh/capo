@@ -19,19 +19,6 @@ class ListProtectedResourcesByBackupVaultOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProtectedResourcesByBackupVaultOutput) -> dict:
-    out: dict = {}
-    if "results" in value:
-        import capo_backup.types.protected_resources_list
-
-        out["Results"] = capo_backup.types.protected_resources_list.serialize_json(
-            value["results"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListProtectedResourcesByBackupVaultOutput:
     out: ListProtectedResourcesByBackupVaultOutput = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:

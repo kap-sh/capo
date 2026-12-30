@@ -38,43 +38,6 @@ class ConfigurationPolicyAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationPolicyAssociationSummary) -> dict:
-    out: dict = {}
-    if "configuration_policy_id" in value:
-        out["ConfigurationPolicyId"] = value["configuration_policy_id"]
-    if "target_id" in value:
-        out["TargetId"] = value["target_id"]
-    if "target_type" in value:
-        import capo_securityhub.types.target_type
-
-        out["TargetType"] = capo_securityhub.types.target_type.serialize_json(
-            value["target_type"]
-        )
-    if "association_type" in value:
-        import capo_securityhub.types.association_type
-
-        out["AssociationType"] = capo_securityhub.types.association_type.serialize_json(
-            value["association_type"]
-        )
-    if "updated_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["UpdatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "association_status" in value:
-        import capo_securityhub.types.configuration_policy_association_status
-
-        out["AssociationStatus"] = (
-            capo_securityhub.types.configuration_policy_association_status.serialize_json(
-                value["association_status"]
-            )
-        )
-    if "association_status_message" in value:
-        out["AssociationStatusMessage"] = value["association_status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationPolicyAssociationSummary:
     out: ConfigurationPolicyAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationPolicyId") is not None:

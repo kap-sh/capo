@@ -16,13 +16,6 @@ class StepAliasMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepAliasMapping) -> dict:
-    out: dict = {}
-    out["StepId"] = value["step_id"]
-    out["StepAlias"] = value["step_alias"]
-    return out
-
-
 def deserialize_json(data: dict) -> StepAliasMapping:
     out: StepAliasMapping = {}  # type: ignore[typeddict-item]
     if data.get("StepId") is not None:

@@ -21,24 +21,6 @@ class DescribeLocalGatewayRouteTableVpcAssociationsResult(TypedDict, closed=True
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeLocalGatewayRouteTableVpcAssociationsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "local_gateway_route_table_vpc_associations" in value:
-        import capo_ec2.types.local_gateway_route_table_vpc_association_set
-
-        capo_ec2.types.local_gateway_route_table_vpc_association_set.serialize_ec2_query(
-            value["local_gateway_route_table_vpc_associations"],
-            pairs,
-            f"{key_prefix}LocalGatewayRouteTableVpcAssociationSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DescribeLocalGatewayRouteTableVpcAssociationsResult:

@@ -14,12 +14,6 @@ class CompleteOAuthSessionBindingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompleteOAuthSessionBindingResponse) -> dict:
-    out: dict = {}
-    out["sessionUri"] = value["session_uri"]
-    return out
-
-
 def deserialize_json(data: dict) -> CompleteOAuthSessionBindingResponse:
     out: CompleteOAuthSessionBindingResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionUri") is not None:

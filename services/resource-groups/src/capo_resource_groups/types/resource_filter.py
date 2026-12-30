@@ -30,30 +30,3 @@ def serialize_json(value: ResourceFilter) -> dict:
         value["values"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> ResourceFilter:
-    out: ResourceFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        import capo_resource_groups.types.resource_filter_name
-
-        out["name"] = capo_resource_groups.types.resource_filter_name.deserialize_json(
-            data["Name"]
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_resource_groups.types.resource_filter_name.ResourceFilterName", ""
-        )
-    if data.get("Values") is not None:
-        import capo_resource_groups.types.resource_filter_values
-
-        out["values"] = (
-            capo_resource_groups.types.resource_filter_values.deserialize_json(
-                data["Values"]
-            )
-        )
-    else:
-        out["values"] = []
-    return out

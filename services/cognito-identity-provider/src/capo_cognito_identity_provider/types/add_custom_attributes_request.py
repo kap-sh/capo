@@ -30,22 +30,3 @@ def serialize_aws_json_1_1(value: AddCustomAttributesRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AddCustomAttributesRequest:
-    out: AddCustomAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("CustomAttributes") is not None:
-        import capo_cognito_identity_provider.types.custom_attributes_list_type
-
-        out["custom_attributes"] = (
-            capo_cognito_identity_provider.types.custom_attributes_list_type.deserialize_aws_json_1_1(
-                data["CustomAttributes"]
-            )
-        )
-    else:
-        out["custom_attributes"] = []
-    return out

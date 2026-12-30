@@ -44,31 +44,6 @@ def serialize_json(value: CreateConnectorRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateConnectorRequest:
-    out: CreateConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("ssmInstanceID") is not None:
-        out["ssm_instance_id"] = data["ssmInstanceID"]
-    else:
-        out["ssm_instance_id"] = ""
-    if data.get("tags") is not None:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
-    if data.get("ssmCommandConfig") is not None:
-        import capo_mgn.types.connector_ssm_command_config
-
-        out["ssm_command_config"] = (
-            capo_mgn.types.connector_ssm_command_config.deserialize_json(
-                data["ssmCommandConfig"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateConnectorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

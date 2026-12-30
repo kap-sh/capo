@@ -19,12 +19,3 @@ class DescribeApplicationInstanceDetailsRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeApplicationInstanceDetailsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeApplicationInstanceDetailsRequest:
-    out: DescribeApplicationInstanceDetailsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationInstanceId") is not None:
-        out["application_instance_id"] = data["ApplicationInstanceId"]
-    else:
-        out["application_instance_id"] = ""
-    return out

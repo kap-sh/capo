@@ -18,24 +18,6 @@ class PendingCloudwatchLogsExports(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PendingCloudwatchLogsExports, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "log_types_to_enable" in value:
-        import capo_docdb.types.log_type_list
-
-        capo_docdb.types.log_type_list.serialize_query(
-            value["log_types_to_enable"], pairs, f"{key_prefix}LogTypesToEnable"
-        )
-    if "log_types_to_disable" in value:
-        import capo_docdb.types.log_type_list
-
-        capo_docdb.types.log_type_list.serialize_query(
-            value["log_types_to_disable"], pairs, f"{key_prefix}LogTypesToDisable"
-        )
-
-
 def deserialize_query(el: Element) -> PendingCloudwatchLogsExports:
     out: PendingCloudwatchLogsExports = {}  # type: ignore[typeddict-item]
     child_log_types_to_enable = el.find("LogTypesToEnable")

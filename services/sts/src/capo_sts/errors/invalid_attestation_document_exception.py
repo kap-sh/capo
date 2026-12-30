@@ -20,20 +20,6 @@ class InvalidAttestationDocumentException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: InvalidAttestationDocumentException_,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}Message", str(value["message"])))
-    import capo_sts.types.invalid_attestation_document_reason
-
-    capo_sts.types.invalid_attestation_document_reason.serialize_query(
-        value["reason"], pairs, f"{key_prefix}reason"
-    )
-
-
 def deserialize_query(el: Element) -> InvalidAttestationDocumentException_:
     out: InvalidAttestationDocumentException_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")

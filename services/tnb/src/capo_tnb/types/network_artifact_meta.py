@@ -14,17 +14,6 @@ class NetworkArtifactMeta(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkArtifactMeta) -> dict:
-    out: dict = {}
-    if "overrides" in value:
-        import capo_tnb.types.override_list
-
-        out["overrides"] = capo_tnb.types.override_list.serialize_json(
-            value["overrides"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkArtifactMeta:
     out: NetworkArtifactMeta = {}  # type: ignore[typeddict-item]
     if data.get("overrides") is not None:

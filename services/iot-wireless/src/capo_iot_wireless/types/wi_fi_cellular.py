@@ -18,12 +18,3 @@ def serialize_json(value: WiFiCellular) -> dict:
     out: dict = {}
     out["ConfidencePercent"] = value.get("confidence_percent", 68)
     return out
-
-
-def deserialize_json(data: dict) -> WiFiCellular:
-    out: WiFiCellular = {}  # type: ignore[typeddict-item]
-    if data.get("ConfidencePercent") is not None:
-        out["confidence_percent"] = data["ConfidencePercent"]
-    else:
-        out["confidence_percent"] = 68
-    return out

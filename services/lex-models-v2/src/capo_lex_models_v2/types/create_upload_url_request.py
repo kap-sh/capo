@@ -11,8 +11,3 @@ class CreateUploadUrlRequest(TypedDict, closed=True):
 def serialize_json(value: CreateUploadUrlRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CreateUploadUrlRequest:
-    out: CreateUploadUrlRequest = {}  # type: ignore[typeddict-item]
-    return out

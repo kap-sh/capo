@@ -14,17 +14,6 @@ class SuggestAddressHighlights(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuggestAddressHighlights) -> dict:
-    out: dict = {}
-    if "label" in value:
-        import capo_geo_places.types.highlight_list
-
-        out["Label"] = capo_geo_places.types.highlight_list.serialize_json(
-            value["label"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SuggestAddressHighlights:
     out: SuggestAddressHighlights = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:

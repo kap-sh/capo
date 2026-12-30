@@ -16,16 +16,6 @@ class GenerateOrganizationsAccessReportResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GenerateOrganizationsAccessReportResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "job_id" in value:
-        pairs.append((f"{key_prefix}JobId", str(value["job_id"])))
-
-
 def deserialize_query(el: Element) -> GenerateOrganizationsAccessReportResponse:
     out: GenerateOrganizationsAccessReportResponse = {}  # type: ignore[typeddict-item]
     child_job_id = el.find("JobId")

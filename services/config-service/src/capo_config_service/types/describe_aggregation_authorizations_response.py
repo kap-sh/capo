@@ -19,21 +19,6 @@ class DescribeAggregationAuthorizationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAggregationAuthorizationsResponse) -> dict:
-    out: dict = {}
-    if "aggregation_authorizations" in value:
-        import capo_config_service.types.aggregation_authorization_list
-
-        out["AggregationAuthorizations"] = (
-            capo_config_service.types.aggregation_authorization_list.serialize_aws_json_1_1(
-                value["aggregation_authorizations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAggregationAuthorizationsResponse:
     out: DescribeAggregationAuthorizationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AggregationAuthorizations") is not None:

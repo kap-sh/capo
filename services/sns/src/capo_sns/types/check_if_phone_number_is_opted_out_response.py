@@ -16,20 +16,6 @@ class CheckIfPhoneNumberIsOptedOutResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CheckIfPhoneNumberIsOptedOutResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append(
-        (
-            f"{key_prefix}isOptedOut",
-            "true" if value.get("is_opted_out", False) else "false",
-        )
-    )
-
-
 def deserialize_query(el: Element) -> CheckIfPhoneNumberIsOptedOutResponse:
     out: CheckIfPhoneNumberIsOptedOutResponse = {}  # type: ignore[typeddict-item]
     child_is_opted_out = el.find("isOptedOut")

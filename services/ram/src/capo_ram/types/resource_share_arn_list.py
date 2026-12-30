@@ -11,7 +11,3 @@ ResourceShareArnList: TypeAlias = list["capo_ram.types.string.String"]
 # --- restJson1 ser/de ---
 def serialize_json(value: ResourceShareArnList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ResourceShareArnList:
-    return [item for item in data if item is not None]

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ssm#ComplianceQueryOperatorType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ComplianceQueryOperatorType: TypeAlias = Literal[
     "EQUAL",
@@ -14,7 +14,3 @@ ComplianceQueryOperatorType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ComplianceQueryOperatorType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ComplianceQueryOperatorType:
-    return cast(ComplianceQueryOperatorType, data)

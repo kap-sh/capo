@@ -22,18 +22,3 @@ def serialize_xml(value: PutResourcePolicyRequest, parent: Element, tag: str) ->
     el = SubElement(parent, tag)
     SubElement(el, "ResourceArn").text = str(value["resource_arn"])
     SubElement(el, "PolicyDocument").text = str(value["policy_document"])
-
-
-def deserialize_xml(el: Element) -> PutResourcePolicyRequest:
-    out: PutResourcePolicyRequest = {}  # type: ignore[typeddict-item]
-    child_resource_arn = el.find("ResourceArn")
-    if child_resource_arn is not None:
-        out["resource_arn"] = str(child_resource_arn.text or "")
-    else:
-        out["resource_arn"] = ""
-    child_policy_document = el.find("PolicyDocument")
-    if child_policy_document is not None:
-        out["policy_document"] = str(child_policy_document.text or "")
-    else:
-        out["policy_document"] = ""
-    return out

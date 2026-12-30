@@ -20,16 +20,3 @@ class GetContactRequest(TypedDict, closed=True):
 def serialize_json(value: GetContactRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetContactRequest:
-    out: GetContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContactListName") is not None:
-        out["contact_list_name"] = data["ContactListName"]
-    else:
-        out["contact_list_name"] = ""
-    if data.get("EmailAddress") is not None:
-        out["email_address"] = data["EmailAddress"]
-    else:
-        out["email_address"] = ""
-    return out

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_drs.errors import DeserializationError, SerializationError
+from capo_drs.errors import DeserializationError
 from capo_drs.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,33 +34,6 @@ RecoveryPlanExecutionStepConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPlanExecutionStepConfiguration) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"RecoveryPlanExecutionStepConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "executionServerStepConfiguration" in value:
-        import capo_drs.types.execution_server_step_configuration
-
-        return {
-            "executionServerStepConfiguration": capo_drs.types.execution_server_step_configuration.serialize_json(
-                value["executionServerStepConfiguration"]
-            )
-        }
-    elif "waitStepConfiguration" in value:
-        import capo_drs.types.wait_step_configuration
-
-        return {
-            "waitStepConfiguration": capo_drs.types.wait_step_configuration.serialize_json(
-                value["waitStepConfiguration"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "RecoveryPlanExecutionStepConfiguration: no variant present"
-        )
-
-
 def deserialize_json(data: dict) -> RecoveryPlanExecutionStepConfiguration:
     if data.get("executionServerStepConfiguration") is not None:
         import capo_drs.types.execution_server_step_configuration

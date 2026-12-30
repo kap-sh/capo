@@ -26,43 +26,6 @@ class Type(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Type) -> dict:
-    out: dict = {}
-    if "scalar_type" in value:
-        import capo_timestream_query.types.scalar_type
-
-        out["ScalarType"] = (
-            capo_timestream_query.types.scalar_type.serialize_aws_json_1_0(
-                value["scalar_type"]
-            )
-        )
-    if "array_column_info" in value:
-        import capo_timestream_query.types.column_info
-
-        out["ArrayColumnInfo"] = (
-            capo_timestream_query.types.column_info.serialize_aws_json_1_0(
-                value["array_column_info"]
-            )
-        )
-    if "time_series_measure_value_column_info" in value:
-        import capo_timestream_query.types.column_info
-
-        out["TimeSeriesMeasureValueColumnInfo"] = (
-            capo_timestream_query.types.column_info.serialize_aws_json_1_0(
-                value["time_series_measure_value_column_info"]
-            )
-        )
-    if "row_column_info" in value:
-        import capo_timestream_query.types.column_info_list
-
-        out["RowColumnInfo"] = (
-            capo_timestream_query.types.column_info_list.serialize_aws_json_1_0(
-                value["row_column_info"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Type:
     out: Type = {}  # type: ignore[typeddict-item]
     if data.get("ScalarType") is not None:

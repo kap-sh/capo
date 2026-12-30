@@ -38,46 +38,6 @@ class ApiKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiKey) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "value" in value:
-        out["value"] = value["value"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "customer_id" in value:
-        out["customerId"] = value["customer_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["enabled"] = value.get("enabled", False)
-    if "created_date" in value:
-        import capo_api_gateway.types.timestamp
-
-        out["createdDate"] = capo_api_gateway.types.timestamp.serialize_json(
-            value["created_date"]
-        )
-    if "last_updated_date" in value:
-        import capo_api_gateway.types.timestamp
-
-        out["lastUpdatedDate"] = capo_api_gateway.types.timestamp.serialize_json(
-            value["last_updated_date"]
-        )
-    if "stage_keys" in value:
-        import capo_api_gateway.types.list_of_string
-
-        out["stageKeys"] = capo_api_gateway.types.list_of_string.serialize_json(
-            value["stage_keys"]
-        )
-    if "tags" in value:
-        import capo_api_gateway.types.map_of_string_to_string
-
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ApiKey:
     out: ApiKey = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

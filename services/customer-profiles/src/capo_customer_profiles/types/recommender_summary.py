@@ -51,65 +51,6 @@ class RecommenderSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommenderSummary) -> dict:
-    out: dict = {}
-    if "recommender_name" in value:
-        out["RecommenderName"] = value["recommender_name"]
-    if "recipe_name" in value:
-        import capo_customer_profiles.types.recommender_recipe_name
-
-        out["RecipeName"] = (
-            capo_customer_profiles.types.recommender_recipe_name.serialize_json(
-                value["recipe_name"]
-            )
-        )
-    if "recommender_schema_name" in value:
-        out["RecommenderSchemaName"] = value["recommender_schema_name"]
-    if "recommender_config" in value:
-        import capo_customer_profiles.types.recommender_config
-
-        out["RecommenderConfig"] = (
-            capo_customer_profiles.types.recommender_config.serialize_json(
-                value["recommender_config"]
-            )
-        )
-    if "created_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_customer_profiles.types.recommender_status
-
-        out["Status"] = capo_customer_profiles.types.recommender_status.serialize_json(
-            value["status"]
-        )
-    if "last_updated_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "latest_recommender_update" in value:
-        import capo_customer_profiles.types.recommender_update
-
-        out["LatestRecommenderUpdate"] = (
-            capo_customer_profiles.types.recommender_update.serialize_json(
-                value["latest_recommender_update"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecommenderSummary:
     out: RecommenderSummary = {}  # type: ignore[typeddict-item]
     if data.get("RecommenderName") is not None:

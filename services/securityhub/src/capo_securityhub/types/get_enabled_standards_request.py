@@ -48,26 +48,3 @@ def serialize_json(value: GetEnabledStandardsRequest) -> dict:
             value["providers"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> GetEnabledStandardsRequest:
-    out: GetEnabledStandardsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StandardsSubscriptionArns") is not None:
-        import capo_securityhub.types.standards_subscription_arns
-
-        out["standards_subscription_arns"] = (
-            capo_securityhub.types.standards_subscription_arns.deserialize_json(
-                data["StandardsSubscriptionArns"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Providers") is not None:
-        import capo_securityhub.types.standards_providers
-
-        out["providers"] = capo_securityhub.types.standards_providers.deserialize_json(
-            data["Providers"]
-        )
-    return out

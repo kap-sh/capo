@@ -20,18 +20,6 @@ class DBClusterRole(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBClusterRole, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "role_arn" in value:
-        pairs.append((f"{key_prefix}RoleArn", str(value["role_arn"])))
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-    if "feature_name" in value:
-        pairs.append((f"{key_prefix}FeatureName", str(value["feature_name"])))
-
-
 def deserialize_query(el: Element) -> DBClusterRole:
     out: DBClusterRole = {}  # type: ignore[typeddict-item]
     child_role_arn = el.find("RoleArn")

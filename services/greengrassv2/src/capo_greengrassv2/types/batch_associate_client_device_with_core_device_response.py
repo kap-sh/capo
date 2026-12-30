@@ -16,19 +16,6 @@ class BatchAssociateClientDeviceWithCoreDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchAssociateClientDeviceWithCoreDeviceResponse) -> dict:
-    out: dict = {}
-    if "error_entries" in value:
-        import capo_greengrassv2.types.associate_client_device_with_core_device_error_list
-
-        out["errorEntries"] = (
-            capo_greengrassv2.types.associate_client_device_with_core_device_error_list.serialize_json(
-                value["error_entries"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchAssociateClientDeviceWithCoreDeviceResponse:
     out: BatchAssociateClientDeviceWithCoreDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("errorEntries") is not None:

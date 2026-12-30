@@ -14,9 +14,5 @@ RoadSnapNoticeCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoadSnapNoticeCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RoadSnapNoticeCode:
     return cast(RoadSnapNoticeCode, data)

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.asn_authorization_context
     import capo_ec2.types.boolean
@@ -45,26 +43,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}AsnAuthorizationContext",
         )
-
-
-def deserialize_ec2_query(el: Element) -> ProvisionIpamByoasnRequest:
-    out: ProvisionIpamByoasnRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_ipam_id = el.find("IpamId")
-    if child_ipam_id is not None:
-        out["ipam_id"] = str(child_ipam_id.text or "")
-    child_asn = el.find("Asn")
-    if child_asn is not None:
-        out["asn"] = str(child_asn.text or "")
-    child_asn_authorization_context = el.find("AsnAuthorizationContext")
-    if child_asn_authorization_context is not None:
-        import capo_ec2.types.asn_authorization_context
-
-        out["asn_authorization_context"] = (
-            capo_ec2.types.asn_authorization_context.deserialize_ec2_query(
-                child_asn_authorization_context
-            )
-        )
-    return out

@@ -65,34 +65,3 @@ def serialize_aws_json_1_1(value: PutRuleRequest) -> dict:
     if "event_bus_name" in value:
         out["EventBusName"] = value["event_bus_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutRuleRequest:
-    out: PutRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ScheduleExpression") is not None:
-        out["schedule_expression"] = data["ScheduleExpression"]
-    if data.get("EventPattern") is not None:
-        out["event_pattern"] = data["EventPattern"]
-    if data.get("State") is not None:
-        import capo_eventbridge.types.rule_state
-
-        out["state"] = capo_eventbridge.types.rule_state.deserialize_aws_json_1_1(
-            data["State"]
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("Tags") is not None:
-        import capo_eventbridge.types.tag_list
-
-        out["tags"] = capo_eventbridge.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("EventBusName") is not None:
-        out["event_bus_name"] = data["EventBusName"]
-    return out

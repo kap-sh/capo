@@ -20,16 +20,3 @@ class DisassociateRecoveryPointFromParentInput(TypedDict, closed=True):
 def serialize_json(value: DisassociateRecoveryPointFromParentInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateRecoveryPointFromParentInput:
-    out: DisassociateRecoveryPointFromParentInput = {}  # type: ignore[typeddict-item]
-    if data.get("BackupVaultName") is not None:
-        out["backup_vault_name"] = data["BackupVaultName"]
-    else:
-        out["backup_vault_name"] = ""
-    if data.get("RecoveryPointArn") is not None:
-        out["recovery_point_arn"] = data["RecoveryPointArn"]
-    else:
-        out["recovery_point_arn"] = ""
-    return out

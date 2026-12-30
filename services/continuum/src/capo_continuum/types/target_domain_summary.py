@@ -21,21 +21,6 @@ class TargetDomainSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetDomainSummary) -> dict:
-    out: dict = {}
-    out["targetDomainId"] = value["target_domain_id"]
-    out["domainName"] = value["domain_name"]
-    if "verification_status" in value:
-        import capo_continuum.types.target_domain_status
-
-        out["verificationStatus"] = (
-            capo_continuum.types.target_domain_status.serialize_json(
-                value["verification_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TargetDomainSummary:
     out: TargetDomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("targetDomainId") is not None:

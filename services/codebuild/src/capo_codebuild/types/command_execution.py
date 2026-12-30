@@ -47,57 +47,6 @@ class CommandExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CommandExecution) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "sandbox_id" in value:
-        out["sandboxId"] = value["sandbox_id"]
-    if "submit_time" in value:
-        import capo_codebuild.types.timestamp
-
-        out["submitTime"] = capo_codebuild.types.timestamp.serialize_aws_json_1_1(
-            value["submit_time"]
-        )
-    if "start_time" in value:
-        import capo_codebuild.types.timestamp
-
-        out["startTime"] = capo_codebuild.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_codebuild.types.timestamp
-
-        out["endTime"] = capo_codebuild.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "command" in value:
-        out["command"] = value["command"]
-    if "type" in value:
-        import capo_codebuild.types.command_type
-
-        out["type"] = capo_codebuild.types.command_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "exit_code" in value:
-        out["exitCode"] = value["exit_code"]
-    if "standard_output_content" in value:
-        out["standardOutputContent"] = value["standard_output_content"]
-    if "standard_err_content" in value:
-        out["standardErrContent"] = value["standard_err_content"]
-    if "logs" in value:
-        import capo_codebuild.types.logs_location
-
-        out["logs"] = capo_codebuild.types.logs_location.serialize_aws_json_1_1(
-            value["logs"]
-        )
-    if "sandbox_arn" in value:
-        out["sandboxArn"] = value["sandbox_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CommandExecution:
     out: CommandExecution = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
@@ -150,53 +99,6 @@ def deserialize_aws_json_1_1(data: dict) -> CommandExecution:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CommandExecution) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "sandbox_id" in value:
-        out["sandboxId"] = value["sandbox_id"]
-    if "submit_time" in value:
-        import capo_codebuild.types.timestamp
-
-        out["submitTime"] = capo_codebuild.types.timestamp.serialize_cbor(
-            value["submit_time"]
-        )
-    if "start_time" in value:
-        import capo_codebuild.types.timestamp
-
-        out["startTime"] = capo_codebuild.types.timestamp.serialize_cbor(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_codebuild.types.timestamp
-
-        out["endTime"] = capo_codebuild.types.timestamp.serialize_cbor(
-            value["end_time"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "command" in value:
-        out["command"] = value["command"]
-    if "type" in value:
-        import capo_codebuild.types.command_type
-
-        out["type"] = capo_codebuild.types.command_type.serialize_cbor(value["type"])
-    if "exit_code" in value:
-        out["exitCode"] = value["exit_code"]
-    if "standard_output_content" in value:
-        out["standardOutputContent"] = value["standard_output_content"]
-    if "standard_err_content" in value:
-        out["standardErrContent"] = value["standard_err_content"]
-    if "logs" in value:
-        import capo_codebuild.types.logs_location
-
-        out["logs"] = capo_codebuild.types.logs_location.serialize_cbor(value["logs"])
-    if "sandbox_arn" in value:
-        out["sandboxArn"] = value["sandbox_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CommandExecution:
     out: CommandExecution = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

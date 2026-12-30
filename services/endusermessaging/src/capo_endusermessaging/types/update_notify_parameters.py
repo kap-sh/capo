@@ -26,12 +26,3 @@ def serialize_json(value: UpdateNotifyParameters) -> dict:
     if "voice_id" in value:
         out["voiceId"] = value["voice_id"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateNotifyParameters:
-    out: UpdateNotifyParameters = {}  # type: ignore[typeddict-item]
-    if data.get("notifyTemplateId") is not None:
-        out["notify_template_id"] = data["notifyTemplateId"]
-    if data.get("voiceId") is not None:
-        out["voice_id"] = data["voiceId"]
-    return out

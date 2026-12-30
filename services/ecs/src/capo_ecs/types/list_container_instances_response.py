@@ -17,21 +17,6 @@ class ListContainerInstancesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListContainerInstancesResponse) -> dict:
-    out: dict = {}
-    if "container_instance_arns" in value:
-        import capo_ecs.types.string_list
-
-        out["containerInstanceArns"] = (
-            capo_ecs.types.string_list.serialize_aws_json_1_1(
-                value["container_instance_arns"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListContainerInstancesResponse:
     out: ListContainerInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("containerInstanceArns") is not None:

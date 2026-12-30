@@ -36,22 +36,3 @@ def serialize_json(value: ResultSetOptions) -> dict:
             value["long_return_type"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ResultSetOptions:
-    out: ResultSetOptions = {}  # type: ignore[typeddict-item]
-    if data.get("decimalReturnType") is not None:
-        import capo_rds_data.types.decimal_return_type
-
-        out["decimal_return_type"] = (
-            capo_rds_data.types.decimal_return_type.deserialize_json(
-                data["decimalReturnType"]
-            )
-        )
-    if data.get("longReturnType") is not None:
-        import capo_rds_data.types.long_return_type
-
-        out["long_return_type"] = capo_rds_data.types.long_return_type.deserialize_json(
-            data["longReturnType"]
-        )
-    return out

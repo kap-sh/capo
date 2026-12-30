@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetKeyPairRequest) -> dict:
     out: dict = {}
     out["keyPairName"] = value["key_pair_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetKeyPairRequest:
-    out: GetKeyPairRequest = {}  # type: ignore[typeddict-item]
-    if data.get("keyPairName") is not None:
-        out["key_pair_name"] = data["keyPairName"]
-    else:
-        out["key_pair_name"] = ""
-    return out

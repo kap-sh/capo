@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: StartDeliveryStreamEncryptionInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartDeliveryStreamEncryptionInput:
-    out: StartDeliveryStreamEncryptionInput = {}  # type: ignore[typeddict-item]
-    if data.get("DeliveryStreamName") is not None:
-        out["delivery_stream_name"] = data["DeliveryStreamName"]
-    else:
-        out["delivery_stream_name"] = ""
-    if data.get("DeliveryStreamEncryptionConfigurationInput") is not None:
-        import capo_firehose.types.delivery_stream_encryption_configuration_input
-
-        out["delivery_stream_encryption_configuration_input"] = (
-            capo_firehose.types.delivery_stream_encryption_configuration_input.deserialize_aws_json_1_1(
-                data["DeliveryStreamEncryptionConfigurationInput"]
-            )
-        )
-    return out

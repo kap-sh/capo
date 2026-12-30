@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_inspector2.errors import DeserializationError, SerializationError
+from capo_inspector2.errors import DeserializationError
 from capo_inspector2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -114,135 +114,6 @@ AggregationResponse: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationResponse) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AggregationResponse: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "accountAggregation" in value:
-        import capo_inspector2.types.account_aggregation_response
-
-        return {
-            "accountAggregation": capo_inspector2.types.account_aggregation_response.serialize_json(
-                value["accountAggregation"]
-            )
-        }
-    elif "amiAggregation" in value:
-        import capo_inspector2.types.ami_aggregation_response
-
-        return {
-            "amiAggregation": capo_inspector2.types.ami_aggregation_response.serialize_json(
-                value["amiAggregation"]
-            )
-        }
-    elif "awsEcrContainerAggregation" in value:
-        import capo_inspector2.types.aws_ecr_container_aggregation_response
-
-        return {
-            "awsEcrContainerAggregation": capo_inspector2.types.aws_ecr_container_aggregation_response.serialize_json(
-                value["awsEcrContainerAggregation"]
-            )
-        }
-    elif "ec2InstanceAggregation" in value:
-        import capo_inspector2.types.ec2_instance_aggregation_response
-
-        return {
-            "ec2InstanceAggregation": capo_inspector2.types.ec2_instance_aggregation_response.serialize_json(
-                value["ec2InstanceAggregation"]
-            )
-        }
-    elif "findingTypeAggregation" in value:
-        import capo_inspector2.types.finding_type_aggregation_response
-
-        return {
-            "findingTypeAggregation": capo_inspector2.types.finding_type_aggregation_response.serialize_json(
-                value["findingTypeAggregation"]
-            )
-        }
-    elif "imageLayerAggregation" in value:
-        import capo_inspector2.types.image_layer_aggregation_response
-
-        return {
-            "imageLayerAggregation": capo_inspector2.types.image_layer_aggregation_response.serialize_json(
-                value["imageLayerAggregation"]
-            )
-        }
-    elif "packageAggregation" in value:
-        import capo_inspector2.types.package_aggregation_response
-
-        return {
-            "packageAggregation": capo_inspector2.types.package_aggregation_response.serialize_json(
-                value["packageAggregation"]
-            )
-        }
-    elif "repositoryAggregation" in value:
-        import capo_inspector2.types.repository_aggregation_response
-
-        return {
-            "repositoryAggregation": capo_inspector2.types.repository_aggregation_response.serialize_json(
-                value["repositoryAggregation"]
-            )
-        }
-    elif "titleAggregation" in value:
-        import capo_inspector2.types.title_aggregation_response
-
-        return {
-            "titleAggregation": capo_inspector2.types.title_aggregation_response.serialize_json(
-                value["titleAggregation"]
-            )
-        }
-    elif "lambdaLayerAggregation" in value:
-        import capo_inspector2.types.lambda_layer_aggregation_response
-
-        return {
-            "lambdaLayerAggregation": capo_inspector2.types.lambda_layer_aggregation_response.serialize_json(
-                value["lambdaLayerAggregation"]
-            )
-        }
-    elif "lambdaFunctionAggregation" in value:
-        import capo_inspector2.types.lambda_function_aggregation_response
-
-        return {
-            "lambdaFunctionAggregation": capo_inspector2.types.lambda_function_aggregation_response.serialize_json(
-                value["lambdaFunctionAggregation"]
-            )
-        }
-    elif "codeRepositoryAggregation" in value:
-        import capo_inspector2.types.code_repository_aggregation_response
-
-        return {
-            "codeRepositoryAggregation": capo_inspector2.types.code_repository_aggregation_response.serialize_json(
-                value["codeRepositoryAggregation"]
-            )
-        }
-    elif "vmInstanceAggregation" in value:
-        import capo_inspector2.types.vm_instance_aggregation_response
-
-        return {
-            "vmInstanceAggregation": capo_inspector2.types.vm_instance_aggregation_response.serialize_json(
-                value["vmInstanceAggregation"]
-            )
-        }
-    elif "containerImageAggregation" in value:
-        import capo_inspector2.types.container_image_aggregation_response
-
-        return {
-            "containerImageAggregation": capo_inspector2.types.container_image_aggregation_response.serialize_json(
-                value["containerImageAggregation"]
-            )
-        }
-    elif "serverlessFunctionAggregation" in value:
-        import capo_inspector2.types.serverless_function_aggregation_response
-
-        return {
-            "serverlessFunctionAggregation": capo_inspector2.types.serverless_function_aggregation_response.serialize_json(
-                value["serverlessFunctionAggregation"]
-            )
-        }
-    else:
-        raise SerializationError("AggregationResponse: no variant present")
-
-
 def deserialize_json(data: dict) -> AggregationResponse:
     if data.get("accountAggregation") is not None:
         import capo_inspector2.types.account_aggregation_response

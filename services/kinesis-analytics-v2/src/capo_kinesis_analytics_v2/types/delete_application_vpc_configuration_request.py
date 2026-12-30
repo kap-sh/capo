@@ -36,20 +36,3 @@ def serialize_aws_json_1_1(value: DeleteApplicationVpcConfigurationRequest) -> d
     if "conditional_token" in value:
         out["ConditionalToken"] = value["conditional_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteApplicationVpcConfigurationRequest:
-    out: DeleteApplicationVpcConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationName") is not None:
-        out["application_name"] = data["ApplicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("CurrentApplicationVersionId") is not None:
-        out["current_application_version_id"] = data["CurrentApplicationVersionId"]
-    if data.get("VpcConfigurationId") is not None:
-        out["vpc_configuration_id"] = data["VpcConfigurationId"]
-    else:
-        out["vpc_configuration_id"] = ""
-    if data.get("ConditionalToken") is not None:
-        out["conditional_token"] = data["ConditionalToken"]
-    return out

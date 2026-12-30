@@ -20,25 +20,6 @@ class ServiceReferenceChanges(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceReferenceChanges) -> dict:
-    out: dict = {}
-    if "added" in value:
-        import capo_resiliencehubv2.types.service_reference_list
-
-        out["added"] = capo_resiliencehubv2.types.service_reference_list.serialize_json(
-            value["added"]
-        )
-    if "removed" in value:
-        import capo_resiliencehubv2.types.service_reference_list
-
-        out["removed"] = (
-            capo_resiliencehubv2.types.service_reference_list.serialize_json(
-                value["removed"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceReferenceChanges:
     out: ServiceReferenceChanges = {}  # type: ignore[typeddict-item]
     if data.get("added") is not None:

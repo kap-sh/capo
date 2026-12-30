@@ -42,61 +42,6 @@ class Publisher(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Publisher) -> dict:
-    out: dict = {}
-    import capo_agent_registry_control.types.identifier
-
-    out["value"] = capo_agent_registry_control.types.identifier.serialize_json(
-        value["value"]
-    )
-    import capo_agent_registry_control.types.identifier_type
-
-    out["identifierType"] = (
-        capo_agent_registry_control.types.identifier_type.serialize_json(
-            value.get("identifier_type", "DOMAIN")
-        )
-    )
-    import capo_agent_registry_control.types.verification_status
-
-    out["status"] = (
-        capo_agent_registry_control.types.verification_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "domain_challenge" in value:
-        import capo_agent_registry_control.types.domain_challenge
-
-        out["domainChallenge"] = (
-            capo_agent_registry_control.types.domain_challenge.serialize_json(
-                value["domain_challenge"]
-            )
-        )
-    if "tags" in value:
-        import capo_agent_registry_control.types.tag_map
-
-        out["tags"] = capo_agent_registry_control.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    import capo_agent_registry_control.types._prelude.timestamp
-
-    out["createdAt"] = (
-        capo_agent_registry_control.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_agent_registry_control.types._prelude.timestamp
-
-    out["updatedAt"] = (
-        capo_agent_registry_control.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    out["publisherArn"] = value["publisher_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Publisher:
     out: Publisher = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:

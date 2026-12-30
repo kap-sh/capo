@@ -16,14 +16,3 @@ def serialize_json(value: CardValueList) -> list:
     for item in value:
         out.append(capo_qapps.types.card_value.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> CardValueList:
-    import capo_qapps.types.card_value
-
-    out: CardValueList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_qapps.types.card_value.deserialize_json(item))
-    return out

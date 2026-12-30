@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.georoutes#MeasurementSystem``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 MeasurementSystem: TypeAlias = Literal[
     "Metric",
@@ -11,7 +11,3 @@ MeasurementSystem: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: MeasurementSystem) -> str:
     return value
-
-
-def deserialize_json(data: str) -> MeasurementSystem:
-    return cast(MeasurementSystem, data)

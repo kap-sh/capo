@@ -17,17 +17,6 @@ class MulticastGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MulticastGroup) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> MulticastGroup:
     out: MulticastGroup = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.category
     import capo_cloudformation.types.publisher_id
@@ -38,21 +36,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}PublisherId", str(value["publisher_id"])))
     if "type_name_prefix" in value:
         pairs.append((f"{key_prefix}TypeNamePrefix", str(value["type_name_prefix"])))
-
-
-def deserialize_query(el: Element) -> TypeFilters:
-    out: TypeFilters = {}  # type: ignore[typeddict-item]
-    child_category = el.find("Category")
-    if child_category is not None:
-        import capo_cloudformation.types.category
-
-        out["category"] = capo_cloudformation.types.category.deserialize_query(
-            child_category
-        )
-    child_publisher_id = el.find("PublisherId")
-    if child_publisher_id is not None:
-        out["publisher_id"] = str(child_publisher_id.text or "")
-    child_type_name_prefix = el.find("TypeNamePrefix")
-    if child_type_name_prefix is not None:
-        out["type_name_prefix"] = str(child_type_name_prefix.text or "")
-    return out

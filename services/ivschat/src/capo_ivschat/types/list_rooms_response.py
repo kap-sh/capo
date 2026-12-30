@@ -17,16 +17,6 @@ class ListRoomsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRoomsResponse) -> dict:
-    out: dict = {}
-    import capo_ivschat.types.room_list
-
-    out["rooms"] = capo_ivschat.types.room_list.serialize_json(value["rooms"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRoomsResponse:
     out: ListRoomsResponse = {}  # type: ignore[typeddict-item]
     if data.get("rooms") is not None:

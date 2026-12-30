@@ -32,24 +32,3 @@ def serialize_json(value: BitbucketIntegrationInput) -> dict:
     out["code"] = value["code"]
     out["state"] = value["state"]
     return out
-
-
-def deserialize_json(data: dict) -> BitbucketIntegrationInput:
-    out: BitbucketIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("installationId") is not None:
-        out["installation_id"] = data["installationId"]
-    else:
-        out["installation_id"] = ""
-    if data.get("workspace") is not None:
-        out["workspace"] = data["workspace"]
-    else:
-        out["workspace"] = ""
-    if data.get("code") is not None:
-        out["code"] = data["code"]
-    else:
-        out["code"] = ""
-    if data.get("state") is not None:
-        out["state"] = data["state"]
-    else:
-        out["state"] = ""
-    return out

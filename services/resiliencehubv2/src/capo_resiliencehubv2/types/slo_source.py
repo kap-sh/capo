@@ -20,29 +20,6 @@ class SloSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SloSource) -> dict:
-    out: dict = {}
-    if "value" in value:
-        out["value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    if "policy_name" in value:
-        out["policyName"] = value["policy_name"]
-    if "source" in value:
-        import capo_resiliencehubv2.types.policy_value_source
-
-        out["source"] = capo_resiliencehubv2.types.policy_value_source.serialize_json(
-            value["source"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SloSource:
     out: SloSource = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:

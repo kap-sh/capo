@@ -11,19 +11,6 @@ CapacityProviderList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProviderList) -> list:
-    import capo_bedrock_agentcore_control.types.capacity_provider_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_agentcore_control.types.capacity_provider_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> CapacityProviderList:
     import capo_bedrock_agentcore_control.types.capacity_provider_summary
 

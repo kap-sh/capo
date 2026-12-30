@@ -9,15 +9,6 @@ SavedAddresses: TypeAlias = list["capo_mailmanager.types.saved_address.SavedAddr
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SavedAddresses) -> list:
-    import capo_mailmanager.types.saved_address
-
-    out: list = []
-    for item in value:
-        out.append(capo_mailmanager.types.saved_address.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> SavedAddresses:
     import capo_mailmanager.types.saved_address
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_0(data: list) -> SavedAddresses:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SavedAddresses) -> list:
-    import capo_mailmanager.types.saved_address
-
-    out: list = []
-    for item in value:
-        out.append(capo_mailmanager.types.saved_address.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> SavedAddresses:
     import capo_mailmanager.types.saved_address
 

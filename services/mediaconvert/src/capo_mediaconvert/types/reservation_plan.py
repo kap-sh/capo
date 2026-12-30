@@ -32,43 +32,6 @@ class ReservationPlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReservationPlan) -> dict:
-    out: dict = {}
-    if "commitment" in value:
-        import capo_mediaconvert.types.commitment
-
-        out["commitment"] = capo_mediaconvert.types.commitment.serialize_json(
-            value["commitment"]
-        )
-    if "expires_at" in value:
-        import capo_mediaconvert.types.__timestamp_unix
-
-        out["expiresAt"] = capo_mediaconvert.types.__timestamp_unix.serialize_json(
-            value["expires_at"]
-        )
-    if "purchased_at" in value:
-        import capo_mediaconvert.types.__timestamp_unix
-
-        out["purchasedAt"] = capo_mediaconvert.types.__timestamp_unix.serialize_json(
-            value["purchased_at"]
-        )
-    if "renewal_type" in value:
-        import capo_mediaconvert.types.renewal_type
-
-        out["renewalType"] = capo_mediaconvert.types.renewal_type.serialize_json(
-            value["renewal_type"]
-        )
-    if "reserved_slots" in value:
-        out["reservedSlots"] = value["reserved_slots"]
-    if "status" in value:
-        import capo_mediaconvert.types.reservation_plan_status
-
-        out["status"] = capo_mediaconvert.types.reservation_plan_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReservationPlan:
     out: ReservationPlan = {}  # type: ignore[typeddict-item]
     if data.get("commitment") is not None:

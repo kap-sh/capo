@@ -24,24 +24,3 @@ def serialize_json(value: SchemaAnalysisRuleRequest) -> dict:
 
     out["type"] = capo_cleanrooms.types.analysis_rule_type.serialize_json(value["type"])
     return out
-
-
-def deserialize_json(data: dict) -> SchemaAnalysisRuleRequest:
-    out: SchemaAnalysisRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("type") is not None:
-        import capo_cleanrooms.types.analysis_rule_type
-
-        out["type"] = capo_cleanrooms.types.analysis_rule_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_cleanrooms.types.analysis_rule_type.AnalysisRuleType", ""
-        )
-    return out

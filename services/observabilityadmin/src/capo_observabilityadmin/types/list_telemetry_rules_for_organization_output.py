@@ -19,21 +19,6 @@ class ListTelemetryRulesForOrganizationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTelemetryRulesForOrganizationOutput) -> dict:
-    out: dict = {}
-    if "telemetry_rule_summaries" in value:
-        import capo_observabilityadmin.types.telemetry_rule_summaries
-
-        out["TelemetryRuleSummaries"] = (
-            capo_observabilityadmin.types.telemetry_rule_summaries.serialize_json(
-                value["telemetry_rule_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTelemetryRulesForOrganizationOutput:
     out: ListTelemetryRulesForOrganizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("TelemetryRuleSummaries") is not None:

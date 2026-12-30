@@ -26,33 +26,6 @@ class TrainingSessionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingSessionSummary) -> dict:
-    out: dict = {}
-    if "training_session_arn" in value:
-        out["TrainingSessionArn"] = value["training_session_arn"]
-    if "training_session_status" in value:
-        import capo_sagemaker.types.training_session_status
-
-        out["TrainingSessionStatus"] = (
-            capo_sagemaker.types.training_session_status.serialize_aws_json_1_1(
-                value["training_session_status"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrainingSessionSummary:
     out: TrainingSessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("TrainingSessionArn") is not None:

@@ -18,18 +18,6 @@ class RevokeClientVpnIngressResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: RevokeClientVpnIngressResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status" in value:
-        import capo_ec2.types.client_vpn_authorization_rule_status
-
-        capo_ec2.types.client_vpn_authorization_rule_status.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> RevokeClientVpnIngressResult:
     out: RevokeClientVpnIngressResult = {}  # type: ignore[typeddict-item]
     child_status = el.find("status")

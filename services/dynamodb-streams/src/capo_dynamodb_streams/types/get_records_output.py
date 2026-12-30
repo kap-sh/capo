@@ -19,19 +19,6 @@ class GetRecordsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRecordsOutput) -> dict:
-    out: dict = {}
-    if "records" in value:
-        import capo_dynamodb_streams.types.record_list
-
-        out["Records"] = capo_dynamodb_streams.types.record_list.serialize_aws_json_1_0(
-            value["records"]
-        )
-    if "next_shard_iterator" in value:
-        out["NextShardIterator"] = value["next_shard_iterator"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetRecordsOutput:
     out: GetRecordsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Records") is not None:

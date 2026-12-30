@@ -40,24 +40,3 @@ def serialize_json(value: ParticipantDetailsToAdd) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ParticipantDetailsToAdd:
-    out: ParticipantDetailsToAdd = {}  # type: ignore[typeddict-item]
-    if data.get("ParticipantRole") is not None:
-        import capo_connect.types.participant_role
-
-        out["participant_role"] = capo_connect.types.participant_role.deserialize_json(
-            data["ParticipantRole"]
-        )
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("ParticipantCapabilities") is not None:
-        import capo_connect.types.participant_capabilities
-
-        out["participant_capabilities"] = (
-            capo_connect.types.participant_capabilities.deserialize_json(
-                data["ParticipantCapabilities"]
-            )
-        )
-    return out

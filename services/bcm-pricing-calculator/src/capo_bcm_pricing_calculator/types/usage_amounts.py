@@ -20,18 +20,3 @@ def serialize_aws_json_1_0(value: UsageAmounts) -> list:
             capo_bcm_pricing_calculator.types.usage_amount.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> UsageAmounts:
-    import capo_bcm_pricing_calculator.types.usage_amount
-
-    out: UsageAmounts = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bcm_pricing_calculator.types.usage_amount.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

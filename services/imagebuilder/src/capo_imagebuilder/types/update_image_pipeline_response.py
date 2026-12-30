@@ -22,17 +22,6 @@ class UpdateImagePipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateImagePipelineResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    if "image_pipeline_arn" in value:
-        out["imagePipelineArn"] = value["image_pipeline_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateImagePipelineResponse:
     out: UpdateImagePipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

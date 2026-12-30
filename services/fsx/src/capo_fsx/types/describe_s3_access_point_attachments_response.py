@@ -18,21 +18,6 @@ class DescribeS3AccessPointAttachmentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeS3AccessPointAttachmentsResponse) -> dict:
-    out: dict = {}
-    if "s3_access_point_attachments" in value:
-        import capo_fsx.types.s3_access_point_attachments
-
-        out["S3AccessPointAttachments"] = (
-            capo_fsx.types.s3_access_point_attachments.serialize_aws_json_1_1(
-                value["s3_access_point_attachments"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeS3AccessPointAttachmentsResponse:
     out: DescribeS3AccessPointAttachmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("S3AccessPointAttachments") is not None:

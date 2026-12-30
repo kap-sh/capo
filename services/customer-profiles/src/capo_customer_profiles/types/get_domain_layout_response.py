@@ -40,36 +40,6 @@ class GetDomainLayoutResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDomainLayoutResponse) -> dict:
-    out: dict = {}
-    out["LayoutDefinitionName"] = value["layout_definition_name"]
-    out["Description"] = value["description"]
-    out["DisplayName"] = value["display_name"]
-    out["IsDefault"] = value.get("is_default", False)
-    import capo_customer_profiles.types.layout_type
-
-    out["LayoutType"] = capo_customer_profiles.types.layout_type.serialize_json(
-        value["layout_type"]
-    )
-    out["Layout"] = value["layout"]
-    out["Version"] = value["version"]
-    import capo_customer_profiles.types.timestamp
-
-    out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_customer_profiles.types.timestamp
-
-    out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["last_updated_at"]
-    )
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetDomainLayoutResponse:
     out: GetDomainLayoutResponse = {}  # type: ignore[typeddict-item]
     if data.get("LayoutDefinitionName") is not None:

@@ -11,15 +11,6 @@ SyncRedactionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SyncRedactionList) -> list:
-    import capo_transcribe.types.sync_redaction
-
-    out: list = []
-    for item in value:
-        out.append(capo_transcribe.types.sync_redaction.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SyncRedactionList:
     import capo_transcribe.types.sync_redaction
 
@@ -32,15 +23,6 @@ def deserialize_aws_json_1_1(data: list) -> SyncRedactionList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SyncRedactionList) -> list:
-    import capo_transcribe.types.sync_redaction
-
-    out: list = []
-    for item in value:
-        out.append(capo_transcribe.types.sync_redaction.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> SyncRedactionList:
     import capo_transcribe.types.sync_redaction
 

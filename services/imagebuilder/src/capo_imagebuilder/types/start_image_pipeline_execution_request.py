@@ -29,20 +29,3 @@ def serialize_json(value: StartImagePipelineExecutionRequest) -> dict:
 
         out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> StartImagePipelineExecutionRequest:
-    out: StartImagePipelineExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("imagePipelineArn") is not None:
-        out["image_pipeline_arn"] = data["imagePipelineArn"]
-    else:
-        out["image_pipeline_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("tags") is not None:
-        import capo_imagebuilder.types.tag_map
-
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
-    return out

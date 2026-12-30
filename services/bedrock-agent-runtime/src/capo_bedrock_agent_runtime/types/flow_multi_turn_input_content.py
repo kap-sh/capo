@@ -4,7 +4,7 @@ from typing import TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_agent_runtime.errors import DeserializationError
 from capo_bedrock_agent_runtime.types._unknown import UnknownUnionMember
 
 
@@ -18,17 +18,6 @@ FlowMultiTurnInputContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowMultiTurnInputContent) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"FlowMultiTurnInputContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "document" in value:
-        return {"document": value["document"]}
-    else:
-        raise SerializationError("FlowMultiTurnInputContent: no variant present")
-
-
 def deserialize_json(data: dict) -> FlowMultiTurnInputContent:
     if data.get("document") is not None:
         return {"document": data["document"]}

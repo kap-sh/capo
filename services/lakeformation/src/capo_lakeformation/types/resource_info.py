@@ -47,39 +47,6 @@ class ResourceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceInfo) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "last_modified" in value:
-        import capo_lakeformation.types.last_modified_timestamp
-
-        out["LastModified"] = (
-            capo_lakeformation.types.last_modified_timestamp.serialize_json(
-                value["last_modified"]
-            )
-        )
-    if "with_federation" in value:
-        out["WithFederation"] = value["with_federation"]
-    if "hybrid_access_enabled" in value:
-        out["HybridAccessEnabled"] = value["hybrid_access_enabled"]
-    if "with_privileged_access" in value:
-        out["WithPrivilegedAccess"] = value["with_privileged_access"]
-    if "verification_status" in value:
-        import capo_lakeformation.types.verification_status
-
-        out["VerificationStatus"] = (
-            capo_lakeformation.types.verification_status.serialize_json(
-                value["verification_status"]
-            )
-        )
-    if "expected_resource_owner_account" in value:
-        out["ExpectedResourceOwnerAccount"] = value["expected_resource_owner_account"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceInfo:
     out: ResourceInfo = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

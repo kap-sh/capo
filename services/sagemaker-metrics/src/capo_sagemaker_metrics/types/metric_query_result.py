@@ -27,33 +27,6 @@ class MetricQueryResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricQueryResult) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_sagemaker_metrics.types.metric_query_result_status
-
-        out["Status"] = (
-            capo_sagemaker_metrics.types.metric_query_result_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "x_axis_values" in value:
-        import capo_sagemaker_metrics.types.x_axis_values
-
-        out["XAxisValues"] = capo_sagemaker_metrics.types.x_axis_values.serialize_json(
-            value["x_axis_values"]
-        )
-    if "metric_values" in value:
-        import capo_sagemaker_metrics.types.metric_values
-
-        out["MetricValues"] = capo_sagemaker_metrics.types.metric_values.serialize_json(
-            value["metric_values"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MetricQueryResult:
     out: MetricQueryResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

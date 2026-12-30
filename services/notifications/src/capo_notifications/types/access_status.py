@@ -11,9 +11,5 @@ AccessStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AccessStatus:
     return cast(AccessStatus, data)

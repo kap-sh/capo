@@ -11,17 +11,6 @@ NotifyCodeConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotifyCodeConfigurationList) -> list:
-    import capo_endusermessaging.types.notify_code_configuration
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_endusermessaging.types.notify_code_configuration.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> NotifyCodeConfigurationList:
     import capo_endusermessaging.types.notify_code_configuration
 

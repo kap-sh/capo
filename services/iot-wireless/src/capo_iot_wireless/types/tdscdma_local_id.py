@@ -22,16 +22,3 @@ def serialize_json(value: TdscdmaLocalId) -> dict:
     out["Uarfcn"] = value["uarfcn"]
     out["CellParams"] = value["cell_params"]
     return out
-
-
-def deserialize_json(data: dict) -> TdscdmaLocalId:
-    out: TdscdmaLocalId = {}  # type: ignore[typeddict-item]
-    if data.get("Uarfcn") is not None:
-        out["uarfcn"] = data["Uarfcn"]
-    else:
-        out["uarfcn"] = 0
-    if data.get("CellParams") is not None:
-        out["cell_params"] = data["CellParams"]
-    else:
-        out["cell_params"] = 0
-    return out

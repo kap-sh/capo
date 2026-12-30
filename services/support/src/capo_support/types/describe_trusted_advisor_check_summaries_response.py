@@ -14,18 +14,6 @@ class DescribeTrustedAdvisorCheckSummariesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTrustedAdvisorCheckSummariesResponse) -> dict:
-    out: dict = {}
-    import capo_support.types.trusted_advisor_check_summary_list
-
-    out["summaries"] = (
-        capo_support.types.trusted_advisor_check_summary_list.serialize_aws_json_1_1(
-            value["summaries"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeTrustedAdvisorCheckSummariesResponse:

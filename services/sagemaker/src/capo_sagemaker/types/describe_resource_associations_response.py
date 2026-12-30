@@ -29,25 +29,6 @@ class DescribeResourceAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeResourceAssociationsResponse) -> dict:
-    out: dict = {}
-    if "sm_capacity_reservation_arn" in value:
-        out["SMCapacityReservationArn"] = value["sm_capacity_reservation_arn"]
-    if "sm_capacity_reservation_id" in value:
-        out["SMCapacityReservationId"] = value["sm_capacity_reservation_id"]
-    if "resource_associations" in value:
-        import capo_sagemaker.types.capacity_reservation_resource_associations
-
-        out["ResourceAssociations"] = (
-            capo_sagemaker.types.capacity_reservation_resource_associations.serialize_aws_json_1_1(
-                value["resource_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeResourceAssociationsResponse:
     out: DescribeResourceAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SMCapacityReservationArn") is not None:

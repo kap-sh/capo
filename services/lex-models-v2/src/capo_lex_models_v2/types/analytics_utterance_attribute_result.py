@@ -14,13 +14,6 @@ class AnalyticsUtteranceAttributeResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsUtteranceAttributeResult) -> dict:
-    out: dict = {}
-    if "last_used_intent" in value:
-        out["lastUsedIntent"] = value["last_used_intent"]
-    return out
-
-
 def deserialize_json(data: dict) -> AnalyticsUtteranceAttributeResult:
     out: AnalyticsUtteranceAttributeResult = {}  # type: ignore[typeddict-item]
     if data.get("lastUsedIntent") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.describe_integrations_filter_name
     import capo_redshift.types.describe_integrations_filter_value_list
@@ -39,26 +37,3 @@ def serialize_query(
         capo_redshift.types.describe_integrations_filter_value_list.serialize_query(
             value["values"], pairs, f"{key_prefix}Values"
         )
-
-
-def deserialize_query(el: Element) -> DescribeIntegrationsFilter:
-    out: DescribeIntegrationsFilter = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        import capo_redshift.types.describe_integrations_filter_name
-
-        out["name"] = (
-            capo_redshift.types.describe_integrations_filter_name.deserialize_query(
-                child_name
-            )
-        )
-    child_values = el.find("Values")
-    if child_values is not None:
-        import capo_redshift.types.describe_integrations_filter_value_list
-
-        out["values"] = (
-            capo_redshift.types.describe_integrations_filter_value_list.deserialize_query(
-                child_values
-            )
-        )
-    return out

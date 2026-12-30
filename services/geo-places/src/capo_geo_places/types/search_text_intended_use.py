@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.geoplaces#SearchTextIntendedUse``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SearchTextIntendedUse: TypeAlias = Literal[
     "SingleUse",
@@ -11,7 +11,3 @@ SearchTextIntendedUse: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SearchTextIntendedUse) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SearchTextIntendedUse:
-    return cast(SearchTextIntendedUse, data)

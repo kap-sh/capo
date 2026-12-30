@@ -29,23 +29,6 @@ def serialize_json(value: RegistryRecordArtifactUpload) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RegistryRecordArtifactUpload:
-    out: RegistryRecordArtifactUpload = {}  # type: ignore[typeddict-item]
-    if data.get("content") is not None:
-        import capo_agent_registry_control.types.artifact_content
-
-        out["content"] = (
-            capo_agent_registry_control.types.artifact_content.deserialize_json(
-                data["content"]
-            )
-        )
-    else:
-        out["content"] = b""
-    if data.get("sha256") is not None:
-        out["sha256"] = data["sha256"]
-    return out
-
-
 def redact_sensitive(value: RegistryRecordArtifactUpload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

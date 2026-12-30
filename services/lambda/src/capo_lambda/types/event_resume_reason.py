@@ -17,15 +17,6 @@ class EventResumeReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventResumeReason) -> dict:
-    out: dict = {}
-    if "payload" in value:
-        out["Payload"] = value["payload"]
-    if "truncated" in value:
-        out["Truncated"] = value["truncated"]
-    return out
-
-
 def deserialize_json(data: dict) -> EventResumeReason:
     out: EventResumeReason = {}  # type: ignore[typeddict-item]
     if data.get("Payload") is not None:

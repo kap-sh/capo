@@ -30,21 +30,6 @@ def serialize_json(value: CreateChannelInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateChannelInput:
-    out: CreateChannelInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("channelName") is not None:
-        out["channel_name"] = data["channelName"]
-    else:
-        out["channel_name"] = ""
-    if data.get("channelDescription") is not None:
-        out["channel_description"] = data["channelDescription"]
-    return out
-
-
 def redact_sensitive(value: CreateChannelInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_name" in value:

@@ -42,47 +42,6 @@ class CapacityReservationEndpointsAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityReservationEndpointsAssociation) -> dict:
-    out: dict = {}
-    if "ml_reservation_id" in value:
-        out["MlReservationId"] = value["ml_reservation_id"]
-    if "status" in value:
-        import capo_sagemaker.types.capacity_reservation_opt_in_status
-
-        out["Status"] = (
-            capo_sagemaker.types.capacity_reservation_opt_in_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "match_criteria" in value:
-        import capo_sagemaker.types.capacity_reservation_match_criteria
-
-        out["MatchCriteria"] = (
-            capo_sagemaker.types.capacity_reservation_match_criteria.serialize_aws_json_1_1(
-                value["match_criteria"]
-            )
-        )
-    if "endpoint_sharing" in value:
-        import capo_sagemaker.types.capacity_reservation_endpoint_sharing
-
-        out["EndpointSharing"] = (
-            capo_sagemaker.types.capacity_reservation_endpoint_sharing.serialize_aws_json_1_1(
-                value["endpoint_sharing"]
-            )
-        )
-    if "ml_reservation_arn" in value:
-        out["MlReservationArn"] = value["ml_reservation_arn"]
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "associated_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["AssociatedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["associated_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CapacityReservationEndpointsAssociation:
     out: CapacityReservationEndpointsAssociation = {}  # type: ignore[typeddict-item]
     if data.get("MlReservationId") is not None:

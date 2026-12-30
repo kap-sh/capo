@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_account_access.errors import DeserializationError, SerializationError
+from capo_account_access.errors import DeserializationError
 from capo_account_access.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -23,23 +23,6 @@ IdentitySourceDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentitySourceDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"IdentitySourceDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "identityCenter" in value:
-        import capo_account_access.types.identity_center_details
-
-        return {
-            "identityCenter": capo_account_access.types.identity_center_details.serialize_json(
-                value["identityCenter"]
-            )
-        }
-    else:
-        raise SerializationError("IdentitySourceDetails: no variant present")
-
-
 def deserialize_json(data: dict) -> IdentitySourceDetails:
     if data.get("identityCenter") is not None:
         import capo_account_access.types.identity_center_details

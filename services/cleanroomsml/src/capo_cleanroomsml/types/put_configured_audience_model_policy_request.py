@@ -41,26 +41,3 @@ def serialize_json(value: PutConfiguredAudienceModelPolicyRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutConfiguredAudienceModelPolicyRequest:
-    out: PutConfiguredAudienceModelPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configuredAudienceModelArn") is not None:
-        out["configured_audience_model_arn"] = data["configuredAudienceModelArn"]
-    else:
-        out["configured_audience_model_arn"] = ""
-    if data.get("configuredAudienceModelPolicy") is not None:
-        out["configured_audience_model_policy"] = data["configuredAudienceModelPolicy"]
-    else:
-        out["configured_audience_model_policy"] = ""
-    if data.get("previousPolicyHash") is not None:
-        out["previous_policy_hash"] = data["previousPolicyHash"]
-    if data.get("policyExistenceCondition") is not None:
-        import capo_cleanroomsml.types.policy_existence_condition
-
-        out["policy_existence_condition"] = (
-            capo_cleanroomsml.types.policy_existence_condition.deserialize_json(
-                data["policyExistenceCondition"]
-            )
-        )
-    return out

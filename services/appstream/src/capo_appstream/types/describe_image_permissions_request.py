@@ -44,25 +44,6 @@ def serialize_aws_json_1_1(value: DescribeImagePermissionsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeImagePermissionsRequest:
-    out: DescribeImagePermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("SharedAwsAccountIds") is not None:
-        import capo_appstream.types.aws_account_id_list
-
-        out["shared_aws_account_ids"] = (
-            capo_appstream.types.aws_account_id_list.deserialize_aws_json_1_1(
-                data["SharedAwsAccountIds"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeImagePermissionsRequest) -> dict:
     out: dict = {}
@@ -80,23 +61,4 @@ def serialize_cbor(value: DescribeImagePermissionsRequest) -> dict:
         )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeImagePermissionsRequest:
-    out: DescribeImagePermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("SharedAwsAccountIds") is not None:
-        import capo_appstream.types.aws_account_id_list
-
-        out["shared_aws_account_ids"] = (
-            capo_appstream.types.aws_account_id_list.deserialize_cbor(
-                data["SharedAwsAccountIds"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

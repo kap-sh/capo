@@ -27,12 +27,3 @@ def serialize_aws_json_1_1(value: HttpHeader) -> dict:
     if "header_value" in value:
         out["headerValue"] = value["header_value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> HttpHeader:
-    out: HttpHeader = {}  # type: ignore[typeddict-item]
-    if data.get("headerName") is not None:
-        out["header_name"] = data["headerName"]
-    if data.get("headerValue") is not None:
-        out["header_value"] = data["headerValue"]
-    return out

@@ -26,25 +26,6 @@ class Counters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Counters) -> dict:
-    out: dict = {}
-    if "total" in value:
-        out["total"] = value["total"]
-    if "passed" in value:
-        out["passed"] = value["passed"]
-    if "failed" in value:
-        out["failed"] = value["failed"]
-    if "warned" in value:
-        out["warned"] = value["warned"]
-    if "errored" in value:
-        out["errored"] = value["errored"]
-    if "stopped" in value:
-        out["stopped"] = value["stopped"]
-    if "skipped" in value:
-        out["skipped"] = value["skipped"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Counters:
     out: Counters = {}  # type: ignore[typeddict-item]
     if data.get("total") is not None:

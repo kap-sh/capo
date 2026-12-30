@@ -32,25 +32,6 @@ class RevenueBreakdown(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RevenueBreakdown) -> dict:
-    out: dict = {}
-    if "total_amount" in value:
-        out["TotalAmount"] = value["total_amount"]
-    if "verified_amount" in value:
-        out["VerifiedAmount"] = value["verified_amount"]
-    if "unverified_amount" in value:
-        out["UnverifiedAmount"] = value["unverified_amount"]
-    if "currency" in value:
-        import capo_wafv2.types.currency
-
-        out["Currency"] = capo_wafv2.types.currency.serialize_aws_json_1_1(
-            value["currency"]
-        )
-    out["TotalSettled"] = value.get("total_settled", 0)
-    out["TotalMonetizeServed"] = value.get("total_monetize_served", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RevenueBreakdown:
     out: RevenueBreakdown = {}  # type: ignore[typeddict-item]
     if data.get("TotalAmount") is not None:

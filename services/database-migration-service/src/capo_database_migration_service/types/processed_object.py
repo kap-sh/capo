@@ -18,17 +18,6 @@ class ProcessedObject(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProcessedObject) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "endpoint_type" in value:
-        out["EndpointType"] = value["endpoint_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProcessedObject:
     out: ProcessedObject = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -9,15 +9,6 @@ ModelSummaryList: TypeAlias = list["capo_qconnect.types.model_summary.ModelSumma
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelSummaryList) -> list:
-    import capo_qconnect.types.model_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_qconnect.types.model_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ModelSummaryList:
     import capo_qconnect.types.model_summary
 

@@ -17,14 +17,6 @@ class Limit(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Limit) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    out["Max"] = value.get("max", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Limit:
     out: Limit = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
@@ -37,14 +29,6 @@ def deserialize_aws_json_1_1(data: dict) -> Limit:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Limit) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    out["Max"] = value.get("max", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> Limit:
     out: Limit = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

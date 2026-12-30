@@ -14,13 +14,6 @@ class CreateBatchSegmentJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBatchSegmentJobResponse) -> dict:
-    out: dict = {}
-    if "batch_segment_job_arn" in value:
-        out["batchSegmentJobArn"] = value["batch_segment_job_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateBatchSegmentJobResponse:
     out: CreateBatchSegmentJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("batchSegmentJobArn") is not None:

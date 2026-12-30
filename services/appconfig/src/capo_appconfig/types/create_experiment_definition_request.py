@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_appconfig.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_appconfig.types.description
     import capo_appconfig.types.flag_key
@@ -72,59 +70,4 @@ def serialize_json(value: CreateExperimentDefinitionRequest) -> dict:
         import capo_appconfig.types.tag_map
 
         out["Tags"] = capo_appconfig.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateExperimentDefinitionRequest:
-    out: CreateExperimentDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationIdentifier") is not None:
-        out["application_identifier"] = data["ApplicationIdentifier"]
-    else:
-        out["application_identifier"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ConfigurationProfileIdentifier") is not None:
-        out["configuration_profile_identifier"] = data["ConfigurationProfileIdentifier"]
-    else:
-        out["configuration_profile_identifier"] = ""
-    if data.get("EnvironmentIdentifier") is not None:
-        out["environment_identifier"] = data["EnvironmentIdentifier"]
-    else:
-        out["environment_identifier"] = ""
-    if data.get("FlagKey") is not None:
-        out["flag_key"] = data["FlagKey"]
-    else:
-        out["flag_key"] = ""
-    if data.get("Treatments") is not None:
-        import capo_appconfig.types.treatment_input_list
-
-        out["treatments"] = capo_appconfig.types.treatment_input_list.deserialize_json(
-            data["Treatments"]
-        )
-    else:
-        out["treatments"] = []
-    if data.get("Control") is not None:
-        import capo_appconfig.types.treatment_input
-
-        out["control"] = capo_appconfig.types.treatment_input.deserialize_json(
-            data["Control"]
-        )
-    else:
-        raise DeserializationError("CreateExperimentDefinitionRequest.control required")
-    if data.get("AudienceRule") is not None:
-        out["audience_rule"] = data["AudienceRule"]
-    else:
-        out["audience_rule"] = ""
-    if data.get("Hypothesis") is not None:
-        out["hypothesis"] = data["Hypothesis"]
-    if data.get("AudienceDescription") is not None:
-        out["audience_description"] = data["AudienceDescription"]
-    if data.get("LaunchCriteria") is not None:
-        out["launch_criteria"] = data["LaunchCriteria"]
-    if data.get("Tags") is not None:
-        import capo_appconfig.types.tag_map
-
-        out["tags"] = capo_appconfig.types.tag_map.deserialize_json(data["Tags"])
     return out

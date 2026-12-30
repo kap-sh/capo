@@ -12,9 +12,5 @@ ResourceActivitiesQueryStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceActivitiesQueryStatus) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> ResourceActivitiesQueryStatus:
     return cast(ResourceActivitiesQueryStatus, data)

@@ -19,21 +19,6 @@ class ListDataSourceSyncJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDataSourceSyncJobsResponse) -> dict:
-    out: dict = {}
-    if "history" in value:
-        import capo_kendra.types.data_source_sync_job_history_list
-
-        out["History"] = (
-            capo_kendra.types.data_source_sync_job_history_list.serialize_aws_json_1_1(
-                value["history"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListDataSourceSyncJobsResponse:
     out: ListDataSourceSyncJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("History") is not None:

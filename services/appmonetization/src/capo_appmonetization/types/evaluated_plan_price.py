@@ -38,44 +38,6 @@ class EvaluatedPlanPrice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluatedPlanPrice) -> dict:
-    out: dict = {}
-    out["planCode"] = value["plan_code"]
-    import capo_appmonetization.types.price
-
-    out["price"] = capo_appmonetization.types.price.serialize_json(value["price"])
-    out["monthlyProfit"] = value["monthly_profit"]
-    out["paidShare"] = (
-        "NaN"
-        if value["paid_share"] != value["paid_share"]
-        else "Infinity"
-        if value["paid_share"] == float("inf")
-        else "-Infinity"
-        if value["paid_share"] == float("-inf")
-        else value["paid_share"]
-    )
-    import capo_appmonetization.types.recommendation_verdict
-
-    out["verdict"] = capo_appmonetization.types.recommendation_verdict.serialize_json(
-        value["verdict"]
-    )
-    if "plans" in value:
-        import capo_appmonetization.types.recommended_plan_list
-
-        out["plans"] = capo_appmonetization.types.recommended_plan_list.serialize_json(
-            value["plans"]
-        )
-    if "credit_packs" in value:
-        import capo_appmonetization.types.recommended_credit_pack_list
-
-        out["creditPacks"] = (
-            capo_appmonetization.types.recommended_credit_pack_list.serialize_json(
-                value["credit_packs"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluatedPlanPrice:
     out: EvaluatedPlanPrice = {}  # type: ignore[typeddict-item]
     if data.get("planCode") is not None:

@@ -11,19 +11,6 @@ IdleRecommendationErrors: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IdleRecommendationErrors) -> list:
-    import capo_compute_optimizer.types.idle_recommendation_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_compute_optimizer.types.idle_recommendation_error.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> IdleRecommendationErrors:
     import capo_compute_optimizer.types.idle_recommendation_error
 
@@ -40,17 +27,6 @@ def deserialize_aws_json_1_0(data: list) -> IdleRecommendationErrors:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IdleRecommendationErrors) -> list:
-    import capo_compute_optimizer.types.idle_recommendation_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_compute_optimizer.types.idle_recommendation_error.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> IdleRecommendationErrors:
     import capo_compute_optimizer.types.idle_recommendation_error
 

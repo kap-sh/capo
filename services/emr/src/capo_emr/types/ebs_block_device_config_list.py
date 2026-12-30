@@ -18,16 +18,3 @@ def serialize_aws_json_1_1(value: EbsBlockDeviceConfigList) -> list:
     for item in value:
         out.append(capo_emr.types.ebs_block_device_config.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> EbsBlockDeviceConfigList:
-    import capo_emr.types.ebs_block_device_config
-
-    out: EbsBlockDeviceConfigList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_emr.types.ebs_block_device_config.deserialize_aws_json_1_1(item)
-        )
-    return out

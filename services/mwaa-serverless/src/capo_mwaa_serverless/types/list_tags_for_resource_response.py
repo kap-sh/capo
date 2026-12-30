@@ -14,17 +14,6 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListTagsForResourceResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_mwaa_serverless.types.tags
-
-        out["Tags"] = capo_mwaa_serverless.types.tags.serialize_aws_json_1_0(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

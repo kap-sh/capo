@@ -17,19 +17,6 @@ class ListTagsForResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsForResourceOutput) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_codecommit.types.tags_map
-
-        out["tags"] = capo_codecommit.types.tags_map.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:

@@ -35,33 +35,6 @@ class ProductUserSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProductUserSummary) -> dict:
-    out: dict = {}
-    out["Username"] = value["username"]
-    out["Product"] = value["product"]
-    import capo_license_manager_user_subscriptions.types.identity_provider
-
-    out["IdentityProvider"] = (
-        capo_license_manager_user_subscriptions.types.identity_provider.serialize_json(
-            value["identity_provider"]
-        )
-    )
-    out["Status"] = value["status"]
-    if "product_user_arn" in value:
-        out["ProductUserArn"] = value["product_user_arn"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "domain" in value:
-        out["Domain"] = value["domain"]
-    if "subscription_start_date" in value:
-        out["SubscriptionStartDate"] = value["subscription_start_date"]
-    if "subscription_end_date" in value:
-        out["SubscriptionEndDate"] = value["subscription_end_date"]
-    if "license_expiration_date" in value:
-        out["LicenseExpirationDate"] = value["license_expiration_date"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProductUserSummary:
     out: ProductUserSummary = {}  # type: ignore[typeddict-item]
     if data.get("Username") is not None:

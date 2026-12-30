@@ -21,27 +21,6 @@ class PredictionExplanations(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictionExplanations) -> dict:
-    out: dict = {}
-    if "variable_impact_explanations" in value:
-        import capo_frauddetector.types.list_of_variable_impact_explanations
-
-        out["variableImpactExplanations"] = (
-            capo_frauddetector.types.list_of_variable_impact_explanations.serialize_aws_json_1_1(
-                value["variable_impact_explanations"]
-            )
-        )
-    if "aggregated_variables_impact_explanations" in value:
-        import capo_frauddetector.types.list_of_aggregated_variables_impact_explanations
-
-        out["aggregatedVariablesImpactExplanations"] = (
-            capo_frauddetector.types.list_of_aggregated_variables_impact_explanations.serialize_aws_json_1_1(
-                value["aggregated_variables_impact_explanations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PredictionExplanations:
     out: PredictionExplanations = {}  # type: ignore[typeddict-item]
     if data.get("variableImpactExplanations") is not None:

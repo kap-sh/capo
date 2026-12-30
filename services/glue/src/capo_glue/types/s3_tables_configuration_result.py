@@ -21,21 +21,6 @@ class S3TablesConfigurationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3TablesConfigurationResult) -> dict:
-    out: dict = {}
-    if "table_bucket_arn" in value:
-        out["TableBucketArn"] = value["table_bucket_arn"]
-    if "encryption_configuration" in value:
-        import capo_glue.types.export_encryption_configuration
-
-        out["EncryptionConfiguration"] = (
-            capo_glue.types.export_encryption_configuration.serialize_aws_json_1_1(
-                value["encryption_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> S3TablesConfigurationResult:
     out: S3TablesConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("TableBucketArn") is not None:

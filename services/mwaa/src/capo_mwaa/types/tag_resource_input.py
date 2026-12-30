@@ -23,18 +23,3 @@ def serialize_json(value: TagResourceInput) -> dict:
 
     out["Tags"] = capo_mwaa.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> TagResourceInput:
-    out: TagResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_mwaa.types.tag_map
-
-        out["tags"] = capo_mwaa.types.tag_map.deserialize_json(data["Tags"])
-    else:
-        out["tags"] = {}
-    return out

@@ -13,15 +13,6 @@ MapOfEndpointMessageResult: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MapOfEndpointMessageResult) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_pinpoint.types.endpoint_message_result
-
-        out[key] = capo_pinpoint.types.endpoint_message_result.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> MapOfEndpointMessageResult:
     out: MapOfEndpointMessageResult = {}
     for key, value in data.items():

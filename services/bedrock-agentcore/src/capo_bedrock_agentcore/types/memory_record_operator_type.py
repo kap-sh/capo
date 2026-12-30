@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentcore#MemoryRecordOperatorType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 MemoryRecordOperatorType: TypeAlias = Literal[
     "EQUALS_TO",
@@ -19,7 +19,3 @@ MemoryRecordOperatorType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: MemoryRecordOperatorType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> MemoryRecordOperatorType:
-    return cast(MemoryRecordOperatorType, data)

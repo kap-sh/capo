@@ -42,45 +42,6 @@ class CreateFeedResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFeedResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["id"] = value["id"]
-    import capo_elementalinference.types.string_list
-
-    out["dataEndpoints"] = capo_elementalinference.types.string_list.serialize_json(
-        value["data_endpoints"]
-    )
-    import capo_elementalinference.types.get_output_list
-
-    out["outputs"] = capo_elementalinference.types.get_output_list.serialize_json(
-        value["outputs"]
-    )
-    if "access_role_arn" in value:
-        out["accessRoleArn"] = value["access_role_arn"]
-    import capo_elementalinference.types.feed_status
-
-    out["status"] = capo_elementalinference.types.feed_status.serialize_json(
-        value["status"]
-    )
-    if "association" in value:
-        import capo_elementalinference.types.feed_association
-
-        out["association"] = (
-            capo_elementalinference.types.feed_association.serialize_json(
-                value["association"]
-            )
-        )
-    if "tags" in value:
-        import capo_elementalinference.types.tag_map
-
-        out["tags"] = capo_elementalinference.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateFeedResponse:
     out: CreateFeedResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

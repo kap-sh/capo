@@ -74,47 +74,6 @@ def serialize_aws_json_1_1(value: DiscoverInstancesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DiscoverInstancesRequest:
-    out: DiscoverInstancesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NamespaceName") is not None:
-        out["namespace_name"] = data["NamespaceName"]
-    else:
-        out["namespace_name"] = ""
-    if data.get("ServiceName") is not None:
-        out["service_name"] = data["ServiceName"]
-    else:
-        out["service_name"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("QueryParameters") is not None:
-        import capo_servicediscovery.types.attributes
-
-        out["query_parameters"] = (
-            capo_servicediscovery.types.attributes.deserialize_aws_json_1_1(
-                data["QueryParameters"]
-            )
-        )
-    if data.get("OptionalParameters") is not None:
-        import capo_servicediscovery.types.attributes
-
-        out["optional_parameters"] = (
-            capo_servicediscovery.types.attributes.deserialize_aws_json_1_1(
-                data["OptionalParameters"]
-            )
-        )
-    if data.get("HealthStatus") is not None:
-        import capo_servicediscovery.types.health_status_filter
-
-        out["health_status"] = (
-            capo_servicediscovery.types.health_status_filter.deserialize_aws_json_1_1(
-                data["HealthStatus"]
-            )
-        )
-    if data.get("OwnerAccount") is not None:
-        out["owner_account"] = data["OwnerAccount"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DiscoverInstancesRequest) -> dict:
     out: dict = {}
@@ -146,45 +105,4 @@ def serialize_cbor(value: DiscoverInstancesRequest) -> dict:
         )
     if "owner_account" in value:
         out["OwnerAccount"] = value["owner_account"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DiscoverInstancesRequest:
-    out: DiscoverInstancesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NamespaceName") is not None:
-        out["namespace_name"] = data["NamespaceName"]
-    else:
-        out["namespace_name"] = ""
-    if data.get("ServiceName") is not None:
-        out["service_name"] = data["ServiceName"]
-    else:
-        out["service_name"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("QueryParameters") is not None:
-        import capo_servicediscovery.types.attributes
-
-        out["query_parameters"] = (
-            capo_servicediscovery.types.attributes.deserialize_cbor(
-                data["QueryParameters"]
-            )
-        )
-    if data.get("OptionalParameters") is not None:
-        import capo_servicediscovery.types.attributes
-
-        out["optional_parameters"] = (
-            capo_servicediscovery.types.attributes.deserialize_cbor(
-                data["OptionalParameters"]
-            )
-        )
-    if data.get("HealthStatus") is not None:
-        import capo_servicediscovery.types.health_status_filter
-
-        out["health_status"] = (
-            capo_servicediscovery.types.health_status_filter.deserialize_cbor(
-                data["HealthStatus"]
-            )
-        )
-    if data.get("OwnerAccount") is not None:
-        out["owner_account"] = data["OwnerAccount"]
     return out

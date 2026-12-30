@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lambda.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lambda.types.compatible_architectures
     import capo_lambda.types.compatible_runtimes
@@ -62,43 +60,6 @@ def serialize_json(value: PublishLayerVersionRequest) -> dict:
         )
     if "license_info" in value:
         out["LicenseInfo"] = value["license_info"]
-    return out
-
-
-def deserialize_json(data: dict) -> PublishLayerVersionRequest:
-    out: PublishLayerVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LayerName") is not None:
-        out["layer_name"] = data["LayerName"]
-    else:
-        out["layer_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Content") is not None:
-        import capo_lambda.types.layer_version_content_input
-
-        out["content"] = capo_lambda.types.layer_version_content_input.deserialize_json(
-            data["Content"]
-        )
-    else:
-        raise DeserializationError("PublishLayerVersionRequest.content required")
-    if data.get("CompatibleArchitectures") is not None:
-        import capo_lambda.types.compatible_architectures
-
-        out["compatible_architectures"] = (
-            capo_lambda.types.compatible_architectures.deserialize_json(
-                data["CompatibleArchitectures"]
-            )
-        )
-    if data.get("CompatibleRuntimes") is not None:
-        import capo_lambda.types.compatible_runtimes
-
-        out["compatible_runtimes"] = (
-            capo_lambda.types.compatible_runtimes.deserialize_json(
-                data["CompatibleRuntimes"]
-            )
-        )
-    if data.get("LicenseInfo") is not None:
-        out["license_info"] = data["LicenseInfo"]
     return out
 
 

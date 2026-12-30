@@ -33,37 +33,6 @@ class AdapterVersionOverview(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdapterVersionOverview) -> dict:
-    out: dict = {}
-    if "adapter_id" in value:
-        out["AdapterId"] = value["adapter_id"]
-    if "adapter_version" in value:
-        out["AdapterVersion"] = value["adapter_version"]
-    if "creation_time" in value:
-        import capo_textract.types.date_time
-
-        out["CreationTime"] = capo_textract.types.date_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "feature_types" in value:
-        import capo_textract.types.feature_types
-
-        out["FeatureTypes"] = capo_textract.types.feature_types.serialize_aws_json_1_1(
-            value["feature_types"]
-        )
-    if "status" in value:
-        import capo_textract.types.adapter_version_status
-
-        out["Status"] = (
-            capo_textract.types.adapter_version_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AdapterVersionOverview:
     out: AdapterVersionOverview = {}  # type: ignore[typeddict-item]
     if data.get("AdapterId") is not None:
@@ -98,35 +67,6 @@ def deserialize_aws_json_1_1(data: dict) -> AdapterVersionOverview:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AdapterVersionOverview) -> dict:
-    out: dict = {}
-    if "adapter_id" in value:
-        out["AdapterId"] = value["adapter_id"]
-    if "adapter_version" in value:
-        out["AdapterVersion"] = value["adapter_version"]
-    if "creation_time" in value:
-        import capo_textract.types.date_time
-
-        out["CreationTime"] = capo_textract.types.date_time.serialize_cbor(
-            value["creation_time"]
-        )
-    if "feature_types" in value:
-        import capo_textract.types.feature_types
-
-        out["FeatureTypes"] = capo_textract.types.feature_types.serialize_cbor(
-            value["feature_types"]
-        )
-    if "status" in value:
-        import capo_textract.types.adapter_version_status
-
-        out["Status"] = capo_textract.types.adapter_version_status.serialize_cbor(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AdapterVersionOverview:
     out: AdapterVersionOverview = {}  # type: ignore[typeddict-item]
     if data.get("AdapterId") is not None:

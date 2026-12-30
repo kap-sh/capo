@@ -42,43 +42,6 @@ class AudienceExportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudienceExportJobSummary) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    out["name"] = value["name"]
-    out["audienceGenerationJobArn"] = value["audience_generation_job_arn"]
-    import capo_cleanroomsml.types.audience_size
-
-    out["audienceSize"] = capo_cleanroomsml.types.audience_size.serialize_json(
-        value["audience_size"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_cleanroomsml.types.audience_export_job_status
-
-    out["status"] = capo_cleanroomsml.types.audience_export_job_status.serialize_json(
-        value["status"]
-    )
-    if "status_details" in value:
-        import capo_cleanroomsml.types.status_details
-
-        out["statusDetails"] = capo_cleanroomsml.types.status_details.serialize_json(
-            value["status_details"]
-        )
-    if "output_location" in value:
-        out["outputLocation"] = value["output_location"]
-    return out
-
-
 def deserialize_json(data: dict) -> AudienceExportJobSummary:
     out: AudienceExportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:

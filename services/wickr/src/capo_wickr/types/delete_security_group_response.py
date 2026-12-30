@@ -19,17 +19,6 @@ class DeleteSecurityGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSecurityGroupResponse) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "network_id" in value:
-        out["networkId"] = value["network_id"]
-    if "group_id" in value:
-        out["groupId"] = value["group_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteSecurityGroupResponse:
     out: DeleteSecurityGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

@@ -11,15 +11,6 @@ UploadsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UploadsList) -> list:
-    import capo_glacier.types.upload_list_element
-
-    out: list = []
-    for item in value:
-        out.append(capo_glacier.types.upload_list_element.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> UploadsList:
     import capo_glacier.types.upload_list_element
 

@@ -20,12 +20,3 @@ def serialize_json(value: AzureTelemetrySourceConfigurationInput) -> dict:
     out: dict = {}
     out["AwsConfigConnectorArn"] = value["aws_config_connector_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AzureTelemetrySourceConfigurationInput:
-    out: AzureTelemetrySourceConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("AwsConfigConnectorArn") is not None:
-        out["aws_config_connector_arn"] = data["AwsConfigConnectorArn"]
-    else:
-        out["aws_config_connector_arn"] = ""
-    return out

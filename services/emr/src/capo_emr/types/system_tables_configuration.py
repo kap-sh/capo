@@ -49,32 +49,3 @@ def serialize_aws_json_1_1(value: SystemTablesConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SystemTablesConfiguration:
-    out: SystemTablesConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Platform") is not None:
-        import capo_emr.types.system_tables_platform
-
-        out["platform"] = (
-            capo_emr.types.system_tables_platform.deserialize_aws_json_1_1(
-                data["Platform"]
-            )
-        )
-    if data.get("SystemTables") is not None:
-        import capo_emr.types.system_tables_selection
-
-        out["system_tables"] = (
-            capo_emr.types.system_tables_selection.deserialize_aws_json_1_1(
-                data["SystemTables"]
-            )
-        )
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_emr.types.system_tables_encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_emr.types.system_tables_encryption_configuration.deserialize_aws_json_1_1(
-                data["EncryptionConfiguration"]
-            )
-        )
-    return out

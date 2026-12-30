@@ -16,15 +16,6 @@ class AddonDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddonDetails) -> dict:
-    out: dict = {}
-    if "addon_version" in value:
-        out["addonVersion"] = value["addon_version"]
-    if "addon_status" in value:
-        out["addonStatus"] = value["addon_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> AddonDetails:
     out: AddonDetails = {}  # type: ignore[typeddict-item]
     if data.get("addonVersion") is not None:

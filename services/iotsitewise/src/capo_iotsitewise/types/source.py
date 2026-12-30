@@ -17,19 +17,6 @@ class Source(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Source) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "location" in value:
-        import capo_iotsitewise.types.location
-
-        out["location"] = capo_iotsitewise.types.location.serialize_json(
-            value["location"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Source:
     out: Source = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

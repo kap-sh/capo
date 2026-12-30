@@ -24,23 +24,6 @@ class PodIdentityAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PodIdentityAssociationSummary) -> dict:
-    out: dict = {}
-    if "cluster_name" in value:
-        out["clusterName"] = value["cluster_name"]
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    if "service_account" in value:
-        out["serviceAccount"] = value["service_account"]
-    if "association_arn" in value:
-        out["associationArn"] = value["association_arn"]
-    if "association_id" in value:
-        out["associationId"] = value["association_id"]
-    if "owner_arn" in value:
-        out["ownerArn"] = value["owner_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> PodIdentityAssociationSummary:
     out: PodIdentityAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:

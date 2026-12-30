@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_dynamodb.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_dynamodb.types.bulk_operation_max_write_request_units
     import capo_dynamodb.types.bulk_operation_performance_tier
@@ -66,51 +64,6 @@ def serialize_aws_json_1_0(value: StartBulkPutItemsInput) -> dict:
         out["PerformanceTier"] = (
             capo_dynamodb.types.bulk_operation_performance_tier.serialize_aws_json_1_0(
                 value["performance_tier"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StartBulkPutItemsInput:
-    out: StartBulkPutItemsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("InputS3Configuration") is not None:
-        import capo_dynamodb.types.input_s3_configuration
-
-        out["input_s3_configuration"] = (
-            capo_dynamodb.types.input_s3_configuration.deserialize_aws_json_1_0(
-                data["InputS3Configuration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartBulkPutItemsInput.input_s3_configuration required"
-        )
-    if data.get("OutputS3Configuration") is not None:
-        import capo_dynamodb.types.output_s3_configuration
-
-        out["output_s3_configuration"] = (
-            capo_dynamodb.types.output_s3_configuration.deserialize_aws_json_1_0(
-                data["OutputS3Configuration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartBulkPutItemsInput.output_s3_configuration required"
-        )
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("MaxWriteRequestUnits") is not None:
-        out["max_write_request_units"] = data["MaxWriteRequestUnits"]
-    if data.get("PerformanceTier") is not None:
-        import capo_dynamodb.types.bulk_operation_performance_tier
-
-        out["performance_tier"] = (
-            capo_dynamodb.types.bulk_operation_performance_tier.deserialize_aws_json_1_0(
-                data["PerformanceTier"]
             )
         )
     return out

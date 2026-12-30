@@ -11,15 +11,6 @@ CaseWriteResultList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CaseWriteResultList) -> list:
-    import capo_cloudwatchomni.types.case_write_result
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatchomni.types.case_write_result.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> CaseWriteResultList:
     import capo_cloudwatchomni.types.case_write_result
 

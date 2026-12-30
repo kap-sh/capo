@@ -28,37 +28,6 @@ class CmafPackage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafPackage) -> dict:
-    out: dict = {}
-    if "encryption" in value:
-        import capo_mediapackage.types.cmaf_encryption
-
-        out["encryption"] = capo_mediapackage.types.cmaf_encryption.serialize_json(
-            value["encryption"]
-        )
-    if "hls_manifests" in value:
-        import capo_mediapackage.types.__list_of_hls_manifest
-
-        out["hlsManifests"] = (
-            capo_mediapackage.types.__list_of_hls_manifest.serialize_json(
-                value["hls_manifests"]
-            )
-        )
-    if "segment_duration_seconds" in value:
-        out["segmentDurationSeconds"] = value["segment_duration_seconds"]
-    if "segment_prefix" in value:
-        out["segmentPrefix"] = value["segment_prefix"]
-    if "stream_selection" in value:
-        import capo_mediapackage.types.stream_selection
-
-        out["streamSelection"] = (
-            capo_mediapackage.types.stream_selection.serialize_json(
-                value["stream_selection"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CmafPackage:
     out: CmafPackage = {}  # type: ignore[typeddict-item]
     if data.get("encryption") is not None:

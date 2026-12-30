@@ -57,32 +57,3 @@ def serialize_json(value: GetUsageStatisticsRequest) -> dict:
             value["time_range"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> GetUsageStatisticsRequest:
-    out: GetUsageStatisticsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filterBy") is not None:
-        import capo_macie2.types.__list_of_usage_statistics_filter
-
-        out["filter_by"] = (
-            capo_macie2.types.__list_of_usage_statistics_filter.deserialize_json(
-                data["filterBy"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("sortBy") is not None:
-        import capo_macie2.types.usage_statistics_sort_by
-
-        out["sort_by"] = capo_macie2.types.usage_statistics_sort_by.deserialize_json(
-            data["sortBy"]
-        )
-    if data.get("timeRange") is not None:
-        import capo_macie2.types.time_range
-
-        out["time_range"] = capo_macie2.types.time_range.deserialize_json(
-            data["timeRange"]
-        )
-    return out

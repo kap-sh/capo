@@ -20,18 +20,6 @@ class JobAttachmentDetailsError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobAttachmentDetailsError) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    import capo_deadline.types.job_entity_error_code
-
-    out["code"] = capo_deadline.types.job_entity_error_code.serialize_json(
-        value["code"]
-    )
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> JobAttachmentDetailsError:
     out: JobAttachmentDetailsError = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

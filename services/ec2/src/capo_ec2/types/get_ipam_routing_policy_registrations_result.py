@@ -21,24 +21,6 @@ class GetIpamRoutingPolicyRegistrationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetIpamRoutingPolicyRegistrationsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam_routing_policy_registrations" in value:
-        import capo_ec2.types.ipam_routing_policy_registration_set
-
-        capo_ec2.types.ipam_routing_policy_registration_set.serialize_ec2_query(
-            value["ipam_routing_policy_registrations"],
-            pairs,
-            f"{key_prefix}IpamRoutingPolicyRegistrationSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> GetIpamRoutingPolicyRegistrationsResult:
     out: GetIpamRoutingPolicyRegistrationsResult = {}  # type: ignore[typeddict-item]
     child_ipam_routing_policy_registrations = el.find(

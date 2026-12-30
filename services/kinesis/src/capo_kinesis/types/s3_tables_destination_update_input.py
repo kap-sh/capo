@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: S3TablesDestinationUpdateInput) -> dict:
     out: dict = {}
     out["DataFreshnessInSeconds"] = value["data_freshness_in_seconds"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> S3TablesDestinationUpdateInput:
-    out: S3TablesDestinationUpdateInput = {}  # type: ignore[typeddict-item]
-    if data.get("DataFreshnessInSeconds") is not None:
-        out["data_freshness_in_seconds"] = data["DataFreshnessInSeconds"]
-    else:
-        out["data_freshness_in_seconds"] = 0
-    return out

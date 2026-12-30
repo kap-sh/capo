@@ -34,43 +34,6 @@ class GetDocumentAnalysisResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDocumentAnalysisResponse) -> dict:
-    out: dict = {}
-    if "document_metadata" in value:
-        import capo_textract.types.document_metadata
-
-        out["DocumentMetadata"] = (
-            capo_textract.types.document_metadata.serialize_aws_json_1_1(
-                value["document_metadata"]
-            )
-        )
-    if "job_status" in value:
-        import capo_textract.types.job_status
-
-        out["JobStatus"] = capo_textract.types.job_status.serialize_aws_json_1_1(
-            value["job_status"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "blocks" in value:
-        import capo_textract.types.block_list
-
-        out["Blocks"] = capo_textract.types.block_list.serialize_aws_json_1_1(
-            value["blocks"]
-        )
-    if "warnings" in value:
-        import capo_textract.types.warnings
-
-        out["Warnings"] = capo_textract.types.warnings.serialize_aws_json_1_1(
-            value["warnings"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "analyze_document_model_version" in value:
-        out["AnalyzeDocumentModelVersion"] = value["analyze_document_model_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDocumentAnalysisResponse:
     out: GetDocumentAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentMetadata") is not None:
@@ -109,37 +72,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetDocumentAnalysisResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetDocumentAnalysisResponse) -> dict:
-    out: dict = {}
-    if "document_metadata" in value:
-        import capo_textract.types.document_metadata
-
-        out["DocumentMetadata"] = capo_textract.types.document_metadata.serialize_cbor(
-            value["document_metadata"]
-        )
-    if "job_status" in value:
-        import capo_textract.types.job_status
-
-        out["JobStatus"] = capo_textract.types.job_status.serialize_cbor(
-            value["job_status"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "blocks" in value:
-        import capo_textract.types.block_list
-
-        out["Blocks"] = capo_textract.types.block_list.serialize_cbor(value["blocks"])
-    if "warnings" in value:
-        import capo_textract.types.warnings
-
-        out["Warnings"] = capo_textract.types.warnings.serialize_cbor(value["warnings"])
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "analyze_document_model_version" in value:
-        out["AnalyzeDocumentModelVersion"] = value["analyze_document_model_version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetDocumentAnalysisResponse:
     out: GetDocumentAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentMetadata") is not None:

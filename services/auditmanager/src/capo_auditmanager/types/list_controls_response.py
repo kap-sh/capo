@@ -19,21 +19,6 @@ class ListControlsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListControlsResponse) -> dict:
-    out: dict = {}
-    if "control_metadata_list" in value:
-        import capo_auditmanager.types.control_metadata_list
-
-        out["controlMetadataList"] = (
-            capo_auditmanager.types.control_metadata_list.serialize_json(
-                value["control_metadata_list"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListControlsResponse:
     out: ListControlsResponse = {}  # type: ignore[typeddict-item]
     if data.get("controlMetadataList") is not None:

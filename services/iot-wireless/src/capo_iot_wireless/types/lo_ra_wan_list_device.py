@@ -14,13 +14,6 @@ class LoRaWANListDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANListDevice) -> dict:
-    out: dict = {}
-    if "dev_eui" in value:
-        out["DevEui"] = value["dev_eui"]
-    return out
-
-
 def deserialize_json(data: dict) -> LoRaWANListDevice:
     out: LoRaWANListDevice = {}  # type: ignore[typeddict-item]
     if data.get("DevEui") is not None:

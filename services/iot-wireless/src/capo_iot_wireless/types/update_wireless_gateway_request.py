@@ -60,32 +60,3 @@ def serialize_json(value: UpdateWirelessGatewayRequest) -> dict:
             else value["max_eirp"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateWirelessGatewayRequest:
-    out: UpdateWirelessGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("JoinEuiFilters") is not None:
-        import capo_iot_wireless.types.join_eui_filters
-
-        out["join_eui_filters"] = (
-            capo_iot_wireless.types.join_eui_filters.deserialize_json(
-                data["JoinEuiFilters"]
-            )
-        )
-    if data.get("NetIdFilters") is not None:
-        import capo_iot_wireless.types.net_id_filters
-
-        out["net_id_filters"] = capo_iot_wireless.types.net_id_filters.deserialize_json(
-            data["NetIdFilters"]
-        )
-    if data.get("MaxEirp") is not None:
-        out["max_eirp"] = float(data["MaxEirp"])
-    return out

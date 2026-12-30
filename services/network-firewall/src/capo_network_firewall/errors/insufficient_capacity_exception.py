@@ -16,13 +16,6 @@ class InsufficientCapacityException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InsufficientCapacityException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InsufficientCapacityException_:
     out: InsufficientCapacityException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_0(data: dict) -> InsufficientCapacityException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InsufficientCapacityException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InsufficientCapacityException_:
     out: InsufficientCapacityException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

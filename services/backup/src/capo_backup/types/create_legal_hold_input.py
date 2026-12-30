@@ -47,33 +47,6 @@ def serialize_json(value: CreateLegalHoldInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateLegalHoldInput:
-    out: CreateLegalHoldInput = {}  # type: ignore[typeddict-item]
-    if data.get("Title") is not None:
-        out["title"] = data["Title"]
-    else:
-        out["title"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    else:
-        out["description"] = ""
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    if data.get("RecoveryPointSelection") is not None:
-        import capo_backup.types.recovery_point_selection
-
-        out["recovery_point_selection"] = (
-            capo_backup.types.recovery_point_selection.deserialize_json(
-                data["RecoveryPointSelection"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_backup.types.tags
-
-        out["tags"] = capo_backup.types.tags.deserialize_json(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: CreateLegalHoldInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

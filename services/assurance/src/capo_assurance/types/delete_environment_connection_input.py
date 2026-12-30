@@ -36,22 +36,3 @@ def serialize_cbor(value: DeleteEnvironmentConnectionInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> DeleteEnvironmentConnectionInput:
-    out: DeleteEnvironmentConnectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("connectionId") is not None:
-        out["connection_id"] = data["connectionId"]
-    if data.get("providerConfig") is not None:
-        import capo_assurance.types.connection_provider_key
-
-        out["provider_config"] = (
-            capo_assurance.types.connection_provider_key.deserialize_cbor(
-                data["providerConfig"]
-            )
-        )
-    return out

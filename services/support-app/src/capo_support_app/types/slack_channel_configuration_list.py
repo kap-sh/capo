@@ -11,17 +11,6 @@ slackChannelConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: slackChannelConfigurationList) -> list:
-    import capo_support_app.types.slack_channel_configuration
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_support_app.types.slack_channel_configuration.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> slackChannelConfigurationList:
     import capo_support_app.types.slack_channel_configuration
 

@@ -16,26 +16,6 @@ class EngagementDates(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EngagementDates) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types._prelude.timestamp
-
-    out["startDate"] = (
-        capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
-            value["start_date"]
-        )
-    )
-    if "completion_date" in value:
-        import capo_marketplace_discovery.types._prelude.timestamp
-
-        out["completionDate"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
-                value["completion_date"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EngagementDates:
     out: EngagementDates = {}  # type: ignore[typeddict-item]
     if data.get("startDate") is not None:

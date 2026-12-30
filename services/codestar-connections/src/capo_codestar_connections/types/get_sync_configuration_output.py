@@ -18,18 +18,6 @@ class GetSyncConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetSyncConfigurationOutput) -> dict:
-    out: dict = {}
-    import capo_codestar_connections.types.sync_configuration
-
-    out["SyncConfiguration"] = (
-        capo_codestar_connections.types.sync_configuration.serialize_aws_json_1_0(
-            value["sync_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetSyncConfigurationOutput:
     out: GetSyncConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("SyncConfiguration") is not None:

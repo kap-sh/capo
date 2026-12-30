@@ -23,18 +23,6 @@ class TimerStartedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TimerStartedEventAttributes) -> dict:
-    out: dict = {}
-    out["timerId"] = value["timer_id"]
-    if "control" in value:
-        out["control"] = value["control"]
-    out["startToFireTimeout"] = value["start_to_fire_timeout"]
-    out["decisionTaskCompletedEventId"] = value.get(
-        "decision_task_completed_event_id", 0
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TimerStartedEventAttributes:
     out: TimerStartedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("timerId") is not None:

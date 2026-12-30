@@ -19,14 +19,3 @@ class DeletePermissionRequest(TypedDict, closed=True):
 def serialize_json(value: DeletePermissionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeletePermissionRequest:
-    out: DeletePermissionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("permissionArn") is not None:
-        out["permission_arn"] = data["permissionArn"]
-    else:
-        out["permission_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

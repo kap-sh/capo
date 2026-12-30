@@ -16,25 +16,6 @@ class FileSystemEndpoints(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileSystemEndpoints) -> dict:
-    out: dict = {}
-    if "intercluster" in value:
-        import capo_fsx.types.file_system_endpoint
-
-        out["Intercluster"] = (
-            capo_fsx.types.file_system_endpoint.serialize_aws_json_1_1(
-                value["intercluster"]
-            )
-        )
-    if "management" in value:
-        import capo_fsx.types.file_system_endpoint
-
-        out["Management"] = capo_fsx.types.file_system_endpoint.serialize_aws_json_1_1(
-            value["management"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FileSystemEndpoints:
     out: FileSystemEndpoints = {}  # type: ignore[typeddict-item]
     if data.get("Intercluster") is not None:

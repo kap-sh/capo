@@ -23,29 +23,6 @@ class WebRTCMeeting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebRTCMeeting) -> dict:
-    out: dict = {}
-    if "media_placement" in value:
-        import capo_connectparticipant.types.web_rtc_media_placement
-
-        out["MediaPlacement"] = (
-            capo_connectparticipant.types.web_rtc_media_placement.serialize_json(
-                value["media_placement"]
-            )
-        )
-    if "meeting_features" in value:
-        import capo_connectparticipant.types.meeting_features_configuration
-
-        out["MeetingFeatures"] = (
-            capo_connectparticipant.types.meeting_features_configuration.serialize_json(
-                value["meeting_features"]
-            )
-        )
-    if "meeting_id" in value:
-        out["MeetingId"] = value["meeting_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> WebRTCMeeting:
     out: WebRTCMeeting = {}  # type: ignore[typeddict-item]
     if data.get("MediaPlacement") is not None:

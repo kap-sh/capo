@@ -17,13 +17,6 @@ class UpdateMonitorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMonitorOutput) -> dict:
-    out: dict = {}
-    out["MonitorArn"] = value["monitor_arn"]
-    out["Status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateMonitorOutput:
     out: UpdateMonitorOutput = {}  # type: ignore[typeddict-item]
     if data.get("MonitorArn") is not None:

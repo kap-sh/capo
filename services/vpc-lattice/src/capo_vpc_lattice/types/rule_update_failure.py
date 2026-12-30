@@ -24,17 +24,6 @@ class RuleUpdateFailure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleUpdateFailure) -> dict:
-    out: dict = {}
-    if "rule_identifier" in value:
-        out["ruleIdentifier"] = value["rule_identifier"]
-    if "failure_code" in value:
-        out["failureCode"] = value["failure_code"]
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> RuleUpdateFailure:
     out: RuleUpdateFailure = {}  # type: ignore[typeddict-item]
     if data.get("ruleIdentifier") is not None:

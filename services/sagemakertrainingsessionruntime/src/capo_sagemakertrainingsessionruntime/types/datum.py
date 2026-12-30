@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sagemakertrainingsessionruntime.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sagemakertrainingsessionruntime.types.model_input
     import capo_sagemakertrainingsessionruntime.types.tensor_data_map
@@ -36,29 +34,6 @@ def serialize_json(value: Datum) -> dict:
         out["lossFnInputs"] = (
             capo_sagemakertrainingsessionruntime.types.tensor_data_map.serialize_json(
                 value["loss_fn_inputs"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> Datum:
-    out: Datum = {}  # type: ignore[typeddict-item]
-    if data.get("modelInput") is not None:
-        import capo_sagemakertrainingsessionruntime.types.model_input
-
-        out["model_input"] = (
-            capo_sagemakertrainingsessionruntime.types.model_input.deserialize_json(
-                data["modelInput"]
-            )
-        )
-    else:
-        raise DeserializationError("Datum.model_input required")
-    if data.get("lossFnInputs") is not None:
-        import capo_sagemakertrainingsessionruntime.types.tensor_data_map
-
-        out["loss_fn_inputs"] = (
-            capo_sagemakertrainingsessionruntime.types.tensor_data_map.deserialize_json(
-                data["lossFnInputs"]
             )
         )
     return out

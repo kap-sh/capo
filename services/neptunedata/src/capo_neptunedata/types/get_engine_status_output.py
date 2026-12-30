@@ -48,65 +48,6 @@ class GetEngineStatusOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEngineStatusOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["status"] = value["status"]
-    if "start_time" in value:
-        out["startTime"] = value["start_time"]
-    if "db_engine_version" in value:
-        out["dbEngineVersion"] = value["db_engine_version"]
-    if "role" in value:
-        out["role"] = value["role"]
-    if "dfe_query_engine" in value:
-        out["dfeQueryEngine"] = value["dfe_query_engine"]
-    if "gremlin" in value:
-        import capo_neptunedata.types.query_language_version
-
-        out["gremlin"] = capo_neptunedata.types.query_language_version.serialize_json(
-            value["gremlin"]
-        )
-    if "sparql" in value:
-        import capo_neptunedata.types.query_language_version
-
-        out["sparql"] = capo_neptunedata.types.query_language_version.serialize_json(
-            value["sparql"]
-        )
-    if "opencypher" in value:
-        import capo_neptunedata.types.query_language_version
-
-        out["opencypher"] = (
-            capo_neptunedata.types.query_language_version.serialize_json(
-                value["opencypher"]
-            )
-        )
-    if "lab_mode" in value:
-        import capo_neptunedata.types.string_valued_map
-
-        out["labMode"] = capo_neptunedata.types.string_valued_map.serialize_json(
-            value["lab_mode"]
-        )
-    if "rolling_back_trx_count" in value:
-        out["rollingBackTrxCount"] = value["rolling_back_trx_count"]
-    if "rolling_back_trx_earliest_start_time" in value:
-        out["rollingBackTrxEarliestStartTime"] = value[
-            "rolling_back_trx_earliest_start_time"
-        ]
-    if "features" in value:
-        import capo_neptunedata.types.document_valued_map
-
-        out["features"] = capo_neptunedata.types.document_valued_map.serialize_json(
-            value["features"]
-        )
-    if "settings" in value:
-        import capo_neptunedata.types.string_valued_map
-
-        out["settings"] = capo_neptunedata.types.string_valued_map.serialize_json(
-            value["settings"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEngineStatusOutput:
     out: GetEngineStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -19,23 +19,6 @@ class DescribeOrderableReplicationInstancesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeOrderableReplicationInstancesResponse,
-) -> dict:
-    out: dict = {}
-    if "orderable_replication_instances" in value:
-        import capo_database_migration_service.types.orderable_replication_instance_list
-
-        out["OrderableReplicationInstances"] = (
-            capo_database_migration_service.types.orderable_replication_instance_list.serialize_aws_json_1_1(
-                value["orderable_replication_instances"]
-            )
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeOrderableReplicationInstancesResponse:

@@ -54,30 +54,3 @@ def serialize_aws_json_1_1(value: DescribeQueriesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeQueriesRequest:
-    out: DescribeQueriesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupName") is not None:
-        out["log_group_name"] = data["logGroupName"]
-    if data.get("status") is not None:
-        import capo_cloudwatch_logs.types.query_status
-
-        out["status"] = (
-            capo_cloudwatch_logs.types.query_status.deserialize_aws_json_1_1(
-                data["status"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("queryLanguage") is not None:
-        import capo_cloudwatch_logs.types.query_language
-
-        out["query_language"] = (
-            capo_cloudwatch_logs.types.query_language.deserialize_aws_json_1_1(
-                data["queryLanguage"]
-            )
-        )
-    return out

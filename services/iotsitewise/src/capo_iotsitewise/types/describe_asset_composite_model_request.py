@@ -19,16 +19,3 @@ class DescribeAssetCompositeModelRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeAssetCompositeModelRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeAssetCompositeModelRequest:
-    out: DescribeAssetCompositeModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assetId") is not None:
-        out["asset_id"] = data["assetId"]
-    else:
-        out["asset_id"] = ""
-    if data.get("assetCompositeModelId") is not None:
-        out["asset_composite_model_id"] = data["assetCompositeModelId"]
-    else:
-        out["asset_composite_model_id"] = ""
-    return out

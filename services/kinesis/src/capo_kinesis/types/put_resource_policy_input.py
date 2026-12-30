@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: PutResourcePolicyInput) -> dict:
         out["StreamId"] = value["stream_id"]
     out["Policy"] = value["policy"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutResourcePolicyInput:
-    out: PutResourcePolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    if data.get("Policy") is not None:
-        out["policy"] = data["Policy"]
-    else:
-        out["policy"] = ""
-    return out

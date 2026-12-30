@@ -31,24 +31,3 @@ def serialize_json(value: UpdateReviewTemplateLensReviewInput) -> dict:
             value["pillar_notes"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateReviewTemplateLensReviewInput:
-    out: UpdateReviewTemplateLensReviewInput = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateArn") is not None:
-        out["template_arn"] = data["TemplateArn"]
-    else:
-        out["template_arn"] = ""
-    if data.get("LensAlias") is not None:
-        out["lens_alias"] = data["LensAlias"]
-    else:
-        out["lens_alias"] = ""
-    if data.get("LensNotes") is not None:
-        out["lens_notes"] = data["LensNotes"]
-    if data.get("PillarNotes") is not None:
-        import capo_wellarchitected.types.pillar_notes
-
-        out["pillar_notes"] = capo_wellarchitected.types.pillar_notes.deserialize_json(
-            data["PillarNotes"]
-        )
-    return out

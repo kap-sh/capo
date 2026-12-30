@@ -11,15 +11,6 @@ ReplicationPeerList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationPeerList) -> list:
-    import capo_opensearch.types.replication_peer
-
-    out: list = []
-    for item in value:
-        out.append(capo_opensearch.types.replication_peer.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ReplicationPeerList:
     import capo_opensearch.types.replication_peer
 

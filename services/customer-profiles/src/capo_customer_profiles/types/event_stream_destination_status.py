@@ -9,9 +9,5 @@ EventStreamDestinationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventStreamDestinationStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EventStreamDestinationStatus:
     return cast(EventStreamDestinationStatus, data)

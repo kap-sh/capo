@@ -17,15 +17,6 @@ class ImportPhoneNumberResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportPhoneNumberResponse) -> dict:
-    out: dict = {}
-    if "phone_number_id" in value:
-        out["PhoneNumberId"] = value["phone_number_id"]
-    if "phone_number_arn" in value:
-        out["PhoneNumberArn"] = value["phone_number_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImportPhoneNumberResponse:
     out: ImportPhoneNumberResponse = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumberId") is not None:

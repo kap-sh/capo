@@ -56,30 +56,3 @@ def serialize_aws_json_1_1(value: CreateJobRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateJobRequest:
-    out: CreateJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("JobCategory") is not None:
-        import capo_sagemaker.types.job_category
-
-        out["job_category"] = (
-            capo_sagemaker.types.job_category.deserialize_aws_json_1_1(
-                data["JobCategory"]
-            )
-        )
-    if data.get("JobConfigSchemaVersion") is not None:
-        out["job_config_schema_version"] = data["JobConfigSchemaVersion"]
-    if data.get("JobConfigDocument") is not None:
-        out["job_config_document"] = data["JobConfigDocument"]
-    if data.get("Tags") is not None:
-        import capo_sagemaker.types.tag_list
-
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

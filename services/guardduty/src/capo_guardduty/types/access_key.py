@@ -18,17 +18,6 @@ class AccessKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessKey) -> dict:
-    out: dict = {}
-    if "principal_id" in value:
-        out["principalId"] = value["principal_id"]
-    if "user_name" in value:
-        out["userName"] = value["user_name"]
-    if "user_type" in value:
-        out["userType"] = value["user_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccessKey:
     out: AccessKey = {}  # type: ignore[typeddict-item]
     if data.get("principalId") is not None:

@@ -30,35 +30,6 @@ class BatchChannelMemberships(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchChannelMemberships) -> dict:
-    out: dict = {}
-    if "invited_by" in value:
-        import capo_chime_sdk_messaging.types.identity
-
-        out["InvitedBy"] = capo_chime_sdk_messaging.types.identity.serialize_json(
-            value["invited_by"]
-        )
-    if "type" in value:
-        import capo_chime_sdk_messaging.types.channel_membership_type
-
-        out["Type"] = (
-            capo_chime_sdk_messaging.types.channel_membership_type.serialize_json(
-                value["type"]
-            )
-        )
-    if "members" in value:
-        import capo_chime_sdk_messaging.types.members
-
-        out["Members"] = capo_chime_sdk_messaging.types.members.serialize_json(
-            value["members"]
-        )
-    if "channel_arn" in value:
-        out["ChannelArn"] = value["channel_arn"]
-    if "sub_channel_id" in value:
-        out["SubChannelId"] = value["sub_channel_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchChannelMemberships:
     out: BatchChannelMemberships = {}  # type: ignore[typeddict-item]
     if data.get("InvitedBy") is not None:

@@ -38,28 +38,3 @@ def serialize_json(value: BatchDeleteDatasetDataSegmentsRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteDatasetDataSegmentsRequest:
-    out: BatchDeleteDatasetDataSegmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    else:
-        out["dataset_id"] = ""
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("deleteDataSegmentEntries") is not None:
-        import capo_iotsitewise.types.delete_data_segment_entries
-
-        out["delete_data_segment_entries"] = (
-            capo_iotsitewise.types.delete_data_segment_entries.deserialize_json(
-                data["deleteDataSegmentEntries"]
-            )
-        )
-    else:
-        out["delete_data_segment_entries"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -47,41 +47,6 @@ class ApprovalRuleTemplate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApprovalRuleTemplate) -> dict:
-    out: dict = {}
-    if "approval_rule_template_id" in value:
-        out["approvalRuleTemplateId"] = value["approval_rule_template_id"]
-    if "approval_rule_template_name" in value:
-        out["approvalRuleTemplateName"] = value["approval_rule_template_name"]
-    if "approval_rule_template_description" in value:
-        out["approvalRuleTemplateDescription"] = value[
-            "approval_rule_template_description"
-        ]
-    if "approval_rule_template_content" in value:
-        out["approvalRuleTemplateContent"] = value["approval_rule_template_content"]
-    if "rule_content_sha256" in value:
-        out["ruleContentSha256"] = value["rule_content_sha256"]
-    if "last_modified_date" in value:
-        import capo_codecommit.types.last_modified_date
-
-        out["lastModifiedDate"] = (
-            capo_codecommit.types.last_modified_date.serialize_aws_json_1_1(
-                value["last_modified_date"]
-            )
-        )
-    if "creation_date" in value:
-        import capo_codecommit.types.creation_date
-
-        out["creationDate"] = (
-            capo_codecommit.types.creation_date.serialize_aws_json_1_1(
-                value["creation_date"]
-            )
-        )
-    if "last_modified_user" in value:
-        out["lastModifiedUser"] = value["last_modified_user"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ApprovalRuleTemplate:
     out: ApprovalRuleTemplate = {}  # type: ignore[typeddict-item]
     if data.get("approvalRuleTemplateId") is not None:

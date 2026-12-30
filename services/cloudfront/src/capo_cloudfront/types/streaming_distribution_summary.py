@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 from capo_cloudfront.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -43,39 +43,6 @@ class StreamingDistributionSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: StreamingDistributionSummary, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Id").text = str(value["id"])
-    SubElement(el, "ARN").text = str(value["arn"])
-    SubElement(el, "Status").text = str(value["status"])
-    import capo_cloudfront.types.timestamp
-
-    capo_cloudfront.types.timestamp.serialize_xml(
-        value["last_modified_time"], el, "LastModifiedTime"
-    )
-    SubElement(el, "DomainName").text = str(value["domain_name"])
-    import capo_cloudfront.types.s3_origin
-
-    capo_cloudfront.types.s3_origin.serialize_xml(value["s3_origin"], el, "S3Origin")
-    import capo_cloudfront.types.aliases
-
-    capo_cloudfront.types.aliases.serialize_xml(value["aliases"], el, "Aliases")
-    import capo_cloudfront.types.trusted_signers
-
-    capo_cloudfront.types.trusted_signers.serialize_xml(
-        value["trusted_signers"], el, "TrustedSigners"
-    )
-    SubElement(el, "Comment").text = str(value["comment"])
-    import capo_cloudfront.types.price_class
-
-    capo_cloudfront.types.price_class.serialize_xml(
-        value["price_class"], el, "PriceClass"
-    )
-    SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"
-
-
 def deserialize_xml(el: Element) -> StreamingDistributionSummary:
     out: StreamingDistributionSummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

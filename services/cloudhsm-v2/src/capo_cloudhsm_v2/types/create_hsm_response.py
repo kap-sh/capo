@@ -14,15 +14,6 @@ class CreateHsmResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateHsmResponse) -> dict:
-    out: dict = {}
-    if "hsm" in value:
-        import capo_cloudhsm_v2.types.hsm
-
-        out["Hsm"] = capo_cloudhsm_v2.types.hsm.serialize_aws_json_1_1(value["hsm"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateHsmResponse:
     out: CreateHsmResponse = {}  # type: ignore[typeddict-item]
     if data.get("Hsm") is not None:
@@ -33,15 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateHsmResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateHsmResponse) -> dict:
-    out: dict = {}
-    if "hsm" in value:
-        import capo_cloudhsm_v2.types.hsm
-
-        out["Hsm"] = capo_cloudhsm_v2.types.hsm.serialize_cbor(value["hsm"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateHsmResponse:
     out: CreateHsmResponse = {}  # type: ignore[typeddict-item]
     if data.get("Hsm") is not None:

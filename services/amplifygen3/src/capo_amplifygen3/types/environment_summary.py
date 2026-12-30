@@ -49,60 +49,6 @@ class EnvironmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentSummary) -> dict:
-    out: dict = {}
-    out["AppName"] = value["app_name"]
-    out["EnvironmentName"] = value["environment_name"]
-    out["EnvironmentArn"] = value["environment_arn"]
-    import capo_amplifygen3.types.environment_type
-
-    out["Type"] = capo_amplifygen3.types.environment_type.serialize_json(value["type"])
-    if "source_config" in value:
-        import capo_amplifygen3.types.environment_source_config
-
-        out["SourceConfig"] = (
-            capo_amplifygen3.types.environment_source_config.serialize_json(
-                value["source_config"]
-            )
-        )
-    if "waf_log_configs" in value:
-        import capo_amplifygen3.types.waf_log_config_list
-
-        out["WafLogConfigs"] = (
-            capo_amplifygen3.types.waf_log_config_list.serialize_json(
-                value["waf_log_configs"]
-            )
-        )
-    if "web" in value:
-        import capo_amplifygen3.types.environment_web_config_summary
-
-        out["Web"] = (
-            capo_amplifygen3.types.environment_web_config_summary.serialize_json(
-                value["web"]
-            )
-        )
-    if "backend" in value:
-        import capo_amplifygen3.types.environment_backend_summary
-
-        out["Backend"] = (
-            capo_amplifygen3.types.environment_backend_summary.serialize_json(
-                value["backend"]
-            )
-        )
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_amplifygen3.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnvironmentSummary:
     out: EnvironmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:

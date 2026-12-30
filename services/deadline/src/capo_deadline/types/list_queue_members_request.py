@@ -26,20 +26,3 @@ class ListQueueMembersRequest(TypedDict, closed=True):
 def serialize_json(value: ListQueueMembersRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListQueueMembersRequest:
-    out: ListQueueMembersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("queueId") is not None:
-        out["queue_id"] = data["queueId"]
-    else:
-        out["queue_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

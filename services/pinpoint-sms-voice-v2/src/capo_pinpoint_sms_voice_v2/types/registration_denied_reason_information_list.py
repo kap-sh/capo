@@ -11,19 +11,6 @@ RegistrationDeniedReasonInformationList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegistrationDeniedReasonInformationList) -> list:
-    import capo_pinpoint_sms_voice_v2.types.registration_denied_reason_information
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_pinpoint_sms_voice_v2.types.registration_denied_reason_information.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> RegistrationDeniedReasonInformationList:
     import capo_pinpoint_sms_voice_v2.types.registration_denied_reason_information
 

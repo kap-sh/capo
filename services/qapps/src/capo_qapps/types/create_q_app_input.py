@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_qapps.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_qapps.types.app_definition_input
     import capo_qapps.types.description
@@ -42,27 +40,4 @@ def serialize_json(value: CreateQAppInput) -> dict:
         import capo_qapps.types.tag_map
 
         out["tags"] = capo_qapps.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateQAppInput:
-    out: CreateQAppInput = {}  # type: ignore[typeddict-item]
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    else:
-        out["title"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("appDefinition") is not None:
-        import capo_qapps.types.app_definition_input
-
-        out["app_definition"] = capo_qapps.types.app_definition_input.deserialize_json(
-            data["appDefinition"]
-        )
-    else:
-        raise DeserializationError("CreateQAppInput.app_definition required")
-    if data.get("tags") is not None:
-        import capo_qapps.types.tag_map
-
-        out["tags"] = capo_qapps.types.tag_map.deserialize_json(data["tags"])
     return out

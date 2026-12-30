@@ -33,33 +33,6 @@ class RoleAliasDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoleAliasDescription) -> dict:
-    out: dict = {}
-    if "role_alias" in value:
-        out["roleAlias"] = value["role_alias"]
-    if "role_alias_arn" in value:
-        out["roleAliasArn"] = value["role_alias_arn"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "owner" in value:
-        out["owner"] = value["owner"]
-    if "credential_duration_seconds" in value:
-        out["credentialDurationSeconds"] = value["credential_duration_seconds"]
-    if "creation_date" in value:
-        import capo_iot.types.date_type
-
-        out["creationDate"] = capo_iot.types.date_type.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modified_date" in value:
-        import capo_iot.types.date_type
-
-        out["lastModifiedDate"] = capo_iot.types.date_type.serialize_json(
-            value["last_modified_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RoleAliasDescription:
     out: RoleAliasDescription = {}  # type: ignore[typeddict-item]
     if data.get("roleAlias") is not None:

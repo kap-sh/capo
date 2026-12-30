@@ -40,41 +40,6 @@ class AssessmentSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssessmentSummary) -> dict:
-    out: dict = {}
-    out["assessmentId"] = value["assessment_id"]
-    out["framework"] = value["framework"]
-    out["frameworkVersion"] = value["framework_version"]
-    out["controlId"] = value["control_id"]
-    out["project"] = value["project"]
-    if "status" in value:
-        import capo_assurance.types.assessment_status
-
-        out["status"] = capo_assurance.types.assessment_status.serialize_cbor(
-            value["status"]
-        )
-    if "outcome_percentage" in value:
-        out["outcomePercentage"] = value["outcome_percentage"]
-    import capo_assurance.types._prelude.timestamp
-
-    out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["updatedAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    if "trigger" in value:
-        import capo_assurance.types.assessment_trigger
-
-        out["trigger"] = capo_assurance.types.assessment_trigger.serialize_cbor(
-            value["trigger"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AssessmentSummary:
     out: AssessmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("assessmentId") is not None:

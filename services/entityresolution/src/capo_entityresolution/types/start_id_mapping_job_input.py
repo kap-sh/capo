@@ -39,26 +39,3 @@ def serialize_json(value: StartIdMappingJobInput) -> dict:
             value["job_type"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartIdMappingJobInput:
-    out: StartIdMappingJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("workflowName") is not None:
-        out["workflow_name"] = data["workflowName"]
-    else:
-        out["workflow_name"] = ""
-    if data.get("outputSourceConfig") is not None:
-        import capo_entityresolution.types.id_mapping_job_output_source_config
-
-        out["output_source_config"] = (
-            capo_entityresolution.types.id_mapping_job_output_source_config.deserialize_json(
-                data["outputSourceConfig"]
-            )
-        )
-    if data.get("jobType") is not None:
-        import capo_entityresolution.types.job_type
-
-        out["job_type"] = capo_entityresolution.types.job_type.deserialize_json(
-            data["jobType"]
-        )
-    return out

@@ -11,9 +11,5 @@ JourneyRunStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JourneyRunStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> JourneyRunStatus:
     return cast(JourneyRunStatus, data)

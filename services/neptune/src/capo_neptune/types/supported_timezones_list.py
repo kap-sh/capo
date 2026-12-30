@@ -11,20 +11,6 @@ SupportedTimezonesList: TypeAlias = list["capo_neptune.types.timezone.Timezone"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SupportedTimezonesList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_neptune.types.timezone
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_neptune.types.timezone.serialize_query(
-            item, pairs, f"{prefix}.Timezone.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> SupportedTimezonesList:
     import capo_neptune.types.timezone
 
@@ -32,18 +18,6 @@ def deserialize_query(el: Element) -> SupportedTimezonesList:
     for child in el.findall("Timezone"):
         out.append(capo_neptune.types.timezone.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: SupportedTimezonesList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_neptune.types.timezone
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_neptune.types.timezone.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> SupportedTimezonesList:

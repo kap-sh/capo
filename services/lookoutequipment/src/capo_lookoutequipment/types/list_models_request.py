@@ -47,24 +47,3 @@ def serialize_aws_json_1_0(value: ListModelsRequest) -> dict:
     if "dataset_name_begins_with" in value:
         out["DatasetNameBeginsWith"] = value["dataset_name_begins_with"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListModelsRequest:
-    out: ListModelsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Status") is not None:
-        import capo_lookoutequipment.types.model_status
-
-        out["status"] = (
-            capo_lookoutequipment.types.model_status.deserialize_aws_json_1_0(
-                data["Status"]
-            )
-        )
-    if data.get("ModelNameBeginsWith") is not None:
-        out["model_name_begins_with"] = data["ModelNameBeginsWith"]
-    if data.get("DatasetNameBeginsWith") is not None:
-        out["dataset_name_begins_with"] = data["DatasetNameBeginsWith"]
-    return out

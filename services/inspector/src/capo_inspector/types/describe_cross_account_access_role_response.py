@@ -20,18 +20,6 @@ class DescribeCrossAccountAccessRoleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCrossAccountAccessRoleResponse) -> dict:
-    out: dict = {}
-    out["roleArn"] = value["role_arn"]
-    out["valid"] = value["valid"]
-    import capo_inspector.types.timestamp
-
-    out["registeredAt"] = capo_inspector.types.timestamp.serialize_aws_json_1_1(
-        value["registered_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeCrossAccountAccessRoleResponse:
     out: DescribeCrossAccountAccessRoleResponse = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:

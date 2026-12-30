@@ -30,41 +30,6 @@ class DeriveSharedSecretResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeriveSharedSecretResponse) -> dict:
-    out: dict = {}
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    if "shared_secret" in value:
-        import capo_kms.types.plaintext_type
-
-        out["SharedSecret"] = capo_kms.types.plaintext_type.serialize_aws_json_1_1(
-            value["shared_secret"]
-        )
-    if "ciphertext_for_recipient" in value:
-        import capo_kms.types.ciphertext_type
-
-        out["CiphertextForRecipient"] = (
-            capo_kms.types.ciphertext_type.serialize_aws_json_1_1(
-                value["ciphertext_for_recipient"]
-            )
-        )
-    if "key_agreement_algorithm" in value:
-        import capo_kms.types.key_agreement_algorithm_spec
-
-        out["KeyAgreementAlgorithm"] = (
-            capo_kms.types.key_agreement_algorithm_spec.serialize_aws_json_1_1(
-                value["key_agreement_algorithm"]
-            )
-        )
-    if "key_origin" in value:
-        import capo_kms.types.origin_type
-
-        out["KeyOrigin"] = capo_kms.types.origin_type.serialize_aws_json_1_1(
-            value["key_origin"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeriveSharedSecretResponse:
     out: DeriveSharedSecretResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:

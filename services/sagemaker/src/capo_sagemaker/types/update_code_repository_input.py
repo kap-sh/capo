@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: UpdateCodeRepositoryInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateCodeRepositoryInput:
-    out: UpdateCodeRepositoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("CodeRepositoryName") is not None:
-        out["code_repository_name"] = data["CodeRepositoryName"]
-    if data.get("GitConfig") is not None:
-        import capo_sagemaker.types.git_config_for_update
-
-        out["git_config"] = (
-            capo_sagemaker.types.git_config_for_update.deserialize_aws_json_1_1(
-                data["GitConfig"]
-            )
-        )
-    return out

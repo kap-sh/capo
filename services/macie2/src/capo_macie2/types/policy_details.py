@@ -17,19 +17,6 @@ class PolicyDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyDetails) -> dict:
-    out: dict = {}
-    if "action" in value:
-        import capo_macie2.types.finding_action
-
-        out["action"] = capo_macie2.types.finding_action.serialize_json(value["action"])
-    if "actor" in value:
-        import capo_macie2.types.finding_actor
-
-        out["actor"] = capo_macie2.types.finding_actor.serialize_json(value["actor"])
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyDetails:
     out: PolicyDetails = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:

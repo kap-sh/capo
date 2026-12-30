@@ -11,15 +11,6 @@ GroupStatusDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupStatusDetails) -> list:
-    import capo_qbusiness.types.group_status_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_qbusiness.types.group_status_detail.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> GroupStatusDetails:
     import capo_qbusiness.types.group_status_detail
 

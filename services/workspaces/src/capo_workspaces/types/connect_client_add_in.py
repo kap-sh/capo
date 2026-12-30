@@ -23,19 +23,6 @@ class ConnectClientAddIn(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectClientAddIn) -> dict:
-    out: dict = {}
-    if "add_in_id" in value:
-        out["AddInId"] = value["add_in_id"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "url" in value:
-        out["URL"] = value["url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConnectClientAddIn:
     out: ConnectClientAddIn = {}  # type: ignore[typeddict-item]
     if data.get("AddInId") is not None:
@@ -50,19 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectClientAddIn:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectClientAddIn) -> dict:
-    out: dict = {}
-    if "add_in_id" in value:
-        out["AddInId"] = value["add_in_id"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "url" in value:
-        out["URL"] = value["url"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConnectClientAddIn:
     out: ConnectClientAddIn = {}  # type: ignore[typeddict-item]
     if data.get("AddInId") is not None:

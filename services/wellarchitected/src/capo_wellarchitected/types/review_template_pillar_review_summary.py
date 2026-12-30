@@ -22,25 +22,6 @@ class ReviewTemplatePillarReviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReviewTemplatePillarReviewSummary) -> dict:
-    out: dict = {}
-    if "pillar_id" in value:
-        out["PillarId"] = value["pillar_id"]
-    if "pillar_name" in value:
-        out["PillarName"] = value["pillar_name"]
-    if "notes" in value:
-        out["Notes"] = value["notes"]
-    if "question_counts" in value:
-        import capo_wellarchitected.types.question_counts
-
-        out["QuestionCounts"] = (
-            capo_wellarchitected.types.question_counts.serialize_json(
-                value["question_counts"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReviewTemplatePillarReviewSummary:
     out: ReviewTemplatePillarReviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("PillarId") is not None:

@@ -22,18 +22,3 @@ def serialize_json(value: CoreNetworkEndpointDnsIpInputItems) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> CoreNetworkEndpointDnsIpInputItems:
-    import capo_route53globalresolver.types.core_network_endpoint_dns_ip_input_item
-
-    out: CoreNetworkEndpointDnsIpInputItems = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_route53globalresolver.types.core_network_endpoint_dns_ip_input_item.deserialize_json(
-                item
-            )
-        )
-    return out

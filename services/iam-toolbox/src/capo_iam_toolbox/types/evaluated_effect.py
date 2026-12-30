@@ -11,9 +11,5 @@ EvaluatedEffect: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluatedEffect) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EvaluatedEffect:
     return cast(EvaluatedEffect, data)

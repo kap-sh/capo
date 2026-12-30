@@ -24,16 +24,3 @@ class GetCollaborationAnalysisTemplateInput(TypedDict, closed=True):
 def serialize_json(value: GetCollaborationAnalysisTemplateInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCollaborationAnalysisTemplateInput:
-    out: GetCollaborationAnalysisTemplateInput = {}  # type: ignore[typeddict-item]
-    if data.get("collaborationIdentifier") is not None:
-        out["collaboration_identifier"] = data["collaborationIdentifier"]
-    else:
-        out["collaboration_identifier"] = ""
-    if data.get("analysisTemplateArn") is not None:
-        out["analysis_template_arn"] = data["analysisTemplateArn"]
-    else:
-        out["analysis_template_arn"] = ""
-    return out

@@ -16,19 +16,6 @@ class ActionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionConfiguration) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_codepipeline.types.action_configuration_map
-
-        out["configuration"] = (
-            capo_codepipeline.types.action_configuration_map.serialize_aws_json_1_1(
-                value["configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ActionConfiguration:
     out: ActionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> ActionConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionConfiguration) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_codepipeline.types.action_configuration_map
-
-        out["configuration"] = (
-            capo_codepipeline.types.action_configuration_map.serialize_cbor(
-                value["configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ActionConfiguration:
     out: ActionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:

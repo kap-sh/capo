@@ -19,21 +19,6 @@ class ListModelMonitorConfigsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListModelMonitorConfigsResponse) -> dict:
-    out: dict = {}
-    if "model_monitor_config_summaries" in value:
-        import capo_sagemaker.types.model_monitor_config_summary_list
-
-        out["ModelMonitorConfigSummaries"] = (
-            capo_sagemaker.types.model_monitor_config_summary_list.serialize_aws_json_1_1(
-                value["model_monitor_config_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListModelMonitorConfigsResponse:
     out: ListModelMonitorConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelMonitorConfigSummaries") is not None:

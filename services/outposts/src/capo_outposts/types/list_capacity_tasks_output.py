@@ -18,19 +18,6 @@ class ListCapacityTasksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCapacityTasksOutput) -> dict:
-    out: dict = {}
-    if "capacity_tasks" in value:
-        import capo_outposts.types.capacity_task_list
-
-        out["CapacityTasks"] = capo_outposts.types.capacity_task_list.serialize_json(
-            value["capacity_tasks"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCapacityTasksOutput:
     out: ListCapacityTasksOutput = {}  # type: ignore[typeddict-item]
     if data.get("CapacityTasks") is not None:

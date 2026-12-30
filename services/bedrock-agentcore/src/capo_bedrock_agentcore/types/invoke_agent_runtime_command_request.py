@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agentcore.types.invoke_agent_runtime_command_request_body
     import capo_bedrock_agentcore.types.mime_type
@@ -49,27 +47,4 @@ def serialize_json(value: InvokeAgentRuntimeCommandRequest) -> dict:
             value["body"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> InvokeAgentRuntimeCommandRequest:
-    out: InvokeAgentRuntimeCommandRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentRuntimeArn") is not None:
-        out["agent_runtime_arn"] = data["agentRuntimeArn"]
-    else:
-        out["agent_runtime_arn"] = ""
-    if data.get("qualifier") is not None:
-        out["qualifier"] = data["qualifier"]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    if data.get("body") is not None:
-        import capo_bedrock_agentcore.types.invoke_agent_runtime_command_request_body
-
-        out["body"] = (
-            capo_bedrock_agentcore.types.invoke_agent_runtime_command_request_body.deserialize_json(
-                data["body"]
-            )
-        )
-    else:
-        raise DeserializationError("InvokeAgentRuntimeCommandRequest.body required")
     return out

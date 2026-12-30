@@ -28,16 +28,3 @@ def serialize_json(value: Filter) -> dict:
             value["value_list"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("ValueList") is not None:
-        import capo_marketplace_catalog.types.value_list
-
-        out["value_list"] = capo_marketplace_catalog.types.value_list.deserialize_json(
-            data["ValueList"]
-        )
-    return out

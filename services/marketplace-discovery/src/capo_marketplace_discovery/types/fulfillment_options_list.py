@@ -11,17 +11,6 @@ FulfillmentOptionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FulfillmentOptionsList) -> list:
-    import capo_marketplace_discovery.types.fulfillment_option
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_discovery.types.fulfillment_option.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> FulfillmentOptionsList:
     import capo_marketplace_discovery.types.fulfillment_option
 

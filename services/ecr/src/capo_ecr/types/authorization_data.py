@@ -20,21 +20,6 @@ class AuthorizationData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthorizationData) -> dict:
-    out: dict = {}
-    if "authorization_token" in value:
-        out["authorizationToken"] = value["authorization_token"]
-    if "expires_at" in value:
-        import capo_ecr.types.expiration_timestamp
-
-        out["expiresAt"] = capo_ecr.types.expiration_timestamp.serialize_aws_json_1_1(
-            value["expires_at"]
-        )
-    if "proxy_endpoint" in value:
-        out["proxyEndpoint"] = value["proxy_endpoint"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AuthorizationData:
     out: AuthorizationData = {}  # type: ignore[typeddict-item]
     if data.get("authorizationToken") is not None:

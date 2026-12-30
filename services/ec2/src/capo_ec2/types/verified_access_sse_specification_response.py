@@ -19,23 +19,6 @@ class VerifiedAccessSseSpecificationResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VerifiedAccessSseSpecificationResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "customer_managed_key_enabled" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CustomerManagedKeyEnabled",
-                "true" if value["customer_managed_key_enabled"] else "false",
-            )
-        )
-    if "kms_key_arn" in value:
-        pairs.append((f"{key_prefix}KmsKeyArn", str(value["kms_key_arn"])))
-
-
 def deserialize_ec2_query(el: Element) -> VerifiedAccessSseSpecificationResponse:
     out: VerifiedAccessSseSpecificationResponse = {}  # type: ignore[typeddict-item]
     child_customer_managed_key_enabled = el.find("customerManagedKeyEnabled")

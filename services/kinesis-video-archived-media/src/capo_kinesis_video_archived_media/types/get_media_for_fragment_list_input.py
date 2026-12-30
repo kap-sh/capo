@@ -38,22 +38,3 @@ def serialize_json(value: GetMediaForFragmentListInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> GetMediaForFragmentListInput:
-    out: GetMediaForFragmentListInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("Fragments") is not None:
-        import capo_kinesis_video_archived_media.types.fragment_number_list
-
-        out["fragments"] = (
-            capo_kinesis_video_archived_media.types.fragment_number_list.deserialize_json(
-                data["Fragments"]
-            )
-        )
-    else:
-        out["fragments"] = []
-    return out

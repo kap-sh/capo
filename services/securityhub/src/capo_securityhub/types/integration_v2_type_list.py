@@ -11,15 +11,6 @@ IntegrationV2TypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationV2TypeList) -> list:
-    import capo_securityhub.types.integration_v2_type
-
-    out: list = []
-    for item in value:
-        out.append(capo_securityhub.types.integration_v2_type.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> IntegrationV2TypeList:
     import capo_securityhub.types.integration_v2_type
 

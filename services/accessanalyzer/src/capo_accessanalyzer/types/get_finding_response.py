@@ -14,17 +14,6 @@ class GetFindingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingResponse) -> dict:
-    out: dict = {}
-    if "finding" in value:
-        import capo_accessanalyzer.types.finding
-
-        out["finding"] = capo_accessanalyzer.types.finding.serialize_json(
-            value["finding"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFindingResponse:
     out: GetFindingResponse = {}  # type: ignore[typeddict-item]
     if data.get("finding") is not None:

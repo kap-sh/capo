@@ -9,15 +9,6 @@ Artifacts: TypeAlias = list["capo_device_farm.types.artifact.Artifact"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Artifacts) -> list:
-    import capo_device_farm.types.artifact
-
-    out: list = []
-    for item in value:
-        out.append(capo_device_farm.types.artifact.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> Artifacts:
     import capo_device_farm.types.artifact
 

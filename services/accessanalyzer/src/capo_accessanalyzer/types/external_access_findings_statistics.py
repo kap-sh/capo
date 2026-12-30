@@ -22,25 +22,6 @@ class ExternalAccessFindingsStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalAccessFindingsStatistics) -> dict:
-    out: dict = {}
-    if "resource_type_statistics" in value:
-        import capo_accessanalyzer.types.resource_type_statistics_map
-
-        out["resourceTypeStatistics"] = (
-            capo_accessanalyzer.types.resource_type_statistics_map.serialize_json(
-                value["resource_type_statistics"]
-            )
-        )
-    if "total_active_findings" in value:
-        out["totalActiveFindings"] = value["total_active_findings"]
-    if "total_archived_findings" in value:
-        out["totalArchivedFindings"] = value["total_archived_findings"]
-    if "total_resolved_findings" in value:
-        out["totalResolvedFindings"] = value["total_resolved_findings"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExternalAccessFindingsStatistics:
     out: ExternalAccessFindingsStatistics = {}  # type: ignore[typeddict-item]
     if data.get("resourceTypeStatistics") is not None:

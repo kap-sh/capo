@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.workspaces#DescribeWorkspacesPoolsFilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DescribeWorkspacesPoolsFilterName: TypeAlias = Literal["PoolName",]
 
@@ -10,14 +10,6 @@ def serialize_aws_json_1_1(value: DescribeWorkspacesPoolsFilterName) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DescribeWorkspacesPoolsFilterName:
-    return cast(DescribeWorkspacesPoolsFilterName, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeWorkspacesPoolsFilterName) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> DescribeWorkspacesPoolsFilterName:
-    return cast(DescribeWorkspacesPoolsFilterName, data)

@@ -22,17 +22,6 @@ class ThemeAlias(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThemeAlias) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "alias_name" in value:
-        out["AliasName"] = value["alias_name"]
-    if "theme_version_number" in value:
-        out["ThemeVersionNumber"] = value["theme_version_number"]
-    return out
-
-
 def deserialize_json(data: dict) -> ThemeAlias:
     out: ThemeAlias = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

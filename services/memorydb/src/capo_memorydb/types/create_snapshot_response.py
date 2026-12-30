@@ -14,17 +14,6 @@ class CreateSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSnapshotResponse) -> dict:
-    out: dict = {}
-    if "snapshot" in value:
-        import capo_memorydb.types.snapshot
-
-        out["Snapshot"] = capo_memorydb.types.snapshot.serialize_aws_json_1_1(
-            value["snapshot"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotResponse:
     out: CreateSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("Snapshot") is not None:
@@ -37,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateSnapshotResponse) -> dict:
-    out: dict = {}
-    if "snapshot" in value:
-        import capo_memorydb.types.snapshot
-
-        out["Snapshot"] = capo_memorydb.types.snapshot.serialize_cbor(value["snapshot"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateSnapshotResponse:
     out: CreateSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("Snapshot") is not None:

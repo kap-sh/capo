@@ -105,65 +105,6 @@ def serialize_aws_json_1_1(value: UpdateProjectRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateProjectRequest:
-    out: UpdateProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProjectArn") is not None:
-        out["project_arn"] = data["ProjectArn"]
-    else:
-        out["project_arn"] = ""
-    if data.get("ProjectDescription") is not None:
-        out["project_description"] = data["ProjectDescription"]
-    if data.get("ExtractionConfiguration") is not None:
-        import capo_textract.types.extraction_configuration
-
-        out["extraction_configuration"] = (
-            capo_textract.types.extraction_configuration.deserialize_aws_json_1_1(
-                data["ExtractionConfiguration"]
-            )
-        )
-    if data.get("GenerativeConfiguration") is not None:
-        import capo_textract.types.generative_configuration
-
-        out["generative_configuration"] = (
-            capo_textract.types.generative_configuration.deserialize_aws_json_1_1(
-                data["GenerativeConfiguration"]
-            )
-        )
-    if data.get("CustomConfiguration") is not None:
-        import capo_textract.types.custom_configuration
-
-        out["custom_configuration"] = (
-            capo_textract.types.custom_configuration.deserialize_aws_json_1_1(
-                data["CustomConfiguration"]
-            )
-        )
-    if data.get("SplitterConfiguration") is not None:
-        import capo_textract.types.splitter_configuration
-
-        out["splitter_configuration"] = (
-            capo_textract.types.splitter_configuration.deserialize_aws_json_1_1(
-                data["SplitterConfiguration"]
-            )
-        )
-    if data.get("SensitiveDataConfiguration") is not None:
-        import capo_textract.types.sensitive_data_configuration
-
-        out["sensitive_data_configuration"] = (
-            capo_textract.types.sensitive_data_configuration.deserialize_aws_json_1_1(
-                data["SensitiveDataConfiguration"]
-            )
-        )
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_textract.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_textract.types.encryption_configuration.deserialize_aws_json_1_1(
-                data["EncryptionConfiguration"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateProjectRequest) -> dict:
     out: dict = {}
@@ -216,65 +157,6 @@ def serialize_cbor(value: UpdateProjectRequest) -> dict:
         out["EncryptionConfiguration"] = (
             capo_textract.types.encryption_configuration.serialize_cbor(
                 value["encryption_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateProjectRequest:
-    out: UpdateProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProjectArn") is not None:
-        out["project_arn"] = data["ProjectArn"]
-    else:
-        out["project_arn"] = ""
-    if data.get("ProjectDescription") is not None:
-        out["project_description"] = data["ProjectDescription"]
-    if data.get("ExtractionConfiguration") is not None:
-        import capo_textract.types.extraction_configuration
-
-        out["extraction_configuration"] = (
-            capo_textract.types.extraction_configuration.deserialize_cbor(
-                data["ExtractionConfiguration"]
-            )
-        )
-    if data.get("GenerativeConfiguration") is not None:
-        import capo_textract.types.generative_configuration
-
-        out["generative_configuration"] = (
-            capo_textract.types.generative_configuration.deserialize_cbor(
-                data["GenerativeConfiguration"]
-            )
-        )
-    if data.get("CustomConfiguration") is not None:
-        import capo_textract.types.custom_configuration
-
-        out["custom_configuration"] = (
-            capo_textract.types.custom_configuration.deserialize_cbor(
-                data["CustomConfiguration"]
-            )
-        )
-    if data.get("SplitterConfiguration") is not None:
-        import capo_textract.types.splitter_configuration
-
-        out["splitter_configuration"] = (
-            capo_textract.types.splitter_configuration.deserialize_cbor(
-                data["SplitterConfiguration"]
-            )
-        )
-    if data.get("SensitiveDataConfiguration") is not None:
-        import capo_textract.types.sensitive_data_configuration
-
-        out["sensitive_data_configuration"] = (
-            capo_textract.types.sensitive_data_configuration.deserialize_cbor(
-                data["SensitiveDataConfiguration"]
-            )
-        )
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_textract.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_textract.types.encryption_configuration.deserialize_cbor(
-                data["EncryptionConfiguration"]
             )
         )
     return out

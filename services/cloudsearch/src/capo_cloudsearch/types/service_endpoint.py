@@ -15,14 +15,6 @@ class ServiceEndpoint(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ServiceEndpoint, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "endpoint" in value:
-        pairs.append((f"{key_prefix}Endpoint", str(value["endpoint"])))
-
-
 def deserialize_query(el: Element) -> ServiceEndpoint:
     out: ServiceEndpoint = {}  # type: ignore[typeddict-item]
     child_endpoint = el.find("Endpoint")

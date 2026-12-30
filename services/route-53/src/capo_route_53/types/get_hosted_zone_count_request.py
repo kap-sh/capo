@@ -12,8 +12,3 @@ class GetHostedZoneCountRequest(TypedDict, closed=True):
 # --- restXml ser/de ---
 def serialize_xml(value: GetHostedZoneCountRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> GetHostedZoneCountRequest:
-    out: GetHostedZoneCountRequest = {}  # type: ignore[typeddict-item]
-    return out

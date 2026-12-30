@@ -78,51 +78,6 @@ def serialize_aws_json_1_1(value: AdminSetUserMFAPreferenceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdminSetUserMFAPreferenceRequest:
-    out: AdminSetUserMFAPreferenceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SMSMfaSettings") is not None:
-        import capo_cognito_identity_provider.types.sms_mfa_settings_type
-
-        out["sms_mfa_settings"] = (
-            capo_cognito_identity_provider.types.sms_mfa_settings_type.deserialize_aws_json_1_1(
-                data["SMSMfaSettings"]
-            )
-        )
-    if data.get("SoftwareTokenMfaSettings") is not None:
-        import capo_cognito_identity_provider.types.software_token_mfa_settings_type
-
-        out["software_token_mfa_settings"] = (
-            capo_cognito_identity_provider.types.software_token_mfa_settings_type.deserialize_aws_json_1_1(
-                data["SoftwareTokenMfaSettings"]
-            )
-        )
-    if data.get("EmailMfaSettings") is not None:
-        import capo_cognito_identity_provider.types.email_mfa_settings_type
-
-        out["email_mfa_settings"] = (
-            capo_cognito_identity_provider.types.email_mfa_settings_type.deserialize_aws_json_1_1(
-                data["EmailMfaSettings"]
-            )
-        )
-    if data.get("WebAuthnMfaSettings") is not None:
-        import capo_cognito_identity_provider.types.web_authn_mfa_settings_type
-
-        out["web_authn_mfa_settings"] = (
-            capo_cognito_identity_provider.types.web_authn_mfa_settings_type.deserialize_aws_json_1_1(
-                data["WebAuthnMfaSettings"]
-            )
-        )
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    return out
-
-
 def redact_sensitive(value: AdminSetUserMFAPreferenceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:

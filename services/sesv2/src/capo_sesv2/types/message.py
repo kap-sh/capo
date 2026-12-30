@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sesv2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sesv2.types.attachment_list
     import capo_sesv2.types.body
@@ -44,34 +42,5 @@ def serialize_json(value: Message) -> dict:
 
         out["Attachments"] = capo_sesv2.types.attachment_list.serialize_json(
             value["attachments"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> Message:
-    out: Message = {}  # type: ignore[typeddict-item]
-    if data.get("Subject") is not None:
-        import capo_sesv2.types.content
-
-        out["subject"] = capo_sesv2.types.content.deserialize_json(data["Subject"])
-    else:
-        raise DeserializationError("Message.subject required")
-    if data.get("Body") is not None:
-        import capo_sesv2.types.body
-
-        out["body"] = capo_sesv2.types.body.deserialize_json(data["Body"])
-    else:
-        raise DeserializationError("Message.body required")
-    if data.get("Headers") is not None:
-        import capo_sesv2.types.message_header_list
-
-        out["headers"] = capo_sesv2.types.message_header_list.deserialize_json(
-            data["Headers"]
-        )
-    if data.get("Attachments") is not None:
-        import capo_sesv2.types.attachment_list
-
-        out["attachments"] = capo_sesv2.types.attachment_list.deserialize_json(
-            data["Attachments"]
         )
     return out

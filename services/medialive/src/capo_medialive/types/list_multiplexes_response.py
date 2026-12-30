@@ -19,21 +19,6 @@ class ListMultiplexesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMultiplexesResponse) -> dict:
-    out: dict = {}
-    if "multiplexes" in value:
-        import capo_medialive.types.__list_of_multiplex_summary
-
-        out["multiplexes"] = (
-            capo_medialive.types.__list_of_multiplex_summary.serialize_json(
-                value["multiplexes"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListMultiplexesResponse:
     out: ListMultiplexesResponse = {}  # type: ignore[typeddict-item]
     if data.get("multiplexes") is not None:

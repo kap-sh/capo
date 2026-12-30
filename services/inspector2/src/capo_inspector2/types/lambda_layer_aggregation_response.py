@@ -24,21 +24,6 @@ class LambdaLayerAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaLayerAggregationResponse) -> dict:
-    out: dict = {}
-    out["functionName"] = value["function_name"]
-    out["resourceId"] = value["resource_id"]
-    out["layerArn"] = value["layer_arn"]
-    out["accountId"] = value["account_id"]
-    if "severity_counts" in value:
-        import capo_inspector2.types.severity_counts
-
-        out["severityCounts"] = capo_inspector2.types.severity_counts.serialize_json(
-            value["severity_counts"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LambdaLayerAggregationResponse:
     out: LambdaLayerAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("functionName") is not None:

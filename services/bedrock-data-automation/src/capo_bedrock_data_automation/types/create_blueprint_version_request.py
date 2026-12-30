@@ -23,14 +23,3 @@ def serialize_json(value: CreateBlueprintVersionRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateBlueprintVersionRequest:
-    out: CreateBlueprintVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("blueprintArn") is not None:
-        out["blueprint_arn"] = data["blueprintArn"]
-    else:
-        out["blueprint_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

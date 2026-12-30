@@ -21,21 +21,6 @@ class ListScheduledActionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListScheduledActionsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "scheduled_actions" in value:
-        import capo_redshift_serverless.types.scheduled_actions_list
-
-        out["scheduledActions"] = (
-            capo_redshift_serverless.types.scheduled_actions_list.serialize_aws_json_1_1(
-                value["scheduled_actions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListScheduledActionsResponse:
     out: ListScheduledActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

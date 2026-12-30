@@ -16,19 +16,6 @@ class PutPackageOriginConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutPackageOriginConfigurationResult) -> dict:
-    out: dict = {}
-    if "origin_configuration" in value:
-        import capo_codeartifact.types.package_origin_configuration
-
-        out["originConfiguration"] = (
-            capo_codeartifact.types.package_origin_configuration.serialize_json(
-                value["origin_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PutPackageOriginConfigurationResult:
     out: PutPackageOriginConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("originConfiguration") is not None:

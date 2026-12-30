@@ -40,41 +40,6 @@ class GetFindingRecommendationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingRecommendationResponse) -> dict:
-    out: dict = {}
-    import capo_accessanalyzer.types.timestamp
-
-    out["startedAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["started_at"]
-    )
-    if "completed_at" in value:
-        import capo_accessanalyzer.types.timestamp
-
-        out["completedAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-            value["completed_at"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "error" in value:
-        import capo_accessanalyzer.types.recommendation_error
-
-        out["error"] = capo_accessanalyzer.types.recommendation_error.serialize_json(
-            value["error"]
-        )
-    out["resourceArn"] = value["resource_arn"]
-    if "recommended_steps" in value:
-        import capo_accessanalyzer.types.recommended_step_list
-
-        out["recommendedSteps"] = (
-            capo_accessanalyzer.types.recommended_step_list.serialize_json(
-                value["recommended_steps"]
-            )
-        )
-    out["recommendationType"] = value["recommendation_type"]
-    out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetFindingRecommendationResponse:
     out: GetFindingRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("startedAt") is not None:

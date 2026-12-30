@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: DiskMapList) -> list:
     for item in value:
         out.append(capo_lightsail.types.disk_map.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> DiskMapList:
-    import capo_lightsail.types.disk_map
-
-    out: DiskMapList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_lightsail.types.disk_map.deserialize_aws_json_1_1(item))
-    return out

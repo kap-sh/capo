@@ -19,19 +19,6 @@ class SpecializationTypeDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpecializationTypeDetail) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.specialization_type
-
-    out["specializationType"] = (
-        capo_marketplace_discovery.types.specialization_type.serialize_json(
-            value["specialization_type"]
-        )
-    )
-    out["displayName"] = value["display_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> SpecializationTypeDetail:
     out: SpecializationTypeDetail = {}  # type: ignore[typeddict-item]
     if data.get("specializationType") is not None:

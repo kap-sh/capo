@@ -8,11 +8,6 @@ class DeleteSubscriberResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteSubscriberResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteSubscriberResponse:
     out: DeleteSubscriberResponse = {}  # type: ignore[typeddict-item]
     return out

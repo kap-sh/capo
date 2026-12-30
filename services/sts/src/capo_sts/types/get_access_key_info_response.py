@@ -16,14 +16,6 @@ class GetAccessKeyInfoResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetAccessKeyInfoResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "account" in value:
-        pairs.append((f"{key_prefix}Account", str(value["account"])))
-
-
 def deserialize_query(el: Element) -> GetAccessKeyInfoResponse:
     out: GetAccessKeyInfoResponse = {}  # type: ignore[typeddict-item]
     child_account = el.find("Account")

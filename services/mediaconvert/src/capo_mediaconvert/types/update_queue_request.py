@@ -55,32 +55,3 @@ def serialize_json(value: UpdateQueueRequest) -> dict:
             value["status"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateQueueRequest:
-    out: UpdateQueueRequest = {}  # type: ignore[typeddict-item]
-    if data.get("concurrentJobs") is not None:
-        out["concurrent_jobs"] = data["concurrentJobs"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("maximumConcurrentFeeds") is not None:
-        out["maximum_concurrent_feeds"] = data["maximumConcurrentFeeds"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("reservationPlanSettings") is not None:
-        import capo_mediaconvert.types.reservation_plan_settings
-
-        out["reservation_plan_settings"] = (
-            capo_mediaconvert.types.reservation_plan_settings.deserialize_json(
-                data["reservationPlanSettings"]
-            )
-        )
-    if data.get("status") is not None:
-        import capo_mediaconvert.types.queue_status
-
-        out["status"] = capo_mediaconvert.types.queue_status.deserialize_json(
-            data["status"]
-        )
-    return out

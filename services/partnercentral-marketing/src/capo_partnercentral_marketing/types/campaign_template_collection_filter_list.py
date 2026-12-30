@@ -22,18 +22,3 @@ def serialize_cbor(value: CampaignTemplateCollectionFilterList) -> list:
             )
         )
     return out
-
-
-def deserialize_cbor(data: list) -> CampaignTemplateCollectionFilterList:
-    import capo_partnercentral_marketing.types.campaign_template_collection
-
-    out: CampaignTemplateCollectionFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_marketing.types.campaign_template_collection.deserialize_cbor(
-                item
-            )
-        )
-    return out

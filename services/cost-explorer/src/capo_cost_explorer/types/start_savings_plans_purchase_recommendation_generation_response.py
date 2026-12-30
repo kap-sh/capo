@@ -25,19 +25,6 @@ class StartSavingsPlansPurchaseRecommendationGenerationResponse(TypedDict, close
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: StartSavingsPlansPurchaseRecommendationGenerationResponse,
-) -> dict:
-    out: dict = {}
-    if "recommendation_id" in value:
-        out["RecommendationId"] = value["recommendation_id"]
-    if "generation_started_time" in value:
-        out["GenerationStartedTime"] = value["generation_started_time"]
-    if "estimated_completion_time" in value:
-        out["EstimatedCompletionTime"] = value["estimated_completion_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> StartSavingsPlansPurchaseRecommendationGenerationResponse:

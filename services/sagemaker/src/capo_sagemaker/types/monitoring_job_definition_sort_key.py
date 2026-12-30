@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sagemaker#MonitoringJobDefinitionSortKey``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 MonitoringJobDefinitionSortKey: TypeAlias = Literal[
     "Name",
@@ -11,7 +11,3 @@ MonitoringJobDefinitionSortKey: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: MonitoringJobDefinitionSortKey) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> MonitoringJobDefinitionSortKey:
-    return cast(MonitoringJobDefinitionSortKey, data)

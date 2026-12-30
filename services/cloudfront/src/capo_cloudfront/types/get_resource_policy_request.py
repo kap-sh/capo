@@ -19,13 +19,3 @@ class GetResourcePolicyRequest(TypedDict, closed=True):
 def serialize_xml(value: GetResourcePolicyRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "ResourceArn").text = str(value["resource_arn"])
-
-
-def deserialize_xml(el: Element) -> GetResourcePolicyRequest:
-    out: GetResourcePolicyRequest = {}  # type: ignore[typeddict-item]
-    child_resource_arn = el.find("ResourceArn")
-    if child_resource_arn is not None:
-        out["resource_arn"] = str(child_resource_arn.text or "")
-    else:
-        out["resource_arn"] = ""
-    return out

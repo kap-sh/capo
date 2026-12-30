@@ -19,20 +19,6 @@ class DescribeIntegrationsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeIntegrationsResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "integrations" in value:
-        import capo_rds.types.integration_list
-
-        capo_rds.types.integration_list.serialize_query(
-            value["integrations"], pairs, f"{key_prefix}Integrations"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeIntegrationsResponse:
     out: DescribeIntegrationsResponse = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

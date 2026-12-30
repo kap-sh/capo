@@ -62,59 +62,6 @@ class ReplicationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationConfig) -> dict:
-    out: dict = {}
-    if "replication_config_identifier" in value:
-        out["ReplicationConfigIdentifier"] = value["replication_config_identifier"]
-    if "replication_config_arn" in value:
-        out["ReplicationConfigArn"] = value["replication_config_arn"]
-    if "source_endpoint_arn" in value:
-        out["SourceEndpointArn"] = value["source_endpoint_arn"]
-    if "target_endpoint_arn" in value:
-        out["TargetEndpointArn"] = value["target_endpoint_arn"]
-    if "replication_type" in value:
-        import capo_database_migration_service.types.migration_type_value
-
-        out["ReplicationType"] = (
-            capo_database_migration_service.types.migration_type_value.serialize_aws_json_1_1(
-                value["replication_type"]
-            )
-        )
-    if "compute_config" in value:
-        import capo_database_migration_service.types.compute_config
-
-        out["ComputeConfig"] = (
-            capo_database_migration_service.types.compute_config.serialize_aws_json_1_1(
-                value["compute_config"]
-            )
-        )
-    if "replication_settings" in value:
-        out["ReplicationSettings"] = value["replication_settings"]
-    if "supplemental_settings" in value:
-        out["SupplementalSettings"] = value["supplemental_settings"]
-    if "table_mappings" in value:
-        out["TableMappings"] = value["table_mappings"]
-    if "replication_config_create_time" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["ReplicationConfigCreateTime"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["replication_config_create_time"]
-            )
-        )
-    if "replication_config_update_time" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["ReplicationConfigUpdateTime"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["replication_config_update_time"]
-            )
-        )
-    if "is_read_only" in value:
-        out["IsReadOnly"] = value["is_read_only"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicationConfig:
     out: ReplicationConfig = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationConfigIdentifier") is not None:

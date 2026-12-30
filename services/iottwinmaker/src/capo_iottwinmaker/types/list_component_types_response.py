@@ -25,23 +25,6 @@ class ListComponentTypesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListComponentTypesResponse) -> dict:
-    out: dict = {}
-    out["workspaceId"] = value["workspace_id"]
-    import capo_iottwinmaker.types.component_type_summaries
-
-    out["componentTypeSummaries"] = (
-        capo_iottwinmaker.types.component_type_summaries.serialize_json(
-            value["component_type_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "max_results" in value:
-        out["maxResults"] = value["max_results"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListComponentTypesResponse:
     out: ListComponentTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspaceId") is not None:

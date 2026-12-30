@@ -9,15 +9,6 @@ StepDependencies: TypeAlias = list["capo_deadline.types.step_dependency.StepDepe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepDependencies) -> list:
-    import capo_deadline.types.step_dependency
-
-    out: list = []
-    for item in value:
-        out.append(capo_deadline.types.step_dependency.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> StepDependencies:
     import capo_deadline.types.step_dependency
 

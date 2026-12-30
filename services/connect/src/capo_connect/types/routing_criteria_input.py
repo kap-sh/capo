@@ -25,14 +25,3 @@ def serialize_json(value: RoutingCriteriaInput) -> dict:
             value["steps"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RoutingCriteriaInput:
-    out: RoutingCriteriaInput = {}  # type: ignore[typeddict-item]
-    if data.get("Steps") is not None:
-        import capo_connect.types.routing_criteria_input_steps
-
-        out["steps"] = capo_connect.types.routing_criteria_input_steps.deserialize_json(
-            data["Steps"]
-        )
-    return out

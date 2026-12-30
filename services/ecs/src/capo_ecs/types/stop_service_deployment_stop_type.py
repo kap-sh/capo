@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ecs#StopServiceDeploymentStopType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 StopServiceDeploymentStopType: TypeAlias = Literal[
     "ABORT",
@@ -11,7 +11,3 @@ StopServiceDeploymentStopType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: StopServiceDeploymentStopType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> StopServiceDeploymentStopType:
-    return cast(StopServiceDeploymentStopType, data)

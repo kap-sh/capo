@@ -57,34 +57,3 @@ def serialize_json(value: PutDiscoveryConfigurationRequest) -> dict:
 
         out["tags"] = capo_apiportal.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> PutDiscoveryConfigurationRequest:
-    out: PutDiscoveryConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("discoverySources") is not None:
-        import capo_apiportal.types.non_empty_discovery_source_list
-
-        out["discovery_sources"] = (
-            capo_apiportal.types.non_empty_discovery_source_list.deserialize_json(
-                data["discoverySources"]
-            )
-        )
-    if data.get("excludedResources") is not None:
-        import capo_apiportal.types.resource_arn_list
-
-        out["excluded_resources"] = (
-            capo_apiportal.types.resource_arn_list.deserialize_json(
-                data["excludedResources"]
-            )
-        )
-    if data.get("features") is not None:
-        import capo_apiportal.types.discovery_feature_list
-
-        out["features"] = capo_apiportal.types.discovery_feature_list.deserialize_json(
-            data["features"]
-        )
-    if data.get("tags") is not None:
-        import capo_apiportal.types.tags
-
-        out["tags"] = capo_apiportal.types.tags.deserialize_json(data["tags"])
-    return out

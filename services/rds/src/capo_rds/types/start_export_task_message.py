@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.string
     import capo_rds.types.string_list
@@ -53,33 +51,3 @@ def serialize_query(
         capo_rds.types.string_list.serialize_query(
             value["export_only"], pairs, f"{key_prefix}ExportOnly"
         )
-
-
-def deserialize_query(el: Element) -> StartExportTaskMessage:
-    out: StartExportTaskMessage = {}  # type: ignore[typeddict-item]
-    child_export_task_identifier = el.find("ExportTaskIdentifier")
-    if child_export_task_identifier is not None:
-        out["export_task_identifier"] = str(child_export_task_identifier.text or "")
-    child_source_arn = el.find("SourceArn")
-    if child_source_arn is not None:
-        out["source_arn"] = str(child_source_arn.text or "")
-    child_s3_bucket_name = el.find("S3BucketName")
-    if child_s3_bucket_name is not None:
-        out["s3_bucket_name"] = str(child_s3_bucket_name.text or "")
-    child_iam_role_arn = el.find("IamRoleArn")
-    if child_iam_role_arn is not None:
-        out["iam_role_arn"] = str(child_iam_role_arn.text or "")
-    child_kms_key_id = el.find("KmsKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_s3_prefix = el.find("S3Prefix")
-    if child_s3_prefix is not None:
-        out["s3_prefix"] = str(child_s3_prefix.text or "")
-    child_export_only = el.find("ExportOnly")
-    if child_export_only is not None:
-        import capo_rds.types.string_list
-
-        out["export_only"] = capo_rds.types.string_list.deserialize_query(
-            child_export_only
-        )
-    return out

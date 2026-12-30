@@ -30,27 +30,6 @@ def serialize_json(value: CreateMeetingDialOutRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateMeetingDialOutRequest:
-    out: CreateMeetingDialOutRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MeetingId") is not None:
-        out["meeting_id"] = data["MeetingId"]
-    else:
-        out["meeting_id"] = ""
-    if data.get("FromPhoneNumber") is not None:
-        out["from_phone_number"] = data["FromPhoneNumber"]
-    else:
-        out["from_phone_number"] = ""
-    if data.get("ToPhoneNumber") is not None:
-        out["to_phone_number"] = data["ToPhoneNumber"]
-    else:
-        out["to_phone_number"] = ""
-    if data.get("JoinToken") is not None:
-        out["join_token"] = data["JoinToken"]
-    else:
-        out["join_token"] = ""
-    return out
-
-
 def redact_sensitive(value: CreateMeetingDialOutRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "from_phone_number" in value:

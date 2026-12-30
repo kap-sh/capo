@@ -37,42 +37,6 @@ class RegisterComputeNodeGroupInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegisterComputeNodeGroupInstanceResponse) -> dict:
-    out: dict = {}
-    out["nodeID"] = value["node_id"]
-    out["sharedSecret"] = value["shared_secret"]
-    import capo_pcs.types.endpoints
-
-    out["endpoints"] = capo_pcs.types.endpoints.serialize_aws_json_1_0(
-        value["endpoints"]
-    )
-    if "cluster_name" in value:
-        out["clusterName"] = value["cluster_name"]
-    if "compute_node_group_id" in value:
-        out["computeNodeGroupId"] = value["compute_node_group_id"]
-    if "compute_node_group_name" in value:
-        out["computeNodeGroupName"] = value["compute_node_group_name"]
-    if "node_lifecycle_actions" in value:
-        import capo_pcs.types.node_lifecycle_actions
-
-        out["nodeLifecycleActions"] = (
-            capo_pcs.types.node_lifecycle_actions.serialize_aws_json_1_0(
-                value["node_lifecycle_actions"]
-            )
-        )
-    if "scheduler_version" in value:
-        out["schedulerVersion"] = value["scheduler_version"]
-    if "instance_health_checks" in value:
-        import capo_pcs.types.instance_health_checks
-
-        out["instanceHealthChecks"] = (
-            capo_pcs.types.instance_health_checks.serialize_aws_json_1_0(
-                value["instance_health_checks"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RegisterComputeNodeGroupInstanceResponse:
     out: RegisterComputeNodeGroupInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("nodeID") is not None:

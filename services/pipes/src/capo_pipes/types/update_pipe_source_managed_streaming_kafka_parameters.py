@@ -39,20 +39,3 @@ def serialize_json(value: UpdatePipeSourceManagedStreamingKafkaParameters) -> di
             "maximum_batching_window_in_seconds"
         ]
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePipeSourceManagedStreamingKafkaParameters:
-    out: UpdatePipeSourceManagedStreamingKafkaParameters = {}  # type: ignore[typeddict-item]
-    if data.get("BatchSize") is not None:
-        out["batch_size"] = data["BatchSize"]
-    if data.get("Credentials") is not None:
-        import capo_pipes.types.msk_access_credentials
-
-        out["credentials"] = capo_pipes.types.msk_access_credentials.deserialize_json(
-            data["Credentials"]
-        )
-    if data.get("MaximumBatchingWindowInSeconds") is not None:
-        out["maximum_batching_window_in_seconds"] = data[
-            "MaximumBatchingWindowInSeconds"
-        ]
-    return out

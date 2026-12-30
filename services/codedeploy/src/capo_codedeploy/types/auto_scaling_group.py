@@ -25,17 +25,6 @@ class AutoScalingGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoScalingGroup) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "hook" in value:
-        out["hook"] = value["hook"]
-    if "termination_hook" in value:
-        out["terminationHook"] = value["termination_hook"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AutoScalingGroup:
     out: AutoScalingGroup = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
@@ -48,17 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> AutoScalingGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AutoScalingGroup) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "hook" in value:
-        out["hook"] = value["hook"]
-    if "termination_hook" in value:
-        out["terminationHook"] = value["termination_hook"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AutoScalingGroup:
     out: AutoScalingGroup = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -23,23 +23,6 @@ class IceServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IceServer) -> dict:
-    out: dict = {}
-    if "uris" in value:
-        import capo_kinesis_video_signaling.types.uris
-
-        out["Uris"] = capo_kinesis_video_signaling.types.uris.serialize_json(
-            value["uris"]
-        )
-    if "username" in value:
-        out["Username"] = value["username"]
-    if "password" in value:
-        out["Password"] = value["password"]
-    if "ttl" in value:
-        out["Ttl"] = value["ttl"]
-    return out
-
-
 def deserialize_json(data: dict) -> IceServer:
     out: IceServer = {}  # type: ignore[typeddict-item]
     if data.get("Uris") is not None:

@@ -42,51 +42,6 @@ class HlsManifest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsManifest) -> dict:
-    out: dict = {}
-    if "ad_markers" in value:
-        import capo_mediapackage.types.ad_markers
-
-        out["adMarkers"] = capo_mediapackage.types.ad_markers.serialize_json(
-            value["ad_markers"]
-        )
-    if "id" in value:
-        out["id"] = value["id"]
-    if "include_iframe_only_stream" in value:
-        out["includeIframeOnlyStream"] = value["include_iframe_only_stream"]
-    if "manifest_name" in value:
-        out["manifestName"] = value["manifest_name"]
-    if "playlist_type" in value:
-        import capo_mediapackage.types.playlist_type
-
-        out["playlistType"] = capo_mediapackage.types.playlist_type.serialize_json(
-            value["playlist_type"]
-        )
-    if "playlist_window_seconds" in value:
-        out["playlistWindowSeconds"] = value["playlist_window_seconds"]
-    if "program_date_time_interval_seconds" in value:
-        out["programDateTimeIntervalSeconds"] = value[
-            "program_date_time_interval_seconds"
-        ]
-    if "url" in value:
-        out["url"] = value["url"]
-    if "ad_triggers" in value:
-        import capo_mediapackage.types.ad_triggers
-
-        out["adTriggers"] = capo_mediapackage.types.ad_triggers.serialize_json(
-            value["ad_triggers"]
-        )
-    if "ads_on_delivery_restrictions" in value:
-        import capo_mediapackage.types.ads_on_delivery_restrictions
-
-        out["adsOnDeliveryRestrictions"] = (
-            capo_mediapackage.types.ads_on_delivery_restrictions.serialize_json(
-                value["ads_on_delivery_restrictions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> HlsManifest:
     out: HlsManifest = {}  # type: ignore[typeddict-item]
     if data.get("adMarkers") is not None:

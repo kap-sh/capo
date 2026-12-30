@@ -20,15 +20,6 @@ def serialize_json(value: SingularConnectorProfileCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SingularConnectorProfileCredentials:
-    out: SingularConnectorProfileCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("apiKey") is not None:
-        out["api_key"] = data["apiKey"]
-    else:
-        out["api_key"] = ""
-    return out
-
-
 def redact_sensitive(value: SingularConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key" in value:

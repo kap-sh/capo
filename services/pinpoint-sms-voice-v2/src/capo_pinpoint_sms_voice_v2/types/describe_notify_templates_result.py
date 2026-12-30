@@ -19,21 +19,6 @@ class DescribeNotifyTemplatesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeNotifyTemplatesResult) -> dict:
-    out: dict = {}
-    if "notify_templates" in value:
-        import capo_pinpoint_sms_voice_v2.types.notify_template_information_list
-
-        out["NotifyTemplates"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_template_information_list.serialize_aws_json_1_0(
-                value["notify_templates"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeNotifyTemplatesResult:
     out: DescribeNotifyTemplatesResult = {}  # type: ignore[typeddict-item]
     if data.get("NotifyTemplates") is not None:

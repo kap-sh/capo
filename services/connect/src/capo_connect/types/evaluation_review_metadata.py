@@ -27,38 +27,6 @@ class EvaluationReviewMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationReviewMetadata) -> dict:
-    out: dict = {}
-    if "review_id" in value:
-        out["ReviewId"] = value["review_id"]
-    if "requested_time" in value:
-        import capo_connect.types.timestamp
-
-        out["RequestedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["requested_time"]
-        )
-    if "requested_by" in value:
-        out["RequestedBy"] = value["requested_by"]
-    import datetime
-
-    import capo_connect.types.timestamp
-
-    out["CreatedTime"] = capo_connect.types.timestamp.serialize_json(
-        value.get(
-            "created_time", datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-        )
-    )
-    out["CreatedBy"] = value.get("created_by", "n/a")
-    import capo_connect.types.evaluation_review_request_comment_list
-
-    out["ReviewRequestComments"] = (
-        capo_connect.types.evaluation_review_request_comment_list.serialize_json(
-            value["review_request_comments"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationReviewMetadata:
     out: EvaluationReviewMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ReviewId") is not None:

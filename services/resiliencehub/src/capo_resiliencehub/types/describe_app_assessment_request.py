@@ -18,12 +18,3 @@ def serialize_json(value: DescribeAppAssessmentRequest) -> dict:
     out: dict = {}
     out["assessmentArn"] = value["assessment_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeAppAssessmentRequest:
-    out: DescribeAppAssessmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentArn") is not None:
-        out["assessment_arn"] = data["assessmentArn"]
-    else:
-        out["assessment_arn"] = ""
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.global_cluster_identifier
@@ -66,31 +64,3 @@ def serialize_query(
                 "true" if value["allow_major_version_upgrade"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> ModifyGlobalClusterMessage:
-    out: ModifyGlobalClusterMessage = {}  # type: ignore[typeddict-item]
-    child_global_cluster_identifier = el.find("GlobalClusterIdentifier")
-    if child_global_cluster_identifier is not None:
-        out["global_cluster_identifier"] = str(
-            child_global_cluster_identifier.text or ""
-        )
-    child_new_global_cluster_identifier = el.find("NewGlobalClusterIdentifier")
-    if child_new_global_cluster_identifier is not None:
-        out["new_global_cluster_identifier"] = str(
-            child_new_global_cluster_identifier.text or ""
-        )
-    child_deletion_protection = el.find("DeletionProtection")
-    if child_deletion_protection is not None:
-        out["deletion_protection"] = (
-            child_deletion_protection.text or ""
-        ).lower() == "true"
-    child_engine_version = el.find("EngineVersion")
-    if child_engine_version is not None:
-        out["engine_version"] = str(child_engine_version.text or "")
-    child_allow_major_version_upgrade = el.find("AllowMajorVersionUpgrade")
-    if child_allow_major_version_upgrade is not None:
-        out["allow_major_version_upgrade"] = (
-            child_allow_major_version_upgrade.text or ""
-        ).lower() == "true"
-    return out

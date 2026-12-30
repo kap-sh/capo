@@ -77,37 +77,6 @@ def serialize_json(value: CreatePortalRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreatePortalRequest:
-    out: CreatePortalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("tags") is not None:
-        import capo_workspaces_web.types.tag_list
-
-        out["tags"] = capo_workspaces_web.types.tag_list.deserialize_json(data["tags"])
-    if data.get("customerManagedKey") is not None:
-        out["customer_managed_key"] = data["customerManagedKey"]
-    if data.get("additionalEncryptionContext") is not None:
-        import capo_workspaces_web.types.encryption_context_map
-
-        out["additional_encryption_context"] = (
-            capo_workspaces_web.types.encryption_context_map.deserialize_json(
-                data["additionalEncryptionContext"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("authenticationType") is not None:
-        out["authentication_type"] = data["authenticationType"]
-    if data.get("instanceType") is not None:
-        out["instance_type"] = data["instanceType"]
-    if data.get("maxConcurrentSessions") is not None:
-        out["max_concurrent_sessions"] = data["maxConcurrentSessions"]
-    if data.get("portalCustomDomain") is not None:
-        out["portal_custom_domain"] = data["portalCustomDomain"]
-    return out
-
-
 def redact_sensitive(value: CreatePortalRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:

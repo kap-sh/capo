@@ -11,7 +11,3 @@ RemoveReplicaLocations: TypeAlias = list["capo_synthetics.types.location.Locatio
 # --- restJson1 ser/de ---
 def serialize_json(value: RemoveReplicaLocations) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> RemoveReplicaLocations:
-    return [item for item in data if item is not None]

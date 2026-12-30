@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DeleteAIWorkloadConfigRequest) -> dict:
     if "ai_workload_config_name" in value:
         out["AIWorkloadConfigName"] = value["ai_workload_config_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAIWorkloadConfigRequest:
-    out: DeleteAIWorkloadConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AIWorkloadConfigName") is not None:
-        out["ai_workload_config_name"] = data["AIWorkloadConfigName"]
-    return out

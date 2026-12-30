@@ -11,15 +11,6 @@ ServiceVersionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceVersionList) -> list:
-    import capo_snowball.types.service_version
-
-    out: list = []
-    for item in value:
-        out.append(capo_snowball.types.service_version.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ServiceVersionList:
     import capo_snowball.types.service_version
 
@@ -32,15 +23,6 @@ def deserialize_aws_json_1_1(data: list) -> ServiceVersionList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceVersionList) -> list:
-    import capo_snowball.types.service_version
-
-    out: list = []
-    for item in value:
-        out.append(capo_snowball.types.service_version.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ServiceVersionList:
     import capo_snowball.types.service_version
 

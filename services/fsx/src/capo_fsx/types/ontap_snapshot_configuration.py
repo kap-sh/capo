@@ -30,31 +30,6 @@ class OntapSnapshotConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OntapSnapshotConfiguration) -> dict:
-    out: dict = {}
-    if "size_in_megabytes" in value:
-        out["SizeInMegabytes"] = value["size_in_megabytes"]
-    if "snapmirror_label" in value:
-        out["SnapmirrorLabel"] = value["snapmirror_label"]
-    if "expiry_time" in value:
-        import capo_fsx.types.expiry_time
-
-        out["ExpiryTime"] = capo_fsx.types.expiry_time.serialize_aws_json_1_1(
-            value["expiry_time"]
-        )
-    if "snaplock_expiry_time" in value:
-        import capo_fsx.types.snaplock_expiry_time
-
-        out["SnaplockExpiryTime"] = (
-            capo_fsx.types.snaplock_expiry_time.serialize_aws_json_1_1(
-                value["snaplock_expiry_time"]
-            )
-        )
-    if "uuid" in value:
-        out["UUID"] = value["uuid"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OntapSnapshotConfiguration:
     out: OntapSnapshotConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SizeInMegabytes") is not None:

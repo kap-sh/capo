@@ -21,19 +21,6 @@ class AudioMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AudioMetadata) -> dict:
-    out: dict = {}
-    if "codec" in value:
-        out["Codec"] = value["codec"]
-    if "duration_millis" in value:
-        out["DurationMillis"] = value["duration_millis"]
-    if "sample_rate" in value:
-        out["SampleRate"] = value["sample_rate"]
-    if "number_of_channels" in value:
-        out["NumberOfChannels"] = value["number_of_channels"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AudioMetadata:
     out: AudioMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Codec") is not None:

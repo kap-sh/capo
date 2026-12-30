@@ -19,21 +19,6 @@ class ListProfileObjectTypeTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProfileObjectTypeTemplatesResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_customer_profiles.types.profile_object_type_template_list
-
-        out["Items"] = (
-            capo_customer_profiles.types.profile_object_type_template_list.serialize_json(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListProfileObjectTypeTemplatesResponse:
     out: ListProfileObjectTypeTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

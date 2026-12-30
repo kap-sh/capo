@@ -24,16 +24,6 @@ class GetManagedFirewallDomainListOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetManagedFirewallDomainListOutput) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["description"] = value["description"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["managedListType"] = value["managed_list_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetManagedFirewallDomainListOutput:
     out: GetManagedFirewallDomainListOutput = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:

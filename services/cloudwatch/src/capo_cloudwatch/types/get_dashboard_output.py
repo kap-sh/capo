@@ -22,17 +22,6 @@ class GetDashboardOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetDashboardOutput) -> dict:
-    out: dict = {}
-    if "dashboard_arn" in value:
-        out["DashboardArn"] = value["dashboard_arn"]
-    if "dashboard_body" in value:
-        out["DashboardBody"] = value["dashboard_body"]
-    if "dashboard_name" in value:
-        out["DashboardName"] = value["dashboard_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetDashboardOutput:
     out: GetDashboardOutput = {}  # type: ignore[typeddict-item]
     if data.get("DashboardArn") is not None:
@@ -45,18 +34,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetDashboardOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetDashboardOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "dashboard_arn" in value:
-        pairs.append((f"{key_prefix}DashboardArn", str(value["dashboard_arn"])))
-    if "dashboard_body" in value:
-        pairs.append((f"{key_prefix}DashboardBody", str(value["dashboard_body"])))
-    if "dashboard_name" in value:
-        pairs.append((f"{key_prefix}DashboardName", str(value["dashboard_name"])))
-
-
 def deserialize_query(el: Element) -> GetDashboardOutput:
     out: GetDashboardOutput = {}  # type: ignore[typeddict-item]
     child_dashboard_arn = el.find("DashboardArn")
@@ -72,17 +49,6 @@ def deserialize_query(el: Element) -> GetDashboardOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetDashboardOutput) -> dict:
-    out: dict = {}
-    if "dashboard_arn" in value:
-        out["DashboardArn"] = value["dashboard_arn"]
-    if "dashboard_body" in value:
-        out["DashboardBody"] = value["dashboard_body"]
-    if "dashboard_name" in value:
-        out["DashboardName"] = value["dashboard_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetDashboardOutput:
     out: GetDashboardOutput = {}  # type: ignore[typeddict-item]
     if data.get("DashboardArn") is not None:

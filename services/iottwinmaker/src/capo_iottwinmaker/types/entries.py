@@ -18,14 +18,3 @@ def serialize_json(value: Entries) -> list:
     for item in value:
         out.append(capo_iottwinmaker.types.property_value_entry.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> Entries:
-    import capo_iottwinmaker.types.property_value_entry
-
-    out: Entries = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_iottwinmaker.types.property_value_entry.deserialize_json(item))
-    return out

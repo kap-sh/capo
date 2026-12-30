@@ -35,22 +35,3 @@ def serialize_json(value: UpdateCrlRequest) -> dict:
     if "alias_name" in value:
         out["aliasName"] = value["alias_name"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCrlRequest:
-    out: UpdateCrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("crlId") is not None:
-        out["crl_id"] = data["crlId"]
-    else:
-        out["crl_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("crlData") is not None:
-        import capo_rolesanywhere.types._prelude.blob
-
-        out["crl_data"] = capo_rolesanywhere.types._prelude.blob.deserialize_json(
-            data["crlData"]
-        )
-    if data.get("aliasName") is not None:
-        out["alias_name"] = data["aliasName"]
-    return out

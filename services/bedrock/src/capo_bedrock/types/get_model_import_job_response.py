@@ -56,59 +56,6 @@ class GetModelImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetModelImportJobResponse) -> dict:
-    out: dict = {}
-    if "job_arn" in value:
-        out["jobArn"] = value["job_arn"]
-    if "job_name" in value:
-        out["jobName"] = value["job_name"]
-    if "imported_model_name" in value:
-        out["importedModelName"] = value["imported_model_name"]
-    if "imported_model_arn" in value:
-        out["importedModelArn"] = value["imported_model_arn"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "model_data_source" in value:
-        import capo_bedrock.types.model_data_source
-
-        out["modelDataSource"] = capo_bedrock.types.model_data_source.serialize_json(
-            value["model_data_source"]
-        )
-    if "status" in value:
-        import capo_bedrock.types.model_import_job_status
-
-        out["status"] = capo_bedrock.types.model_import_job_status.serialize_json(
-            value["status"]
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    if "creation_time" in value:
-        import capo_bedrock.types.timestamp
-
-        out["creationTime"] = capo_bedrock.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_bedrock.types.timestamp
-
-        out["lastModifiedTime"] = capo_bedrock.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "end_time" in value:
-        import capo_bedrock.types.timestamp
-
-        out["endTime"] = capo_bedrock.types.timestamp.serialize_json(value["end_time"])
-    if "vpc_config" in value:
-        import capo_bedrock.types.vpc_config
-
-        out["vpcConfig"] = capo_bedrock.types.vpc_config.serialize_json(
-            value["vpc_config"]
-        )
-    if "imported_model_kms_key_arn" in value:
-        out["importedModelKmsKeyArn"] = value["imported_model_kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetModelImportJobResponse:
     out: GetModelImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:

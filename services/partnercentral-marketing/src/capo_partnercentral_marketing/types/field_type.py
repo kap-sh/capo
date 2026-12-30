@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_partnercentral_marketing.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_partnercentral_marketing.types._unknown import UnknownUnionMember
 
@@ -47,47 +46,6 @@ FieldType: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FieldType) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"FieldType: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "Text" in value:
-        import capo_partnercentral_marketing.types.text_field_type
-
-        return {
-            "Text": capo_partnercentral_marketing.types.text_field_type.serialize_cbor(
-                value["Text"]
-            )
-        }
-    elif "RichText" in value:
-        import capo_partnercentral_marketing.types.rich_text_field_type
-
-        return {
-            "RichText": capo_partnercentral_marketing.types.rich_text_field_type.serialize_cbor(
-                value["RichText"]
-            )
-        }
-    elif "Image" in value:
-        import capo_partnercentral_marketing.types.image_field_type
-
-        return {
-            "Image": capo_partnercentral_marketing.types.image_field_type.serialize_cbor(
-                value["Image"]
-            )
-        }
-    elif "AssetLink" in value:
-        import capo_partnercentral_marketing.types.asset_link_field_type
-
-        return {
-            "AssetLink": capo_partnercentral_marketing.types.asset_link_field_type.serialize_cbor(
-                value["AssetLink"]
-            )
-        }
-    else:
-        raise SerializationError("FieldType: no variant present")
-
-
 def deserialize_cbor(data: dict) -> FieldType:
     if data.get("Text") is not None:
         import capo_partnercentral_marketing.types.text_field_type

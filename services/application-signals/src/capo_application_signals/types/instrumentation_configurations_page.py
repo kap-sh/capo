@@ -31,30 +31,6 @@ class InstrumentationConfigurationsPage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstrumentationConfigurationsPage) -> dict:
-    out: dict = {}
-    out["Service"] = value["service"]
-    out["Environment"] = value["environment"]
-    out["Changed"] = value["changed"]
-    if "latest_configurations" in value:
-        import capo_application_signals.types.instrumentation_configurations_without_service_env
-
-        out["LatestConfigurations"] = (
-            capo_application_signals.types.instrumentation_configurations_without_service_env.serialize_json(
-                value["latest_configurations"]
-            )
-        )
-    import capo_application_signals.types._prelude.timestamp
-
-    out["SyncedAt"] = capo_application_signals.types._prelude.timestamp.serialize_json(
-        value["synced_at"]
-    )
-    out["SyncInterval"] = value["sync_interval"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> InstrumentationConfigurationsPage:
     out: InstrumentationConfigurationsPage = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:

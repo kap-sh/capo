@@ -26,12 +26,3 @@ def serialize_json(input_to_serialize: FeatureScoreMap) -> dict:
             else value
         )
     return out
-
-
-def deserialize_json(data: dict) -> FeatureScoreMap:
-    out: FeatureScoreMap = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        out[key] = float(value)
-    return out

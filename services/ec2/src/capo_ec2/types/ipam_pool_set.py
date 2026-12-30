@@ -11,17 +11,6 @@ IpamPoolSet: TypeAlias = list["capo_ec2.types.ipam_pool.IpamPool"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamPoolSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.ipam_pool
-
-        capo_ec2.types.ipam_pool.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> IpamPoolSet:
     import capo_ec2.types.ipam_pool
 

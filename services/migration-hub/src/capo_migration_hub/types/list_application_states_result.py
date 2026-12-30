@@ -19,21 +19,6 @@ class ListApplicationStatesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListApplicationStatesResult) -> dict:
-    out: dict = {}
-    if "application_state_list" in value:
-        import capo_migration_hub.types.application_state_list
-
-        out["ApplicationStateList"] = (
-            capo_migration_hub.types.application_state_list.serialize_aws_json_1_1(
-                value["application_state_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListApplicationStatesResult:
     out: ListApplicationStatesResult = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationStateList") is not None:

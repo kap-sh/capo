@@ -13,15 +13,6 @@ ChannelRoles: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ChannelRoles) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_repostspace.types.channel_role_list
-
-        out[key] = capo_repostspace.types.channel_role_list.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelRoles:
     out: ChannelRoles = {}
     for key, value in data.items():

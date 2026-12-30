@@ -16,19 +16,6 @@ class DescribeAppInstanceUserEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAppInstanceUserEndpointResponse) -> dict:
-    out: dict = {}
-    if "app_instance_user_endpoint" in value:
-        import capo_chime_sdk_identity.types.app_instance_user_endpoint
-
-        out["AppInstanceUserEndpoint"] = (
-            capo_chime_sdk_identity.types.app_instance_user_endpoint.serialize_json(
-                value["app_instance_user_endpoint"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAppInstanceUserEndpointResponse:
     out: DescribeAppInstanceUserEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceUserEndpoint") is not None:

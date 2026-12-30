@@ -19,20 +19,6 @@ class ListBrowsersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBrowsersResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.browser_summaries
-
-    out["browserSummaries"] = (
-        capo_bedrock_agentcore_control.types.browser_summaries.serialize_json(
-            value["browser_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBrowsersResponse:
     out: ListBrowsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("browserSummaries") is not None:

@@ -19,21 +19,6 @@ class ListConnectionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListConnectionsOutput) -> dict:
-    out: dict = {}
-    if "connections" in value:
-        import capo_codeconnections.types.connection_list
-
-        out["Connections"] = (
-            capo_codeconnections.types.connection_list.serialize_aws_json_1_0(
-                value["connections"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListConnectionsOutput:
     out: ListConnectionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Connections") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListConnectionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListConnectionsOutput) -> dict:
-    out: dict = {}
-    if "connections" in value:
-        import capo_codeconnections.types.connection_list
-
-        out["Connections"] = capo_codeconnections.types.connection_list.serialize_cbor(
-            value["connections"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListConnectionsOutput:
     out: ListConnectionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Connections") is not None:

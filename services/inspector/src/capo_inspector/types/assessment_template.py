@@ -40,37 +40,6 @@ class AssessmentTemplate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssessmentTemplate) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["assessmentTargetArn"] = value["assessment_target_arn"]
-    out["durationInSeconds"] = value["duration_in_seconds"]
-    import capo_inspector.types.assessment_template_rules_package_arn_list
-
-    out["rulesPackageArns"] = (
-        capo_inspector.types.assessment_template_rules_package_arn_list.serialize_aws_json_1_1(
-            value["rules_package_arns"]
-        )
-    )
-    import capo_inspector.types.user_attribute_list
-
-    out["userAttributesForFindings"] = (
-        capo_inspector.types.user_attribute_list.serialize_aws_json_1_1(
-            value["user_attributes_for_findings"]
-        )
-    )
-    if "last_assessment_run_arn" in value:
-        out["lastAssessmentRunArn"] = value["last_assessment_run_arn"]
-    out["assessmentRunCount"] = value["assessment_run_count"]
-    import capo_inspector.types.timestamp
-
-    out["createdAt"] = capo_inspector.types.timestamp.serialize_aws_json_1_1(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssessmentTemplate:
     out: AssessmentTemplate = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

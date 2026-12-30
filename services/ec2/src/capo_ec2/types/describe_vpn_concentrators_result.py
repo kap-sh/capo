@@ -21,20 +21,6 @@ class DescribeVpnConcentratorsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeVpnConcentratorsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpn_concentrators" in value:
-        import capo_ec2.types.vpn_concentrator_list
-
-        capo_ec2.types.vpn_concentrator_list.serialize_ec2_query(
-            value["vpn_concentrators"], pairs, f"{key_prefix}VpnConcentratorSet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeVpnConcentratorsResult:
     out: DescribeVpnConcentratorsResult = {}  # type: ignore[typeddict-item]
     child_vpn_concentrators = el.find("vpnConcentratorSet")

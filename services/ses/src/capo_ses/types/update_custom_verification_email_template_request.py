@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.failure_redirection_url
     import capo_ses.types.from_address
@@ -64,28 +62,3 @@ def serialize_query(
                 str(value["failure_redirection_url"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> UpdateCustomVerificationEmailTemplateRequest:
-    out: UpdateCustomVerificationEmailTemplateRequest = {}  # type: ignore[typeddict-item]
-    child_template_name = el.find("TemplateName")
-    if child_template_name is not None:
-        out["template_name"] = str(child_template_name.text or "")
-    else:
-        out["template_name"] = ""
-    child_from_email_address = el.find("FromEmailAddress")
-    if child_from_email_address is not None:
-        out["from_email_address"] = str(child_from_email_address.text or "")
-    child_template_subject = el.find("TemplateSubject")
-    if child_template_subject is not None:
-        out["template_subject"] = str(child_template_subject.text or "")
-    child_template_content = el.find("TemplateContent")
-    if child_template_content is not None:
-        out["template_content"] = str(child_template_content.text or "")
-    child_success_redirection_url = el.find("SuccessRedirectionURL")
-    if child_success_redirection_url is not None:
-        out["success_redirection_url"] = str(child_success_redirection_url.text or "")
-    child_failure_redirection_url = el.find("FailureRedirectionURL")
-    if child_failure_redirection_url is not None:
-        out["failure_redirection_url"] = str(child_failure_redirection_url.text or "")
-    return out

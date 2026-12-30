@@ -14,13 +14,6 @@ class CreateProtectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProtectionResponse) -> dict:
-    out: dict = {}
-    if "protection_id" in value:
-        out["ProtectionId"] = value["protection_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateProtectionResponse:
     out: CreateProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateProtectionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateProtectionResponse) -> dict:
-    out: dict = {}
-    if "protection_id" in value:
-        out["ProtectionId"] = value["protection_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateProtectionResponse:
     out: CreateProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionId") is not None:

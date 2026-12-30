@@ -15,16 +15,6 @@ class CreateBlueprintVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBlueprintVersionResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_data_automation.types.blueprint
-
-    out["blueprint"] = capo_bedrock_data_automation.types.blueprint.serialize_json(
-        value["blueprint"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateBlueprintVersionResponse:
     out: CreateBlueprintVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("blueprint") is not None:

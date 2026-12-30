@@ -23,30 +23,3 @@ class GetDataAutomationLibraryEntityRequest(TypedDict, closed=True):
 def serialize_json(value: GetDataAutomationLibraryEntityRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDataAutomationLibraryEntityRequest:
-    out: GetDataAutomationLibraryEntityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("libraryArn") is not None:
-        out["library_arn"] = data["libraryArn"]
-    else:
-        out["library_arn"] = ""
-    if data.get("entityType") is not None:
-        import capo_bedrock_data_automation.types.entity_type
-
-        out["entity_type"] = (
-            capo_bedrock_data_automation.types.entity_type.deserialize_json(
-                data["entityType"]
-            )
-        )
-    else:
-        import typing
-
-        out["entity_type"] = typing.cast(
-            "capo_bedrock_data_automation.types.entity_type.EntityType", ""
-        )
-    if data.get("entityId") is not None:
-        out["entity_id"] = data["entityId"]
-    else:
-        out["entity_id"] = ""
-    return out

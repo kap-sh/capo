@@ -20,19 +20,6 @@ class XssMatchSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: XssMatchSet) -> dict:
-    out: dict = {}
-    out["XssMatchSetId"] = value["xss_match_set_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    import capo_waf.types.xss_match_tuples
-
-    out["XssMatchTuples"] = capo_waf.types.xss_match_tuples.serialize_aws_json_1_1(
-        value["xss_match_tuples"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> XssMatchSet:
     out: XssMatchSet = {}  # type: ignore[typeddict-item]
     if data.get("XssMatchSetId") is not None:

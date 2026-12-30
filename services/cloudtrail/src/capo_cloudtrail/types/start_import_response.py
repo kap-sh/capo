@@ -34,61 +34,6 @@ class StartImportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartImportResponse) -> dict:
-    out: dict = {}
-    if "import_id" in value:
-        out["ImportId"] = value["import_id"]
-    if "destinations" in value:
-        import capo_cloudtrail.types.import_destinations
-
-        out["Destinations"] = (
-            capo_cloudtrail.types.import_destinations.serialize_aws_json_1_1(
-                value["destinations"]
-            )
-        )
-    if "import_source" in value:
-        import capo_cloudtrail.types.import_source
-
-        out["ImportSource"] = (
-            capo_cloudtrail.types.import_source.serialize_aws_json_1_1(
-                value["import_source"]
-            )
-        )
-    if "start_event_time" in value:
-        import capo_cloudtrail.types.date
-
-        out["StartEventTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
-            value["start_event_time"]
-        )
-    if "end_event_time" in value:
-        import capo_cloudtrail.types.date
-
-        out["EndEventTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
-            value["end_event_time"]
-        )
-    if "import_status" in value:
-        import capo_cloudtrail.types.import_status
-
-        out["ImportStatus"] = (
-            capo_cloudtrail.types.import_status.serialize_aws_json_1_1(
-                value["import_status"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_cloudtrail.types.date
-
-        out["CreatedTimestamp"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
-            value["created_timestamp"]
-        )
-    if "updated_timestamp" in value:
-        import capo_cloudtrail.types.date
-
-        out["UpdatedTimestamp"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
-            value["updated_timestamp"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartImportResponse:
     out: StartImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImportId") is not None:

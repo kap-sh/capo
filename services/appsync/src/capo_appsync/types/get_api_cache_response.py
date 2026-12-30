@@ -14,17 +14,6 @@ class GetApiCacheResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApiCacheResponse) -> dict:
-    out: dict = {}
-    if "api_cache" in value:
-        import capo_appsync.types.api_cache
-
-        out["apiCache"] = capo_appsync.types.api_cache.serialize_json(
-            value["api_cache"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetApiCacheResponse:
     out: GetApiCacheResponse = {}  # type: ignore[typeddict-item]
     if data.get("apiCache") is not None:

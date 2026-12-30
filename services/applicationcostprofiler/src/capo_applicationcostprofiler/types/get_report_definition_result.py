@@ -37,42 +37,6 @@ class GetReportDefinitionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetReportDefinitionResult) -> dict:
-    out: dict = {}
-    out["reportId"] = value["report_id"]
-    out["reportDescription"] = value["report_description"]
-    import capo_applicationcostprofiler.types.report_frequency
-
-    out["reportFrequency"] = (
-        capo_applicationcostprofiler.types.report_frequency.serialize_json(
-            value["report_frequency"]
-        )
-    )
-    import capo_applicationcostprofiler.types.format
-
-    out["format"] = capo_applicationcostprofiler.types.format.serialize_json(
-        value["format"]
-    )
-    import capo_applicationcostprofiler.types.s3_location
-
-    out["destinationS3Location"] = (
-        capo_applicationcostprofiler.types.s3_location.serialize_json(
-            value["destination_s3_location"]
-        )
-    )
-    import capo_applicationcostprofiler.types.timestamp
-
-    out["createdAt"] = capo_applicationcostprofiler.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_applicationcostprofiler.types.timestamp
-
-    out["lastUpdated"] = capo_applicationcostprofiler.types.timestamp.serialize_json(
-        value["last_updated"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetReportDefinitionResult:
     out: GetReportDefinitionResult = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:

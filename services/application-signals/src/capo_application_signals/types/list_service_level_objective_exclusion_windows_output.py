@@ -19,20 +19,6 @@ class ListServiceLevelObjectiveExclusionWindowsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServiceLevelObjectiveExclusionWindowsOutput) -> dict:
-    out: dict = {}
-    import capo_application_signals.types.exclusion_windows
-
-    out["ExclusionWindows"] = (
-        capo_application_signals.types.exclusion_windows.serialize_json(
-            value["exclusion_windows"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListServiceLevelObjectiveExclusionWindowsOutput:
     out: ListServiceLevelObjectiveExclusionWindowsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ExclusionWindows") is not None:

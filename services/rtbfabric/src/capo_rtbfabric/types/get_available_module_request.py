@@ -17,12 +17,3 @@ class GetAvailableModuleRequest(TypedDict, closed=True):
 def serialize_json(value: GetAvailableModuleRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAvailableModuleRequest:
-    out: GetAvailableModuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("moduleId") is not None:
-        out["module_id"] = data["moduleId"]
-    else:
-        out["module_id"] = ""
-    return out

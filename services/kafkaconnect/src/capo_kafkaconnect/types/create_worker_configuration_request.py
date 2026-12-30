@@ -38,25 +38,6 @@ def serialize_json(value: CreateWorkerConfigurationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateWorkerConfigurationRequest:
-    out: CreateWorkerConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("propertiesFileContent") is not None:
-        out["properties_file_content"] = data["propertiesFileContent"]
-    else:
-        out["properties_file_content"] = ""
-    if data.get("tags") is not None:
-        import capo_kafkaconnect.types.tags
-
-        out["tags"] = capo_kafkaconnect.types.tags.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateWorkerConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "properties_file_content" in value:

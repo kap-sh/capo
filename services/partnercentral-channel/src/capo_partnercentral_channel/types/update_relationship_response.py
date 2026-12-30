@@ -16,19 +16,6 @@ class UpdateRelationshipResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateRelationshipResponse) -> dict:
-    out: dict = {}
-    if "relationship_detail" in value:
-        import capo_partnercentral_channel.types.update_relationship_detail
-
-        out["relationshipDetail"] = (
-            capo_partnercentral_channel.types.update_relationship_detail.serialize_aws_json_1_0(
-                value["relationship_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateRelationshipResponse:
     out: UpdateRelationshipResponse = {}  # type: ignore[typeddict-item]
     if data.get("relationshipDetail") is not None:

@@ -14,13 +14,6 @@ class StartArchiveExportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartArchiveExportResponse) -> dict:
-    out: dict = {}
-    if "export_id" in value:
-        out["ExportId"] = value["export_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartArchiveExportResponse:
     out: StartArchiveExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExportId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_0(data: dict) -> StartArchiveExportResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartArchiveExportResponse) -> dict:
-    out: dict = {}
-    if "export_id" in value:
-        out["ExportId"] = value["export_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartArchiveExportResponse:
     out: StartArchiveExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExportId") is not None:

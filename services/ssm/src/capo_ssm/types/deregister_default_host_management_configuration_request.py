@@ -13,10 +13,3 @@ def serialize_aws_json_1_1(
 ) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DeregisterDefaultHostManagementConfigurationRequest:
-    out: DeregisterDefaultHostManagementConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out

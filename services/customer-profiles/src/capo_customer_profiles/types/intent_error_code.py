@@ -11,9 +11,5 @@ IntentErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> IntentErrorCode:
     return cast(IntentErrorCode, data)

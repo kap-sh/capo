@@ -19,19 +19,6 @@ class ListAssessmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssessmentsResponse) -> dict:
-    out: dict = {}
-    if "assessments" in value:
-        import capo_kafka.types.__list_of_assessment_info
-
-        out["assessments"] = capo_kafka.types.__list_of_assessment_info.serialize_json(
-            value["assessments"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAssessmentsResponse:
     out: ListAssessmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessments") is not None:

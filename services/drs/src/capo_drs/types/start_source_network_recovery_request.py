@@ -37,27 +37,6 @@ def serialize_json(value: StartSourceNetworkRecoveryRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartSourceNetworkRecoveryRequest:
-    out: StartSourceNetworkRecoveryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceNetworks") is not None:
-        import capo_drs.types.start_source_network_recovery_request_network_entries
-
-        out["source_networks"] = (
-            capo_drs.types.start_source_network_recovery_request_network_entries.deserialize_json(
-                data["sourceNetworks"]
-            )
-        )
-    else:
-        out["source_networks"] = []
-    if data.get("deployAsNew") is not None:
-        out["deploy_as_new"] = data["deployAsNew"]
-    if data.get("tags") is not None:
-        import capo_drs.types.tags_map
-
-        out["tags"] = capo_drs.types.tags_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: StartSourceNetworkRecoveryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_networks" in value:

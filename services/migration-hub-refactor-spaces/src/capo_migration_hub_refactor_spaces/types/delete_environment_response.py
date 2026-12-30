@@ -36,27 +36,6 @@ class DeleteEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEnvironmentResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "environment_id" in value:
-        out["EnvironmentId"] = value["environment_id"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "last_updated_time" in value:
-        import capo_migration_hub_refactor_spaces.types.timestamp
-
-        out["LastUpdatedTime"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.serialize_json(
-                value["last_updated_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteEnvironmentResponse:
     out: DeleteEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

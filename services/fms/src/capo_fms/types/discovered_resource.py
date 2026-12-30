@@ -23,19 +23,6 @@ class DiscoveredResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiscoveredResource) -> dict:
-    out: dict = {}
-    if "uri" in value:
-        out["URI"] = value["uri"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DiscoveredResource:
     out: DiscoveredResource = {}  # type: ignore[typeddict-item]
     if data.get("URI") is not None:
@@ -50,19 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> DiscoveredResource:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DiscoveredResource) -> dict:
-    out: dict = {}
-    if "uri" in value:
-        out["URI"] = value["uri"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DiscoveredResource:
     out: DiscoveredResource = {}  # type: ignore[typeddict-item]
     if data.get("URI") is not None:

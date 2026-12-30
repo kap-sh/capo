@@ -11,19 +11,6 @@ DocumentReviewerResponseList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentReviewerResponseList) -> list:
-    import capo_ssm.types.document_reviewer_response_source
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_ssm.types.document_reviewer_response_source.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DocumentReviewerResponseList:
     import capo_ssm.types.document_reviewer_response_source
 

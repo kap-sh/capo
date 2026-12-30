@@ -19,21 +19,6 @@ class DescribeUserStackAssociationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeUserStackAssociationsResult) -> dict:
-    out: dict = {}
-    if "user_stack_associations" in value:
-        import capo_appstream.types.user_stack_association_list
-
-        out["UserStackAssociations"] = (
-            capo_appstream.types.user_stack_association_list.serialize_aws_json_1_1(
-                value["user_stack_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeUserStackAssociationsResult:
     out: DescribeUserStackAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("UserStackAssociations") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeUserStackAssociationsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeUserStackAssociationsResult) -> dict:
-    out: dict = {}
-    if "user_stack_associations" in value:
-        import capo_appstream.types.user_stack_association_list
-
-        out["UserStackAssociations"] = (
-            capo_appstream.types.user_stack_association_list.serialize_cbor(
-                value["user_stack_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeUserStackAssociationsResult:
     out: DescribeUserStackAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("UserStackAssociations") is not None:

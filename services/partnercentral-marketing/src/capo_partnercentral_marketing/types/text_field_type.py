@@ -25,19 +25,6 @@ class TextFieldType(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TextFieldType) -> dict:
-    out: dict = {}
-    if "min_length" in value:
-        out["MinLength"] = value["min_length"]
-    if "max_length" in value:
-        out["MaxLength"] = value["max_length"]
-    if "pattern" in value:
-        out["Pattern"] = value["pattern"]
-    if "placeholder" in value:
-        out["Placeholder"] = value["placeholder"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TextFieldType:
     out: TextFieldType = {}  # type: ignore[typeddict-item]
     if data.get("MinLength") is not None:

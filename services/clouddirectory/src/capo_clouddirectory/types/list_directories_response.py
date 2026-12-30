@@ -17,18 +17,6 @@ class ListDirectoriesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDirectoriesResponse) -> dict:
-    out: dict = {}
-    import capo_clouddirectory.types.directory_list
-
-    out["Directories"] = capo_clouddirectory.types.directory_list.serialize_json(
-        value["directories"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDirectoriesResponse:
     out: ListDirectoriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Directories") is not None:

@@ -11,15 +11,6 @@ DataQualityResultsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityResultsList) -> list:
-    import capo_glue.types.data_quality_result
-
-    out: list = []
-    for item in value:
-        out.append(capo_glue.types.data_quality_result.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DataQualityResultsList:
     import capo_glue.types.data_quality_result
 

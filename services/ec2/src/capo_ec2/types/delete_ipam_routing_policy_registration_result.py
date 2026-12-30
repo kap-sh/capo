@@ -18,22 +18,6 @@ class DeleteIpamRoutingPolicyRegistrationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteIpamRoutingPolicyRegistrationResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam_routing_policy_registration_delta" in value:
-        import capo_ec2.types.ipam_routing_policy_registration_delta
-
-        capo_ec2.types.ipam_routing_policy_registration_delta.serialize_ec2_query(
-            value["ipam_routing_policy_registration_delta"],
-            pairs,
-            f"{key_prefix}IpamRoutingPolicyRegistrationDelta",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteIpamRoutingPolicyRegistrationResult:
     out: DeleteIpamRoutingPolicyRegistrationResult = {}  # type: ignore[typeddict-item]
     child_ipam_routing_policy_registration_delta = el.find(

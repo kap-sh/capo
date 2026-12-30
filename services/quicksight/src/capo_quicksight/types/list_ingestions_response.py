@@ -22,21 +22,6 @@ class ListIngestionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIngestionsResponse) -> dict:
-    out: dict = {}
-    if "ingestions" in value:
-        import capo_quicksight.types.ingestions
-
-        out["Ingestions"] = capo_quicksight.types.ingestions.serialize_json(
-            value["ingestions"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListIngestionsResponse:
     out: ListIngestionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Ingestions") is not None:

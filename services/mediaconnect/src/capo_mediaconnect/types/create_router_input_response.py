@@ -16,16 +16,6 @@ class CreateRouterInputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRouterInputResponse) -> dict:
-    out: dict = {}
-    import capo_mediaconnect.types.router_input
-
-    out["routerInput"] = capo_mediaconnect.types.router_input.serialize_json(
-        value["router_input"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateRouterInputResponse:
     out: CreateRouterInputResponse = {}  # type: ignore[typeddict-item]
     if data.get("routerInput") is not None:

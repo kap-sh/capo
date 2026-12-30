@@ -70,51 +70,6 @@ def serialize_aws_json_1_0(value: CreateEventInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateEventInput:
-    out: CreateEventInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("actorId") is not None:
-        out["actor_id"] = data["actorId"]
-    else:
-        out["actor_id"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    if data.get("eventTimestamp") is not None:
-        import capo_opensearchmemory.types.event_timestamp
-
-        out["event_timestamp"] = (
-            capo_opensearchmemory.types.event_timestamp.deserialize_aws_json_1_0(
-                data["eventTimestamp"]
-            )
-        )
-    if data.get("payload") is not None:
-        import capo_opensearchmemory.types.event_payload
-
-        out["payload"] = (
-            capo_opensearchmemory.types.event_payload.deserialize_aws_json_1_0(
-                data["payload"]
-            )
-        )
-    else:
-        out["payload"] = {"$unknown": {"name": ""}}
-    if data.get("metadata") is not None:
-        import capo_opensearchmemory.types.metadata_map
-
-        out["metadata"] = (
-            capo_opensearchmemory.types.metadata_map.deserialize_aws_json_1_0(
-                data["metadata"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("infer") is not None:
-        out["infer"] = data["infer"]
-    return out
-
-
 def redact_sensitive(value: CreateEventInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:

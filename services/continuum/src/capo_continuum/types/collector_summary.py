@@ -27,26 +27,6 @@ class CollectorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CollectorSummary) -> dict:
-    out: dict = {}
-    out["collectorId"] = value["collector_id"]
-    out["collectorArn"] = value["collector_arn"]
-    import capo_continuum.types.collector_type
-
-    out["type"] = capo_continuum.types.collector_type.serialize_json(value["type"])
-    import capo_continuum.types.collector_status
-
-    out["status"] = capo_continuum.types.collector_status.serialize_json(
-        value["status"]
-    )
-    import capo_continuum._protocol.serialize
-
-    out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CollectorSummary:
     out: CollectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("collectorId") is not None:

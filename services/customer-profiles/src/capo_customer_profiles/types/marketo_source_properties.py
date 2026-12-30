@@ -18,12 +18,3 @@ def serialize_json(value: MarketoSourceProperties) -> dict:
     out: dict = {}
     out["Object"] = value["object"]
     return out
-
-
-def deserialize_json(data: dict) -> MarketoSourceProperties:
-    out: MarketoSourceProperties = {}  # type: ignore[typeddict-item]
-    if data.get("Object") is not None:
-        out["object"] = data["Object"]
-    else:
-        out["object"] = ""
-    return out

@@ -14,13 +14,6 @@ class CreateExplainabilityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateExplainabilityResponse) -> dict:
-    out: dict = {}
-    if "explainability_arn" in value:
-        out["ExplainabilityArn"] = value["explainability_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateExplainabilityResponse:
     out: CreateExplainabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExplainabilityArn") is not None:

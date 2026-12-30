@@ -24,29 +24,6 @@ class GetTopPathStatisticsByTrafficResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTopPathStatisticsByTrafficResponse) -> dict:
-    out: dict = {}
-    import capo_wafv2.types.path_statistics_list
-
-    out["PathStatistics"] = (
-        capo_wafv2.types.path_statistics_list.serialize_aws_json_1_1(
-            value["path_statistics"]
-        )
-    )
-    out["TotalRequestCount"] = value.get("total_request_count", 0)
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    if "top_categories" in value:
-        import capo_wafv2.types.path_statistics_list
-
-        out["TopCategories"] = (
-            capo_wafv2.types.path_statistics_list.serialize_aws_json_1_1(
-                value["top_categories"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetTopPathStatisticsByTrafficResponse:
     out: GetTopPathStatisticsByTrafficResponse = {}  # type: ignore[typeddict-item]
     if data.get("PathStatistics") is not None:

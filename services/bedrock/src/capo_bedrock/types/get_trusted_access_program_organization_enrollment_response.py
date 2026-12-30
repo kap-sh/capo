@@ -17,24 +17,6 @@ class GetTrustedAccessProgramOrganizationEnrollmentResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: GetTrustedAccessProgramOrganizationEnrollmentResponse,
-) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.trusted_access_program_opt_in
-
-    out["optIn"] = capo_bedrock.types.trusted_access_program_opt_in.serialize_json(
-        value["opt_in"]
-    )
-    if "updated_at" in value:
-        import capo_bedrock.types.timestamp
-
-        out["updatedAt"] = capo_bedrock.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> GetTrustedAccessProgramOrganizationEnrollmentResponse:

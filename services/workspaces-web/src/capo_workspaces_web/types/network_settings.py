@@ -28,34 +28,6 @@ class NetworkSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkSettings) -> dict:
-    out: dict = {}
-    out["networkSettingsArn"] = value["network_settings_arn"]
-    if "associated_portal_arns" in value:
-        import capo_workspaces_web.types.arn_list
-
-        out["associatedPortalArns"] = capo_workspaces_web.types.arn_list.serialize_json(
-            value["associated_portal_arns"]
-        )
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "subnet_ids" in value:
-        import capo_workspaces_web.types.subnet_id_list
-
-        out["subnetIds"] = capo_workspaces_web.types.subnet_id_list.serialize_json(
-            value["subnet_ids"]
-        )
-    if "security_group_ids" in value:
-        import capo_workspaces_web.types.security_group_id_list
-
-        out["securityGroupIds"] = (
-            capo_workspaces_web.types.security_group_id_list.serialize_json(
-                value["security_group_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkSettings:
     out: NetworkSettings = {}  # type: ignore[typeddict-item]
     if data.get("networkSettingsArn") is not None:

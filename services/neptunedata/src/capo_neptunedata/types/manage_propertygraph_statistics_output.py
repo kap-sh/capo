@@ -18,20 +18,6 @@ class ManagePropertygraphStatisticsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagePropertygraphStatisticsOutput) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    if "payload" in value:
-        import capo_neptunedata.types.refresh_statistics_id_map
-
-        out["payload"] = (
-            capo_neptunedata.types.refresh_statistics_id_map.serialize_json(
-                value["payload"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ManagePropertygraphStatisticsOutput:
     out: ManagePropertygraphStatisticsOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

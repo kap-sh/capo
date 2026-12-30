@@ -39,52 +39,6 @@ class RunTraceStats(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RunTraceStats) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.trace_stats_status
-
-    out["status"] = capo_cloudwatchomni.types.trace_stats_status.serialize_cbor(
-        value["status"]
-    )
-    if "status_reason" in value:
-        import capo_cloudwatchomni.types.trace_stats_status_reason
-
-        out["statusReason"] = (
-            capo_cloudwatchomni.types.trace_stats_status_reason.serialize_cbor(
-                value["status_reason"]
-            )
-        )
-    if "cases_read" in value:
-        out["casesRead"] = value["cases_read"]
-    if "sampled" in value:
-        out["sampled"] = value["sampled"]
-    if "cases_with_spans" in value:
-        out["casesWithSpans"] = value["cases_with_spans"]
-    if "attributes" in value:
-        import capo_cloudwatchomni.types.trace_attribute_stats_list
-
-        out["attributes"] = (
-            capo_cloudwatchomni.types.trace_attribute_stats_list.serialize_cbor(
-                value["attributes"]
-            )
-        )
-    if "metrics" in value:
-        import capo_cloudwatchomni.types.trace_metric_stats_list
-
-        out["metrics"] = (
-            capo_cloudwatchomni.types.trace_metric_stats_list.serialize_cbor(
-                value["metrics"]
-            )
-        )
-    if "computed_at" in value:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["computedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-            value["computed_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RunTraceStats:
     out: RunTraceStats = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

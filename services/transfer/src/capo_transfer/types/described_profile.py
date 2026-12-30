@@ -29,34 +29,6 @@ class DescribedProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribedProfile) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    if "profile_id" in value:
-        out["ProfileId"] = value["profile_id"]
-    if "profile_type" in value:
-        import capo_transfer.types.profile_type
-
-        out["ProfileType"] = capo_transfer.types.profile_type.serialize_aws_json_1_1(
-            value["profile_type"]
-        )
-    if "as2_id" in value:
-        out["As2Id"] = value["as2_id"]
-    if "certificate_ids" in value:
-        import capo_transfer.types.certificate_ids
-
-        out["CertificateIds"] = (
-            capo_transfer.types.certificate_ids.serialize_aws_json_1_1(
-                value["certificate_ids"]
-            )
-        )
-    if "tags" in value:
-        import capo_transfer.types.tags
-
-        out["Tags"] = capo_transfer.types.tags.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribedProfile:
     out: DescribedProfile = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

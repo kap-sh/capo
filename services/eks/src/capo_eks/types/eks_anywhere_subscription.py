@@ -50,63 +50,6 @@ class EksAnywhereSubscription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksAnywhereSubscription) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_eks.types.timestamp
-
-        out["createdAt"] = capo_eks.types.timestamp.serialize_json(value["created_at"])
-    if "effective_date" in value:
-        import capo_eks.types.timestamp
-
-        out["effectiveDate"] = capo_eks.types.timestamp.serialize_json(
-            value["effective_date"]
-        )
-    if "expiration_date" in value:
-        import capo_eks.types.timestamp
-
-        out["expirationDate"] = capo_eks.types.timestamp.serialize_json(
-            value["expiration_date"]
-        )
-    out["licenseQuantity"] = value.get("license_quantity", 0)
-    if "license_type" in value:
-        import capo_eks.types.eks_anywhere_subscription_license_type
-
-        out["licenseType"] = (
-            capo_eks.types.eks_anywhere_subscription_license_type.serialize_json(
-                value["license_type"]
-            )
-        )
-    if "term" in value:
-        import capo_eks.types.eks_anywhere_subscription_term
-
-        out["term"] = capo_eks.types.eks_anywhere_subscription_term.serialize_json(
-            value["term"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    out["autoRenew"] = value.get("auto_renew", False)
-    if "license_arns" in value:
-        import capo_eks.types.string_list
-
-        out["licenseArns"] = capo_eks.types.string_list.serialize_json(
-            value["license_arns"]
-        )
-    if "licenses" in value:
-        import capo_eks.types.license_list
-
-        out["licenses"] = capo_eks.types.license_list.serialize_json(value["licenses"])
-    if "tags" in value:
-        import capo_eks.types.tag_map
-
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> EksAnywhereSubscription:
     out: EksAnywhereSubscription = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

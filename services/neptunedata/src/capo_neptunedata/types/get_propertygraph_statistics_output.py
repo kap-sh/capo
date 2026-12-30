@@ -18,15 +18,6 @@ class GetPropertygraphStatisticsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPropertygraphStatisticsOutput) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    import capo_neptunedata.types.statistics
-
-    out["payload"] = capo_neptunedata.types.statistics.serialize_json(value["payload"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetPropertygraphStatisticsOutput:
     out: GetPropertygraphStatisticsOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

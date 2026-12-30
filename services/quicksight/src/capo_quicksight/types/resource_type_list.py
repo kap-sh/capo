@@ -16,14 +16,3 @@ def serialize_json(value: ResourceTypeList) -> list:
     for item in value:
         out.append(capo_quicksight.types.resource_type.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ResourceTypeList:
-    import capo_quicksight.types.resource_type
-
-    out: ResourceTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_quicksight.types.resource_type.deserialize_json(item))
-    return out

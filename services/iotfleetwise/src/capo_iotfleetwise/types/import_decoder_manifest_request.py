@@ -30,22 +30,3 @@ def serialize_aws_json_1_0(value: ImportDecoderManifestRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ImportDecoderManifestRequest:
-    out: ImportDecoderManifestRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("networkFileDefinitions") is not None:
-        import capo_iotfleetwise.types.network_file_definitions
-
-        out["network_file_definitions"] = (
-            capo_iotfleetwise.types.network_file_definitions.deserialize_aws_json_1_0(
-                data["networkFileDefinitions"]
-            )
-        )
-    else:
-        out["network_file_definitions"] = []
-    return out

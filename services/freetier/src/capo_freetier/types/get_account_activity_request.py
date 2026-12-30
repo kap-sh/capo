@@ -27,20 +27,3 @@ def serialize_aws_json_1_0(value: GetAccountActivityRequest) -> dict:
             value["language_code"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetAccountActivityRequest:
-    out: GetAccountActivityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("activityId") is not None:
-        out["activity_id"] = data["activityId"]
-    else:
-        out["activity_id"] = ""
-    if data.get("languageCode") is not None:
-        import capo_freetier.types.language_code
-
-        out["language_code"] = (
-            capo_freetier.types.language_code.deserialize_aws_json_1_0(
-                data["languageCode"]
-            )
-        )
-    return out

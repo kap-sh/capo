@@ -21,21 +21,6 @@ class GetBotChannelAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBotChannelAssociationsResponse) -> dict:
-    out: dict = {}
-    if "bot_channel_associations" in value:
-        import capo_lex_model_building_service.types.bot_channel_association_list
-
-        out["botChannelAssociations"] = (
-            capo_lex_model_building_service.types.bot_channel_association_list.serialize_json(
-                value["bot_channel_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBotChannelAssociationsResponse:
     out: GetBotChannelAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("botChannelAssociations") is not None:

@@ -34,35 +34,6 @@ class UpdateVpcEndpointDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateVpcEndpointDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "subnet_ids" in value:
-        import capo_opensearchserverless.types.subnet_ids
-
-        out["subnetIds"] = (
-            capo_opensearchserverless.types.subnet_ids.serialize_aws_json_1_0(
-                value["subnet_ids"]
-            )
-        )
-    if "security_group_ids" in value:
-        import capo_opensearchserverless.types.security_group_ids
-
-        out["securityGroupIds"] = (
-            capo_opensearchserverless.types.security_group_ids.serialize_aws_json_1_0(
-                value["security_group_ids"]
-            )
-        )
-    if "last_modified_date" in value:
-        out["lastModifiedDate"] = value["last_modified_date"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateVpcEndpointDetail:
     out: UpdateVpcEndpointDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

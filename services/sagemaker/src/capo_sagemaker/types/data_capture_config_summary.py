@@ -30,27 +30,6 @@ class DataCaptureConfigSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataCaptureConfigSummary) -> dict:
-    out: dict = {}
-    if "enable_capture" in value:
-        out["EnableCapture"] = value["enable_capture"]
-    if "capture_status" in value:
-        import capo_sagemaker.types.capture_status
-
-        out["CaptureStatus"] = (
-            capo_sagemaker.types.capture_status.serialize_aws_json_1_1(
-                value["capture_status"]
-            )
-        )
-    if "current_sampling_percentage" in value:
-        out["CurrentSamplingPercentage"] = value["current_sampling_percentage"]
-    if "destination_s3_uri" in value:
-        out["DestinationS3Uri"] = value["destination_s3_uri"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataCaptureConfigSummary:
     out: DataCaptureConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("EnableCapture") is not None:

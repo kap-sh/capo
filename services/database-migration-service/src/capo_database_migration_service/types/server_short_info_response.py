@@ -18,17 +18,6 @@ class ServerShortInfoResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServerShortInfoResponse) -> dict:
-    out: dict = {}
-    if "server_id" in value:
-        out["ServerId"] = value["server_id"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "server_name" in value:
-        out["ServerName"] = value["server_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServerShortInfoResponse:
     out: ServerShortInfoResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServerId") is not None:

@@ -26,18 +26,3 @@ def serialize_aws_json_1_1(value: DeleteLoadBalancerTlsCertificateRequest) -> di
     if "force" in value:
         out["force"] = value["force"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteLoadBalancerTlsCertificateRequest:
-    out: DeleteLoadBalancerTlsCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("loadBalancerName") is not None:
-        out["load_balancer_name"] = data["loadBalancerName"]
-    else:
-        out["load_balancer_name"] = ""
-    if data.get("certificateName") is not None:
-        out["certificate_name"] = data["certificateName"]
-    else:
-        out["certificate_name"] = ""
-    if data.get("force") is not None:
-        out["force"] = data["force"]
-    return out

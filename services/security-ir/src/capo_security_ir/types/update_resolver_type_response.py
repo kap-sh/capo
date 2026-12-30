@@ -20,24 +20,6 @@ class UpdateResolverTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResolverTypeResponse) -> dict:
-    out: dict = {}
-    out["caseId"] = value["case_id"]
-    if "case_status" in value:
-        import capo_security_ir.types.case_status
-
-        out["caseStatus"] = capo_security_ir.types.case_status.serialize_json(
-            value["case_status"]
-        )
-    if "resolver_type" in value:
-        import capo_security_ir.types.resolver_type
-
-        out["resolverType"] = capo_security_ir.types.resolver_type.serialize_json(
-            value["resolver_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateResolverTypeResponse:
     out: UpdateResolverTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("caseId") is not None:

@@ -11,15 +11,6 @@ class ExascaleDbStorageDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExascaleDbStorageDetails) -> dict:
-    out: dict = {}
-    if "available_size_in_g_bs" in value:
-        out["availableSizeInGBs"] = value["available_size_in_g_bs"]
-    if "total_size_in_g_bs" in value:
-        out["totalSizeInGBs"] = value["total_size_in_g_bs"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ExascaleDbStorageDetails:
     out: ExascaleDbStorageDetails = {}  # type: ignore[typeddict-item]
     if data.get("availableSizeInGBs") is not None:

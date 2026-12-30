@@ -18,21 +18,6 @@ class ListMulticastGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMulticastGroupsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "multicast_group_list" in value:
-        import capo_iot_wireless.types.multicast_group_list
-
-        out["MulticastGroupList"] = (
-            capo_iot_wireless.types.multicast_group_list.serialize_json(
-                value["multicast_group_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListMulticastGroupsResponse:
     out: ListMulticastGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

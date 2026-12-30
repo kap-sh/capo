@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: RemoveCustomRoutingEndpointsRequest) -> dict:
     )
     out["EndpointGroupArn"] = value["endpoint_group_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemoveCustomRoutingEndpointsRequest:
-    out: RemoveCustomRoutingEndpointsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointIds") is not None:
-        import capo_global_accelerator.types.endpoint_ids
-
-        out["endpoint_ids"] = (
-            capo_global_accelerator.types.endpoint_ids.deserialize_aws_json_1_1(
-                data["EndpointIds"]
-            )
-        )
-    else:
-        out["endpoint_ids"] = []
-    if data.get("EndpointGroupArn") is not None:
-        out["endpoint_group_arn"] = data["EndpointGroupArn"]
-    else:
-        out["endpoint_group_arn"] = ""
-    return out

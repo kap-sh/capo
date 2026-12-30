@@ -19,21 +19,6 @@ class GetUpgradeHistoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetUpgradeHistoryResponse) -> dict:
-    out: dict = {}
-    if "upgrade_histories" in value:
-        import capo_opensearch.types.upgrade_history_list
-
-        out["UpgradeHistories"] = (
-            capo_opensearch.types.upgrade_history_list.serialize_json(
-                value["upgrade_histories"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetUpgradeHistoryResponse:
     out: GetUpgradeHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpgradeHistories") is not None:

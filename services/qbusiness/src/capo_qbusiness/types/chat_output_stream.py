@@ -55,44 +55,6 @@ _ChatOutputStream: TypeAlias = (
 ChatOutputStream: TypeAlias = AnyIterator[_ChatOutputStream]
 
 
-def serialize_event_json(value: _ChatOutputStream) -> bytes:
-    match value:
-        case {"$unknown": {"name": name}}:
-            raise ValueError(
-                f"ChatOutputStream: cannot serialize unknown event {name!r}"
-            )
-        case {"textEvent": payload}:
-            import capo_qbusiness.types.text_output_event
-
-            return capo_qbusiness.types.text_output_event.serialize_event_json(payload)
-        case {"metadataEvent": payload}:
-            import capo_qbusiness.types.metadata_event
-
-            return capo_qbusiness.types.metadata_event.serialize_event_json(payload)
-        case {"actionReviewEvent": payload}:
-            import capo_qbusiness.types.action_review_event
-
-            return capo_qbusiness.types.action_review_event.serialize_event_json(
-                payload
-            )
-        case {"failedAttachmentEvent": payload}:
-            import capo_qbusiness.types.failed_attachment_event
-
-            return capo_qbusiness.types.failed_attachment_event.serialize_event_json(
-                payload
-            )
-        case {"authChallengeRequestEvent": payload}:
-            import capo_qbusiness.types.auth_challenge_request_event
-
-            return (
-                capo_qbusiness.types.auth_challenge_request_event.serialize_event_json(
-                    payload
-                )
-            )
-        case _:
-            raise ValueError(f"ChatOutputStream: unrecognized variant {value!r}")
-
-
 def deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _ChatOutputStream:

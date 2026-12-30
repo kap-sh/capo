@@ -19,12 +19,3 @@ class GetCoreDeviceRequest(TypedDict, closed=True):
 def serialize_json(value: GetCoreDeviceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCoreDeviceRequest:
-    out: GetCoreDeviceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("coreDeviceThingName") is not None:
-        out["core_device_thing_name"] = data["coreDeviceThingName"]
-    else:
-        out["core_device_thing_name"] = ""
-    return out

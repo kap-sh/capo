@@ -11,15 +11,6 @@ OrderedPhoneNumberList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrderedPhoneNumberList) -> list:
-    import capo_chime.types.ordered_phone_number
-
-    out: list = []
-    for item in value:
-        out.append(capo_chime.types.ordered_phone_number.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> OrderedPhoneNumberList:
     import capo_chime.types.ordered_phone_number
 

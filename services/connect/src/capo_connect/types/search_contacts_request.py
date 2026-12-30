@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.instance_id
     import capo_connect.types.large_next_token
@@ -53,39 +51,6 @@ def serialize_json(value: SearchContactsRequest) -> dict:
         import capo_connect.types.sort
 
         out["Sort"] = capo_connect.types.sort.serialize_json(value["sort"])
-    return out
-
-
-def deserialize_json(data: dict) -> SearchContactsRequest:
-    out: SearchContactsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("TimeRange") is not None:
-        import capo_connect.types.search_contacts_time_range
-
-        out["time_range"] = (
-            capo_connect.types.search_contacts_time_range.deserialize_json(
-                data["TimeRange"]
-            )
-        )
-    else:
-        raise DeserializationError("SearchContactsRequest.time_range required")
-    if data.get("SearchCriteria") is not None:
-        import capo_connect.types.search_criteria
-
-        out["search_criteria"] = capo_connect.types.search_criteria.deserialize_json(
-            data["SearchCriteria"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Sort") is not None:
-        import capo_connect.types.sort
-
-        out["sort"] = capo_connect.types.sort.deserialize_json(data["Sort"])
     return out
 
 

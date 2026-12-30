@@ -24,16 +24,3 @@ def serialize_aws_json_1_0(value: DeleteKeywordRequest) -> dict:
     out["OriginationIdentity"] = value["origination_identity"]
     out["Keyword"] = value["keyword"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteKeywordRequest:
-    out: DeleteKeywordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OriginationIdentity") is not None:
-        out["origination_identity"] = data["OriginationIdentity"]
-    else:
-        out["origination_identity"] = ""
-    if data.get("Keyword") is not None:
-        out["keyword"] = data["Keyword"]
-    else:
-        out["keyword"] = ""
-    return out

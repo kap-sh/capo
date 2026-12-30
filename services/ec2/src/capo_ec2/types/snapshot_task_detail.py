@@ -40,53 +40,6 @@ class SnapshotTaskDetail(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SnapshotTaskDetail, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "disk_image_size" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DiskImageSize",
-                (
-                    "NaN"
-                    if value["disk_image_size"] != value["disk_image_size"]
-                    else "Infinity"
-                    if value["disk_image_size"] == float("inf")
-                    else "-Infinity"
-                    if value["disk_image_size"] == float("-inf")
-                    else str(value["disk_image_size"])
-                ),
-            )
-        )
-    if "encrypted" in value:
-        pairs.append(
-            (f"{key_prefix}Encrypted", "true" if value["encrypted"] else "false")
-        )
-    if "format" in value:
-        pairs.append((f"{key_prefix}Format", str(value["format"])))
-    if "kms_key_id" in value:
-        pairs.append((f"{key_prefix}KmsKeyId", str(value["kms_key_id"])))
-    if "progress" in value:
-        pairs.append((f"{key_prefix}Progress", str(value["progress"])))
-    if "snapshot_id" in value:
-        pairs.append((f"{key_prefix}SnapshotId", str(value["snapshot_id"])))
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-    if "status_message" in value:
-        pairs.append((f"{key_prefix}StatusMessage", str(value["status_message"])))
-    if "url" in value:
-        pairs.append((f"{key_prefix}Url", str(value["url"])))
-    if "user_bucket" in value:
-        import capo_ec2.types.user_bucket_details
-
-        capo_ec2.types.user_bucket_details.serialize_ec2_query(
-            value["user_bucket"], pairs, f"{key_prefix}UserBucket"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> SnapshotTaskDetail:
     out: SnapshotTaskDetail = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")

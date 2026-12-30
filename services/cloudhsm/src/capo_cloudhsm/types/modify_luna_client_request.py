@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: ModifyLunaClientRequest) -> dict:
     out["ClientArn"] = value["client_arn"]
     out["Certificate"] = value["certificate"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ModifyLunaClientRequest:
-    out: ModifyLunaClientRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientArn") is not None:
-        out["client_arn"] = data["ClientArn"]
-    else:
-        out["client_arn"] = ""
-    if data.get("Certificate") is not None:
-        out["certificate"] = data["Certificate"]
-    else:
-        out["certificate"] = ""
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.availability_zone_id
     import capo_ec2.types.availability_zone_name
@@ -87,53 +85,3 @@ def serialize_ec2_query(
         pairs.append(
             (f"{key_prefix}DefaultNativeVlan", str(value["default_native_vlan"]))
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreateSecondaryNetworkRequest:
-    out: CreateSecondaryNetworkRequest = {}  # type: ignore[typeddict-item]
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_ipv4_cidr_block = el.find("Ipv4CidrBlock")
-    if child_ipv4_cidr_block is not None:
-        out["ipv4_cidr_block"] = str(child_ipv4_cidr_block.text or "")
-    child_network_type = el.find("NetworkType")
-    if child_network_type is not None:
-        import capo_ec2.types.secondary_network_type
-
-        out["network_type"] = (
-            capo_ec2.types.secondary_network_type.deserialize_ec2_query(
-                child_network_type
-            )
-        )
-    child_vlan_mode = el.find("VlanMode")
-    if child_vlan_mode is not None:
-        import capo_ec2.types.secondary_network_vlan_mode
-
-        out["vlan_mode"] = (
-            capo_ec2.types.secondary_network_vlan_mode.deserialize_ec2_query(
-                child_vlan_mode
-            )
-        )
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_availability_zone = el.find("AvailabilityZone")
-    if child_availability_zone is not None:
-        out["availability_zone"] = str(child_availability_zone.text or "")
-    child_availability_zone_id = el.find("AvailabilityZoneId")
-    if child_availability_zone_id is not None:
-        out["availability_zone_id"] = str(child_availability_zone_id.text or "")
-    child_default_native_vlan = el.find("DefaultNativeVlan")
-    if child_default_native_vlan is not None:
-        out["default_native_vlan"] = int(child_default_native_vlan.text or "")
-    return out

@@ -62,66 +62,6 @@ class GetTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTemplateResponse) -> dict:
-    out: dict = {}
-    out["templateId"] = value["template_id"]
-    out["templateArn"] = value["template_arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "layout_configuration" in value:
-        import capo_connectcases.types.layout_configuration
-
-        out["layoutConfiguration"] = (
-            capo_connectcases.types.layout_configuration.serialize_json(
-                value["layout_configuration"]
-            )
-        )
-    if "required_fields" in value:
-        import capo_connectcases.types.required_field_list
-
-        out["requiredFields"] = (
-            capo_connectcases.types.required_field_list.serialize_json(
-                value["required_fields"]
-            )
-        )
-    if "tags" in value:
-        import capo_connectcases.types.tags
-
-        out["tags"] = capo_connectcases.types.tags.serialize_json(value["tags"])
-    out["status"] = value["status"]
-    out["deleted"] = value.get("deleted", False)
-    if "created_time" in value:
-        import capo_connectcases.types.created_time
-
-        out["createdTime"] = capo_connectcases.types.created_time.serialize_json(
-            value["created_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_connectcases.types.last_modified_time
-
-        out["lastModifiedTime"] = (
-            capo_connectcases.types.last_modified_time.serialize_json(
-                value["last_modified_time"]
-            )
-        )
-    if "rules" in value:
-        import capo_connectcases.types.template_case_rule_list
-
-        out["rules"] = capo_connectcases.types.template_case_rule_list.serialize_json(
-            value["rules"]
-        )
-    if "tag_propagation_configurations" in value:
-        import capo_connectcases.types.tag_propagation_configuration_list
-
-        out["tagPropagationConfigurations"] = (
-            capo_connectcases.types.tag_propagation_configuration_list.serialize_json(
-                value["tag_propagation_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTemplateResponse:
     out: GetTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("templateId") is not None:

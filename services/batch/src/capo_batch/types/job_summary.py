@@ -59,67 +59,6 @@ class JobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobSummary) -> dict:
-    out: dict = {}
-    if "job_arn" in value:
-        out["jobArn"] = value["job_arn"]
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "job_name" in value:
-        out["jobName"] = value["job_name"]
-    if "capacity_usage" in value:
-        import capo_batch.types.job_capacity_usage_summary_list
-
-        out["capacityUsage"] = (
-            capo_batch.types.job_capacity_usage_summary_list.serialize_json(
-                value["capacity_usage"]
-            )
-        )
-    if "created_at" in value:
-        out["createdAt"] = value["created_at"]
-    if "scheduled_at" in value:
-        out["scheduledAt"] = value["scheduled_at"]
-    if "share_identifier" in value:
-        out["shareIdentifier"] = value["share_identifier"]
-    if "status" in value:
-        import capo_batch.types.job_status
-
-        out["status"] = capo_batch.types.job_status.serialize_json(value["status"])
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "started_at" in value:
-        out["startedAt"] = value["started_at"]
-    if "stopped_at" in value:
-        out["stoppedAt"] = value["stopped_at"]
-    if "container" in value:
-        import capo_batch.types.container_summary
-
-        out["container"] = capo_batch.types.container_summary.serialize_json(
-            value["container"]
-        )
-    if "array_properties" in value:
-        import capo_batch.types.array_properties_summary
-
-        out["arrayProperties"] = (
-            capo_batch.types.array_properties_summary.serialize_json(
-                value["array_properties"]
-            )
-        )
-    if "node_properties" in value:
-        import capo_batch.types.node_properties_summary
-
-        out["nodeProperties"] = capo_batch.types.node_properties_summary.serialize_json(
-            value["node_properties"]
-        )
-    if "job_definition" in value:
-        out["jobDefinition"] = value["job_definition"]
-    if "is_cancelled" in value:
-        out["isCancelled"] = value["is_cancelled"]
-    if "is_terminated" in value:
-        out["isTerminated"] = value["is_terminated"]
-    return out
-
-
 def deserialize_json(data: dict) -> JobSummary:
     out: JobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:

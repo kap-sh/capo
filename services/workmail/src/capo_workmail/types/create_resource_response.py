@@ -14,13 +14,6 @@ class CreateResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateResourceResponse) -> dict:
-    out: dict = {}
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateResourceResponse:
     out: CreateResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:

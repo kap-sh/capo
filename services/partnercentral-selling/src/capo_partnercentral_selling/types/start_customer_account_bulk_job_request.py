@@ -28,23 +28,6 @@ def serialize_aws_json_1_0(value: StartCustomerAccountBulkJobRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StartCustomerAccountBulkJobRequest:
-    out: StartCustomerAccountBulkJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("FileUri") is not None:
-        out["file_uri"] = data["FileUri"]
-    else:
-        out["file_uri"] = ""
-    return out
-
-
 def redact_sensitive(value: StartCustomerAccountBulkJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_uri" in value:

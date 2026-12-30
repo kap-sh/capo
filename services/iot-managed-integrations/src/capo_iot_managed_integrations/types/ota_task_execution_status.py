@@ -15,9 +15,5 @@ OtaTaskExecutionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OtaTaskExecutionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> OtaTaskExecutionStatus:
     return cast(OtaTaskExecutionStatus, data)

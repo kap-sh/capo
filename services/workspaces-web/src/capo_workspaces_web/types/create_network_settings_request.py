@@ -52,39 +52,6 @@ def serialize_json(value: CreateNetworkSettingsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateNetworkSettingsRequest:
-    out: CreateNetworkSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("vpcId") is not None:
-        out["vpc_id"] = data["vpcId"]
-    else:
-        out["vpc_id"] = ""
-    if data.get("subnetIds") is not None:
-        import capo_workspaces_web.types.subnet_id_list
-
-        out["subnet_ids"] = capo_workspaces_web.types.subnet_id_list.deserialize_json(
-            data["subnetIds"]
-        )
-    else:
-        out["subnet_ids"] = []
-    if data.get("securityGroupIds") is not None:
-        import capo_workspaces_web.types.security_group_id_list
-
-        out["security_group_ids"] = (
-            capo_workspaces_web.types.security_group_id_list.deserialize_json(
-                data["securityGroupIds"]
-            )
-        )
-    else:
-        out["security_group_ids"] = []
-    if data.get("tags") is not None:
-        import capo_workspaces_web.types.tag_list
-
-        out["tags"] = capo_workspaces_web.types.tag_list.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateNetworkSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

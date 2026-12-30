@@ -11,15 +11,6 @@ __listOfDetectedDataDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfDetectedDataDetails) -> list:
-    import capo_macie2.types.detected_data_details
-
-    out: list = []
-    for item in value:
-        out.append(capo_macie2.types.detected_data_details.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfDetectedDataDetails:
     import capo_macie2.types.detected_data_details
 

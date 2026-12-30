@@ -23,25 +23,6 @@ class ListReviewTemplateAnswersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReviewTemplateAnswersOutput) -> dict:
-    out: dict = {}
-    if "template_arn" in value:
-        out["TemplateArn"] = value["template_arn"]
-    if "lens_alias" in value:
-        out["LensAlias"] = value["lens_alias"]
-    if "answer_summaries" in value:
-        import capo_wellarchitected.types.review_template_answer_summaries
-
-        out["AnswerSummaries"] = (
-            capo_wellarchitected.types.review_template_answer_summaries.serialize_json(
-                value["answer_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListReviewTemplateAnswersOutput:
     out: ListReviewTemplateAnswersOutput = {}  # type: ignore[typeddict-item]
     if data.get("TemplateArn") is not None:

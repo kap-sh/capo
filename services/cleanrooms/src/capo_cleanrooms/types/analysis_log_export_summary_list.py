@@ -11,17 +11,6 @@ AnalysisLogExportSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisLogExportSummaryList) -> list:
-    import capo_cleanrooms.types.analysis_log_export_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cleanrooms.types.analysis_log_export_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AnalysisLogExportSummaryList:
     import capo_cleanrooms.types.analysis_log_export_summary
 

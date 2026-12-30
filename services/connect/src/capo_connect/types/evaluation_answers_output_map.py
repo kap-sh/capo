@@ -13,15 +13,6 @@ EvaluationAnswersOutputMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: EvaluationAnswersOutputMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_connect.types.evaluation_answer_output
-
-        out[key] = capo_connect.types.evaluation_answer_output.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationAnswersOutputMap:
     out: EvaluationAnswersOutputMap = {}
     for key, value in data.items():

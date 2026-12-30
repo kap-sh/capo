@@ -16,16 +16,6 @@ class UpdateOmniDashboardOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateOmniDashboardOutput) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.omni_dashboard
-
-    out["omniDashboard"] = capo_cloudwatchomni.types.omni_dashboard.serialize_cbor(
-        value["omni_dashboard"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateOmniDashboardOutput:
     out: UpdateOmniDashboardOutput = {}  # type: ignore[typeddict-item]
     if data.get("omniDashboard") is not None:

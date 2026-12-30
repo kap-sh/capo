@@ -18,17 +18,6 @@ class ParameterInlinePolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParameterInlinePolicy) -> dict:
-    out: dict = {}
-    if "policy_text" in value:
-        out["PolicyText"] = value["policy_text"]
-    if "policy_type" in value:
-        out["PolicyType"] = value["policy_type"]
-    if "policy_status" in value:
-        out["PolicyStatus"] = value["policy_status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ParameterInlinePolicy:
     out: ParameterInlinePolicy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyText") is not None:

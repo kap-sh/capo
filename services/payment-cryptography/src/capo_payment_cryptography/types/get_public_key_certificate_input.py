@@ -20,12 +20,3 @@ def serialize_aws_json_1_0(value: GetPublicKeyCertificateInput) -> dict:
     out: dict = {}
     out["KeyIdentifier"] = value["key_identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetPublicKeyCertificateInput:
-    out: GetPublicKeyCertificateInput = {}  # type: ignore[typeddict-item]
-    if data.get("KeyIdentifier") is not None:
-        out["key_identifier"] = data["KeyIdentifier"]
-    else:
-        out["key_identifier"] = ""
-    return out

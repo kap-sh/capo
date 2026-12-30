@@ -48,45 +48,6 @@ class RepositoryMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryMetadata) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "repository_id" in value:
-        out["repositoryId"] = value["repository_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "repository_description" in value:
-        out["repositoryDescription"] = value["repository_description"]
-    if "default_branch" in value:
-        out["defaultBranch"] = value["default_branch"]
-    if "last_modified_date" in value:
-        import capo_codecommit.types.last_modified_date
-
-        out["lastModifiedDate"] = (
-            capo_codecommit.types.last_modified_date.serialize_aws_json_1_1(
-                value["last_modified_date"]
-            )
-        )
-    if "creation_date" in value:
-        import capo_codecommit.types.creation_date
-
-        out["creationDate"] = (
-            capo_codecommit.types.creation_date.serialize_aws_json_1_1(
-                value["creation_date"]
-            )
-        )
-    if "clone_url_http" in value:
-        out["cloneUrlHttp"] = value["clone_url_http"]
-    if "clone_url_ssh" in value:
-        out["cloneUrlSsh"] = value["clone_url_ssh"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RepositoryMetadata:
     out: RepositoryMetadata = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

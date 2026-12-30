@@ -21,10 +21,3 @@ def serialize_json(value: S3AccessConfig) -> dict:
     if "access_log_location" in value:
         out["accessLogLocation"] = value["access_log_location"]
     return out
-
-
-def deserialize_json(data: dict) -> S3AccessConfig:
-    out: S3AccessConfig = {}  # type: ignore[typeddict-item]
-    if data.get("accessLogLocation") is not None:
-        out["access_log_location"] = data["accessLogLocation"]
-    return out

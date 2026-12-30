@@ -16,14 +16,3 @@ def serialize_json(value: MergeConstructs) -> list:
     for item in value:
         out.append(capo_mgn.types.merge_construct.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> MergeConstructs:
-    import capo_mgn.types.merge_construct
-
-    out: MergeConstructs = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_mgn.types.merge_construct.deserialize_json(item))
-    return out

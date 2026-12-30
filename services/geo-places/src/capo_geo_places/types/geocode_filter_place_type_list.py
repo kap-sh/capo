@@ -20,18 +20,5 @@ def serialize_json(value: GeocodeFilterPlaceTypeList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> GeocodeFilterPlaceTypeList:
-    import capo_geo_places.types.geocode_filter_place_type
-
-    out: GeocodeFilterPlaceTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_places.types.geocode_filter_place_type.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: GeocodeFilterPlaceTypeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

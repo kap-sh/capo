@@ -42,33 +42,6 @@ class ImportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportJobSummary) -> dict:
-    out: dict = {}
-    out["importJobId"] = value["import_job_id"]
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    out["uploadId"] = value["upload_id"]
-    out["knowledgeBaseArn"] = value["knowledge_base_arn"]
-    out["importJobType"] = value["import_job_type"]
-    out["status"] = value["status"]
-    out["createdTime"] = value["created_time"].timestamp()
-    out["lastModifiedTime"] = value["last_modified_time"].timestamp()
-    if "metadata" in value:
-        import capo_wisdom.types.content_metadata
-
-        out["metadata"] = capo_wisdom.types.content_metadata.serialize_json(
-            value["metadata"]
-        )
-    if "external_source_configuration" in value:
-        import capo_wisdom.types.external_source_configuration
-
-        out["externalSourceConfiguration"] = (
-            capo_wisdom.types.external_source_configuration.serialize_json(
-                value["external_source_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImportJobSummary:
     out: ImportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("importJobId") is not None:

@@ -16,17 +16,6 @@ class DeleteAnnotationStoreVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAnnotationStoreVersionsResponse) -> dict:
-    out: dict = {}
-    if "errors" in value:
-        import capo_omics.types.version_delete_error_list
-
-        out["errors"] = capo_omics.types.version_delete_error_list.serialize_json(
-            value["errors"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAnnotationStoreVersionsResponse:
     out: DeleteAnnotationStoreVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:

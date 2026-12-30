@@ -18,12 +18,3 @@ def serialize_json(value: StartTelemetryPipelineRefreshInput) -> dict:
     out: dict = {}
     out["PipelineIdentifier"] = value["pipeline_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> StartTelemetryPipelineRefreshInput:
-    out: StartTelemetryPipelineRefreshInput = {}  # type: ignore[typeddict-item]
-    if data.get("PipelineIdentifier") is not None:
-        out["pipeline_identifier"] = data["PipelineIdentifier"]
-    else:
-        out["pipeline_identifier"] = ""
-    return out

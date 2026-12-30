@@ -22,21 +22,6 @@ def serialize_aws_json_1_0(value: DelegationCapabilityParameterList) -> list:
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> DelegationCapabilityParameterList:
-    import capo_coda.types.delegation_capability_parameter
-
-    out: DelegationCapabilityParameterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_coda.types.delegation_capability_parameter.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: DelegationCapabilityParameterList) -> list[Any]:
     import capo_coda.types.delegation_capability_parameter
 

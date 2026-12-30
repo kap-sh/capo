@@ -22,23 +22,6 @@ class ContainerServiceEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerServiceEndpoint) -> dict:
-    out: dict = {}
-    if "container_name" in value:
-        out["containerName"] = value["container_name"]
-    if "container_port" in value:
-        out["containerPort"] = value["container_port"]
-    if "health_check" in value:
-        import capo_lightsail.types.container_service_health_check_config
-
-        out["healthCheck"] = (
-            capo_lightsail.types.container_service_health_check_config.serialize_aws_json_1_1(
-                value["health_check"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ContainerServiceEndpoint:
     out: ContainerServiceEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("containerName") is not None:

@@ -23,25 +23,6 @@ class GetHealthResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetHealthResponse) -> dict:
-    out: dict = {}
-    if "score" in value:
-        out["Score"] = value["score"]
-    import capo_sesv2.types.health_status
-
-    out["Status"] = capo_sesv2.types.health_status.serialize_json(value["status"])
-    if "last_updated_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["LastUpdatedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["last_updated_timestamp"]
-        )
-    import capo_sesv2.types.health_vital_list
-
-    out["Vitals"] = capo_sesv2.types.health_vital_list.serialize_json(value["vitals"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetHealthResponse:
     out: GetHealthResponse = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:

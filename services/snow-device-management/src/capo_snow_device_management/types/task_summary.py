@@ -22,22 +22,6 @@ class TaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskSummary) -> dict:
-    out: dict = {}
-    out["taskId"] = value["task_id"]
-    if "task_arn" in value:
-        out["taskArn"] = value["task_arn"]
-    if "state" in value:
-        out["state"] = value["state"]
-    if "tags" in value:
-        import capo_snow_device_management.types.tag_map
-
-        out["tags"] = capo_snow_device_management.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TaskSummary:
     out: TaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

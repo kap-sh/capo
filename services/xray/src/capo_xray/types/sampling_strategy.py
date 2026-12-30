@@ -36,16 +36,3 @@ def serialize_json(value: SamplingStrategy) -> dict:
             else value["value"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SamplingStrategy:
-    out: SamplingStrategy = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        import capo_xray.types.sampling_strategy_name
-
-        out["name"] = capo_xray.types.sampling_strategy_name.deserialize_json(
-            data["Name"]
-        )
-    if data.get("Value") is not None:
-        out["value"] = float(data["Value"])
-    return out

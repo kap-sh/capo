@@ -14,13 +14,6 @@ class CreateConnectClientAddInResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateConnectClientAddInResult) -> dict:
-    out: dict = {}
-    if "add_in_id" in value:
-        out["AddInId"] = value["add_in_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateConnectClientAddInResult:
     out: CreateConnectClientAddInResult = {}  # type: ignore[typeddict-item]
     if data.get("AddInId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateConnectClientAddInResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateConnectClientAddInResult) -> dict:
-    out: dict = {}
-    if "add_in_id" in value:
-        out["AddInId"] = value["add_in_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateConnectClientAddInResult:
     out: CreateConnectClientAddInResult = {}  # type: ignore[typeddict-item]
     if data.get("AddInId") is not None:

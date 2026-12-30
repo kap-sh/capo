@@ -37,20 +37,3 @@ def serialize_json(value: ListImportJobsRequest) -> dict:
     if "page_size" in value:
         out["PageSize"] = value["page_size"]
     return out
-
-
-def deserialize_json(data: dict) -> ListImportJobsRequest:
-    out: ListImportJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ImportDestinationType") is not None:
-        import capo_sesv2.types.import_destination_type
-
-        out["import_destination_type"] = (
-            capo_sesv2.types.import_destination_type.deserialize_json(
-                data["ImportDestinationType"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    return out

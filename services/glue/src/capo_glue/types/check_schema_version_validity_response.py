@@ -17,14 +17,6 @@ class CheckSchemaVersionValidityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CheckSchemaVersionValidityResponse) -> dict:
-    out: dict = {}
-    out["Valid"] = value.get("valid", False)
-    if "error" in value:
-        out["Error"] = value["error"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CheckSchemaVersionValidityResponse:
     out: CheckSchemaVersionValidityResponse = {}  # type: ignore[typeddict-item]
     if data.get("Valid") is not None:

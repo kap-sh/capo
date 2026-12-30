@@ -8,11 +8,6 @@ class ImportWorkspaceMediaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportWorkspaceMediaResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> ImportWorkspaceMediaResponse:
     out: ImportWorkspaceMediaResponse = {}  # type: ignore[typeddict-item]
     return out

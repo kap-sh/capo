@@ -18,12 +18,3 @@ def serialize_cbor(value: DeleteAccessGrantInput) -> dict:
     out: dict = {}
     out["grantId"] = value["grant_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> DeleteAccessGrantInput:
-    out: DeleteAccessGrantInput = {}  # type: ignore[typeddict-item]
-    if data.get("grantId") is not None:
-        out["grant_id"] = data["grantId"]
-    else:
-        out["grant_id"] = ""
-    return out

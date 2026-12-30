@@ -37,33 +37,6 @@ class SupportPermitSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportPermitSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    import capo_supportauthz.types.permit
-
-    out["permit"] = capo_supportauthz.types.permit.serialize_json(value["permit"])
-    import capo_supportauthz.types.support_permit_status
-
-    out["status"] = capo_supportauthz.types.support_permit_status.serialize_json(
-        value["status"]
-    )
-    import capo_supportauthz.types.signing_key_info
-
-    out["signingKeyInfo"] = capo_supportauthz.types.signing_key_info.serialize_json(
-        value["signing_key_info"]
-    )
-    import capo_supportauthz.types._prelude.timestamp
-
-    out["createdAt"] = capo_supportauthz.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "support_case_display_id" in value:
-        out["supportCaseDisplayId"] = value["support_case_display_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SupportPermitSummary:
     out: SupportPermitSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

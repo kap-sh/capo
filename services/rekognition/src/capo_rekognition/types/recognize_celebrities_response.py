@@ -24,35 +24,6 @@ class RecognizeCelebritiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecognizeCelebritiesResponse) -> dict:
-    out: dict = {}
-    if "celebrity_faces" in value:
-        import capo_rekognition.types.celebrity_list
-
-        out["CelebrityFaces"] = (
-            capo_rekognition.types.celebrity_list.serialize_aws_json_1_1(
-                value["celebrity_faces"]
-            )
-        )
-    if "unrecognized_faces" in value:
-        import capo_rekognition.types.compared_face_list
-
-        out["UnrecognizedFaces"] = (
-            capo_rekognition.types.compared_face_list.serialize_aws_json_1_1(
-                value["unrecognized_faces"]
-            )
-        )
-    if "orientation_correction" in value:
-        import capo_rekognition.types.orientation_correction
-
-        out["OrientationCorrection"] = (
-            capo_rekognition.types.orientation_correction.serialize_aws_json_1_1(
-                value["orientation_correction"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RecognizeCelebritiesResponse:
     out: RecognizeCelebritiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("CelebrityFaces") is not None:

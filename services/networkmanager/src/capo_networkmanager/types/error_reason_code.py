@@ -15,9 +15,5 @@ ErrorReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ErrorReasonCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ErrorReasonCode:
     return cast(ErrorReasonCode, data)

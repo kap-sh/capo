@@ -19,21 +19,6 @@ class GetDelegationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDelegationsResponse) -> dict:
-    out: dict = {}
-    if "delegations" in value:
-        import capo_auditmanager.types.delegation_metadata_list
-
-        out["delegations"] = (
-            capo_auditmanager.types.delegation_metadata_list.serialize_json(
-                value["delegations"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDelegationsResponse:
     out: GetDelegationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("delegations") is not None:

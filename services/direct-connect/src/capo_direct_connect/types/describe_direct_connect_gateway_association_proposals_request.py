@@ -53,23 +53,6 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DescribeDirectConnectGatewayAssociationProposalsRequest:
-    out: DescribeDirectConnectGatewayAssociationProposalsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("directConnectGatewayId") is not None:
-        out["direct_connect_gateway_id"] = data["directConnectGatewayId"]
-    if data.get("proposalId") is not None:
-        out["proposal_id"] = data["proposalId"]
-    if data.get("associatedGatewayId") is not None:
-        out["associated_gateway_id"] = data["associatedGatewayId"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(
     value: DescribeDirectConnectGatewayAssociationProposalsRequest,
@@ -85,21 +68,4 @@ def serialize_cbor(
         out["maxResults"] = value["max_results"]
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(
-    data: dict,
-) -> DescribeDirectConnectGatewayAssociationProposalsRequest:
-    out: DescribeDirectConnectGatewayAssociationProposalsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("directConnectGatewayId") is not None:
-        out["direct_connect_gateway_id"] = data["directConnectGatewayId"]
-    if data.get("proposalId") is not None:
-        out["proposal_id"] = data["proposalId"]
-    if data.get("associatedGatewayId") is not None:
-        out["associated_gateway_id"] = data["associatedGatewayId"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

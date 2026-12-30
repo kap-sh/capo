@@ -39,35 +39,6 @@ class VariablePaymentTerm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VariablePaymentTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "max_total_charge_amount" in value:
-        out["maxTotalChargeAmount"] = value["max_total_charge_amount"]
-    if "configuration" in value:
-        import capo_marketplace_agreement.types.variable_payment_term_configuration
-
-        out["configuration"] = (
-            capo_marketplace_agreement.types.variable_payment_term_configuration.serialize_aws_json_1_0(
-                value["configuration"]
-            )
-        )
-    if "payment_request_approval_strategies" in value:
-        import capo_marketplace_agreement.types.payment_request_approval_strategy_list
-
-        out["paymentRequestApprovalStrategies"] = (
-            capo_marketplace_agreement.types.payment_request_approval_strategy_list.serialize_aws_json_1_0(
-                value["payment_request_approval_strategies"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VariablePaymentTerm:
     out: VariablePaymentTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
@@ -98,35 +69,6 @@ def deserialize_aws_json_1_0(data: dict) -> VariablePaymentTerm:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VariablePaymentTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "max_total_charge_amount" in value:
-        out["maxTotalChargeAmount"] = value["max_total_charge_amount"]
-    if "configuration" in value:
-        import capo_marketplace_agreement.types.variable_payment_term_configuration
-
-        out["configuration"] = (
-            capo_marketplace_agreement.types.variable_payment_term_configuration.serialize_cbor(
-                value["configuration"]
-            )
-        )
-    if "payment_request_approval_strategies" in value:
-        import capo_marketplace_agreement.types.payment_request_approval_strategy_list
-
-        out["paymentRequestApprovalStrategies"] = (
-            capo_marketplace_agreement.types.payment_request_approval_strategy_list.serialize_cbor(
-                value["payment_request_approval_strategies"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> VariablePaymentTerm:
     out: VariablePaymentTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

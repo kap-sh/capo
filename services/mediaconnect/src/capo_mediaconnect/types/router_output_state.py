@@ -17,9 +17,5 @@ RouterOutputState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterOutputState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RouterOutputState:
     return cast(RouterOutputState, data)

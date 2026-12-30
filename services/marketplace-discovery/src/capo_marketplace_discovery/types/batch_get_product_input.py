@@ -24,18 +24,3 @@ def serialize_json(value: BatchGetProductInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetProductInput:
-    out: BatchGetProductInput = {}  # type: ignore[typeddict-item]
-    if data.get("requests") is not None:
-        import capo_marketplace_discovery.types.batch_get_product_request_entry_list
-
-        out["requests"] = (
-            capo_marketplace_discovery.types.batch_get_product_request_entry_list.deserialize_json(
-                data["requests"]
-            )
-        )
-    else:
-        out["requests"] = []
-    return out

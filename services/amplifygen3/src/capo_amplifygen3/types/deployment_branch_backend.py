@@ -17,15 +17,6 @@ class DeploymentBranchBackend(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentBranchBackend) -> dict:
-    out: dict = {}
-    if "url" in value:
-        out["Url"] = value["url"]
-    if "publishable_key_id" in value:
-        out["PublishableKeyId"] = value["publishable_key_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentBranchBackend:
     out: DeploymentBranchBackend = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:

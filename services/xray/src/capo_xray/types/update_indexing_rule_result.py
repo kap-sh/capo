@@ -14,17 +14,6 @@ class UpdateIndexingRuleResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIndexingRuleResult) -> dict:
-    out: dict = {}
-    if "indexing_rule" in value:
-        import capo_xray.types.indexing_rule
-
-        out["IndexingRule"] = capo_xray.types.indexing_rule.serialize_json(
-            value["indexing_rule"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateIndexingRuleResult:
     out: UpdateIndexingRuleResult = {}  # type: ignore[typeddict-item]
     if data.get("IndexingRule") is not None:

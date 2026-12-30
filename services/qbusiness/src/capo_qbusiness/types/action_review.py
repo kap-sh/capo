@@ -27,27 +27,6 @@ class ActionReview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionReview) -> dict:
-    out: dict = {}
-    if "plugin_id" in value:
-        out["pluginId"] = value["plugin_id"]
-    if "plugin_type" in value:
-        import capo_qbusiness.types.plugin_type
-
-        out["pluginType"] = capo_qbusiness.types.plugin_type.serialize_json(
-            value["plugin_type"]
-        )
-    if "payload" in value:
-        import capo_qbusiness.types.action_review_payload
-
-        out["payload"] = capo_qbusiness.types.action_review_payload.serialize_json(
-            value["payload"]
-        )
-    if "payload_field_name_separator" in value:
-        out["payloadFieldNameSeparator"] = value["payload_field_name_separator"]
-    return out
-
-
 def deserialize_json(data: dict) -> ActionReview:
     out: ActionReview = {}  # type: ignore[typeddict-item]
     if data.get("pluginId") is not None:

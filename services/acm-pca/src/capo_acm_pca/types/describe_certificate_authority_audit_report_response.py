@@ -25,31 +25,6 @@ class DescribeCertificateAuthorityAuditReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeCertificateAuthorityAuditReportResponse,
-) -> dict:
-    out: dict = {}
-    if "audit_report_status" in value:
-        import capo_acm_pca.types.audit_report_status
-
-        out["AuditReportStatus"] = (
-            capo_acm_pca.types.audit_report_status.serialize_aws_json_1_1(
-                value["audit_report_status"]
-            )
-        )
-    if "s3_bucket_name" in value:
-        out["S3BucketName"] = value["s3_bucket_name"]
-    if "s3_key" in value:
-        out["S3Key"] = value["s3_key"]
-    if "created_at" in value:
-        import capo_acm_pca.types.t_stamp
-
-        out["CreatedAt"] = capo_acm_pca.types.t_stamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeCertificateAuthorityAuditReportResponse:
@@ -76,29 +51,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeCertificateAuthorityAuditReportResponse) -> dict:
-    out: dict = {}
-    if "audit_report_status" in value:
-        import capo_acm_pca.types.audit_report_status
-
-        out["AuditReportStatus"] = (
-            capo_acm_pca.types.audit_report_status.serialize_cbor(
-                value["audit_report_status"]
-            )
-        )
-    if "s3_bucket_name" in value:
-        out["S3BucketName"] = value["s3_bucket_name"]
-    if "s3_key" in value:
-        out["S3Key"] = value["s3_key"]
-    if "created_at" in value:
-        import capo_acm_pca.types.t_stamp
-
-        out["CreatedAt"] = capo_acm_pca.types.t_stamp.serialize_cbor(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeCertificateAuthorityAuditReportResponse:
     out: DescribeCertificateAuthorityAuditReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuditReportStatus") is not None:

@@ -35,20 +35,3 @@ def serialize_json(value: SegmentAttributeValue) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SegmentAttributeValue:
-    out: SegmentAttributeValue = {}  # type: ignore[typeddict-item]
-    if data.get("valueString") is not None:
-        out["value_string"] = data["valueString"]
-    if data.get("valueInteger") is not None:
-        out["value_integer"] = data["valueInteger"]
-    if data.get("valueMap") is not None:
-        import capo_connectcampaignsv2.types.segment_attributes
-
-        out["value_map"] = (
-            capo_connectcampaignsv2.types.segment_attributes.deserialize_json(
-                data["valueMap"]
-            )
-        )
-    return out

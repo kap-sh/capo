@@ -16,17 +16,6 @@ class AgentQualityMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentQualityMetrics) -> dict:
-    out: dict = {}
-    if "audio" in value:
-        import capo_connect.types.audio_quality_metrics_info
-
-        out["Audio"] = capo_connect.types.audio_quality_metrics_info.serialize_json(
-            value["audio"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentQualityMetrics:
     out: AgentQualityMetrics = {}  # type: ignore[typeddict-item]
     if data.get("Audio") is not None:

@@ -22,16 +22,6 @@ class TransformedLogRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TransformedLogRecord) -> dict:
-    out: dict = {}
-    out["eventNumber"] = value.get("event_number", 0)
-    if "event_message" in value:
-        out["eventMessage"] = value["event_message"]
-    if "transformed_event_message" in value:
-        out["transformedEventMessage"] = value["transformed_event_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TransformedLogRecord:
     out: TransformedLogRecord = {}  # type: ignore[typeddict-item]
     if data.get("eventNumber") is not None:

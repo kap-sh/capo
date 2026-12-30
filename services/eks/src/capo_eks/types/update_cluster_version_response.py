@@ -14,15 +14,6 @@ class UpdateClusterVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateClusterVersionResponse) -> dict:
-    out: dict = {}
-    if "update" in value:
-        import capo_eks.types.update
-
-        out["update"] = capo_eks.types.update.serialize_json(value["update"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateClusterVersionResponse:
     out: UpdateClusterVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("update") is not None:

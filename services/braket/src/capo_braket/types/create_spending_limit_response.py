@@ -14,12 +14,6 @@ class CreateSpendingLimitResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSpendingLimitResponse) -> dict:
-    out: dict = {}
-    out["spendingLimitArn"] = value["spending_limit_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSpendingLimitResponse:
     out: CreateSpendingLimitResponse = {}  # type: ignore[typeddict-item]
     if data.get("spendingLimitArn") is not None:

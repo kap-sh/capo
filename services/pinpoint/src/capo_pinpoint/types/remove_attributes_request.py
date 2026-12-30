@@ -31,24 +31,3 @@ def serialize_json(value: RemoveAttributesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> RemoveAttributesRequest:
-    out: RemoveAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("AttributeType") is not None:
-        out["attribute_type"] = data["AttributeType"]
-    else:
-        out["attribute_type"] = ""
-    if data.get("UpdateAttributesRequest") is not None:
-        import capo_pinpoint.types.update_attributes_request
-
-        out["update_attributes_request"] = (
-            capo_pinpoint.types.update_attributes_request.deserialize_json(
-                data["UpdateAttributesRequest"]
-            )
-        )
-    return out

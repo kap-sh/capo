@@ -19,19 +19,6 @@ class FlowOutputField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowOutputField) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_bedrock_agent_runtime.types.flow_execution_content
-
-    out["content"] = (
-        capo_bedrock_agent_runtime.types.flow_execution_content.serialize_json(
-            value["content"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> FlowOutputField:
     out: FlowOutputField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

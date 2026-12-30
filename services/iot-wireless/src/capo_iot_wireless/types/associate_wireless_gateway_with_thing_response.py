@@ -8,11 +8,6 @@ class AssociateWirelessGatewayWithThingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateWirelessGatewayWithThingResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateWirelessGatewayWithThingResponse:
     out: AssociateWirelessGatewayWithThingResponse = {}  # type: ignore[typeddict-item]
     return out

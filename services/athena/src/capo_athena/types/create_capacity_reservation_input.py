@@ -29,20 +29,3 @@ def serialize_json(value: CreateCapacityReservationInput) -> dict:
 
         out["Tags"] = capo_athena.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateCapacityReservationInput:
-    out: CreateCapacityReservationInput = {}  # type: ignore[typeddict-item]
-    if data.get("TargetDpus") is not None:
-        out["target_dpus"] = data["TargetDpus"]
-    else:
-        out["target_dpus"] = 0
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Tags") is not None:
-        import capo_athena.types.tag_list
-
-        out["tags"] = capo_athena.types.tag_list.deserialize_json(data["Tags"])
-    return out

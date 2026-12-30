@@ -19,23 +19,6 @@ class KubernetesMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubernetesMetadata) -> dict:
-    out: dict = {}
-    if "local_service_name" in value:
-        out["localServiceName"] = value["local_service_name"]
-    if "local_pod_name" in value:
-        out["localPodName"] = value["local_pod_name"]
-    if "local_pod_namespace" in value:
-        out["localPodNamespace"] = value["local_pod_namespace"]
-    if "remote_service_name" in value:
-        out["remoteServiceName"] = value["remote_service_name"]
-    if "remote_pod_name" in value:
-        out["remotePodName"] = value["remote_pod_name"]
-    if "remote_pod_namespace" in value:
-        out["remotePodNamespace"] = value["remote_pod_namespace"]
-    return out
-
-
 def deserialize_json(data: dict) -> KubernetesMetadata:
     out: KubernetesMetadata = {}  # type: ignore[typeddict-item]
     if data.get("localServiceName") is not None:

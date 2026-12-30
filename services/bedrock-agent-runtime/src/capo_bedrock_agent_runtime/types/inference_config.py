@@ -27,16 +27,3 @@ def serialize_json(value: InferenceConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> InferenceConfig:
-    out: InferenceConfig = {}  # type: ignore[typeddict-item]
-    if data.get("textInferenceConfig") is not None:
-        import capo_bedrock_agent_runtime.types.text_inference_config
-
-        out["text_inference_config"] = (
-            capo_bedrock_agent_runtime.types.text_inference_config.deserialize_json(
-                data["textInferenceConfig"]
-            )
-        )
-    return out

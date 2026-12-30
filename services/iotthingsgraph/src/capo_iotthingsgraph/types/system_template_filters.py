@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: SystemTemplateFilters) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> SystemTemplateFilters:
-    import capo_iotthingsgraph.types.system_template_filter
-
-    out: SystemTemplateFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_iotthingsgraph.types.system_template_filter.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

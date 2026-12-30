@@ -40,24 +40,3 @@ def serialize_aws_json_1_1(value: ListAssignmentsForHITRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListAssignmentsForHITRequest:
-    out: ListAssignmentsForHITRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HITId") is not None:
-        out["hit_id"] = data["HITId"]
-    else:
-        out["hit_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("AssignmentStatuses") is not None:
-        import capo_mturk.types.assignment_status_list
-
-        out["assignment_statuses"] = (
-            capo_mturk.types.assignment_status_list.deserialize_aws_json_1_1(
-                data["AssignmentStatuses"]
-            )
-        )
-    return out

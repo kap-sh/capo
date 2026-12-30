@@ -52,51 +52,6 @@ class Evidence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Evidence) -> dict:
-    out: dict = {}
-    if "data_source" in value:
-        out["dataSource"] = value["data_source"]
-    if "evidence_aws_account_id" in value:
-        out["evidenceAwsAccountId"] = value["evidence_aws_account_id"]
-    if "time" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["time"] = capo_auditmanager.types.timestamp.serialize_json(value["time"])
-    if "event_source" in value:
-        out["eventSource"] = value["event_source"]
-    if "event_name" in value:
-        out["eventName"] = value["event_name"]
-    if "evidence_by_type" in value:
-        out["evidenceByType"] = value["evidence_by_type"]
-    if "resources_included" in value:
-        import capo_auditmanager.types.resources
-
-        out["resourcesIncluded"] = capo_auditmanager.types.resources.serialize_json(
-            value["resources_included"]
-        )
-    if "attributes" in value:
-        import capo_auditmanager.types.evidence_attributes
-
-        out["attributes"] = capo_auditmanager.types.evidence_attributes.serialize_json(
-            value["attributes"]
-        )
-    if "iam_id" in value:
-        out["iamId"] = value["iam_id"]
-    if "compliance_check" in value:
-        out["complianceCheck"] = value["compliance_check"]
-    if "aws_organization" in value:
-        out["awsOrganization"] = value["aws_organization"]
-    if "aws_account_id" in value:
-        out["awsAccountId"] = value["aws_account_id"]
-    if "evidence_folder_id" in value:
-        out["evidenceFolderId"] = value["evidence_folder_id"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "assessment_report_selection" in value:
-        out["assessmentReportSelection"] = value["assessment_report_selection"]
-    return out
-
-
 def deserialize_json(data: dict) -> Evidence:
     out: Evidence = {}  # type: ignore[typeddict-item]
     if data.get("dataSource") is not None:

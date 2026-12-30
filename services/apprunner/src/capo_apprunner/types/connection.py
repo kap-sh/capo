@@ -28,33 +28,6 @@ class Connection(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Connection) -> dict:
-    out: dict = {}
-    if "connection_name" in value:
-        out["ConnectionName"] = value["connection_name"]
-    if "connection_arn" in value:
-        out["ConnectionArn"] = value["connection_arn"]
-    if "provider_type" in value:
-        import capo_apprunner.types.provider_type
-
-        out["ProviderType"] = capo_apprunner.types.provider_type.serialize_aws_json_1_0(
-            value["provider_type"]
-        )
-    if "status" in value:
-        import capo_apprunner.types.connection_status
-
-        out["Status"] = capo_apprunner.types.connection_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_apprunner.types.timestamp
-
-        out["CreatedAt"] = capo_apprunner.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Connection:
     out: Connection = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionName") is not None:

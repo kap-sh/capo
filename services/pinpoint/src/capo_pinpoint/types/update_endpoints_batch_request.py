@@ -29,20 +29,3 @@ def serialize_json(value: UpdateEndpointsBatchRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateEndpointsBatchRequest:
-    out: UpdateEndpointsBatchRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("EndpointBatchRequest") is not None:
-        import capo_pinpoint.types.endpoint_batch_request
-
-        out["endpoint_batch_request"] = (
-            capo_pinpoint.types.endpoint_batch_request.deserialize_json(
-                data["EndpointBatchRequest"]
-            )
-        )
-    return out

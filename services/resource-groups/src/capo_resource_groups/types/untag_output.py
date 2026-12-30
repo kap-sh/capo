@@ -17,19 +17,6 @@ class UntagOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UntagOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "keys" in value:
-        import capo_resource_groups.types.tag_key_list
-
-        out["Keys"] = capo_resource_groups.types.tag_key_list.serialize_json(
-            value["keys"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UntagOutput:
     out: UntagOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

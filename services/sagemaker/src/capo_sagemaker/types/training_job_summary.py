@@ -48,59 +48,6 @@ class TrainingJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingJobSummary) -> dict:
-    out: dict = {}
-    if "training_job_name" in value:
-        out["TrainingJobName"] = value["training_job_name"]
-    if "training_job_arn" in value:
-        out["TrainingJobArn"] = value["training_job_arn"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "training_end_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["TrainingEndTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["training_end_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "training_job_status" in value:
-        import capo_sagemaker.types.training_job_status
-
-        out["TrainingJobStatus"] = (
-            capo_sagemaker.types.training_job_status.serialize_aws_json_1_1(
-                value["training_job_status"]
-            )
-        )
-    if "secondary_status" in value:
-        import capo_sagemaker.types.secondary_status
-
-        out["SecondaryStatus"] = (
-            capo_sagemaker.types.secondary_status.serialize_aws_json_1_1(
-                value["secondary_status"]
-            )
-        )
-    if "warm_pool_status" in value:
-        import capo_sagemaker.types.warm_pool_status
-
-        out["WarmPoolStatus"] = (
-            capo_sagemaker.types.warm_pool_status.serialize_aws_json_1_1(
-                value["warm_pool_status"]
-            )
-        )
-    if "training_plan_arn" in value:
-        out["TrainingPlanArn"] = value["training_plan_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrainingJobSummary:
     out: TrainingJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("TrainingJobName") is not None:

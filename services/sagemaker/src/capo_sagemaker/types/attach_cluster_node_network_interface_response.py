@@ -27,19 +27,6 @@ class AttachClusterNodeNetworkInterfaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttachClusterNodeNetworkInterfaceResponse) -> dict:
-    out: dict = {}
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    if "node_id" in value:
-        out["NodeId"] = value["node_id"]
-    if "network_interface_id" in value:
-        out["NetworkInterfaceId"] = value["network_interface_id"]
-    if "attachment_id" in value:
-        out["AttachmentId"] = value["attachment_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AttachClusterNodeNetworkInterfaceResponse:
     out: AttachClusterNodeNetworkInterfaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:

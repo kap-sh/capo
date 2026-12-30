@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.integer
@@ -70,40 +68,3 @@ def serialize_ec2_query(
                 "true" if value["allow_reassignment"] else "false",
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> AssignPrivateIpAddressesRequest:
-    out: AssignPrivateIpAddressesRequest = {}  # type: ignore[typeddict-item]
-    child_ipv4_prefixes = el.find("Ipv4Prefix")
-    if child_ipv4_prefixes is not None:
-        import capo_ec2.types.ip_prefix_list
-
-        out["ipv4_prefixes"] = capo_ec2.types.ip_prefix_list.deserialize_ec2_query(
-            child_ipv4_prefixes
-        )
-    child_ipv4_prefix_count = el.find("Ipv4PrefixCount")
-    if child_ipv4_prefix_count is not None:
-        out["ipv4_prefix_count"] = int(child_ipv4_prefix_count.text or "")
-    child_network_interface_id = el.find("networkInterfaceId")
-    if child_network_interface_id is not None:
-        out["network_interface_id"] = str(child_network_interface_id.text or "")
-    child_private_ip_addresses = el.find("privateIpAddress")
-    if child_private_ip_addresses is not None:
-        import capo_ec2.types.private_ip_address_string_list
-
-        out["private_ip_addresses"] = (
-            capo_ec2.types.private_ip_address_string_list.deserialize_ec2_query(
-                child_private_ip_addresses
-            )
-        )
-    child_secondary_private_ip_address_count = el.find("secondaryPrivateIpAddressCount")
-    if child_secondary_private_ip_address_count is not None:
-        out["secondary_private_ip_address_count"] = int(
-            child_secondary_private_ip_address_count.text or ""
-        )
-    child_allow_reassignment = el.find("allowReassignment")
-    if child_allow_reassignment is not None:
-        out["allow_reassignment"] = (
-            child_allow_reassignment.text or ""
-        ).lower() == "true"
-    return out

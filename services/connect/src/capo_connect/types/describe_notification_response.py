@@ -16,16 +16,6 @@ class DescribeNotificationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeNotificationResponse) -> dict:
-    out: dict = {}
-    import capo_connect.types.notification
-
-    out["Notification"] = capo_connect.types.notification.serialize_json(
-        value["notification"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeNotificationResponse:
     out: DescribeNotificationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Notification") is not None:

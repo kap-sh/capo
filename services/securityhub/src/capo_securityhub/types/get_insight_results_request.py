@@ -17,12 +17,3 @@ class GetInsightResultsRequest(TypedDict, closed=True):
 def serialize_json(value: GetInsightResultsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetInsightResultsRequest:
-    out: GetInsightResultsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InsightArn") is not None:
-        out["insight_arn"] = data["InsightArn"]
-    else:
-        out["insight_arn"] = ""
-    return out

@@ -24,33 +24,6 @@ class GcpScopeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GcpScopeConfiguration) -> dict:
-    out: dict = {}
-    if "vm_scanning" in value:
-        import capo_inspector2.types.gcp_capability_scope
-
-        out["vmScanning"] = capo_inspector2.types.gcp_capability_scope.serialize_json(
-            value["vm_scanning"]
-        )
-    if "container_image_scanning" in value:
-        import capo_inspector2.types.gcp_capability_scope
-
-        out["containerImageScanning"] = (
-            capo_inspector2.types.gcp_capability_scope.serialize_json(
-                value["container_image_scanning"]
-            )
-        )
-    if "serverless_scanning" in value:
-        import capo_inspector2.types.gcp_capability_scope
-
-        out["serverlessScanning"] = (
-            capo_inspector2.types.gcp_capability_scope.serialize_json(
-                value["serverless_scanning"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GcpScopeConfiguration:
     out: GcpScopeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vmScanning") is not None:

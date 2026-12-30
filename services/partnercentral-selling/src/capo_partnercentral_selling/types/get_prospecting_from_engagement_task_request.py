@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: GetProspectingFromEngagementTaskRequest) -> di
     out["Catalog"] = value["catalog"]
     out["TaskIdentifier"] = value["task_identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetProspectingFromEngagementTaskRequest:
-    out: GetProspectingFromEngagementTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("TaskIdentifier") is not None:
-        out["task_identifier"] = data["TaskIdentifier"]
-    else:
-        out["task_identifier"] = ""
-    return out

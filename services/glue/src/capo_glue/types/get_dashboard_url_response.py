@@ -14,12 +14,6 @@ class GetDashboardUrlResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDashboardUrlResponse) -> dict:
-    out: dict = {}
-    out["Url"] = value["url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDashboardUrlResponse:
     out: GetDashboardUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:

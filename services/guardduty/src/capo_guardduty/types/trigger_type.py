@@ -9,9 +9,5 @@ TriggerType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TriggerType:
     return cast(TriggerType, data)

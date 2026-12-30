@@ -17,15 +17,6 @@ class Segment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Segment) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "document" in value:
-        out["Document"] = value["document"]
-    return out
-
-
 def deserialize_json(data: dict) -> Segment:
     out: Segment = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

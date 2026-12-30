@@ -14,17 +14,6 @@ class HttpDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpDescriptor) -> dict:
-    out: dict = {}
-    if "source" in value:
-        import capo_agent_registry.types.descriptor_source
-
-        out["source"] = capo_agent_registry.types.descriptor_source.serialize_json(
-            value["source"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> HttpDescriptor:
     out: HttpDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:

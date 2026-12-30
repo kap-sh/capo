@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.block_device_mapping_request_list
     import capo_ec2.types.boolean
@@ -89,59 +87,3 @@ def serialize_ec2_query(
         capo_ec2.types.block_device_mapping_request_list.serialize_ec2_query(
             value["block_device_mappings"], pairs, f"{key_prefix}BlockDeviceMapping"
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreateImageRequest:
-    out: CreateImageRequest = {}  # type: ignore[typeddict-item]
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_snapshot_location = el.find("SnapshotLocation")
-    if child_snapshot_location is not None:
-        import capo_ec2.types.snapshot_location_enum
-
-        out["snapshot_location"] = (
-            capo_ec2.types.snapshot_location_enum.deserialize_ec2_query(
-                child_snapshot_location
-            )
-        )
-    child_boot_mode_override = el.find("BootModeOverride")
-    if child_boot_mode_override is not None:
-        import capo_ec2.types.boot_mode_override_values
-
-        out["boot_mode_override"] = (
-            capo_ec2.types.boot_mode_override_values.deserialize_ec2_query(
-                child_boot_mode_override
-            )
-        )
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_instance_id = el.find("instanceId")
-    if child_instance_id is not None:
-        out["instance_id"] = str(child_instance_id.text or "")
-    child_name = el.find("name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    child_description = el.find("description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_no_reboot = el.find("noReboot")
-    if child_no_reboot is not None:
-        out["no_reboot"] = (child_no_reboot.text or "").lower() == "true"
-    child_block_device_mappings = el.find("blockDeviceMapping")
-    if child_block_device_mappings is not None:
-        import capo_ec2.types.block_device_mapping_request_list
-
-        out["block_device_mappings"] = (
-            capo_ec2.types.block_device_mapping_request_list.deserialize_ec2_query(
-                child_block_device_mappings
-            )
-        )
-    return out

@@ -42,24 +42,3 @@ def serialize_json(value: SparkEmrPropertiesPatch) -> dict:
     if "managed_endpoint_arn" in value:
         out["managedEndpointArn"] = value["managed_endpoint_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> SparkEmrPropertiesPatch:
-    out: SparkEmrPropertiesPatch = {}  # type: ignore[typeddict-item]
-    if data.get("computeArn") is not None:
-        out["compute_arn"] = data["computeArn"]
-    if data.get("instanceProfileArn") is not None:
-        out["instance_profile_arn"] = data["instanceProfileArn"]
-    if data.get("javaVirtualEnv") is not None:
-        out["java_virtual_env"] = data["javaVirtualEnv"]
-    if data.get("logUri") is not None:
-        out["log_uri"] = data["logUri"]
-    if data.get("pythonVirtualEnv") is not None:
-        out["python_virtual_env"] = data["pythonVirtualEnv"]
-    if data.get("runtimeRole") is not None:
-        out["runtime_role"] = data["runtimeRole"]
-    if data.get("trustedCertificatesS3Uri") is not None:
-        out["trusted_certificates_s3_uri"] = data["trustedCertificatesS3Uri"]
-    if data.get("managedEndpointArn") is not None:
-        out["managed_endpoint_arn"] = data["managedEndpointArn"]
-    return out

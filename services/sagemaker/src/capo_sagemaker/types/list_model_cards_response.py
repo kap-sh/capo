@@ -19,21 +19,6 @@ class ListModelCardsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListModelCardsResponse) -> dict:
-    out: dict = {}
-    if "model_card_summaries" in value:
-        import capo_sagemaker.types.model_card_summary_list
-
-        out["ModelCardSummaries"] = (
-            capo_sagemaker.types.model_card_summary_list.serialize_aws_json_1_1(
-                value["model_card_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListModelCardsResponse:
     out: ListModelCardsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelCardSummaries") is not None:

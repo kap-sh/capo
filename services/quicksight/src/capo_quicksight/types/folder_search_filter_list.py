@@ -18,14 +18,3 @@ def serialize_json(value: FolderSearchFilterList) -> list:
     for item in value:
         out.append(capo_quicksight.types.folder_search_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> FolderSearchFilterList:
-    import capo_quicksight.types.folder_search_filter
-
-    out: FolderSearchFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_quicksight.types.folder_search_filter.deserialize_json(item))
-    return out

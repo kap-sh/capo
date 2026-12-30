@@ -19,21 +19,6 @@ class ContainerPortMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerPortMapping) -> dict:
-    out: dict = {}
-    if "container_port" in value:
-        out["ContainerPort"] = value["container_port"]
-    if "connection_port" in value:
-        out["ConnectionPort"] = value["connection_port"]
-    if "protocol" in value:
-        import capo_gamelift.types.ip_protocol
-
-        out["Protocol"] = capo_gamelift.types.ip_protocol.serialize_aws_json_1_1(
-            value["protocol"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ContainerPortMapping:
     out: ContainerPortMapping = {}  # type: ignore[typeddict-item]
     if data.get("ContainerPort") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerPortMapping:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerPortMapping) -> dict:
-    out: dict = {}
-    if "container_port" in value:
-        out["ContainerPort"] = value["container_port"]
-    if "connection_port" in value:
-        out["ConnectionPort"] = value["connection_port"]
-    if "protocol" in value:
-        import capo_gamelift.types.ip_protocol
-
-        out["Protocol"] = capo_gamelift.types.ip_protocol.serialize_cbor(
-            value["protocol"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ContainerPortMapping:
     out: ContainerPortMapping = {}  # type: ignore[typeddict-item]
     if data.get("ContainerPort") is not None:

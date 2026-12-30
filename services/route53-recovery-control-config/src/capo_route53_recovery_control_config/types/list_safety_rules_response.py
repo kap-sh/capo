@@ -21,21 +21,6 @@ class ListSafetyRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSafetyRulesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "safety_rules" in value:
-        import capo_route53_recovery_control_config.types.__list_of_rule
-
-        out["SafetyRules"] = (
-            capo_route53_recovery_control_config.types.__list_of_rule.serialize_json(
-                value["safety_rules"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListSafetyRulesResponse:
     out: ListSafetyRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

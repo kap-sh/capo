@@ -35,26 +35,6 @@ class ExtensionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtensionSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["displayName"] = value["display_name"]
-    out["arn"] = value["arn"]
-    out["version"] = value["version"]
-    if "overview" in value:
-        out["overview"] = value["overview"]
-    if "documentation_link" in value:
-        out["documentationLink"] = value["documentation_link"]
-    if "release_notes" in value:
-        out["releaseNotes"] = value["release_notes"]
-    import capo_cloudextensions.types.iso_timestamp
-
-    out["releasedAt"] = capo_cloudextensions.types.iso_timestamp.serialize_json(
-        value["released_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ExtensionSummary:
     out: ExtensionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

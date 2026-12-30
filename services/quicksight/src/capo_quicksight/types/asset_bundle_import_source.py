@@ -34,21 +34,6 @@ def serialize_json(value: AssetBundleImportSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportSource:
-    out: AssetBundleImportSource = {}  # type: ignore[typeddict-item]
-    if data.get("Body") is not None:
-        import capo_quicksight.types.asset_bundle_import_body_blob
-
-        out["body"] = (
-            capo_quicksight.types.asset_bundle_import_body_blob.deserialize_json(
-                data["Body"]
-            )
-        )
-    if data.get("S3Uri") is not None:
-        out["s3_uri"] = data["S3Uri"]
-    return out
-
-
 def redact_sensitive(value: AssetBundleImportSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:

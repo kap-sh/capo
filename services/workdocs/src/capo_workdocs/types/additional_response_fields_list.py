@@ -20,16 +20,3 @@ def serialize_json(value: AdditionalResponseFieldsList) -> list:
             capo_workdocs.types.additional_response_field_type.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> AdditionalResponseFieldsList:
-    import capo_workdocs.types.additional_response_field_type
-
-    out: AdditionalResponseFieldsList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_workdocs.types.additional_response_field_type.deserialize_json(item)
-        )
-    return out

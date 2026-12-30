@@ -20,16 +20,3 @@ class GetMedicalCodingJobRequest(TypedDict, closed=True):
 def serialize_json(value: GetMedicalCodingJobRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMedicalCodingJobRequest:
-    out: GetMedicalCodingJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    return out

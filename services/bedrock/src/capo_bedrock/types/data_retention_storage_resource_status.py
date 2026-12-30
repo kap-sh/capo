@@ -11,9 +11,5 @@ DataRetentionStorageResourceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataRetentionStorageResourceStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DataRetentionStorageResourceStatus:
     return cast(DataRetentionStorageResourceStatus, data)

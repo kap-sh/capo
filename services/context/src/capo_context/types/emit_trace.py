@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.context#EmitTrace``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 EmitTrace: TypeAlias = Literal[
     "ENABLED",
@@ -11,7 +11,3 @@ EmitTrace: TypeAlias = Literal[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: EmitTrace) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> EmitTrace:
-    return cast(EmitTrace, data)

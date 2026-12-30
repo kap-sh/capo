@@ -34,39 +34,6 @@ class BrandSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrandSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "brand_id" in value:
-        out["BrandId"] = value["brand_id"]
-    if "brand_name" in value:
-        out["BrandName"] = value["brand_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "brand_status" in value:
-        import capo_quicksight.types.brand_status
-
-        out["BrandStatus"] = capo_quicksight.types.brand_status.serialize_json(
-            value["brand_status"]
-        )
-    if "created_time" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["LastUpdatedTime"] = (
-            capo_quicksight.types._prelude.timestamp.serialize_json(
-                value["last_updated_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BrandSummary:
     out: BrandSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

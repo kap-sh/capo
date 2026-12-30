@@ -23,20 +23,3 @@ class GetKxChangesetRequest(TypedDict, closed=True):
 def serialize_json(value: GetKxChangesetRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetKxChangesetRequest:
-    out: GetKxChangesetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("databaseName") is not None:
-        out["database_name"] = data["databaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("changesetId") is not None:
-        out["changeset_id"] = data["changesetId"]
-    else:
-        out["changeset_id"] = ""
-    return out

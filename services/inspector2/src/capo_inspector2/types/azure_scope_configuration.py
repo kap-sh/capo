@@ -24,33 +24,6 @@ class AzureScopeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureScopeConfiguration) -> dict:
-    out: dict = {}
-    if "vm_scanning" in value:
-        import capo_inspector2.types.scope_configuration
-
-        out["vmScanning"] = capo_inspector2.types.scope_configuration.serialize_json(
-            value["vm_scanning"]
-        )
-    if "container_image_scanning" in value:
-        import capo_inspector2.types.scope_configuration
-
-        out["containerImageScanning"] = (
-            capo_inspector2.types.scope_configuration.serialize_json(
-                value["container_image_scanning"]
-            )
-        )
-    if "serverless_scanning" in value:
-        import capo_inspector2.types.scope_configuration
-
-        out["serverlessScanning"] = (
-            capo_inspector2.types.scope_configuration.serialize_json(
-                value["serverless_scanning"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AzureScopeConfiguration:
     out: AzureScopeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vmScanning") is not None:

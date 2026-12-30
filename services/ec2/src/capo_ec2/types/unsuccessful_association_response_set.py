@@ -13,19 +13,6 @@ UnsuccessfulAssociationResponseSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: UnsuccessfulAssociationResponseSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.unsuccessful_association_response_object
-
-        capo_ec2.types.unsuccessful_association_response_object.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> UnsuccessfulAssociationResponseSet:
     import capo_ec2.types.unsuccessful_association_response_object
 

@@ -17,18 +17,6 @@ class ListDataSourceRunActivitiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataSourceRunActivitiesOutput) -> dict:
-    out: dict = {}
-    import capo_datazone.types.data_source_run_activities
-
-    out["items"] = capo_datazone.types.data_source_run_activities.serialize_json(
-        value["items"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDataSourceRunActivitiesOutput:
     out: ListDataSourceRunActivitiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

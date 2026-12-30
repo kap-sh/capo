@@ -67,36 +67,3 @@ def serialize_aws_json_1_1(value: CreateSnapmirrorRelationshipRequest) -> dict:
 
         out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateSnapmirrorRelationshipRequest:
-    out: CreateSnapmirrorRelationshipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Source") is not None:
-        import capo_fsx.types.create_snapmirror_source
-
-        out["source"] = (
-            capo_fsx.types.create_snapmirror_source.deserialize_aws_json_1_1(
-                data["Source"]
-            )
-        )
-    if data.get("Destination") is not None:
-        import capo_fsx.types.create_snapmirror_destination
-
-        out["destination"] = (
-            capo_fsx.types.create_snapmirror_destination.deserialize_aws_json_1_1(
-                data["Destination"]
-            )
-        )
-    if data.get("PolicyId") is not None:
-        out["policy_id"] = data["PolicyId"]
-    if data.get("TransferSchedule") is not None:
-        out["transfer_schedule"] = data["TransferSchedule"]
-    if data.get("ThrottleInKbps") is not None:
-        out["throttle_in_kbps"] = data["ThrottleInKbps"]
-    if data.get("Tags") is not None:
-        import capo_fsx.types.tags
-
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    return out

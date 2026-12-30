@@ -32,22 +32,3 @@ def serialize_aws_json_1_1(value: ListMobileSdkReleasesRequest) -> dict:
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListMobileSdkReleasesRequest:
-    out: ListMobileSdkReleasesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Platform") is not None:
-        import capo_wafv2.types.platform
-
-        out["platform"] = capo_wafv2.types.platform.deserialize_aws_json_1_1(
-            data["Platform"]
-        )
-    else:
-        import typing
-
-        out["platform"] = typing.cast("capo_wafv2.types.platform.Platform", "")
-    if data.get("NextMarker") is not None:
-        out["next_marker"] = data["NextMarker"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

@@ -14,17 +14,6 @@ class PutResourcePolicyResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutResourcePolicyResult) -> dict:
-    out: dict = {}
-    if "resource_policy" in value:
-        import capo_xray.types.resource_policy
-
-        out["ResourcePolicy"] = capo_xray.types.resource_policy.serialize_json(
-            value["resource_policy"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PutResourcePolicyResult:
     out: PutResourcePolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("ResourcePolicy") is not None:

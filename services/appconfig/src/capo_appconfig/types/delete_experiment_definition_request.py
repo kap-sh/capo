@@ -22,22 +22,3 @@ class DeleteExperimentDefinitionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteExperimentDefinitionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteExperimentDefinitionRequest:
-    out: DeleteExperimentDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationIdentifier") is not None:
-        out["application_identifier"] = data["ApplicationIdentifier"]
-    else:
-        out["application_identifier"] = ""
-    if data.get("ExperimentDefinitionIdentifier") is not None:
-        out["experiment_definition_identifier"] = data["ExperimentDefinitionIdentifier"]
-    else:
-        out["experiment_definition_identifier"] = ""
-    if data.get("DeleteType") is not None:
-        import capo_appconfig.types.delete_type
-
-        out["delete_type"] = capo_appconfig.types.delete_type.deserialize_json(
-            data["DeleteType"]
-        )
-    return out

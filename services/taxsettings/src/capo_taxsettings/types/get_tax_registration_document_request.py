@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_taxsettings.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_taxsettings.types.destination_s3_location
     import capo_taxsettings.types.tax_document_metadata
@@ -40,29 +38,4 @@ def serialize_json(value: GetTaxRegistrationDocumentRequest) -> dict:
             value["tax_document_metadata"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> GetTaxRegistrationDocumentRequest:
-    out: GetTaxRegistrationDocumentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("destinationS3Location") is not None:
-        import capo_taxsettings.types.destination_s3_location
-
-        out["destination_s3_location"] = (
-            capo_taxsettings.types.destination_s3_location.deserialize_json(
-                data["destinationS3Location"]
-            )
-        )
-    if data.get("taxDocumentMetadata") is not None:
-        import capo_taxsettings.types.tax_document_metadata
-
-        out["tax_document_metadata"] = (
-            capo_taxsettings.types.tax_document_metadata.deserialize_json(
-                data["taxDocumentMetadata"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GetTaxRegistrationDocumentRequest.tax_document_metadata required"
-        )
     return out

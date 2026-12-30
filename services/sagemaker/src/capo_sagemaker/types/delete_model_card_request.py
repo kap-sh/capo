@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: DeleteModelCardRequest) -> dict:
     if "model_card_name" in value:
         out["ModelCardName"] = value["model_card_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteModelCardRequest:
-    out: DeleteModelCardRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelCardName") is not None:
-        out["model_card_name"] = data["ModelCardName"]
-    return out

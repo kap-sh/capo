@@ -52,32 +52,3 @@ def serialize_json(value: GetFindingsTrendsV2Request) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> GetFindingsTrendsV2Request:
-    out: GetFindingsTrendsV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_securityhub.types.findings_trends_filters
-
-        out["filters"] = (
-            capo_securityhub.types.findings_trends_filters.deserialize_json(
-                data["Filters"]
-            )
-        )
-    if data.get("StartTime") is not None:
-        import capo_securityhub.types.timestamp
-
-        out["start_time"] = capo_securityhub.types.timestamp.deserialize_json(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_securityhub.types.timestamp
-
-        out["end_time"] = capo_securityhub.types.timestamp.deserialize_json(
-            data["EndTime"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

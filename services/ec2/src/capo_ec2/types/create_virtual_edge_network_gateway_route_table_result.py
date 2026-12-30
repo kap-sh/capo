@@ -21,24 +21,6 @@ class CreateVirtualEdgeNetworkGatewayRouteTableResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateVirtualEdgeNetworkGatewayRouteTableResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "virtual_edge_network_gateway_route_table" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_route_table
-
-        capo_ec2.types.virtual_edge_network_gateway_route_table.serialize_ec2_query(
-            value["virtual_edge_network_gateway_route_table"],
-            pairs,
-            f"{key_prefix}VirtualEdgeNetworkGatewayRouteTable",
-        )
-    if "client_token" in value:
-        pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> CreateVirtualEdgeNetworkGatewayRouteTableResult:

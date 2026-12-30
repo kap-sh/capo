@@ -34,49 +34,6 @@ class StrategyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StrategyConfiguration) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_bedrock_agentcore_control.types.override_type
-
-        out["type"] = capo_bedrock_agentcore_control.types.override_type.serialize_json(
-            value["type"]
-        )
-    if "extraction" in value:
-        import capo_bedrock_agentcore_control.types.extraction_configuration
-
-        out["extraction"] = (
-            capo_bedrock_agentcore_control.types.extraction_configuration.serialize_json(
-                value["extraction"]
-            )
-        )
-    if "consolidation" in value:
-        import capo_bedrock_agentcore_control.types.consolidation_configuration
-
-        out["consolidation"] = (
-            capo_bedrock_agentcore_control.types.consolidation_configuration.serialize_json(
-                value["consolidation"]
-            )
-        )
-    if "reflection" in value:
-        import capo_bedrock_agentcore_control.types.reflection_configuration
-
-        out["reflection"] = (
-            capo_bedrock_agentcore_control.types.reflection_configuration.serialize_json(
-                value["reflection"]
-            )
-        )
-    if "self_managed_configuration" in value:
-        import capo_bedrock_agentcore_control.types.self_managed_configuration
-
-        out["selfManagedConfiguration"] = (
-            capo_bedrock_agentcore_control.types.self_managed_configuration.serialize_json(
-                value["self_managed_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StrategyConfiguration:
     out: StrategyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

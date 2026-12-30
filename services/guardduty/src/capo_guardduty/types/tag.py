@@ -16,15 +16,6 @@ class Tag(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Tag) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["key"] = value["key"]
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> Tag:
     out: Tag = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

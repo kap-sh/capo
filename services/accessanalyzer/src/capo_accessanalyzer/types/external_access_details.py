@@ -32,40 +32,6 @@ class ExternalAccessDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalAccessDetails) -> dict:
-    out: dict = {}
-    if "action" in value:
-        import capo_accessanalyzer.types.action_list
-
-        out["action"] = capo_accessanalyzer.types.action_list.serialize_json(
-            value["action"]
-        )
-    import capo_accessanalyzer.types.condition_key_map
-
-    out["condition"] = capo_accessanalyzer.types.condition_key_map.serialize_json(
-        value["condition"]
-    )
-    if "is_public" in value:
-        out["isPublic"] = value["is_public"]
-    if "principal" in value:
-        import capo_accessanalyzer.types.principal_map
-
-        out["principal"] = capo_accessanalyzer.types.principal_map.serialize_json(
-            value["principal"]
-        )
-    if "sources" in value:
-        import capo_accessanalyzer.types.finding_source_list
-
-        out["sources"] = capo_accessanalyzer.types.finding_source_list.serialize_json(
-            value["sources"]
-        )
-    if "resource_control_policy_restriction" in value:
-        out["resourceControlPolicyRestriction"] = value[
-            "resource_control_policy_restriction"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> ExternalAccessDetails:
     out: ExternalAccessDetails = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:

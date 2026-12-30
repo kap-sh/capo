@@ -12,9 +12,5 @@ WebExperienceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebExperienceStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> WebExperienceStatus:
     return cast(WebExperienceStatus, data)

@@ -34,19 +34,6 @@ def serialize_aws_json_1_1(value: CreateGroupRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateGroupRequest:
-    out: CreateGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityStoreId") is not None:
-        out["identity_store_id"] = data["IdentityStoreId"]
-    else:
-        out["identity_store_id"] = ""
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out
-
-
 def redact_sensitive(value: CreateGroupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:

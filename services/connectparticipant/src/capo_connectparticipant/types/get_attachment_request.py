@@ -41,22 +41,3 @@ def serialize_json(value: GetAttachmentRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> GetAttachmentRequest:
-    out: GetAttachmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AttachmentId") is not None:
-        out["attachment_id"] = data["AttachmentId"]
-    else:
-        out["attachment_id"] = ""
-    if data.get("UrlExpiryInSeconds") is not None:
-        out["url_expiry_in_seconds"] = data["UrlExpiryInSeconds"]
-    if data.get("UrlContentDisposition") is not None:
-        import capo_connectparticipant.types.content_disposition
-
-        out["url_content_disposition"] = (
-            capo_connectparticipant.types.content_disposition.deserialize_json(
-                data["UrlContentDisposition"]
-            )
-        )
-    return out

@@ -26,19 +26,6 @@ def serialize_json(value: CheckNoPublicAccessRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CheckNoPublicAccessRequest:
-    out: CheckNoPublicAccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyDocument") is not None:
-        out["policy_document"] = data["policyDocument"]
-    else:
-        out["policy_document"] = ""
-    if data.get("resourceType") is not None:
-        out["resource_type"] = data["resourceType"]
-    else:
-        out["resource_type"] = ""
-    return out
-
-
 def redact_sensitive(value: CheckNoPublicAccessRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policy_document" in value:

@@ -18,17 +18,6 @@ class ScannedItemCount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScannedItemCount) -> dict:
-    out: dict = {}
-    if "total_gb" in value:
-        out["totalGb"] = value["total_gb"]
-    if "files" in value:
-        out["files"] = value["files"]
-    if "volumes" in value:
-        out["volumes"] = value["volumes"]
-    return out
-
-
 def deserialize_json(data: dict) -> ScannedItemCount:
     out: ScannedItemCount = {}  # type: ignore[typeddict-item]
     if data.get("totalGb") is not None:

@@ -17,13 +17,6 @@ class CreateMonitorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMonitorResponse) -> dict:
-    out: dict = {}
-    out["monitorId"] = value["monitor_id"]
-    out["identityCenterApplicationArn"] = value["identity_center_application_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMonitorResponse:
     out: CreateMonitorResponse = {}  # type: ignore[typeddict-item]
     if data.get("monitorId") is not None:

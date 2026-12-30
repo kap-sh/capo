@@ -14,13 +14,6 @@ class AttachmentInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttachmentInformation) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AttachmentInformation:
     out: AttachmentInformation = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

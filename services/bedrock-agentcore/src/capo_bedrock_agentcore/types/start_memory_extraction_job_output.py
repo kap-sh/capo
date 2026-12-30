@@ -9,12 +9,6 @@ class StartMemoryExtractionJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMemoryExtractionJobOutput) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartMemoryExtractionJobOutput:
     out: StartMemoryExtractionJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

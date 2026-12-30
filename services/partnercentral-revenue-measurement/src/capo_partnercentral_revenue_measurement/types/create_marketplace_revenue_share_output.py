@@ -40,48 +40,6 @@ class CreateMarketplaceRevenueShareOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateMarketplaceRevenueShareOutput) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    if "catalog" in value:
-        import capo_partnercentral_revenue_measurement.types.catalog_name
-
-        out["Catalog"] = (
-            capo_partnercentral_revenue_measurement.types.catalog_name.serialize_cbor(
-                value["catalog"]
-            )
-        )
-    if "products" in value:
-        import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_summary_list
-
-        out["Products"] = (
-            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_summary_list.serialize_cbor(
-                value["products"]
-            )
-        )
-    if "created_date" in value:
-        import capo_partnercentral_revenue_measurement.types._prelude.timestamp
-
-        out["CreatedDate"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.serialize_cbor(
-                value["created_date"]
-            )
-        )
-    if "last_modified_date" in value:
-        import capo_partnercentral_revenue_measurement.types._prelude.timestamp
-
-        out["LastModifiedDate"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.serialize_cbor(
-                value["last_modified_date"]
-            )
-        )
-    if "revision" in value:
-        out["Revision"] = value["revision"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateMarketplaceRevenueShareOutput:
     out: CreateMarketplaceRevenueShareOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -32,39 +32,6 @@ class DetectModerationLabelsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectModerationLabelsResponse) -> dict:
-    out: dict = {}
-    if "moderation_labels" in value:
-        import capo_rekognition.types.moderation_labels
-
-        out["ModerationLabels"] = (
-            capo_rekognition.types.moderation_labels.serialize_aws_json_1_1(
-                value["moderation_labels"]
-            )
-        )
-    if "moderation_model_version" in value:
-        out["ModerationModelVersion"] = value["moderation_model_version"]
-    if "human_loop_activation_output" in value:
-        import capo_rekognition.types.human_loop_activation_output
-
-        out["HumanLoopActivationOutput"] = (
-            capo_rekognition.types.human_loop_activation_output.serialize_aws_json_1_1(
-                value["human_loop_activation_output"]
-            )
-        )
-    if "project_version" in value:
-        out["ProjectVersion"] = value["project_version"]
-    if "content_types" in value:
-        import capo_rekognition.types.content_types
-
-        out["ContentTypes"] = (
-            capo_rekognition.types.content_types.serialize_aws_json_1_1(
-                value["content_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DetectModerationLabelsResponse:
     out: DetectModerationLabelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModerationLabels") is not None:

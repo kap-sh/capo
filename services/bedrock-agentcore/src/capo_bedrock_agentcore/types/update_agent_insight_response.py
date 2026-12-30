@@ -21,24 +21,6 @@ class UpdateAgentInsightResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentInsightResponse) -> dict:
-    out: dict = {}
-    out["agentInsightId"] = value["agent_insight_id"]
-    import capo_bedrock_agentcore.types.agent_insight_archive_status
-
-    out["archiveStatus"] = (
-        capo_bedrock_agentcore.types.agent_insight_archive_status.serialize_json(
-            value["archive_status"]
-        )
-    )
-    import capo_bedrock_agentcore._protocol.serialize
-
-    out["updatedAt"] = capo_bedrock_agentcore._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAgentInsightResponse:
     out: UpdateAgentInsightResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentInsightId") is not None:

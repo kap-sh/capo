@@ -40,45 +40,6 @@ class ResourceChange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceChange) -> dict:
-    out: dict = {}
-    if "action" in value:
-        import capo_service_catalog.types.change_action
-
-        out["Action"] = capo_service_catalog.types.change_action.serialize_aws_json_1_1(
-            value["action"]
-        )
-    if "logical_resource_id" in value:
-        out["LogicalResourceId"] = value["logical_resource_id"]
-    if "physical_resource_id" in value:
-        out["PhysicalResourceId"] = value["physical_resource_id"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "replacement" in value:
-        import capo_service_catalog.types.replacement
-
-        out["Replacement"] = (
-            capo_service_catalog.types.replacement.serialize_aws_json_1_1(
-                value["replacement"]
-            )
-        )
-    if "scope" in value:
-        import capo_service_catalog.types.scope
-
-        out["Scope"] = capo_service_catalog.types.scope.serialize_aws_json_1_1(
-            value["scope"]
-        )
-    if "details" in value:
-        import capo_service_catalog.types.resource_change_details
-
-        out["Details"] = (
-            capo_service_catalog.types.resource_change_details.serialize_aws_json_1_1(
-                value["details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceChange:
     out: ResourceChange = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
@@ -121,41 +82,6 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceChange:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceChange) -> dict:
-    out: dict = {}
-    if "action" in value:
-        import capo_service_catalog.types.change_action
-
-        out["Action"] = capo_service_catalog.types.change_action.serialize_cbor(
-            value["action"]
-        )
-    if "logical_resource_id" in value:
-        out["LogicalResourceId"] = value["logical_resource_id"]
-    if "physical_resource_id" in value:
-        out["PhysicalResourceId"] = value["physical_resource_id"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "replacement" in value:
-        import capo_service_catalog.types.replacement
-
-        out["Replacement"] = capo_service_catalog.types.replacement.serialize_cbor(
-            value["replacement"]
-        )
-    if "scope" in value:
-        import capo_service_catalog.types.scope
-
-        out["Scope"] = capo_service_catalog.types.scope.serialize_cbor(value["scope"])
-    if "details" in value:
-        import capo_service_catalog.types.resource_change_details
-
-        out["Details"] = (
-            capo_service_catalog.types.resource_change_details.serialize_cbor(
-                value["details"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResourceChange:
     out: ResourceChange = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:

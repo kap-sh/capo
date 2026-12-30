@@ -13,16 +13,6 @@ class ProxyStatusReason(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxyStatusReason) -> dict:
-    out: dict = {}
-    out["code"] = value["code"]
-    if "target" in value:
-        out["target"] = value["target"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProxyStatusReason:
     out: ProxyStatusReason = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

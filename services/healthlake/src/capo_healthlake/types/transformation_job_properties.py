@@ -62,67 +62,6 @@ class TransformationJobProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TransformationJobProperties) -> dict:
-    out: dict = {}
-    out["JobId"] = value["job_id"]
-    import capo_healthlake.types.transformation_job_status
-
-    out["JobStatus"] = (
-        capo_healthlake.types.transformation_job_status.serialize_aws_json_1_0(
-            value["job_status"]
-        )
-    )
-    import capo_healthlake.types.transformation_input_data_config
-
-    out["InputDataConfig"] = (
-        capo_healthlake.types.transformation_input_data_config.serialize_aws_json_1_0(
-            value["input_data_config"]
-        )
-    )
-    import capo_healthlake.types.transformation_output_data_config
-
-    out["OutputDataConfig"] = (
-        capo_healthlake.types.transformation_output_data_config.serialize_aws_json_1_0(
-            value["output_data_config"]
-        )
-    )
-    out["DataAccessRoleArn"] = value["data_access_role_arn"]
-    import capo_healthlake.types.date_time
-
-    out["SubmitTime"] = capo_healthlake.types.date_time.serialize_aws_json_1_0(
-        value["submit_time"]
-    )
-    if "job_name" in value:
-        out["JobName"] = value["job_name"]
-    if "profile_id" in value:
-        out["ProfileId"] = value["profile_id"]
-    if "profile_name" in value:
-        out["ProfileName"] = value["profile_name"]
-    if "profile_version" in value:
-        out["ProfileVersion"] = value["profile_version"]
-    if "end_time" in value:
-        import capo_healthlake.types.date_time
-
-        out["EndTime"] = capo_healthlake.types.date_time.serialize_aws_json_1_0(
-            value["end_time"]
-        )
-    if "drift_detection_enabled" in value:
-        out["DriftDetectionEnabled"] = value["drift_detection_enabled"]
-    if "provenance_enabled" in value:
-        out["ProvenanceEnabled"] = value["provenance_enabled"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "job_progress_report" in value:
-        import capo_healthlake.types.transformation_job_progress_report
-
-        out["JobProgressReport"] = (
-            capo_healthlake.types.transformation_job_progress_report.serialize_aws_json_1_0(
-                value["job_progress_report"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TransformationJobProperties:
     out: TransformationJobProperties = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

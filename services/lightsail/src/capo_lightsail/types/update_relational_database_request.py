@@ -65,35 +65,6 @@ def serialize_aws_json_1_1(value: UpdateRelationalDatabaseRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateRelationalDatabaseRequest:
-    out: UpdateRelationalDatabaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("relationalDatabaseName") is not None:
-        out["relational_database_name"] = data["relationalDatabaseName"]
-    else:
-        out["relational_database_name"] = ""
-    if data.get("masterUserPassword") is not None:
-        out["master_user_password"] = data["masterUserPassword"]
-    if data.get("rotateMasterUserPassword") is not None:
-        out["rotate_master_user_password"] = data["rotateMasterUserPassword"]
-    if data.get("preferredBackupWindow") is not None:
-        out["preferred_backup_window"] = data["preferredBackupWindow"]
-    if data.get("preferredMaintenanceWindow") is not None:
-        out["preferred_maintenance_window"] = data["preferredMaintenanceWindow"]
-    if data.get("enableBackupRetention") is not None:
-        out["enable_backup_retention"] = data["enableBackupRetention"]
-    if data.get("disableBackupRetention") is not None:
-        out["disable_backup_retention"] = data["disableBackupRetention"]
-    if data.get("publiclyAccessible") is not None:
-        out["publicly_accessible"] = data["publiclyAccessible"]
-    if data.get("applyImmediately") is not None:
-        out["apply_immediately"] = data["applyImmediately"]
-    if data.get("caCertificateIdentifier") is not None:
-        out["ca_certificate_identifier"] = data["caCertificateIdentifier"]
-    if data.get("relationalDatabaseBlueprintId") is not None:
-        out["relational_database_blueprint_id"] = data["relationalDatabaseBlueprintId"]
-    return out
-
-
 def redact_sensitive(value: UpdateRelationalDatabaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_password" in value:

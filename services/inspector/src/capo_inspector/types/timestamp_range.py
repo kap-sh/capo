@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: TimestampRange) -> dict:
             value["end_date"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TimestampRange:
-    out: TimestampRange = {}  # type: ignore[typeddict-item]
-    if data.get("beginDate") is not None:
-        import capo_inspector.types.timestamp
-
-        out["begin_date"] = capo_inspector.types.timestamp.deserialize_aws_json_1_1(
-            data["beginDate"]
-        )
-    if data.get("endDate") is not None:
-        import capo_inspector.types.timestamp
-
-        out["end_date"] = capo_inspector.types.timestamp.deserialize_aws_json_1_1(
-            data["endDate"]
-        )
-    return out

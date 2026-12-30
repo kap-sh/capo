@@ -16,16 +16,6 @@ class DescribeVirtualServiceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeVirtualServiceOutput) -> dict:
-    out: dict = {}
-    import capo_app_mesh.types.virtual_service_data
-
-    out["virtualService"] = capo_app_mesh.types.virtual_service_data.serialize_json(
-        value["virtual_service"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeVirtualServiceOutput:
     out: DescribeVirtualServiceOutput = {}  # type: ignore[typeddict-item]
     if data.get("virtualService") is not None:

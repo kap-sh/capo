@@ -29,26 +29,6 @@ class GetSourceRepositoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSourceRepositoryResponse) -> dict:
-    out: dict = {}
-    out["spaceName"] = value["space_name"]
-    out["projectName"] = value["project_name"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_codecatalyst.types.timestamp
-
-    out["lastUpdatedTime"] = capo_codecatalyst.types.timestamp.serialize_json(
-        value["last_updated_time"]
-    )
-    import capo_codecatalyst.types.timestamp
-
-    out["createdTime"] = capo_codecatalyst.types.timestamp.serialize_json(
-        value["created_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSourceRepositoryResponse:
     out: GetSourceRepositoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceName") is not None:

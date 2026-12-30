@@ -24,18 +24,3 @@ def serialize_json(value: PutGroupingConfigurationInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutGroupingConfigurationInput:
-    out: PutGroupingConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("GroupingAttributeDefinitions") is not None:
-        import capo_application_signals.types.grouping_attribute_definitions
-
-        out["grouping_attribute_definitions"] = (
-            capo_application_signals.types.grouping_attribute_definitions.deserialize_json(
-                data["GroupingAttributeDefinitions"]
-            )
-        )
-    else:
-        out["grouping_attribute_definitions"] = []
-    return out

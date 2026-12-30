@@ -19,21 +19,6 @@ class ListArchivesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListArchivesResponse) -> dict:
-    out: dict = {}
-    if "archives" in value:
-        import capo_cloudwatch_events.types.archive_response_list
-
-        out["Archives"] = (
-            capo_cloudwatch_events.types.archive_response_list.serialize_aws_json_1_1(
-                value["archives"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListArchivesResponse:
     out: ListArchivesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Archives") is not None:

@@ -17,12 +17,3 @@ class DeleteCACertificateRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteCACertificateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCACertificateRequest:
-    out: DeleteCACertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("certificateId") is not None:
-        out["certificate_id"] = data["certificateId"]
-    else:
-        out["certificate_id"] = ""
-    return out

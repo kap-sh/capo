@@ -30,22 +30,3 @@ def serialize_aws_json_1_1(value: AttachDiskRequest) -> dict:
     if "auto_mounting" in value:
         out["autoMounting"] = value["auto_mounting"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AttachDiskRequest:
-    out: AttachDiskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("diskName") is not None:
-        out["disk_name"] = data["diskName"]
-    else:
-        out["disk_name"] = ""
-    if data.get("instanceName") is not None:
-        out["instance_name"] = data["instanceName"]
-    else:
-        out["instance_name"] = ""
-    if data.get("diskPath") is not None:
-        out["disk_path"] = data["diskPath"]
-    else:
-        out["disk_path"] = ""
-    if data.get("autoMounting") is not None:
-        out["auto_mounting"] = data["autoMounting"]
-    return out

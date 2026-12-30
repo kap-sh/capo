@@ -21,27 +21,6 @@ class BatchGetCustomDataIdentifiersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetCustomDataIdentifiersResponse) -> dict:
-    out: dict = {}
-    if "custom_data_identifiers" in value:
-        import capo_macie2.types.__list_of_batch_get_custom_data_identifier_summary
-
-        out["customDataIdentifiers"] = (
-            capo_macie2.types.__list_of_batch_get_custom_data_identifier_summary.serialize_json(
-                value["custom_data_identifiers"]
-            )
-        )
-    if "not_found_identifier_ids" in value:
-        import capo_macie2.types.__list_of__string
-
-        out["notFoundIdentifierIds"] = (
-            capo_macie2.types.__list_of__string.serialize_json(
-                value["not_found_identifier_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetCustomDataIdentifiersResponse:
     out: BatchGetCustomDataIdentifiersResponse = {}  # type: ignore[typeddict-item]
     if data.get("customDataIdentifiers") is not None:

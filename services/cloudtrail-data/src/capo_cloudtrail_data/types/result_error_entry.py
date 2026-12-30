@@ -20,14 +20,6 @@ class ResultErrorEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultErrorEntry) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["errorCode"] = value["error_code"]
-    out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResultErrorEntry:
     out: ResultErrorEntry = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

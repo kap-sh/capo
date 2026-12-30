@@ -16,15 +16,6 @@ class GetSnowballUsageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSnowballUsageResult) -> dict:
-    out: dict = {}
-    if "snowball_limit" in value:
-        out["SnowballLimit"] = value["snowball_limit"]
-    if "snowballs_in_use" in value:
-        out["SnowballsInUse"] = value["snowballs_in_use"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSnowballUsageResult:
     out: GetSnowballUsageResult = {}  # type: ignore[typeddict-item]
     if data.get("SnowballLimit") is not None:
@@ -35,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetSnowballUsageResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetSnowballUsageResult) -> dict:
-    out: dict = {}
-    if "snowball_limit" in value:
-        out["SnowballLimit"] = value["snowball_limit"]
-    if "snowballs_in_use" in value:
-        out["SnowballsInUse"] = value["snowballs_in_use"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetSnowballUsageResult:
     out: GetSnowballUsageResult = {}  # type: ignore[typeddict-item]
     if data.get("SnowballLimit") is not None:

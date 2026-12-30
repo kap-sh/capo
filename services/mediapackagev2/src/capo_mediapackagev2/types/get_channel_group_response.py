@@ -34,32 +34,6 @@ class GetChannelGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChannelGroupResponse) -> dict:
-    out: dict = {}
-    out["ChannelGroupName"] = value["channel_group_name"]
-    out["Arn"] = value["arn"]
-    out["EgressDomain"] = value["egress_domain"]
-    import capo_mediapackagev2.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_mediapackagev2.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_mediapackagev2.types._prelude.timestamp
-
-    out["ModifiedAt"] = capo_mediapackagev2.types._prelude.timestamp.serialize_json(
-        value["modified_at"]
-    )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "e_tag" in value:
-        out["ETag"] = value["e_tag"]
-    if "tags" in value:
-        import capo_mediapackagev2.types.tag_map
-
-        out["tags"] = capo_mediapackagev2.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetChannelGroupResponse:
     out: GetChannelGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelGroupName") is not None:

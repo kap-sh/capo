@@ -53,58 +53,6 @@ class SecondaryNetworkAcl(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SecondaryNetworkAcl, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "secondary_network_acl_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SecondaryNetworkAclId",
-                str(value["secondary_network_acl_id"]),
-            )
-        )
-    if "secondary_network_acl_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SecondaryNetworkAclArn",
-                str(value["secondary_network_acl_arn"]),
-            )
-        )
-    if "secondary_network_id" in value:
-        pairs.append(
-            (f"{key_prefix}SecondaryNetworkId", str(value["secondary_network_id"]))
-        )
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-    if "availability_zone_id" in value:
-        pairs.append(
-            (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
-        )
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "address_type" in value:
-        import capo_ec2.types.secondary_network_acl_address_type
-
-        capo_ec2.types.secondary_network_acl_address_type.serialize_ec2_query(
-            value["address_type"], pairs, f"{key_prefix}AddressType"
-        )
-    if "state" in value:
-        import capo_ec2.types.secondary_network_acl_state
-
-        capo_ec2.types.secondary_network_acl_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "state_reason" in value:
-        pairs.append((f"{key_prefix}StateReason", str(value["state_reason"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> SecondaryNetworkAcl:
     out: SecondaryNetworkAcl = {}  # type: ignore[typeddict-item]
     child_secondary_network_acl_id = el.find("secondaryNetworkAclId")

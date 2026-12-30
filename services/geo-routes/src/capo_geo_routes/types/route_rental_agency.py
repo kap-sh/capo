@@ -16,14 +16,6 @@ class RouteRentalAgency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteRentalAgency) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    if "url" in value:
-        out["Url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteRentalAgency:
     out: RouteRentalAgency = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

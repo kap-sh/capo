@@ -8,11 +8,6 @@ class CreateSubscriberResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSubscriberResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateSubscriberResponse:
     out: CreateSubscriberResponse = {}  # type: ignore[typeddict-item]
     return out

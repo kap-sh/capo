@@ -55,28 +55,3 @@ def serialize_json(value: UpdateAddress) -> dict:
     if "postal_code" in value:
         out["PostalCode"] = value["postal_code"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAddress:
-    out: UpdateAddress = {}  # type: ignore[typeddict-item]
-    if data.get("Address1") is not None:
-        out["address1"] = data["Address1"]
-    if data.get("Address2") is not None:
-        out["address2"] = data["Address2"]
-    if data.get("Address3") is not None:
-        out["address3"] = data["Address3"]
-    if data.get("Address4") is not None:
-        out["address4"] = data["Address4"]
-    if data.get("City") is not None:
-        out["city"] = data["City"]
-    if data.get("County") is not None:
-        out["county"] = data["County"]
-    if data.get("State") is not None:
-        out["state"] = data["State"]
-    if data.get("Province") is not None:
-        out["province"] = data["Province"]
-    if data.get("Country") is not None:
-        out["country"] = data["Country"]
-    if data.get("PostalCode") is not None:
-        out["postal_code"] = data["PostalCode"]
-    return out

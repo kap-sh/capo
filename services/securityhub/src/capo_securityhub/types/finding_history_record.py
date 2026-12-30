@@ -34,45 +34,6 @@ class FindingHistoryRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingHistoryRecord) -> dict:
-    out: dict = {}
-    if "finding_identifier" in value:
-        import capo_securityhub.types.aws_security_finding_identifier
-
-        out["FindingIdentifier"] = (
-            capo_securityhub.types.aws_security_finding_identifier.serialize_json(
-                value["finding_identifier"]
-            )
-        )
-    if "update_time" in value:
-        import capo_securityhub.types.timestamp
-
-        out["UpdateTime"] = capo_securityhub.types.timestamp.serialize_json(
-            value["update_time"]
-        )
-    if "finding_created" in value:
-        out["FindingCreated"] = value["finding_created"]
-    if "update_source" in value:
-        import capo_securityhub.types.finding_history_update_source
-
-        out["UpdateSource"] = (
-            capo_securityhub.types.finding_history_update_source.serialize_json(
-                value["update_source"]
-            )
-        )
-    if "updates" in value:
-        import capo_securityhub.types.finding_history_updates_list
-
-        out["Updates"] = (
-            capo_securityhub.types.finding_history_updates_list.serialize_json(
-                value["updates"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> FindingHistoryRecord:
     out: FindingHistoryRecord = {}  # type: ignore[typeddict-item]
     if data.get("FindingIdentifier") is not None:

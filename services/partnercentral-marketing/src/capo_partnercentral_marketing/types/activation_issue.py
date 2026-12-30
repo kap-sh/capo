@@ -36,45 +36,6 @@ class ActivationIssue(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActivationIssue) -> dict:
-    out: dict = {}
-    import capo_partnercentral_marketing.types.campaign_asset_state_reason
-
-    out["Code"] = (
-        capo_partnercentral_marketing.types.campaign_asset_state_reason.serialize_cbor(
-            value["code"]
-        )
-    )
-    if "field_id" in value:
-        out["FieldId"] = value["field_id"]
-    if "campaign_setting" in value:
-        import capo_partnercentral_marketing.types.campaign_setting
-
-        out["CampaignSetting"] = (
-            capo_partnercentral_marketing.types.campaign_setting.serialize_cbor(
-                value["campaign_setting"]
-            )
-        )
-    if "partner_profile_field" in value:
-        import capo_partnercentral_marketing.types.partner_profile_field
-
-        out["PartnerProfileField"] = (
-            capo_partnercentral_marketing.types.partner_profile_field.serialize_cbor(
-                value["partner_profile_field"]
-            )
-        )
-    if "affected_asset_ids" in value:
-        import capo_partnercentral_marketing.types.campaign_asset_id_list
-
-        out["AffectedAssetIds"] = (
-            capo_partnercentral_marketing.types.campaign_asset_id_list.serialize_cbor(
-                value["affected_asset_ids"]
-            )
-        )
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ActivationIssue:
     out: ActivationIssue = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

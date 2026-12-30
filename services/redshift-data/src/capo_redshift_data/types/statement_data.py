@@ -55,58 +55,6 @@ class StatementData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StatementData) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    if "query_string" in value:
-        out["QueryString"] = value["query_string"]
-    if "query_strings" in value:
-        import capo_redshift_data.types.statement_string_list
-
-        out["QueryStrings"] = (
-            capo_redshift_data.types.statement_string_list.serialize_aws_json_1_1(
-                value["query_strings"]
-            )
-        )
-    if "secret_arn" in value:
-        out["SecretArn"] = value["secret_arn"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "statement_name" in value:
-        out["StatementName"] = value["statement_name"]
-    if "created_at" in value:
-        import capo_redshift_data.types._prelude.timestamp
-
-        out["CreatedAt"] = (
-            capo_redshift_data.types._prelude.timestamp.serialize_aws_json_1_1(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_redshift_data.types._prelude.timestamp
-
-        out["UpdatedAt"] = (
-            capo_redshift_data.types._prelude.timestamp.serialize_aws_json_1_1(
-                value["updated_at"]
-            )
-        )
-    if "query_parameters" in value:
-        import capo_redshift_data.types.sql_parameters_list
-
-        out["QueryParameters"] = (
-            capo_redshift_data.types.sql_parameters_list.serialize_aws_json_1_1(
-                value["query_parameters"]
-            )
-        )
-    if "is_batch_statement" in value:
-        out["IsBatchStatement"] = value["is_batch_statement"]
-    if "result_format" in value:
-        out["ResultFormat"] = value["result_format"]
-    if "session_id" in value:
-        out["SessionId"] = value["session_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StatementData:
     out: StatementData = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

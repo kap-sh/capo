@@ -38,56 +38,6 @@ class WorkflowExecutionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkflowExecutionInfo) -> dict:
-    out: dict = {}
-    import capo_swf.types.workflow_execution
-
-    out["execution"] = capo_swf.types.workflow_execution.serialize_aws_json_1_0(
-        value["execution"]
-    )
-    import capo_swf.types.workflow_type
-
-    out["workflowType"] = capo_swf.types.workflow_type.serialize_aws_json_1_0(
-        value["workflow_type"]
-    )
-    import capo_swf.types.timestamp
-
-    out["startTimestamp"] = capo_swf.types.timestamp.serialize_aws_json_1_0(
-        value["start_timestamp"]
-    )
-    if "close_timestamp" in value:
-        import capo_swf.types.timestamp
-
-        out["closeTimestamp"] = capo_swf.types.timestamp.serialize_aws_json_1_0(
-            value["close_timestamp"]
-        )
-    import capo_swf.types.execution_status
-
-    out["executionStatus"] = capo_swf.types.execution_status.serialize_aws_json_1_0(
-        value["execution_status"]
-    )
-    if "close_status" in value:
-        import capo_swf.types.close_status
-
-        out["closeStatus"] = capo_swf.types.close_status.serialize_aws_json_1_0(
-            value["close_status"]
-        )
-    if "parent" in value:
-        import capo_swf.types.workflow_execution
-
-        out["parent"] = capo_swf.types.workflow_execution.serialize_aws_json_1_0(
-            value["parent"]
-        )
-    if "tag_list" in value:
-        import capo_swf.types.tag_list
-
-        out["tagList"] = capo_swf.types.tag_list.serialize_aws_json_1_0(
-            value["tag_list"]
-        )
-    out["cancelRequested"] = value.get("cancel_requested", False)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionInfo:
     out: WorkflowExecutionInfo = {}  # type: ignore[typeddict-item]
     if data.get("execution") is not None:

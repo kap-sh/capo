@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.integration_type
 
@@ -28,17 +26,3 @@ def serialize_query(
         capo_elasticache.types.integration_type.serialize_query(
             value["integration_type"], pairs, f"{key_prefix}IntegrationType"
         )
-
-
-def deserialize_query(el: Element) -> IntegrationRequest:
-    out: IntegrationRequest = {}  # type: ignore[typeddict-item]
-    child_integration_type = el.find("IntegrationType")
-    if child_integration_type is not None:
-        import capo_elasticache.types.integration_type
-
-        out["integration_type"] = (
-            capo_elasticache.types.integration_type.deserialize_query(
-                child_integration_type
-            )
-        )
-    return out

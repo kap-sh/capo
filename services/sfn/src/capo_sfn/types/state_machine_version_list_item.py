@@ -17,17 +17,6 @@ class StateMachineVersionListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StateMachineVersionListItem) -> dict:
-    out: dict = {}
-    out["stateMachineVersionArn"] = value["state_machine_version_arn"]
-    import capo_sfn.types.timestamp
-
-    out["creationDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-        value["creation_date"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StateMachineVersionListItem:
     out: StateMachineVersionListItem = {}  # type: ignore[typeddict-item]
     if data.get("stateMachineVersionArn") is not None:

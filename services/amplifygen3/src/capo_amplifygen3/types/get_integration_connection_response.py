@@ -29,26 +29,6 @@ class GetIntegrationConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIntegrationConnectionResponse) -> dict:
-    out: dict = {}
-    out["ConnectionId"] = value["connection_id"]
-    out["IntegrationName"] = value["integration_name"]
-    out["IntegrationArn"] = value["integration_arn"]
-    out["EnvironmentArn"] = value["environment_arn"]
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_amplifygen3.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetIntegrationConnectionResponse:
     out: GetIntegrationConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionId") is not None:

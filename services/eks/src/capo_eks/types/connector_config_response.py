@@ -23,25 +23,6 @@ class ConnectorConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorConfigResponse) -> dict:
-    out: dict = {}
-    if "activation_id" in value:
-        out["activationId"] = value["activation_id"]
-    if "activation_code" in value:
-        out["activationCode"] = value["activation_code"]
-    if "activation_expiry" in value:
-        import capo_eks.types.timestamp
-
-        out["activationExpiry"] = capo_eks.types.timestamp.serialize_json(
-            value["activation_expiry"]
-        )
-    if "provider" in value:
-        out["provider"] = value["provider"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectorConfigResponse:
     out: ConnectorConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("activationId") is not None:

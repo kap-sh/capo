@@ -36,30 +36,6 @@ class FlowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_bedrock_agent.types.flow_status
-
-    out["status"] = capo_bedrock_agent.types.flow_status.serialize_json(value["status"])
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    out["version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> FlowSummary:
     out: FlowSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

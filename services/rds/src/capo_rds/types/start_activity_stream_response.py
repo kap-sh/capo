@@ -32,44 +32,6 @@ class StartActivityStreamResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: StartActivityStreamResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "kms_key_id" in value:
-        pairs.append((f"{key_prefix}KmsKeyId", str(value["kms_key_id"])))
-    if "kinesis_stream_name" in value:
-        pairs.append(
-            (f"{key_prefix}KinesisStreamName", str(value["kinesis_stream_name"]))
-        )
-    if "status" in value:
-        import capo_rds.types.activity_stream_status
-
-        capo_rds.types.activity_stream_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "mode" in value:
-        import capo_rds.types.activity_stream_mode
-
-        capo_rds.types.activity_stream_mode.serialize_query(
-            value["mode"], pairs, f"{key_prefix}Mode"
-        )
-    if "engine_native_audit_fields_included" in value:
-        pairs.append(
-            (
-                f"{key_prefix}EngineNativeAuditFieldsIncluded",
-                "true" if value["engine_native_audit_fields_included"] else "false",
-            )
-        )
-    if "apply_immediately" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ApplyImmediately",
-                "true" if value["apply_immediately"] else "false",
-            )
-        )
-
-
 def deserialize_query(el: Element) -> StartActivityStreamResponse:
     out: StartActivityStreamResponse = {}  # type: ignore[typeddict-item]
     child_kms_key_id = el.find("KmsKeyId")

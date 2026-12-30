@@ -21,16 +21,3 @@ def serialize_json(value: UpdateCapacityReservationInput) -> dict:
     out: dict = {}
     out["TargetDpus"] = value["target_dpus"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCapacityReservationInput:
-    out: UpdateCapacityReservationInput = {}  # type: ignore[typeddict-item]
-    if data.get("TargetDpus") is not None:
-        out["target_dpus"] = data["TargetDpus"]
-    else:
-        out["target_dpus"] = 0
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    return out

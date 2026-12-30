@@ -9,15 +9,6 @@ ExportSummaries: TypeAlias = list["capo_simpledbv2.types.export_summary.ExportSu
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportSummaries) -> list:
-    import capo_simpledbv2.types.export_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_simpledbv2.types.export_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ExportSummaries:
     import capo_simpledbv2.types.export_summary
 

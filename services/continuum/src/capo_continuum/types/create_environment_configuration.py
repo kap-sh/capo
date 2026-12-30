@@ -40,24 +40,3 @@ def serialize_json(value: CreateEnvironmentConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateEnvironmentConfiguration:
-    out: CreateEnvironmentConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("codeConfiguration") is not None:
-        import capo_continuum.types.create_code_configuration
-
-        out["code_configuration"] = (
-            capo_continuum.types.create_code_configuration.deserialize_json(
-                data["codeConfiguration"]
-            )
-        )
-    if data.get("pentestConfiguration") is not None:
-        import capo_continuum.types.pentest_configuration_input
-
-        out["pentest_configuration"] = (
-            capo_continuum.types.pentest_configuration_input.deserialize_json(
-                data["pentestConfiguration"]
-            )
-        )
-    return out

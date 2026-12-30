@@ -14,15 +14,6 @@ class GetGroupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGroupOutput) -> dict:
-    out: dict = {}
-    if "group" in value:
-        import capo_resource_groups.types.group
-
-        out["Group"] = capo_resource_groups.types.group.serialize_json(value["group"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetGroupOutput:
     out: GetGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("Group") is not None:

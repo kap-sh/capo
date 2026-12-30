@@ -18,16 +18,3 @@ def serialize_json(value: WaterAllocationTypeList) -> list:
     for item in value:
         out.append(capo_sustainability.types.water_allocation_type.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> WaterAllocationTypeList:
-    import capo_sustainability.types.water_allocation_type
-
-    out: WaterAllocationTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_sustainability.types.water_allocation_type.deserialize_json(item)
-        )
-    return out

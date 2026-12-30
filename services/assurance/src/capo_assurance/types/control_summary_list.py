@@ -11,15 +11,6 @@ ControlSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ControlSummaryList) -> list:
-    import capo_assurance.types.control_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.control_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ControlSummaryList:
     import capo_assurance.types.control_summary
 

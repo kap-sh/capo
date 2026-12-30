@@ -30,16 +30,3 @@ def serialize_aws_json_1_1(value: ListFirewallDomainsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListFirewallDomainsRequest:
-    out: ListFirewallDomainsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FirewallDomainListId") is not None:
-        out["firewall_domain_list_id"] = data["FirewallDomainListId"]
-    else:
-        out["firewall_domain_list_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

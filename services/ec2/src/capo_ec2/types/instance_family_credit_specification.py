@@ -21,20 +21,6 @@ class InstanceFamilyCreditSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InstanceFamilyCreditSpecification, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_family" in value:
-        import capo_ec2.types.unlimited_supported_instance_family
-
-        capo_ec2.types.unlimited_supported_instance_family.serialize_ec2_query(
-            value["instance_family"], pairs, f"{key_prefix}InstanceFamily"
-        )
-    if "cpu_credits" in value:
-        pairs.append((f"{key_prefix}CpuCredits", str(value["cpu_credits"])))
-
-
 def deserialize_ec2_query(el: Element) -> InstanceFamilyCreditSpecification:
     out: InstanceFamilyCreditSpecification = {}  # type: ignore[typeddict-item]
     child_instance_family = el.find("instanceFamily")

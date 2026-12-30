@@ -19,19 +19,6 @@ class GroupByResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupByResult) -> dict:
-    out: dict = {}
-    if "group_by_field" in value:
-        out["GroupByField"] = value["group_by_field"]
-    if "group_by_values" in value:
-        import capo_securityhub.types.group_by_values
-
-        out["GroupByValues"] = capo_securityhub.types.group_by_values.serialize_json(
-            value["group_by_values"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GroupByResult:
     out: GroupByResult = {}  # type: ignore[typeddict-item]
     if data.get("GroupByField") is not None:

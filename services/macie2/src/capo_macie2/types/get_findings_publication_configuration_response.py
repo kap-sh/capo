@@ -16,19 +16,6 @@ class GetFindingsPublicationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingsPublicationConfigurationResponse) -> dict:
-    out: dict = {}
-    if "security_hub_configuration" in value:
-        import capo_macie2.types.security_hub_configuration
-
-        out["securityHubConfiguration"] = (
-            capo_macie2.types.security_hub_configuration.serialize_json(
-                value["security_hub_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFindingsPublicationConfigurationResponse:
     out: GetFindingsPublicationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityHubConfiguration") is not None:

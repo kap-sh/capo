@@ -9,15 +9,6 @@ OnDemandScanList: TypeAlias = list["capo_inspector2.types.on_demand_scan.OnDeman
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnDemandScanList) -> list:
-    import capo_inspector2.types.on_demand_scan
-
-    out: list = []
-    for item in value:
-        out.append(capo_inspector2.types.on_demand_scan.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> OnDemandScanList:
     import capo_inspector2.types.on_demand_scan
 

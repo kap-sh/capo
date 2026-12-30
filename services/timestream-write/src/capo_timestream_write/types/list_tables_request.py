@@ -31,14 +31,3 @@ def serialize_aws_json_1_0(value: ListTablesRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListTablesRequest:
-    out: ListTablesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

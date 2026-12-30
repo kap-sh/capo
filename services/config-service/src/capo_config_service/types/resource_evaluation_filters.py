@@ -45,26 +45,3 @@ def serialize_aws_json_1_1(value: ResourceEvaluationFilters) -> dict:
     if "evaluation_context_identifier" in value:
         out["EvaluationContextIdentifier"] = value["evaluation_context_identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ResourceEvaluationFilters:
-    out: ResourceEvaluationFilters = {}  # type: ignore[typeddict-item]
-    if data.get("EvaluationMode") is not None:
-        import capo_config_service.types.evaluation_mode
-
-        out["evaluation_mode"] = (
-            capo_config_service.types.evaluation_mode.deserialize_aws_json_1_1(
-                data["EvaluationMode"]
-            )
-        )
-    if data.get("TimeWindow") is not None:
-        import capo_config_service.types.time_window
-
-        out["time_window"] = (
-            capo_config_service.types.time_window.deserialize_aws_json_1_1(
-                data["TimeWindow"]
-            )
-        )
-    if data.get("EvaluationContextIdentifier") is not None:
-        out["evaluation_context_identifier"] = data["EvaluationContextIdentifier"]
-    return out

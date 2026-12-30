@@ -24,27 +24,6 @@ class GetExecutionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetExecutionResponse) -> dict:
-    out: dict = {}
-    if "execution_id" in value:
-        out["ExecutionId"] = value["execution_id"]
-    if "export" in value:
-        import capo_bcm_data_exports.types.export
-
-        out["Export"] = capo_bcm_data_exports.types.export.serialize_aws_json_1_1(
-            value["export"]
-        )
-    if "execution_status" in value:
-        import capo_bcm_data_exports.types.execution_status
-
-        out["ExecutionStatus"] = (
-            capo_bcm_data_exports.types.execution_status.serialize_aws_json_1_1(
-                value["execution_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetExecutionResponse:
     out: GetExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionId") is not None:

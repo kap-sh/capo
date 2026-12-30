@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteMLTransformRequest) -> dict:
     out: dict = {}
     out["TransformId"] = value["transform_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteMLTransformRequest:
-    out: DeleteMLTransformRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TransformId") is not None:
-        out["transform_id"] = data["TransformId"]
-    else:
-        out["transform_id"] = ""
-    return out

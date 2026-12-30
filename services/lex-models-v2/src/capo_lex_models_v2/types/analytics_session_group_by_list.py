@@ -22,18 +22,3 @@ def serialize_json(value: AnalyticsSessionGroupByList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> AnalyticsSessionGroupByList:
-    import capo_lex_models_v2.types.analytics_session_group_by_specification
-
-    out: AnalyticsSessionGroupByList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_lex_models_v2.types.analytics_session_group_by_specification.deserialize_json(
-                item
-            )
-        )
-    return out

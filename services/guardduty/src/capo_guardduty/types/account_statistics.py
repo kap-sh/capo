@@ -20,21 +20,6 @@ class AccountStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountStatistics) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "last_generated_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["lastGeneratedAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["last_generated_at"]
-        )
-    if "total_findings" in value:
-        out["totalFindings"] = value["total_findings"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccountStatistics:
     out: AccountStatistics = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

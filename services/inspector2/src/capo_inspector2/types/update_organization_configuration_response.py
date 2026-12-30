@@ -16,16 +16,6 @@ class UpdateOrganizationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOrganizationConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_inspector2.types.auto_enable
-
-    out["autoEnable"] = capo_inspector2.types.auto_enable.serialize_json(
-        value["auto_enable"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateOrganizationConfigurationResponse:
     out: UpdateOrganizationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("autoEnable") is not None:

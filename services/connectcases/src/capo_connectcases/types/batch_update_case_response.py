@@ -17,25 +17,6 @@ class BatchUpdateCaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateCaseResponse) -> dict:
-    out: dict = {}
-    import capo_connectcases.types.batch_update_case_success_entry_list
-
-    out["successfulCases"] = (
-        capo_connectcases.types.batch_update_case_success_entry_list.serialize_json(
-            value["successful_cases"]
-        )
-    )
-    import capo_connectcases.types.batch_update_case_error_entry_list
-
-    out["failedCases"] = (
-        capo_connectcases.types.batch_update_case_error_entry_list.serialize_json(
-            value["failed_cases"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchUpdateCaseResponse:
     out: BatchUpdateCaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("successfulCases") is not None:

@@ -35,49 +35,6 @@ class EnvironmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EnvironmentSummary) -> dict:
-    out: dict = {}
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    if "environment_name" in value:
-        out["environmentName"] = value["environment_name"]
-    if "vcf_version" in value:
-        import capo_evs.types.vcf_version
-
-        out["vcfVersion"] = capo_evs.types.vcf_version.serialize_aws_json_1_0(
-            value["vcf_version"]
-        )
-    if "environment_status" in value:
-        import capo_evs.types.check_result
-
-        out["environmentStatus"] = capo_evs.types.check_result.serialize_aws_json_1_0(
-            value["environment_status"]
-        )
-    if "environment_state" in value:
-        import capo_evs.types.environment_state
-
-        out["environmentState"] = (
-            capo_evs.types.environment_state.serialize_aws_json_1_0(
-                value["environment_state"]
-            )
-        )
-    if "created_at" in value:
-        import capo_evs.types._prelude.timestamp
-
-        out["createdAt"] = capo_evs.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "modified_at" in value:
-        import capo_evs.types._prelude.timestamp
-
-        out["modifiedAt"] = capo_evs.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["modified_at"]
-        )
-    if "environment_arn" in value:
-        out["environmentArn"] = value["environment_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EnvironmentSummary:
     out: EnvironmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:

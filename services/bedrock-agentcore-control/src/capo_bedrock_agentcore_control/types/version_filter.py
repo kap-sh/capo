@@ -29,14 +29,3 @@ def serialize_json(value: VersionFilter) -> dict:
     if "latest_per_branch" in value:
         out["latestPerBranch"] = value["latest_per_branch"]
     return out
-
-
-def deserialize_json(data: dict) -> VersionFilter:
-    out: VersionFilter = {}  # type: ignore[typeddict-item]
-    if data.get("branchName") is not None:
-        out["branch_name"] = data["branchName"]
-    if data.get("createdByName") is not None:
-        out["created_by_name"] = data["createdByName"]
-    if data.get("latestPerBranch") is not None:
-        out["latest_per_branch"] = data["latestPerBranch"]
-    return out

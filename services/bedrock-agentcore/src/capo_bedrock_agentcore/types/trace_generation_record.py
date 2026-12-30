@@ -36,51 +36,6 @@ class TraceGenerationRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TraceGenerationRecord) -> dict:
-    out: dict = {}
-    if "source_config" in value:
-        import capo_bedrock_agentcore.types.trace_source_config
-
-        out["sourceConfig"] = (
-            capo_bedrock_agentcore.types.trace_source_config.serialize_json(
-                value["source_config"]
-            )
-        )
-    if "selection" in value:
-        import capo_bedrock_agentcore.types.generation_selection_record
-
-        out["selection"] = (
-            capo_bedrock_agentcore.types.generation_selection_record.serialize_json(
-                value["selection"]
-            )
-        )
-    if "sampling" in value:
-        import capo_bedrock_agentcore.types.generation_sampling_config
-
-        out["sampling"] = (
-            capo_bedrock_agentcore.types.generation_sampling_config.serialize_json(
-                value["sampling"]
-            )
-        )
-    if "ground_truth" in value:
-        import capo_bedrock_agentcore.types.ground_truth_config
-
-        out["groundTruth"] = (
-            capo_bedrock_agentcore.types.ground_truth_config.serialize_json(
-                value["ground_truth"]
-            )
-        )
-    if "redaction_configuration" in value:
-        import capo_bedrock_agentcore.types.redaction_configuration
-
-        out["redactionConfiguration"] = (
-            capo_bedrock_agentcore.types.redaction_configuration.serialize_json(
-                value["redaction_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TraceGenerationRecord:
     out: TraceGenerationRecord = {}  # type: ignore[typeddict-item]
     if data.get("sourceConfig") is not None:

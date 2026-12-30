@@ -42,31 +42,6 @@ class CollaborationAnalysisTemplateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CollaborationAnalysisTemplateSummary) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    out["collaborationArn"] = value["collaboration_arn"]
-    out["collaborationId"] = value["collaboration_id"]
-    out["creatorAccountId"] = value["creator_account_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "is_synthetic_data" in value:
-        out["isSyntheticData"] = value["is_synthetic_data"]
-    return out
-
-
 def deserialize_json(data: dict) -> CollaborationAnalysisTemplateSummary:
     out: CollaborationAnalysisTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

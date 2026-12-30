@@ -47,30 +47,3 @@ def serialize_aws_json_1_0(value: ListRecommendationsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListRecommendationsRequest:
-    out: ListRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filter") is not None:
-        import capo_cost_optimization_hub.types.filter
-
-        out["filter"] = (
-            capo_cost_optimization_hub.types.filter.deserialize_aws_json_1_0(
-                data["filter"]
-            )
-        )
-    if data.get("orderBy") is not None:
-        import capo_cost_optimization_hub.types.order_by
-
-        out["order_by"] = (
-            capo_cost_optimization_hub.types.order_by.deserialize_aws_json_1_0(
-                data["orderBy"]
-            )
-        )
-    if data.get("includeAllRecommendations") is not None:
-        out["include_all_recommendations"] = data["includeAllRecommendations"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

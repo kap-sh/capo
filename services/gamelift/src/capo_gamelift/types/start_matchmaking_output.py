@@ -16,19 +16,6 @@ class StartMatchmakingOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartMatchmakingOutput) -> dict:
-    out: dict = {}
-    if "matchmaking_ticket" in value:
-        import capo_gamelift.types.matchmaking_ticket
-
-        out["MatchmakingTicket"] = (
-            capo_gamelift.types.matchmaking_ticket.serialize_aws_json_1_1(
-                value["matchmaking_ticket"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartMatchmakingOutput:
     out: StartMatchmakingOutput = {}  # type: ignore[typeddict-item]
     if data.get("MatchmakingTicket") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> StartMatchmakingOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartMatchmakingOutput) -> dict:
-    out: dict = {}
-    if "matchmaking_ticket" in value:
-        import capo_gamelift.types.matchmaking_ticket
-
-        out["MatchmakingTicket"] = (
-            capo_gamelift.types.matchmaking_ticket.serialize_cbor(
-                value["matchmaking_ticket"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartMatchmakingOutput:
     out: StartMatchmakingOutput = {}  # type: ignore[typeddict-item]
     if data.get("MatchmakingTicket") is not None:

@@ -19,21 +19,6 @@ class ListAlgorithmsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAlgorithmsOutput) -> dict:
-    out: dict = {}
-    if "algorithm_summary_list" in value:
-        import capo_sagemaker.types.algorithm_summary_list
-
-        out["AlgorithmSummaryList"] = (
-            capo_sagemaker.types.algorithm_summary_list.serialize_aws_json_1_1(
-                value["algorithm_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAlgorithmsOutput:
     out: ListAlgorithmsOutput = {}  # type: ignore[typeddict-item]
     if data.get("AlgorithmSummaryList") is not None:

@@ -25,26 +25,6 @@ class StartIndexRebuildOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartIndexRebuildOutput) -> dict:
-    out: dict = {}
-    import capo_neptunedata.types.rebuild_status
-
-    out["status"] = capo_neptunedata.types.rebuild_status.serialize_json(
-        value["status"]
-    )
-    out["rebuildId"] = value["rebuild_id"]
-    import capo_neptunedata.types.scope
-
-    out["scope"] = capo_neptunedata.types.scope.serialize_json(value["scope"])
-    out["concurrency"] = value["concurrency"]
-    import capo_neptunedata.types.write_buffer_size
-
-    out["writeBufferSize"] = capo_neptunedata.types.write_buffer_size.serialize_json(
-        value["write_buffer_size"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StartIndexRebuildOutput:
     out: StartIndexRebuildOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

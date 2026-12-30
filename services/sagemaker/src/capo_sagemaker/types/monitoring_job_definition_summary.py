@@ -27,23 +27,6 @@ class MonitoringJobDefinitionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringJobDefinitionSummary) -> dict:
-    out: dict = {}
-    if "monitoring_job_definition_name" in value:
-        out["MonitoringJobDefinitionName"] = value["monitoring_job_definition_name"]
-    if "monitoring_job_definition_arn" in value:
-        out["MonitoringJobDefinitionArn"] = value["monitoring_job_definition_arn"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "endpoint_name" in value:
-        out["EndpointName"] = value["endpoint_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MonitoringJobDefinitionSummary:
     out: MonitoringJobDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("MonitoringJobDefinitionName") is not None:

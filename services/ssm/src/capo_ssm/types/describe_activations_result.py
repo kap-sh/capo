@@ -17,19 +17,6 @@ class DescribeActivationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeActivationsResult) -> dict:
-    out: dict = {}
-    if "activation_list" in value:
-        import capo_ssm.types.activation_list
-
-        out["ActivationList"] = capo_ssm.types.activation_list.serialize_aws_json_1_1(
-            value["activation_list"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeActivationsResult:
     out: DescribeActivationsResult = {}  # type: ignore[typeddict-item]
     if data.get("ActivationList") is not None:

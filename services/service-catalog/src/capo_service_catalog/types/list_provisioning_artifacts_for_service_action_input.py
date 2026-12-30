@@ -39,23 +39,6 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> ListProvisioningArtifactsForServiceActionInput:
-    out: ListProvisioningArtifactsForServiceActionInput = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceActionId") is not None:
-        out["service_action_id"] = data["ServiceActionId"]
-    else:
-        out["service_action_id"] = ""
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListProvisioningArtifactsForServiceActionInput) -> dict:
     out: dict = {}
@@ -66,19 +49,4 @@ def serialize_cbor(value: ListProvisioningArtifactsForServiceActionInput) -> dic
         out["PageToken"] = value["page_token"]
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListProvisioningArtifactsForServiceActionInput:
-    out: ListProvisioningArtifactsForServiceActionInput = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceActionId") is not None:
-        out["service_action_id"] = data["ServiceActionId"]
-    else:
-        out["service_action_id"] = ""
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
     return out

@@ -30,30 +30,6 @@ class SecurityGroupForVpc(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SecurityGroupForVpc, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "group_name" in value:
-        pairs.append((f"{key_prefix}GroupName", str(value["group_name"])))
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-    if "group_id" in value:
-        pairs.append((f"{key_prefix}GroupId", str(value["group_id"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-    if "primary_vpc_id" in value:
-        pairs.append((f"{key_prefix}PrimaryVpcId", str(value["primary_vpc_id"])))
-    if "max_rules" in value:
-        pairs.append((f"{key_prefix}MaxRules", str(value["max_rules"])))
-
-
 def deserialize_ec2_query(el: Element) -> SecurityGroupForVpc:
     out: SecurityGroupForVpc = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")

@@ -18,14 +18,3 @@ def serialize_json(value: ApprovalTeamRequestApprovers) -> list:
     for item in value:
         out.append(capo_mpa.types.approval_team_request_approver.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ApprovalTeamRequestApprovers:
-    import capo_mpa.types.approval_team_request_approver
-
-    out: ApprovalTeamRequestApprovers = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_mpa.types.approval_team_request_approver.deserialize_json(item))
-    return out

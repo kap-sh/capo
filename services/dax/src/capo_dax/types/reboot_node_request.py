@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: RebootNodeRequest) -> dict:
     out["ClusterName"] = value["cluster_name"]
     out["NodeId"] = value["node_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RebootNodeRequest:
-    out: RebootNodeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterName") is not None:
-        out["cluster_name"] = data["ClusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("NodeId") is not None:
-        out["node_id"] = data["NodeId"]
-    else:
-        out["node_id"] = ""
-    return out

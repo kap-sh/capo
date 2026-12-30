@@ -8,11 +8,6 @@ class DeleteQuotaShareResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteQuotaShareResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteQuotaShareResponse:
     out: DeleteQuotaShareResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -51,57 +51,6 @@ class RepositoryCatalogData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryCatalogData) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["description"] = value["description"]
-    if "architectures" in value:
-        import capo_ecr_public.types.architecture_list
-
-        out["architectures"] = (
-            capo_ecr_public.types.architecture_list.serialize_aws_json_1_1(
-                value["architectures"]
-            )
-        )
-    if "operating_systems" in value:
-        import capo_ecr_public.types.operating_system_list
-
-        out["operatingSystems"] = (
-            capo_ecr_public.types.operating_system_list.serialize_aws_json_1_1(
-                value["operating_systems"]
-            )
-        )
-    if "logo_url" in value:
-        out["logoUrl"] = value["logo_url"]
-    if "about_text" in value:
-        out["aboutText"] = value["about_text"]
-    if "usage_text" in value:
-        out["usageText"] = value["usage_text"]
-    if "marketplace_certified" in value:
-        out["marketplaceCertified"] = value["marketplace_certified"]
-    if "categories" in value:
-        import capo_ecr_public.types.category_list
-
-        out["categories"] = capo_ecr_public.types.category_list.serialize_aws_json_1_1(
-            value["categories"]
-        )
-    if "badges" in value:
-        import capo_ecr_public.types.badge_list
-
-        out["badges"] = capo_ecr_public.types.badge_list.serialize_aws_json_1_1(
-            value["badges"]
-        )
-    if "artifact_types" in value:
-        import capo_ecr_public.types.repository_artifact_type_list
-
-        out["artifactTypes"] = (
-            capo_ecr_public.types.repository_artifact_type_list.serialize_aws_json_1_1(
-                value["artifact_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RepositoryCatalogData:
     out: RepositoryCatalogData = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:

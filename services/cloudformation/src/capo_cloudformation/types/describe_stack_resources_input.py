@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.logical_resource_id
     import capo_cloudformation.types.physical_resource_id
@@ -40,17 +38,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}PhysicalResourceId", str(value["physical_resource_id"]))
         )
-
-
-def deserialize_query(el: Element) -> DescribeStackResourcesInput:
-    out: DescribeStackResourcesInput = {}  # type: ignore[typeddict-item]
-    child_stack_name = el.find("StackName")
-    if child_stack_name is not None:
-        out["stack_name"] = str(child_stack_name.text or "")
-    child_logical_resource_id = el.find("LogicalResourceId")
-    if child_logical_resource_id is not None:
-        out["logical_resource_id"] = str(child_logical_resource_id.text or "")
-    child_physical_resource_id = el.find("PhysicalResourceId")
-    if child_physical_resource_id is not None:
-        out["physical_resource_id"] = str(child_physical_resource_id.text or "")
-    return out

@@ -13,9 +13,5 @@ ModelCardProcessingStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelCardProcessingStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> ModelCardProcessingStatus:
     return cast(ModelCardProcessingStatus, data)

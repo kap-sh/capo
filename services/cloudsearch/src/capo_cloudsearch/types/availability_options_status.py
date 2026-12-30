@@ -19,20 +19,6 @@ class AvailabilityOptionsStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AvailabilityOptionsStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append(
-        (f"{key_prefix}Options", "true" if value.get("options", False) else "false")
-    )
-    import capo_cloudsearch.types.option_status
-
-    capo_cloudsearch.types.option_status.serialize_query(
-        value["status"], pairs, f"{key_prefix}Status"
-    )
-
-
 def deserialize_query(el: Element) -> AvailabilityOptionsStatus:
     out: AvailabilityOptionsStatus = {}  # type: ignore[typeddict-item]
     child_options = el.find("Options")

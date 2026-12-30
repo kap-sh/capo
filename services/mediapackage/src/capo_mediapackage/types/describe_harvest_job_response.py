@@ -31,35 +31,6 @@ class DescribeHarvestJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeHarvestJobResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "channel_id" in value:
-        out["channelId"] = value["channel_id"]
-    if "created_at" in value:
-        out["createdAt"] = value["created_at"]
-    if "end_time" in value:
-        out["endTime"] = value["end_time"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "origin_endpoint_id" in value:
-        out["originEndpointId"] = value["origin_endpoint_id"]
-    if "s3_destination" in value:
-        import capo_mediapackage.types.s3_destination
-
-        out["s3Destination"] = capo_mediapackage.types.s3_destination.serialize_json(
-            value["s3_destination"]
-        )
-    if "start_time" in value:
-        out["startTime"] = value["start_time"]
-    if "status" in value:
-        import capo_mediapackage.types.status
-
-        out["status"] = capo_mediapackage.types.status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeHarvestJobResponse:
     out: DescribeHarvestJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

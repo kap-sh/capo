@@ -21,21 +21,6 @@ class ListWorkloadEstimatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListWorkloadEstimatesResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_bcm_pricing_calculator.types.workload_estimate_summaries
-
-        out["items"] = (
-            capo_bcm_pricing_calculator.types.workload_estimate_summaries.serialize_aws_json_1_0(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListWorkloadEstimatesResponse:
     out: ListWorkloadEstimatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

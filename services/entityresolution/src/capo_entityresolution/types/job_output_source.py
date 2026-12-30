@@ -20,15 +20,6 @@ class JobOutputSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobOutputSource) -> dict:
-    out: dict = {}
-    out["roleArn"] = value["role_arn"]
-    out["outputS3Path"] = value["output_s3_path"]
-    if "kms_arn" in value:
-        out["KMSArn"] = value["kms_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> JobOutputSource:
     out: JobOutputSource = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:

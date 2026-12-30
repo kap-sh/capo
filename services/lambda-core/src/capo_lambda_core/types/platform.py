@@ -13,14 +13,6 @@ class Platform(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Platform) -> dict:
-    out: dict = {}
-    out["Architecture"] = value["architecture"]
-    out["Os"] = value["os"]
-    out["Digest"] = value["digest"]
-    return out
-
-
 def deserialize_json(data: dict) -> Platform:
     out: Platform = {}  # type: ignore[typeddict-item]
     if data.get("Architecture") is not None:

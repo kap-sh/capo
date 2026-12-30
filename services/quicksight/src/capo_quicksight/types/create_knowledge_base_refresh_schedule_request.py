@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_quicksight.errors import DeserializationError
-
 if TYPE_CHECKING:
     import datetime
 
@@ -53,46 +51,5 @@ def serialize_json(value: CreateKnowledgeBaseRefreshScheduleRequest) -> dict:
 
         out["State"] = capo_quicksight.types.schedule_state.serialize_json(
             value["state"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateKnowledgeBaseRefreshScheduleRequest:
-    out: CreateKnowledgeBaseRefreshScheduleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("KnowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["KnowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("ScheduleId") is not None:
-        out["schedule_id"] = data["ScheduleId"]
-    else:
-        out["schedule_id"] = ""
-    if data.get("ScheduleFrequency") is not None:
-        import capo_quicksight.types.knowledge_base_refresh_frequency
-
-        out["schedule_frequency"] = (
-            capo_quicksight.types.knowledge_base_refresh_frequency.deserialize_json(
-                data["ScheduleFrequency"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateKnowledgeBaseRefreshScheduleRequest.schedule_frequency required"
-        )
-    if data.get("StartTime") is not None:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["start_time"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
-            data["StartTime"]
-        )
-    if data.get("State") is not None:
-        import capo_quicksight.types.schedule_state
-
-        out["state"] = capo_quicksight.types.schedule_state.deserialize_json(
-            data["State"]
         )
     return out

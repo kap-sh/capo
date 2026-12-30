@@ -22,21 +22,6 @@ class UpdateQPersonalizationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQPersonalizationConfigurationResponse) -> dict:
-    out: dict = {}
-    if "personalization_mode" in value:
-        import capo_quicksight.types.personalization_mode
-
-        out["PersonalizationMode"] = (
-            capo_quicksight.types.personalization_mode.serialize_json(
-                value["personalization_mode"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateQPersonalizationConfigurationResponse:
     out: UpdateQPersonalizationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("PersonalizationMode") is not None:

@@ -24,33 +24,6 @@ class ExadataIormConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExadataIormConfig) -> dict:
-    out: dict = {}
-    if "db_plans" in value:
-        import capo_odb.types.db_iorm_config_list
-
-        out["dbPlans"] = capo_odb.types.db_iorm_config_list.serialize_aws_json_1_0(
-            value["db_plans"]
-        )
-    if "lifecycle_details" in value:
-        out["lifecycleDetails"] = value["lifecycle_details"]
-    if "lifecycle_state" in value:
-        import capo_odb.types.iorm_lifecycle_state
-
-        out["lifecycleState"] = (
-            capo_odb.types.iorm_lifecycle_state.serialize_aws_json_1_0(
-                value["lifecycle_state"]
-            )
-        )
-    if "objective" in value:
-        import capo_odb.types.objective
-
-        out["objective"] = capo_odb.types.objective.serialize_aws_json_1_0(
-            value["objective"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ExadataIormConfig:
     out: ExadataIormConfig = {}  # type: ignore[typeddict-item]
     if data.get("dbPlans") is not None:

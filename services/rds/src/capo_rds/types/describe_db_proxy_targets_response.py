@@ -19,20 +19,6 @@ class DescribeDBProxyTargetsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeDBProxyTargetsResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "targets" in value:
-        import capo_rds.types.target_list
-
-        capo_rds.types.target_list.serialize_query(
-            value["targets"], pairs, f"{key_prefix}Targets"
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> DescribeDBProxyTargetsResponse:
     out: DescribeDBProxyTargetsResponse = {}  # type: ignore[typeddict-item]
     child_targets = el.find("Targets")

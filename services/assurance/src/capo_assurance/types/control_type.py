@@ -10,9 +10,5 @@ ControlType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ControlType) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> ControlType:
     return cast(ControlType, data)

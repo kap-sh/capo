@@ -21,23 +21,6 @@ class Subnet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Subnet) -> dict:
-    out: dict = {}
-    if "subnet_identifier" in value:
-        out["SubnetIdentifier"] = value["subnet_identifier"]
-    if "subnet_availability_zone" in value:
-        out["SubnetAvailabilityZone"] = value["subnet_availability_zone"]
-    if "supported_network_types" in value:
-        import capo_dax.types.network_type_list
-
-        out["SupportedNetworkTypes"] = (
-            capo_dax.types.network_type_list.serialize_aws_json_1_1(
-                value["supported_network_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Subnet:
     out: Subnet = {}  # type: ignore[typeddict-item]
     if data.get("SubnetIdentifier") is not None:

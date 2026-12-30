@@ -47,34 +47,3 @@ def serialize_json(value: CreateDistributionConfigurationRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateDistributionConfigurationRequest:
-    out: CreateDistributionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("distributions") is not None:
-        import capo_imagebuilder.types.distribution_list
-
-        out["distributions"] = (
-            capo_imagebuilder.types.distribution_list.deserialize_json(
-                data["distributions"]
-            )
-        )
-    else:
-        out["distributions"] = []
-    if data.get("tags") is not None:
-        import capo_imagebuilder.types.tag_map
-
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

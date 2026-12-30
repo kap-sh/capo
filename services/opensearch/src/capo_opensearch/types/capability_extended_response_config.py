@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_opensearch.errors import DeserializationError, SerializationError
+from capo_opensearch.errors import DeserializationError
 from capo_opensearch.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -21,23 +21,6 @@ CapabilityExtendedResponseConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityExtendedResponseConfig) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"CapabilityExtendedResponseConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "aiConfig" in value:
-        import capo_opensearch.types.ai_config
-
-        return {
-            "aiConfig": capo_opensearch.types.ai_config.serialize_json(
-                value["aiConfig"]
-            )
-        }
-    else:
-        raise SerializationError("CapabilityExtendedResponseConfig: no variant present")
-
-
 def deserialize_json(data: dict) -> CapabilityExtendedResponseConfig:
     if data.get("aiConfig") is not None:
         import capo_opensearch.types.ai_config

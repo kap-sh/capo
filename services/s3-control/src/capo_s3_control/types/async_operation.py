@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.async_creation_timestamp
@@ -43,38 +43,6 @@ class AsyncOperation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: AsyncOperation, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "creation_time" in value:
-        import capo_s3_control.types.async_creation_timestamp
-
-        capo_s3_control.types.async_creation_timestamp.serialize_xml(
-            value["creation_time"], el, "CreationTime"
-        )
-    if "operation" in value:
-        import capo_s3_control.types.async_operation_name
-
-        capo_s3_control.types.async_operation_name.serialize_xml(
-            value["operation"], el, "Operation"
-        )
-    if "request_token_arn" in value:
-        SubElement(el, "RequestTokenARN").text = str(value["request_token_arn"])
-    if "request_parameters" in value:
-        import capo_s3_control.types.async_request_parameters
-
-        capo_s3_control.types.async_request_parameters.serialize_xml(
-            value["request_parameters"], el, "RequestParameters"
-        )
-    if "request_status" in value:
-        SubElement(el, "RequestStatus").text = str(value["request_status"])
-    if "response_details" in value:
-        import capo_s3_control.types.async_response_details
-
-        capo_s3_control.types.async_response_details.serialize_xml(
-            value["response_details"], el, "ResponseDetails"
-        )
-
-
 def deserialize_xml(el: Element) -> AsyncOperation:
     out: AsyncOperation = {}  # type: ignore[typeddict-item]
     child_creation_time = el.find("CreationTime")

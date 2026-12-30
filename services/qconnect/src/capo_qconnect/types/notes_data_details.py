@@ -16,13 +16,6 @@ class NotesDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotesDataDetails) -> dict:
-    out: dict = {}
-    if "completion" in value:
-        out["completion"] = value["completion"]
-    return out
-
-
 def deserialize_json(data: dict) -> NotesDataDetails:
     out: NotesDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("completion") is not None:

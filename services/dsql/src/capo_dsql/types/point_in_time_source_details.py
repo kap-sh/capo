@@ -14,12 +14,6 @@ class PointInTimeSourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PointInTimeSourceDetails) -> dict:
-    out: dict = {}
-    out["sourceClusterArn"] = value["source_cluster_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> PointInTimeSourceDetails:
     out: PointInTimeSourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("sourceClusterArn") is not None:

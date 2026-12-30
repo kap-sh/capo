@@ -8,11 +8,6 @@ class DeleteCodeSigningConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCodeSigningConfigResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteCodeSigningConfigResponse:
     out: DeleteCodeSigningConfigResponse = {}  # type: ignore[typeddict-item]
     return out

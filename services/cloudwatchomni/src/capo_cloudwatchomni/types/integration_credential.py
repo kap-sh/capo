@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cloudwatchomni.errors import DeserializationError, SerializationError
+from capo_cloudwatchomni.errors import SerializationError
 from capo_cloudwatchomni.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -69,40 +69,6 @@ def serialize_cbor(value: IntegrationCredential) -> dict:
         }
     else:
         raise SerializationError("IntegrationCredential: no variant present")
-
-
-def deserialize_cbor(data: dict) -> IntegrationCredential:
-    if data.get("oauthCodeCredential") is not None:
-        import capo_cloudwatchomni.types.o_auth_code_credential
-
-        return {
-            "oauthCodeCredential": capo_cloudwatchomni.types.o_auth_code_credential.deserialize_cbor(
-                data["oauthCodeCredential"]
-            )
-        }
-    elif data.get("oauthClientCredential") is not None:
-        import capo_cloudwatchomni.types.o_auth_client_credential
-
-        return {
-            "oauthClientCredential": capo_cloudwatchomni.types.o_auth_client_credential.deserialize_cbor(
-                data["oauthClientCredential"]
-            )
-        }
-    elif data.get("apiKeyCredential") is not None:
-        import capo_cloudwatchomni.types.api_key_credential
-
-        return {
-            "apiKeyCredential": capo_cloudwatchomni.types.api_key_credential.deserialize_cbor(
-                data["apiKeyCredential"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("IntegrationCredential: no recognized variant key")
 
 
 def redact_sensitive(value: IntegrationCredential) -> dict[str, Any]:

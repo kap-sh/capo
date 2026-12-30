@@ -34,39 +34,6 @@ class ResourceTargetMetadataForMssqlDatabase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTargetMetadataForMssqlDatabase) -> dict:
-    out: dict = {}
-    if "compatibility_level" in value:
-        out["CompatibilityLevel"] = value["compatibility_level"]
-    if "database_name" in value:
-        out["DatabaseName"] = value["database_name"]
-    if "database_identifier" in value:
-        out["DatabaseIdentifier"] = value["database_identifier"]
-    if "filestream_status" in value:
-        out["FilestreamStatus"] = value["filestream_status"]
-    if "instance_name" in value:
-        out["InstanceName"] = value["instance_name"]
-    if "is_system_db" in value:
-        out["IsSystemDb"] = value["is_system_db"]
-    if "logical_size_in_bytes" in value:
-        out["LogicalSizeInBytes"] = value["logical_size_in_bytes"]
-    if "recovery_model" in value:
-        import capo_backup_external.types.mssql_database_recovery_model
-
-        out["RecoveryModel"] = (
-            capo_backup_external.types.mssql_database_recovery_model.serialize_json(
-                value["recovery_model"]
-            )
-        )
-    if "software_version" in value:
-        out["SoftwareVersion"] = value["software_version"]
-    if "transparent_data_encryption_enabled" in value:
-        out["TransparentDataEncryptionEnabled"] = value[
-            "transparent_data_encryption_enabled"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceTargetMetadataForMssqlDatabase:
     out: ResourceTargetMetadataForMssqlDatabase = {}  # type: ignore[typeddict-item]
     if data.get("CompatibilityLevel") is not None:

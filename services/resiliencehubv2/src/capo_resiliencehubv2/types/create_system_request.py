@@ -43,27 +43,6 @@ def serialize_json(value: CreateSystemRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateSystemRequest:
-    out: CreateSystemRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("sharingEnabled") is not None:
-        out["sharing_enabled"] = data["sharingEnabled"]
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("tags") is not None:
-        import capo_resiliencehubv2.types.tag_map
-
-        out["tags"] = capo_resiliencehubv2.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateSystemRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

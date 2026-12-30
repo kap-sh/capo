@@ -43,49 +43,6 @@ class AccountSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountSettings) -> dict:
-    out: dict = {}
-    if "aws_account_number" in value:
-        out["awsAccountNumber"] = value["aws_account_number"]
-    if "unmetered_devices" in value:
-        import capo_device_farm.types.purchased_devices_map
-
-        out["unmeteredDevices"] = (
-            capo_device_farm.types.purchased_devices_map.serialize_aws_json_1_1(
-                value["unmetered_devices"]
-            )
-        )
-    if "unmetered_remote_access_devices" in value:
-        import capo_device_farm.types.purchased_devices_map
-
-        out["unmeteredRemoteAccessDevices"] = (
-            capo_device_farm.types.purchased_devices_map.serialize_aws_json_1_1(
-                value["unmetered_remote_access_devices"]
-            )
-        )
-    if "max_job_timeout_minutes" in value:
-        out["maxJobTimeoutMinutes"] = value["max_job_timeout_minutes"]
-    if "trial_minutes" in value:
-        import capo_device_farm.types.trial_minutes
-
-        out["trialMinutes"] = (
-            capo_device_farm.types.trial_minutes.serialize_aws_json_1_1(
-                value["trial_minutes"]
-            )
-        )
-    if "max_slots" in value:
-        import capo_device_farm.types.max_slot_map
-
-        out["maxSlots"] = capo_device_farm.types.max_slot_map.serialize_aws_json_1_1(
-            value["max_slots"]
-        )
-    if "default_job_timeout_minutes" in value:
-        out["defaultJobTimeoutMinutes"] = value["default_job_timeout_minutes"]
-    if "skip_app_resign" in value:
-        out["skipAppResign"] = value["skip_app_resign"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AccountSettings:
     out: AccountSettings = {}  # type: ignore[typeddict-item]
     if data.get("awsAccountNumber") is not None:

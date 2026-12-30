@@ -22,22 +22,6 @@ class BulkEmailDestinationStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: BulkEmailDestinationStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status" in value:
-        import capo_ses.types.bulk_email_status
-
-        capo_ses.types.bulk_email_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "error" in value:
-        pairs.append((f"{key_prefix}Error", str(value["error"])))
-    if "message_id" in value:
-        pairs.append((f"{key_prefix}MessageId", str(value["message_id"])))
-
-
 def deserialize_query(el: Element) -> BulkEmailDestinationStatus:
     out: BulkEmailDestinationStatus = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")

@@ -34,27 +34,6 @@ class Lens(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Lens) -> dict:
-    out: dict = {}
-    if "lens_arn" in value:
-        out["LensArn"] = value["lens_arn"]
-    if "lens_version" in value:
-        out["LensVersion"] = value["lens_version"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "share_invitation_id" in value:
-        out["ShareInvitationId"] = value["share_invitation_id"]
-    if "tags" in value:
-        import capo_wellarchitected.types.tag_map
-
-        out["Tags"] = capo_wellarchitected.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Lens:
     out: Lens = {}  # type: ignore[typeddict-item]
     if data.get("LensArn") is not None:

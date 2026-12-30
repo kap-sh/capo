@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.agentregistrycontrol#RegistryFilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RegistryFilterName: TypeAlias = Literal[
     "status",
@@ -11,7 +11,3 @@ RegistryFilterName: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: RegistryFilterName) -> str:
     return value
-
-
-def deserialize_json(data: str) -> RegistryFilterName:
-    return cast(RegistryFilterName, data)

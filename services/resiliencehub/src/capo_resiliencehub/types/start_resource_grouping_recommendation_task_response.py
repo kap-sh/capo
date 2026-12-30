@@ -23,22 +23,6 @@ class StartResourceGroupingRecommendationTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartResourceGroupingRecommendationTaskResponse) -> dict:
-    out: dict = {}
-    out["appArn"] = value["app_arn"]
-    out["groupingId"] = value["grouping_id"]
-    import capo_resiliencehub.types.resources_grouping_rec_gen_status_type
-
-    out["status"] = (
-        capo_resiliencehub.types.resources_grouping_rec_gen_status_type.serialize_json(
-            value["status"]
-        )
-    )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartResourceGroupingRecommendationTaskResponse:
     out: StartResourceGroupingRecommendationTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:

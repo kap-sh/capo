@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: CancelReplayRequest) -> dict:
     out: dict = {}
     out["ReplayName"] = value["replay_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CancelReplayRequest:
-    out: CancelReplayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ReplayName") is not None:
-        out["replay_name"] = data["ReplayName"]
-    else:
-        out["replay_name"] = ""
-    return out

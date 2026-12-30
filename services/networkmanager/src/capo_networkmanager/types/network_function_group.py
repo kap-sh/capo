@@ -14,13 +14,6 @@ class NetworkFunctionGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkFunctionGroup) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkFunctionGroup:
     out: NetworkFunctionGroup = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

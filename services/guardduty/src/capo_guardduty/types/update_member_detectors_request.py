@@ -52,34 +52,3 @@ def serialize_json(value: UpdateMemberDetectorsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMemberDetectorsRequest:
-    out: UpdateMemberDetectorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("accountIds") is not None:
-        import capo_guardduty.types.account_ids
-
-        out["account_ids"] = capo_guardduty.types.account_ids.deserialize_json(
-            data["accountIds"]
-        )
-    if data.get("dataSources") is not None:
-        import capo_guardduty.types.data_source_configurations
-
-        out["data_sources"] = (
-            capo_guardduty.types.data_source_configurations.deserialize_json(
-                data["dataSources"]
-            )
-        )
-    if data.get("features") is not None:
-        import capo_guardduty.types.member_features_configurations
-
-        out["features"] = (
-            capo_guardduty.types.member_features_configurations.deserialize_json(
-                data["features"]
-            )
-        )
-    return out

@@ -47,22 +47,3 @@ def serialize_json(value: AgenticRetrieveMemoryRetrievalConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AgenticRetrieveMemoryRetrievalConfig:
-    out: AgenticRetrieveMemoryRetrievalConfig = {}  # type: ignore[typeddict-item]
-    if data.get("namespace") is not None:
-        out["namespace"] = data["namespace"]
-    if data.get("namespacePath") is not None:
-        out["namespace_path"] = data["namespacePath"]
-    if data.get("strategyId") is not None:
-        out["strategy_id"] = data["strategyId"]
-    if data.get("metadataFilters") is not None:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter_list
-
-        out["metadata_filters"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter_list.deserialize_json(
-                data["metadataFilters"]
-            )
-        )
-    return out

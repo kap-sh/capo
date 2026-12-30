@@ -22,27 +22,6 @@ class ListMetricsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListMetricsOutput) -> dict:
-    out: dict = {}
-    if "metrics" in value:
-        import capo_cloudwatch.types.metrics
-
-        out["Metrics"] = capo_cloudwatch.types.metrics.serialize_aws_json_1_0(
-            value["metrics"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "owning_accounts" in value:
-        import capo_cloudwatch.types.owning_accounts
-
-        out["OwningAccounts"] = (
-            capo_cloudwatch.types.owning_accounts.serialize_aws_json_1_0(
-                value["owning_accounts"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListMetricsOutput:
     out: ListMetricsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:
@@ -65,26 +44,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListMetricsOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListMetricsOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "metrics" in value:
-        import capo_cloudwatch.types.metrics
-
-        capo_cloudwatch.types.metrics.serialize_query(
-            value["metrics"], pairs, f"{key_prefix}Metrics"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "owning_accounts" in value:
-        import capo_cloudwatch.types.owning_accounts
-
-        capo_cloudwatch.types.owning_accounts.serialize_query(
-            value["owning_accounts"], pairs, f"{key_prefix}OwningAccounts"
-        )
-
-
 def deserialize_query(el: Element) -> ListMetricsOutput:
     out: ListMetricsOutput = {}  # type: ignore[typeddict-item]
     child_metrics = el.find("Metrics")
@@ -108,23 +67,6 @@ def deserialize_query(el: Element) -> ListMetricsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListMetricsOutput) -> dict:
-    out: dict = {}
-    if "metrics" in value:
-        import capo_cloudwatch.types.metrics
-
-        out["Metrics"] = capo_cloudwatch.types.metrics.serialize_cbor(value["metrics"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "owning_accounts" in value:
-        import capo_cloudwatch.types.owning_accounts
-
-        out["OwningAccounts"] = capo_cloudwatch.types.owning_accounts.serialize_cbor(
-            value["owning_accounts"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListMetricsOutput:
     out: ListMetricsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:

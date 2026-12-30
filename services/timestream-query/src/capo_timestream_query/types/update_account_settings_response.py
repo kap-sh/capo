@@ -26,29 +26,6 @@ class UpdateAccountSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateAccountSettingsResponse) -> dict:
-    out: dict = {}
-    if "max_query_tcu" in value:
-        out["MaxQueryTCU"] = value["max_query_tcu"]
-    if "query_pricing_model" in value:
-        import capo_timestream_query.types.query_pricing_model
-
-        out["QueryPricingModel"] = (
-            capo_timestream_query.types.query_pricing_model.serialize_aws_json_1_0(
-                value["query_pricing_model"]
-            )
-        )
-    if "query_compute" in value:
-        import capo_timestream_query.types.query_compute_response
-
-        out["QueryCompute"] = (
-            capo_timestream_query.types.query_compute_response.serialize_aws_json_1_0(
-                value["query_compute"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateAccountSettingsResponse:
     out: UpdateAccountSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MaxQueryTCU") is not None:

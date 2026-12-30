@@ -39,24 +39,3 @@ def serialize_json(value: UpdateRoleMappings) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRoleMappings:
-    out: UpdateRoleMappings = {}  # type: ignore[typeddict-item]
-    if data.get("addOrUpdateRoleMappings") is not None:
-        import capo_eks.types.argo_cd_role_mapping_list
-
-        out["add_or_update_role_mappings"] = (
-            capo_eks.types.argo_cd_role_mapping_list.deserialize_json(
-                data["addOrUpdateRoleMappings"]
-            )
-        )
-    if data.get("removeRoleMappings") is not None:
-        import capo_eks.types.argo_cd_role_mapping_list
-
-        out["remove_role_mappings"] = (
-            capo_eks.types.argo_cd_role_mapping_list.deserialize_json(
-                data["removeRoleMappings"]
-            )
-        )
-    return out

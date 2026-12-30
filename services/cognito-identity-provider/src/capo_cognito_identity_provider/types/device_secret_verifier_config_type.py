@@ -25,12 +25,3 @@ def serialize_aws_json_1_1(value: DeviceSecretVerifierConfigType) -> dict:
     if "salt" in value:
         out["Salt"] = value["salt"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeviceSecretVerifierConfigType:
-    out: DeviceSecretVerifierConfigType = {}  # type: ignore[typeddict-item]
-    if data.get("PasswordVerifier") is not None:
-        out["password_verifier"] = data["PasswordVerifier"]
-    if data.get("Salt") is not None:
-        out["salt"] = data["Salt"]
-    return out

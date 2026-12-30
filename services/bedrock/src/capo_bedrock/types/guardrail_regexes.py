@@ -9,15 +9,6 @@ GuardrailRegexes: TypeAlias = list["capo_bedrock.types.guardrail_regex.Guardrail
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailRegexes) -> list:
-    import capo_bedrock.types.guardrail_regex
-
-    out: list = []
-    for item in value:
-        out.append(capo_bedrock.types.guardrail_regex.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> GuardrailRegexes:
     import capo_bedrock.types.guardrail_regex
 

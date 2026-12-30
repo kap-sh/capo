@@ -30,30 +30,6 @@ class WrappedKey(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WrappedKey) -> dict:
-    out: dict = {}
-    out["WrappingKeyArn"] = value["wrapping_key_arn"]
-    import capo_payment_cryptography.types.wrapped_key_material_format
-
-    out["WrappedKeyMaterialFormat"] = (
-        capo_payment_cryptography.types.wrapped_key_material_format.serialize_aws_json_1_0(
-            value["wrapped_key_material_format"]
-        )
-    )
-    out["KeyMaterial"] = value["key_material"]
-    if "key_check_value" in value:
-        out["KeyCheckValue"] = value["key_check_value"]
-    if "key_check_value_algorithm" in value:
-        import capo_payment_cryptography.types.key_check_value_algorithm
-
-        out["KeyCheckValueAlgorithm"] = (
-            capo_payment_cryptography.types.key_check_value_algorithm.serialize_aws_json_1_0(
-                value["key_check_value_algorithm"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WrappedKey:
     out: WrappedKey = {}  # type: ignore[typeddict-item]
     if data.get("WrappingKeyArn") is not None:

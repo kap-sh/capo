@@ -14,17 +14,6 @@ class PingBeacon(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PingBeacon) -> dict:
-    out: dict = {}
-    if "udp_endpoint" in value:
-        import capo_gamelift.types.udp_endpoint
-
-        out["UDPEndpoint"] = capo_gamelift.types.udp_endpoint.serialize_aws_json_1_1(
-            value["udp_endpoint"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PingBeacon:
     out: PingBeacon = {}  # type: ignore[typeddict-item]
     if data.get("UDPEndpoint") is not None:
@@ -37,17 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> PingBeacon:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PingBeacon) -> dict:
-    out: dict = {}
-    if "udp_endpoint" in value:
-        import capo_gamelift.types.udp_endpoint
-
-        out["UDPEndpoint"] = capo_gamelift.types.udp_endpoint.serialize_cbor(
-            value["udp_endpoint"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PingBeacon:
     out: PingBeacon = {}  # type: ignore[typeddict-item]
     if data.get("UDPEndpoint") is not None:

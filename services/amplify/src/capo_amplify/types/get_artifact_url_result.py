@@ -17,13 +17,6 @@ class GetArtifactUrlResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetArtifactUrlResult) -> dict:
-    out: dict = {}
-    out["artifactId"] = value["artifact_id"]
-    out["artifactUrl"] = value["artifact_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetArtifactUrlResult:
     out: GetArtifactUrlResult = {}  # type: ignore[typeddict-item]
     if data.get("artifactId") is not None:

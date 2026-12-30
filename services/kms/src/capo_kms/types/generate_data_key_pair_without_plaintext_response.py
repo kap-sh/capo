@@ -28,35 +28,6 @@ class GenerateDataKeyPairWithoutPlaintextResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GenerateDataKeyPairWithoutPlaintextResponse) -> dict:
-    out: dict = {}
-    if "private_key_ciphertext_blob" in value:
-        import capo_kms.types.ciphertext_type
-
-        out["PrivateKeyCiphertextBlob"] = (
-            capo_kms.types.ciphertext_type.serialize_aws_json_1_1(
-                value["private_key_ciphertext_blob"]
-            )
-        )
-    if "public_key" in value:
-        import capo_kms.types.public_key_type
-
-        out["PublicKey"] = capo_kms.types.public_key_type.serialize_aws_json_1_1(
-            value["public_key"]
-        )
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    if "key_pair_spec" in value:
-        import capo_kms.types.data_key_pair_spec
-
-        out["KeyPairSpec"] = capo_kms.types.data_key_pair_spec.serialize_aws_json_1_1(
-            value["key_pair_spec"]
-        )
-    if "key_material_id" in value:
-        out["KeyMaterialId"] = value["key_material_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GenerateDataKeyPairWithoutPlaintextResponse:
     out: GenerateDataKeyPairWithoutPlaintextResponse = {}  # type: ignore[typeddict-item]
     if data.get("PrivateKeyCiphertextBlob") is not None:

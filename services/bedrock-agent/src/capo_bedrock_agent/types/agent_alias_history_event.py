@@ -21,31 +21,6 @@ class AgentAliasHistoryEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentAliasHistoryEvent) -> dict:
-    out: dict = {}
-    if "routing_configuration" in value:
-        import capo_bedrock_agent.types.agent_alias_routing_configuration
-
-        out["routingConfiguration"] = (
-            capo_bedrock_agent.types.agent_alias_routing_configuration.serialize_json(
-                value["routing_configuration"]
-            )
-        )
-    if "end_date" in value:
-        import capo_bedrock_agent.types.date_timestamp
-
-        out["endDate"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-            value["end_date"]
-        )
-    if "start_date" in value:
-        import capo_bedrock_agent.types.date_timestamp
-
-        out["startDate"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-            value["start_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentAliasHistoryEvent:
     out: AgentAliasHistoryEvent = {}  # type: ignore[typeddict-item]
     if data.get("routingConfiguration") is not None:

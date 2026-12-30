@@ -12,9 +12,5 @@ ResourceDiscoveryRunStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceDiscoveryRunStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ResourceDiscoveryRunStatus:
     return cast(ResourceDiscoveryRunStatus, data)

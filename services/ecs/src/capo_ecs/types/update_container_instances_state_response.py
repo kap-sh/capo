@@ -19,25 +19,6 @@ class UpdateContainerInstancesStateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateContainerInstancesStateResponse) -> dict:
-    out: dict = {}
-    if "container_instances" in value:
-        import capo_ecs.types.container_instances
-
-        out["containerInstances"] = (
-            capo_ecs.types.container_instances.serialize_aws_json_1_1(
-                value["container_instances"]
-            )
-        )
-    if "failures" in value:
-        import capo_ecs.types.failures
-
-        out["failures"] = capo_ecs.types.failures.serialize_aws_json_1_1(
-            value["failures"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateContainerInstancesStateResponse:
     out: UpdateContainerInstancesStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("containerInstances") is not None:

@@ -22,23 +22,6 @@ class AggregatedValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregatedValue) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.timestamp
-
-    out["timestamp"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["timestamp"]
-    )
-    if "quality" in value:
-        import capo_iotsitewise.types.quality
-
-        out["quality"] = capo_iotsitewise.types.quality.serialize_json(value["quality"])
-    import capo_iotsitewise.types.aggregates
-
-    out["value"] = capo_iotsitewise.types.aggregates.serialize_json(value["value"])
-    return out
-
-
 def deserialize_json(data: dict) -> AggregatedValue:
     out: AggregatedValue = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:

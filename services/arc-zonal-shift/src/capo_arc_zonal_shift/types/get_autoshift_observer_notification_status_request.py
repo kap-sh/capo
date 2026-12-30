@@ -11,8 +11,3 @@ class GetAutoshiftObserverNotificationStatusRequest(TypedDict, closed=True):
 def serialize_json(value: GetAutoshiftObserverNotificationStatusRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAutoshiftObserverNotificationStatusRequest:
-    out: GetAutoshiftObserverNotificationStatusRequest = {}  # type: ignore[typeddict-item]
-    return out

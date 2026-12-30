@@ -34,41 +34,6 @@ class LifeCycleSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LifeCycleSummary) -> dict:
-    out: dict = {}
-    if "stage" in value:
-        import capo_partnercentral_selling.types.stage
-
-        out["Stage"] = capo_partnercentral_selling.types.stage.serialize_aws_json_1_0(
-            value["stage"]
-        )
-    if "closed_lost_reason" in value:
-        import capo_partnercentral_selling.types.closed_lost_reason
-
-        out["ClosedLostReason"] = (
-            capo_partnercentral_selling.types.closed_lost_reason.serialize_aws_json_1_0(
-                value["closed_lost_reason"]
-            )
-        )
-    if "next_steps" in value:
-        out["NextSteps"] = value["next_steps"]
-    if "target_close_date" in value:
-        out["TargetCloseDate"] = value["target_close_date"]
-    if "review_status" in value:
-        import capo_partnercentral_selling.types.review_status
-
-        out["ReviewStatus"] = (
-            capo_partnercentral_selling.types.review_status.serialize_aws_json_1_0(
-                value["review_status"]
-            )
-        )
-    if "review_comments" in value:
-        out["ReviewComments"] = value["review_comments"]
-    if "review_status_reason" in value:
-        out["ReviewStatusReason"] = value["review_status_reason"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LifeCycleSummary:
     out: LifeCycleSummary = {}  # type: ignore[typeddict-item]
     if data.get("Stage") is not None:

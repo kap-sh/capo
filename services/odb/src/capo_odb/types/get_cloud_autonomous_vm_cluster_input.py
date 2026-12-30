@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetCloudAutonomousVmClusterInput) -> dict:
     out: dict = {}
     out["cloudAutonomousVmClusterId"] = value["cloud_autonomous_vm_cluster_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetCloudAutonomousVmClusterInput:
-    out: GetCloudAutonomousVmClusterInput = {}  # type: ignore[typeddict-item]
-    if data.get("cloudAutonomousVmClusterId") is not None:
-        out["cloud_autonomous_vm_cluster_id"] = data["cloudAutonomousVmClusterId"]
-    else:
-        out["cloud_autonomous_vm_cluster_id"] = ""
-    return out

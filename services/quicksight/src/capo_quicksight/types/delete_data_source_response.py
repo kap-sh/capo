@@ -23,17 +23,6 @@ class DeleteDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDataSourceResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "data_source_id" in value:
-        out["DataSourceId"] = value["data_source_id"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteDataSourceResponse:
     out: DeleteDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

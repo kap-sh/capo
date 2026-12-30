@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_frauddetector.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_frauddetector.types.model_endpoint_status
     import capo_frauddetector.types.model_input_configuration
@@ -75,76 +73,5 @@ def serialize_aws_json_1_1(value: PutExternalModelRequest) -> dict:
 
         out["tags"] = capo_frauddetector.types.tag_list.serialize_aws_json_1_1(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutExternalModelRequest:
-    out: PutExternalModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("modelEndpoint") is not None:
-        out["model_endpoint"] = data["modelEndpoint"]
-    else:
-        out["model_endpoint"] = ""
-    if data.get("modelSource") is not None:
-        import capo_frauddetector.types.model_source
-
-        out["model_source"] = (
-            capo_frauddetector.types.model_source.deserialize_aws_json_1_1(
-                data["modelSource"]
-            )
-        )
-    else:
-        import typing
-
-        out["model_source"] = typing.cast(
-            "capo_frauddetector.types.model_source.ModelSource", ""
-        )
-    if data.get("invokeModelEndpointRoleArn") is not None:
-        out["invoke_model_endpoint_role_arn"] = data["invokeModelEndpointRoleArn"]
-    else:
-        out["invoke_model_endpoint_role_arn"] = ""
-    if data.get("inputConfiguration") is not None:
-        import capo_frauddetector.types.model_input_configuration
-
-        out["input_configuration"] = (
-            capo_frauddetector.types.model_input_configuration.deserialize_aws_json_1_1(
-                data["inputConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutExternalModelRequest.input_configuration required"
-        )
-    if data.get("outputConfiguration") is not None:
-        import capo_frauddetector.types.model_output_configuration
-
-        out["output_configuration"] = (
-            capo_frauddetector.types.model_output_configuration.deserialize_aws_json_1_1(
-                data["outputConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutExternalModelRequest.output_configuration required"
-        )
-    if data.get("modelEndpointStatus") is not None:
-        import capo_frauddetector.types.model_endpoint_status
-
-        out["model_endpoint_status"] = (
-            capo_frauddetector.types.model_endpoint_status.deserialize_aws_json_1_1(
-                data["modelEndpointStatus"]
-            )
-        )
-    else:
-        import typing
-
-        out["model_endpoint_status"] = typing.cast(
-            "capo_frauddetector.types.model_endpoint_status.ModelEndpointStatus", ""
-        )
-    if data.get("tags") is not None:
-        import capo_frauddetector.types.tag_list
-
-        out["tags"] = capo_frauddetector.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
         )
     return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kendra.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kendra.types.data_source_id
     import capo_kendra.types.group_id
@@ -48,31 +46,4 @@ def serialize_aws_json_1_1(value: PutPrincipalMappingRequest) -> dict:
         out["OrderingId"] = value["ordering_id"]
     if "role_arn" in value:
         out["RoleArn"] = value["role_arn"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutPrincipalMappingRequest:
-    out: PutPrincipalMappingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("DataSourceId") is not None:
-        out["data_source_id"] = data["DataSourceId"]
-    if data.get("GroupId") is not None:
-        out["group_id"] = data["GroupId"]
-    else:
-        out["group_id"] = ""
-    if data.get("GroupMembers") is not None:
-        import capo_kendra.types.group_members
-
-        out["group_members"] = capo_kendra.types.group_members.deserialize_aws_json_1_1(
-            data["GroupMembers"]
-        )
-    else:
-        raise DeserializationError("PutPrincipalMappingRequest.group_members required")
-    if data.get("OrderingId") is not None:
-        out["ordering_id"] = data["OrderingId"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
     return out

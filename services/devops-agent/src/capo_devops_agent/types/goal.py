@@ -48,58 +48,6 @@ class Goal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Goal) -> dict:
-    out: dict = {}
-    out["agentSpaceArn"] = value["agent_space_arn"]
-    out["goalId"] = value["goal_id"]
-    out["title"] = value["title"]
-    import capo_devops_agent.types.goal_content
-
-    out["content"] = capo_devops_agent.types.goal_content.serialize_json(
-        value["content"]
-    )
-    import capo_devops_agent.types.goal_status
-
-    out["status"] = capo_devops_agent.types.goal_status.serialize_json(value["status"])
-    import capo_devops_agent.types.goal_type
-
-    out["goalType"] = capo_devops_agent.types.goal_type.serialize_json(
-        value.get("goal_type", "ONCALL_REPORT")
-    )
-    import capo_devops_agent.types.back_log_timestamp
-
-    out["createdAt"] = capo_devops_agent.types.back_log_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_devops_agent.types.back_log_timestamp
-
-    out["updatedAt"] = capo_devops_agent.types.back_log_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "last_evaluated_at" in value:
-        import capo_devops_agent.types.back_log_timestamp
-
-        out["lastEvaluatedAt"] = (
-            capo_devops_agent.types.back_log_timestamp.serialize_json(
-                value["last_evaluated_at"]
-            )
-        )
-    if "last_task_id" in value:
-        out["lastTaskId"] = value["last_task_id"]
-    if "last_successful_task_id" in value:
-        out["lastSuccessfulTaskId"] = value["last_successful_task_id"]
-    out["version"] = value["version"]
-    if "evaluation_schedule" in value:
-        import capo_devops_agent.types.goal_schedule
-
-        out["evaluationSchedule"] = (
-            capo_devops_agent.types.goal_schedule.serialize_json(
-                value["evaluation_schedule"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Goal:
     out: Goal = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceArn") is not None:

@@ -24,18 +24,3 @@ def serialize_json(input_to_serialize: SseConnectRouteDestinationFilterMap) -> d
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SseConnectRouteDestinationFilterMap:
-    out: SseConnectRouteDestinationFilterMap = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_networkmanager.types.sse_connect_route_filter_values
-
-        out[key] = (
-            capo_networkmanager.types.sse_connect_route_filter_values.deserialize_json(
-                value
-            )
-        )
-    return out

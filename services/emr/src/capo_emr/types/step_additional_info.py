@@ -19,21 +19,6 @@ class StepAdditionalInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StepAdditionalInfo) -> dict:
-    out: dict = {}
-    if "resource_manager_application_ids" in value:
-        import capo_emr.types.string_list
-
-        out["ResourceManagerApplicationIds"] = (
-            capo_emr.types.string_list.serialize_aws_json_1_1(
-                value["resource_manager_application_ids"]
-            )
-        )
-    if "resource_manager" in value:
-        out["ResourceManager"] = value["resource_manager"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StepAdditionalInfo:
     out: StepAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("ResourceManagerApplicationIds") is not None:

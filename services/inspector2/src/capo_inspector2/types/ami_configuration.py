@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_inspector2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_inspector2.types.ami_scan_duration
     import capo_inspector2.types.ami_scan_mode_configuration
@@ -40,23 +38,4 @@ def serialize_json(value: AmiConfiguration) -> dict:
             value["scan_mode_configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> AmiConfiguration:
-    out: AmiConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("lastLaunchedWithin") is not None:
-        out["last_launched_within"] = data["lastLaunchedWithin"]
-    if data.get("createdWithin") is not None:
-        out["created_within"] = data["createdWithin"]
-    if data.get("scanModeConfiguration") is not None:
-        import capo_inspector2.types.ami_scan_mode_configuration
-
-        out["scan_mode_configuration"] = (
-            capo_inspector2.types.ami_scan_mode_configuration.deserialize_json(
-                data["scanModeConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError("AmiConfiguration.scan_mode_configuration required")
     return out

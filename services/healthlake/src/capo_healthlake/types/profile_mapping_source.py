@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: ProfileMappingSource) -> dict:
         value["profile_mapping"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ProfileMappingSource:
-    out: ProfileMappingSource = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileMapping") is not None:
-        import capo_healthlake.types.string_map
-
-        out["profile_mapping"] = (
-            capo_healthlake.types.string_map.deserialize_aws_json_1_0(
-                data["ProfileMapping"]
-            )
-        )
-    else:
-        out["profile_mapping"] = {}
-    return out

@@ -14,12 +14,6 @@ class ReportTaskRunnerHeartbeatOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReportTaskRunnerHeartbeatOutput) -> dict:
-    out: dict = {}
-    out["terminate"] = value.get("terminate", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReportTaskRunnerHeartbeatOutput:
     out: ReportTaskRunnerHeartbeatOutput = {}  # type: ignore[typeddict-item]
     if data.get("terminate") is not None:

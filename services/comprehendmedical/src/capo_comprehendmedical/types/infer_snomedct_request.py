@@ -20,26 +20,8 @@ def serialize_aws_json_1_1(value: InferSNOMEDCTRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InferSNOMEDCTRequest:
-    out: InferSNOMEDCTRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    else:
-        out["text"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: InferSNOMEDCTRequest) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> InferSNOMEDCTRequest:
-    out: InferSNOMEDCTRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    else:
-        out["text"] = ""
     return out

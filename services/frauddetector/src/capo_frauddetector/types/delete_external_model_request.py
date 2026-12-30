@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteExternalModelRequest) -> dict:
     out: dict = {}
     out["modelEndpoint"] = value["model_endpoint"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteExternalModelRequest:
-    out: DeleteExternalModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("modelEndpoint") is not None:
-        out["model_endpoint"] = data["modelEndpoint"]
-    else:
-        out["model_endpoint"] = ""
-    return out

@@ -27,25 +27,6 @@ class Connector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Connector) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    import capo_config_service.types.connector_configuration
-
-    out["connectorConfiguration"] = (
-        capo_config_service.types.connector_configuration.serialize_aws_json_1_1(
-            value["connector_configuration"]
-        )
-    )
-    import capo_config_service.types.date
-
-    out["createdTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-        value["created_time"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Connector:
     out: Connector = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

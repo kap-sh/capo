@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_b2bi.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_b2bi.types.conversion_source
     import capo_b2bi.types.conversion_target
@@ -31,25 +29,4 @@ def serialize_aws_json_1_0(value: TestConversionRequest) -> dict:
     out["target"] = capo_b2bi.types.conversion_target.serialize_aws_json_1_0(
         value["target"]
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TestConversionRequest:
-    out: TestConversionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("source") is not None:
-        import capo_b2bi.types.conversion_source
-
-        out["source"] = capo_b2bi.types.conversion_source.deserialize_aws_json_1_0(
-            data["source"]
-        )
-    else:
-        raise DeserializationError("TestConversionRequest.source required")
-    if data.get("target") is not None:
-        import capo_b2bi.types.conversion_target
-
-        out["target"] = capo_b2bi.types.conversion_target.deserialize_aws_json_1_0(
-            data["target"]
-        )
-    else:
-        raise DeserializationError("TestConversionRequest.target required")
     return out

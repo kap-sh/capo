@@ -28,21 +28,6 @@ def serialize_json(value: StartQueryRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartQueryRequest:
-    out: StartQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("queryStatement") is not None:
-        out["query_statement"] = data["queryStatement"]
-    else:
-        out["query_statement"] = ""
-    return out
-
-
 def redact_sensitive(value: StartQueryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_statement" in value:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.secondary_interface_id
     import capo_ec2.types.secondary_subnet_id
@@ -53,23 +51,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Ipv6Address", str(value["ipv6_address"])))
     if "weight" in value:
         pairs.append((f"{key_prefix}Weight", str(value["weight"])))
-
-
-def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteTargetRequest:
-    out: VirtualEdgeNetworkGatewayRouteTargetRequest = {}  # type: ignore[typeddict-item]
-    child_secondary_subnet_id = el.find("SecondarySubnetId")
-    if child_secondary_subnet_id is not None:
-        out["secondary_subnet_id"] = str(child_secondary_subnet_id.text or "")
-    child_secondary_interface_id = el.find("SecondaryInterfaceId")
-    if child_secondary_interface_id is not None:
-        out["secondary_interface_id"] = str(child_secondary_interface_id.text or "")
-    child_ipv4_address = el.find("Ipv4Address")
-    if child_ipv4_address is not None:
-        out["ipv4_address"] = str(child_ipv4_address.text or "")
-    child_ipv6_address = el.find("Ipv6Address")
-    if child_ipv6_address is not None:
-        out["ipv6_address"] = str(child_ipv6_address.text or "")
-    child_weight = el.find("Weight")
-    if child_weight is not None:
-        out["weight"] = int(child_weight.text or "")
-    return out

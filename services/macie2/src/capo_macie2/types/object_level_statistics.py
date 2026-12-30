@@ -18,17 +18,6 @@ class ObjectLevelStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectLevelStatistics) -> dict:
-    out: dict = {}
-    if "file_type" in value:
-        out["fileType"] = value["file_type"]
-    if "storage_class" in value:
-        out["storageClass"] = value["storage_class"]
-    if "total" in value:
-        out["total"] = value["total"]
-    return out
-
-
 def deserialize_json(data: dict) -> ObjectLevelStatistics:
     out: ObjectLevelStatistics = {}  # type: ignore[typeddict-item]
     if data.get("fileType") is not None:

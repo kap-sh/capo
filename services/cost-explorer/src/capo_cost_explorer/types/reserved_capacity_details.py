@@ -16,19 +16,6 @@ class ReservedCapacityDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReservedCapacityDetails) -> dict:
-    out: dict = {}
-    if "dynamo_db_capacity_details" in value:
-        import capo_cost_explorer.types.dynamo_db_capacity_details
-
-        out["DynamoDBCapacityDetails"] = (
-            capo_cost_explorer.types.dynamo_db_capacity_details.serialize_aws_json_1_1(
-                value["dynamo_db_capacity_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReservedCapacityDetails:
     out: ReservedCapacityDetails = {}  # type: ignore[typeddict-item]
     if data.get("DynamoDBCapacityDetails") is not None:

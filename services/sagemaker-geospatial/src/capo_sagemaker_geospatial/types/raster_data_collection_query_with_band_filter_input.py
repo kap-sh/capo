@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sagemaker_geospatial.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sagemaker_geospatial.types.area_of_interest
     import capo_sagemaker_geospatial.types.property_filters
@@ -64,47 +62,6 @@ def serialize_json(value: RasterDataCollectionQueryWithBandFilterInput) -> dict:
         out["BandFilter"] = (
             capo_sagemaker_geospatial.types.string_list_input.serialize_json(
                 value["band_filter"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> RasterDataCollectionQueryWithBandFilterInput:
-    out: RasterDataCollectionQueryWithBandFilterInput = {}  # type: ignore[typeddict-item]
-    if data.get("TimeRangeFilter") is not None:
-        import capo_sagemaker_geospatial.types.time_range_filter_input
-
-        out["time_range_filter"] = (
-            capo_sagemaker_geospatial.types.time_range_filter_input.deserialize_json(
-                data["TimeRangeFilter"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "RasterDataCollectionQueryWithBandFilterInput.time_range_filter required"
-        )
-    if data.get("AreaOfInterest") is not None:
-        import capo_sagemaker_geospatial.types.area_of_interest
-
-        out["area_of_interest"] = (
-            capo_sagemaker_geospatial.types.area_of_interest.deserialize_json(
-                data["AreaOfInterest"]
-            )
-        )
-    if data.get("PropertyFilters") is not None:
-        import capo_sagemaker_geospatial.types.property_filters
-
-        out["property_filters"] = (
-            capo_sagemaker_geospatial.types.property_filters.deserialize_json(
-                data["PropertyFilters"]
-            )
-        )
-    if data.get("BandFilter") is not None:
-        import capo_sagemaker_geospatial.types.string_list_input
-
-        out["band_filter"] = (
-            capo_sagemaker_geospatial.types.string_list_input.deserialize_json(
-                data["BandFilter"]
             )
         )
     return out

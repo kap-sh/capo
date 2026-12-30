@@ -12,15 +12,6 @@ BackupJobChildJobsInState: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: BackupJobChildJobsInState) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_backup.types.backup_job_state
-
-        out[capo_backup.types.backup_job_state.serialize_json(key)] = value
-    return out
-
-
 def deserialize_json(data: dict) -> BackupJobChildJobsInState:
     out: BackupJobChildJobsInState = {}
     for key, value in data.items():

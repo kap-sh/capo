@@ -104,67 +104,6 @@ def serialize_aws_json_1_1(value: UpdateJobRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateJobRequest:
-    out: UpdateJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobId") is not None:
-        out["job_id"] = data["JobId"]
-    else:
-        out["job_id"] = ""
-    if data.get("RoleARN") is not None:
-        out["role_arn"] = data["RoleARN"]
-    if data.get("Notification") is not None:
-        import capo_snowball.types.notification
-
-        out["notification"] = capo_snowball.types.notification.deserialize_aws_json_1_1(
-            data["Notification"]
-        )
-    if data.get("Resources") is not None:
-        import capo_snowball.types.job_resource
-
-        out["resources"] = capo_snowball.types.job_resource.deserialize_aws_json_1_1(
-            data["Resources"]
-        )
-    if data.get("OnDeviceServiceConfiguration") is not None:
-        import capo_snowball.types.on_device_service_configuration
-
-        out["on_device_service_configuration"] = (
-            capo_snowball.types.on_device_service_configuration.deserialize_aws_json_1_1(
-                data["OnDeviceServiceConfiguration"]
-            )
-        )
-    if data.get("AddressId") is not None:
-        out["address_id"] = data["AddressId"]
-    if data.get("ShippingOption") is not None:
-        import capo_snowball.types.shipping_option
-
-        out["shipping_option"] = (
-            capo_snowball.types.shipping_option.deserialize_aws_json_1_1(
-                data["ShippingOption"]
-            )
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("SnowballCapacityPreference") is not None:
-        import capo_snowball.types.snowball_capacity
-
-        out["snowball_capacity_preference"] = (
-            capo_snowball.types.snowball_capacity.deserialize_aws_json_1_1(
-                data["SnowballCapacityPreference"]
-            )
-        )
-    if data.get("ForwardingAddressId") is not None:
-        out["forwarding_address_id"] = data["ForwardingAddressId"]
-    if data.get("PickupDetails") is not None:
-        import capo_snowball.types.pickup_details
-
-        out["pickup_details"] = (
-            capo_snowball.types.pickup_details.deserialize_aws_json_1_1(
-                data["PickupDetails"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateJobRequest) -> dict:
     out: dict = {}
@@ -216,63 +155,6 @@ def serialize_cbor(value: UpdateJobRequest) -> dict:
 
         out["PickupDetails"] = capo_snowball.types.pickup_details.serialize_cbor(
             value["pickup_details"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateJobRequest:
-    out: UpdateJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobId") is not None:
-        out["job_id"] = data["JobId"]
-    else:
-        out["job_id"] = ""
-    if data.get("RoleARN") is not None:
-        out["role_arn"] = data["RoleARN"]
-    if data.get("Notification") is not None:
-        import capo_snowball.types.notification
-
-        out["notification"] = capo_snowball.types.notification.deserialize_cbor(
-            data["Notification"]
-        )
-    if data.get("Resources") is not None:
-        import capo_snowball.types.job_resource
-
-        out["resources"] = capo_snowball.types.job_resource.deserialize_cbor(
-            data["Resources"]
-        )
-    if data.get("OnDeviceServiceConfiguration") is not None:
-        import capo_snowball.types.on_device_service_configuration
-
-        out["on_device_service_configuration"] = (
-            capo_snowball.types.on_device_service_configuration.deserialize_cbor(
-                data["OnDeviceServiceConfiguration"]
-            )
-        )
-    if data.get("AddressId") is not None:
-        out["address_id"] = data["AddressId"]
-    if data.get("ShippingOption") is not None:
-        import capo_snowball.types.shipping_option
-
-        out["shipping_option"] = capo_snowball.types.shipping_option.deserialize_cbor(
-            data["ShippingOption"]
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("SnowballCapacityPreference") is not None:
-        import capo_snowball.types.snowball_capacity
-
-        out["snowball_capacity_preference"] = (
-            capo_snowball.types.snowball_capacity.deserialize_cbor(
-                data["SnowballCapacityPreference"]
-            )
-        )
-    if data.get("ForwardingAddressId") is not None:
-        out["forwarding_address_id"] = data["ForwardingAddressId"]
-    if data.get("PickupDetails") is not None:
-        import capo_snowball.types.pickup_details
-
-        out["pickup_details"] = capo_snowball.types.pickup_details.deserialize_cbor(
-            data["PickupDetails"]
         )
     return out
 

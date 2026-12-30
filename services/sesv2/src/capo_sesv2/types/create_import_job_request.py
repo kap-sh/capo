@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_sesv2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sesv2.types.import_data_source
     import capo_sesv2.types.import_destination
@@ -31,29 +29,4 @@ def serialize_json(value: CreateImportJobRequest) -> dict:
     out["ImportDataSource"] = capo_sesv2.types.import_data_source.serialize_json(
         value["import_data_source"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateImportJobRequest:
-    out: CreateImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ImportDestination") is not None:
-        import capo_sesv2.types.import_destination
-
-        out["import_destination"] = (
-            capo_sesv2.types.import_destination.deserialize_json(
-                data["ImportDestination"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateImportJobRequest.import_destination required")
-    if data.get("ImportDataSource") is not None:
-        import capo_sesv2.types.import_data_source
-
-        out["import_data_source"] = (
-            capo_sesv2.types.import_data_source.deserialize_json(
-                data["ImportDataSource"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateImportJobRequest.import_data_source required")
     return out

@@ -35,27 +35,6 @@ class Workload(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Workload) -> dict:
-    out: dict = {}
-    if "workload_id" in value:
-        out["WorkloadId"] = value["workload_id"]
-    if "component_name" in value:
-        out["ComponentName"] = value["component_name"]
-    if "workload_name" in value:
-        out["WorkloadName"] = value["workload_name"]
-    if "tier" in value:
-        import capo_application_insights.types.tier
-
-        out["Tier"] = capo_application_insights.types.tier.serialize_aws_json_1_1(
-            value["tier"]
-        )
-    if "workload_remarks" in value:
-        out["WorkloadRemarks"] = value["workload_remarks"]
-    if "missing_workload_config" in value:
-        out["MissingWorkloadConfig"] = value["missing_workload_config"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Workload:
     out: Workload = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
@@ -78,25 +57,6 @@ def deserialize_aws_json_1_1(data: dict) -> Workload:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Workload) -> dict:
-    out: dict = {}
-    if "workload_id" in value:
-        out["WorkloadId"] = value["workload_id"]
-    if "component_name" in value:
-        out["ComponentName"] = value["component_name"]
-    if "workload_name" in value:
-        out["WorkloadName"] = value["workload_name"]
-    if "tier" in value:
-        import capo_application_insights.types.tier
-
-        out["Tier"] = capo_application_insights.types.tier.serialize_cbor(value["tier"])
-    if "workload_remarks" in value:
-        out["WorkloadRemarks"] = value["workload_remarks"]
-    if "missing_workload_config" in value:
-        out["MissingWorkloadConfig"] = value["missing_workload_config"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Workload:
     out: Workload = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:

@@ -17,12 +17,3 @@ class DeleteVoiceConnectorProxyRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteVoiceConnectorProxyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteVoiceConnectorProxyRequest:
-    out: DeleteVoiceConnectorProxyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VoiceConnectorId") is not None:
-        out["voice_connector_id"] = data["VoiceConnectorId"]
-    else:
-        out["voice_connector_id"] = ""
-    return out

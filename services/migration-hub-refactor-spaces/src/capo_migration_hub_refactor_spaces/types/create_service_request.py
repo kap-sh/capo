@@ -88,55 +88,6 @@ def serialize_json(value: CreateServiceRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateServiceRequest:
-    out: CreateServiceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("EnvironmentIdentifier") is not None:
-        out["environment_identifier"] = data["EnvironmentIdentifier"]
-    else:
-        out["environment_identifier"] = ""
-    if data.get("ApplicationIdentifier") is not None:
-        out["application_identifier"] = data["ApplicationIdentifier"]
-    else:
-        out["application_identifier"] = ""
-    if data.get("VpcId") is not None:
-        out["vpc_id"] = data["VpcId"]
-    if data.get("EndpointType") is not None:
-        out["endpoint_type"] = data["EndpointType"]
-    else:
-        out["endpoint_type"] = ""
-    if data.get("UrlEndpoint") is not None:
-        import capo_migration_hub_refactor_spaces.types.url_endpoint_input
-
-        out["url_endpoint"] = (
-            capo_migration_hub_refactor_spaces.types.url_endpoint_input.deserialize_json(
-                data["UrlEndpoint"]
-            )
-        )
-    if data.get("LambdaEndpoint") is not None:
-        import capo_migration_hub_refactor_spaces.types.lambda_endpoint_input
-
-        out["lambda_endpoint"] = (
-            capo_migration_hub_refactor_spaces.types.lambda_endpoint_input.deserialize_json(
-                data["LambdaEndpoint"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_migration_hub_refactor_spaces.types.tag_map
-
-        out["tags"] = capo_migration_hub_refactor_spaces.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateServiceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

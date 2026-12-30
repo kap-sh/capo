@@ -19,21 +19,6 @@ class DescribeHomeRegionControlsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeHomeRegionControlsResult) -> dict:
-    out: dict = {}
-    if "home_region_controls" in value:
-        import capo_migrationhub_config.types.home_region_controls
-
-        out["HomeRegionControls"] = (
-            capo_migrationhub_config.types.home_region_controls.serialize_aws_json_1_1(
-                value["home_region_controls"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeHomeRegionControlsResult:
     out: DescribeHomeRegionControlsResult = {}  # type: ignore[typeddict-item]
     if data.get("HomeRegionControls") is not None:

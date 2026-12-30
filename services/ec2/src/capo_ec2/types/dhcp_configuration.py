@@ -21,20 +21,6 @@ class DhcpConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DhcpConfiguration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "key" in value:
-        pairs.append((f"{key_prefix}Key", str(value["key"])))
-    if "values" in value:
-        import capo_ec2.types.dhcp_configuration_value_list
-
-        capo_ec2.types.dhcp_configuration_value_list.serialize_ec2_query(
-            value["values"], pairs, f"{key_prefix}ValueSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DhcpConfiguration:
     out: DhcpConfiguration = {}  # type: ignore[typeddict-item]
     child_key = el.find("key")

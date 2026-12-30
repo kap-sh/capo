@@ -11,17 +11,6 @@ ExportTaskList: TypeAlias = list["capo_ec2.types.export_task.ExportTask"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ExportTaskList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.export_task
-
-        capo_ec2.types.export_task.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> ExportTaskList:
     import capo_ec2.types.export_task
 

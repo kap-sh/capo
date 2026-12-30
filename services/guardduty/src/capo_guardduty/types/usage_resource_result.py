@@ -17,17 +17,6 @@ class UsageResourceResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageResourceResult) -> dict:
-    out: dict = {}
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    if "total" in value:
-        import capo_guardduty.types.total
-
-        out["total"] = capo_guardduty.types.total.serialize_json(value["total"])
-    return out
-
-
 def deserialize_json(data: dict) -> UsageResourceResult:
     out: UsageResourceResult = {}  # type: ignore[typeddict-item]
     if data.get("resource") is not None:

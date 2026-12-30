@@ -22,17 +22,6 @@ class RotateSecretResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RotateSecretResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "version_id" in value:
-        out["VersionId"] = value["version_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RotateSecretResponse:
     out: RotateSecretResponse = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:

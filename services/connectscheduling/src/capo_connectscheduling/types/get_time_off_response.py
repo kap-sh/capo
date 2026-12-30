@@ -46,60 +46,6 @@ class GetTimeOffResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTimeOffResponse) -> dict:
-    out: dict = {}
-    out["TimeOffId"] = value["time_off_id"]
-    out["UserId"] = value["user_id"]
-    out["ShiftActivityId"] = value["shift_activity_id"]
-    import capo_connectscheduling.types._prelude.timestamp
-
-    out["StartAt"] = capo_connectscheduling.types._prelude.timestamp.serialize_json(
-        value["start_at"]
-    )
-    import capo_connectscheduling.types._prelude.timestamp
-
-    out["EndAt"] = capo_connectscheduling.types._prelude.timestamp.serialize_json(
-        value["end_at"]
-    )
-    import capo_connectscheduling.types.time_off_status
-
-    out["Status"] = capo_connectscheduling.types.time_off_status.serialize_json(
-        value["status"]
-    )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "validation_results" in value:
-        import capo_connectscheduling.types.time_off_validation_results
-
-        out["ValidationResults"] = (
-            capo_connectscheduling.types.time_off_validation_results.serialize_json(
-                value["validation_results"]
-            )
-        )
-    import capo_connectscheduling.types.actor_info
-
-    out["CreatedBy"] = capo_connectscheduling.types.actor_info.serialize_json(
-        value["created_by"]
-    )
-    import capo_connectscheduling.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_connectscheduling.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "updated_by" in value:
-        import capo_connectscheduling.types.actor_info
-
-        out["UpdatedBy"] = capo_connectscheduling.types.actor_info.serialize_json(
-            value["updated_by"]
-        )
-    import capo_connectscheduling.types._prelude.timestamp
-
-    out["UpdatedAt"] = capo_connectscheduling.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTimeOffResponse:
     out: GetTimeOffResponse = {}  # type: ignore[typeddict-item]
     if data.get("TimeOffId") is not None:

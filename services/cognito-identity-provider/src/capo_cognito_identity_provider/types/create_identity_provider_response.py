@@ -16,18 +16,6 @@ class CreateIdentityProviderResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateIdentityProviderResponse) -> dict:
-    out: dict = {}
-    import capo_cognito_identity_provider.types.identity_provider_type
-
-    out["IdentityProvider"] = (
-        capo_cognito_identity_provider.types.identity_provider_type.serialize_aws_json_1_1(
-            value["identity_provider"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateIdentityProviderResponse:
     out: CreateIdentityProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityProvider") is not None:

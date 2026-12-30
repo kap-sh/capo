@@ -24,33 +24,6 @@ class QAResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QAResult) -> dict:
-    out: dict = {}
-    if "result_type" in value:
-        import capo_quicksight.types.qa_result_type
-
-        out["ResultType"] = capo_quicksight.types.qa_result_type.serialize_json(
-            value["result_type"]
-        )
-    if "dashboard_visual" in value:
-        import capo_quicksight.types.dashboard_visual_result
-
-        out["DashboardVisual"] = (
-            capo_quicksight.types.dashboard_visual_result.serialize_json(
-                value["dashboard_visual"]
-            )
-        )
-    if "generated_answer" in value:
-        import capo_quicksight.types.generated_answer_result
-
-        out["GeneratedAnswer"] = (
-            capo_quicksight.types.generated_answer_result.serialize_json(
-                value["generated_answer"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QAResult:
     out: QAResult = {}  # type: ignore[typeddict-item]
     if data.get("ResultType") is not None:

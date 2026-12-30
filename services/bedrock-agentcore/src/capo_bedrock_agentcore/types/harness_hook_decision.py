@@ -9,9 +9,5 @@ HarnessHookDecision: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessHookDecision) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> HarnessHookDecision:
     return cast(HarnessHookDecision, data)

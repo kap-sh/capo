@@ -9,15 +9,6 @@ Ides: TypeAlias = list["capo_codecatalyst.types.ide.Ide"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ides) -> list:
-    import capo_codecatalyst.types.ide
-
-    out: list = []
-    for item in value:
-        out.append(capo_codecatalyst.types.ide.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Ides:
     import capo_codecatalyst.types.ide
 

@@ -18,12 +18,3 @@ def serialize_json(value: DeleteWorkloadIdentityRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteWorkloadIdentityRequest:
-    out: DeleteWorkloadIdentityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    return out

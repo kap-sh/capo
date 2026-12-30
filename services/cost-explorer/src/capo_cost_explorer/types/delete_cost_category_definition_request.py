@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteCostCategoryDefinitionRequest) -> dict:
     out: dict = {}
     out["CostCategoryArn"] = value["cost_category_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteCostCategoryDefinitionRequest:
-    out: DeleteCostCategoryDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CostCategoryArn") is not None:
-        out["cost_category_arn"] = data["CostCategoryArn"]
-    else:
-        out["cost_category_arn"] = ""
-    return out

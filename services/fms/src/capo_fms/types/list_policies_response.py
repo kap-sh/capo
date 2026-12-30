@@ -17,19 +17,6 @@ class ListPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPoliciesResponse) -> dict:
-    out: dict = {}
-    if "policy_list" in value:
-        import capo_fms.types.policy_summary_list
-
-        out["PolicyList"] = capo_fms.types.policy_summary_list.serialize_aws_json_1_1(
-            value["policy_list"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPoliciesResponse:
     out: ListPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyList") is not None:
@@ -46,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListPoliciesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListPoliciesResponse) -> dict:
-    out: dict = {}
-    if "policy_list" in value:
-        import capo_fms.types.policy_summary_list
-
-        out["PolicyList"] = capo_fms.types.policy_summary_list.serialize_cbor(
-            value["policy_list"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListPoliciesResponse:
     out: ListPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyList") is not None:

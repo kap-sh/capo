@@ -36,22 +36,3 @@ def serialize_aws_json_1_1(value: BatchAddClusterNodesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchAddClusterNodesRequest:
-    out: BatchAddClusterNodesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterName") is not None:
-        out["cluster_name"] = data["ClusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("NodesToAdd") is not None:
-        import capo_sagemaker.types.add_cluster_node_specification_list
-
-        out["nodes_to_add"] = (
-            capo_sagemaker.types.add_cluster_node_specification_list.deserialize_aws_json_1_1(
-                data["NodesToAdd"]
-            )
-        )
-    return out

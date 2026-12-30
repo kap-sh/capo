@@ -25,16 +25,3 @@ def serialize_json(value: InvestigationFilterCriteria) -> dict:
             value["criterion"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> InvestigationFilterCriteria:
-    out: InvestigationFilterCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("criterion") is not None:
-        import capo_guardduty.types.investigation_criterion
-
-        out["criterion"] = (
-            capo_guardduty.types.investigation_criterion.deserialize_json(
-                data["criterion"]
-            )
-        )
-    return out

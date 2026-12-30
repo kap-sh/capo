@@ -11,19 +11,6 @@ __listOfProductRestEndpointPageSummaryNoBody: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfProductRestEndpointPageSummaryNoBody) -> list:
-    import capo_apigatewayv2.types.product_rest_endpoint_page_summary_no_body
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_apigatewayv2.types.product_rest_endpoint_page_summary_no_body.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> __listOfProductRestEndpointPageSummaryNoBody:
     import capo_apigatewayv2.types.product_rest_endpoint_page_summary_no_body
 

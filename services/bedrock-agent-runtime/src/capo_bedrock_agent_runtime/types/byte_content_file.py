@@ -28,25 +28,6 @@ def serialize_json(value: ByteContentFile) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ByteContentFile:
-    out: ByteContentFile = {}  # type: ignore[typeddict-item]
-    if data.get("mediaType") is not None:
-        out["media_type"] = data["mediaType"]
-    else:
-        out["media_type"] = ""
-    if data.get("data") is not None:
-        import capo_bedrock_agent_runtime.types.byte_content_blob
-
-        out["data"] = (
-            capo_bedrock_agent_runtime.types.byte_content_blob.deserialize_json(
-                data["data"]
-            )
-        )
-    else:
-        out["data"] = b""
-    return out
-
-
 def redact_sensitive(value: ByteContentFile) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:

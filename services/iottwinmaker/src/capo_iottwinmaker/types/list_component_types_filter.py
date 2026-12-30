@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_iottwinmaker.errors import DeserializationError, SerializationError
+from capo_iottwinmaker.errors import SerializationError
 from capo_iottwinmaker.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -47,21 +47,3 @@ def serialize_json(value: ListComponentTypesFilter) -> dict:
         return {"isAbstract": value["isAbstract"]}
     else:
         raise SerializationError("ListComponentTypesFilter: no variant present")
-
-
-def deserialize_json(data: dict) -> ListComponentTypesFilter:
-    if data.get("extendsFrom") is not None:
-        return {"extendsFrom": data["extendsFrom"]}
-    elif data.get("namespace") is not None:
-        return {"namespace": data["namespace"]}
-    elif data.get("isAbstract") is not None:
-        return {"isAbstract": data["isAbstract"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "ListComponentTypesFilter: no recognized variant key"
-        )

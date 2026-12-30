@@ -17,19 +17,6 @@ class GatewayRouteLoadBalancerSecurityGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayRouteLoadBalancerSecurityGroup) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "rule_arns" in value:
-        import capo_ecs.types.string_list
-
-        out["ruleArns"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
-            value["rule_arns"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GatewayRouteLoadBalancerSecurityGroup:
     out: GatewayRouteLoadBalancerSecurityGroup = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

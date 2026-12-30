@@ -26,15 +26,6 @@ def serialize_json(value: RedshiftConnectorProfileCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftConnectorProfileCredentials:
-    out: RedshiftConnectorProfileCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("username") is not None:
-        out["username"] = data["username"]
-    if data.get("password") is not None:
-        out["password"] = data["password"]
-    return out
-
-
 def redact_sensitive(value: RedshiftConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:

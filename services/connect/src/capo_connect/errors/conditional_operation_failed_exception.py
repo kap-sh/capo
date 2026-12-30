@@ -16,13 +16,6 @@ class ConditionalOperationFailedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionalOperationFailedException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConditionalOperationFailedException_:
     out: ConditionalOperationFailedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

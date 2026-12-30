@@ -18,13 +18,6 @@ class UserPoolTaggingException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserPoolTaggingException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UserPoolTaggingException_:
     out: UserPoolTaggingException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

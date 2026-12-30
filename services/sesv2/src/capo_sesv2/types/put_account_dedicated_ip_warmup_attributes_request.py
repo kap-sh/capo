@@ -19,10 +19,3 @@ def serialize_json(value: PutAccountDedicatedIpWarmupAttributesRequest) -> dict:
     if "auto_warmup_enabled" in value:
         out["AutoWarmupEnabled"] = value["auto_warmup_enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> PutAccountDedicatedIpWarmupAttributesRequest:
-    out: PutAccountDedicatedIpWarmupAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AutoWarmupEnabled") is not None:
-        out["auto_warmup_enabled"] = data["AutoWarmupEnabled"]
-    return out

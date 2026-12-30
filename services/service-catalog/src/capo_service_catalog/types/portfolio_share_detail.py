@@ -26,24 +26,6 @@ class PortfolioShareDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PortfolioShareDetail) -> dict:
-    out: dict = {}
-    if "principal_id" in value:
-        out["PrincipalId"] = value["principal_id"]
-    if "type" in value:
-        import capo_service_catalog.types.describe_portfolio_share_type
-
-        out["Type"] = (
-            capo_service_catalog.types.describe_portfolio_share_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    out["Accepted"] = value.get("accepted", False)
-    out["ShareTagOptions"] = value.get("share_tag_options", False)
-    out["SharePrincipals"] = value.get("share_principals", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PortfolioShareDetail:
     out: PortfolioShareDetail = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalId") is not None:
@@ -72,24 +54,6 @@ def deserialize_aws_json_1_1(data: dict) -> PortfolioShareDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PortfolioShareDetail) -> dict:
-    out: dict = {}
-    if "principal_id" in value:
-        out["PrincipalId"] = value["principal_id"]
-    if "type" in value:
-        import capo_service_catalog.types.describe_portfolio_share_type
-
-        out["Type"] = (
-            capo_service_catalog.types.describe_portfolio_share_type.serialize_cbor(
-                value["type"]
-            )
-        )
-    out["Accepted"] = value.get("accepted", False)
-    out["ShareTagOptions"] = value.get("share_tag_options", False)
-    out["SharePrincipals"] = value.get("share_principals", False)
-    return out
-
-
 def deserialize_cbor(data: dict) -> PortfolioShareDetail:
     out: PortfolioShareDetail = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalId") is not None:

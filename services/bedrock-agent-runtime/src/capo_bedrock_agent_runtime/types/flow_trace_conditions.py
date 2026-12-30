@@ -11,17 +11,6 @@ FlowTraceConditions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowTraceConditions) -> list:
-    import capo_bedrock_agent_runtime.types.flow_trace_condition
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_agent_runtime.types.flow_trace_condition.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> FlowTraceConditions:
     import capo_bedrock_agent_runtime.types.flow_trace_condition
 

@@ -22,23 +22,6 @@ class Setting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Setting) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_ecs.types.setting_name
-
-        out["name"] = capo_ecs.types.setting_name.serialize_aws_json_1_1(value["name"])
-    if "value" in value:
-        out["value"] = value["value"]
-    if "principal_arn" in value:
-        out["principalArn"] = value["principal_arn"]
-    if "type" in value:
-        import capo_ecs.types.setting_type
-
-        out["type"] = capo_ecs.types.setting_type.serialize_aws_json_1_1(value["type"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Setting:
     out: Setting = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

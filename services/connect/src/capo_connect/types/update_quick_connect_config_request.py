@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.instance_id
     import capo_connect.types.quick_connect_config
@@ -29,29 +27,4 @@ def serialize_json(value: UpdateQuickConnectConfigRequest) -> dict:
     out["QuickConnectConfig"] = capo_connect.types.quick_connect_config.serialize_json(
         value["quick_connect_config"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateQuickConnectConfigRequest:
-    out: UpdateQuickConnectConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("QuickConnectId") is not None:
-        out["quick_connect_id"] = data["QuickConnectId"]
-    else:
-        out["quick_connect_id"] = ""
-    if data.get("QuickConnectConfig") is not None:
-        import capo_connect.types.quick_connect_config
-
-        out["quick_connect_config"] = (
-            capo_connect.types.quick_connect_config.deserialize_json(
-                data["QuickConnectConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateQuickConnectConfigRequest.quick_connect_config required"
-        )
     return out

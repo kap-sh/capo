@@ -40,38 +40,6 @@ class CreateAccessTokenOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccessTokenOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    import capo_route53globalresolver.types.iso8601_time_string
-
-    out["createdAt"] = (
-        capo_route53globalresolver.types.iso8601_time_string.serialize_json(
-            value["created_at"]
-        )
-    )
-    out["dnsViewId"] = value["dns_view_id"]
-    import capo_route53globalresolver.types.iso8601_time_string
-
-    out["expiresAt"] = (
-        capo_route53globalresolver.types.iso8601_time_string.serialize_json(
-            value["expires_at"]
-        )
-    )
-    if "name" in value:
-        out["name"] = value["name"]
-    import capo_route53globalresolver.types.token_status
-
-    out["status"] = capo_route53globalresolver.types.token_status.serialize_json(
-        value["status"]
-    )
-    out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAccessTokenOutput:
     out: CreateAccessTokenOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

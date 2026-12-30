@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3vectors.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_s3vectors.types.vector_bucket_arn
     import capo_s3vectors.types.vector_bucket_logging_status
@@ -41,25 +39,4 @@ def serialize_json(value: PutVectorBucketLoggingInput) -> dict:
             value["vector_bucket_logging_status"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> PutVectorBucketLoggingInput:
-    out: PutVectorBucketLoggingInput = {}  # type: ignore[typeddict-item]
-    if data.get("vectorBucketName") is not None:
-        out["vector_bucket_name"] = data["vectorBucketName"]
-    if data.get("vectorBucketArn") is not None:
-        out["vector_bucket_arn"] = data["vectorBucketArn"]
-    if data.get("vectorBucketLoggingStatus") is not None:
-        import capo_s3vectors.types.vector_bucket_logging_status
-
-        out["vector_bucket_logging_status"] = (
-            capo_s3vectors.types.vector_bucket_logging_status.deserialize_json(
-                data["vectorBucketLoggingStatus"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutVectorBucketLoggingInput.vector_bucket_logging_status required"
-        )
     return out

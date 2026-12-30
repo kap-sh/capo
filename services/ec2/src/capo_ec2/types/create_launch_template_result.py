@@ -19,24 +19,6 @@ class CreateLaunchTemplateResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateLaunchTemplateResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "launch_template" in value:
-        import capo_ec2.types.launch_template
-
-        capo_ec2.types.launch_template.serialize_ec2_query(
-            value["launch_template"], pairs, f"{key_prefix}LaunchTemplate"
-        )
-    if "warning" in value:
-        import capo_ec2.types.validation_warning
-
-        capo_ec2.types.validation_warning.serialize_ec2_query(
-            value["warning"], pairs, f"{key_prefix}Warning"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateLaunchTemplateResult:
     out: CreateLaunchTemplateResult = {}  # type: ignore[typeddict-item]
     child_launch_template = el.find("launchTemplate")

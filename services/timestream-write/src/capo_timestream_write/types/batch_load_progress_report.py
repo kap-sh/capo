@@ -24,17 +24,6 @@ class BatchLoadProgressReport(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchLoadProgressReport) -> dict:
-    out: dict = {}
-    out["RecordsProcessed"] = value.get("records_processed", 0)
-    out["RecordsIngested"] = value.get("records_ingested", 0)
-    out["ParseFailures"] = value.get("parse_failures", 0)
-    out["RecordIngestionFailures"] = value.get("record_ingestion_failures", 0)
-    out["FileFailures"] = value.get("file_failures", 0)
-    out["BytesMetered"] = value.get("bytes_metered", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchLoadProgressReport:
     out: BatchLoadProgressReport = {}  # type: ignore[typeddict-item]
     if data.get("RecordsProcessed") is not None:

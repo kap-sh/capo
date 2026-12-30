@@ -41,47 +41,6 @@ class EngagementSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "title" in value:
-        out["Title"] = value["title"]
-    if "created_at" in value:
-        import capo_partnercentral_selling.types.date_time
-
-        out["CreatedAt"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-                value["created_at"]
-            )
-        )
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "member_count" in value:
-        out["MemberCount"] = value["member_count"]
-    if "modified_at" in value:
-        import capo_partnercentral_selling.types.date_time
-
-        out["ModifiedAt"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-                value["modified_at"]
-            )
-        )
-    if "modified_by" in value:
-        out["ModifiedBy"] = value["modified_by"]
-    if "context_types" in value:
-        import capo_partnercentral_selling.types.engagement_context_type_list
-
-        out["ContextTypes"] = (
-            capo_partnercentral_selling.types.engagement_context_type_list.serialize_aws_json_1_0(
-                value["context_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EngagementSummary:
     out: EngagementSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

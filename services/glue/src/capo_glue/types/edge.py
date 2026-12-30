@@ -16,15 +16,6 @@ class Edge(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Edge) -> dict:
-    out: dict = {}
-    if "source_id" in value:
-        out["SourceId"] = value["source_id"]
-    if "destination_id" in value:
-        out["DestinationId"] = value["destination_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Edge:
     out: Edge = {}  # type: ignore[typeddict-item]
     if data.get("SourceId") is not None:

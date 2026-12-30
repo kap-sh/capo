@@ -21,15 +21,6 @@ class AssociateSoftwareTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateSoftwareTokenResponse) -> dict:
-    out: dict = {}
-    if "secret_code" in value:
-        out["SecretCode"] = value["secret_code"]
-    if "session" in value:
-        out["Session"] = value["session"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociateSoftwareTokenResponse:
     out: AssociateSoftwareTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecretCode") is not None:

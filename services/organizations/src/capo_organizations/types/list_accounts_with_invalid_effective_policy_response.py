@@ -22,29 +22,6 @@ class ListAccountsWithInvalidEffectivePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListAccountsWithInvalidEffectivePolicyResponse,
-) -> dict:
-    out: dict = {}
-    if "accounts" in value:
-        import capo_organizations.types.accounts
-
-        out["Accounts"] = capo_organizations.types.accounts.serialize_aws_json_1_1(
-            value["accounts"]
-        )
-    if "policy_type" in value:
-        import capo_organizations.types.effective_policy_type
-
-        out["PolicyType"] = (
-            capo_organizations.types.effective_policy_type.serialize_aws_json_1_1(
-                value["policy_type"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListAccountsWithInvalidEffectivePolicyResponse:

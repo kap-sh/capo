@@ -19,15 +19,6 @@ class CreatePersistentAppUIOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePersistentAppUIOutput) -> dict:
-    out: dict = {}
-    if "persistent_app_ui_id" in value:
-        out["PersistentAppUIId"] = value["persistent_app_ui_id"]
-    if "runtime_role_enabled_cluster" in value:
-        out["RuntimeRoleEnabledCluster"] = value["runtime_role_enabled_cluster"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreatePersistentAppUIOutput:
     out: CreatePersistentAppUIOutput = {}  # type: ignore[typeddict-item]
     if data.get("PersistentAppUIId") is not None:

@@ -32,32 +32,6 @@ class GetGraphSnapshotOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGraphSnapshotOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    if "source_graph_id" in value:
-        out["sourceGraphId"] = value["source_graph_id"]
-    if "snapshot_create_time" in value:
-        import capo_neptune_graph.types._prelude.timestamp
-
-        out["snapshotCreateTime"] = (
-            capo_neptune_graph.types._prelude.timestamp.serialize_json(
-                value["snapshot_create_time"]
-            )
-        )
-    if "status" in value:
-        import capo_neptune_graph.types.snapshot_status
-
-        out["status"] = capo_neptune_graph.types.snapshot_status.serialize_json(
-            value["status"]
-        )
-    if "kms_key_identifier" in value:
-        out["kmsKeyIdentifier"] = value["kms_key_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetGraphSnapshotOutput:
     out: GetGraphSnapshotOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

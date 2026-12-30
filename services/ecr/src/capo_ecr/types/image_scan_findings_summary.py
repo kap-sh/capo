@@ -24,35 +24,6 @@ class ImageScanFindingsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageScanFindingsSummary) -> dict:
-    out: dict = {}
-    if "image_scan_completed_at" in value:
-        import capo_ecr.types.scan_timestamp
-
-        out["imageScanCompletedAt"] = (
-            capo_ecr.types.scan_timestamp.serialize_aws_json_1_1(
-                value["image_scan_completed_at"]
-            )
-        )
-    if "vulnerability_source_updated_at" in value:
-        import capo_ecr.types.vulnerability_source_update_timestamp
-
-        out["vulnerabilitySourceUpdatedAt"] = (
-            capo_ecr.types.vulnerability_source_update_timestamp.serialize_aws_json_1_1(
-                value["vulnerability_source_updated_at"]
-            )
-        )
-    if "finding_severity_counts" in value:
-        import capo_ecr.types.finding_severity_counts
-
-        out["findingSeverityCounts"] = (
-            capo_ecr.types.finding_severity_counts.serialize_aws_json_1_1(
-                value["finding_severity_counts"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImageScanFindingsSummary:
     out: ImageScanFindingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("imageScanCompletedAt") is not None:

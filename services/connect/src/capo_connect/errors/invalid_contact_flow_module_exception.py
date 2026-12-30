@@ -16,15 +16,6 @@ class InvalidContactFlowModuleException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidContactFlowModuleException_) -> dict:
-    out: dict = {}
-    if "problems" in value:
-        import capo_connect.types.problems
-
-        out["Problems"] = capo_connect.types.problems.serialize_json(value["problems"])
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidContactFlowModuleException_:
     out: InvalidContactFlowModuleException_ = {}  # type: ignore[typeddict-item]
     if data.get("Problems") is not None:

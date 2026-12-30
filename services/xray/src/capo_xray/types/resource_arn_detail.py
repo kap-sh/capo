@@ -14,13 +14,6 @@ class ResourceARNDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceARNDetail) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceARNDetail:
     out: ResourceARNDetail = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:

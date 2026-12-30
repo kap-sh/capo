@@ -18,12 +18,3 @@ def serialize_json(value: CaseSummarizationInputData) -> dict:
     out: dict = {}
     out["caseArn"] = value["case_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> CaseSummarizationInputData:
-    out: CaseSummarizationInputData = {}  # type: ignore[typeddict-item]
-    if data.get("caseArn") is not None:
-        out["case_arn"] = data["caseArn"]
-    else:
-        out["case_arn"] = ""
-    return out

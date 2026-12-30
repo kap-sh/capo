@@ -13,9 +13,5 @@ PurchaseOptionBadgeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PurchaseOptionBadgeType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PurchaseOptionBadgeType:
     return cast(PurchaseOptionBadgeType, data)

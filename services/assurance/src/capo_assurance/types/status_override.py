@@ -24,23 +24,6 @@ class StatusOverride(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StatusOverride) -> dict:
-    out: dict = {}
-    import capo_assurance.types.status_override_type
-
-    out["type"] = capo_assurance.types.status_override_type.serialize_cbor(
-        value["type"]
-    )
-    out["justification"] = value["justification"]
-    out["declaredBy"] = value["declared_by"]
-    import capo_assurance.types._prelude.timestamp
-
-    out["declaredAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-        value["declared_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> StatusOverride:
     out: StatusOverride = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

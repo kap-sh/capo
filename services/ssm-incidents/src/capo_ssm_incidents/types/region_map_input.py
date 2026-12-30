@@ -20,16 +20,3 @@ def serialize_json(input_to_serialize: RegionMapInput) -> dict:
 
         out[key] = capo_ssm_incidents.types.region_map_input_value.serialize_json(value)
     return out
-
-
-def deserialize_json(data: dict) -> RegionMapInput:
-    out: RegionMapInput = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_ssm_incidents.types.region_map_input_value
-
-        out[key] = capo_ssm_incidents.types.region_map_input_value.deserialize_json(
-            value
-        )
-    return out

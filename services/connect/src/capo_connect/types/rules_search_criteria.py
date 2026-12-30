@@ -48,30 +48,3 @@ def serialize_json(value: RulesSearchCriteria) -> dict:
             value["string_condition"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RulesSearchCriteria:
-    out: RulesSearchCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("OrConditions") is not None:
-        import capo_connect.types.rules_search_condition_list
-
-        out["or_conditions"] = (
-            capo_connect.types.rules_search_condition_list.deserialize_json(
-                data["OrConditions"]
-            )
-        )
-    if data.get("AndConditions") is not None:
-        import capo_connect.types.rules_search_condition_list
-
-        out["and_conditions"] = (
-            capo_connect.types.rules_search_condition_list.deserialize_json(
-                data["AndConditions"]
-            )
-        )
-    if data.get("StringCondition") is not None:
-        import capo_connect.types.string_condition
-
-        out["string_condition"] = capo_connect.types.string_condition.deserialize_json(
-            data["StringCondition"]
-        )
-    return out

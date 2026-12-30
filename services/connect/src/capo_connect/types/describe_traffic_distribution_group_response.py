@@ -16,19 +16,6 @@ class DescribeTrafficDistributionGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTrafficDistributionGroupResponse) -> dict:
-    out: dict = {}
-    if "traffic_distribution_group" in value:
-        import capo_connect.types.traffic_distribution_group
-
-        out["TrafficDistributionGroup"] = (
-            capo_connect.types.traffic_distribution_group.serialize_json(
-                value["traffic_distribution_group"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeTrafficDistributionGroupResponse:
     out: DescribeTrafficDistributionGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrafficDistributionGroup") is not None:

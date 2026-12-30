@@ -43,32 +43,3 @@ def serialize_json(value: CreateProjectRequest) -> dict:
 
         out["Tags"] = capo_databrew.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateProjectRequest:
-    out: CreateProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatasetName") is not None:
-        out["dataset_name"] = data["DatasetName"]
-    else:
-        out["dataset_name"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("RecipeName") is not None:
-        out["recipe_name"] = data["RecipeName"]
-    else:
-        out["recipe_name"] = ""
-    if data.get("Sample") is not None:
-        import capo_databrew.types.sample
-
-        out["sample"] = capo_databrew.types.sample.deserialize_json(data["Sample"])
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_databrew.types.tag_map
-
-        out["tags"] = capo_databrew.types.tag_map.deserialize_json(data["Tags"])
-    return out

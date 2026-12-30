@@ -16,13 +16,6 @@ class VoicemailInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoicemailInfo) -> dict:
-    out: dict = {}
-    if "number_of_voicemails" in value:
-        out["NumberOfVoicemails"] = value["number_of_voicemails"]
-    return out
-
-
 def deserialize_json(data: dict) -> VoicemailInfo:
     out: VoicemailInfo = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfVoicemails") is not None:

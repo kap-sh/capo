@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.boolean
     import capo_redshift.types.integer_optional
@@ -41,19 +39,3 @@ def serialize_query(
         )
     if "force" in value:
         pairs.append((f"{key_prefix}Force", "true" if value["force"] else "false"))
-
-
-def deserialize_query(el: Element) -> ModifyClusterSnapshotMessage:
-    out: ModifyClusterSnapshotMessage = {}  # type: ignore[typeddict-item]
-    child_snapshot_identifier = el.find("SnapshotIdentifier")
-    if child_snapshot_identifier is not None:
-        out["snapshot_identifier"] = str(child_snapshot_identifier.text or "")
-    child_manual_snapshot_retention_period = el.find("ManualSnapshotRetentionPeriod")
-    if child_manual_snapshot_retention_period is not None:
-        out["manual_snapshot_retention_period"] = int(
-            child_manual_snapshot_retention_period.text or ""
-        )
-    child_force = el.find("Force")
-    if child_force is not None:
-        out["force"] = (child_force.text or "").lower() == "true"
-    return out

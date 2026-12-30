@@ -19,21 +19,6 @@ class ListLicenseSpecificationsForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLicenseSpecificationsForResourceResponse) -> dict:
-    out: dict = {}
-    if "license_specifications" in value:
-        import capo_license_manager.types.license_specifications
-
-        out["LicenseSpecifications"] = (
-            capo_license_manager.types.license_specifications.serialize_aws_json_1_1(
-                value["license_specifications"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListLicenseSpecificationsForResourceResponse:

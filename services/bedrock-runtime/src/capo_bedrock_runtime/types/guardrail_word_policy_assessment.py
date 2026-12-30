@@ -19,25 +19,6 @@ class GuardrailWordPolicyAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailWordPolicyAssessment) -> dict:
-    out: dict = {}
-    import capo_bedrock_runtime.types.guardrail_custom_word_list
-
-    out["customWords"] = (
-        capo_bedrock_runtime.types.guardrail_custom_word_list.serialize_json(
-            value["custom_words"]
-        )
-    )
-    import capo_bedrock_runtime.types.guardrail_managed_word_list
-
-    out["managedWordLists"] = (
-        capo_bedrock_runtime.types.guardrail_managed_word_list.serialize_json(
-            value["managed_word_lists"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailWordPolicyAssessment:
     out: GuardrailWordPolicyAssessment = {}  # type: ignore[typeddict-item]
     if data.get("customWords") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.boolean_object_type
     import capo_iam.types.max_signin_session_duration_type
@@ -59,29 +57,3 @@ def serialize_query(
                 "true" if value["reset_max_signin_session_duration"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> UpdateRoleRequest:
-    out: UpdateRoleRequest = {}  # type: ignore[typeddict-item]
-    child_role_name = el.find("RoleName")
-    if child_role_name is not None:
-        out["role_name"] = str(child_role_name.text or "")
-    else:
-        out["role_name"] = ""
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_max_session_duration = el.find("MaxSessionDuration")
-    if child_max_session_duration is not None:
-        out["max_session_duration"] = int(child_max_session_duration.text or "")
-    child_max_signin_session_duration = el.find("MaxSigninSessionDuration")
-    if child_max_signin_session_duration is not None:
-        out["max_signin_session_duration"] = int(
-            child_max_signin_session_duration.text or ""
-        )
-    child_reset_max_signin_session_duration = el.find("ResetMaxSigninSessionDuration")
-    if child_reset_max_signin_session_duration is not None:
-        out["reset_max_signin_session_duration"] = (
-            child_reset_max_signin_session_duration.text or ""
-        ).lower() == "true"
-    return out

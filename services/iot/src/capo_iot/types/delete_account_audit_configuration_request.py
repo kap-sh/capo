@@ -19,10 +19,3 @@ class DeleteAccountAuditConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAccountAuditConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAccountAuditConfigurationRequest:
-    out: DeleteAccountAuditConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("deleteScheduledAudits") is not None:
-        out["delete_scheduled_audits"] = data["deleteScheduledAudits"]
-    return out

@@ -43,20 +43,3 @@ def serialize_json(value: UpdateServiceRequest) -> dict:
     if "max_request_duration_seconds" in value:
         out["maxRequestDurationSeconds"] = value["max_request_duration_seconds"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateServiceRequest:
-    out: UpdateServiceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceIdentifier") is not None:
-        out["service_identifier"] = data["serviceIdentifier"]
-    else:
-        out["service_identifier"] = ""
-    if data.get("certificateArn") is not None:
-        out["certificate_arn"] = data["certificateArn"]
-    if data.get("authType") is not None:
-        out["auth_type"] = data["authType"]
-    if data.get("idleTimeoutSeconds") is not None:
-        out["idle_timeout_seconds"] = data["idleTimeoutSeconds"]
-    if data.get("maxRequestDurationSeconds") is not None:
-        out["max_request_duration_seconds"] = data["maxRequestDurationSeconds"]
-    return out

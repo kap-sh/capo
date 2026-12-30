@@ -30,37 +30,6 @@ class DecryptResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DecryptResponse) -> dict:
-    out: dict = {}
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    if "plaintext" in value:
-        import capo_kms.types.plaintext_type
-
-        out["Plaintext"] = capo_kms.types.plaintext_type.serialize_aws_json_1_1(
-            value["plaintext"]
-        )
-    if "encryption_algorithm" in value:
-        import capo_kms.types.encryption_algorithm_spec
-
-        out["EncryptionAlgorithm"] = (
-            capo_kms.types.encryption_algorithm_spec.serialize_aws_json_1_1(
-                value["encryption_algorithm"]
-            )
-        )
-    if "ciphertext_for_recipient" in value:
-        import capo_kms.types.ciphertext_type
-
-        out["CiphertextForRecipient"] = (
-            capo_kms.types.ciphertext_type.serialize_aws_json_1_1(
-                value["ciphertext_for_recipient"]
-            )
-        )
-    if "key_material_id" in value:
-        out["KeyMaterialId"] = value["key_material_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DecryptResponse:
     out: DecryptResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:

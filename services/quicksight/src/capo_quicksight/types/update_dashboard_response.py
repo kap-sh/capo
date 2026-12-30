@@ -30,26 +30,6 @@ class UpdateDashboardResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDashboardResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "version_arn" in value:
-        out["VersionArn"] = value["version_arn"]
-    if "dashboard_id" in value:
-        out["DashboardId"] = value["dashboard_id"]
-    if "creation_status" in value:
-        import capo_quicksight.types.resource_status
-
-        out["CreationStatus"] = capo_quicksight.types.resource_status.serialize_json(
-            value["creation_status"]
-        )
-    out["Status"] = value.get("status", 0)
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDashboardResponse:
     out: UpdateDashboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

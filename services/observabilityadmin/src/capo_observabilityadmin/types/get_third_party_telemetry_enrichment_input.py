@@ -18,12 +18,3 @@ def serialize_json(value: GetThirdPartyTelemetryEnrichmentInput) -> dict:
     out: dict = {}
     out["TelemetryEnrichmentIdentifier"] = value["telemetry_enrichment_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> GetThirdPartyTelemetryEnrichmentInput:
-    out: GetThirdPartyTelemetryEnrichmentInput = {}  # type: ignore[typeddict-item]
-    if data.get("TelemetryEnrichmentIdentifier") is not None:
-        out["telemetry_enrichment_identifier"] = data["TelemetryEnrichmentIdentifier"]
-    else:
-        out["telemetry_enrichment_identifier"] = ""
-    return out

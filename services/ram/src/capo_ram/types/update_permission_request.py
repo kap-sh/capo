@@ -30,26 +30,3 @@ def serialize_json(value: UpdatePermissionRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePermissionRequest:
-    out: UpdatePermissionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("permissionArn") is not None:
-        out["permission_arn"] = data["permissionArn"]
-    else:
-        out["permission_arn"] = ""
-    if data.get("status") is not None:
-        import capo_ram.types.update_permission_status
-
-        out["status"] = capo_ram.types.update_permission_status.deserialize_json(
-            data["status"]
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_ram.types.update_permission_status.UpdatePermissionStatus", ""
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -33,45 +33,6 @@ class GetPoliciesStatsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetPoliciesStatsResponse) -> dict:
-    out: dict = {}
-    if "access_policy_stats" in value:
-        import capo_opensearchserverless.types.access_policy_stats
-
-        out["AccessPolicyStats"] = (
-            capo_opensearchserverless.types.access_policy_stats.serialize_aws_json_1_0(
-                value["access_policy_stats"]
-            )
-        )
-    if "security_policy_stats" in value:
-        import capo_opensearchserverless.types.security_policy_stats
-
-        out["SecurityPolicyStats"] = (
-            capo_opensearchserverless.types.security_policy_stats.serialize_aws_json_1_0(
-                value["security_policy_stats"]
-            )
-        )
-    if "security_config_stats" in value:
-        import capo_opensearchserverless.types.security_config_stats
-
-        out["SecurityConfigStats"] = (
-            capo_opensearchserverless.types.security_config_stats.serialize_aws_json_1_0(
-                value["security_config_stats"]
-            )
-        )
-    if "lifecycle_policy_stats" in value:
-        import capo_opensearchserverless.types.lifecycle_policy_stats
-
-        out["LifecyclePolicyStats"] = (
-            capo_opensearchserverless.types.lifecycle_policy_stats.serialize_aws_json_1_0(
-                value["lifecycle_policy_stats"]
-            )
-        )
-    if "total_policy_count" in value:
-        out["TotalPolicyCount"] = value["total_policy_count"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetPoliciesStatsResponse:
     out: GetPoliciesStatsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccessPolicyStats") is not None:

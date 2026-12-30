@@ -22,22 +22,6 @@ class ExportTaskDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportTaskDetails) -> dict:
-    out: dict = {}
-    import capo_neptune_graph.types._prelude.timestamp
-
-    out["startTime"] = capo_neptune_graph.types._prelude.timestamp.serialize_json(
-        value["start_time"]
-    )
-    out["timeElapsedSeconds"] = value["time_elapsed_seconds"]
-    out["progressPercentage"] = value["progress_percentage"]
-    if "num_vertices_written" in value:
-        out["numVerticesWritten"] = value["num_vertices_written"]
-    if "num_edges_written" in value:
-        out["numEdgesWritten"] = value["num_edges_written"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExportTaskDetails:
     out: ExportTaskDetails = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:

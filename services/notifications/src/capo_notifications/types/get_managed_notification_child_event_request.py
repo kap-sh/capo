@@ -20,14 +20,3 @@ class GetManagedNotificationChildEventRequest(TypedDict, closed=True):
 def serialize_json(value: GetManagedNotificationChildEventRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetManagedNotificationChildEventRequest:
-    out: GetManagedNotificationChildEventRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("locale") is not None:
-        out["locale"] = data["locale"]
-    return out

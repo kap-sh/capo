@@ -16,13 +16,6 @@ class DirectPutSourceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectPutSourceDescription) -> dict:
-    out: dict = {}
-    if "throughput_hint_in_m_bs" in value:
-        out["ThroughputHintInMBs"] = value["throughput_hint_in_m_bs"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DirectPutSourceDescription:
     out: DirectPutSourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("ThroughputHintInMBs") is not None:

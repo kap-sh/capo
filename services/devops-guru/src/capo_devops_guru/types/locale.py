@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.devopsguru#Locale``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Locale: TypeAlias = Literal[
     "DE_DE",
@@ -20,7 +20,3 @@ Locale: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Locale) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Locale:
-    return cast(Locale, data)

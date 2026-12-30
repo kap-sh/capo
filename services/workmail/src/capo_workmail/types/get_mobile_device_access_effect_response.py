@@ -21,27 +21,6 @@ class GetMobileDeviceAccessEffectResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMobileDeviceAccessEffectResponse) -> dict:
-    out: dict = {}
-    if "effect" in value:
-        import capo_workmail.types.mobile_device_access_rule_effect
-
-        out["Effect"] = (
-            capo_workmail.types.mobile_device_access_rule_effect.serialize_aws_json_1_1(
-                value["effect"]
-            )
-        )
-    if "matched_rules" in value:
-        import capo_workmail.types.mobile_device_access_matched_rule_list
-
-        out["MatchedRules"] = (
-            capo_workmail.types.mobile_device_access_matched_rule_list.serialize_aws_json_1_1(
-                value["matched_rules"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetMobileDeviceAccessEffectResponse:
     out: GetMobileDeviceAccessEffectResponse = {}  # type: ignore[typeddict-item]
     if data.get("Effect") is not None:

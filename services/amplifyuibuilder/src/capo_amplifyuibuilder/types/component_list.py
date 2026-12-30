@@ -9,15 +9,6 @@ ComponentList: TypeAlias = list["capo_amplifyuibuilder.types.component.Component
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentList) -> list:
-    import capo_amplifyuibuilder.types.component
-
-    out: list = []
-    for item in value:
-        out.append(capo_amplifyuibuilder.types.component.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ComponentList:
     import capo_amplifyuibuilder.types.component
 

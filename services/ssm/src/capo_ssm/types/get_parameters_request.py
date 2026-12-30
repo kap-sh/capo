@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: GetParametersRequest) -> dict:
     if "with_decryption" in value:
         out["WithDecryption"] = value["with_decryption"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetParametersRequest:
-    out: GetParametersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Names") is not None:
-        import capo_ssm.types.parameter_name_list
-
-        out["names"] = capo_ssm.types.parameter_name_list.deserialize_aws_json_1_1(
-            data["Names"]
-        )
-    else:
-        out["names"] = []
-    if data.get("WithDecryption") is not None:
-        out["with_decryption"] = data["WithDecryption"]
-    return out

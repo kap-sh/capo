@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.change_count
@@ -34,28 +34,6 @@ class ChangeBatchSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ChangeBatchSummary, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "ChangeId").text = str(value["change_id"])
-    import capo_route_53.types.change_history_operation
-
-    capo_route_53.types.change_history_operation.serialize_xml(
-        value["operation"], el, "Operation"
-    )
-    import capo_route_53.types.time_stamp
-
-    capo_route_53.types.time_stamp.serialize_xml(
-        value["submitted_at"], el, "SubmittedAt"
-    )
-    if "submitted_by" in value:
-        SubElement(el, "SubmittedBy").text = str(value["submitted_by"])
-    if "request_id" in value:
-        SubElement(el, "RequestId").text = str(value["request_id"])
-    if "comment" in value:
-        SubElement(el, "Comment").text = str(value["comment"])
-    SubElement(el, "ChangeCount").text = str(value["change_count"])
-
-
 def deserialize_xml(el: Element) -> ChangeBatchSummary:
     out: ChangeBatchSummary = {}  # type: ignore[typeddict-item]
     child_change_id = el.find("ChangeId")

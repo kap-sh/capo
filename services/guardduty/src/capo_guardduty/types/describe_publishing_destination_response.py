@@ -33,41 +33,6 @@ class DescribePublishingDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePublishingDestinationResponse) -> dict:
-    out: dict = {}
-    if "destination_id" in value:
-        out["destinationId"] = value["destination_id"]
-    if "destination_type" in value:
-        import capo_guardduty.types.destination_type
-
-        out["destinationType"] = capo_guardduty.types.destination_type.serialize_json(
-            value["destination_type"]
-        )
-    if "status" in value:
-        import capo_guardduty.types.publishing_status
-
-        out["status"] = capo_guardduty.types.publishing_status.serialize_json(
-            value["status"]
-        )
-    if "publishing_failure_start_timestamp" in value:
-        out["publishingFailureStartTimestamp"] = value[
-            "publishing_failure_start_timestamp"
-        ]
-    if "destination_properties" in value:
-        import capo_guardduty.types.destination_properties
-
-        out["destinationProperties"] = (
-            capo_guardduty.types.destination_properties.serialize_json(
-                value["destination_properties"]
-            )
-        )
-    if "tags" in value:
-        import capo_guardduty.types.tag_map
-
-        out["tags"] = capo_guardduty.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribePublishingDestinationResponse:
     out: DescribePublishingDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("destinationId") is not None:

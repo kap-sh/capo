@@ -101,65 +101,6 @@ def serialize_json(value: UpdateDashboardRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateDashboardRequest:
-    out: UpdateDashboardRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("DashboardId") is not None:
-        out["dashboard_id"] = data["DashboardId"]
-    else:
-        out["dashboard_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("SourceEntity") is not None:
-        import capo_quicksight.types.dashboard_source_entity
-
-        out["source_entity"] = (
-            capo_quicksight.types.dashboard_source_entity.deserialize_json(
-                data["SourceEntity"]
-            )
-        )
-    if data.get("Parameters") is not None:
-        import capo_quicksight.types.parameters
-
-        out["parameters"] = capo_quicksight.types.parameters.deserialize_json(
-            data["Parameters"]
-        )
-    if data.get("VersionDescription") is not None:
-        out["version_description"] = data["VersionDescription"]
-    if data.get("DashboardPublishOptions") is not None:
-        import capo_quicksight.types.dashboard_publish_options
-
-        out["dashboard_publish_options"] = (
-            capo_quicksight.types.dashboard_publish_options.deserialize_json(
-                data["DashboardPublishOptions"]
-            )
-        )
-    if data.get("ThemeArn") is not None:
-        out["theme_arn"] = data["ThemeArn"]
-    if data.get("Definition") is not None:
-        import capo_quicksight.types.dashboard_version_definition
-
-        out["definition"] = (
-            capo_quicksight.types.dashboard_version_definition.deserialize_json(
-                data["Definition"]
-            )
-        )
-    if data.get("ValidationStrategy") is not None:
-        import capo_quicksight.types.validation_strategy
-
-        out["validation_strategy"] = (
-            capo_quicksight.types.validation_strategy.deserialize_json(
-                data["ValidationStrategy"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateDashboardRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:

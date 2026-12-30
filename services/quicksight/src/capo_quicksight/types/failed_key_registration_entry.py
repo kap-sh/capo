@@ -23,16 +23,6 @@ class FailedKeyRegistrationEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedKeyRegistrationEntry) -> dict:
-    out: dict = {}
-    if "key_arn" in value:
-        out["KeyArn"] = value["key_arn"]
-    out["Message"] = value["message"]
-    out["StatusCode"] = value.get("status_code", 0)
-    out["SenderFault"] = value.get("sender_fault", False)
-    return out
-
-
 def deserialize_json(data: dict) -> FailedKeyRegistrationEntry:
     out: FailedKeyRegistrationEntry = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:

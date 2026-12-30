@@ -24,14 +24,3 @@ class GetInferenceProfileRequest(TypedDict, closed=True):
 def serialize_json(value: GetInferenceProfileRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetInferenceProfileRequest:
-    out: GetInferenceProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("inferenceProfileIdentifier") is not None:
-        out["inference_profile_identifier"] = data["inferenceProfileIdentifier"]
-    else:
-        out["inference_profile_identifier"] = ""
-    if data.get("projectIdentifier") is not None:
-        out["project_identifier"] = data["projectIdentifier"]
-    return out

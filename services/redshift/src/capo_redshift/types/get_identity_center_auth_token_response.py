@@ -19,20 +19,6 @@ class GetIdentityCenterAuthTokenResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetIdentityCenterAuthTokenResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "token" in value:
-        pairs.append((f"{key_prefix}Token", str(value["token"])))
-    if "expiration_time" in value:
-        import capo_redshift.types.t_stamp
-
-        capo_redshift.types.t_stamp.serialize_query(
-            value["expiration_time"], pairs, f"{key_prefix}ExpirationTime"
-        )
-
-
 def deserialize_query(el: Element) -> GetIdentityCenterAuthTokenResponse:
     out: GetIdentityCenterAuthTokenResponse = {}  # type: ignore[typeddict-item]
     child_token = el.find("Token")

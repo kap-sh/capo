@@ -18,17 +18,6 @@ class CreateChatResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChatResponse) -> dict:
-    out: dict = {}
-    out["executionId"] = value["execution_id"]
-    import capo_devops_agent.types._prelude.timestamp
-
-    out["createdAt"] = capo_devops_agent.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateChatResponse:
     out: CreateChatResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:

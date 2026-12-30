@@ -21,21 +21,6 @@ class DeleteSnapshotPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSnapshotPolicyResponse) -> dict:
-    out: dict = {}
-    if "snapshot_policy_id" in value:
-        out["SnapshotPolicyId"] = value["snapshot_policy_id"]
-    if "lifecycle" in value:
-        import capo_fsx.types.snapshot_policy_lifecycle
-
-        out["Lifecycle"] = (
-            capo_fsx.types.snapshot_policy_lifecycle.serialize_aws_json_1_1(
-                value["lifecycle"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteSnapshotPolicyResponse:
     out: DeleteSnapshotPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotPolicyId") is not None:

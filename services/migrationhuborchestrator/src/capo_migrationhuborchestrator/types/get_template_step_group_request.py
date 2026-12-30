@@ -20,16 +20,3 @@ class GetTemplateStepGroupRequest(TypedDict, closed=True):
 def serialize_json(value: GetTemplateStepGroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTemplateStepGroupRequest:
-    out: GetTemplateStepGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("templateId") is not None:
-        out["template_id"] = data["templateId"]
-    else:
-        out["template_id"] = ""
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

@@ -29,16 +29,3 @@ def serialize_json(value: UpdateUserAccessLoggingSettingsRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateUserAccessLoggingSettingsRequest:
-    out: UpdateUserAccessLoggingSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("userAccessLoggingSettingsArn") is not None:
-        out["user_access_logging_settings_arn"] = data["userAccessLoggingSettingsArn"]
-    else:
-        out["user_access_logging_settings_arn"] = ""
-    if data.get("kinesisStreamArn") is not None:
-        out["kinesis_stream_arn"] = data["kinesisStreamArn"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

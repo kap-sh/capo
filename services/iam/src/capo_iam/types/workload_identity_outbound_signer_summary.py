@@ -38,52 +38,6 @@ class WorkloadIdentityOutboundSignerSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: WorkloadIdentityOutboundSignerSummary,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.workload_identity_outbound_signer_type_type
-
-    capo_iam.types.workload_identity_outbound_signer_type_type.serialize_query(
-        value["signer_type"], pairs, f"{key_prefix}SignerType"
-    )
-    if "configuration" in value:
-        import capo_iam.types.workload_identity_outbound_signer_detail_configuration
-
-        capo_iam.types.workload_identity_outbound_signer_detail_configuration.serialize_query(
-            value["configuration"], pairs, f"{key_prefix}Configuration"
-        )
-    if "status" in value:
-        import capo_iam.types.workload_identity_outbound_signer_status_type
-
-        capo_iam.types.workload_identity_outbound_signer_status_type.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "signing_algorithm" in value:
-        pairs.append((f"{key_prefix}SigningAlgorithm", str(value["signing_algorithm"])))
-    import capo_iam.types.date_type
-
-    capo_iam.types.date_type.serialize_query(
-        value["start_signing_time"], pairs, f"{key_prefix}StartSigningTime"
-    )
-    if "end_signing_time" in value:
-        import capo_iam.types.date_type
-
-        capo_iam.types.date_type.serialize_query(
-            value["end_signing_time"], pairs, f"{key_prefix}EndSigningTime"
-        )
-    if "discovery_expiration_time" in value:
-        import capo_iam.types.date_type
-
-        capo_iam.types.date_type.serialize_query(
-            value["discovery_expiration_time"],
-            pairs,
-            f"{key_prefix}DiscoveryExpirationTime",
-        )
-
-
 def deserialize_query(el: Element) -> WorkloadIdentityOutboundSignerSummary:
     out: WorkloadIdentityOutboundSignerSummary = {}  # type: ignore[typeddict-item]
     child_signer_type = el.find("SignerType")

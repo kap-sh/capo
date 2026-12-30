@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_appmonetization.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_appmonetization.types.app_id
     import capo_appmonetization.types.plan_definition
@@ -29,25 +27,4 @@ def serialize_json(value: UpdatePlanRequest) -> dict:
     out["definition"] = capo_appmonetization.types.plan_definition.serialize_json(
         value["definition"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdatePlanRequest:
-    out: UpdatePlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("planId") is not None:
-        out["plan_id"] = data["planId"]
-    else:
-        out["plan_id"] = ""
-    if data.get("definition") is not None:
-        import capo_appmonetization.types.plan_definition
-
-        out["definition"] = capo_appmonetization.types.plan_definition.deserialize_json(
-            data["definition"]
-        )
-    else:
-        raise DeserializationError("UpdatePlanRequest.definition required")
     return out

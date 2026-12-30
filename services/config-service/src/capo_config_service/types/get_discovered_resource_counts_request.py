@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: GetDiscoveredResourceCountsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDiscoveredResourceCountsRequest:
-    out: GetDiscoveredResourceCountsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceTypes") is not None:
-        import capo_config_service.types.resource_types
-
-        out["resource_types"] = (
-            capo_config_service.types.resource_types.deserialize_aws_json_1_1(
-                data["resourceTypes"]
-            )
-        )
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -27,35 +27,6 @@ class AnalyzeDocumentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnalyzeDocumentResponse) -> dict:
-    out: dict = {}
-    if "document_metadata" in value:
-        import capo_textract.types.document_metadata
-
-        out["DocumentMetadata"] = (
-            capo_textract.types.document_metadata.serialize_aws_json_1_1(
-                value["document_metadata"]
-            )
-        )
-    if "blocks" in value:
-        import capo_textract.types.block_list
-
-        out["Blocks"] = capo_textract.types.block_list.serialize_aws_json_1_1(
-            value["blocks"]
-        )
-    if "human_loop_activation_output" in value:
-        import capo_textract.types.human_loop_activation_output
-
-        out["HumanLoopActivationOutput"] = (
-            capo_textract.types.human_loop_activation_output.serialize_aws_json_1_1(
-                value["human_loop_activation_output"]
-            )
-        )
-    if "analyze_document_model_version" in value:
-        out["AnalyzeDocumentModelVersion"] = value["analyze_document_model_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AnalyzeDocumentResponse:
     out: AnalyzeDocumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentMetadata") is not None:
@@ -86,31 +57,6 @@ def deserialize_aws_json_1_1(data: dict) -> AnalyzeDocumentResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AnalyzeDocumentResponse) -> dict:
-    out: dict = {}
-    if "document_metadata" in value:
-        import capo_textract.types.document_metadata
-
-        out["DocumentMetadata"] = capo_textract.types.document_metadata.serialize_cbor(
-            value["document_metadata"]
-        )
-    if "blocks" in value:
-        import capo_textract.types.block_list
-
-        out["Blocks"] = capo_textract.types.block_list.serialize_cbor(value["blocks"])
-    if "human_loop_activation_output" in value:
-        import capo_textract.types.human_loop_activation_output
-
-        out["HumanLoopActivationOutput"] = (
-            capo_textract.types.human_loop_activation_output.serialize_cbor(
-                value["human_loop_activation_output"]
-            )
-        )
-    if "analyze_document_model_version" in value:
-        out["AnalyzeDocumentModelVersion"] = value["analyze_document_model_version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AnalyzeDocumentResponse:
     out: AnalyzeDocumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentMetadata") is not None:

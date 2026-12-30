@@ -14,17 +14,6 @@ class GetArchiveSearchResultsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetArchiveSearchResultsResponse) -> dict:
-    out: dict = {}
-    if "rows" in value:
-        import capo_mailmanager.types.rows_list
-
-        out["Rows"] = capo_mailmanager.types.rows_list.serialize_aws_json_1_0(
-            value["rows"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetArchiveSearchResultsResponse:
     out: GetArchiveSearchResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rows") is not None:
@@ -37,15 +26,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetArchiveSearchResultsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetArchiveSearchResultsResponse) -> dict:
-    out: dict = {}
-    if "rows" in value:
-        import capo_mailmanager.types.rows_list
-
-        out["Rows"] = capo_mailmanager.types.rows_list.serialize_cbor(value["rows"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetArchiveSearchResultsResponse:
     out: GetArchiveSearchResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rows") is not None:

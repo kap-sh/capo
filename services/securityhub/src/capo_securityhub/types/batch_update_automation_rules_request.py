@@ -27,16 +27,3 @@ def serialize_json(value: BatchUpdateAutomationRulesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchUpdateAutomationRulesRequest:
-    out: BatchUpdateAutomationRulesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UpdateAutomationRulesRequestItems") is not None:
-        import capo_securityhub.types.update_automation_rules_request_items_list
-
-        out["update_automation_rules_request_items"] = (
-            capo_securityhub.types.update_automation_rules_request_items_list.deserialize_json(
-                data["UpdateAutomationRulesRequestItems"]
-            )
-        )
-    return out

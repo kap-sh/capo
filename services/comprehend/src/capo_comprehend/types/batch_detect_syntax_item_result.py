@@ -19,21 +19,6 @@ class BatchDetectSyntaxItemResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDetectSyntaxItemResult) -> dict:
-    out: dict = {}
-    if "index" in value:
-        out["Index"] = value["index"]
-    if "syntax_tokens" in value:
-        import capo_comprehend.types.list_of_syntax_tokens
-
-        out["SyntaxTokens"] = (
-            capo_comprehend.types.list_of_syntax_tokens.serialize_aws_json_1_1(
-                value["syntax_tokens"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDetectSyntaxItemResult:
     out: BatchDetectSyntaxItemResult = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDetectSyntaxItemResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchDetectSyntaxItemResult) -> dict:
-    out: dict = {}
-    if "index" in value:
-        out["Index"] = value["index"]
-    if "syntax_tokens" in value:
-        import capo_comprehend.types.list_of_syntax_tokens
-
-        out["SyntaxTokens"] = (
-            capo_comprehend.types.list_of_syntax_tokens.serialize_cbor(
-                value["syntax_tokens"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchDetectSyntaxItemResult:
     out: BatchDetectSyntaxItemResult = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:

@@ -37,20 +37,3 @@ def serialize_json(value: ListEventTypesRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListEventTypesRequest:
-    out: ListEventTypesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_codestar_notifications.types.list_event_types_filters
-
-        out["filters"] = (
-            capo_codestar_notifications.types.list_event_types_filters.deserialize_json(
-                data["Filters"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

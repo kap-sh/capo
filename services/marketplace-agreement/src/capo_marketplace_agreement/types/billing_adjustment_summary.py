@@ -40,39 +40,6 @@ class BillingAdjustmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillingAdjustmentSummary) -> dict:
-    out: dict = {}
-    out["billingAdjustmentRequestId"] = value["billing_adjustment_request_id"]
-    out["originalInvoiceId"] = value["original_invoice_id"]
-    out["adjustmentAmount"] = value["adjustment_amount"]
-    out["currencyCode"] = value["currency_code"]
-    import capo_marketplace_agreement.types.billing_adjustment_status
-
-    out["status"] = (
-        capo_marketplace_agreement.types.billing_adjustment_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    out["agreementId"] = value["agreement_id"]
-    import capo_marketplace_agreement.types.timestamp
-
-    out["createdAt"] = (
-        capo_marketplace_agreement.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    )
-    import capo_marketplace_agreement.types.timestamp
-
-    out["updatedAt"] = (
-        capo_marketplace_agreement.types.timestamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    )
-    out["agreementType"] = value["agreement_type"]
-    out["catalog"] = value["catalog"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BillingAdjustmentSummary:
     out: BillingAdjustmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("billingAdjustmentRequestId") is not None:
@@ -146,35 +113,6 @@ def deserialize_aws_json_1_0(data: dict) -> BillingAdjustmentSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BillingAdjustmentSummary) -> dict:
-    out: dict = {}
-    out["billingAdjustmentRequestId"] = value["billing_adjustment_request_id"]
-    out["originalInvoiceId"] = value["original_invoice_id"]
-    out["adjustmentAmount"] = value["adjustment_amount"]
-    out["currencyCode"] = value["currency_code"]
-    import capo_marketplace_agreement.types.billing_adjustment_status
-
-    out["status"] = (
-        capo_marketplace_agreement.types.billing_adjustment_status.serialize_cbor(
-            value["status"]
-        )
-    )
-    out["agreementId"] = value["agreement_id"]
-    import capo_marketplace_agreement.types.timestamp
-
-    out["createdAt"] = capo_marketplace_agreement.types.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_marketplace_agreement.types.timestamp
-
-    out["updatedAt"] = capo_marketplace_agreement.types.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    out["agreementType"] = value["agreement_type"]
-    out["catalog"] = value["catalog"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> BillingAdjustmentSummary:
     out: BillingAdjustmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("billingAdjustmentRequestId") is not None:

@@ -30,46 +30,6 @@ class FieldStats(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldStats) -> dict:
-    out: dict = {}
-    if "min" in value:
-        out["min"] = value["min"]
-    if "max" in value:
-        out["max"] = value["max"]
-    out["count"] = value.get("count", 0)
-    out["missing"] = value.get("missing", 0)
-    out["sum"] = (
-        "NaN"
-        if value.get("sum", 0) != value.get("sum", 0)
-        else "Infinity"
-        if value.get("sum", 0) == float("inf")
-        else "-Infinity"
-        if value.get("sum", 0) == float("-inf")
-        else value.get("sum", 0)
-    )
-    out["sumOfSquares"] = (
-        "NaN"
-        if value.get("sum_of_squares", 0) != value.get("sum_of_squares", 0)
-        else "Infinity"
-        if value.get("sum_of_squares", 0) == float("inf")
-        else "-Infinity"
-        if value.get("sum_of_squares", 0) == float("-inf")
-        else value.get("sum_of_squares", 0)
-    )
-    if "mean" in value:
-        out["mean"] = value["mean"]
-    out["stddev"] = (
-        "NaN"
-        if value.get("stddev", 0) != value.get("stddev", 0)
-        else "Infinity"
-        if value.get("stddev", 0) == float("inf")
-        else "-Infinity"
-        if value.get("stddev", 0) == float("-inf")
-        else value.get("stddev", 0)
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> FieldStats:
     out: FieldStats = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:

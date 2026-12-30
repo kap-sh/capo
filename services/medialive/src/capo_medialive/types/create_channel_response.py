@@ -13,15 +13,6 @@ class CreateChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelResponse) -> dict:
-    out: dict = {}
-    if "channel" in value:
-        import capo_medialive.types.channel
-
-        out["channel"] = capo_medialive.types.channel.serialize_json(value["channel"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateChannelResponse:
     out: CreateChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("channel") is not None:

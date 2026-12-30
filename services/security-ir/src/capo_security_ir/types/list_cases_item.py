@@ -42,60 +42,6 @@ class ListCasesItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCasesItem) -> dict:
-    out: dict = {}
-    out["caseId"] = value["case_id"]
-    if "last_updated_date" in value:
-        import capo_security_ir.types._prelude.timestamp
-
-        out["lastUpdatedDate"] = (
-            capo_security_ir.types._prelude.timestamp.serialize_json(
-                value["last_updated_date"]
-            )
-        )
-    if "title" in value:
-        out["title"] = value["title"]
-    if "case_arn" in value:
-        out["caseArn"] = value["case_arn"]
-    if "engagement_type" in value:
-        import capo_security_ir.types.engagement_type
-
-        out["engagementType"] = capo_security_ir.types.engagement_type.serialize_json(
-            value["engagement_type"]
-        )
-    if "case_status" in value:
-        import capo_security_ir.types.case_status
-
-        out["caseStatus"] = capo_security_ir.types.case_status.serialize_json(
-            value["case_status"]
-        )
-    if "created_date" in value:
-        import capo_security_ir.types._prelude.timestamp
-
-        out["createdDate"] = capo_security_ir.types._prelude.timestamp.serialize_json(
-            value["created_date"]
-        )
-    if "closed_date" in value:
-        import capo_security_ir.types._prelude.timestamp
-
-        out["closedDate"] = capo_security_ir.types._prelude.timestamp.serialize_json(
-            value["closed_date"]
-        )
-    if "resolver_type" in value:
-        import capo_security_ir.types.resolver_type
-
-        out["resolverType"] = capo_security_ir.types.resolver_type.serialize_json(
-            value["resolver_type"]
-        )
-    if "pending_action" in value:
-        import capo_security_ir.types.pending_action
-
-        out["pendingAction"] = capo_security_ir.types.pending_action.serialize_json(
-            value["pending_action"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListCasesItem:
     out: ListCasesItem = {}  # type: ignore[typeddict-item]
     if data.get("caseId") is not None:

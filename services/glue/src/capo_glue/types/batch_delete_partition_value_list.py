@@ -18,14 +18,3 @@ def serialize_aws_json_1_1(value: BatchDeletePartitionValueList) -> list:
     for item in value:
         out.append(capo_glue.types.partition_value_list.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> BatchDeletePartitionValueList:
-    import capo_glue.types.partition_value_list
-
-    out: BatchDeletePartitionValueList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_glue.types.partition_value_list.deserialize_aws_json_1_1(item))
-    return out

@@ -19,17 +19,6 @@ class ResourceProfileArtifact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceProfileArtifact) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "classification_result_status" in value:
-        out["classificationResultStatus"] = value["classification_result_status"]
-    if "sensitive" in value:
-        out["sensitive"] = value["sensitive"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceProfileArtifact:
     out: ResourceProfileArtifact = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

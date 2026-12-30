@@ -16,16 +16,6 @@ class GetDataIntegrationEventResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataIntegrationEventResponse) -> dict:
-    out: dict = {}
-    import capo_supplychain.types.data_integration_event
-
-    out["event"] = capo_supplychain.types.data_integration_event.serialize_json(
-        value["event"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataIntegrationEventResponse:
     out: GetDataIntegrationEventResponse = {}  # type: ignore[typeddict-item]
     if data.get("event") is not None:

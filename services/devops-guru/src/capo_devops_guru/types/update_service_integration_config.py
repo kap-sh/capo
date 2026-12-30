@@ -52,32 +52,3 @@ def serialize_json(value: UpdateServiceIntegrationConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateServiceIntegrationConfig:
-    out: UpdateServiceIntegrationConfig = {}  # type: ignore[typeddict-item]
-    if data.get("OpsCenter") is not None:
-        import capo_devops_guru.types.ops_center_integration_config
-
-        out["ops_center"] = (
-            capo_devops_guru.types.ops_center_integration_config.deserialize_json(
-                data["OpsCenter"]
-            )
-        )
-    if data.get("LogsAnomalyDetection") is not None:
-        import capo_devops_guru.types.logs_anomaly_detection_integration_config
-
-        out["logs_anomaly_detection"] = (
-            capo_devops_guru.types.logs_anomaly_detection_integration_config.deserialize_json(
-                data["LogsAnomalyDetection"]
-            )
-        )
-    if data.get("KMSServerSideEncryption") is not None:
-        import capo_devops_guru.types.kms_server_side_encryption_integration_config
-
-        out["kms_server_side_encryption"] = (
-            capo_devops_guru.types.kms_server_side_encryption_integration_config.deserialize_json(
-                data["KMSServerSideEncryption"]
-            )
-        )
-    return out

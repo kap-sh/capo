@@ -17,21 +17,6 @@ class InstanceTypeEsxVersionsInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InstanceTypeEsxVersionsInfo) -> dict:
-    out: dict = {}
-    import capo_evs.types.instance_type
-
-    out["instanceType"] = capo_evs.types.instance_type.serialize_aws_json_1_0(
-        value["instance_type"]
-    )
-    import capo_evs.types.esx_version_list
-
-    out["esxVersions"] = capo_evs.types.esx_version_list.serialize_aws_json_1_0(
-        value["esx_versions"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InstanceTypeEsxVersionsInfo:
     out: InstanceTypeEsxVersionsInfo = {}  # type: ignore[typeddict-item]
     if data.get("instanceType") is not None:

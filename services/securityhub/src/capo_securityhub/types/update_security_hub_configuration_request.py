@@ -32,18 +32,3 @@ def serialize_json(value: UpdateSecurityHubConfigurationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSecurityHubConfigurationRequest:
-    out: UpdateSecurityHubConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AutoEnableControls") is not None:
-        out["auto_enable_controls"] = data["AutoEnableControls"]
-    if data.get("ControlFindingGenerator") is not None:
-        import capo_securityhub.types.control_finding_generator
-
-        out["control_finding_generator"] = (
-            capo_securityhub.types.control_finding_generator.deserialize_json(
-                data["ControlFindingGenerator"]
-            )
-        )
-    return out

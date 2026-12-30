@@ -29,34 +29,6 @@ class RealTimeContactAnalysisSegmentAttachments(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeContactAnalysisSegmentAttachments) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["ParticipantId"] = value["participant_id"]
-    import capo_connect.types.participant_role
-
-    out["ParticipantRole"] = capo_connect.types.participant_role.serialize_json(
-        value["participant_role"]
-    )
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    import capo_connect.types.real_time_contact_analysis_attachments
-
-    out["Attachments"] = (
-        capo_connect.types.real_time_contact_analysis_attachments.serialize_json(
-            value["attachments"]
-        )
-    )
-    import capo_connect.types.real_time_contact_analysis_time_data
-
-    out["Time"] = (
-        capo_connect.types.real_time_contact_analysis_time_data.serialize_json(
-            value["time"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentAttachments:
     out: RealTimeContactAnalysisSegmentAttachments = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

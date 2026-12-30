@@ -14,15 +14,6 @@ class GetPortalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPortalResponse) -> dict:
-    out: dict = {}
-    if "portal" in value:
-        import capo_workspaces_web.types.portal
-
-        out["portal"] = capo_workspaces_web.types.portal.serialize_json(value["portal"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetPortalResponse:
     out: GetPortalResponse = {}  # type: ignore[typeddict-item]
     if data.get("portal") is not None:

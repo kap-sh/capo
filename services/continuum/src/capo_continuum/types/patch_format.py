@@ -11,9 +11,5 @@ PatchFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PatchFormat) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PatchFormat:
     return cast(PatchFormat, data)

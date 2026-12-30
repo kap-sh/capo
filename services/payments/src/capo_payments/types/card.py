@@ -34,32 +34,6 @@ class Card(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Card) -> dict:
-    out: dict = {}
-    if "brand" in value:
-        import capo_payments.types.card_brand
-
-        out["brand"] = capo_payments.types.card_brand.serialize_aws_json_1_0(
-            value["brand"]
-        )
-    out["last4"] = value["last4"]
-    if "expiration_month" in value:
-        out["expirationMonth"] = value["expiration_month"]
-    if "expiration_year" in value:
-        out["expirationYear"] = value["expiration_year"]
-    if "card_type" in value:
-        import capo_payments.types.card_type
-
-        out["cardType"] = capo_payments.types.card_type.serialize_aws_json_1_0(
-            value["card_type"]
-        )
-    if "issuing_bank" in value:
-        out["issuingBank"] = value["issuing_bank"]
-    if "issuer_country" in value:
-        out["issuerCountry"] = value["issuer_country"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Card:
     out: Card = {}  # type: ignore[typeddict-item]
     if data.get("brand") is not None:

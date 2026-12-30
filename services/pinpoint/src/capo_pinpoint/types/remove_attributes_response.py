@@ -15,19 +15,6 @@ class RemoveAttributesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveAttributesResponse) -> dict:
-    out: dict = {}
-    if "attributes_resource" in value:
-        import capo_pinpoint.types.attributes_resource
-
-        out["AttributesResource"] = (
-            capo_pinpoint.types.attributes_resource.serialize_json(
-                value["attributes_resource"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RemoveAttributesResponse:
     out: RemoveAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttributesResource") is not None:

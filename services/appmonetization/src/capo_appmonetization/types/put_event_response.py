@@ -11,13 +11,6 @@ class PutEventResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEventResponse) -> dict:
-    out: dict = {}
-    out["eventId"] = value["event_id"]
-    out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutEventResponse:
     out: PutEventResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:

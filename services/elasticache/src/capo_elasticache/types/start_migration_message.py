@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.boolean_optional
     import capo_elasticache.types.customer_node_endpoint_list
@@ -61,31 +59,3 @@ def serialize_query(
                 "true" if value["clear_target_cache_data"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> StartMigrationMessage:
-    out: StartMigrationMessage = {}  # type: ignore[typeddict-item]
-    child_serverless_cache_name = el.find("ServerlessCacheName")
-    if child_serverless_cache_name is not None:
-        out["serverless_cache_name"] = str(child_serverless_cache_name.text or "")
-    child_replication_group_id = el.find("ReplicationGroupId")
-    if child_replication_group_id is not None:
-        out["replication_group_id"] = str(child_replication_group_id.text or "")
-    child_customer_node_endpoint_list = el.find("CustomerNodeEndpointList")
-    if child_customer_node_endpoint_list is not None:
-        import capo_elasticache.types.customer_node_endpoint_list
-
-        out["customer_node_endpoint_list"] = (
-            capo_elasticache.types.customer_node_endpoint_list.deserialize_query(
-                child_customer_node_endpoint_list
-            )
-        )
-    child_auto_cutover = el.find("AutoCutover")
-    if child_auto_cutover is not None:
-        out["auto_cutover"] = (child_auto_cutover.text or "").lower() == "true"
-    child_clear_target_cache_data = el.find("ClearTargetCacheData")
-    if child_clear_target_cache_data is not None:
-        out["clear_target_cache_data"] = (
-            child_clear_target_cache_data.text or ""
-        ).lower() == "true"
-    return out

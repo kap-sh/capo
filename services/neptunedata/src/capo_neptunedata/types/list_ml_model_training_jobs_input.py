@@ -19,12 +19,3 @@ class ListMLModelTrainingJobsInput(TypedDict, closed=True):
 def serialize_json(value: ListMLModelTrainingJobsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListMLModelTrainingJobsInput:
-    out: ListMLModelTrainingJobsInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxItems") is not None:
-        out["max_items"] = data["maxItems"]
-    if data.get("neptuneIamRoleArn") is not None:
-        out["neptune_iam_role_arn"] = data["neptuneIamRoleArn"]
-    return out

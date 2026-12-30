@@ -36,16 +36,3 @@ def serialize_aws_json_1_1(value: ListRetirableGrantsRequest) -> dict:
     if "retiring_service_principal" in value:
         out["RetiringServicePrincipal"] = value["retiring_service_principal"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListRetirableGrantsRequest:
-    out: ListRetirableGrantsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("RetiringPrincipal") is not None:
-        out["retiring_principal"] = data["RetiringPrincipal"]
-    if data.get("RetiringServicePrincipal") is not None:
-        out["retiring_service_principal"] = data["RetiringServicePrincipal"]
-    return out

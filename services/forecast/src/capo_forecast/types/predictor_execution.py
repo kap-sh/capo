@@ -19,21 +19,6 @@ class PredictorExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictorExecution) -> dict:
-    out: dict = {}
-    if "algorithm_arn" in value:
-        out["AlgorithmArn"] = value["algorithm_arn"]
-    if "test_windows" in value:
-        import capo_forecast.types.test_window_details
-
-        out["TestWindows"] = (
-            capo_forecast.types.test_window_details.serialize_aws_json_1_1(
-                value["test_windows"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PredictorExecution:
     out: PredictorExecution = {}  # type: ignore[typeddict-item]
     if data.get("AlgorithmArn") is not None:

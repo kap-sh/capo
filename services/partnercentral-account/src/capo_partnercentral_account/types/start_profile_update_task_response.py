@@ -41,52 +41,6 @@ class StartProfileUpdateTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartProfileUpdateTaskResponse) -> dict:
-    out: dict = {}
-    out["Catalog"] = value["catalog"]
-    out["Arn"] = value["arn"]
-    out["Id"] = value["id"]
-    out["TaskId"] = value["task_id"]
-    import capo_partnercentral_account.types.task_details
-
-    out["TaskDetails"] = (
-        capo_partnercentral_account.types.task_details.serialize_aws_json_1_0(
-            value["task_details"]
-        )
-    )
-    import capo_partnercentral_account.types.date_time
-
-    out["StartedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["started_at"]
-        )
-    )
-    import capo_partnercentral_account.types.profile_task_status
-
-    out["Status"] = (
-        capo_partnercentral_account.types.profile_task_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    if "ended_at" in value:
-        import capo_partnercentral_account.types.date_time
-
-        out["EndedAt"] = (
-            capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-                value["ended_at"]
-            )
-        )
-    if "error_detail_list" in value:
-        import capo_partnercentral_account.types.error_detail_list
-
-        out["ErrorDetailList"] = (
-            capo_partnercentral_account.types.error_detail_list.serialize_aws_json_1_0(
-                value["error_detail_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartProfileUpdateTaskResponse:
     out: StartProfileUpdateTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:

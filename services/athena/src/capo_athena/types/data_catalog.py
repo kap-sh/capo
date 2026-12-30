@@ -32,37 +32,6 @@ class DataCatalog(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataCatalog) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_athena.types.data_catalog_type
-
-    out["Type"] = capo_athena.types.data_catalog_type.serialize_json(value["type"])
-    if "parameters" in value:
-        import capo_athena.types.parameters_map
-
-        out["Parameters"] = capo_athena.types.parameters_map.serialize_json(
-            value["parameters"]
-        )
-    if "status" in value:
-        import capo_athena.types.data_catalog_status
-
-        out["Status"] = capo_athena.types.data_catalog_status.serialize_json(
-            value["status"]
-        )
-    if "connection_type" in value:
-        import capo_athena.types.connection_type
-
-        out["ConnectionType"] = capo_athena.types.connection_type.serialize_json(
-            value["connection_type"]
-        )
-    if "error" in value:
-        out["Error"] = value["error"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataCatalog:
     out: DataCatalog = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

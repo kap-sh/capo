@@ -9,15 +9,6 @@ __listOfUsageTotal: TypeAlias = list["capo_macie2.types.usage_total.UsageTotal"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfUsageTotal) -> list:
-    import capo_macie2.types.usage_total
-
-    out: list = []
-    for item in value:
-        out.append(capo_macie2.types.usage_total.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfUsageTotal:
     import capo_macie2.types.usage_total
 

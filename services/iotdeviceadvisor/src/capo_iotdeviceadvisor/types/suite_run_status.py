@@ -16,9 +16,5 @@ SuiteRunStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuiteRunStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SuiteRunStatus:
     return cast(SuiteRunStatus, data)

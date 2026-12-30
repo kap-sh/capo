@@ -15,9 +15,3 @@ def serialize_json(
     value: SubsidiaryAuthorizationSubsidiaryAccountIdFilterValueList,
 ) -> list:
     return list(value)
-
-
-def deserialize_json(
-    data: list,
-) -> SubsidiaryAuthorizationSubsidiaryAccountIdFilterValueList:
-    return [item for item in data if item is not None]

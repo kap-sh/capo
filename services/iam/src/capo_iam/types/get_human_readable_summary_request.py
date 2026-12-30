@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
     import capo_iam.types.locale_type
@@ -26,16 +24,3 @@ def serialize_query(
     pairs.append((f"{key_prefix}EntityArn", str(value["entity_arn"])))
     if "locale" in value:
         pairs.append((f"{key_prefix}Locale", str(value["locale"])))
-
-
-def deserialize_query(el: Element) -> GetHumanReadableSummaryRequest:
-    out: GetHumanReadableSummaryRequest = {}  # type: ignore[typeddict-item]
-    child_entity_arn = el.find("EntityArn")
-    if child_entity_arn is not None:
-        out["entity_arn"] = str(child_entity_arn.text or "")
-    else:
-        out["entity_arn"] = ""
-    child_locale = el.find("Locale")
-    if child_locale is not None:
-        out["locale"] = str(child_locale.text or "")
-    return out

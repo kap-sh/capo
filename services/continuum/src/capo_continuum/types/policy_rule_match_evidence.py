@@ -20,18 +20,6 @@ class PolicyRuleMatchEvidence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyRuleMatchEvidence) -> dict:
-    out: dict = {}
-    out["policyArn"] = value["policy_arn"]
-    out["ruleId"] = value["rule_id"]
-    import capo_continuum.types.enforcement_mode
-
-    out["enforcementMode"] = capo_continuum.types.enforcement_mode.serialize_json(
-        value["enforcement_mode"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyRuleMatchEvidence:
     out: PolicyRuleMatchEvidence = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:

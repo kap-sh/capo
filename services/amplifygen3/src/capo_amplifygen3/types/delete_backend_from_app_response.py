@@ -8,11 +8,6 @@ class DeleteBackendFromAppResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBackendFromAppResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteBackendFromAppResponse:
     out: DeleteBackendFromAppResponse = {}  # type: ignore[typeddict-item]
     return out

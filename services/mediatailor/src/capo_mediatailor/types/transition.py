@@ -39,32 +39,3 @@ def serialize_json(value: Transition) -> dict:
         out["ScheduledStartTimeMillis"] = value["scheduled_start_time_millis"]
     out["Type"] = value["type"]
     return out
-
-
-def deserialize_json(data: dict) -> Transition:
-    out: Transition = {}  # type: ignore[typeddict-item]
-    if data.get("DurationMillis") is not None:
-        out["duration_millis"] = data["DurationMillis"]
-    if data.get("RelativePosition") is not None:
-        import capo_mediatailor.types.relative_position
-
-        out["relative_position"] = (
-            capo_mediatailor.types.relative_position.deserialize_json(
-                data["RelativePosition"]
-            )
-        )
-    else:
-        import typing
-
-        out["relative_position"] = typing.cast(
-            "capo_mediatailor.types.relative_position.RelativePosition", ""
-        )
-    if data.get("RelativeProgram") is not None:
-        out["relative_program"] = data["RelativeProgram"]
-    if data.get("ScheduledStartTimeMillis") is not None:
-        out["scheduled_start_time_millis"] = data["ScheduledStartTimeMillis"]
-    if data.get("Type") is not None:
-        out["type"] = data["Type"]
-    else:
-        out["type"] = ""
-    return out

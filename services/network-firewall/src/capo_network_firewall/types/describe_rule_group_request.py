@@ -57,33 +57,6 @@ def serialize_aws_json_1_0(value: DescribeRuleGroupRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DescribeRuleGroupRequest:
-    out: DescribeRuleGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuleGroupName") is not None:
-        out["rule_group_name"] = data["RuleGroupName"]
-    if data.get("RuleGroupArn") is not None:
-        out["rule_group_arn"] = data["RuleGroupArn"]
-    if data.get("Type") is not None:
-        import capo_network_firewall.types.rule_group_type
-
-        out["type"] = (
-            capo_network_firewall.types.rule_group_type.deserialize_aws_json_1_0(
-                data["Type"]
-            )
-        )
-    if data.get("AnalyzeRuleGroup") is not None:
-        out["analyze_rule_group"] = data["AnalyzeRuleGroup"]
-    if data.get("RuleOutputFormat") is not None:
-        import capo_network_firewall.types.rule_output_format
-
-        out["rule_output_format"] = (
-            capo_network_firewall.types.rule_output_format.deserialize_aws_json_1_0(
-                data["RuleOutputFormat"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeRuleGroupRequest) -> dict:
     out: dict = {}
@@ -105,31 +78,6 @@ def serialize_cbor(value: DescribeRuleGroupRequest) -> dict:
         out["RuleOutputFormat"] = (
             capo_network_firewall.types.rule_output_format.serialize_cbor(
                 value["rule_output_format"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeRuleGroupRequest:
-    out: DescribeRuleGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuleGroupName") is not None:
-        out["rule_group_name"] = data["RuleGroupName"]
-    if data.get("RuleGroupArn") is not None:
-        out["rule_group_arn"] = data["RuleGroupArn"]
-    if data.get("Type") is not None:
-        import capo_network_firewall.types.rule_group_type
-
-        out["type"] = capo_network_firewall.types.rule_group_type.deserialize_cbor(
-            data["Type"]
-        )
-    if data.get("AnalyzeRuleGroup") is not None:
-        out["analyze_rule_group"] = data["AnalyzeRuleGroup"]
-    if data.get("RuleOutputFormat") is not None:
-        import capo_network_firewall.types.rule_output_format
-
-        out["rule_output_format"] = (
-            capo_network_firewall.types.rule_output_format.deserialize_cbor(
-                data["RuleOutputFormat"]
             )
         )
     return out

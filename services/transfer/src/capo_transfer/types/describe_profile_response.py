@@ -16,16 +16,6 @@ class DescribeProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeProfileResponse) -> dict:
-    out: dict = {}
-    import capo_transfer.types.described_profile
-
-    out["Profile"] = capo_transfer.types.described_profile.serialize_aws_json_1_1(
-        value["profile"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeProfileResponse:
     out: DescribeProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Profile") is not None:

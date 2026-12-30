@@ -24,34 +24,6 @@ class EndTimeBehavior(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EndTimeBehavior) -> dict:
-    out: dict = {}
-    import capo_marketplace_agreement.types.end_time_behavior_type
-
-    out["type"] = (
-        capo_marketplace_agreement.types.end_time_behavior_type.serialize_aws_json_1_0(
-            value["type"]
-        )
-    )
-    if "reason_code" in value:
-        import capo_marketplace_agreement.types.end_time_behavior_reason_code
-
-        out["reasonCode"] = (
-            capo_marketplace_agreement.types.end_time_behavior_reason_code.serialize_aws_json_1_0(
-                value["reason_code"]
-            )
-        )
-    if "renewal_summary" in value:
-        import capo_marketplace_agreement.types.renewal_summary
-
-        out["renewalSummary"] = (
-            capo_marketplace_agreement.types.renewal_summary.serialize_aws_json_1_0(
-                value["renewal_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EndTimeBehavior:
     out: EndTimeBehavior = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
@@ -89,34 +61,6 @@ def deserialize_aws_json_1_0(data: dict) -> EndTimeBehavior:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EndTimeBehavior) -> dict:
-    out: dict = {}
-    import capo_marketplace_agreement.types.end_time_behavior_type
-
-    out["type"] = (
-        capo_marketplace_agreement.types.end_time_behavior_type.serialize_cbor(
-            value["type"]
-        )
-    )
-    if "reason_code" in value:
-        import capo_marketplace_agreement.types.end_time_behavior_reason_code
-
-        out["reasonCode"] = (
-            capo_marketplace_agreement.types.end_time_behavior_reason_code.serialize_cbor(
-                value["reason_code"]
-            )
-        )
-    if "renewal_summary" in value:
-        import capo_marketplace_agreement.types.renewal_summary
-
-        out["renewalSummary"] = (
-            capo_marketplace_agreement.types.renewal_summary.serialize_cbor(
-                value["renewal_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EndTimeBehavior:
     out: EndTimeBehavior = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

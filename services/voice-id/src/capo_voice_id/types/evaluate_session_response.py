@@ -35,35 +35,6 @@ class EvaluateSessionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EvaluateSessionResponse) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["DomainId"] = value["domain_id"]
-    if "session_id" in value:
-        out["SessionId"] = value["session_id"]
-    if "session_name" in value:
-        out["SessionName"] = value["session_name"]
-    if "streaming_status" in value:
-        out["StreamingStatus"] = value["streaming_status"]
-    if "authentication_result" in value:
-        import capo_voice_id.types.authentication_result
-
-        out["AuthenticationResult"] = (
-            capo_voice_id.types.authentication_result.serialize_aws_json_1_0(
-                value["authentication_result"]
-            )
-        )
-    if "fraud_detection_result" in value:
-        import capo_voice_id.types.fraud_detection_result
-
-        out["FraudDetectionResult"] = (
-            capo_voice_id.types.fraud_detection_result.serialize_aws_json_1_0(
-                value["fraud_detection_result"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EvaluateSessionResponse:
     out: EvaluateSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:

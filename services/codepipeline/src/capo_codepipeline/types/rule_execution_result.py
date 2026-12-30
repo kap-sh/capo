@@ -26,25 +26,6 @@ class RuleExecutionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleExecutionResult) -> dict:
-    out: dict = {}
-    if "external_execution_id" in value:
-        out["externalExecutionId"] = value["external_execution_id"]
-    if "external_execution_summary" in value:
-        out["externalExecutionSummary"] = value["external_execution_summary"]
-    if "external_execution_url" in value:
-        out["externalExecutionUrl"] = value["external_execution_url"]
-    if "error_details" in value:
-        import capo_codepipeline.types.error_details
-
-        out["errorDetails"] = (
-            capo_codepipeline.types.error_details.serialize_aws_json_1_1(
-                value["error_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RuleExecutionResult:
     out: RuleExecutionResult = {}  # type: ignore[typeddict-item]
     if data.get("externalExecutionId") is not None:
@@ -65,23 +46,6 @@ def deserialize_aws_json_1_1(data: dict) -> RuleExecutionResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleExecutionResult) -> dict:
-    out: dict = {}
-    if "external_execution_id" in value:
-        out["externalExecutionId"] = value["external_execution_id"]
-    if "external_execution_summary" in value:
-        out["externalExecutionSummary"] = value["external_execution_summary"]
-    if "external_execution_url" in value:
-        out["externalExecutionUrl"] = value["external_execution_url"]
-    if "error_details" in value:
-        import capo_codepipeline.types.error_details
-
-        out["errorDetails"] = capo_codepipeline.types.error_details.serialize_cbor(
-            value["error_details"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RuleExecutionResult:
     out: RuleExecutionResult = {}  # type: ignore[typeddict-item]
     if data.get("externalExecutionId") is not None:

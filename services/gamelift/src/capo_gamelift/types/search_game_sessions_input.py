@@ -57,25 +57,6 @@ def serialize_aws_json_1_1(value: SearchGameSessionsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SearchGameSessionsInput:
-    out: SearchGameSessionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("AliasId") is not None:
-        out["alias_id"] = data["AliasId"]
-    if data.get("Location") is not None:
-        out["location"] = data["Location"]
-    if data.get("FilterExpression") is not None:
-        out["filter_expression"] = data["FilterExpression"]
-    if data.get("SortExpression") is not None:
-        out["sort_expression"] = data["SortExpression"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: SearchGameSessionsInput) -> dict:
     out: dict = {}
@@ -93,23 +74,4 @@ def serialize_cbor(value: SearchGameSessionsInput) -> dict:
         out["Limit"] = value["limit"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> SearchGameSessionsInput:
-    out: SearchGameSessionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("AliasId") is not None:
-        out["alias_id"] = data["AliasId"]
-    if data.get("Location") is not None:
-        out["location"] = data["Location"]
-    if data.get("FilterExpression") is not None:
-        out["filter_expression"] = data["FilterExpression"]
-    if data.get("SortExpression") is not None:
-        out["sort_expression"] = data["SortExpression"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

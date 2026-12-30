@@ -29,18 +29,3 @@ def serialize_aws_json_1_0(value: CreateIndexRequest) -> dict:
     if "index_schema" in value:
         out["indexSchema"] = value["index_schema"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateIndexRequest:
-    out: CreateIndexRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("indexSchema") is not None:
-        out["index_schema"] = data["indexSchema"]
-    return out

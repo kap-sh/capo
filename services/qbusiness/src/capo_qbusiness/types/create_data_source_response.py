@@ -17,15 +17,6 @@ class CreateDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataSourceResponse) -> dict:
-    out: dict = {}
-    if "data_source_id" in value:
-        out["dataSourceId"] = value["data_source_id"]
-    if "data_source_arn" in value:
-        out["dataSourceArn"] = value["data_source_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDataSourceResponse:
     out: CreateDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataSourceId") is not None:

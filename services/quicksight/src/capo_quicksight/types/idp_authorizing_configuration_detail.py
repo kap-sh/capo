@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_quicksight.errors import DeserializationError, SerializationError
+from capo_quicksight.errors import DeserializationError
 from capo_quicksight.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -32,33 +32,6 @@ IdpAuthorizingConfigurationDetail: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdpAuthorizingConfigurationDetail) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"IdpAuthorizingConfigurationDetail: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "ExternalIdpPublicAuthCode" in value:
-        import capo_quicksight.types.external_idp_public_auth_code_authorizing_config
-
-        return {
-            "ExternalIdpPublicAuthCode": capo_quicksight.types.external_idp_public_auth_code_authorizing_config.serialize_json(
-                value["ExternalIdpPublicAuthCode"]
-            )
-        }
-    elif "ExternalIdpConfidentialAuthCode" in value:
-        import capo_quicksight.types.external_idp_confidential_auth_code_authorizing_config
-
-        return {
-            "ExternalIdpConfidentialAuthCode": capo_quicksight.types.external_idp_confidential_auth_code_authorizing_config.serialize_json(
-                value["ExternalIdpConfidentialAuthCode"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "IdpAuthorizingConfigurationDetail: no variant present"
-        )
-
-
 def deserialize_json(data: dict) -> IdpAuthorizingConfigurationDetail:
     if data.get("ExternalIdpPublicAuthCode") is not None:
         import capo_quicksight.types.external_idp_public_auth_code_authorizing_config

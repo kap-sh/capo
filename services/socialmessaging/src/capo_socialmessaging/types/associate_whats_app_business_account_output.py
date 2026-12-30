@@ -23,25 +23,6 @@ class AssociateWhatsAppBusinessAccountOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateWhatsAppBusinessAccountOutput) -> dict:
-    out: dict = {}
-    if "signup_callback_result" in value:
-        import capo_socialmessaging.types.whats_app_signup_callback_result
-
-        out["signupCallbackResult"] = (
-            capo_socialmessaging.types.whats_app_signup_callback_result.serialize_json(
-                value["signup_callback_result"]
-            )
-        )
-    if "status_code" in value:
-        out["statusCode"] = value["status_code"]
-    if "linked_whats_app_business_account_id" in value:
-        out["linkedWhatsAppBusinessAccountId"] = value[
-            "linked_whats_app_business_account_id"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateWhatsAppBusinessAccountOutput:
     out: AssociateWhatsAppBusinessAccountOutput = {}  # type: ignore[typeddict-item]
     if data.get("signupCallbackResult") is not None:

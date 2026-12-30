@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cleanroomsml.errors import DeserializationError, SerializationError
+from capo_cleanroomsml.errors import DeserializationError
 from capo_cleanroomsml.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -19,23 +19,6 @@ PrivacyBudgets: TypeAlias = PrivacyBudgetsAccessBudgetsMember | UnknownUnionMemb
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivacyBudgets) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PrivacyBudgets: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "accessBudgets" in value:
-        import capo_cleanroomsml.types.access_budgets
-
-        return {
-            "accessBudgets": capo_cleanroomsml.types.access_budgets.serialize_json(
-                value["accessBudgets"]
-            )
-        }
-    else:
-        raise SerializationError("PrivacyBudgets: no variant present")
-
-
 def deserialize_json(data: dict) -> PrivacyBudgets:
     if data.get("accessBudgets") is not None:
         import capo_cleanroomsml.types.access_budgets

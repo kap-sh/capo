@@ -29,37 +29,6 @@ class QueueSnapshotUtilizationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueSnapshotUtilizationDetail) -> dict:
-    out: dict = {}
-    if "total_capacity_usage" in value:
-        import capo_batch.types.queue_snapshot_capacity_usage_list
-
-        out["totalCapacityUsage"] = (
-            capo_batch.types.queue_snapshot_capacity_usage_list.serialize_json(
-                value["total_capacity_usage"]
-            )
-        )
-    if "fairshare_utilization" in value:
-        import capo_batch.types.fairshare_utilization_detail
-
-        out["fairshareUtilization"] = (
-            capo_batch.types.fairshare_utilization_detail.serialize_json(
-                value["fairshare_utilization"]
-            )
-        )
-    if "quota_share_utilization" in value:
-        import capo_batch.types.quota_share_utilization_detail
-
-        out["quotaShareUtilization"] = (
-            capo_batch.types.quota_share_utilization_detail.serialize_json(
-                value["quota_share_utilization"]
-            )
-        )
-    if "last_updated_at" in value:
-        out["lastUpdatedAt"] = value["last_updated_at"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueueSnapshotUtilizationDetail:
     out: QueueSnapshotUtilizationDetail = {}  # type: ignore[typeddict-item]
     if data.get("totalCapacityUsage") is not None:

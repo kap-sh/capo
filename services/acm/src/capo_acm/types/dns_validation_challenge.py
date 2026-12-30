@@ -14,17 +14,6 @@ class DnsValidationChallenge(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DnsValidationChallenge) -> dict:
-    out: dict = {}
-    if "resource_record" in value:
-        import capo_acm.types.resource_record
-
-        out["ResourceRecord"] = capo_acm.types.resource_record.serialize_aws_json_1_1(
-            value["resource_record"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DnsValidationChallenge:
     out: DnsValidationChallenge = {}  # type: ignore[typeddict-item]
     if data.get("ResourceRecord") is not None:

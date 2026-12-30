@@ -23,25 +23,6 @@ class SigningConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SigningConfiguration) -> dict:
-    out: dict = {}
-    import capo_signer.types.encryption_algorithm_options
-
-    out["encryptionAlgorithmOptions"] = (
-        capo_signer.types.encryption_algorithm_options.serialize_json(
-            value["encryption_algorithm_options"]
-        )
-    )
-    import capo_signer.types.hash_algorithm_options
-
-    out["hashAlgorithmOptions"] = (
-        capo_signer.types.hash_algorithm_options.serialize_json(
-            value["hash_algorithm_options"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SigningConfiguration:
     out: SigningConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("encryptionAlgorithmOptions") is not None:

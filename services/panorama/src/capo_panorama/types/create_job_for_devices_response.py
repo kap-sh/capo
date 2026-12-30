@@ -14,14 +14,6 @@ class CreateJobForDevicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateJobForDevicesResponse) -> dict:
-    out: dict = {}
-    import capo_panorama.types.job_list
-
-    out["Jobs"] = capo_panorama.types.job_list.serialize_json(value["jobs"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateJobForDevicesResponse:
     out: CreateJobForDevicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Jobs") is not None:

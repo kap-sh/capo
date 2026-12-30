@@ -60,59 +60,6 @@ class AssetItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetItem) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["identifier"] = value["identifier"]
-    out["name"] = value["name"]
-    out["typeIdentifier"] = value["type_identifier"]
-    out["typeRevision"] = value["type_revision"]
-    if "external_identifier" in value:
-        out["externalIdentifier"] = value["external_identifier"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "first_revision_created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["firstRevisionCreatedAt"] = capo_datazone.types.created_at.serialize_json(
-            value["first_revision_created_at"]
-        )
-    if "first_revision_created_by" in value:
-        out["firstRevisionCreatedBy"] = value["first_revision_created_by"]
-    if "glossary_terms" in value:
-        import capo_datazone.types.glossary_terms
-
-        out["glossaryTerms"] = capo_datazone.types.glossary_terms.serialize_json(
-            value["glossary_terms"]
-        )
-    out["owningProjectId"] = value["owning_project_id"]
-    if "additional_attributes" in value:
-        import capo_datazone.types.asset_item_additional_attributes
-
-        out["additionalAttributes"] = (
-            capo_datazone.types.asset_item_additional_attributes.serialize_json(
-                value["additional_attributes"]
-            )
-        )
-    if "governed_glossary_terms" in value:
-        import capo_datazone.types.governed_glossary_terms
-
-        out["governedGlossaryTerms"] = (
-            capo_datazone.types.governed_glossary_terms.serialize_json(
-                value["governed_glossary_terms"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssetItem:
     out: AssetItem = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

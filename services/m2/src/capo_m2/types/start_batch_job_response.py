@@ -14,12 +14,6 @@ class StartBatchJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartBatchJobResponse) -> dict:
-    out: dict = {}
-    out["executionId"] = value["execution_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartBatchJobResponse:
     out: StartBatchJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:

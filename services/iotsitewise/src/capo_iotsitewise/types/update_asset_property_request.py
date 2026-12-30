@@ -47,30 +47,3 @@ def serialize_json(value: UpdateAssetPropertyRequest) -> dict:
     if "property_unit" in value:
         out["propertyUnit"] = value["property_unit"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAssetPropertyRequest:
-    out: UpdateAssetPropertyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assetId") is not None:
-        out["asset_id"] = data["assetId"]
-    else:
-        out["asset_id"] = ""
-    if data.get("propertyId") is not None:
-        out["property_id"] = data["propertyId"]
-    else:
-        out["property_id"] = ""
-    if data.get("propertyAlias") is not None:
-        out["property_alias"] = data["propertyAlias"]
-    if data.get("propertyNotificationState") is not None:
-        import capo_iotsitewise.types.property_notification_state
-
-        out["property_notification_state"] = (
-            capo_iotsitewise.types.property_notification_state.deserialize_json(
-                data["propertyNotificationState"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("propertyUnit") is not None:
-        out["property_unit"] = data["propertyUnit"]
-    return out

@@ -17,21 +17,6 @@ class ListInstanceGroupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInstanceGroupsOutput) -> dict:
-    out: dict = {}
-    if "instance_groups" in value:
-        import capo_emr.types.instance_group_list
-
-        out["InstanceGroups"] = (
-            capo_emr.types.instance_group_list.serialize_aws_json_1_1(
-                value["instance_groups"]
-            )
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListInstanceGroupsOutput:
     out: ListInstanceGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("InstanceGroups") is not None:

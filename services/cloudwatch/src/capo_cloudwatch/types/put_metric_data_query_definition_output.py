@@ -35,37 +35,6 @@ class PutMetricDataQueryDefinitionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutMetricDataQueryDefinitionOutput) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "path" in value:
-        out["Path"] = value["path"]
-    if "expression" in value:
-        out["Expression"] = value["expression"]
-    if "type" in value:
-        import capo_cloudwatch.types.query_type
-
-        out["Type"] = capo_cloudwatch.types.query_type.serialize_aws_json_1_0(
-            value["type"]
-        )
-    if "created_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["CreatedAt"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["UpdatedAt"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PutMetricDataQueryDefinitionOutput:
     out: PutMetricDataQueryDefinitionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -98,38 +67,6 @@ def deserialize_aws_json_1_0(data: dict) -> PutMetricDataQueryDefinitionOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PutMetricDataQueryDefinitionOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "id" in value:
-        pairs.append((f"{key_prefix}Id", str(value["id"])))
-    if "arn" in value:
-        pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-    if "path" in value:
-        pairs.append((f"{key_prefix}Path", str(value["path"])))
-    if "expression" in value:
-        pairs.append((f"{key_prefix}Expression", str(value["expression"])))
-    if "type" in value:
-        import capo_cloudwatch.types.query_type
-
-        capo_cloudwatch.types.query_type.serialize_query(
-            value["type"], pairs, f"{key_prefix}Type"
-        )
-    if "created_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["created_at"], pairs, f"{key_prefix}CreatedAt"
-        )
-    if "updated_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["updated_at"], pairs, f"{key_prefix}UpdatedAt"
-        )
-
-
 def deserialize_query(el: Element) -> PutMetricDataQueryDefinitionOutput:
     out: PutMetricDataQueryDefinitionOutput = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
@@ -167,35 +104,6 @@ def deserialize_query(el: Element) -> PutMetricDataQueryDefinitionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutMetricDataQueryDefinitionOutput) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "path" in value:
-        out["Path"] = value["path"]
-    if "expression" in value:
-        out["Expression"] = value["expression"]
-    if "type" in value:
-        import capo_cloudwatch.types.query_type
-
-        out["Type"] = capo_cloudwatch.types.query_type.serialize_cbor(value["type"])
-    if "created_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["CreatedAt"] = capo_cloudwatch.types.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["UpdatedAt"] = capo_cloudwatch.types.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PutMetricDataQueryDefinitionOutput:
     out: PutMetricDataQueryDefinitionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.serial_number_type
 
@@ -21,13 +19,3 @@ def serialize_query(
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}SerialNumber", str(value["serial_number"])))
-
-
-def deserialize_query(el: Element) -> DeleteVirtualMFADeviceRequest:
-    out: DeleteVirtualMFADeviceRequest = {}  # type: ignore[typeddict-item]
-    child_serial_number = el.find("SerialNumber")
-    if child_serial_number is not None:
-        out["serial_number"] = str(child_serial_number.text or "")
-    else:
-        out["serial_number"] = ""
-    return out

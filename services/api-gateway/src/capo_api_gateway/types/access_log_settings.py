@@ -16,15 +16,6 @@ class AccessLogSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessLogSettings) -> dict:
-    out: dict = {}
-    if "format" in value:
-        out["format"] = value["format"]
-    if "destination_arn" in value:
-        out["destinationArn"] = value["destination_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccessLogSettings:
     out: AccessLogSettings = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:

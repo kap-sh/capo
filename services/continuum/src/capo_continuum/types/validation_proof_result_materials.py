@@ -11,17 +11,6 @@ ValidationProofResultMaterials: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationProofResultMaterials) -> list:
-    import capo_continuum.types.validation_proof_result_material
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_continuum.types.validation_proof_result_material.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ValidationProofResultMaterials:
     import capo_continuum.types.validation_proof_result_material
 

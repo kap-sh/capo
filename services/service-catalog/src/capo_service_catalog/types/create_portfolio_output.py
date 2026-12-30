@@ -19,25 +19,6 @@ class CreatePortfolioOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePortfolioOutput) -> dict:
-    out: dict = {}
-    if "portfolio_detail" in value:
-        import capo_service_catalog.types.portfolio_detail
-
-        out["PortfolioDetail"] = (
-            capo_service_catalog.types.portfolio_detail.serialize_aws_json_1_1(
-                value["portfolio_detail"]
-            )
-        )
-    if "tags" in value:
-        import capo_service_catalog.types.tags
-
-        out["Tags"] = capo_service_catalog.types.tags.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreatePortfolioOutput:
     out: CreatePortfolioOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioDetail") is not None:
@@ -58,23 +39,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreatePortfolioOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreatePortfolioOutput) -> dict:
-    out: dict = {}
-    if "portfolio_detail" in value:
-        import capo_service_catalog.types.portfolio_detail
-
-        out["PortfolioDetail"] = (
-            capo_service_catalog.types.portfolio_detail.serialize_cbor(
-                value["portfolio_detail"]
-            )
-        )
-    if "tags" in value:
-        import capo_service_catalog.types.tags
-
-        out["Tags"] = capo_service_catalog.types.tags.serialize_cbor(value["tags"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreatePortfolioOutput:
     out: CreatePortfolioOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioDetail") is not None:

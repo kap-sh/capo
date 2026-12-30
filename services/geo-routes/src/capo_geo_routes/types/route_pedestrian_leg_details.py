@@ -43,58 +43,6 @@ class RoutePedestrianLegDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutePedestrianLegDetails) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.route_pedestrian_after_travel_step_list
-
-    out["AfterTravelSteps"] = (
-        capo_geo_routes.types.route_pedestrian_after_travel_step_list.serialize_json(
-            value.get("after_travel_steps", [])
-        )
-    )
-    import capo_geo_routes.types.route_pedestrian_arrival
-
-    out["Arrival"] = capo_geo_routes.types.route_pedestrian_arrival.serialize_json(
-        value["arrival"]
-    )
-    import capo_geo_routes.types.route_pedestrian_departure
-
-    out["Departure"] = capo_geo_routes.types.route_pedestrian_departure.serialize_json(
-        value["departure"]
-    )
-    import capo_geo_routes.types.route_pedestrian_notice_list
-
-    out["Notices"] = capo_geo_routes.types.route_pedestrian_notice_list.serialize_json(
-        value["notices"]
-    )
-    import capo_geo_routes.types.route_pass_through_waypoint_list
-
-    out["PassThroughWaypoints"] = (
-        capo_geo_routes.types.route_pass_through_waypoint_list.serialize_json(
-            value["pass_through_waypoints"]
-        )
-    )
-    import capo_geo_routes.types.route_pedestrian_span_list
-
-    out["Spans"] = capo_geo_routes.types.route_pedestrian_span_list.serialize_json(
-        value["spans"]
-    )
-    if "summary" in value:
-        import capo_geo_routes.types.route_pedestrian_summary
-
-        out["Summary"] = capo_geo_routes.types.route_pedestrian_summary.serialize_json(
-            value["summary"]
-        )
-    import capo_geo_routes.types.route_pedestrian_travel_step_list
-
-    out["TravelSteps"] = (
-        capo_geo_routes.types.route_pedestrian_travel_step_list.serialize_json(
-            value["travel_steps"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RoutePedestrianLegDetails:
     out: RoutePedestrianLegDetails = {}  # type: ignore[typeddict-item]
     if data.get("AfterTravelSteps") is not None:

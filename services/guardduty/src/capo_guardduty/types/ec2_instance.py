@@ -36,45 +36,6 @@ class Ec2Instance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ec2Instance) -> dict:
-    out: dict = {}
-    if "availability_zone" in value:
-        out["availabilityZone"] = value["availability_zone"]
-    if "image_description" in value:
-        out["imageDescription"] = value["image_description"]
-    if "instance_state" in value:
-        out["instanceState"] = value["instance_state"]
-    if "iam_instance_profile" in value:
-        import capo_guardduty.types.iam_instance_profile
-
-        out["IamInstanceProfile"] = (
-            capo_guardduty.types.iam_instance_profile.serialize_json(
-                value["iam_instance_profile"]
-            )
-        )
-    if "instance_type" in value:
-        out["instanceType"] = value["instance_type"]
-    if "outpost_arn" in value:
-        out["outpostArn"] = value["outpost_arn"]
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    if "product_codes" in value:
-        import capo_guardduty.types.product_codes
-
-        out["productCodes"] = capo_guardduty.types.product_codes.serialize_json(
-            value["product_codes"]
-        )
-    if "ec2_network_interface_uids" in value:
-        import capo_guardduty.types.ec2_network_interface_uids
-
-        out["ec2NetworkInterfaceUids"] = (
-            capo_guardduty.types.ec2_network_interface_uids.serialize_json(
-                value["ec2_network_interface_uids"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Ec2Instance:
     out: Ec2Instance = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZone") is not None:

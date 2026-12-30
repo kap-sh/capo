@@ -81,51 +81,6 @@ def serialize_json(value: CreateEnvironmentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateEnvironmentRequest:
-    out: CreateEnvironmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("tags") is not None:
-        import capo_finspace.types.tag_map
-
-        out["tags"] = capo_finspace.types.tag_map.deserialize_json(data["tags"])
-    if data.get("federationMode") is not None:
-        import capo_finspace.types.federation_mode
-
-        out["federation_mode"] = capo_finspace.types.federation_mode.deserialize_json(
-            data["federationMode"]
-        )
-    if data.get("federationParameters") is not None:
-        import capo_finspace.types.federation_parameters
-
-        out["federation_parameters"] = (
-            capo_finspace.types.federation_parameters.deserialize_json(
-                data["federationParameters"]
-            )
-        )
-    if data.get("superuserParameters") is not None:
-        import capo_finspace.types.superuser_parameters
-
-        out["superuser_parameters"] = (
-            capo_finspace.types.superuser_parameters.deserialize_json(
-                data["superuserParameters"]
-            )
-        )
-    if data.get("dataBundles") is not None:
-        import capo_finspace.types.data_bundle_arns
-
-        out["data_bundles"] = capo_finspace.types.data_bundle_arns.deserialize_json(
-            data["dataBundles"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateEnvironmentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "superuser_parameters" in value:

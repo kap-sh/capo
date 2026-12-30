@@ -29,24 +29,6 @@ class TransitionState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TransitionState) -> dict:
-    out: dict = {}
-    out["enabled"] = value.get("enabled", False)
-    if "last_changed_by" in value:
-        out["lastChangedBy"] = value["last_changed_by"]
-    if "last_changed_at" in value:
-        import capo_codepipeline.types.last_changed_at
-
-        out["lastChangedAt"] = (
-            capo_codepipeline.types.last_changed_at.serialize_aws_json_1_1(
-                value["last_changed_at"]
-            )
-        )
-    if "disabled_reason" in value:
-        out["disabledReason"] = value["disabled_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TransitionState:
     out: TransitionState = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
@@ -69,22 +51,6 @@ def deserialize_aws_json_1_1(data: dict) -> TransitionState:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TransitionState) -> dict:
-    out: dict = {}
-    out["enabled"] = value.get("enabled", False)
-    if "last_changed_by" in value:
-        out["lastChangedBy"] = value["last_changed_by"]
-    if "last_changed_at" in value:
-        import capo_codepipeline.types.last_changed_at
-
-        out["lastChangedAt"] = capo_codepipeline.types.last_changed_at.serialize_cbor(
-            value["last_changed_at"]
-        )
-    if "disabled_reason" in value:
-        out["disabledReason"] = value["disabled_reason"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TransitionState:
     out: TransitionState = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:

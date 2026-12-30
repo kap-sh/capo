@@ -36,24 +36,3 @@ def serialize_aws_json_1_1(value: DeleteLoggingConfigurationRequest) -> dict:
             value["log_scope"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteLoggingConfigurationRequest:
-    out: DeleteLoggingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("LogType") is not None:
-        import capo_wafv2.types.log_type
-
-        out["log_type"] = capo_wafv2.types.log_type.deserialize_aws_json_1_1(
-            data["LogType"]
-        )
-    if data.get("LogScope") is not None:
-        import capo_wafv2.types.log_scope
-
-        out["log_scope"] = capo_wafv2.types.log_scope.deserialize_aws_json_1_1(
-            data["LogScope"]
-        )
-    return out

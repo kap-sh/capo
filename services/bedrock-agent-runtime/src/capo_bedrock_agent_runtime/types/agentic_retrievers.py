@@ -22,19 +22,6 @@ def serialize_json(value: AgenticRetrievers) -> list:
     return out
 
 
-def deserialize_json(data: list) -> AgenticRetrievers:
-    import capo_bedrock_agent_runtime.types.agentic_retriever
-
-    out: AgenticRetrievers = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agent_runtime.types.agentic_retriever.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: AgenticRetrievers) -> list[Any]:
     import capo_bedrock_agent_runtime.types.agentic_retriever
 

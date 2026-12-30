@@ -27,16 +27,3 @@ def serialize_json(value: UpdateWorkspaceAliasRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateWorkspaceAliasRequest:
-    out: UpdateWorkspaceAliasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("alias") is not None:
-        out["alias"] = data["alias"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

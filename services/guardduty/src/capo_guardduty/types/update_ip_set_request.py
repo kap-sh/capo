@@ -40,22 +40,3 @@ def serialize_json(value: UpdateIPSetRequest) -> dict:
     if "expected_bucket_owner" in value:
         out["expectedBucketOwner"] = value["expected_bucket_owner"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateIPSetRequest:
-    out: UpdateIPSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("IpSetId") is not None:
-        out["ip_set_id"] = data["IpSetId"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("location") is not None:
-        out["location"] = data["location"]
-    if data.get("activate") is not None:
-        out["activate"] = data["activate"]
-    if data.get("expectedBucketOwner") is not None:
-        out["expected_bucket_owner"] = data["expectedBucketOwner"]
-    return out

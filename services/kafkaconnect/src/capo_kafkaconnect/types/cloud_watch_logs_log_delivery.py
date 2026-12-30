@@ -23,14 +23,3 @@ def serialize_json(value: CloudWatchLogsLogDelivery) -> dict:
     if "log_group" in value:
         out["logGroup"] = value["log_group"]
     return out
-
-
-def deserialize_json(data: dict) -> CloudWatchLogsLogDelivery:
-    out: CloudWatchLogsLogDelivery = {}  # type: ignore[typeddict-item]
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    else:
-        out["enabled"] = False
-    if data.get("logGroup") is not None:
-        out["log_group"] = data["logGroup"]
-    return out

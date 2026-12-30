@@ -66,68 +66,6 @@ class TrainedModelInferenceJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainedModelInferenceJobSummary) -> dict:
-    out: dict = {}
-    out["trainedModelInferenceJobArn"] = value["trained_model_inference_job_arn"]
-    if "configured_model_algorithm_association_arn" in value:
-        out["configuredModelAlgorithmAssociationArn"] = value[
-            "configured_model_algorithm_association_arn"
-        ]
-    out["membershipIdentifier"] = value["membership_identifier"]
-    out["trainedModelArn"] = value["trained_model_arn"]
-    if "trained_model_version_identifier" in value:
-        out["trainedModelVersionIdentifier"] = value["trained_model_version_identifier"]
-    out["collaborationIdentifier"] = value["collaboration_identifier"]
-    import capo_cleanroomsml.types.trained_model_inference_job_status
-
-    out["status"] = (
-        capo_cleanroomsml.types.trained_model_inference_job_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_cleanroomsml.types.inference_output_configuration
-
-    out["outputConfiguration"] = (
-        capo_cleanroomsml.types.inference_output_configuration.serialize_json(
-            value["output_configuration"]
-        )
-    )
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "metrics_status" in value:
-        import capo_cleanroomsml.types.metrics_status
-
-        out["metricsStatus"] = capo_cleanroomsml.types.metrics_status.serialize_json(
-            value["metrics_status"]
-        )
-    if "metrics_status_details" in value:
-        out["metricsStatusDetails"] = value["metrics_status_details"]
-    if "logs_status" in value:
-        import capo_cleanroomsml.types.logs_status
-
-        out["logsStatus"] = capo_cleanroomsml.types.logs_status.serialize_json(
-            value["logs_status"]
-        )
-    if "logs_status_details" in value:
-        out["logsStatusDetails"] = value["logs_status_details"]
-    if "ml_model_inference_payer_account_id" in value:
-        out["mlModelInferencePayerAccountId"] = value[
-            "ml_model_inference_payer_account_id"
-        ]
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TrainedModelInferenceJobSummary:
     out: TrainedModelInferenceJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("trainedModelInferenceJobArn") is not None:

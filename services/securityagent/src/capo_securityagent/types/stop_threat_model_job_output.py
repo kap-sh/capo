@@ -8,11 +8,6 @@ class StopThreatModelJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopThreatModelJobOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> StopThreatModelJobOutput:
     out: StopThreatModelJobOutput = {}  # type: ignore[typeddict-item]
     return out

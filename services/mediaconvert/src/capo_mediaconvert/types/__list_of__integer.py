@@ -9,9 +9,5 @@ __listOf__integer: TypeAlias = list["capo_mediaconvert.types.__integer.__integer
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOf__integer) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> __listOf__integer:
     return [item for item in data if item is not None]

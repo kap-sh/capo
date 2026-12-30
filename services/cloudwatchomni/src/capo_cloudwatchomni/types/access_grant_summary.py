@@ -38,34 +38,6 @@ class AccessGrantSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessGrantSummary) -> dict:
-    out: dict = {}
-    out["grantId"] = value["grant_id"]
-    out["grantArn"] = value["grant_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    out["domainId"] = value["domain_id"]
-    import capo_cloudwatchomni.types.access_grant_principal
-
-    out["principal"] = capo_cloudwatchomni.types.access_grant_principal.serialize_cbor(
-        value["principal"]
-    )
-    import capo_cloudwatchomni.types.access_grant_permission
-
-    out["permission"] = (
-        capo_cloudwatchomni.types.access_grant_permission.serialize_cbor(
-            value["permission"]
-        )
-    )
-    import capo_cloudwatchomni.types.access_grant_type
-
-    out["grantType"] = capo_cloudwatchomni.types.access_grant_type.serialize_cbor(
-        value["grant_type"]
-    )
-    out["spaceId"] = value["space_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AccessGrantSummary:
     out: AccessGrantSummary = {}  # type: ignore[typeddict-item]
     if data.get("grantId") is not None:

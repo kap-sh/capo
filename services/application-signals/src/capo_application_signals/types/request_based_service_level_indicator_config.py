@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_application_signals.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_application_signals.types.request_based_service_level_indicator_metric_config
     import capo_application_signals.types.service_level_indicator_comparison_operator
@@ -51,33 +49,6 @@ def serialize_json(value: RequestBasedServiceLevelIndicatorConfig) -> dict:
         out["ComparisonOperator"] = (
             capo_application_signals.types.service_level_indicator_comparison_operator.serialize_json(
                 value["comparison_operator"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> RequestBasedServiceLevelIndicatorConfig:
-    out: RequestBasedServiceLevelIndicatorConfig = {}  # type: ignore[typeddict-item]
-    if data.get("RequestBasedSliMetricConfig") is not None:
-        import capo_application_signals.types.request_based_service_level_indicator_metric_config
-
-        out["request_based_sli_metric_config"] = (
-            capo_application_signals.types.request_based_service_level_indicator_metric_config.deserialize_json(
-                data["RequestBasedSliMetricConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "RequestBasedServiceLevelIndicatorConfig.request_based_sli_metric_config required"
-        )
-    if data.get("MetricThreshold") is not None:
-        out["metric_threshold"] = float(data["MetricThreshold"])
-    if data.get("ComparisonOperator") is not None:
-        import capo_application_signals.types.service_level_indicator_comparison_operator
-
-        out["comparison_operator"] = (
-            capo_application_signals.types.service_level_indicator_comparison_operator.deserialize_json(
-                data["ComparisonOperator"]
             )
         )
     return out

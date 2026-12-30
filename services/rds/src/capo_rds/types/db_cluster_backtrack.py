@@ -27,42 +27,6 @@ class DBClusterBacktrack(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBClusterBacktrack, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster_identifier" in value:
-        pairs.append(
-            (f"{key_prefix}DBClusterIdentifier", str(value["db_cluster_identifier"]))
-        )
-    if "backtrack_identifier" in value:
-        pairs.append(
-            (f"{key_prefix}BacktrackIdentifier", str(value["backtrack_identifier"]))
-        )
-    if "backtrack_to" in value:
-        import capo_rds.types.t_stamp
-
-        capo_rds.types.t_stamp.serialize_query(
-            value["backtrack_to"], pairs, f"{key_prefix}BacktrackTo"
-        )
-    if "backtracked_from" in value:
-        import capo_rds.types.t_stamp
-
-        capo_rds.types.t_stamp.serialize_query(
-            value["backtracked_from"], pairs, f"{key_prefix}BacktrackedFrom"
-        )
-    if "backtrack_request_creation_time" in value:
-        import capo_rds.types.t_stamp
-
-        capo_rds.types.t_stamp.serialize_query(
-            value["backtrack_request_creation_time"],
-            pairs,
-            f"{key_prefix}BacktrackRequestCreationTime",
-        )
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-
-
 def deserialize_query(el: Element) -> DBClusterBacktrack:
     out: DBClusterBacktrack = {}  # type: ignore[typeddict-item]
     child_db_cluster_identifier = el.find("DBClusterIdentifier")

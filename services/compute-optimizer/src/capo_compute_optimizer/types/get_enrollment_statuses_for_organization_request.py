@@ -39,23 +39,6 @@ def serialize_aws_json_1_0(value: GetEnrollmentStatusesForOrganizationRequest) -
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetEnrollmentStatusesForOrganizationRequest:
-    out: GetEnrollmentStatusesForOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filters") is not None:
-        import capo_compute_optimizer.types.enrollment_filters
-
-        out["filters"] = (
-            capo_compute_optimizer.types.enrollment_filters.deserialize_aws_json_1_0(
-                data["filters"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetEnrollmentStatusesForOrganizationRequest) -> dict:
     out: dict = {}
@@ -69,21 +52,4 @@ def serialize_cbor(value: GetEnrollmentStatusesForOrganizationRequest) -> dict:
         out["nextToken"] = value["next_token"]
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetEnrollmentStatusesForOrganizationRequest:
-    out: GetEnrollmentStatusesForOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filters") is not None:
-        import capo_compute_optimizer.types.enrollment_filters
-
-        out["filters"] = (
-            capo_compute_optimizer.types.enrollment_filters.deserialize_cbor(
-                data["filters"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
     return out

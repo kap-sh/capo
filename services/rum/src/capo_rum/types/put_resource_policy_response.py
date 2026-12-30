@@ -18,15 +18,6 @@ class PutResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutResourcePolicyResponse) -> dict:
-    out: dict = {}
-    if "policy_document" in value:
-        out["PolicyDocument"] = value["policy_document"]
-    if "policy_revision_id" in value:
-        out["PolicyRevisionId"] = value["policy_revision_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutResourcePolicyResponse:
     out: PutResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyDocument") is not None:

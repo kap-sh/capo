@@ -8,11 +8,6 @@ class PutCaseEventConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutCaseEventConfigurationResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PutCaseEventConfigurationResponse:
     out: PutCaseEventConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

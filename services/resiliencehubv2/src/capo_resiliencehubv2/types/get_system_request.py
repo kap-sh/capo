@@ -16,12 +16,3 @@ class GetSystemRequest(TypedDict, closed=True):
 def serialize_json(value: GetSystemRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSystemRequest:
-    out: GetSystemRequest = {}  # type: ignore[typeddict-item]
-    if data.get("systemArn") is not None:
-        out["system_arn"] = data["systemArn"]
-    else:
-        out["system_arn"] = ""
-    return out

@@ -21,23 +21,6 @@ class Ec2ConfigurationState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ec2ConfigurationState) -> dict:
-    out: dict = {}
-    if "scan_mode_state" in value:
-        import capo_inspector2.types.ec2_scan_mode_state
-
-        out["scanModeState"] = capo_inspector2.types.ec2_scan_mode_state.serialize_json(
-            value["scan_mode_state"]
-        )
-    if "vm_scanner_state" in value:
-        import capo_inspector2.types.vm_scanner_state
-
-        out["vmScannerState"] = capo_inspector2.types.vm_scanner_state.serialize_json(
-            value["vm_scanner_state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Ec2ConfigurationState:
     out: Ec2ConfigurationState = {}  # type: ignore[typeddict-item]
     if data.get("scanModeState") is not None:

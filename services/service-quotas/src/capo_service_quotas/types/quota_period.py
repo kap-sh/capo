@@ -17,21 +17,6 @@ class QuotaPeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QuotaPeriod) -> dict:
-    out: dict = {}
-    if "period_value" in value:
-        out["PeriodValue"] = value["period_value"]
-    if "period_unit" in value:
-        import capo_service_quotas.types.period_unit
-
-        out["PeriodUnit"] = (
-            capo_service_quotas.types.period_unit.serialize_aws_json_1_1(
-                value["period_unit"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QuotaPeriod:
     out: QuotaPeriod = {}  # type: ignore[typeddict-item]
     if data.get("PeriodValue") is not None:

@@ -34,45 +34,6 @@ class GetSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSessionResponse) -> dict:
-    out: dict = {}
-    if "recent_intent_summary_view" in value:
-        import capo_lex_runtime_service.types.intent_summary_list
-
-        out["recentIntentSummaryView"] = (
-            capo_lex_runtime_service.types.intent_summary_list.serialize_json(
-                value["recent_intent_summary_view"]
-            )
-        )
-    if "session_attributes" in value:
-        import capo_lex_runtime_service.types.string_map
-
-        out["sessionAttributes"] = (
-            capo_lex_runtime_service.types.string_map.serialize_json(
-                value["session_attributes"]
-            )
-        )
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    if "dialog_action" in value:
-        import capo_lex_runtime_service.types.dialog_action
-
-        out["dialogAction"] = (
-            capo_lex_runtime_service.types.dialog_action.serialize_json(
-                value["dialog_action"]
-            )
-        )
-    if "active_contexts" in value:
-        import capo_lex_runtime_service.types.active_contexts_list
-
-        out["activeContexts"] = (
-            capo_lex_runtime_service.types.active_contexts_list.serialize_json(
-                value["active_contexts"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSessionResponse:
     out: GetSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("recentIntentSummaryView") is not None:

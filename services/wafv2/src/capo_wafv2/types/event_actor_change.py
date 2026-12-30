@@ -33,27 +33,6 @@ class EventActorChange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventActorChange) -> dict:
-    out: dict = {}
-    if "change_time" in value:
-        import capo_wafv2.types.timestamp
-
-        out["ChangeTime"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["change_time"]
-        )
-    if "client_ip" in value:
-        out["ClientIp"] = value["client_ip"]
-    if "tls_fingerprint" in value:
-        out["TlsFingerprint"] = value["tls_fingerprint"]
-    if "asn" in value:
-        out["Asn"] = value["asn"]
-    if "asn_organization" in value:
-        out["AsnOrganization"] = value["asn_organization"]
-    if "country" in value:
-        out["Country"] = value["country"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventActorChange:
     out: EventActorChange = {}  # type: ignore[typeddict-item]
     if data.get("ChangeTime") is not None:

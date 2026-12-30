@@ -39,55 +39,6 @@ class FindingStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingStatistics) -> dict:
-    out: dict = {}
-    if "count_by_severity" in value:
-        import capo_guardduty.types.count_by_severity
-
-        out["countBySeverity"] = capo_guardduty.types.count_by_severity.serialize_json(
-            value["count_by_severity"]
-        )
-    if "grouped_by_account" in value:
-        import capo_guardduty.types.grouped_by_account
-
-        out["groupedByAccount"] = (
-            capo_guardduty.types.grouped_by_account.serialize_json(
-                value["grouped_by_account"]
-            )
-        )
-    if "grouped_by_date" in value:
-        import capo_guardduty.types.grouped_by_date
-
-        out["groupedByDate"] = capo_guardduty.types.grouped_by_date.serialize_json(
-            value["grouped_by_date"]
-        )
-    if "grouped_by_finding_type" in value:
-        import capo_guardduty.types.grouped_by_finding_type
-
-        out["groupedByFindingType"] = (
-            capo_guardduty.types.grouped_by_finding_type.serialize_json(
-                value["grouped_by_finding_type"]
-            )
-        )
-    if "grouped_by_resource" in value:
-        import capo_guardduty.types.grouped_by_resource
-
-        out["groupedByResource"] = (
-            capo_guardduty.types.grouped_by_resource.serialize_json(
-                value["grouped_by_resource"]
-            )
-        )
-    if "grouped_by_severity" in value:
-        import capo_guardduty.types.grouped_by_severity
-
-        out["groupedBySeverity"] = (
-            capo_guardduty.types.grouped_by_severity.serialize_json(
-                value["grouped_by_severity"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FindingStatistics:
     out: FindingStatistics = {}  # type: ignore[typeddict-item]
     if data.get("countBySeverity") is not None:

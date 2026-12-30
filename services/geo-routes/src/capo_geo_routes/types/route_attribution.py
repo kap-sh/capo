@@ -21,24 +21,6 @@ class RouteAttribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteAttribution) -> dict:
-    out: dict = {}
-    if "attribution_type" in value:
-        import capo_geo_routes.types.route_attribution_type
-
-        out["AttributionType"] = (
-            capo_geo_routes.types.route_attribution_type.serialize_json(
-                value["attribution_type"]
-            )
-        )
-    import capo_geo_routes.types.route_web_link
-
-    out["WebLink"] = capo_geo_routes.types.route_web_link.serialize_json(
-        value["web_link"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteAttribution:
     out: RouteAttribution = {}  # type: ignore[typeddict-item]
     if data.get("AttributionType") is not None:

@@ -49,48 +49,6 @@ class ConformancePackStatusDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConformancePackStatusDetail) -> dict:
-    out: dict = {}
-    out["ConformancePackName"] = value["conformance_pack_name"]
-    out["ConformancePackId"] = value["conformance_pack_id"]
-    out["ConformancePackArn"] = value["conformance_pack_arn"]
-    import capo_config_service.types.conformance_pack_state
-
-    out["ConformancePackState"] = (
-        capo_config_service.types.conformance_pack_state.serialize_aws_json_1_1(
-            value["conformance_pack_state"]
-        )
-    )
-    if "stack_arn" in value:
-        out["StackArn"] = value["stack_arn"]
-    if "conformance_pack_status_reason" in value:
-        out["ConformancePackStatusReason"] = value["conformance_pack_status_reason"]
-    import capo_config_service.types.date
-
-    out["LastUpdateRequestedTime"] = (
-        capo_config_service.types.date.serialize_aws_json_1_1(
-            value["last_update_requested_time"]
-        )
-    )
-    if "last_update_completed_time" in value:
-        import capo_config_service.types.date
-
-        out["LastUpdateCompletedTime"] = (
-            capo_config_service.types.date.serialize_aws_json_1_1(
-                value["last_update_completed_time"]
-            )
-        )
-    if "type" in value:
-        import capo_config_service.types.conformance_pack_type
-
-        out["Type"] = (
-            capo_config_service.types.conformance_pack_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConformancePackStatusDetail:
     out: ConformancePackStatusDetail = {}  # type: ignore[typeddict-item]
     if data.get("ConformancePackName") is not None:

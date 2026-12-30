@@ -26,20 +26,3 @@ class ListRulesRequest(TypedDict, closed=True):
 def serialize_json(value: ListRulesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListRulesRequest:
-    out: ListRulesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceIdentifier") is not None:
-        out["service_identifier"] = data["serviceIdentifier"]
-    else:
-        out["service_identifier"] = ""
-    if data.get("listenerIdentifier") is not None:
-        out["listener_identifier"] = data["listenerIdentifier"]
-    else:
-        out["listener_identifier"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

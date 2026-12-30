@@ -23,19 +23,6 @@ class CreateWebLoginTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWebLoginTokenResponse) -> dict:
-    out: dict = {}
-    if "web_token" in value:
-        out["WebToken"] = value["web_token"]
-    if "web_server_hostname" in value:
-        out["WebServerHostname"] = value["web_server_hostname"]
-    if "iam_identity" in value:
-        out["IamIdentity"] = value["iam_identity"]
-    if "airflow_identity" in value:
-        out["AirflowIdentity"] = value["airflow_identity"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateWebLoginTokenResponse:
     out: CreateWebLoginTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("WebToken") is not None:

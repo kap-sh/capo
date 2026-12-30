@@ -11,15 +11,6 @@ __listOfMultiplexAlert: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfMultiplexAlert) -> list:
-    import capo_medialive.types.multiplex_alert
-
-    out: list = []
-    for item in value:
-        out.append(capo_medialive.types.multiplex_alert.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfMultiplexAlert:
     import capo_medialive.types.multiplex_alert
 

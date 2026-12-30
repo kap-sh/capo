@@ -48,55 +48,6 @@ class CreateMigrationWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMigrationWorkflowResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "template_id" in value:
-        out["templateId"] = value["template_id"]
-    if "ads_application_configuration_id" in value:
-        out["adsApplicationConfigurationId"] = value["ads_application_configuration_id"]
-    if "workflow_inputs" in value:
-        import capo_migrationhuborchestrator.types.step_input_parameters
-
-        out["workflowInputs"] = (
-            capo_migrationhuborchestrator.types.step_input_parameters.serialize_json(
-                value["workflow_inputs"]
-            )
-        )
-    if "step_targets" in value:
-        import capo_migrationhuborchestrator.types.string_list
-
-        out["stepTargets"] = (
-            capo_migrationhuborchestrator.types.string_list.serialize_json(
-                value["step_targets"]
-            )
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "creation_time" in value:
-        import capo_migrationhuborchestrator.types._prelude.timestamp
-
-        out["creationTime"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.serialize_json(
-                value["creation_time"]
-            )
-        )
-    if "tags" in value:
-        import capo_migrationhuborchestrator.types.string_map
-
-        out["tags"] = capo_migrationhuborchestrator.types.string_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMigrationWorkflowResponse:
     out: CreateMigrationWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

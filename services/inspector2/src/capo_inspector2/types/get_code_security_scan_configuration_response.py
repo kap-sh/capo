@@ -41,51 +41,6 @@ class GetCodeSecurityScanConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCodeSecurityScanConfigurationResponse) -> dict:
-    out: dict = {}
-    if "scan_configuration_arn" in value:
-        out["scanConfigurationArn"] = value["scan_configuration_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "configuration" in value:
-        import capo_inspector2.types.code_security_scan_configuration
-
-        out["configuration"] = (
-            capo_inspector2.types.code_security_scan_configuration.serialize_json(
-                value["configuration"]
-            )
-        )
-    if "level" in value:
-        import capo_inspector2.types.configuration_level
-
-        out["level"] = capo_inspector2.types.configuration_level.serialize_json(
-            value["level"]
-        )
-    if "scope_settings" in value:
-        import capo_inspector2.types.scope_settings
-
-        out["scopeSettings"] = capo_inspector2.types.scope_settings.serialize_json(
-            value["scope_settings"]
-        )
-    if "created_at" in value:
-        import capo_inspector2.types._prelude.timestamp
-
-        out["createdAt"] = capo_inspector2.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_inspector2.types._prelude.timestamp
-
-        out["lastUpdatedAt"] = capo_inspector2.types._prelude.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "tags" in value:
-        import capo_inspector2.types.tag_map
-
-        out["tags"] = capo_inspector2.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetCodeSecurityScanConfigurationResponse:
     out: GetCodeSecurityScanConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("scanConfigurationArn") is not None:

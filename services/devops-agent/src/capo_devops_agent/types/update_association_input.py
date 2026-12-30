@@ -56,45 +56,6 @@ def serialize_json(value: UpdateAssociationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAssociationInput:
-    out: UpdateAssociationInput = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("associationId") is not None:
-        out["association_id"] = data["associationId"]
-    else:
-        out["association_id"] = ""
-    if data.get("configuration") is not None:
-        import capo_devops_agent.types.service_configuration
-
-        out["configuration"] = (
-            capo_devops_agent.types.service_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    else:
-        out["configuration"] = {"$unknown": {"name": ""}}
-    if data.get("capabilities") is not None:
-        import capo_devops_agent.types.association_capabilities
-
-        out["capabilities"] = (
-            capo_devops_agent.types.association_capabilities.deserialize_json(
-                data["capabilities"]
-            )
-        )
-    if data.get("notificationPolicy") is not None:
-        import capo_devops_agent.types.notification_policy
-
-        out["notification_policy"] = (
-            capo_devops_agent.types.notification_policy.deserialize_json(
-                data["notificationPolicy"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateAssociationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:

@@ -24,23 +24,6 @@ class ApiAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiAssociation) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "api_id" in value:
-        out["apiId"] = value["api_id"]
-    if "association_status" in value:
-        import capo_appsync.types.association_status
-
-        out["associationStatus"] = capo_appsync.types.association_status.serialize_json(
-            value["association_status"]
-        )
-    if "deployment_detail" in value:
-        out["deploymentDetail"] = value["deployment_detail"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApiAssociation:
     out: ApiAssociation = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:

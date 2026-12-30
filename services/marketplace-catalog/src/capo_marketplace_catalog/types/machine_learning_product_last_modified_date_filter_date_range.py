@@ -29,14 +29,3 @@ def serialize_json(
     if "before_value" in value:
         out["BeforeValue"] = value["before_value"]
     return out
-
-
-def deserialize_json(
-    data: dict,
-) -> MachineLearningProductLastModifiedDateFilterDateRange:
-    out: MachineLearningProductLastModifiedDateFilterDateRange = {}  # type: ignore[typeddict-item]
-    if data.get("AfterValue") is not None:
-        out["after_value"] = data["AfterValue"]
-    if data.get("BeforeValue") is not None:
-        out["before_value"] = data["BeforeValue"]
-    return out

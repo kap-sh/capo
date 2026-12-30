@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteCertificateRequest) -> dict:
     out: dict = {}
     out["CertificateId"] = value["certificate_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteCertificateRequest:
-    out: DeleteCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateId") is not None:
-        out["certificate_id"] = data["CertificateId"]
-    else:
-        out["certificate_id"] = ""
-    return out

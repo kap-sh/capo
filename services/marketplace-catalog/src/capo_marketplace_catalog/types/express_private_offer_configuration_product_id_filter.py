@@ -27,16 +27,3 @@ def serialize_json(value: ExpressPrivateOfferConfigurationProductIdFilter) -> di
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ExpressPrivateOfferConfigurationProductIdFilter:
-    out: ExpressPrivateOfferConfigurationProductIdFilter = {}  # type: ignore[typeddict-item]
-    if data.get("ValueList") is not None:
-        import capo_marketplace_catalog.types.express_private_offer_configuration_product_id_filter_value_list
-
-        out["value_list"] = (
-            capo_marketplace_catalog.types.express_private_offer_configuration_product_id_filter_value_list.deserialize_json(
-                data["ValueList"]
-            )
-        )
-    return out

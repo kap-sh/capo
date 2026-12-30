@@ -37,42 +37,6 @@ class GetIntelligenceConfigurationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetIntelligenceConfigurationOutput) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    if "intelligence_enabled" in value:
-        out["intelligenceEnabled"] = value["intelligence_enabled"]
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    if "notification_targets" in value:
-        import capo_cloudwatchomni.types.intelligence_notification_target_list
-
-        out["notificationTargets"] = (
-            capo_cloudwatchomni.types.intelligence_notification_target_list.serialize_cbor(
-                value["notification_targets"]
-            )
-        )
-    if "auto_investigations" in value:
-        import capo_cloudwatchomni.types.auto_investigation_entry_list
-
-        out["autoInvestigations"] = (
-            capo_cloudwatchomni.types.auto_investigation_entry_list.serialize_cbor(
-                value["auto_investigations"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetIntelligenceConfigurationOutput:
     out: GetIntelligenceConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

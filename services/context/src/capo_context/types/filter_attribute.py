@@ -23,18 +23,3 @@ def serialize_cbor(value: FilterAttribute) -> dict:
 
     out["value"] = capo_context.types.filter_value.serialize_cbor(value["value"])
     return out
-
-
-def deserialize_cbor(data: dict) -> FilterAttribute:
-    out: FilterAttribute = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("value") is not None:
-        import capo_context.types.filter_value
-
-        out["value"] = capo_context.types.filter_value.deserialize_cbor(data["value"])
-    else:
-        out["value"] = {"$unknown": {"name": ""}}
-    return out

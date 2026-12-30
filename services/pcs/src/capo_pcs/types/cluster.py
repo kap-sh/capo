@@ -46,58 +46,6 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Cluster) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_pcs.types.cluster_status
-
-    out["status"] = capo_pcs.types.cluster_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    import capo_pcs._protocol.serialize
-
-    out["createdAt"] = capo_pcs._protocol.serialize.fmt_date_time(value["created_at"])
-    import capo_pcs._protocol.serialize
-
-    out["modifiedAt"] = capo_pcs._protocol.serialize.fmt_date_time(value["modified_at"])
-    import capo_pcs.types.scheduler
-
-    out["scheduler"] = capo_pcs.types.scheduler.serialize_aws_json_1_0(
-        value["scheduler"]
-    )
-    import capo_pcs.types.size
-
-    out["size"] = capo_pcs.types.size.serialize_aws_json_1_0(value["size"])
-    if "slurm_configuration" in value:
-        import capo_pcs.types.cluster_slurm_configuration
-
-        out["slurmConfiguration"] = (
-            capo_pcs.types.cluster_slurm_configuration.serialize_aws_json_1_0(
-                value["slurm_configuration"]
-            )
-        )
-    import capo_pcs.types.networking
-
-    out["networking"] = capo_pcs.types.networking.serialize_aws_json_1_0(
-        value["networking"]
-    )
-    if "endpoints" in value:
-        import capo_pcs.types.endpoints
-
-        out["endpoints"] = capo_pcs.types.endpoints.serialize_aws_json_1_0(
-            value["endpoints"]
-        )
-    if "error_info" in value:
-        import capo_pcs.types.error_info_list
-
-        out["errorInfo"] = capo_pcs.types.error_info_list.serialize_aws_json_1_0(
-            value["error_info"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

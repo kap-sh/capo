@@ -36,16 +36,3 @@ def serialize_aws_json_1_1(value: ListRulesRequest) -> dict:
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListRulesRequest:
-    out: ListRulesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NamePrefix") is not None:
-        out["name_prefix"] = data["NamePrefix"]
-    if data.get("EventBusName") is not None:
-        out["event_bus_name"] = data["EventBusName"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

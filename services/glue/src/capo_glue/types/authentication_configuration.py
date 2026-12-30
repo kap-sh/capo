@@ -32,39 +32,6 @@ class AuthenticationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthenticationConfiguration) -> dict:
-    out: dict = {}
-    if "authentication_type" in value:
-        import capo_glue.types.authentication_type
-
-        out["AuthenticationType"] = (
-            capo_glue.types.authentication_type.serialize_aws_json_1_1(
-                value["authentication_type"]
-            )
-        )
-    if "secret_arn" in value:
-        out["SecretArn"] = value["secret_arn"]
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    if "credential_broker_properties" in value:
-        import capo_glue.types.credential_broker_properties
-
-        out["CredentialBrokerProperties"] = (
-            capo_glue.types.credential_broker_properties.serialize_aws_json_1_1(
-                value["credential_broker_properties"]
-            )
-        )
-    if "o_auth2_properties" in value:
-        import capo_glue.types.o_auth2_properties
-
-        out["OAuth2Properties"] = (
-            capo_glue.types.o_auth2_properties.serialize_aws_json_1_1(
-                value["o_auth2_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AuthenticationConfiguration:
     out: AuthenticationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationType") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_medical_imaging.errors import DeserializationError, SerializationError
+from capo_medical_imaging.errors import SerializationError
 from capo_medical_imaging.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -119,52 +119,6 @@ def serialize_json(value: SearchByAttributeValue) -> dict:
         return {"isPrimary": value["isPrimary"]}
     else:
         raise SerializationError("SearchByAttributeValue: no variant present")
-
-
-def deserialize_json(data: dict) -> SearchByAttributeValue:
-    if data.get("DICOMPatientId") is not None:
-        return {"DICOMPatientId": data["DICOMPatientId"]}
-    elif data.get("DICOMAccessionNumber") is not None:
-        return {"DICOMAccessionNumber": data["DICOMAccessionNumber"]}
-    elif data.get("DICOMStudyId") is not None:
-        return {"DICOMStudyId": data["DICOMStudyId"]}
-    elif data.get("DICOMStudyInstanceUID") is not None:
-        return {"DICOMStudyInstanceUID": data["DICOMStudyInstanceUID"]}
-    elif data.get("DICOMSeriesInstanceUID") is not None:
-        return {"DICOMSeriesInstanceUID": data["DICOMSeriesInstanceUID"]}
-    elif data.get("createdAt") is not None:
-        import capo_medical_imaging.types.date
-
-        return {
-            "createdAt": capo_medical_imaging.types.date.deserialize_json(
-                data["createdAt"]
-            )
-        }
-    elif data.get("updatedAt") is not None:
-        import capo_medical_imaging.types.date
-
-        return {
-            "updatedAt": capo_medical_imaging.types.date.deserialize_json(
-                data["updatedAt"]
-            )
-        }
-    elif data.get("DICOMStudyDateAndTime") is not None:
-        import capo_medical_imaging.types.dicom_study_date_and_time
-
-        return {
-            "DICOMStudyDateAndTime": capo_medical_imaging.types.dicom_study_date_and_time.deserialize_json(
-                data["DICOMStudyDateAndTime"]
-            )
-        }
-    elif data.get("isPrimary") is not None:
-        return {"isPrimary": data["isPrimary"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("SearchByAttributeValue: no recognized variant key")
 
 
 def redact_sensitive(value: SearchByAttributeValue) -> dict[str, Any]:

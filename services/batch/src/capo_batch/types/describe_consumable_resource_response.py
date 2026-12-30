@@ -30,29 +30,6 @@ class DescribeConsumableResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeConsumableResourceResponse) -> dict:
-    out: dict = {}
-    if "consumable_resource_name" in value:
-        out["consumableResourceName"] = value["consumable_resource_name"]
-    if "consumable_resource_arn" in value:
-        out["consumableResourceArn"] = value["consumable_resource_arn"]
-    if "total_quantity" in value:
-        out["totalQuantity"] = value["total_quantity"]
-    if "in_use_quantity" in value:
-        out["inUseQuantity"] = value["in_use_quantity"]
-    if "available_quantity" in value:
-        out["availableQuantity"] = value["available_quantity"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "created_at" in value:
-        out["createdAt"] = value["created_at"]
-    if "tags" in value:
-        import capo_batch.types.tagris_tags_map
-
-        out["tags"] = capo_batch.types.tagris_tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeConsumableResourceResponse:
     out: DescribeConsumableResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("consumableResourceName") is not None:

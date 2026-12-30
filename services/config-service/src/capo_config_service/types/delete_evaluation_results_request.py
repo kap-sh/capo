@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: DeleteEvaluationResultsRequest) -> dict:
     out: dict = {}
     out["ConfigRuleName"] = value["config_rule_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteEvaluationResultsRequest:
-    out: DeleteEvaluationResultsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigRuleName") is not None:
-        out["config_rule_name"] = data["ConfigRuleName"]
-    else:
-        out["config_rule_name"] = ""
-    return out

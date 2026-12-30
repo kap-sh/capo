@@ -67,59 +67,6 @@ class LogGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogGroup) -> dict:
-    out: dict = {}
-    if "log_group_name" in value:
-        out["logGroupName"] = value["log_group_name"]
-    if "creation_time" in value:
-        out["creationTime"] = value["creation_time"]
-    if "retention_in_days" in value:
-        out["retentionInDays"] = value["retention_in_days"]
-    if "metric_filter_count" in value:
-        out["metricFilterCount"] = value["metric_filter_count"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "stored_bytes" in value:
-        out["storedBytes"] = value["stored_bytes"]
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    if "data_protection_status" in value:
-        import capo_cloudwatch_logs.types.data_protection_status
-
-        out["dataProtectionStatus"] = (
-            capo_cloudwatch_logs.types.data_protection_status.serialize_aws_json_1_1(
-                value["data_protection_status"]
-            )
-        )
-    if "inherited_properties" in value:
-        import capo_cloudwatch_logs.types.inherited_properties
-
-        out["inheritedProperties"] = (
-            capo_cloudwatch_logs.types.inherited_properties.serialize_aws_json_1_1(
-                value["inherited_properties"]
-            )
-        )
-    if "log_group_class" in value:
-        import capo_cloudwatch_logs.types.log_group_class
-
-        out["logGroupClass"] = (
-            capo_cloudwatch_logs.types.log_group_class.serialize_aws_json_1_1(
-                value["log_group_class"]
-            )
-        )
-    if "log_group_arn" in value:
-        out["logGroupArn"] = value["log_group_arn"]
-    if "deletion_protection_enabled" in value:
-        out["deletionProtectionEnabled"] = value["deletion_protection_enabled"]
-    if "bearer_token_authentication_enabled" in value:
-        out["bearerTokenAuthenticationEnabled"] = value[
-            "bearer_token_authentication_enabled"
-        ]
-    if "retention_policy_name" in value:
-        out["retentionPolicyName"] = value["retention_policy_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LogGroup:
     out: LogGroup = {}  # type: ignore[typeddict-item]
     if data.get("logGroupName") is not None:

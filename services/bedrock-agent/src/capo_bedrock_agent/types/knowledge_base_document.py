@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agent.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent.types.document_content
     import capo_bedrock_agent.types.document_metadata
@@ -32,25 +30,6 @@ def serialize_json(value: KnowledgeBaseDocument) -> dict:
     out["content"] = capo_bedrock_agent.types.document_content.serialize_json(
         value["content"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> KnowledgeBaseDocument:
-    out: KnowledgeBaseDocument = {}  # type: ignore[typeddict-item]
-    if data.get("metadata") is not None:
-        import capo_bedrock_agent.types.document_metadata
-
-        out["metadata"] = capo_bedrock_agent.types.document_metadata.deserialize_json(
-            data["metadata"]
-        )
-    if data.get("content") is not None:
-        import capo_bedrock_agent.types.document_content
-
-        out["content"] = capo_bedrock_agent.types.document_content.deserialize_json(
-            data["content"]
-        )
-    else:
-        raise DeserializationError("KnowledgeBaseDocument.content required")
     return out
 
 

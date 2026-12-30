@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.dns_cname_prefix
 
@@ -21,13 +19,3 @@ def serialize_query(
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}CNAMEPrefix", str(value["cname_prefix"])))
-
-
-def deserialize_query(el: Element) -> CheckDNSAvailabilityMessage:
-    out: CheckDNSAvailabilityMessage = {}  # type: ignore[typeddict-item]
-    child_cname_prefix = el.find("CNAMEPrefix")
-    if child_cname_prefix is not None:
-        out["cname_prefix"] = str(child_cname_prefix.text or "")
-    else:
-        out["cname_prefix"] = ""
-    return out

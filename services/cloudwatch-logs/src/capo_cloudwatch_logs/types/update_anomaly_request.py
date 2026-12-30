@@ -61,34 +61,3 @@ def serialize_aws_json_1_1(value: UpdateAnomalyRequest) -> dict:
     if "baseline" in value:
         out["baseline"] = value["baseline"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateAnomalyRequest:
-    out: UpdateAnomalyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("anomalyId") is not None:
-        out["anomaly_id"] = data["anomalyId"]
-    if data.get("patternId") is not None:
-        out["pattern_id"] = data["patternId"]
-    if data.get("anomalyDetectorArn") is not None:
-        out["anomaly_detector_arn"] = data["anomalyDetectorArn"]
-    else:
-        out["anomaly_detector_arn"] = ""
-    if data.get("suppressionType") is not None:
-        import capo_cloudwatch_logs.types.suppression_type
-
-        out["suppression_type"] = (
-            capo_cloudwatch_logs.types.suppression_type.deserialize_aws_json_1_1(
-                data["suppressionType"]
-            )
-        )
-    if data.get("suppressionPeriod") is not None:
-        import capo_cloudwatch_logs.types.suppression_period
-
-        out["suppression_period"] = (
-            capo_cloudwatch_logs.types.suppression_period.deserialize_aws_json_1_1(
-                data["suppressionPeriod"]
-            )
-        )
-    if data.get("baseline") is not None:
-        out["baseline"] = data["baseline"]
-    return out

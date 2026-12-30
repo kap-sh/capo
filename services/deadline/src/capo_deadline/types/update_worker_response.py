@@ -19,23 +19,6 @@ class UpdateWorkerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkerResponse) -> dict:
-    out: dict = {}
-    if "log" in value:
-        import capo_deadline.types.log_configuration
-
-        out["log"] = capo_deadline.types.log_configuration.serialize_json(value["log"])
-    if "host_configuration" in value:
-        import capo_deadline.types.host_configuration
-
-        out["hostConfiguration"] = (
-            capo_deadline.types.host_configuration.serialize_json(
-                value["host_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateWorkerResponse:
     out: UpdateWorkerResponse = {}  # type: ignore[typeddict-item]
     if data.get("log") is not None:

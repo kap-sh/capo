@@ -24,20 +24,6 @@ class WrappedWorkingKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WrappedWorkingKey) -> dict:
-    out: dict = {}
-    out["WrappedKeyMaterial"] = value["wrapped_key_material"]
-    out["KeyCheckValue"] = value["key_check_value"]
-    import capo_payment_cryptography_data.types.wrapped_key_material_format
-
-    out["WrappedKeyMaterialFormat"] = (
-        capo_payment_cryptography_data.types.wrapped_key_material_format.serialize_json(
-            value["wrapped_key_material_format"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> WrappedWorkingKey:
     out: WrappedWorkingKey = {}  # type: ignore[typeddict-item]
     if data.get("WrappedKeyMaterial") is not None:

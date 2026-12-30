@@ -18,20 +18,6 @@ class CreateAgentSpaceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAgentSpaceOutput) -> dict:
-    out: dict = {}
-    import capo_devops_agent.types.agent_space
-
-    out["agentSpace"] = capo_devops_agent.types.agent_space.serialize_json(
-        value["agent_space"]
-    )
-    if "tags" in value:
-        import capo_devops_agent.types.tags
-
-        out["tags"] = capo_devops_agent.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAgentSpaceOutput:
     out: CreateAgentSpaceOutput = {}  # type: ignore[typeddict-item]
     if data.get("agentSpace") is not None:

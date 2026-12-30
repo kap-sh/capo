@@ -14,17 +14,6 @@ class GlossaryTermItemAdditionalAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlossaryTermItemAdditionalAttributes) -> dict:
-    out: dict = {}
-    if "match_rationale" in value:
-        import capo_datazone.types.match_rationale
-
-        out["matchRationale"] = capo_datazone.types.match_rationale.serialize_json(
-            value["match_rationale"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GlossaryTermItemAdditionalAttributes:
     out: GlossaryTermItemAdditionalAttributes = {}  # type: ignore[typeddict-item]
     if data.get("matchRationale") is not None:

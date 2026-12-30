@@ -11,19 +11,6 @@ CertificateAssociationStatusReasonList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CertificateAssociationStatusReasonList) -> list:
-    import capo_elb_proxy.types.certificate_association_status_reason
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_elb_proxy.types.certificate_association_status_reason.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> CertificateAssociationStatusReasonList:
     import capo_elb_proxy.types.certificate_association_status_reason
 

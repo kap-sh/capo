@@ -17,18 +17,6 @@ class ListDelegationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDelegationsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_coda.types.delegation_summary_list
-
-    out["Delegations"] = capo_coda.types.delegation_summary_list.serialize_aws_json_1_0(
-        value["delegations"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListDelegationsOutput:
     out: ListDelegationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

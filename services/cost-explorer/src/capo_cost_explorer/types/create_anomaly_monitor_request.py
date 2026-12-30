@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cost_explorer.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cost_explorer.types.anomaly_monitor
     import capo_cost_explorer.types.resource_tag_list
@@ -36,31 +34,6 @@ def serialize_aws_json_1_1(value: CreateAnomalyMonitorRequest) -> dict:
         out["ResourceTags"] = (
             capo_cost_explorer.types.resource_tag_list.serialize_aws_json_1_1(
                 value["resource_tags"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateAnomalyMonitorRequest:
-    out: CreateAnomalyMonitorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AnomalyMonitor") is not None:
-        import capo_cost_explorer.types.anomaly_monitor
-
-        out["anomaly_monitor"] = (
-            capo_cost_explorer.types.anomaly_monitor.deserialize_aws_json_1_1(
-                data["AnomalyMonitor"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateAnomalyMonitorRequest.anomaly_monitor required"
-        )
-    if data.get("ResourceTags") is not None:
-        import capo_cost_explorer.types.resource_tag_list
-
-        out["resource_tags"] = (
-            capo_cost_explorer.types.resource_tag_list.deserialize_aws_json_1_1(
-                data["ResourceTags"]
             )
         )
     return out

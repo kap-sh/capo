@@ -29,18 +29,3 @@ def serialize_json(value: CreateScheduleGroupInput) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateScheduleGroupInput:
-    out: CreateScheduleGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Tags") is not None:
-        import capo_scheduler.types.tag_list
-
-        out["tags"] = capo_scheduler.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

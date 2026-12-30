@@ -49,59 +49,6 @@ class AssessmentMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentMetadata) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "compliance_type" in value:
-        out["complianceType"] = value["compliance_type"]
-    if "status" in value:
-        import capo_auditmanager.types.assessment_status
-
-        out["status"] = capo_auditmanager.types.assessment_status.serialize_json(
-            value["status"]
-        )
-    if "assessment_reports_destination" in value:
-        import capo_auditmanager.types.assessment_reports_destination
-
-        out["assessmentReportsDestination"] = (
-            capo_auditmanager.types.assessment_reports_destination.serialize_json(
-                value["assessment_reports_destination"]
-            )
-        )
-    if "scope" in value:
-        import capo_auditmanager.types.scope
-
-        out["scope"] = capo_auditmanager.types.scope.serialize_json(value["scope"])
-    if "roles" in value:
-        import capo_auditmanager.types.roles
-
-        out["roles"] = capo_auditmanager.types.roles.serialize_json(value["roles"])
-    if "delegations" in value:
-        import capo_auditmanager.types.delegations
-
-        out["delegations"] = capo_auditmanager.types.delegations.serialize_json(
-            value["delegations"]
-        )
-    if "creation_time" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["creationTime"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "last_updated" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["lastUpdated"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["last_updated"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentMetadata:
     out: AssessmentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

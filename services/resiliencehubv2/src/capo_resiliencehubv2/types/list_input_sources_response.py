@@ -18,20 +18,6 @@ class ListInputSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInputSourcesResponse) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.input_source_summary_list
-
-    out["inputSourceSummaries"] = (
-        capo_resiliencehubv2.types.input_source_summary_list.serialize_json(
-            value["input_source_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListInputSourcesResponse:
     out: ListInputSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("inputSourceSummaries") is not None:

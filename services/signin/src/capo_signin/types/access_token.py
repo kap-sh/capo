@@ -13,14 +13,6 @@ class AccessToken(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessToken) -> dict:
-    out: dict = {}
-    out["accessKeyId"] = value["access_key_id"]
-    out["secretAccessKey"] = value["secret_access_key"]
-    out["sessionToken"] = value["session_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccessToken:
     out: AccessToken = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:

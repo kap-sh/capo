@@ -11,15 +11,6 @@ SubCheckResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubCheckResultList) -> list:
-    import capo_ssm_sap.types.sub_check_result
-
-    out: list = []
-    for item in value:
-        out.append(capo_ssm_sap.types.sub_check_result.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SubCheckResultList:
     import capo_ssm_sap.types.sub_check_result
 

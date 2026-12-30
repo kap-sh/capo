@@ -16,15 +16,6 @@ class ExtractedCharactersListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtractedCharactersListItem) -> dict:
-    out: dict = {}
-    if "page" in value:
-        out["Page"] = value["page"]
-    if "count" in value:
-        out["Count"] = value["count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExtractedCharactersListItem:
     out: ExtractedCharactersListItem = {}  # type: ignore[typeddict-item]
     if data.get("Page") is not None:
@@ -35,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> ExtractedCharactersListItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExtractedCharactersListItem) -> dict:
-    out: dict = {}
-    if "page" in value:
-        out["Page"] = value["page"]
-    if "count" in value:
-        out["Count"] = value["count"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExtractedCharactersListItem:
     out: ExtractedCharactersListItem = {}  # type: ignore[typeddict-item]
     if data.get("Page") is not None:

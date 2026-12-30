@@ -27,35 +27,6 @@ class ScanConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanConfiguration) -> dict:
-    out: dict = {}
-    if "role" in value:
-        out["role"] = value["role"]
-    if "trigger_details" in value:
-        import capo_guardduty.types.trigger_details
-
-        out["triggerDetails"] = capo_guardduty.types.trigger_details.serialize_json(
-            value["trigger_details"]
-        )
-    if "incremental_scan_details" in value:
-        import capo_guardduty.types.incremental_scan_details
-
-        out["incrementalScanDetails"] = (
-            capo_guardduty.types.incremental_scan_details.serialize_json(
-                value["incremental_scan_details"]
-            )
-        )
-    if "recovery_point" in value:
-        import capo_guardduty.types.scan_configuration_recovery_point
-
-        out["recoveryPoint"] = (
-            capo_guardduty.types.scan_configuration_recovery_point.serialize_json(
-                value["recovery_point"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScanConfiguration:
     out: ScanConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("role") is not None:

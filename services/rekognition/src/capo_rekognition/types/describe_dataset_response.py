@@ -16,19 +16,6 @@ class DescribeDatasetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDatasetResponse) -> dict:
-    out: dict = {}
-    if "dataset_description" in value:
-        import capo_rekognition.types.dataset_description
-
-        out["DatasetDescription"] = (
-            capo_rekognition.types.dataset_description.serialize_aws_json_1_1(
-                value["dataset_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetResponse:
     out: DescribeDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetDescription") is not None:

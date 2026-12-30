@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: PutRecordBatchRequestEntryList) -> list:
     for item in value:
         out.append(capo_firehose.types.record.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> PutRecordBatchRequestEntryList:
-    import capo_firehose.types.record
-
-    out: PutRecordBatchRequestEntryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_firehose.types.record.deserialize_aws_json_1_1(item))
-    return out

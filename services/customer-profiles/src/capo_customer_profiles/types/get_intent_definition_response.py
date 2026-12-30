@@ -25,32 +25,6 @@ class GetIntentDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIntentDefinitionResponse) -> dict:
-    out: dict = {}
-    out["DomainName"] = value["domain_name"]
-    import capo_customer_profiles.types.intent_domain
-
-    out["IntentDomain"] = capo_customer_profiles.types.intent_domain.serialize_json(
-        value["intent_domain"]
-    )
-    import capo_customer_profiles.types.intent_config_list
-
-    out["Intents"] = capo_customer_profiles.types.intent_config_list.serialize_json(
-        value["intents"]
-    )
-    import capo_customer_profiles.types.timestamp
-
-    out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_customer_profiles.types.timestamp
-
-    out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["last_updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetIntentDefinitionResponse:
     out: GetIntentDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

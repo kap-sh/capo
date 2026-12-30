@@ -38,24 +38,3 @@ def serialize_json(value: LinkedChannelSettings) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> LinkedChannelSettings:
-    out: LinkedChannelSettings = {}  # type: ignore[typeddict-item]
-    if data.get("followerChannelSettings") is not None:
-        import capo_medialive.types.follower_channel_settings
-
-        out["follower_channel_settings"] = (
-            capo_medialive.types.follower_channel_settings.deserialize_json(
-                data["followerChannelSettings"]
-            )
-        )
-    if data.get("primaryChannelSettings") is not None:
-        import capo_medialive.types.primary_channel_settings
-
-        out["primary_channel_settings"] = (
-            capo_medialive.types.primary_channel_settings.deserialize_json(
-                data["primaryChannelSettings"]
-            )
-        )
-    return out

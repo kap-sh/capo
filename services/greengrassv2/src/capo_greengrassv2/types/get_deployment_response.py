@@ -67,68 +67,6 @@ class GetDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDeploymentResponse) -> dict:
-    out: dict = {}
-    if "target_arn" in value:
-        out["targetArn"] = value["target_arn"]
-    if "revision_id" in value:
-        out["revisionId"] = value["revision_id"]
-    if "deployment_id" in value:
-        out["deploymentId"] = value["deployment_id"]
-    if "deployment_name" in value:
-        out["deploymentName"] = value["deployment_name"]
-    if "deployment_status" in value:
-        import capo_greengrassv2.types.deployment_status
-
-        out["deploymentStatus"] = (
-            capo_greengrassv2.types.deployment_status.serialize_json(
-                value["deployment_status"]
-            )
-        )
-    if "iot_job_id" in value:
-        out["iotJobId"] = value["iot_job_id"]
-    if "iot_job_arn" in value:
-        out["iotJobArn"] = value["iot_job_arn"]
-    if "components" in value:
-        import capo_greengrassv2.types.component_deployment_specifications
-
-        out["components"] = (
-            capo_greengrassv2.types.component_deployment_specifications.serialize_json(
-                value["components"]
-            )
-        )
-    if "deployment_policies" in value:
-        import capo_greengrassv2.types.deployment_policies
-
-        out["deploymentPolicies"] = (
-            capo_greengrassv2.types.deployment_policies.serialize_json(
-                value["deployment_policies"]
-            )
-        )
-    if "iot_job_configuration" in value:
-        import capo_greengrassv2.types.deployment_io_t_job_configuration
-
-        out["iotJobConfiguration"] = (
-            capo_greengrassv2.types.deployment_io_t_job_configuration.serialize_json(
-                value["iot_job_configuration"]
-            )
-        )
-    if "creation_timestamp" in value:
-        import capo_greengrassv2.types.timestamp
-
-        out["creationTimestamp"] = capo_greengrassv2.types.timestamp.serialize_json(
-            value["creation_timestamp"]
-        )
-    out["isLatestForTarget"] = value.get("is_latest_for_target", False)
-    if "parent_target_arn" in value:
-        out["parentTargetArn"] = value["parent_target_arn"]
-    if "tags" in value:
-        import capo_greengrassv2.types.tag_map
-
-        out["tags"] = capo_greengrassv2.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetDeploymentResponse:
     out: GetDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("targetArn") is not None:

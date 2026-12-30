@@ -12,9 +12,5 @@ ScoreConfidence: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScoreConfidence) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ScoreConfidence:
     return cast(ScoreConfidence, data)

@@ -11,13 +11,6 @@ class CodeLine(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeLine) -> dict:
-    out: dict = {}
-    out["content"] = value["content"]
-    out["lineNumber"] = value["line_number"]
-    return out
-
-
 def deserialize_json(data: dict) -> CodeLine:
     out: CodeLine = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:

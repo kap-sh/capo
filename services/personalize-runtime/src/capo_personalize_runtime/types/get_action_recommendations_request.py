@@ -48,27 +48,6 @@ def serialize_json(value: GetActionRecommendationsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetActionRecommendationsRequest:
-    out: GetActionRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("campaignArn") is not None:
-        out["campaign_arn"] = data["campaignArn"]
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    if data.get("numResults") is not None:
-        out["num_results"] = data["numResults"]
-    if data.get("filterArn") is not None:
-        out["filter_arn"] = data["filterArn"]
-    if data.get("filterValues") is not None:
-        import capo_personalize_runtime.types.filter_values
-
-        out["filter_values"] = (
-            capo_personalize_runtime.types.filter_values.deserialize_json(
-                data["filterValues"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: GetActionRecommendationsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter_values" in value:

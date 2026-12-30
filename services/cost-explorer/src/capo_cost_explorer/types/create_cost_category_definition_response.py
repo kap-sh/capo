@@ -19,15 +19,6 @@ class CreateCostCategoryDefinitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCostCategoryDefinitionResponse) -> dict:
-    out: dict = {}
-    if "cost_category_arn" in value:
-        out["CostCategoryArn"] = value["cost_category_arn"]
-    if "effective_start" in value:
-        out["EffectiveStart"] = value["effective_start"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateCostCategoryDefinitionResponse:
     out: CreateCostCategoryDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CostCategoryArn") is not None:

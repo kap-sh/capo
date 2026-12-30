@@ -23,15 +23,6 @@ class UpdateComponentTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateComponentTypeResponse) -> dict:
-    out: dict = {}
-    out["workspaceId"] = value["workspace_id"]
-    out["arn"] = value["arn"]
-    out["componentTypeId"] = value["component_type_id"]
-    out["state"] = value["state"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateComponentTypeResponse:
     out: UpdateComponentTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspaceId") is not None:

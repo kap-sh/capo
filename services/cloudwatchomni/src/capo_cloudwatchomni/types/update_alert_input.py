@@ -59,36 +59,3 @@ def serialize_cbor(value: UpdateAlertInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> UpdateAlertInput:
-    out: UpdateAlertInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("alertId") is not None:
-        out["alert_id"] = data["alertId"]
-    else:
-        out["alert_id"] = ""
-    if data.get("profileId") is not None:
-        out["profile_id"] = data["profileId"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("rule") is not None:
-        import capo_cloudwatchomni.types.rule
-
-        out["rule"] = capo_cloudwatchomni.types.rule.deserialize_cbor(data["rule"])
-    if data.get("notificationsEnabled") is not None:
-        out["notifications_enabled"] = data["notificationsEnabled"]
-    if data.get("notificationRules") is not None:
-        import capo_cloudwatchomni.types.notification_rule_list
-
-        out["notification_rules"] = (
-            capo_cloudwatchomni.types.notification_rule_list.deserialize_cbor(
-                data["notificationRules"]
-            )
-        )
-    return out

@@ -19,21 +19,6 @@ class ListDedicatedIpPoolsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDedicatedIpPoolsResponse) -> dict:
-    out: dict = {}
-    if "dedicated_ip_pools" in value:
-        import capo_pinpoint_email.types.list_of_dedicated_ip_pools
-
-        out["DedicatedIpPools"] = (
-            capo_pinpoint_email.types.list_of_dedicated_ip_pools.serialize_json(
-                value["dedicated_ip_pools"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDedicatedIpPoolsResponse:
     out: ListDedicatedIpPoolsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DedicatedIpPools") is not None:

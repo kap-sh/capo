@@ -18,14 +18,6 @@ class BatchPutPolicyAssignmentError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutPolicyAssignmentError) -> dict:
-    out: dict = {}
-    out["PrincipalArn"] = value["principal_arn"]
-    out["ErrorCode"] = value["error_code"]
-    out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchPutPolicyAssignmentError:
     out: BatchPutPolicyAssignmentError = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalArn") is not None:

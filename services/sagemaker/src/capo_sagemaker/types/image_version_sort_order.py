@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sagemaker#ImageVersionSortOrder``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ImageVersionSortOrder: TypeAlias = Literal[
     "ASCENDING",
@@ -11,7 +11,3 @@ ImageVersionSortOrder: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ImageVersionSortOrder) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ImageVersionSortOrder:
-    return cast(ImageVersionSortOrder, data)

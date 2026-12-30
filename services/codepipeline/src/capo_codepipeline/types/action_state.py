@@ -29,33 +29,6 @@ class ActionState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionState) -> dict:
-    out: dict = {}
-    if "action_name" in value:
-        out["actionName"] = value["action_name"]
-    if "current_revision" in value:
-        import capo_codepipeline.types.action_revision
-
-        out["currentRevision"] = (
-            capo_codepipeline.types.action_revision.serialize_aws_json_1_1(
-                value["current_revision"]
-            )
-        )
-    if "latest_execution" in value:
-        import capo_codepipeline.types.action_execution
-
-        out["latestExecution"] = (
-            capo_codepipeline.types.action_execution.serialize_aws_json_1_1(
-                value["latest_execution"]
-            )
-        )
-    if "entity_url" in value:
-        out["entityUrl"] = value["entity_url"]
-    if "revision_url" in value:
-        out["revisionUrl"] = value["revision_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ActionState:
     out: ActionState = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:
@@ -84,31 +57,6 @@ def deserialize_aws_json_1_1(data: dict) -> ActionState:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionState) -> dict:
-    out: dict = {}
-    if "action_name" in value:
-        out["actionName"] = value["action_name"]
-    if "current_revision" in value:
-        import capo_codepipeline.types.action_revision
-
-        out["currentRevision"] = capo_codepipeline.types.action_revision.serialize_cbor(
-            value["current_revision"]
-        )
-    if "latest_execution" in value:
-        import capo_codepipeline.types.action_execution
-
-        out["latestExecution"] = (
-            capo_codepipeline.types.action_execution.serialize_cbor(
-                value["latest_execution"]
-            )
-        )
-    if "entity_url" in value:
-        out["entityUrl"] = value["entity_url"]
-    if "revision_url" in value:
-        out["revisionUrl"] = value["revision_url"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ActionState:
     out: ActionState = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:

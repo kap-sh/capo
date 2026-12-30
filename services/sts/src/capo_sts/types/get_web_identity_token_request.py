@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sts._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sts.types.jwt_algorithm_type
     import capo_sts.types.tag_list_type
@@ -74,53 +72,3 @@ def serialize_query(
         capo_sts.types.web_identity_token_type_type.serialize_query(
             value["token_type"], pairs, f"{key_prefix}TokenType"
         )
-
-
-def deserialize_query(el: Element) -> GetWebIdentityTokenRequest:
-    out: GetWebIdentityTokenRequest = {}  # type: ignore[typeddict-item]
-    child_audience = el.find("Audience")
-    if child_audience is not None:
-        import capo_sts.types.web_identity_token_audience_list_type
-
-        out["audience"] = (
-            capo_sts.types.web_identity_token_audience_list_type.deserialize_query(
-                child_audience
-            )
-        )
-    else:
-        out["audience"] = []
-    child_duration_seconds = el.find("DurationSeconds")
-    if child_duration_seconds is not None:
-        out["duration_seconds"] = int(child_duration_seconds.text or "")
-    child_signing_algorithm = el.find("SigningAlgorithm")
-    if child_signing_algorithm is not None:
-        out["signing_algorithm"] = str(child_signing_algorithm.text or "")
-    else:
-        out["signing_algorithm"] = ""
-    child_scope = el.find("Scope")
-    if child_scope is not None:
-        out["scope"] = str(child_scope.text or "")
-    child_subject_mode = el.find("SubjectMode")
-    if child_subject_mode is not None:
-        import capo_sts.types.web_identity_token_subject_mode_type
-
-        out["subject_mode"] = (
-            capo_sts.types.web_identity_token_subject_mode_type.deserialize_query(
-                child_subject_mode
-            )
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_sts.types.tag_list_type
-
-        out["tags"] = capo_sts.types.tag_list_type.deserialize_query(child_tags)
-    child_token_type = el.find("TokenType")
-    if child_token_type is not None:
-        import capo_sts.types.web_identity_token_type_type
-
-        out["token_type"] = (
-            capo_sts.types.web_identity_token_type_type.deserialize_query(
-                child_token_type
-            )
-        )
-    return out

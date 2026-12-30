@@ -36,45 +36,6 @@ class ScannedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScannedResource) -> dict:
-    out: dict = {}
-    if "scanned_resource_arn" in value:
-        out["scannedResourceArn"] = value["scanned_resource_arn"]
-    if "scanned_resource_type" in value:
-        import capo_guardduty.types.malware_protection_resource_type
-
-        out["scannedResourceType"] = (
-            capo_guardduty.types.malware_protection_resource_type.serialize_json(
-                value["scanned_resource_type"]
-            )
-        )
-    if "scanned_resource_status" in value:
-        import capo_guardduty.types.malware_protection_scan_status
-
-        out["scannedResourceStatus"] = (
-            capo_guardduty.types.malware_protection_scan_status.serialize_json(
-                value["scanned_resource_status"]
-            )
-        )
-    if "scan_status_reason" in value:
-        import capo_guardduty.types.scan_status_reason
-
-        out["scanStatusReason"] = (
-            capo_guardduty.types.scan_status_reason.serialize_json(
-                value["scan_status_reason"]
-            )
-        )
-    if "resource_details" in value:
-        import capo_guardduty.types.scanned_resource_details
-
-        out["resourceDetails"] = (
-            capo_guardduty.types.scanned_resource_details.serialize_json(
-                value["resource_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScannedResource:
     out: ScannedResource = {}  # type: ignore[typeddict-item]
     if data.get("scannedResourceArn") is not None:

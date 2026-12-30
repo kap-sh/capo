@@ -21,21 +21,6 @@ class ListClustersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListClustersResponse) -> dict:
-    out: dict = {}
-    if "clusters" in value:
-        import capo_route53_recovery_control_config.types.__list_of_cluster
-
-        out["Clusters"] = (
-            capo_route53_recovery_control_config.types.__list_of_cluster.serialize_json(
-                value["clusters"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListClustersResponse:
     out: ListClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Clusters") is not None:

@@ -36,20 +36,3 @@ def serialize_aws_json_1_1(value: DatapointInclusionAnnotation) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DatapointInclusionAnnotation:
-    out: DatapointInclusionAnnotation = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    if data.get("StatisticId") is not None:
-        out["statistic_id"] = data["StatisticId"]
-    if data.get("InclusionAnnotation") is not None:
-        import capo_glue.types.inclusion_annotation_value
-
-        out["inclusion_annotation"] = (
-            capo_glue.types.inclusion_annotation_value.deserialize_aws_json_1_1(
-                data["InclusionAnnotation"]
-            )
-        )
-    return out

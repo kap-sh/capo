@@ -22,22 +22,6 @@ class DescribeCustomPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeCustomPermissionsResponse) -> dict:
-    out: dict = {}
-    out["Status"] = value.get("status", 0)
-    if "custom_permissions" in value:
-        import capo_quicksight.types.custom_permissions
-
-        out["CustomPermissions"] = (
-            capo_quicksight.types.custom_permissions.serialize_json(
-                value["custom_permissions"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeCustomPermissionsResponse:
     out: DescribeCustomPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

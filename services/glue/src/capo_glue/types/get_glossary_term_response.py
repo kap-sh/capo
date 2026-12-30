@@ -36,33 +36,6 @@ class GetGlossaryTermResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetGlossaryTermResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "glossary_id" in value:
-        out["GlossaryId"] = value["glossary_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "short_description" in value:
-        out["ShortDescription"] = value["short_description"]
-    if "long_description" in value:
-        out["LongDescription"] = value["long_description"]
-    if "created_at" in value:
-        import capo_glue.types.created_at
-
-        out["CreatedAt"] = capo_glue.types.created_at.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_glue.types.updated_at
-
-        out["UpdatedAt"] = capo_glue.types.updated_at.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetGlossaryTermResponse:
     out: GetGlossaryTermResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

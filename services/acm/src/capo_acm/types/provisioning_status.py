@@ -13,9 +13,5 @@ ProvisioningStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisioningStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> ProvisioningStatus:
     return cast(ProvisioningStatus, data)

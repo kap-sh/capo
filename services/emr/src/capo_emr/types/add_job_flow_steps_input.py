@@ -33,18 +33,3 @@ def serialize_aws_json_1_1(value: AddJobFlowStepsInput) -> dict:
     if "execution_role_arn" in value:
         out["ExecutionRoleArn"] = value["execution_role_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AddJobFlowStepsInput:
-    out: AddJobFlowStepsInput = {}  # type: ignore[typeddict-item]
-    if data.get("JobFlowId") is not None:
-        out["job_flow_id"] = data["JobFlowId"]
-    if data.get("Steps") is not None:
-        import capo_emr.types.step_config_list
-
-        out["steps"] = capo_emr.types.step_config_list.deserialize_aws_json_1_1(
-            data["Steps"]
-        )
-    if data.get("ExecutionRoleArn") is not None:
-        out["execution_role_arn"] = data["ExecutionRoleArn"]
-    return out

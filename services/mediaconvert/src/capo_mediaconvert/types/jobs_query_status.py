@@ -12,9 +12,5 @@ JobsQueryStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobsQueryStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> JobsQueryStatus:
     return cast(JobsQueryStatus, data)

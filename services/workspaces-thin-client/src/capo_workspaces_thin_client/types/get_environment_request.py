@@ -17,12 +17,3 @@ class GetEnvironmentRequest(TypedDict, closed=True):
 def serialize_json(value: GetEnvironmentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetEnvironmentRequest:
-    out: GetEnvironmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

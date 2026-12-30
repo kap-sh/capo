@@ -47,29 +47,6 @@ def serialize_cbor(value: CaseEvaluatorResult) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> CaseEvaluatorResult:
-    out: CaseEvaluatorResult = {}  # type: ignore[typeddict-item]
-    if data.get("evaluatorId") is not None:
-        out["evaluator_id"] = data["evaluatorId"]
-    else:
-        out["evaluator_id"] = ""
-    if data.get("score") is not None:
-        out["score"] = float(data["score"])
-    if data.get("label") is not None:
-        out["label"] = data["label"]
-    if data.get("explanation") is not None:
-        out["explanation"] = data["explanation"]
-    if data.get("explanationTruncated") is not None:
-        out["explanation_truncated"] = data["explanationTruncated"]
-    if data.get("error") is not None:
-        import capo_cloudwatchomni.types.scoring_error
-
-        out["error"] = capo_cloudwatchomni.types.scoring_error.deserialize_cbor(
-            data["error"]
-        )
-    return out
-
-
 def redact_sensitive(value: CaseEvaluatorResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "label" in value:

@@ -28,37 +28,6 @@ class StartRevenueAttributionAllocationsTaskOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartRevenueAttributionAllocationsTaskOutput) -> dict:
-    out: dict = {}
-    out["TaskId"] = value["task_id"]
-    import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_task_status
-
-    out["Status"] = (
-        capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_task_status.serialize_cbor(
-            value["status"]
-        )
-    )
-    import capo_partnercentral_revenue_measurement.types.catalog_name
-
-    out["Catalog"] = (
-        capo_partnercentral_revenue_measurement.types.catalog_name.serialize_cbor(
-            value["catalog"]
-        )
-    )
-    out["RevenueAttributionArn"] = value["revenue_attribution_arn"]
-    import capo_partnercentral_revenue_measurement.types._prelude.timestamp
-
-    out["StartedAt"] = (
-        capo_partnercentral_revenue_measurement.types._prelude.timestamp.serialize_cbor(
-            value["started_at"]
-        )
-    )
-    out["TotalRevenueAttributionAllocationRecords"] = value[
-        "total_revenue_attribution_allocation_records"
-    ]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartRevenueAttributionAllocationsTaskOutput:
     out: StartRevenueAttributionAllocationsTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteDataMigrationMessage) -> dict:
     out: dict = {}
     out["DataMigrationIdentifier"] = value["data_migration_identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteDataMigrationMessage:
-    out: DeleteDataMigrationMessage = {}  # type: ignore[typeddict-item]
-    if data.get("DataMigrationIdentifier") is not None:
-        out["data_migration_identifier"] = data["DataMigrationIdentifier"]
-    else:
-        out["data_migration_identifier"] = ""
-    return out

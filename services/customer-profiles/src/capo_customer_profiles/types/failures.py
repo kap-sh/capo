@@ -11,17 +11,6 @@ Failures: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Failures) -> list:
-    import capo_customer_profiles.types.profile_query_failures
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_customer_profiles.types.profile_query_failures.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> Failures:
     import capo_customer_profiles.types.profile_query_failures
 

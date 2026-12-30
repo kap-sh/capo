@@ -16,13 +16,6 @@ class CreateInputSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInputSourceResponse) -> dict:
-    out: dict = {}
-    out["serviceArn"] = value["service_arn"]
-    out["inputSourceId"] = value["input_source_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateInputSourceResponse:
     out: CreateInputSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:

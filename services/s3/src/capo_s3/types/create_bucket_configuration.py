@@ -47,32 +47,3 @@ def serialize_xml(value: CreateBucketConfiguration, parent: Element, tag: str) -
         import capo_s3.types.tag_set
 
         capo_s3.types.tag_set.serialize_xml(value["tags"], el, "Tags")
-
-
-def deserialize_xml(el: Element) -> CreateBucketConfiguration:
-    out: CreateBucketConfiguration = {}  # type: ignore[typeddict-item]
-    child_location_constraint = el.find("LocationConstraint")
-    if child_location_constraint is not None:
-        import capo_s3.types.bucket_location_constraint
-
-        out["location_constraint"] = (
-            capo_s3.types.bucket_location_constraint.deserialize_xml(
-                child_location_constraint
-            )
-        )
-    child_location = el.find("Location")
-    if child_location is not None:
-        import capo_s3.types.location_info
-
-        out["location"] = capo_s3.types.location_info.deserialize_xml(child_location)
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        import capo_s3.types.bucket_info
-
-        out["bucket"] = capo_s3.types.bucket_info.deserialize_xml(child_bucket)
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_s3.types.tag_set
-
-        out["tags"] = capo_s3.types.tag_set.deserialize_xml(child_tags)
-    return out

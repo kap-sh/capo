@@ -26,35 +26,6 @@ class DetectionRuleRuntimePlatforms(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectionRuleRuntimePlatforms) -> dict:
-    out: dict = {}
-    if "eks" in value:
-        import capo_guardduty.types.detection_rule_eks_requirements
-
-        out["eks"] = (
-            capo_guardduty.types.detection_rule_eks_requirements.serialize_json(
-                value["eks"]
-            )
-        )
-    if "ec2" in value:
-        import capo_guardduty.types.detection_rule_ec2_requirements
-
-        out["ec2"] = (
-            capo_guardduty.types.detection_rule_ec2_requirements.serialize_json(
-                value["ec2"]
-            )
-        )
-    if "ecs_fargate" in value:
-        import capo_guardduty.types.detection_rule_ecs_fargate_requirements
-
-        out["ecsFargate"] = (
-            capo_guardduty.types.detection_rule_ecs_fargate_requirements.serialize_json(
-                value["ecs_fargate"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DetectionRuleRuntimePlatforms:
     out: DetectionRuleRuntimePlatforms = {}  # type: ignore[typeddict-item]
     if data.get("eks") is not None:

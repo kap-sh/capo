@@ -24,29 +24,6 @@ class Subnet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Subnet) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    if "availability_zone" in value:
-        import capo_memorydb.types.availability_zone
-
-        out["AvailabilityZone"] = (
-            capo_memorydb.types.availability_zone.serialize_aws_json_1_1(
-                value["availability_zone"]
-            )
-        )
-    if "supported_network_types" in value:
-        import capo_memorydb.types.network_type_list
-
-        out["SupportedNetworkTypes"] = (
-            capo_memorydb.types.network_type_list.serialize_aws_json_1_1(
-                value["supported_network_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Subnet:
     out: Subnet = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
@@ -71,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> Subnet:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Subnet) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    if "availability_zone" in value:
-        import capo_memorydb.types.availability_zone
-
-        out["AvailabilityZone"] = capo_memorydb.types.availability_zone.serialize_cbor(
-            value["availability_zone"]
-        )
-    if "supported_network_types" in value:
-        import capo_memorydb.types.network_type_list
-
-        out["SupportedNetworkTypes"] = (
-            capo_memorydb.types.network_type_list.serialize_cbor(
-                value["supported_network_types"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Subnet:
     out: Subnet = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:

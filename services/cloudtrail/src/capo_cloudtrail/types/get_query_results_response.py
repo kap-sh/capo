@@ -30,37 +30,6 @@ class GetQueryResultsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetQueryResultsResponse) -> dict:
-    out: dict = {}
-    if "query_status" in value:
-        import capo_cloudtrail.types.query_status
-
-        out["QueryStatus"] = capo_cloudtrail.types.query_status.serialize_aws_json_1_1(
-            value["query_status"]
-        )
-    if "query_statistics" in value:
-        import capo_cloudtrail.types.query_statistics
-
-        out["QueryStatistics"] = (
-            capo_cloudtrail.types.query_statistics.serialize_aws_json_1_1(
-                value["query_statistics"]
-            )
-        )
-    if "query_result_rows" in value:
-        import capo_cloudtrail.types.query_result_rows
-
-        out["QueryResultRows"] = (
-            capo_cloudtrail.types.query_result_rows.serialize_aws_json_1_1(
-                value["query_result_rows"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetQueryResultsResponse:
     out: GetQueryResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("QueryStatus") is not None:

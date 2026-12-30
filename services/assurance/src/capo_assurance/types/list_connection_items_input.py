@@ -53,31 +53,6 @@ def serialize_cbor(value: ListConnectionItemsInput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ListConnectionItemsInput:
-    out: ListConnectionItemsInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("connectionId") is not None:
-        out["connection_id"] = data["connectionId"]
-    if data.get("providerConfig") is not None:
-        import capo_assurance.types.connection_provider_key
-
-        out["provider_config"] = (
-            capo_assurance.types.connection_provider_key.deserialize_cbor(
-                data["providerConfig"]
-            )
-        )
-    if data.get("parentId") is not None:
-        out["parent_id"] = data["parentId"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 def redact_sensitive(value: ListConnectionItemsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parent_id" in value:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteTapePoolInput) -> dict:
     out: dict = {}
     out["PoolARN"] = value["pool_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteTapePoolInput:
-    out: DeleteTapePoolInput = {}  # type: ignore[typeddict-item]
-    if data.get("PoolARN") is not None:
-        out["pool_arn"] = data["PoolARN"]
-    else:
-        out["pool_arn"] = ""
-    return out

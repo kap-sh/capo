@@ -22,14 +22,3 @@ class DeleteEnvironmentRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteEnvironmentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteEnvironmentRequest:
-    out: DeleteEnvironmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -16,16 +16,6 @@ class GetProtectedQueryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProtectedQueryOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.protected_query
-
-    out["protectedQuery"] = capo_cleanrooms.types.protected_query.serialize_json(
-        value["protected_query"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetProtectedQueryOutput:
     out: GetProtectedQueryOutput = {}  # type: ignore[typeddict-item]
     if data.get("protectedQuery") is not None:

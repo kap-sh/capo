@@ -22,21 +22,6 @@ class DataSourceSyncJobMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceSyncJobMetrics) -> dict:
-    out: dict = {}
-    if "documents_added" in value:
-        out["documentsAdded"] = value["documents_added"]
-    if "documents_modified" in value:
-        out["documentsModified"] = value["documents_modified"]
-    if "documents_deleted" in value:
-        out["documentsDeleted"] = value["documents_deleted"]
-    if "documents_failed" in value:
-        out["documentsFailed"] = value["documents_failed"]
-    if "documents_scanned" in value:
-        out["documentsScanned"] = value["documents_scanned"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataSourceSyncJobMetrics:
     out: DataSourceSyncJobMetrics = {}  # type: ignore[typeddict-item]
     if data.get("documentsAdded") is not None:

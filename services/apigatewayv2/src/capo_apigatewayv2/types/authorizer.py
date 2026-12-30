@@ -60,51 +60,6 @@ class Authorizer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Authorizer) -> dict:
-    out: dict = {}
-    if "authorizer_credentials_arn" in value:
-        out["authorizerCredentialsArn"] = value["authorizer_credentials_arn"]
-    if "authorizer_id" in value:
-        out["authorizerId"] = value["authorizer_id"]
-    if "authorizer_payload_format_version" in value:
-        out["authorizerPayloadFormatVersion"] = value[
-            "authorizer_payload_format_version"
-        ]
-    if "authorizer_result_ttl_in_seconds" in value:
-        out["authorizerResultTtlInSeconds"] = value["authorizer_result_ttl_in_seconds"]
-    if "authorizer_type" in value:
-        import capo_apigatewayv2.types.authorizer_type
-
-        out["authorizerType"] = capo_apigatewayv2.types.authorizer_type.serialize_json(
-            value["authorizer_type"]
-        )
-    if "authorizer_uri" in value:
-        out["authorizerUri"] = value["authorizer_uri"]
-    if "enable_simple_responses" in value:
-        out["enableSimpleResponses"] = value["enable_simple_responses"]
-    if "identity_source" in value:
-        import capo_apigatewayv2.types.identity_source_list
-
-        out["identitySource"] = (
-            capo_apigatewayv2.types.identity_source_list.serialize_json(
-                value["identity_source"]
-            )
-        )
-    if "identity_validation_expression" in value:
-        out["identityValidationExpression"] = value["identity_validation_expression"]
-    if "jwt_configuration" in value:
-        import capo_apigatewayv2.types.jwt_configuration
-
-        out["jwtConfiguration"] = (
-            capo_apigatewayv2.types.jwt_configuration.serialize_json(
-                value["jwt_configuration"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> Authorizer:
     out: Authorizer = {}  # type: ignore[typeddict-item]
     if data.get("authorizerCredentialsArn") is not None:

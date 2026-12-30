@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.applicationsignals#DetailLevel``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DetailLevel: TypeAlias = Literal[
     "BRIEF",
@@ -11,7 +11,3 @@ DetailLevel: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DetailLevel) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DetailLevel:
-    return cast(DetailLevel, data)

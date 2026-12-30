@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.string
 
@@ -26,14 +24,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Message", str(value["message"])))
     if "signature" in value:
         pairs.append((f"{key_prefix}Signature", str(value["signature"])))
-
-
-def deserialize_ec2_query(el: Element) -> IpamCidrAuthorizationContext:
-    out: IpamCidrAuthorizationContext = {}  # type: ignore[typeddict-item]
-    child_message = el.find("Message")
-    if child_message is not None:
-        out["message"] = str(child_message.text or "")
-    child_signature = el.find("Signature")
-    if child_signature is not None:
-        out["signature"] = str(child_signature.text or "")
-    return out

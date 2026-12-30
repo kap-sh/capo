@@ -33,45 +33,6 @@ class RelationalDatabaseBundle(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RelationalDatabaseBundle) -> dict:
-    out: dict = {}
-    if "bundle_id" in value:
-        out["bundleId"] = value["bundle_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "price" in value:
-        out["price"] = (
-            "NaN"
-            if value["price"] != value["price"]
-            else "Infinity"
-            if value["price"] == float("inf")
-            else "-Infinity"
-            if value["price"] == float("-inf")
-            else value["price"]
-        )
-    if "ram_size_in_gb" in value:
-        out["ramSizeInGb"] = (
-            "NaN"
-            if value["ram_size_in_gb"] != value["ram_size_in_gb"]
-            else "Infinity"
-            if value["ram_size_in_gb"] == float("inf")
-            else "-Infinity"
-            if value["ram_size_in_gb"] == float("-inf")
-            else value["ram_size_in_gb"]
-        )
-    if "disk_size_in_gb" in value:
-        out["diskSizeInGb"] = value["disk_size_in_gb"]
-    if "transfer_per_month_in_gb" in value:
-        out["transferPerMonthInGb"] = value["transfer_per_month_in_gb"]
-    if "cpu_count" in value:
-        out["cpuCount"] = value["cpu_count"]
-    if "is_encrypted" in value:
-        out["isEncrypted"] = value["is_encrypted"]
-    if "is_active" in value:
-        out["isActive"] = value["is_active"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RelationalDatabaseBundle:
     out: RelationalDatabaseBundle = {}  # type: ignore[typeddict-item]
     if data.get("bundleId") is not None:

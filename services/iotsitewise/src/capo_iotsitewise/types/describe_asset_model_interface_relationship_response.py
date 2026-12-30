@@ -22,23 +22,6 @@ class DescribeAssetModelInterfaceRelationshipResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAssetModelInterfaceRelationshipResponse) -> dict:
-    out: dict = {}
-    out["assetModelId"] = value["asset_model_id"]
-    out["interfaceAssetModelId"] = value["interface_asset_model_id"]
-    import capo_iotsitewise.types.property_mappings
-
-    out["propertyMappings"] = capo_iotsitewise.types.property_mappings.serialize_json(
-        value["property_mappings"]
-    )
-    import capo_iotsitewise.types.hierarchy_mappings
-
-    out["hierarchyMappings"] = capo_iotsitewise.types.hierarchy_mappings.serialize_json(
-        value["hierarchy_mappings"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAssetModelInterfaceRelationshipResponse:
     out: DescribeAssetModelInterfaceRelationshipResponse = {}  # type: ignore[typeddict-item]
     if data.get("assetModelId") is not None:

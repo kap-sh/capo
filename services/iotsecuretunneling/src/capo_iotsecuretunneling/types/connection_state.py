@@ -19,27 +19,6 @@ class ConnectionState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionState) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_iotsecuretunneling.types.connection_status
-
-        out["status"] = (
-            capo_iotsecuretunneling.types.connection_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "last_updated_at" in value:
-        import capo_iotsecuretunneling.types.date_type
-
-        out["lastUpdatedAt"] = (
-            capo_iotsecuretunneling.types.date_type.serialize_aws_json_1_1(
-                value["last_updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConnectionState:
     out: ConnectionState = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -20,16 +20,3 @@ def serialize_json(value: SearchableRoutingCriteriaStepList) -> list:
             capo_connect.types.searchable_routing_criteria_step.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> SearchableRoutingCriteriaStepList:
-    import capo_connect.types.searchable_routing_criteria_step
-
-    out: SearchableRoutingCriteriaStepList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.searchable_routing_criteria_step.deserialize_json(item)
-        )
-    return out

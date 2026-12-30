@@ -43,37 +43,3 @@ def serialize_xml(value: ManagedCertificateRequest, parent: Element, tag: str) -
             el,
             "CertificateTransparencyLoggingPreference",
         )
-
-
-def deserialize_xml(el: Element) -> ManagedCertificateRequest:
-    out: ManagedCertificateRequest = {}  # type: ignore[typeddict-item]
-    child_validation_token_host = el.find("ValidationTokenHost")
-    if child_validation_token_host is not None:
-        import capo_cloudfront.types.validation_token_host
-
-        out["validation_token_host"] = (
-            capo_cloudfront.types.validation_token_host.deserialize_xml(
-                child_validation_token_host
-            )
-        )
-    else:
-        import typing
-
-        out["validation_token_host"] = typing.cast(
-            "capo_cloudfront.types.validation_token_host.ValidationTokenHost", ""
-        )
-    child_primary_domain_name = el.find("PrimaryDomainName")
-    if child_primary_domain_name is not None:
-        out["primary_domain_name"] = str(child_primary_domain_name.text or "")
-    child_certificate_transparency_logging_preference = el.find(
-        "CertificateTransparencyLoggingPreference"
-    )
-    if child_certificate_transparency_logging_preference is not None:
-        import capo_cloudfront.types.certificate_transparency_logging_preference
-
-        out["certificate_transparency_logging_preference"] = (
-            capo_cloudfront.types.certificate_transparency_logging_preference.deserialize_xml(
-                child_certificate_transparency_logging_preference
-            )
-        )
-    return out

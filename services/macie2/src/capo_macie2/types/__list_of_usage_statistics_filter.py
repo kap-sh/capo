@@ -18,14 +18,3 @@ def serialize_json(value: __listOfUsageStatisticsFilter) -> list:
     for item in value:
         out.append(capo_macie2.types.usage_statistics_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfUsageStatisticsFilter:
-    import capo_macie2.types.usage_statistics_filter
-
-    out: __listOfUsageStatisticsFilter = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_macie2.types.usage_statistics_filter.deserialize_json(item))
-    return out

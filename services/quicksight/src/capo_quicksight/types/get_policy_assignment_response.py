@@ -26,23 +26,6 @@ class GetPolicyAssignmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPolicyAssignmentResponse) -> dict:
-    out: dict = {}
-    if "policy_arn" in value:
-        out["PolicyArn"] = value["policy_arn"]
-    if "policy_name" in value:
-        out["PolicyName"] = value["policy_name"]
-    if "updated_at" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "revision" in value:
-        out["Revision"] = value["revision"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetPolicyAssignmentResponse:
     out: GetPolicyAssignmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyArn") is not None:

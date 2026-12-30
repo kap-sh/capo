@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.capacity_amount
@@ -86,59 +84,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> GetCapacityManagerSupportabilityScoresRequest:
-    out: GetCapacityManagerSupportabilityScoresRequest = {}  # type: ignore[typeddict-item]
-    child_market_type = el.find("MarketType")
-    if child_market_type is not None:
-        import capo_ec2.types.supportability_market_type
-
-        out["market_type"] = (
-            capo_ec2.types.supportability_market_type.deserialize_ec2_query(
-                child_market_type
-            )
-        )
-    child_capacity_amount = el.find("CapacityAmount")
-    if child_capacity_amount is not None:
-        out["capacity_amount"] = int(child_capacity_amount.text or "")
-    child_capacity_unit = el.find("CapacityUnit")
-    if child_capacity_unit is not None:
-        import capo_ec2.types.capacity_unit
-
-        out["capacity_unit"] = capo_ec2.types.capacity_unit.deserialize_ec2_query(
-            child_capacity_unit
-        )
-    child_capacity_availability_zone_ids = el.find("CapacityAvailabilityZoneId")
-    if child_capacity_availability_zone_ids is not None:
-        import capo_ec2.types.capacity_availability_zone_id_list
-
-        out["capacity_availability_zone_ids"] = (
-            capo_ec2.types.capacity_availability_zone_id_list.deserialize_ec2_query(
-                child_capacity_availability_zone_ids
-            )
-        )
-    child_instance_types = el.find("InstanceType")
-    if child_instance_types is not None:
-        import capo_ec2.types.supportability_instance_type_list
-
-        out["instance_types"] = (
-            capo_ec2.types.supportability_instance_type_list.deserialize_ec2_query(
-                child_instance_types
-            )
-        )
-    child_instance_requirements_with_metadata = el.find(
-        "InstanceRequirementsWithMetadata"
-    )
-    if child_instance_requirements_with_metadata is not None:
-        import capo_ec2.types.instance_requirements_with_metadata_request
-
-        out["instance_requirements_with_metadata"] = (
-            capo_ec2.types.instance_requirements_with_metadata_request.deserialize_ec2_query(
-                child_instance_requirements_with_metadata
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.boolean
     import capo_redshift.types.integer
@@ -36,17 +34,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}RetentionPeriod", str(value["retention_period"])))
     if "manual" in value:
         pairs.append((f"{key_prefix}Manual", "true" if value["manual"] else "false"))
-
-
-def deserialize_query(el: Element) -> ModifySnapshotCopyRetentionPeriodMessage:
-    out: ModifySnapshotCopyRetentionPeriodMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_retention_period = el.find("RetentionPeriod")
-    if child_retention_period is not None:
-        out["retention_period"] = int(child_retention_period.text or "")
-    child_manual = el.find("Manual")
-    if child_manual is not None:
-        out["manual"] = (child_manual.text or "").lower() == "true"
-    return out

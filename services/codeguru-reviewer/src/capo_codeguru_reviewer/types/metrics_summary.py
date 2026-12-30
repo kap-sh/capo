@@ -25,17 +25,6 @@ class MetricsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricsSummary) -> dict:
-    out: dict = {}
-    if "metered_lines_of_code_count" in value:
-        out["MeteredLinesOfCodeCount"] = value["metered_lines_of_code_count"]
-    if "suppressed_lines_of_code_count" in value:
-        out["SuppressedLinesOfCodeCount"] = value["suppressed_lines_of_code_count"]
-    if "findings_count" in value:
-        out["FindingsCount"] = value["findings_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> MetricsSummary:
     out: MetricsSummary = {}  # type: ignore[typeddict-item]
     if data.get("MeteredLinesOfCodeCount") is not None:

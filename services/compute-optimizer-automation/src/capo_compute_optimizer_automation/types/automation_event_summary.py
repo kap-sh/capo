@@ -28,37 +28,6 @@ class AutomationEventSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AutomationEventSummary) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["key"] = value["key"]
-    if "dimensions" in value:
-        import capo_compute_optimizer_automation.types.summary_dimensions
-
-        out["dimensions"] = (
-            capo_compute_optimizer_automation.types.summary_dimensions.serialize_aws_json_1_0(
-                value["dimensions"]
-            )
-        )
-    if "time_period" in value:
-        import capo_compute_optimizer_automation.types.time_period
-
-        out["timePeriod"] = (
-            capo_compute_optimizer_automation.types.time_period.serialize_aws_json_1_0(
-                value["time_period"]
-            )
-        )
-    if "total" in value:
-        import capo_compute_optimizer_automation.types.summary_totals
-
-        out["total"] = (
-            capo_compute_optimizer_automation.types.summary_totals.serialize_aws_json_1_0(
-                value["total"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AutomationEventSummary:
     out: AutomationEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
@@ -91,37 +60,6 @@ def deserialize_aws_json_1_0(data: dict) -> AutomationEventSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AutomationEventSummary) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["key"] = value["key"]
-    if "dimensions" in value:
-        import capo_compute_optimizer_automation.types.summary_dimensions
-
-        out["dimensions"] = (
-            capo_compute_optimizer_automation.types.summary_dimensions.serialize_cbor(
-                value["dimensions"]
-            )
-        )
-    if "time_period" in value:
-        import capo_compute_optimizer_automation.types.time_period
-
-        out["timePeriod"] = (
-            capo_compute_optimizer_automation.types.time_period.serialize_cbor(
-                value["time_period"]
-            )
-        )
-    if "total" in value:
-        import capo_compute_optimizer_automation.types.summary_totals
-
-        out["total"] = (
-            capo_compute_optimizer_automation.types.summary_totals.serialize_cbor(
-                value["total"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AutomationEventSummary:
     out: AutomationEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

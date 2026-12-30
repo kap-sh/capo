@@ -31,17 +31,6 @@ def serialize_json(value: MasterUserOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MasterUserOptions:
-    out: MasterUserOptions = {}  # type: ignore[typeddict-item]
-    if data.get("MasterUserARN") is not None:
-        out["master_user_arn"] = data["MasterUserARN"]
-    if data.get("MasterUserName") is not None:
-        out["master_user_name"] = data["MasterUserName"]
-    if data.get("MasterUserPassword") is not None:
-        out["master_user_password"] = data["MasterUserPassword"]
-    return out
-
-
 def redact_sensitive(value: MasterUserOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_name" in value:

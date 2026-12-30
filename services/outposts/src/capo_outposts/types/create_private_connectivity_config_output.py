@@ -19,21 +19,6 @@ class CreatePrivateConnectivityConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePrivateConnectivityConfigOutput) -> dict:
-    out: dict = {}
-    if "private_connectivity_config" in value:
-        import capo_outposts.types.private_connectivity_config
-
-        out["PrivateConnectivityConfig"] = (
-            capo_outposts.types.private_connectivity_config.serialize_json(
-                value["private_connectivity_config"]
-            )
-        )
-    if "outpost_id" in value:
-        out["OutpostId"] = value["outpost_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePrivateConnectivityConfigOutput:
     out: CreatePrivateConnectivityConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("PrivateConnectivityConfig") is not None:

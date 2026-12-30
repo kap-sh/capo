@@ -28,26 +28,6 @@ class PolicyGenerationAsset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyGenerationAsset) -> dict:
-    out: dict = {}
-    out["policyGenerationAssetId"] = value["policy_generation_asset_id"]
-    if "definition" in value:
-        import capo_bedrock_agentcore_control.types.policy_definition
-
-        out["definition"] = (
-            capo_bedrock_agentcore_control.types.policy_definition.serialize_json(
-                value["definition"]
-            )
-        )
-    out["rawTextFragment"] = value["raw_text_fragment"]
-    import capo_bedrock_agentcore_control.types.findings
-
-    out["findings"] = capo_bedrock_agentcore_control.types.findings.serialize_json(
-        value["findings"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyGenerationAsset:
     out: PolicyGenerationAsset = {}  # type: ignore[typeddict-item]
     if data.get("policyGenerationAssetId") is not None:

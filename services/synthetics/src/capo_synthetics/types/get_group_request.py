@@ -17,12 +17,3 @@ class GetGroupRequest(TypedDict, closed=True):
 def serialize_json(value: GetGroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetGroupRequest:
-    out: GetGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GroupIdentifier") is not None:
-        out["group_identifier"] = data["GroupIdentifier"]
-    else:
-        out["group_identifier"] = ""
-    return out

@@ -20,16 +20,3 @@ class DeleteFlowRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteFlowRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteFlowRequest:
-    out: DeleteFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("FlowId") is not None:
-        out["flow_id"] = data["FlowId"]
-    else:
-        out["flow_id"] = ""
-    return out

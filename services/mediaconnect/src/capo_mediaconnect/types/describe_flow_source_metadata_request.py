@@ -17,12 +17,3 @@ class DescribeFlowSourceMetadataRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeFlowSourceMetadataRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeFlowSourceMetadataRequest:
-    out: DescribeFlowSourceMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FlowArn") is not None:
-        out["flow_arn"] = data["FlowArn"]
-    else:
-        out["flow_arn"] = ""
-    return out

@@ -19,15 +19,6 @@ class CreateResourceSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateResourceSnapshotResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "revision" in value:
-        out["Revision"] = value["revision"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateResourceSnapshotResponse:
     out: CreateResourceSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

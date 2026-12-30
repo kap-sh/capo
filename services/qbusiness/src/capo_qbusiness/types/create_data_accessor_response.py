@@ -20,14 +20,6 @@ class CreateDataAccessorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataAccessorResponse) -> dict:
-    out: dict = {}
-    out["dataAccessorId"] = value["data_accessor_id"]
-    out["idcApplicationArn"] = value["idc_application_arn"]
-    out["dataAccessorArn"] = value["data_accessor_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDataAccessorResponse:
     out: CreateDataAccessorResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataAccessorId") is not None:

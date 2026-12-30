@@ -20,15 +20,6 @@ class DomainControllerLimitExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainControllerLimitExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DomainControllerLimitExceededException_:
     out: DomainControllerLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -39,15 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DomainControllerLimitExceededExcepti
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DomainControllerLimitExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DomainControllerLimitExceededException_:
     out: DomainControllerLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

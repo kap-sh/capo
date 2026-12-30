@@ -53,35 +53,6 @@ def serialize_json(value: ConverseTokensRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConverseTokensRequest:
-    out: ConverseTokensRequest = {}  # type: ignore[typeddict-item]
-    if data.get("messages") is not None:
-        import capo_bedrock_runtime.types.messages
-
-        out["messages"] = capo_bedrock_runtime.types.messages.deserialize_json(
-            data["messages"]
-        )
-    if data.get("system") is not None:
-        import capo_bedrock_runtime.types.system_content_blocks
-
-        out["system"] = (
-            capo_bedrock_runtime.types.system_content_blocks.deserialize_json(
-                data["system"]
-            )
-        )
-    if data.get("toolConfig") is not None:
-        import capo_bedrock_runtime.types.tool_configuration
-
-        out["tool_config"] = (
-            capo_bedrock_runtime.types.tool_configuration.deserialize_json(
-                data["toolConfig"]
-            )
-        )
-    if data.get("additionalModelRequestFields") is not None:
-        out["additional_model_request_fields"] = data["additionalModelRequestFields"]
-    return out
-
-
 def redact_sensitive(value: ConverseTokensRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "messages" in value:

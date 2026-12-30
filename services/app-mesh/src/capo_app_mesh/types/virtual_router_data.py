@@ -27,26 +27,6 @@ class VirtualRouterData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualRouterData) -> dict:
-    out: dict = {}
-    out["meshName"] = value["mesh_name"]
-    out["virtualRouterName"] = value["virtual_router_name"]
-    import capo_app_mesh.types.virtual_router_spec
-
-    out["spec"] = capo_app_mesh.types.virtual_router_spec.serialize_json(value["spec"])
-    import capo_app_mesh.types.resource_metadata
-
-    out["metadata"] = capo_app_mesh.types.resource_metadata.serialize_json(
-        value["metadata"]
-    )
-    import capo_app_mesh.types.virtual_router_status
-
-    out["status"] = capo_app_mesh.types.virtual_router_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> VirtualRouterData:
     out: VirtualRouterData = {}  # type: ignore[typeddict-item]
     if data.get("meshName") is not None:

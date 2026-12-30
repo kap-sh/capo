@@ -11,15 +11,6 @@ AssessmentSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssessmentSummaryList) -> list:
-    import capo_assurance.types.assessment_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.assessment_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> AssessmentSummaryList:
     import capo_assurance.types.assessment_summary
 

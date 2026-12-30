@@ -16,14 +16,6 @@ class TestRenderTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TestRenderTemplateResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "rendered_template" in value:
-        pairs.append((f"{key_prefix}RenderedTemplate", str(value["rendered_template"])))
-
-
 def deserialize_query(el: Element) -> TestRenderTemplateResponse:
     out: TestRenderTemplateResponse = {}  # type: ignore[typeddict-item]
     child_rendered_template = el.find("RenderedTemplate")

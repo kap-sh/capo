@@ -29,39 +29,6 @@ class SemtechGnssDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SemtechGnssDetail) -> dict:
-    out: dict = {}
-    if "provider" in value:
-        import capo_iot_wireless.types.position_solver_provider
-
-        out["Provider"] = (
-            capo_iot_wireless.types.position_solver_provider.serialize_json(
-                value["provider"]
-            )
-        )
-    if "type" in value:
-        import capo_iot_wireless.types.position_solver_type
-
-        out["Type"] = capo_iot_wireless.types.position_solver_type.serialize_json(
-            value["type"]
-        )
-    if "status" in value:
-        import capo_iot_wireless.types.position_configuration_status
-
-        out["Status"] = (
-            capo_iot_wireless.types.position_configuration_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "fec" in value:
-        import capo_iot_wireless.types.position_configuration_fec
-
-        out["Fec"] = capo_iot_wireless.types.position_configuration_fec.serialize_json(
-            value["fec"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SemtechGnssDetail:
     out: SemtechGnssDetail = {}  # type: ignore[typeddict-item]
     if data.get("Provider") is not None:

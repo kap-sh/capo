@@ -13,19 +13,6 @@ Phase1EncryptionAlgorithmsList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: Phase1EncryptionAlgorithmsList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.phase1_encryption_algorithms_list_value
-
-        capo_ec2.types.phase1_encryption_algorithms_list_value.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> Phase1EncryptionAlgorithmsList:
     import capo_ec2.types.phase1_encryption_algorithms_list_value
 

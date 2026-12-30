@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_medical_imaging.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_medical_imaging.types.copy_destination_image_set
     import capo_medical_imaging.types.copy_source_image_set_information
@@ -36,29 +34,6 @@ def serialize_json(value: CopyImageSetInformation) -> dict:
         out["destinationImageSet"] = (
             capo_medical_imaging.types.copy_destination_image_set.serialize_json(
                 value["destination_image_set"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CopyImageSetInformation:
-    out: CopyImageSetInformation = {}  # type: ignore[typeddict-item]
-    if data.get("sourceImageSet") is not None:
-        import capo_medical_imaging.types.copy_source_image_set_information
-
-        out["source_image_set"] = (
-            capo_medical_imaging.types.copy_source_image_set_information.deserialize_json(
-                data["sourceImageSet"]
-            )
-        )
-    else:
-        raise DeserializationError("CopyImageSetInformation.source_image_set required")
-    if data.get("destinationImageSet") is not None:
-        import capo_medical_imaging.types.copy_destination_image_set
-
-        out["destination_image_set"] = (
-            capo_medical_imaging.types.copy_destination_image_set.deserialize_json(
-                data["destinationImageSet"]
             )
         )
     return out

@@ -18,12 +18,3 @@ def serialize_json(value: PutAccountAliasRequest) -> dict:
     out: dict = {}
     out["accountAlias"] = value["account_alias"]
     return out
-
-
-def deserialize_json(data: dict) -> PutAccountAliasRequest:
-    out: PutAccountAliasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountAlias") is not None:
-        out["account_alias"] = data["accountAlias"]
-    else:
-        out["account_alias"] = ""
-    return out

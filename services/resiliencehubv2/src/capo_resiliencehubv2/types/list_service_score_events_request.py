@@ -29,32 +29,3 @@ class ListServiceScoreEventsRequest(TypedDict, closed=True):
 def serialize_json(value: ListServiceScoreEventsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListServiceScoreEventsRequest:
-    out: ListServiceScoreEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("startTime") is not None:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["start_time"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
-                data["startTime"]
-            )
-        )
-    if data.get("endTime") is not None:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["end_time"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
-                data["endTime"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

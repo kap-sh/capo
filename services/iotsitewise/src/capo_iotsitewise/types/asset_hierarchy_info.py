@@ -16,15 +16,6 @@ class AssetHierarchyInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetHierarchyInfo) -> dict:
-    out: dict = {}
-    if "parent_asset_id" in value:
-        out["parentAssetId"] = value["parent_asset_id"]
-    if "child_asset_id" in value:
-        out["childAssetId"] = value["child_asset_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssetHierarchyInfo:
     out: AssetHierarchyInfo = {}  # type: ignore[typeddict-item]
     if data.get("parentAssetId") is not None:

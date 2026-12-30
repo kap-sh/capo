@@ -52,27 +52,6 @@ def serialize_json(value: CreateOAuth2TokenWithTokenExchangeRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateOAuth2TokenWithTokenExchangeRequest:
-    out: CreateOAuth2TokenWithTokenExchangeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("grant_type") is not None:
-        out["grant_type"] = data["grant_type"]
-    else:
-        out["grant_type"] = ""
-    if data.get("subject_token") is not None:
-        out["subject_token"] = data["subject_token"]
-    if data.get("subject_token_type") is not None:
-        out["subject_token_type"] = data["subject_token_type"]
-    if data.get("assertion") is not None:
-        out["assertion"] = data["assertion"]
-    if data.get("client_id") is not None:
-        out["client_id"] = data["client_id"]
-    if data.get("resource") is not None:
-        out["resource"] = data["resource"]
-    if data.get("scope") is not None:
-        out["scope"] = data["scope"]
-    return out
-
-
 def redact_sensitive(
     value: CreateOAuth2TokenWithTokenExchangeRequest,
 ) -> dict[str, Any]:

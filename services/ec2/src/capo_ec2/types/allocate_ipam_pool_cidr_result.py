@@ -18,18 +18,6 @@ class AllocateIpamPoolCidrResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AllocateIpamPoolCidrResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam_pool_allocation" in value:
-        import capo_ec2.types.ipam_pool_allocation
-
-        capo_ec2.types.ipam_pool_allocation.serialize_ec2_query(
-            value["ipam_pool_allocation"], pairs, f"{key_prefix}IpamPoolAllocation"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AllocateIpamPoolCidrResult:
     out: AllocateIpamPoolCidrResult = {}  # type: ignore[typeddict-item]
     child_ipam_pool_allocation = el.find("ipamPoolAllocation")

@@ -20,19 +20,6 @@ class ByteMatchSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ByteMatchSet) -> dict:
-    out: dict = {}
-    out["ByteMatchSetId"] = value["byte_match_set_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    import capo_waf.types.byte_match_tuples
-
-    out["ByteMatchTuples"] = capo_waf.types.byte_match_tuples.serialize_aws_json_1_1(
-        value["byte_match_tuples"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ByteMatchSet:
     out: ByteMatchSet = {}  # type: ignore[typeddict-item]
     if data.get("ByteMatchSetId") is not None:

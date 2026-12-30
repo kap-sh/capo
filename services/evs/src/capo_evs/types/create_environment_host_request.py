@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_evs.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_evs.types.client_token
     import capo_evs.types.environment_id
@@ -37,25 +35,4 @@ def serialize_aws_json_1_0(value: CreateEnvironmentHostRequest) -> dict:
     )
     if "esx_version" in value:
         out["esxVersion"] = value["esx_version"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateEnvironmentHostRequest:
-    out: CreateEnvironmentHostRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("host") is not None:
-        import capo_evs.types.host_info_for_create
-
-        out["host"] = capo_evs.types.host_info_for_create.deserialize_aws_json_1_0(
-            data["host"]
-        )
-    else:
-        raise DeserializationError("CreateEnvironmentHostRequest.host required")
-    if data.get("esxVersion") is not None:
-        out["esx_version"] = data["esxVersion"]
     return out

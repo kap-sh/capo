@@ -17,19 +17,6 @@ class PredictorEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictorEvent) -> dict:
-    out: dict = {}
-    if "detail" in value:
-        out["Detail"] = value["detail"]
-    if "datetime" in value:
-        import capo_forecast.types.timestamp
-
-        out["Datetime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["datetime"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PredictorEvent:
     out: PredictorEvent = {}  # type: ignore[typeddict-item]
     if data.get("Detail") is not None:

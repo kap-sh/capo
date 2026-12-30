@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_config_service.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_config_service.types.configuration_recorder
     import capo_config_service.types.tags_list
@@ -35,28 +33,5 @@ def serialize_aws_json_1_1(value: PutConfigurationRecorderRequest) -> dict:
 
         out["Tags"] = capo_config_service.types.tags_list.serialize_aws_json_1_1(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutConfigurationRecorderRequest:
-    out: PutConfigurationRecorderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationRecorder") is not None:
-        import capo_config_service.types.configuration_recorder
-
-        out["configuration_recorder"] = (
-            capo_config_service.types.configuration_recorder.deserialize_aws_json_1_1(
-                data["ConfigurationRecorder"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutConfigurationRecorderRequest.configuration_recorder required"
-        )
-    if data.get("Tags") is not None:
-        import capo_config_service.types.tags_list
-
-        out["tags"] = capo_config_service.types.tags_list.deserialize_aws_json_1_1(
-            data["Tags"]
         )
     return out

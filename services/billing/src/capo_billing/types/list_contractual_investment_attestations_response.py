@@ -17,20 +17,6 @@ class ListContractualInvestmentAttestationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: ListContractualInvestmentAttestationsResponse,
-) -> dict:
-    out: dict = {}
-    import capo_billing.types.investment_attestations
-
-    out["items"] = capo_billing.types.investment_attestations.serialize_aws_json_1_0(
-        value["items"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> ListContractualInvestmentAttestationsResponse:

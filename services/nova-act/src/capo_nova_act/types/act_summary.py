@@ -29,34 +29,6 @@ class ActSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActSummary) -> dict:
-    out: dict = {}
-    out["workflowRunId"] = value["workflow_run_id"]
-    out["sessionId"] = value["session_id"]
-    out["actId"] = value["act_id"]
-    import capo_nova_act.types.act_status
-
-    out["status"] = capo_nova_act.types.act_status.serialize_json(value["status"])
-    import capo_nova_act.types.date_timestamp
-
-    out["startedAt"] = capo_nova_act.types.date_timestamp.serialize_json(
-        value["started_at"]
-    )
-    if "ended_at" in value:
-        import capo_nova_act.types.date_timestamp
-
-        out["endedAt"] = capo_nova_act.types.date_timestamp.serialize_json(
-            value["ended_at"]
-        )
-    if "trace_location" in value:
-        import capo_nova_act.types.trace_location
-
-        out["traceLocation"] = capo_nova_act.types.trace_location.serialize_json(
-            value["trace_location"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ActSummary:
     out: ActSummary = {}  # type: ignore[typeddict-item]
     if data.get("workflowRunId") is not None:

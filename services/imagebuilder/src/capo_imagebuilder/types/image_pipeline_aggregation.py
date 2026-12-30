@@ -21,19 +21,6 @@ class ImagePipelineAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImagePipelineAggregation) -> dict:
-    out: dict = {}
-    if "image_pipeline_arn" in value:
-        out["imagePipelineArn"] = value["image_pipeline_arn"]
-    if "severity_counts" in value:
-        import capo_imagebuilder.types.severity_counts
-
-        out["severityCounts"] = capo_imagebuilder.types.severity_counts.serialize_json(
-            value["severity_counts"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImagePipelineAggregation:
     out: ImagePipelineAggregation = {}  # type: ignore[typeddict-item]
     if data.get("imagePipelineArn") is not None:

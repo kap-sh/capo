@@ -11,15 +11,6 @@ SubscribedPrincipals: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscribedPrincipals) -> list:
-    import capo_datazone.types.subscribed_principal
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.subscribed_principal.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SubscribedPrincipals:
     import capo_datazone.types.subscribed_principal
 

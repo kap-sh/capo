@@ -25,29 +25,6 @@ class RecordPrimaryValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordPrimaryValue) -> dict:
-    out: dict = {}
-    if "record_id" in value:
-        out["RecordId"] = value["record_id"]
-    if "primary_values" in value:
-        import capo_connect.types.primary_values_response_set
-
-        out["PrimaryValues"] = (
-            capo_connect.types.primary_values_response_set.serialize_json(
-                value["primary_values"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecordPrimaryValue:
     out: RecordPrimaryValue = {}  # type: ignore[typeddict-item]
     if data.get("RecordId") is not None:

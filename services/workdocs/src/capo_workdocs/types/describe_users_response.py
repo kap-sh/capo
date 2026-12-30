@@ -22,21 +22,6 @@ class DescribeUsersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeUsersResponse) -> dict:
-    out: dict = {}
-    if "users" in value:
-        import capo_workdocs.types.organization_user_list
-
-        out["Users"] = capo_workdocs.types.organization_user_list.serialize_json(
-            value["users"]
-        )
-    if "total_number_of_users" in value:
-        out["TotalNumberOfUsers"] = value["total_number_of_users"]
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeUsersResponse:
     out: DescribeUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:

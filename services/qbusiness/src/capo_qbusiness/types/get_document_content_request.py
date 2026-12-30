@@ -29,28 +29,3 @@ class GetDocumentContentRequest(TypedDict, closed=True):
 def serialize_json(value: GetDocumentContentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDocumentContentRequest:
-    out: GetDocumentContentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("indexId") is not None:
-        out["index_id"] = data["indexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("dataSourceId") is not None:
-        out["data_source_id"] = data["dataSourceId"]
-    if data.get("documentId") is not None:
-        out["document_id"] = data["documentId"]
-    else:
-        out["document_id"] = ""
-    if data.get("outputFormat") is not None:
-        import capo_qbusiness.types.output_format
-
-        out["output_format"] = capo_qbusiness.types.output_format.deserialize_json(
-            data["outputFormat"]
-        )
-    return out

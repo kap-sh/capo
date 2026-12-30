@@ -14,17 +14,6 @@ class DescribeLoggingOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeLoggingOptionsResponse) -> dict:
-    out: dict = {}
-    if "logging_options" in value:
-        import capo_iot_events.types.logging_options
-
-        out["loggingOptions"] = capo_iot_events.types.logging_options.serialize_json(
-            value["logging_options"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeLoggingOptionsResponse:
     out: DescribeLoggingOptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("loggingOptions") is not None:

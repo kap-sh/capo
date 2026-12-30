@@ -45,59 +45,6 @@ class GetStateTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetStateTemplateResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "signal_catalog_arn" in value:
-        out["signalCatalogArn"] = value["signal_catalog_arn"]
-    if "state_template_properties" in value:
-        import capo_iotfleetwise.types.state_template_properties
-
-        out["stateTemplateProperties"] = (
-            capo_iotfleetwise.types.state_template_properties.serialize_aws_json_1_0(
-                value["state_template_properties"]
-            )
-        )
-    if "data_extra_dimensions" in value:
-        import capo_iotfleetwise.types.state_template_data_extra_dimension_node_path_list
-
-        out["dataExtraDimensions"] = (
-            capo_iotfleetwise.types.state_template_data_extra_dimension_node_path_list.serialize_aws_json_1_0(
-                value["data_extra_dimensions"]
-            )
-        )
-    if "metadata_extra_dimensions" in value:
-        import capo_iotfleetwise.types.state_template_metadata_extra_dimension_node_path_list
-
-        out["metadataExtraDimensions"] = (
-            capo_iotfleetwise.types.state_template_metadata_extra_dimension_node_path_list.serialize_aws_json_1_0(
-                value["metadata_extra_dimensions"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_iotfleetwise.types.timestamp
-
-        out["creationTime"] = capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_iotfleetwise.types.timestamp
-
-        out["lastModificationTime"] = (
-            capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-                value["last_modification_time"]
-            )
-        )
-    if "id" in value:
-        out["id"] = value["id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetStateTemplateResponse:
     out: GetStateTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

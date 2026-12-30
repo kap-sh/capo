@@ -36,45 +36,6 @@ class Property(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Property) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Description"] = value["description"]
-    out["Required"] = value["required"]
-    if "default_value" in value:
-        out["DefaultValue"] = value["default_value"]
-    import capo_glue.types.property_types
-
-    out["PropertyTypes"] = capo_glue.types.property_types.serialize_aws_json_1_1(
-        value.get("property_types", [])
-    )
-    if "allowed_values" in value:
-        import capo_glue.types.allowed_values
-
-        out["AllowedValues"] = capo_glue.types.allowed_values.serialize_aws_json_1_1(
-            value["allowed_values"]
-        )
-    if "data_operation_scopes" in value:
-        import capo_glue.types.data_operations
-
-        out["DataOperationScopes"] = (
-            capo_glue.types.data_operations.serialize_aws_json_1_1(
-                value["data_operation_scopes"]
-            )
-        )
-    if "key_override" in value:
-        out["KeyOverride"] = value["key_override"]
-    if "property_location" in value:
-        import capo_glue.types.property_location
-
-        out["PropertyLocation"] = (
-            capo_glue.types.property_location.serialize_aws_json_1_1(
-                value["property_location"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Property:
     out: Property = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

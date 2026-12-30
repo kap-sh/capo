@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: ListTagsForResourceInput) -> dict:
     if "stream_id" in value:
         out["StreamId"] = value["stream_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceInput:
-    out: ListTagsForResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    return out

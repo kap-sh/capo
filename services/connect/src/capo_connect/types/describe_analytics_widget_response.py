@@ -16,16 +16,6 @@ class DescribeAnalyticsWidgetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAnalyticsWidgetResponse) -> dict:
-    out: dict = {}
-    import capo_connect.types.analytics_widget_definition
-
-    out["Widget"] = capo_connect.types.analytics_widget_definition.serialize_json(
-        value["widget"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAnalyticsWidgetResponse:
     out: DescribeAnalyticsWidgetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Widget") is not None:

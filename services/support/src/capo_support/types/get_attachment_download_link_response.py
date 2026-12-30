@@ -19,17 +19,6 @@ class GetAttachmentDownloadLinkResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAttachmentDownloadLinkResponse) -> dict:
-    out: dict = {}
-    out["fileName"] = value["file_name"]
-    import capo_support.types.download_url
-
-    out["downloadUrl"] = capo_support.types.download_url.serialize_aws_json_1_1(
-        value["download_url"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAttachmentDownloadLinkResponse:
     out: GetAttachmentDownloadLinkResponse = {}  # type: ignore[typeddict-item]
     if data.get("fileName") is not None:

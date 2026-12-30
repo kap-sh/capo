@@ -20,12 +20,3 @@ def serialize_cbor(value: ListTagsForResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     return out
-
-
-def deserialize_cbor(data: dict) -> ListTagsForResourceRequest:
-    out: ListTagsForResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    return out

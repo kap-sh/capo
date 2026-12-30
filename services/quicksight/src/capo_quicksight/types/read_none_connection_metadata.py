@@ -14,12 +14,6 @@ class ReadNoneConnectionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadNoneConnectionMetadata) -> dict:
-    out: dict = {}
-    out["BaseEndpoint"] = value["base_endpoint"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReadNoneConnectionMetadata:
     out: ReadNoneConnectionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("BaseEndpoint") is not None:

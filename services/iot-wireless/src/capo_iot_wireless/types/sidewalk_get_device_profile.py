@@ -26,23 +26,6 @@ class SidewalkGetDeviceProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SidewalkGetDeviceProfile) -> dict:
-    out: dict = {}
-    if "application_server_public_key" in value:
-        out["ApplicationServerPublicKey"] = value["application_server_public_key"]
-    if "qualification_status" in value:
-        out["QualificationStatus"] = value["qualification_status"]
-    if "dak_certificate_metadata" in value:
-        import capo_iot_wireless.types.dak_certificate_metadata_list
-
-        out["DakCertificateMetadata"] = (
-            capo_iot_wireless.types.dak_certificate_metadata_list.serialize_json(
-                value["dak_certificate_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SidewalkGetDeviceProfile:
     out: SidewalkGetDeviceProfile = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationServerPublicKey") is not None:

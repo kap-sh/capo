@@ -25,25 +25,6 @@ class TestConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestConnectionResponse) -> dict:
-    out: dict = {}
-    if "connector_id" in value:
-        out["ConnectorId"] = value["connector_id"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "sftp_connection_details" in value:
-        import capo_transfer.types.sftp_connector_connection_details
-
-        out["SftpConnectionDetails"] = (
-            capo_transfer.types.sftp_connector_connection_details.serialize_aws_json_1_1(
-                value["sftp_connection_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TestConnectionResponse:
     out: TestConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorId") is not None:

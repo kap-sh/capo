@@ -22,29 +22,6 @@ class DetectDocumentTextResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectDocumentTextResponse) -> dict:
-    out: dict = {}
-    if "document_metadata" in value:
-        import capo_textract.types.document_metadata
-
-        out["DocumentMetadata"] = (
-            capo_textract.types.document_metadata.serialize_aws_json_1_1(
-                value["document_metadata"]
-            )
-        )
-    if "blocks" in value:
-        import capo_textract.types.block_list
-
-        out["Blocks"] = capo_textract.types.block_list.serialize_aws_json_1_1(
-            value["blocks"]
-        )
-    if "detect_document_text_model_version" in value:
-        out["DetectDocumentTextModelVersion"] = value[
-            "detect_document_text_model_version"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DetectDocumentTextResponse:
     out: DetectDocumentTextResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentMetadata") is not None:
@@ -69,25 +46,6 @@ def deserialize_aws_json_1_1(data: dict) -> DetectDocumentTextResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DetectDocumentTextResponse) -> dict:
-    out: dict = {}
-    if "document_metadata" in value:
-        import capo_textract.types.document_metadata
-
-        out["DocumentMetadata"] = capo_textract.types.document_metadata.serialize_cbor(
-            value["document_metadata"]
-        )
-    if "blocks" in value:
-        import capo_textract.types.block_list
-
-        out["Blocks"] = capo_textract.types.block_list.serialize_cbor(value["blocks"])
-    if "detect_document_text_model_version" in value:
-        out["DetectDocumentTextModelVersion"] = value[
-            "detect_document_text_model_version"
-        ]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DetectDocumentTextResponse:
     out: DetectDocumentTextResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentMetadata") is not None:

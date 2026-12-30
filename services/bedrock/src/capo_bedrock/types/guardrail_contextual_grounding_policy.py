@@ -19,26 +19,6 @@ class GuardrailContextualGroundingPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContextualGroundingPolicy) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.guardrail_contextual_grounding_filters
-
-    out["filters"] = (
-        capo_bedrock.types.guardrail_contextual_grounding_filters.serialize_json(
-            value["filters"]
-        )
-    )
-    if "tier" in value:
-        import capo_bedrock.types.guardrail_contextual_grounding_tier
-
-        out["tier"] = (
-            capo_bedrock.types.guardrail_contextual_grounding_tier.serialize_json(
-                value["tier"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailContextualGroundingPolicy:
     out: GuardrailContextualGroundingPolicy = {}  # type: ignore[typeddict-item]
     if data.get("filters") is not None:

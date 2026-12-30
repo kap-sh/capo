@@ -17,19 +17,6 @@ class EngineConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EngineConfig) -> dict:
-    out: dict = {}
-    if "engine_arn" in value:
-        out["EngineArn"] = value["engine_arn"]
-    if "browser_type" in value:
-        import capo_synthetics.types.browser_type
-
-        out["BrowserType"] = capo_synthetics.types.browser_type.serialize_json(
-            value["browser_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EngineConfig:
     out: EngineConfig = {}  # type: ignore[typeddict-item]
     if data.get("EngineArn") is not None:

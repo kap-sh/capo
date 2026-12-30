@@ -28,30 +28,6 @@ class RepositoryScanningConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryScanningConfiguration) -> dict:
-    out: dict = {}
-    if "repository_arn" in value:
-        out["repositoryArn"] = value["repository_arn"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    out["scanOnPush"] = value.get("scan_on_push", False)
-    if "scan_frequency" in value:
-        import capo_ecr.types.scan_frequency
-
-        out["scanFrequency"] = capo_ecr.types.scan_frequency.serialize_aws_json_1_1(
-            value["scan_frequency"]
-        )
-    if "applied_scan_filters" in value:
-        import capo_ecr.types.scanning_repository_filter_list
-
-        out["appliedScanFilters"] = (
-            capo_ecr.types.scanning_repository_filter_list.serialize_aws_json_1_1(
-                value["applied_scan_filters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RepositoryScanningConfiguration:
     out: RepositoryScanningConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("repositoryArn") is not None:

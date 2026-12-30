@@ -11,17 +11,6 @@ genericAttachmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: genericAttachmentList) -> list:
-    import capo_lex_runtime_service.types.generic_attachment
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_lex_runtime_service.types.generic_attachment.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> genericAttachmentList:
     import capo_lex_runtime_service.types.generic_attachment
 

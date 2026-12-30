@@ -14,17 +14,6 @@ class DeleteBackupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteBackupResponse) -> dict:
-    out: dict = {}
-    if "backup" in value:
-        import capo_cloudhsm_v2.types.backup
-
-        out["Backup"] = capo_cloudhsm_v2.types.backup.serialize_aws_json_1_1(
-            value["backup"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteBackupResponse:
     out: DeleteBackupResponse = {}  # type: ignore[typeddict-item]
     if data.get("Backup") is not None:
@@ -37,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteBackupResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteBackupResponse) -> dict:
-    out: dict = {}
-    if "backup" in value:
-        import capo_cloudhsm_v2.types.backup
-
-        out["Backup"] = capo_cloudhsm_v2.types.backup.serialize_cbor(value["backup"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteBackupResponse:
     out: DeleteBackupResponse = {}  # type: ignore[typeddict-item]
     if data.get("Backup") is not None:

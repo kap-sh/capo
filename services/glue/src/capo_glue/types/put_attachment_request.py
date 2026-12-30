@@ -48,28 +48,3 @@ def serialize_aws_json_1_1(value: PutAttachmentRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutAttachmentRequest:
-    out: PutAttachmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssetIdentifier") is not None:
-        out["asset_identifier"] = data["AssetIdentifier"]
-    else:
-        out["asset_identifier"] = ""
-    if data.get("IterableFormName") is not None:
-        out["iterable_form_name"] = data["IterableFormName"]
-    if data.get("ItemIdentifier") is not None:
-        out["item_identifier"] = data["ItemIdentifier"]
-    if data.get("AttachmentName") is not None:
-        out["attachment_name"] = data["AttachmentName"]
-    else:
-        out["attachment_name"] = ""
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    else:
-        out["content"] = ""
-    if data.get("FormTypeIdentifier") is not None:
-        out["form_type_identifier"] = data["FormTypeIdentifier"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

@@ -9,12 +9,6 @@ class HarnessStreamMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessStreamMetrics) -> dict:
-    out: dict = {}
-    out["latencyMs"] = value["latency_ms"]
-    return out
-
-
 def deserialize_json(data: dict) -> HarnessStreamMetrics:
     out: HarnessStreamMetrics = {}  # type: ignore[typeddict-item]
     if data.get("latencyMs") is not None:

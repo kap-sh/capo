@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.public_key_material_type
     import capo_iam.types.user_name_type
@@ -25,18 +23,3 @@ def serialize_query(
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}UserName", str(value["user_name"])))
     pairs.append((f"{key_prefix}SSHPublicKeyBody", str(value["ssh_public_key_body"])))
-
-
-def deserialize_query(el: Element) -> UploadSSHPublicKeyRequest:
-    out: UploadSSHPublicKeyRequest = {}  # type: ignore[typeddict-item]
-    child_user_name = el.find("UserName")
-    if child_user_name is not None:
-        out["user_name"] = str(child_user_name.text or "")
-    else:
-        out["user_name"] = ""
-    child_ssh_public_key_body = el.find("SSHPublicKeyBody")
-    if child_ssh_public_key_body is not None:
-        out["ssh_public_key_body"] = str(child_ssh_public_key_body.text or "")
-    else:
-        out["ssh_public_key_body"] = ""
-    return out

@@ -26,23 +26,6 @@ class PermissionGroupByUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionGroupByUser) -> dict:
-    out: dict = {}
-    if "permission_group_id" in value:
-        out["permissionGroupId"] = value["permission_group_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "membership_status" in value:
-        import capo_finspace_data.types.permission_group_membership_status
-
-        out["membershipStatus"] = (
-            capo_finspace_data.types.permission_group_membership_status.serialize_json(
-                value["membership_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PermissionGroupByUser:
     out: PermissionGroupByUser = {}  # type: ignore[typeddict-item]
     if data.get("permissionGroupId") is not None:

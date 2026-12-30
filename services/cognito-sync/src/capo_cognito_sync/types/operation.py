@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.cognitosync#Operation``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Operation: TypeAlias = Literal[
     "replace",
@@ -11,7 +11,3 @@ Operation: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Operation) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Operation:
-    return cast(Operation, data)

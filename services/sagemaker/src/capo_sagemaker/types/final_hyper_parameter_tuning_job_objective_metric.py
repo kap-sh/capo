@@ -22,31 +22,6 @@ class FinalHyperParameterTuningJobObjectiveMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FinalHyperParameterTuningJobObjectiveMetric) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_sagemaker.types.hyper_parameter_tuning_job_objective_type
-
-        out["Type"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_objective_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "metric_name" in value:
-        out["MetricName"] = value["metric_name"]
-    if "value" in value:
-        out["Value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FinalHyperParameterTuningJobObjectiveMetric:
     out: FinalHyperParameterTuningJobObjectiveMetric = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

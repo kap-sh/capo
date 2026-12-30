@@ -9,9 +9,5 @@ EntityType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EntityType:
     return cast(EntityType, data)

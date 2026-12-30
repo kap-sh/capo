@@ -11,15 +11,6 @@ FairshareCapacityUtilizationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FairshareCapacityUtilizationList) -> list:
-    import capo_batch.types.fairshare_capacity_utilization
-
-    out: list = []
-    for item in value:
-        out.append(capo_batch.types.fairshare_capacity_utilization.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FairshareCapacityUtilizationList:
     import capo_batch.types.fairshare_capacity_utilization
 

@@ -19,29 +19,6 @@ class ToxicLabels(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ToxicLabels) -> dict:
-    out: dict = {}
-    if "labels" in value:
-        import capo_comprehend.types.list_of_toxic_content
-
-        out["Labels"] = (
-            capo_comprehend.types.list_of_toxic_content.serialize_aws_json_1_1(
-                value["labels"]
-            )
-        )
-    if "toxicity" in value:
-        out["Toxicity"] = (
-            "NaN"
-            if value["toxicity"] != value["toxicity"]
-            else "Infinity"
-            if value["toxicity"] == float("inf")
-            else "-Infinity"
-            if value["toxicity"] == float("-inf")
-            else value["toxicity"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ToxicLabels:
     out: ToxicLabels = {}  # type: ignore[typeddict-item]
     if data.get("Labels") is not None:
@@ -58,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ToxicLabels:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ToxicLabels) -> dict:
-    out: dict = {}
-    if "labels" in value:
-        import capo_comprehend.types.list_of_toxic_content
-
-        out["Labels"] = capo_comprehend.types.list_of_toxic_content.serialize_cbor(
-            value["labels"]
-        )
-    if "toxicity" in value:
-        out["Toxicity"] = value["toxicity"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ToxicLabels:
     out: ToxicLabels = {}  # type: ignore[typeddict-item]
     if data.get("Labels") is not None:

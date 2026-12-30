@@ -26,31 +26,6 @@ class PrivateConnectivityConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateConnectivityConfig) -> dict:
-    out: dict = {}
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "private_connectivity_status" in value:
-        import capo_outposts.types.private_connectivity_status
-
-        out["PrivateConnectivityStatus"] = (
-            capo_outposts.types.private_connectivity_status.serialize_json(
-                value["private_connectivity_status"]
-            )
-        )
-    if "vpc_information_list" in value:
-        import capo_outposts.types.vpc_information_list
-
-        out["VpcInformationList"] = (
-            capo_outposts.types.vpc_information_list.serialize_json(
-                value["vpc_information_list"]
-            )
-        )
-    if "provisioning_role_arn" in value:
-        out["ProvisioningRoleArn"] = value["provisioning_role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> PrivateConnectivityConfig:
     out: PrivateConnectivityConfig = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:

@@ -25,21 +25,6 @@ class ServerException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerException_) -> dict:
-    out: dict = {}
-    if "cluster_name" in value:
-        out["clusterName"] = value["cluster_name"]
-    if "nodegroup_name" in value:
-        out["nodegroupName"] = value["nodegroup_name"]
-    if "addon_name" in value:
-        out["addonName"] = value["addon_name"]
-    if "subscription_id" in value:
-        out["subscriptionId"] = value["subscription_id"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServerException_:
     out: ServerException_ = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:

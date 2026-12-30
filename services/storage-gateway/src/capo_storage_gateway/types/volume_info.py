@@ -33,24 +33,6 @@ class VolumeInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VolumeInfo) -> dict:
-    out: dict = {}
-    if "volume_arn" in value:
-        out["VolumeARN"] = value["volume_arn"]
-    if "volume_id" in value:
-        out["VolumeId"] = value["volume_id"]
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    if "gateway_id" in value:
-        out["GatewayId"] = value["gateway_id"]
-    if "volume_type" in value:
-        out["VolumeType"] = value["volume_type"]
-    out["VolumeSizeInBytes"] = value.get("volume_size_in_bytes", 0)
-    if "volume_attachment_status" in value:
-        out["VolumeAttachmentStatus"] = value["volume_attachment_status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VolumeInfo:
     out: VolumeInfo = {}  # type: ignore[typeddict-item]
     if data.get("VolumeARN") is not None:

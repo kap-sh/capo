@@ -21,16 +21,3 @@ def serialize_json(value: DeleteAssertionRequest) -> dict:
     out["serviceArn"] = value["service_arn"]
     out["assertionId"] = value["assertion_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAssertionRequest:
-    out: DeleteAssertionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("assertionId") is not None:
-        out["assertion_id"] = data["assertionId"]
-    else:
-        out["assertion_id"] = ""
-    return out

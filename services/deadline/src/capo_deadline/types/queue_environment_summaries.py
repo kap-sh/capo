@@ -11,15 +11,6 @@ QueueEnvironmentSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueEnvironmentSummaries) -> list:
-    import capo_deadline.types.queue_environment_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_deadline.types.queue_environment_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> QueueEnvironmentSummaries:
     import capo_deadline.types.queue_environment_summary
 

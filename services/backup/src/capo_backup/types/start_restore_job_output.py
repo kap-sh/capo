@@ -14,13 +14,6 @@ class StartRestoreJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartRestoreJobOutput) -> dict:
-    out: dict = {}
-    if "restore_job_id" in value:
-        out["RestoreJobId"] = value["restore_job_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartRestoreJobOutput:
     out: StartRestoreJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("RestoreJobId") is not None:

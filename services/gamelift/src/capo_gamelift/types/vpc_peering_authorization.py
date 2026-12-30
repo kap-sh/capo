@@ -29,29 +29,6 @@ class VpcPeeringAuthorization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcPeeringAuthorization) -> dict:
-    out: dict = {}
-    if "game_lift_aws_account_id" in value:
-        out["GameLiftAwsAccountId"] = value["game_lift_aws_account_id"]
-    if "peer_vpc_aws_account_id" in value:
-        out["PeerVpcAwsAccountId"] = value["peer_vpc_aws_account_id"]
-    if "peer_vpc_id" in value:
-        out["PeerVpcId"] = value["peer_vpc_id"]
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "expiration_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["ExpirationTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["expiration_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VpcPeeringAuthorization:
     out: VpcPeeringAuthorization = {}  # type: ignore[typeddict-item]
     if data.get("GameLiftAwsAccountId") is not None:
@@ -76,29 +53,6 @@ def deserialize_aws_json_1_1(data: dict) -> VpcPeeringAuthorization:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VpcPeeringAuthorization) -> dict:
-    out: dict = {}
-    if "game_lift_aws_account_id" in value:
-        out["GameLiftAwsAccountId"] = value["game_lift_aws_account_id"]
-    if "peer_vpc_aws_account_id" in value:
-        out["PeerVpcAwsAccountId"] = value["peer_vpc_aws_account_id"]
-    if "peer_vpc_id" in value:
-        out["PeerVpcId"] = value["peer_vpc_id"]
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    if "expiration_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["ExpirationTime"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["expiration_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> VpcPeeringAuthorization:
     out: VpcPeeringAuthorization = {}  # type: ignore[typeddict-item]
     if data.get("GameLiftAwsAccountId") is not None:

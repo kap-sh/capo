@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_nova_act.errors import DeserializationError, SerializationError
+from capo_nova_act.errors import SerializationError
 from capo_nova_act.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,15 +28,3 @@ def serialize_json(value: ToolInputSchema) -> dict:
         return {"json": value["json"]}
     else:
         raise SerializationError("ToolInputSchema: no variant present")
-
-
-def deserialize_json(data: dict) -> ToolInputSchema:
-    if data.get("json") is not None:
-        return {"json": data["json"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ToolInputSchema: no recognized variant key")

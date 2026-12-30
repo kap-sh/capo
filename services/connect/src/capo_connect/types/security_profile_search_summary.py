@@ -36,31 +36,6 @@ class SecurityProfileSearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityProfileSearchSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "organization_resource_id" in value:
-        out["OrganizationResourceId"] = value["organization_resource_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "security_profile_name" in value:
-        out["SecurityProfileName"] = value["security_profile_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    if "type" in value:
-        import capo_connect.types.security_profile_type
-
-        out["Type"] = capo_connect.types.security_profile_type.serialize_json(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SecurityProfileSearchSummary:
     out: SecurityProfileSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

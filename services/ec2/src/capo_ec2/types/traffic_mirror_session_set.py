@@ -13,19 +13,6 @@ TrafficMirrorSessionSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TrafficMirrorSessionSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.traffic_mirror_session
-
-        capo_ec2.types.traffic_mirror_session.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TrafficMirrorSessionSet:
     import capo_ec2.types.traffic_mirror_session
 

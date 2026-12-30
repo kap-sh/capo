@@ -16,19 +16,6 @@ class UpdateDocumentDefaultVersionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDocumentDefaultVersionResult) -> dict:
-    out: dict = {}
-    if "description" in value:
-        import capo_ssm.types.document_default_version_description
-
-        out["Description"] = (
-            capo_ssm.types.document_default_version_description.serialize_aws_json_1_1(
-                value["description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateDocumentDefaultVersionResult:
     out: UpdateDocumentDefaultVersionResult = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeTunnelRequest) -> dict:
     out: dict = {}
     out["tunnelId"] = value["tunnel_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeTunnelRequest:
-    out: DescribeTunnelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tunnelId") is not None:
-        out["tunnel_id"] = data["tunnelId"]
-    else:
-        out["tunnel_id"] = ""
-    return out

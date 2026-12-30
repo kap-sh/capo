@@ -28,22 +28,3 @@ def serialize_json(value: PutInputVector) -> dict:
     out["data"] = capo_s3vectors.types.vector_data.serialize_json(value["data"])
     out["metadata"] = value.get("metadata", {})
     return out
-
-
-def deserialize_json(data: dict) -> PutInputVector:
-    out: PutInputVector = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("data") is not None:
-        import capo_s3vectors.types.vector_data
-
-        out["data"] = capo_s3vectors.types.vector_data.deserialize_json(data["data"])
-    else:
-        out["data"] = {"$unknown": {"name": ""}}
-    if data.get("metadata") is not None:
-        out["metadata"] = data["metadata"]
-    else:
-        out["metadata"] = {}
-    return out

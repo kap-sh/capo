@@ -36,52 +36,6 @@ class ScoringConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScoringConfiguration) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.enablement_status
-
-    out["status"] = capo_resiliencehubv2.types.enablement_status.serialize_json(
-        value["status"]
-    )
-    if "scope" in value:
-        import capo_resiliencehubv2.types.scoring_configuration_scope
-
-        out["scope"] = (
-            capo_resiliencehubv2.types.scoring_configuration_scope.serialize_json(
-                value["scope"]
-            )
-        )
-    if "source" in value:
-        import capo_resiliencehubv2.types.scoring_configuration_source
-
-        out["source"] = (
-            capo_resiliencehubv2.types.scoring_configuration_source.serialize_json(
-                value["source"]
-            )
-        )
-    if "signals" in value:
-        import capo_resiliencehubv2.types.scoring_signals
-
-        out["signals"] = capo_resiliencehubv2.types.scoring_signals.serialize_json(
-            value["signals"]
-        )
-    if "score_thresholds" in value:
-        import capo_resiliencehubv2.types.score_thresholds
-
-        out["scoreThresholds"] = (
-            capo_resiliencehubv2.types.score_thresholds.serialize_json(
-                value["score_thresholds"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["updatedAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScoringConfiguration:
     out: ScoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

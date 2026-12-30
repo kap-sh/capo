@@ -16,18 +16,6 @@ class ListAccessPointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccessPointsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_s3files.types.access_points
-
-    out["accessPoints"] = capo_s3files.types.access_points.serialize_json(
-        value["access_points"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListAccessPointsResponse:
     out: ListAccessPointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

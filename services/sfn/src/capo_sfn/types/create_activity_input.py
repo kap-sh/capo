@@ -38,24 +38,3 @@ def serialize_aws_json_1_0(value: CreateActivityInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateActivityInput:
-    out: CreateActivityInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("tags") is not None:
-        import capo_sfn.types.tag_list
-
-        out["tags"] = capo_sfn.types.tag_list.deserialize_aws_json_1_0(data["tags"])
-    if data.get("encryptionConfiguration") is not None:
-        import capo_sfn.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_sfn.types.encryption_configuration.deserialize_aws_json_1_0(
-                data["encryptionConfiguration"]
-            )
-        )
-    return out

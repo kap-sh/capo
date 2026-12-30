@@ -19,21 +19,6 @@ class ListComplianceItemsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListComplianceItemsResult) -> dict:
-    out: dict = {}
-    if "compliance_items" in value:
-        import capo_ssm.types.compliance_item_list
-
-        out["ComplianceItems"] = (
-            capo_ssm.types.compliance_item_list.serialize_aws_json_1_1(
-                value["compliance_items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListComplianceItemsResult:
     out: ListComplianceItemsResult = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceItems") is not None:

@@ -17,12 +17,3 @@ class TestWirelessDeviceRequest(TypedDict, closed=True):
 def serialize_json(value: TestWirelessDeviceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> TestWirelessDeviceRequest:
-    out: TestWirelessDeviceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    return out

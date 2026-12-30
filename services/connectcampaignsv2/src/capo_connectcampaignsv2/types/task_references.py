@@ -20,14 +20,3 @@ def serialize_json(input_to_serialize: TaskReferences) -> dict:
 
         out[key] = capo_connectcampaignsv2.types.task_reference.serialize_json(value)
     return out
-
-
-def deserialize_json(data: dict) -> TaskReferences:
-    out: TaskReferences = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_connectcampaignsv2.types.task_reference
-
-        out[key] = capo_connectcampaignsv2.types.task_reference.deserialize_json(value)
-    return out

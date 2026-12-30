@@ -19,20 +19,6 @@ class DBSubnetGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBSubnetGroupMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "db_subnet_groups" in value:
-        import capo_rds.types.db_subnet_groups
-
-        capo_rds.types.db_subnet_groups.serialize_query(
-            value["db_subnet_groups"], pairs, f"{key_prefix}DBSubnetGroups"
-        )
-
-
 def deserialize_query(el: Element) -> DBSubnetGroupMessage:
     out: DBSubnetGroupMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

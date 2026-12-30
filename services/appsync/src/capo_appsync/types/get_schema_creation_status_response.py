@@ -17,17 +17,6 @@ class GetSchemaCreationStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSchemaCreationStatusResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_appsync.types.schema_status
-
-        out["status"] = capo_appsync.types.schema_status.serialize_json(value["status"])
-    if "details" in value:
-        out["details"] = value["details"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetSchemaCreationStatusResponse:
     out: GetSchemaCreationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

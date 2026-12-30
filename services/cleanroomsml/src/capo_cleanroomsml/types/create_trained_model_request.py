@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cleanroomsml.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cleanroomsml.types.account_id
     import capo_cleanroomsml.types.configured_model_algorithm_association_arn
@@ -136,94 +134,5 @@ def serialize_json(value: CreateTrainedModelRequest) -> dict:
     if "ml_model_training_payer_account_id" in value:
         out["mlModelTrainingPayerAccountId"] = value[
             "ml_model_training_payer_account_id"
-        ]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateTrainedModelRequest:
-    out: CreateTrainedModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("configuredModelAlgorithmAssociationArn") is not None:
-        out["configured_model_algorithm_association_arn"] = data[
-            "configuredModelAlgorithmAssociationArn"
-        ]
-    else:
-        out["configured_model_algorithm_association_arn"] = ""
-    if data.get("hyperparameters") is not None:
-        import capo_cleanroomsml.types.hyper_parameters
-
-        out["hyperparameters"] = (
-            capo_cleanroomsml.types.hyper_parameters.deserialize_json(
-                data["hyperparameters"]
-            )
-        )
-    if data.get("environment") is not None:
-        import capo_cleanroomsml.types.environment
-
-        out["environment"] = capo_cleanroomsml.types.environment.deserialize_json(
-            data["environment"]
-        )
-    if data.get("resourceConfig") is not None:
-        import capo_cleanroomsml.types.resource_config
-
-        out["resource_config"] = (
-            capo_cleanroomsml.types.resource_config.deserialize_json(
-                data["resourceConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateTrainedModelRequest.resource_config required")
-    if data.get("stoppingCondition") is not None:
-        import capo_cleanroomsml.types.stopping_condition
-
-        out["stopping_condition"] = (
-            capo_cleanroomsml.types.stopping_condition.deserialize_json(
-                data["stoppingCondition"]
-            )
-        )
-    if data.get("incrementalTrainingDataChannels") is not None:
-        import capo_cleanroomsml.types.incremental_training_data_channels
-
-        out["incremental_training_data_channels"] = (
-            capo_cleanroomsml.types.incremental_training_data_channels.deserialize_json(
-                data["incrementalTrainingDataChannels"]
-            )
-        )
-    if data.get("dataChannels") is not None:
-        import capo_cleanroomsml.types.model_training_data_channels
-
-        out["data_channels"] = (
-            capo_cleanroomsml.types.model_training_data_channels.deserialize_json(
-                data["dataChannels"]
-            )
-        )
-    else:
-        out["data_channels"] = []
-    if data.get("trainingInputMode") is not None:
-        import capo_cleanroomsml.types.training_input_mode
-
-        out["training_input_mode"] = (
-            capo_cleanroomsml.types.training_input_mode.deserialize_json(
-                data["trainingInputMode"]
-            )
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("tags") is not None:
-        import capo_cleanroomsml.types.tag_map
-
-        out["tags"] = capo_cleanroomsml.types.tag_map.deserialize_json(data["tags"])
-    if data.get("mlModelTrainingPayerAccountId") is not None:
-        out["ml_model_training_payer_account_id"] = data[
-            "mlModelTrainingPayerAccountId"
         ]
     return out

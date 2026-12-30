@@ -11,17 +11,6 @@ PrivateConnectionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateConnectionSummaryList) -> list:
-    import capo_devops_agent.types.private_connection_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_devops_agent.types.private_connection_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> PrivateConnectionSummaryList:
     import capo_devops_agent.types.private_connection_summary
 

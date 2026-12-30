@@ -21,22 +21,6 @@ class RichTextFieldType(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RichTextFieldType) -> dict:
-    out: dict = {}
-    if "max_length" in value:
-        out["MaxLength"] = value["max_length"]
-    import capo_partnercentral_marketing.types.allowed_tag_list
-
-    out["AllowedTags"] = (
-        capo_partnercentral_marketing.types.allowed_tag_list.serialize_cbor(
-            value["allowed_tags"]
-        )
-    )
-    if "placeholder" in value:
-        out["Placeholder"] = value["placeholder"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RichTextFieldType:
     out: RichTextFieldType = {}  # type: ignore[typeddict-item]
     if data.get("MaxLength") is not None:

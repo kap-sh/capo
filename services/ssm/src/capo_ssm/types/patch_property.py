@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ssm#PatchProperty``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PatchProperty: TypeAlias = Literal[
     "PRODUCT",
@@ -15,7 +15,3 @@ PatchProperty: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: PatchProperty) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> PatchProperty:
-    return cast(PatchProperty, data)

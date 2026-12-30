@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iot.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot.types.logging_options_payload
 
@@ -27,21 +25,4 @@ def serialize_json(value: SetLoggingOptionsRequest) -> dict:
             value["logging_options_payload"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> SetLoggingOptionsRequest:
-    out: SetLoggingOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("loggingOptionsPayload") is not None:
-        import capo_iot.types.logging_options_payload
-
-        out["logging_options_payload"] = (
-            capo_iot.types.logging_options_payload.deserialize_json(
-                data["loggingOptionsPayload"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "SetLoggingOptionsRequest.logging_options_payload required"
-        )
     return out

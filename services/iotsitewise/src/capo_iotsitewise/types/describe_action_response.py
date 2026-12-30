@@ -30,34 +30,6 @@ class DescribeActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeActionResponse) -> dict:
-    out: dict = {}
-    out["actionId"] = value["action_id"]
-    import capo_iotsitewise.types.target_resource
-
-    out["targetResource"] = capo_iotsitewise.types.target_resource.serialize_json(
-        value["target_resource"]
-    )
-    out["actionDefinitionId"] = value["action_definition_id"]
-    import capo_iotsitewise.types.action_payload
-
-    out["actionPayload"] = capo_iotsitewise.types.action_payload.serialize_json(
-        value["action_payload"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["executionTime"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["execution_time"]
-    )
-    if "resolve_to" in value:
-        import capo_iotsitewise.types.resolve_to
-
-        out["resolveTo"] = capo_iotsitewise.types.resolve_to.serialize_json(
-            value["resolve_to"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeActionResponse:
     out: DescribeActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("actionId") is not None:

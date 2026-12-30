@@ -25,29 +25,6 @@ class ExportRevisionsToS3ResponseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportRevisionsToS3ResponseDetails) -> dict:
-    out: dict = {}
-    out["DataSetId"] = value["data_set_id"]
-    if "encryption" in value:
-        import capo_dataexchange.types.export_server_side_encryption
-
-        out["Encryption"] = (
-            capo_dataexchange.types.export_server_side_encryption.serialize_json(
-                value["encryption"]
-            )
-        )
-    import capo_dataexchange.types.list_of_revision_destination_entry
-
-    out["RevisionDestinations"] = (
-        capo_dataexchange.types.list_of_revision_destination_entry.serialize_json(
-            value["revision_destinations"]
-        )
-    )
-    if "event_action_arn" in value:
-        out["EventActionArn"] = value["event_action_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExportRevisionsToS3ResponseDetails:
     out: ExportRevisionsToS3ResponseDetails = {}  # type: ignore[typeddict-item]
     if data.get("DataSetId") is not None:

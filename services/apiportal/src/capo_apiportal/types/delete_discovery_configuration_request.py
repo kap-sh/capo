@@ -11,8 +11,3 @@ class DeleteDiscoveryConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteDiscoveryConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDiscoveryConfigurationRequest:
-    out: DeleteDiscoveryConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out

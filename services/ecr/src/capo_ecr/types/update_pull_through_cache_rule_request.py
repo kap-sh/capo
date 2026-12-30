@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: UpdatePullThroughCacheRuleRequest) -> dict:
     if "upstream_role_arn" in value:
         out["upstreamRoleArn"] = value["upstream_role_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdatePullThroughCacheRuleRequest:
-    out: UpdatePullThroughCacheRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("ecrRepositoryPrefix") is not None:
-        out["ecr_repository_prefix"] = data["ecrRepositoryPrefix"]
-    else:
-        out["ecr_repository_prefix"] = ""
-    if data.get("credentialArn") is not None:
-        out["credential_arn"] = data["credentialArn"]
-    if data.get("customRoleArn") is not None:
-        out["custom_role_arn"] = data["customRoleArn"]
-    if data.get("upstreamRoleArn") is not None:
-        out["upstream_role_arn"] = data["upstreamRoleArn"]
-    return out

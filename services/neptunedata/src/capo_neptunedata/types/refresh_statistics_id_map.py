@@ -9,13 +9,6 @@ class RefreshStatisticsIdMap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RefreshStatisticsIdMap) -> dict:
-    out: dict = {}
-    if "statistics_id" in value:
-        out["statisticsId"] = value["statistics_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RefreshStatisticsIdMap:
     out: RefreshStatisticsIdMap = {}  # type: ignore[typeddict-item]
     if data.get("statisticsId") is not None:

@@ -21,16 +21,3 @@ def serialize_aws_json_1_0(value: RemovePermissionRequest) -> dict:
     out["QueueUrl"] = value["queue_url"]
     out["Label"] = value["label"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RemovePermissionRequest:
-    out: RemovePermissionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueueUrl") is not None:
-        out["queue_url"] = data["QueueUrl"]
-    else:
-        out["queue_url"] = ""
-    if data.get("Label") is not None:
-        out["label"] = data["Label"]
-    else:
-        out["label"] = ""
-    return out

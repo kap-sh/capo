@@ -30,33 +30,6 @@ class ExpressS3TablePublishStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpressS3TablePublishStatus) -> dict:
-    out: dict = {}
-    if "s3_tables" in value:
-        import capo_redshift_serverless.types.s3_table_name_list
-
-        out["s3Tables"] = (
-            capo_redshift_serverless.types.s3_table_name_list.serialize_aws_json_1_1(
-                value["s3_tables"]
-            )
-        )
-    if "s3_table_namespace" in value:
-        out["s3TableNamespace"] = value["s3_table_namespace"]
-    if "s3_table_granularity" in value:
-        out["s3TableGranularity"] = value["s3_table_granularity"]
-    if "enabled_all" in value:
-        out["enabledAll"] = value["enabled_all"]
-    if "last_ingestion_times" in value:
-        import capo_redshift_serverless.types.s3_table_last_ingestion_time_map
-
-        out["lastIngestionTimes"] = (
-            capo_redshift_serverless.types.s3_table_last_ingestion_time_map.serialize_aws_json_1_1(
-                value["last_ingestion_times"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExpressS3TablePublishStatus:
     out: ExpressS3TablePublishStatus = {}  # type: ignore[typeddict-item]
     if data.get("s3Tables") is not None:

@@ -14,14 +14,6 @@ class GetMonitorSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMonitorSettingsResponse) -> dict:
-    out: dict = {}
-    import capo_deadline.types.settings_map
-
-    out["settings"] = capo_deadline.types.settings_map.serialize_json(value["settings"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetMonitorSettingsResponse:
     out: GetMonitorSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("settings") is not None:

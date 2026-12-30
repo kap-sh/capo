@@ -36,43 +36,6 @@ class GetMaintenanceWindowExecutionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMaintenanceWindowExecutionResult) -> dict:
-    out: dict = {}
-    if "window_execution_id" in value:
-        out["WindowExecutionId"] = value["window_execution_id"]
-    if "task_ids" in value:
-        import capo_ssm.types.maintenance_window_execution_task_id_list
-
-        out["TaskIds"] = (
-            capo_ssm.types.maintenance_window_execution_task_id_list.serialize_aws_json_1_1(
-                value["task_ids"]
-            )
-        )
-    if "status" in value:
-        import capo_ssm.types.maintenance_window_execution_status
-
-        out["Status"] = (
-            capo_ssm.types.maintenance_window_execution_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_details" in value:
-        out["StatusDetails"] = value["status_details"]
-    if "start_time" in value:
-        import capo_ssm.types.date_time
-
-        out["StartTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_ssm.types.date_time
-
-        out["EndTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowExecutionResult:
     out: GetMaintenanceWindowExecutionResult = {}  # type: ignore[typeddict-item]
     if data.get("WindowExecutionId") is not None:

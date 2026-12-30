@@ -47,57 +47,6 @@ class CreateProductRestEndpointPageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProductRestEndpointPageResponse) -> dict:
-    out: dict = {}
-    if "display_content" in value:
-        import capo_apigatewayv2.types.endpoint_display_content_response
-
-        out["displayContent"] = (
-            capo_apigatewayv2.types.endpoint_display_content_response.serialize_json(
-                value["display_content"]
-            )
-        )
-    if "last_modified" in value:
-        import capo_apigatewayv2.types.__timestamp_iso8601
-
-        out["lastModified"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.serialize_json(
-                value["last_modified"]
-            )
-        )
-    if "product_rest_endpoint_page_arn" in value:
-        out["productRestEndpointPageArn"] = value["product_rest_endpoint_page_arn"]
-    if "product_rest_endpoint_page_id" in value:
-        out["productRestEndpointPageId"] = value["product_rest_endpoint_page_id"]
-    if "rest_endpoint_identifier" in value:
-        import capo_apigatewayv2.types.rest_endpoint_identifier
-
-        out["restEndpointIdentifier"] = (
-            capo_apigatewayv2.types.rest_endpoint_identifier.serialize_json(
-                value["rest_endpoint_identifier"]
-            )
-        )
-    if "status" in value:
-        import capo_apigatewayv2.types.status
-
-        out["status"] = capo_apigatewayv2.types.status.serialize_json(value["status"])
-    if "status_exception" in value:
-        import capo_apigatewayv2.types.status_exception
-
-        out["statusException"] = (
-            capo_apigatewayv2.types.status_exception.serialize_json(
-                value["status_exception"]
-            )
-        )
-    if "try_it_state" in value:
-        import capo_apigatewayv2.types.try_it_state
-
-        out["tryItState"] = capo_apigatewayv2.types.try_it_state.serialize_json(
-            value["try_it_state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateProductRestEndpointPageResponse:
     out: CreateProductRestEndpointPageResponse = {}  # type: ignore[typeddict-item]
     if data.get("displayContent") is not None:

@@ -11,7 +11,3 @@ SourceServerIDs: TypeAlias = list["capo_drs.types.source_server_id.SourceServerI
 # --- restJson1 ser/de ---
 def serialize_json(value: SourceServerIDs) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> SourceServerIDs:
-    return [item for item in data if item is not None]

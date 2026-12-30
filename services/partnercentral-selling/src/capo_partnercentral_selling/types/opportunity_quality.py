@@ -11,15 +11,6 @@ class OpportunityQuality(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunityQuality) -> dict:
-    out: dict = {}
-    if "score" in value:
-        out["Score"] = value["score"]
-    if "trend" in value:
-        out["Trend"] = value["trend"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpportunityQuality:
     out: OpportunityQuality = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:

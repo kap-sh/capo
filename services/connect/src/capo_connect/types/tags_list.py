@@ -9,15 +9,6 @@ TagsList: TypeAlias = list["capo_connect.types.tag_set.TagSet"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagsList) -> list:
-    import capo_connect.types.tag_set
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.tag_set.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TagsList:
     import capo_connect.types.tag_set
 

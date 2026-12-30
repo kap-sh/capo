@@ -16,13 +16,6 @@ class CreateTrainingPlanResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTrainingPlanResponse) -> dict:
-    out: dict = {}
-    if "training_plan_arn" in value:
-        out["TrainingPlanArn"] = value["training_plan_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateTrainingPlanResponse:
     out: CreateTrainingPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrainingPlanArn") is not None:

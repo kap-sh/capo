@@ -13,7 +13,3 @@ RegistryIdList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: RegistryIdList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> RegistryIdList:
-    return [item for item in data if item is not None]

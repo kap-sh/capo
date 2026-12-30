@@ -25,12 +25,3 @@ def serialize_aws_json_1_1(value: StopEdgeDeploymentStageRequest) -> dict:
     if "stage_name" in value:
         out["StageName"] = value["stage_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopEdgeDeploymentStageRequest:
-    out: StopEdgeDeploymentStageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EdgeDeploymentPlanName") is not None:
-        out["edge_deployment_plan_name"] = data["EdgeDeploymentPlanName"]
-    if data.get("StageName") is not None:
-        out["stage_name"] = data["StageName"]
-    return out

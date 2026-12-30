@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_guardduty.errors import DeserializationError, SerializationError
+from capo_guardduty.errors import DeserializationError
 from capo_guardduty.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -40,45 +40,6 @@ SupportingData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportingData) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"SupportingData: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "Fetch" in value:
-        import capo_guardduty.types.fetch_record
-
-        return {
-            "fetch": capo_guardduty.types.fetch_record.serialize_json(value["Fetch"])
-        }
-    elif "Analysis" in value:
-        import capo_guardduty.types.analysis_record
-
-        return {
-            "analysis": capo_guardduty.types.analysis_record.serialize_json(
-                value["Analysis"]
-            )
-        }
-    elif "Observation" in value:
-        import capo_guardduty.types.observation_record
-
-        return {
-            "observation": capo_guardduty.types.observation_record.serialize_json(
-                value["Observation"]
-            )
-        }
-    elif "Metadata" in value:
-        import capo_guardduty.types.metadata_record
-
-        return {
-            "metadata": capo_guardduty.types.metadata_record.serialize_json(
-                value["Metadata"]
-            )
-        }
-    else:
-        raise SerializationError("SupportingData: no variant present")
-
-
 def deserialize_json(data: dict) -> SupportingData:
     if data.get("fetch") is not None:
         import capo_guardduty.types.fetch_record

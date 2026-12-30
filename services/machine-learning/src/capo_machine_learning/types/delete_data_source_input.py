@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteDataSourceInput) -> dict:
     out: dict = {}
     out["DataSourceId"] = value["data_source_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteDataSourceInput:
-    out: DeleteDataSourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("DataSourceId") is not None:
-        out["data_source_id"] = data["DataSourceId"]
-    else:
-        out["data_source_id"] = ""
-    return out

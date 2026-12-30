@@ -11,17 +11,6 @@ DataSourceAttachmentSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceAttachmentSummaryList) -> list:
-    import capo_opensearch.types.data_source_attachment_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_opensearch.types.data_source_attachment_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DataSourceAttachmentSummaryList:
     import capo_opensearch.types.data_source_attachment_summary
 

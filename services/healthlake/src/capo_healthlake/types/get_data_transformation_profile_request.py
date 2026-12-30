@@ -23,14 +23,3 @@ def serialize_aws_json_1_0(value: GetDataTransformationProfileRequest) -> dict:
     if "profile_version" in value:
         out["ProfileVersion"] = value["profile_version"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetDataTransformationProfileRequest:
-    out: GetDataTransformationProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("ProfileVersion") is not None:
-        out["profile_version"] = data["ProfileVersion"]
-    return out

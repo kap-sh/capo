@@ -42,25 +42,6 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateChannelRequest:
-    out: UpdateChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelArn") is not None:
-        out["channel_arn"] = data["ChannelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Mode") is not None:
-        import capo_chime_sdk_messaging.types.channel_mode
-
-        out["mode"] = capo_chime_sdk_messaging.types.channel_mode.deserialize_json(
-            data["Mode"]
-        )
-    if data.get("Metadata") is not None:
-        out["metadata"] = data["Metadata"]
-    return out
-
-
 def redact_sensitive(value: UpdateChannelRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

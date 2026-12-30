@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.integer_optional
     import capo_redshift.types.string
@@ -57,25 +55,3 @@ def serialize_query(
                 str(value["manual_snapshot_retention_period"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> EnableSnapshotCopyMessage:
-    out: EnableSnapshotCopyMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_destination_region = el.find("DestinationRegion")
-    if child_destination_region is not None:
-        out["destination_region"] = str(child_destination_region.text or "")
-    child_retention_period = el.find("RetentionPeriod")
-    if child_retention_period is not None:
-        out["retention_period"] = int(child_retention_period.text or "")
-    child_snapshot_copy_grant_name = el.find("SnapshotCopyGrantName")
-    if child_snapshot_copy_grant_name is not None:
-        out["snapshot_copy_grant_name"] = str(child_snapshot_copy_grant_name.text or "")
-    child_manual_snapshot_retention_period = el.find("ManualSnapshotRetentionPeriod")
-    if child_manual_snapshot_retention_period is not None:
-        out["manual_snapshot_retention_period"] = int(
-            child_manual_snapshot_retention_period.text or ""
-        )
-    return out

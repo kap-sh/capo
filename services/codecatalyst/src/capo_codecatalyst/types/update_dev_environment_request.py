@@ -54,34 +54,3 @@ def serialize_json(value: UpdateDevEnvironmentRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDevEnvironmentRequest:
-    out: UpdateDevEnvironmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("spaceName") is not None:
-        out["space_name"] = data["spaceName"]
-    else:
-        out["space_name"] = ""
-    if data.get("projectName") is not None:
-        out["project_name"] = data["projectName"]
-    else:
-        out["project_name"] = ""
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("alias") is not None:
-        out["alias"] = data["alias"]
-    if data.get("ides") is not None:
-        import capo_codecatalyst.types.ide_configuration_list
-
-        out["ides"] = capo_codecatalyst.types.ide_configuration_list.deserialize_json(
-            data["ides"]
-        )
-    if data.get("instanceType") is not None:
-        out["instance_type"] = data["instanceType"]
-    if data.get("inactivityTimeoutMinutes") is not None:
-        out["inactivity_timeout_minutes"] = data["inactivityTimeoutMinutes"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

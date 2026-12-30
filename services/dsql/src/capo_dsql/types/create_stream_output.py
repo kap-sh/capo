@@ -32,28 +32,6 @@ class CreateStreamOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateStreamOutput) -> dict:
-    out: dict = {}
-    out["clusterIdentifier"] = value["cluster_identifier"]
-    out["streamIdentifier"] = value["stream_identifier"]
-    out["arn"] = value["arn"]
-    import capo_dsql.types.stream_status
-
-    out["status"] = capo_dsql.types.stream_status.serialize_json(value["status"])
-    import capo_dsql.types.stream_creation_time
-
-    out["creationTime"] = capo_dsql.types.stream_creation_time.serialize_json(
-        value["creation_time"]
-    )
-    import capo_dsql.types.stream_ordering
-
-    out["ordering"] = capo_dsql.types.stream_ordering.serialize_json(value["ordering"])
-    import capo_dsql.types.stream_format
-
-    out["format"] = capo_dsql.types.stream_format.serialize_json(value["format"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateStreamOutput:
     out: CreateStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("clusterIdentifier") is not None:

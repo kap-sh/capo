@@ -16,12 +16,6 @@ class DeleteLandingZoneOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteLandingZoneOutput) -> dict:
-    out: dict = {}
-    out["operationIdentifier"] = value["operation_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteLandingZoneOutput:
     out: DeleteLandingZoneOutput = {}  # type: ignore[typeddict-item]
     if data.get("operationIdentifier") is not None:

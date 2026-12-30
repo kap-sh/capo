@@ -54,56 +54,6 @@ class HarvestJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarvestJob) -> dict:
-    out: dict = {}
-    out["ChannelGroupName"] = value["channel_group_name"]
-    out["ChannelName"] = value["channel_name"]
-    out["OriginEndpointName"] = value["origin_endpoint_name"]
-    import capo_mediapackagev2.types.destination
-
-    out["Destination"] = capo_mediapackagev2.types.destination.serialize_json(
-        value["destination"]
-    )
-    out["HarvestJobName"] = value["harvest_job_name"]
-    import capo_mediapackagev2.types.harvested_manifests
-
-    out["HarvestedManifests"] = (
-        capo_mediapackagev2.types.harvested_manifests.serialize_json(
-            value["harvested_manifests"]
-        )
-    )
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_mediapackagev2.types.harvester_schedule_configuration
-
-    out["ScheduleConfiguration"] = (
-        capo_mediapackagev2.types.harvester_schedule_configuration.serialize_json(
-            value["schedule_configuration"]
-        )
-    )
-    out["Arn"] = value["arn"]
-    import capo_mediapackagev2.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_mediapackagev2.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_mediapackagev2.types._prelude.timestamp
-
-    out["ModifiedAt"] = capo_mediapackagev2.types._prelude.timestamp.serialize_json(
-        value["modified_at"]
-    )
-    import capo_mediapackagev2.types.harvest_job_status
-
-    out["Status"] = capo_mediapackagev2.types.harvest_job_status.serialize_json(
-        value["status"]
-    )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "e_tag" in value:
-        out["ETag"] = value["e_tag"]
-    return out
-
-
 def deserialize_json(data: dict) -> HarvestJob:
     out: HarvestJob = {}  # type: ignore[typeddict-item]
     if data.get("ChannelGroupName") is not None:

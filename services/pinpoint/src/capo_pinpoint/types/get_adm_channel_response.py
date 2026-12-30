@@ -15,19 +15,6 @@ class GetAdmChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAdmChannelResponse) -> dict:
-    out: dict = {}
-    if "adm_channel_response" in value:
-        import capo_pinpoint.types.adm_channel_response
-
-        out["ADMChannelResponse"] = (
-            capo_pinpoint.types.adm_channel_response.serialize_json(
-                value["adm_channel_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAdmChannelResponse:
     out: GetAdmChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ADMChannelResponse") is not None:

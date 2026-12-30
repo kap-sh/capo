@@ -16,13 +16,6 @@ class CarrierStatusInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CarrierStatusInformation) -> dict:
-    out: dict = {}
-    out["CarrierName"] = value["carrier_name"]
-    out["Status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CarrierStatusInformation:
     out: CarrierStatusInformation = {}  # type: ignore[typeddict-item]
     if data.get("CarrierName") is not None:

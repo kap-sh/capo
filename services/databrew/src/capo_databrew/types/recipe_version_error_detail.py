@@ -22,17 +22,6 @@ class RecipeVersionErrorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecipeVersionErrorDetail) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "recipe_version" in value:
-        out["RecipeVersion"] = value["recipe_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecipeVersionErrorDetail:
     out: RecipeVersionErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

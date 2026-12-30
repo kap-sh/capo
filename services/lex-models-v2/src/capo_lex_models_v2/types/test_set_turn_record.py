@@ -27,23 +27,6 @@ class TestSetTurnRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSetTurnRecord) -> dict:
-    out: dict = {}
-    out["recordNumber"] = value["record_number"]
-    if "conversation_id" in value:
-        out["conversationId"] = value["conversation_id"]
-    if "turn_number" in value:
-        out["turnNumber"] = value["turn_number"]
-    import capo_lex_models_v2.types.turn_specification
-
-    out["turnSpecification"] = (
-        capo_lex_models_v2.types.turn_specification.serialize_json(
-            value["turn_specification"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TestSetTurnRecord:
     out: TestSetTurnRecord = {}  # type: ignore[typeddict-item]
     if data.get("recordNumber") is not None:

@@ -14,13 +14,6 @@ class MedicalTranscript(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MedicalTranscript) -> dict:
-    out: dict = {}
-    if "transcript_file_uri" in value:
-        out["TranscriptFileUri"] = value["transcript_file_uri"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MedicalTranscript:
     out: MedicalTranscript = {}  # type: ignore[typeddict-item]
     if data.get("TranscriptFileUri") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> MedicalTranscript:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MedicalTranscript) -> dict:
-    out: dict = {}
-    if "transcript_file_uri" in value:
-        out["TranscriptFileUri"] = value["transcript_file_uri"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MedicalTranscript:
     out: MedicalTranscript = {}  # type: ignore[typeddict-item]
     if data.get("TranscriptFileUri") is not None:

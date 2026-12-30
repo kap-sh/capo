@@ -27,25 +27,6 @@ class UpdateChannelMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChannelMessageResponse) -> dict:
-    out: dict = {}
-    if "channel_arn" in value:
-        out["ChannelArn"] = value["channel_arn"]
-    if "message_id" in value:
-        out["MessageId"] = value["message_id"]
-    if "status" in value:
-        import capo_chime_sdk_messaging.types.channel_message_status_structure
-
-        out["Status"] = (
-            capo_chime_sdk_messaging.types.channel_message_status_structure.serialize_json(
-                value["status"]
-            )
-        )
-    if "sub_channel_id" in value:
-        out["SubChannelId"] = value["sub_channel_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateChannelMessageResponse:
     out: UpdateChannelMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:

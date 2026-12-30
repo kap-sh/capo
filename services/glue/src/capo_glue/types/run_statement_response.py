@@ -14,12 +14,6 @@ class RunStatementResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunStatementResponse) -> dict:
-    out: dict = {}
-    out["Id"] = value.get("id", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RunStatementResponse:
     out: RunStatementResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

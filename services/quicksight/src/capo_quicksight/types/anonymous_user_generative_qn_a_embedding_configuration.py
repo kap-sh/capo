@@ -20,12 +20,3 @@ def serialize_json(value: AnonymousUserGenerativeQnAEmbeddingConfiguration) -> d
     out: dict = {}
     out["InitialTopicId"] = value["initial_topic_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AnonymousUserGenerativeQnAEmbeddingConfiguration:
-    out: AnonymousUserGenerativeQnAEmbeddingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("InitialTopicId") is not None:
-        out["initial_topic_id"] = data["InitialTopicId"]
-    else:
-        out["initial_topic_id"] = ""
-    return out

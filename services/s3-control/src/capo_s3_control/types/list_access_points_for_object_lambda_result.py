@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.non_empty_max_length1024_string
@@ -23,20 +23,6 @@ class ListAccessPointsForObjectLambdaResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListAccessPointsForObjectLambdaResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "object_lambda_access_point_list" in value:
-        import capo_s3_control.types.object_lambda_access_point_list
-
-        capo_s3_control.types.object_lambda_access_point_list.serialize_xml(
-            value["object_lambda_access_point_list"], el, "ObjectLambdaAccessPointList"
-        )
-    if "next_token" in value:
-        SubElement(el, "NextToken").text = str(value["next_token"])
-
-
 def deserialize_xml(el: Element) -> ListAccessPointsForObjectLambdaResult:
     out: ListAccessPointsForObjectLambdaResult = {}  # type: ignore[typeddict-item]
     child_object_lambda_access_point_list = el.find("ObjectLambdaAccessPointList")

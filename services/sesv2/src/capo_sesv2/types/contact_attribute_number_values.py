@@ -26,9 +26,5 @@ def serialize_json(value: ContactAttributeNumberValues) -> list:
     ]
 
 
-def deserialize_json(data: list) -> ContactAttributeNumberValues:
-    return [float(item) for item in data if item is not None]
-
-
 def redact_sensitive(value: ContactAttributeNumberValues) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -14,17 +14,6 @@ class UpdateDomainResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateDomainResponse) -> dict:
-    out: dict = {}
-    if "domain" in value:
-        import capo_voice_id.types.domain
-
-        out["Domain"] = capo_voice_id.types.domain.serialize_aws_json_1_0(
-            value["domain"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateDomainResponse:
     out: UpdateDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:

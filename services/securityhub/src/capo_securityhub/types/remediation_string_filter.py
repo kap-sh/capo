@@ -40,24 +40,3 @@ def serialize_json(value: RemediationStringFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> RemediationStringFilter:
-    out: RemediationStringFilter = {}  # type: ignore[typeddict-item]
-    if data.get("FieldName") is not None:
-        import capo_securityhub.types.remediation_string_field
-
-        out["field_name"] = (
-            capo_securityhub.types.remediation_string_field.deserialize_json(
-                data["FieldName"]
-            )
-        )
-    if data.get("Filter") is not None:
-        import capo_securityhub.types.remediation_string_filter_condition
-
-        out["filter"] = (
-            capo_securityhub.types.remediation_string_filter_condition.deserialize_json(
-                data["Filter"]
-            )
-        )
-    return out

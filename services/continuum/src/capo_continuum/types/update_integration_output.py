@@ -32,34 +32,6 @@ class UpdateIntegrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIntegrationOutput) -> dict:
-    out: dict = {}
-    out["integrationId"] = value["integration_id"]
-    out["integrationArn"] = value["integration_arn"]
-    out["name"] = value["name"]
-    import capo_continuum.types.integration_type
-
-    out["integrationType"] = capo_continuum.types.integration_type.serialize_json(
-        value["integration_type"]
-    )
-    import capo_continuum.types.provider_details
-
-    out["providerDetails"] = capo_continuum.types.provider_details.serialize_json(
-        value["provider_details"]
-    )
-    import capo_continuum._protocol.serialize
-
-    out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_continuum._protocol.serialize
-
-    out["updatedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateIntegrationOutput:
     out: UpdateIntegrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:

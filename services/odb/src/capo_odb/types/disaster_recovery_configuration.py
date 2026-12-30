@@ -24,31 +24,6 @@ class DisasterRecoveryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisasterRecoveryConfiguration) -> dict:
-    out: dict = {}
-    if "disaster_recovery_type" in value:
-        import capo_odb.types.disaster_recovery_type
-
-        out["disasterRecoveryType"] = (
-            capo_odb.types.disaster_recovery_type.serialize_aws_json_1_0(
-                value["disaster_recovery_type"]
-            )
-        )
-    if "is_replicate_automatic_backups" in value:
-        out["isReplicateAutomaticBackups"] = value["is_replicate_automatic_backups"]
-    if "is_snapshot_standby" in value:
-        out["isSnapshotStandby"] = value["is_snapshot_standby"]
-    if "time_snapshot_standby_enabled_till" in value:
-        import capo_odb._protocol.serialize
-
-        out["timeSnapshotStandbyEnabledTill"] = (
-            capo_odb._protocol.serialize.fmt_date_time(
-                value["time_snapshot_standby_enabled_till"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DisasterRecoveryConfiguration:
     out: DisasterRecoveryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("disasterRecoveryType") is not None:

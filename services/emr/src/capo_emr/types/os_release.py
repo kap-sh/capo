@@ -14,13 +14,6 @@ class OSRelease(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OSRelease) -> dict:
-    out: dict = {}
-    if "label" in value:
-        out["Label"] = value["label"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OSRelease:
     out: OSRelease = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:

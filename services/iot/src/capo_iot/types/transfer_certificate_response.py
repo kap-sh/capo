@@ -16,13 +16,6 @@ class TransferCertificateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransferCertificateResponse) -> dict:
-    out: dict = {}
-    if "transferred_certificate_arn" in value:
-        out["transferredCertificateArn"] = value["transferred_certificate_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> TransferCertificateResponse:
     out: TransferCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("transferredCertificateArn") is not None:

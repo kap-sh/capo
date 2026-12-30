@@ -42,41 +42,6 @@ class ClusterSchedulerConfigSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterSchedulerConfigSummary) -> dict:
-    out: dict = {}
-    if "cluster_scheduler_config_arn" in value:
-        out["ClusterSchedulerConfigArn"] = value["cluster_scheduler_config_arn"]
-    if "cluster_scheduler_config_id" in value:
-        out["ClusterSchedulerConfigId"] = value["cluster_scheduler_config_id"]
-    if "cluster_scheduler_config_version" in value:
-        out["ClusterSchedulerConfigVersion"] = value["cluster_scheduler_config_version"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "status" in value:
-        import capo_sagemaker.types.scheduler_resource_status
-
-        out["Status"] = (
-            capo_sagemaker.types.scheduler_resource_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterSchedulerConfigSummary:
     out: ClusterSchedulerConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("ClusterSchedulerConfigArn") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_backup_external.errors import DeserializationError, SerializationError
+from capo_backup_external.errors import DeserializationError
 from capo_backup_external.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -58,71 +58,6 @@ ResourceProviderMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceProviderMetadata) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ResourceProviderMetadata: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "MssqlServer" in value:
-        import capo_backup_external.types.resource_provider_metadata_for_mssql_server
-
-        return {
-            "MssqlServer": capo_backup_external.types.resource_provider_metadata_for_mssql_server.serialize_json(
-                value["MssqlServer"]
-            )
-        }
-    elif "NasShare" in value:
-        import capo_backup_external.types.resource_provider_metadata_for_nas_share
-
-        return {
-            "NasShare": capo_backup_external.types.resource_provider_metadata_for_nas_share.serialize_json(
-                value["NasShare"]
-            )
-        }
-    elif "OracledbServer" in value:
-        import capo_backup_external.types.resource_provider_metadata_for_oracledb_server
-
-        return {
-            "OracledbServer": capo_backup_external.types.resource_provider_metadata_for_oracledb_server.serialize_json(
-                value["OracledbServer"]
-            )
-        }
-    elif "OracledbCluster" in value:
-        import capo_backup_external.types.resource_provider_metadata_for_oracledb_cluster
-
-        return {
-            "OracledbCluster": capo_backup_external.types.resource_provider_metadata_for_oracledb_cluster.serialize_json(
-                value["OracledbCluster"]
-            )
-        }
-    elif "ServerHost" in value:
-        import capo_backup_external.types.resource_provider_metadata_for_server_host
-
-        return {
-            "ServerHost": capo_backup_external.types.resource_provider_metadata_for_server_host.serialize_json(
-                value["ServerHost"]
-            )
-        }
-    elif "VmwareEsxi" in value:
-        import capo_backup_external.types.resource_provider_metadata_for_vmware_esxi
-
-        return {
-            "VmwareEsxi": capo_backup_external.types.resource_provider_metadata_for_vmware_esxi.serialize_json(
-                value["VmwareEsxi"]
-            )
-        }
-    elif "VmwareVcenter" in value:
-        import capo_backup_external.types.resource_provider_metadata_for_vmware_vcenter
-
-        return {
-            "VmwareVcenter": capo_backup_external.types.resource_provider_metadata_for_vmware_vcenter.serialize_json(
-                value["VmwareVcenter"]
-            )
-        }
-    else:
-        raise SerializationError("ResourceProviderMetadata: no variant present")
-
-
 def deserialize_json(data: dict) -> ResourceProviderMetadata:
     if data.get("MssqlServer") is not None:
         import capo_backup_external.types.resource_provider_metadata_for_mssql_server

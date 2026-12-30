@@ -53,32 +53,3 @@ def serialize_aws_json_1_1(value: UpdateGatewayRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateGatewayRequest:
-    out: UpdateGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gateway") is not None:
-        out["gateway"] = data["gateway"]
-    else:
-        out["gateway"] = ""
-    if data.get("infrastructureRoleArn") is not None:
-        out["infrastructure_role_arn"] = data["infrastructureRoleArn"]
-    if data.get("deletionProtection") is not None:
-        out["deletion_protection"] = data["deletionProtection"]
-    if data.get("configuration") is not None:
-        import capo_ecs.types.update_gateway_configuration
-
-        out["configuration"] = (
-            capo_ecs.types.update_gateway_configuration.deserialize_aws_json_1_1(
-                data["configuration"]
-            )
-        )
-    if data.get("propagateTags") is not None:
-        import capo_ecs.types.propagate_gateway_tags
-
-        out["propagate_tags"] = (
-            capo_ecs.types.propagate_gateway_tags.deserialize_aws_json_1_1(
-                data["propagateTags"]
-            )
-        )
-    return out

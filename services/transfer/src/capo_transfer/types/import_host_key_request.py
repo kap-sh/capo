@@ -56,35 +56,6 @@ def serialize_aws_json_1_1(value: ImportHostKeyRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImportHostKeyRequest:
-    out: ImportHostKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServerId") is not None:
-        out["server_id"] = data["ServerId"]
-    else:
-        out["server_id"] = ""
-    if data.get("HostKeyBody") is not None:
-        out["host_key_body"] = data["HostKeyBody"]
-    else:
-        out["host_key_body"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_transfer.types.tags
-
-        out["tags"] = capo_transfer.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("StorageType") is not None:
-        import capo_transfer.types.host_key_storage_type
-
-        out["storage_type"] = (
-            capo_transfer.types.host_key_storage_type.deserialize_aws_json_1_1(
-                data["StorageType"]
-            )
-        )
-    if data.get("KmsKey") is not None:
-        out["kms_key"] = data["KmsKey"]
-    return out
-
-
 def redact_sensitive(value: ImportHostKeyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "host_key_body" in value:

@@ -11,15 +11,6 @@ DeletedUniqueIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletedUniqueIdList) -> list:
-    import capo_entityresolution.types.deleted_unique_id
-
-    out: list = []
-    for item in value:
-        out.append(capo_entityresolution.types.deleted_unique_id.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DeletedUniqueIdList:
     import capo_entityresolution.types.deleted_unique_id
 

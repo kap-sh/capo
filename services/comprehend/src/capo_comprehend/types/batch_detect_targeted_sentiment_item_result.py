@@ -19,21 +19,6 @@ class BatchDetectTargetedSentimentItemResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDetectTargetedSentimentItemResult) -> dict:
-    out: dict = {}
-    if "index" in value:
-        out["Index"] = value["index"]
-    if "entities" in value:
-        import capo_comprehend.types.list_of_targeted_sentiment_entities
-
-        out["Entities"] = (
-            capo_comprehend.types.list_of_targeted_sentiment_entities.serialize_aws_json_1_1(
-                value["entities"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDetectTargetedSentimentItemResult:
     out: BatchDetectTargetedSentimentItemResult = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDetectTargetedSentimentItemResu
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchDetectTargetedSentimentItemResult) -> dict:
-    out: dict = {}
-    if "index" in value:
-        out["Index"] = value["index"]
-    if "entities" in value:
-        import capo_comprehend.types.list_of_targeted_sentiment_entities
-
-        out["Entities"] = (
-            capo_comprehend.types.list_of_targeted_sentiment_entities.serialize_cbor(
-                value["entities"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchDetectTargetedSentimentItemResult:
     out: BatchDetectTargetedSentimentItemResult = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:

@@ -24,16 +24,6 @@ class DeletionWarning(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeletionWarning) -> dict:
-    out: dict = {}
-    if "configuration_id" in value:
-        out["configurationId"] = value["configuration_id"]
-    out["warningCode"] = value.get("warning_code", 0)
-    if "warning_text" in value:
-        out["warningText"] = value["warning_text"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeletionWarning:
     out: DeletionWarning = {}  # type: ignore[typeddict-item]
     if data.get("configurationId") is not None:

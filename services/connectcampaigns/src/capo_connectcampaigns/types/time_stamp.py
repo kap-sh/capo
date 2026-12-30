@@ -15,7 +15,3 @@ def serialize_json(value: TimeStamp) -> str:
         else value.replace(tzinfo=datetime.timezone.utc)
     )
     return value.isoformat().replace("+00:00", "Z")
-
-
-def deserialize_json(data: str) -> TimeStamp:
-    return datetime.datetime.fromisoformat(data.replace("Z", "+00:00"))

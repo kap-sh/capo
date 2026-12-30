@@ -16,14 +16,3 @@ def serialize_json(value: NodeSignalList) -> list:
     for item in value:
         out.append(capo_panorama.types.node_signal.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> NodeSignalList:
-    import capo_panorama.types.node_signal
-
-    out: NodeSignalList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_panorama.types.node_signal.deserialize_json(item))
-    return out

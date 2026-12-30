@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: ApplicationSystemRollbackConfiguration) -> dic
     out: dict = {}
     out["RollbackEnabled"] = value["rollback_enabled"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ApplicationSystemRollbackConfiguration:
-    out: ApplicationSystemRollbackConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("RollbackEnabled") is not None:
-        out["rollback_enabled"] = data["RollbackEnabled"]
-    else:
-        out["rollback_enabled"] = False
-    return out

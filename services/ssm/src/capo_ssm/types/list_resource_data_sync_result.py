@@ -19,21 +19,6 @@ class ListResourceDataSyncResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourceDataSyncResult) -> dict:
-    out: dict = {}
-    if "resource_data_sync_items" in value:
-        import capo_ssm.types.resource_data_sync_item_list
-
-        out["ResourceDataSyncItems"] = (
-            capo_ssm.types.resource_data_sync_item_list.serialize_aws_json_1_1(
-                value["resource_data_sync_items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListResourceDataSyncResult:
     out: ListResourceDataSyncResult = {}  # type: ignore[typeddict-item]
     if data.get("ResourceDataSyncItems") is not None:

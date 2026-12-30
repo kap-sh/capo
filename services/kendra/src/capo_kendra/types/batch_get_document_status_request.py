@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: BatchGetDocumentStatusRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchGetDocumentStatusRequest:
-    out: BatchGetDocumentStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("DocumentInfoList") is not None:
-        import capo_kendra.types.document_info_list
-
-        out["document_info_list"] = (
-            capo_kendra.types.document_info_list.deserialize_aws_json_1_1(
-                data["DocumentInfoList"]
-            )
-        )
-    else:
-        out["document_info_list"] = []
-    return out

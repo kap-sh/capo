@@ -19,17 +19,6 @@ class ResourceError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceError) -> dict:
-    out: dict = {}
-    if "logical_resource_id" in value:
-        out["logicalResourceId"] = value["logical_resource_id"]
-    if "physical_resource_id" in value:
-        out["physicalResourceId"] = value["physical_resource_id"]
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceError:
     out: ResourceError = {}  # type: ignore[typeddict-item]
     if data.get("logicalResourceId") is not None:

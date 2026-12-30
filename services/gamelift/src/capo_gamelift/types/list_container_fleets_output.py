@@ -21,21 +21,6 @@ class ListContainerFleetsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListContainerFleetsOutput) -> dict:
-    out: dict = {}
-    if "container_fleets" in value:
-        import capo_gamelift.types.container_fleet_list
-
-        out["ContainerFleets"] = (
-            capo_gamelift.types.container_fleet_list.serialize_aws_json_1_1(
-                value["container_fleets"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListContainerFleetsOutput:
     out: ListContainerFleetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContainerFleets") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListContainerFleetsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListContainerFleetsOutput) -> dict:
-    out: dict = {}
-    if "container_fleets" in value:
-        import capo_gamelift.types.container_fleet_list
-
-        out["ContainerFleets"] = (
-            capo_gamelift.types.container_fleet_list.serialize_cbor(
-                value["container_fleets"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListContainerFleetsOutput:
     out: ListContainerFleetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContainerFleets") is not None:

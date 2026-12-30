@@ -49,28 +49,3 @@ def serialize_json(value: TagSearchCondition) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TagSearchCondition:
-    out: TagSearchCondition = {}  # type: ignore[typeddict-item]
-    if data.get("tagKey") is not None:
-        out["tag_key"] = data["tagKey"]
-    if data.get("tagValue") is not None:
-        out["tag_value"] = data["tagValue"]
-    if data.get("tagKeyComparisonType") is not None:
-        import capo_connect.types.string_comparison_type
-
-        out["tag_key_comparison_type"] = (
-            capo_connect.types.string_comparison_type.deserialize_json(
-                data["tagKeyComparisonType"]
-            )
-        )
-    if data.get("tagValueComparisonType") is not None:
-        import capo_connect.types.string_comparison_type
-
-        out["tag_value_comparison_type"] = (
-            capo_connect.types.string_comparison_type.deserialize_json(
-                data["tagValueComparisonType"]
-            )
-        )
-    return out

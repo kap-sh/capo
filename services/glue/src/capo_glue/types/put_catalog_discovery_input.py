@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: PutCatalogDiscoveryInput) -> dict:
             value["mode"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutCatalogDiscoveryInput:
-    out: PutCatalogDiscoveryInput = {}  # type: ignore[typeddict-item]
-    if data.get("Mode") is not None:
-        import capo_glue.types.catalog_discovery_mode
-
-        out["mode"] = capo_glue.types.catalog_discovery_mode.deserialize_aws_json_1_1(
-            data["Mode"]
-        )
-    return out

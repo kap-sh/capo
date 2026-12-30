@@ -32,37 +32,6 @@ class InvoiceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvoiceDetails) -> dict:
-    out: dict = {}
-    out["invoiceId"] = value["invoice_id"]
-    if "due_status" in value:
-        import capo_payments.types.due_status
-
-        out["dueStatus"] = capo_payments.types.due_status.serialize_aws_json_1_0(
-            value["due_status"]
-        )
-    import capo_payments.types.billing_period
-
-    out["billingPeriod"] = capo_payments.types.billing_period.serialize_aws_json_1_0(
-        value["billing_period"]
-    )
-    import capo_payments.types._prelude.timestamp
-
-    out["dueDate"] = capo_payments.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["due_date"]
-    )
-    if "payment_terms" in value:
-        out["paymentTerms"] = value["payment_terms"]
-    import capo_payments.types.invoice_frequency
-
-    out["invoiceFrequency"] = (
-        capo_payments.types.invoice_frequency.serialize_aws_json_1_0(
-            value["invoice_frequency"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InvoiceDetails:
     out: InvoiceDetails = {}  # type: ignore[typeddict-item]
     if data.get("invoiceId") is not None:

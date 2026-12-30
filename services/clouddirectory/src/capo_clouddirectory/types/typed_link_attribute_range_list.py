@@ -20,16 +20,3 @@ def serialize_json(value: TypedLinkAttributeRangeList) -> list:
             capo_clouddirectory.types.typed_link_attribute_range.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> TypedLinkAttributeRangeList:
-    import capo_clouddirectory.types.typed_link_attribute_range
-
-    out: TypedLinkAttributeRangeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_clouddirectory.types.typed_link_attribute_range.deserialize_json(item)
-        )
-    return out

@@ -13,17 +13,6 @@ class MarketplaceProductSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MarketplaceProductSummary) -> dict:
-    out: dict = {}
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "product_code" in value:
-        out["ProductCode"] = value["product_code"]
-    if "product_name" in value:
-        out["ProductName"] = value["product_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MarketplaceProductSummary:
     out: MarketplaceProductSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProductId") is not None:

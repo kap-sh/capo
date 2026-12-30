@@ -17,23 +17,6 @@ class ManagedS3BackupAccess(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ManagedS3BackupAccess) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_odb.types.managed_resource_status
-
-        out["status"] = capo_odb.types.managed_resource_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    if "ipv4_addresses" in value:
-        import capo_odb.types.string_list
-
-        out["ipv4Addresses"] = capo_odb.types.string_list.serialize_aws_json_1_0(
-            value["ipv4_addresses"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ManagedS3BackupAccess:
     out: ManagedS3BackupAccess = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

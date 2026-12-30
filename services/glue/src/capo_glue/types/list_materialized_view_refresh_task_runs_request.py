@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: ListMaterializedViewRefreshTaskRunsRequest) ->
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListMaterializedViewRefreshTaskRunsRequest:
-    out: ListMaterializedViewRefreshTaskRunsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    else:
-        out["catalog_id"] = ""
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

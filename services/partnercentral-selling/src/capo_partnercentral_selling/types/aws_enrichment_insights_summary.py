@@ -13,17 +13,6 @@ class AwsEnrichmentInsightsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsEnrichmentInsightsSummary) -> dict:
-    out: dict = {}
-    if "marketplace_engagement_score" in value:
-        out["MarketplaceEngagementScore"] = value["marketplace_engagement_score"]
-    if "solution_category" in value:
-        out["SolutionCategory"] = value["solution_category"]
-    if "solution_score" in value:
-        out["SolutionScore"] = value["solution_score"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AwsEnrichmentInsightsSummary:
     out: AwsEnrichmentInsightsSummary = {}  # type: ignore[typeddict-item]
     if data.get("MarketplaceEngagementScore") is not None:

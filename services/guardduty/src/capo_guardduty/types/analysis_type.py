@@ -17,9 +17,5 @@ AnalysisType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AnalysisType:
     return cast(AnalysisType, data)

@@ -85,47 +85,6 @@ def serialize_json(value: UpdateTestCaseRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateTestCaseRequest:
-    out: UpdateTestCaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("TestCaseId") is not None:
-        out["test_case_id"] = data["TestCaseId"]
-    else:
-        out["test_case_id"] = ""
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    if data.get("EntryPoint") is not None:
-        import capo_connect.types.test_case_entry_point
-
-        out["entry_point"] = capo_connect.types.test_case_entry_point.deserialize_json(
-            data["EntryPoint"]
-        )
-    if data.get("InitializationData") is not None:
-        out["initialization_data"] = data["InitializationData"]
-    if data.get("SyntheticCustomerConfiguration") is not None:
-        import capo_connect.types.synthetic_customer_configuration
-
-        out["synthetic_customer_configuration"] = (
-            capo_connect.types.synthetic_customer_configuration.deserialize_json(
-                data["SyntheticCustomerConfiguration"]
-            )
-        )
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Status") is not None:
-        import capo_connect.types.test_case_status
-
-        out["status"] = capo_connect.types.test_case_status.deserialize_json(
-            data["Status"]
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateTestCaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "synthetic_customer_configuration" in value:

@@ -35,37 +35,6 @@ class ContactFlowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactFlowSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "contact_flow_type" in value:
-        import capo_connect.types.contact_flow_type
-
-        out["ContactFlowType"] = capo_connect.types.contact_flow_type.serialize_json(
-            value["contact_flow_type"]
-        )
-    if "contact_flow_state" in value:
-        import capo_connect.types.contact_flow_state
-
-        out["ContactFlowState"] = capo_connect.types.contact_flow_state.serialize_json(
-            value["contact_flow_state"]
-        )
-    if "contact_flow_status" in value:
-        import capo_connect.types.contact_flow_status
-
-        out["ContactFlowStatus"] = (
-            capo_connect.types.contact_flow_status.serialize_json(
-                value["contact_flow_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ContactFlowSummary:
     out: ContactFlowSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

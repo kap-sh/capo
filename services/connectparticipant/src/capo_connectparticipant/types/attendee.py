@@ -17,15 +17,6 @@ class Attendee(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Attendee) -> dict:
-    out: dict = {}
-    if "attendee_id" in value:
-        out["AttendeeId"] = value["attendee_id"]
-    if "join_token" in value:
-        out["JoinToken"] = value["join_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> Attendee:
     out: Attendee = {}  # type: ignore[typeddict-item]
     if data.get("AttendeeId") is not None:

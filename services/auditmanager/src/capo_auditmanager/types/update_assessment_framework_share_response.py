@@ -16,19 +16,6 @@ class UpdateAssessmentFrameworkShareResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssessmentFrameworkShareResponse) -> dict:
-    out: dict = {}
-    if "assessment_framework_share_request" in value:
-        import capo_auditmanager.types.assessment_framework_share_request
-
-        out["assessmentFrameworkShareRequest"] = (
-            capo_auditmanager.types.assessment_framework_share_request.serialize_json(
-                value["assessment_framework_share_request"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAssessmentFrameworkShareResponse:
     out: UpdateAssessmentFrameworkShareResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentFrameworkShareRequest") is not None:

@@ -14,15 +14,6 @@ class GetTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTypeResponse) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_appsync.types.type
-
-        out["type"] = capo_appsync.types.type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetTypeResponse:
     out: GetTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

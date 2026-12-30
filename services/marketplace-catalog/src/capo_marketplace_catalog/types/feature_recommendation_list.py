@@ -11,17 +11,6 @@ FeatureRecommendationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FeatureRecommendationList) -> list:
-    import capo_marketplace_catalog.types.feature_recommendation
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_catalog.types.feature_recommendation.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> FeatureRecommendationList:
     import capo_marketplace_catalog.types.feature_recommendation
 

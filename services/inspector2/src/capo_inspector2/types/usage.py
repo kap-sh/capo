@@ -28,36 +28,6 @@ class Usage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Usage) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    out["total"] = (
-        "NaN"
-        if value.get("total", 0) != value.get("total", 0)
-        else "Infinity"
-        if value.get("total", 0) == float("inf")
-        else "-Infinity"
-        if value.get("total", 0) == float("-inf")
-        else value.get("total", 0)
-    )
-    out["estimatedMonthlyCost"] = (
-        "NaN"
-        if value.get("estimated_monthly_cost", 0)
-        != value.get("estimated_monthly_cost", 0)
-        else "Infinity"
-        if value.get("estimated_monthly_cost", 0) == float("inf")
-        else "-Infinity"
-        if value.get("estimated_monthly_cost", 0) == float("-inf")
-        else value.get("estimated_monthly_cost", 0)
-    )
-    if "currency" in value:
-        out["currency"] = value["currency"]
-    if "cloud_provider" in value:
-        out["cloudProvider"] = value["cloud_provider"]
-    return out
-
-
 def deserialize_json(data: dict) -> Usage:
     out: Usage = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

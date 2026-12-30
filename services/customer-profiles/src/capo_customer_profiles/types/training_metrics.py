@@ -22,25 +22,6 @@ class TrainingMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainingMetrics) -> dict:
-    out: dict = {}
-    if "time" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["Time"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["time"]
-        )
-    if "metrics" in value:
-        import capo_customer_profiles.types.metrics
-
-        out["Metrics"] = capo_customer_profiles.types.metrics.serialize_json(
-            value["metrics"]
-        )
-    if "recommender_version_name" in value:
-        out["RecommenderVersionName"] = value["recommender_version_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> TrainingMetrics:
     out: TrainingMetrics = {}  # type: ignore[typeddict-item]
     if data.get("Time") is not None:

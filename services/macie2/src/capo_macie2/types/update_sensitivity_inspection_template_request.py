@@ -47,30 +47,3 @@ def serialize_json(value: UpdateSensitivityInspectionTemplateRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSensitivityInspectionTemplateRequest:
-    out: UpdateSensitivityInspectionTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("excludes") is not None:
-        import capo_macie2.types.sensitivity_inspection_template_excludes
-
-        out["excludes"] = (
-            capo_macie2.types.sensitivity_inspection_template_excludes.deserialize_json(
-                data["excludes"]
-            )
-        )
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("includes") is not None:
-        import capo_macie2.types.sensitivity_inspection_template_includes
-
-        out["includes"] = (
-            capo_macie2.types.sensitivity_inspection_template_includes.deserialize_json(
-                data["includes"]
-            )
-        )
-    return out

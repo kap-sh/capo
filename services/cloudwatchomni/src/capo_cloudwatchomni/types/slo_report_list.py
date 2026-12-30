@@ -9,15 +9,6 @@ SloReportList: TypeAlias = list["capo_cloudwatchomni.types.slo_report.SloReport"
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloReportList) -> list:
-    import capo_cloudwatchomni.types.slo_report
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatchomni.types.slo_report.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> SloReportList:
     import capo_cloudwatchomni.types.slo_report
 

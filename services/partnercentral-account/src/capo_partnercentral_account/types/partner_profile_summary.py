@@ -17,13 +17,6 @@ class PartnerProfileSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PartnerProfileSummary) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PartnerProfileSummary:
     out: PartnerProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -56,30 +56,3 @@ def serialize_aws_json_1_1(value: CreateUserProfileRequest) -> dict:
             value["user_settings"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateUserProfileRequest:
-    out: CreateUserProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainId") is not None:
-        out["domain_id"] = data["DomainId"]
-    if data.get("UserProfileName") is not None:
-        out["user_profile_name"] = data["UserProfileName"]
-    if data.get("SingleSignOnUserIdentifier") is not None:
-        out["single_sign_on_user_identifier"] = data["SingleSignOnUserIdentifier"]
-    if data.get("SingleSignOnUserValue") is not None:
-        out["single_sign_on_user_value"] = data["SingleSignOnUserValue"]
-    if data.get("Tags") is not None:
-        import capo_sagemaker.types.tag_list
-
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("UserSettings") is not None:
-        import capo_sagemaker.types.user_settings
-
-        out["user_settings"] = (
-            capo_sagemaker.types.user_settings.deserialize_aws_json_1_1(
-                data["UserSettings"]
-            )
-        )
-    return out

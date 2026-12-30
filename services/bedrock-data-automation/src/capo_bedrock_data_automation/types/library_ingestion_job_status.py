@@ -12,9 +12,5 @@ LibraryIngestionJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LibraryIngestionJobStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> LibraryIngestionJobStatus:
     return cast(LibraryIngestionJobStatus, data)

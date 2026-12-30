@@ -23,12 +23,3 @@ def serialize_json(value: LongRangeType) -> dict:
     if "end_value" in value:
         out["EndValue"] = value["end_value"]
     return out
-
-
-def deserialize_json(data: dict) -> LongRangeType:
-    out: LongRangeType = {}  # type: ignore[typeddict-item]
-    if data.get("StartValue") is not None:
-        out["start_value"] = data["StartValue"]
-    if data.get("EndValue") is not None:
-        out["end_value"] = data["EndValue"]
-    return out

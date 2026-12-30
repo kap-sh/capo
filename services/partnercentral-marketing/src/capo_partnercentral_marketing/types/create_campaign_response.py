@@ -17,13 +17,6 @@ class CreateCampaignResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateCampaignResponse) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateCampaignResponse:
     out: CreateCampaignResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

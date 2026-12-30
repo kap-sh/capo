@@ -37,47 +37,6 @@ class DescribeWhatIfAnalysisResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWhatIfAnalysisResponse) -> dict:
-    out: dict = {}
-    if "what_if_analysis_name" in value:
-        out["WhatIfAnalysisName"] = value["what_if_analysis_name"]
-    if "what_if_analysis_arn" in value:
-        out["WhatIfAnalysisArn"] = value["what_if_analysis_arn"]
-    if "forecast_arn" in value:
-        out["ForecastArn"] = value["forecast_arn"]
-    if "estimated_time_remaining_in_minutes" in value:
-        out["EstimatedTimeRemainingInMinutes"] = value[
-            "estimated_time_remaining_in_minutes"
-        ]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    if "time_series_selector" in value:
-        import capo_forecast.types.time_series_selector
-
-        out["TimeSeriesSelector"] = (
-            capo_forecast.types.time_series_selector.serialize_aws_json_1_1(
-                value["time_series_selector"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeWhatIfAnalysisResponse:
     out: DescribeWhatIfAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("WhatIfAnalysisName") is not None:

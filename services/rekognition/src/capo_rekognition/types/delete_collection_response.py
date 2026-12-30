@@ -14,13 +14,6 @@ class DeleteCollectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteCollectionResponse) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        out["StatusCode"] = value["status_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteCollectionResponse:
     out: DeleteCollectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("StatusCode") is not None:

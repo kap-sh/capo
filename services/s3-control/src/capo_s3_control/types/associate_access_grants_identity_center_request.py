@@ -24,13 +24,3 @@ def serialize_xml(
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "IdentityCenterArn").text = str(value["identity_center_arn"])
-
-
-def deserialize_xml(el: Element) -> AssociateAccessGrantsIdentityCenterRequest:
-    out: AssociateAccessGrantsIdentityCenterRequest = {}  # type: ignore[typeddict-item]
-    child_identity_center_arn = el.find("IdentityCenterArn")
-    if child_identity_center_arn is not None:
-        out["identity_center_arn"] = str(child_identity_center_arn.text or "")
-    else:
-        out["identity_center_arn"] = ""
-    return out

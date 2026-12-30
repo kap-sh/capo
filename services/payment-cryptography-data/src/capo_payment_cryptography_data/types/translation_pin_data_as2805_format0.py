@@ -20,15 +20,6 @@ def serialize_json(value: TranslationPinDataAs2805Format0) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TranslationPinDataAs2805Format0:
-    out: TranslationPinDataAs2805Format0 = {}  # type: ignore[typeddict-item]
-    if data.get("PrimaryAccountNumber") is not None:
-        out["primary_account_number"] = data["PrimaryAccountNumber"]
-    else:
-        out["primary_account_number"] = ""
-    return out
-
-
 def redact_sensitive(value: TranslationPinDataAs2805Format0) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:

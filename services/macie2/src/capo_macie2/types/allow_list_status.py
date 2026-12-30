@@ -19,19 +19,6 @@ class AllowListStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowListStatus) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_macie2.types.allow_list_status_code
-
-        out["code"] = capo_macie2.types.allow_list_status_code.serialize_json(
-            value["code"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> AllowListStatus:
     out: AllowListStatus = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

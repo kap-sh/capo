@@ -19,19 +19,6 @@ class ListLambdaFunctionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLambdaFunctionsResponse) -> dict:
-    out: dict = {}
-    if "lambda_functions" in value:
-        import capo_connect.types.function_arns_list
-
-        out["LambdaFunctions"] = capo_connect.types.function_arns_list.serialize_json(
-            value["lambda_functions"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListLambdaFunctionsResponse:
     out: ListLambdaFunctionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LambdaFunctions") is not None:

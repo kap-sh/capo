@@ -19,20 +19,3 @@ def serialize_json(value: AppGitLabSourceRequest) -> dict:
     out["Owner"] = value["owner"]
     out["ProductionBranch"] = value["production_branch"]
     return out
-
-
-def deserialize_json(data: dict) -> AppGitLabSourceRequest:
-    out: AppGitLabSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RepositoryUrl") is not None:
-        out["repository_url"] = data["RepositoryUrl"]
-    else:
-        out["repository_url"] = ""
-    if data.get("Owner") is not None:
-        out["owner"] = data["Owner"]
-    else:
-        out["owner"] = ""
-    if data.get("ProductionBranch") is not None:
-        out["production_branch"] = data["ProductionBranch"]
-    else:
-        out["production_branch"] = ""
-    return out

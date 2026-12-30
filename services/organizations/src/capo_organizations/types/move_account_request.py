@@ -25,20 +25,3 @@ def serialize_aws_json_1_1(value: MoveAccountRequest) -> dict:
     out["SourceParentId"] = value["source_parent_id"]
     out["DestinationParentId"] = value["destination_parent_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> MoveAccountRequest:
-    out: MoveAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("SourceParentId") is not None:
-        out["source_parent_id"] = data["SourceParentId"]
-    else:
-        out["source_parent_id"] = ""
-    if data.get("DestinationParentId") is not None:
-        out["destination_parent_id"] = data["DestinationParentId"]
-    else:
-        out["destination_parent_id"] = ""
-    return out

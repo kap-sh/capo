@@ -21,24 +21,6 @@ class ListenerDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListenerDescription, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "listener" in value:
-        import capo_elastic_load_balancing.types.listener
-
-        capo_elastic_load_balancing.types.listener.serialize_query(
-            value["listener"], pairs, f"{key_prefix}Listener"
-        )
-    if "policy_names" in value:
-        import capo_elastic_load_balancing.types.policy_names
-
-        capo_elastic_load_balancing.types.policy_names.serialize_query(
-            value["policy_names"], pairs, f"{key_prefix}PolicyNames"
-        )
-
-
 def deserialize_query(el: Element) -> ListenerDescription:
     out: ListenerDescription = {}  # type: ignore[typeddict-item]
     child_listener = el.find("Listener")

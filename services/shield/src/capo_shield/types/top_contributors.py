@@ -9,15 +9,6 @@ TopContributors: TypeAlias = list["capo_shield.types.contributor.Contributor"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TopContributors) -> list:
-    import capo_shield.types.contributor
-
-    out: list = []
-    for item in value:
-        out.append(capo_shield.types.contributor.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> TopContributors:
     import capo_shield.types.contributor
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> TopContributors:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TopContributors) -> list:
-    import capo_shield.types.contributor
-
-    out: list = []
-    for item in value:
-        out.append(capo_shield.types.contributor.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> TopContributors:
     import capo_shield.types.contributor
 

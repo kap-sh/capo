@@ -17,15 +17,6 @@ class AthenaStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AthenaStepMetadata) -> dict:
-    out: dict = {}
-    if "query_execution_id" in value:
-        out["QueryExecutionId"] = value["query_execution_id"]
-    if "s3_output_location" in value:
-        out["S3OutputLocation"] = value["s3_output_location"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AthenaStepMetadata:
     out: AthenaStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("QueryExecutionId") is not None:

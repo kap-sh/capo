@@ -22,25 +22,6 @@ class CaseWriteResult(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CaseWriteResult) -> dict:
-    out: dict = {}
-    out["caseId"] = value["case_id"]
-    import capo_cloudwatchomni.types.case_status
-
-    out["status"] = capo_cloudwatchomni.types.case_status.serialize_cbor(
-        value["status"]
-    )
-    if "status_reason" in value:
-        import capo_cloudwatchomni.types.case_status_reason
-
-        out["statusReason"] = (
-            capo_cloudwatchomni.types.case_status_reason.serialize_cbor(
-                value["status_reason"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CaseWriteResult:
     out: CaseWriteResult = {}  # type: ignore[typeddict-item]
     if data.get("caseId") is not None:

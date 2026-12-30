@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: SavingsPlansDataTypes) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> SavingsPlansDataTypes:
-    import capo_cost_explorer.types.savings_plans_data_type
-
-    out: SavingsPlansDataTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cost_explorer.types.savings_plans_data_type.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

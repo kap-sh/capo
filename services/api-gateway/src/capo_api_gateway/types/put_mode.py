@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.apigateway#PutMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PutMode: TypeAlias = Literal[
     "merge",
@@ -11,7 +11,3 @@ PutMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PutMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PutMode:
-    return cast(PutMode, data)

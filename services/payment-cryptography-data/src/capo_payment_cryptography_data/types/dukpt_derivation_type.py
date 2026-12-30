@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.paymentcryptographydata#DukptDerivationType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DukptDerivationType: TypeAlias = Literal[
     "TDES_2KEY",
@@ -14,7 +14,3 @@ DukptDerivationType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DukptDerivationType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DukptDerivationType:
-    return cast(DukptDerivationType, data)

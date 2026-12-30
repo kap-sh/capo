@@ -11,14 +11,6 @@ class RecommendationContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationContent) -> dict:
-    out: dict = {}
-    out["summary"] = value["summary"]
-    if "spec" in value:
-        out["spec"] = value["spec"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationContent:
     out: RecommendationContent = {}  # type: ignore[typeddict-item]
     if data.get("summary") is not None:

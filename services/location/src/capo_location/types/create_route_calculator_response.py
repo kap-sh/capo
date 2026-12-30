@@ -20,18 +20,6 @@ class CreateRouteCalculatorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRouteCalculatorResponse) -> dict:
-    out: dict = {}
-    out["CalculatorName"] = value["calculator_name"]
-    out["CalculatorArn"] = value["calculator_arn"]
-    import capo_location.types.timestamp
-
-    out["CreateTime"] = capo_location.types.timestamp.serialize_json(
-        value["create_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateRouteCalculatorResponse:
     out: CreateRouteCalculatorResponse = {}  # type: ignore[typeddict-item]
     if data.get("CalculatorName") is not None:

@@ -61,65 +61,6 @@ class GetQuantumTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQuantumTaskResponse) -> dict:
-    out: dict = {}
-    out["quantumTaskArn"] = value["quantum_task_arn"]
-    out["status"] = value["status"]
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    out["deviceArn"] = value["device_arn"]
-    out["deviceParameters"] = value["device_parameters"]
-    out["shots"] = value["shots"]
-    out["outputS3Bucket"] = value["output_s3_bucket"]
-    out["outputS3Directory"] = value["output_s3_directory"]
-    import capo_braket._protocol.serialize
-
-    out["createdAt"] = capo_braket._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "ended_at" in value:
-        import capo_braket._protocol.serialize
-
-        out["endedAt"] = capo_braket._protocol.serialize.fmt_date_time(
-            value["ended_at"]
-        )
-    if "tags" in value:
-        import capo_braket.types.tags_map
-
-        out["tags"] = capo_braket.types.tags_map.serialize_json(value["tags"])
-    if "job_arn" in value:
-        out["jobArn"] = value["job_arn"]
-    if "queue_info" in value:
-        import capo_braket.types.quantum_task_queue_info
-
-        out["queueInfo"] = capo_braket.types.quantum_task_queue_info.serialize_json(
-            value["queue_info"]
-        )
-    if "associations" in value:
-        import capo_braket.types.associations
-
-        out["associations"] = capo_braket.types.associations.serialize_json(
-            value["associations"]
-        )
-    if "num_successful_shots" in value:
-        out["numSuccessfulShots"] = value["num_successful_shots"]
-    if "action_metadata" in value:
-        import capo_braket.types.action_metadata
-
-        out["actionMetadata"] = capo_braket.types.action_metadata.serialize_json(
-            value["action_metadata"]
-        )
-    if "experimental_capabilities" in value:
-        import capo_braket.types.experimental_capabilities
-
-        out["experimentalCapabilities"] = (
-            capo_braket.types.experimental_capabilities.serialize_json(
-                value["experimental_capabilities"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetQuantumTaskResponse:
     out: GetQuantumTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("quantumTaskArn") is not None:

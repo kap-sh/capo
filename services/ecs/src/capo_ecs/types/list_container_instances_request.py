@@ -43,24 +43,3 @@ def serialize_aws_json_1_1(value: ListContainerInstancesRequest) -> dict:
             value["status"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListContainerInstancesRequest:
-    out: ListContainerInstancesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("filter") is not None:
-        out["filter"] = data["filter"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("status") is not None:
-        import capo_ecs.types.container_instance_status
-
-        out["status"] = (
-            capo_ecs.types.container_instance_status.deserialize_aws_json_1_1(
-                data["status"]
-            )
-        )
-    return out

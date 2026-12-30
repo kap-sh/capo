@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_acm.errors import DeserializationError, SerializationError
+from capo_acm.errors import SerializationError
 from capo_acm.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -170,87 +170,3 @@ def serialize_aws_json_1_1(value: AcmCertificateMetadataFilter) -> dict:
         }
     else:
         raise SerializationError("AcmCertificateMetadataFilter: no variant present")
-
-
-def deserialize_aws_json_1_1(data: dict) -> AcmCertificateMetadataFilter:
-    if data.get("Status") is not None:
-        import capo_acm.types.certificate_status
-
-        return {
-            "Status": capo_acm.types.certificate_status.deserialize_aws_json_1_1(
-                data["Status"]
-            )
-        }
-    elif data.get("RenewalStatus") is not None:
-        import capo_acm.types.renewal_status
-
-        return {
-            "RenewalStatus": capo_acm.types.renewal_status.deserialize_aws_json_1_1(
-                data["RenewalStatus"]
-            )
-        }
-    elif data.get("Type") is not None:
-        import capo_acm.types.certificate_type
-
-        return {
-            "Type": capo_acm.types.certificate_type.deserialize_aws_json_1_1(
-                data["Type"]
-            )
-        }
-    elif data.get("InUse") is not None:
-        return {"InUse": data["InUse"]}
-    elif data.get("Exported") is not None:
-        return {"Exported": data["Exported"]}
-    elif data.get("ExportOption") is not None:
-        import capo_acm.types.certificate_export
-
-        return {
-            "ExportOption": capo_acm.types.certificate_export.deserialize_aws_json_1_1(
-                data["ExportOption"]
-            )
-        }
-    elif data.get("ManagedBy") is not None:
-        import capo_acm.types.certificate_managed_by
-
-        return {
-            "ManagedBy": capo_acm.types.certificate_managed_by.deserialize_aws_json_1_1(
-                data["ManagedBy"]
-            )
-        }
-    elif data.get("ValidationMethod") is not None:
-        import capo_acm.types.validation_method
-
-        return {
-            "ValidationMethod": capo_acm.types.validation_method.deserialize_aws_json_1_1(
-                data["ValidationMethod"]
-            )
-        }
-    elif data.get("CertificateKeyPairOrigin") is not None:
-        import capo_acm.types.certificate_key_pair_origin
-
-        return {
-            "CertificateKeyPairOrigin": capo_acm.types.certificate_key_pair_origin.deserialize_aws_json_1_1(
-                data["CertificateKeyPairOrigin"]
-            )
-        }
-    elif data.get("AcmeEndpointArn") is not None:
-        return {"AcmeEndpointArn": data["AcmeEndpointArn"]}
-    elif data.get("AcmeAccountId") is not None:
-        return {"AcmeAccountId": data["AcmeAccountId"]}
-    elif data.get("RootHierarchyType") is not None:
-        import capo_acm.types.root_hierarchy_type
-
-        return {
-            "RootHierarchyType": capo_acm.types.root_hierarchy_type.deserialize_aws_json_1_1(
-                data["RootHierarchyType"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "AcmCertificateMetadataFilter: no recognized variant key"
-        )

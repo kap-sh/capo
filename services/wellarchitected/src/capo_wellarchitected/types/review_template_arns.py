@@ -13,7 +13,3 @@ ReviewTemplateArns: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: ReviewTemplateArns) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ReviewTemplateArns:
-    return [item for item in data if item is not None]

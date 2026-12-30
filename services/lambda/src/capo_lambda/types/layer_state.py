@@ -11,9 +11,5 @@ LayerState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayerState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> LayerState:
     return cast(LayerState, data)

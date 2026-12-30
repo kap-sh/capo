@@ -24,34 +24,6 @@ class SAMLProviderListEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SAMLProviderListEntry, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "arn" in value:
-        pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-    if "valid_until" in value:
-        import capo_iam.types.date_type
-
-        capo_iam.types.date_type.serialize_query(
-            value["valid_until"], pairs, f"{key_prefix}ValidUntil"
-        )
-    if "create_date" in value:
-        import capo_iam.types.date_type
-
-        capo_iam.types.date_type.serialize_query(
-            value["create_date"], pairs, f"{key_prefix}CreateDate"
-        )
-    pairs.append(
-        (
-            f"{key_prefix}IsTrustedIdentityPropagationEnabled",
-            "true"
-            if value.get("is_trusted_identity_propagation_enabled", False)
-            else "false",
-        )
-    )
-
-
 def deserialize_query(el: Element) -> SAMLProviderListEntry:
     out: SAMLProviderListEntry = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")

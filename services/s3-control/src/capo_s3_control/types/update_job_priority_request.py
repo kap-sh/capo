@@ -24,18 +24,3 @@ class UpdateJobPriorityRequest(TypedDict, closed=True):
 # --- restXml ser/de ---
 def serialize_xml(value: UpdateJobPriorityRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> UpdateJobPriorityRequest:
-    out: UpdateJobPriorityRequest = {}  # type: ignore[typeddict-item]
-    child_job_id = el.find("JobId")
-    if child_job_id is not None:
-        out["job_id"] = str(child_job_id.text or "")
-    else:
-        out["job_id"] = ""
-    child_priority = el.find("Priority")
-    if child_priority is not None:
-        out["priority"] = int(child_priority.text or "")
-    else:
-        out["priority"] = 0
-    return out

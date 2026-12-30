@@ -36,43 +36,6 @@ class Plugin(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Plugin) -> dict:
-    out: dict = {}
-    if "plugin_id" in value:
-        out["pluginId"] = value["plugin_id"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "type" in value:
-        import capo_qbusiness.types.plugin_type
-
-        out["type"] = capo_qbusiness.types.plugin_type.serialize_json(value["type"])
-    if "server_url" in value:
-        out["serverUrl"] = value["server_url"]
-    if "state" in value:
-        import capo_qbusiness.types.plugin_state
-
-        out["state"] = capo_qbusiness.types.plugin_state.serialize_json(value["state"])
-    if "build_status" in value:
-        import capo_qbusiness.types.plugin_build_status
-
-        out["buildStatus"] = capo_qbusiness.types.plugin_build_status.serialize_json(
-            value["build_status"]
-        )
-    if "created_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["createdAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["updatedAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Plugin:
     out: Plugin = {}  # type: ignore[typeddict-item]
     if data.get("pluginId") is not None:

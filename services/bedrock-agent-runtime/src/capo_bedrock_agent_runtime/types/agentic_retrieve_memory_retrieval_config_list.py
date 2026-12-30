@@ -22,18 +22,3 @@ def serialize_json(value: AgenticRetrieveMemoryRetrievalConfigList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> AgenticRetrieveMemoryRetrievalConfigList:
-    import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieval_config
-
-    out: AgenticRetrieveMemoryRetrievalConfigList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieval_config.deserialize_json(
-                item
-            )
-        )
-    return out

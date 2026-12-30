@@ -17,18 +17,6 @@ class ListProductApiPagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProductApiPagesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_apiportal.types.product_api_page_list
-
-    out["items"] = capo_apiportal.types.product_api_page_list.serialize_json(
-        value["items"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListProductApiPagesResponse:
     out: ListProductApiPagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

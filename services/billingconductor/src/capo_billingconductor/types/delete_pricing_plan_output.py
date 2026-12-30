@@ -14,13 +14,6 @@ class DeletePricingPlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePricingPlanOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeletePricingPlanOutput:
     out: DeletePricingPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

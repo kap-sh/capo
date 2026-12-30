@@ -11,15 +11,6 @@ class GetTermForReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTermForReportResponse) -> dict:
-    out: dict = {}
-    if "document_presigned_url" in value:
-        out["documentPresignedUrl"] = value["document_presigned_url"]
-    if "term_token" in value:
-        out["termToken"] = value["term_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetTermForReportResponse:
     out: GetTermForReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("documentPresignedUrl") is not None:

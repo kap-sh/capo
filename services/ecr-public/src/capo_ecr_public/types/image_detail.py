@@ -49,61 +49,6 @@ class ImageDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageDetail) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "repository_type" in value:
-        import capo_ecr_public.types.repository_type
-
-        out["repositoryType"] = (
-            capo_ecr_public.types.repository_type.serialize_aws_json_1_1(
-                value["repository_type"]
-            )
-        )
-    if "image_digest" in value:
-        out["imageDigest"] = value["image_digest"]
-    if "image_tags" in value:
-        import capo_ecr_public.types.image_tag_list
-
-        out["imageTags"] = capo_ecr_public.types.image_tag_list.serialize_aws_json_1_1(
-            value["image_tags"]
-        )
-    if "image_size_in_bytes" in value:
-        out["imageSizeInBytes"] = value["image_size_in_bytes"]
-    if "image_pushed_at" in value:
-        import capo_ecr_public.types.push_timestamp
-
-        out["imagePushedAt"] = (
-            capo_ecr_public.types.push_timestamp.serialize_aws_json_1_1(
-                value["image_pushed_at"]
-            )
-        )
-    if "image_manifest_media_type" in value:
-        out["imageManifestMediaType"] = value["image_manifest_media_type"]
-    if "artifact_media_type" in value:
-        out["artifactMediaType"] = value["artifact_media_type"]
-    if "subject_manifest_digest" in value:
-        out["subjectManifestDigest"] = value["subject_manifest_digest"]
-    if "image_status" in value:
-        import capo_ecr_public.types.image_status
-
-        out["imageStatus"] = capo_ecr_public.types.image_status.serialize_aws_json_1_1(
-            value["image_status"]
-        )
-    if "scheduled_deletion_at" in value:
-        import capo_ecr_public.types.timestamp
-
-        out["scheduledDeletionAt"] = (
-            capo_ecr_public.types.timestamp.serialize_aws_json_1_1(
-                value["scheduled_deletion_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImageDetail:
     out: ImageDetail = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

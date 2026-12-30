@@ -20,16 +20,6 @@ class TableObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableObject) -> dict:
-    out: dict = {}
-    if "uri" in value:
-        out["Uri"] = value["uri"]
-    if "e_tag" in value:
-        out["ETag"] = value["e_tag"]
-    out["Size"] = value.get("size", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> TableObject:
     out: TableObject = {}  # type: ignore[typeddict-item]
     if data.get("Uri") is not None:

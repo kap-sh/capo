@@ -8,11 +8,6 @@ class DeleteConsentPortalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConsentPortalResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteConsentPortalResponse:
     out: DeleteConsentPortalResponse = {}  # type: ignore[typeddict-item]
     return out

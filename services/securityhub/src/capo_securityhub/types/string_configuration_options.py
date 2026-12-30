@@ -22,17 +22,6 @@ class StringConfigurationOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringConfigurationOptions) -> dict:
-    out: dict = {}
-    if "default_value" in value:
-        out["DefaultValue"] = value["default_value"]
-    if "re2_expression" in value:
-        out["Re2Expression"] = value["re2_expression"]
-    if "expression_description" in value:
-        out["ExpressionDescription"] = value["expression_description"]
-    return out
-
-
 def deserialize_json(data: dict) -> StringConfigurationOptions:
     out: StringConfigurationOptions = {}  # type: ignore[typeddict-item]
     if data.get("DefaultValue") is not None:

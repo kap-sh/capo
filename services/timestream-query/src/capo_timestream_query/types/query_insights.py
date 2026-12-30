@@ -24,22 +24,3 @@ def serialize_aws_json_1_0(value: QueryInsights) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> QueryInsights:
-    out: QueryInsights = {}  # type: ignore[typeddict-item]
-    if data.get("Mode") is not None:
-        import capo_timestream_query.types.query_insights_mode
-
-        out["mode"] = (
-            capo_timestream_query.types.query_insights_mode.deserialize_aws_json_1_0(
-                data["Mode"]
-            )
-        )
-    else:
-        import typing
-
-        out["mode"] = typing.cast(
-            "capo_timestream_query.types.query_insights_mode.QueryInsightsMode", ""
-        )
-    return out

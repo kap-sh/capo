@@ -22,16 +22,3 @@ def serialize_json(value: WcdmaLocalId) -> dict:
     out["Uarfcndl"] = value["uarfcndl"]
     out["Psc"] = value["psc"]
     return out
-
-
-def deserialize_json(data: dict) -> WcdmaLocalId:
-    out: WcdmaLocalId = {}  # type: ignore[typeddict-item]
-    if data.get("Uarfcndl") is not None:
-        out["uarfcndl"] = data["Uarfcndl"]
-    else:
-        out["uarfcndl"] = 0
-    if data.get("Psc") is not None:
-        out["psc"] = data["Psc"]
-    else:
-        out["psc"] = 0
-    return out

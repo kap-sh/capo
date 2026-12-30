@@ -18,12 +18,3 @@ def serialize_json(value: AddIngressGatewayBridgeRequest) -> dict:
     if "max_outputs" in value:
         out["maxOutputs"] = value["max_outputs"]
     return out
-
-
-def deserialize_json(data: dict) -> AddIngressGatewayBridgeRequest:
-    out: AddIngressGatewayBridgeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxBitrate") is not None:
-        out["max_bitrate"] = data["maxBitrate"]
-    if data.get("maxOutputs") is not None:
-        out["max_outputs"] = data["maxOutputs"]
-    return out

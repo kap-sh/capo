@@ -14,13 +14,6 @@ class DeleteDirectoryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDirectoryResult) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteDirectoryResult:
     out: DeleteDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteDirectoryResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteDirectoryResult) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteDirectoryResult:
     out: DeleteDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

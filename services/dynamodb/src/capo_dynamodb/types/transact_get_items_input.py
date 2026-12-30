@@ -37,26 +37,3 @@ def serialize_aws_json_1_0(value: TransactGetItemsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TransactGetItemsInput:
-    out: TransactGetItemsInput = {}  # type: ignore[typeddict-item]
-    if data.get("TransactItems") is not None:
-        import capo_dynamodb.types.transact_get_item_list
-
-        out["transact_items"] = (
-            capo_dynamodb.types.transact_get_item_list.deserialize_aws_json_1_0(
-                data["TransactItems"]
-            )
-        )
-    else:
-        out["transact_items"] = []
-    if data.get("ReturnConsumedCapacity") is not None:
-        import capo_dynamodb.types.return_consumed_capacity
-
-        out["return_consumed_capacity"] = (
-            capo_dynamodb.types.return_consumed_capacity.deserialize_aws_json_1_0(
-                data["ReturnConsumedCapacity"]
-            )
-        )
-    return out

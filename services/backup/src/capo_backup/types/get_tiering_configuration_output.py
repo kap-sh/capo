@@ -16,19 +16,6 @@ class GetTieringConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTieringConfigurationOutput) -> dict:
-    out: dict = {}
-    if "tiering_configuration" in value:
-        import capo_backup.types.tiering_configuration
-
-        out["TieringConfiguration"] = (
-            capo_backup.types.tiering_configuration.serialize_json(
-                value["tiering_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTieringConfigurationOutput:
     out: GetTieringConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("TieringConfiguration") is not None:

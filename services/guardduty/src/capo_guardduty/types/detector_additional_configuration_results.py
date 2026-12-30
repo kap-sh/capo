@@ -11,19 +11,6 @@ DetectorAdditionalConfigurationResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectorAdditionalConfigurationResults) -> list:
-    import capo_guardduty.types.detector_additional_configuration_result
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_guardduty.types.detector_additional_configuration_result.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DetectorAdditionalConfigurationResults:
     import capo_guardduty.types.detector_additional_configuration_result
 

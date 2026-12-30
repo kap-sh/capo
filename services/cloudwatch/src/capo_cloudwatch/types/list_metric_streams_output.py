@@ -21,21 +21,6 @@ class ListMetricStreamsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListMetricStreamsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "entries" in value:
-        import capo_cloudwatch.types.metric_stream_entries
-
-        out["Entries"] = (
-            capo_cloudwatch.types.metric_stream_entries.serialize_aws_json_1_0(
-                value["entries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListMetricStreamsOutput:
     out: ListMetricStreamsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
@@ -52,20 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListMetricStreamsOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListMetricStreamsOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "entries" in value:
-        import capo_cloudwatch.types.metric_stream_entries
-
-        capo_cloudwatch.types.metric_stream_entries.serialize_query(
-            value["entries"], pairs, f"{key_prefix}Entries"
-        )
-
-
 def deserialize_query(el: Element) -> ListMetricStreamsOutput:
     out: ListMetricStreamsOutput = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("NextToken")
@@ -82,19 +53,6 @@ def deserialize_query(el: Element) -> ListMetricStreamsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListMetricStreamsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "entries" in value:
-        import capo_cloudwatch.types.metric_stream_entries
-
-        out["Entries"] = capo_cloudwatch.types.metric_stream_entries.serialize_cbor(
-            value["entries"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListMetricStreamsOutput:
     out: ListMetricStreamsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

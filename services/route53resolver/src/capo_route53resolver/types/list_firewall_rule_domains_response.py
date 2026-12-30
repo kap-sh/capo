@@ -19,21 +19,6 @@ class ListFirewallRuleDomainsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFirewallRuleDomainsResponse) -> dict:
-    out: dict = {}
-    if "domains" in value:
-        import capo_route53resolver.types.firewall_rule_domains
-
-        out["Domains"] = (
-            capo_route53resolver.types.firewall_rule_domains.serialize_aws_json_1_1(
-                value["domains"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListFirewallRuleDomainsResponse:
     out: ListFirewallRuleDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Domains") is not None:

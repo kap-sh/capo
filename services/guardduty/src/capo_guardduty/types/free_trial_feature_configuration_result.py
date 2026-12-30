@@ -19,19 +19,6 @@ class FreeTrialFeatureConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FreeTrialFeatureConfigurationResult) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_guardduty.types.free_trial_feature_result
-
-        out["name"] = capo_guardduty.types.free_trial_feature_result.serialize_json(
-            value["name"]
-        )
-    if "free_trial_days_remaining" in value:
-        out["freeTrialDaysRemaining"] = value["free_trial_days_remaining"]
-    return out
-
-
 def deserialize_json(data: dict) -> FreeTrialFeatureConfigurationResult:
     out: FreeTrialFeatureConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

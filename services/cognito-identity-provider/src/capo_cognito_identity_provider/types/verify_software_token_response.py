@@ -21,21 +21,6 @@ class VerifySoftwareTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VerifySoftwareTokenResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_cognito_identity_provider.types.verify_software_token_response_type
-
-        out["Status"] = (
-            capo_cognito_identity_provider.types.verify_software_token_response_type.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "session" in value:
-        out["Session"] = value["session"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VerifySoftwareTokenResponse:
     out: VerifySoftwareTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

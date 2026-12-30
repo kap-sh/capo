@@ -22,23 +22,6 @@ class InstanceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "attributes" in value:
-        import capo_servicediscovery.types.attributes
-
-        out["Attributes"] = (
-            capo_servicediscovery.types.attributes.serialize_aws_json_1_1(
-                value["attributes"]
-            )
-        )
-    if "created_by_account" in value:
-        out["CreatedByAccount"] = value["created_by_account"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceSummary:
     out: InstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -57,21 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InstanceSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "attributes" in value:
-        import capo_servicediscovery.types.attributes
-
-        out["Attributes"] = capo_servicediscovery.types.attributes.serialize_cbor(
-            value["attributes"]
-        )
-    if "created_by_account" in value:
-        out["CreatedByAccount"] = value["created_by_account"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InstanceSummary:
     out: InstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

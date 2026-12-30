@@ -11,19 +11,6 @@ IntegrationEnvironmentVariableDescriptorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationEnvironmentVariableDescriptorList) -> list:
-    import capo_amplifygen3.types.integration_environment_variable_descriptor
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_amplifygen3.types.integration_environment_variable_descriptor.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> IntegrationEnvironmentVariableDescriptorList:
     import capo_amplifygen3.types.integration_environment_variable_descriptor
 

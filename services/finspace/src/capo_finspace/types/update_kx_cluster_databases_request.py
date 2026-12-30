@@ -48,36 +48,3 @@ def serialize_json(value: UpdateKxClusterDatabasesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateKxClusterDatabasesRequest:
-    out: UpdateKxClusterDatabasesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("databases") is not None:
-        import capo_finspace.types.kx_database_configurations
-
-        out["databases"] = (
-            capo_finspace.types.kx_database_configurations.deserialize_json(
-                data["databases"]
-            )
-        )
-    else:
-        out["databases"] = []
-    if data.get("deploymentConfiguration") is not None:
-        import capo_finspace.types.kx_deployment_configuration
-
-        out["deployment_configuration"] = (
-            capo_finspace.types.kx_deployment_configuration.deserialize_json(
-                data["deploymentConfiguration"]
-            )
-        )
-    return out

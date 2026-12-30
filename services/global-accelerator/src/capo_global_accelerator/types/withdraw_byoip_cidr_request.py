@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: WithdrawByoipCidrRequest) -> dict:
     out: dict = {}
     out["Cidr"] = value["cidr"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> WithdrawByoipCidrRequest:
-    out: WithdrawByoipCidrRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Cidr") is not None:
-        out["cidr"] = data["Cidr"]
-    else:
-        out["cidr"] = ""
-    return out

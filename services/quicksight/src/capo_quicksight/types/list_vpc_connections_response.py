@@ -24,23 +24,6 @@ class ListVPCConnectionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVPCConnectionsResponse) -> dict:
-    out: dict = {}
-    if "vpc_connection_summaries" in value:
-        import capo_quicksight.types.vpc_connection_summary_list
-
-        out["VPCConnectionSummaries"] = (
-            capo_quicksight.types.vpc_connection_summary_list.serialize_json(
-                value["vpc_connection_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListVPCConnectionsResponse:
     out: ListVPCConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("VPCConnectionSummaries") is not None:

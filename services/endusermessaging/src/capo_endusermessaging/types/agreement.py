@@ -31,46 +31,6 @@ class Agreement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Agreement) -> dict:
-    out: dict = {}
-    out["agreementName"] = value["agreement_name"]
-    out["agreementVersion"] = value["agreement_version"]
-    if "agreement_url" in value:
-        out["agreementUrl"] = value["agreement_url"]
-    import capo_endusermessaging.types.agreement_status
-
-    out["agreementStatus"] = (
-        capo_endusermessaging.types.agreement_status.serialize_json(
-            value["agreement_status"]
-        )
-    )
-    if "archived_at" in value:
-        import capo_endusermessaging.types._prelude.timestamp
-
-        out["archivedAt"] = (
-            capo_endusermessaging.types._prelude.timestamp.serialize_json(
-                value["archived_at"]
-            )
-        )
-    if "effective_at" in value:
-        import capo_endusermessaging.types._prelude.timestamp
-
-        out["effectiveAt"] = (
-            capo_endusermessaging.types._prelude.timestamp.serialize_json(
-                value["effective_at"]
-            )
-        )
-    if "expires_at" in value:
-        import capo_endusermessaging.types._prelude.timestamp
-
-        out["expiresAt"] = (
-            capo_endusermessaging.types._prelude.timestamp.serialize_json(
-                value["expires_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Agreement:
     out: Agreement = {}  # type: ignore[typeddict-item]
     if data.get("agreementName") is not None:

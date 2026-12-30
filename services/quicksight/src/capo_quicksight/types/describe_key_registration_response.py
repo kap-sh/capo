@@ -28,28 +28,6 @@ class DescribeKeyRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeKeyRegistrationResponse) -> dict:
-    out: dict = {}
-    if "aws_account_id" in value:
-        out["AwsAccountId"] = value["aws_account_id"]
-    if "key_registration" in value:
-        import capo_quicksight.types.key_registration
-
-        out["KeyRegistration"] = capo_quicksight.types.key_registration.serialize_json(
-            value["key_registration"]
-        )
-    if "q_data_key" in value:
-        import capo_quicksight.types.q_data_key
-
-        out["QDataKey"] = capo_quicksight.types.q_data_key.serialize_json(
-            value["q_data_key"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    out["Status"] = value.get("status", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeKeyRegistrationResponse:
     out: DescribeKeyRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AwsAccountId") is not None:

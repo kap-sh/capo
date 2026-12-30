@@ -48,28 +48,3 @@ def serialize_aws_json_1_1(value: CreatePermissionSetRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreatePermissionSetRequest:
-    out: CreatePermissionSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("InstanceArn") is not None:
-        out["instance_arn"] = data["InstanceArn"]
-    else:
-        out["instance_arn"] = ""
-    if data.get("SessionDuration") is not None:
-        out["session_duration"] = data["SessionDuration"]
-    if data.get("RelayState") is not None:
-        out["relay_state"] = data["RelayState"]
-    if data.get("Tags") is not None:
-        import capo_sso_admin.types.tag_list
-
-        out["tags"] = capo_sso_admin.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

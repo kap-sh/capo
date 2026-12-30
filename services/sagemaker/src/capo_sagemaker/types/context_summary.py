@@ -28,35 +28,6 @@ class ContextSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContextSummary) -> dict:
-    out: dict = {}
-    if "context_arn" in value:
-        out["ContextArn"] = value["context_arn"]
-    if "context_name" in value:
-        out["ContextName"] = value["context_name"]
-    if "source" in value:
-        import capo_sagemaker.types.context_source
-
-        out["Source"] = capo_sagemaker.types.context_source.serialize_aws_json_1_1(
-            value["source"]
-        )
-    if "context_type" in value:
-        out["ContextType"] = value["context_type"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ContextSummary:
     out: ContextSummary = {}  # type: ignore[typeddict-item]
     if data.get("ContextArn") is not None:

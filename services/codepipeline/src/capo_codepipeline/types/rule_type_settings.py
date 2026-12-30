@@ -25,19 +25,6 @@ class RuleTypeSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleTypeSettings) -> dict:
-    out: dict = {}
-    if "third_party_configuration_url" in value:
-        out["thirdPartyConfigurationUrl"] = value["third_party_configuration_url"]
-    if "entity_url_template" in value:
-        out["entityUrlTemplate"] = value["entity_url_template"]
-    if "execution_url_template" in value:
-        out["executionUrlTemplate"] = value["execution_url_template"]
-    if "revision_url_template" in value:
-        out["revisionUrlTemplate"] = value["revision_url_template"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RuleTypeSettings:
     out: RuleTypeSettings = {}  # type: ignore[typeddict-item]
     if data.get("thirdPartyConfigurationUrl") is not None:
@@ -52,19 +39,6 @@ def deserialize_aws_json_1_1(data: dict) -> RuleTypeSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleTypeSettings) -> dict:
-    out: dict = {}
-    if "third_party_configuration_url" in value:
-        out["thirdPartyConfigurationUrl"] = value["third_party_configuration_url"]
-    if "entity_url_template" in value:
-        out["entityUrlTemplate"] = value["entity_url_template"]
-    if "execution_url_template" in value:
-        out["executionUrlTemplate"] = value["execution_url_template"]
-    if "revision_url_template" in value:
-        out["revisionUrlTemplate"] = value["revision_url_template"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RuleTypeSettings:
     out: RuleTypeSettings = {}  # type: ignore[typeddict-item]
     if data.get("thirdPartyConfigurationUrl") is not None:

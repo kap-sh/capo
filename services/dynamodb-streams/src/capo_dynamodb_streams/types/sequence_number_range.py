@@ -20,15 +20,6 @@ class SequenceNumberRange(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SequenceNumberRange) -> dict:
-    out: dict = {}
-    if "starting_sequence_number" in value:
-        out["StartingSequenceNumber"] = value["starting_sequence_number"]
-    if "ending_sequence_number" in value:
-        out["EndingSequenceNumber"] = value["ending_sequence_number"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SequenceNumberRange:
     out: SequenceNumberRange = {}  # type: ignore[typeddict-item]
     if data.get("StartingSequenceNumber") is not None:

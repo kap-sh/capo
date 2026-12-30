@@ -17,17 +17,6 @@ class GetTableMaintenanceJobStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableMaintenanceJobStatusResponse) -> dict:
-    out: dict = {}
-    out["tableARN"] = value["table_arn"]
-    import capo_s3tables.types.table_maintenance_job_status
-
-    out["status"] = capo_s3tables.types.table_maintenance_job_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTableMaintenanceJobStatusResponse:
     out: GetTableMaintenanceJobStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("tableARN") is not None:

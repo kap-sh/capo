@@ -34,33 +34,6 @@ class TestCaseScenario(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestCaseScenario) -> dict:
-    out: dict = {}
-    if "test_case_scenario_id" in value:
-        out["testCaseScenarioId"] = value["test_case_scenario_id"]
-    if "test_case_scenario_type" in value:
-        import capo_iotdeviceadvisor.types.test_case_scenario_type
-
-        out["testCaseScenarioType"] = (
-            capo_iotdeviceadvisor.types.test_case_scenario_type.serialize_json(
-                value["test_case_scenario_type"]
-            )
-        )
-    if "status" in value:
-        import capo_iotdeviceadvisor.types.test_case_scenario_status
-
-        out["status"] = (
-            capo_iotdeviceadvisor.types.test_case_scenario_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "failure" in value:
-        out["failure"] = value["failure"]
-    if "system_message" in value:
-        out["systemMessage"] = value["system_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> TestCaseScenario:
     out: TestCaseScenario = {}  # type: ignore[typeddict-item]
     if data.get("testCaseScenarioId") is not None:

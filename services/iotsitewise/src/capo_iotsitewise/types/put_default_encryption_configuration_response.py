@@ -24,25 +24,6 @@ class PutDefaultEncryptionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDefaultEncryptionConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.encryption_type
-
-    out["encryptionType"] = capo_iotsitewise.types.encryption_type.serialize_json(
-        value["encryption_type"]
-    )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    import capo_iotsitewise.types.configuration_status
-
-    out["configurationStatus"] = (
-        capo_iotsitewise.types.configuration_status.serialize_json(
-            value["configuration_status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PutDefaultEncryptionConfigurationResponse:
     out: PutDefaultEncryptionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("encryptionType") is not None:

@@ -21,21 +21,6 @@ class SearchTextResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchTextResponse) -> dict:
-    out: dict = {}
-    if "result_items" in value:
-        import capo_geo_places.types.search_text_result_item_list
-
-        out["ResultItems"] = (
-            capo_geo_places.types.search_text_result_item_list.serialize_json(
-                value["result_items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchTextResponse:
     out: SearchTextResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultItems") is not None:

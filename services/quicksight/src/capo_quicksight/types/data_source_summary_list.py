@@ -11,15 +11,6 @@ DataSourceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceSummaryList) -> list:
-    import capo_quicksight.types.data_source_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_quicksight.types.data_source_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DataSourceSummaryList:
     import capo_quicksight.types.data_source_summary
 

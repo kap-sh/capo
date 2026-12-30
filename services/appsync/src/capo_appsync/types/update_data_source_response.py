@@ -14,17 +14,6 @@ class UpdateDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataSourceResponse) -> dict:
-    out: dict = {}
-    if "data_source" in value:
-        import capo_appsync.types.data_source
-
-        out["dataSource"] = capo_appsync.types.data_source.serialize_json(
-            value["data_source"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDataSourceResponse:
     out: UpdateDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataSource") is not None:

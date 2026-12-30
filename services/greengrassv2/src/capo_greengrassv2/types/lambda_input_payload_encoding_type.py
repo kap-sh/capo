@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.greengrassv2#LambdaInputPayloadEncodingType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 LambdaInputPayloadEncodingType: TypeAlias = Literal[
     "json",
@@ -11,7 +11,3 @@ LambdaInputPayloadEncodingType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: LambdaInputPayloadEncodingType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> LambdaInputPayloadEncodingType:
-    return cast(LambdaInputPayloadEncodingType, data)

@@ -24,16 +24,6 @@ class ClientAuthenticationResultType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClientAuthenticationResultType) -> dict:
-    out: dict = {}
-    if "access_token" in value:
-        out["AccessToken"] = value["access_token"]
-    out["ExpiresIn"] = value.get("expires_in", 0)
-    if "token_type" in value:
-        out["TokenType"] = value["token_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClientAuthenticationResultType:
     out: ClientAuthenticationResultType = {}  # type: ignore[typeddict-item]
     if data.get("AccessToken") is not None:

@@ -35,53 +35,6 @@ class DomainPrice(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainPrice) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "registration_price" in value:
-        import capo_route_53_domains.types.price_with_currency
-
-        out["RegistrationPrice"] = (
-            capo_route_53_domains.types.price_with_currency.serialize_aws_json_1_1(
-                value["registration_price"]
-            )
-        )
-    if "transfer_price" in value:
-        import capo_route_53_domains.types.price_with_currency
-
-        out["TransferPrice"] = (
-            capo_route_53_domains.types.price_with_currency.serialize_aws_json_1_1(
-                value["transfer_price"]
-            )
-        )
-    if "renewal_price" in value:
-        import capo_route_53_domains.types.price_with_currency
-
-        out["RenewalPrice"] = (
-            capo_route_53_domains.types.price_with_currency.serialize_aws_json_1_1(
-                value["renewal_price"]
-            )
-        )
-    if "change_ownership_price" in value:
-        import capo_route_53_domains.types.price_with_currency
-
-        out["ChangeOwnershipPrice"] = (
-            capo_route_53_domains.types.price_with_currency.serialize_aws_json_1_1(
-                value["change_ownership_price"]
-            )
-        )
-    if "restoration_price" in value:
-        import capo_route_53_domains.types.price_with_currency
-
-        out["RestorationPrice"] = (
-            capo_route_53_domains.types.price_with_currency.serialize_aws_json_1_1(
-                value["restoration_price"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DomainPrice:
     out: DomainPrice = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -130,53 +83,6 @@ def deserialize_aws_json_1_1(data: dict) -> DomainPrice:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DomainPrice) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "registration_price" in value:
-        import capo_route_53_domains.types.price_with_currency
-
-        out["RegistrationPrice"] = (
-            capo_route_53_domains.types.price_with_currency.serialize_cbor(
-                value["registration_price"]
-            )
-        )
-    if "transfer_price" in value:
-        import capo_route_53_domains.types.price_with_currency
-
-        out["TransferPrice"] = (
-            capo_route_53_domains.types.price_with_currency.serialize_cbor(
-                value["transfer_price"]
-            )
-        )
-    if "renewal_price" in value:
-        import capo_route_53_domains.types.price_with_currency
-
-        out["RenewalPrice"] = (
-            capo_route_53_domains.types.price_with_currency.serialize_cbor(
-                value["renewal_price"]
-            )
-        )
-    if "change_ownership_price" in value:
-        import capo_route_53_domains.types.price_with_currency
-
-        out["ChangeOwnershipPrice"] = (
-            capo_route_53_domains.types.price_with_currency.serialize_cbor(
-                value["change_ownership_price"]
-            )
-        )
-    if "restoration_price" in value:
-        import capo_route_53_domains.types.price_with_currency
-
-        out["RestorationPrice"] = (
-            capo_route_53_domains.types.price_with_currency.serialize_cbor(
-                value["restoration_price"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DomainPrice:
     out: DomainPrice = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

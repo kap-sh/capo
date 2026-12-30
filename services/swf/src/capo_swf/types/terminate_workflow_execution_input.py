@@ -46,28 +46,3 @@ def serialize_aws_json_1_0(value: TerminateWorkflowExecutionInput) -> dict:
             value["child_policy"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TerminateWorkflowExecutionInput:
-    out: TerminateWorkflowExecutionInput = {}  # type: ignore[typeddict-item]
-    if data.get("domain") is not None:
-        out["domain"] = data["domain"]
-    else:
-        out["domain"] = ""
-    if data.get("workflowId") is not None:
-        out["workflow_id"] = data["workflowId"]
-    else:
-        out["workflow_id"] = ""
-    if data.get("runId") is not None:
-        out["run_id"] = data["runId"]
-    if data.get("reason") is not None:
-        out["reason"] = data["reason"]
-    if data.get("details") is not None:
-        out["details"] = data["details"]
-    if data.get("childPolicy") is not None:
-        import capo_swf.types.child_policy
-
-        out["child_policy"] = capo_swf.types.child_policy.deserialize_aws_json_1_0(
-            data["childPolicy"]
-        )
-    return out

@@ -32,41 +32,6 @@ class HierarchyPath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchyPath) -> dict:
-    out: dict = {}
-    if "level_one" in value:
-        import capo_connect.types.hierarchy_group_summary
-
-        out["LevelOne"] = capo_connect.types.hierarchy_group_summary.serialize_json(
-            value["level_one"]
-        )
-    if "level_two" in value:
-        import capo_connect.types.hierarchy_group_summary
-
-        out["LevelTwo"] = capo_connect.types.hierarchy_group_summary.serialize_json(
-            value["level_two"]
-        )
-    if "level_three" in value:
-        import capo_connect.types.hierarchy_group_summary
-
-        out["LevelThree"] = capo_connect.types.hierarchy_group_summary.serialize_json(
-            value["level_three"]
-        )
-    if "level_four" in value:
-        import capo_connect.types.hierarchy_group_summary
-
-        out["LevelFour"] = capo_connect.types.hierarchy_group_summary.serialize_json(
-            value["level_four"]
-        )
-    if "level_five" in value:
-        import capo_connect.types.hierarchy_group_summary
-
-        out["LevelFive"] = capo_connect.types.hierarchy_group_summary.serialize_json(
-            value["level_five"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> HierarchyPath:
     out: HierarchyPath = {}  # type: ignore[typeddict-item]
     if data.get("LevelOne") is not None:

@@ -21,10 +21,3 @@ def serialize_json(value: ParentHoursOfOperationConfig) -> dict:
     if "hours_of_operation_id" in value:
         out["HoursOfOperationId"] = value["hours_of_operation_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ParentHoursOfOperationConfig:
-    out: ParentHoursOfOperationConfig = {}  # type: ignore[typeddict-item]
-    if data.get("HoursOfOperationId") is not None:
-        out["hours_of_operation_id"] = data["HoursOfOperationId"]
-    return out

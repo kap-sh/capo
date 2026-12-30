@@ -30,27 +30,6 @@ class DescribeProjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeProjectResponse) -> dict:
-    out: dict = {}
-    out["projectId"] = value["project_id"]
-    out["projectArn"] = value["project_arn"]
-    out["projectName"] = value["project_name"]
-    out["portalId"] = value["portal_id"]
-    if "project_description" in value:
-        out["projectDescription"] = value["project_description"]
-    import capo_iotsitewise.types.timestamp
-
-    out["projectCreationDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["project_creation_date"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["projectLastUpdateDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["project_last_update_date"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeProjectResponse:
     out: DescribeProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("projectId") is not None:

@@ -80,69 +80,6 @@ class TrainingPlanSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingPlanSummary) -> dict:
-    out: dict = {}
-    if "training_plan_arn" in value:
-        out["TrainingPlanArn"] = value["training_plan_arn"]
-    if "training_plan_name" in value:
-        out["TrainingPlanName"] = value["training_plan_name"]
-    if "status" in value:
-        import capo_sagemaker.types.training_plan_status
-
-        out["Status"] = (
-            capo_sagemaker.types.training_plan_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "duration_hours" in value:
-        out["DurationHours"] = value["duration_hours"]
-    if "duration_minutes" in value:
-        out["DurationMinutes"] = value["duration_minutes"]
-    if "start_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["StartTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["EndTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "upfront_fee" in value:
-        out["UpfrontFee"] = value["upfront_fee"]
-    if "currency_code" in value:
-        out["CurrencyCode"] = value["currency_code"]
-    if "total_instance_count" in value:
-        out["TotalInstanceCount"] = value["total_instance_count"]
-    if "available_instance_count" in value:
-        out["AvailableInstanceCount"] = value["available_instance_count"]
-    if "in_use_instance_count" in value:
-        out["InUseInstanceCount"] = value["in_use_instance_count"]
-    if "total_ultra_server_count" in value:
-        out["TotalUltraServerCount"] = value["total_ultra_server_count"]
-    if "target_resources" in value:
-        import capo_sagemaker.types.sage_maker_resource_names
-
-        out["TargetResources"] = (
-            capo_sagemaker.types.sage_maker_resource_names.serialize_aws_json_1_1(
-                value["target_resources"]
-            )
-        )
-    if "reserved_capacity_summaries" in value:
-        import capo_sagemaker.types.reserved_capacity_summaries
-
-        out["ReservedCapacitySummaries"] = (
-            capo_sagemaker.types.reserved_capacity_summaries.serialize_aws_json_1_1(
-                value["reserved_capacity_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrainingPlanSummary:
     out: TrainingPlanSummary = {}  # type: ignore[typeddict-item]
     if data.get("TrainingPlanArn") is not None:

@@ -40,31 +40,6 @@ class ServiceInstanceState(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServiceInstanceState) -> dict:
-    out: dict = {}
-    out["spec"] = value["spec"]
-    out["templateName"] = value["template_name"]
-    out["templateMajorVersion"] = value["template_major_version"]
-    out["templateMinorVersion"] = value["template_minor_version"]
-    if "last_successful_component_deployment_ids" in value:
-        import capo_proton.types.component_deployment_id_list
-
-        out["lastSuccessfulComponentDeploymentIds"] = (
-            capo_proton.types.component_deployment_id_list.serialize_aws_json_1_0(
-                value["last_successful_component_deployment_ids"]
-            )
-        )
-    if "last_successful_environment_deployment_id" in value:
-        out["lastSuccessfulEnvironmentDeploymentId"] = value[
-            "last_successful_environment_deployment_id"
-        ]
-    if "last_successful_service_pipeline_deployment_id" in value:
-        out["lastSuccessfulServicePipelineDeploymentId"] = value[
-            "last_successful_service_pipeline_deployment_id"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ServiceInstanceState:
     out: ServiceInstanceState = {}  # type: ignore[typeddict-item]
     if data.get("spec") is not None:

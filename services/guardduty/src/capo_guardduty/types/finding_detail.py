@@ -27,27 +27,6 @@ class FindingDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingDetail) -> dict:
-    out: dict = {}
-    if "finding_id" in value:
-        out["findingId"] = value["finding_id"]
-    if "finding_type" in value:
-        out["findingType"] = value["finding_type"]
-    if "severity" in value:
-        out["severity"] = value["severity"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "activity_window" in value:
-        import capo_guardduty.types.activity_window
-
-        out["activityWindow"] = capo_guardduty.types.activity_window.serialize_json(
-            value["activity_window"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FindingDetail:
     out: FindingDetail = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:

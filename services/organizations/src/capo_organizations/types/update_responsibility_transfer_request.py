@@ -24,19 +24,6 @@ def serialize_aws_json_1_1(value: UpdateResponsibilityTransferRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateResponsibilityTransferRequest:
-    out: UpdateResponsibilityTransferRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    return out
-
-
 def redact_sensitive(value: UpdateResponsibilityTransferRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

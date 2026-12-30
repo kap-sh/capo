@@ -22,17 +22,6 @@ class PutRecordBatchResponseEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRecordBatchResponseEntry) -> dict:
-    out: dict = {}
-    if "record_id" in value:
-        out["RecordId"] = value["record_id"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutRecordBatchResponseEntry:
     out: PutRecordBatchResponseEntry = {}  # type: ignore[typeddict-item]
     if data.get("RecordId") is not None:

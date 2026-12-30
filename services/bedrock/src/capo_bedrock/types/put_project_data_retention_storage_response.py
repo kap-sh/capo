@@ -40,58 +40,6 @@ class PutProjectDataRetentionStorageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutProjectDataRetentionStorageResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.data_retention_storage_scope
-
-    out["scope"] = capo_bedrock.types.data_retention_storage_scope.serialize_json(
-        value["scope"]
-    )
-    import capo_bedrock.types.data_retention_storage_model_provider
-
-    out["modelProvider"] = (
-        capo_bedrock.types.data_retention_storage_model_provider.serialize_json(
-            value["model_provider"]
-        )
-    )
-    import capo_bedrock.types.data_retention_storage_destination
-
-    out["storageDestination"] = (
-        capo_bedrock.types.data_retention_storage_destination.serialize_json(
-            value["storage_destination"]
-        )
-    )
-    if "storage_configuration" in value:
-        import capo_bedrock.types.data_retention_storage_configuration
-
-        out["storageConfiguration"] = (
-            capo_bedrock.types.data_retention_storage_configuration.serialize_json(
-                value["storage_configuration"]
-            )
-        )
-    import capo_bedrock.types.timestamp
-
-    out["updatedAt"] = capo_bedrock.types.timestamp.serialize_json(value["updated_at"])
-    if "kms_key_status" in value:
-        import capo_bedrock.types.data_retention_storage_resource_status
-
-        out["kmsKeyStatus"] = (
-            capo_bedrock.types.data_retention_storage_resource_status.serialize_json(
-                value["kms_key_status"]
-            )
-        )
-    if "s3_bucket_status" in value:
-        import capo_bedrock.types.data_retention_storage_resource_status
-
-        out["s3BucketStatus"] = (
-            capo_bedrock.types.data_retention_storage_resource_status.serialize_json(
-                value["s3_bucket_status"]
-            )
-        )
-    out["projectArn"] = value["project_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutProjectDataRetentionStorageResponse:
     out: PutProjectDataRetentionStorageResponse = {}  # type: ignore[typeddict-item]
     if data.get("scope") is not None:

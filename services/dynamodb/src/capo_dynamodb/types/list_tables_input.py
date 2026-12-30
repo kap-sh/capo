@@ -26,12 +26,3 @@ def serialize_aws_json_1_0(value: ListTablesInput) -> dict:
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListTablesInput:
-    out: ListTablesInput = {}  # type: ignore[typeddict-item]
-    if data.get("ExclusiveStartTableName") is not None:
-        out["exclusive_start_table_name"] = data["ExclusiveStartTableName"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

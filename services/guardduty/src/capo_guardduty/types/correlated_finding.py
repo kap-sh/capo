@@ -40,51 +40,6 @@ class CorrelatedFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CorrelatedFinding) -> dict:
-    out: dict = {}
-    if "finding_type" in value:
-        out["findingType"] = value["finding_type"]
-    if "count" in value:
-        out["count"] = value["count"]
-    if "severity_max" in value:
-        out["severityMax"] = (
-            "NaN"
-            if value["severity_max"] != value["severity_max"]
-            else "Infinity"
-            if value["severity_max"] == float("inf")
-            else "-Infinity"
-            if value["severity_max"] == float("-inf")
-            else value["severity_max"]
-        )
-    if "correlation_reasons" in value:
-        import capo_guardduty.types.correlation_reasons
-
-        out["correlationReasons"] = (
-            capo_guardduty.types.correlation_reasons.serialize_json(
-                value["correlation_reasons"]
-            )
-        )
-    if "finding_ids" in value:
-        import capo_guardduty.types.related_finding_ids
-
-        out["findingIds"] = capo_guardduty.types.related_finding_ids.serialize_json(
-            value["finding_ids"]
-        )
-    if "shared_resources" in value:
-        import capo_guardduty.types.shared_resources
-
-        out["sharedResources"] = capo_guardduty.types.shared_resources.serialize_json(
-            value["shared_resources"]
-        )
-    if "shared_behaviors" in value:
-        import capo_guardduty.types.shared_behaviors
-
-        out["sharedBehaviors"] = capo_guardduty.types.shared_behaviors.serialize_json(
-            value["shared_behaviors"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CorrelatedFinding:
     out: CorrelatedFinding = {}  # type: ignore[typeddict-item]
     if data.get("findingType") is not None:

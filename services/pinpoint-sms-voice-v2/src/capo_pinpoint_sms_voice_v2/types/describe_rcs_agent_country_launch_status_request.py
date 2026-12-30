@@ -54,32 +54,3 @@ def serialize_aws_json_1_0(value: DescribeRcsAgentCountryLaunchStatusRequest) ->
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeRcsAgentCountryLaunchStatusRequest:
-    out: DescribeRcsAgentCountryLaunchStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RcsAgentId") is not None:
-        out["rcs_agent_id"] = data["RcsAgentId"]
-    else:
-        out["rcs_agent_id"] = ""
-    if data.get("IsoCountryCodes") is not None:
-        import capo_pinpoint_sms_voice_v2.types.iso_country_code_list
-
-        out["iso_country_codes"] = (
-            capo_pinpoint_sms_voice_v2.types.iso_country_code_list.deserialize_aws_json_1_0(
-                data["IsoCountryCodes"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_pinpoint_sms_voice_v2.types.country_launch_status_filter_list
-
-        out["filters"] = (
-            capo_pinpoint_sms_voice_v2.types.country_launch_status_filter_list.deserialize_aws_json_1_0(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

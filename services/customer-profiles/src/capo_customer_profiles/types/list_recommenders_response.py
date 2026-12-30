@@ -19,21 +19,6 @@ class ListRecommendersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecommendersResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "recommenders" in value:
-        import capo_customer_profiles.types.recommender_summary_list
-
-        out["Recommenders"] = (
-            capo_customer_profiles.types.recommender_summary_list.serialize_json(
-                value["recommenders"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListRecommendersResponse:
     out: ListRecommendersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

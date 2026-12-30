@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: SetVisibleToAllUsersInput) -> dict:
     if "visible_to_all_users" in value:
         out["VisibleToAllUsers"] = value["visible_to_all_users"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SetVisibleToAllUsersInput:
-    out: SetVisibleToAllUsersInput = {}  # type: ignore[typeddict-item]
-    if data.get("JobFlowIds") is not None:
-        import capo_emr.types.xml_string_list
-
-        out["job_flow_ids"] = capo_emr.types.xml_string_list.deserialize_aws_json_1_1(
-            data["JobFlowIds"]
-        )
-    if data.get("VisibleToAllUsers") is not None:
-        out["visible_to_all_users"] = data["VisibleToAllUsers"]
-    return out

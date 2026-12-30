@@ -16,19 +16,6 @@ class ResolveComponentCandidatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResolveComponentCandidatesResponse) -> dict:
-    out: dict = {}
-    if "resolved_component_versions" in value:
-        import capo_greengrassv2.types.resolved_component_versions_list
-
-        out["resolvedComponentVersions"] = (
-            capo_greengrassv2.types.resolved_component_versions_list.serialize_json(
-                value["resolved_component_versions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResolveComponentCandidatesResponse:
     out: ResolveComponentCandidatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("resolvedComponentVersions") is not None:

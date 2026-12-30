@@ -39,28 +39,3 @@ def serialize_cbor(value: BatchGetOmniSloReportInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> BatchGetOmniSloReportInput:
-    out: BatchGetOmniSloReportInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("sloIds") is not None:
-        import capo_cloudwatchomni.types.slo_report_id_list
-
-        out["slo_ids"] = capo_cloudwatchomni.types.slo_report_id_list.deserialize_cbor(
-            data["sloIds"]
-        )
-    else:
-        out["slo_ids"] = []
-    if data.get("burnRate") is not None:
-        import capo_cloudwatchomni.types.slo_report_burn_rate_input
-
-        out["burn_rate"] = (
-            capo_cloudwatchomni.types.slo_report_burn_rate_input.deserialize_cbor(
-                data["burnRate"]
-            )
-        )
-    return out

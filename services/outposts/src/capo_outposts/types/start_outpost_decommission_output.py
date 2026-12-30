@@ -21,25 +21,6 @@ class StartOutpostDecommissionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartOutpostDecommissionOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_outposts.types.decommission_request_status
-
-        out["Status"] = capo_outposts.types.decommission_request_status.serialize_json(
-            value["status"]
-        )
-    if "blocking_resource_types" in value:
-        import capo_outposts.types.blocking_resource_type_list
-
-        out["BlockingResourceTypes"] = (
-            capo_outposts.types.blocking_resource_type_list.serialize_json(
-                value["blocking_resource_types"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartOutpostDecommissionOutput:
     out: StartOutpostDecommissionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

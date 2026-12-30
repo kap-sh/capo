@@ -22,19 +22,6 @@ def serialize_json(value: BatchPutGeofenceRequestEntryList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> BatchPutGeofenceRequestEntryList:
-    import capo_location.types.batch_put_geofence_request_entry
-
-    out: BatchPutGeofenceRequestEntryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_location.types.batch_put_geofence_request_entry.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: BatchPutGeofenceRequestEntryList) -> list[Any]:
     import capo_location.types.batch_put_geofence_request_entry
 

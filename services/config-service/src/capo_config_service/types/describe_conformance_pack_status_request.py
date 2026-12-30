@@ -50,28 +50,3 @@ def serialize_aws_json_1_1(value: DescribeConformancePackStatusRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeConformancePackStatusRequest:
-    out: DescribeConformancePackStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConformancePackNames") is not None:
-        import capo_config_service.types.conformance_pack_names_list
-
-        out["conformance_pack_names"] = (
-            capo_config_service.types.conformance_pack_names_list.deserialize_aws_json_1_1(
-                data["ConformancePackNames"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_config_service.types.describe_conformance_packs_filters
-
-        out["filters"] = (
-            capo_config_service.types.describe_conformance_packs_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

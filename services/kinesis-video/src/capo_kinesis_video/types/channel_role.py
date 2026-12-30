@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kinesisvideo#ChannelRole``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ChannelRole: TypeAlias = Literal[
     "MASTER",
@@ -11,7 +11,3 @@ ChannelRole: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ChannelRole) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ChannelRole:
-    return cast(ChannelRole, data)

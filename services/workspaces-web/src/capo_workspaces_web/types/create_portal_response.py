@@ -17,13 +17,6 @@ class CreatePortalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePortalResponse) -> dict:
-    out: dict = {}
-    out["portalArn"] = value["portal_arn"]
-    out["portalEndpoint"] = value["portal_endpoint"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePortalResponse:
     out: CreatePortalResponse = {}  # type: ignore[typeddict-item]
     if data.get("portalArn") is not None:

@@ -21,26 +21,6 @@ class Document(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Document) -> dict:
-    out: dict = {}
-    import capo_qconnect.types.content_reference
-
-    out["contentReference"] = capo_qconnect.types.content_reference.serialize_json(
-        value["content_reference"]
-    )
-    if "title" in value:
-        import capo_qconnect.types.document_text
-
-        out["title"] = capo_qconnect.types.document_text.serialize_json(value["title"])
-    if "excerpt" in value:
-        import capo_qconnect.types.document_text
-
-        out["excerpt"] = capo_qconnect.types.document_text.serialize_json(
-            value["excerpt"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Document:
     out: Document = {}  # type: ignore[typeddict-item]
     if data.get("contentReference") is not None:

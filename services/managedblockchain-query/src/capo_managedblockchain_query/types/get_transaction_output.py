@@ -16,16 +16,6 @@ class GetTransactionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTransactionOutput) -> dict:
-    out: dict = {}
-    import capo_managedblockchain_query.types.transaction
-
-    out["transaction"] = capo_managedblockchain_query.types.transaction.serialize_json(
-        value["transaction"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTransactionOutput:
     out: GetTransactionOutput = {}  # type: ignore[typeddict-item]
     if data.get("transaction") is not None:

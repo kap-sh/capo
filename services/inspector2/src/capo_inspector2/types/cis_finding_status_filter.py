@@ -34,35 +34,3 @@ def serialize_json(value: CisFindingStatusFilter) -> dict:
         value["value"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> CisFindingStatusFilter:
-    out: CisFindingStatusFilter = {}  # type: ignore[typeddict-item]
-    if data.get("comparison") is not None:
-        import capo_inspector2.types.cis_finding_status_comparison
-
-        out["comparison"] = (
-            capo_inspector2.types.cis_finding_status_comparison.deserialize_json(
-                data["comparison"]
-            )
-        )
-    else:
-        import typing
-
-        out["comparison"] = typing.cast(
-            "capo_inspector2.types.cis_finding_status_comparison.CisFindingStatusComparison",
-            "",
-        )
-    if data.get("value") is not None:
-        import capo_inspector2.types.cis_finding_status
-
-        out["value"] = capo_inspector2.types.cis_finding_status.deserialize_json(
-            data["value"]
-        )
-    else:
-        import typing
-
-        out["value"] = typing.cast(
-            "capo_inspector2.types.cis_finding_status.CisFindingStatus", ""
-        )
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.appmonetization#PlanRecommendationAppType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """The kind of app, which sets the usage and value benchmarks used in the recommendation."""
 PlanRecommendationAppType: TypeAlias = Literal[
@@ -16,7 +16,3 @@ PlanRecommendationAppType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PlanRecommendationAppType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PlanRecommendationAppType:
-    return cast(PlanRecommendationAppType, data)

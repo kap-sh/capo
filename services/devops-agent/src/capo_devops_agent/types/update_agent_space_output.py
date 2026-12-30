@@ -15,16 +15,6 @@ class UpdateAgentSpaceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentSpaceOutput) -> dict:
-    out: dict = {}
-    import capo_devops_agent.types.agent_space
-
-    out["agentSpace"] = capo_devops_agent.types.agent_space.serialize_json(
-        value["agent_space"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAgentSpaceOutput:
     out: UpdateAgentSpaceOutput = {}  # type: ignore[typeddict-item]
     if data.get("agentSpace") is not None:

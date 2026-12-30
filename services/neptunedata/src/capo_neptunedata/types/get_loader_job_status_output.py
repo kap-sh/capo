@@ -11,13 +11,6 @@ class GetLoaderJobStatusOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLoaderJobStatusOutput) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    out["payload"] = value["payload"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetLoaderJobStatusOutput:
     out: GetLoaderJobStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

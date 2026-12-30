@@ -54,57 +54,6 @@ class CustomKeyStoresListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomKeyStoresListEntry) -> dict:
-    out: dict = {}
-    if "custom_key_store_id" in value:
-        out["CustomKeyStoreId"] = value["custom_key_store_id"]
-    if "custom_key_store_name" in value:
-        out["CustomKeyStoreName"] = value["custom_key_store_name"]
-    if "cloud_hsm_cluster_id" in value:
-        out["CloudHsmClusterId"] = value["cloud_hsm_cluster_id"]
-    if "trust_anchor_certificate" in value:
-        out["TrustAnchorCertificate"] = value["trust_anchor_certificate"]
-    if "connection_state" in value:
-        import capo_kms.types.connection_state_type
-
-        out["ConnectionState"] = (
-            capo_kms.types.connection_state_type.serialize_aws_json_1_1(
-                value["connection_state"]
-            )
-        )
-    if "connection_error_code" in value:
-        import capo_kms.types.connection_error_code_type
-
-        out["ConnectionErrorCode"] = (
-            capo_kms.types.connection_error_code_type.serialize_aws_json_1_1(
-                value["connection_error_code"]
-            )
-        )
-    if "creation_date" in value:
-        import capo_kms.types.date_type
-
-        out["CreationDate"] = capo_kms.types.date_type.serialize_aws_json_1_1(
-            value["creation_date"]
-        )
-    if "custom_key_store_type" in value:
-        import capo_kms.types.custom_key_store_type
-
-        out["CustomKeyStoreType"] = (
-            capo_kms.types.custom_key_store_type.serialize_aws_json_1_1(
-                value["custom_key_store_type"]
-            )
-        )
-    if "xks_proxy_configuration" in value:
-        import capo_kms.types.xks_proxy_configuration_type
-
-        out["XksProxyConfiguration"] = (
-            capo_kms.types.xks_proxy_configuration_type.serialize_aws_json_1_1(
-                value["xks_proxy_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CustomKeyStoresListEntry:
     out: CustomKeyStoresListEntry = {}  # type: ignore[typeddict-item]
     if data.get("CustomKeyStoreId") is not None:

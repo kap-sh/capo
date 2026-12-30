@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.computeoptimizer#ExportableRDSDBField``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ExportableRDSDBField: TypeAlias = Literal[
     "ResourceArn",
@@ -93,14 +93,6 @@ def serialize_aws_json_1_0(value: ExportableRDSDBField) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ExportableRDSDBField:
-    return cast(ExportableRDSDBField, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ExportableRDSDBField) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> ExportableRDSDBField:
-    return cast(ExportableRDSDBField, data)

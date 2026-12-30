@@ -14,17 +14,6 @@ class UpdateGraphqlApiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGraphqlApiResponse) -> dict:
-    out: dict = {}
-    if "graphql_api" in value:
-        import capo_appsync.types.graphql_api
-
-        out["graphqlApi"] = capo_appsync.types.graphql_api.serialize_json(
-            value["graphql_api"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateGraphqlApiResponse:
     out: UpdateGraphqlApiResponse = {}  # type: ignore[typeddict-item]
     if data.get("graphqlApi") is not None:

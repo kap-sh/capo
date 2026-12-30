@@ -9,9 +9,5 @@ DiscovererState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiscovererState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DiscovererState:
     return cast(DiscovererState, data)

@@ -20,14 +20,3 @@ def serialize_json(input_to_serialize: ReputationEntityFilter) -> dict:
 
         out[capo_sesv2.types.reputation_entity_filter_key.serialize_json(key)] = value
     return out
-
-
-def deserialize_json(data: dict) -> ReputationEntityFilter:
-    out: ReputationEntityFilter = {}
-    for key, value in data.items():
-        import capo_sesv2.types.reputation_entity_filter_key
-
-        if value is None:
-            continue
-        out[capo_sesv2.types.reputation_entity_filter_key.deserialize_json(key)] = value
-    return out

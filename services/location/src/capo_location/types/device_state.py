@@ -68,57 +68,6 @@ def serialize_json(value: DeviceState) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeviceState:
-    out: DeviceState = {}  # type: ignore[typeddict-item]
-    if data.get("DeviceId") is not None:
-        out["device_id"] = data["DeviceId"]
-    else:
-        out["device_id"] = ""
-    if data.get("SampleTime") is not None:
-        import capo_location.types.timestamp
-
-        out["sample_time"] = capo_location.types.timestamp.deserialize_json(
-            data["SampleTime"]
-        )
-    else:
-        import datetime
-
-        out["sample_time"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    if data.get("Position") is not None:
-        import capo_location.types.position
-
-        out["position"] = capo_location.types.position.deserialize_json(
-            data["Position"]
-        )
-    else:
-        out["position"] = []
-    if data.get("Accuracy") is not None:
-        import capo_location.types.positional_accuracy
-
-        out["accuracy"] = capo_location.types.positional_accuracy.deserialize_json(
-            data["Accuracy"]
-        )
-    if data.get("Ipv4Address") is not None:
-        out["ipv4_address"] = data["Ipv4Address"]
-    if data.get("WiFiAccessPoints") is not None:
-        import capo_location.types.wi_fi_access_point_list
-
-        out["wi_fi_access_points"] = (
-            capo_location.types.wi_fi_access_point_list.deserialize_json(
-                data["WiFiAccessPoints"]
-            )
-        )
-    if data.get("CellSignals") is not None:
-        import capo_location.types.cell_signals
-
-        out["cell_signals"] = capo_location.types.cell_signals.deserialize_json(
-            data["CellSignals"]
-        )
-    return out
-
-
 def redact_sensitive(value: DeviceState) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sample_time" in value:

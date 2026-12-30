@@ -33,26 +33,3 @@ def serialize_json(value: Filter) -> dict:
         value.get("operator", "EQ")
     )
     return out
-
-
-def deserialize_json(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("attribute") is not None:
-        out["attribute"] = data["attribute"]
-    else:
-        out["attribute"] = ""
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    else:
-        out["value"] = ""
-    if data.get("intValue") is not None:
-        out["int_value"] = data["intValue"]
-    if data.get("operator") is not None:
-        import capo_datazone.types.filter_operator
-
-        out["operator"] = capo_datazone.types.filter_operator.deserialize_json(
-            data["operator"]
-        )
-    else:
-        out["operator"] = "EQ"
-    return out

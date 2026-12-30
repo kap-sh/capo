@@ -14,12 +14,6 @@ class AccountSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountSummary) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AccountSummary:
     out: AccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

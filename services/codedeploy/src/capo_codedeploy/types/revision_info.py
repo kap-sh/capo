@@ -21,27 +21,6 @@ class RevisionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RevisionInfo) -> dict:
-    out: dict = {}
-    if "revision_location" in value:
-        import capo_codedeploy.types.revision_location
-
-        out["revisionLocation"] = (
-            capo_codedeploy.types.revision_location.serialize_aws_json_1_1(
-                value["revision_location"]
-            )
-        )
-    if "generic_revision_info" in value:
-        import capo_codedeploy.types.generic_revision_info
-
-        out["genericRevisionInfo"] = (
-            capo_codedeploy.types.generic_revision_info.serialize_aws_json_1_1(
-                value["generic_revision_info"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RevisionInfo:
     out: RevisionInfo = {}  # type: ignore[typeddict-item]
     if data.get("revisionLocation") is not None:
@@ -64,27 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> RevisionInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevisionInfo) -> dict:
-    out: dict = {}
-    if "revision_location" in value:
-        import capo_codedeploy.types.revision_location
-
-        out["revisionLocation"] = (
-            capo_codedeploy.types.revision_location.serialize_cbor(
-                value["revision_location"]
-            )
-        )
-    if "generic_revision_info" in value:
-        import capo_codedeploy.types.generic_revision_info
-
-        out["genericRevisionInfo"] = (
-            capo_codedeploy.types.generic_revision_info.serialize_cbor(
-                value["generic_revision_info"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RevisionInfo:
     out: RevisionInfo = {}  # type: ignore[typeddict-item]
     if data.get("revisionLocation") is not None:

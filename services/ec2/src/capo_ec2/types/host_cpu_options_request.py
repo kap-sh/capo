@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.amd_sev_snp
 
@@ -26,15 +24,3 @@ def serialize_ec2_query(
         capo_ec2.types.amd_sev_snp.serialize_ec2_query(
             value["amd_sev_snp"], pairs, f"{key_prefix}AmdSevSnp"
         )
-
-
-def deserialize_ec2_query(el: Element) -> HostCpuOptionsRequest:
-    out: HostCpuOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_amd_sev_snp = el.find("AmdSevSnp")
-    if child_amd_sev_snp is not None:
-        import capo_ec2.types.amd_sev_snp
-
-        out["amd_sev_snp"] = capo_ec2.types.amd_sev_snp.deserialize_ec2_query(
-            child_amd_sev_snp
-        )
-    return out

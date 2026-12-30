@@ -29,27 +29,6 @@ class BackupSelectionsListMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackupSelectionsListMember) -> dict:
-    out: dict = {}
-    if "selection_id" in value:
-        out["SelectionId"] = value["selection_id"]
-    if "selection_name" in value:
-        out["SelectionName"] = value["selection_name"]
-    if "backup_plan_id" in value:
-        out["BackupPlanId"] = value["backup_plan_id"]
-    if "creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    if "iam_role_arn" in value:
-        out["IamRoleArn"] = value["iam_role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> BackupSelectionsListMember:
     out: BackupSelectionsListMember = {}  # type: ignore[typeddict-item]
     if data.get("SelectionId") is not None:

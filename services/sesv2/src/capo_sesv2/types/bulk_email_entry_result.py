@@ -20,21 +20,6 @@ class BulkEmailEntryResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BulkEmailEntryResult) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_sesv2.types.bulk_email_status
-
-        out["Status"] = capo_sesv2.types.bulk_email_status.serialize_json(
-            value["status"]
-        )
-    if "error" in value:
-        out["Error"] = value["error"]
-    if "message_id" in value:
-        out["MessageId"] = value["message_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> BulkEmailEntryResult:
     out: BulkEmailEntryResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

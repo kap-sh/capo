@@ -51,27 +51,6 @@ def serialize_json(value: GeocodeQueryComponents) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GeocodeQueryComponents:
-    out: GeocodeQueryComponents = {}  # type: ignore[typeddict-item]
-    if data.get("Country") is not None:
-        out["country"] = data["Country"]
-    if data.get("Region") is not None:
-        out["region"] = data["Region"]
-    if data.get("SubRegion") is not None:
-        out["sub_region"] = data["SubRegion"]
-    if data.get("Locality") is not None:
-        out["locality"] = data["Locality"]
-    if data.get("District") is not None:
-        out["district"] = data["District"]
-    if data.get("Street") is not None:
-        out["street"] = data["Street"]
-    if data.get("AddressNumber") is not None:
-        out["address_number"] = data["AddressNumber"]
-    if data.get("PostalCode") is not None:
-        out["postal_code"] = data["PostalCode"]
-    return out
-
-
 def redact_sensitive(value: GeocodeQueryComponents) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "country" in value:

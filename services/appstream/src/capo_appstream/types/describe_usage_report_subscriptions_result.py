@@ -19,21 +19,6 @@ class DescribeUsageReportSubscriptionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeUsageReportSubscriptionsResult) -> dict:
-    out: dict = {}
-    if "usage_report_subscriptions" in value:
-        import capo_appstream.types.usage_report_subscription_list
-
-        out["UsageReportSubscriptions"] = (
-            capo_appstream.types.usage_report_subscription_list.serialize_aws_json_1_1(
-                value["usage_report_subscriptions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeUsageReportSubscriptionsResult:
     out: DescribeUsageReportSubscriptionsResult = {}  # type: ignore[typeddict-item]
     if data.get("UsageReportSubscriptions") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeUsageReportSubscriptionsResu
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeUsageReportSubscriptionsResult) -> dict:
-    out: dict = {}
-    if "usage_report_subscriptions" in value:
-        import capo_appstream.types.usage_report_subscription_list
-
-        out["UsageReportSubscriptions"] = (
-            capo_appstream.types.usage_report_subscription_list.serialize_cbor(
-                value["usage_report_subscriptions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeUsageReportSubscriptionsResult:
     out: DescribeUsageReportSubscriptionsResult = {}  # type: ignore[typeddict-item]
     if data.get("UsageReportSubscriptions") is not None:

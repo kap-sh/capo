@@ -25,35 +25,6 @@ class DocumentDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentDetails) -> dict:
-    out: dict = {}
-    if "document_id" in value:
-        out["documentId"] = value["document_id"]
-    if "status" in value:
-        import capo_qbusiness.types.document_status
-
-        out["status"] = capo_qbusiness.types.document_status.serialize_json(
-            value["status"]
-        )
-    if "error" in value:
-        import capo_qbusiness.types.error_detail
-
-        out["error"] = capo_qbusiness.types.error_detail.serialize_json(value["error"])
-    if "created_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["createdAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["updatedAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DocumentDetails:
     out: DocumentDetails = {}  # type: ignore[typeddict-item]
     if data.get("documentId") is not None:

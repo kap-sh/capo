@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_context.errors import DeserializationError, SerializationError
+from capo_context.errors import DeserializationError
 from capo_context.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -52,35 +52,6 @@ SqlValue: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SqlValue) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"SqlValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "nullValue" in value:
-        return {"nullValue": value["nullValue"]}
-    elif "booleanValue" in value:
-        return {"booleanValue": value["booleanValue"]}
-    elif "longValue" in value:
-        return {"longValue": value["longValue"]}
-    elif "doubleValue" in value:
-        return {"doubleValue": value["doubleValue"]}
-    elif "stringValue" in value:
-        return {"stringValue": value["stringValue"]}
-    elif "blobValue" in value:
-        import capo_context.types._prelude.blob
-
-        return {
-            "blobValue": capo_context.types._prelude.blob.serialize_cbor(
-                value["blobValue"]
-            )
-        }
-    elif "jsonValue" in value:
-        return {"jsonValue": value["jsonValue"]}
-    else:
-        raise SerializationError("SqlValue: no variant present")
-
-
 def deserialize_cbor(data: dict) -> SqlValue:
     if data.get("nullValue") is not None:
         return {"nullValue": data["nullValue"]}

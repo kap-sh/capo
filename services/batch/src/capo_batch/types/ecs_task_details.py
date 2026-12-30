@@ -52,59 +52,6 @@ class EcsTaskDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsTaskDetails) -> dict:
-    out: dict = {}
-    if "containers" in value:
-        import capo_batch.types.list_task_container_details
-
-        out["containers"] = capo_batch.types.list_task_container_details.serialize_json(
-            value["containers"]
-        )
-    if "container_instance_arn" in value:
-        out["containerInstanceArn"] = value["container_instance_arn"]
-    if "task_arn" in value:
-        out["taskArn"] = value["task_arn"]
-    if "ephemeral_storage" in value:
-        import capo_batch.types.ephemeral_storage
-
-        out["ephemeralStorage"] = capo_batch.types.ephemeral_storage.serialize_json(
-            value["ephemeral_storage"]
-        )
-    if "execution_role_arn" in value:
-        out["executionRoleArn"] = value["execution_role_arn"]
-    if "platform_version" in value:
-        out["platformVersion"] = value["platform_version"]
-    if "ipc_mode" in value:
-        out["ipcMode"] = value["ipc_mode"]
-    if "task_role_arn" in value:
-        out["taskRoleArn"] = value["task_role_arn"]
-    if "pid_mode" in value:
-        out["pidMode"] = value["pid_mode"]
-    if "network_configuration" in value:
-        import capo_batch.types.network_configuration
-
-        out["networkConfiguration"] = (
-            capo_batch.types.network_configuration.serialize_json(
-                value["network_configuration"]
-            )
-        )
-    if "runtime_platform" in value:
-        import capo_batch.types.runtime_platform
-
-        out["runtimePlatform"] = capo_batch.types.runtime_platform.serialize_json(
-            value["runtime_platform"]
-        )
-    if "volumes" in value:
-        import capo_batch.types.volumes
-
-        out["volumes"] = capo_batch.types.volumes.serialize_json(value["volumes"])
-    if "enable_execute_command" in value:
-        out["enableExecuteCommand"] = value["enable_execute_command"]
-    if "network_mode" in value:
-        out["networkMode"] = value["network_mode"]
-    return out
-
-
 def deserialize_json(data: dict) -> EcsTaskDetails:
     out: EcsTaskDetails = {}  # type: ignore[typeddict-item]
     if data.get("containers") is not None:

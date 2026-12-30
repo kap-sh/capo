@@ -18,18 +18,6 @@ class DescribeApplicationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeApplicationResponse) -> dict:
-    out: dict = {}
-    import capo_kinesis_analytics_v2.types.application_detail
-
-    out["ApplicationDetail"] = (
-        capo_kinesis_analytics_v2.types.application_detail.serialize_aws_json_1_1(
-            value["application_detail"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationResponse:
     out: DescribeApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationDetail") is not None:

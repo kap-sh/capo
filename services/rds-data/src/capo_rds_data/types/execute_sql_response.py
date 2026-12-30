@@ -16,19 +16,6 @@ class ExecuteSqlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteSqlResponse) -> dict:
-    out: dict = {}
-    if "sql_statement_results" in value:
-        import capo_rds_data.types.sql_statement_results
-
-        out["sqlStatementResults"] = (
-            capo_rds_data.types.sql_statement_results.serialize_json(
-                value["sql_statement_results"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExecuteSqlResponse:
     out: ExecuteSqlResponse = {}  # type: ignore[typeddict-item]
     if data.get("sqlStatementResults") is not None:

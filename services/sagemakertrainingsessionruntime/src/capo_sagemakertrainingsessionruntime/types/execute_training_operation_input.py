@@ -44,31 +44,6 @@ def serialize_json(value: ExecuteTrainingOperationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ExecuteTrainingOperationInput:
-    out: ExecuteTrainingOperationInput = {}  # type: ignore[typeddict-item]
-    if data.get("trainingSessionName") is not None:
-        out["training_session_name"] = data["trainingSessionName"]
-    else:
-        out["training_session_name"] = ""
-    if data.get("sequenceNumber") is not None:
-        out["sequence_number"] = data["sequenceNumber"]
-    else:
-        out["sequence_number"] = 0
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("operationConfig") is not None:
-        import capo_sagemakertrainingsessionruntime.types.operation_config
-
-        out["operation_config"] = (
-            capo_sagemakertrainingsessionruntime.types.operation_config.deserialize_json(
-                data["operationConfig"]
-            )
-        )
-    else:
-        out["operation_config"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: ExecuteTrainingOperationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "operation_config" in value:

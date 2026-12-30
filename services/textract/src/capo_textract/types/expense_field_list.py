@@ -9,15 +9,6 @@ ExpenseFieldList: TypeAlias = list["capo_textract.types.expense_field.ExpenseFie
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpenseFieldList) -> list:
-    import capo_textract.types.expense_field
-
-    out: list = []
-    for item in value:
-        out.append(capo_textract.types.expense_field.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ExpenseFieldList:
     import capo_textract.types.expense_field
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> ExpenseFieldList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExpenseFieldList) -> list:
-    import capo_textract.types.expense_field
-
-    out: list = []
-    for item in value:
-        out.append(capo_textract.types.expense_field.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ExpenseFieldList:
     import capo_textract.types.expense_field
 

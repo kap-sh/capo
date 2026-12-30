@@ -14,18 +14,6 @@ class TestRunReportConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestRunReportConfiguration) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.report_output_configuration_list
-
-    out["reportOutput"] = (
-        capo_resiliencehubv2.types.report_output_configuration_list.serialize_json(
-            value["report_output"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TestRunReportConfiguration:
     out: TestRunReportConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("reportOutput") is not None:

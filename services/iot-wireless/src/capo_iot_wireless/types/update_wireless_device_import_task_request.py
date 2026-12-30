@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iot_wireless.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot_wireless.types.import_task_id
     import capo_iot_wireless.types.sidewalk_update_import_info
@@ -30,25 +28,4 @@ def serialize_json(value: UpdateWirelessDeviceImportTaskRequest) -> dict:
             value["sidewalk"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateWirelessDeviceImportTaskRequest:
-    out: UpdateWirelessDeviceImportTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Sidewalk") is not None:
-        import capo_iot_wireless.types.sidewalk_update_import_info
-
-        out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_update_import_info.deserialize_json(
-                data["Sidewalk"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateWirelessDeviceImportTaskRequest.sidewalk required"
-        )
     return out

@@ -17,12 +17,3 @@ class GetRecommendationRequest(TypedDict, closed=True):
 def serialize_json(value: GetRecommendationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetRecommendationRequest:
-    out: GetRecommendationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recommendationId") is not None:
-        out["recommendation_id"] = data["recommendationId"]
-    else:
-        out["recommendation_id"] = ""
-    return out

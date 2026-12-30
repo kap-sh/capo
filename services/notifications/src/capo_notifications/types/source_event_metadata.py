@@ -33,28 +33,6 @@ class SourceEventMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceEventMetadata) -> dict:
-    out: dict = {}
-    out["eventTypeVersion"] = value["event_type_version"]
-    out["sourceEventId"] = value["source_event_id"]
-    if "event_origin_region" in value:
-        out["eventOriginRegion"] = value["event_origin_region"]
-    out["relatedAccount"] = value["related_account"]
-    out["source"] = value["source"]
-    import capo_notifications._protocol.serialize
-
-    out["eventOccurrenceTime"] = capo_notifications._protocol.serialize.fmt_date_time(
-        value["event_occurrence_time"]
-    )
-    out["eventType"] = value["event_type"]
-    import capo_notifications.types.resources
-
-    out["relatedResources"] = capo_notifications.types.resources.serialize_json(
-        value["related_resources"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SourceEventMetadata:
     out: SourceEventMetadata = {}  # type: ignore[typeddict-item]
     if data.get("eventTypeVersion") is not None:

@@ -32,35 +32,6 @@ def serialize_json(value: Message) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Message:
-    out: Message = {}  # type: ignore[typeddict-item]
-    if data.get("role") is not None:
-        import capo_bedrock_agent_runtime.types.conversation_role
-
-        out["role"] = (
-            capo_bedrock_agent_runtime.types.conversation_role.deserialize_json(
-                data["role"]
-            )
-        )
-    else:
-        import typing
-
-        out["role"] = typing.cast(
-            "capo_bedrock_agent_runtime.types.conversation_role.ConversationRole", ""
-        )
-    if data.get("content") is not None:
-        import capo_bedrock_agent_runtime.types.content_blocks
-
-        out["content"] = (
-            capo_bedrock_agent_runtime.types.content_blocks.deserialize_json(
-                data["content"]
-            )
-        )
-    else:
-        out["content"] = []
-    return out
-
-
 def redact_sensitive(value: Message) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

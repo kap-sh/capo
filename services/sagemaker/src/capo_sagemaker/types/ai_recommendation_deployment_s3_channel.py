@@ -17,15 +17,6 @@ class AIRecommendationDeploymentS3Channel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationDeploymentS3Channel) -> dict:
-    out: dict = {}
-    if "channel_name" in value:
-        out["ChannelName"] = value["channel_name"]
-    if "uri" in value:
-        out["Uri"] = value["uri"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AIRecommendationDeploymentS3Channel:
     out: AIRecommendationDeploymentS3Channel = {}  # type: ignore[typeddict-item]
     if data.get("ChannelName") is not None:

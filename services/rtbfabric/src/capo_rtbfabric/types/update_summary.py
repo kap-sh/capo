@@ -24,23 +24,6 @@ class UpdateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSummary) -> dict:
-    out: dict = {}
-    out["updateId"] = value["update_id"]
-    import capo_rtbfabric.types.update_type
-
-    out["type"] = capo_rtbfabric.types.update_type.serialize_json(value["type"])
-    import capo_rtbfabric.types.update_status
-
-    out["status"] = capo_rtbfabric.types.update_status.serialize_json(value["status"])
-    import capo_rtbfabric.types._prelude.timestamp
-
-    out["createdAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSummary:
     out: UpdateSummary = {}  # type: ignore[typeddict-item]
     if data.get("updateId") is not None:

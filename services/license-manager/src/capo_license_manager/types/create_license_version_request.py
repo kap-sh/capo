@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_license_manager.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_license_manager.types.arn
     import capo_license_manager.types.boolean
@@ -101,95 +99,4 @@ def serialize_aws_json_1_1(value: CreateLicenseVersionRequest) -> dict:
         out["SourceVersion"] = value["source_version"]
     if "reset_usage" in value:
         out["ResetUsage"] = value["reset_usage"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateLicenseVersionRequest:
-    out: CreateLicenseVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LicenseArn") is not None:
-        out["license_arn"] = data["LicenseArn"]
-    else:
-        out["license_arn"] = ""
-    if data.get("LicenseName") is not None:
-        out["license_name"] = data["LicenseName"]
-    else:
-        out["license_name"] = ""
-    if data.get("ProductName") is not None:
-        out["product_name"] = data["ProductName"]
-    else:
-        out["product_name"] = ""
-    if data.get("Issuer") is not None:
-        import capo_license_manager.types.issuer
-
-        out["issuer"] = capo_license_manager.types.issuer.deserialize_aws_json_1_1(
-            data["Issuer"]
-        )
-    else:
-        raise DeserializationError("CreateLicenseVersionRequest.issuer required")
-    if data.get("HomeRegion") is not None:
-        out["home_region"] = data["HomeRegion"]
-    else:
-        out["home_region"] = ""
-    if data.get("Validity") is not None:
-        import capo_license_manager.types.datetime_range
-
-        out["validity"] = (
-            capo_license_manager.types.datetime_range.deserialize_aws_json_1_1(
-                data["Validity"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateLicenseVersionRequest.validity required")
-    if data.get("LicenseMetadata") is not None:
-        import capo_license_manager.types.metadata_list
-
-        out["license_metadata"] = (
-            capo_license_manager.types.metadata_list.deserialize_aws_json_1_1(
-                data["LicenseMetadata"]
-            )
-        )
-    if data.get("Entitlements") is not None:
-        import capo_license_manager.types.entitlement_list
-
-        out["entitlements"] = (
-            capo_license_manager.types.entitlement_list.deserialize_aws_json_1_1(
-                data["Entitlements"]
-            )
-        )
-    else:
-        out["entitlements"] = []
-    if data.get("ConsumptionConfiguration") is not None:
-        import capo_license_manager.types.consumption_configuration
-
-        out["consumption_configuration"] = (
-            capo_license_manager.types.consumption_configuration.deserialize_aws_json_1_1(
-                data["ConsumptionConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateLicenseVersionRequest.consumption_configuration required"
-        )
-    if data.get("Status") is not None:
-        import capo_license_manager.types.license_status
-
-        out["status"] = (
-            capo_license_manager.types.license_status.deserialize_aws_json_1_1(
-                data["Status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_license_manager.types.license_status.LicenseStatus", ""
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("SourceVersion") is not None:
-        out["source_version"] = data["SourceVersion"]
-    if data.get("ResetUsage") is not None:
-        out["reset_usage"] = data["ResetUsage"]
     return out

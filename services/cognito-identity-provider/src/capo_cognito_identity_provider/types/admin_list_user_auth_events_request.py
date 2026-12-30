@@ -40,23 +40,6 @@ def serialize_aws_json_1_1(value: AdminListUserAuthEventsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdminListUserAuthEventsRequest:
-    out: AdminListUserAuthEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 def redact_sensitive(value: AdminListUserAuthEventsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:

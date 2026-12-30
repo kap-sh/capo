@@ -45,28 +45,3 @@ def serialize_json(value: CreateDashboardRequest) -> dict:
 
         out["tags"] = capo_iotsitewise.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateDashboardRequest:
-    out: CreateDashboardRequest = {}  # type: ignore[typeddict-item]
-    if data.get("projectId") is not None:
-        out["project_id"] = data["projectId"]
-    else:
-        out["project_id"] = ""
-    if data.get("dashboardName") is not None:
-        out["dashboard_name"] = data["dashboardName"]
-    else:
-        out["dashboard_name"] = ""
-    if data.get("dashboardDescription") is not None:
-        out["dashboard_description"] = data["dashboardDescription"]
-    if data.get("dashboardDefinition") is not None:
-        out["dashboard_definition"] = data["dashboardDefinition"]
-    else:
-        out["dashboard_definition"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_iotsitewise.types.tag_map
-
-        out["tags"] = capo_iotsitewise.types.tag_map.deserialize_json(data["tags"])
-    return out

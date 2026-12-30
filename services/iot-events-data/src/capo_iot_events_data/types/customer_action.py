@@ -41,59 +41,6 @@ class CustomerAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerAction) -> dict:
-    out: dict = {}
-    if "action_name" in value:
-        import capo_iot_events_data.types.customer_action_name
-
-        out["actionName"] = (
-            capo_iot_events_data.types.customer_action_name.serialize_json(
-                value["action_name"]
-            )
-        )
-    if "snooze_action_configuration" in value:
-        import capo_iot_events_data.types.snooze_action_configuration
-
-        out["snoozeActionConfiguration"] = (
-            capo_iot_events_data.types.snooze_action_configuration.serialize_json(
-                value["snooze_action_configuration"]
-            )
-        )
-    if "enable_action_configuration" in value:
-        import capo_iot_events_data.types.enable_action_configuration
-
-        out["enableActionConfiguration"] = (
-            capo_iot_events_data.types.enable_action_configuration.serialize_json(
-                value["enable_action_configuration"]
-            )
-        )
-    if "disable_action_configuration" in value:
-        import capo_iot_events_data.types.disable_action_configuration
-
-        out["disableActionConfiguration"] = (
-            capo_iot_events_data.types.disable_action_configuration.serialize_json(
-                value["disable_action_configuration"]
-            )
-        )
-    if "acknowledge_action_configuration" in value:
-        import capo_iot_events_data.types.acknowledge_action_configuration
-
-        out["acknowledgeActionConfiguration"] = (
-            capo_iot_events_data.types.acknowledge_action_configuration.serialize_json(
-                value["acknowledge_action_configuration"]
-            )
-        )
-    if "reset_action_configuration" in value:
-        import capo_iot_events_data.types.reset_action_configuration
-
-        out["resetActionConfiguration"] = (
-            capo_iot_events_data.types.reset_action_configuration.serialize_json(
-                value["reset_action_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CustomerAction:
     out: CustomerAction = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:

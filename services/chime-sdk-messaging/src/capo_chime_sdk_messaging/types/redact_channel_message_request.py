@@ -29,18 +29,3 @@ def serialize_json(value: RedactChannelMessageRequest) -> dict:
     if "sub_channel_id" in value:
         out["SubChannelId"] = value["sub_channel_id"]
     return out
-
-
-def deserialize_json(data: dict) -> RedactChannelMessageRequest:
-    out: RedactChannelMessageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelArn") is not None:
-        out["channel_arn"] = data["ChannelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("MessageId") is not None:
-        out["message_id"] = data["MessageId"]
-    else:
-        out["message_id"] = ""
-    if data.get("SubChannelId") is not None:
-        out["sub_channel_id"] = data["SubChannelId"]
-    return out

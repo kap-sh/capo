@@ -1,8 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.redshift#OperatorType``."""
 
-from typing import Literal, TypeAlias, cast
-
-from capo_redshift._protocol.xml import Element
+from typing import Literal, TypeAlias
 
 OperatorType: TypeAlias = Literal[
     "eq",
@@ -20,15 +18,7 @@ def to_query_text(value: OperatorType) -> str:
     return value
 
 
-def from_query_text(text: str) -> OperatorType:
-    return cast(OperatorType, text)
-
-
 def serialize_query(
     value: OperatorType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     pairs.append((prefix, to_query_text(value)))
-
-
-def deserialize_query(el: Element) -> OperatorType:
-    return from_query_text(el.text or "")

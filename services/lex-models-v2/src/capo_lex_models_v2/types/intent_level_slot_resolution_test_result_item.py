@@ -20,20 +20,6 @@ class IntentLevelSlotResolutionTestResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentLevelSlotResolutionTestResultItem) -> dict:
-    out: dict = {}
-    out["intentName"] = value["intent_name"]
-    out["multiTurnConversation"] = value.get("multi_turn_conversation", False)
-    import capo_lex_models_v2.types.slot_resolution_test_result_items
-
-    out["slotResolutionResults"] = (
-        capo_lex_models_v2.types.slot_resolution_test_result_items.serialize_json(
-            value["slot_resolution_results"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> IntentLevelSlotResolutionTestResultItem:
     out: IntentLevelSlotResolutionTestResultItem = {}  # type: ignore[typeddict-item]
     if data.get("intentName") is not None:

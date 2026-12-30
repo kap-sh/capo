@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_swf.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_swf.types.domain_name
     import capo_swf.types.identity
@@ -54,31 +52,4 @@ def serialize_aws_json_1_0(value: PollForDecisionTaskInput) -> dict:
         out["reverseOrder"] = value["reverse_order"]
     if "start_at_previous_started_event" in value:
         out["startAtPreviousStartedEvent"] = value["start_at_previous_started_event"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PollForDecisionTaskInput:
-    out: PollForDecisionTaskInput = {}  # type: ignore[typeddict-item]
-    if data.get("domain") is not None:
-        out["domain"] = data["domain"]
-    else:
-        out["domain"] = ""
-    if data.get("taskList") is not None:
-        import capo_swf.types.task_list
-
-        out["task_list"] = capo_swf.types.task_list.deserialize_aws_json_1_0(
-            data["taskList"]
-        )
-    else:
-        raise DeserializationError("PollForDecisionTaskInput.task_list required")
-    if data.get("identity") is not None:
-        out["identity"] = data["identity"]
-    if data.get("nextPageToken") is not None:
-        out["next_page_token"] = data["nextPageToken"]
-    if data.get("maximumPageSize") is not None:
-        out["maximum_page_size"] = data["maximumPageSize"]
-    if data.get("reverseOrder") is not None:
-        out["reverse_order"] = data["reverseOrder"]
-    if data.get("startAtPreviousStartedEvent") is not None:
-        out["start_at_previous_started_event"] = data["startAtPreviousStartedEvent"]
     return out

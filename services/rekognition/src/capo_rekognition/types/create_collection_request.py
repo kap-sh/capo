@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: CreateCollectionRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateCollectionRequest:
-    out: CreateCollectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionId") is not None:
-        out["collection_id"] = data["CollectionId"]
-    else:
-        out["collection_id"] = ""
-    if data.get("Tags") is not None:
-        import capo_rekognition.types.tag_map
-
-        out["tags"] = capo_rekognition.types.tag_map.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

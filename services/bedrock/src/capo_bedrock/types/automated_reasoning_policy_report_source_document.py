@@ -26,28 +26,6 @@ class AutomatedReasoningPolicyReportSourceDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyReportSourceDocument) -> dict:
-    out: dict = {}
-    out["documentName"] = value["document_name"]
-    out["documentHash"] = value["document_hash"]
-    out["documentId"] = value["document_id"]
-    import capo_bedrock.types.automated_reasoning_policy_atomic_statement_list
-
-    out["atomicStatements"] = (
-        capo_bedrock.types.automated_reasoning_policy_atomic_statement_list.serialize_json(
-            value["atomic_statements"]
-        )
-    )
-    import capo_bedrock.types.automated_reasoning_policy_annotated_chunk_list
-
-    out["documentContent"] = (
-        capo_bedrock.types.automated_reasoning_policy_annotated_chunk_list.serialize_json(
-            value["document_content"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyReportSourceDocument:
     out: AutomatedReasoningPolicyReportSourceDocument = {}  # type: ignore[typeddict-item]
     if data.get("documentName") is not None:

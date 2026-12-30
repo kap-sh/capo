@@ -41,22 +41,3 @@ def serialize_aws_json_1_0(value: CreateRcsAgentRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateRcsAgentRequest:
-    out: CreateRcsAgentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeletionProtectionEnabled") is not None:
-        out["deletion_protection_enabled"] = data["DeletionProtectionEnabled"]
-    if data.get("OptOutListName") is not None:
-        out["opt_out_list_name"] = data["OptOutListName"]
-    if data.get("Tags") is not None:
-        import capo_pinpoint_sms_voice_v2.types.tag_list
-
-        out["tags"] = (
-            capo_pinpoint_sms_voice_v2.types.tag_list.deserialize_aws_json_1_0(
-                data["Tags"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

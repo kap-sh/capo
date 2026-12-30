@@ -31,25 +31,6 @@ class AgenticConnectorOAuthConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgenticConnectorOAuthConfig) -> dict:
-    out: dict = {}
-    if "client_id" in value:
-        out["ClientId"] = value["client_id"]
-    if "client_secret_arn" in value:
-        out["ClientSecretArn"] = value["client_secret_arn"]
-    if "scopes" in value:
-        import capo_workspaces.types.o_auth_scopes
-
-        out["Scopes"] = capo_workspaces.types.o_auth_scopes.serialize_aws_json_1_1(
-            value["scopes"]
-        )
-    if "authorization_url" in value:
-        out["AuthorizationUrl"] = value["authorization_url"]
-    if "token_url" in value:
-        out["TokenUrl"] = value["token_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgenticConnectorOAuthConfig:
     out: AgenticConnectorOAuthConfig = {}  # type: ignore[typeddict-item]
     if data.get("ClientId") is not None:
@@ -70,25 +51,6 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticConnectorOAuthConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticConnectorOAuthConfig) -> dict:
-    out: dict = {}
-    if "client_id" in value:
-        out["ClientId"] = value["client_id"]
-    if "client_secret_arn" in value:
-        out["ClientSecretArn"] = value["client_secret_arn"]
-    if "scopes" in value:
-        import capo_workspaces.types.o_auth_scopes
-
-        out["Scopes"] = capo_workspaces.types.o_auth_scopes.serialize_cbor(
-            value["scopes"]
-        )
-    if "authorization_url" in value:
-        out["AuthorizationUrl"] = value["authorization_url"]
-    if "token_url" in value:
-        out["TokenUrl"] = value["token_url"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgenticConnectorOAuthConfig:
     out: AgenticConnectorOAuthConfig = {}  # type: ignore[typeddict-item]
     if data.get("ClientId") is not None:

@@ -43,28 +43,3 @@ def serialize_json(value: UpdateChatRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateChatRequest:
-    out: UpdateChatRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("executionId") is not None:
-        out["execution_id"] = data["executionId"]
-    else:
-        out["execution_id"] = ""
-    if data.get("summary") is not None:
-        out["summary"] = data["summary"]
-    if data.get("archiveStatus") is not None:
-        import capo_devops_agent.types.chat_archive_status
-
-        out["archive_status"] = (
-            capo_devops_agent.types.chat_archive_status.deserialize_json(
-                data["archiveStatus"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -52,40 +52,6 @@ def serialize_json(value: OutboundEmailContent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OutboundEmailContent:
-    out: OutboundEmailContent = {}  # type: ignore[typeddict-item]
-    if data.get("MessageSourceType") is not None:
-        import capo_connect.types.outbound_message_source_type
-
-        out["message_source_type"] = (
-            capo_connect.types.outbound_message_source_type.deserialize_json(
-                data["MessageSourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["message_source_type"] = typing.cast(
-            "capo_connect.types.outbound_message_source_type.OutboundMessageSourceType",
-            "",
-        )
-    if data.get("TemplatedMessageConfig") is not None:
-        import capo_connect.types.templated_message_config
-
-        out["templated_message_config"] = (
-            capo_connect.types.templated_message_config.deserialize_json(
-                data["TemplatedMessageConfig"]
-            )
-        )
-    if data.get("RawMessage") is not None:
-        import capo_connect.types.outbound_raw_message
-
-        out["raw_message"] = capo_connect.types.outbound_raw_message.deserialize_json(
-            data["RawMessage"]
-        )
-    return out
-
-
 def redact_sensitive(value: OutboundEmailContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "raw_message" in value:

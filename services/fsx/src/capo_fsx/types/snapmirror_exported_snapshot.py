@@ -19,15 +19,6 @@ class SnapmirrorExportedSnapshot(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapmirrorExportedSnapshot) -> dict:
-    out: dict = {}
-    if "snapshot_id" in value:
-        out["SnapshotId"] = value["snapshot_id"]
-    if "snapshot_name" in value:
-        out["SnapshotName"] = value["snapshot_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SnapmirrorExportedSnapshot:
     out: SnapmirrorExportedSnapshot = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotId") is not None:

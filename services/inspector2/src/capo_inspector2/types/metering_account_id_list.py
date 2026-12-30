@@ -13,7 +13,3 @@ MeteringAccountIdList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: MeteringAccountIdList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> MeteringAccountIdList:
-    return [item for item in data if item is not None]

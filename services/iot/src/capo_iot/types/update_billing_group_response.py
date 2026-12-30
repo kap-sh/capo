@@ -14,12 +14,6 @@ class UpdateBillingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBillingGroupResponse) -> dict:
-    out: dict = {}
-    out["version"] = value.get("version", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateBillingGroupResponse:
     out: UpdateBillingGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:

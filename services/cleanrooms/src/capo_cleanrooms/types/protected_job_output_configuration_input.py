@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cleanrooms.errors import DeserializationError, SerializationError
+from capo_cleanrooms.errors import SerializationError
 from capo_cleanrooms.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -37,24 +37,4 @@ def serialize_json(value: ProtectedJobOutputConfigurationInput) -> dict:
     else:
         raise SerializationError(
             "ProtectedJobOutputConfigurationInput: no variant present"
-        )
-
-
-def deserialize_json(data: dict) -> ProtectedJobOutputConfigurationInput:
-    if data.get("member") is not None:
-        import capo_cleanrooms.types.protected_job_member_output_configuration_input
-
-        return {
-            "member": capo_cleanrooms.types.protected_job_member_output_configuration_input.deserialize_json(
-                data["member"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "ProtectedJobOutputConfigurationInput: no recognized variant key"
         )

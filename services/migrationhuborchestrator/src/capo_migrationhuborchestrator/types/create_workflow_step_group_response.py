@@ -31,47 +31,6 @@ class CreateWorkflowStepGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkflowStepGroupResponse) -> dict:
-    out: dict = {}
-    if "workflow_id" in value:
-        out["workflowId"] = value["workflow_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "tools" in value:
-        import capo_migrationhuborchestrator.types.tools_list
-
-        out["tools"] = capo_migrationhuborchestrator.types.tools_list.serialize_json(
-            value["tools"]
-        )
-    if "next" in value:
-        import capo_migrationhuborchestrator.types.string_list
-
-        out["next"] = capo_migrationhuborchestrator.types.string_list.serialize_json(
-            value["next"]
-        )
-    if "previous" in value:
-        import capo_migrationhuborchestrator.types.string_list
-
-        out["previous"] = (
-            capo_migrationhuborchestrator.types.string_list.serialize_json(
-                value["previous"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_migrationhuborchestrator.types._prelude.timestamp
-
-        out["creationTime"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.serialize_json(
-                value["creation_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateWorkflowStepGroupResponse:
     out: CreateWorkflowStepGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("workflowId") is not None:

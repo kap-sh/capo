@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
@@ -75,42 +74,6 @@ def serialize_json(value: CustomExtractionConfigurationInput) -> dict:
     else:
         raise SerializationError(
             "CustomExtractionConfigurationInput: no variant present"
-        )
-
-
-def deserialize_json(data: dict) -> CustomExtractionConfigurationInput:
-    if data.get("semanticExtractionOverride") is not None:
-        import capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input
-
-        return {
-            "semanticExtractionOverride": capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input.deserialize_json(
-                data["semanticExtractionOverride"]
-            )
-        }
-    elif data.get("userPreferenceExtractionOverride") is not None:
-        import capo_bedrock_agentcore_control.types.user_preference_override_extraction_configuration_input
-
-        return {
-            "userPreferenceExtractionOverride": capo_bedrock_agentcore_control.types.user_preference_override_extraction_configuration_input.deserialize_json(
-                data["userPreferenceExtractionOverride"]
-            )
-        }
-    elif data.get("episodicExtractionOverride") is not None:
-        import capo_bedrock_agentcore_control.types.episodic_override_extraction_configuration_input
-
-        return {
-            "episodicExtractionOverride": capo_bedrock_agentcore_control.types.episodic_override_extraction_configuration_input.deserialize_json(
-                data["episodicExtractionOverride"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "CustomExtractionConfigurationInput: no recognized variant key"
         )
 
 

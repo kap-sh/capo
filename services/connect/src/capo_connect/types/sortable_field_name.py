@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#SortableFieldName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SortableFieldName: TypeAlias = Literal[
     "INITIATION_TIMESTAMP",
@@ -16,7 +16,3 @@ SortableFieldName: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SortableFieldName) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SortableFieldName:
-    return cast(SortableFieldName, data)

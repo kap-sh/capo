@@ -38,16 +38,3 @@ def serialize_aws_json_1_0(value: ListObservabilityConfigurationsRequest) -> dic
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListObservabilityConfigurationsRequest:
-    out: ListObservabilityConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ObservabilityConfigurationName") is not None:
-        out["observability_configuration_name"] = data["ObservabilityConfigurationName"]
-    if data.get("LatestOnly") is not None:
-        out["latest_only"] = data["LatestOnly"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

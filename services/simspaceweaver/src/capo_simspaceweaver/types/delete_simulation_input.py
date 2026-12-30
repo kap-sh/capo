@@ -17,12 +17,3 @@ class DeleteSimulationInput(TypedDict, closed=True):
 def serialize_json(value: DeleteSimulationInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSimulationInput:
-    out: DeleteSimulationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Simulation") is not None:
-        out["simulation"] = data["Simulation"]
-    else:
-        out["simulation"] = ""
-    return out

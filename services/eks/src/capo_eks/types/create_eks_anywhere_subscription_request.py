@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_eks.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_eks.types.boolean
     import capo_eks.types.eks_anywhere_subscription_license_type
@@ -62,39 +60,4 @@ def serialize_json(value: CreateEksAnywhereSubscriptionRequest) -> dict:
         import capo_eks.types.tag_map
 
         out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateEksAnywhereSubscriptionRequest:
-    out: CreateEksAnywhereSubscriptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("term") is not None:
-        import capo_eks.types.eks_anywhere_subscription_term
-
-        out["term"] = capo_eks.types.eks_anywhere_subscription_term.deserialize_json(
-            data["term"]
-        )
-    else:
-        raise DeserializationError("CreateEksAnywhereSubscriptionRequest.term required")
-    if data.get("licenseQuantity") is not None:
-        out["license_quantity"] = data["licenseQuantity"]
-    if data.get("licenseType") is not None:
-        import capo_eks.types.eks_anywhere_subscription_license_type
-
-        out["license_type"] = (
-            capo_eks.types.eks_anywhere_subscription_license_type.deserialize_json(
-                data["licenseType"]
-            )
-        )
-    if data.get("autoRenew") is not None:
-        out["auto_renew"] = data["autoRenew"]
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("tags") is not None:
-        import capo_eks.types.tag_map
-
-        out["tags"] = capo_eks.types.tag_map.deserialize_json(data["tags"])
     return out

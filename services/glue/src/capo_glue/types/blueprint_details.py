@@ -19,15 +19,6 @@ class BlueprintDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BlueprintDetails) -> dict:
-    out: dict = {}
-    if "blueprint_name" in value:
-        out["BlueprintName"] = value["blueprint_name"]
-    if "run_id" in value:
-        out["RunId"] = value["run_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BlueprintDetails:
     out: BlueprintDetails = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintName") is not None:

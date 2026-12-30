@@ -14,17 +14,6 @@ class GetDedicatedIpResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDedicatedIpResponse) -> dict:
-    out: dict = {}
-    if "dedicated_ip" in value:
-        import capo_sesv2.types.dedicated_ip
-
-        out["DedicatedIp"] = capo_sesv2.types.dedicated_ip.serialize_json(
-            value["dedicated_ip"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDedicatedIpResponse:
     out: GetDedicatedIpResponse = {}  # type: ignore[typeddict-item]
     if data.get("DedicatedIp") is not None:

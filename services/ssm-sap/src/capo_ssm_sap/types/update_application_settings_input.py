@@ -59,39 +59,6 @@ def serialize_json(value: UpdateApplicationSettingsInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateApplicationSettingsInput:
-    out: UpdateApplicationSettingsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("CredentialsToAddOrUpdate") is not None:
-        import capo_ssm_sap.types.application_credential_list
-
-        out["credentials_to_add_or_update"] = (
-            capo_ssm_sap.types.application_credential_list.deserialize_json(
-                data["CredentialsToAddOrUpdate"]
-            )
-        )
-    if data.get("CredentialsToRemove") is not None:
-        import capo_ssm_sap.types.application_credential_list
-
-        out["credentials_to_remove"] = (
-            capo_ssm_sap.types.application_credential_list.deserialize_json(
-                data["CredentialsToRemove"]
-            )
-        )
-    if data.get("Backint") is not None:
-        import capo_ssm_sap.types.backint_config
-
-        out["backint"] = capo_ssm_sap.types.backint_config.deserialize_json(
-            data["Backint"]
-        )
-    if data.get("DatabaseArn") is not None:
-        out["database_arn"] = data["DatabaseArn"]
-    return out
-
-
 def redact_sensitive(value: UpdateApplicationSettingsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials_to_add_or_update" in value:

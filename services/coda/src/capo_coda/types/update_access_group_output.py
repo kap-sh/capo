@@ -16,16 +16,6 @@ class UpdateAccessGroupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateAccessGroupOutput) -> dict:
-    out: dict = {}
-    import capo_coda.types.access_group_detail
-
-    out["AccessGroup"] = capo_coda.types.access_group_detail.serialize_aws_json_1_0(
-        value["access_group"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateAccessGroupOutput:
     out: UpdateAccessGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("AccessGroup") is not None:

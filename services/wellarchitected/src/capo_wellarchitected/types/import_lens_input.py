@@ -36,18 +36,3 @@ def serialize_json(value: ImportLensInput) -> dict:
 
         out["Tags"] = capo_wellarchitected.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> ImportLensInput:
-    out: ImportLensInput = {}  # type: ignore[typeddict-item]
-    if data.get("LensAlias") is not None:
-        out["lens_alias"] = data["LensAlias"]
-    if data.get("JSONString") is not None:
-        out["json_string"] = data["JSONString"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Tags") is not None:
-        import capo_wellarchitected.types.tag_map
-
-        out["tags"] = capo_wellarchitected.types.tag_map.deserialize_json(data["Tags"])
-    return out

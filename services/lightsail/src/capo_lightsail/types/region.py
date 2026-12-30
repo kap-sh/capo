@@ -30,39 +30,6 @@ class Region(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Region) -> dict:
-    out: dict = {}
-    if "continent_code" in value:
-        out["continentCode"] = value["continent_code"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "name" in value:
-        import capo_lightsail.types.region_name
-
-        out["name"] = capo_lightsail.types.region_name.serialize_aws_json_1_1(
-            value["name"]
-        )
-    if "availability_zones" in value:
-        import capo_lightsail.types.availability_zone_list
-
-        out["availabilityZones"] = (
-            capo_lightsail.types.availability_zone_list.serialize_aws_json_1_1(
-                value["availability_zones"]
-            )
-        )
-    if "relational_database_availability_zones" in value:
-        import capo_lightsail.types.availability_zone_list
-
-        out["relationalDatabaseAvailabilityZones"] = (
-            capo_lightsail.types.availability_zone_list.serialize_aws_json_1_1(
-                value["relational_database_availability_zones"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Region:
     out: Region = {}  # type: ignore[typeddict-item]
     if data.get("continentCode") is not None:

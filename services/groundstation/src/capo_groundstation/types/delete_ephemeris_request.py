@@ -17,12 +17,3 @@ class DeleteEphemerisRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteEphemerisRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteEphemerisRequest:
-    out: DeleteEphemerisRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ephemerisId") is not None:
-        out["ephemeris_id"] = data["ephemerisId"]
-    else:
-        out["ephemeris_id"] = ""
-    return out

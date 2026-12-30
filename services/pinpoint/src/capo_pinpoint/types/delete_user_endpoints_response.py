@@ -15,19 +15,6 @@ class DeleteUserEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteUserEndpointsResponse) -> dict:
-    out: dict = {}
-    if "endpoints_response" in value:
-        import capo_pinpoint.types.endpoints_response
-
-        out["EndpointsResponse"] = (
-            capo_pinpoint.types.endpoints_response.serialize_json(
-                value["endpoints_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteUserEndpointsResponse:
     out: DeleteUserEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointsResponse") is not None:

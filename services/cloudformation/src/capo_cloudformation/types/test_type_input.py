@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.s3_bucket
     import capo_cloudformation.types.third_party_type
@@ -48,27 +46,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}LogDeliveryBucket", str(value["log_delivery_bucket"]))
         )
-
-
-def deserialize_query(el: Element) -> TestTypeInput:
-    out: TestTypeInput = {}  # type: ignore[typeddict-item]
-    child_arn = el.find("Arn")
-    if child_arn is not None:
-        out["arn"] = str(child_arn.text or "")
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_cloudformation.types.third_party_type
-
-        out["type"] = capo_cloudformation.types.third_party_type.deserialize_query(
-            child_type
-        )
-    child_type_name = el.find("TypeName")
-    if child_type_name is not None:
-        out["type_name"] = str(child_type_name.text or "")
-    child_version_id = el.find("VersionId")
-    if child_version_id is not None:
-        out["version_id"] = str(child_version_id.text or "")
-    child_log_delivery_bucket = el.find("LogDeliveryBucket")
-    if child_log_delivery_bucket is not None:
-        out["log_delivery_bucket"] = str(child_log_delivery_bucket.text or "")
-    return out

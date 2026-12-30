@@ -26,33 +26,6 @@ class Node(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Node) -> dict:
-    out: dict = {}
-    if "capture_time" in value:
-        import capo_ssm.types.node_capture_time
-
-        out["CaptureTime"] = capo_ssm.types.node_capture_time.serialize_aws_json_1_1(
-            value["capture_time"]
-        )
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "owner" in value:
-        import capo_ssm.types.node_owner_info
-
-        out["Owner"] = capo_ssm.types.node_owner_info.serialize_aws_json_1_1(
-            value["owner"]
-        )
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "node_type" in value:
-        import capo_ssm.types.node_type
-
-        out["NodeType"] = capo_ssm.types.node_type.serialize_aws_json_1_1(
-            value["node_type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Node:
     out: Node = {}  # type: ignore[typeddict-item]
     if data.get("CaptureTime") is not None:

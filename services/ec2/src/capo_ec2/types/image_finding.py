@@ -38,59 +38,6 @@ class ImageFinding(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ImageFinding, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "fix_available" in value:
-        pairs.append(
-            (f"{key_prefix}FixAvailable", "true" if value["fix_available"] else "false")
-        )
-    if "score" in value:
-        pairs.append(
-            (
-                f"{key_prefix}Score",
-                (
-                    "NaN"
-                    if value["score"] != value["score"]
-                    else "Infinity"
-                    if value["score"] == float("inf")
-                    else "-Infinity"
-                    if value["score"] == float("-inf")
-                    else str(value["score"])
-                ),
-            )
-        )
-    if "first_observed_at" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["first_observed_at"], pairs, f"{key_prefix}FirstObservedAt"
-        )
-    if "updated_at" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["updated_at"], pairs, f"{key_prefix}UpdatedAt"
-        )
-    if "title" in value:
-        pairs.append((f"{key_prefix}Title", str(value["title"])))
-    if "paths" in value:
-        import capo_ec2.types.image_finding_path_set
-
-        capo_ec2.types.image_finding_path_set.serialize_ec2_query(
-            value["paths"], pairs, f"{key_prefix}PathSet"
-        )
-    if "severity_label" in value:
-        import capo_ec2.types.severity_label
-
-        capo_ec2.types.severity_label.serialize_ec2_query(
-            value["severity_label"], pairs, f"{key_prefix}SeverityLabel"
-        )
-    if "snapshot_id" in value:
-        pairs.append((f"{key_prefix}SnapshotId", str(value["snapshot_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> ImageFinding:
     out: ImageFinding = {}  # type: ignore[typeddict-item]
     child_fix_available = el.find("fixAvailable")

@@ -10,9 +10,5 @@ RouteTurnIntensity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTurnIntensity) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RouteTurnIntensity:
     return cast(RouteTurnIntensity, data)

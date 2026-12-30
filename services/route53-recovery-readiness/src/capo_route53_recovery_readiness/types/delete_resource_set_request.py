@@ -17,12 +17,3 @@ class DeleteResourceSetRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteResourceSetRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteResourceSetRequest:
-    out: DeleteResourceSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceSetName") is not None:
-        out["resource_set_name"] = data["ResourceSetName"]
-    else:
-        out["resource_set_name"] = ""
-    return out

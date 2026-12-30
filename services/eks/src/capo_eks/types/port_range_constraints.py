@@ -20,23 +20,6 @@ class PortRangeConstraints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortRangeConstraints) -> dict:
-    out: dict = {}
-    if "min_port" in value:
-        import capo_eks.types.integer_range_constraint
-
-        out["minPort"] = capo_eks.types.integer_range_constraint.serialize_json(
-            value["min_port"]
-        )
-    if "max_port" in value:
-        import capo_eks.types.integer_range_constraint
-
-        out["maxPort"] = capo_eks.types.integer_range_constraint.serialize_json(
-            value["max_port"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PortRangeConstraints:
     out: PortRangeConstraints = {}  # type: ignore[typeddict-item]
     if data.get("minPort") is not None:

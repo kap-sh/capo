@@ -11,17 +11,6 @@ DNSViews: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DNSViews) -> list:
-    import capo_route53globalresolver.types.dns_view_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_route53globalresolver.types.dns_view_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DNSViews:
     import capo_route53globalresolver.types.dns_view_summary
 

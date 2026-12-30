@@ -41,24 +41,3 @@ def serialize_json(value: SizingDatabaseBackupConfiguration) -> dict:
             else value["log_change_rate_percent"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SizingDatabaseBackupConfiguration:
-    out: SizingDatabaseBackupConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("BackupRules") is not None:
-        import capo_backup_external.types.sizing_backup_rule_list
-
-        out["backup_rules"] = (
-            capo_backup_external.types.sizing_backup_rule_list.deserialize_json(
-                data["BackupRules"]
-            )
-        )
-    else:
-        out["backup_rules"] = []
-    if data.get("FullBackupAfterDays") is not None:
-        out["full_backup_after_days"] = data["FullBackupAfterDays"]
-    else:
-        out["full_backup_after_days"] = 0
-    if data.get("LogChangeRatePercent") is not None:
-        out["log_change_rate_percent"] = float(data["LogChangeRatePercent"])
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_mailmanager.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_mailmanager.types.address_list_id
     import capo_mailmanager.types.idempotency_token
@@ -43,33 +41,6 @@ def serialize_aws_json_1_0(value: CreateAddressListImportJobRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateAddressListImportJobRequest:
-    out: CreateAddressListImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("AddressListId") is not None:
-        out["address_list_id"] = data["AddressListId"]
-    else:
-        out["address_list_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ImportDataFormat") is not None:
-        import capo_mailmanager.types.import_data_format
-
-        out["import_data_format"] = (
-            capo_mailmanager.types.import_data_format.deserialize_aws_json_1_0(
-                data["ImportDataFormat"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateAddressListImportJobRequest.import_data_format required"
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateAddressListImportJobRequest) -> dict:
     out: dict = {}
@@ -82,31 +53,4 @@ def serialize_cbor(value: CreateAddressListImportJobRequest) -> dict:
     out["ImportDataFormat"] = capo_mailmanager.types.import_data_format.serialize_cbor(
         value["import_data_format"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateAddressListImportJobRequest:
-    out: CreateAddressListImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("AddressListId") is not None:
-        out["address_list_id"] = data["AddressListId"]
-    else:
-        out["address_list_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ImportDataFormat") is not None:
-        import capo_mailmanager.types.import_data_format
-
-        out["import_data_format"] = (
-            capo_mailmanager.types.import_data_format.deserialize_cbor(
-                data["ImportDataFormat"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateAddressListImportJobRequest.import_data_format required"
-        )
     return out

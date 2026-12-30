@@ -29,31 +29,6 @@ class UserPoolReplicaType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserPoolReplicaType) -> dict:
-    out: dict = {}
-    if "region_name" in value:
-        out["RegionName"] = value["region_name"]
-    if "status" in value:
-        import capo_cognito_identity_provider.types.replica_status_type
-
-        out["Status"] = (
-            capo_cognito_identity_provider.types.replica_status_type.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "role" in value:
-        import capo_cognito_identity_provider.types.replica_role_type
-
-        out["Role"] = (
-            capo_cognito_identity_provider.types.replica_role_type.serialize_aws_json_1_1(
-                value["role"]
-            )
-        )
-    if "user_pool_arn" in value:
-        out["UserPoolArn"] = value["user_pool_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UserPoolReplicaType:
     out: UserPoolReplicaType = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:

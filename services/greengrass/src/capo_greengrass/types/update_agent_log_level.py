@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.greengrass#UpdateAgentLogLevel``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """The minimum level of log statements that should be logged by the OTA Agent during an update."""
 UpdateAgentLogLevel: TypeAlias = Literal[
@@ -18,7 +18,3 @@ UpdateAgentLogLevel: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: UpdateAgentLogLevel) -> str:
     return value
-
-
-def deserialize_json(data: str) -> UpdateAgentLogLevel:
-    return cast(UpdateAgentLogLevel, data)

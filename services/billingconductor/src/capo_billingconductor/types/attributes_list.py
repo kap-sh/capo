@@ -9,15 +9,6 @@ AttributesList: TypeAlias = list["capo_billingconductor.types.attribute.Attribut
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributesList) -> list:
-    import capo_billingconductor.types.attribute
-
-    out: list = []
-    for item in value:
-        out.append(capo_billingconductor.types.attribute.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AttributesList:
     import capo_billingconductor.types.attribute
 

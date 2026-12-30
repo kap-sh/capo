@@ -19,21 +19,6 @@ class ListAccountLinksResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAccountLinksResult) -> dict:
-    out: dict = {}
-    if "account_links" in value:
-        import capo_workspaces.types.account_link_list
-
-        out["AccountLinks"] = (
-            capo_workspaces.types.account_link_list.serialize_aws_json_1_1(
-                value["account_links"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAccountLinksResult:
     out: ListAccountLinksResult = {}  # type: ignore[typeddict-item]
     if data.get("AccountLinks") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListAccountLinksResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAccountLinksResult) -> dict:
-    out: dict = {}
-    if "account_links" in value:
-        import capo_workspaces.types.account_link_list
-
-        out["AccountLinks"] = capo_workspaces.types.account_link_list.serialize_cbor(
-            value["account_links"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAccountLinksResult:
     out: ListAccountLinksResult = {}  # type: ignore[typeddict-item]
     if data.get("AccountLinks") is not None:

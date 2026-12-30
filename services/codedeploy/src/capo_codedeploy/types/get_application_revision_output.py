@@ -24,29 +24,6 @@ class GetApplicationRevisionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetApplicationRevisionOutput) -> dict:
-    out: dict = {}
-    if "application_name" in value:
-        out["applicationName"] = value["application_name"]
-    if "revision" in value:
-        import capo_codedeploy.types.revision_location
-
-        out["revision"] = (
-            capo_codedeploy.types.revision_location.serialize_aws_json_1_1(
-                value["revision"]
-            )
-        )
-    if "revision_info" in value:
-        import capo_codedeploy.types.generic_revision_info
-
-        out["revisionInfo"] = (
-            capo_codedeploy.types.generic_revision_info.serialize_aws_json_1_1(
-                value["revision_info"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetApplicationRevisionOutput:
     out: GetApplicationRevisionOutput = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:
@@ -71,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetApplicationRevisionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetApplicationRevisionOutput) -> dict:
-    out: dict = {}
-    if "application_name" in value:
-        out["applicationName"] = value["application_name"]
-    if "revision" in value:
-        import capo_codedeploy.types.revision_location
-
-        out["revision"] = capo_codedeploy.types.revision_location.serialize_cbor(
-            value["revision"]
-        )
-    if "revision_info" in value:
-        import capo_codedeploy.types.generic_revision_info
-
-        out["revisionInfo"] = (
-            capo_codedeploy.types.generic_revision_info.serialize_cbor(
-                value["revision_info"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetApplicationRevisionOutput:
     out: GetApplicationRevisionOutput = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:

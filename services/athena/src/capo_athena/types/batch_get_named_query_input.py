@@ -22,16 +22,3 @@ def serialize_json(value: BatchGetNamedQueryInput) -> dict:
         value["named_query_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetNamedQueryInput:
-    out: BatchGetNamedQueryInput = {}  # type: ignore[typeddict-item]
-    if data.get("NamedQueryIds") is not None:
-        import capo_athena.types.named_query_id_list
-
-        out["named_query_ids"] = capo_athena.types.named_query_id_list.deserialize_json(
-            data["NamedQueryIds"]
-        )
-    else:
-        out["named_query_ids"] = []
-    return out

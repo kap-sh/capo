@@ -25,19 +25,6 @@ def serialize_aws_json_1_1(value: SetLocalConsolePasswordInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SetLocalConsolePasswordInput:
-    out: SetLocalConsolePasswordInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("LocalConsolePassword") is not None:
-        out["local_console_password"] = data["LocalConsolePassword"]
-    else:
-        out["local_console_password"] = ""
-    return out
-
-
 def redact_sensitive(value: SetLocalConsolePasswordInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "local_console_password" in value:

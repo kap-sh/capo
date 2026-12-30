@@ -19,21 +19,6 @@ class GetSamplingStatisticSummariesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSamplingStatisticSummariesResult) -> dict:
-    out: dict = {}
-    if "sampling_statistic_summaries" in value:
-        import capo_xray.types.sampling_statistic_summary_list
-
-        out["SamplingStatisticSummaries"] = (
-            capo_xray.types.sampling_statistic_summary_list.serialize_json(
-                value["sampling_statistic_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetSamplingStatisticSummariesResult:
     out: GetSamplingStatisticSummariesResult = {}  # type: ignore[typeddict-item]
     if data.get("SamplingStatisticSummaries") is not None:

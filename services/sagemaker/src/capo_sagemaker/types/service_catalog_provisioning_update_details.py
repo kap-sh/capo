@@ -34,18 +34,3 @@ def serialize_aws_json_1_1(value: ServiceCatalogProvisioningUpdateDetails) -> di
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ServiceCatalogProvisioningUpdateDetails:
-    out: ServiceCatalogProvisioningUpdateDetails = {}  # type: ignore[typeddict-item]
-    if data.get("ProvisioningArtifactId") is not None:
-        out["provisioning_artifact_id"] = data["ProvisioningArtifactId"]
-    if data.get("ProvisioningParameters") is not None:
-        import capo_sagemaker.types.provisioning_parameters
-
-        out["provisioning_parameters"] = (
-            capo_sagemaker.types.provisioning_parameters.deserialize_aws_json_1_1(
-                data["ProvisioningParameters"]
-            )
-        )
-    return out

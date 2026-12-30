@@ -35,47 +35,6 @@ class StepSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StepSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "config" in value:
-        import capo_emr.types.hadoop_step_config
-
-        out["Config"] = capo_emr.types.hadoop_step_config.serialize_aws_json_1_1(
-            value["config"]
-        )
-    if "action_on_failure" in value:
-        import capo_emr.types.action_on_failure
-
-        out["ActionOnFailure"] = (
-            capo_emr.types.action_on_failure.serialize_aws_json_1_1(
-                value["action_on_failure"]
-            )
-        )
-    if "status" in value:
-        import capo_emr.types.step_status
-
-        out["Status"] = capo_emr.types.step_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "log_uri" in value:
-        out["LogUri"] = value["log_uri"]
-    if "encryption_key_arn" in value:
-        out["EncryptionKeyArn"] = value["encryption_key_arn"]
-    if "additional_info" in value:
-        import capo_emr.types.step_additional_info
-
-        out["AdditionalInfo"] = (
-            capo_emr.types.step_additional_info.serialize_aws_json_1_1(
-                value["additional_info"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StepSummary:
     out: StepSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

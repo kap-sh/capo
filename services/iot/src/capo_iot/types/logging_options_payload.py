@@ -25,16 +25,3 @@ def serialize_json(value: LoggingOptionsPayload) -> dict:
 
         out["logLevel"] = capo_iot.types.log_level.serialize_json(value["log_level"])
     return out
-
-
-def deserialize_json(data: dict) -> LoggingOptionsPayload:
-    out: LoggingOptionsPayload = {}  # type: ignore[typeddict-item]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("logLevel") is not None:
-        import capo_iot.types.log_level
-
-        out["log_level"] = capo_iot.types.log_level.deserialize_json(data["logLevel"])
-    return out

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_assurance.errors import DeserializationError, SerializationError
+from capo_assurance.errors import DeserializationError
 from capo_assurance.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,39 +34,6 @@ ResourceActivitiesEntry: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceActivitiesEntry) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ResourceActivitiesEntry: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "actionDetail" in value:
-        import capo_assurance.types.action_call_detail
-
-        return {
-            "actionDetail": capo_assurance.types.action_call_detail.serialize_cbor(
-                value["actionDetail"]
-            )
-        }
-    elif "resourceDetail" in value:
-        import capo_assurance.types.resource_call_detail
-
-        return {
-            "resourceDetail": capo_assurance.types.resource_call_detail.serialize_cbor(
-                value["resourceDetail"]
-            )
-        }
-    elif "sessionDetail" in value:
-        import capo_assurance.types.session_detail
-
-        return {
-            "sessionDetail": capo_assurance.types.session_detail.serialize_cbor(
-                value["sessionDetail"]
-            )
-        }
-    else:
-        raise SerializationError("ResourceActivitiesEntry: no variant present")
-
-
 def deserialize_cbor(data: dict) -> ResourceActivitiesEntry:
     if data.get("actionDetail") is not None:
         import capo_assurance.types.action_call_detail

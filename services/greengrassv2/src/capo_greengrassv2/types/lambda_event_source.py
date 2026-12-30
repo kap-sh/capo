@@ -26,24 +26,3 @@ def serialize_json(value: LambdaEventSource) -> dict:
         value["type"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> LambdaEventSource:
-    out: LambdaEventSource = {}  # type: ignore[typeddict-item]
-    if data.get("topic") is not None:
-        out["topic"] = data["topic"]
-    else:
-        out["topic"] = ""
-    if data.get("type") is not None:
-        import capo_greengrassv2.types.lambda_event_source_type
-
-        out["type"] = capo_greengrassv2.types.lambda_event_source_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_greengrassv2.types.lambda_event_source_type.LambdaEventSourceType", ""
-        )
-    return out

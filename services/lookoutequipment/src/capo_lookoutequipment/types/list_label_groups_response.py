@@ -19,21 +19,6 @@ class ListLabelGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListLabelGroupsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "label_group_summaries" in value:
-        import capo_lookoutequipment.types.label_group_summaries
-
-        out["LabelGroupSummaries"] = (
-            capo_lookoutequipment.types.label_group_summaries.serialize_aws_json_1_0(
-                value["label_group_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListLabelGroupsResponse:
     out: ListLabelGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

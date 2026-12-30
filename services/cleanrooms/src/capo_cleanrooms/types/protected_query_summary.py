@@ -41,37 +41,6 @@ class ProtectedQuerySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedQuerySummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["membershipId"] = value["membership_id"]
-    out["membershipArn"] = value["membership_arn"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    out["status"] = value["status"]
-    import capo_cleanrooms.types.receiver_configurations_list
-
-    out["receiverConfigurations"] = (
-        capo_cleanrooms.types.receiver_configurations_list.serialize_json(
-            value.get("receiver_configurations", [])
-        )
-    )
-    if "query_compute_payer_account_id" in value:
-        out["queryComputePayerAccountId"] = value["query_compute_payer_account_id"]
-    if "intermediate_table_configuration" in value:
-        import capo_cleanrooms.types.intermediate_table_output_configuration
-
-        out["intermediateTableConfiguration"] = (
-            capo_cleanrooms.types.intermediate_table_output_configuration.serialize_json(
-                value["intermediate_table_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProtectedQuerySummary:
     out: ProtectedQuerySummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

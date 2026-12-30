@@ -53,57 +53,6 @@ class DataProductListingItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataProductListingItem) -> dict:
-    out: dict = {}
-    if "listing_id" in value:
-        out["listingId"] = value["listing_id"]
-    if "listing_revision" in value:
-        out["listingRevision"] = value["listing_revision"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "entity_id" in value:
-        out["entityId"] = value["entity_id"]
-    if "entity_revision" in value:
-        out["entityRevision"] = value["entity_revision"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "listing_created_by" in value:
-        out["listingCreatedBy"] = value["listing_created_by"]
-    if "listing_updated_by" in value:
-        out["listingUpdatedBy"] = value["listing_updated_by"]
-    if "glossary_terms" in value:
-        import capo_datazone.types.detailed_glossary_terms
-
-        out["glossaryTerms"] = (
-            capo_datazone.types.detailed_glossary_terms.serialize_json(
-                value["glossary_terms"]
-            )
-        )
-    if "owning_project_id" in value:
-        out["owningProjectId"] = value["owning_project_id"]
-    if "additional_attributes" in value:
-        import capo_datazone.types.data_product_listing_item_additional_attributes
-
-        out["additionalAttributes"] = (
-            capo_datazone.types.data_product_listing_item_additional_attributes.serialize_json(
-                value["additional_attributes"]
-            )
-        )
-    if "items" in value:
-        import capo_datazone.types.listing_summary_items
-
-        out["items"] = capo_datazone.types.listing_summary_items.serialize_json(
-            value["items"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataProductListingItem:
     out: DataProductListingItem = {}  # type: ignore[typeddict-item]
     if data.get("listingId") is not None:

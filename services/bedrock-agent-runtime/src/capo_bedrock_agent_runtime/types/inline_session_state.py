@@ -81,51 +81,6 @@ def serialize_json(value: InlineSessionState) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InlineSessionState:
-    out: InlineSessionState = {}  # type: ignore[typeddict-item]
-    if data.get("sessionAttributes") is not None:
-        import capo_bedrock_agent_runtime.types.session_attributes_map
-
-        out["session_attributes"] = (
-            capo_bedrock_agent_runtime.types.session_attributes_map.deserialize_json(
-                data["sessionAttributes"]
-            )
-        )
-    if data.get("promptSessionAttributes") is not None:
-        import capo_bedrock_agent_runtime.types.prompt_session_attributes_map
-
-        out["prompt_session_attributes"] = (
-            capo_bedrock_agent_runtime.types.prompt_session_attributes_map.deserialize_json(
-                data["promptSessionAttributes"]
-            )
-        )
-    if data.get("returnControlInvocationResults") is not None:
-        import capo_bedrock_agent_runtime.types.return_control_invocation_results
-
-        out["return_control_invocation_results"] = (
-            capo_bedrock_agent_runtime.types.return_control_invocation_results.deserialize_json(
-                data["returnControlInvocationResults"]
-            )
-        )
-    if data.get("invocationId") is not None:
-        out["invocation_id"] = data["invocationId"]
-    if data.get("files") is not None:
-        import capo_bedrock_agent_runtime.types.input_files
-
-        out["files"] = capo_bedrock_agent_runtime.types.input_files.deserialize_json(
-            data["files"]
-        )
-    if data.get("conversationHistory") is not None:
-        import capo_bedrock_agent_runtime.types.conversation_history
-
-        out["conversation_history"] = (
-            capo_bedrock_agent_runtime.types.conversation_history.deserialize_json(
-                data["conversationHistory"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: InlineSessionState) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "return_control_invocation_results" in value:

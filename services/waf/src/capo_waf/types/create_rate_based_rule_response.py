@@ -17,19 +17,6 @@ class CreateRateBasedRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRateBasedRuleResponse) -> dict:
-    out: dict = {}
-    if "rule" in value:
-        import capo_waf.types.rate_based_rule
-
-        out["Rule"] = capo_waf.types.rate_based_rule.serialize_aws_json_1_1(
-            value["rule"]
-        )
-    if "change_token" in value:
-        out["ChangeToken"] = value["change_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateRateBasedRuleResponse:
     out: CreateRateBasedRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rule") is not None:

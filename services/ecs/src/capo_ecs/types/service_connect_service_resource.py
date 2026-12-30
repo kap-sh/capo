@@ -16,15 +16,6 @@ class ServiceConnectServiceResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceConnectServiceResource) -> dict:
-    out: dict = {}
-    if "discovery_name" in value:
-        out["discoveryName"] = value["discovery_name"]
-    if "discovery_arn" in value:
-        out["discoveryArn"] = value["discovery_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceConnectServiceResource:
     out: ServiceConnectServiceResource = {}  # type: ignore[typeddict-item]
     if data.get("discoveryName") is not None:

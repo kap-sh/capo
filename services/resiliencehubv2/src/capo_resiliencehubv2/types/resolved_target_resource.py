@@ -18,20 +18,6 @@ class ResolvedTargetResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResolvedTargetResource) -> dict:
-    out: dict = {}
-    out["resourceType"] = value["resource_type"]
-    out["targetName"] = value["target_name"]
-    import capo_resiliencehubv2.types.resolved_target_information
-
-    out["targetInformation"] = (
-        capo_resiliencehubv2.types.resolved_target_information.serialize_json(
-            value["target_information"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ResolvedTargetResource:
     out: ResolvedTargetResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

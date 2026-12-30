@@ -38,22 +38,3 @@ def serialize_aws_json_1_1(
     if "conditional_token" in value:
         out["ConditionalToken"] = value["conditional_token"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DeleteApplicationCloudWatchLoggingOptionRequest:
-    out: DeleteApplicationCloudWatchLoggingOptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationName") is not None:
-        out["application_name"] = data["ApplicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("CurrentApplicationVersionId") is not None:
-        out["current_application_version_id"] = data["CurrentApplicationVersionId"]
-    if data.get("CloudWatchLoggingOptionId") is not None:
-        out["cloud_watch_logging_option_id"] = data["CloudWatchLoggingOptionId"]
-    else:
-        out["cloud_watch_logging_option_id"] = ""
-    if data.get("ConditionalToken") is not None:
-        out["conditional_token"] = data["ConditionalToken"]
-    return out

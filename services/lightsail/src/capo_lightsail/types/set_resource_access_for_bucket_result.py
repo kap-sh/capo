@@ -14,17 +14,6 @@ class SetResourceAccessForBucketResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetResourceAccessForBucketResult) -> dict:
-    out: dict = {}
-    if "operations" in value:
-        import capo_lightsail.types.operation_list
-
-        out["operations"] = capo_lightsail.types.operation_list.serialize_aws_json_1_1(
-            value["operations"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SetResourceAccessForBucketResult:
     out: SetResourceAccessForBucketResult = {}  # type: ignore[typeddict-item]
     if data.get("operations") is not None:

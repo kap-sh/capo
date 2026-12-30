@@ -18,12 +18,3 @@ def serialize_json(value: EnableOrganizationAdminAccountRequest) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> EnableOrganizationAdminAccountRequest:
-    out: EnableOrganizationAdminAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    return out

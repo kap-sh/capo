@@ -51,35 +51,6 @@ def serialize_aws_json_1_1(value: CreateAccountRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateAccountRequest:
-    out: CreateAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Email") is not None:
-        out["email"] = data["Email"]
-    else:
-        out["email"] = ""
-    if data.get("AccountName") is not None:
-        out["account_name"] = data["AccountName"]
-    else:
-        out["account_name"] = ""
-    if data.get("RoleName") is not None:
-        out["role_name"] = data["RoleName"]
-    if data.get("IamUserAccessToBilling") is not None:
-        import capo_organizations.types.iam_user_access_to_billing
-
-        out["iam_user_access_to_billing"] = (
-            capo_organizations.types.iam_user_access_to_billing.deserialize_aws_json_1_1(
-                data["IamUserAccessToBilling"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_organizations.types.tags
-
-        out["tags"] = capo_organizations.types.tags.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateAccountRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:

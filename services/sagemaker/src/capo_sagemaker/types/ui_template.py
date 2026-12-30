@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: UiTemplate) -> dict:
     if "content" in value:
         out["Content"] = value["content"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UiTemplate:
-    out: UiTemplate = {}  # type: ignore[typeddict-item]
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    return out

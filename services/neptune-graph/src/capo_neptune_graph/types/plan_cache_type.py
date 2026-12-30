@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.neptunegraph#PlanCacheType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PlanCacheType: TypeAlias = Literal[
     "ENABLED",
@@ -12,7 +12,3 @@ PlanCacheType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PlanCacheType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PlanCacheType:
-    return cast(PlanCacheType, data)

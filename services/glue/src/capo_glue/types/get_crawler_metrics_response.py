@@ -19,21 +19,6 @@ class GetCrawlerMetricsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCrawlerMetricsResponse) -> dict:
-    out: dict = {}
-    if "crawler_metrics_list" in value:
-        import capo_glue.types.crawler_metrics_list
-
-        out["CrawlerMetricsList"] = (
-            capo_glue.types.crawler_metrics_list.serialize_aws_json_1_1(
-                value["crawler_metrics_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCrawlerMetricsResponse:
     out: GetCrawlerMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CrawlerMetricsList") is not None:

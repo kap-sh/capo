@@ -25,21 +25,6 @@ class TermsAssociationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TermsAssociationType) -> dict:
-    out: dict = {}
-    out["UserPoolId"] = value["user_pool_id"]
-    out["TermsId"] = value["terms_id"]
-    out["ClientId"] = value["client_id"]
-    import capo_cognito_identity_provider.types.date_type
-
-    out["CreationDate"] = (
-        capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-            value["creation_date"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TermsAssociationType:
     out: TermsAssociationType = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:

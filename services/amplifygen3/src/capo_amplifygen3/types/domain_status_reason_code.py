@@ -19,9 +19,5 @@ DomainStatusReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainStatusReasonCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DomainStatusReasonCode:
     return cast(DomainStatusReasonCode, data)

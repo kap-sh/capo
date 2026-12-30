@@ -22,21 +22,6 @@ class DescribeOAuthClientApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeOAuthClientApplicationResponse) -> dict:
-    out: dict = {}
-    if "o_auth_client_application" in value:
-        import capo_quicksight.types.o_auth_client_application
-
-        out["OAuthClientApplication"] = (
-            capo_quicksight.types.o_auth_client_application.serialize_json(
-                value["o_auth_client_application"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeOAuthClientApplicationResponse:
     out: DescribeOAuthClientApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("OAuthClientApplication") is not None:

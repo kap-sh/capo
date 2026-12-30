@@ -40,41 +40,6 @@ class RecommendationForResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationForResourceSummary) -> dict:
-    out: dict = {}
-    out["checkArn"] = value["check_arn"]
-    out["recommendationArn"] = value["recommendation_arn"]
-    out["awsResourceArn"] = value["aws_resource_arn"]
-    import capo_trustedadvisor.types.resource_status
-
-    out["status"] = capo_trustedadvisor.types.resource_status.serialize_json(
-        value["status"]
-    )
-    import capo_trustedadvisor._protocol.serialize
-
-    out["lastUpdatedAt"] = capo_trustedadvisor._protocol.serialize.fmt_date_time(
-        value["last_updated_at"]
-    )
-    import capo_trustedadvisor.types.exclusion_status
-
-    out["exclusionStatus"] = capo_trustedadvisor.types.exclusion_status.serialize_json(
-        value["exclusion_status"]
-    )
-    import capo_trustedadvisor.types.string_map
-
-    out["metadata"] = capo_trustedadvisor.types.string_map.serialize_json(
-        value["metadata"]
-    )
-    import capo_trustedadvisor.types.recommendation_pillar_list
-
-    out["pillars"] = (
-        capo_trustedadvisor.types.recommendation_pillar_list.serialize_json(
-            value["pillars"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationForResourceSummary:
     out: RecommendationForResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("checkArn") is not None:

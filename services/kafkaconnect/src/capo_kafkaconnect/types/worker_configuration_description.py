@@ -17,14 +17,6 @@ class WorkerConfigurationDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerConfigurationDescription) -> dict:
-    out: dict = {}
-    out["revision"] = value.get("revision", 0)
-    if "worker_configuration_arn" in value:
-        out["workerConfigurationArn"] = value["worker_configuration_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkerConfigurationDescription:
     out: WorkerConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("revision") is not None:

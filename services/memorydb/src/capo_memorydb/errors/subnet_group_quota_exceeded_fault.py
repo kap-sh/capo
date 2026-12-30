@@ -16,13 +16,6 @@ class SubnetGroupQuotaExceededFault_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubnetGroupQuotaExceededFault_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SubnetGroupQuotaExceededFault_:
     out: SubnetGroupQuotaExceededFault_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> SubnetGroupQuotaExceededFault_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SubnetGroupQuotaExceededFault_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SubnetGroupQuotaExceededFault_:
     out: SubnetGroupQuotaExceededFault_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

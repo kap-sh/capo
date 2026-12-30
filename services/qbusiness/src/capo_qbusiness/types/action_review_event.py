@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_qbusiness._protocol.eventstream import HeaderValue, Message
+from capo_qbusiness._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_qbusiness.types.action_payload_field_name_separator
@@ -38,33 +38,6 @@ class ActionReviewEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionReviewEvent) -> dict:
-    out: dict = {}
-    if "conversation_id" in value:
-        out["conversationId"] = value["conversation_id"]
-    if "user_message_id" in value:
-        out["userMessageId"] = value["user_message_id"]
-    if "system_message_id" in value:
-        out["systemMessageId"] = value["system_message_id"]
-    if "plugin_id" in value:
-        out["pluginId"] = value["plugin_id"]
-    if "plugin_type" in value:
-        import capo_qbusiness.types.plugin_type
-
-        out["pluginType"] = capo_qbusiness.types.plugin_type.serialize_json(
-            value["plugin_type"]
-        )
-    if "payload" in value:
-        import capo_qbusiness.types.action_review_payload
-
-        out["payload"] = capo_qbusiness.types.action_review_payload.serialize_json(
-            value["payload"]
-        )
-    if "payload_field_name_separator" in value:
-        out["payloadFieldNameSeparator"] = value["payload_field_name_separator"]
-    return out
-
-
 def deserialize_json(data: dict) -> ActionReviewEvent:
     out: ActionReviewEvent = {}  # type: ignore[typeddict-item]
     if data.get("conversationId") is not None:
@@ -90,17 +63,6 @@ def deserialize_json(data: dict) -> ActionReviewEvent:
     if data.get("payloadFieldNameSeparator") is not None:
         out["payload_field_name_separator"] = data["payloadFieldNameSeparator"]
     return out
-
-
-def serialize_event_json(value: ActionReviewEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "actionReviewEvent",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> ActionReviewEvent:

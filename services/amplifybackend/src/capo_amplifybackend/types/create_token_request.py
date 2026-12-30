@@ -17,12 +17,3 @@ class CreateTokenRequest(TypedDict, closed=True):
 def serialize_json(value: CreateTokenRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CreateTokenRequest:
-    out: CreateTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppId") is not None:
-        out["app_id"] = data["AppId"]
-    else:
-        out["app_id"] = ""
-    return out

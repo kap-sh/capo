@@ -14,17 +14,6 @@ class LegGeometry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LegGeometry) -> dict:
-    out: dict = {}
-    if "line_string" in value:
-        import capo_location.types.line_string
-
-        out["LineString"] = capo_location.types.line_string.serialize_json(
-            value["line_string"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LegGeometry:
     out: LegGeometry = {}  # type: ignore[typeddict-item]
     if data.get("LineString") is not None:

@@ -18,19 +18,6 @@ class GetIdentityNotificationAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetIdentityNotificationAttributesResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_ses.types.notification_attributes
-
-    capo_ses.types.notification_attributes.serialize_query(
-        value["notification_attributes"], pairs, f"{key_prefix}NotificationAttributes"
-    )
-
-
 def deserialize_query(el: Element) -> GetIdentityNotificationAttributesResponse:
     out: GetIdentityNotificationAttributesResponse = {}  # type: ignore[typeddict-item]
     child_notification_attributes = el.find("NotificationAttributes")

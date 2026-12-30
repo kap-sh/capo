@@ -17,19 +17,6 @@ class ListPresetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPresetsResponse) -> dict:
-    out: dict = {}
-    if "presets" in value:
-        import capo_elastic_transcoder.types.presets
-
-        out["Presets"] = capo_elastic_transcoder.types.presets.serialize_json(
-            value["presets"]
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPresetsResponse:
     out: ListPresetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Presets") is not None:

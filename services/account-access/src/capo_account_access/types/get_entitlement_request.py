@@ -19,16 +19,3 @@ class GetEntitlementRequest(TypedDict, closed=True):
 def serialize_json(value: GetEntitlementRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetEntitlementRequest:
-    out: GetEntitlementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationArn") is not None:
-        out["application_arn"] = data["applicationArn"]
-    else:
-        out["application_arn"] = ""
-    if data.get("entitlementId") is not None:
-        out["entitlement_id"] = data["entitlementId"]
-    else:
-        out["entitlement_id"] = ""
-    return out

@@ -29,25 +29,6 @@ def serialize_json(value: ExecuteSamplingOperationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ExecuteSamplingOperationInput:
-    out: ExecuteSamplingOperationInput = {}  # type: ignore[typeddict-item]
-    if data.get("trainingSessionName") is not None:
-        out["training_session_name"] = data["trainingSessionName"]
-    else:
-        out["training_session_name"] = ""
-    if data.get("operationConfig") is not None:
-        import capo_sagemakertrainingsessionruntime.types.sample_operation_config
-
-        out["operation_config"] = (
-            capo_sagemakertrainingsessionruntime.types.sample_operation_config.deserialize_json(
-                data["operationConfig"]
-            )
-        )
-    else:
-        out["operation_config"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: ExecuteSamplingOperationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "operation_config" in value:

@@ -20,14 +20,3 @@ class ListProfilePermissionsRequest(TypedDict, closed=True):
 def serialize_json(value: ListProfilePermissionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListProfilePermissionsRequest:
-    out: ListProfilePermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileName") is not None:
-        out["profile_name"] = data["profileName"]
-    else:
-        out["profile_name"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

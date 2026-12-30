@@ -38,37 +38,6 @@ class IpRouteInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IpRouteInfo) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "cidr_ip" in value:
-        out["CidrIp"] = value["cidr_ip"]
-    if "cidr_ipv6" in value:
-        out["CidrIpv6"] = value["cidr_ipv6"]
-    if "ip_route_status_msg" in value:
-        import capo_directory_service.types.ip_route_status_msg
-
-        out["IpRouteStatusMsg"] = (
-            capo_directory_service.types.ip_route_status_msg.serialize_aws_json_1_1(
-                value["ip_route_status_msg"]
-            )
-        )
-    if "added_date_time" in value:
-        import capo_directory_service.types.added_date_time
-
-        out["AddedDateTime"] = (
-            capo_directory_service.types.added_date_time.serialize_aws_json_1_1(
-                value["added_date_time"]
-            )
-        )
-    if "ip_route_status_reason" in value:
-        out["IpRouteStatusReason"] = value["ip_route_status_reason"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IpRouteInfo:
     out: IpRouteInfo = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
@@ -101,37 +70,6 @@ def deserialize_aws_json_1_1(data: dict) -> IpRouteInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IpRouteInfo) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "cidr_ip" in value:
-        out["CidrIp"] = value["cidr_ip"]
-    if "cidr_ipv6" in value:
-        out["CidrIpv6"] = value["cidr_ipv6"]
-    if "ip_route_status_msg" in value:
-        import capo_directory_service.types.ip_route_status_msg
-
-        out["IpRouteStatusMsg"] = (
-            capo_directory_service.types.ip_route_status_msg.serialize_cbor(
-                value["ip_route_status_msg"]
-            )
-        )
-    if "added_date_time" in value:
-        import capo_directory_service.types.added_date_time
-
-        out["AddedDateTime"] = (
-            capo_directory_service.types.added_date_time.serialize_cbor(
-                value["added_date_time"]
-            )
-        )
-    if "ip_route_status_reason" in value:
-        out["IpRouteStatusReason"] = value["ip_route_status_reason"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> IpRouteInfo:
     out: IpRouteInfo = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

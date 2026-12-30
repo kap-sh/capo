@@ -42,22 +42,3 @@ def serialize_aws_json_1_0(value: ListConnectionsInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListConnectionsInput:
-    out: ListConnectionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ProviderTypeFilter") is not None:
-        import capo_codestar_connections.types.provider_type
-
-        out["provider_type_filter"] = (
-            capo_codestar_connections.types.provider_type.deserialize_aws_json_1_0(
-                data["ProviderTypeFilter"]
-            )
-        )
-    if data.get("HostArnFilter") is not None:
-        out["host_arn_filter"] = data["HostArnFilter"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

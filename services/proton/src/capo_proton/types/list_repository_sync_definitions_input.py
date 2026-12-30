@@ -31,22 +31,3 @@ def serialize_aws_json_1_0(value: ListRepositorySyncDefinitionsInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListRepositorySyncDefinitionsInput:
-    out: ListRepositorySyncDefinitionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("repositoryProvider") is not None:
-        out["repository_provider"] = data["repositoryProvider"]
-    else:
-        out["repository_provider"] = ""
-    if data.get("syncType") is not None:
-        out["sync_type"] = data["syncType"]
-    else:
-        out["sync_type"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

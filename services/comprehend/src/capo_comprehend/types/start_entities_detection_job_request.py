@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_comprehend.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_comprehend.types.client_request_token_string
     import capo_comprehend.types.comprehend_flywheel_arn
@@ -99,75 +97,6 @@ def serialize_aws_json_1_1(value: StartEntitiesDetectionJobRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StartEntitiesDetectionJobRequest:
-    out: StartEntitiesDetectionJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InputDataConfig") is not None:
-        import capo_comprehend.types.input_data_config
-
-        out["input_data_config"] = (
-            capo_comprehend.types.input_data_config.deserialize_aws_json_1_1(
-                data["InputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartEntitiesDetectionJobRequest.input_data_config required"
-        )
-    if data.get("OutputDataConfig") is not None:
-        import capo_comprehend.types.output_data_config
-
-        out["output_data_config"] = (
-            capo_comprehend.types.output_data_config.deserialize_aws_json_1_1(
-                data["OutputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartEntitiesDetectionJobRequest.output_data_config required"
-        )
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    else:
-        out["data_access_role_arn"] = ""
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    if data.get("EntityRecognizerArn") is not None:
-        out["entity_recognizer_arn"] = data["EntityRecognizerArn"]
-    if data.get("LanguageCode") is not None:
-        import capo_comprehend.types.language_code
-
-        out["language_code"] = (
-            capo_comprehend.types.language_code.deserialize_aws_json_1_1(
-                data["LanguageCode"]
-            )
-        )
-    else:
-        import typing
-
-        out["language_code"] = typing.cast(
-            "capo_comprehend.types.language_code.LanguageCode", ""
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("VolumeKmsKeyId") is not None:
-        out["volume_kms_key_id"] = data["VolumeKmsKeyId"]
-    if data.get("VpcConfig") is not None:
-        import capo_comprehend.types.vpc_config
-
-        out["vpc_config"] = capo_comprehend.types.vpc_config.deserialize_aws_json_1_1(
-            data["VpcConfig"]
-        )
-    if data.get("Tags") is not None:
-        import capo_comprehend.types.tag_list
-
-        out["tags"] = capo_comprehend.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("FlywheelArn") is not None:
-        out["flywheel_arn"] = data["FlywheelArn"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StartEntitiesDetectionJobRequest) -> dict:
     out: dict = {}
@@ -207,69 +136,4 @@ def serialize_cbor(value: StartEntitiesDetectionJobRequest) -> dict:
         out["Tags"] = capo_comprehend.types.tag_list.serialize_cbor(value["tags"])
     if "flywheel_arn" in value:
         out["FlywheelArn"] = value["flywheel_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> StartEntitiesDetectionJobRequest:
-    out: StartEntitiesDetectionJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InputDataConfig") is not None:
-        import capo_comprehend.types.input_data_config
-
-        out["input_data_config"] = (
-            capo_comprehend.types.input_data_config.deserialize_cbor(
-                data["InputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartEntitiesDetectionJobRequest.input_data_config required"
-        )
-    if data.get("OutputDataConfig") is not None:
-        import capo_comprehend.types.output_data_config
-
-        out["output_data_config"] = (
-            capo_comprehend.types.output_data_config.deserialize_cbor(
-                data["OutputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartEntitiesDetectionJobRequest.output_data_config required"
-        )
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    else:
-        out["data_access_role_arn"] = ""
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    if data.get("EntityRecognizerArn") is not None:
-        out["entity_recognizer_arn"] = data["EntityRecognizerArn"]
-    if data.get("LanguageCode") is not None:
-        import capo_comprehend.types.language_code
-
-        out["language_code"] = capo_comprehend.types.language_code.deserialize_cbor(
-            data["LanguageCode"]
-        )
-    else:
-        import typing
-
-        out["language_code"] = typing.cast(
-            "capo_comprehend.types.language_code.LanguageCode", ""
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("VolumeKmsKeyId") is not None:
-        out["volume_kms_key_id"] = data["VolumeKmsKeyId"]
-    if data.get("VpcConfig") is not None:
-        import capo_comprehend.types.vpc_config
-
-        out["vpc_config"] = capo_comprehend.types.vpc_config.deserialize_cbor(
-            data["VpcConfig"]
-        )
-    if data.get("Tags") is not None:
-        import capo_comprehend.types.tag_list
-
-        out["tags"] = capo_comprehend.types.tag_list.deserialize_cbor(data["Tags"])
-    if data.get("FlywheelArn") is not None:
-        out["flywheel_arn"] = data["FlywheelArn"]
     return out

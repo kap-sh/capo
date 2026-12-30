@@ -32,23 +32,6 @@ class Connection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Connection) -> dict:
-    out: dict = {}
-    if "replication_instance_arn" in value:
-        out["ReplicationInstanceArn"] = value["replication_instance_arn"]
-    if "endpoint_arn" in value:
-        out["EndpointArn"] = value["endpoint_arn"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "last_failure_message" in value:
-        out["LastFailureMessage"] = value["last_failure_message"]
-    if "endpoint_identifier" in value:
-        out["EndpointIdentifier"] = value["endpoint_identifier"]
-    if "replication_instance_identifier" in value:
-        out["ReplicationInstanceIdentifier"] = value["replication_instance_identifier"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Connection:
     out: Connection = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationInstanceArn") is not None:

@@ -20,16 +20,3 @@ class GetPackageVersionRequest(TypedDict, closed=True):
 def serialize_json(value: GetPackageVersionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetPackageVersionRequest:
-    out: GetPackageVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("packageName") is not None:
-        out["package_name"] = data["packageName"]
-    else:
-        out["package_name"] = ""
-    if data.get("versionName") is not None:
-        out["version_name"] = data["versionName"]
-    else:
-        out["version_name"] = ""
-    return out

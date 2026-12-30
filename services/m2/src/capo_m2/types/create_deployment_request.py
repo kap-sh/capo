@@ -29,22 +29,3 @@ def serialize_json(value: CreateDeploymentRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateDeploymentRequest:
-    out: CreateDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("applicationVersion") is not None:
-        out["application_version"] = data["applicationVersion"]
-    else:
-        out["application_version"] = 0
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

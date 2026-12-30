@@ -16,15 +16,6 @@ class GetAccountSettingResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAccountSettingResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAccountSettingResponse:
     out: GetAccountSettingResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.scheduled_action_filter
 
@@ -27,15 +25,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> ScheduledActionFilterList:
-    import capo_redshift.types.scheduled_action_filter
-
-    out: ScheduledActionFilterList = []
-    for child in el.findall("ScheduledActionFilter"):
-        out.append(capo_redshift.types.scheduled_action_filter.deserialize_query(child))
-    return out
-
-
 def serialize_query_flat(
     value: ScheduledActionFilterList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
@@ -48,12 +37,3 @@ def serialize_query_flat(
         capo_redshift.types.scheduled_action_filter.serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
-
-
-def deserialize_query_flat(parent: Element, tag: str) -> ScheduledActionFilterList:
-    import capo_redshift.types.scheduled_action_filter
-
-    out: ScheduledActionFilterList = []
-    for child in parent.findall(tag):
-        out.append(capo_redshift.types.scheduled_action_filter.deserialize_query(child))
-    return out

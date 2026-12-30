@@ -34,37 +34,6 @@ class GetLinkOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLinkOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "label" in value:
-        out["Label"] = value["label"]
-    if "label_template" in value:
-        out["LabelTemplate"] = value["label_template"]
-    if "resource_types" in value:
-        import capo_oam.types.resource_types_output
-
-        out["ResourceTypes"] = capo_oam.types.resource_types_output.serialize_json(
-            value["resource_types"]
-        )
-    if "sink_arn" in value:
-        out["SinkArn"] = value["sink_arn"]
-    if "tags" in value:
-        import capo_oam.types.tag_map_output
-
-        out["Tags"] = capo_oam.types.tag_map_output.serialize_json(value["tags"])
-    if "link_configuration" in value:
-        import capo_oam.types.link_configuration
-
-        out["LinkConfiguration"] = capo_oam.types.link_configuration.serialize_json(
-            value["link_configuration"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetLinkOutput:
     out: GetLinkOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

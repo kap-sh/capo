@@ -17,19 +17,6 @@ class DescribeParametersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeParametersResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "parameters" in value:
-        import capo_memorydb.types.parameters_list
-
-        out["Parameters"] = capo_memorydb.types.parameters_list.serialize_aws_json_1_1(
-            value["parameters"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeParametersResponse:
     out: DescribeParametersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
@@ -46,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeParametersResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeParametersResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "parameters" in value:
-        import capo_memorydb.types.parameters_list
-
-        out["Parameters"] = capo_memorydb.types.parameters_list.serialize_cbor(
-            value["parameters"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeParametersResponse:
     out: DescribeParametersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

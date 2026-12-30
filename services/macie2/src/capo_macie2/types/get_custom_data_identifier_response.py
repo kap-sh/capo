@@ -44,53 +44,6 @@ class GetCustomDataIdentifierResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCustomDataIdentifierResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["createdAt"] = capo_macie2.types.__timestamp_iso8601.serialize_json(
-            value["created_at"]
-        )
-    if "deleted" in value:
-        out["deleted"] = value["deleted"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "ignore_words" in value:
-        import capo_macie2.types.__list_of__string
-
-        out["ignoreWords"] = capo_macie2.types.__list_of__string.serialize_json(
-            value["ignore_words"]
-        )
-    if "keywords" in value:
-        import capo_macie2.types.__list_of__string
-
-        out["keywords"] = capo_macie2.types.__list_of__string.serialize_json(
-            value["keywords"]
-        )
-    if "maximum_match_distance" in value:
-        out["maximumMatchDistance"] = value["maximum_match_distance"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "regex" in value:
-        out["regex"] = value["regex"]
-    if "severity_levels" in value:
-        import capo_macie2.types.severity_level_list
-
-        out["severityLevels"] = capo_macie2.types.severity_level_list.serialize_json(
-            value["severity_levels"]
-        )
-    if "tags" in value:
-        import capo_macie2.types.tag_map
-
-        out["tags"] = capo_macie2.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetCustomDataIdentifierResponse:
     out: GetCustomDataIdentifierResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -17,12 +17,3 @@ class CancelSigningProfileRequest(TypedDict, closed=True):
 def serialize_json(value: CancelSigningProfileRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CancelSigningProfileRequest:
-    out: CancelSigningProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileName") is not None:
-        out["profile_name"] = data["profileName"]
-    else:
-        out["profile_name"] = ""
-    return out
